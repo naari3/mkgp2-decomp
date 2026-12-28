@@ -21,6 +21,7 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/operator_new.h"
 #include "game/JObjInline.h"
+#include "libc/stdio.h"
 
 struct Debris {
     HSD_JObj *jobj;
@@ -48,7 +49,6 @@ extern "C" {
  * include path), and no shared game header declares these. */
 #include "game/clNormal3D.h"
 /* SDK and C library prototypes; see the note above */
-int sprintf(char *, const char *, ...);
 }
 
 /* Castle pieces (KP_castle_hontai01..04_joint), one group each. */

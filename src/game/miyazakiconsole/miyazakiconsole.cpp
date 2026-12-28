@@ -7,6 +7,8 @@
 #include "game/Debug.h"
 #include "game/Profiler.h"
 #include "sysdolphin/baselib/memory.h"
+#include "libc/string.h"
+#include "game/miyazakiconsole/miyazakiconsole.h"
 
 extern "C" {
 unsigned int g_dbgConsoleCols = 50;
@@ -17,12 +19,10 @@ char *g_dbgConsoleBuf;
 extern int vsprintf(char *buf, const char *fmt, va_list ap);
 
 /* MSL's <string.h> is not on the game units' include path */
-extern char *strncat(char *, const char *, unsigned long);
 
 /* Under the unit's -inline deferred the functions are generated last
  * to first: Printf, Flush, Clear, Free, Init in .text. */
 
-void DbgConsole_Clear(void);
 /* The debug console: a grid of g_dbgConsoleCols x g_dbgConsoleRows
  * characters, drawn with the overlay text by DbgConsole_Flush. Init makes the
  * grid once and blanks it. */

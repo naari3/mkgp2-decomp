@@ -7,10 +7,8 @@
 
 #include "game/objtable/ZoneTable.h"
 #include "game/types/operator_new.h"
+#include "game/clGame.h"
 
-extern "C" {
-extern int g_cupId, g_longRoundFlag;
-}
 
 ZoneTable *g_zoneTable;
 

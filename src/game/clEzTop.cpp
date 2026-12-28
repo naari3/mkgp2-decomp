@@ -45,6 +45,7 @@
 #include "game/CupRoundTable.h"
 #include "game/ItemAlias.h"
 #include "game/Profiler.h"
+#include "game/SpriteHandle.h"
 
 inline void ItemSelectChildSprite::SetWidgetPosition(float x, float y) {
     this->x = x;
@@ -66,7 +67,6 @@ extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
 /* Not from SpriteHandle.h: headers included above declare some of its
  * functions with other parameter types, which C++ rejects. */
-void SpriteHandle_ResetAll();
 /* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int RaceSlot_FillRandomCpus(int, int, int);

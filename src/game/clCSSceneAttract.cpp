@@ -64,6 +64,8 @@ class clACamera;
 #include "game/types/Vec.h"
 
 #include <dolphin/gx/GXVert.h>
+#include "game/clCSSceneAttract.h"
+#include "game/clCSSceneCreators.h"
 
 /* One step of the attract loop (g_attractStatusEntries): kind picks the
  * part (the switch in clCSSceneAttract::Update), arg its parameter;
@@ -265,9 +267,7 @@ struct AttractScriptEntry {
 
 class clCSPartsSales2;
 
-void clCSSceneAttract_DebugPrint(void);
 struct clSceneInterface;
-struct clSceneInterface *clCSSceneAttract_Create(void);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 }

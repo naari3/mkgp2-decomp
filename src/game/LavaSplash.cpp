@@ -25,6 +25,7 @@
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/Cull_SphereInFrustum.h"
+#include "libc/stdio.h"
 
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
@@ -34,7 +35,6 @@ extern "C" {
  * include path), and no shared game header declares these. */
 #include "game/types/mtx_fns.h"
 /* SDK and C library prototypes; see the note above */
-int sprintf(char *, const char *, ...);
 void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);

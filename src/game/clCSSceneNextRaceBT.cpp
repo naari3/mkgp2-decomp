@@ -36,6 +36,7 @@
 #include "game/singleton/TimerDisp.h"
 #include "game/types/clSceneInterface.h"
 #include "game/os_time.h"
+#include "game/clFlow.h"
 
 /*
  * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the next versus race scene (vtable
@@ -52,7 +53,6 @@ typedef long long OSTime;
 struct SpriteBox;
 
 extern "C" {
-extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 /* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
  * original const object here; the host declaration follows the C initializer. */

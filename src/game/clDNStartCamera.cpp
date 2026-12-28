@@ -17,6 +17,9 @@
 #include "game/types/mtx_fns.h"
 #include "game/KartItem.h"
 #include "game/JObjInline.h"
+#include "game/clGame.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "libc/stdio.h"
 
 /*
  * 0x8022929C..0x80229998: clDNStartCamera (Dino Dino Jungle start-line
@@ -29,13 +32,10 @@
 struct KartDriver;
 
 extern "C" {
-extern KartDriver *g_playerRenderObj;
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 double atan2(double y, double x);
-int sprintf(char *buf, const char *fmt, ...);
 int rand(void);
 }
 

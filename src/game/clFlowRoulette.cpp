@@ -39,13 +39,13 @@
 #include "game/ItemTables.h"
 #include "game/PlayerData.h"
 #include "game/Rand.h"
+#include "dolphin/os.h"
 struct WeightedEntry { int id, weight; };
 
 extern "C" {
 /* SpritePairOwner.h cannot be included here (the unit no longer builds
  * with it), so its tick is declared locally */
 /* An SDK or C library function that no game header declares. */
-unsigned int OSGetTick();
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */

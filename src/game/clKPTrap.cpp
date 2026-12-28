@@ -19,6 +19,7 @@
 #include "game/clPlaneHitManager.h"
 #include "game/JObjNav.h"
 #include "game/JObjInline.h"
+#include "libc/stdio.h"
 
 extern "C" {
 extern int g_longRoundFlag, g_reverseRoundFlag;
@@ -27,7 +28,6 @@ int HSD_GetNbBits(unsigned int);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-int sprintf(char *, const char *, ...);
 /* SDK and C library prototypes; see the note above */
 }
 

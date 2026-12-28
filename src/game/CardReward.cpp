@@ -11,6 +11,7 @@
 #include "game/Rand.h"
 #include "game/WrapInRange.h"
 #include "game/CardReward.h"
+#include "game/clGame.h"
 
 /*
  * game/CardReward.cpp (0x80209330..0x80209FA4): the card reward item
@@ -25,7 +26,6 @@ struct RewardItemList {
 };
 
 extern "C" {
-extern int g_roundIndex;
 extern RewardItemList g_rewardItemLists[2];
 
 extern int g_cardRewardItem;

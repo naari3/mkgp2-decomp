@@ -11,6 +11,7 @@
 #include "game/types/Bitpack.h"
 #include "game/types/operator_new.h"
 #include "game/CardSaveData_Parser.h"
+#include "libc/string.h"
 extern "C" {
 #include "game/CardSaveParserPrivate.h"
 #include "game/CardChecksumPoolPrivate.h"
@@ -20,7 +21,6 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/ItemAlias.h"
 #include "util/bitpack.h"
-void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned long);
 
 /* .data: the item list of each item variant (Items_ResolveOwnedAlias reads them), and
