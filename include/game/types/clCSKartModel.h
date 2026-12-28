@@ -11,6 +11,13 @@
 struct clNormal3D;
 struct HSD_JObj;
 
+/* clCSKartModel::anim_state. */
+enum CSKartAnimState {
+    CSKART_ANIM_IDLE = 0,   /* anims[1] */
+    CSKART_ANIM_WIN = 2,    /* anims[2], PlayWinAnim */
+    CSKART_ANIM_PLACED = 3  /* anims[3], PlayPlacedAnim */
+};
+
 struct clCSKartModel : clCSModelInterface {
     clNormal3D *kart;
     clNormal3D *tires;
@@ -27,7 +34,7 @@ struct clCSKartModel : clCSModelInterface {
     HSD_JObj *handPaJoint;
     HSD_JObj *handFinJoint;
     int chara;
-    int anim_state;
+    int anim_state; /* CSKART_ANIM_*: which of anims[] Animate plays */
     float frame;
     float end_frame;
     unsigned char pad58[0x88 - 0x58];

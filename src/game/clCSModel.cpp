@@ -176,6 +176,8 @@ extern "C" void PreviewModel_RenderLayer(int layer) {
 
 extern "C++" PreviewList::~PreviewList() {}
 
+/* A menu model from file, drawn with the shared orthographic camera and
+ * preview light (both taken here, given back in the destructor). */
 extern "C++" clCSModel::clCSModel(const char *file, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
@@ -351,7 +353,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     PreviewLight_Acquire();
     SetViewOffset(0.0f, 0.0f);
     chara = ch;
-    anim_state = 0;
+    anim_state = CSKART_ANIM_IDLE;
     frame = 0.0f;
     end_frame = 60.0f;
     kart = 0;
@@ -457,6 +459,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     return;
 }
 
+/* Frees the kart, tyres, driver, bones, animations and ponytail, and gives
+ * back the camera and light. */
 clCSKartModel::~clCSKartModel() {
     int i;
     {
@@ -485,8 +489,10 @@ clCSKartModel::~clCSKartModel() {
     }
 }
 
+/* The character's win animation, Peach with the open hand, the others with
+ * the fist. */
 void clCSKartModel::PlayWinAnim() {
-    this->anim_state = 2;
+    this->anim_state = CSKART_ANIM_WIN;
     this->frame = 0.0f;
     this->end_frame = GetCharacterDataEntry(this->chara)->winAnimEnd;
     if (this->chara == CHARA_PEACH) {
@@ -501,7 +507,7 @@ void clCSKartModel::PlayWinAnim() {
 }
 
 void clCSKartModel::PlayPlacedAnim() {
-    this->anim_state = 3;
+    this->anim_state = CSKART_ANIM_PLACED;
     this->frame = 0.0f;
     this->end_frame = GetCharacterDataEntry(this->chara)->placedAnimEnd;
     HSD_JObjClearFlags(this->handGooJoint, JOBJ_HIDDEN);
@@ -509,13 +515,15 @@ void clCSKartModel::PlayPlacedAnim() {
     HSD_JObjSetFlags(this->handFinJoint, JOBJ_HIDDEN);
 }
 
+/* Poses the driver from the current animation's frame (looping at its
+ * end) and runs the ponytail. */
 void clCSKartModel::Animate() {
     clNormal3D *anim;
     float frame;
     if (this->driver) {
-        if (this->anim_state == 2) {
+        if (this->anim_state == CSKART_ANIM_WIN) {
             anim = this->anims[2];
-        } else if (this->anim_state == 3) {
+        } else if (this->anim_state == CSKART_ANIM_PLACED) {
             anim = this->anims[3];
         } else {
             anim = this->anims[1];
@@ -535,6 +543,8 @@ void clCSKartModel::Animate() {
     }
 }
 
+/* Draws kart, tyres, driver and ponytail through the orthographic camera,
+ * shifted by the view offset, with the preview light. */
 void clCSKartModel::Draw() {
     if (kart == 0 || driver == 0) {
         return;
