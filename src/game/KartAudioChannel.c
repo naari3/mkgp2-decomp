@@ -71,47 +71,47 @@ void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId) {
         srcId = itemId;
     }
     switch (srcId) {
-    case 0xE:
-    case 0x10:
-    case 0x15:
-    case 0x16:
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x24:
-    case 0x28:
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_STAR:
+    case ITEM_MONSTER_SHIELD:
         if (self->muted == 1) {
             RaceSound_SetDuckLoopCA(1);
         }
         break;
-    case 0x1D:
+    case ITEM_HEAVY_KINOKO:
         KartAudioChannel_PlaySE(self, 0xC6);
         break;
-    case 0x23:
+    case ITEM_HANSYA_SHIELD:
         KartAudioChannel_PlaySE(self, 0xA4);
         break;
-    case 0x1C:
+    case ITEM_TOUMEI_KINOKO:
         KartAudioChannel_PlaySE(self, 0xC7);
         break;
-    case 0x21:
+    case ITEM_REIKONKA:
         KartAudioChannel_PlaySE(self, 0xC7);
         if (self->muted == 1) {
             KartAudioChannel_PlaySE(self, 0xC5);
         }
         break;
-    case 0x19:
+    case ITEM_KYODAIKA_KINOKO:
         KartAudioChannel_PlaySE(self, 0xA1);
         break;
-    case 0xC:
-    case 0xD:
-    case 0xF:
-    case 0x11:
-    case 0x13:
-    case 0x14:
-    case 0x18:
-    case 0x25:
-    case 0x26:
-    case 0x27:
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+    case ITEM_GENKI_KINOKO:
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+    case ITEM_FAIRY:
         KartAudioChannel_PlaySE(self, 0x64);
         break;
     }
@@ -128,25 +128,25 @@ void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *self, int itemId) {
     }
     KartItemAudio_PlaySEByItemId(self, srcId);
     switch (srcId) {
-    case 0x2D:
-    case 0x46:
-    case 0x5D:
+    case ITEM_HARISENBON:
+    case ITEM_GABYOU:
+    case ITEM_KAKUKAKU_TIYA:
         KartAudioChannel_PlaySE(self, 0x63);
         KartAudioChannel_PlaySE(self, 0x8A);
         break;
-    case 0x39:
-    case 0x3A:
+    case ITEM_TARAI:
+    case ITEM_GOLD_TARAI:
         KartAudioChannel_PlaySE(self, 0x85);
         break;
-    case 0x50:
+    case ITEM_PIE:
         KartAudioChannel_PlaySE(self, 0x84);
         break;
-    case 0x3C:
+    case ITEM_ONCHI_SPEAKER:
         if (self->muted == 1) {
             RaceSound_SetDuckLoopA8(1);
         }
         break;
-    case 0x98:
+    case ITEM_GUNYA_GUMMI:
         KartAudioChannel_PlaySE(self, 0xCF);
         break;
     }
@@ -184,38 +184,38 @@ void KartItemAudio_StopSEByItemId(KartAudioChannel *self, int itemId) {
         srcId = itemId;
     }
     switch (srcId) {
-    case 0xE:
-    case 0x10:
-    case 0x15:
-    case 0x16:
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x24:
-    case 0x28:
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_STAR:
+    case ITEM_MONSTER_SHIELD:
         if (self->muted == 1) {
             RaceSound_SetDuckLoopCA(0);
         }
         break;
-    case 0x21:
+    case ITEM_REIKONKA:
         if (self->muted == 1) {
             SoundMgr_Stop(CHANNEL_SE(self, 0xC5));
         }
         break;
-    case 0x3C:
+    case ITEM_ONCHI_SPEAKER:
         if (self->muted == 1) {
             RaceSound_SetDuckLoopA8(0);
         }
         break;
-    case 0x19:
+    case ITEM_KYODAIKA_KINOKO:
         KartAudioChannel_PlaySE(self, 0xA2);
         break;
-    case 0x2D:
-    case 0x46:
-    case 0x5D:
+    case ITEM_HARISENBON:
+    case ITEM_GABYOU:
+    case ITEM_KAKUKAKU_TIYA:
         SoundMgr_Stop(CHANNEL_SE(self, 0x8A));
         break;
-    case 0x98:
+    case ITEM_GUNYA_GUMMI:
         SoundMgr_Stop(CHANNEL_SE(self, 0xCF));
         break;
     }
@@ -310,54 +310,54 @@ void KartItemAudio_PlaySEByItemId(KartAudioChannel *self, int itemId) {
         srcId = itemId;
     }
     switch (srcId) {
-    case 0x8:
-    case 0x2B:
-    case 0x2D:
-    case 0x37:
-    case 0x38:
-    case 0x42:
-    case 0x46:
-    case 0x47:
-    case 0x48:
-    case 0x4A:
+    case ITEM_DENGEKI_STICK:
+    case ITEM_TERESA:
+    case ITEM_HARISENBON:
+    case ITEM_TARU:
+    case ITEM_GOROGOR_TAMAGO:
+    case ITEM_HEART:
+    case ITEM_GABYOU:
+    case ITEM_DOKU_KINOKO:
+    case ITEM_GENKAKU_KINOKO:
+    case ITEM_NEBANEBA_OIL:
     case 0x4B:
-    case 0x4D:
-    case 0x50:
-    case 0x5B:
-    case 0x5C:
-    case 0x5D:
+    case ITEM_WANWAN:
+    case ITEM_PIE:
+    case ITEM_ONBORO_HANDLE:
+    case ITEM_DEKATIBI_TIYA:
+    case ITEM_KAKUKAKU_TIYA:
     case 0x65:
-    case 0x69:
+    case ITEM_KANNSYAKU_DAMA:
     case 0x137:
         KartAudioChannel_PlayVoice(self, 0xC);
         break;
-    case 0x32:
-    case 0x33:
-    case 0x34:
+    case ITEM_BANANA:
+    case ITEM_GOLD_BANANA:
+    case ITEM_JUMBO_BANANA:
     case 0x121:
         KartAudioChannel_PlayVoice(self, 0x3);
         break;
-    case 0x3D:
-    case 0x3F:
+    case ITEM_MIDORI_KOURA:
+    case ITEM_GOLD_KOURA:
         KartAudioChannel_PlayVoice(self, 0xD);
         break;
     case 0x64:
         KartAudioChannel_PlayVoice(self, 0xE);
         break;
-    case 0x3E:
+    case ITEM_BLACK_KOURA:
     case 0x4F:
     case 0x63:
         KartAudioChannel_PlayVoice(self, 0xF);
         break;
-    case 0x39:
-    case 0x3B:
+    case ITEM_TARAI:
+    case ITEM_DOSSUN:
         KartAudioChannel_PlayVoice(self, 0x10);
         break;
     case 0x53:
         break;
-    case 0x3C:
+    case ITEM_ONCHI_SPEAKER:
     case 0x49:
-    case 0x4C:
+    case ITEM_BOM_HEI:
     default:
         KartAudioChannel_PlayVoice(self, 0xE);
         break;
