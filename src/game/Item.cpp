@@ -1602,6 +1602,10 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     }
 }
 
+/* Bends the item's velocity to follow the ground: aims it, at the same
+ * speed, at the point *height above the ground under its next position,
+ * with *height easing towards targetHeight by heightStep a frame. 0 (the
+ * velocity unchanged) in a warp zone or with no ground ahead. */
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height)
 {
     Vec nextPosition;
@@ -1644,6 +1648,10 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
     return 0;
 }
 
+/* Stops a falling item clearance (times its scale) above the ground: when
+ * this frame's fall would take it lower it is put there and *landed is 1.
+ * 1 over ground (with its height in *outGroundY), 0 in a warp zone or with
+ * no ground under it. */
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY)
 {
     float groundY;
