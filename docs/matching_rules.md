@@ -96,7 +96,7 @@ below say the same thing.
   the members that are copied as one block into a nested struct and leave the
   padding unnamed. Tables at the wrong place: change the declaration order of
   the virtual functions first. docs/thread_tips.md, "What turned the last
-  files round". Four files are left in address order.
+  files round". Three files are left in address order.
 - 2026-12-28 10:50Z: a small function that the target calls although automatic
   inlining would expand it is not a reason for `noauto`, a pragma, an assumed
   assertion or address order. Try first: a template (generated at the end of

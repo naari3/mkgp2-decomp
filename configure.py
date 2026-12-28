@@ -762,7 +762,7 @@ config.libs = [
             MslObject(Matching, "game/clMnCardT01.cpp", extab_padding=b"\xC7\x02" * 4, extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnCardT02.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnCardT0Interface.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
-            MslObject(Matching, "game/MnCardSys.cpp", extab_padding=b"\x00\x00", extra_cflags=[*cflags_msl_cpp]),
+            MslObject(Matching, "game/MnCardSys.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnCardErr.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clMnSetting.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clFloatCntSchedule.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),

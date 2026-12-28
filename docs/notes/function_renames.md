@@ -5170,8 +5170,8 @@ BackupData's settings are nested structs; offsets are unchanged:
   and the SprSlot_ functions are src/game/sprite/SpriteAnimData.cpp.
   `__sinit_Sprite_cpp` (0x801A1714) is `__sinit_SpriteAnimData_cpp`.
 - SpriteHandle's profile timer is AccumTimer (include/game/types/AccumTimer.h).
-- Backup, playcamera, SpriteHandle, CarBodyDamage, Sprite and SpriteAnimData are
-  now written from the highest address down (their functions are the same).
+- Backup, playcamera, SpriteHandle, CarBodyDamage, MnCardSys, clFloatCntSchedule,
+  Sprite and SpriteAnimData are now written from the highest address down (their functions are the same).
 
 ## Templates that had plain names (naari3/claude fakematch thread, 2026-12-28 10:50Z)
 

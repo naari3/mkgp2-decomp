@@ -14830,8 +14830,8 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (4, 12-28 11:20Z): CardSaveData_Parser, DVDLoad,
-clNormal3D, MnCardSys. clFloatCntSchedule was one, with its two destructors as
+Still in address order (3, 12-28 11:20Z): CardSaveData_Parser, DVDLoad,
+clNormal3D. clFloatCntSchedule was one, with its two destructors as
 strong functions; both are inline, and its own functions (a constructor and a
 destructor of an owner) are dropped.
 clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
@@ -14936,6 +14936,10 @@ Sprite were turned after these were known:
   before Init and the destructor). A class that has no such function has weak
   tables; they come after the first strong one, in the order of need, bases
   after the derived ones.
+- An `inline` function defined in the .cpp is written out behind the first function
+  that calls it; one that only a vtable needs comes at the end of the file. A
+  weak table whose destructor stands in the middle of the file therefore shows
+  a dropped function that deletes such an object (MnCardSys).
 - Under `-sym on` the functions of an included file come after those of the
   .cpp. The same place holds inline functions of a header that are too long to
   expand (Mtx34_Orthonormalize, AccumTimer): they are not the file's own.
