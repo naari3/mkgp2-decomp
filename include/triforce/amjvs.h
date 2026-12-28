@@ -12,7 +12,7 @@ extern "C" {
 
 long AmJvs_SetGpOut(long node, unsigned char n, unsigned char* data);
 long AmJvs_GetAnalog(long node, unsigned long ch);
-long AmJvs_GetAnalogInfo(long node, unsigned char* slots, unsigned char* bits);
+long AmJvs_GetAnalogInfo(long node, unsigned char* chans, unsigned char* bits);
 long AmJvs_GetCoin(long node, unsigned long ch);
 long AmJvs_GetCoinSlotCount(long node, unsigned char* chans);
 long AmJvs_GetSwitchByte(long node, unsigned char player, unsigned char byte);

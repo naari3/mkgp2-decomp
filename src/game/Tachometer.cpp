@@ -11,7 +11,7 @@
 /* .sdata: the speed the needle's full scale stands for, and the reference
  * speed the game sets (also the digit scale). */
 float g_tachometer_maxDisplaySpeed = 1.0f;
-float g_tachometer_maxSpeedRef = 1.0f;
+float g_tachometer_scale = 1.0f;
 
 unsigned char g_tachometer_isInitialized;
 unsigned char g_tachUnit; /* 1 = raw speed, else scaled (Backup speedKmh) */
@@ -138,7 +138,7 @@ extern "C" int Tachometer_Init()
     g_tachometer_maxDisplaySpeed = 200.0f;
     g_tachometer_displaySpeed = 0.0f;
     g_tachometer_slideX = 0.0f;
-    g_tachometer_maxSpeedRef = 1.0f;
+    g_tachometer_scale = 1.0f;
     Tachometer_UpdateDisplaySpeed(0.0f, -1.0f);
     PreloadResource(g_tachGlyphRes[0][g_tachUnit]);
     needle = g_tachGlyphRes[2];
@@ -196,12 +196,12 @@ static inline int Tach_GlyphRes(int glyph) {
 int Tachometer_RenderDigits() {
     int speed;
     int i;
-    float y1;
-    float x1;
-    float x2;
-    float y2;
-    float x3;
-    float y3;
+    float onesY;
+    float onesX;
+    float tensX;
+    float tensY;
+    float hundredsX;
+    float hundredsY;
 
     if (!g_tachometer_isInitialized) {
         return 0;
@@ -209,27 +209,27 @@ int Tachometer_RenderDigits() {
     if (g_gameMode != GAMEMODE_VS) {
         speed = Tach_GetDigitSpeed();
 
-        x1 = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
-        y1 = g_tachometer_offsetY + s_tachPos[2].y;
+        onesX = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
+        onesY = g_tachometer_offsetY + s_tachPos[2].y;
         SpriteLayer_SetResource(g_tachSprites[2], Tach_GlyphRes(s_tachGlyph[speed % 10]));
-        SpriteHandle_SetPos(g_tachSprites[2], x1, y1);
+        SpriteHandle_SetPos(g_tachSprites[2], onesX, onesY);
         SpriteHandle_SetActiveFlag(g_tachSprites[2], 1);
 
-        x2 = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
-        y2 = g_tachometer_offsetY + s_tachPos[1].y;
+        tensX = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
+        tensY = g_tachometer_offsetY + s_tachPos[1].y;
         SpriteLayer_SetResource(g_tachSprites[3], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
-        SpriteHandle_SetPos(g_tachSprites[3], x2, y2);
+        SpriteHandle_SetPos(g_tachSprites[3], tensX, tensY);
         SpriteHandle_SetActiveFlag(g_tachSprites[3], 1);
 
-        x3 = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
-        y3 = g_tachometer_offsetY + s_tachPos[0].y;
+        hundredsX = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
+        hundredsY = g_tachometer_offsetY + s_tachPos[0].y;
         SpriteLayer_SetResource(g_tachSprites[4], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
-        SpriteHandle_SetPos(g_tachSprites[4], x3, y3);
+        SpriteHandle_SetPos(g_tachSprites[4], hundredsX, hundredsY);
         SpriteHandle_SetActiveFlag(g_tachSprites[4], 1);
 
         Tach_PlaceFrame();
         for (i = 0; i < 5; i++) {
-            SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_maxSpeedRef, g_tachometer_maxSpeedRef);
+            SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_scale, g_tachometer_scale);
             SpriteHandle_RecomputeCull(g_tachSprites[i]);
         }
     }
@@ -326,10 +326,12 @@ int Tachometer_SetSlideX(float value) { /* 0x800AB19C size:0x20 */
     return 1;
 }
 
-int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
+/* The scale of all five sprites; clCoinDisp passes its counter zoom so the
+ * meter pops with the coin count. */
+int Tachometer_SetScale(float value) { /* 0x800AB17C size:0x20 */
     if (!g_tachometer_isInitialized) {
         return 0;
     }
-    g_tachometer_maxSpeedRef = value;
+    g_tachometer_scale = value;
     return 1;
 }

@@ -7,8 +7,8 @@
  * G2DLoad.cpp's draw nodes (0x94 bytes). HomingMarker's markers, clEzMenu's
  * menu sprites and the attract sprites hold one each. The member functions
  * are G2DLoad.cpp's, 0x801F6C2C..0x801F7198; the constructor is at
- * 0x801F7E98; the destructor does nothing (its one copy is linked
- * as G2DSprite::~G2DSprite, 0x80122120). C++ only. */
+ * 0x801F7E98; the destructor's one linked copy, SpriteHandle.cpp's,
+ * is at 0x80122120. C++ only. */
 
 /* A rectangle in texture pixels. */
 struct G2DRect {
@@ -51,7 +51,8 @@ struct G2DSprite : G2DDrawDesc {
     float matrix[3][4];
 
     G2DSprite();
-    ~G2DSprite();
+    ~G2DSprite() {}
+    G2DSprite(const G2DSprite &o) { *this = o; }
     G2DSprite &operator=(const G2DSprite &o);
 
     /* Position, wrapped into the screen extent. Taking the positions by

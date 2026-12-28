@@ -9,7 +9,7 @@ enum NamCamCountResource { RES_NAMCAM_DIGIT_0 = 0x68C };
 class clEzNamCamCount : public clMnTaskInterface {
 public:
     std::auto_ptr<clIntCounter> fade;
-    NamCamScaleHolder scale;
+    std::auto_ptr<clFloatCounter> scale;
     int timer;
     float x, y;
     int digit;
@@ -20,7 +20,7 @@ public:
         if (number < 0 || number > 5) digit = 0;
         PreloadResource(digit + RES_NAMCAM_DIGIT_0);
         fade->Set(0, 255, 15);
-        scale.p->Set(lbl_806DA5C4, lbl_806DA5C8, 15);
+        scale->Set(lbl_806DA5C4, lbl_806DA5C8, 15);
     }
     virtual ~clEzNamCamCount();
     virtual void Finish() { delete this; }

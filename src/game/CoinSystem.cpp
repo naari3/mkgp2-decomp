@@ -73,7 +73,8 @@ void CoinSystem_UpdateAll();
 
 /* CoinSystem_Init: sets up the course coins. The three clNormal3D models
  * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
- * delete cleanups. */
+ * delete cleanups. Every failure jumps to one shared Shutdown-and-return
+ * tail (written out at each exit instead, main.dol no longer matches). */
 extern "C" int CoinSystem_Init(const struct SpawnRow *table, int kind)
 {
     int i;

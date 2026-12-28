@@ -708,44 +708,40 @@ void ClSound_InitSoundSystem(void) {
             sndSetHooks(&hooks);
             sndInit(64, 0, 64, 1, 0, 0xc00000);
             LoadSoundFile("sounddata.pool", &g_sndPoolData);
-            if (!g_sndPoolData) {
-                goto fail;
-            }
-            LoadSoundFile("sounddata.proj", &g_sndProjectData);
-            if (!g_sndProjectData) {
-                goto fail;
-            }
-            LoadSoundFile("sounddata.sdir", &g_sndSampleDir);
-            if (!g_sndSampleDir) {
-                goto fail;
-            }
-            LoadSoundFile("sounddata.samp", &samples);
-            if (!samples) {
-                goto fail;
-            }
-            for (i = 0; i < 22; i++) {
-                int group = sSoundGroups[i];
-                if (group >= 0) {
-                    sndPushGroup(g_sndProjectData, (unsigned short)group, samples, g_sndSampleDir,
-                                 g_sndPoolData);
+            if (g_sndPoolData) {
+                LoadSoundFile("sounddata.proj", &g_sndProjectData);
+                if (g_sndProjectData) {
+                    LoadSoundFile("sounddata.sdir", &g_sndSampleDir);
+                    if (g_sndSampleDir) {
+                        LoadSoundFile("sounddata.samp", &samples);
+                        if (samples) {
+                            for (i = 0; i < 22; i++) {
+                                int group = sSoundGroups[i];
+                                if (group >= 0) {
+                                    sndPushGroup(g_sndProjectData, (unsigned short)group, samples,
+                                                 g_sndSampleDir, g_sndPoolData);
+                                }
+                            }
+                            OSFreeToHeap(__OSCurrHeap, samples);
+                            PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
+                            sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI,
+                                                         255, 0, sndAuxCallbackChorus,
+                                                         &ClSound_Chorus, 255, 0);
+                            sndVolume(127, 0, 255);
+                            for (i = 0; i < 32; i++) {
+                                g_soundVoices[i].ResetVoice();
+                            }
+                            ResetStreams(ClSound_ActiveStreams);
+                            ClStream_Init();
+                            ClStream_SetGameVolume(g_soundGameVolume);
+                            ClStream_SetAttractVolume(g_soundAttractVolume);
+                            ClStream_SetAttractMode(g_soundAttractMode);
+                            ClSound_Initialized = 1;
+                            return;
+                        }
+                    }
                 }
             }
-            OSFreeToHeap(__OSCurrHeap, samples);
-            PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
-            sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI, 255, 0,
-                                         sndAuxCallbackChorus, &ClSound_Chorus, 255, 0);
-            sndVolume(127, 0, 255);
-            for (i = 0; i < 32; i++) {
-                g_soundVoices[i].ResetVoice();
-            }
-            ResetStreams(ClSound_ActiveStreams);
-            ClStream_Init();
-            ClStream_SetGameVolume(g_soundGameVolume);
-            ClStream_SetAttractVolume(g_soundAttractVolume);
-            ClStream_SetAttractMode(g_soundAttractMode);
-            ClSound_Initialized = 1;
-            return;
-        fail:
             if (g_sndPoolData) {
                 OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
             }

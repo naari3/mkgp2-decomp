@@ -497,12 +497,12 @@ void ParticleBurst_Draw(DrawEffect *self) {
     float m[4][4];
     float m34[3][4];
     BurstParticle *p;
-    const unsigned char *c;
+    const unsigned char *color;
     float x;
     float y;
     float z;
-    float n;
-    float h;
+    float lo;
+    float hi;
     float zero;
     int r;
     int g;
@@ -512,18 +512,18 @@ void ParticleBurst_Draw(DrawEffect *self) {
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, 0x40000002);
     GXSetZMode(1, GX_LEQUAL, 1);
-    n = 0.02f;
-    n = -n;
+    lo = 0.02f;
+    lo = -lo;
     for (i = 0; i < 36; i++) {
         p = &self->work.particles[i];
         if (p->dead == 0 && p->delay == 0) {
             x = 0.0021f * (p->x - 320.0f);
             y = (-0.0021f) * (p->y - 240.0f);
             z = p->z - 1.0f;
-            c = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
-            r = c[0];
-            g = c[1];
-            b = c[2];
+            color = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
+            r = color[0];
+            g = color[1];
+            b = color[2];
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotZ(self->work.particles[i].rot, m, m);
             Matrix4_PreMultiplyTranslation(x, y, z, m, m);
@@ -532,14 +532,14 @@ void ParticleBurst_Draw(DrawEffect *self) {
             GXSetCurrentMtx(GX_PNMTX0);
             GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             zero = 0.0f;
-            h = 0.02f;
-            GXPosition3f32(n, n, zero);
+            hi = 0.02f;
+            GXPosition3f32(lo, lo, zero);
             GXColor4u8(r, g, b, 0xFF);
-            GXPosition3f32(h, n, zero);
+            GXPosition3f32(hi, lo, zero);
             GXColor4u8(r, g, b, 0xFF);
-            GXPosition3f32(h, h, zero);
+            GXPosition3f32(hi, hi, zero);
             GXColor4u8(r, g, b, 0xFF);
-            GXPosition3f32(n, h, zero);
+            GXPosition3f32(lo, hi, zero);
             GXColor4u8(r, g, b, 0xFF);
         }
     }
@@ -623,14 +623,14 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
  * ring's position one unit toward the camera. */
 void MagnetRing_DrawCb(DrawEffect *self) {
     Vec pos;
-    Vec tmp;
+    Vec toCamera;
     clDrawManager *mgr;
     float mag;
 
-    Vec3_Subtract_DestFirst(&tmp, &g_drawEffectCamera.eye, &self->pos);
-    mag = Vec3_Magnitude(&tmp);
-    Vec3_Scale(1.0f / mag, &tmp, &tmp);
-    Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
+    Vec3_Subtract_DestFirst(&toCamera, &g_drawEffectCamera.eye, &self->pos);
+    mag = Vec3_Magnitude(&toCamera);
+    Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
+    Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
     mgr = teSingleton<clDrawManager>::GetInstance();
     mgr->AddSorted_DepthRange((void (*)(void *))MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }

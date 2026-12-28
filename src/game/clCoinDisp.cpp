@@ -177,7 +177,7 @@ void clCoinDisp::Update() {
         SpriteHandle_RecomputeCull(sprites[i]);
     }
     Tachometer_SetSlideX(off);
-    Tachometer_SetMaxSpeedRef(zoom->Value());
+    Tachometer_SetScale(zoom->Value());
     zoom->Step();
     ScaleCounter_ContinuePop(zoom);
 }

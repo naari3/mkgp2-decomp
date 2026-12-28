@@ -430,7 +430,9 @@ unsigned char ResCtrl::IsOnScreen() {
     return 1;
 }
 
-#include "src/game/SpriteHandle_lists.inc"
+/* ASSUMED, not in the target: the unit holds the kept copy of ~G2DSprite, so
+ * something in it that the linker dropped destroyed an array of them. */
+void SpriteHandle_FreeSprites(G2DSprite *sprites) { delete[] sprites; }
 
 /* The id a resource id stands for: itself. */
 int SpriteResId_Resolve(int x) { return x; }
@@ -456,10 +458,10 @@ void SpriteHandle::UpdateCorners() {
     float sn = LUTTrig_SinRad(this->rot);
     float cs = LUTTrig_CosRad(this->rot);
     if (kind == 9) {
-        float c9[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
+        float centeredCorners[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
         for (i = 0; i < 4; i++) {
-            this->corner[i][0] = cs * (w * c9[i][0]) - sn * (h * c9[i][1]);
-            this->corner[i][1] = sn * (w * c9[i][0]) + cs * (h * c9[i][1]);
+            this->corner[i][0] = cs * (w * centeredCorners[i][0]) - sn * (h * centeredCorners[i][1]);
+            this->corner[i][1] = sn * (w * centeredCorners[i][0]) + cs * (h * centeredCorners[i][1]);
             if (this->posMode_026 == 1) {
                 this->corner[i][0] += this->x;
                 this->corner[i][1] += this->y;

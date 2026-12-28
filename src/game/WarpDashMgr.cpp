@@ -42,144 +42,148 @@ extern "C" WarpDashMgr *g_warpDashMgrs[2] = { 0, 0 };
 
 /* .rodata 0x80326CB0..0x803284C0: per-course warp/dash zone tables. The
  * constructor addresses them from the section anchor, so they live here. */
-extern "C" const WarpNode g_warpZones_c6_0[2] = {
+/* Named by cup and round as the test mode labels them: _S short, _SR short
+ * reverse, _L long, _LR long reverse (the index the constructor computes).
+ * The Ghost sets are manager 1's, the time trial ghost's (clWarpAutoRun);
+ * only the Rainbow cup gives it other zones. */
+extern "C" const WarpNode g_warpZonesRB_S[2] = {
     {{{3121.5f, -150.0f, 2024.5f}, {3418.5f, -150.0f, 2024.5f}, {3428.5f, -150.0f, 2134.5f}, {3111.5f, -150.0f, 2134.5f}}, {-6970.0f, 0.0f, -1851.5f}, {-6970.0f, 0.0f, -2148.0f}, 90.0f},
     {{{-5556.0f, -200.0f, 5186.5f}, {-5556.0f, -200.0f, 5483.5f}, {-5666.0f, -200.0f, 5493.5f}, {-5666.0f, -200.0f, 5176.5f}}, {3841.5f, 300.0f, -1790.0f}, {4138.5f, 300.0f, -1790.0f}, 90.0f},
 };
-extern "C" const WarpNode g_warpZones_c6_1[2] = {
+extern "C" const WarpNode g_warpZonesRB_SR[2] = {
     {{{4138.5f, 300.0f, -1740.0f}, {3841.5f, 300.0f, -1740.0f}, {3831.5f, 300.0f, -1850.0f}, {4148.5f, 300.0f, -1850.0f}}, {-5606.0f, -200.0f, 5483.5f}, {-5606.0f, -200.0f, 5186.0f}, -90.0f},
     {{{-6920.0f, 0.0f, -2148.5f}, {-6920.0f, 0.0f, -1851.5f}, {-7030.0f, 0.0f, -1841.5f}, {-7030.0f, 0.0f, -2158.5f}}, {3418.5f, -150.0f, 2074.0f}, {3121.5f, -150.0f, 2074.0f}, -90.0f},
 };
-extern "C" const WarpNode g_warpZones_c6_2[2] = {
+extern "C" const WarpNode g_warpZonesRB_L[2] = {
     {{{3121.5f, -150.0f, 2024.5f}, {3418.5f, -150.0f, 2024.5f}, {3428.5f, -150.0f, 2134.5f}, {3111.5f, -150.0f, 2134.5f}}, {-3288.5f, 205.0f, -3450.5f}, {-2991.5f, 205.0f, -3450.0f}, 0.0f},
     {{{-6254.6f, -2741.0f, 4791.9f}, {-6106.1f, -2741.0f, 5049.1f}, {-6196.3f, -2741.0f, 5112.7f}, {-6354.9f, -2741.0f, 4838.2f}}, {3841.5f, 300.0f, -1790.0f}, {4138.5f, 300.0f, -1790.0f}, 60.0f},
 };
-extern "C" const WarpNode g_warpZones_c6_3[2] = {
+extern "C" const WarpNode g_warpZonesRB_LR[2] = {
     {{{4138.5f, 300.0f, -1740.0f}, {3841.5f, 300.0f, -1740.0f}, {3831.5f, 300.0f, -1850.0f}, {4148.5f, 300.0f, -1850.0f}}, {-6106.1f, -498.0f, 5049.1f}, {-6254.6f, -498.0f, 4791.9f}, -60.0f},
     {{{-2991.5f, -3142.0f, -3240.0f}, {-3288.5f, -3142.0f, -3240.0f}, {-3298.5f, -3142.0f, -3350.0f}, {-2981.5f, -3142.0f, -3350.0f}}, {3418.5f, -150.0f, 2074.5f}, {3121.5f, -150.0f, 2074.5f}, 0.0f},
 };
-extern "C" const WarpZoneSource g_warpSets_c6[4] = {{g_warpZones_c6_0, 2}, {g_warpZones_c6_1, 2}, {g_warpZones_c6_2, 2}, {g_warpZones_c6_3, 2}};
-extern "C" const WarpNode g_dashZones_c6_0[4] = {
+extern "C" const WarpZoneSource g_warpSetsRB[4] = {{g_warpZonesRB_S, 2}, {g_warpZonesRB_SR, 2}, {g_warpZonesRB_L, 2}, {g_warpZonesRB_LR, 2}};
+extern "C" const WarpNode g_dashZonesRB_S[4] = {
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
     {{{-5656.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5494.0f}, {-5656.0f, -200.0f, 5494.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -90.0f},
     {{{-7020.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -1841.0f}, {-7020.0f, 0.0f, -1841.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 90.0f},
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
 };
-extern "C" const WarpNode g_dashZones_c6_1[4] = {
+extern "C" const WarpNode g_dashZonesRB_SR[4] = {
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-7020.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -1841.0f}, {-7020.0f, 0.0f, -1841.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -90.0f},
     {{{-5656.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5494.0f}, {-5656.0f, -200.0f, 5494.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 90.0f},
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
 };
-extern "C" const WarpNode g_dashZones_c6_2[4] = {
+extern "C" const WarpNode g_dashZonesRB_L[4] = {
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
     {{{-5818.0f, -2741.0f, 4525.0f}, {-5661.0f, -2741.0f, 4790.0f}, {-6179.0f, -2741.0f, 5097.0f}, {-6338.0f, -2741.0f, 4829.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -60.0f},
     {{{-3299.0f, 205.0f, -3500.0f}, {-2981.0f, 205.0f, -3500.0f}, {-2981.0f, 205.0f, -2740.0f}, {-3299.0f, 205.0f, -2740.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
 };
-extern "C" const WarpNode g_dashZones_c6_3[4] = {
+extern "C" const WarpNode g_dashZonesRB_LR[4] = {
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-3299.0f, -3142.0f, -3420.0f}, {-2981.0f, -3142.0f, -3420.0f}, {-2981.0f, -3142.0f, -2740.0f}, {-3299.0f, -3142.0f, -2740.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-5815.0f, -498.0f, 4525.0f}, {-5660.0f, -498.0f, 4787.0f}, {-6179.0f, -498.0f, 5097.0f}, {-6338.0f, -498.0f, 4829.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 120.0f},
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
 };
-extern "C" const WarpZoneSource g_dashSets_c6[4] = {{g_dashZones_c6_0, 4}, {g_dashZones_c6_1, 4}, {g_dashZones_c6_2, 4}, {g_dashZones_c6_3, 4}};
-extern "C" const WarpNode g_warpZones_c6_alt_0[2] = {
+extern "C" const WarpZoneSource g_dashSetsRB[4] = {{g_dashZonesRB_S, 4}, {g_dashZonesRB_SR, 4}, {g_dashZonesRB_L, 4}, {g_dashZonesRB_LR, 4}};
+extern "C" const WarpNode g_warpZonesRBGhost_S[2] = {
     {{{3121.5f, -150.0f, 2024.5f}, {3418.5f, -150.0f, 2024.5f}, {3428.5f, -150.0f, 2134.5f}, {3111.5f, -150.0f, 2134.5f}}, {-6970.0f, 0.0f, -1851.5f}, {-6970.0f, 0.0f, -2148.0f}, 90.0f},
     {{{-5556.0f, -200.0f, 5186.5f}, {-5556.0f, -200.0f, 5483.5f}, {-5666.0f, -200.0f, 5493.5f}, {-5666.0f, -200.0f, 5176.5f}}, {3841.5f, 300.0f, -1790.0f}, {4138.5f, 300.0f, -1790.0f}, 90.0f},
 };
-extern "C" const WarpNode g_warpZones_c6_alt_1[2] = {
+extern "C" const WarpNode g_warpZonesRBGhost_SR[2] = {
     {{{4138.5f, 300.0f, -1740.0f}, {3841.5f, 300.0f, -1740.0f}, {3831.5f, 300.0f, -1850.0f}, {4148.5f, 300.0f, -1850.0f}}, {-5606.0f, -200.0f, 5483.5f}, {-5606.0f, -200.0f, 5186.0f}, -90.0f},
     {{{-6920.0f, 0.0f, -2148.5f}, {-6920.0f, 0.0f, -1851.5f}, {-7030.0f, 0.0f, -1841.5f}, {-7030.0f, 0.0f, -2158.5f}}, {3418.5f, -150.0f, 2074.0f}, {3121.5f, -150.0f, 2074.0f}, -90.0f},
 };
-extern "C" const WarpNode g_warpZones_c6_alt_2[2] = {
+extern "C" const WarpNode g_warpZonesRBGhost_L[2] = {
     {{{3121.5f, -150.0f, 2024.5f}, {3418.5f, -150.0f, 2024.5f}, {3428.5f, -150.0f, 2134.5f}, {3111.5f, -150.0f, 2134.5f}}, {-3288.5f, 205.0f, -3450.5f}, {-2991.5f, 205.0f, -3450.0f}, 0.0f},
     {{{-6254.6f, -2741.0f, 4791.9f}, {-6106.1f, -2741.0f, 5049.1f}, {-6196.3f, -2741.0f, 5112.7f}, {-6354.9f, -2741.0f, 4838.2f}}, {3841.5f, 300.0f, -1790.0f}, {4138.5f, 300.0f, -1790.0f}, 60.0f},
 };
-extern "C" const WarpNode g_warpZones_c6_alt_3[2] = {
+extern "C" const WarpNode g_warpZonesRBGhost_LR[2] = {
     {{{4138.5f, 300.0f, -1740.0f}, {3841.5f, 300.0f, -1740.0f}, {3831.5f, 300.0f, -1850.0f}, {4148.5f, 300.0f, -1850.0f}}, {-6106.1f, -498.0f, 5049.1f}, {-6254.6f, -498.0f, 4791.9f}, -60.0f},
     {{{-2991.5f, -3142.0f, -3240.0f}, {-3288.5f, -3142.0f, -3240.0f}, {-3298.5f, -3142.0f, -3350.0f}, {-2981.5f, -3142.0f, -3350.0f}}, {3418.5f, -150.0f, 2074.5f}, {3121.5f, -150.0f, 2074.5f}, 0.0f},
 };
-extern "C" const WarpZoneSource g_warpSets_c6_alt[4] = {{g_warpZones_c6_alt_0, 2}, {g_warpZones_c6_alt_1, 2}, {g_warpZones_c6_alt_2, 2}, {g_warpZones_c6_alt_3, 2}};
-extern "C" const WarpNode g_dashZones_c6_alt_0[4] = {
+extern "C" const WarpZoneSource g_warpSetsRBGhost[4] = {{g_warpZonesRBGhost_S, 2}, {g_warpZonesRBGhost_SR, 2}, {g_warpZonesRBGhost_L, 2}, {g_warpZonesRBGhost_LR, 2}};
+extern "C" const WarpNode g_dashZonesRBGhost_S[4] = {
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
     {{{-5656.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5494.0f}, {-5656.0f, -200.0f, 5494.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -90.0f},
     {{{-7020.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -1841.0f}, {-7020.0f, 0.0f, -1841.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 90.0f},
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
 };
-extern "C" const WarpNode g_dashZones_c6_alt_1[4] = {
+extern "C" const WarpNode g_dashZonesRBGhost_SR[4] = {
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-7020.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -2159.0f}, {-6420.0f, 0.0f, -1841.0f}, {-7020.0f, 0.0f, -1841.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -90.0f},
     {{{-5656.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5176.0f}, {-5056.0f, -200.0f, 5494.0f}, {-5656.0f, -200.0f, 5494.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 90.0f},
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
 };
-extern "C" const WarpNode g_dashZones_c6_alt_2[4] = {
+extern "C" const WarpNode g_dashZonesRBGhost_L[4] = {
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
     {{{-5476.0f, -2741.0f, 4336.4f}, {-5317.4f, -2741.0f, 4575.9f}, {-6179.0f, -2741.0f, 5097.0f}, {-6338.0f, -2741.0f, 4829.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -60.0f},
     {{{-3299.0f, 205.0f, -3500.0f}, {-2981.0f, 205.0f, -3500.0f}, {-2981.0f, 205.0f, -2740.0f}, {-3299.0f, 205.0f, -2740.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
 };
-extern "C" const WarpNode g_dashZones_c6_alt_3[4] = {
+extern "C" const WarpNode g_dashZonesRBGhost_LR[4] = {
     {{{3831.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1841.0f}, {4149.0f, 300.0f, -1240.0f}, {3831.0f, 300.0f, -1240.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-3299.0f, -3142.0f, -3420.0f}, {-2981.0f, -3142.0f, -3420.0f}, {-2981.0f, -3142.0f, -2740.0f}, {-3299.0f, -3142.0f, -2740.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-5815.0f, -498.0f, 4525.0f}, {-5660.0f, -498.0f, 4787.0f}, {-6179.0f, -498.0f, 5097.0f}, {-6338.0f, -498.0f, 4829.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 120.0f},
     {{{3111.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 1524.0f}, {3429.0f, -150.0f, 2124.0f}, {3111.0f, -150.0f, 2124.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
 };
-extern "C" const WarpZoneSource g_dashSets_c6_alt[4] = {{g_dashZones_c6_alt_0, 4}, {g_dashZones_c6_alt_1, 4}, {g_dashZones_c6_alt_2, 4}, {g_dashZones_c6_alt_3, 4}};
-extern "C" const WarpNode g_warpZones_c4_2[2] = {
+extern "C" const WarpZoneSource g_dashSetsRBGhost[4] = {{g_dashZonesRBGhost_S, 4}, {g_dashZonesRBGhost_SR, 4}, {g_dashZonesRBGhost_L, 4}, {g_dashZonesRBGhost_LR, 4}};
+extern "C" const WarpNode g_warpZonesPC_L[2] = {
     {{{-768.5f, 74.0f, 190.0f}, {-768.5f, 74.0f, -110.0f}, {-668.5f, 74.0f, -120.0f}, {-668.5f, 74.0f, 200.0f}}, {10150.0f, 0.0f, 800.0f}, {9850.0f, 0.0f, 800.0f}, 90.0f},
     {{{9987.0f, 0.0f, -9700.0f}, {9687.0f, 0.0f, -9700.0f}, {9677.0f, 0.0f, -9800.0f}, {9997.0f, 0.0f, -9800.0f}}, {-3777.0f, 300.0f, -6828.5f}, {-3479.5f, 300.0f, -6790.0f}, 172.7f},
 };
-extern "C" const WarpNode g_warpZones_c4_3[2] = {
+extern "C" const WarpNode g_warpZonesPC_LR[2] = {
     {{{-3479.5f, 300.0f, -6790.0f}, {-3777.0f, 300.0f, -6828.0f}, {-3774.0f, 300.0f, -6928.0f}, {-3456.5f, 300.0f, -6888.0f}}, {9687.0f, 0.0f, -9700.0f}, {9987.0f, 0.0f, -9700.0f}, -172.0f},
     {{{9850.0f, 0.0f, 800.0f}, {10150.0f, 0.0f, 800.0f}, {10160.0f, 0.0f, 900.0f}, {9840.0f, 0.0f, 900.0f}}, {-768.5f, 74.0f, -110.0f}, {-768.5f, 74.0f, 190.0f}, -90.0f},
 };
-extern "C" const WarpZoneSource g_warpSets_c4[4] = {{0, -1}, {0, -1}, {g_warpZones_c4_2, 2}, {g_warpZones_c4_3, 2}};
-extern "C" const WarpNode g_dashZones_c4_2[4] = {
+extern "C" const WarpZoneSource g_warpSetsPC[4] = {{0, -1}, {0, -1}, {g_warpZonesPC_L, 2}, {g_warpZonesPC_LR, 2}};
+extern "C" const WarpNode g_dashZonesPC_L[4] = {
     {{{-3774.4f, 0.0f, -6928.8f}, {-3456.8f, 0.0f, -6888.1f}, {-3533.2f, 0.0f, -6293.0f}, {-3850.5f, 0.0f, -6333.6f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -7.3f},
     {{{9675.5f, 0.0f, -9200.0f}, {9675.5f, 0.0f, -9800.0f}, {9998.5f, 0.0f, -9800.0f}, {9998.5f, 0.0f, -9200.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-1268.5f, 0.0f, -120.0f}, {-668.5f, 0.0f, -120.0f}, {-668.5f, 0.0f, 200.0f}, {-1268.5f, 0.0f, 200.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 90.0f},
     {{{9840.0f, 0.0f, 900.0f}, {9840.0f, 0.0f, 300.0f}, {10160.0f, 0.0f, 300.0f}, {10160.0f, 0.0f, 900.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
 };
-extern "C" const WarpNode g_dashZones_c4_3[4] = {
+extern "C" const WarpNode g_dashZonesPC_LR[4] = {
     {{{-3774.4f, 0.0f, -6928.8f}, {-3456.8f, 0.0f, -6888.1f}, {-3533.2f, 0.0f, -6293.0f}, {-3850.5f, 0.0f, -6333.6f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 172.7f},
     {{{9675.5f, 0.0f, -9200.0f}, {9675.5f, 0.0f, -9800.0f}, {9998.5f, 0.0f, -9800.0f}, {9998.5f, 0.0f, -9200.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
     {{{-1268.5f, 0.0f, -120.0f}, {-668.5f, 0.0f, -120.0f}, {-668.5f, 0.0f, 200.0f}, {-1268.5f, 0.0f, 200.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, -90.0f},
     {{{9840.0f, 0.0f, 900.0f}, {9840.0f, 0.0f, 300.0f}, {10160.0f, 0.0f, 300.0f}, {10160.0f, 0.0f, 900.0f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
 };
-extern "C" const WarpZoneSource g_dashSets_c4[4] = {{0, -1}, {0, -1}, {g_dashZones_c4_2, 4}, {g_dashZones_c4_3, 4}};
-extern "C" const WarpNode g_warpZones_c7_0[1] = {
+extern "C" const WarpZoneSource g_dashSetsPC[4] = {{0, -1}, {0, -1}, {g_dashZonesPC_L, 4}, {g_dashZonesPC_LR, 4}};
+extern "C" const WarpNode g_warpZonesYI_S[1] = {
     {{{-998.62f, 617.16f, -22510.2f}, {-1292.94f, 617.16f, -22510.2f}, {-1302.94f, 617.16f, -22610.2f}, {-988.62f, 617.16f, -22610.2f}}, {-1518.95f, 1461.47f, 575.07f}, {-1764.24f, 1461.47f, 412.4f}, -33.55f},
 };
-extern "C" const WarpNode g_warpZones_c7_1[1] = {
+extern "C" const WarpNode g_warpZonesYI_SR[1] = {
     {{{-1764.24f, 1461.47f, 412.4f}, {-1518.95f, 1461.47f, 575.07f}, {-1565.88f, 1461.47f, 663.94f}, {-1827.84f, 1461.47f, 490.22f}}, {-1292.94f, 617.16f, -22510.2f}, {-998.62f, 617.16f, -22510.2f}, 33.55f},
 };
-extern "C" const WarpNode g_warpZones_c7_2[1] = {
+extern "C" const WarpNode g_warpZonesYI_L[1] = {
     {{{-5201.62f, 476.88f, -2247.21f}, {-4962.9f, 476.88f, -2075.04f}, {-5013.29f, 476.88f, -1988.09f}, {-5268.22f, 476.88f, -2171.95f}}, {777.81f, 1461.47f, 412.4f}, {532.52f, 1461.47f, 575.07f}, -110.85f},
 };
-extern "C" const WarpNode g_warpZones_c7_3[1] = {
+extern "C" const WarpNode g_warpZonesYI_LR[1] = {
     {{{532.52f, 1461.47f, 575.07f}, {777.81f, 1461.47f, 412.4f}, {841.41f, 1461.47f, 490.22f}, {579.45f, 1461.47f, 663.94f}}, {-4962.9f, 476.88f, -2075.04f}, {-5201.62f, 476.88f, -2247.21f}, 110.85f},
 };
-extern "C" const WarpZoneSource g_warpSets_c7[4] = {{g_warpZones_c7_0, 1}, {g_warpZones_c7_1, 1}, {g_warpZones_c7_2, 1}, {g_warpZones_c7_3, 1}};
-extern "C" const WarpNode g_dashZones_c7_0[2] = {
+extern "C" const WarpZoneSource g_warpSetsYI[4] = {{g_warpZonesYI_S, 1}, {g_warpZonesYI_SR, 1}, {g_warpZonesYI_L, 1}, {g_warpZonesYI_LR, 1}};
+extern "C" const WarpNode g_dashZonesYI_S[2] = {
     {{{-1302.94f, 0.0f, -22010.1f}, {-1302.94f, 0.0f, -22610.2f}, {-988.62f, 0.0f, -22610.2f}, {-988.62f, 0.0f, -22010.1f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 180.0f},
     {{{-1234.28f, 0.0f, 163.89f}, {-1565.88f, 0.0f, 663.94f}, {-1827.84f, 0.0f, 490.22f}, {-1496.24f, 0.0f, -9.83f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 146.45f},
 };
-extern "C" const WarpNode g_dashZones_c7_1[2] = {
+extern "C" const WarpNode g_dashZonesYI_SR[2] = {
     {{{-1234.28f, 0.0f, 163.89f}, {-1565.88f, 0.0f, 663.94f}, {-1827.84f, 0.0f, 490.22f}, {-1496.24f, 0.0f, -9.83f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 326.45f},
     {{{-1302.94f, 0.0f, -22010.1f}, {-1302.94f, 0.0f, -22610.2f}, {-988.62f, 0.0f, -22610.2f}, {-988.62f, 0.0f, -22010.1f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 0.0f},
 };
-extern "C" const WarpNode g_dashZones_c7_2[2] = {
+extern "C" const WarpNode g_dashZonesYI_L[2] = {
     {{{-4662.31f, 0.0f, -2474.73f}, {-5013.29f, 0.0f, -1988.09f}, {-5268.22f, 0.0f, -2171.95f}, {-4917.25f, 0.0f, -2658.59f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 324.2f},
     {{{509.81f, 0.0f, -9.83f}, {841.41f, 0.0f, 490.22f}, {579.45f, 0.0f, 663.94f}, {247.85f, 0.0f, 163.89f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 213.55f},
 };
-extern "C" const WarpNode g_dashZones_c7_3[2] = {
+extern "C" const WarpNode g_dashZonesYI_LR[2] = {
     {{{509.81f, 0.0f, -9.83f}, {841.41f, 0.0f, 490.22f}, {579.45f, 0.0f, 663.94f}, {247.85f, 0.0f, 163.89f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 33.55f},
     {{{-4662.31f, 0.0f, -2474.73f}, {-5013.29f, 0.0f, -1988.09f}, {-5268.22f, 0.0f, -2171.95f}, {-4917.25f, 0.0f, -2658.59f}}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 0.0f}, 144.2f},
 };
-extern "C" const WarpZoneSource g_dashSets_c7[4] = {{g_dashZones_c7_0, 2}, {g_dashZones_c7_1, 2}, {g_dashZones_c7_2, 2}, {g_dashZones_c7_3, 2}};
-static const WarpZoneSource *const warpTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c4, g_warpSets_c4}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}};
-static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c4, g_dashSets_c4}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}};
+extern "C" const WarpZoneSource g_dashSetsYI[4] = {{g_dashZonesYI_S, 2}, {g_dashZonesYI_SR, 2}, {g_dashZonesYI_L, 2}, {g_dashZonesYI_LR, 2}};
+static const WarpZoneSource *const warpTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSetsPC, g_warpSetsPC}, {0, 0}, {g_warpSetsRB, g_warpSetsRBGhost}, {g_warpSetsYI, g_warpSetsYI}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSetsRB, g_warpSetsRBGhost}, {g_warpSetsYI, g_warpSetsYI}, {0, 0}};
+static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSetsPC, g_dashSetsPC}, {0, 0}, {g_dashSetsRB, g_dashSetsRBGhost}, {g_dashSetsYI, g_dashSetsYI}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSetsRB, g_dashSetsRBGhost}, {g_dashSetsYI, g_dashSetsYI}, {0, 0}};
 
 extern "C" {
 /* --- forward decls --- */
@@ -322,9 +326,9 @@ clWarpAutoRun::clWarpAutoRun(bool id) {
 
 clWarpAutoRun::~clWarpAutoRun() {}
 
-extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id) {
+extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id) {
     if (g_warpDashMgrs[id != 0] == 0) {
-        g_warpDashMgrs[id != 0] = new WarpDashMgr(cup, course, reverse, id);
+        g_warpDashMgrs[id != 0] = new WarpDashMgr(cup, shortRound, reverse, id);
     }
     return g_warpDashMgrs[id != 0];
 }
@@ -445,15 +449,15 @@ void WarpDashMgr::GetDashYaw(int zone, float *yaw) {
     }
 }
 
-WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, unsigned char alternate) :
+WarpDashMgr::WarpDashMgr(int cup, unsigned char shortRound, unsigned char reverse, unsigned char id) :
     enabled(0) {
-    const WarpZoneSource *table = warpTable[course][alternate != 0];
+    const WarpZoneSource *table = warpTable[cup][id != 0];
     if (table) {
         int index = 0;
-        if (!first) {
+        if (!shortRound) {
             index = 2;
         }
-        if (second == 1) {
+        if (reverse == 1) {
             ++index;
         }
         const WarpNode *nodes = table[index].zones;
@@ -467,13 +471,13 @@ WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, 
             }
         }
     }
-    table = dashTable[course][alternate != 0];
+    table = dashTable[cup][id != 0];
     if (table) {
         int index = 0;
-        if (!first) {
+        if (!shortRound) {
             index = 2;
         }
-        if (second == 1) {
+        if (reverse == 1) {
             ++index;
         }
         const WarpNode *nodes = table[index].zones;

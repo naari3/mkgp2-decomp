@@ -212,7 +212,7 @@ void SpriteSlot::SetJointScaleByName(const char *name, float x, float y, float z
     if (this != 0) {
         jobj = this->object->ResolveJointByName(name);
         if (jobj != 0) {
-            JObj_SetScale(this->object, jobj, x, y, z);
+            this->object->SetJointScale(jobj, x, y, z);
         }
     }
 }

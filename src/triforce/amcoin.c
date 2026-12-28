@@ -147,6 +147,7 @@ u32 AmCoin_CanStart(u32 slot, u32 game) {
     return ret;
 }
 
+/* Queues a status for AmCoin_PopEvent (dropped when the 16 places are full). */
 static inline void PushStatus(OSSemaphore* sem, u32 status) {
     StatusQueue* q = &Coin.status;
 
@@ -160,6 +161,7 @@ static inline void PushStatus(OSSemaphore* sem, u32 status) {
     OSSignalSemaphore(sem);
 }
 
+/* AmCoin_AddService for one slot; the credits actually added. */
 static inline u32 AddService(CoinConfig* cfg, u32 slot, u32 n) {
     CoinSlot* s = &Coin.slot[slot];
     u32 prev = s->credit;
@@ -314,6 +316,7 @@ u32 AmCoin_ChuteToSlot(u32 chute, u32 index) {
     return slot;
 }
 
+/* Credits per coin of chute input i (one value for all with separate slots). */
 static inline u32 GetCoinMul(s32 i) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem = &Coin.sem;
@@ -329,10 +332,13 @@ static inline u32 GetCoinMul(s32 i) {
     return mul;
 }
 
+/* The stats counter of a chute's coin input: chute 2 counts in 2 and 3. */
 static inline u32 GetCoinStatsIndex(u32 chute, u32 index) {
     return chute == 2 ? index + 2 : index;
 }
 
+/* Adds paid coins and credits to the bookkeeping stats (not with bit 31 of
+ * buttons, or for a counter past 3). */
 static inline void AddCoinStats(u32 buttons, u32 idx, s32 coins, s32 credits) {
     if ((buttons & 0x80000000) || idx > 3) {
         return;
@@ -443,6 +449,8 @@ s32 AmCoin_UpdateChute(u32 chute, s32 n, u16* counters, u32 buttons) {
     return 0;
 }
 
+/* AmCoin_GetStats, _GetSlots and _GetConfig copy the current state out (for
+ * the backup). */
 s32 AmCoin_GetStats(CoinStats* stats) {
     OSSemaphore* sem;
 
@@ -550,6 +558,7 @@ s32 AmCoin_SetCreditMax(u8 max) {
     return 0;
 }
 
+/* Forgets everything (AmSys_Shutdown). */
 s32 AmCoin_Clear(void) {
     memset(&Coin, 0, sizeof(CoinState));
     return 0;

@@ -55,10 +55,10 @@ clCSPartsChallenge::clCSPartsChallenge() {
 
     cup = -1;
     state = CHALLENGE_TITLE_IN;
-    t = 0.0f;
-    t2 = 0.0f;
+    stateTimer = 0.0f;
+    loopTimer = 0.0f;
     done = 0;
-    t3 = 0.0f;
+    letterTimer = 0.0f;
     cup = g_cupId;
     pedal = 0;
     obj = 5;
@@ -127,8 +127,8 @@ void clCSPartsChallenge::Update() {
     int i;
     float u;
 
-    if ((t2 += 1.0f) > 120.0f) {
-        t2 = 0.0f;
+    if ((loopTimer += 1.0f) > 120.0f) {
+        loopTimer = 0.0f;
     }
     pressed = 0;
     if (state == CHALLENGE_TITLE_WAIT || state == CHALLENGE_CARD_WAIT) {
@@ -144,16 +144,16 @@ void clCSPartsChallenge::Update() {
     }
     switch (state) {
     case CHALLENGE_TITLE_IN:
-        u = t / 15.0f;
+        u = stateTimer / 15.0f;
         done = (int)(128.0f * u);
         anims[2]->sprite->alpha = u;
-        if ((t += 1.0f) > 15.0f) {
+        if ((stateTimer += 1.0f) > 15.0f) {
             state++;
-            t = 0.0f;
+            stateTimer = 0.0f;
         }
         break;
     case CHALLENGE_TITLE_WAIT:
-        if (0.0f == t) {
+        if (0.0f == stateTimer) {
             anims[0]->Reload(0x1BC);
             if (pedal) {
                 pedal->Finish();
@@ -161,27 +161,27 @@ void clCSPartsChallenge::Update() {
             pedal = clMnPedalSprTask_Create(1, obj, 0);
             pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
         }
-        if ((t += 1.0f) > 300.0f || pressed) {
+        if ((stateTimer += 1.0f) > 300.0f || pressed) {
             if (pedal) {
                 pedal->Close();
             }
             state++;
-            t = 0.0f;
+            stateTimer = 0.0f;
         }
         break;
     case CHALLENGE_TO_BLACK:
-        if ((t += 1.0f) > 15.0f) {
+        if ((stateTimer += 1.0f) > 15.0f) {
             state++;
-            t = 0.0f;
+            stateTimer = 0.0f;
             anims[0]->Flush();
             anims[2]->Flush();
         }
         break;
     case CHALLENGE_BLACK:
-        if ((t += 1.0f) > 30.0f) {
+        if ((stateTimer += 1.0f) > 30.0f) {
             done = 0;
             state++;
-            t = 0.0f;
+            stateTimer = 0.0f;
             SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
             SoundMgr_Play(0x1A);
             int idx = cup - 1;
@@ -190,21 +190,21 @@ void clCSPartsChallenge::Update() {
         }
         break;
     case CHALLENGE_FROM_BLACK:
-        if ((t += 1.0f) > 15.0f) {
+        if ((stateTimer += 1.0f) > 15.0f) {
             state++;
-            t = 0.0f;
+            stateTimer = 0.0f;
             SpriteHandle_SetScale(sprite, 1.1f, 1.1f);
             SpriteHandle_SetCornerAlpha(sprite, 0);
             SpriteHandle_SetActiveFlag(sprite, 1);
         }
         break;
     case CHALLENGE_CARD_IN:
-        u = t / 15.0f;
+        u = stateTimer / 15.0f;
         SpriteHandle_SetScale(sprite, 0.1f * (1.0f - u) + 1.0f, 0.1f * (1.0f - u) + 1.0f);
         SpriteHandle_SetCornerAlpha(sprite, 255.0f * u);
-        if ((t += 1.0f) > 15.0f) {
+        if ((stateTimer += 1.0f) > 15.0f) {
             state++;
-            t = 0.0f;
+            stateTimer = 0.0f;
         }
         break;
     case CHALLENGE_CARD_WAIT:
@@ -215,18 +215,18 @@ void clCSPartsChallenge::Update() {
             pedal = clMnPedalSprTask_Create(1, obj, 0);
             pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
         }
-        if ((t += 1.0f) > 600.0f || pressed) {
+        if ((stateTimer += 1.0f) > 600.0f || pressed) {
             clStream_fade(BGM_CHA_SYS, 5);
             if (pedal) {
                 pedal->Close();
             }
             state++;
-            t = 0.0f;
+            stateTimer = 0.0f;
             finished = 1;
         }
         break;
     }
-    t3 += 1.0f;
+    letterTimer += 1.0f;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
             anims[i]->sprite->AdvanceAnim(0.0165f);
@@ -240,7 +240,7 @@ void clCSPartsChallenge::Update() {
 void clCSPartsChallenge::DrawTitle(float fade) {
     unsigned char alpha;
     unsigned int color;
-    float k;
+    float letterGlow;
     void *ctx;
     float x;
     char buf[0x80];
@@ -248,16 +248,16 @@ void clCSPartsChallenge::DrawTitle(float fade) {
 
     Draw2D_SpriteScaledRGBA(obj, 320.0f, 373.0f, 1.25f, 1.0f, 1.0f, 1.0f, 1.0f, fade, RES_AWARD_BANNER, 0);
     Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, fade, RES_INVITE_LETTER, 0);
-    k = 0.0f;
-    if (t3 >= 90.0f) {
-        t3 = 0.0f;
-    } else if (t3 >= 60.0f) {
-        k = (t3 - 60.0f) / 15.0f;
-        if (k > 1.0f) {
-            k = 1.0f - (k - 1.0f);
+    letterGlow = 0.0f;
+    if (letterTimer >= 90.0f) {
+        letterTimer = 0.0f;
+    } else if (letterTimer >= 60.0f) {
+        letterGlow = (letterTimer - 60.0f) / 15.0f;
+        if (letterGlow > 1.0f) {
+            letterGlow = 1.0f - (letterGlow - 1.0f);
         }
     }
-    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, k, RES_INVITE_LETTER, 2);
+    Draw2D_SpriteAlpha(obj, 320.0f, 266.0f, letterGlow, RES_INVITE_LETTER, 2);
     ctx = TextRenderer_GetInstance();
     TextManager tm;
     tm.SetAlign(1);
@@ -323,10 +323,10 @@ void clCSPartsChallenge::DrawTitle(float fade) {
  * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
     int alpha;
-    float s;
+    float scale;
     void *ctx;
-    int n;
-    float f;
+    int count;
+    float limit;
 
     alpha = (int)(255.0f * fade);
     ResCtrl rc;
@@ -334,129 +334,129 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     rc.Show(320.0f, 238.0f, 1.0f);
     rc.SetColor((unsigned char)alpha | 0xFFFFFF00);
     rc.DrawOnce(5);
-    TextManager t0;
-    TextManager t1;
-    TextManager t2;
-    s = 0.1f * (1.0f - fade) + 1.0f;
+    TextManager line0;
+    TextManager line1;
+    TextManager line2;
+    scale = 0.1f * (1.0f - fade) + 1.0f;
     if (g_backupData.options.region == 0) {
-        t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-        t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-        t2.SetTexture("");
-        t0.SetPos(330.0f, 340.0f);
-        t1.SetPos(330.0f, 374.0f);
-        t2.SetPos(0.0f, 0.0f);
-        t0.advance = -4.0f;
-        t1.advance = -4.0f;
-        t2.advance = -2.0f;
+        line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+        line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+        line2.SetTexture("");
+        line0.SetPos(330.0f, 340.0f);
+        line1.SetPos(330.0f, 374.0f);
+        line2.SetPos(0.0f, 0.0f);
+        line0.advance = -4.0f;
+        line1.advance = -4.0f;
+        line2.advance = -2.0f;
     } else if (IsCardPlayAvailable() == 1) {
-        t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-        t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-        t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
-        t0.SetPos(335.0f, 330.0f);
-        t1.SetPos(335.0f, 355.0f);
-        t2.SetPos(335.0f, 380.0f);
-        s *= 0.85f;
+        line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+        line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+        line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+        line0.SetPos(335.0f, 330.0f);
+        line1.SetPos(335.0f, 355.0f);
+        line2.SetPos(335.0f, 380.0f);
+        scale *= 0.85f;
     } else {
         switch (g_cupId) {
         case CUP_MR:
         case CUP_WC:
-            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-            t2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
+            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+            line2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         case CUP_PC:
-            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            t1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
-            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            line1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
+            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         case CUP_DK: {
             const DKCourseData *cd = (const DKCourseData *)MiniGame_GetCourseData();
             if (cd) {
-                n = cd->targetCount;
+                count = cd->targetCount;
             } else {
-                n = 15;
+                count = 15;
             }
-            t0.SetTexture(Course_GetChallengeText(cup, 0, -1), n);
-            t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-            t2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
+            line0.SetTexture(Course_GetChallengeText(cup, 0, -1), count);
+            line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+            line2.SetTexture(Course_GetChallengeText(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         }
         case CUP_YI: {
             const float *cd = (const float *)MiniGame_GetCourseData();
             if (cd) {
-                f = cd[0];
+                limit = cd[0];
             } else {
-                f = 75.0f;
+                limit = 75.0f;
             }
-            t0.SetTexture(Course_GetChallengeText(cup, 0, -1), (int)f);
-            t1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
-            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            line0.SetTexture(Course_GetChallengeText(cup, 0, -1), (int)limit);
+            line1.SetTexture(Course_GetChallengeText(cup, 1, -1), MiniGame_GetTimerValue());
+            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         }
         case CUP_DN: {
             const float *cd = (const float *)MiniGame_GetCourseData();
             if (cd) {
-                f = cd[0];
+                limit = cd[0];
             } else {
-                f = 70.0f;
+                limit = 70.0f;
             }
-            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            t1.SetTexture(Course_GetChallengeText(cup, 1, -1), (int)f);
-            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            line1.SetTexture(Course_GetChallengeText(cup, 1, -1), (int)limit);
+            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         }
         case CUP_KP:
         case CUP_RB:
-            t0.SetTexture(Course_GetChallengeText(cup, 0, -1));
-            t1.SetTexture(Course_GetChallengeText(cup, 1, -1));
-            t2.SetTexture(Course_GetChallengeText(cup, 2, -1));
+            line0.SetTexture(Course_GetChallengeText(cup, 0, -1));
+            line1.SetTexture(Course_GetChallengeText(cup, 1, -1));
+            line2.SetTexture(Course_GetChallengeText(cup, 2, -1));
             break;
         }
-        t0.SetPos(335.0f, 330.0f);
-        t1.SetPos(335.0f, 355.0f);
-        t2.SetPos(335.0f, 380.0f);
-        s *= 0.85f;
+        line0.SetPos(335.0f, 330.0f);
+        line1.SetPos(335.0f, 355.0f);
+        line2.SetPos(335.0f, 380.0f);
+        scale *= 0.85f;
     }
     ctx = TextRenderer_GetInstance();
-    t0.SetAlign(1);
-    t0.SetScale(s, s);
-    t0.color = (alpha & 0xFF) | 0xFFFFFF00;
-    t0.font = 1;
-    t0.ApplyAlign();
-    TextRenderer_Draw(ctx, &t0, 5);
-    t1.SetAlign(1);
-    t1.SetScale(s, s);
-    t1.SetColor((alpha & 0xFF) | 0xFFFFFF00);
-    t1.ApplyAlign();
-    TextRenderer_Draw(ctx, &t1, 5);
-    t2.SetAlign(1);
-    t2.SetScale(s, s);
-    t2.SetColor((alpha & 0xFF) | 0xFFFFFF00);
-    t2.ApplyAlign();
-    TextRenderer_Draw(ctx, &t2, 5);
+    line0.SetAlign(1);
+    line0.SetScale(scale, scale);
+    line0.color = (alpha & 0xFF) | 0xFFFFFF00;
+    line0.font = 1;
+    line0.ApplyAlign();
+    TextRenderer_Draw(ctx, &line0, 5);
+    line1.SetAlign(1);
+    line1.SetScale(scale, scale);
+    line1.SetColor((alpha & 0xFF) | 0xFFFFFF00);
+    line1.ApplyAlign();
+    TextRenderer_Draw(ctx, &line1, 5);
+    line2.SetAlign(1);
+    line2.SetScale(scale, scale);
+    line2.SetColor((alpha & 0xFF) | 0xFFFFFF00);
+    line2.ApplyAlign();
+    TextRenderer_Draw(ctx, &line2, 5);
 }
 
 /* Draws the step's parts: banner and letter, the black fades, the card. */
 void clCSPartsChallenge::Draw() {
     switch (state) {
     case CHALLENGE_TITLE_IN:
-        DrawTitle(t / 15.0f);
+        DrawTitle(stateTimer / 15.0f);
         break;
     case CHALLENGE_TITLE_WAIT:
         DrawTitle(1.0f);
         break;
     case CHALLENGE_TO_BLACK:
         DrawTitle(1.0f);
-        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, t / 15.0f);
+        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, stateTimer / 15.0f);
         break;
     case CHALLENGE_BLACK:
         DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f);
         break;
     case CHALLENGE_FROM_BLACK:
-        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f - t / 15.0f);
+        DrawScreenFill(7, 0.0f, 0.0f, 0.0f, 1.0f - stateTimer / 15.0f);
         break;
     case CHALLENGE_CARD_IN:
-        DrawCaption(t / 15.0f);
+        DrawCaption(stateTimer / 15.0f);
         break;
     case CHALLENGE_CARD_WAIT:
         DrawCaption(1.0f);

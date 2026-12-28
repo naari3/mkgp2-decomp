@@ -106,7 +106,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls (sound 0xCB), and turns into the reaction its collision gives. */
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
-    Vec n;
+    Vec wallNormal;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -195,8 +195,8 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (Item_CheckWallCollision(self, &n, 0)) {
-            Item_BounceOffWall(0.1f, 1.0f, self, n, 0xCB, 2);
+        if (Item_CheckWallCollision(self, &wallNormal, 0)) {
+            Item_BounceOffWall(0.1f, 1.0f, self, wallNormal, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
@@ -296,11 +296,11 @@ enum GaragaCaptureSubStep {
  * item strikes the kart (ITEMFX_ITEM_STRUCK). */
 void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
-    Vec t;
-    Vec t2;
-    Vec t3;
-    Vec t4;
-    float w;
+    Vec riseTarget;
+    Vec hoverTarget;
+    Vec kartPos;
+    Vec carriedKartPos;
+    float faceWeight;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -314,9 +314,9 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             sub->fx = DrawEffect_SpawnDirect(Effect_BossGaraga_Update);
             sub->u18.animSpeed = 0.0f;
             Vec3_Copy(&sub->anchor, &self->position);
-            Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
-            t.y += 25.0f;
-            Vec3_Copy(&sub->anchor, &t);
+            Mtx44_GetTranslation_RowMajor(&riseTarget, sub->target->GetKartRootMtx());
+            riseTarget.y += 25.0f;
+            Vec3_Copy(&sub->anchor, &riseTarget);
             self->subStep++;
         case GARAGA_RISE:
             sub->u14.t += 0.05f;
@@ -360,17 +360,17 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         if (!Kart_IsSpinning(sub->target)) {
-            Mtx44_GetTranslation_RowMajor(&t2, sub->target->GetKartRootMtx());
-            t2.y += 25.0f;
-            Vec3_Copy(&sub->anchor, &t2);
+            Mtx44_GetTranslation_RowMajor(&hoverTarget, sub->target->GetKartRootMtx());
+            hoverTarget.y += 25.0f;
+            Vec3_Copy(&sub->anchor, &hoverTarget);
         }
         if (1.0f != sub->u14.t || !sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
             Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
-        w = sub->u14.t;
-        self->rotation.y = self->rotation.y * (1.0f - w) +
-                           w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
+        faceWeight = sub->u14.t;
+        self->rotation.y = self->rotation.y * (1.0f - faceWeight) +
+                           faceWeight * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
         Item_EaseScale(self, sub->target->GetItemSizeFactor());
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
@@ -382,8 +382,8 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
                     sub->fx->finished = 1;
                 }
                 sub->fx = 0;
-                Mtx44_GetTranslation_RowMajor(&t3, sub->target->GetKartRootMtx());
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
+                Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
+                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
                 Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
                 Vec2_RotateY(&sub->vel, &sub->vel, Angle_Wrap(3.141592f + self->rotation.y));
                 self->step = ITEM_CLING_KNOCKED_OFF;
@@ -416,8 +416,8 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         sub->vel.y += -0.1f;
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&t4, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &t4, &sub->anchor);
+        Mtx44_GetTranslation_RowMajor(&carriedKartPos, sub->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->position, &carriedKartPos, &sub->anchor);
         self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     }

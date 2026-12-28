@@ -14,26 +14,21 @@ extern "C" unsigned char PreloadResource(int id);
 #include "game/types/operator_new.h"
 extern "C" int NamCam_End(void);
 
-/* The owners of this header are not std::auto_ptr. Under -sym on the inline
- * functions of each header get a .text of their own, ordered by the first one
- * generated, and the target has all these destructors together, in this order,
- * behind Draw; as std::auto_ptr they move into <memory>'s .text, which the
- * destructor of `fade` opens earlier (tried 2026-12-28, also with <memory>
- * included last). NamCamByteHolder owns both the GX state and a byte nothing
- * uses: the target calls one destructor for the two. */
-struct NamCamByteHolder {
-    unsigned char *p;
-    NamCamByteHolder(unsigned char *q) : p(q) {}
-    ~NamCamByteHolder() { if (p) delete p; }
+/* What the camera image's two owners point to. ASSUMED: the target deletes the
+ * GX state saver and an unused one-byte object through the same destructor, so
+ * both are held as one type, one byte large with an empty destructor (the
+ * second null check inside the owner's destructor). */
+struct NamCamByte {
+    unsigned char value;
+    ~NamCamByte() {}
 };
 struct NamCamImage {
     unsigned char ready;
     char pad01[3];
-    NamCamByteHolder display;
-    NamCamByteHolder scratch;
+    std::auto_ptr<NamCamByte> display;
+    std::auto_ptr<NamCamByte> scratch;
     GXTexObj texture;
     NamCamImage();
-    ~NamCamImage() {}
     void Draw();
 };
 struct NamCamBuffers {
@@ -48,34 +43,13 @@ struct NamCamBuffers {
 /* The clEzNamCam2 camera session: image and buffer owners plus the pixel
  * buffer (not the attract/photo-flow NamCamCapture in types/). */
 struct NamCamSession {
-    /* These two ordinary owning wrappers intentionally have no throw spec. */
-    struct ImageOwner {
-        NamCamImage *p;
-        ImageOwner(NamCamImage *q) : p(q) {}
-        ~ImageOwner() { delete p; }
-    } image;
-    struct BufferOwner {
-        NamCamBuffers *p;
-        BufferOwner(NamCamBuffers *q) : p(q) {}
-        ~BufferOwner() { delete p; }
-    } buffers;
+    std::auto_ptr<NamCamImage> image;
+    std::auto_ptr<NamCamBuffers> buffers;
     unsigned char ready;
     char pad09[3];
     char *pixels;
     NamCamSession();
     ~NamCamSession() { NamCam_End(); delete[] pixels; }
-};
-struct NamCamSessionHolder {
-    NamCamSession *p;
-    NamCamSessionHolder(NamCamSession *q) : p(q) {}
-    ~NamCamSessionHolder() throw() { delete p; }
-};
-
-
-struct NamCamScaleHolder {
-    clFloatCounter *p;
-    NamCamScaleHolder(clFloatCounter *q) : p(q) {}
-    ~NamCamScaleHolder() throw() { delete p; }
 };
 
 #include "game/NamCamCountTask.h"
@@ -83,16 +57,10 @@ struct NamCamScaleHolder {
  * NamCamFlow_mntask.inc). */
 #include "game/types/clMnTaskManager.h"
 
-struct NamCamListHolder {
-    clMnTaskManager *p;
-    NamCamListHolder(clMnTaskManager *q) : p(q) {}
-    ~NamCamListHolder() throw() { delete p; }
-};
-
 /* The camera scenes' base: capture, fade and the countdown timer. */
 class clNamcamMenuInterface : public clSceneInterface {
 public:
-    NamCamSessionHolder capture;
+    std::auto_ptr<NamCamSession> capture;
     int player;
     std::auto_ptr<clIntCounter> fade;
     int color;
@@ -101,13 +69,6 @@ public:
     char pad1D[3];
     clNamcamMenuInterface(int player);
     virtual ~clNamcamMenuInterface();
-};
-/* Text arrays use the UI allocator's untimed array cleanup. */
-struct NamCamText : TextManager {
-    static void *operator new[](size_t);
-    static void operator delete[](void *) throw();
-    NamCamText();
-    ~NamCamText();
 };
 /* The photo-taking scene. */
 class clEzNamCam2 : public clNamcamMenuInterface {
@@ -124,8 +85,8 @@ public:
         STATE_FINISH = 7
     };
     int state;
-    NamCamListHolder list;
-    NamCamText *text;
+    std::auto_ptr<clMnTaskManager> list;
+    TextManager *text;
     clEzNamCam2(int player, int mode);
     virtual ~clEzNamCam2();
     virtual void Destroy();

@@ -99,6 +99,9 @@ int bitpack_read_field_by_name(Bitpack *ctx, const char *name, unsigned int *out
     return ctx->options != 1;
 }
 
+/* Writes the entry's width bits of value into dest just below bit position
+ * bit: value's lowest bit goes to position bit - 1, the next to bit - 2, and
+ * so on (position 0 is the top bit of dest[0]). */
 static inline void bitpack_put_bits(BitpackEntry *entry, unsigned char *dest, int bit, unsigned int value) {
     int byte;
     int i;

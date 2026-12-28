@@ -62,7 +62,7 @@ extern float g_taFinishTime;
 int __ptmf_test(const void *);
 #include "game/TaDemoCamera.h"
 #include "game/types/mtx_fns.h"
-int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time);
+int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 
 }
 #endif

@@ -29,7 +29,6 @@ struct HudResSet : HudResState {
     ResCtrl res[11];
     TextManager texts[3];
     ResTrio tail;
-    ~HudResSet() {}
     void Update();
     void Draw();
     void AnimResult();

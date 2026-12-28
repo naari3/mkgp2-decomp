@@ -30,7 +30,9 @@ extern int OSRestoreInterrupts(int);
 
 extern "C" int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s);
 
-/* MusyX, see the note above sndStreamMixParameter */
+/* MusyX, see the note above sndStreamMixParameter.
+ * The gotos stay: breaking out of the loop and testing i < 5 after it gives
+ * different code (tried 12-28). */
 extern "C" void ClStream_Init(void) {
     int i;
     if (g_ClStream_Initialized) return;

@@ -297,7 +297,7 @@ void Effect_HeartChild_Update(DrawEffect *effect) {
 void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale,
                                        float opacity) {
     Vec translation;
-    Vec temp;
+    Vec childPos;
     float orientation;
     float tilt;
     DrawEffectWork *ring;
@@ -330,15 +330,15 @@ void Effect_HeartCompound_PlaceChildren(DrawEffect *effect, float (*source)[4], 
                     break;
                 }
                 child = ring->children[i];
-                Vec3_Set(&temp, 0.0f, 0.0f, 4.0f);
-                Vec3_Scale(effect->scale, &temp, &temp);
-                Vec2_RotateX(&temp, &temp, tilt);
-                Vec2_RotateY(&temp, &temp, orientation);
-                temp.y += -1.5f * effect->scale;
+                Vec3_Set(&childPos, 0.0f, 0.0f, 4.0f);
+                Vec3_Scale(effect->scale, &childPos, &childPos);
+                Vec2_RotateX(&childPos, &childPos, tilt);
+                Vec2_RotateY(&childPos, &childPos, orientation);
+                childPos.y += -1.5f * effect->scale;
                 Vec3_Copy(&child->work.offset, &child->work.origin);
-                Vec3_Copy(&child->work.origin, &temp);
-                Vec3_Add_DestFirst(&temp, &effect->pos, &temp);
-                Vec3_Copy(&ring->children[i]->pos, &temp);
+                Vec3_Copy(&child->work.origin, &childPos);
+                Vec3_Add_DestFirst(&childPos, &effect->pos, &childPos);
+                Vec3_Copy(&ring->children[i]->pos, &childPos);
                 ring->children[i]->scale = 1.1f * (effect->scale * scales.value[i % 3]);
                 ring->children[i]->slot.alpha = effect->slot.alpha;
                 ring->children[i]->slot.SetPositionFromVec(ring->children[i]->pos);
@@ -397,7 +397,7 @@ void Effect_Heart_Update(DrawEffect *self) {
  * the timers. */
 void Effect_SmokeCloud_Update(DrawEffect *e) {
     DrawEffectWork *set = &e->work;
-    DrawEffect *p;
+    DrawEffect *puff;
     int i;
 
     switch (e->state) {
@@ -409,9 +409,9 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
         break;
     }
     for (i = 0; i < 8; i++) {
-        p = set->children[i];
-        if (p != 0 && p->finished) {
-            p->Free();
+        puff = set->children[i];
+        if (puff != 0 && puff->finished) {
+            puff->Free();
             set->children[i] = 0;
         }
     }
@@ -419,27 +419,27 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
         for (i = 0; i < 8; i++) {
             if (set->children[i] == 0) {
                 set->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-                p = set->children[i];
-                if (p != 0) {
-                    p->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
-                    Vec3_Copy(&p->pos, &e->pos);
-                    p->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
-                    p->slot.SetRotationZ(p->rot.z);
-                    p->scale = Rand_RangeFloat(0.6f, 0.8f);
-                    Vec3_Scale(0.15f, &p->vel, &e->vel);
-                    p->vel.x = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + p->vel.x;
-                    p->vel.y = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + p->vel.y;
-                    p->vel.z = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + p->vel.z;
-                    p->slot.visible = 0;
-                    p->slot.alpha = 1.0f;
-                    Vec3_Set(&p->slot.color, 1.0f, 0.3f, 0.5f);
-                    p->work.offset.x = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
-                    p->work.offset.y = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
-                    p->work.offset.z = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
-                    p->work.puff.reach = 0.01f;
-                    p->work.timers[0] = 10;
-                    p->work.flags[0] = 1;
-                    p->work.puff.fade = 1.0f;
+                puff = set->children[i];
+                if (puff != 0) {
+                    puff->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
+                    Vec3_Copy(&puff->pos, &e->pos);
+                    puff->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
+                    puff->slot.SetRotationZ(puff->rot.z);
+                    puff->scale = Rand_RangeFloat(0.6f, 0.8f);
+                    Vec3_Scale(0.15f, &puff->vel, &e->vel);
+                    puff->vel.x = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.x;
+                    puff->vel.y = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.y;
+                    puff->vel.z = 0.045f * Rand_RangeFloat(-1.0f, 1.0f) + puff->vel.z;
+                    puff->slot.visible = 0;
+                    puff->slot.alpha = 1.0f;
+                    Vec3_Set(&puff->slot.color, 1.0f, 0.3f, 0.5f);
+                    puff->work.offset.x = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+                    puff->work.offset.y = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+                    puff->work.offset.z = 0.5f * Rand_RangeFloat(-1.0f, 1.0f);
+                    puff->work.puff.reach = 0.01f;
+                    puff->work.timers[0] = 10;
+                    puff->work.flags[0] = 1;
+                    puff->work.puff.fade = 1.0f;
                 }
                 set->timers[0] = 10;
                 break;
@@ -460,8 +460,8 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
  * and shows its live puffs at alpha. */
 void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha) {
     Vec anchor;
-    Vec d;
-    DrawEffect *p;
+    Vec offset;
+    DrawEffect *puff;
     DrawEffectWork *set;
     int i;
 
@@ -472,38 +472,38 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
     Vec3_Copy(&e->vel, &dir);
     set = &e->work;
     for (i = 0; i < 8; i++) {
-        p = set->children[i];
-        if (p == 0 || !p->work.flags[0]) {
+        puff = set->children[i];
+        if (puff == 0 || !puff->work.flags[0]) {
             continue;
         }
-        p->slot.visible = 1;
-        p->vel.x *= 0.9f;
-        p->vel.z *= 0.9f;
-        p->vel.y += 0.01f;
-        Vec3_Add_DestFirst(&p->pos, &p->pos, &p->vel);
-        p->work.puff.reach += 0.5f;
-        Vec3_Add_DestFirst(&anchor, &pos, &p->work.offset);
-        Vec3_Subtract_DestFirst(&d, &p->pos, &anchor);
+        puff->slot.visible = 1;
+        puff->vel.x *= 0.9f;
+        puff->vel.z *= 0.9f;
+        puff->vel.y += 0.01f;
+        Vec3_Add_DestFirst(&puff->pos, &puff->pos, &puff->vel);
+        puff->work.puff.reach += 0.5f;
+        Vec3_Add_DestFirst(&anchor, &pos, &puff->work.offset);
+        Vec3_Subtract_DestFirst(&offset, &puff->pos, &anchor);
         {
-            float mag = Vec3_Magnitude(&d);
-            if (p->work.puff.reach < mag) {
-                Vec3_Scale(1.0f / mag * p->work.puff.reach, &d, &d);
-                Vec3_Add_DestFirst(&p->pos, &anchor, &d);
+            float mag = Vec3_Magnitude(&offset);
+            if (puff->work.puff.reach < mag) {
+                Vec3_Scale(1.0f / mag * puff->work.puff.reach, &offset, &offset);
+                Vec3_Add_DestFirst(&puff->pos, &anchor, &offset);
             }
         }
-        p->scale += 0.05f;
-        if (p->work.timers[0] == 0) {
-            p->work.puff.fade -= 0.1f;
-            if (p->work.puff.fade < 0.0f) {
-                p->slot.visible = 0;
-                p->work.flags[0] = 0;
-                p->finished = 1;
+        puff->scale += 0.05f;
+        if (puff->work.timers[0] == 0) {
+            puff->work.puff.fade -= 0.1f;
+            if (puff->work.puff.fade < 0.0f) {
+                puff->slot.visible = 0;
+                puff->work.flags[0] = 0;
+                puff->finished = 1;
             }
         }
-        p->slot.alpha = p->work.puff.fade * alpha;
-        p->slot.SetPositionFromVec(p->pos);
-        p->slot.SetScaleUniform(p->scale);
-        DrawEffect_TickTimers(p->work.timers);
+        puff->slot.alpha = puff->work.puff.fade * alpha;
+        puff->slot.SetPositionFromVec(puff->pos);
+        puff->slot.SetScaleUniform(puff->scale);
+        DrawEffect_TickTimers(puff->work.timers);
     }
 }
 
@@ -513,7 +513,7 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
  * direction, and goes back to waiting. */
 
 void Effect_Kira2_Tick(DrawEffect *self) {
-    float s;
+    float pulse;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -555,11 +555,11 @@ void Effect_Kira2_Tick(DrawEffect *self) {
             Angle_Wrap(0.017453289f * (2.0f * self->work.pulseFan.spinDir) + self->rot.z);
         self->slot.SetRotationZ(self->rot.z);
         if (self->work.pulseFan.t < 0.5f) {
-            s = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
+            pulse = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * self->work.pulseFan.t) + 270.0f));
         } else {
-            s = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
+            pulse = 1.0f + sinf(0.017453289f * (90.0f * (2.0f * (self->work.pulseFan.t - 0.5f)) + 180.0f));
         }
-        self->slot.SetScaleUniform(s * (self->scale * self->work.pulseFan.size));
+        self->slot.SetScaleUniform(pulse * (self->scale * self->work.pulseFan.size));
         self->work.pulseFan.t += 0.027777778f;
         if (1.0f < self->work.pulseFan.t) {
             self->state = DRAWEFFECT_STATE_RUN;
@@ -637,8 +637,8 @@ void Effect_OilPool_Tick(DrawEffect *self) {
             return;
         }
         {
-            float s = sinf(1.570796f * self->work.splash.t);
-            self->scale = self->work.splash.startScale * (1.0f - s);
+            float shrink = sinf(1.570796f * self->work.splash.t);
+            self->scale = self->work.splash.startScale * (1.0f - shrink);
         }
         dirty = 1;
         break;
@@ -750,12 +750,12 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
     Vec dir;
     DrawEffectWork *d;
     float len;
-    float s1;
-    float s2;
-    float s3;
-    float k;
-    float t;
-    float sn;
+    float childScaleA;
+    float childScaleB;
+    float riseHeight;
+    float lineFactor;
+    float phase;
+    float wave;
     int i;
 
     if (self != 0) {
@@ -766,10 +766,10 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
             Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
             Vec3_Add_DestFirst(&self->pos, &pos, &diff);
         }
-        s1 = 0.5f * scale;
+        childScaleA = 0.5f * scale;
         self->scale = scale;
-        s2 = 0.6f * scale;
-        s3 = 3.0f * scale;
+        childScaleB = 0.6f * scale;
+        riseHeight = 3.0f * scale;
         self->slot.alpha = alpha;
         for (i = 0; i < 3; i++) {
             if (CH != 0) {
@@ -779,24 +779,24 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
                     CH->scale = scale;
                     break;
                 case 0x5B:
-                    CH->scale = s1;
+                    CH->scale = childScaleA;
                     break;
                 case 0x5C:
-                    CH->scale = s2;
+                    CH->scale = childScaleB;
                     break;
                 case 0x5D:
-                    CH->scale = s2;
+                    CH->scale = childScaleB;
                     break;
                 }
                 switch (self->variant) {
                 case 0x5B:
-                    k = 3.0f;
+                    lineFactor = 3.0f;
                     break;
                 case 0x5C:
-                    k = 10.0f;
+                    lineFactor = 10.0f;
                     break;
                 case 0x5D:
-                    k = 10.0f;
+                    lineFactor = 10.0f;
                     break;
                 }
                 {
@@ -804,20 +804,20 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
                     Vec3_Subtract_DestFirst(&dir, &self->pos, &g_drawEffectCamera.eye);
                     len = Vec3_Magnitude(&dir);
                     len = 1.0f / len;
-                    Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, k), &dir, &dir);
+                    Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, lineFactor), &dir, &dir);
                     Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);
                     if (i != 0) {
-                        t = CH->work.ramp.t;
-                        t += 0.008333334f;
-                        if (1.0f < t) {
-                            t = 0.0f;
+                        phase = CH->work.ramp.t;
+                        phase += 0.008333334f;
+                        if (1.0f < phase) {
+                            phase = 0.0f;
                             CH->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
                         }
-                        CH->work.ramp.t = t;
-                        CH->pos.y += s3 * t + -1.0f;
+                        CH->work.ramp.t = phase;
+                        CH->pos.y += riseHeight * phase + -1.0f;
                         CH->rot.z = Angle_Wrap(0.006544983f + CH->rot.z);
-                        sn = sinf(0.017453289f * (360.0f * t + 270.0f));
-                        CH->slot.alpha *= ((1.0f + sn) / 2.0f);
+                        wave = sinf(0.017453289f * (360.0f * phase + 270.0f));
+                        CH->slot.alpha *= ((1.0f + wave) / 2.0f);
                     }
                     if (i != 0) {
                         CH->slot.alpha = 0.0f;

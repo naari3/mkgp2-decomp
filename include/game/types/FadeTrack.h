@@ -13,8 +13,9 @@
  * clCSPartsTARanking). So the two fields are ASSUMED to be a member with a
  * written constructor; `Pace` and its name are not seen anywhere.
  * The target has six copies of the constructor, one per unit that builds
- * rows; tools/extab_user_renames.json gives each its own name.
+ * rows: the class is in an unnamed namespace, so each file has its own.
  */
+namespace {
 struct FadeTrack {
     unsigned char active;
     float from;
@@ -55,5 +56,6 @@ struct FadeTrack {
     }
     void SetTrack(float from, float to, float speed);
 };
+}
 
 #endif /* GAME_TYPES_FADETRACK_H */

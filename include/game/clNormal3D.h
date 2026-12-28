@@ -11,10 +11,5 @@ struct clNormal3D;
 #endif
 
 #include "game/types/clNormal3D.h"
-extern "C" {
-/* Methods of clNormal3D (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-void JObj_SetScale(void *object, struct HSD_JObj *jobj, float x, float y, float z);
-}
 
 #endif /* GAME_CLNORMAL3D_H */

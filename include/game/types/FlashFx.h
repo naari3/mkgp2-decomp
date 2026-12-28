@@ -14,7 +14,6 @@ struct FlashFx {
     float alpha;
     float speed;
     FlashFx();
-    ~FlashFx() {}
     void Restart();
     void Hide();
     void FadeOut();

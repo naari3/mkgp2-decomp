@@ -6490,45 +6490,23 @@ Other holders checked the same day (each was a struct with `T *p` and
   CoinWindowHolder (the last two hold a FlowPanel; its destructor's home is
   still named `__dt__15Own<9FlowPanel>Fv` in clFlowCard, reached through a
   key in each unit's block).
-- The `Own<T>` of clCSSceneAccoladeTA_types.h (clCSSceneAccoladeTA): with auto_ptr
-  the constructor differs by 24 bytes at 0x8021C4FC. Left as it is.
-- NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
-  NamCamListHolder) compile to the same code as auto_ptr but the unit's
-  weak destructors change order. Target: ~SessionHolder, ~BufferOwner,
-  ~ImageOwner, ~ByteHolder, ~auto_ptr<clFloatCounter>,
-  ~auto_ptr<FlowSceneList>. With auto_ptr for Scale and List only, the two
-  auto_ptr destructors come first; with Session as auto_ptr too, all three
-  come first. So either the session holder is not auto_ptr, or BufferOwner,
-  ImageOwner and ByteHolder are templates of the same header as well. Left
-  as they are.
+- clEzNamCam2's six (session, image, buffers, two one-byte owners, counter,
+  task list) are std::auto_ptr since 2026-12-28. Changing three of them had
+  put the destructors in two groups; with all six in `<memory>` they come out
+  in the target's order. The extra null check of the one-byte owner's
+  destructor means that what it owns has an empty destructor of its own.
 - AIOwn (clCarObject, clEnemyThink) became `std::auto_ptr` on 2026-12-28,
   see "clCarObject's owners as std::auto_ptr" at the end of this file.
-- C7Owner (CarBodyDamage.cpp, `-sym on`): with auto_ptr the four destructors
-  land where the target has them and everything matches except one swap:
-  `clSlipDamage::Init` (0x80053E68) is emitted before ItemEffectDamp_TryArm
-  (0x80053D80), which is defined just before it and calls it after
-  `owners->damp.get()`. The other four TryArm functions use `get()` too and
-  stay in place. Left as it is.
-- clFlowCard's Own and OwnX (flowcard/own.hpp): as std::auto_ptr all 68
-  functions match, but the four destructors land in front of ~KeyBoard and
-  ~KeyboardGroups where the target has them behind (0x801C1D40..). Reason:
-  under `-sym on` the per-file .text sections of a unit are ordered by the
-  first function each file emits, not by inclusion. `OwnedSprite` is
-  already std::auto_ptr<Sprite>, its destructor is the first thing emitted
-  from `<memory>` (ahead of ~KeyBoard, which needs it), so everything else
-  from `<memory>` follows it there. With OwnedSprite as a class of another
-  file the four auto_ptr destructors do land behind the keyboard and the
-  whole image matches (tried, cmp 0). So the target only says that the
-  sprite holder and the four panel holders come from two different files;
-  which of the two is `<memory>` cannot be read from it. Kept as it is
-  (sprite holder = auto_ptr, panels = Own in own.hpp), which also keeps
-  the host build's unique_ptr branch working.
-  The same rule explains NamCamFlow's holders and C7Owner above: moving a
-  destructor into `<memory>` moves it to where `<memory>`'s first function
-  was emitted.
-- Not tried yet: OwnPtr, PrintOwn (no
-  constructor, so not auto_ptr as written), and the ones without `throw()`
-  (ImageOwner, TransitionOwner, DetailHolder).
+- C7Owner (CarBodyDamage.cpp) is std::auto_ptr since 2026-12-28.
+- clFlowCard's Own and OwnX became std::auto_ptr on 2026-12-28. The four
+  destructors had landed in front of ~KeyBoard; the cause was an empty
+  `~KeyBoard() {}` that somebody had written out. An explicit destructor is a
+  function of its header and gets that header's .text section; the implicit one
+  goes to the section that is open when it is generated, here `<memory>`'s,
+  between ~auto_ptr<Sprite> and the other owners, as in the target.
+- clCSSceneAccoladeTA's Own<Sprite> and DetailHolder and clRsCard's PrintOwn
+  are std::auto_ptr too since then. The exception-spec region that used to be
+  one too many does not appear any more.
 - A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
   object of another unit made this batch look 36,000 bytes off.
 
@@ -14507,9 +14485,6 @@ for a header switch that hides the inline destructor from some units.
   clPlayerPlate's constructor, whose two calls with `params[screen][0/1]`
   take other registers (about 45 forms tried; with `const short` parameters it
   is clFlow, clFlowChara, clFlowCup and three more that differ).
-- clEzNamCam2's owners are not std::auto_ptr; the reason is at
-  `NamCamByteHolder` in game/NamCamFlow_private.h. clCSSceneAccoladeTA's
-  `Own<Sprite>` and `DetailHolder` stay for a similar one: no `throw()`.
 - A statement `x = f(...)` whose target goes through auto_ptr's `operator->`
   evaluates in another order than through a plain pointer. Take the value into
   a local first: `float markX = ...; reverseMark->sprite->x = markX;`.
@@ -14832,12 +14807,12 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (2, 12-28 11:30Z): DVDLoad, clNormal3D. clFloatCntSchedule was one, with its two destructors as
+Still in address order (1, 12-28 19:46Z): DVDLoad. clFloatCntSchedule was one, with its two destructors as
 strong functions; both are inline, and its own functions (a constructor and a
 destructor of an owner) are dropped.
-clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
-BlendQuatLerp and BlendQuatLerp stays a call; it is 13 statements short of that
-(3 with HSD_JObjGetRotation written out twice).
+clNormal3D turned with its joint walkers as members (BlendOrCopy,
+CopyTransform) and BlendQuatLerp reading the two sides of each axis into
+locals before it blends them: that passes the 30 statements.
 Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
 (`dont_inline`; CourseBanner::Update is 5 statements short of the limit),
 DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
@@ -15374,3 +15349,27 @@ old class is still there (identical code), then the type, then the symbols.
   `get()` is right and the other value's level of inlining is wrong: it needs
   an accessor (GetItemBus, GetMode), or its helper has to be written out in
   the caller (clCSResultChallenge::Draw's spark loop).
+- Weak destructors in the wrong order under `-sym on`: look for an empty
+  destructor written out in one of the owned classes and take it out, before
+  giving up on std::auto_ptr.
+- A local filled from `get()` is merged with get()'s temporary, so its place in
+  the declarations has no effect. If the target only comes out with the local
+  numbered by its declaration, a cast on the `get()` keeps the two apart
+  (ItemEffectTable's constructor, clEzNamCam2::Update). It is a last resort:
+  try accessors and expanded helpers first.
+
+## One class per unit, one destructor kept in another (2026-12-28)
+
+- A class in an unnamed namespace gives each unit its own copy of its inline
+  constructor under its own name, so the linker keeps them all. That is why
+  FadeTrack's constructor is in the target six times; no rename after the
+  compiler is needed.
+- A list element whose erase calls no destructor, while arrays of the same
+  class pass one: the class has `~T() {}` written in it. The compiler leaves
+  out the call to an empty destructor it can see, and still emits the copy
+  where an array needs its address (G2DSprite: clCSSceneAttract's list,
+  HomingMarker's and clEzMenu's arrays). A view struct "without the
+  destructor" is not needed. The linked copy is the first unit's; if nothing
+  kept in that unit uses it, a dropped function did (SpriteHandle.cpp).
+- A list element with only an assignment operator copies through it when its
+  copy constructor is `T(const T &o) { *this = o; }`.
