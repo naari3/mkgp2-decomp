@@ -10,7 +10,7 @@ class clFlowItem : public clFlowProcess {
 public:
     int frameCounter;                /* 0x04 */
     int subState;                    /* 0x08 */
-    float fadeAlpha;                 /* 0x0C */
+    float timeLeft;                  /* 0x0C seconds left to choose (TimerDisp); -1 when off */
     int nextSceneId;                 /* 0x10 */
     ItemGridState *itemGrid;         /* 0x14 */
     ItemSelectState *itemSelection;  /* 0x18 */

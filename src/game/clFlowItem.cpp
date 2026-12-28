@@ -1039,7 +1039,7 @@ void ItemSelectState::FillRemainingSlots() {
 clFlowItem::clFlowItem() {
     this->frameCounter = 0;
     this->subState = 0;
-    this->fadeAlpha = -1.0f;
+    this->timeLeft = -1.0f;
     this->nextSceneId = -1;
     this->itemGrid = 0;
     this->itemSelection = 0;
@@ -1183,20 +1183,20 @@ int clFlowItem::Update() {
             if (ok == 0) {
                 this->subState = 3;
                 this->itemSelection->InitSprites();
-                this->fadeAlpha = 30.0f;
+                this->timeLeft = 30.0f;
                 SetRumbleOutput(1, 1);
             } else {
                 this->subState = 2;
                 this->itemGrid->InitSprites();
                 ItemSel_Ready(this->itemSelection);
-                this->fadeAlpha = 10.0f;
+                this->timeLeft = 10.0f;
             }
             SetRumbleOutput(0, 1);
         }
         break;
     case 2:
         flag = this->itemGrid->selected;
-        if (this->fadeAlpha <= 0.0f) {
+        if (this->timeLeft <= 0.0f) {
             flag = 1;
             this->itemGrid->automatic = 1;
         }
@@ -1204,7 +1204,7 @@ int clFlowItem::Update() {
             if (flag == 0) {
                 this->subState = 3;
                 this->itemSelection->InitSprites();
-                this->fadeAlpha = 30.0f;
+                this->timeLeft = 30.0f;
                 SetRumbleOutput(1, 1);
             } else {
                 this->subState = 4;
@@ -1221,7 +1221,7 @@ int clFlowItem::Update() {
         }
         break;
     case 3:
-        if (this->fadeAlpha <= 0.0f) {
+        if (this->timeLeft <= 0.0f) {
             this->itemSelection->FillRemainingSlots();
         }
         if (this->itemSelection->doneFlag == 1) {
@@ -1233,7 +1233,7 @@ int clFlowItem::Update() {
     case 4:
         SetRumbleOutput(0, 0);
         SetRumbleOutput(1, 0);
-        this->fadeAlpha = -1.0f;
+        this->timeLeft = -1.0f;
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     255.0f * ((float)this->frameCounter / 40.0f));
@@ -1261,12 +1261,12 @@ int clFlowItem::Update() {
     if (this->itemGrid) {
         this->itemGrid->Update();
     }
-    if (this->fadeAlpha > 0.0f) {
-        this->fadeAlpha = this->fadeAlpha - 0.016666668f;
-        if (this->fadeAlpha < 0.0f) {
-            this->fadeAlpha = -1.0f;
+    if (this->timeLeft > 0.0f) {
+        this->timeLeft = this->timeLeft - 0.016666668f;
+        if (this->timeLeft < 0.0f) {
+            this->timeLeft = -1.0f;
         }
-        TimerDisp_GetOrCreate()->SetTime(this->fadeAlpha);
+        TimerDisp_GetOrCreate()->SetTime(this->timeLeft);
     }
     ItemDisplay_GetOrCreate()->Update();
     return this->nextSceneId;
