@@ -11,18 +11,18 @@ inline NewCardBuy::NewCardBuy()
     : panel(new ChoicePanel(1, 0, 4)), state(STATE_CHOICE), timeLeft(20.0f), coins(CreditMgr_GetCoinCount(0, -1)),
       errTex(""), errCode(0), credit(new CoinCounter(CREDIT_SLOT_CARD_BUY)), msg(new FlowPanel()) {
     msg->showBg = 1;
-    msg.p->SetLayer(5);
+    msg->SetLayer(5);
     CreditMgr_SetActiveSlot(CREDIT_SLOT_CARD_BUY);
     FlowCoinDisplay_Show(-1);
     FlowCoinDisplay_Show(CREDIT_SLOT_CARD_BUY);
     if (CardRwOff_Get()) {
         msg->autoClose = 1;
-        msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
+        msg->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
     } else if (Sci2Card_IsDispenserEmpty() == 1) {
         msg->autoClose = 1;
-        msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
+        msg->SetLayout(FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
     } else {
@@ -35,10 +35,10 @@ inline NewCardBuy::NewCardBuy()
 inline void NewCardBuy::ShowNoNewCards() {
     this->state = NewCardBuy::STATE_NOTICE;
     this->timeLeft = -1.0f;
-    this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
+    this->msg->SetLayout(FLOWMSG_NO_NEW_CARDS);
     this->msg->autoClose = 1;
-    this->panel.p->Choose(1, 0);
-    this->panel.p->Close();
+    this->panel->Choose(1, 0);
+    this->panel->Close();
 }
 
 inline void NewCardBuy::TickPanelOpen() {
@@ -59,7 +59,7 @@ inline void NewCardBuy::TickChoice() {
     GetInputManager()->GetPlayer(0);
     bool press = in->Decided();
     InputStep dir = in->dir;
-    this->panel.p->Update(dir, press);
+    this->panel->Update(dir, press);
     if (press == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
@@ -72,7 +72,7 @@ inline void NewCardBuy::TickChoice() {
         Finish();
     } else if (this->panel->Choice() == 0) {
         if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) > 0) {
-            this->credit.p->Show();
+            this->credit->Show();
             this->state = NewCardBuy::STATE_CREDIT;
             this->panel->state = 1;
             if (GetInput()) {
@@ -85,9 +85,9 @@ inline void NewCardBuy::TickChoice() {
             FlowTimer_Set(-1.0f);
             if (PlayerData_HasItem(&g_playerData, ITEM_GOLD_BANANA, 0) == 1 || PlayerData_HasItem(&g_playerData, ITEM_GOLD_TARAI, 0) == 1 ||
                 PlayerData_HasItem(&g_playerData, ITEM_GOLD_KOURA, 0) == 1) {
-                this->msg.p->SetLayout(FLOWMSG_GOLD_ITEM);
+                this->msg->SetLayout(FLOWMSG_GOLD_ITEM);
             } else {
-                this->msg.p->SetLayout(FLOWMSG_BASIC_ITEM);
+                this->msg->SetLayout(FLOWMSG_BASIC_ITEM);
             }
             return;
         }
@@ -98,7 +98,7 @@ inline void NewCardBuy::TickChoice() {
     }
     FlowTimer_Set(this->timeLeft);
     if (this->timeLeft <= 0.0f) {
-        this->panel.p->Choose(1, 1);
+        this->panel->Choose(1, 1);
         Finish();
     }
 }
@@ -131,9 +131,9 @@ inline void NewCardBuy::TickCardSave() {
 
 inline void NewCardBuy::Finish() {
     this->state = NewCardBuy::STATE_CLOSE;
-    this->panel.p->Close();
+    this->panel->Close();
     if (this->msg->state != 0) {
-        this->msg.p->Close();
+        this->msg->Close();
     }
     this->timeLeft = -1.0f;
     FlowGuide_Close();
@@ -179,10 +179,10 @@ inline void NewCardBuy::Update() {
         break;
     }
     if (this->state != NewCardBuy::STATE_CHOICE) {
-        this->panel.p->Update(0, 0);
+        this->panel->Update(0, 0);
     }
-    this->msg.p->Update(0);
-    this->credit.p->Update();
+    this->msg->Update(0);
+    this->credit->Update();
 }
 
 inline NewCardBuy::~NewCardBuy() {
@@ -194,10 +194,10 @@ inline void NewCardBuy::Draw() {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
         if (this->state != NewCardBuy::STATE_NOTICE) {
-            this->panel.p->Draw();
+            this->panel->Draw();
         }
-        this->msg.p->Draw();
-        this->credit.p->Draw();
+        this->msg->Draw();
+        this->credit->Draw();
     }
 }
 

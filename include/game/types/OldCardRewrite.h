@@ -9,7 +9,6 @@
  * clFlowCard.cpp includes; other units call them out of line. */
 
 #include "game/types/clFlowCard.h"   /* Own */
-#include "game/flowcard/own.hpp"     /* OwnX */
 #include "game/GetLangText.h"
 #include <vector>
 
@@ -35,9 +34,9 @@ struct OldCardRewrite {
     };
     int state;
     float timeLeft;
-    Own<FlowPanel> msg;
-    OwnX<ChoicePanel> panel;
-    Own<CoinCounter> credit;
+    std::auto_ptr<FlowPanel> msg;
+    std::auto_ptr<ChoicePanel> panel;
+    std::auto_ptr<CoinCounter> credit;
     std::vector<nsMenuUtil::clMenuNode *> nodes;
     unsigned char ok;
     unsigned char withItems;

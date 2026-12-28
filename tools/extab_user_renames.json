@@ -27,7 +27,7 @@
   },
   "src/game/clCSSceneAccoladeTA.cpp": {
     "__ct__9FadeTrackFv": "AccoladeTATween_ctor",
-    "__dt__12DetailHolderFv": "__dt__19OwnX<11ChoicePanel>Fv",
+    "__dt__12DetailHolderFv": "__dt__Q23std23auto_ptr<11ChoicePanel>Fv",
     "__dt__12Own<6Sprite>Fv": "__dt__Q23std17auto_ptr<6Sprite>Fv"
   },
   "src/game/clCSSceneAttract.cpp": {

@@ -5455,3 +5455,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `__dt__NAIOwn<T>Fv` -> `__dt__Q23stdNauto_ptr<T>Fv` (0x8005278C-0x80052D40, 0x8005D564-0x8005D8C4, 0x801E89E8-0x801E8C00); include/game/AIOwn.h is gone, the owners are `std::auto_ptr`. EffectSteering, PathManager, RankLog, clGameMain, dnBress and RaceVoice need the MSL C++ headers now.
 
 - 2026-12-28 fakematch thread: `__dt__12HudResHolderFv` -> `__dt__Q23std20auto_ptr<9HudResSet>Fv`; VHolder.h is gone.
+
+- 2026-12-28 fakematch thread: `__dt__19OwnX<11ChoicePanel>Fv`, `__dt__18Own<11CoinCounter>Fv`, `__dt__17Own<10SpritePair>Fv` (0x801C1D40, 0x801C1E38, 0x801C1EB4) -> `__dt__Q23stdNauto_ptr<T>Fv`; include/game/flowcard/own.hpp is gone.

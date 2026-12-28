@@ -18,10 +18,10 @@ inline CardRead::CardRead(unsigned char m)
     errCode = 0;
     cancelFails = 0;
     msg->showBg = 1;
-    msg.p->SetLayer(5);
+    msg->SetLayer(5);
     if (CardRwOff_Get() || !CardRwAvailable_Get()) {
         msg->autoClose = 1;
-        msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
+        msg->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
         next = STATE_DONE;
@@ -30,7 +30,7 @@ inline CardRead::CardRead(unsigned char m)
         FlowGuide_Open(0x1AD4);
         if (Sci2Card_IsCardInReader() == 1) {
             card_send_read_cmd_init();
-            panel.p->Choose(0, 0);
+            panel->Choose(0, 0);
             state = STATE_READ;
         } else {
             card_send_insert_cmd_init();
@@ -62,9 +62,9 @@ inline void CardRead::TickInsert() {
         case CARDRW_ERR_PRINTER:
         default:
             if (Sci2Card_IsCardInReader() == 1) {
-                this->panel.p->Choose(0, 0);
+                this->panel->Choose(0, 0);
                 this->state = CardRead::STATE_READ;
-                this->msg.p->Close();
+                this->msg->Close();
                 card_send_read_cmd_init();
             } else {
                 card_send_insert_cmd_init();
@@ -78,10 +78,10 @@ inline void CardRead::TickInsert() {
     if (Sci2Card_IsCardInReader() == 1) {
         dir = 0;
         press = 0;
-        this->panel.p->Choose(0, 0);
+        this->panel->Choose(0, 0);
     }
     if (this->msg->state == 0) {
-        this->panel.p->Update(dir, press);
+        this->panel->Update(dir, press);
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = -1.0f;
@@ -90,10 +90,10 @@ inline void CardRead::TickInsert() {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
     } else {
-        this->panel.p->Update(0, 0);
+        this->panel->Update(0, 0);
     }
     if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
-        this->panel.p->Choose(1, 1);
+        this->panel->Choose(1, 1);
         this->state = CardRead::STATE_INSERT_THEN_CANCEL;
         return;
     }
@@ -103,7 +103,7 @@ inline void CardRead::TickInsert() {
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
         }
         if (this->timeLeft > 0.0f && this->msg->state == 0) {
-            this->msg.p->SetLayout(FLOWMSG_INSERT_CARD);
+            this->msg->SetLayout(FLOWMSG_INSERT_CARD);
             teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             if (this->prompted == 0) {
                 this->prompted = 1;
@@ -125,7 +125,7 @@ inline void CardRead::TickRead() {
                 if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
                     this->legacyCard = 1;
                 }
-                this->panel.p->Choose(0, 0);
+                this->panel->Choose(0, 0);
                 Finish();
                 break;
             case CARDREAD_UPDATE_PENDING:
@@ -189,7 +189,7 @@ inline void CardRead::TickCancel() {
         break;
     case CARDRW_OK:
         if (Sci2Card_IsCardInReader() == 1 || Sci2Card_Singleton_Get()->IsCardInside() == 1) {
-            this->panel.p->Choose(0, 0);
+            this->panel->Choose(0, 0);
             this->state = CardRead::STATE_READ;
             Sci2Card_ResetRetryAndStatus();
             card_send_read_cmd_init();
@@ -201,7 +201,7 @@ inline void CardRead::TickCancel() {
         }
         break;
     default:
-        this->panel.p->Choose(0, 0);
+        this->panel->Choose(0, 0);
         Sci2Card_ResetRetryAndStatus();
         card_send_read_cmd_init();
         this->state = CardRead::STATE_READ;
@@ -230,7 +230,7 @@ inline void CardRead::TickInsertThenCancel() {
         case CARDRW_ERR_PRINTER:
         default:
             if (Sci2Card_IsCardInReader() == 1) {
-                this->panel.p->Choose(0, 0);
+                this->panel->Choose(0, 0);
                 this->state = CardRead::STATE_READ;
                 card_send_read_cmd_init();
             } else {
@@ -249,10 +249,10 @@ inline unsigned char CardRead::ConsumeRetry() {
     if (this->retries <= 0) {
         this->state = CardRead::STATE_RETRY_OUT;
         if (this->msg->state != 0) {
-            this->msg.p->Close();
+            this->msg->Close();
         }
-        this->msg.p->SetLayout(FLOWMSG_START_WITHOUT_CARD);
-        this->panel.p->Choose(1, 0);
+        this->msg->SetLayout(FLOWMSG_START_WITHOUT_CARD);
+        this->panel->Choose(1, 0);
         return 1;
     }
     return 0;
@@ -260,7 +260,7 @@ inline unsigned char CardRead::ConsumeRetry() {
 
 inline void CardRead::TickEject() {
     if (this->msg->layout != FLOWMSG_TAKE_CARD && this->msg->state == 0) {
-        this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
+        this->msg->SetLayout(FLOWMSG_TAKE_CARD);
         this->msg->autoClose = 0;
     }
     if (card_eject_state_machine()) {
@@ -268,7 +268,7 @@ inline void CardRead::TickEject() {
         case CARDRW_OK:
             if (!ConsumeRetry()) {
                 card_send_insert_cmd_init();
-                this->msg.p->Close();
+                this->msg->Close();
                 this->msg->autoClose = 1;
                 this->state = CardRead::STATE_INSERT;
                 this->timeLeft = 20.0f;
@@ -293,7 +293,7 @@ inline void CardRead::Finish() {
     this->timeLeft = -1.0f;
     FlowTimer_Set(-1.0f);
     this->state = CardRead::STATE_FINISH;
-    this->panel.p->Close();
+    this->panel->Close();
     if (g_cardUse == 0) {
         FlowGuide_Close();
     }
@@ -348,9 +348,9 @@ inline void CardRead::Update() {
         break;
     }
     if (this->cardsOff == 0 && this->state != CardRead::STATE_INSERT) {
-        this->panel.p->Update(0, 0);
+        this->panel->Update(0, 0);
     }
-    this->msg.p->Update(GetInput()->held == 1);
+    this->msg->Update(GetInput()->held == 1);
     FlowTimer_Set(this->timeLeft);
 }
 
@@ -362,8 +362,8 @@ inline void CardRead::Draw() {
     if (this->state == CardRead::STATE_ERROR) {
         DRAW_CARD_ERROR(this->errTex, this->errCode, 1)
     } else {
-        this->panel.p->Draw();
-        this->msg.p->Draw();
+        this->panel->Draw();
+        this->msg->Draw();
     }
 }
 

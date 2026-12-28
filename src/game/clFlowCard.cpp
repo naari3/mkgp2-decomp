@@ -52,7 +52,6 @@ typedef std::unique_ptr<Sprite> OwnedSprite;
 
 #include "game/types/clFlowCard.h"
 
-#include "game/flowcard/own.hpp"
 
 struct SpritePair;
 struct CoinCounter;
@@ -153,9 +152,9 @@ struct CardRenew {
     int coins;
     int state;
     float timeLeft;
-    Own<FlowPanel> msg;
-    OwnX<ChoicePanel> panel;
-    Own<CoinCounter> credit;
+    std::auto_ptr<FlowPanel> msg;
+    std::auto_ptr<ChoicePanel> panel;
+    std::auto_ptr<CoinCounter> credit;
     const char *errTex;
     int errCode;
     unsigned char noticeOnly; /* opened on a notice: no choice, no coins */
@@ -229,14 +228,14 @@ struct NewCardBuy {
         STATE_NOTICE = 7,
         STATE_ERROR = 8
     };
-    OwnX<ChoicePanel> panel;
+    std::auto_ptr<ChoicePanel> panel;
     int state;
     float timeLeft;
     int coins;
     const char *errTex;
     int errCode;
-    Own<CoinCounter> credit;
-    Own<FlowPanel> msg;
+    std::auto_ptr<CoinCounter> credit;
+    std::auto_ptr<FlowPanel> msg;
     NewCardBuy();
     ~NewCardBuy();
     void ShowNoNewCards();
@@ -281,11 +280,11 @@ struct CardRead {
         STATE_ERROR = 10
     };
     unsigned char mode;
-    OwnX<ChoicePanel> panel;
+    std::auto_ptr<ChoicePanel> panel;
     int state;
     int retries;
     float timeLeft;
-    Own<FlowPanel> msg;
+    std::auto_ptr<FlowPanel> msg;
     int next;
     unsigned char usedUp;      /* the card has no plays left */
     unsigned char legacyCard;  /* a GP 1 card (cardState is not CARDVER_CURRENT) */
@@ -316,9 +315,9 @@ struct CardRead {
     void Eject(int text) {
         state = STATE_EJECT;
         if (msg->state == FlowPanel::STATE_CLOSED) {
-            msg.p->Close();
+            msg->Close();
         }
-        msg.p->SetLayout(text);
+        msg->SetLayout(text);
         card_eject_init();
     }
 };
@@ -568,7 +567,7 @@ int clFlowCard::Update() {
 }
 
 void clFlowCard::Draw() {
-    SpritePair *pair = sprites.p;
+    SpritePair *pair = sprites.get();
     if (pair->show) {
         (pair->a.get())->Draw();
         (pair->b.get())->Draw();

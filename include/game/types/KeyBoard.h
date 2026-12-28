@@ -22,7 +22,6 @@ struct KeyBoard {
     int lastCol;
     int saveCol;
     int saveRow;
-    ~KeyBoard() {}
     bool Navigate();
     void SelectGroupOf(int col) {
         for (int i = 0; i < groups.size(); i++) {
