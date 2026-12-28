@@ -42,7 +42,7 @@ extern const int g_pathFollowerCooldown;
 }
 
 static inline void ResetFollower(PathFollower *self) {
-    void *pathData = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), self->path);
+    void *pathData = PathData::Get()->GetByContext(self->path);
     if (self->cursor.get()) {
         self->cursor.get()->ResetToPath((Waypoint *)pathData);
     } else {
@@ -166,7 +166,7 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
     index = id;
     selection = driver->rank;
     path = PathVariant_Select(selection);
-    void *pathData = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), path);
+    void *pathData = PathData::Get()->GetByContext(path);
     if (cursor.get()) {
         cursor.get()->ResetToPath((Waypoint *)pathData);
     } else {

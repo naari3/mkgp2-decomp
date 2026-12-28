@@ -188,8 +188,8 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
         g_aiCollisionMgr = coll;
         GetEnemyParam();
         clEnemyParam4Player::Get();
-        PathFollower_EnsureGlobalAlloc();
-        PathFollower_EnsureAuxAlloc();
+        PathData::Get();
+        PathDataAux::Get();
         EnemyItemTableAux::Get();
         EnemyParam_GetAux();
         for (int i = 0; i < 8; ++i) InitializeSlot(i, flag);
@@ -215,8 +215,8 @@ AISystem::~AISystem()
     ResetPairRecords();
     EnemyParam_ReleaseAux();
     EnemyItemTableAux::Release();
-    PathFollower_ReleaseAuxAlloc();
-    PathFollower_ReleaseGlobalAlloc();
+    PathDataAux::Release();
+    PathData::Release();
     clEnemyParam4Player::Release();
     clEnemyParam_Release();
     EnemyItemTable::Release();
@@ -302,7 +302,7 @@ void AISystem_RenderAll(void *self, int arg) {
                 g_enemyThinks[i]->Render(arg);
             }
         }
-        PathFollower_Render(PathFollower_EnsureGlobalAlloc(), 0);
+        PathData::Get()->Render(0);
     }
 }
 }
