@@ -32,7 +32,7 @@ struct KartFxState {
     /* 0x044 */ float strength;    /* ring burst */
     /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */
     /* 0x04C */ DrawEffect *horn;
-    /* 0x050 */ DrawEffect *drift;
+    /* 0x050 */ DrawEffect *elec;   /* KartFx_ElecTick: dengeki stick or thunder strike */
     /* 0x054 */ unsigned char flashDelay;
     /* 0x055 */ unsigned char flashIndex;
     /* 0x056 */ unsigned char landDelay;

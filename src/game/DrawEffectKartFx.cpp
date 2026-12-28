@@ -184,7 +184,7 @@ class clScreenEffect;
 #include "game/TransitionEffect.h"
 
 
-static inline unsigned char SparkFlag(ItemEffectBus *s) {
+static inline unsigned char HasEnraku(ItemEffectBus *s) {
     unsigned char b;
     if ((s->mask & ITEMFX_ENRAKU) == 0) b = 0; else b = 1;
     return b;
@@ -233,7 +233,7 @@ extern void KartFx_KlaxonWaveSparkTick(DrawEffect *effect);
 
 extern void KartFx_ElectricTick(DrawEffect *effect);
 
-static inline unsigned char DriftFlag(ItemEffectBus *state) {
+static inline unsigned char HasDengekiStick(ItemEffectBus *state) {
     unsigned char result;
     if ((state->mask & ITEMFX_DENGEKI_STICK) == 0) result = 0;
     else result = 1;
@@ -2867,9 +2867,9 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         }
     }
     if (enabled && (Flag(motion, ITEMFX_DENGEKI_STICK) ||
-                    (motion->mask & ITEMFX_THUNDER_SHOCK) != 0) && !payload->drift) {
-        payload->drift = DrawEffect_SpawnDirect(KartFx_ElecTick);
-        if (payload->drift) payload->drift->work.driver = payload->kart;
+                    (motion->mask & ITEMFX_THUNDER_SHOCK) != 0) && !payload->elec) {
+        payload->elec = DrawEffect_SpawnDirect(KartFx_ElecTick);
+        if (payload->elec) payload->elec->work.driver = payload->kart;
     }
     if (enabled && (motion->mask & ITEMFX_FIRE) != 0 && payload->flashDelay == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_FireTick);
@@ -2938,13 +2938,13 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         payload->auxDelay = 15;
     }
     if (payload->auxDelay) --payload->auxDelay;
-    if (enabled && (Flag(motion, 8ULL) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) && !payload->wheel) {
+    if (enabled && (Flag(motion, ITEMFX_DEKATIBI_TIYA) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) && !payload->wheel) {
         payload->wheel = DrawEffect_SpawnDirect(DrawEffect_Cb_KartWheel_DualSpawn);
         if (payload->wheel) payload->wheel->work.driver = payload->kart;
     }
     if (enabled) {
         signed char edge = 0;
-        if (Flag(motion, 8ULL) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) edge = 1;
+        if (Flag(motion, ITEMFX_DEKATIBI_TIYA) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) edge = 1;
         if (payload->wheelPrevious == 0 && edge) {
             DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_DualBurstSpawner_2x4);
             if (effect) effect->work.driver = payload->kart;
@@ -3072,10 +3072,10 @@ void KartFx_ElecTick(DrawEffect *effect) {
             effect->work.timers[0] = Rand_RangeInt(10, 30);
         }
         if ((int)effect->slot.animDone == 2) {
-            if (DriftFlag(kartState) == 0 && (kartState->mask & ITEMFX_THUNDER_SHOCK) == 0) effect->work.flags[0] = 0;
+            if (HasDengekiStick(kartState) == 0 && (kartState->mask & ITEMFX_THUNDER_SHOCK) == 0) effect->work.flags[0] = 0;
         }
     } else {
-        if (DriftFlag(kartState) != 0 || (kartState->mask & ITEMFX_THUNDER_SHOCK) != 0) effect->work.flags[0] = 1;
+        if (HasDengekiStick(kartState) != 0 || (kartState->mask & ITEMFX_THUNDER_SHOCK) != 0) effect->work.flags[0] = 1;
     }
     if (effect->work.flags[0]) {
         DrawEffect_HideInFirstPerson(effect, effect->work.driver);
@@ -3708,7 +3708,7 @@ void KartFx_DriftSparkTick(DrawEffect *e) {
     int green;
     int blue;
     int interrupt;
-    if (SparkFlag(s)) red = 1;
+    if (HasEnraku(s)) red = 1;
     green = 0;
     if ((s->mask & 0x200000000ULL) != 0) green = 1;
     blue = 0;
@@ -3906,7 +3906,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
     {
         ItemEffectBus *st = d->driver->itemBus;
         int active = 0;
-        if (ItemEffectBus_HasFlag(st, 8ULL)) {
+        if (ItemEffectBus_HasFlag(st, ITEMFX_DEKATIBI_TIYA)) {
             active = 1;
         }
         if (st->mask & ITEMFX_KAKUKAKU_TIYA) {
@@ -4911,7 +4911,7 @@ void DrawEffect::ReleaseCallbackResources()
     }
     fx = KartFx_StateOf(this);
     KartFx_Release(&fx->horn, 1);
-    KartFx_Release(&fx->drift, 1);
+    KartFx_Release(&fx->elec, 1);
     KartFx_Release(&fx->streak, 1);
     KartFx_Release(&fx->spark, 1);
     KartFx_Release(&fx->wheel, 1);
