@@ -1500,7 +1500,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         visual->Tick(GetDisplayBufferIndex());
         playerKart->Update(0.0f);
-        ChallengeGoalCamera_Update(goalCam, scene, kartMtx);
+        goalCam->Update(scene, kartMtx);
     }
 
     ClSound_UpdateListenerFromCourseCamera();

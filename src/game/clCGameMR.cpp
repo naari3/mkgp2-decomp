@@ -550,7 +550,7 @@ int clCGameMR::Update() {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->SetSpeedScale(0.5f);
         this->car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(this->goalCamera, this->scene, this->car->GetDriver()->GetKartRootMtx());
+        this->goalCamera->Update(this->scene, this->car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     this->lakitu->UpdateCountdown();

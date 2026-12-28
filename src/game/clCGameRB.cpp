@@ -1292,7 +1292,7 @@ int clCGameRB::Update() {
             car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
             car->SetSpeedScale(0.5f);
             car->FrameUpdate(0);
-            ChallengeGoalCamera_Update(goalCamera, scene, car->GetDriver()->GetKartRootMtx());
+            goalCamera->Update(scene, car->GetDriver()->GetKartRootMtx());
         }
     }
     this->rival->Update();

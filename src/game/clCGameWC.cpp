@@ -291,7 +291,7 @@ int clCGameWC::Update() {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.5f);
         car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
+        goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
