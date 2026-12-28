@@ -41,6 +41,7 @@ static inline void UpdateKart(FlowPanel *kart) {
 extern "C" {
 #include "game/UISeHelpers.h"
 #include "game/types/FlowPanel.h"
+#include "game/CreditReady.h"
 }
 /* 1 when the card can be bought now: free play, or enough coins are in. */
 static inline unsigned char CardCreditReady() {
@@ -256,13 +257,7 @@ void clMnCardT01::Update() {
             }
             this->coins = coins;
             unsigned char ready;
-            if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
-                ready = 1;
-            } else if (CreditMgr_GetCoinsNeeded(CREDIT_SLOT_CARD_BUY) == 0) {
-                ready = 1;
-            } else {
-                ready = 0;
-            }
+            ready = CardCreditReady();
             creditReady = ready;
             state = STATE_MAIN;
         }

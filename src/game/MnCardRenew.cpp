@@ -410,14 +410,7 @@ void clMnCardRenew::Update() {
                 this->timer = 1201;
             }
             this->coins = coins;
-            unsigned char ready;
-            if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
-                ready = 1;
-            } else if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
-                ready = 1;
-            } else {
-                ready = 0;
-            }
+            unsigned char ready = CreditReady();
             this->creditReady = ready;
             this->state = STATE_MAIN;
             if (!this->choice) {

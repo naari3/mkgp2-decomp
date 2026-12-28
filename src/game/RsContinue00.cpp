@@ -153,7 +153,7 @@ void clRsContinueTask::Select() {
         timer = g_continueTimerStart + 1;
     }
     coins = c;
-    ready = HasEnoughCredit();
+    ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     if (timer > 0) {
         timer--;
     }
@@ -292,7 +292,7 @@ void clRsContinueTask::Update() {
                 timer = g_continueTimerStart + 1;
             }
             this->coins = coins;
-            creditReady = HasEnoughCredit();
+            creditReady = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
             state = STATE_SELECT;
             prompt->FadeIn();
         }
