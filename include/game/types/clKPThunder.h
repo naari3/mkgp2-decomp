@@ -3,6 +3,8 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
+/* One lightning flash of clKPThunder: lit for 0x50 frames at root's child
+ * joint `index`, picked at random among those not already lit. */
 struct CourseSpark {
     unsigned char active;
     int timer;
