@@ -29,7 +29,7 @@ static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned lon
     return 1;
 }
 
-int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) {
+int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float (*matrix)[4];
     float dot;
@@ -63,7 +63,7 @@ int RearTargetPicker::FindRearTarget_v1(KartDriver *target, RearTarget *result) 
     return 1;
 }
 
-int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) {
+int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float (*matrix)[4];
     float dot;
@@ -98,7 +98,7 @@ int RearTargetPicker::FindRearTarget_v2(KartDriver *target, RearTarget *result) 
     return 1;
 }
 
-int RearTargetPicker::FindRearTarget_v3(KartDriver *target, RearTarget *result) {
+int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float (*matrix)[4];
     float dot;
@@ -151,13 +151,13 @@ extern "C" void RearTargetPicker_Init(RearTargetPicker *self, int type)
     self->picked = -1;
     switch (self->type) {
     case ITEMTARGET_MELEE:
-        self->find = PMF_OF(&RearTargetPicker::FindRearTarget_v3);
+        self->find = PMF_OF(&RearTargetPicker::FindMeleeTarget);
         break;
     case ITEMTARGET_TONGUE:
-        self->find = PMF_OF(&RearTargetPicker::FindRearTarget_v2);
+        self->find = PMF_OF(&RearTargetPicker::FindTongueTarget);
         break;
     case ITEMTARGET_RANGED:
-        self->find = PMF_OF(&RearTargetPicker::FindRearTarget_v1);
+        self->find = PMF_OF(&RearTargetPicker::FindRangedTarget);
         break;
     default:
         PMF_CLEAR(self->find);
