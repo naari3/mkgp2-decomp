@@ -147,9 +147,8 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
         this->offsetY = y - 5.0f;
         this->offsetZ = 13.0f * cosf(radians);
         {
-            float behind = 195.0f;
             float step = 0.8f;
-            a = behind + this->angle;
+            a = 195.0f + this->angle;
             if (a >= 360.0f) {
                 a -= 360.0f;
             }

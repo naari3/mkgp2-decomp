@@ -106,7 +106,6 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     int collision;
     float pitch;
     float ratio;
-    float thr;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -212,8 +211,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         ratio = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x)) / 0.017453289f;
-        thr = 90.0f;
-        if (Item_AdvanceFallingDrop(self, (ratio < thr) ? 3.0f : 0.20000005f * ((ratio - thr) / thr) + 3.0f,
+        if (Item_AdvanceFallingDrop(self, (ratio < 90.0f) ? 3.0f : 0.20000005f * ((ratio - 90.0f) / 90.0f) + 3.0f,
                                     &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {

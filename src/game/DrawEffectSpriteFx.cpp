@@ -1105,11 +1105,10 @@ void OjamaScreen_Render(ItemObject *self) {
                     pts[k].y += 0.47f;
                 }
             } else {
-                float s = 1.4f;
                 for (k = 0; k < 4; k++) {
                     Vec *p = &pts[k];
-                    p->x *= s;
-                    p->y *= s;
+                    p->x *= 1.4f;
+                    p->y *= 1.4f;
                     p->y -= 1.32f;
                 }
             }

@@ -498,10 +498,9 @@ static inline void TickSlot(GridSlot *s, float rise) {
  * play is available. */
 void LandingGrid::Update() {
     if (IsCardPlayAvailable()) {
-        float rise = 0.3f;
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
-                TickSlot(&cells[i].slots[j], rise);
+                TickSlot(&cells[i].slots[j], 0.3f);
             }
             if (cells[i].visible > 0) {
                 cells[i].y -= 0.5f * LUTTrig_SinDeg(2.25f * cells[i].frame);
@@ -631,15 +630,13 @@ inline void JDCamera::UpdateJumpCamera() {
 inline void TimerDisplay::UpdateDigits() {
     int i;
     if (exiting == 1) {
-        float k;
 
         if (slide >= 1.0f) {
             return;
         }
-        k = -640.0f;
         slide += 0.1f;
         for (i = 0; i < 7; i++) {
-            SpriteHandle_SetPos(digits[i], k * slide + g_jumpDistanceHudPos[i * 2],
+            SpriteHandle_SetPos(digits[i], -640.0f * slide + g_jumpDistanceHudPos[i * 2],
                                 g_jumpDistanceHudPos[i * 2 + 1]);
         }
     }

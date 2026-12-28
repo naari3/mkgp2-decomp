@@ -1254,9 +1254,8 @@ void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 
 /* ==== FadeIn and the hand joint transform (0x800dabbc) ==== */
 inline void ItemObject::FadeIn(float rate) {
-    float maximum = 1.0f;
     sprite.alpha += rate;
-    if (maximum < sprite.alpha) sprite.alpha = maximum;
+    if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)

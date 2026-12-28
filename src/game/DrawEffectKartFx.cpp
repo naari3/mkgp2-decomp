@@ -3039,12 +3039,11 @@ void KartFx_ElecSparkTick(DrawEffect *effect) {
         break;
     }
     case 1: {
-        float maximum, step, current;
+        float step, current;
         current = effect->work.scaled.grow;
         step = 0.4f;
-        maximum = 1.0f;
         effect->work.scaled.grow = current + step;
-        if (maximum < effect->work.scaled.grow) { effect->work.scaled.grow = maximum; ++effect->state; }
+        if (1.0f < effect->work.scaled.grow) { effect->work.scaled.grow = 1.0f; ++effect->state; }
         break;
     }
     case 2:
@@ -3461,13 +3460,12 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
         effect->scale = 0.0f;
         ++effect->state;
     case DRAWEFFECT_STATE_RUN: {
-        float step, maximum, current;
+        float step, current;
         current = effect->scale;
         step = 0.1f;
-        maximum = 1.0f;
         effect->scale = current + step;
-        if (maximum < effect->scale) {
-            effect->scale = maximum;
+        if (1.0f < effect->scale) {
+            effect->scale = 1.0f;
             ++effect->state;
         }
         break;
@@ -3511,14 +3509,13 @@ void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     }
     {
         Vec transformed;
-        float step, maximum, current;
+        float step, current;
         Mtx44_TransformVec3(&transformed, g_drawEffectCamera.world, effect->pos);
         effect->slot.SetPositionFromVec(transformed);
         current = effect->scale;
         step = 0.1f;
-        maximum = 1.0f;
         effect->scale = current + step;
-        if (maximum < effect->scale) effect->scale = maximum;
+        if (1.0f < effect->scale) effect->scale = 1.0f;
     }
     effect->slot.SetScaleUniform(3.0f * effect->scale);
     if (effect->work.driver->effectsEnabled == 0) effect->slot.visible = 0;

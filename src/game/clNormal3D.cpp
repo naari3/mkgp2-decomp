@@ -972,12 +972,11 @@ extern "C" {
  * and Load tests its low byte. */
 
 clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
-    float defaultF = -1.0f;
 
     archive    = 0;
     sceneData  = 0;
     root       = 0;
-    frame      = defaultF;
+    frame      = -1.0f;
     animated   = 0;
     mtx        = 0;
     animMtx    = 0;
@@ -991,10 +990,10 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     count      = -1;
     boundJoint = 0;
     enabled    = 1;
-    colorR   = defaultF;
-    colorG   = defaultF;
-    colorB   = defaultF;
-    colorA   = defaultF;
+    colorR   = -1.0f;
+    colorG   = -1.0f;
+    colorB   = -1.0f;
+    colorA   = -1.0f;
     this->Load(filename, 0, useSkinModel);
 }
 }

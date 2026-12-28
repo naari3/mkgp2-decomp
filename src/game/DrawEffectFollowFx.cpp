@@ -309,15 +309,13 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
             case 0x65: {
                 float t = (group->ramp.t - 6.0f) / 6.0f;
                 if (0.0f <= t && t <= 1.0f) {
-                    float threshold;
                     Vec3_Copy(&group->children[i]->pos, &effect->pos);
-                    threshold = 0.3f;
                     group->children[i]->rot.z = 3.141592f * t;
                     group->children[i]->scale = effect->scale;
-                    if (t < threshold) {
-                        group->children[i]->scale *= t / threshold;
+                    if (t < 0.3f) {
+                        group->children[i]->scale *= t / 0.3f;
                     } else {
-                        group->children[i]->scale *= 1.0f - (t - threshold) / 0.7f;
+                        group->children[i]->scale *= 1.0f - (t - 0.3f) / 0.7f;
                     }
                     group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
                     group->children[i]->slot.SetRotationZ(group->children[i]->rot.z);
