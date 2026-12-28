@@ -1,3 +1,8 @@
+/* clMiyoshi (0x80061054..0x8006178C): a debug
+ * job that writes a made-up card. A menu picks the character, the clears of
+ * each class, used / gold / location-test flags, the wins, the mileage and
+ * the items; its last row builds g_playerData from them (Construct) and
+ * saves it to the card. Also the card command and test-word name tables. */
 extern "C" {
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
