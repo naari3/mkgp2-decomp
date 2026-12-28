@@ -14786,7 +14786,7 @@ an unrolled loop. This holds for the places marked "fakematch (unrolled)".
 ## A small function that is called where it should be expanded (2026-12-28)
 
 With automatic inlining on, a small function stays a call for a reason, and
-the reason is usually visible in the source. Eight files that needed
+the reason is usually visible in the source. Nine files that needed
 `-inline noauto`, a pragma, an assumed assertion or address order were solved
 with one of these; try them in this order:
 
@@ -14813,7 +14813,28 @@ with one of these; try them in this order:
    it calls, so `it++` on an std::list iterator weighs far more than `++it`
    and gives the same code (clMnTaskManager::Sort).
 
+### Tables and class names in the wrong order: the virtuals belong in the class
+
+A reversed file whose code agrees but whose vtables, RTTI records or class
+name strings come out in the opposite order has its virtual functions written
+outside the class. A strong function that is the class's key makes the table
+come out in the order of the SOURCE; functions written in the class (or marked
+`inline`) make it come out behind the first function that needs it, in the
+order of the code. Signs in the image: a class's functions stand behind the
+first function that uses them (a `Reset` behind the one `Init` that calls it,
+a row of destructors behind the owner's destructor), the rest class by class
+at the end. Written that way EffectSteering, CourseEnvironment
+(clMapEffect), clAreaData and mapobject turn; all four had looked like proof
+of address order. The functions come out in the order the class declares them.
+
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
+Its verdict on RTTI names is stricter than main.dol, so build before giving up.
+Still in address order (13): CardSaveData_Parser, clFloatCntSchedule, DVDLoad,
+playcamera, SpriteHandle, WarpDashMgr, clNormal3D, MnCardSys, CarBodyDamage,
+Backup, clObjCollChecker, mapeffect, Sprite. clFloatCntSchedule is probably no
+file at all: its destructors are weak copies that a dropped function of the
+file in front (clMnSetting) left; put there, the code agrees and only the
+order of the five tables does not.
 Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
 (`dont_inline`; CourseBanner::Update is 5 statements short of the limit),
 DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
