@@ -9,7 +9,7 @@
  * Built with -inline deferred, so functions are written in reverse address
  * order: the compiler emits .text (and extab) reversed, while .rodata keeps
  * parse order. That is what puts the three local {1, 1, 1} scale
- * initializers first in .rodata (SetVisibleAll4Wheels, 84_8c, 88_90), then
+ * initializers first in .rodata (SetStage, 84_8c, 88_90), then
  * the ResolveJoints strings, and the inline assert string last. */
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
@@ -204,7 +204,7 @@ void KartTireFX::AddFrontSpin(float delta) {
 void KartTireFX::AddRearSpin(float delta) {
     this->rearSpin += delta;
 }
-void KartTireFX::SetVisibleAll4Wheels(int stage) {
+void KartTireFX::SetStage(int stage) {
     this->leftStage = stage;
     this->rightStage = stage;
     if (stage == TIRE_STAGE_NORMAL) {

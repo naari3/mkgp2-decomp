@@ -8,7 +8,7 @@
 #include "game/types/clNormal3D.h"
 
 /* Which tire the wheels of one side show (KartTireFX::SetLeftStage,
- * SetRightStage, SetVisibleAll4Wheels; ItemEffectBus::Commit picks it from
+ * SetRightStage, SetStage; ItemEffectBus::Commit picks it from
  * the item effect). */
 enum KartTireStage {
     TIRE_STAGE_NORMAL = 0,
@@ -74,7 +74,7 @@ public:
     void AddSpin(float delta);
     void AddFrontSpin(float delta);
     void AddRearSpin(float delta);
-    void SetVisibleAll4Wheels(int stage);
+    void SetStage(int stage);
     void SetLeftStage(int stage);
     void SetRightStage(int stage);
     unsigned char ResolveJoints(int characterId, int mode);

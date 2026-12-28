@@ -681,7 +681,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         if (msl) { msl->x=310.0f; msl->y=180.0f; }
     } else { this->fAllDisp=0; this->mslDisp=0; }
     this->tireFX=new KartTireFX(characterId,mode,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);
-    if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
+    if (this->tireFX) this->tireFX->SetStage(0);
     this->targetPicker=new RearTargetPicker(this);
     this->itemStats=new ItemUseStats(this);
     if (this->localPlayer!=0) { this->rubDisp=new clRubDisp(); this->rubStar=new clRubStar(); }
@@ -766,7 +766,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->fAllDisp = 0;
     this->mslDisp = 0;
     this->tireFX = new KartTireFX(characterId, mode, this->wheel[0], this->wheel[1], this->wheel[2], this->wheel[3]);
-    if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
+    if (this->tireFX) this->tireFX->SetStage(0);
     this->targetPicker = 0;
     this->itemStats = new ItemUseStats(this);
     this->rubDisp = 0;
@@ -1304,12 +1304,12 @@ clNormal3D *KartDriver::GetJObjRootIfReady() {
     return root;
 }
 
-int KartDriver::SetTiresVisible(int value) {
+int KartDriver::SetTireStage(int value) {
     if (model == 0 || driver == 0) {
         return 0;
     }
     if (tireFX != 0) {
-        tireFX->SetVisibleAll4Wheels(value);
+        tireFX->SetStage(value);
     }
     return 1;
 }

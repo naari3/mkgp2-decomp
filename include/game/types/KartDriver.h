@@ -228,7 +228,7 @@ struct KartDriver {
     int SetUniformScale_4Wheels(float s);
     int SetRightTireStage(int value);
     int SetLeftTireStage(int value);
-    int SetTiresVisible(int value);
+    int SetTireStage(int value);
     struct clNormal3D *GetJObjRootIfReady();
     void RenderTimed(int mode, int context);
     int ItemStateMachine(int input, float steering, float spin);

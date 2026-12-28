@@ -1,6 +1,7 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/GameIds.h"
 #include "game/types/KartDriver.h"
+#include "game/types/KartTireFX.h"
 
 /* The item effects a kart is under (KartDriver::itemBus) and what starting and
  * ending them does to the driver. */
@@ -575,30 +576,31 @@ void ItemEffectBus::Commit(ItemEffectMask mask) {
     ITEMEFFECTBUS_ASSERT(this->actionMode >= 0);
     if (mask & ITEMFX_OIL) {
         if (!(this->mask & ITEMFX_OIL)) {
-            this->driver->SetTiresVisible(2);
+            this->driver->SetTireStage(TIRE_STAGE_OIL);
         }
     } else if (mask & ITEMFX_PUNCTURE) {
         if (!(this->mask & ITEMFX_PUNCTURE)) {
             if (this->actionMode == 1) {
-                this->driver->SetLeftTireStage(3);
+                this->driver->SetLeftTireStage(TIRE_STAGE_PUNK);
             } else {
-                this->driver->SetRightTireStage(3);
+                this->driver->SetRightTireStage(TIRE_STAGE_PUNK);
             }
         }
     } else if (mask & ITEMFX_DEKATIBI_TIYA) {
         if (!(this->mask & ITEMFX_DEKATIBI_TIYA)) {
-            this->driver->SetTiresVisible(0);
+            this->driver->SetTireStage(TIRE_STAGE_NORMAL);
         }
     } else if (mask & ITEMFX_KAKUKAKU_TIYA) {
         if (!(this->mask & ITEMFX_KAKUKAKU_TIYA)) {
-            this->driver->SetTiresVisible(1);
+            this->driver->SetTireStage(TIRE_STAGE_KAKU);
         }
     } else if (mask & ITEMFX_YUKI_GUMO) {
         if (!(this->mask & ITEMFX_YUKI_GUMO)) {
-            this->driver->SetTiresVisible(4);
+            this->driver->SetTireStage(TIRE_STAGE_SNOW);
         }
-    } else if (this->mask & 0x440038ULL) {
-        this->driver->SetTiresVisible(0);
+    } else if (this->mask & (ITEMFX_DEKATIBI_TIYA | ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE | ITEMFX_OIL | ITEMFX_YUKI_GUMO)) {
+        /* a tire effect has just ended */
+        this->driver->SetTireStage(TIRE_STAGE_NORMAL);
     }
     this->mask = mask;
 }
