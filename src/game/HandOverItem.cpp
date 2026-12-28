@@ -22,6 +22,12 @@ struct KartDriver;
 struct Vec;
 
 
+/* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
+ * until it is used; then it sways ahead of the kart for 600 frames (780 with
+ * longLife), and a second hand of the same kart ends the first one's search.
+ * Once a kart is in front (45 degrees, 70 units), the hand flies to it, takes
+ * its item (KartDriver::CancelItem) as a hit, brings it back and hands it to
+ * its own kart (GrantItemIfBounded). With nobody found it fades out. */
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
     float inv[4][4];
@@ -214,6 +220,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     }
 }
 
+/* HandOverItem_Tick (0x800FD648): the magic hand's tick (g_itemClassTable). */
 void HandOverItem_Tick(ItemObject *self) {
     HandOverWork *sub = (HandOverWork *)self->work;
 
