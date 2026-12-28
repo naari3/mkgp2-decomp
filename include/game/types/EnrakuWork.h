@@ -3,8 +3,8 @@
 
 #include "game/types/Vec.h"
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* Work area (ItemObject::work) of the Enraku item (ItemObject_Enraku.cpp);
+ * the slots are those of ItemWorkCommon. */
 typedef struct EnrakuWork EnrakuWork;
 struct EnrakuWork {
     /* 0x000 */ unsigned char pad_000[0x4];

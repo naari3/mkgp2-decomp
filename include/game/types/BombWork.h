@@ -1,8 +1,9 @@
 #ifndef GAME_TYPES_BOMBWORK_H
 #define GAME_TYPES_BOMBWORK_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* Work area (ItemObject::work) of the bomb (BombItem_Active.cpp) and the
+ * high beam (HighBeamItem.cpp): the shared ItemWorkCommon slots, with their
+ * effects from 0x4C (the bomb uses one, the high beam three). */
 struct DrawEffect;
 
 typedef struct BombWork BombWork;

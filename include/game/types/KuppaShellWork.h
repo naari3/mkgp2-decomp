@@ -3,8 +3,8 @@
 
 #include "game/types/Vec.h"
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* Work area (ItemObject::work) of the Koopa shell
+ * (ItemObject_KuppaShell.cpp); the shared slots are those of ItemWorkCommon. */
 typedef struct KuppaShellWork KuppaShellWork;
 struct KuppaShellWork {
     /* 0x000 */ unsigned char bounces;
