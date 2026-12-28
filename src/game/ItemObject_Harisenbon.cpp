@@ -200,6 +200,24 @@ void ItemObject_Tick_Harisenbon(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* The steps of the harisenbon's active state (0 is ITEM_STEP_SETUP) and of
+ * the thrown one; the thrown sub steps keep sub->phase beside them. */
+enum HarisenbonStep {
+    HARISENBON_HELD = 1,
+    HARISENBON_THROWN = 2
+};
+enum HarisenbonThrownSubStep {
+    HARISENBON_HOMING = 1,  /* homes in, lunging once its run-up animation ends */
+    HARISENBON_FALL = 2,    /* after 300 frames or a wall: drops and bounces */
+    HARISENBON_PLANTED = 3  /* at rest with a star ring until its hit entry goes */
+};
+/* The steps of a harisenbon stuck to the kart it hit. */
+enum HarisenbonBoundStep {
+    HARISENBON_BOUND_START = 0,
+    HARISENBON_BOUND_REBOUND = 1, /* slides off along the hit for a while */
+    HARISENBON_BOUND_FALL_OFF = 2 /* hops up and fades out after 10 frames */
+};
+
 /* ItemObject_Harisenbon_Tick_HeldAndHoming (0x800E55E4): harisenbon
  * held in the character's hand, then thrown. Thrown it homes in and lunges;
  * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
@@ -213,7 +231,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case HARISENBON_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -235,7 +253,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
         }
         break;
-    case 2:
+    case HARISENBON_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
@@ -248,7 +266,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             sub->phase = 0;
             self->subStep++;
             self->mode = 0;
-        case ITEM_STEP_RUN:
+        case HARISENBON_HOMING:
             switch (self->sprite.anim) {
             case 1:
                 if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -269,11 +287,11 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 RaceVoice_OnItemMove(&self->position);
             }
             if (sub->timers[0] == 0) {
-                self->subStep = 2;
+                self->subStep = HARISENBON_FALL;
                 self->mode = 0;
             }
             break;
-        case 2:
+        case HARISENBON_FALL:
             switch (self->mode) {
             case 0:
                 self->sprite.SetAnim(4, 0.0f);
@@ -285,7 +303,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 break;
             }
             break;
-        case 3:
+        case HARISENBON_PLANTED:
             switch (self->mode) {
             case 0:
                 sub->timers[0] = 900;
@@ -377,7 +395,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         if (sub->phase != 3 && Item_CheckWallCollision(self, &normal, 0) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, normal, 0xCB, 2);
             if (sub->phase == 0 || sub->phase == 1) {
-                self->subStep = 2;
+                self->subStep = HARISENBON_FALL;
                 self->mode = 0;
                 return;
             }
@@ -395,7 +413,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     self->velocity.z *= 0.8f;
                     if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         Item_Stop(self);
-                        self->subStep = 3;
+                        self->subStep = HARISENBON_PLANTED;
                         self->mode = 0;
                         return;
                     }
@@ -431,28 +449,28 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 
     Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
     switch (self->step) {
-    case 0:
+    case HARISENBON_BOUND_START:
         if (w->rebound) {
             Item_PrepareHitRebound(self, &w->offset, &w->u34.vel, &w->timers[0]);
-            self->step = ITEM_STEP_RUN;
+            self->step = HARISENBON_BOUND_REBOUND;
             self->subStep = 0;
         } else {
             Vec3_Copy(&w->u34.vel, &self->velocity);
             Item_Stop(self);
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
-            self->step = 2;
+            self->step = HARISENBON_BOUND_FALL_OFF;
             self->subStep = 0;
         }
         break;
-    case 1: {
+    case HARISENBON_BOUND_REBOUND: {
         Vec3_AddNormalizedXZ(self, &w->offset, w->u34.vel);
         if (w->timers[0] == 0) {
-            self->step = 2;
+            self->step = HARISENBON_BOUND_FALL_OFF;
             self->subStep = 0;
         }
         break;
     }
-    case 2:
+    case HARISENBON_BOUND_FALL_OFF:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             if (w->phase) {
