@@ -538,7 +538,7 @@ How it matches:
   clCSPartsRanking::Draw, "TIME ATTACK RANKING", sit after its name) and the
   text order of the page members. Within a class our members come out in
   vtable order and the target has Release, dtor, Update, IsDone, Draw;
-  `tools/text_order.json` lists the whole unit, which also moves
+  `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) lists the whole unit, which also moves
   clTaskInterface's members and 0x80157820/50/C8 back after the pages (the
   "four exports land early" problem of the earlier attempt).
 - **Code under the class actions uses the end-of-file pragma state.** One
@@ -1415,7 +1415,7 @@ GC/2.6 (checked by switching their `mw_version`), so one compiler is fine.
   deferred mode gives the reverse (the derived name first, as for the
   clFlowGpPlease/clFlowProcess pair).
 - Landed (middle lane, 2026-12-01): `src/game/clFlowGpPlease.cpp` is the
-  deferred draft with two marked fakematches. `tools/text_order.json` puts
+  deferred draft with two marked fakematches. `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) puts
   the seven inline functions after the constructor in the target's order,
   and three never-called `dynamic_cast<void *>` probes at the end of the
   file (clFlowGpPlease, clFlowProcess, clMenuNode) allocate the names in the
@@ -1781,7 +1781,7 @@ dtor; were CoinScene3D/CoinAnimScene3D). The unit took all of `data_8048E380.c`,
     table in the middle zero-filled in place.
   The only arrangements that give both orders define clCGameKP's key function
   after clCGameKPCoin's. The class declares its dtor first (key = dtor) and
-  `~clCGameKP` is defined after `~clCGameKPCoin`; `tools/text_order.json`
+  `~clCGameKP` is defined after `~clCGameKPCoin`; `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947)
   moves it back (marked fakematch, comment at the definition).
 - "clCGameKP"/"clJobRunner" come from an uncalled `clCGameKP::CheckType`
   where the strings were, "clCGameCoinBase" from an uncalled
@@ -1893,8 +1893,8 @@ both are marked FAKEMATCHes:
   probes; `dynamic_cast<clDKBirdB *>` would also allocate the derived name
   too early, `dynamic_cast<void *>` only the base's).
 - The weak base functions come out ~, Update, Draw, Unk14; the target has
-  Unk14 (0x8016A26C) first. `tools/text_order.json` moves it
-  (`tools/reorder_text.py`); `tools/extab_order.json` already puts the base
+  Unk14 (0x8016A26C) first. `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) moves it
+  (`tools/reorder_text.py` (removed 12-27: no unit needs reordering after compiling, 077e71947)); `tools/extab_order.json` already puts the base
   destructor's extab entry first.
 
 **12-27: simpler.** The base is all inline in types/clMapEffectParts.h and the
@@ -2218,7 +2218,7 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
 - clMnTaskManager::Draw keeps the real std::list view (`ListView`, the
   `it = erase(it)` copies); the other members still walk the hand-written
   DoublyLinkedList of FlowScene.h. One layout for both is the next step.
-- FAKEMATCH (`tools/data_order.json`, .rodata): the target has the
+- FAKEMATCH (`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947), .rodata): the target has the
   "clMnTaskManager" name before "clYTaskManager<clMnTaskInterface>"; every
   arrangement tried here (template dtor/ctor out of line, class defined
   late, no BCC/C34) creates the template's name first. `reorder_data.py`
@@ -2264,15 +2264,15 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   those. The target has NameCheck/name_entry.hpp right after the class
   names, so two unused `static const char *const` initializers allocate them
   at parse time (this keeps the base-relative offsets of the CardBuy
-  strings right), and `tools/data_order.json` moves clFlowCard/clFlowProcess
+  strings right), and `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) moves clFlowCard/clFlowProcess
   in front of them and clStringNode/clMenuNode/clSpriteNode behind the
   CardBuy strings. `"nsMenuUtil::clSpriteNode"` (the original emitted that
   weak table here; only the name survived) comes from a never-called static
   function's literal (the linker drops the function). All three marked
   FAKEMATCH in the source.
 - Jump tables: target order CoinWait_Update, CardEntry_Update, CardBuy_Update,
-  CardRead_Update; deferred mode gives address order. `tools/data_order.json`.
-- `tools/reorder_data.py` learned `"_align4": [names]`: the 8-alignment
+  CardRead_Update; deferred mode gives address order. `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947).
+- `tools/reorder_data.py` (removed 12-27: no unit needs reordering after compiling, 077e71947) learned `"_align4": [names]`: the 8-alignment
   guess (8-aligned start + 8-multiple block) was wrong for strings and jump
   tables that merely started on 8 here.
 - Not clang-checkable as before (the TU includes `<memory>`/MSL vector).
@@ -2383,7 +2383,7 @@ RankingCtorTables_801D286C.h are gone.
 ### nsCarBodyDamage: 20 units merged into CarBodyDamage.cpp (lane 2, landed 2026-12-01)
 
 Update 2026-12-22: the unit is NOT deferred and has no
-`tools/data_order.json` entry any more. Functions are in address order,
+`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) entry any more. Functions are in address order,
 `~clDamageAction` is inline, the two `Work` members and `Snap` are inline
 (docs/thread_tips.md, "data_order.json units, 12-22"). Where the text below
 says `-inline deferred`, reverse order or data_order, it describes the
@@ -2422,7 +2422,7 @@ compiler emits all six tables, base lists, RTTI records and names.
   there in the target too) and sit behind the Tick functions because they
   are game/C7ItemOwnersPrivate.h's .text. The spin owner's dtor is
   generated too, never referenced, and dead-stripped.
-- FAKEMATCH (`tools/data_order.json`): the class data come out as clDamage,
+- FAKEMATCH (`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947)): the class data come out as clDamage,
   Tornado, Fly, Slip, Tractor (names with clDamageAction second, records
   with clDamageAction first); the target has the derived classes in the
   opposite order and, in `.data`, clDamageAction's table between Tornado
@@ -2504,7 +2504,7 @@ How the layout came out (all from the compiler, no table payload):
   compiler names.
 
 Fakematches / tooling:
-- (Removed 2026-12-02) tools/text_order.json used to move the weak
+- (Removed 2026-12-02) tools/text_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) used to move the weak
   FadeTrack constructor (fn_80224EBC) to the end. Now FadeTrack lives in
   `game/CoinMilageFadeTrack.h` and the unit has `-sym on`: the header's
   .text section is created after the main file's, so the constructor lands
@@ -2608,10 +2608,10 @@ the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
   class's tables and names at the end of the unit; the target has
   clCarObject's base list + table before the jump tables and its names before
   CarObject_MainUpdate's string, i.e. emitted at the key definition.
-  FAKEMATCH: tools/data_order.json moves `.data`, `.rodata` and `.sdata`
-  objects back, tools/text_order.json moves the six thunks and the weak
+  FAKEMATCH: tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) moves `.data`, `.rodata` and `.sdata`
+  objects back, tools/text_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) moves the six thunks and the weak
   teSingleton destructor to their places.
-- tools/reorder_data.py now decides 8-byte alignment from the object's own
+- tools/reorder_data.py (removed 12-27: no unit needs reordering after compiling, 077e71947) now decides 8-byte alignment from the object's own
   size (st_size), not from the size with the padding after it: the 0x37-byte
   exception type string lbl_802EDAA4 started on 8 in our object, owned 0x38
   bytes and was moved onto an 8-byte boundary.
@@ -2764,7 +2764,7 @@ inline clTimeupDisp ctor).
   ~clTimeupInterface stays in the main file, right after the ctor.
 - Data: the target allocates names, records and tables as Disp (with Y and
   C), YTM, then Time (Interface base list, Time base list and table) and the
-  Interface table. Solved 2026-12-22 without `tools/data_order.json`:
+  Interface table. Solved 2026-12-22 without `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947):
   `clTimeupInterface::~clTimeupInterface()` is defined out of the class,
   not inline, right in front of the clTimeupTime constructor. That makes it
   clTimeupInterface's key function, so the class is queued when the
@@ -2805,7 +2805,7 @@ order and no `extab_order`/`text_order` entry is needed.
   `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table __vt__23clCntSchedulerInterface),
   `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor (now `clFloatCounter::~clFloatCounter`),
   `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = __dt__18clFloatCntScheduleFv.
-- `.rodata`: solved 2026-12-22 without `tools/data_order.json`. These were
+- `.rodata`: solved 2026-12-22 without `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947). These were
   two units. `clYokome.cpp` (0x80209FA4..0x8020A454) owns .rodata
   0x803C2840..0x803C2DE8: the shared speed table (`game/speed_curves.h`),
   the job names and table (the old autodata file rodata_803C2840.c), the
@@ -2831,7 +2831,7 @@ unit's copies of the interface destructors, tables and records are weak
 and are the ones the linker keeps (first unit in the link that needs
 them); clYokome's old unit, clTimeupDisp.cpp and clCpop.cpp emit copies
 that drop out. This gives the target's tables, records and names with no
-`tools/data_order.json` entry, and the text order under `-sym on`
+`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) entry, and the text order under `-sym on`
 (this file, the interface header, VHolder.h). What follows describes the
 earlier form.
 
@@ -2914,7 +2914,7 @@ autodata `data_803F56D0.c` is gone.
   `delete new std::length_error(s)`. It gives the target data and name
   order with no reorder; the linker strips it (and the weak
   ~MessageHolder only it needs).
-- FAKEMATCH (text order only): `tools/text_order.json` puts ~exception and
+- FAKEMATCH (text order only): `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) puts ~exception and
   the two what() before the `_RefCountedPtr` functions, as in the target
   (we emit them last); `tools/extab_order.json` lists the entries.
 
@@ -3088,7 +3088,7 @@ says the file is `extlib.cpp`, so the seven units became
   hand extab blocks gone.
 - `.rodata` is name, `id2`, `@181`, `@182` with 4 zero bytes after the
   17-byte name: `id2` (12 bytes) is 8-aligned in the target.
-  `tools/reorder_data.py` got an `_align8` list for that (fakematch, like
+  `tools/reorder_data.py` (removed 12-27: no unit needs reordering after compiling, 077e71947) got an `_align8` list for that (fakematch, like
   `_align4`).
 - Weak class data in non-deferred mode comes after the TU's own data, so
   `.data` and `.rodata` also need `data_order.json` entries (still
@@ -3117,7 +3117,7 @@ is `class clTestMode : public clJobRunner` (`game/types/clJobRunner.h`):
   so the unit still owns no `.rodata`. The two RTTI records were carved into
   the unit (`.sdata` 806CEF48..806CEF58, the tail of `sdata_806CEF18.c`).
 - The compiler emits the base list and table after the unit's two jump
-  tables; the target has them before. `tools/data_order.json` moves them
+  tables; the target has them before. `tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) moves them
   (marked FAKEMATCH, data order only). The jump tables got names
   (`@46`, `@1194`) for that list.
 
@@ -3206,8 +3206,8 @@ Landed by lane 2 (2026-12-01, main.dol OK): `fn_801F0CBC.cpp` now has
 `class clIntCounter : clCounterInterface { virtual ~clIntCounter(); }` with
 its destructor defined last; the hand-written table is gone. FAKEMATCH: the
 `.data`, `.rodata` and `.sdata` objects of the TU are put back into the
-target order (clEzMenu's first) by the new `tools/reorder_data.py` with
-`tools/data_order.json` (user-approved 2026-12-01). The weak
+target order (clEzMenu's first) by the new `tools/reorder_data.py` (removed 12-27: no unit needs reordering after compiling, 077e71947) with
+`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) (user-approved 2026-12-01). The weak
 clCounterInterface table is dropped at link (its copy in another TU is kept),
 so mwld zero-fills its 3 words at 0x804E5290; the remaining 9 zero words
 (0x804E529C..0x804E52C0) are NamCamFlow's three dropped weak counter tables

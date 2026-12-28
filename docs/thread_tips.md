@@ -114,7 +114,7 @@ If an inline function (e.g. an inline base dtor) gets a weak out-of-line copy in
 ## 9. TexMgr locals (group 3)
 `TexMgr_Init` is really the TexMgr ctor and `dtor_800869D0` its (inline, empty) dtor. A function with a stack TexMgr gets an extab action `02000008 800869d0` covering only the code after TexMgr_Init. Model it as `struct TexMgr { char data[0x230]; TexMgr(); ~TexMgr() {} };` declared in a `{ }` block starting where TexMgr_Init was called, and rename `__ct__6TexMgrFv`→`TexMgr_Init`, `__dt__6TexMgrFv`→`dtor_800869D0` (list dtor_800869D0 in extab_order as a dead weak copy).
 - (G3) Float register numbering off by a swap (f1/f2) even though every expression variant compiles the same? Try float literals (`1.0f`) instead of `extern const float lbl_806Dxxxx` — literals allocate differently; postprocess_sdata2 maps them back. Fixed 3 TrophyFx fns in ResultFx.c.
-- (G3) TU owns switch tables in .data at a 4-byte boundary AND carries weak inline copies (shared dtors)? DATA_ALIGN4_TUS drops .comment and breaks weak flags ("multiply-defined"). Add it to DATA_ALIGN4_WEAK_TUS instead (tools/postprocess_data_align4_keep_comment.py, after PR #206 merges).
+- (G3) TU owns switch tables in .data at a 4-byte boundary AND carries weak inline copies (shared dtors)? DATA_ALIGN4_TUS drops .comment and breaks weak flags ("multiply-defined"). Add it to DATA_ALIGN4_WEAK_TUS instead (tools/postprocess_data_align4_keep_comment.py (removed 12-27, ff30fb962), after PR #206 merges).
 - (G3) `neg r0,r3; or r0,r0,r3; srwi. r0,r0,31` before a branch = `if (!(((unsigned)(-(int)p | (int)p)) >> 31))` (CW didn't fold a bool-ish helper).
 
 ## MusyX (0x80298988..0x802BD07C) tools (group 8)
@@ -2052,7 +2052,7 @@ the literals compile to the same code but reach .sdata2 in another order.
 
 ### A dol that is 0x20 short after turning labels into literals
 
-`tools/data_order.json` names anonymous objects by their `@N` number. New
+`tools/data_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947) names anonymous objects by their `@N` number. New
 literals in the file renumber them (game/extlib.cpp: the two assert strings
 went from `@183`/`@184` to `@181`/`@182`), the reorder step then finds no run
 and silently leaves the object as compiled. Symptom: every function matches,
@@ -3158,7 +3158,7 @@ sits in front of the first function's own constants is a dropped function.
   initialisers again, the pool is the unit's own and all 90 labels are
   literals; the .rodata day/variant templates come before the RTTI names
   as in the target, the clTestMode base list before the jump tables
-  (tools/data_order.json no longer lists the unit), and the named RTTI
+  (tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) no longer lists the unit), and the named RTTI
   copies are gone. As named file-scope copies the templates had kept the
   pool order but SpeakerTest's copy was scheduled above `stmw`. The status
   line "   %02d ..." still needs a FAKEMATCH: under deferred a static is
@@ -3401,7 +3401,7 @@ linker removes it from .text and only the constants remain.
 - The destructor has an exception-table entry (the first of the old
   extlib.cpp range); dtk reports "Mismatched splits for extabindex" until
   the new unit gets that pair.
-- tools/data_order.json and docs/notes/rtti_classes.* name the unit of a
+- tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) and docs/notes/rtti_classes.* name the unit of a
   table: update them when a table moves.
 
 ## Small things from 2026-12-18
@@ -3742,8 +3742,8 @@ Left, with what was found:
   always before later file-scope ones; when a unit's functions sit
   between, move the tables above them.
 - New literals shift the @N numbers: run
-  `python3 -I tools/fix_at_keys.py --shift src/...` (keys right at HEAD)
-  or `python3 -I tools/fix_at_keys.py src/...` (places data keys by
+  `python3 -I tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) --shift src/...` (keys right at HEAD)
+  or `python3 -I tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) src/...` (places data keys by
   offset in the target object, extab keys by extab_renumber), then check
   with `tools/extab_renumber.py`. A data_order.json entry names such a key:
   a wrong key shows up as a .rodata size change.
@@ -3878,7 +3878,7 @@ the HEAD compile), not only the function you are looking at.
   and the five `g_jointName*` pointers named 104 `lbl_802EAxxx` strings in
   address order, so they are literals now: the tables moved up to where the
   strings stood (with the 120-byte .data block that precedes them), then
-  `python3 -I tools/fix_at_keys.py --shift` and extab_renumber. A string
+  `python3 -I tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) --shift` and extab_renumber. A string
   two tables name twice is still one object (the compiler reuses equal
   literals).
 - Not done: the 17 strings the functions use (`item_bazooka*`, the jobj.h
@@ -4028,7 +4028,7 @@ where the source needs an object (KartMovement `*(const volatile float
     carry a `global:` prefix). In a unit without `-inline deferred` a
     plain static helper keeps its own extab entry in the object, so the
     entries of every function after it move: match by function instead
-    (`python3 -I tools/extab_remap_by_function.py build/GNLJ82/src/game/X.o
+    (`python3 -I tools/extab_remap_by_function.py (removed 12-27: the build names these objects itself, 23061bb2a) build/GNLJ82/src/game/X.o
     build/own_pool/game__X.o src/game/X.cpp` prints old key, new key).
   - clMnLabel.cpp (landed 12-22): the pool opens with 1.0/0.0 from
     `Tween_Set(c, 1, 1.0f, 1.0f)` / `(c, 1, 0.0f, 0.0f)` that the code
@@ -4088,7 +4088,7 @@ where the source needs an object (KartMovement `*(const volatile float
   - CarBodyDamage.cpp (landed 12-22): `(float)sin(0.08975979f)` folds to a
     double constant; `float half = 0.08975979f; sin(half)` pools the float.
     Its normal build object is reordered after compiling, so json keys are
-    renumbered from two raw compiles: tools/rename_keys_by_place.py.
+    renumbered from two raw compiles: tools/rename_keys_by_place.py (removed 12-27: the build names these objects itself, 23061bb2a).
   - CardPrinterChecker_Draw.c: the target creates each call's float
     arguments before its format string ("200" before "%s", "156 76" before
     "RPS:", "284" before "%02x"); the compiler here makes the string first.
@@ -4390,7 +4390,7 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   - a new unit needs its renames moved by hand: extab_renumber.py only
     writes the @etb/@eti keys of the new block; the function renames of the
     old block stay behind and the link fails with undefined symbols. Move
-    the lines (text edit), then `tools/fix_at_keys.py` for both units.
+    the lines (text edit), then `tools/fix_at_keys.py` (removed 12-27: the build names these objects itself, 23061bb2a) for both units.
 - **CarBodyDamage: entry removed (12-22).** The unit is not deferred: its
   functions are written in address order (the extab order is the address
   order, which both forms give). clDamageAction's destructor is inline: its
@@ -5192,7 +5192,7 @@ prints all of it for a unit.
   named arrays that only fixed that order went away once the classes were in
   their headers in the right order.
 - After such a change every `@N` key of the unit in
-  tools/extab_user_renames.json is stale and tools/fix_at_keys.py refuses the
+  tools/extab_user_renames.json is stale and tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) refuses the
   unit. Rebuild the non-extab keys by place (same section and offset in the
   compiled object and in build/GNLJ82/obj), then run extab_renumber. A stale
   `extern:` key for a .bss object leaves a second copy in .bss and shifts
@@ -6205,7 +6205,7 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   in the unit's entry (a declared-only constructor: `"__ct__5Vec3cFv":
   "__ct__14SpecialFaceVecFv"`); then, for EVERY unit that includes the
   changed header, `tools/extab_renumber.py <unit> --write` and
-  `tools/fix_at_keys.py <unit>`. The inline destructor changes the
+  `tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) <unit>`. The inline destructor changes the
   compiler's numbering of the unit's `@N` literals and tables, the old keys
   then name the wrong objects and main.dol grows in .sdata2: that, not the
   destructor, is why TornadoEffect.c said the header "does not build to the
@@ -6341,7 +6341,7 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   scalar `extern const float` objects of its own any more.
 - Checking only the functions is not enough for either change: both moved
   `@N` numbers. In clEzMenu the two RTTI base lists and four RTTI names are
-  keyed by `@N` in tools/extab_user_renames.json; tools/fix_at_keys.py
+  keyed by `@N` in tools/extab_user_renames.json; tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a)
   skipped the unit ("has no @N in the raw object") and the keys had to be
   shifted by hand (+8), otherwise the vtables come out in another order
   (154 bytes differ, far from the unit). New pool literals need keys too.
@@ -6429,7 +6429,7 @@ clCGameDemoDN.cpp took the real vector with no other change (two renamed
 destructors). clCpop.cpp (TextRow's `PtrVec<TextManager *>`) also matches
 function for function with `std::vector`, but as an MSL unit it emits 0x10
 more bytes of .sdata and 0x10C more of .sdata2 than the target and
-tools/fix_at_keys.py cannot follow its `@N` labels (they move by 400 and
+tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) cannot follow its `@N` labels (they move by 400 and
 459); it was left on types/PtrVec.h, which TextRow.h and
 clCSSceneAccoladeTA_types.h (clCSSceneAccoladeTA.cpp) still use.
 
@@ -6457,7 +6457,7 @@ change needed, for the next stand-in that turns out to be an MSL class:
   fails with "multiply-defined ... sqrtf". Move such a unit to
   `DATA_ALIGN4_WEAK_TUS` (done for clFlow, ItemSelect, ContinueSceneTick).
 - The new header renumbers every `@N` of the unit. `python3 -I
-  tools/fix_at_keys.py --place HEAD src/...` compiles the HEAD version and
+  tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) --place HEAD src/...` compiles the HEAD version and
   today's and moves each key to the object at the same section, offset and
   size; it placed 112 of 118 units in one go. For the rest:
   `extab_renumber.py --write`, `fix_at_keys.py`, then
@@ -6739,7 +6739,7 @@ literals. Writing them as literals (26 labels, values from the image:
   among the unit's functions and the vector constructor at the end is a
   `-sym on` unit; without the flag the constructor follows its first user.
 - Units that include a header which starts to include `<vector>` get other
-  `@N` numbers: `python3 -I tools/fix_at_keys.py --place HEAD <src>` for
+  `@N` numbers: `python3 -I tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) --place HEAD <src>` for
   each (it compares with the committed build; run it BEFORE
   extab_renumber touches the block, or restore the block from HEAD first),
   then `extab_renumber.py --write`. Here: TaMode_FrameUpdate,
@@ -7065,7 +7065,7 @@ Checked 12-28 (lane 2): the accessors below (`MenuInput_Get`, `RankLog_Get`,
   every unit's object is the same.
 - Each accessor has its own header (the MenuInput.h note applies: an
   inline in a widely included header renumbers the @N names of every
-  includer, so run tools/fix_at_keys.py on the users).
+  includer, so run tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) on the users).
 - The headers declare the class with `struct T;`, which C and C++ units
   both take, and the global inside `extern "C"`; a unit's own
   `extern T *g_x;` next to it is accepted.
@@ -7108,7 +7108,7 @@ Found with a plain scan of runs of two to four statements that repeat in
 three or more files, with the leading object variable taken as a
 placeholder. Each site was tried alone, compiled, and kept only when the
 unit's .text bytes stayed the same (objcopy -j .text against the build
-before), then tools/fix_at_keys.py on the users and a full link:
+before), then tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) on the users and a full link:
 
 - `DrawEffect_UpdateSlotRotScale(e)` (game/DrawEffectSlotInline.h):
   VfxSlot_SetRotationZ (now `VfxSlot::SetRotationZ`) + VfxSlot_SetScaleUniform (now `VfxSlot::SetScaleUniform`) on the effect's slot, 25
@@ -7948,7 +7948,7 @@ const pointer / const reference / value for parameters and locals):
 | BootDispatcher.cpp without its file-wide pragma | 226 | 19 lines, all in BootDispatcher(): `BackupData *const calibration` gives the kept config address; the error block's constants (`li r4, 1` before `li r0, 99`) and one `srwi` against `rlwinm` in the camera option stay |
 | CardCreate_Page SwitchTest_Page, no pragma | 1800 | 12 lines, registers only: three raw locals (the accelerator one is `phase`), clamped, then `int steer = ds / 64;` and so on in the same block. The divisions stay in place, but raw and divided steer and brake get two registers each where the target has one |
 
-`tools/helpers/rekey.py SRC...` carries a unit's `@N` keys over such an edit
+`tools/helpers/rekey.py (removed 12-27: the build names these objects itself, 23061bb2a) SRC...` carries a unit's `@N` keys over such an edit
 when fix_at_keys.py skips the unit: it compiles HEAD's source and the tree's
 and pairs the numbered symbols by section and offset.
 
@@ -8123,7 +8123,7 @@ o->fx = 0;` (13, 5 files).
 - The inline was first added to game/MenuInput.h itself. Every raw
   object stayed the same, but FlowScene.h and other headers include
   MenuInput.h, so the @N names of about 80 units moved, and after
-  tools/fix_at_keys.py on all of them the image still linked 2 KB short
+  tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) on all of them the image still linked 2 KB short
   (2020 data keys misplaced). Do not add an inline to a header that
   other headers include: give it a header of its own that only the
   users include. With that the usual fix_at_keys / data_key_check /
@@ -8237,7 +8237,7 @@ o->fx = 0;` (13, 5 files).
   unit and a header; compare extab, not only .text. Not tried:
   clFlowCard.cpp, clMnCardT01.h (other lane), the written-out reads in
   CardCreditFlow.cpp and RaceHudDraw.cpp, clCSSceneAccoladeTA_types.h.
-- After header changes of this kind tools/fix_at_keys.py can skip a unit
+- After header changes of this kind tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) can skip a unit
   ("would lose", "has no @N in the raw object"). Then run
   `tools/data_key_check.py --write`, rebuild, repeat until `fixable 0`,
   and `tools/extab_renumber.py --write UNIT` for the units it calls
@@ -8367,7 +8367,7 @@ unit alone, keep it when every section hash is the same":
   mapobject, mapeffect, clRBSatellite, KartTireFX, clFlowChara and the
   rest of PodiumPose, clPCFruit, clDKOstrich, MapEffectFA.
   After such a step the unit's @N keys are stale and the build stops in
-  postprocess ("symbols not found"): run tools/fix_at_keys.py first.
+  postprocess ("symbols not found"): run tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) first.
 - An inline that repeats a real function of the same file word for word
   is the real function inlined: sprite/Sprite.cpp `PreloadParams` was
   `SpriteAnimData_Preload` (its result unused), CoinSystem.c
@@ -8441,7 +8441,7 @@ unit alone, keep it when every section hash is the same":
   (1), clCGameDK.cpp (1), clCGameDN.cpp (1), clCGameMR.cpp (1),
   clGameBattle.cpp (1), nokonoko/NokoNoko.cpp (1),
   objview/Item_MameBlock.c (2).
-- After such a batch run tools/fix_at_keys.py twice: clCGameDK.cpp was
+- After such a batch run tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) twice: clCGameDK.cpp was
   left with five extab keys on .sdata2 objects after the first pass
   (extab_renumber reported RISKY) and was repaired by the second.
 
@@ -8490,7 +8490,7 @@ unit alone, keep it when every section hash is the same":
   caller's own `i`; as an inline it only matches when `i` is passed in
   by reference, which is no better than the macro, so it stays.
 - The section hashes of the object are equal, but main.dol differs until
-  the unit's @N keys are refreshed (tools/fix_at_keys.py): an inline
+  the unit's @N keys are refreshed (tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a)): an inline
   function shifts the anonymous numbering where a macro does not.
 
 ## A pointer local keeps a float in memory where `&x` does not (12-24 20:28Z, fable thread)
@@ -8868,7 +8868,7 @@ The same `Tuned` is in clEnemyThink.cpp and clEnemyRunInterface.cpp (lane
   pointer is worse than the one with a reference result (64 against 51).
 - **After removing a helper, a local or a literal, the unit's `@N` keys are
   stale even though main.dol still matches.** Three tools, in this order,
-  on the changed units: `python3 -I tools/fix_at_keys.py UNIT...`, then
+  on the changed units: `python3 -I tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) UNIT...`, then
   `python3 -I tools/data_key_check.py --write UNIT...` (rebuild, repeat
   until `fixable 0`; baseline `misplaced 7`), then `python3 -I
   tools/extab_renumber.py --write UNIT...`, and a clean build. This batch
@@ -8948,14 +8948,14 @@ A look at every `#pragma` in src/game that has no fakematch mark above it.
 SOLVED 12-27 20:10Z: clEzMenu's table is 0x18 long. The three words behind it
 that were declared as pure slots are the dropped clCounterInterface table,
 which mwld fills with zeros in place, so the order MWCC gives was right all
-along and tools/data_order.json is gone. What follows is kept for its
+along and tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) is gone. What follows is kept for its
 measurements.
 
 UPDATE 12-25 17:30Z: the unit is built with `-inline deferred` and its source
 runs the other way round (constructor first, the PMF table's functions
 last). With that, extab, .rodata, .sdata, .sdata2 and .data come out in the
 target's order by themselves, `virtual void Destroy() { delete this; }` in
-the class included. One thing is left in tools/data_order.json: the dropped
+the class included. One thing is left in tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947): the dropped
 clCounterInterface table, which the target has behind clIntCounter's. The
 measurements below were made without `deferred`; the rules hold, the "does
 not fit yet" part is answered except for that table. Checking the direction
@@ -8979,7 +8979,7 @@ clEzMenu.cpp lost its stand-ins (types/clIntCounter801F.h with a keyed
 `~clIntCounter` and a `Holder801F2724` class renamed to std::auto_ptr's
 destructor). It now has the counters' destructors inline like every other
 unit, and a constructor the linker dropped, defined after `~clEzMenu`.
-The data order (tools/data_order.json) is still moved; this is what was
+The data order (tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947)) is still moved; this is what was
 measured about it (GC/2.6, no `-inline deferred`, `-sym on -RTTI on`).
 
 12-27: with `-inline deferred` the tables come out right when the dropped
@@ -9403,7 +9403,7 @@ Method, ten minutes: copy the source without the stand-in, compile it
 (/tmp scratch), compare the two objects' .rodata string by string. Strings
 that only moved point at a helper defined elsewhere in the file; strings
 that are missing and stand 4-aligned at the end are type names of weak
-tables. `tools/fix_at_keys.py --rank HEAD~1 <src>` afterwards, the
+tables. `tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) --rank HEAD~1 <src>` afterwards, the
 numbering of every literal shifts.
 
 ## A type-info name ahead of the unit's strings means -inline deferred, source reversed (12-24, fable thread)
@@ -9535,7 +9535,7 @@ of every string the unit's functions use (.rodata 0x8032CF94, ahead of
 is the general rule at work: an initialiser's strings are written when it
 is parsed, a function's when it is generated, and a deferred unit generates
 nothing until the whole file is parsed. After such a move the `@N` keys
-shift: `tools/fix_at_keys.py --rank HEAD <src>`, then
+shift: `tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a) --rank HEAD <src>`, then
 `tools/extab_renumber.py --write <src>` (reorder_extab.py fails with a
 KeyError until then).
 
@@ -9748,7 +9748,7 @@ file with the unit's command line and dump .sdata2):
   unit's anonymous `@N` .sdata2 objects to the shared pool's labels by
   value, so `45.0f` links to lbl_806DA4FC as it is. (A value that the pool
   holds twice is the case to check.) The `@N` extab keys of the unit do go
-  stale, since each literal takes a number: `python3 -I tools/fix_at_keys.py
+  stale, since each literal takes a number: `python3 -I tools/fix_at_keys.py (removed 12-27: the build names these objects itself, 23061bb2a)
   --rank HEAD <src>` and `tools/extab_renumber.py --write <src>`.
 - What plain code needed once elimination was on, all found by compiling the
   function without the pragma and looking at each place the target computes
@@ -10185,7 +10185,7 @@ unit in front, clCSSceneAttract.cpp, which uses `std::list<SprInst>` and
 emits both itself (its copies were dropped at link time, as duplicates of the
 hand-written ones). Moving the split boundary behind them (text, extab,
 extabindex), deleting the copies, adding the two names to the attract
-unit's entries in tools/text_order.json and tools/extab_order.json and
+unit's entries in tools/text_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) and tools/extab_order.json and
 running `extab_renumber.py --write` on both units matched at once. Signs to
 look for: a library-shaped function (list or vector code) at one end of a
 unit that the unit never calls, a rename line for the same mangled name in
@@ -10855,7 +10855,7 @@ main this way (fixed by 9498af9a3).
   extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
   edit), or map each `@N` of the HEAD raw object to the new raw object by
   (section, offset, size) and rename the keys as a text edit
-  (tools/rename_keys_by_place.py prints that map from two raw objects).
+  (tools/rename_keys_by_place.py (removed 12-27: the build names these objects itself, 23061bb2a) prints that map from two raw objects).
 - clCGameMR .sdata2 0x806D7278..0x806D7300 (landed): the pool starts with
   the RTTI name "clCGame" (0x806D7278), which other units' type_info in
   autodata .sdata read, so its `@N` key becomes `global:lbl_806D7278`
@@ -11862,7 +11862,7 @@ What it took:
   written by hand). With the real template members this solves itself.
 - The weak copies of `std::exception`/`logic_error`/`length_error` (vtables,
   RTTI, base lists, destructors) that another unit owns in the target are
-  emitted here as well; mwld drops them, but tools/data_order.json and
+  emitted here as well; mwld drops them, but tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) and
   tools/extab_order.json must list them, or the whole reorder is skipped.
   The unit needs `"__nwa__FUl": "AllocArray"` (`_MSLstring` uses new[]).
 - Stand-ins for MSL types in game headers clash with the real headers
@@ -12399,14 +12399,14 @@ car.cpp's text order needs no table any more (113 entries gone). What did it:
   exceptions off` inside its body and `reset` after it.
 - The @N keys moved: `at_label_remap.py snapshot` on the old tree, then
   `apply --write` (139 keys; it edits the json as text).
-- tools/reorder_text.py moves functions inside one .text only, so it cannot
+- tools/reorder_text.py (removed 12-27: no unit needs reordering after compiling, 077e71947) moves functions inside one .text only, so it cannot
   be combined with `-sym on`; its docstring's example (clEnemyHitPosture,
   inline copies coded after the deque members but generated before them) is
   the same pattern and worth the same reading.
 
 ## car.cpp data order: what the target's tables say (12-24, lane 1)
 
-Still declared (tools/data_order.json). Two readings checked:
+Still declared (tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947)). Two readings checked:
 
 - The target writes clCarObject's class data (base list, vtable, RTTI names
   "clCarObject", "clItemBoxResponder") before MainUpdate's string and the
@@ -12879,7 +12879,7 @@ With `labels.at(n)->SetPos(ax + offs[n][0], ...)` two of the three match, which
 had made that form look proven.
 clPlaneHitManager::Raycast: two loads through a pointer that moves between them
 stay in variables of their own, where a `(double)` cast was needed before.
-`tools/helpers/rekey.py` compiles HEAD's version with HEAD's headers since then,
+`tools/helpers/rekey.py` (removed 12-27: the build names these objects itself, 23061bb2a) compiles HEAD's version with HEAD's headers since then,
 so it also carries the keys over a header change.
 
 ## `-inline deferred,noauto` plus one `auto_inline on` helper: the unit was probably automatic
@@ -12941,7 +12941,7 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
 
 ## clCSSceneAttract: the text order comes out by itself (12-25 17:35Z)
 
-The 98 names in tools/text_order.json are gone (the file is `{}`; no unit has
+The 98 names in tools/text_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) are gone (the file is `{}`; no unit has
 a declared text or extab order any more). What it took: `-sym on`,
 clTaskInterface's four members written in its class body in the header, and
 one function that the linker drops, defined last (so generated first), that
@@ -14028,7 +14028,7 @@ CardData_InitDefaults' run of twelve `items[k] = 1` is a walked pointer,
   the tables it has just named, and takes section and offset for the rest
   (not in .sdata2, where dropped weak constants shift the offsets). Matched
   data in the report: 85.20 %, no unit lower than with the hand keys.
-  clEzMenu.cpp keeps one key because tools/data_order.json names the object.
+  clEzMenu.cpp keeps one key because tools/data_order.json (removed 12-27: no unit needs reordering after compiling, 077e71947) names the object.
   Notes in this file about fix_at_keys.py, rekey.py, helpers/remap or
   renumbering keys are history.
 

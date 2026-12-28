@@ -107,8 +107,8 @@ as a reference and for local experiments only.
   2.6 has no per-member explicit instantiation (`template X<T>::~X();` is
   "illegal explicit template instantiation"; a class instantiation puts
   every member in the first pass). The unit therefore uses a marked
-  fakematch post-process, `tools/reorder_text.py`: it moves whole functions
-  of the compiled object into the order declared in `tools/text_order.json`
+  fakematch post-process, `tools/reorder_text.py` (removed 12-27: no unit needs reordering after compiling, 077e71947): it moves whole functions
+  of the compiled object into the order declared in `tools/text_order.json` (removed 12-27: no unit needs reordering after compiling, 077e71947)
   (bytes of every function untouched; relocations, symbol values and
   unrelocated cross-function branches remapped). It runs from
   `tools/postprocess_extab_user.py` before `reorder_extab.py`.
