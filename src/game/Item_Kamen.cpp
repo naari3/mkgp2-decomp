@@ -239,11 +239,11 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-static inline void PlaySE(ItemObject *self) {
+static void PlaySE(ItemObject *self) {
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
 }
 
-static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
+static void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     float m2[4][4];
     Mtx_TransposeToMtx44(m2, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
