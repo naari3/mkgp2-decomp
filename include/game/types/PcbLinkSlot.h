@@ -134,7 +134,7 @@ typedef struct PcbSyncSnapshot {
     /* 0x00 */ union {
         unsigned short value;
         struct { BITFIELDS3(unsigned short upper:5, unsigned short track:7, unsigned short lower:4) } half;
-        struct { BITFIELDS2(unsigned char phase:5 /* of a race; menus: 1 */, unsigned char trackHigh:3) BITFIELDS4(unsigned char upper:4, unsigned char option:1, unsigned char mode:2, unsigned char lower:1) } bytes;
+        struct { BITFIELDS2(unsigned char phase:5 /* of a race; menus: 1 */, unsigned char trackHigh:3) BITFIELDS4(unsigned char upper:4, unsigned char reverse:1 /* the course vote */, unsigned char cc:2 /* enum CcClass, the class vote */, unsigned char lower:1) } bytes;
     } choice;
     /* 0x02 */ struct { BITFIELDS2(unsigned char ready:1 /* race start */, unsigned char rest:7) } start;
     /* 0x03 */ unsigned char pad_03;

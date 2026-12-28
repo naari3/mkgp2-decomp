@@ -418,7 +418,7 @@ void DebugOverlay_DumpPcbState(void)
 /* Takes the host's course choice (message 4). */
 int SyncSlot_ApplyCourseChoice(void) {
     CourseSelectEntry *entry = GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
-    SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.option);
+    SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.reverse);
     g_syncCupId = PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value);
     return 1;
 }
@@ -1059,7 +1059,7 @@ static inline void PCBComm_PeersReady(int role, unsigned char *ready)
     }
 }
 
-static inline void CountModeVotes(PcbLinkSlot *peer, int *votes, int role)
+static inline void CountClassVotes(PcbLinkSlot *peer, int *votes, int role)
 {
     int i;
     for (i = 0; i < 3; ++i) votes[i] = 0;
@@ -1077,7 +1077,7 @@ static inline void CountTrackVotes(PcbLinkSlot *peer, int *votes, int role)
             ++votes[peer->info.round.round];
 }
 
-static inline void CountOptionVotes(PcbLinkSlot *peer, int *votes, int role)
+static inline void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
 {
     int i;
     for (i = 0; i < 2; ++i) votes[i] = 0;
@@ -1104,11 +1104,18 @@ static inline void MarkUsedCharacters(PcbLinkSlot *peer, unsigned char *used, in
             used[peer->info.display.character] = 1;
 }
 
+/* The host's (or, with role 0 and no host slot, the local) sync snapshot
+ * for the step the linked cabinets are at, once all peers are ready: after
+ * the class select the class most voted for, after the character select a
+ * random seed, after the VS course select the course and reverse votes,
+ * the common item of the players' cards, a random start position for each
+ * cabinet of this role and two characters nobody chose. 0 when there is no
+ * snapshot to fill. */
 int PCBComm_ComputeSyncState(void)
 {
     int trackVotes[16];
-    int modeVotes[3];
-    int optionVotes[2];
+    int classVotes[3];
+    int reverseVotes[2];
     unsigned char usedPositions[LINK_PCBS];
     int positionCount;
     int characterCount;
@@ -1126,33 +1133,33 @@ int PCBComm_ComputeSyncState(void)
     PCBComm_PeersReady(g_localPcbRole, &ready);
     if (ready == 1) out->scene = g_currentSceneState;
 
-    if ((int)out->scene == 12) {
-        CountModeVotes(g_pcbLinkSlots, modeVotes, g_localPcbRole);
+    if ((int)out->scene == FLOW_CLASS + 1) {
+        CountClassVotes(g_pcbLinkSlots, classVotes, g_localPcbRole);
         winner = 0;
         for (i = 1; i < 3; ++i)
-            if (modeVotes[i] > modeVotes[winner]) winner = i;
-        out->choice.bytes.mode = winner;
+            if (classVotes[i] > classVotes[winner]) winner = i;
+        out->choice.bytes.cc = winner;
         out->commonItem = -1;
     }
-    if ((int)out->scene == 14) {
+    if ((int)out->scene == FLOW_CHARA + 1) {
         out->randomSeed = rand() % 100;
         out->commonItem = -1;
     }
-    if ((int)out->scene == 26) {
+    if ((int)out->scene == FLOW_COURSE_BT + 1) {
         int winner = 0;
         CountTrackVotes(g_pcbLinkSlots, trackVotes, g_localPcbRole);
         for (i = 0; i < 16; ++i)
             if (trackVotes[i] > trackVotes[winner]) winner = i;
         PCB_CHOICE_SET_TRACK(out->choice, winner);
     }
-    if ((int)out->scene == 26) {
+    if ((int)out->scene == FLOW_COURSE_BT + 1) {
         int winner = 0;
-        CountOptionVotes(g_pcbLinkSlots, optionVotes, g_localPcbRole);
+        CountReverseVotes(g_pcbLinkSlots, reverseVotes, g_localPcbRole);
         for (i = 0; i < 2; ++i)
-            if (optionVotes[i] > optionVotes[winner]) winner = i;
-        out->choice.bytes.option = winner;
+            if (reverseVotes[i] > reverseVotes[winner]) winner = i;
+        out->choice.bytes.reverse = winner;
     }
-    if ((int)out->scene == 26 && out->commonItem == -1) {
+    if ((int)out->scene == FLOW_COURSE_BT + 1 && out->commonItem == -1) {
         CardPointers cards = { 0, 0, 0, 0 };
         unsigned char usedCharacters[CHARA_COUNT];
         CardRow *card = g_pcbCardSnapshots;
@@ -1201,8 +1208,8 @@ int PCBComm_SendToAllPeers(void)
     for (i = 0; i < LINK_PCBS; i++) {
         PcbLinkSlot *peer = &g_pcbLinkSlots[i];
         if (peer->primary == 0) continue;
-        if (scene != 6 && scene != 7 && scene != 8 &&
-            scene != 48 && scene != 49 && scene != 50) {
+        if (scene != FLOW_FIGURE && scene != FLOW_ENTRY && scene != FLOW_ENTRY + 1 &&
+            scene != FLOW_FIGURE_BT && scene != FLOW_ENTRY_BT && scene != FLOW_ENTRY_BT + 1) {
             if (g_localPcbRole <= 1 || peer->hdr.bytes.head.role != g_localPcbRole) {
                 if (peer->flags.byte.received == 0) continue;
             } else {

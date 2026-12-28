@@ -606,7 +606,7 @@ int clFlowCourse::Update() {
         }
         if (this->nextFlow != -1) {
             this->selected = PCB_CHOICE_TRACK(SyncSlot_GetRecv()->choice.value);
-            this->reverse = SyncSlot_GetRecv()->choice.bytes.option;
+            this->reverse = SyncSlot_GetRecv()->choice.bytes.reverse;
             CoursePulse *pulse = this->pulse;
             if (pulse) {
                 if (this->reverse == 0) {
