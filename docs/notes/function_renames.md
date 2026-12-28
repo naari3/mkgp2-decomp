@@ -5363,3 +5363,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `SuikaBallObj_UpdatePhysics` -> `SuikaBallObj::UpdatePhysics` (0x801240E4, SuikaBallObj.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `SpecialFace_BuildPlaneAndEdges` -> `SpecialFaceNative::BuildPlaneAndEdges` (0x8007BB08, clPlaneHitManager.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `ItemBoxDebris_Draw` -> `DebrisBurst::Draw` (0x8005DB3C, clItemBox.cpp): member instead of a free function taking the object.
