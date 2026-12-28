@@ -860,7 +860,7 @@ int BootPCBCheck_Display(void)
     }
     DrawText(g_bootPcbCheckDisplay, 0xE, 0x18, 7, 1.0f, "LINK");
     DrawText(g_bootPcbCheckDisplay, 0x24C, 0x18, 7, 1.0f, "%02d", g_bootPcbCheckFrames / 60);
-    DisplayContext_Flush(g_bootPcbCheckDisplay);
+    g_bootPcbCheckDisplay->Flush();
     return 1;
 }
 

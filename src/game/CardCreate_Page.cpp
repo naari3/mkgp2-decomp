@@ -1377,7 +1377,7 @@ int clTestMode::Update()
 void clTestMode::Draw()
 {
     UI_PageDispatcher((TestPage *)this, TESTPHASE_DRAW);
-    DisplayContext_Flush(this->displayCtx);
+    this->displayCtx->Flush();
 }
 extern "C" {
 

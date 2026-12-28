@@ -4420,3 +4420,5 @@ Same day, sources:
 | 0x801DE15C | `clEnemyParam4Player_Release` | `Release__19clEnemyParam4PlayerFv` |
 | 0x801DE1B0 | `clEnemyParam4Player_Get` | `Get__19clEnemyParam4PlayerFv` |
 | 0x801FE3B4 | `clMnSetting_SetCup` | `SetCup__11clMnSettingFi` |
+| 0x801DAF38 | `TextRenderer_DrawEntry` | `DrawEntry__14DisplayContextFP9TextEntry` |
+| 0x801DB278 | `DisplayContext_Flush` | `Flush__14DisplayContextFv` |

@@ -227,7 +227,7 @@ static inline void Miyoshi_DrawMenu(DisplayContext *context) {
         DrawText(context, 14, y, 7, 1.0f, "*");
     }
     Miyoshi_EnsureContext();
-    DisplayContext_Flush(g_displayContext);
+    g_displayContext->Flush();
 }
 void clMiyoshi::Draw() {
     Miyoshi_EnsureContext();

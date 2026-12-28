@@ -17,7 +17,7 @@ typedef struct TextEntry {
 enum DisplayTextLimit { DISPLAY_TEXT_ENTRIES = 128 };
 
 /* The debug text console (0xD8 bytes): the OS
- * font buffer, the text entry table and the GX state DisplayContext_Flush
+ * font buffer, the text entry table and the GX state Flush
  * saves and restores around drawing it. */
 typedef struct DisplayContext DisplayContext;
 struct DisplayContext {
@@ -31,6 +31,12 @@ struct DisplayContext {
     /* 0x0C8 */ unsigned int scissor[4];
     DisplayContext();
     ~DisplayContext();
+    void DrawGlyph(TextEntry *entry, int s, int t, int dx, int dy);
+    void DrawEntry(TextEntry *entry);
+    /* An accessor: read straight into `count`, the member takes the
+     * register the target gives Flush's loop offset. */
+    int EntryCount() { return count; }
+    void Flush();
 };
 
 #endif /* GAME_TYPES_DISPLAYCONTEXT_H */
