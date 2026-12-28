@@ -563,7 +563,7 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int zones) {
 
         p = root->ResolveJointByName("KP_castle_Ef_M2_06_isekifire_joint");
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-            DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j));
+            DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j));
         }
     }
     SceneFog_Create(0);
@@ -671,23 +671,23 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
 
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(0);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(0);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_a_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(1);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(1);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_b_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(2);
+        (DrawEffect_SpawnWithMatrix(8 /* DRAWFX_ISEKI_FIRE */, JObjGetMtxPtr(j)))->SetVariant(2);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SpawnWithMatrix(7, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(7 /* DRAWFX_FOG */, JObjGetMtxPtr(j));
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_08_noroshi_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SpawnWithMatrix(10, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(10 /* DRAWFX_SMOKE_SMALL */, JObjGetMtxPtr(j));
     }
 }
 
@@ -725,7 +725,7 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     }
     j = root->ResolveJointByName("MR_highway_volcano_joint");
     if (j) {
-        DrawEffect_SpawnWithMatrix(0xB, JObjGetMtxPtr(j));
+        DrawEffect_SpawnWithMatrix(0xB /* DRAWFX_SMOKE_LARGE */, JObjGetMtxPtr(j));
     }
 }
 

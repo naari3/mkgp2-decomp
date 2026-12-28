@@ -318,7 +318,7 @@ void NokoNoko::SpawnHitEffect() {
     d.y = this->pos.y;
     d.z = this->pos.z;
     d.y += 10.0f;
-    DrawEffect_SpawnWithDescriptor(2, d);
+    DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
 }
 
 /* The constructor (0x801884E8): places a NokoNoko at `pos`, picks its
@@ -448,7 +448,7 @@ inline unsigned char NokoNoko::TryHit(Vec *pos, float r, Vec *out) {
         d.y = this->pos.y;
         d.z = this->pos.z;
         d.y += 10.0f;
-        DrawEffect_SpawnWithDescriptor(2, d);
+        DrawEffect_SpawnWithDescriptor(DRAWFX_HIT_FLASH_GREEN, d);
         this->state = NOKO_KNOCKED;
         this->model = NOKO_MODEL_KNOCKED;
         this->frame = 0.0f;
