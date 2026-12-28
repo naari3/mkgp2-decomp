@@ -511,7 +511,7 @@ DemoRace::~DemoRace() {
     delete environment;
     ProcessSystemTick(0);
     if (lights) {
-        Release((RefObject162 *)lights);
+        HsdRef_Unref(lights);
         lights = 0;
     }
     ItemObjectManager_Reset();
