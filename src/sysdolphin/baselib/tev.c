@@ -208,9 +208,9 @@ void HSD_SetupChannelAll(HSD_Chan* channel)
 {
     int num = 0;
     while (channel != NULL) {
-        int temp = HSD_Channel2Num(channel->chan);
-        if (temp > num) {
-            num = temp;
+        int chan_num = HSD_Channel2Num(channel->chan);
+        if (chan_num > num) {
+            num = chan_num;
         }
         HSD_SetupChannel(channel);
         channel = channel->next;
@@ -287,9 +287,9 @@ static inline int setupTevStages(HSD_TevDesc* desc)
     int num = 0;
 
     while (desc != NULL) {
-        int temp = HSD_TevStage2Num(desc->stage);
-        if (temp > num) {
-            num = temp;
+        int stage_num = HSD_TevStage2Num(desc->stage);
+        if (stage_num > num) {
+            num = stage_num;
         }
         HSD_SetupTevStage(desc);
         desc = desc->next;

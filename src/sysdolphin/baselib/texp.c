@@ -1247,8 +1247,8 @@ void HSD_TExpFreeTevDesc(HSD_TExpTevDesc* tdesc)
 {
     HSD_TExpTevDesc* next = tdesc;
     while (next != NULL) {
-        HSD_TExpTevDesc* temp = (HSD_TExpTevDesc*) next->desc.next;
+        HSD_TExpTevDesc* following = (HSD_TExpTevDesc*) next->desc.next;
         hsdFreeMemPiece(next, sizeof(HSD_TExpTevDesc));
-        next = temp;
+        next = following;
     }
 }

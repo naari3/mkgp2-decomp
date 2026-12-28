@@ -164,8 +164,8 @@ void HSD_MtxGetRotation(Mtx m, Vec3* vec)
     f32 length0;
     f32 length1;
     f32 length2;
-    f32 testVal_1;
-    f32 val_01;
+    f32 sin_y;
+    f32 rot_y;
 
     length0 = sqrtf(m[0][0] * m[0][0] + m[1][0] * m[1][0] + m[2][0] * m[2][0]);
     if (!(length0 < FLOAT_MIN)) {
@@ -175,18 +175,18 @@ void HSD_MtxGetRotation(Mtx m, Vec3* vec)
             length2 = sqrtf(m[0][2] * m[0][2] + m[1][2] * m[1][2] +
                             m[2][2] * m[2][2]);
             if (!(length2 < FLOAT_MIN)) {
-                testVal_1 = -m[2][0];
-                testVal_1 /= length0;
+                sin_y = -m[2][0];
+                sin_y /= length0;
 
-                if (testVal_1 >= 1.0f) {
-                    val_01 = M_PI / 2;
-                } else if (testVal_1 <= -1) {
-                    val_01 = -M_PI / 2;
+                if (sin_y >= 1.0f) {
+                    rot_y = M_PI / 2;
+                } else if (sin_y <= -1) {
+                    rot_y = -M_PI / 2;
                 } else {
-                    val_01 = mk_asinf(testVal_1);
+                    rot_y = mk_asinf(sin_y);
                 }
 
-                vec->y = val_01;
+                vec->y = rot_y;
 
                 if (mk_cosf(vec->y) >= FLOAT_MIN) {
                     f32 testVal_2_pre = m[2][2] / length2;
@@ -404,24 +404,24 @@ void HSD_MtxSRT(Mtx m, Vec3* scale, Vec3* rot, Vec3* trans, Vec3* parentScale)
 
 void HSD_MtxSRTQuat(Mtx m, Vec3* s, Quaternion* r, Vec3* t, Vec3* ps)
 {
-    Mtx temp;
+    Mtx rot;
 
     PSMTXScale(m, s->x, s->y, s->z);
-    PSMTXQuat(temp, r);
+    PSMTXQuat(rot, r);
     if (ps != NULL) {
         f32 ix = HSD_SafeInv(ps->x);
         f32 iy = HSD_SafeInv(ps->y);
         f32 iz = HSD_SafeInv(ps->z);
 
         /* mkgp2 scales [0][2] by ps->y (melee's HSD_MtxSRT uses ps->z) */
-        temp[0][1] *= ps->y * ix;
-        temp[0][2] *= ps->y * ix;
-        temp[1][0] *= ps->x * iy;
-        temp[1][2] *= ps->z * iy;
-        temp[2][0] *= ps->x * iz;
-        temp[2][1] *= ps->y * iz;
+        rot[0][1] *= ps->y * ix;
+        rot[0][2] *= ps->y * ix;
+        rot[1][0] *= ps->x * iy;
+        rot[1][2] *= ps->z * iy;
+        rot[2][0] *= ps->x * iz;
+        rot[2][1] *= ps->y * iz;
     }
-    PSMTXConcat(temp, m, m);
+    PSMTXConcat(rot, m, m);
     m[0][3] = t->x;
     m[1][3] = t->y;
     m[2][3] = t->z;
