@@ -42,7 +42,7 @@ void TEXLoadPalette_Retry(TEXPalette **pal, const char *path)
 }
 
 /* Turns the file's offsets into pointers (the SDK's UnpackTexPalette). */
-static inline void UnpackTexPalette(TEXPalette *pal)
+static void UnpackTexPalette(TEXPalette *pal)
 {
     unsigned short i;
 
