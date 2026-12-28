@@ -85,6 +85,8 @@ BBox::~BBox() {
     g_bboxNodeCount--;
 }
 
+/* Empties the box and gives it new bounds, with its centre and the radius of
+ * the sphere around it. */
 void BBox::SetBounds(Vec *min, Vec *max) {
     Vec d;
     Clear();
@@ -97,6 +99,8 @@ void BBox::SetBounds(Vec *min, Vec *max) {
     this->radius = PSVECMag(&d);
 }
 
+/* Deletes the box's children and the boxes after it, frees its shadow entries
+ * and zeroes its bounds. */
 void BBox::Clear() {
     if (next) {
         delete next;
@@ -158,6 +162,7 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
     }
 }
 
+/* Frees the box's own shadow entries. */
 void BBox::FreeEntries() {
     ShadowEntry *l = this->head;
     while (l != 0) {
