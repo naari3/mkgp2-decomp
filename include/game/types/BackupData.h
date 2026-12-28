@@ -47,8 +47,8 @@ typedef struct BackupGameOptions {
 
 typedef struct BackupSoundOptions {
     /* 0x02B */ unsigned char b2B; /* default 0x60; only the backup copies read it */
-    /* 0x02C */ unsigned char volume; /* 0..15, default 12 */
-    /* 0x02D */ unsigned char effectsVolume; /* 0..15, default 8 */
+    /* 0x02C */ unsigned char volume; /* the test menu's GAME volume, 0..15, default 12 */
+    /* 0x02D */ unsigned char attractVolume; /* the test menu's ATTRACT volume (clSound_setAttractVolume), 0..15, default 8 */
     /* 0x02E */ unsigned char soundMode;
     /* 0x02F */ unsigned char seGain; /* default 0x55: x/128 gain on the category 0 and 1 sound effects (ClSound) */
     /* 0x030 */ unsigned char soundOption; /* default 0x3F; VoiceSystem_Init doubles it */

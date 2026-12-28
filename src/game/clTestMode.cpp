@@ -2270,6 +2270,12 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the sound page. TEST steps the GAME and ATTRACT volumes
+ * (0..15, the defaults 12 and 8 drawn green) and saves on EXIT. REQUEST:
+ * SERVICE picks a test sound (0 none, 1 the speaker check, played as
+ * RIGHT / LEFT / LEFT+RIGHT for 3 seconds, 2 and 3 a game or attract
+ * stream for 10 seconds) and TEST plays it with the volumes set; TEST again
+ * stops it. */
 extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
 {
     int streams[2] = {5, 0};
@@ -2298,8 +2304,8 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
                     }
                 }
                 if (self->cursor == 1) {
-                    if (++self->data->sound.effectsVolume > 15) {
-                        self->data->sound.effectsVolume = 0;
+                    if (++self->data->sound.attractVolume > 15) {
+                        self->data->sound.attractVolume = 0;
                     }
                 }
                 if (self->cursor == 6) {
@@ -2321,7 +2327,7 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
                 if (self->sub != 0) {
                     clSound_setSystemVolume((self->data->sound.volume << 7) / 15);
                     ClSound_SetGameVolume((self->data->sound.volume << 7) / 15);
-                    clSound_setAttractVolume((self->data->sound.effectsVolume << 7) / 15);
+                    clSound_setAttractVolume((self->data->sound.attractVolume << 7) / 15);
                     ClStream_SetBus0Volume(self->data->sound.soundMode);
                     ClStream_SetBus1Volume(self->data->sound.soundOption);
                     if (self->sub == 3) {
@@ -2367,10 +2373,10 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
             } else {
                 DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, "%d", self->data->sound.volume);
             }
-            if (self->data->sound.effectsVolume == 8) {
-                DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "%d", self->data->sound.effectsVolume);
+            if (self->data->sound.attractVolume == 8) {
+                DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "%d", self->data->sound.attractVolume);
             } else {
-                DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, "%d", self->data->sound.effectsVolume);
+                DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, "%d", self->data->sound.attractVolume);
             }
             DrawText(self->text, 0x2A, 0x108, 7, 1.0f, "REQUEST");
             if (self->cursor != 6 || self->timer != -1) {

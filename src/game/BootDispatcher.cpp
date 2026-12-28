@@ -293,7 +293,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     ClSound_InitSoundSystem();
     clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
     ClSound_SetGameVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
-    clSound_setAttractVolume((unsigned char)((g_backupData.sound.effectsVolume<<7)/15));
+    clSound_setAttractVolume((unsigned char)((g_backupData.sound.attractVolume<<7)/15));
     ClStream_SetBus0Volume(g_backupData.sound.soundMode);
     ClStream_SetBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
