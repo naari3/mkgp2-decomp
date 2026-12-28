@@ -5121,3 +5121,19 @@ member steering is now posture. All 15 symbols change only in the class
 part: `__8SteerMgr` -> `__13HitPostureMgr`, and
 `__dt__16AIOwn<8SteerMgr>Fv` -> `__dt__22AIOwn<13HitPostureMgr>Fv`
 (0x801DEF94..0x801DF5xx, clEnemyHitPosture.cpp).
+
+## Stale data placeholders from 0x801D0000 up (lane 3, restale_data_names.py)
+
+| Address | Old | New |
+|---|---|---|
+| 0x803BDD58 | EnemyRun_BaseInit_rodata_803BDD58 | clEnemyRunInterface_ct_rodata_803BDD58 |
+| 0x803C2814 | CollisionMgr_Update_rodata_803C2814 | clObjCollChecker_Update_rodata_803C2814 |
+| 0x803C3D80 | JumpDistanceMode_rodata_803C3D80 | clCGameDN_rodata_803C3D80 |
+| 0x803C6CD0 | CoinResultScene_Init_rodata_803C6CD0 | clCSSceneCoinMilage_ct_rodata_803C6CD0 |
+| 0x803D0300 | DNBress_breath_rodata_803D0300 | clDNBress_dt_rodata_803D0300 |
+| 0x803E5D38 | JointTracks_rodata_803E5D38 | clMapAnimManager_LoadGroup_rodata_803E5D38 |
+| 0x803EED64 | JointTracks_rodata_803EED64 | clMapAnimManager_AddInstances_rodata_803EED64 |
+| 0x803F0848 | ContinueScene_rodata_803F0848 | RsContinue00_rodata_803F0848 |
+| 0x803F0860 | ContinueScene_rodata_803F0860 | clRsContinueTask_Select_rodata_803F0860 |
+| 0x803F1034 | KartAlertPanel_rodata_803F1034 | clRubStar_OnItem_rodata_803F1034 |
+| 0x806D0860 | RaceDigits_data_806D0860 | clRecDisp_ct_data_806D0860 |
