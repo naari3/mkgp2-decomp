@@ -71,7 +71,7 @@ struct SlotIcon {
 /* What cabinet i of this group is doing, from the flow step it reports:
  * still on the result or entry screens (preparing), on the next-race
  * screen (ready), or on the figure screen. */
-static inline int QuerySlotState(int i) {
+static int QuerySlotState(int i) {
     int role = g_localPcbRole;
     int t = SLOT_ABSENT;
     int syncRole = PcbSyncTable_Ptr()->roles[i];
