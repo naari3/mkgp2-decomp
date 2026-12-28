@@ -16,7 +16,7 @@ unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
 #include "game/PlayerData_AllCupsCleared3rd.h"
-unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
+unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int ura);
 }
 
 #define ROUNDRESULT_IMPL
