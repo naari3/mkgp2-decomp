@@ -20,7 +20,7 @@ void *EnemyParam_GetAux(void) {
 
 void EnemyParam_ReleaseAux(void) {
     if (g_enemyParamAux != 0) {
-        delete g_enemyParamAux;
+        operator delete(g_enemyParamAux);
     }
     g_enemyParamAux = 0;
 }

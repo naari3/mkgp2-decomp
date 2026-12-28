@@ -408,7 +408,7 @@ clGameTimeAttack::~clGameTimeAttack()
     RaceSound_Destroy();
     Frame_SetHook(0, 0);
     delete g_taGhostCar;
-    delete[] g_taGhostFileData;
+    operator delete[](g_taGhostFileData);
     g_taGhostCar = 0;
     g_taGhostFileData = 0;
     ProcessSystemTick("OK ghost!");

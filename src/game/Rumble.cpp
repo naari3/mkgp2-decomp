@@ -14,7 +14,7 @@ RumbleState *g_rumble;
 }
 
 inline void RumbleState::operator delete(void *p) {
-    delete p;
+    ::operator delete(p);
 }
 
 /* Sends the two outputs to the lamps: through the JVS button lamps, or as
