@@ -125,7 +125,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         self->step = ITEM_STEP_SETUP;
         break;
     default:
-        Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
+        Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, KARTJOINT_HAND));
         break;
     }
 }
@@ -263,7 +263,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         if (state->u18.lift <= 0.0f) {
             state->u18.lift = 0.0f;
         }
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, KARTJOINT_HEAD));
         joint.y +=
             self->scale + (state->u18.lift + kMameBlockCharacterLift[state->target->GetCharaIndex()]);
         Vec3_Lerp(&self->position, joint, self->position, state->u14.t);

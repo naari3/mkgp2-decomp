@@ -654,9 +654,9 @@ void KartFx_TipFireTick(DrawEffect *self)
     Vec pos;
 
     if (self->variant == 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, 0xA));
+        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_MUFFLER_L));
     } else {
-        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, 0xB));
+        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_MUFFLER_R));
     }
     Mtx44_GetTranslation_ColMajor(&trans, root);
 
@@ -731,9 +731,9 @@ void KartFx_TubuTick(DrawEffect *self)
     Vec pos;
 
     if (self->variant == 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, 0xA));
+        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_MUFFLER_L));
     } else {
-        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, 0xB));
+        Mtx_TransposeToMtx44(root, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_MUFFLER_R));
     }
     Mtx44_GetTranslation_ColMajor(&trans, root);
 
@@ -874,9 +874,9 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
     }
 
     if (self->variant == 0) {
-        Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, 0xA));
+        Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, KARTJOINT_MUFFLER_L));
     } else {
-        Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, 0xB));
+        Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, KARTJOINT_MUFFLER_R));
     }
     DrawEffect_HideInFirstPerson(self, ext->driver);
 
@@ -1440,16 +1440,16 @@ void KartFx_TireMarkTick(DrawEffect *self)
     if (self->work.flags[0] == 0) {
         switch (self->variant) {
         case 0:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 6));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, KARTJOINT_GROUND_RL));
             break;
         case 1:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 7));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, KARTJOINT_GROUND_RR));
             break;
         case 2:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 4));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, KARTJOINT_GROUND_FL));
             break;
         case 3:
-            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, 5));
+            Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(c->driver, KARTJOINT_GROUND_FR));
             break;
         }
         {
@@ -1783,15 +1783,15 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
 
     if (!self->work.flags[1]) {
         if (self->variant == 0) {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 6));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_GROUND_RL));
         } else {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 7));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_GROUND_RR));
         }
     } else {
         if (self->variant == 0) {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 2));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_TIRE_RL));
         } else {
-            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 3));
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_TIRE_RR));
         }
     }
 
@@ -2137,9 +2137,9 @@ void KartFx_DriftSparkTick(DrawEffect *self)
     size = 2.2f * self->work.driver->GetBoostFxSizeFactor();
     Mtx44_GetTranslation_ColMajor(&trans, root);
     if (!self->work.flags[0]) {
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 6));
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_GROUND_RL));
     } else {
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 7));
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_GROUND_RR));
     }
     Vec3_Set(&pos, 0.0f, 0.0f, 1.5f * size);
     Vec2_RotateY(&pos, &pos, yaw);
@@ -2268,11 +2268,11 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
     float opacity;
     RayColors *colors;
     if (effect->variant == 0) {
-        Mtx44_GetTranslation_RowMajor(&first, KartDriver_GetJointByIdx(effect->work.driver, 0));
-        Mtx44_GetTranslation_RowMajor(&second, KartDriver_GetJointByIdx(effect->work.driver, 1));
+        Mtx44_GetTranslation_RowMajor(&first, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_TIRE_FL));
+        Mtx44_GetTranslation_RowMajor(&second, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_TIRE_FR));
     } else {
-        Mtx44_GetTranslation_RowMajor(&first, KartDriver_GetJointByIdx(effect->work.driver, 2));
-        Mtx44_GetTranslation_RowMajor(&second, KartDriver_GetJointByIdx(effect->work.driver, 3));
+        Mtx44_GetTranslation_RowMajor(&first, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_TIRE_RL));
+        Mtx44_GetTranslation_RowMajor(&second, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_TIRE_RR));
     }
     Vec3_Lerp(&center, first, second, 0.5f);
     center.y -= 2.0f;
@@ -3171,8 +3171,8 @@ void KartFx_TireCrashTick(DrawEffect *effect) {
         return;
     }
     if (effect->variant == 0)
-        Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->work.driver, 6));
-    else Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->work.driver, 7));
+        Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_GROUND_RL));
+    else Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_GROUND_RR));
     Vec3_Subtract_DestFirst(&direction, &position, &g_drawEffectCamera.eye);
     Vec3_Scale(-6.0f * (1.0f / Vec3_Magnitude(&direction)), &direction, &direction);
     Vec3_Add_DestFirst(&position, &position, &direction);
@@ -3254,7 +3254,7 @@ void KartFx_StarTick(DrawEffect *effect) {
             Angle_Wrap(payload->turn.yaw + effect->rot.y + (&yaw.x)[i]));
         Vec2_RotateX(&position, &position, (&pitch.x)[i]);
         position.y += offset.y;
-        Mtx_TransposeToMtx44(matrix, KartDriver_GetJointByIdx(payload->driver, 15));
+        Mtx_TransposeToMtx44(matrix, KartDriver_GetJointByIdx(payload->driver, KARTJOINT_HEAD));
         Mtx44_TransformVec3(&payload->children[i]->pos, matrix, position);
         payload->children[i]->scale = 0.35f;
         payload->children[i]->slot.alpha = effect->slot.alpha;
@@ -3300,7 +3300,7 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
         effect->Free();
         return;
     }
-    Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, 15));
+    Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_HEAD));
     Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &effect->pos);
     magnitude = Vec3_Magnitude(&towardCamera);
     magnitude = 1.0f / magnitude;
@@ -3347,7 +3347,7 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     }
     effect->vel.y -= 0.4f;
     Vec3_Add_DestFirst(&effect->work.offset, &effect->work.offset, &effect->vel);
-    Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, 15));
+    Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_HEAD));
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->work.offset);
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
@@ -3374,7 +3374,7 @@ void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
         DrawEffect_HideAndFree(effect);
         return;
     }
-    Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, 15));
+    Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_HEAD));
     Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &effect->pos);
     magnitude = Vec3_Magnitude(&towardCamera);
     magnitude = 1.0f / magnitude;
@@ -3722,7 +3722,7 @@ void KartFx_CurseTick(DrawEffect *effect) {
         }
         Vec3_Scale(3.0f, &effect->work.offset, &effect->vel);
         Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->work.driver, 15));
+        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->work.driver, KARTJOINT_HEAD));
         Vec3_Subtract_DestFirst(&displacement, &joint, &root);
         Vec3_Add_DestFirst(&effect->work.offset, &effect->work.offset, &displacement);
         Vec3_Scale(0.2f, &effect->vel, &effect->vel);
@@ -3835,9 +3835,9 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
             PhaseTable offs;
             float k;
             if (i == 0) {
-                Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, 2));
+                Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, KARTJOINT_TIRE_RL));
             } else {
-                Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, 3));
+                Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, KARTJOINT_TIRE_RR));
             }
             offs = g_wheelSpawnPhases;
             k = 0.8f * ((1.0f + sinf(Angle_Wrap(d->kakukaku.angle + offs.v[i]))) / 2.0f) + 0.2f;
@@ -3888,9 +3888,9 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE, 0);
         if (self->variant == 0) {
-            Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, 2));
+            Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_TIRE_RL));
         } else {
-            Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, 3));
+            Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_TIRE_RR));
         }
         self->work.piece.grow = 1.0f;
         self->work.piece.size = 0.2f * Rand_RangeFloat(0.5f, 1.5f);
@@ -4049,7 +4049,7 @@ void DrawEffect_Cb_GuruSwirl_Tick(DrawEffect *self)
         float size;
 
         self->work.children[0]->work.flags[0] = on;
-        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(self->work.driver, 0xF));
+        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
         Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &pos);
         Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
         Vec3_Add_DestFirst(&pos, &pos, &d);
@@ -4251,7 +4251,7 @@ void DrawEffect_Cb_OnchiSound(DrawEffect *self)
     }
 
     self->scale = 2.0f * self->work.driver->GetFxSizeFactor();
-    Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, 0xF));
+    Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
     Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
@@ -4295,7 +4295,7 @@ void DrawEffect_Cb_SmokePiece_Spawner(DrawEffect *self)
             if (e == 0) {
                 continue;
             }
-            Mtx44_GetTranslation_RowMajor(&e->pos, KartDriver_GetJointByIdx(self->work.driver, 0xF));
+            Mtx44_GetTranslation_RowMajor(&e->pos, KartDriver_GetJointByIdx(self->work.driver, KARTJOINT_HEAD));
             e->pos.x += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.y += Rand_RangeFloat(-1.0f, 1.0f);
             e->pos.z += Rand_RangeFloat(-1.0f, 1.0f);
@@ -4688,7 +4688,7 @@ void DrawEffect_Cb_RefreshBand(DrawEffect *self)
 }
 
 /* KartFx_KyuusyuuTick (0x800B5694): drives the kyuusyuu (absorb) rings
- * (ef_9syu_ring/_uzu/_wind.dat, KyuusyuuFx_*) on the kart's joint 13 while
+ * (ef_9syu_ring/_uzu/_wind.dat, KyuusyuuFx_*) on the kart's teresa joint (KARTJOINT_TERESA) while
  * the kart has the magnet (ITEMFX_MAGNET), fading them in and out with a
  * looping SE 0x9F. */
 
