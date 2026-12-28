@@ -15,12 +15,6 @@
 #include "game/types/CameraView.h"
 
 /* ---- orbit, tether and hit ---- */
-/* ASM-derived partial views; no Ghidra type access was available.
- * Matches (0.0f literals in the spray Vec3_Set).
- * The sole residual is the first velocity setup's scratch FP scheduling:
- * target multiplies the speed then loads zero in f1/copies f1 to f2;
- * CW loads zero in f2 before the multiply/copies f2 to f1.
- * No inline ASM or manually emitted EH is used. */
 extern "C" {
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
@@ -28,8 +22,6 @@ extern "C" {
 #include "game/DrawEffectPool.h"
 #include "game/ItemFinish.h"
 
-extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
-struct Matrix4 { float m[4][4]; };
 extern "C" {
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCoinFx.h"
@@ -129,7 +121,7 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
             if (context->target && KartItem_QueryEffectStateFromIse(context->target) == 1) {
                 ItemObject hit;
                 memset(&hit, 0, sizeof(hit));
-                hit.kind = 0x2E;
+                hit.kind = ITEM_JIGEN_BAKUDAN_SMALL;
                 hit.common.driver = context->driver;
                 ItemHit_Dispatch(&hit, 0, &item->position, context->target);
             }
@@ -141,13 +133,8 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 }
 
 /* ---- JigenBakudanItem_OnImpactTick ---- */
-/* Impact state for item types 0x2e..0x31. Views contain only observed fields.
- * Target and callees audited from disassembly; Ghidra was unavailable.
- * Ground/audio positions are copied by-value in the observed ABI. Literal
- * zero in the expiry calculation is required for the native FP web; the
- * existing shared-pool postprocessor maps it to 0.0f.
- * The 1.0f scale literal (1.0f) fixes the counter store schedule.
- * Native text is 816 bytes; automatic extab/extabindex are exact. */
+/* Impact state of the four kinds (ITEM_JIGEN_BAKUDAN_SMALL ..
+ * ITEM_MEMAI_KIN). The ground and sound positions are passed by value. */
 extern "C" {
 #include "game/KartItem.h"
 
@@ -220,8 +207,7 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 }
 
 /* ---- JigenBakudanItem_Tick_HeldAndHoming ---- */
-/* Held/launch/homing/attached-effect phases, reconstructed from the target
- * 800E6F78..800E7EC4. These local views describe only observed fields. */
+/* The held, launch, homing and attached-effect phases. */
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/ItemEffectBus.h"
@@ -552,7 +538,7 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
     unsigned int ones, tens;
     int childIndex;
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
-    Matrix4 jointMatrix, rotationMatrix;
+    float jointMatrix[4][4], rotationMatrix[4][4];
     Vec effectPosition, cameraEffectPosition, cameraOffset;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
@@ -648,16 +634,16 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
             int i = childIndex;
             if (context->children[i]) {
                 if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL) {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "bom_small2_right_time_joint");
-                    else JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "bom_small2_left_time_joint");
+                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "bom_small2_right_time_joint");
+                    else JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "bom_small2_left_time_joint");
                 } else {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "item_right_time_joint");
-                    else JointByName_GetMatrix4x4Transposed(jointMatrix.m, &item->sprite, "item_left_time_joint");
+                    if (i == 0) JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "item_right_time_joint");
+                    else JointByName_GetMatrix4x4Transposed(jointMatrix, &item->sprite, "item_left_time_joint");
                 }
-                Matrix4_Identity(rotationMatrix.m);
-                Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix.m, rotationMatrix.m);
-                Matrix4_Multiply(jointMatrix.m, rotationMatrix.m, jointMatrix.m);
-                Mtx_TransposeFromMtx44(context->children[i]->sprite.matrix, jointMatrix.m);
+                Matrix4_Identity(rotationMatrix);
+                Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix, rotationMatrix);
+                Matrix4_Multiply(jointMatrix, rotationMatrix, jointMatrix);
+                Mtx_TransposeFromMtx44(context->children[i]->sprite.matrix, jointMatrix);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if ((unsigned int)context->children[i]->sprite.anim != digit) {
