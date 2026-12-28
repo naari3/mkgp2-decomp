@@ -1455,20 +1455,15 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     v_scaled.z = 0.016666668f * this->movement->velocity.z;
     this->driver->SetVelocity(&v_scaled);
 
-    {
-        KartMovement *mv = this->movement.get();
-        unsigned char mode;
-        mode = this->physicsOn;
-        previous.Set(mv->orientation);
-        if (mode == 1) {
-            mv->PhysicsStep(this->steerInput, this->accelInput, this->brakeInput, this->raceStarted);
-        } else {
-            mv->SyncPrevMatrices();
-        }
+    previous.Set(this->movement->orientation);
+    if (this->physicsOn == 1) {
+        this->movement->PhysicsStep(this->steerInput, this->accelInput, this->brakeInput, this->raceStarted);
+    } else {
+        this->movement->SyncPrevMatrices();
     }
-    fwdSpeed = previous.v[4] * this->movement->orientation.m[1][0] +
-               previous.v[5] * this->movement->orientation.m[1][1] +
-               previous.v[6] * this->movement->orientation.m[1][2];
+    fwdSpeed = previous.m[1][0] * this->movement->orientation.m[1][0] +
+               previous.m[1][1] * this->movement->orientation.m[1][1] +
+               previous.m[1][2] * this->movement->orientation.m[1][2];
     if (this->rumbleCooldown > 0) {
         this->rumbleCooldown--;
     }
