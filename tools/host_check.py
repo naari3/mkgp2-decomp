@@ -22,6 +22,11 @@ errors). A unit fails the check only when it is not listed there or has more
 errors than listed; a listed unit that got better is reported so that the
 baseline can be lowered (`--all --update-baseline`).
 
+`--warnings` also prints clang's default warnings for the units (the census
+runs with -w, so nothing else shows them). They never fail the check; those
+left in src/game and src/triforce, and why, are in docs/thread_tips.md,
+"Host compiler warnings".
+
 "initializer-string for char array is too long" is ignored: the port
 converts UTF-8 string literals to Shift-JIS before compiling
 (port/tools/sjis_literals.py), which this check does not do.
@@ -29,6 +34,7 @@ converts UTF-8 string literals to Shift-JIS before compiling
 Rules for fixing what it finds: docs/thread_tips.md, "Host compiler check".
 """
 import argparse
+import collections
 import concurrent.futures
 import importlib.util
 import os
@@ -107,6 +113,14 @@ def raw_errors(cc, path):
     return "\n".join(l for l in r.stderr.splitlines() if ": error:" in l or ": fatal error:" in l)
 
 
+def raw_warnings(cc, path):
+    """clang's default warnings for one unit's own lines (the census uses -w)."""
+    cmd = ["clang", "-target", cc.TARGET] + [f for f in cc.base_flags(path) if f != "-w"] + ["-include", cc.COMPAT]
+    cmd += ["-x", "c++", "-std=gnu++98"] if cc.is_cxx(path, cc.TARGET) else ["-x", "c", "-std=gnu99"]
+    r = subprocess.run(cmd + [path], cwd=ROOT, capture_output=True, text=True, errors="replace")
+    return [l for l in r.stderr.splitlines() if ": warning:" in l and l.startswith(path + ":")]
+
+
 def read_baseline():
     base = {}
     if os.path.exists(BASELINE):
@@ -126,6 +140,7 @@ def main():
     ap.add_argument("--pull", action="store_true", help="refresh build/mkgp2-pc first")
     ap.add_argument("-v", "--verbose", action="store_true", help="print every error of failing units")
     ap.add_argument("--show", action="store_true", help="print clang's own messages (with line numbers) for failing units")
+    ap.add_argument("--warnings", action="store_true", help="also print clang's default warnings (never fails the check)")
     args = ap.parse_args()
 
     pc = pc_checkout(args.pull)
@@ -177,6 +192,13 @@ def main():
         for u, *_ in worse:
             print(f"==== {u}")
             print(raw_errors(cc, u))
+    if args.warnings:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count()) as ex:
+            warns = [w for ws in ex.map(lambda u: raw_warnings(cc, u), units) for w in ws]
+        kinds = collections.Counter(w.rsplit("[", 1)[-1].rstrip("]") if w.endswith("]") else "other" for w in warns)
+        print(f"host_check: {len(warns)} warnings: " + ", ".join(f"{k} {n}" for k, n in kinds.most_common()))
+        for w in warns:
+            print(f"  {w}")
     return 1 if worse else 0
 
 
