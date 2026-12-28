@@ -3054,7 +3054,7 @@ again. The source marks the caller pragma as a fakematch.
 In `EffectVfx10_KartTrail_Tick`, a local holding the pointer loaded from
 the effect's +0xDC field takes r30 and the shared rodata base takes r31.
 The target uses those registers in the opposite order. The spawning code
-stores the owner at +0xDC. `KartFx_MasterTick` passes the embedded payload
+stores the owner at +0xDC. `KartFx_Master_Update` passes the embedded payload
 at owner + 0xCC to the dispatcher, which names its offset vector at +0x18
 and its charge at +0x3C.
 

@@ -295,9 +295,9 @@ Remaining in range (not done, why), as of PR #247:
 - (G2) CW evaluates nested call arguments right to left: target `alias = Lookup(); kart = GetTarget(); f(drv, kart, alias)` came from `f(drv, GetTarget(self), Lookup(id))` written inline; a named `alias` temp swapped two saved registers (ChainShell_GrabAndArc_Sub).
 - (G2) When the code after a state switch runs only for one state (other states return), put that common code INSIDE that case and end with `break;`. A `return;` per case plus a code tail after the switch leaves dead `b` instructions (Teresa_GrabAndArc_Sub).
 - (G2) Stack-slot order for by-value Vec temps: the function's own temps go on top in source order; temps and locals of inline helpers go below them, and deeper inline nesting goes lower still. Scalars (int/float locals whose address is taken) go below all aggregates. So when a target's copies sit in "odd" order, split the code into inline helpers until the depths match (ItemObject_Tick_Kind3dTo3f_GreenShell: rebound/fade helpers at depth 1, the shatter burst at depth 2 via a one-line wrapper for the other cases).
-- (G2) SoundMgr_PlaySE_Positional / _WithChannel, Item_BounceOffWall, DrawEffect_ItemHitBurst_Spawn, Item_ProbeLateralGroundPitch etc. take Vec by value: declaring them that way gives the target's per-call stack copies in the right order, with no named locals (Dossun_State1And2_HeldOrFly).
+- (G2) SoundMgr_PlaySE_Positional / _WithChannel, Item_BounceOffWall, DrawEffect_ItemHitBurst_Spawn, Item_ProbeLateralGroundPitch etc. take Vec by value: declaring them that way gives the target's per-call stack copies in the right order, with no named locals (Item_Dossun_HeldOrFly).
 - (G2) `lbz; clrlwi` for an anim id from a table int: write `tbl[i].anim & 0xFF`, not `(unsigned char)tbl[i].anim` (the cast moved the mulli) (ItemObject_Tick_DispatchShellGroup).
-- (G2) Doubled `b .Lend; b .Lend` after an if/else that both return: the source was `if (c) {...} else {...; return;} return;` (Dossun_State1And2_HeldOrFly).
+- (G2) Doubled `b .Lend; b .Lend` after an if/else that both return: the source was `if (c) {...} else {...; return;} return;` (Item_Dossun_HeldOrFly).
 
 ## Leftover follow-up (2026-10-25, PR #348)
 - RTTI type-name strings: `#pragma readonly_strings on` in a `-RTTI on` C++ TU moves the `@NN` class-name strings from .data to .rodata, as in the target. The type_info objects stay in .sdata and the base lists in .data. anon_801FEBD8 / cLNormal3DWrap still need TU merging plus ownership of those shared RTTI ranges. For example, 0x803C0238.. holds the clMn* names for 0x801FEBD8..0x80201xxx, so the real class names are clMnTimeLightsSpr, clYTaskInterface and so on.
@@ -926,7 +926,7 @@ trees take about 10 GB with `--keep`.
   last-first and the flag, the 4Phase period table is a plain local
   initialiser and comes out in front of RalySmokeVariant's tables.
   All seven are written that way now (last function first).
-- TU0 starts at KartFx_MasterTick (0x800B510C), not 0x800B53BC: its pool
+- TU0 starts at KartFx_Master_Update (0x800B510C), not 0x800B53BC: its pool
   entries 0x806D51DC.. are that function's.
 - Each TU's .sdata2 is [small local initialisers][literal pool], 8-aligned:
   KartFx 0x806D51A0, SmokeFx 0x806D53E0, HitFx 0x806D54A8, ItemFx
@@ -937,7 +937,7 @@ trees take about 10 GB with `--keep`.
 - KartFx owns only 0x806D51A0..0x806D51BC. Its pool starts with eight
   literals (2, 0, 1, 0.1, 5, 3, 0.2, 0.05) that no single function reads in
   that order, in front of the ones of the first function: something was
-  compiled before KartFx_MasterTick and is not in the binary (my reading: a
+  compiled before KartFx_Master_Update and is not in the binary (my reading: a
   function at the end of the source that the linker dead-stripped). Writing
   one to place them would be an invented function, so 0x806D51BC..0x806D53E0
   stays in autodata and postprocess_sdata2 names the literals.
@@ -1545,7 +1545,7 @@ CoinFx); one file would have each value once. KartFx's own pool
 (0x806D51BC..0x806D53E0, two autodata files) cannot come home: see "Sprite
 effect" notes above ("KartFx owns only 0x806D51A0..0x806D51BC"). Checked
 again 2026-12-04: eight literals (2, 0, 1, 0.1, 5, 3, 0.2, 0.05) precede
-those of KartFx_MasterTick. Under `-inline deferred` no source construct
+those of KartFx_Master_Update. Under `-inline deferred` no source construct
 puts a literal in front of the first generated function (tried: unused and
 used inlines with dead branches, `const float` at file and block scope,
 double-to-float folds, local initialisers); only a function generated before
@@ -1554,7 +1554,7 @@ in .sdata2, and KartFootEffect.c (the unit before, not deferred) reads its own
 pool at 0x806D5168.
 
 Third batch (2026-12-04): Terrain_FlagsToTypeId.c (+ Terrain_TractionSlip),
-AnimState.c (+ AnimState_GetTotalWeight), VfxLaugh.c (VfxLaugh_Tick +
+AnimState.c (+ AnimState_GetTotalWeight), VfxLaugh.c (Effect_WaraiLine_FollowItem +
 VfxLaughInner_Tick, the inner one now on DrawEffect instead of a private
 view), RaceContext.c (RaceContextSlotGet + RaceContext + RaceContextSlot_Dtor:
 one `Slot_IsAlive` returning unsigned char serves every caller, the Dtor is
@@ -1570,7 +1570,7 @@ is DbgMenu.cpp's static initializer, the end of that file, so the boundary is
 real); nokonoko/BBox_HideAll (now `BBox::Hide`).c + bbox/BBox.c (inline flags differ).
 
 Lane 1 batch (2026-12-04, .text 0x800A0000..0x80140000): ItemAlias.c (+
-ItemObject_NullTick, ItemAliasTable_LookupSlotIndex,
+Item_Tick_Null, ItemAliasTable_LookupSlotIndex,
 ItemTable_PopulateAliasedSlots), ItemTracker.c (+ ItemObject_GetByteAt0xEC (now `ItemObject_GetWorkByte`),
 WriteVectors, SetByte18c), HandOverItem.c (HandToHandTick + Tick),
 ItemObject_Tick.c (+ AwaitInitThenFree), BombItem.c (+
@@ -14357,7 +14357,7 @@ tools/helpers/proto_check.py` lists what is left. What settled about 350 of 477:
   result element by element instead of calling Matrix4_Copy (its own code is
   the same either way). An inlining caller can tell apart two spellings that
   the function alone cannot.
-- Dossun_State1And2_HeldOrFly: both "kick" blocks have their sound's position
+- Item_Dossun_HeldOrFly: both "kick" blocks have their sound's position
   among the outer function's copies, so there is no Kick helper.
 A hand-built menu input (`Alloc(0x28)`, then both clMenuInput tables stored
 through `*(void **)p`) can be `new clMenuInput` (12-27, lane 1 in main.cpp,
@@ -14469,7 +14469,7 @@ file name. What to look at when converting one:
   DrawEffectKartFx).
 - A comparison kept in an int: `if (a >= b) x = 1; else x = 0;`
   (Item_BikuriHako, Item_NazoNoTamago), or `x = a == b ? ONE : ZERO` with an
-  enum variable (TornadoEffect, ParticleBurst_Update). The plain
+  enum variable (TornadoEffect, Effect_ParticleBurst_Update). The plain
   `x = a == b` goes through bool in C++.
 - `return (mask & BIT) == 0;` from an int function: `if (mask & BIT) return 0;
   return 1;` (ItemEffectBus_ArmTornadoAndQuery).
@@ -15211,7 +15211,7 @@ address form and the registers.
   for each member the expression reads.
 - No use for: Terrain_GetGroundHeightWithPenetration (2,400 forms; `x` through
   a getter alone gives the two swapped pairs of the 12-24 note), the
-  children loop of KartFx_ShieldTick (583 forms, 2 lines), LoadCam_ of
+  children loop of KartFx_Shield_Update (583 forms, 2 lines), LoadCam_ of
   clCSSceneAttract (288 forms, 10 lines; indexing self->objs[mode] has every
   instruction and only other registers).
 
@@ -15286,7 +15286,7 @@ cup selection (fits in Update, not in RefreshUnlocks, so it stays written out).
   126 of 127 `x = x op y` in src/game match as `x op= y`; the one that does
   not is mapeffect's `prio &= ~0x40`.
 - **Float locals assigned one literal once**: 45 were not needed. These are
-  (tested one by one): ConfettiField z; ParticleBurst_Update edge and _Draw
+  (tested one by one): ConfettiField z; Effect_ParticleBurst_Update edge and _Draw
   zero, h; DbgScene_DrawTexturedQuad (now `PaletteSet::DrawTexturedQuad`); CarBodyDamage half; FAllDisp dy; Scene3D
   step; clCSSceneGetRace alpha; clCGameDN PredictLanding off; clCGameMR top,
   bottom; clFlowNamcam's and clCSSceneAttract's rectangles; clScreenEffect;
@@ -15315,7 +15315,7 @@ Matrix4_PreMultiplyTranslation (144).
   GetSupport inside makes it too big), so such a macro is code the original
   wrote twice, or a macro of its own.
 
-Tried with these and left (best line count): KartFx_ShieldTick with null tests
+Tried with these and left (best line count): KartFx_Shield_Update with null tests
 (614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
 clMnCardT0::Start's const locals (13, 23), clEnemyRunInterface `previous.x` as a
 float (5, 15) and the const pointer to `candidate` (4), CourseEnvironment slot by
