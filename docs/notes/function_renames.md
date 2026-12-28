@@ -5449,3 +5449,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 | 0x802913CC | AmSrv_SetStateWord7 | AmSrv_SetResetError |
 | 0x802916E4 | AmSrv_SetStateFlags_Cmd2 | AmSrv_SetResetKind_Cmd2 |
 | 0x80291690 | AmSrv_SetStateFlags_Cmd3 | AmSrv_SetResetKind_Cmd3 |
+
+- 2026-12-28 fakematch thread: `ExplosionTumble_Init` -> `nsCarBodyDamage::clFlyDamage::Start` (0x800532D4), `ItemEffectImpact_TryArmInit` -> `nsCarBodyDamage::clDamage::Start` (0x80053ED0); the owners in CarDamageActions are `std::auto_ptr` (DamageOwner is gone).
