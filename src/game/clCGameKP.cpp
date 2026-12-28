@@ -97,8 +97,8 @@ struct clCGameKP;
 struct DefeatDemo;
 struct BossKoopa;
 struct KoopaFireball;
-struct CoinShell;
-void Shell_UpdateState(CoinShell *self);
+struct BlackShell;
+void Shell_UpdateState(BlackShell *self);
 class clMenuInput;
 void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
 
@@ -211,10 +211,10 @@ struct BossKoopa {
     void UpdateAnim();
 };
 
-/* The shell Koopa throws: its homing target effect, model, flight state and
+/* The black shell the player's kart throws at Koopa: its homing target effect, model, flight state and
  * the zone it must stay in. */
 struct EffectHandle;
-struct CoinShell {
+struct BlackShell {
     /* state: what the shell is doing. It drops in from above, lands by the
      * kart, is picked up (fading in while the player's kart holds it), rolls when
      * thrown, and fades out after a hit or off the ground; a fireball hit
@@ -236,8 +236,8 @@ struct CoinShell {
     Vec aim;
     Vec vel;
     float speed;
-    CoinShell(HSD_JObj *target, float spd);
-    ~CoinShell();
+    BlackShell(HSD_JObj *hand, float spd); /* hand: the driver's right-hand null joint */
+    ~BlackShell();
     void Aim(const float *target);
     void Arm(const float *target);
     void Draw();
@@ -249,8 +249,8 @@ struct CoinShell {
     void UpdateAim(const float *target);
 };
 
-inline void CoinShell::Draw() {
-    if (this->state == CoinShell::SHELL_NONE) {
+inline void BlackShell::Draw() {
+    if (this->state == BlackShell::SHELL_NONE) {
         return;
     }
     if (this->alpha <= 0.0f) {
@@ -387,7 +387,7 @@ static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
 
 #include "game/types/CoinInput.h"
 
-static inline void Shell_AttachToJoint(CoinShell *self) {
+static inline void Shell_AttachToJoint(BlackShell *self) {
     float(*jm)[4];
     float m[3][4];
 
@@ -454,15 +454,15 @@ static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec &pos,
     }
 }
 
-inline unsigned char CoinShell::IsReady() {
-    if (this->state == CoinShell::SHELL_HELD && this->t >= 60.0f) {
+inline unsigned char BlackShell::IsReady() {
+    if (this->state == BlackShell::SHELL_HELD && this->t >= 60.0f) {
         return 1;
     }
     return 0;
 }
 
-inline unsigned char CoinShell::IsFlying() {
-    if (this->state == CoinShell::SHELL_ROLLING) {
+inline unsigned char BlackShell::IsFlying() {
+    if (this->state == BlackShell::SHELL_ROLLING) {
         return 1;
     }
     return 0;
@@ -479,24 +479,24 @@ static inline int CoinHitIsNear(int hit) {
 #include "game/HomingMarker.h"
 #include "game/MtxTranslationInline.h"
 
-inline void CoinShell::Aim(const float *target) {
+inline void BlackShell::Aim(const float *target) {
     this->aim.x = target[0];
     this->aim.y = target[1];
     this->aim.z = target[2];
     this->effect->SetPosition(&this->aim);
 }
 
-inline void CoinShell::UpdateAim(const float *target) {
-    if (this->state == CoinShell::SHELL_HELD) {
+inline void BlackShell::UpdateAim(const float *target) {
+    if (this->state == BlackShell::SHELL_HELD) {
         Aim(target);
     }
 }
 
-inline void CoinShell::Arm(const float *target) {
-    if (this->state == CoinShell::SHELL_LANDED) {
+inline void BlackShell::Arm(const float *target) {
+    if (this->state == BlackShell::SHELL_LANDED) {
         Aim(target);
         this->effect->Arm();
-        this->state = CoinShell::SHELL_HELD;
+        this->state = BlackShell::SHELL_HELD;
         this->t = 0.0f;
         this->alpha = 0.0f;
         Shell_AttachToJoint(this);
@@ -526,16 +526,16 @@ inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
     return 0;
 }
 
-inline void CoinShell::EndFlight() {
-    if (this->state == CoinShell::SHELL_ROLLING) {
-        this->state = CoinShell::SHELL_FADING;
+inline void BlackShell::EndFlight() {
+    if (this->state == BlackShell::SHELL_ROLLING) {
+        this->state = BlackShell::SHELL_FADING;
         this->t = 0.0f;
         this->alpha = 1.0f;
         SoundMgr_PlaySE(0xC9);
     }
 }
 
-inline void CoinShell::LaunchFromJoint() {
+inline void BlackShell::LaunchFromJoint() {
     float m[3][4];
     HSD_JObj *j = this->joint;
     if (j != 0) {
@@ -553,10 +553,10 @@ inline void CoinShell::LaunchFromJoint() {
     }
 }
 
-inline void CoinShell::Launch() {
+inline void BlackShell::Launch() {
     if (IsReady()) {
         this->effect->Reset();
-        this->state = CoinShell::SHELL_ROLLING;
+        this->state = BlackShell::SHELL_ROLLING;
         this->t = 0.0f;
         this->alpha = 1.0f;
         this->landed = 0;
@@ -602,7 +602,7 @@ inline float KoopaFireball::Rand48() {
     return g_randTable48[this->rnd48++];
 }
 
-static inline void Shell_UpdateRolling(CoinShell *self) {
+static inline void Shell_UpdateRolling(BlackShell *self) {
     Vec pos;
     float m[3][4];
 
@@ -623,7 +623,7 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
             self->landed = 1;
         }
     } else if (pos.y < -110.0f || !self->ground->Contains(&pos)) {
-        self->state = CoinShell::SHELL_FADING;
+        self->state = BlackShell::SHELL_FADING;
         self->t = 0.0f;
     }
 }
@@ -665,7 +665,7 @@ class clScreenEffect;
 class clDrawManager;
 #include "game/QuantizeInput.h"
 
-inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
+inline BlackShell::BlackShell(HSD_JObj *hand, float spd) {
     effect = 0;
     model = 0;
     state = SHELL_NONE;
@@ -680,12 +680,12 @@ inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
     effect = new EffectHandle;
     model = new clNormal3D("it_a_03_black_shell.dat", 1);
     model->SetFlags(0x40000000, 0);
-    joint = target;
+    joint = hand;
     speed = spd;
     ground = new ZoneVolume(&s_shellPathData, 1);
 }
 
-inline CoinShell::~CoinShell() {
+inline BlackShell::~BlackShell() {
     delete effect;
     delete model;
     delete ground;
@@ -698,7 +698,7 @@ inline CoinShell::~CoinShell() {
  *
  * ASSUMED from the order of the exception tables: the helper classes' step
  * functions and constructors (DefeatDemo, BossKoopa, KoopaFireball,
- * CoinShell) are inline (members written in their class bodies in the
+ * BlackShell) are inline (members written in their class bodies in the
  * original, probably). An inline function is generated right behind the
  * function that first names it, last named first: Update is followed by
  * DefeatDemo::Update, the coins' Update, BossKoopa::UpdateAnim (which brings
@@ -718,7 +718,7 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     this->audio = 0;
     PSMTXIdentity(this->kartMtx);
     this->playerKart = 0;
-    this->shellSet = 0;
+    this->blackShell = 0;
     this->jumpT = -1.0f;
     this->hitT = -1.0f;
     this->course = 0;
@@ -875,7 +875,7 @@ clCGameKP::clCGameKP() {
     if (course == 0) {
         course = (KPCourseData *)&s_defaultCourse;
     }
-    shellSet = new CoinShell(playerKart->rHandNull, course->speed);
+    blackShell = new BlackShell(playerKart->rHandNull, course->speed);
     koopa = new BossKoopa(course->koopaWaitMin, course->koopaWaitMax);
     debris = new CastleDebris;
     demoVfx = new DemoVfx;
@@ -928,7 +928,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     }
     delete env;
     delete hud;
-    delete shellSet;
+    delete blackShell;
     delete koopa;
     delete debris;
     delete demoVfx;
@@ -939,41 +939,41 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
-extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */
-    if (self->state == CoinShell::SHELL_NONE) {
+extern "C" inline void Shell_UpdateState(BlackShell *self) { /* 0x8012F45C size:0x458 */
+    if (self->state == BlackShell::SHELL_NONE) {
         return;
     }
     switch (self->state) {
-    case CoinShell::SHELL_HELD:
+    case BlackShell::SHELL_HELD:
         Shell_AttachToJoint(self);
         if (self->t < 60.0f) {
             self->t += 1.0f;
             self->alpha = Saturate<float>(self->t / 60.0f, 0.0f, 1.0f);
         }
         break;
-    case CoinShell::SHELL_DROPPING:
+    case BlackShell::SHELL_DROPPING:
         self->mtx[1][3] -= 0.2f;
         break;
-    case CoinShell::SHELL_ROLLING:
+    case BlackShell::SHELL_ROLLING:
         Shell_UpdateRolling(self);
         break;
-    case CoinShell::SHELL_FADING:
+    case BlackShell::SHELL_FADING:
         if (self->t < 30.0f) {
             self->t += 1.0f;
             self->alpha = -self->alpha * (self->t / 30.0f) + self->alpha;
         } else {
-            self->state = CoinShell::SHELL_NONE;
+            self->state = BlackShell::SHELL_NONE;
             self->t = 0.0f;
             self->alpha = 0.0f;
         }
         break;
-    case CoinShell::SHELL_DROPPED:
+    case BlackShell::SHELL_DROPPED:
         if (self->t < 30.0f) {
             self->t += 1.0f;
             Shell_AttachToJoint(self);
             self->alpha = -self->alpha * (self->t / 30.0f) + self->alpha;
         } else {
-            self->state = CoinShell::SHELL_NONE;
+            self->state = BlackShell::SHELL_NONE;
             self->t = 0.0f;
             self->alpha = 0.0f;
         }
@@ -1217,7 +1217,7 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
 int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     ItemEffectBus *bus;
     clInputInterface *pad;
-    CoinShell *ss;
+    BlackShell *ss;
     Vec pos;
     Vec side;
     Vec fwd;
@@ -1276,19 +1276,19 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             steer2 = pad->GetSteering();
             cmd->PushSample(0, QuantizeInput(steer2), QuantizeInput(accel), QuantizeInput(brake));
             cmd->TickAndDetectAndClear();
-            Shell_UpdateState(shellSet);
+            Shell_UpdateState(blackShell);
 
             struct ShellUpdate {
-                CoinShell *active;
+                BlackShell *active;
                 int particleKind;
             } shell;
-            shell.active = shellSet;
+            shell.active = blackShell;
             switch (shell.active->state) {
-            case CoinShell::SHELL_NONE:
+            case BlackShell::SHELL_NONE:
                 if (shellWait > 0) {
                     shellWait--;
-                } else if (shell.active->state == CoinShell::SHELL_NONE) {
-                    shell.active->state = CoinShell::SHELL_DROPPING;
+                } else if (shell.active->state == BlackShell::SHELL_NONE) {
+                    shell.active->state = BlackShell::SHELL_DROPPING;
                     shell.active->t = 0.0f;
                     shell.active->alpha = 1.0f;
                     PSMTXRotRad(shell.active->mtx, 'Y', -1.5707964f);
@@ -1299,24 +1299,24 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     shell.active->mtx[2][3] = s_shellStart[2];
                 }
                 break;
-            case CoinShell::SHELL_DROPPING:
+            case BlackShell::SHELL_DROPPING:
                 if (shell.active->mtx[1][3] < 12.0f + kartMtx[1][3]) {
-                    if (shell.active->state == CoinShell::SHELL_DROPPING) {
-                        shell.active->state = CoinShell::SHELL_LANDED;
+                    if (shell.active->state == BlackShell::SHELL_DROPPING) {
+                        shell.active->state = BlackShell::SHELL_LANDED;
                         shell.active->t = 0.0f;
                         shell.active->alpha = 0.0f;
                     }
                 }
                 break;
-            case CoinShell::SHELL_LANDED:
+            case BlackShell::SHELL_LANDED:
                 if (playerKart->AnimHoldShell()) {
-                    shellSet->Arm(s_laneTargets + laneTarget * 3);
+                    blackShell->Arm(s_laneTargets + laneTarget * 3);
                     shellWait = course->shellWait;
                     SetRumbleOutput(0, 1);
                     SetRumbleOutput(1, 1);
                 }
                 break;
-            case CoinShell::SHELL_HELD:
+            case BlackShell::SHELL_HELD:
                 if (!busy) {
                     if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) &&
                         playerKart->AnimThrowShell()) {
@@ -1324,18 +1324,18 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         SetRumbleOutput(1, 0);
                         SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
                         SoundMgr_PlaySE(0x68);
-                        shellSet->Launch();
+                        blackShell->Launch();
                         busy = 1;
                     }
                 }
                 break;
-            case CoinShell::SHELL_ROLLING:
+            case BlackShell::SHELL_ROLLING:
                 Mtx_GetTranslation(&shellPos, shell.active->mtx);
                 hit = debris->TriggerNear(&shellPos, 5.0f);
                 if (hit >= 0) {
-                    ss = shellSet;
-                    if (ss->state == CoinShell::SHELL_ROLLING) {
-                        ss->state = CoinShell::SHELL_FADING;
+                    ss = blackShell;
+                    if (ss->state == BlackShell::SHELL_ROLLING) {
+                        ss->state = BlackShell::SHELL_FADING;
                         ss->t = 0.0f;
                         ss->alpha = 1.0f;
                         SoundMgr_PlaySE(0xC9);
@@ -1383,7 +1383,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         }
                     }
                     if (lane != laneTarget) {
-                        shellSet->UpdateAim(s_laneTargets + laneTarget * 3);
+                        blackShell->UpdateAim(s_laneTargets + laneTarget * 3);
                         visual->SuppressTireEffect();
                         audio->PlaySE(0x56);
                         playerKart->AnimJump();
@@ -1430,19 +1430,19 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         fb = koopa->fireball;
         hitFlame = fb->HitsPlayer(pos);
         if (hitFlame) {
-            ss = shellSet;
-            if (ss->state == CoinShell::SHELL_HELD && course->loseShellOnHit) {
+            ss = blackShell;
+            if (ss->state == BlackShell::SHELL_HELD && course->loseShellOnHit) {
                 SetRumbleOutput(0, 0);
                 SetRumbleOutput(1, 0);
-                ss = shellSet;
-                if (ss->state == CoinShell::SHELL_HELD) {
-                    ss->state = CoinShell::SHELL_DROPPED;
+                ss = blackShell;
+                if (ss->state == BlackShell::SHELL_HELD) {
+                    ss->state = BlackShell::SHELL_DROPPED;
                     ss->t = 0.0f;
                     ss->effect->Reset();
                 }
                 playerKart->AnimDropShell();
             }
-            ss = shellSet;
+            ss = blackShell;
             if (ss->IsFlying()) {
                 ss->EndFlight();
             }
@@ -1655,7 +1655,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         this->debris->Draw();
         this->env->RenderSubsystemPass2_Timed();
         this->particles->Draw();
-        this->shellSet->Draw();
+        this->blackShell->Draw();
         ItemObjectManager_Render();
         this->koopa->Draw();
         DrawEffect_TickAndCull();
