@@ -623,9 +623,6 @@ static void Car_ScaleSpeed(KartMovement *mv, float s) {
 #include "src/game/car_ItemEffectTable.inc"
 #include "src/game/car_ItemStateBlock.inc"
 #include "src/game/car_WallPoint.inc"
-/* The lane pointer has to be a later temp than the inlined result flag (lane r5,
- * flag r6): it comes from a getter inside a wrapper inline. Passing
- * self->secondary directly swaps the two registers (regalloc_patterns 56). */
 /* Respond (the item box hit) reflects unless the lane runs one of four items. */
 inline unsigned char ItemSecondaryLane::IsReflectLane() const {
     const unsigned int *t = sNoReflectItems;
