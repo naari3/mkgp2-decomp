@@ -239,25 +239,6 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     { ITEM_JIGEN_BAKUDAN_BIG, 59, 48, -1, -1 },
 };
 #include "game/PlayStats.h"
-/* ExcludePairs above, written out. */
-static inline int ExcludePairsFlags(PlayerData *p, int n) {
-    if (p->unlockFlags[0x3D] == 1 && p->unlockFlags[0x3E] == 1) {
-        n--;
-    }
-    if (p->unlockFlags[0x3F] == 1 && p->unlockFlags[0x40] == 1) {
-        n--;
-    }
-    if (p->unlockFlags[0x41] == 1 && p->unlockFlags[0x42] == 1) {
-        n--;
-    }
-    if (p->unlockFlags[0x43] == 1 && p->unlockFlags[0x44] == 1) {
-        n--;
-    }
-    if (p->unlockFlags[0x64] == 1 && p->unlockFlags[0x65] == 1) {
-        n--;
-    }
-    return n;
-}
 static inline int CountUnlocked(PlayerData *p) {
     int n = 0, i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
@@ -265,7 +246,7 @@ static inline int CountUnlocked(PlayerData *p) {
             n++;
         }
     }
-    return ExcludePairsFlags(p, n);
+    return ExcludePairs(p, n);
 }
 static inline int CheckRemap(PlayerData *p, const UnlockRemap *r, int id) {
     if (r->baseId == id && p->extraFlags[r->flagIdx] == 1) {
@@ -885,7 +866,7 @@ void PlayerData::GrantItem(int id, unsigned char select) {
             }
         }
         after = CountUnlocked(this);
-        if (before != after && after == ExcludePairsFlags(this, PLAYERDATA_ITEM_COUNT)) {
+        if (before != after && after == ExcludePairs(this, PLAYERDATA_ITEM_COUNT)) {
             this->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
