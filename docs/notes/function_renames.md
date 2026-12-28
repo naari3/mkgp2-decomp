@@ -5401,3 +5401,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `TransitionEffect_DrawCarRouletteOverlay` -> `TransitionRouletteInit::Draw` (0x8007FA88, clScreenEffect.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `ItemSpawner_TimedRemapAndSpawn` -> `ISESlot::TimedRemapAndSpawn` (0x80049940, ISESlot.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `DbgScene_DrawTexturedQuad` -> `PaletteSet::DrawTexturedQuad` (0x800D2850, DbgMenu.cpp): member instead of a free function taking the object.

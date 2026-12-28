@@ -150,7 +150,6 @@ signed char g_scrollListInit;
 }
 
 extern "C" {
-extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 /* defined at the end of this file */
 extern Particle g_dbgParticles[500];
@@ -674,8 +673,7 @@ int g_dbgSceneCount = 14;
 }
 
 // Deferred ordinary definitions, in reverse target order.
-extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
-{
+void PaletteSet::DrawTexturedQuad(ResCtrl *r, int idx) {
     TEXDescriptor *e;
     float x;
     float y;
@@ -696,21 +694,21 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
-    e = TEXGetPaletteEntry(set->pal, idx);
+    e = TEXGetPaletteEntry(pal, idx);
     if (e->clut != 0) {
         int k;
         for (k = 0; k < 16; k++) {
-            if (set->color == g_dbgPaletteColors[k]) {
+            if (color == g_dbgPaletteColors[k]) {
                 break;
             }
         }
-        if (g_dbgLoadedTlut[k] != set->ci) {
-            GXLoadTlut(set->ci + idx * 0xC, set->color);
-            g_dbgLoadedTlut[k] = set->ci;
+        if (g_dbgLoadedTlut[k] != ci) {
+            GXLoadTlut(ci + idx * 0xC, color);
+            g_dbgLoadedTlut[k] = ci;
         }
-        GXLoadTexObj(set->rgb + idx * 0x20, GX_TEXMAP0);
+        GXLoadTexObj(rgb + idx * 0x20, GX_TEXMAP0);
     } else {
-        GXLoadTexObj(set->rgb + idx * 0x20, GX_TEXMAP0);
+        GXLoadTexObj(rgb + idx * 0x20, GX_TEXMAP0);
     }
     w = e->tex->width;
     h = e->tex->height;
@@ -1399,7 +1397,7 @@ void clHidaka_test05::Draw() {
     ResCtrl r;
     r.Clear();
     r.Show(0.0f, 0.0f, 1.0f);
-    DbgScene_DrawTexturedQuad(&g_dbgJoutyuuPalette[0], &r, 0);
+    g_dbgJoutyuuPalette[0].DrawTexturedQuad(&r, 0);
 }
 
 clHidaka_test05::~clHidaka_test05() {}
