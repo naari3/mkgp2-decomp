@@ -359,7 +359,7 @@ extern "C" inline void ChoicePanel_PlaceTexts(ChoicePanel *o) {
     o->labels.at(0)->SetAngle(pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 0)->color;
-        c = __rlwimi(c, (int)(255.0f * pos[8]), 0, 24, 31);
+        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
         POPUP_TXT(o, 0)->color = c;
     }
     o->sprites.at(0)->Sample(0x1ecd, (SpriteAnimSample *)pos);
@@ -368,7 +368,7 @@ extern "C" inline void ChoicePanel_PlaceTexts(ChoicePanel *o) {
     o->labels.at(1)->SetAngle(pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 1)->color;
-        c = __rlwimi(c, (int)(255.0f * pos[8]), 0, 24, 31);
+        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
         POPUP_TXT(o, 1)->color = c;
     }
     o->sprites.at(1)->Sample(0x23e5, (SpriteAnimSample *)pos);
@@ -377,7 +377,7 @@ extern "C" inline void ChoicePanel_PlaceTexts(ChoicePanel *o) {
     o->labels.at(2)->SetAngle(pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 2)->color;
-        c = __rlwimi(c, (int)(255.0f * pos[8]), 0, 24, 31);
+        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
         POPUP_TXT(o, 2)->color = c;
     }
     o->sprites.at(1)->Sample(0x1ecd, (SpriteAnimSample *)pos);
@@ -386,7 +386,7 @@ extern "C" inline void ChoicePanel_PlaceTexts(ChoicePanel *o) {
     o->labels.at(3)->SetAngle(pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 3)->color;
-        c = __rlwimi(c, (int)(255.0f * pos[8]), 0, 24, 31);
+        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
         POPUP_TXT(o, 3)->color = c;
     }
 }
