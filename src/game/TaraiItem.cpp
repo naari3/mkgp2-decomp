@@ -88,12 +88,14 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
             state->u18.lift += state->u1C.gravity;
             if (state->u18.lift <= 0.0f) state->u18.lift = 0.0f;
         }
-        /* How far above the head joint it rides, by character. */
-        float heights[11] = {
-            2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
-        };
-        Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
-        joint.y += state->u18.lift + heights[state->target->GetIdentityIndex()];
+        {
+            /* How far above the head joint it rides, by character. */
+            float heights[11] = {
+                2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f
+            };
+            Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
+            joint.y += state->u18.lift + heights[state->target->GetIdentityIndex()];
+        }
         state->u14.groundY += 0.20000000298023224f;
         if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
         {
