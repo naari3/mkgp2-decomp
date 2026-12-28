@@ -8279,3 +8279,4 @@ g_abortReceiptStep	g_resultsPrintStep
 g_registerReceiptPending	g_namePrintPending
 g_registerReceiptStep	g_namePrintStep
 g_cardRegisterWaitRw	g_namePrintWaitWrite
+g_cardInsertForceReset	g_cardInsertWaiting

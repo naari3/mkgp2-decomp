@@ -28,7 +28,7 @@ void CardSession_Reset(void) {
     g_cardSessionEjectStarted = 0;
     g_cardSessionRwError = CARDRW_PENDING;
     g_cardSessionEjectError = CARDRW_PENDING;
-    card_clear_insert_force_reset();
+    card_clear_insert_waiting();
 }
 
 int CardSession_GetEjectError(void) {

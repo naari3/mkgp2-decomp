@@ -365,9 +365,9 @@ void Sci2Card::GetResponsePayload(void *payload)
     memcpy(payload, m_rxBuf + 6, CARD_TRACK_BYTES);
 }
 
-/* Fail the link on purpose: queue nothing and park in state 3, as if the
- * frame were sent and the reader had to be asked again. */
-unsigned char Sci2Card::ForceFailState()
+/* Asks the reader again for its reply to the command it is still working
+ * on: no frame, Tick starts at the ENQ (SCI2CARD_SEND_ENQ). */
+unsigned char Sci2Card::AskReplyAgain()
 {
     if (m_state != SCI2CARD_IDLE) {
         return 0;

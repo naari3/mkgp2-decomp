@@ -4969,3 +4969,9 @@ FONT_24). Only the name entry screen draws it.
 | Address | Old | New |
 |---|---|---|
 | 0x801F9778 | `Glyph_GetAltResource` | `Glyph_GetFont64Resource` |
+`card_clear_insert_force_reset` is `card_clear_insert_waiting`,
+`g_cardInsertForceReset` is `g_cardInsertWaiting` and
+`ForceFailState__8Sci2CardFv` (0x80077840) is `AskReplyAgain__8Sci2CardFv`:
+when the take-in command is answered with no card yet, the reader goes on
+waiting, and the next try sends no frame, only the ENQ that asks for the reply
+again (Tick starts at SCI2CARD_SEND_ENQ). Nothing fails on purpose.

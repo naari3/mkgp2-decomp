@@ -69,7 +69,7 @@ typedef struct Sci2Card {
                                    unsigned char highlight);
     int SendTrackData(const void *data, int len, unsigned char track);
     void GetResponsePayload(void *payload);
-    unsigned char ForceFailState();
+    unsigned char AskReplyAgain();
     unsigned char SendCmdOptions(unsigned char read, unsigned char option);
     unsigned char SendCmdDispense();
     unsigned int Eject();

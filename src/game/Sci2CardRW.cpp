@@ -133,7 +133,7 @@ unsigned char g_cardReceiptTestPrint;
 Stopwatch g_cardSaveStartTick;
 unsigned char g_cardTrackBuf[0x48];
 char g_receiptNumberText[7];
-unsigned char g_cardInsertForceReset; /* set when the reader answered but held no card: the next insert command forces the link to fail instead */
+unsigned char g_cardInsertWaiting; /* the take-in command was answered with no card yet: the reader still waits, so the next try only asks for its reply again */
 unsigned char g_cardInsertBusy;
 int g_receiptHighlightLine;
 int g_printFontPage;
@@ -330,18 +330,19 @@ static inline void CardInsert_Skip(void)
     g_cardPrintErrorCode = CARDRW_OK;
 }
 
-/* Asks for a card, or forces a reset of the link after a failure. */
+/* Sends the take-in command, or, while the reader still waits for a card
+ * from the last one, asks for its reply again. */
 static inline void CardInsert_Send(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
-    if (g_cardInsertForceReset == 0) {
+    if (g_cardInsertWaiting == 0) {
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
         g_cardCmdResult = card->SendCmdOptions(0, 1);
     } else {
         Command_Begin();
-        card->ForceFailState();
+        card->AskReplyAgain();
     }
 }
 
@@ -667,20 +668,20 @@ unsigned char card_insert_state_machine(void)
             if (--g_cardCmdRetriesLeft <= 0) {
                 g_cardPrintErrorCode = CARDRW_ERR_JAM;
             }
-            g_cardInsertForceReset = 0;
+            g_cardInsertWaiting = 0;
         } else if (!card->IsReplyOk()) {
             Command_Finish(CARDRW_NO_CARD);
-            g_cardInsertForceReset = 0;
+            g_cardInsertWaiting = 0;
             if (--g_cardCmdRetriesLeft <= 0) {
                 g_cardPrintErrorCode = CARDRW_ERR_JAM;
             }
         } else if (card->IsCardInside() == 1) {
             g_cardInReader = 1;
-            g_cardInsertForceReset = 0;
+            g_cardInsertWaiting = 0;
             g_receiptSkipHeader = 0;
             Command_Finish(CARDRW_OK);
         } else {
-            g_cardInsertForceReset = 1;
+            g_cardInsertWaiting = 1;
             Command_Finish(CARDRW_NO_CARD);
         }
         g_cardInsertBusy = 0;
@@ -689,10 +690,11 @@ unsigned char card_insert_state_machine(void)
     return 0;
 }
 
-void card_clear_insert_force_reset(void)
+/* Forgets the waiting take-in command unless a card is in. */
+void card_clear_insert_waiting(void)
 {
     if (g_cardInReader == 0) {
-        g_cardInsertForceReset = 0;
+        g_cardInsertWaiting = 0;
     }
 }
 
@@ -732,11 +734,11 @@ unsigned char card_cancel_state_machine(void)
         if (!card->IsReplyOk()) {
             Sci2Card_SetFailCode();
             if (g_cardPrintErrorCode == CARDRW_ERR_EJECT_JAM) {
-                g_cardInsertForceReset = 0;
+                g_cardInsertWaiting = 0;
             }
             return 1;
         }
-        g_cardInsertForceReset = 0;
+        g_cardInsertWaiting = 0;
         Command_Finish(CARDRW_OK);
         return 1;
     }
