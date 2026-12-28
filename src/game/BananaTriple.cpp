@@ -586,7 +586,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
     if (item->kind == ITEM_GOLD_BANANA) {
         JointByName_GetWorldPosition(&position, &item->sprite, g_bananaHitJointName);
         /* This dispatcher consumes the visibility flag as a signed byte. */
-        if (*&item->sprite.animated) {
+        if (item->sprite.animated) {
             Effect_SparkSpray_PlaceChildren(state->chained, position, 1.5f * item->scale, item->sprite.alpha);
         } else {
             Effect_SparkSpray_PlaceChildren(state->chained, position, 1.5f * item->scale, 0.0f);

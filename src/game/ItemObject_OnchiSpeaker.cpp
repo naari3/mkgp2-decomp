@@ -421,7 +421,7 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
     Item_Move(item);
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
-    if (*&item->sprite.animated) {
+    if (item->sprite.animated) {
         DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {
         DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, 0.0f);

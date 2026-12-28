@@ -273,7 +273,7 @@ int AnimState::Step() {
                     break;
                 }
                 if (res == -1) {
-                    if (*&this->timerOn[i] == ANIMTIMER_RUN) {
+                    if (this->timerOn[i] == ANIMTIMER_RUN) {
                         res = 0;
                     } else {
                         res = 1;
