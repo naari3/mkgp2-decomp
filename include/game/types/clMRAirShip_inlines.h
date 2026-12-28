@@ -18,6 +18,8 @@ void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
 #include "sysdolphin/baselib/jobj.h"
 }
 
+/* One airship of clMRAirShip flying its closed Bezier path: its joints, the
+ * path points and the current segment, and where it is and faces now. */
 struct AirShipPathState {
     HSD_JObj *joint[4];
     const Vec *points;
