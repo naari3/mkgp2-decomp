@@ -27,6 +27,17 @@ struct Vec3c : Vec {
         float zz = z * v.z;
         return zz + (xx + yy);
     }
+    /* this = v x this; returns the sum of the new components. */
+    float Cross(const Vec &v)
+    {
+        const Vec &b = v;
+        float cx = b.y * z - b.z * y;
+        float cy = b.z * x - b.x * z;
+        float cz = b.x * y - b.y * x;
+        float sum = cx + cy + cz;
+        Set(cx, cy, cz);
+        return sum;
+    }
     float Length() const { return sqrtf(Dot(*this)); }
     float Normalize()
     {
