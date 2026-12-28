@@ -332,6 +332,8 @@ enum GameSprite {
     RES_HEAD_BOWSER = 0x1D2F,
     /* Item effects and course maps. */
     RES_NAM_EXPLOSION = 0x1CD3,
+    RES_MISSILE_TARGET = 0x1CB6, /* tpl2_missile_target.tpl: clMslDisp's lock-on mark */
+    RES_DROP_POINT = 0xC6F,      /* tpl2_drop_point.tpl: clFAllDisp's landing mark */
     /* The course maps of clCrsDisp (tpl2_cp_MAP_*.tpl; 01 the short and 02
      * the long round of each cup; each has an *_a picture after it). */
     RES_CP_MAP_DC01 = 0xC00,
