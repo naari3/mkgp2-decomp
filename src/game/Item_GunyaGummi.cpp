@@ -2,6 +2,7 @@
  * it_w_05_gunya_gumi.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
@@ -448,15 +449,5 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
 }

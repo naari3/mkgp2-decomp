@@ -9,6 +9,7 @@
  */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
@@ -433,18 +434,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step = self->step + 1;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether) != 0) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {

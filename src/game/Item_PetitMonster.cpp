@@ -2,6 +2,7 @@
  * it_t_01_petit_monster.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -298,16 +299,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.tether)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.0f, 0.34906578f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

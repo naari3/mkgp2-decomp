@@ -2,6 +2,7 @@
  * it_u_03_coin.dat). */
 #include "game/types/ItemObject.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -238,17 +239,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 0.8f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 0.8f, 0.26179934f, 0.26179934f);
 }
 
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {

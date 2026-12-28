@@ -4,6 +4,7 @@
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -209,30 +210,10 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's joint 13, and the target gets the item. */
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, 0.26179934f, 0.26179934f);
 }

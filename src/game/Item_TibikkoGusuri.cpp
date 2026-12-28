@@ -2,6 +2,7 @@
  * it_v_05_chibi.dat). */
 #include "game/SoundMgr_SE.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/DrawEffect.h"
@@ -263,17 +264,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
 }
 
 /* Out of time: settles on the ground and fades. */

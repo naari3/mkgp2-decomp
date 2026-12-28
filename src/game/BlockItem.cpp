@@ -5,6 +5,7 @@
  * and one that drops off the course falls on while it fades. */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -280,16 +281,5 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
 /* Plain static helpers of BlockItem_Update, inlined there: defined here,
  * in front of BlockItem_TickActive, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale);
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item,
-                                    &context->u14.tether) != 0) {
-        Item_Finish(item);
-    }
+    Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

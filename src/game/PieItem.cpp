@@ -7,6 +7,7 @@
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
@@ -432,16 +433,7 @@ static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN: break;
-    }
-    Item_EaseScale(item, 2.0f);
-    if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f))
-        Item_Finish(item);
+    Item_OrbitHitter(item, &context->anchor, &context->timers[0], 2.0f, 0.26179934f, 0.26179934f);
 }
 
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)

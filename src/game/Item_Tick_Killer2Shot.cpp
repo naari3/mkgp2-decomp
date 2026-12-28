@@ -3,6 +3,7 @@
  * step: lock on, fly at 30 (40 above 50 cc), report the hit. */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/DrawEffectFreeInline.h"
 #include "game/JointByName.h"
@@ -228,15 +229,5 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's joint 13, and the target gets the item. */
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
