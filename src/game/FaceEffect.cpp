@@ -465,17 +465,17 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     }
     if (TestBits(st, 0x800000000ULL)) {
         mode = 0;
-    } else if (st->mask & 0x1000000000ULL) {
+    } else if (st->mask & ITEMFX_HANAKUSO) {
         mode = 4;
-    } else if (st->mask & 0x4000000000000ULL) {
+    } else if (st->mask & ITEMFX_HIGE_MISSILE) {
         mode = 5;
-    } else if (st->mask & 0x8000000000000ULL) {
+    } else if (st->mask & ITEMFX_DODEKA_ENPITU) {
         mode = 6;
-    } else if (st->mask & 0x200ULL) {
+    } else if (st->mask & ITEMFX_PIE) {
         mode = 2;
     } else if (st->mask & 0x80000000000ULL) {
         mode = 3;
-    } else if (st->mask & 0x10000000000000ULL) {
+    } else if (st->mask & ITEMFX_KAMEN) {
         int n = kart->GetHitFaceVariant();
         if (n < 0) {
             mode = 7;

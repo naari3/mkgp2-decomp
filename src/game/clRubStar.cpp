@@ -1,10 +1,12 @@
 /*
- * Kart alert panel @ 0x802506F8..0x80250F34 (vtable __vt__9clRubStar).
+ * Super star panel @ 0x802506F8..0x80250F34 (vtable __vt__9clRubStar).
  *
- * Watches the kart slots for a kart carrying the 0x8000 state flag and
- * shows its driver's name (or character name) with two sprites; OnItem
- * keeps the panel up while the local kart holds a time bomb or a handle or
- * dizzy germ (items 0x2E..0x31).
+ * Watches the kart slots for a kart under the super star (ITEMFX_SUPER_STAR)
+ * and shows its driver's name (or character name) with two sprites. OnItem
+ * hides the panel while the local kart holds a time bomb or a handle or
+ * dizzy germ (items 0x2E..0x31), until the timer runs out or the germ no
+ * longer sticks (ITEMFX_KIN_STUCK); the debug prints call this "Super Star
+ * Stop" and "Restart".
  *
  * Built with -inline deferred: the functions are in the reverse of their
  * .text order. The unit's .rodata starts with the speed table of
@@ -118,7 +120,7 @@ void clRubStar::OnItem(int id, KartDriver *k) {
                 StarRestart(this);
             }
             if (pl) {
-                if (!HasFlag(pl, 0x0800000000000000ULL)) {
+                if (!HasFlag(pl, ITEMFX_KIN_STUCK)) {
                     StarRestart(this);
                 }
             }
@@ -169,7 +171,7 @@ void clRubStar::Refresh() {
     int i;
     for (i = 0; i < 6; i++) {
         k = RaceSlot_GetDriverPtr(i);
-        if (k && ItemEffectBus_HasFlag(k->itemBus, 0x800000000000ULL) == 1) {
+        if (k && ItemEffectBus_HasFlag(k->itemBus, ITEMFX_SUPER_STAR) == 1) {
             found = 1;
             break;
         }

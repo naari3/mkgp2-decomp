@@ -612,7 +612,7 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
     bus->ApplyItemEventSet(this->item, 0);
     effect->SetSecondaryItemVisual(this->item, 1);
     if (item == 0x6b || item == 0x102) {
-        bus->OrMask(0x20000000000ULL);
+        bus->OrMask(ITEMFX_SPIN);
     }
     if (hold) {
         state = POSTURE_AIR;
@@ -654,7 +654,7 @@ void SteerMgr::ClearItem() {
     item = 0;
     timer = 0;
     scale = 1.0f;
-    bus->ClearMask(0x20000000000ULL);
+    bus->ClearMask(ITEMFX_SPIN);
 }
 
 /* ------------------------------------------------------------------------ */

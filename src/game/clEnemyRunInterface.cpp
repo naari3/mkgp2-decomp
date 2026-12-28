@@ -1294,9 +1294,9 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     KartDriver *render = owner;
     ItemEffectBus *effects = render->itemBus;
     TornadoEffect *reaction = tornado;
-    if (ItemEffectFlags(effects).Has(0x10000000ULL)) return 1;
-    if (ItemEffectFlags(collidedKart->itemBus).Has(0x80ULL)
-        || ItemEffectFlags(effects).Has(0x80ULL)) return 0;
+    if (ItemEffectFlags(effects).Has(ITEMFX_HEAVY_KINOKO)) return 1;
+    if (ItemEffectFlags(collidedKart->itemBus).Has(ITEMFX_REIKONKA)
+        || ItemEffectFlags(effects).Has(ITEMFX_REIKONKA)) return 0;
     Vec3c movement;
     reaction->SpawnHitEffect(this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!wallHit) {
