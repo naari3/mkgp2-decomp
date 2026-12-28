@@ -75,10 +75,6 @@ static const int optionThresholds[17] = {
     100,
 };
 
-static inline InputPlayer *player0(void) {
-    return GetInputManager()->GetPlayer(0);
-}
-
 inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y, float alpha) {
     switch (page) {
     case clCSSceneCardBrowse::PAGE_BASIC:
@@ -893,7 +889,7 @@ void clCSSceneCardBrowse::Update() {
     if (timeout != 0) {
         timeout--;
     }
-    if (player0()->GetBrake() > 0.7f) {
+    if ((GetInputManager()->GetPlayer(0))->GetBrake() > 0.7f) {
         if (brakeHeld == 0) {
             brakeHeld = 1;
             brakePressed = 1;
@@ -905,12 +901,12 @@ void clCSSceneCardBrowse::Update() {
         brakePressed = 0;
     }
     if (state == STATE_BROWSE) {
-        if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(INPUT_ITEM)) {
+        if (timeout == 0 || (GetInputManager()->GetPlayer(0))->IsPressed(INPUT_ACCEL) || (GetInputManager()->GetPlayer(0))->IsPressed(INPUT_ITEM)) {
             SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = STATE_LEAVE;
-        } else if (player0()->IsPressed(INPUT_CANCEL)) {
+        } else if ((GetInputManager()->GetPlayer(0))->IsPressed(INPUT_CANCEL)) {
             UiSE_SelectChange();
             nextPage = page + 1;
             if (nextPage >= PAGE_COUNT) {
