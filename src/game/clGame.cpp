@@ -4549,7 +4549,7 @@ extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_raceStarted;
 
 
-static inline void ResetRankSlot(RankSlot *slot, float zero, int finished)
+static void ResetRankSlot(RankSlot *slot, float zero, int finished)
 {
     slot->localPlayer = 0;
     slot->name[0] = 0;
@@ -4564,7 +4564,7 @@ static inline void ResetRankSlot(RankSlot *slot, float zero, int finished)
 }
 
 
-static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
+static void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 {
     int i;
     for (i = 0; i < 8; ++i) {
@@ -4669,7 +4669,7 @@ extern "C" {
  * stays a variable in the expanded copies (an int local or the literal is
  * propagated, and the cursor and the 1 then trade registers). */
 enum RoundLength { ROUND_SHORT, ROUND_LONG };
-static inline void SetDefaultCourseParams(void)
+static void SetDefaultCourseParams(void)
 {
     int i;
 
@@ -5977,7 +5977,7 @@ extern char *g_debugLongRoundLabels[2];
 extern char *g_debugCupLabels[17];
 
 
-static inline Vec *GetStartPositionPtr(int i)
+static Vec *GetStartPositionPtr(int i)
 {
     if (i < 0) {
         return 0;
@@ -6486,7 +6486,7 @@ void *GetDisplayContext(int i)
 
 #include "libc/stdlib.h"
 
-static inline void KartSlot_Set(int i, int driver, int chr)
+static void KartSlot_Set(int i, int driver, int chr)
 {
     if (i < 0 || i >= RACE_KART_SLOTS || chr < 0 || chr >= 15) {
         return;
@@ -6730,7 +6730,7 @@ static const NameCode sNameMarks[4] = {
 };
 
 
-static inline NameBool contains(unsigned int c, const NameCode *set, int count)
+static NameBool contains(unsigned int c, const NameCode *set, int count)
 {
     int i;
     for (i = 0; i < count; i++) {
@@ -6740,8 +6740,8 @@ static inline NameBool contains(unsigned int c, const NameCode *set, int count)
     return 0;
 }
 
-static inline NameCode *find_code(NameCode *s, const void *t) { return (NameCode *)NAMECODE_STRSTR(s, t); }
-static inline NameBool contains_at(const NameCode *p, const NameCode *set, int count)
+static NameCode *find_code(NameCode *s, const void *t) { return (NameCode *)NAMECODE_STRSTR(s, t); }
+static NameBool contains_at(const NameCode *p, const NameCode *set, int count)
 {
     NameBool found;
     int i;
@@ -6755,7 +6755,7 @@ static inline NameBool contains_at(const NameCode *p, const NameCode *set, int c
     return found;
 }
 
-static inline int extract_one(const NameCode *buf, NameCode *out, int position,
+static int extract_one(const NameCode *buf, NameCode *out, int position,
                              const NameCode *set, int count)
 {
     int cursor;
@@ -6766,7 +6766,7 @@ static inline int extract_one(const NameCode *buf, NameCode *out, int position,
     }
     return cursor;
 }
-static inline int extract_two(const NameCode *buf, NameCode *out, int position,
+static int extract_two(const NameCode *buf, NameCode *out, int position,
                              const NameCode *a, int na, const NameCode *b, int nb)
 {
     int cursor;
@@ -6815,7 +6815,7 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
         if (NAMECODE_STRCMP(sBannedWords[word], (WORD)) == 0) return 1; \
     }
 
-static inline void PrintParts(NameCode (*parts)[NAME_CHARS]) {
+static void PrintParts(NameCode (*parts)[NAME_CHARS]) {
     DebugPrintf("no1:%s\n", parts[0]);
     DebugPrintf("no2:%s\n", parts[1]);
     DebugPrintf("no3:%s\n", parts[2]);
