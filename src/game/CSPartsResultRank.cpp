@@ -148,7 +148,7 @@ extern "C" void clCSPartsResultRank_Preload(void) {
         PreloadResource(sRankSpriteIds[i]);
     }
     if (g_gameMode != GAMEMODE_VS) {
-        PreloadResource(0x96A);
+        PreloadResource(RES_RESULT_SPARKLE);
     }
     PreloadResource(Cup_GetModelResource(cup, mode));
 }
@@ -186,10 +186,10 @@ clCSPartsResultRank::clCSPartsResultRank() {
         Add(new clCSAnim(0x1E90, 3, 0, sPanelKeysB, 0));
         Add(new clCSAnim(0x1E90, 0, 1, sPanelKeysC, 0));
         if (g_gameMode != GAMEMODE_VS) {
-            PreloadResource(0x96A);
-            Add(new clCSAnim(0x96A, 0, 1, sEffectKeys1, 0));
-            Add(new clCSAnim(0x96A, 0, 1, sEffectKeys2, 0));
-            Add(new clCSAnim(0x96A, 0, 1, sEffectKeys3, 0));
+            PreloadResource(RES_RESULT_SPARKLE);
+            Add(new clCSAnim(RES_RESULT_SPARKLE, 0, 1, sEffectKeys1, 0));
+            Add(new clCSAnim(RES_RESULT_SPARKLE, 0, 1, sEffectKeys2, 0));
+            Add(new clCSAnim(RES_RESULT_SPARKLE, 0, 1, sEffectKeys3, 0));
         }
     } else {
         PreloadResource(sRankSpriteIds[slot - 1]);

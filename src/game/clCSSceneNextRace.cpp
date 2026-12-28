@@ -270,7 +270,7 @@ void clCSSceneNextRace::Update() {
     if (phase == PHASE_DONE) { done = 1; return; }
     switch (phase) {
     case PHASE_TITLE_IN:
-        Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (timer >= 30.0f) { phase = PHASE_INFO_IN; timer = 0.0f; }
         break;
     case PHASE_INFO_IN:
@@ -278,7 +278,7 @@ void clCSSceneNextRace::Update() {
             t = timer / 30.0f;
             DrawNextRaceInfo(this, t);
         }
-        Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (timer >= 30.0f) {
             phase = PHASE_ASK;
             timer = 0.0f;
@@ -292,7 +292,7 @@ void clCSSceneNextRace::Update() {
         {
             DrawNextRaceInfo(this, 1.0f);
         }
-        Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (panel) {
             panel->Update();
             if (panel->finished) { phase = PHASE_LEAVE; timer = 0.0f; }
@@ -301,7 +301,7 @@ void clCSSceneNextRace::Update() {
     case PHASE_LEAVE: {
         t = timer / 30.0f;
         DrawNextRaceInfo(this, 1.0f - t);
-        Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (timer >= 30.0f) { phase = PHASE_DONE; timer = 0.0f; }
         break;
     }
