@@ -37,6 +37,11 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 
 }
 
+/* Loads the three models (the bubble's display objects start hidden) and
+ * gives each child of root a fireball whose points are the translations of
+ * its children; the fireballs start 0, 60 or 120 frames late in turn. The
+ * limits are off by one (k > 3 lets a fourth child write over pos),
+ * harmless while each fireball joint has three children. */
 clKPBubble::clKPBubble(HSD_JObj *root) {
     HSD_JObj *j;
     int i;
