@@ -100,72 +100,32 @@ extern "C" {
 #include "libc/stddef.h"
 
 static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
-struct CollisionMatrix {
-    float m[16];
-    void Identity() {
-        m[15] = m[10] = m[5] = m[0] = 0.0f;
-        m[4] = m[3] = m[2] = m[1] = 0.0f;
-        m[9] = m[8] = m[7] = m[6] = 0.0f;
-        m[14] = m[13] = m[12] = m[11] = 0.0f;
-        m[0] = m[5] = m[10] = m[15] = 1.0f;
-    }
-    void Scale(float scale) {
-        for (int row = 0; row < 3; ++row) {
-            m[row*4] *= scale;
-            m[row*4+1] *= scale;
-            m[row*4+2] *= scale;
+/* kart->orientation = kart->orientation * b, with the rows read through the
+ * kart: as Matrix44::operator*= the row pointer would start at the member. */
+static inline void MultiplyOrientation(KartMovement *kart, const Matrix44 &b) {
+    float out[16];
+    const char *base;
+    const float *column;
+    float *output = out;
+    const float *right = b.v;
+    int n = 0;
+    int i = 0;
+    base = reinterpret_cast<const char *>(kart);
+    for (; i < 4; i++) {
+        const float *row = reinterpret_cast<const float *>(base + offsetof(KartMovement, orientation));
+        column = right;
+        for (int j = 0; j < 4; j++, column++) {
+            float value = row[0] * column[0];
+            value += row[1] * column[4];
+            value += row[2] * column[8];
+            value += row[3] * column[12];
+            output[n + j] = value;
         }
+        base += 4 * sizeof(float);
+        n += 4;
     }
-    void Transform(const Vec& v, Vec3c& out) const {
-        float vx=v.x,vy=v.y,vz=v.z;
-        out.x = m[12] + (vz*m[8] + (m[0]*vx + vy*m[4]));
-        out.y = m[13] + (vz*m[9] + (m[1]*vx + vy*m[5]));
-        out.z = m[14] + (vz*m[10] + (vx*m[2] + vy*m[6]));
-    }
-    void MultiplyRows(const CollisionMatrix& b, const float *&row) {
-        float out[16];
-        const float *column;
-        float *output = out;
-        const float *right = b.m;
-        int n = 0;
-        for (int i = 0; i < 4; i++) {
-            column = right;
-            for (int j = 0; j < 4; j++, column++) {
-                float value = row[0] * column[0];
-                value += row[1] * column[4];
-                value += row[2] * column[8];
-                value += row[3] * column[12];
-                output[n + j] = value;
-            }
-            row += 4;
-            n += 4;
-        }
-        for (int i = 0; i < 16; ++i) m[i] = out[i];
-    }
-    static void MultiplyKart(const CollisionMatrix& b, KartMovement *kart, float (&out)[16]) {
-        const char *base;
-        const float *column;
-        float *output = out;
-        const float *right = b.m;
-        int n = 0;
-        int i=0;
-        base = reinterpret_cast<const char *>(kart);
-        for (;i<4;i++) {
-            const float *row = reinterpret_cast<const float *>(base + offsetof(KartMovement, orientation));
-            column = right;
-            for (int j = 0; j < 4; j++, column++) {
-                float value = row[0] * column[0];
-                value += row[1] * column[4];
-                value += row[2] * column[8];
-                value += row[3] * column[12];
-                output[n + j] = value;
-            }
-            base += 4 * sizeof(float);
-            n += 4;
-        }
-        for (int i = 0; i < 16; ++i) kart->orientation.v[i] = out[i];
-    }
-};
+    for (int i = 0; i < 16; ++i) kart->orientation.v[i] = out[i];
+}
 
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
@@ -1003,16 +963,10 @@ void KartMovement::CollisionUpdate() {
                 float c, s;
                 double angle = 0.017453292519943295 * yawChange;
                 this->yaw += yawChange;
-                CollisionMatrix identity, rotation;
-                float kartProduct[16];
-                const float *rotationRow=rotation.m;
-                identity.Identity(); rotation.Identity();
-                c = cosf(angle);
-                s = sinf(angle);
-                rotation.m[0] = c; rotation.m[8] = s; rotation.m[10] = c; rotation.m[2] = -s;
-                rotation.MultiplyRows(identity,rotationRow);
-                identity = rotation;
-                CollisionMatrix::MultiplyKart(identity,this,kartProduct);
+                Matrix44 identity;
+                identity.Identity();
+                identity.RotateY(angle);
+                MultiplyOrientation(this, identity);
                 this->orientation.v[12] = this->posXYZ.x; this->orientation.v[13] = this->posXYZ.y; this->orientation.v[14] = this->posXYZ.z;
                 float vx = this->velocity.x, vy = this->velocity.y, vz = this->velocity.z;
                 /* fakematch: an unused intrinsic result is kept by the frontend and
@@ -1030,9 +984,9 @@ void KartMovement::CollisionUpdate() {
 #ifdef __MWERKS__
                 float slope = __fabsf(vx / vz);
 #endif
-                this->velocity.x = identity.m[12] + (vz*identity.m[8] + (identity.m[0]*vx + vy*identity.m[4]));
-                this->velocity.y = identity.m[13] + (vz*identity.m[9] + (identity.m[1]*vx + vy*identity.m[5]));
-                this->velocity.z = identity.m[14] + (vz*identity.m[10] + (vx*identity.m[2] + vy*identity.m[6]));
+                this->velocity.x = identity.v[12] + (vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]));
+                this->velocity.y = identity.v[13] + (vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]));
+                this->velocity.z = identity.v[14] + (vz*identity.v[10] + (vx*identity.v[2] + vy*identity.v[6]));
                 float groundHeight;
                 if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, 1.0f) == 1) {
                     float height = groundHeight - cp->y;
