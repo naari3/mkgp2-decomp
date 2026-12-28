@@ -31,6 +31,15 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
+ * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
+ * homing for 300 frames (Item_GunyaGummi_Thrown); off a wall it bounces on
+ * the spot (Item_GunyaGummi_BounceInPlace) until it lands or falls. A kart
+ * it hits or that blocks it gets the hit as it bounces off
+ * (Item_GunyaGummi_ReboundOffKart); an item, a wall, landing, a fall or the
+ * end of its time squash it (Item_GunyaGummi_SquashOnLanding); pushed, it
+ * circles the pusher. */
+
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
 int g_gunyaGummiHeldAnimCh8Keys[6] = { 0, 1, 12, 42, 60, -2 };
 float g_gunyaGummiHeldAnimCh8Values[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
