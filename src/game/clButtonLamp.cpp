@@ -39,6 +39,8 @@ void clButtonLamp::Destroy(void) {
     }
 }
 
+/* Drives the two cabinet button lamps through the PCB status bits: slow blink
+ * toggles every 10 frames, fast every 4, flicker every frame. */
 void clButtonLamp::Update() {
     unsigned char on, off;
     int frame;
