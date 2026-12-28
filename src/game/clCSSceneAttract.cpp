@@ -1536,7 +1536,7 @@ inline void clCSPartsExplain::Update() {
 inline clCSPartsExplain::~clCSPartsExplain() {
     int i;
     SetCourseScene3D(0);
-    __dt__12HomingMarkerFv(this->marker, 1);
+    delete this->marker;
     for (i = 0; i < 2; i++) {
         delete this->objs[i];
     }
