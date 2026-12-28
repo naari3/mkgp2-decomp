@@ -3,6 +3,9 @@
 
 #include "game/types/clMapEffectParts.h"
 
+/* One entry of a PartsList. prio is not an order but flag bits: Draw(mask)
+ * draws the part when prio & mask, 0x20 draws it without fog, and 0x40 marks
+ * a part SetHidden hid, which Update then skips. */
 struct PartsNode {
     int kind;
     int prio;

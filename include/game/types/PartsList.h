@@ -4,6 +4,8 @@
 #include "game/types/PartsNode.h"
 #include "game/types/clMapEffectParts.h"
 
+/* A course map effect's animated parts (clMapEffect), each with its kind
+ * bit and draw flags (PartsNode), updated and drawn in the order added. */
 struct PartsList {
     PartsNode *head;
 
