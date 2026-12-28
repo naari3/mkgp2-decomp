@@ -650,7 +650,7 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
         PlayerData old = *this;
         int award = -1;
         int cc = g_ccClass;
-        if (round <= 3) {
+        if (round <= ROUND_INDEX_LAST_NORMAL) {
             if (this->cupRank[cc][cup] < round + 1) {
                 this->cupRank[cc][cup] = round + 1;
             }
@@ -671,11 +671,11 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
             }
             if ((signed char)g_backupData.options.region == 2 ||
                 ((signed char)g_backupData.options.region == 1 && g_backupData.options.cardRw == 0)) {
-                if (round == 3) {
+                if (round == ROUND_INDEX_LAST_NORMAL) {
                     if (CompletionStage() == 1) {
                         PlayStats_IncAllCupsCleared3rdMilestone();
                     }
-                } else if (round == 7) {
+                } else if (round == ROUND_INDEX_LAST) {
                     award++;
                     if (CompletionStage() == 2) {
                         PlayStats_IncAllCupsClearedFinalMilestone();
@@ -684,9 +684,9 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
                     award = -1;
                 }
             } else if (cup + 1 == 6) {
-                if (round == 3) {
+                if (round == ROUND_INDEX_LAST_NORMAL) {
                     PlayStats_IncAllCupsCleared3rdMilestone();
-                } else if (round == 7) {
+                } else if (round == ROUND_INDEX_LAST) {
                     PlayStats_IncAllCupsClearedFinalMilestone();
                     award++;
                 } else {

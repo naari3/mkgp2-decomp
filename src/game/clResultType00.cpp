@@ -88,7 +88,7 @@ void clResultType00::Leave(unsigned int state) {
             break;
         case RESULT_COIN_MILAGE:
             self->state = RESULT_CONTINUE;
-            if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7 &&
+            if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != ROUND_INDEX_LAST_NORMAL && g_roundIndex != ROUND_INDEX_LAST &&
                 g_cupId < CUP_MR_CHALLENGE) {
                 g_flashFx->FadeOut();
                 self->state = RESULT_GET_RACE;

@@ -4,11 +4,6 @@
 #define GAME_ITEMSELECTALLOWED_PRIVATE_H
 /* The original rodata block combines eight cups, four rounds, three slots,
  * the default slot IDs, and two diagnostic format strings. */
-/* g_roundIndex: rounds 0-3 of a cup and the same four again as 4-7. */
-enum RoundIndex {
-    ROUND_INDEX_FIRST = 0,
-    ROUND_INDEX_LAST = 7
-};
 #include "game/clGame.h"
 extern unsigned char g_cardUse;
 #include "game/PlayerData.h"

@@ -48,6 +48,15 @@ enum CupId {
     CUP_COUNT = 17
 };
 
+/* g_roundIndex: rounds 0-3 of a cup and its reverse (URA) rounds as 4-7
+ * (PlayerData_IsUraUnlocked opens them). */
+enum RoundIndex {
+    ROUND_INDEX_FIRST = 0,
+    ROUND_INDEX_LAST_NORMAL = 3,
+    ROUND_INDEX_URA_FIRST = 4,
+    ROUND_INDEX_LAST = 7
+};
+
 /* Character ids (g_characterId, KartDriver::chara, ...), in the order of the
  * card-create debug page's name table ("MARIO" .. "MAMETCH") and of the
  * driver model names (mario, luigi, wario, peach, koopa, kinopio, donkey,
