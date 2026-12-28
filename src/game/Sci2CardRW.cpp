@@ -73,7 +73,6 @@ static const ScoreCardFaceFormat sScoreCardFaceFormats[10] = {
     { " %4s%2s%2s%2s%2s", 7 },
     { " %s", 9 }
 };
-/* The two titles of g_cardFaceRetryTitle. */
 /* element type read off the values (all small integers), not from code */
 static const int sCardFaceClassedItems[67] = {
     60, 60, 61, 62, 70, 75, 80, 85,
@@ -101,7 +100,9 @@ int g_resultsPrintStep = -1;
 int g_cardCmdRetriesLeft = 2;
 int g_cardFacePartAtSave = CARDFACE_FULL;
 int g_cardFaceMode = CARDFACE_FULL;
-const char *g_cardFaceRetryTitle[2] = { "使用済", "[used]" };
+/* Printed on row 2 of a card marked as updated (PlayerData::update): the old
+ * card of a renewal. */
+const char *g_cardFaceUsedMark[2] = { "使用済", "[used]" };
 int g_cardEjectRetriesLeft[2] = { 5, 0 };
 /* ItemGet card-face tables (.data 0x803FFDF0): before the first function, so they precede the switch tables, and after the
  * retry title, whose strings come first in .sdata2. */
@@ -253,8 +254,8 @@ static inline unsigned char CardFace_Advance(void)
     return 0;
 }
 
-static inline const char *Retry_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
-static inline const char *Retry_Text(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
+static inline const char *CardFace_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
+static inline const char *CardFace_String(int i) { return Sci2Card_GetCardFaceStringEntry(i); }
 
 static inline struct clRankLog *CardFace_TitleTracker(void)
 {
@@ -1126,7 +1127,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
             if (g_playerData.update == 0)
                 title = "";
             else
-                title = g_cardFaceRetryTitle[isEnglishVersion()];
+                title = g_cardFaceUsedMark[isEnglishVersion()];
             sprintf(row, sScoreCardFaceFormats[line].format, title);
         }
         strcat(output, row);
@@ -1145,7 +1146,7 @@ int Sci2Card_BuildScoreCardFaceLine(int line)
             const char *digits;
             const char *suffix;
             memset(row, 0, sizeof(row));
-            label = Retry_WinLabel();
+            label = CardFace_WinLabel();
             digits = CardFace_Digits(g_playerData.wins);
             suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
             sprintf(row, sScoreCardFaceFormats[line].format, label, digits, suffix);
@@ -1299,7 +1300,7 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         memset(scratch, 0, sizeof(scratch));
         if (g_cardFaceHighlightLine == line) update = 1;
         {
-            const char *text = g_cardFaceRetryTitle[isEnglishVersion()];
+            const char *text = g_cardFaceUsedMark[isEnglishVersion()];
             sprintf(scratch, sScoreCardFaceFormats[line].format, text);
         }
         strcat(output, scratch);
@@ -1317,7 +1318,7 @@ int Sci2Card_BuildTestCardFaceLine(int line)
         char *digits;
         const char *suffix;
         memset(scratch, 0, sizeof(scratch));
-        label = Retry_WinLabel();
+        label = CardFace_WinLabel();
         digits = CardFace_Digits(999);
         suffix = isEnglishVersion() == 0 ? "勝" : "Wins";
         sprintf(scratch, sScoreCardFaceFormats[line].format, label, digits, suffix);
@@ -1345,10 +1346,10 @@ int Sci2Card_BuildTestCardFaceLine(int line)
     case 7: {
         const char *a, *b, *c, *d;
         memset(scratch, 0, sizeof(scratch));
-        a = Retry_Text(6);
-        b = Retry_Text(0);
-        c = Retry_Text(7);
-        d = Retry_Text(1);
+        a = CardFace_String(6);
+        b = CardFace_String(0);
+        c = CardFace_String(7);
+        d = CardFace_String(1);
         sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(18), a, b, c, d);
         if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
@@ -1359,10 +1360,10 @@ int Sci2Card_BuildTestCardFaceLine(int line)
     case 8: {
         const char *a, *b, *c, *d;
         memset(scratch, 0, sizeof(scratch));
-        a = Retry_Text(2);
-        b = Retry_Text(3);
-        c = Retry_Text(4);
-        d = Retry_Text(5);
+        a = CardFace_String(2);
+        b = CardFace_String(3);
+        c = CardFace_String(4);
+        d = CardFace_String(5);
         sprintf(scratch, sScoreCardFaceFormats[line].format, Sci2Card_GetCardFaceStringEntry(19), a, b, c, d);
         if (g_cardFaceHighlightLine == line) update = 1;
         strcat(output, scratch);
