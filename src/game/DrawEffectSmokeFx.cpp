@@ -839,7 +839,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float sca
     }
 }
 
-/* Effect_PeachFeather_Tick (0x800C27D4): tumbling dust chunk (resource
+/* Effect_PeachFeather_Tick (0x800C27D4): tumbling feather (resource
  * 0x88) thrown out in a random direction; its horizontal speed decays,
  * it falls with a tumble-dependent rate and follows the kart's motion.
  * It fades after 10 frames, or 120 when spawned without a kart. */

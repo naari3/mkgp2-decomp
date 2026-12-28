@@ -1679,7 +1679,7 @@ void ToonSmoke_Update(DrawEffect *e) {
     }
 }
 
-void CelebPop17_SpawnAll(DrawEffect *parent) {
+void ToonSmoke_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(ToonSmoke_Update);

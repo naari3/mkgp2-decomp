@@ -71,9 +71,9 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
 #define EFFECT (w->fx)
 
 /* Item classes 101-103, which classes 64, 88 and 81 turn into
- * (g_itemAliasTable): a cloud that spawns the KartItemTrail swarm effect,
- * hovers about 10 units over the ground for 900 frames and registers as a
- * hit area; class 103 (0x67) also drifts with the driver's kart. */
+ * (g_itemAliasTable): a cloud that spawns the item smoke swarm
+ * (DrawEffect_Cb_ItemSmoke_Swarm), hovers about 10 units over the ground
+ * for 900 frames and registers as a hit area; class 103 (0x67) also drifts with the driver's kart. */
 void Item_Tick_SwarmCloud(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec t;
@@ -93,7 +93,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
         self->hitPriority = 1;
         self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
-        EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_SpawnerSwarm);
+        EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemSmoke_Swarm);
         if (EFFECT) {
             EFFECT->variant = self->kind;
             Vec3_Copy(&EFFECT->pos, &self->position);

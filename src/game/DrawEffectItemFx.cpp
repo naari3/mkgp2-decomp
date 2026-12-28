@@ -83,7 +83,7 @@ static inline int Flash_AnimDone(DrawEffect *self) {
 }
 
 void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
-void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self);
+void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self);
 void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self);
 void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self);
 void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self);
@@ -444,14 +444,14 @@ void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], f
     }
 }
 
-void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self) {
+void DrawEffect_Cb_ItemSmoke_Swarm(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 12; i++) {
-            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_4Phase);
+            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemSmoke_4Phase);
             if (links->children[i] != 0) {
                 links->children[i]->variant = self->variant;
                 Vec3_Copy(&links->children[i]->work.offset, &self->pos);
@@ -482,14 +482,14 @@ void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_Cb_KartItemTrail_4Phase (0x800C8490): item trail sparkle
+/* DrawEffect_Cb_ItemSmoke_4Phase (0x800C8490): item smoke puff
  * (resource 0x6D [eff_smoke_normal_w.dat]) with a colour per item type (self->variant = 0x65..0x67).
  * Phase 1 pulses outward, 2 scatters and fades, 3 is pulled into the
  * kart's joint 13 and 4 homes onto the tracked item at self->target. self->finished
  * picks the next phase. With self->flags[1] set, it also fades by distance from
  * the camera. */
 
-void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self) {
+void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
     float d;
 
     switch (self->state) {

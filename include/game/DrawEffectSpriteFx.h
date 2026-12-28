@@ -19,7 +19,7 @@ void KartPair3ArmUpdate(ItemObject *self);
 extern "C" {
 
 void CarrotItemEffect_Update(ItemObject *self);
-void CelebPop17_SpawnAll(DrawEffect *parent);
+void ToonSmoke_SpawnAll(DrawEffect *parent);
 void CharaPop12_SpawnAll(DrawEffect *effect);
 void CourseInteractMover_Update(ItemObject *self);
 void DebrisArray_Update(DrawEffect *self);
