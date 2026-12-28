@@ -189,7 +189,7 @@ void clMnCardT0::Advance() {
             state = STATE_NOTICE;
         } else {
             clMnTaskManager *list = seq.get();
-            list->Add((clMnTaskInterface *)clMnCardT01_Create(TASK_SAVE), 0);
+            list->Add(clMnCardT01_Create(TASK_SAVE), 0);
             state = STATE_SAVE;
             clMnLabel_Select(0x11);
         }
@@ -305,7 +305,7 @@ struct clMnCard : clSceneInterface {
         clMnTaskInterface *task = seq->Find(0);
         if (task) {
             int n = step;
-            dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)task)->result = n;
+            dynamic_cast<clMnCardT0 *>(task)->result = n;
         }
     }
 };
