@@ -6,7 +6,6 @@
 #include "game/types/CollisionObject.h"
 
 extern "C" {
-extern const Vec g_enemyRunGroundCorners[4];
 extern struct clEnemyThink *g_enemyThinks[];
 extern struct clObjCollChecker *g_objCollChecker;
 struct clCarObject *GetPlayerCarBySlot(int slot);

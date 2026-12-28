@@ -43,12 +43,7 @@ extern "C" {
  * copy at the start of its .rodata (here 0x803DA710, never referenced). */
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
-/* A size and four corner offsets after the table; no code in this file
- * reads them. */
-static const float sUnusedSize[3] = { 9.6f, 9.6f, 12.0f };
-static const float sUnusedCorners[4][3] = {
-    { 7.2000003f, 0.0f, 9.6f }, { -7.2000003f, 0.0f, 9.6f }, { 7.2000003f, 0.0f, -9.6f }, { -7.2000003f, 0.0f, -9.6f }
-};
+#include "game/kart_bounds.h"
 
 /* Sprite ids: [0..8] item faces, [9] 0xC28, [10] 0xC49, [11] 0xC32. */
 static const int sFaceSprites[24] = {0xC68, 0xC69, 0xC66, 0xC67, 0xC63, 0xC65, 0xC64, 0xC6A, 0xC6B, 0xC28, 0xC49, 0xC32, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};

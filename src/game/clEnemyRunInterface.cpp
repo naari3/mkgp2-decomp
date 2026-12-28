@@ -40,19 +40,11 @@
 #include "game/clEnemyParam.h"
 
 /* The TU's .rodata (0x803BD920..0x803BDED4), in the order the compiler
- * emits it: these four tables (no code reads the first two, and only the
- * first 9.6 of the third), then the zero initialisers of the local vectors in
+ * emits it: the shared tables (no code here reads the curves), then the zero initialisers of the local vectors in
  * function order, then the format strings. The functions that touch three
  * or more of them address them off one section base. */
-extern "C" {
 #include "game/speed_curves.h"
-/* Kart contact radius: two karts touch when their distance is below
- * radius * scale + radius (only [0] is read). */
-const float g_enemyKartHitRadius[3] = {9.6f, 9.6f, 12.0f};
-const Vec g_enemyRunGroundCorners[4] = {
-    {7.2000003f, 0.0f, 9.6f}, {-7.2000003f, 0.0f, 9.6f}, {7.2000003f, 0.0f, -9.6f}, {-7.2000003f, 0.0f, -9.6f},
-};
-}
+#include "game/kart_bounds.h"
 
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through
@@ -980,7 +972,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
     float fallbackPenetration = 100.0f * scale;
     for (int corner = 0; corner < 4; ++corner) {
         float height = 0.0f;
-        const Vec *src = &g_enemyRunGroundCorners[corner];
+        const Vec *src = &sKartCorners[corner];
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
         ScaleTransit(scaled, scale);
@@ -1132,7 +1124,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
     unsigned char applied = 0;
     for (int corner = 0; corner < 4; ++corner) {
         Vec3c scaled;
-        const Vec &offset = g_enemyRunGroundCorners[corner];
+        const Vec &offset = sKartCorners[corner];
         SetScaledWallVector(scaled, &offset, scale);
         Vec3c correction;
         Vec3c normal;
@@ -1263,7 +1255,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
                     PSVECSubtract(&previous, &otherPosition, &delta);
                     PSVECNormalize(&delta, &delta);
                     direction.Set(delta.x, delta.y, delta.z);
-                    penetration = g_enemyKartHitRadius[0] * scale + g_enemyKartHitRadius[0] - PSVECDistance(&otherPosition, &previous);
+                    penetration = sKartBounds.x * scale + sKartBounds.x - PSVECDistance(&otherPosition, &previous);
                     car->Collide(g_enemyThinks[kartId]->GetDriver());
                     break;
                 }
