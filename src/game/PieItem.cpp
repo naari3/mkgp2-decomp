@@ -154,10 +154,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
         case 4:
             break;
         case 0:
-            ItemTracker_AcquireLock(item);
-            ItemTracker_SetTrackPhase(item,1);
-            item->hitState=ITEMHIT_ACTIVE;
-            item->sprite.castShadow=1;
+            Item_HitOnWithShadow(item);
             ItemObject_GetGroundTypeAt(item->position,&context->u14.groundY,0);
             context->u14.groundY=item->position.y-context->u14.groundY;
             context->timers[0]=30;
@@ -186,9 +183,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             PARTICLES(0,0.0f)
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
             if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {PieItem_React(item, ITEM_REACT_HIT_KART); return;}
-            item->velocity.y=2.0f;
-            item->velocity.x*=0.2f;
-            item->velocity.z*=0.2f;
+            Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
         }
@@ -197,17 +192,14 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
-            item->velocity.y=2.0f;
-            item->velocity.x*=0.2f;
-            item->velocity.z*=0.2f;
+            Item_PopUp(item, 0.2f);
             PieItem_React(item, ITEM_REACT_BLOCKED);
             return;
         case 3:
             RaceVoice_OnItemDeflected(context->driver,ItemTracker_GetTargetKart(item));
             context->homing=0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
-            item->rotation.y=Vec3_ToYaw(&item->velocity);
-            ItemTracker_SetTrackPhase(item,0);
+            Item_FaceVelocityOffTrack(item);
             context->timers[2]=5;
             break;
         case 4:
@@ -227,9 +219,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
                 PARTICLES(0,0.0f)
                 Vec3_Add_DestFirst(&item->velocity,&item->velocity,&item->hitImpulse);
-                item->velocity.y=2.0f;
-                item->velocity.x*=0.1f;
-                item->velocity.z*=0.1f;
+                Item_PopUp(item, 0.1f);
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
@@ -309,12 +299,6 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
     }
 }
 
-static inline bool TickDecayLifetime(ItemObject *item, float decay) {
-    item->sprite.alpha -= decay;
-    if (item->sprite.alpha < 0.0f) return true;
-    return false;
-}
-
 void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialKartPosition;
@@ -342,7 +326,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (context->timers[0] == 0) {
-        if (TickDecayLifetime(item, 0.05f)) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }
@@ -416,8 +400,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
         radius.value[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }
@@ -473,7 +456,7 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_RUN: break;
     }
     if (context->timers[0] == 0) {
-        if (TickDecayLifetime(item, 0.05f)) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }

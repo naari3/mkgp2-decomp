@@ -268,8 +268,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
 
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -349,8 +348,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
             AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), 0.052359864f);
         w->u14.pitchVel += 0.3f;
         if (1.0f <= w->u14.pitchVel) {
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
         }
         break;
     case 2:
@@ -453,8 +451,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
                 SoundMgr_StopSE_OrSpecial(0x9D, w->seCh);
                 w->seCh = -1;
             }
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             return;
         }
         if (w->seCh < 0) {
@@ -485,8 +482,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
             self->rotation.x = BuildOrientationFromYaw(-0.087266445f + self->rotation.x);
             if (w->timers[0] == 0) {
-                self->sprite.alpha -= 0.05f;
-                if (self->sprite.alpha < 0.0f) {
+                if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);
                     return;
                 }
@@ -539,8 +535,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             AngleStepTowards_Shortest(self->rotation.x, Vec3_PitchTo(&self->position, &target), 0.052359864f);
         w->u14.pitchVel += 0.3f;
         if (1.0f <= w->u14.pitchVel) {
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
         }
         break;
     case 2:
@@ -696,8 +691,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                 SoundMgr_StopSE_OrSpecial(0x96, w->seCh);
                 w->seCh = -1;
             }
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             return;
         }
         if (w->seCh < 0) {
@@ -730,8 +724,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
             self->rotation.x = BuildOrientationFromYaw(-0.087266445f + self->rotation.x);
             if (w->timers[0] == 0) {
-                self->sprite.alpha -= 0.05f;
-                if (self->sprite.alpha < 0.0f) {
+                if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);
                     return;
                 }
@@ -760,8 +753,7 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 2);
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &w->anchor);
         w->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:

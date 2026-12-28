@@ -178,9 +178,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
             self->mode = 0;
             return;
         }
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
         return;
     case ITEMCOLL_BLOCKED:
         RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -238,9 +236,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     }
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         Item_HitOff(self);
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
         return;
     }
     if (sub->timers[0] != 0) {
@@ -308,11 +304,8 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
         Item_EaseScale(self, 2.0f);
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = ITEM_STEP_SETUP;
+            if (Item_FadeStep(self, 0.1f)) {
+                Item_Finish(self);
             }
         }
         break;
@@ -329,9 +322,7 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }
 
@@ -345,11 +336,8 @@ static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         Item_EaseScale(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+        if (Item_FadeStep(self, 0.1f)) {
+            Item_Finish(self);
         }
         break;
     }

@@ -10,6 +10,7 @@
  * Work area sub = self->work (ItemWorkCommon; rollSeCh = SE 200 channel).
  */
 
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -88,18 +89,7 @@ void EggItem_Dispatch(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    if (sub->timers[0] != 0) {
-        sub->timers[0] = sub->timers[0] - 1;
-    }
-    if (sub->timers[1] != 0) {
-        sub->timers[1] = sub->timers[1] - 1;
-    }
-    if (sub->timers[2] != 0) {
-        sub->timers[2] = sub->timers[2] - 1;
-    }
-    if (sub->timers[3] != 0) {
-        sub->timers[3] = sub->timers[3] - 1;
-    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 static inline void EggItem_StopRollSE(ItemWorkCommon *sub) {

@@ -31,6 +31,13 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
+/* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
+ * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
+ * smoke and flies with a fire trail, steering by Item_HomingScanAndSteer
+ * (Item_HigeMissile_Homing), for 300 frames at the height it started at
+ * over the ground. A kart, an item or a wall makes it burst in smoke
+ * (Item_Explode); pushed it circles the pusher; when its time is up, or
+ * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
 struct Mtx34 { float m[3][4]; };
 
 struct DrawEffect;
@@ -282,8 +289,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    self->sprite.alpha = self->sprite.alpha - 0.1f;
-    if (self->sprite.alpha < 0.0f) {
+    if (Item_FadeStep(self, 0.1f)) {
         Item_Finish(self);
         return;
     }
@@ -294,13 +300,6 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
-/* The hige missile (ITEM_HIGE_MISSILE, it_u_01_hige.dat). Held up by the
- * kart until used (Item_HigeMissile_Launch); used, it leaves in a puff of
- * smoke and flies with a fire trail, steering by Item_HomingScanAndSteer
- * (Item_HigeMissile_Homing), for 300 frames at the height it started at
- * over the ground. A kart, an item or a wall makes it burst in smoke
- * (Item_Explode); pushed it circles the pusher; when its time is up, or
- * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;

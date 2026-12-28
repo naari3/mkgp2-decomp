@@ -310,8 +310,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }

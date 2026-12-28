@@ -6,6 +6,7 @@
  * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
  * Item_Tick_SwarmCloud) by the kart once it runs out and frees the item. All
  * four item timers tick down every frame. */
+#include "game/ItemTimer.h"
 #include "game/types/Vec.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectFreeInline.h"
@@ -142,18 +143,7 @@ void HighBeamItem_Tick(ItemObject *self) {
         Item_Dispose(self);
         return;
     }
-    if (self->common.timers[0] != 0) {
-        self->common.timers[0]--;
-    }
-    if (self->common.timers[1] != 0) {
-        self->common.timers[1]--;
-    }
-    if (self->common.timers[2] != 0) {
-        self->common.timers[2]--;
-    }
-    if (self->common.timers[3] != 0) {
-        self->common.timers[3]--;
-    }
+    ItemObject_TickTimers(self->common.timers);
 }
 
 void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
@@ -451,16 +441,5 @@ void OnaraItem_Tick(ItemObject *self) {
         }
         break;
     }
-    if (self->common.timers[0] != 0) {
-        self->common.timers[0]--;
-    }
-    if (self->common.timers[1] != 0) {
-        self->common.timers[1]--;
-    }
-    if (self->common.timers[2] != 0) {
-        self->common.timers[2]--;
-    }
-    if (self->common.timers[3] != 0) {
-        self->common.timers[3]--;
-    }
+    ItemObject_TickTimers(self->common.timers);
 }

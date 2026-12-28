@@ -19,6 +19,12 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
+/* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
+ * Held at the kart's joint 12 until used, then thrown ahead (speed 10) and
+ * falling (Item_HanakusoBakudan_HeldAndThrown). On a kart it hits or on an
+ * item, a wall or the ground it sticks and fades out after 10 frames
+ * (Item_HanakusoBakudan_StickAndFade); a kart that holds it off sends it
+ * back to its owner, and pushed it circles the pusher. */
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
@@ -229,18 +235,10 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }
 
-/* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
- * Held at the kart's joint 12 until used, then thrown ahead (speed 10) and
- * falling (Item_HanakusoBakudan_HeldAndThrown). On a kart it hits or on an
- * item, a wall or the ground it sticks and fades out after 10 frames
- * (Item_HanakusoBakudan_StickAndFade); a kart that holds it off sends it
- * back to its owner, and pushed it circles the pusher. */
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -251,8 +249,6 @@ static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }

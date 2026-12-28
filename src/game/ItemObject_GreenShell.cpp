@@ -362,8 +362,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
         break;
     }
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -460,8 +459,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&w->launchPos, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &w->launchPos);
         w->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:

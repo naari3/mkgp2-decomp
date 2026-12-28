@@ -514,8 +514,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
             break;
         }
         if (state->timers[0] == 0) {
-            item->sprite.alpha -= 0.05f;
-            if (item->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(item, 0.05f)) {
                 Item_Finish(item);
                 return;
             }
@@ -557,8 +556,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        Vec3_Subtract_DestFirst(&state->delta, &item->position, &item->hitBy->position);
+        Item_BeginOrbitHitter(item, &state->delta);
         state->timers[0] = 30;
         item->step++;
         break;

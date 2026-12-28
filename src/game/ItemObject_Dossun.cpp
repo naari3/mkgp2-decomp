@@ -331,8 +331,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         }
         if (self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             Item_ApplyHitImpulse(self);
             self->velocity.y = 3.0f;
@@ -356,20 +355,17 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     case ITEM_STEP_RUN:
         switch (self->mode) {
         case ITEM_REACT_ITEM_HIT:
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
             break;
         case ITEM_REACT_FELL:
             if (self->position.y < w->groundY) {
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
             }
             break;
         case ITEM_REACT_HIT_KART:
         case ITEM_REACT_TIMEOUT:
             if (60.0f + w->groundY < self->position.y) {
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
             }
             break;
         }
@@ -405,8 +401,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
             break;
         }
         if (w->timers[0] == 0) {
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 Item_Finish(self);
                 return;
             }

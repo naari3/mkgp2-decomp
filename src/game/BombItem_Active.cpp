@@ -248,8 +248,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     if (work->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }

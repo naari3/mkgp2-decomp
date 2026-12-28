@@ -287,8 +287,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         }
         break;
     case 5:
-        self->sprite.alpha -= 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
         }
@@ -424,8 +423,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, speedCap, 0.0f);
-        Item_HitOn(self);
-        self->sprite.castShadow = 1;
+        Item_HitOnWithShadow(self);
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
@@ -582,8 +580,7 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         Item_EaseScale(self, 3.0f);
         Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
         }
         break;

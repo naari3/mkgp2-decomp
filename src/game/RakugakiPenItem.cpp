@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -99,18 +100,7 @@ void RakugakiPenItem_Tick(ItemObject *item) {
         Vec pos, rot;
         item->sprite.SetTransform(item->position, item->rotation, item->scale);
     }
-    if (work->timers[0] != 0) {
-        work->timers[0]--;
-    }
-    if (work->timers[1] != 0) {
-        work->timers[1]--;
-    }
-    if (work->timers[2] != 0) {
-        work->timers[2]--;
-    }
-    if (work->timers[3] != 0) {
-        work->timers[3]--;
-    }
+    ItemObject_TickTimers(work->timers);
 }
 
 void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work) {
@@ -295,8 +285,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     if (work->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }
@@ -352,8 +341,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         item->sprite.castShadow = 0;
-        item->step++;
-        item->subStep = 0;
+        Item_NextStep(item);
     case ITEM_STEP_RUN: {
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, 15));
         Vec endpoint = { 0.0f, 0.0f, 0.0f };
@@ -406,8 +394,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             break;
         case 4:
             if (work->timers[0] == 0) {
-                item->sprite.alpha -= 0.05f;
-                if (item->sprite.alpha < 0.0f) {
+                if (Item_FadeStep(item, 0.05f)) {
                     Item_Finish(item);
                     return;
                 }
@@ -447,8 +434,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     case 2: {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }
@@ -511,8 +497,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
     case 2:
         work->u18.spin -= 0.0026179934f;
         if (work->timers[0] == 0) {
-            item->sprite.alpha -= 0.1f;
-            if (item->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(item, 0.1f)) {
                 Item_Finish(item);
                 return;
             }

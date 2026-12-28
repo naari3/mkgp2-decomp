@@ -245,9 +245,6 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-/* the call sites that pass the position by value; the parameter is laid out like the argument copy */
-/* by-value call sites; the parameter is laid out like the argument copy */
-/* by-value call sites; the parameter is laid out like the argument copy */
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     Vec n;
     float y;
@@ -358,8 +355,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
         }
         break;
     case 2:
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
         }
@@ -406,8 +402,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         if (0.99f < sub->u14.groundY) {
             sub->u14.groundY = 0.99f;
         }
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -418,8 +413,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         if (1.570796f < self->rotation.x) {
             self->rotation.x = 1.570796f;
         }
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
         }

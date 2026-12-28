@@ -1,3 +1,4 @@
+#include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/MathLib.h"
@@ -14,6 +15,12 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 
+/* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
+ * (Item_Tick_Unibo); a use (launch 1) spawns three ITEM_UNIBO_HIT spiny
+ * balls (Item_Tick_UniboAttached) that circle the kart at 0, 120 and 240
+ * degrees, 10 units out. Each hits the karts it touches (5 frames apart)
+ * and fades out after 600 frames, or once the kart's ITEMFX_UNIBO flag is
+ * gone (checked from frame 60); the first ball carries the looping SE. */
 void Item_Tick_Unibo(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     int i;
@@ -46,12 +53,6 @@ void Item_Tick_Unibo(ItemObject *self) {
     }
 }
 
-/* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
- * (Item_Tick_Unibo); a use (launch 1) spawns three ITEM_UNIBO_HIT spiny
- * balls (Item_Tick_UniboAttached) that circle the kart at 0, 120 and 240
- * degrees, 10 units out. Each hits the karts it touches (5 frames apart)
- * and fades out after 600 frames, or once the kart's ITEMFX_UNIBO flag is
- * gone (checked from frame 60); the first ball carries the looping SE. */
 void Item_Tick_UniboAttached(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];
@@ -103,8 +104,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         }
     }
     if (w->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             if (w->seCh >= 0) {
                 SoundMgr_StopSE_OrSpecial(0xCC, w->seCh);
                 w->seCh = -1;

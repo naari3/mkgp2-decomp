@@ -366,8 +366,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
 static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&state->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &state->anchor);
         state->timers[0] = 30;
         self->step++;
         break;

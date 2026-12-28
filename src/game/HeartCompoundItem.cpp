@@ -209,8 +209,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     sub->u14.height += self->velocity.y;
     sub->u18.angle += 0.69813156f;
     if (sub->timers[1] == 0) {
-        self->sprite.alpha -= 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
         }

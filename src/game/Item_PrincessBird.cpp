@@ -30,6 +30,14 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The princess bird (ITEM_PRINCESS_BIRD, it_m_01_princess_bird.dat).
+ * Held until used, then thrown (speed 5); after its take-off animation it
+ * flies on for 300 frames at the height it started at over the ground,
+ * slower at 50 cc (Item_PrincessBird_HeldThrown). Whatever stops it ends in
+ * Item_PrincessBird_HitRebound: with a kart hit it rides along that kart
+ * and delivers the hit at the end of the rebound if it struck directly;
+ * then it flies up in a burst of feathers and fades. A kart that holds it
+ * off sends it back; pushed, it circles the pusher. */
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
@@ -254,8 +262,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 Item_Finish(self);
                 return;
             }
@@ -280,14 +287,6 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
     }
 }
 
-/* The princess bird (ITEM_PRINCESS_BIRD, it_m_01_princess_bird.dat).
- * Held until used, then thrown (speed 5); after its take-off animation it
- * flies on for 300 frames at the height it started at over the ground,
- * slower at 50 cc (Item_PrincessBird_HeldThrown). Whatever stops it ends in
- * Item_PrincessBird_HitRebound: with a kart hit it rides along that kart
- * and delivers the hit at the end of the rebound if it struck directly;
- * then it flies up in a burst of feathers and fades. A kart that holds it
- * off sends it back; pushed, it circles the pusher. */
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

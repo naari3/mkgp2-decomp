@@ -273,8 +273,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         break;
     case 2:
         if (sub->timers[1] == 0) {
-            self->sprite.alpha -= 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 Item_Finish(self);
                 return;
             }

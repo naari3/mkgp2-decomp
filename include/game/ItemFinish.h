@@ -19,6 +19,16 @@ static inline void Item_Finish(ItemObject *item)
     item->step = ITEM_STEP_SETUP;
 }
 
+/* Fade the sprite out by `step`; true once it is gone. */
+static inline bool Item_FadeStep(ItemObject *item, float step)
+{
+    item->sprite.alpha -= step;
+    if (item->sprite.alpha < 0.0f) {
+        return true;
+    }
+    return false;
+}
+
 /* Fade the sprite out by `step`; once it is gone, end the object. */
 static inline void Item_FadeOut(ItemObject *item, float step)
 {

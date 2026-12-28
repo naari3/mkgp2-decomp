@@ -235,8 +235,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -294,8 +293,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         sub->timers[1] = 10;
         Item_StopNoShadow(self);
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -337,8 +335,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             sub->u18.animSpeed = sub->u18.animSpeed - 0.016666668f;
             if (sub->u18.animSpeed < 0.0f) {
                 sub->u18.animSpeed = 0.0f;
-                self->sprite.alpha = self->sprite.alpha - 0.05f;
-                if (self->sprite.alpha < 0.0f) {
+                if (Item_FadeStep(self, 0.05f)) {
                     if (sub->fx) {
                         sub->fx->finished = 1;
                     }
@@ -400,8 +397,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case 2:
         self->sprite.animated = 1;
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             break;
         }

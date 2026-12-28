@@ -260,8 +260,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
         }
         break;
     case 1:
-        self->sprite.alpha -= 0.02f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.02f)) {
             self->sprite.alpha = 0.0f;
             done = 1;
         }
@@ -1153,8 +1152,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     }
     sub->u14.angle -= 0.2f;
     if (sub->u14.angle < 0.0f) {
-        self->sprite.alpha -= 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
         }
@@ -1196,8 +1194,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         }
         break;
     case 3:
-        self->sprite.alpha -= 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
         }
@@ -1383,8 +1380,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
                 self->sprite.alpha = 1.0f;
             }
         } else {
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 self->sprite.animated = 0;
                 ItemObject_FreeToPool(self);
                 return;
@@ -1447,8 +1443,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         }
         break;
     case 3:
-        self->sprite.alpha -= 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             if (sub->fx != 0) {
                 sub->fx->finished = 1;
             }
@@ -1526,8 +1521,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                 }
                 break;
             case 1:
-                self->sprite.alpha -= 0.1f;
-                if (self->sprite.alpha < 0.0f) {
+                if (Item_FadeStep(self, 0.1f)) {
                     self->sprite.alpha = 0.0f;
                     if (w->blast != 0) {
                         Item_SetStep(self, 1);
@@ -1567,8 +1561,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                 }
                 break;
             case 1:
-                self->sprite.alpha -= 0.1f;
-                if (self->sprite.alpha < 0.0f) {
+                if (Item_FadeStep(self, 0.1f)) {
                     if (w->sePlaying != 0) {
                         SoundMgr_StopSE_OrSpecial(0xBF, 0);
                         w->sePlaying = 0;

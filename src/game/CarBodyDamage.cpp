@@ -639,9 +639,7 @@ static inline void ArmAxisNormalize(Vec3c *v) {
 }
 
 static inline void ArmSet(Vec3c *v, float x, float y, float z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+    SetVector(v, x, y, z);
 }
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.

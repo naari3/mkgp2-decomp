@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -94,18 +95,7 @@ void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
     } else {
         DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
     }
-    if (state->timers[0]) {
-        state->timers[0]--;
-    }
-    if (state->timers[1]) {
-        state->timers[1]--;
-    }
-    if (state->timers[2]) {
-        state->timers[2]--;
-    }
-    if (state->timers[3]) {
-        state->timers[3]--;
-    }
+    ItemObject_TickTimers(state->timers);
 }
 
 /* Held/launch/homing state for the Onchi Speaker item. */
@@ -257,8 +247,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state) {
         break;
     }
     if (state->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }
@@ -335,8 +324,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             item->sprite.animated = 1;
         }
         if (state->timers[0] == 0) {
-            item->sprite.alpha -= 0.05f;
-            if (item->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(item, 0.05f)) {
                 item->sprite.animated = 0;
                 DrawEffect_FreeAndClear(&state->effect);
                 Item_SetState(item, ITEM_STATE_DONE);
@@ -391,8 +379,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         case ITEM_STEP_RUN:
             break;
         }
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             break;
         }

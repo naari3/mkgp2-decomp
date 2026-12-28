@@ -134,8 +134,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->u1C.speed += g_superStarRiseAccel;
         sub->u14.height += sub->u1C.speed;
         if (g_superStarFadeHeight < sub->u18.f) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 Item_Finish(self);
                 return;
             }

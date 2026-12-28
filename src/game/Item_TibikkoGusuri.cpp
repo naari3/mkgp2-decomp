@@ -28,6 +28,13 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
+ * shrinking potion. Held in the hand until used, then thrown (speed 5) and
+ * flying for 300 frames, steering by Item_HomingScanAndSteer
+ * (Item_TibikkoGusuri_Homing). On a kart it rides along it and, when the
+ * rebound ends, bursts in smoke and delivers the hit if it struck directly
+ * (Item_TibikkoGusuri_HitRebound); an item or a wall make it burst; pushed,
+ * it circles the pusher; its time up, it fades on the ground. */
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub);
 static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
@@ -258,13 +265,6 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) 
     }
 }
 
-/* The tibikko gusuri (ITEM_TIBIKKO_GUSURI, it_v_05_chibi.dat), the
- * shrinking potion. Held in the hand until used, then thrown (speed 5) and
- * flying for 300 frames, steering by Item_HomingScanAndSteer
- * (Item_TibikkoGusuri_Homing). On a kart it rides along it and, when the
- * rebound ends, bursts in smoke and delivers the hit if it struck directly
- * (Item_TibikkoGusuri_HitRebound); an item or a wall make it burst; pushed,
- * it circles the pusher; its time up, it fades on the ground. */
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
@@ -275,8 +275,7 @@ static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         Item_EaseScale(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
         }
         break;

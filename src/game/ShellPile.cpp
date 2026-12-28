@@ -1,3 +1,4 @@
+#include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/HSD_JObj.h"
@@ -266,8 +267,7 @@ void ShellPilePiece_Tick(ItemObject *self) {
     Item_HideInFirstPerson(self, w->target);
     self->velocity.y = self->velocity.y - 0.01f * w->u14.spin;
     if (w->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             ItemObject_FreeToPool(self);
             return;
         }

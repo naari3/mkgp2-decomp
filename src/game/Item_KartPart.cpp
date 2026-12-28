@@ -345,8 +345,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
         break;
     }
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             self->sprite.alpha = 0.0f;
             Item_SetState(self, ITEM_STATE_DONE);
             return;
@@ -438,8 +437,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
         break;
     case 2:
         Vec3_Scale(0.9f, &w->offset, &w->offset);
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }

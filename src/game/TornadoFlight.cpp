@@ -1,4 +1,9 @@
 /* Homing child, flight and held tornado states. */
+#include "game/ItemDispose.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemFinish.h"
+#include "game/ItemTimer.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/Item.h"
@@ -101,11 +106,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
         break;
     }
 
-    if (Kart_IsFirstPersonViewer(sub->common.driver) != 0) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
+    Item_HideInFirstPerson(self, sub->common.driver);
 
     if (sub->common.launch != 0) {
         if (sub->common.launch == 1) {
@@ -125,8 +126,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
             ItemObject_FreeToPool(sub->tornado.children[i]);
             sub->tornado.children[i] = 0;
         }
-        ItemObject_DecrementCategoryBudget(self);
-        ItemObject_FreeToPool(self);
+        Item_Dispose(self);
         return;
     }
 
@@ -302,18 +302,7 @@ void Tornado_FlightTick(ItemObject *self) {
         }
     }
 
-    if (sub->common.timers[0] != 0) {
-        sub->common.timers[0] = sub->common.timers[0] - 1;
-    }
-    if (sub->common.timers[1] != 0) {
-        sub->common.timers[1] = sub->common.timers[1] - 1;
-    }
-    if (sub->common.timers[2] != 0) {
-        sub->common.timers[2] = sub->common.timers[2] - 1;
-    }
-    if (sub->common.timers[3] != 0) {
-        sub->common.timers[3] = sub->common.timers[3] - 1;
-    }
+    ItemObject_TickTimers(sub->common.timers);
 }
 
 void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
@@ -329,9 +318,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
     case 1:
         switch (self->subStep) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
+            Item_HitOn(self);
             work->timers[0] = 300;
             work->timers[1] = 0;
             work->timers[2] = 0;
@@ -375,8 +362,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
         case 4:
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
             self->mode = 3;
@@ -392,16 +378,14 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 1);
         }
         if (self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -422,8 +406,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
                 }
             }
         } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -431,8 +414,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             return;
         }
         if (work->timers[0] == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
+            Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
             self->mode = 5;
@@ -448,8 +430,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
         self->step = self->step + 1;
         /* fall through */
     case ITEM_STEP_RUN:
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
             self->step = self->step + 1;

@@ -34,6 +34,13 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
+/* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
+ * in versus mode, else a random one). Held until used, then thrown (speed
+ * 5) and flying for 300 frames (Item_Kamen_Homing). On a kart it slides to
+ * a spot 20 up and 10 ahead of it, flashes big, then drops onto the kart and
+ * bursts in smoke as the hit (Item_Kamen_StickToKart). A blocking kart, an
+ * item or a wall make it spin down; pushed, it circles the pusher; its time
+ * up, it fades on the ground. */
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub);
@@ -225,13 +232,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-/* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
- * in versus mode, else a random one). Held until used, then thrown (speed
- * 5) and flying for 300 frames (Item_Kamen_Homing). On a kart it slides to
- * a spot 20 up and 10 ahead of it, flashes big, then drops onto the kart and
- * bursts in smoke as the hit (Item_Kamen_StickToKart). A blocking kart, an
- * item or a wall make it spin down; pushed, it circles the pusher; its time
- * up, it fades on the ground. */
 static inline void PlaySE(ItemObject *self) {
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
 }
@@ -333,8 +333,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
         Item_EaseScale(self, 2.0f);
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 Item_Finish(self);
             }
         }
@@ -366,8 +365,7 @@ static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         Item_EaseScale(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
         }
         break;

@@ -1,5 +1,6 @@
 /* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
 char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_yura2_joint", "item_banana_yura1_joint" };
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteInline.h"
 #include "game/types/HSD_JObj.h"
@@ -87,18 +88,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
             sub->items[i]->sprite.TickAnim();
         }
     }
-    if (sub->timers[0] != 0) {
-        sub->timers[0]--;
-    }
-    if (sub->timers[1] != 0) {
-        sub->timers[1]--;
-    }
-    if (sub->timers[2] != 0) {
-        sub->timers[2]--;
-    }
-    if (sub->timers[3] != 0) {
-        sub->timers[3]--;
-    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {

@@ -279,8 +279,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
 
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -418,8 +417,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             break;
         }
         if (w->timers[0] == 0) {
-            self->sprite.alpha -= 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 self->sprite.animated = 0;
                 DrawEffect_FreeAndClear(&w->fx);
                 Item_SetState(self, ITEM_STATE_DONE);
@@ -485,8 +483,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             break;
         }
         if (w->timers[0] == 0) {
-            self->sprite.alpha -= 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 self->sprite.animated = 0;
                 DrawEffect_FreeAndClear(&w->fx);
                 Item_SetState(self, ITEM_STATE_DONE);
@@ -524,8 +521,7 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
 static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&w->offset, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &w->offset);
         w->timers[0] = 30;
         Item_StartSpriteAnim(self, 0);
         self->step++;

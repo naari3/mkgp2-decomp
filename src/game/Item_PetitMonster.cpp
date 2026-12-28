@@ -26,6 +26,14 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a
+ * small ghost that blinks (two eye joints, every 30 frames). Held until
+ * used, then thrown (speed 5); it spins along for 300 frames at the height
+ * it started at over the ground (Item_PetitMonster_HeldThrown). On a kart
+ * it rides along it and, when the rebound ends, delivers the hit if it
+ * struck directly, then pops up and fades (Item_PetitMonster_HitRebound). A
+ * kart that holds it off sends it back; pushed, it circles the pusher; an
+ * item, a wall, a fall or its time running out make it drop and fade. */
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);
@@ -50,8 +58,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[1] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -249,8 +256,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             }
             Vec pos = self->position;
             SoundMgr_PlaySE_Positional(0xCB, pos, 0);
-            self->step++;
-            self->subStep = 0;
+            Item_NextStep(self);
         }
         break;
     case 2:
@@ -267,8 +273,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         sub->anchor.y += -0.1f;
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[1] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 Item_Finish(self);
                 return;
             }
@@ -299,14 +304,6 @@ static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a
- * small ghost that blinks (two eye joints, every 30 frames). Held until
- * used, then thrown (speed 5); it spins along for 300 frames at the height
- * it started at over the ground (Item_PetitMonster_HeldThrown). On a kart
- * it rides along it and, when the rebound ends, delivers the hit if it
- * struck directly, then pops up and fades (Item_PetitMonster_HitRebound). A
- * kart that holds it off sends it back; pushed, it circles the pusher; an
- * item, a wall, a fall or its time running out make it drop and fade. */
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

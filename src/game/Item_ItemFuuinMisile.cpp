@@ -25,6 +25,15 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The item fuuin misile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat),
+ * the item-seal missile. Held until used, then thrown (speed 5) and flying
+ * for 300 frames, steering by Item_HomingScanAndSteer
+ * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers
+ * the hit (the seal) when the rebound ends if it struck directly
+ * (u00.directHit), then pops up and fades
+ * (Item_ItemFuuinMisile_HitRebound); a kart that holds it off sends it back
+ * to its owner; pushed, it circles the pusher; an item, a wall, a fall or
+ * the end of its time make it drop and fade (Item_TickFallFade). */
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub);
@@ -49,8 +58,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -256,8 +264,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         sub->anchor.y += -0.1f;
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 Item_Finish(self);
                 return;
             }
@@ -288,15 +295,6 @@ static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *
     }
 }
 
-/* The item fuuin misile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat),
- * the item-seal missile. Held until used, then thrown (speed 5) and flying
- * for 300 frames, steering by Item_HomingScanAndSteer
- * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers
- * the hit (the seal) when the rebound ends if it struck directly
- * (u00.directHit), then pops up and fades
- * (Item_ItemFuuinMisile_HitRebound); a kart that holds it off sends it back
- * to its owner; pushed, it circles the pusher; an item, a wall, a fall or
- * the end of its time make it drop and fade (Item_TickFallFade). */
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

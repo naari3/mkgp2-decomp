@@ -28,6 +28,14 @@
 #include "game/RaceClock.h"
 #include "game/ItemTicks.h"
 
+/* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
+ * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
+ * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
+ * kart or an item it opens (Item_ResolveHit): a kart it struck directly
+ * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or
+ * an explosion (ITEM_BOMB_EXPLOSION). A kart that holds it off sends it
+ * back; pushed, it circles the pusher; a fall or the hit registry dropping
+ * it make it fall and fade. */
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
@@ -275,8 +283,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -304,14 +311,6 @@ static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub
     }
 }
 
-/* The nazo no tamago (ITEM_NAZO_NO_TAMAGO, it_p_03_mystery_egg.dat), the
- * mystery egg. Held until used, then thrown; it rolls and bounces off walls,
- * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
- * kart or an item it opens (Item_ResolveHit): a kart it struck directly
- * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or
- * an explosion (ITEM_BOMB_EXPLOSION). A kart that holds it off sends it
- * back; pushed, it circles the pusher; a fall or the hit registry dropping
- * it make it fall and fade. */
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

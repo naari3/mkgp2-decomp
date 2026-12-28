@@ -1,3 +1,4 @@
+#include "game/ItemFinish.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
@@ -213,8 +214,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
             }
             self->step++;
         case ITEM_STEP_RUN:
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
                 return;

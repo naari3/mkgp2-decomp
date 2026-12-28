@@ -1,3 +1,4 @@
+#include "game/ItemSpriteAnim.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemTimer.h"
@@ -234,8 +235,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled_WithReseed(1);
-            item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            item->sprite.SetScale(1.0f);
+            Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 1;
             context->timers[0] = 0;
@@ -282,8 +282,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         switch (item->subStep) {
         case 0:
             Item_HitOnWithShadow(item);
-            item->sprite.SetAnimFrameAndApplyScale(5, 0.0f);
-            item->sprite.SetScale(1.0f);
+            Item_StartSpriteAnim(item, 5);
             ItemObject_GetGroundTypeAt(item->position, &context->u14.t, 0);
             context->u14.t = item->position.y - context->u14.t;
             context->timers[0] = 0;
@@ -373,8 +372,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         switch (item->subStep) {
         case 0: {
             Item_Stop(item);
-            item->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            item->sprite.SetScale(1.0f);
+            Item_StartSpriteAnim(item, 1);
             context->u14.t = 0.0f;
             context->u00.attached = 0;
             Vec initialPosition;
@@ -499,17 +497,14 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                     Mtx44_GetTranslation_RowMajor(&newPosition, context->target->GetKartRootMtx());
                     float difference = BuildOrientationFromYaw(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
                     if (0.0f < difference) {
-                        item->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
-                        item->sprite.SetScale(1.0f);
+                        Item_StartSpriteAnim(item, 3);
                     } else {
-                        item->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
-                        item->sprite.SetScale(1.0f);
+                        Item_StartSpriteAnim(item, 4);
                     }
                     SoundMgr_PlaySE_Positional(0x98, item->position, 0);
                 }
                 if ((int)item->sprite.state == SPRITE_ANIM_DONE) {
-                    item->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
-                    item->sprite.SetScale(1.0f);
+                    Item_StartSpriteAnim(item, 2);
                 }
             }
             if ((item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) && context->timers[0] < 300) {

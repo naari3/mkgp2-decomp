@@ -1,3 +1,4 @@
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -205,18 +206,7 @@ void GabyouTripleChild_Update(ItemObject *self) {
         Mtx44_TransformVec3(&sub->fx->pos, m44b, trail);
         sub->fx->scale = self->scale;
     }
-    if (sub->timers[0] != 0) {
-        sub->timers[0] = sub->timers[0] - 1;
-    }
-    if (sub->timers[1] != 0) {
-        sub->timers[1] = sub->timers[1] - 1;
-    }
-    if (sub->timers[2] != 0) {
-        sub->timers[2] = sub->timers[2] - 1;
-    }
-    if (sub->timers[3] != 0) {
-        sub->timers[3] = sub->timers[3] - 1;
-    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 /*
@@ -405,8 +395,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -464,8 +453,7 @@ static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
 static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 0x1E;
         self->step = self->step + 1;
         break;

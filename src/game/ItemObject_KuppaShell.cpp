@@ -256,8 +256,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
         break;
     }
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }

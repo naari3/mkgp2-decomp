@@ -26,6 +26,15 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 
+/* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat;
+ * ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
+ * then thrown (variant != 0: put straight on the road) and homing for 300
+ * frames (TaraiItem_TickActive). The first kart within 30 units and 45
+ * degrees of its heading gets it on the head (TaraiItem_DropOnKart): it
+ * rises above the kart, spinning, and drops on it once (three times for
+ * the gold one), then slides off and fades; a kart that catches it pulls
+ * it in. An item, a wall, a fall or the end of its time make it fall and
+ * fade; pushed, it circles the pusher. */
 static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
 static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
 
@@ -49,8 +58,7 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
         break;
     }
     if (state->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
         }
@@ -228,15 +236,6 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-/* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat;
- * ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
- * then thrown (variant != 0: put straight on the road) and homing for 300
- * frames (TaraiItem_TickActive). The first kart within 30 units and 45
- * degrees of its heading gets it on the head (TaraiItem_DropOnKart): it
- * rises above the kart, spinning, and drops on it once (three times for
- * the gold one), then slides off and fades; a kart that catches it pulls
- * it in. An item, a wall, a fall or the end of its time make it fall and
- * fade; pushed, it circles the pusher. */
 
 /* Enter the retreat phase with the requested number of remaining drops. */
 static inline void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
@@ -355,8 +354,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         if (state->timers[0] == 0) {
-            item->sprite.alpha -= 0.05000000074505806f;
-            if (item->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(item, 0.05000000074505806f)) {
                 Item_Finish(item);
                 return;
             }

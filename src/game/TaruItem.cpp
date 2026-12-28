@@ -1,3 +1,4 @@
+#include "game/ItemOrbitInline.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -117,7 +118,6 @@ static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
  * sub = self->work (ItemWorkCommon): timers[0] life, timers[1] landing burst,
  * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
 
-/* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     if (sub->rollSeCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0xbd, sub->rollSeCh);
@@ -372,8 +372,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
+        Item_StopNoShadow(item);
         state->u14.tether = 0.0f;
         state->u18.tetherScale = item->scale;
         item->step++;
@@ -383,16 +382,12 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     }
     if (Item_AdvanceTetherToJoint13(state->u18.tetherScale, 0.087266445f, 0.087266445f, item,
                                     &state->u14.tether)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
+        Item_Finish(item);
     }
 }
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     ShellPile_Spawn(item, state);
     SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
+    Item_Finish(item);
 }

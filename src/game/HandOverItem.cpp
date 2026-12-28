@@ -18,6 +18,13 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
+
+/* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
+ * until it is used; then it sways ahead of the kart for 600 frames (780 with
+ * longLife), and a second hand of the same kart ends the first one's search.
+ * Once a kart is in front (45 degrees, 70 units), the hand flies to it, takes
+ * its item (KartDriver::CancelItem) as a hit, brings it back and hands it to
+ * its own kart (GrantItemIfBounded). With nobody found it fades out. */
 struct KartDriver;
 struct Vec;
 
@@ -45,12 +52,6 @@ void HandOverItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
- * until it is used; then it sways ahead of the kart for 600 frames (780 with
- * longLife), and a second hand of the same kart ends the first one's search.
- * Once a kart is in front (45 degrees, 70 units), the hand flies to it, takes
- * its item (KartDriver::CancelItem) as a hit, brings it back and hands it to
- * its own kart (GrantItemIfBounded). With nobody found it fades out. */
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
     float inv[4][4];
@@ -62,8 +63,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->step++;
-        self->subStep = 0;
+        Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -79,8 +79,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 sub->launch = 0;
                 self->sprite.alpha = 1.0f;
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
                 break;
             case 2:
                 Item_Discard(self, &sub->launch);
@@ -119,15 +118,13 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m),
                                                                0.785398f, 70.0f);
             if (sub->target != 0) {
-                self->step++;
-                self->subStep = 0;
+                Item_NextStep(self);
             } else if (sub->timers[0] == 0) {
                 self->subStep++;
             }
             break;
         case 2:
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 Item_Finish(self);
                 return;
             }
@@ -221,8 +218,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         case 4:
             Item_HideInFirstPerson(self, sub->driver);
             Vec3_Copy(&self->position, &pb);
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.1f)) {
                 Item_Finish(self);
                 return;
             }

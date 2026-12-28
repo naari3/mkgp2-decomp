@@ -303,8 +303,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -418,8 +417,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
         break;
     case 3:
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             DrawEffect_FreeAndClear(&sub->fx);
             Item_Finish(self);
             return;
@@ -588,8 +586,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 2);
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->offset);
         sub->timers[0] = 30;
         self->step++;
     case ITEM_STEP_RUN:

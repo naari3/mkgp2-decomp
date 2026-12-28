@@ -29,6 +29,14 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
+ * Held in the hand until used, then thrown (speed 10) and flying for 300
+ * frames, steering by Item_HomingScanAndSteer (Item_UsaMimi_Homing). On a
+ * kart it rides along it; when the rebound ends it gives the hit and puts
+ * the carrot on the driver's head (CarrotItemEffect_Update) if it struck
+ * directly, puffs smoke at the head and fades (Item_UsaMimi_HitRebound). A
+ * blocking kart, an item, a wall or its time running out make it drop and
+ * fade; pushed, it circles the pusher. */
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub);
@@ -231,11 +239,8 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     case 2:
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
+        if (Item_FadeStep(self, 0.1f)) {
+            Item_Finish(self);
             return;
         }
         break;
@@ -290,14 +295,6 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
-/* The usa mimi (ITEM_USA_MIMI, it_w_02_rabbit_jump.dat), the rabbit ears.
- * Held in the hand until used, then thrown (speed 10) and flying for 300
- * frames, steering by Item_HomingScanAndSteer (Item_UsaMimi_Homing). On a
- * kart it rides along it; when the rebound ends it gives the hit and puts
- * the carrot on the driver's head (CarrotItemEffect_Update) if it struck
- * directly, puffs smoke at the head and fades (Item_UsaMimi_HitRebound). A
- * blocking kart, an item, a wall or its time running out make it drop and
- * fade; pushed, it circles the pusher. */
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -308,8 +305,6 @@ static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
+        Item_Finish(self);
     }
 }

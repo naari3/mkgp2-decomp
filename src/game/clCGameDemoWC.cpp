@@ -42,10 +42,7 @@ clCGameDemoWC::clCGameDemoWC() {
 }
 
 static inline void SceneSetFrame(clACamera *scene, float frame) {
-    if (!(scene->frame < 0.0f) && !(frame < 0.0f)) {
-        scene->restart = 1;
-        scene->frame = frame;
-    }
+    DemoScene_SeekCamera(scene, frame);
 }
 
 int clCGameDemoWC::Update() {

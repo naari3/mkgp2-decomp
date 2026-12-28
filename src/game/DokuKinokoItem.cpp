@@ -12,6 +12,7 @@
  * Sub-state buffer sub = self->work.
  */
 
+#include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -98,18 +99,7 @@ void DokuKinokoItem_Update(ItemObject *self) {
     }
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    if (sub->timers[0] != 0) {
-        sub->timers[0] = sub->timers[0] - 1;
-    }
-    if (sub->timers[1] != 0) {
-        sub->timers[1] = sub->timers[1] - 1;
-    }
-    if (sub->timers[2] != 0) {
-        sub->timers[2] = sub->timers[2] - 1;
-    }
-    if (sub->timers[3] != 0) {
-        sub->timers[3] = sub->timers[3] - 1;
-    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
@@ -299,8 +289,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
+        if (Item_FadeStep(self, 0.05f)) {
             Item_Finish(self);
             return;
         }
@@ -363,8 +352,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
         DokuKinokoItem_Fall(&sub->anchor.y, -0.1f);
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.05f;
-            if (self->sprite.alpha < 0.0f) {
+            if (Item_FadeStep(self, 0.05f)) {
                 Item_Finish(self);
                 return;
             }
@@ -402,8 +390,7 @@ static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 0x1e;
         self->step = (unsigned char)self->step + 1;
         break;
