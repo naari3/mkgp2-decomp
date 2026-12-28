@@ -437,7 +437,8 @@ void HudManager::DrawMasked(unsigned int mask) {
 
 /* The display for HUD part idx in this game mode, or 0 where the mode has
  * none (rivals' faces only in versus, no rank or rivals in time attack, the
- * title only with a card); force creates it whatever the mode. */
+ * title only with a card); force creates the faces, rank and rivals
+ * whatever the mode. */
 clCDispInterface *HudManager::CreatePart(int idx, unsigned char force) {
     int gm = g_gameMode;
     switch (idx) {
