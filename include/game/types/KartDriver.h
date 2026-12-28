@@ -108,7 +108,7 @@ struct KartDriver {
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
-    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::HandleStar also count it down */
+    /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::TickKlaxon also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickHammerAttack) */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
@@ -136,8 +136,8 @@ struct KartDriver {
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
     /* 0x30C */ struct KartTireFX *tireFX;
-    /* 0x310 */ float starTime;  /* KartDriver::HandleStar */
-    /* 0x314 */ unsigned char starLocked;
+    /* 0x310 */ float klaxonTime;  /* frames of the klaxon left once it is first sounded (60; KartDriver::TickKlaxon) */
+    /* 0x314 */ unsigned char starLocked;  /* 1 from EquipItem until the klaxon is first sounded; TickKlaxon waits while set (a mkgp2-pc patch quotes the name) */
     /* 0x318 */ float bouncePhase;
     /* 0x31C */ float sway;
     /* 0x320 */ float swayPhase;
@@ -184,7 +184,7 @@ struct KartDriver {
     unsigned char IsForwardDotBelowThreshold(struct Vec *from, struct Vec *to);
     int SetExpressionByIndex(int index);
     int UpdateEquipped();
-    int HandleStar(int buttons);
+    int TickKlaxon(int buttons);
     int TickBeroAttack();
     int TickBiyoyonPunch();
     int TickHammerAttack();

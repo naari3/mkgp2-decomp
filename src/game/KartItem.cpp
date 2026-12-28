@@ -3,7 +3,7 @@
  * reactions, joints, the per-frame item state machine, the constructor),
  * the destructor and the display block constructor. One unit: the parts
  * share one float literal pool (tools/float_pool_bounds.py).
- * The state machine calls KartDriver::HandleStar out of line: five compiled-out
+ * The state machine calls KartDriver::TickKlaxon out of line: five compiled-out
  * assertions there (ASSUMED) make it too heavy to auto-inline (four were
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
@@ -321,8 +321,9 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     }
 }
 
-/* KartDriver::HandleStar @ 0x8003E540: per-frame handler while the kart holds a
- * star; counts the star down and clears the held item when it runs out. */
+/* KartDriver::TickKlaxon @ 0x8003E540: per-frame handler while the kart holds the
+ * klaxon: each item-button press sounds it again until klaxonTime runs
+ * out, then the held item is cleared. */
 
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
@@ -335,10 +336,10 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
  * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
 
-int KartDriver::HandleStar(int buttons) {
+int KartDriver::TickKlaxon(int buttons) {
     KARTITEM_ASSERT(this != 0);
     KARTITEM_ASSERT(buttons != 0);
-    KARTITEM_ASSERT(this->starTime >= 0.0f);
+    KARTITEM_ASSERT(this->klaxonTime >= 0.0f);
     KARTITEM_ASSERT(this->itemResult >= 0);
     KARTITEM_ASSERT(this->starLocked <= 1);
     if (this->starLocked == 1) {
@@ -352,7 +353,7 @@ int KartDriver::HandleStar(int buttons) {
             this->seSlots[this->currentISESlot]->StopEffect(0, 1);
         }
     }
-    if ((this->starTime -= 1.0f) < 0.0f) {
+    if ((this->klaxonTime -= 1.0f) < 0.0f) {
         ClearCurrentItem(this);
         this->hitDir = 0;
     }
@@ -1043,7 +1044,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     if (this->currentItemId == ITEM_KLAXON) {
         if (this->starLocked == 1) {
             this->starLocked = 0;
-            this->starTime = 60.0f;
+            this->klaxonTime = 60.0f;
         }
         this->itemResult = 0x2716;
     } else {
@@ -2083,7 +2084,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     if (this->throwBack == 1)
         CleanupItem(6);
     else if (this->currentItemId == ITEM_KLAXON)
-        HandleStar(input);
+        TickKlaxon(input);
     else if (this->currentState == KARTANIM_BIYOYONPUNCH && this->currentItemId == ITEM_BIYOYON_PUNCH)
         TickBiyoyonPunch();
     else if (this->currentState == KARTANIM_ITEM_EAT && this->currentItemId == ITEM_NINNIKU)
