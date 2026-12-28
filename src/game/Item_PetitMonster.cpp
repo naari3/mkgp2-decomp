@@ -44,7 +44,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 /* Hit by an item, against a wall, off the course or out of time: falls
  * (not on a time-out) and fades after 10 frames. */
-static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
+static void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
     switch (self->step) {
