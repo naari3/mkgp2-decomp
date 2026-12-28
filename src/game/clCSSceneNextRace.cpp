@@ -185,14 +185,12 @@ struct clCSSceneNextRace : clSceneInterface {
     clCSPartsYNWindow *panel;
     int padC;
     unsigned char active;
-    unsigned char pad11[3];
     /* phase: the title slides in, the credit fades in, the yes/no window
      * asks, everything slides out, then done. */
     enum Phase { PHASE_TITLE_IN, PHASE_INFO_IN, PHASE_ASK, PHASE_LEAVE, PHASE_DONE = 99 };
     int phase;
     float timer;
     unsigned char cardRw;  /* card reader usable: without it no reward item is picked or shown */
-    unsigned char pad1D[3];
     int cup, round;  /* the next race (RoundResult) */
     int course, variant;  /* from CupRoundTable; -1 without the table */
     int item;

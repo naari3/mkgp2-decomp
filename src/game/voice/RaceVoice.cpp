@@ -938,7 +938,6 @@ typedef struct RaceEntry {
     signed char pending; /* 0x34 */
     signed char hits; /* 0x35 */
     signed char previousRank; /* 0x36 */
-    unsigned char pad37;
     int32_t id; /* 0x38; MWCC converts its long to int in voice lookups. */
     int character; /* 0x3C */
     struct clCarObject *car; /* 0x40 */

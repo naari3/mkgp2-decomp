@@ -77,12 +77,10 @@ static const Vec origin = {0.0f, 0.0f, 0.0f};
 struct BubbleEmitter {
     HSD_JObj *joint;
     unsigned char delay, burst;
-    char pad[2];
 };
 
 struct BubbleParticle {
     unsigned char type;
-    char pad[3];
     Vec pos;
     float age, scale, speed, frequency, amplitude, offset, alpha;
 };
