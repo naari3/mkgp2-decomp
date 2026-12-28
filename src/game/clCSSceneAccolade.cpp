@@ -528,7 +528,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     titleEarned = 1;
                 }
             } else {
-                SetTableVariant(1);
+                AI_SetLapBonusSet(1);
             }
             break;
         case GAMEMODE_VS:
@@ -554,7 +554,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         RoundResult_GetInstance()->SetNext(g_cupId, g_roundIndex + 1);
         g_continueChosen = 1;
         g_continueAfterGpClear = 1;
-        SetTableVariant(2);
+        AI_SetLapBonusSet(2);
     }
     if (cupCleared) {
         coinPanel = new clCSPartsChallenge;

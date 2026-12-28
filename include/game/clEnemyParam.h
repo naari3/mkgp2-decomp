@@ -52,7 +52,7 @@ float RivalPattern_GetMagnitude(int);
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern "C" {
-extern int g_tableVariant;
+extern int g_aiLapBonusSet;
 extern char kAIKartSpeedScales[];
 }
 

@@ -32,11 +32,16 @@ void AIItemSlot_ResetAll(void) {
     }
 }
 
-int GetTableVariant(void) { return g_tableVariant; }
+/* Which set of AI_CalcLapSpeedBonus's grand prix tables the computer karts
+ * use in the next race: the grand prix result (clResultType00) sets 0, or 1
+ * when the race did not end with the player's goal, and clCSSceneAccolade sets
+ * 1 when a computer kart won; a versus bonus passes 2, which is stored as 0.
+ * The debug top menu (clEzTop) offers them as its three enemy levels. */
+int AI_GetLapBonusSet(void) { return g_aiLapBonusSet; }
 
-void SetTableVariant(int variant) {
-    g_tableVariant = variant;
+void AI_SetLapBonusSet(int variant) {
+    g_aiLapBonusSet = variant;
     if (variant == 2) {
-        g_tableVariant = 0;
+        g_aiLapBonusSet = 0;
     }
 }

@@ -4989,3 +4989,12 @@ is a reel stopping.
 | 0x801FE1AC | `UI_PlaySeDecide` | `UI_PlayRouletteSpinSE` |
 
 2026-12-28 (lane 2): PlayerDataCard.cpp's ItemUnlockEntry is card2.cpp's UnlockGrant (card_unpack reads kItemUnlockGrants through cardPool + 0x848; its unlock/item members are flagIdx/extraIdx). UnlockGrant's unknown0/unknown1 are unused0/unused1 (-1 in every row). The cardPool offsets in PlayerDataCard.cpp carry the tag strings in comments. No symbol names changed.
+## 2026-12-28 06:55Z: the AI lap bonus set (lane 3)
+
+g_tableVariant (now g_aiLapBonusSet) picks AI_CalcLapSpeedBonus's grand prix
+table set: 1 after a lost race (clResultType00, clCSSceneAccolade).
+
+| Address | Old | New |
+|---|---|---|
+| 0x801DC868 | `GetTableVariant` | `AI_GetLapBonusSet` |
+| 0x801DC870 | `SetTableVariant` | `AI_SetLapBonusSet` |

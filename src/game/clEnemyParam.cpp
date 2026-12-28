@@ -38,7 +38,7 @@ inline clEnemyParam4Player::clEnemyParam4Player() {
 extern "C" {
 clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
-int g_tableVariant;
+int g_aiLapBonusSet;
 }
 
 extern "C" {
@@ -359,7 +359,7 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     signed char round;
     float bonus;
     round = g_roundIndex;
-    variant = g_tableVariant;
+    variant = g_aiLapBonusSet;
     cup = g_cupId;
     if (g_raceCounter <= 0) variant = 0;
     if (cup > 9) cup -= 9;

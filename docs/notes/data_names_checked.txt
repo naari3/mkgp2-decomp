@@ -271,7 +271,7 @@ g_roundResult
 g_roundResultBuffer
 g_spriteViewerResList
 g_taRaceRecord
-g_tableVariant
+g_aiLapBonusSet
 g_textRenderer
 g_tireSpritePalettes
 g_tireSpriteTextures
