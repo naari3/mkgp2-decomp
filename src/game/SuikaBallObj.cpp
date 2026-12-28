@@ -52,7 +52,7 @@ SuikaBallObj::SuikaBallObj(const char *file) {
         obj->BindMatrixSource(mtx, 0);
     }
 }
-/* The destructor (0x8012491C) frees the model. */
+
 /* The destructor (0x8012491C) frees the model. */
 SuikaBallObj::~SuikaBallObj() {
     if (obj != 0) {
