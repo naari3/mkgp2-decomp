@@ -23,9 +23,10 @@ struct ResCtrl {
     unsigned int colors[4];
     bool flipX;
     bool flipY;
-    /* Blending (ResCtrl::CreateHandleEx): blendMode 1 blends with
-     * blendSrc / blendDst (GX blend factors, e.g. 4, 1 = additive), else
-     * blendOp is the logic op. Separate members, not an array, for the same
+    /* Blending (ResCtrl::CreateHandleEx): blendMode GX_BM_BLEND blends with
+     * the GX factors blendSrc / blendDst (GX_BL_SRCALPHA, GX_BL_ONE =
+     * additive; the default is GX_BL_INVSRCALPHA, plain alpha), else
+     * blendOp is the GX logic op. Separate members, not an array, for the same
      * member-wise copy. */
     int blendMode;
     int blendSrc;

@@ -682,10 +682,10 @@ inline void ResCtrl::Reset() {
     this->scaleX = 1.0f;
     this->flipY = 0;
     this->flipX = 0;
-    this->blendMode = 1;
-    this->blendSrc = 4;
-    this->blendDst = 5;
-    this->blendOp = 0xF;
+    this->blendMode = GX_BM_BLEND;
+    this->blendSrc = GX_BL_SRCALPHA;
+    this->blendDst = GX_BL_INVSRCALPHA;
+    this->blendOp = GX_LO_SET;
     memset(this->colors, -1, 0x10);
 }
 

@@ -15,6 +15,7 @@
  * file's in that order (generation: Show, FrameUpdate, Destroy,
  * ~clFloatCounter, Init, ~clCounterInterface).
  */
+#include <dolphin/gx/GXEnum.h>
 #include "game/HitMessageOverlay.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"
@@ -150,9 +151,9 @@ extern "C" int HitMessageOverlay_FrameUpdate()
 
     c.Clear();
     c.resId = 0xC6E;
-    c.blendMode = 1;
-    c.blendSrc = 4;
-    c.blendDst = 1;
+    c.blendMode = GX_BM_BLEND;
+    c.blendSrc = GX_BL_SRCALPHA;
+    c.blendDst = GX_BL_ONE;
     c.Show(450.0f, 36.0f + (34.0f - g_hitMessageSlideTween->Value()), 1.0f);
     c.SetScaleXY(0.78999996f, 0.85f);
     c.rotation = 0.017453292f * g_hitMessageSwing;
