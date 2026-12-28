@@ -2647,7 +2647,10 @@ void KartFx_ShieldTick(DrawEffect *e) {
      * Lane 1, 12-27: e->work.children[i] at every use, no `work`, is 30
      * lines off (the walker is based at e, not at e->work); `work` in a block
      * of its own, with or without `i` declared there, gives the early `i = 1`
-     * again; i from 0 with children[i + 1] is 40 lines off. */
+     * again; i from 0 with children[i + 1] is 40 lines off.
+     * 12-28: a pointer to children (at [0] or [1], indexed or stepped) is 13
+     * to 18 off; a reference to the slot, `work` set in the loop header after
+     * `i = 1`, `i` counted from a variable: the early `i = 1` every time. */
     cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
