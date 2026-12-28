@@ -134,17 +134,7 @@ void clCGameDemoRB::Draw() {
         driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
         obj->RenderJObjTree(7);
-        float t = time;
-        unsigned char alpha = 0;
-        if (t < 30.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp(t / 30.0f, 0.0f, 1.0f);
-        }
-        if (t > 460.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp((490.0f - t) / 30.0f, 0.0f, 1.0f);
-        }
-        if (alpha) {
-            DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
-        }
+        DemoScene_DrawFade(&scene, time, 490.0f);
         scene->Render();
         HSD_StateInvalidate(0x7F);
     }

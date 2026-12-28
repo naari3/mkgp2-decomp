@@ -154,17 +154,7 @@ void clCGameDemoYI::Draw() {
         driver->RenderTimed(0, 1);
         CoinRows_DrawTimed();
         Scene_DrawItemsAndFlush();
-        float t = time;
-        unsigned char alpha = 0;
-        if (t < 30.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp(t / 30.0f, 0.0f, 1.0f);
-        }
-        if (t > 270.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp((300.0f - t) / 30.0f, 0.0f, 1.0f);
-        }
-        if (alpha) {
-            DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
-        }
+        DemoScene_DrawFade(&scene, time, 300.0f);
         scene->Render();
         HSD_StateInvalidate(0x7F);
     }
