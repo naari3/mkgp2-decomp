@@ -1,4 +1,4 @@
-/* clFlowTitle (0x801B785C..0x801B7B04): the title step of the flow, which
+/* clFlowTitle (0x801B76C8..0x801B7B04): the title step of the flow, which
  * runs the attract loop (clAttract) until a player joins. */
 #include "game/types/clFlowProcess.h"
 #include "game/types/clInputInterface.h"
