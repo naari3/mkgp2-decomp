@@ -152,6 +152,7 @@ unsigned char g_spriteSystemActive;
 int g_liveSpriteCount;            /* .sbss live-sprite counter */
 }
 
+/* Starts counting the live sprites. Returns 1. */
 int SpriteSystem_Begin(void) {
     if (g_spriteSystemActive) {
         return 1;
@@ -161,6 +162,7 @@ int SpriteSystem_Begin(void) {
     return 1;
 }
 
+/* Stops counting; refused (0) while sprites are still alive, unless force. */
 int SpriteSystem_End(unsigned char force) {
     if (!g_spriteSystemActive) {
         return 1;
@@ -231,6 +233,8 @@ Sprite::~Sprite() {
     g_liveSpriteCount = g_liveSpriteCount - 1;
 }
 
+/* The sprite animation to use in the English versions (test menu region not
+ * 0); the table is empty, so every id stays. */
 static int Remap_(int id) {
     int i;
     if (!g_backupData.options.region) {
@@ -244,6 +248,9 @@ static int Remap_(int id) {
     return id;
 }
 
+/* Loads sprite animation id (below 0x1EC, by g_spriteAnimNames) from the
+ * start, not looping. Returns 0 when one is already loaded or the id has no
+ * file. */
 unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
     if (data != 0) {
         return 0;
@@ -265,6 +272,8 @@ unsigned char Sprite::Load(int id, unsigned char preload, short *params) {
     return 1;
 }
 
+/* As written it only passes a null data on (the test is the wrong way round),
+ * so it never preloads. */
 int Sprite::Preload() {
     SpriteAnimData *d = data;
     if (d != 0) {
@@ -283,6 +292,7 @@ int Sprite::Release() {
     return 1;
 }
 
+/* Load in place of the animation already loaded. */
 void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
     if (data != 0) {
         SpriteAnimData_Free(data);
@@ -301,6 +311,8 @@ void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
     }
 }
 
+/* Changes the animation's parameter key (a resource the animation draws) to
+ * val. Returns 0 when it has no such key. */
 int Sprite_SetAnimParam(struct Sprite *s, short key, const short val) {
     int i;
     SpriteAnimData *d = s->data;
@@ -316,6 +328,7 @@ int Sprite_SetAnimParam(struct Sprite *s, short key, const short val) {
     return 0;
 }
 
+/* The animation's parameter key, 0 when it has none. */
 short * Sprite::FindParam(short key) {
     int i;
     SpriteAnimData *d = data;
@@ -330,6 +343,8 @@ short * Sprite::FindParam(short key) {
     return 0;
 }
 
+/* Moves the animation on by dt seconds, wrapping when it loops. Returns 0
+ * once a one-shot animation has reached its end. */
 unsigned char Sprite::AdvanceAnim(float dt) {
     if (data == 0) {
         return 0;
@@ -349,6 +364,8 @@ unsigned char Sprite::AdvanceAnim(float dt) {
     return 1;
 }
 
+/* 1 until a one-shot animation reaches its end (IsPlaying is the same test).
+ * */
 unsigned char Sprite::IsRunning() {
     if (data == 0) {
         return 0;
@@ -394,6 +411,8 @@ int Sprite::Draw() {
     return 1;
 }
 
+/* Where the animation now shows resource parameter `wanted`: its place,
+ * scale, rotation and colours on screen (SpriteAnim_SampleTree). */
 unsigned char Sprite::Sample(int wanted, SpriteAnimSample *out) {
     if (data == 0) {
         return 0;
@@ -420,6 +439,7 @@ unsigned char Sprite::IsLooping() {
     return loop;
 }
 
+/* Jumps to time t; refused (0) past the animation's length. */
 int Sprite::SetAnimTime(float t) {
     if (data == 0) {
         return 0;
