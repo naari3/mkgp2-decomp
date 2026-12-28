@@ -34,6 +34,13 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
+/* The kamen (ITEM_KAMEN): a mask, it_w_00_mask_01..03.dat (the first one
+ * in versus mode, else a random one). Held until used, then thrown (speed
+ * 5) and flying for 300 frames (Item_Kamen_Homing). On a kart it slides to
+ * a spot 20 up and 10 ahead of it, flashes big, then drops onto the kart and
+ * bursts in smoke as the hit (Item_Kamen_StickToKart). A blocking kart, an
+ * item or a wall make it spin down; pushed, it circles the pusher; its time
+ * up, it fades on the ground. */
 static inline void PlaySE(ItemObject *self) {
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
 }
