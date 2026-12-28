@@ -166,7 +166,7 @@ extern "C" void PreloadEffectResources(int set) {
 /* Written out one by one: several cases open runs of consecutive table
  * entries one call at a time.
  * not matching: a loop over each run (12-27, lane 2: the loops change the
- * function). PreloadEffectResources below is the same. */
+ * function). PreloadEffectResources above is the same. */
 void PreloadItemResources(int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
     case ITEM_HAMMER_L:
