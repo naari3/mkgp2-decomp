@@ -5351,3 +5351,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `KartBoost_CheckDriftShake` -> `KartBoost::CheckDriftShake` (0x8005623C, KartBoost.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `ResEntry_Release` -> `ResourceSlot::Release` (0x8011DC20, SpriteHandle.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `SceneLightEntry_Init` -> `SceneLightEntry::Init` (0x80065990, TransparentDraw.cpp): member instead of a free function taking the object.

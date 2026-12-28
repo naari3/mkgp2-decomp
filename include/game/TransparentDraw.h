@@ -16,7 +16,6 @@ struct BuiltinLightDesc;
 
 extern "C" {
 
-int SceneLightEntry_Init(SceneLightEntry *self, BuiltinLightDesc *desc);
 int SceneLights_RemoveByOwner(int owner);
 
 }

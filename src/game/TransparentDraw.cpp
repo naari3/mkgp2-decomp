@@ -9,7 +9,7 @@
  * in XZ.
  *
  * Functions:
- *   0x80065990 SceneLightEntry_Init        (0x1E4)
+ *   0x80065990 SceneLightEntry::Init        (0x1E4)
  *   0x80065B74 SceneLightEntry::~SceneLightEntry      (0xE8)
  *   0x80065C5C SceneLightEntry::SceneLightEntry       (0x40)
  *   0x80065C9C SceneLights_SelectNearest  (0x33C)
@@ -224,65 +224,65 @@ SceneLightEntry::~SceneLightEntry() {
 /* Copies desc (and its position, interest and the infinite / point / spot
  * parameters) into the entry and loads the light from the copy. 0 when the
  * entry has a light already. */
-int SceneLightEntry_Init(SceneLightEntry *self, BuiltinLightDesc *desc) {
-    if (self->handle != 0) {
+int SceneLightEntry::Init(BuiltinLightDesc *desc) {
+    if (handle != 0) {
         return 0;
     }
 
-    self->desc.class_name = 0;
-    self->desc.next = 0;
-    self->desc.flags = desc->flags;
-    self->desc.attnflags = desc->attnflags;
+    this->desc.class_name = 0;
+    this->desc.next = 0;
+    this->desc.flags = desc->flags;
+    this->desc.attnflags = desc->attnflags;
     for (int k = 0; k < 4; k++) {
-        self->desc.color[k] = desc->color[k];
+        this->desc.color[k] = desc->color[k];
     }
 
     if (desc->position != 0) {
-        self->desc.position = &self->position;
-        self->position.class_name = 0;
-        self->position.pos[0] = desc->position->pos[0];
-        self->position.pos[1] = desc->position->pos[1];
-        self->position.pos[2] = desc->position->pos[2];
-        self->position.robjdesc = 0;
+        this->desc.position = &position;
+        position.class_name = 0;
+        position.pos[0] = desc->position->pos[0];
+        position.pos[1] = desc->position->pos[1];
+        position.pos[2] = desc->position->pos[2];
+        position.robjdesc = 0;
     } else {
-        self->desc.position = 0;
+        this->desc.position = 0;
     }
 
     if (desc->interest != 0) {
-        self->desc.interest = &self->interest;
-        self->interest.class_name = 0;
-        self->interest.pos[0] = desc->interest->pos[0];
-        self->interest.pos[1] = desc->interest->pos[1];
-        self->interest.pos[2] = desc->interest->pos[2];
-        self->interest.robjdesc = 0;
+        this->desc.interest = &interest;
+        interest.class_name = 0;
+        interest.pos[0] = desc->interest->pos[0];
+        interest.pos[1] = desc->interest->pos[1];
+        interest.pos[2] = desc->interest->pos[2];
+        interest.robjdesc = 0;
     } else {
-        self->desc.interest = 0;
+        this->desc.interest = 0;
     }
 
-    switch (self->desc.flags & 3) {
+    switch (this->desc.flags & 3) {
     case TDRAW_LIGHT_INFINITE:
-        self->desc.u.shininess = &self->shininess;
-        self->shininess = *desc->u.shininess;
+        this->desc.u.shininess = &shininess;
+        shininess = *desc->u.shininess;
         break;
     case TDRAW_LIGHT_POINT:
-        self->desc.u.point = &self->point;
-        self->point.ref_br = desc->u.point->ref_br;
-        self->point.ref_dist = desc->u.point->ref_dist;
-        self->point.dist_func = desc->u.point->dist_func;
+        this->desc.u.point = &point;
+        point.ref_br = desc->u.point->ref_br;
+        point.ref_dist = desc->u.point->ref_dist;
+        point.dist_func = desc->u.point->dist_func;
         break;
     case TDRAW_LIGHT_SPOT:
-        self->desc.u.spot = &self->spot;
-        self->spot.cutoff = desc->u.spot->cutoff;
-        self->spot.spot_func = desc->u.spot->spot_func;
-        self->spot.ref_br = desc->u.spot->ref_br;
-        self->spot.ref_dist = desc->u.spot->ref_dist;
-        self->spot.dist_func = desc->u.spot->dist_func;
+        this->desc.u.spot = &spot;
+        spot.cutoff = desc->u.spot->cutoff;
+        spot.spot_func = desc->u.spot->spot_func;
+        spot.ref_br = desc->u.spot->ref_br;
+        spot.ref_dist = desc->u.spot->ref_dist;
+        spot.dist_func = desc->u.spot->dist_func;
         break;
     default:
-        self->desc.u.data = 0;
+        this->desc.u.data = 0;
         break;
     }
 
-    self->handle = HSD_LObjLoadDesc(&self->desc);
+    handle = HSD_LObjLoadDesc(&this->desc);
     return 1;
 }
