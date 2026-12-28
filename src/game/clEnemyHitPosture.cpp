@@ -777,8 +777,6 @@ void DriveBehavior::QueueItemReaction(int id) {
     }
 }
 
-static inline float DriveWave(float phase) { return sinf(3.1415927f * phase); }
-
 /* The next yaw of a weave between -limit and limit. */
 inline float DriveBehavior::Weave(float limit, float step) {
     float current = yawBias;
@@ -837,7 +835,7 @@ void DriveBehavior::ApplyDriveType(int item) {
         if (phase > 1.0f) {
             phase -= 1.0f;
         }
-        wave = DriveWave(phase);
+        wave = sinf(3.1415927f * phase);
         first = 1.1f * wave + 0.1f;
         wave = 1.0f - wave;
         wave = 1.1f * wave + 0.1f;
