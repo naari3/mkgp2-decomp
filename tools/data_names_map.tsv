@@ -6913,7 +6913,7 @@ lbl_806CF3D8	HeartCompoundItem_TickCarryPhase_data_806CF3D8
 lbl_806CF3E0	g_kannsyakuDamaSpriteAnims
 lbl_806CF3F4	g_superStarRiseAccel
 lbl_806CF3F8	g_superStarFadeHeight
-lbl_806CF3FC	g_superStarVelDecay
+lbl_806CF3FC	g_superStarOrbitScale
 lbl_806CF460	__RTTI__11clJobRunner
 lbl_806CF468	__RTTI__7clCGame
 lbl_806CF478	data_8048E178_data_806CF478
