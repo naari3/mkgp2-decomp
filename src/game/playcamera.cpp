@@ -381,10 +381,6 @@ static inline double SB_fabsd(double x) {
     return __fabs(x);
 }
 
-static inline struct clScreenEffect *CamFx_Get(void) {
-    return teSingleton<clScreenEffect>::GetInstance();
-}
-
 static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
     Mtx44S rot;
     float rad;
@@ -472,13 +468,13 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 if (courseCamWeight < 0.0f) {
                     courseCamWeight = 0.0f;
                 }
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             } else if (100.0f < (float)rem) {
                 courseCamWeight += 0.05f;
                 if (1.0f < courseCamWeight) {
                     courseCamWeight = 1.0f;
                 }
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             }
         } else if (firstPersonView == 0) {
             float x;
@@ -486,7 +482,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float lo;
             float hi;
             if (courseCamWeight) {
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
             {
@@ -543,7 +539,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float lo;
             float hi;
             if (courseCamWeight) {
-                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
             {

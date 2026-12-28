@@ -11,9 +11,6 @@ extern "C" {
 class clRankLog;
 #include "game/RankLog.h"
 }
-static inline clRankLog *GetSnapshotRankLog() {
-    return teSingleton<clRankLog>::GetInstance();
-}
 /* Fills the record from an unpacked old card: its name, last character, the
  * items it owns (through their alias ids), the plays left and its update
  * flag. Cup progress comes from the old card's six cup rows: with ura 1 or
@@ -82,7 +79,7 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     int title = 0;
     int param = 0;
     int name = 0;
-    GetSnapshotRankLog()->GetTitleResult(&title, &param, &name);
+    teSingleton<clRankLog>::GetInstance()->GetTitleResult(&title, &param, &name);
     this->title = 0x71;
     this->titleName = name;
     this->playsLeft = card->remain;

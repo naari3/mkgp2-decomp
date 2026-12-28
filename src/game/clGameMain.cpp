@@ -119,9 +119,7 @@ extern "C" BuiltinLightDesc *GetCourseLightDesc() {
 }
 
 extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
-    struct clLineManager *ptr;
-    ptr = teSingleton<clLineManager>::GetInstance();
-    return ptr->GetDefaultPathKey();
+    return teSingleton<clLineManager>::GetInstance()->GetDefaultPathKey();
 }
 
 extern "C" void RaceScene_ClearPlayerSlotPointers() {

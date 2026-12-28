@@ -273,10 +273,6 @@ static inline float groundedTargetSpeed(float angle, float maximum, float minimu
     return range*(45.0f-angle)+minimum;
 }
 /* The singleton accessor keeps its null fallback in the target. */
-static inline clLineManager *courseData() {
-    return teSingleton<clLineManager>::GetInstance();
-}
-
 void clEnemyRunInterface::GroundedMovement() {
     if (cooldown>0) --cooldown;
     if (!active) return;
@@ -340,9 +336,9 @@ void clEnemyRunInterface::GroundedMovement() {
                 int left=-1, right=-1;
                 float rightDistance=leftDistance;
                 PathFollower *follower=this->path.get();
-                clLineManager *course=courseData();
+                clLineManager *course=teSingleton<clLineManager>::GetInstance();
                 Waypoint *path=course->GetPath(follower->GetPath());
-                int count=courseData()->ResolveByKey(path);
+                int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(path);
                 int index=this->path->GetWaypointIndex()%count;
                 Vec start = {0.0f, 0.0f, 0.0f};
                 set_vector(start, path[index].x, path[index].y, path[index].z);
@@ -354,9 +350,9 @@ void clEnemyRunInterface::GroundedMovement() {
                 float startZ = start.z;
                 float directionZ = direction.z;
                 for (int i=0;i<5;i++) {
-                    Waypoint *candidate=courseData()->GetPath(i);
+                    Waypoint *candidate=teSingleton<clLineManager>::GetInstance()->GetPath(i);
                     if (candidate && i!=this->path->GetPath()) {
-                        int n=courseData()->ResolveByKey(candidate);
+                        int n=teSingleton<clLineManager>::GetInstance()->ResolveByKey(candidate);
                         int j=this->path->GetWaypointIndex()%n;
                         Vec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
@@ -434,14 +430,14 @@ void clEnemyRunInterface::GroundedMovement() {
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex());
         Vec3_Set(&current,p->x,p->y,p->z);
     } else {
-        Waypoint *p=courseData()->GetPath(currentPath);
-        int count=courseData()->ResolveByKey(p);
+        Waypoint *p=teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
+        int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
         int index=this->path->GetWaypointIndex()%count;
         Vec3_Set(&current,p[index].x,p[index].y,p[index].z);
         int previousPath=this->previousPath;
         if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=courseData()->GetPath(previousPath);
-            count=courseData()->ResolveByKey(p);
+            p=teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
+            count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
             index=this->path->GetWaypointIndex()%count;
             Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
@@ -457,14 +453,14 @@ void clEnemyRunInterface::GroundedMovement() {
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex()+1);
         Vec3_Set(&next,p->x,p->y,p->z);
     } else {
-        Waypoint *p=courseData()->GetPath(currentPath);
-        int count=courseData()->ResolveByKey(p);
+        Waypoint *p=teSingleton<clLineManager>::GetInstance()->GetPath(currentPath);
+        int count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
         int index=(this->path->GetWaypointIndex()+1)%count;
         Vec3_Set(&next,p[index].x,p[index].y,p[index].z);
         int previousPath=this->previousPath;
         if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=courseData()->GetPath(previousPath);
-            count=courseData()->ResolveByKey(p);
+            p=teSingleton<clLineManager>::GetInstance()->GetPath(previousPath);
+            count=teSingleton<clLineManager>::GetInstance()->ResolveByKey(p);
             index=this->path->GetWaypointIndex()%count;
             Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;

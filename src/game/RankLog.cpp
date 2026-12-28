@@ -703,10 +703,6 @@ extern int g_rankLogPrevZone;  /* previous hazard zone */
 template <> teSingleton<clRankLog>::~teSingleton();
 #include "game/types/clRankLog.h"
 
-static inline clRankLog *tracker(void) {
-    return teSingleton<clRankLog>::GetInstance();
-}
-
 extern "C" {
 int DateTitle_GetHourSlot(void)
 {
@@ -830,10 +826,10 @@ void DetermineTitle(unsigned char mode) {
 }
 
 clRankLog *TitleTracker_GetOrCreateSingleton(void) {
-    if (tracker() == 0) {
+    if (teSingleton<clRankLog>::GetInstance() == 0) {
         new clRankLog;
     }
-    return tracker();
+    return teSingleton<clRankLog>::GetInstance();
 }
 
 bool clRankLog::GetTitleResult(int *title, int *param, int *name) {

@@ -377,18 +377,12 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     owner->camera.p->TriggerSpinFlash();
                     owner->visual.p->SetSquashY(0.5f);
                     break;
-                case ITEMCAM_FADE: {
-                    clScreenEffect *cam;
-                    cam = teSingleton<clScreenEffect>::GetInstance();
-                    cam->Start(fxTime, SCREENFX_FADE);
+                case ITEMCAM_FADE:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
                     break;
-                }
-                case ITEMCAM_FLASH: {
-                    clScreenEffect *cam;
-                    cam = teSingleton<clScreenEffect>::GetInstance();
-                    cam->Start(fxTime, SCREENFX_FLASH);
+                case ITEMCAM_FLASH:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FLASH);
                     break;
-                }
                 }
             }
         }
@@ -500,18 +494,12 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
                     owner->camera.p->TriggerSpinFlash();
                     owner->visual.p->SetSquashY(0.5f);
                     break;
-                case ITEMCAM_FADE: {
-                    clScreenEffect *cam;
-                    cam = teSingleton<clScreenEffect>::GetInstance();
-                    cam->Start(fxTime, SCREENFX_FADE);
+                case ITEMCAM_FADE:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
                     break;
-                }
-                case ITEMCAM_FLASH: {
-                    clScreenEffect *cam;
-                    cam = teSingleton<clScreenEffect>::GetInstance();
-                    cam->Start(fxTime, SCREENFX_FLASH);
+                case ITEMCAM_FLASH:
+                    teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FLASH);
                     break;
-                }
                 }
             }
         }

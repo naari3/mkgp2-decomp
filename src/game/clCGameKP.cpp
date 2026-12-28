@@ -900,10 +900,7 @@ clCGameKP::clCGameKP() {
     }
     StrPcb_GetInstance()->ForceRunNeutral();
     StrPcb_GetInstance()->ResetCommandsNeutral(1);
-    {
-        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-        in->SetEnabled(1);
-    }
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 
 #include "game/RaceGameTeardown.h"
@@ -1272,10 +1269,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         ClSound_FadeOut(0x33, 1);
         startSePlaying = 0;
     }
-    {
-        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-        CGameCoin_ProcessInput(input);
-    }
+    CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());
     GetRaceContextPtr()->PerFrameUpdate();
     pad = GetInputManager()->GetPlayer(0);
     pos.x = 0.0f;
@@ -1558,10 +1552,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     }
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
-    {
-        clScreenEffect *transition = teSingleton<clScreenEffect>::GetInstance();
-        transition->Tick();
-    }
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
 
     if (demoMode != 0) {
         if (demoFrame == 0) {
