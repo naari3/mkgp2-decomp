@@ -4472,6 +4472,11 @@ Same day, sources:
   (they were second names of functions the callers can name directly).
 - `kVoiceMidRaceCheckpointByTotalLaps` and `kVoiceFinalLap...` are local arrays of
   `VoiceSystem_SetCheckpointsForTotalLaps`.
+
+More members of 2026-12-28:
+
+| Address | Old | New |
+| --- | --- | --- |
 | 0x801DABFC | `StatusOutput_Update` | `Update__12clButtonLampFv` |
 | 0x801DAE54 | `clButtonLamp_Destroy` | `Destroy__12clButtonLampFv` |
 | 0x801DAEC0 | `clButtonLamp_GetInstance` | `GetInstance__12clButtonLampFv` |
@@ -4487,7 +4492,6 @@ Same day, sources:
 | 0x80239D6C | `ItemGrid_InitSprites` | `InitSprites__13ItemGridStateFv` |
 | 0x8023A148 | `ItemGrid_Update` | `Update__13ItemGridStateFv` |
 | 0x801F93F8 | `TexMgr_Init` | `Init__11TextManagerFv` |
-||||||| base
 
 ## 2026-12-28 03:20Z: C functions with a `self` argument are members
 
@@ -4722,6 +4726,11 @@ left and gates the "no new cards" messages.
 Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 `CARDCMD_CLEANING` and `CARDSAVE_CLEANING` end in `_DISPENSE`, and
 `BackupData::card.receiptTest` is `dispenserEmpty`.
+
+Members of clEzNamCam2, TerrainStepper and ResourceSlot (2026-12-28):
+
+| Address | Old | New |
+| --- | --- | --- |
 | 0x801B7B64 | `PlayCourseNameVoice` | `PlayCharacterNameVoice` |
 | 0x801F3198 | `NamCam_DrawPrompt` | `DrawPrompt__11clEzNamCam2Fv` |
 | 0x801F32BC | `NamCam_TickCountdown` | `TickCountdown__11clEzNamCam2Fv` |
@@ -4732,7 +4741,6 @@ Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
 | 0x800364D8 | `Terrain_StepAndResolve` | `StepAndResolve__14TerrainStepperFv` |
 | 0x80036710 | `Terrain_WallEdgeTest` | `WallEdgeTest__14TerrainStepperFv` |
 | 0x8011DCA4 | `ResourceSlot_Load` | `Load__12ResourceSlotFi` |
-||||||| base
 
 ## 2026-12-28 03:30Z: clEffectSteering and clEffectSpeed
 
