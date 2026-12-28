@@ -184,24 +184,8 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
 /* The deleting destructor: the view matrix buffer is a PlayCamMtxBuf. */
 clPlayCamera::~clPlayCamera() {}
 
-static inline void Mtx44S_RotY(Matrix44 *dst, float deg) {
-    Matrix44 rot;
-    float c;
-    float s;
-
-    rot.Identity();
-    c = cosf(0.017453292519943295 * deg);
-    s = sinf(0.017453292519943295 * deg);
-    rot.v[0] = c;
-    rot.v[8] = s;
-    rot.v[10] = c;
-    rot.v[2] = -s;
-    rot *= *dst;
-    *dst = rot;
-}
-
 void clPlayCamera::RotateByYaw(float yaw) {
-    Mtx44S_RotY(view.m, yaw);
+    view.m->RotateY(0.017453292519943295 * yaw);
 }
 
 void clPlayCamera::BeginBoostScale() {
@@ -476,7 +460,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 m.RotateX(SB_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
                 m2.Set(src->orientation);
-                Mtx44S_RotY(&m2, 180.0f);
+                m2.RotateY(0.017453292519943295 * 180.0f);
                 m2.v[13] += 8.0f;
                 dx = m2.v[12] - mtx.v[12];
                 dz = m2.v[14] - mtx.v[14];
@@ -561,7 +545,7 @@ float SB_Zoom(float sat) {
 }
 
 void Mtx44S_RotY180(Matrix44 *m) {
-    Mtx44S_RotY(m, 180.0f);
+    m->RotateY(0.017453292519943295 * 180.0f);
 }
 
 float SB_YawFlipped(float yaw) {

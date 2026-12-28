@@ -366,7 +366,8 @@ unsigned char clEnemyHitSlip::IsDone() { return 1; }
 
 void clEnemyHitSlip::Update() {
     Matrix44 m;
-    m.SetRotationY((1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - timer)));
+    float ang = (1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - timer));
+    m.SetRotationY(ang);
     m *= rot;
     rot = m;
 }
