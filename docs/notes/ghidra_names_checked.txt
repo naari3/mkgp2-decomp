@@ -650,11 +650,11 @@ HitMessageOverlay_Init
 DemoFlow_ResetTwoFlags
 GameMode_Title_Ctor
 GameMode_StageSelect_Ctor
-AnimState_GetTotalWeight
+AnimState_GetTotalValue
 AnimState_GetTotalScaleZ
 AnimState_GetTotalScaleY
 AnimState_GetTotalScaleX
-AnimState_SetGlobalScale
+AnimState_SetSpeed
 AnimState_SetEnabledTimers
 AnimState_Step
 AnimState_Init

@@ -218,8 +218,8 @@ static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self) {
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
 static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
-    a->SetGlobalScale(0.0f);
-    b->SetGlobalScale(0.0f);
+    a->SetSpeed(0.0f);
+    b->SetSpeed(0.0f);
     a->SetEnabledTimers(self->sprite.frame);
     b->SetEnabledTimers(self->sprite.frame);
     a->Step();

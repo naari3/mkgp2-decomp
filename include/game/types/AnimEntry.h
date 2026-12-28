@@ -17,7 +17,7 @@ enum AnimTrackType {
     ANIMTRACK_SCALE_X = 8, /* scale[n] */
     ANIMTRACK_SCALE_Y = 9,
     ANIMTRACK_SCALE_Z = 10,
-    ANIMTRACK_VALUE = 11,  /* d[n] */
+    ANIMTRACK_VALUE = 11,  /* value[n] */
     ANIMTRACK_VALUE4 = 12, /* data itself -> AnimState::value4, set once */
     ANIMTRACK_END = 13
 };

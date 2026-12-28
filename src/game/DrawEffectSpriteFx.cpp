@@ -1419,7 +1419,7 @@ void PompInkDrip_Render(void *arg) {
         wrap = self->work.children[1]->slot.slot;
         sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
-        w = self->work.animations[1]->GetTotalWeight();
+        w = self->work.animations[1]->GetTotalValue();
         {
             float k = 0.04f;
             scaleX = sx * k;
