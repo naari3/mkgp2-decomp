@@ -267,7 +267,7 @@ inline void clEFacePolyEffect::FadeInAndHold() {
     alpha += 0.1f;
     if (alpha >= 1.0f) {
         alpha = 1.0f;
-        state = 2;
+        state = ITEMFACE_HOLD;
         timer = 0;
     }
 }
@@ -298,20 +298,20 @@ void clEFacePolyEffect::Update() {
         break;
     case TYPE_PIE:
         switch (state) {
-        case 0:
+        case ITEMFACE_START:
             anim = 0;
-            state = 1;
+            state = ITEMFACE_FADE_IN;
             break;
-        case 1:
+        case ITEMFACE_FADE_IN:
             FadeInAndHold();
             break;
-        case 2:
+        case ITEMFACE_HOLD:
             if (++timer >= 600) {
-                state = 3;
+                state = ITEMFACE_FADE_OUT;
                 timer = 0;
             }
             break;
-        case 3:
+        case ITEMFACE_FADE_OUT:
             FadeOutSlow(this);
             if (alpha < 0.0f) {
                 alpha = 0.0f;
@@ -322,20 +322,20 @@ void clEFacePolyEffect::Update() {
         break;
     case TYPE_PUMP:
         switch (state) {
-        case 0:
+        case ITEMFACE_START:
             anim = 1;
-            state = 1;
+            state = ITEMFACE_FADE_IN;
             break;
-        case 1:
+        case ITEMFACE_FADE_IN:
             FadeInAndHold();
             break;
-        case 2:
+        case ITEMFACE_HOLD:
             if (++timer >= 600) {
-                state = 3;
+                state = ITEMFACE_FADE_OUT;
                 timer = 0;
             }
             break;
-        case 3:
+        case ITEMFACE_FADE_OUT:
             FadeOutFast(this);
             if (alpha < 0.0f) {
                 alpha = 0.0f;
@@ -413,20 +413,20 @@ void clEFacePolyEffect::Update() {
         break;
     case TYPE_HANAKUSO_BAKUDAN:
         switch (state) {
-        case 0:
+        case ITEMFACE_START:
             anim = 8;
-            state = 1;
+            state = ITEMFACE_FADE_IN;
             break;
-        case 1:
+        case ITEMFACE_FADE_IN:
             FadeInAndHold();
             break;
-        case 2:
+        case ITEMFACE_HOLD:
             if (++timer >= 600) {
-                state = 3;
+                state = ITEMFACE_FADE_OUT;
                 timer = 0;
             }
             break;
-        case 3:
+        case ITEMFACE_FADE_OUT:
             alpha = 0.0f;
             Clear();
             break;
