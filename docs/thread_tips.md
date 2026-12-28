@@ -13203,7 +13203,7 @@ called in others. While a caller's expanded size is above 7000
 an estimate of 276 is over the limit of 256 and stays a call. RaceVoice.cpp had
 over 15 hand-written copies of VoiceQueue_Push, VoiceQueue_PushSimple,
 Voice_LookupCharacterLine, VoiceQueue_GetRemainingSeconds,
-RaceVoice_FindEntryByPlayer, RaceVoice_RemapVoiceId, VoiceStream_Play and
+RaceVoice_FindEntryByPlayer, RaceVoice_RemapVoiceId (now `RaceVoice_SingleItemOf`), VoiceStream_Play and
 VoiceStream_Poll next to calls of them. With the real functions called everywhere,
 `-inline deferred,auto` and the file in reverse order, the compiler makes the
 same choice in every place, and the constant argument (`variant`) of

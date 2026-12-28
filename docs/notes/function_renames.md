@@ -5517,3 +5517,4 @@ its kind (2 or 3, from the request's flags) and its error code.
 
 
 - 2026-12-28 lane 2: `Race_PerFrameTickAndAudio` -> `RaceVoice_Update` (RaceVoice.cpp, called by clGameSingle and clGameBattle; the announcer's frame). File-local helpers of RaceVoice.cpp, not in symbols.txt: `TickPeek` -> `QueuePeek`, `TickPop` -> `QueuePop`, `TickRankOf` -> `RankOf`, `TickFindLeader` -> `FindLeader`, `TickFanfare` -> `CheckGoalFanfare`, `TickGoalCheck` -> `CheckGoalLine` (none of them ticks anything; they read the voice queue or test the goal).
+- 2026-12-28 lane 2: `RaceVoice_RemapVoiceId` -> `RaceVoice_SingleItemOf` (RaceVoice.cpp; it maps an item to an item: a triple item to its single one), `RaceAnnouncer_TickAndEnqueue` -> `RaceVoice_TickLeaderCall` (the once-per-race call on who leads, like the other RaceVoice_Tick*Call).

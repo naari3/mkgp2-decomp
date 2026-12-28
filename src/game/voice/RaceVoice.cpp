@@ -1156,7 +1156,7 @@ static void VoiceQueue_Append(short id, short priority, unsigned char samePriori
 #include "game/voice/RaceVoice.h"
 /* The rest, which no other file calls; some are called above their
  * definitions. */
-short RaceVoice_RemapVoiceId(short id);
+short RaceVoice_SingleItemOf(short item);
 float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other);
 float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other);
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry);
@@ -1170,7 +1170,7 @@ void RaceVoice_TickGoalFanfare(void);
 void RaceVoice_TickFinalStretchCall(void);
 void RaceVoice_TickReactionCalls(void);
 void RaceVoice_TickCountdownCall(void);
-unsigned char RaceAnnouncer_TickAndEnqueue(void);
+unsigned char RaceVoice_TickLeaderCall(void);
 void RaceVoice_TickMidRaceCall(void);
 void RaceVoice_TickFinalLapCall(void);
 void RaceVoice_TickFirstLapCall(void);
@@ -1629,7 +1629,7 @@ int RaceVoice_Update(void) {
             }
         }
     }
-    if (!RaceAnnouncer_TickAndEnqueue()) {
+    if (!RaceVoice_TickLeaderCall()) {
         if (!VoiceEvent_PushRace()) {
             if (g_voiceCallState != VOICECALL_NONE) {
                 if (g_voiceCallState == VOICECALL_ITEM_ATTACK) {
@@ -1964,7 +1964,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
                     g_voiceCallState = VOICECALL_ITEM_ATTACK;
                     now = OSGetTime();
                     g_voiceCallStateTime = now;
-                    g_itemCallItem = RaceVoice_RemapVoiceId(item);
+                    g_itemCallItem = RaceVoice_SingleItemOf(item);
                     g_itemCallAttacker = g_voiceTopParticipantEntry;
                     g_itemCallTarget = nearest;
 #ifdef __MWERKS__
@@ -2000,7 +2000,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
                     g_voiceCallStateTime = now;
                     g_itemCallVoiceLength =
                         2.0f + (g_voiceClipTable[VOICE_LIVE_Z077].length + g_voiceClipTable[voice].length);
-                    g_itemCallItem = RaceVoice_RemapVoiceId(item);
+                    g_itemCallItem = RaceVoice_SingleItemOf(item);
                     g_itemCallAttacker = kart;
                     g_itemCallAttackerRank = g_raceEntryArray[(signed char)(unsigned char)kart].rank;
                     g_itemCallAttackerDistance = g_raceEntryArray[(signed char)(unsigned char)kart].distance;
@@ -2068,7 +2068,7 @@ int RaceVoice_OnItemUse(int kart, int item) {
             }
         }
         if (g_voiceCallState != VOICECALL_NONE) {
-            g_itemCallItem = RaceVoice_RemapVoiceId(item);
+            g_itemCallItem = RaceVoice_SingleItemOf(item);
             g_itemCallAttacker = kart;
             g_itemCallAttackerRank = g_raceEntryArray[(signed char)(unsigned char)kart].rank;
             g_itemCallAttackerDistance = g_raceEntryArray[(signed char)(unsigned char)kart].distance;
@@ -2415,7 +2415,7 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
         g_voiceCallState = VOICECALL_NONE;
         return 0;
     }
-    voice = RaceVoice_RemapVoiceId(item);
+    voice = RaceVoice_SingleItemOf(item);
     g_raceEntryArray[target->raceSlot].state = RACEVOICE_HIT_BY;
     g_raceEntryArray[kart->raceSlot].state = RACEVOICE_HIT;
     g_raceEntryArray[kart->raceSlot].driver = target;
@@ -4220,7 +4220,7 @@ void RaceVoice_TickMidRaceCall(void) {
 /* The call once the leader has g_goalTriggerCheckpoint laps left, made once
  * (g_raceAnnouncerDone): who leads and by how much. Returns 1 once it has
  * been made, else 0. */
-unsigned char RaceAnnouncer_TickAndEnqueue(void) {
+unsigned char RaceVoice_TickLeaderCall(void) {
     RaceEntry *byRank[8];
     int second;
     int third;
@@ -5365,7 +5365,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
 }
 
 /* The single item behind a triple one: the item calls name that one. */
-short RaceVoice_RemapVoiceId(short item) {
+short RaceVoice_SingleItemOf(short item) {
     switch (item) {
     case ITEM_TRIPLE_SHELL:
         item = ITEM_MIDORI_KOURA;
