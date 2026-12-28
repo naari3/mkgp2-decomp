@@ -422,11 +422,11 @@ void clEnemyThink::Render(int arg) {
     }
 }
 
-/* Rolls a run-chance entry for the kart (EnemyRunChance_Pick) on its run part. */
-void clEnemyThink::PickRunChance() {
+/* Rolls whether the kart dashes off the start line (EnemyStartDash_Pick). */
+void clEnemyThink::PickStartDash() {
     clEnemyRunInterface *phys = run.p;
     if (phys != 0) {
-        phys->PickRunChance();
+        phys->PickStartDash();
     }
 }
 

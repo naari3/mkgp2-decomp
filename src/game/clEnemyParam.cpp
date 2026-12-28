@@ -14,7 +14,7 @@
 #include "game/types/KartCond.h"
 #include "game/types/LateralOffsetEntry.h"
 #include "game/types/RivalPatternEntry.h"
-#include "game/types/EnemyRunChance.h"
+#include "game/types/EnemyStartDash.h"
 #include "game/types/ItemSuppressionEntry.h"
 #include "game/types/RangeEntry.h"
 #include "game/types/ItemTargeting.h"
@@ -50,7 +50,7 @@ extern "C" {
 #include "game/types/RangeEntry.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/ItemSuppressionEntry.h"
-#include "game/types/EnemyRunChance.h"
+#include "game/types/EnemyStartDash.h"
 #include "game/types/RivalPatternEntry.h"
 #include "game/types/PathCond.h"
 #include "game/types/LateralOffsetEntry.h"
@@ -379,30 +379,30 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     return bonus;
 }
 
-extern EnemyRunChance g_enemyRunChances[];
+extern EnemyStartDash g_enemyStartDashes[];
 
-float EnemyRunChance_GetRate(int idx) {
+float EnemyStartDash_GetSpeed(int idx) {
     if (idx < 0) {
         return 0.0f;
     }
-    return g_enemyRunChances[idx].rate;
+    return g_enemyStartDashes[idx].speed;
 }
 
-int EnemyRunChance_GetFrames(int idx) {
+int EnemyStartDash_GetFrames(int idx) {
     if (idx < 0) {
         return 0;
     }
-    return g_enemyRunChances[idx].frames;
+    return g_enemyStartDashes[idx].frames;
 }
 
-extern int g_enemyRunChanceCount;
+extern int g_enemyStartDashCount;
 
-int EnemyRunChance_Pick(int kart) {
+int EnemyStartDash_Pick(int kart) {
     int i;
 
-    for (i = 0; i < g_enemyRunChanceCount; i++) {
-        if (KartCond_Matches(g_enemyRunChances[i].cond, kart)) {
-            if (PseudoRandom_Next() <= g_enemyRunChances[i].chance) {
+    for (i = 0; i < g_enemyStartDashCount; i++) {
+        if (KartCond_Matches(g_enemyStartDashes[i].cond, kart)) {
+            if (PseudoRandom_Next() <= g_enemyStartDashes[i].chance) {
                 return i;
             }
             return -1;
@@ -3876,7 +3876,7 @@ RivalPatternEntry g_rivalPatterns[18] = {
     { { -1, -1, CCCLASS_150, -1, -1 }, -1, 20.0f, 1, 1, 30, 10.0f }
 };
 int g_rivalPatternCount = sizeof(g_rivalPatterns) / sizeof(g_rivalPatterns[0]);
-EnemyRunChance g_enemyRunChances[7] = {
+EnemyStartDash g_enemyStartDashes[7] = {
     { { GAMEMODE_VS, -1, -1, -1, -1 }, 0.0f, 180, 600000.0f },
     { { -1, -1, CCCLASS_150, -1, -1 }, 1.0f, 180, 600000.0f },
     { { -1, -1, -1, -1, 1 }, 1.0f, 300, 260000.0f },
@@ -3885,7 +3885,7 @@ EnemyRunChance g_enemyRunChances[7] = {
     { { -1, -1, -1, -1, 4 }, 0.3f, 300, 260000.0f },
     { { -1, -1, -1, -1, 5 }, 0.0f, 300, 260000.0f }
 };
-int g_enemyRunChanceCount = sizeof(g_enemyRunChances) / sizeof(g_enemyRunChances[0]);
+int g_enemyStartDashCount = sizeof(g_enemyStartDashes) / sizeof(g_enemyStartDashes[0]);
 ItemSuppressionEntry g_itemSuppressionTable[40] = {
     { { -1, CUP_MR, -1, -1, -1 }, 1, 0, 128 },
     { { -1, CUP_MR, -1, 0, -1 }, 6, 0, 128 },

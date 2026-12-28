@@ -5083,3 +5083,20 @@ itemBoost/boostTimer.
 
 
 2026-12-28 (lane 2): RaceVoice.cpp: `RaceVoice_TickHitVictimCall` -> `RaceVoice_TickFinalStretchCall` (the calls from the goal call line until the player's kart finishes; only its first case is about a hit kart).
+## EnemyStartDash: the "run chance" is the computer karts' start dash (lane 3)
+
+AISystem rolls it once when it makes a kart; clEnemyRunInterface then pushes
+the kart forward by speed / 60^3 a frame for 180 or 300 frames of movement and
+lets the push fade. Kart 1 always dashes, kart 5 never. Struct, header
+(EnemyStartDash.h), members startDashSpeed/startDashFrames and the data
+follow.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801DD8E4 | EnemyRunChance_GetRate | EnemyStartDash_GetSpeed |
+| 0x801DD90C | EnemyRunChance_GetFrames | EnemyStartDash_GetFrames |
+| 0x801DD934 | EnemyRunChance_Pick | EnemyStartDash_Pick |
+| 0x801E6E20 | PickRunChance__12clEnemyThinkFv | PickStartDash__12clEnemyThinkFv |
+| 0x801EC9AC | PickRunChance__19clEnemyRunInterfaceFv | PickStartDash__19clEnemyRunInterfaceFv |
+| 0x804E2404 | g_enemyRunChances | g_enemyStartDashes |
+| 0x806CFEF8 | g_enemyRunChanceCount | g_enemyStartDashCount |

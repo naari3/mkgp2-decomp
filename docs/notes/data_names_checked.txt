@@ -150,8 +150,8 @@ g_enemyParamAux
 g_enemyPushLimit
 g_enemyRandRangeCount
 g_enemyRandRangeTable
-g_enemyRunChanceCount
-g_enemyRunChances
+g_enemyStartDashCount
+g_enemyStartDashes
 g_enemyRunGroundCorners
 g_enemySlipMaxSpeed
 g_enemySpeedDeltaLimit
