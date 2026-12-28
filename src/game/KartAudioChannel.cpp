@@ -72,7 +72,10 @@ static int GetSourceItemId(int itemId) {
     return itemId;
 }
 
-void KartAudioChannel::PlayThrowConfirmSE(int itemId) {
+/* The sound of an item's effect starting on this kart (with
+ * SetPrimaryItemVisual and ItemEffectBus::ApplyItemConfirm): the power-up
+ * loop for the own kart, or the item's start sound. */
+void KartAudioChannel::PlayItemConfirmSE(int itemId) {
     int srcId = GetSourceItemId(itemId);
 
     switch (srcId) {
@@ -122,6 +125,7 @@ void KartAudioChannel::PlayThrowConfirmSE(int itemId) {
     }
 }
 
+/* The sounds of an item hitting this kart (with SetSecondaryItemVisual). */
 void KartAudioChannel::PlayHitConfirmSE(int itemId) {
     int srcId = GetSourceItemId(itemId);
 
@@ -156,7 +160,7 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
  *
  *   KartAudioChannel::StopSEByItemId     @ 0x8005A140 (size 0x1D4)
  *   KartAudioChannel::PlayHitConfirmSE   @ 0x8005A314 (size 0x324)
- *   KartAudioChannel::PlayThrowConfirmSE @ 0x8005A638 (size 0x3CC)
+ *   KartAudioChannel::PlayItemConfirmSE @ 0x8005A638 (size 0x3CC)
  *
  * All three take (KartAudioChannel *self, int itemId). itemIds < 0x115 are
  * canonicalized through ItemAlias_DestToSource first. The SE id is built as
@@ -170,7 +174,7 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
  * overwritten component-wise.
  *
  * StopSE / PlayHit are sparse switches that CW lowers to a comparison tree;
- * PlayThrowConfirmSE is dense enough to get a jump table
+ * PlayItemConfirmSE is dense enough to get a jump table
  * (jumptable_803F9968 in .data).
  */
 void KartAudioChannel::StopSEByItemId(int itemId) {

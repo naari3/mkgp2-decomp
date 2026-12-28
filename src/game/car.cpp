@@ -1959,7 +1959,7 @@ void clCarObject::EndDrift() {
         switch (sl->itemId) {
         case ITEM_SHIELD:
             sl->owner->visual.p->SetPrimaryItemVisual(sl->itemId, 1);
-            sl->owner->audio.p->PlayThrowConfirmSE(sl->itemId);
+            sl->owner->audio.p->PlayItemConfirmSE(sl->itemId);
             sl->owner->driver.p->itemBus->ApplyItemConfirm(sl->itemId);
             break;
         case ITEM_CAKE:
@@ -1992,7 +1992,7 @@ void clCarObject::EndDrift() {
         case 0x101:
         case 0x107:
             sl->owner->visual.p->SetPrimaryItemVisual(sl->itemId, 1);
-            sl->owner->audio.p->PlayThrowConfirmSE(sl->itemId);
+            sl->owner->audio.p->PlayItemConfirmSE(sl->itemId);
             sl->owner->driver.p->itemBus->ApplyItemConfirm(sl->itemId);
             sl->owner->driver.p->itemBus->SnapshotAndClearSpawnFlags();
             break;
