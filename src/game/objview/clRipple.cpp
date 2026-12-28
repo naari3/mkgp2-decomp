@@ -182,8 +182,9 @@ inline void MorphNode::Blend(int side, float blend) {
         BlendVector(dst, b, a, blend);
     }
 }
-/* Each side's blend and alpha from its wave angle: the wave builds and fades
- * in up to 90 degrees, then breaks back by a fifth and fades out. */
+/* Each side's blend and alpha from its angle: below 90 and from 270
+ * degrees the shape follows the sine and fades in twice as fast; from 90
+ * to 270 it stays within a fifth of the second shape while it fades out. */
 inline void MorphNode::Sides(float angles[2]) {
     int side;
     for (side = 0; side < 2; side++) {
