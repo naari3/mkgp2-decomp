@@ -80,12 +80,14 @@ struct Matrix44 {
     Matrix44 &operator*=(const Matrix44 &b)
     {
         Matrix44 result;
+        const float *row;
+        const float *column;
         float *output = result.v;
         const float *right = b.v;
         int n = 0;
         for (int i = 0; i < 4; i++) {
-            const float *row = &v[n];
-            const float *column = right;
+            row = &v[n];
+            column = right;
             for (int j = 0; j < 4; j++, column++) {
                 float value = RowTimesColumn(row, column);
                 output[n + j] = value;

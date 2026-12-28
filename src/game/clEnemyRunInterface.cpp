@@ -129,16 +129,16 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     matrixYaw=0.017453292f*GetCourseStartYaw();
     yaw=matrixYaw;
     roll=0.0f;
-    world.identity();
+    world.Init();
     float angle=matrixYaw;
-    EnemyRunMatrix rotation;
-    rotation.identity();
+    Matrix44 rotation;
+    rotation.Init();
     float c=(float)cos(angle);
     float s=sinf(angle);
-    rotation.m[0]=c;
-    rotation.m[8]=s;
-    rotation.m[10]=c;
-    rotation.m[2]=-s;
+    rotation.v[0]=c;
+    rotation.v[8]=s;
+    rotation.v[10]=c;
+    rotation.v[2]=-s;
     rotation*=world;
     world=rotation;
     cooldown=400;
@@ -176,35 +176,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* 0x801EFFA4..0x801F05A8 */
 /* Native reconstruction. */
 
-/* The world matrix reset: zero and one are loaded once and stored. */
-static inline void smoothingReset(EnemyRunMatrix &matrix) {
-    float zero=0.0f;
-    float one=1.0f;
-    for (int i=0;i<16;i++) matrix.m[i]=zero;
-    matrix.m[0]=matrix.m[5]=matrix.m[10]=matrix.m[15]=one;
-}
-static inline void smoothingIdentity(EnemyRunMatrix &matrix) {
-    for(int i=0;i<16;i++) matrix.m[i]=0.0f;
-    matrix.m[0]=matrix.m[5]=matrix.m[10]=matrix.m[15]=1.0f;
-}
-static inline void smoothingMultiply(EnemyRunMatrix &a, const EnemyRunMatrix &b) {
-    EnemyRunMatrix out;
-    float *result=out.m;
-    int n=0;
-    for(int i=0;i<4;i++) {
-        for(int j=0;j<4;j++) {
-            float sum;
-            float left0, right0, left1, right1, left2, right2, left3, right3;
-            left0=a.m[i*4]; right0=b.m[j]; sum=left0*right0;
-            left1=a.m[i*4+1]; right1=b.m[4+j]; sum+=left1*right1;
-            left2=a.m[i*4+2]; right2=b.m[8+j]; sum+=left2*right2;
-            left3=a.m[i*4+3]; right3=b.m[12+j]; sum+=left3*right3;
-            result[n+j]=sum;
-        }
-        n+=4;
-    }
-    for(int k=0;k<16;k++) a.m[k]=out.m[k];
-}
 static void TravelForward(clEnemyRunInterface *self);
 void clEnemyRunInterface::UpdateSmoothing() {
     if(!path.get()) return;
@@ -222,16 +193,16 @@ void clEnemyRunInterface::UpdateSmoothing() {
         TravelForward(this);
     }
     ApplyCollisionForce();
-    smoothingReset(world);
+    world.Init();
     WallCollisionCheck();
     if(KartCollisionCheck()==1) WallCollisionCheck();
     AlignToGround(&position, (PhysicsGroundMatrix *)&world, matrixYaw);
-    EnemyRunMatrix scale;
-    smoothingIdentity(scale);
-    scale.m[0]=this->scale;
-    scale.m[5]=this->scale;
-    scale.m[10]=this->scale;
-    smoothingMultiply(scale,world);
+    Matrix44 scale;
+    scale.Init();
+    scale.v[0]=this->scale;
+    scale.v[5]=this->scale;
+    scale.v[10]=this->scale;
+    scale *= world;
     world=scale;
     float targetMin;
     float targetMax=targetMaximumSpeed;
@@ -1441,7 +1412,7 @@ float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }
 float clEnemyRunInterface::GetYaw() { return this->yaw; }
 float clEnemyRunInterface::GetYawF() { return this->yaw; }
 float clEnemyRunInterface::GetMatrixYaw() { return this->matrixYaw; }
-EnemyRunMatrix *clEnemyRunInterface::GetOrientMatrixPtr() { return &world; }
+Matrix44 *clEnemyRunInterface::GetOrientMatrixPtr() { return &world; }
 float clEnemyRunInterface::GetAngularVelocity() { return this->angularVelocity; }
 float clEnemyRunInterface::GetSpeed() { return this->speed; }
 }
