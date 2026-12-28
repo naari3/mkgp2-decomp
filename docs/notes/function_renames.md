@@ -4877,3 +4877,11 @@ prints them and then queues the name lines 0-1, which `CardPrint_QueueName`
 `RaceSound_SetDuckLoopA8` is `RaceSound_SetSpeakerLoop` (SE 0xA8 loops while the tone-deaf speaker item is out) and `RaceSound_SetDuckLoopCA` is `RaceSound_SetPowerUpLoop` (SE 0xCA loops under the star, the princess drink, the body items and the other power-ups); the RaceSound members and commands follow.
 `MnPromptPair::ShowPedalAlt` is `ShowPedalForMessage`: the pedal prompt with the message-window label (type 1), where `ShowPedal` has the yes/no one.
 `clRsCard::Receipt` is `clRsCard::RewriteOldCard` (and `STATE_RECEIPT` is `STATE_OLD_CARD`): it runs CardEntry, the offer to rewrite a Mario Kart Arcade GP 1 card.
+
+## 2026-12-28 04:50Z: the kart AI's collided object is a CollisionObject (lane 3)
+
+PhysicsCollisionHit and PhysicsCollisionBody (PhysicsCollisionPrivate.h) are gone: both were CollisionObject.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801EC818 | `SetCollidedObject__19clEnemyRunInterfaceFPv` | `SetCollidedObject__19clEnemyRunInterfaceFP15CollisionObject` |

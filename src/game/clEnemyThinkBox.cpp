@@ -83,7 +83,7 @@ extern "C" {
 #include "game/EnemyParamAux.h"
 int g_aiStartPhaseFrames;
 PathManager *g_pathSystem;
-void *g_aiCollisionMgr;
+clObjCollChecker *g_aiCollisionMgr;
 int g_pseudoRandomCounter;
 #include "game/ThinkBoxSinit.h"
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
@@ -271,8 +271,8 @@ static inline clCarObject *FindFirst() {
     return first;
 }
 static inline void Notify(clEnemyThink *ctrl) {
-    void *coll = g_aiCollisionMgr;
-    if (coll) ((clObjCollChecker *)coll)->Add((CollisionObject *)ctrl->GetCollidedObject(), 0);
+    clObjCollChecker *coll = g_aiCollisionMgr;
+    if (coll) coll->Add(ctrl->GetCollidedObject(), 0);
 }
 static inline void UpdateKart(AISystem *self, int i) {
     clEnemyThink *ctrl = g_enemyThinks[i];

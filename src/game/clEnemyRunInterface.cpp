@@ -1240,19 +1240,19 @@ struct ItemEffectFlags {
 bool clEnemyRunInterface::KartCollisionCheck() {
     collidedKart = 0;
     unsigned char hit = 0;
-    PhysicsCollisionHit *collision = (PhysicsCollisionHit *)collidedObject;
+    CollisionObject *collision = collidedObject;
     Vec3c direction;
     float centerX, centerY, centerZ;
     float penetration = 0.0f;
     if (collision && collision->hit) {
         hit = 1;
-        collidedKart = g_enemyThinks[collision->other->kartIndex]->GetDriver();
-        PhysicsCollisionBody *other = collision->other;
-        direction.Set(collision->direction.x, collision->direction.y, collision->direction.z);
-        centerX = other->center.x;
-        centerY = other->center.y;
-        centerZ = other->center.z;
-        penetration = collision->penetration;
+        collidedKart = g_enemyThinks[collision->other->ownerId]->GetDriver();
+        CollisionObject *other = collision->other;
+        direction.Set(collision->normal.x, collision->normal.y, collision->normal.z);
+        centerX = other->pos.x;
+        centerY = other->pos.y;
+        centerZ = other->pos.z;
+        penetration = collision->depth;
     }
     if (!hit && g_objCollChecker) {
         for (int slot = 0; slot < 4; ++slot) {
@@ -1273,14 +1273,14 @@ bool clEnemyRunInterface::KartCollisionCheck() {
                 position.z = matrix[14];
                 CollisionObject shape(-1, 0);
                 shape.SetBox(&position, &angles, 8.0f, 15.0f, 10.0f);
-                if (0.0f < g_objCollChecker->CalcPenetration(&shape, (CollisionObject *)collidedObject)) {
+                if (0.0f < g_objCollChecker->CalcPenetration(&shape, collidedObject)) {
                     hit = 1;
                     Vec previous;
                     set_vector(previous, this->previous.x, this->previous.y, this->previous.z);
                     Vec otherPosition;
                     Vec delta;
                     set_vector(otherPosition, matrix[12], matrix[13], matrix[14]);
-                    collidedKart = ((clCarObject *)car)->GetDriver();
+                    collidedKart = car->GetDriver();
                     centerX = matrix[12];
                     centerZ = matrix[14];
                     PSVECSubtract(&previous, &otherPosition, &delta);
@@ -1473,7 +1473,7 @@ void clEnemyRunInterface::AddYaw(float v) {
 }
 void clEnemyRunInterface::SetYaw(float v) { this->yaw = v; }
 void clEnemyRunInterface::SetMatrixYaw(float v) { this->matrixYaw = v; }
-void clEnemyRunInterface::SetCollidedObject(void *obj) { this->collidedObject = obj; }
+void clEnemyRunInterface::SetCollidedObject(CollisionObject *obj) { this->collidedObject = obj; }
 void clEnemyRunInterface::SetAvoidance(unsigned char v) { this->avoidanceEnabled = v; }
 void clEnemyRunInterface::SetItemHitMode(unsigned char flag) {
     if (flag) {
@@ -1497,7 +1497,7 @@ int clEnemyRunInterface::IsColliding() {
     }
     return result;
 }
-void *clEnemyRunInterface::GetCollidedObject() { return this->collidedObject; }
+CollisionObject *clEnemyRunInterface::GetCollidedObject() { return this->collidedObject; }
 KartDriver *clEnemyRunInterface::GetCollidedKart() { return this->collidedKart; }
 Vec3c *clEnemyRunInterface::GetPositionPtr() { return &position; }
 float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }
