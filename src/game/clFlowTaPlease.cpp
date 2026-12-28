@@ -1,5 +1,6 @@
 /* clFlowTaPlease (0x801CDDC4..0x801CE800): the time attack's panel before
- * the race: the course, its best time and item 0x7D's name and texts. */
+ * the race: the course, its best time and the triple mushroom it gives
+ * (ITEM_TRIPLE_KINOKO), with its name and texts. */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
@@ -93,7 +94,7 @@ inline void C8SetDigit(Sprite *s, int value, short *digit) {
     s->SetAnimParam(*digit, (short)(value + 0x1A9A));
 }
 clFlowTaPlease::clFlowTaPlease() :
-    prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 5)), reverseMark(new ReverseMark) {
+    prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5)), reverseMark(new ReverseMark) {
     SetSyncTarget(FLOW_TA_PLEASE);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     input->enabled = 1;
@@ -105,11 +106,11 @@ clFlowTaPlease::clFlowTaPlease() :
     selection = -1;
     SetupBgSprites(0);
     text = new C8Text;
-    text->SetTexture(Item_GetLocalizedName(0x7D));
+    text->SetTexture(Item_GetLocalizedName(ITEM_TRIPLE_KINOKO));
     text->color = 0xE02020FF;
     for (int i = 0; i < 3; i++) {
         texts[i] = new C8Text;
-        texts[i]->SetTexture(Item_GetShortDescription(0x7D, i));
+        texts[i]->SetTexture(Item_GetShortDescription(ITEM_TRIPLE_KINOKO, i));
     }
     params[0] = sprite->FindParam(RES_BLANK);
     params[1] = sprite->FindParam(0x1ECF);
