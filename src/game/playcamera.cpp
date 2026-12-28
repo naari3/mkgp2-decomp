@@ -327,28 +327,6 @@ static inline double SB_fabsd(double x) {
     return __fabs(x);
 }
 
-static inline void Mtx44S_RotX(Matrix44 *dst, float deg) {
-    Matrix44 rot;
-    float rad;
-    float c;
-    float s;
-    int i;
-
-    rad = SB_Radians(deg);
-    for (i = 0; i < 16; i++) {
-        rot.v[i] = 0.0f;
-    }
-    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = cosf(rad);
-    s = sinf(rad);
-    rot.v[10] = c;
-    rot.v[6] = s;
-    rot.v[5] = c;
-    rot.v[9] = -s;
-    rot *= *dst;
-    *dst = rot;
-}
-
 void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     float d;
 
@@ -451,7 +429,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 int i;
                 m.Set(src->matrixD8);
                 Mtx44S_RotY180(&m);
-                Mtx44S_RotX(&m, 70.0f * -spin.angle);
+                m.RotateX(SB_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
                 Mtx4x4_TransposeTo4x3(view.m, out);
                 {
@@ -495,7 +473,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 int i;
                 m.Set(src->matrixD8);
                 Mtx44S_RotY180(&m);
-                Mtx44S_RotX(&m, 70.0f * -spin.angle);
+                m.RotateX(SB_Radians(70.0f * -spin.angle));
                 LerpView(m.v, src->response);
                 m2.Set(src->orientation);
                 Mtx44S_RotY(&m2, 180.0f);

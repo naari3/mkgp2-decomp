@@ -107,12 +107,12 @@ struct Matrix44 {
     void SetRotationX(float angle)
     {
         Identity();
-        float c = (float)cos(angle);
+        float c = cosf(angle);
         float s = sinf(angle);
         m[2][2] = c;
-        m[2][1] = -s;
         m[1][2] = s;
         m[1][1] = c;
+        m[2][1] = -s;
     }
     void SetRotationY(float angle)
     {
