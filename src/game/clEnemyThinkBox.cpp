@@ -76,6 +76,8 @@ public:
     int hitTimer;            /* hit penalty frames left */
     float hitPenalty;
     int selectedKart;
+
+    float CatchUpBonus(AIPairRecord *record, AIPairRecord *other);
 };
 /* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
  * Each section is the preprocessed original TU with its names suffixed _pN
@@ -649,7 +651,6 @@ static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
         return 0.0f;
     }
 }
-static float CatchUpBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
 static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other);
 }
 /* The kart's speed range this frame: the base range during the start phase,
@@ -693,7 +694,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                 if (driver && (candidateRank = driver->rank, targetRank = rank - distance, targetRank == candidateRank)) {
                     if (driver->slot < 0 || driver->slot > 3) break;
                     if (candidateRank == 0) {
-                        bonus = CatchUpBonus(this, record, other);
+                        bonus = CatchUpBonus(record, other);
                         min += bonus;
                         max += bonus;
                         break;
@@ -717,7 +718,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                         max += bonus;
                     }
                     if (this->followDistance < separation) {
-                        bonus = CatchUpBonus(this, record, other);
+                        bonus = CatchUpBonus(record, other);
                         min += bonus;
                         max += bonus;
                     }
@@ -759,13 +760,13 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
  * CatchUpBonus starts catching up for 240 frames: + 4.2 per waypoint past
  * followDistance. HoldBackBonus starts holding back for 120 frames: - 2.4 per
  * waypoint. */
-static float CatchUpBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other) {
+float clEnemyThinkBoxGrandPrix::CatchUpBonus(AIPairRecord *record, AIPairRecord *other) {
     int delta;
     float bonus;
     if (record->paceState != AI_PACE_FREE) return 0.0f;
     record->paceState = AI_PACE_CATCH_UP;
     record->paceTimer = 240;
-    delta = abs(record->waypoint - other->waypoint) - self->followDistance;
+    delta = abs(record->waypoint - other->waypoint) - followDistance;
     bonus = 2.4f * 1.75f * (float)delta;
     if (bonus < 0.0f) bonus = -bonus;
     return bonus;
