@@ -9,7 +9,8 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -155,7 +156,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         Item_HitOnWithShadow(self);
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -241,7 +242,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x8E);
+        self->sprite.InitNonLoop(0x8E);
         Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -249,7 +250,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
                 Item_ShowFadingIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -298,6 +299,6 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

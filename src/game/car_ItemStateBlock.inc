@@ -25,7 +25,7 @@ inline int ItemStateBlock::TryStart(int itemId, void *source) { /* 0x800512E4 si
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
 static inline void TryStartBossGrab(ItemStateBlock *self, void *source, int idx) {
     clPlayCamera *bb2;
-    ItemEffect_BossGrab(self->guard.get(), &self->owner->movement->orientation, source, sBossGrabItems[idx].duration);
+    self->guard.get()->BossGrab(&self->owner->movement->orientation, source, sBossGrabItems[idx].duration);
     bb2 = self->owner->camera.get();
     bb2->SetHoldMode(CAMHOLD_FIXED);
     {
@@ -102,7 +102,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, void *source) { /* 0x8
             return 2;
         }
         this->curItemId = itemId;
-        ItemEffect_TornadoLift(this->guard.get(), &this->owner->movement->orientation);
+        this->guard.get()->TornadoLift(&this->owner->movement->orientation);
         this->owner->ShakeWheel();
         {
             KartMovement *m = this->owner->movement.get();
@@ -192,7 +192,7 @@ inline void ItemStateBlock::Explosion(int idx, const void *source) { /* 0x800516
         d.y = d.y * inv;
         d.z = d.z * inv;
     }
-    ItemStateSlotC_TryArm(this->guard.get(), &a, &d, &this->owner->movement->orientation);
+    this->guard.get()->TryArm(&a, &d, &this->owner->movement->orientation);
     this->owner->ShakeWheel();
     {
         KartMovement *m = this->owner->movement.get();
@@ -263,7 +263,7 @@ inline void ItemStateBlock::Trap(int idx, void *source) { /* 0x80051834 size:0x2
         ItemGetVelocity(&v, mv);
         Proj_scale(&v.x, 1.0f / 60.0f);
         Proj_scale(&v.x, sTrapItems[idx].velocityScale);
-        ItemEffectDamp_TryArm(this->guard.get(), &v, sTrapItems[idx].timer, mv->yaw, scale);
+        this->guard.get()->TryArmDamp(&v, sTrapItems[idx].timer, mv->yaw, scale);
     }
     {
         this->owner->driver->itemBus->slipYawRate = scale;
@@ -283,7 +283,7 @@ inline void ItemStateBlock::Projectile(int idx, void *source) { /* 0x80051A70 si
     Proj_scale(&d.x, KI_len3(&ownVelocity.x));
     Proj_scale(&d.x, 1.0f / 60.0f);
     Proj_scale(&d.x, sProjectileItems[idx].velocityScale);
-    ItemEffectImpact_TryArm(this->guard.get(), &d, &this->owner->movement->orientation, sProjectileItems[idx].timer);
+    this->guard.get()->TryArmImpact(&d, &this->owner->movement->orientation, sProjectileItems[idx].timer);
     {
         *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sProjectileItems[idx].activeId;
     }

@@ -36,8 +36,8 @@
 #include "game/BootDispatcher.h"
 #include "game/QuantizeInput.h"
 #include "game/PlayerData_AllCupsCleared3rd.h"
-#include "game/TCPListenPoll.h"
-#include "game/PcbListener.h"
+#include "game/types/PcbListener.h"
+#include "game/types/PcbListener.h"
 #include "game/types/mem_fns.h"
 #include "game/os_time.h"
 #include "game/types/operator_new.h"
@@ -248,13 +248,13 @@ static inline void PCBComm_Accept(void)
     int i;
     if (g_pcbCommEnabled == 0) return;
     if (g_pcbListener == 0) return;
-    if (TCPListen_Poll(g_pcbListener, 0) != 1) return;
+    if (g_pcbListener->Poll(0) != 1) return;
     address = g_pcbListener->acceptedAddress;
     for (i = 0; i < 4; ++i) {
         if (g_pcbLinkSlots[i].flags.byte.local != 1 && address == PcbIdToIp_GetCached(PCB_FLAGS16_ID(g_pcbLinkSlots[i].flags.value))) {
             if (g_pcbLinkSlots[i].secondary != 0) g_pcbLinkSlots[i].secondary->Close();
             g_pcbLinkSlots[i].secondary = g_pcbIncomingConns[i];
-            int socket = PcbListener_TakeAcceptedSocket(g_pcbListener);
+            int socket = g_pcbListener->TakeAcceptedSocket();
             g_pcbLinkSlots[i].secondary->Init(PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half), socket, TCPCONN_RECV);
             accepted = 1;
             break;
@@ -265,7 +265,7 @@ static inline void PCBComm_Accept(void)
             if (g_pcbLinkSlots[j].primary != 0) g_pcbLinkSlots[j].primary->RecycleIfOver();
         }
     }
-    PcbListener_Rearm(g_pcbListener);
+    g_pcbListener->Rearm();
 }
 
 /* Rebuilds the sync table from the four slots. No symbol. */
@@ -366,7 +366,7 @@ static inline int PcbConn_GetCloseCount(const TCPConn *conn)
 
 void DebugOverlay_DumpPcbState(void)
 {
-    TCPListenState *listener;
+    PcbListener *listener;
     const char *secondaryName;
     int closeCount;
     int portCycle;
@@ -382,7 +382,7 @@ void DebugOverlay_DumpPcbState(void)
     }
     listener = g_pcbListener;
     if (listener != 0) {
-        OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId, PcbListener_GetStateName(listener), listener->portCycle);
+        OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId, listener->GetStateName(), listener->portCycle);
     }
     for (i = 0; i < 4; i++) {
         r = g_pcbLinkSlots[i].readIndex;
@@ -793,7 +793,7 @@ int BootPCBCheck_Init(void) {
         return 0;
     }
     SetSyncTarget(SYNC_BOOT_PCB_CHECK);
-    PcbListener_Rearm(g_pcbListener);
+    g_pcbListener->Rearm();
     g_bootPcbCheckFrames = 0xE10;
     return 1;
 }
@@ -1365,7 +1365,7 @@ static inline void PCBCheck_ResetLinks(int requested)
         ++index;
         --count;
     }
-    PcbListener_Rearm(g_pcbListener);
+    g_pcbListener->Rearm();
 }
 
 int PCBCheck_ProcessLinks(void)

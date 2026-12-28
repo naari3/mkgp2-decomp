@@ -6,7 +6,8 @@
 #include "game/types/HandOverWork.h"
 #include "game/types/Vec.h"
 
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/Item.h"
 struct KartDriver;
 #include "game/KartItem.h"
@@ -35,7 +36,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -44,7 +45,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 sub->launch = 0;
                 self->sprite.alpha = 1.0f;
                 self->step++;
@@ -116,18 +117,18 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         s = (float)sin(sub->u14.angle);
         y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
-        self->scale = 1.5f * KartFxParam_GetConst1p5(sub->driver);
+        self->scale = 1.5f * sub->driver->GetConst1p5();
         Item_HideDuringCoinJump(self, sub->driver);
         break;
     }
     case 3: {
         Vec pa;
         Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, 0xC));
-        pa.y = pa.y + KartCharacterParam_GetVfxBindHeightOffset(sub->target);
+        pa.y = pa.y + sub->target->GetVfxBindHeightOffset();
         pa.y += 3.0f;
         Vec pb;
         Mtx44_GetTranslation_RowMajor(&pb, KartDriver_GetJointByIdx(sub->driver, 0xC));
-        pb.y = pb.y + KartCharacterParam_GetVfxBindHeightOffset(sub->driver);
+        pb.y = pb.y + sub->driver->GetVfxBindHeightOffset();
         pb.y += 3.0f;
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -146,7 +147,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
                     sub->u14.angle = 1.0f;
-                    sub->takerState = KartDriver_CancelItem(sub->target);
+                    sub->takerState = sub->target->CancelItem();
                     ItemHit_Dispatch(self, 0, &self->position, sub->target);
                     SoundMgr_PlaySE_Positional(0xB1, self->position, 0);
                     self->subStep++;
@@ -178,7 +179,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 Vec3_Lerp(&self->position, pb, self->position, sub->u14.angle);
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
-                    KartDriver_GrantItemIfBounded(sub->driver, sub->takerState, 0);
+                    sub->driver->GrantItemIfBounded(sub->takerState, 0);
                     sub->u14.angle = 1.0f;
                     self->subStep++;
                     self->mode = 0;
@@ -205,7 +206,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             self->rotation.y =
                 BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         }
-        self->scale = 1.5f * KartFxParam_GetConst1p5(sub->driver);
+        self->scale = 1.5f * sub->driver->GetConst1p5();
         break;
     }
     }
@@ -223,7 +224,7 @@ void HandOverItem_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x53);
+        self->sprite.InitNonLoop(0x53);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HandOverItem_HandToHandTick(self, sub);
@@ -235,6 +236,6 @@ void HandOverItem_Tick(ItemObject *self) {
         ItemObject_FreeToPool(self);
         return;
     }
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

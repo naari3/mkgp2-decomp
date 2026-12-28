@@ -94,7 +94,7 @@ int clCGameDemoMR::Update() {
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
-    TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
+    tornado->Tick(GetDisplayBufferIndex());
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);

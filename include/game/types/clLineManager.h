@@ -7,6 +7,8 @@
 
 #include "game/types/teSingleton.h"
 
+struct Waypoint;
+
 class clLineManager : public teSingleton<clLineManager> {
 public:
     void *keys;
@@ -15,6 +17,11 @@ public:
     virtual ~clLineManager();
     void SetupLines();
     inline unsigned char LoadMemory(const void *, unsigned long, const char *);
+
+public:
+    Waypoint *GetPath(int idx);
+    void *GetDefaultPathKey();
+    int ResolveByKey(const Waypoint *path);
 };
 
 #endif /* GAME_TYPES_CLLINEMANAGER_H */

@@ -7,12 +7,17 @@
 #include "game/types/Mtx44S.h"
 #include "game/MathInline.h"
 
-/* A quaternion; zero until SetAxisAngle. */
-struct MovementQuat {
+/* The class of game/types/Quatc.h, written out here: under -sym on the
+ * destructor's copy goes into the .text of the header that defines it, and
+ * in KartMovement.cpp that is this header's (it comes first there). */
+#ifndef GAME_TYPES_QUATC_H
+#define GAME_TYPES_QUATC_H
+struct Quatc {
     float x, y, z, w;
-    MovementQuat() { x = y = z = w = 0.0f; }
-    ~MovementQuat() {}
+    Quatc() { x = y = z = w = 0.0f; }
+    ~Quatc() {}
 };
+#endif
 
 extern "C" {
 

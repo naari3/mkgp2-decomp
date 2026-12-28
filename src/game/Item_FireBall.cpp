@@ -65,7 +65,8 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
 }
 
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
@@ -155,7 +156,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             w->applyTransform = 1;
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -166,7 +167,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 w->applyTransform = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
                 Item_NextStep(self);
@@ -192,7 +193,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[2] = 30;
             w->timers[3] = 0;
             Vec3_Copy(&w->anchor, &self->velocity);
-            SpriteSlot_SetScale(&self->sprite, 1.0f);
+            self->sprite.SetScale(1.0f);
             Item_FireBall_SpawnHitFlash(self, w, 0, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             if (w->fx != 0) {
@@ -376,13 +377,13 @@ void Item_Tick_FireBall(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->kind == ITEM_FIRE_BALL_M) {
-            SpriteSlot_InitLoop(&self->sprite, 0x5E);
+            self->sprite.InitLoop(0x5E);
         } else {
-            SpriteSlot_InitLoop(&self->sprite, 0x5F);
+            self->sprite.InitLoop(0x5F);
         }
         w->applyTransform = 0;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 6, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 0.5f);
+        self->sprite.SetAnimFrameAndApplyScale(6, 0.0f);
+        self->sprite.SetScale(0.5f);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
@@ -430,9 +431,9 @@ void Item_Tick_FireBall(ItemObject *self) {
     w->frame = BuildOrientationFromYaw(0.10471973f + w->frame);
     s = 0.15f * (float)sin(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
-        SpriteSlot_SetPositionFromVec(&self->sprite, self->position);
-        SpriteSlot_SetRotationQuat(&self->sprite, 0.0f, 0.0f, 0.0f);
-        SpriteSlot_SetScaleUniform(&self->sprite, self->scale * s);
+        self->sprite.SetPositionFromVec(self->position);
+        self->sprite.SetRotationQuat(0.0f, 0.0f, 0.0f);
+        self->sprite.SetScaleUniform(self->scale * s);
     } else {
         Mtx_TransposeToMtx44(mA, self->sprite.matrix);
         Matrix4_Identity(mB);

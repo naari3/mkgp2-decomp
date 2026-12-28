@@ -74,7 +74,7 @@ clGameOver::~clGameOver() {
     g_gameMode = GAMEMODE_GP;
     CardSession_Reset();
     if (teSingleton<clRankLog>::GetInstance()) {
-        (teSingleton<clRankLog>::GetInstance())->Reset();
+        teSingleton<clRankLog>::GetInstance()->Reset();
     }
     g_pendingEnding = -1;
     g_cc150RaceCount = 0;

@@ -21,7 +21,7 @@ KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
     if (slot == -1) {
         return 0;
     }
-    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
+    return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }
 
 void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
@@ -40,10 +40,10 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
     }
     if (enable != 0) {
         phase = 0;
-        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->phase = phase;
+        GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     } else {
         phase = 3;
-        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->phase = phase;
+        GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
     if (enable != 0) {
         self->common.contactState = 1;
@@ -66,7 +66,7 @@ void ItemTracker_ReleaseLock(ItemObject *self) {
     }
     slot = self->common.contactSlot;
     if (slot != -1) {
-        RaceContextSlot_Free(GetRaceContextPtr(), slot);
+        GetRaceContextPtr()->Free(slot);
     }
     self->common.contactSlot = -1;
     self->common.contactState = 0;
@@ -81,18 +81,18 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     }
     switch (self->kind) {
     case ITEM_TERESA:
-        self->common.contactSlot = RaceContextSlot_AllocItem(GetRaceContextPtr(), 0xE, self,
-                                                             self->common.ownerSlot, self->common.driver);
+        self->common.contactSlot =
+            GetRaceContextPtr()->AllocItem(0xE, self, self->common.ownerSlot, self->common.driver);
         break;
     default:
-        self->common.contactSlot = RaceContextSlot_AllocItem(GetRaceContextPtr(), 0xD, self,
-                                                             self->common.ownerSlot, self->common.driver);
+        self->common.contactSlot =
+            GetRaceContextPtr()->AllocItem(0xD, self, self->common.ownerSlot, self->common.driver);
         break;
     }
     slot = self->common.contactSlot;
     if (slot != -1) {
         phase = 0;
-        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->phase = phase;
+        GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
     }
     self->common.contactState = 1;
 }

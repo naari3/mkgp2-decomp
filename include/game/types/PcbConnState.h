@@ -2,7 +2,7 @@
 #define GAME_TYPES_PCBCONNSTATE_H
 
 /* State of a cabinet link socket: TCPConn::state (PcbConn.cpp) and
- * TCPListenState::state (PcbListener.cpp). Named after the debug names in
+ * PcbListener::state (PcbListener.cpp). Named after the debug names in
  * g_pcbConnStateNames (TCPConn.cpp); 11 has no name there. */
 enum PcbConnState {
     PCBCONN_CUTTING = 0,      /* the peer closed it, or receives kept failing */

@@ -208,7 +208,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemTicks.h"
 
 void Item_Tick_PumpShot(ItemObject *self) {
@@ -216,7 +217,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x99);
+        self->sprite.InitNonLoop(0x99);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;
@@ -248,7 +249,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
 
@@ -296,10 +297,10 @@ static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *
     b->SetEnabledTimers(self->sprite.frame);
     a->Step();
     b->Step();
-    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, a->GetTotalScaleX(), a->GetTotalScaleY(),
-                                   a->GetTotalScaleZ());
-    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, b->GetTotalScaleX(), b->GetTotalScaleY(),
-                                   b->GetTotalScaleZ());
+    self->sprite.SetJointScaleByName(sBodyJoint, a->GetTotalScaleX(), a->GetTotalScaleY(),
+                                     a->GetTotalScaleZ());
+    self->sprite.SetJointScaleByName(sNozzleJoint, b->GetTotalScaleX(), b->GetTotalScaleY(),
+                                     b->GetTotalScaleZ());
 }
 
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
@@ -330,7 +331,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         break;
     case 2:
         sub->timers[1] = 10;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
         self->subStep++;
     case 3:
         if (sub->swingRight) {
@@ -356,7 +357,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
                 sub->target = 0;
             }
             sub->fire = 1;
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
             self->subStep++;
         } else if (sub->timers[0] == 0) {
             self->subStep = 5;
@@ -384,7 +385,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(sub->driver, 15));
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(1.570796f, m, m);
-    Mtx44_Translate(m, m, g_pumpMountOffsets[KartCharacterParam_GetIdentityIndex(sub->driver)]);
+    Mtx44_Translate(m, m, g_pumpMountOffsets[sub->driver->GetIdentityIndex()]);
     Matrix4_Multiply(m, m, joint);
     if (self->subStep == 1) {
         if (sub->child != 0) {
@@ -428,7 +429,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     {
         int visible = self->sprite.animated;
         self->sprite.animated = 1;
-        SpriteSlot_TickAnim(&self->sprite);
+        self->sprite.TickAnim();
         self->sprite.animated = visible;
     }
 
@@ -460,7 +461,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
         self->sprite.alpha = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -488,7 +489,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     Mtx_TransposeToMtx44(m1, self->sprite.matrix);
     Matrix4_Multiply(m1, m0, m1);
     Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.TickAnim();
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
         o = sub->child;
@@ -538,13 +539,13 @@ void Item_Tick_Pump(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_pumpSpriteClass);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop((unsigned char)g_pumpSpriteClass);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.flags = 4;
         sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (sub->child) {
-            SpriteSlot_InitNonLoop(&sub->child->sprite, (unsigned char)g_pumpChildSpriteClass);
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->child->sprite, 1);
+            sub->child->sprite.InitNonLoop((unsigned char)g_pumpChildSpriteClass);
+            sub->child->sprite.SetMatrixSourceEnabled_WithReseed(1);
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
         sub->animB = AnimStatePool_Alloc(g_pumpAnimB);
@@ -578,7 +579,7 @@ void Item_Tick_Pump(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */
+/* Where the pump sits on each kart, by KartDriver::GetIdentityIndex. */
 Vec g_pumpMountOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f },
     { 0.0f, 2.5f, 0.0f }, { 0.0f, 1.0f, -2.5f }, { 0.0f, 3.0f, 0.0f },

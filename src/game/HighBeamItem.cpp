@@ -74,8 +74,9 @@ void OnaraItem_Tick(ItemObject *self) {
 #include "game/types/BombWork.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/VfxSlot.h"
-#include "game/SpriteSlot.h"
+#include "game/types/VfxSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 
 /* HighBeamItem_UpdateBeam (0x800FBD88): places the high beam's light
  * (item 0x53). It hits drivers in two growing radii around the beam matrix,
@@ -88,7 +89,7 @@ void OnaraItem_Tick(ItemObject *self) {
 #include "game/ItemStateInline.h"
 
 static inline float HighBeam_Scale(ItemObject *self) {
-    return 1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver);
+    return 1.5f * (((BombWork *)self->work)->driver)->GetConst1p5();
 }
 
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
@@ -126,7 +127,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     self->rotation.x = Mtx44_GetPitchOfPosZ(m);
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->scale = 10.0f * (1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver));
+    self->scale = 10.0f * (1.5f * (((BombWork *)self->work)->driver)->GetConst1p5());
     Item_PropagateHitToDriversInRadius(self, w->driver);
     Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
@@ -144,7 +145,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         } else {
             e->slot.visible = 1;
         }
-        VfxSlot_TickAnim(&e->slot, 1);
+        e->slot.TickAnim(1);
     }
 
     dist = Vec3_HorizontalDistance(&ctr, &self->position);
@@ -190,7 +191,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             Matrix4_PreMultiplyRotY(e->rot.y, m2, m2);
             Mtx44_Translate(m2, m2, e->pos);
             Mtx_TransposeFromMtx44(e->slot.mtx, m2);
-            VfxSlot_TickAnim(&e->slot, 1);
+            e->slot.TickAnim(1);
             e->slot.visible = 1;
         } else {
             e->slot.visible = 0;
@@ -316,17 +317,17 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
         self->sprite.cls = 0x9B;
         work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         if (work->fx[0] != 0) {
-            VfxSlot_BindResource(&work->fx[0]->slot, 0x4F);
-            VfxSlot_SetMatrixSourceEnabled(&work->fx[0]->slot, 1);
+            work->fx[0]->slot.BindResource(0x4F);
+            work->fx[0]->slot.SetMatrixSourceEnabled(1);
             work->fx[0]->slot.active = 4;
-            VfxSlot_SetAnimSpeed(&work->fx[0]->slot, 0.3f);
+            work->fx[0]->slot.SetAnimSpeed(0.3f);
             work->fx[0]->slot.visible = 0;
         }
         for (i = 1; i < 4; i++) {
             work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->fx[i] != 0) {
-                VfxSlot_BindResource(&work->fx[i]->slot, 0x8A);
-                VfxSlot_SetMatrixSourceEnabled(&work->fx[i]->slot, 1);
+                work->fx[i]->slot.BindResource(0x8A);
+                work->fx[i]->slot.SetMatrixSourceEnabled(1);
                 work->fx[i]->slot.active = 4;
                 work->fx[i]->slot.visible = 0;
             }
@@ -363,8 +364,8 @@ void HighBeamItem_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x52);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x52);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -440,7 +441,7 @@ void HighBeamItem_Tick(ItemObject *self) {
             Mtx_TransposeFromMtx44(m34, m);
             Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
-            self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);
+            self->scale = 1.5f * self->common.driver->GetConst1p5();
             HighBeamItem_UpdateBeam(self->common.child, self->sprite.matrix);
             break;
         }

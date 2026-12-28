@@ -14,7 +14,8 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/types/CameraView.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -149,7 +150,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
         w = sub->u14.t;
         self->rotation.y = self->rotation.y * (1.0f - w) +
                            w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
-        Item_EaseScale(self, KartFxParam_GetConst1p5(sub->target));
+        Item_EaseScale(self, sub->target->GetConst1p5());
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
             if (!(fl->mask & 0x400000000ULL)) {
@@ -284,7 +285,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.0f;
@@ -387,7 +388,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x6A);
+        self->sprite.InitNonLoop(0x6A);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_BossGaraga_HeldThrown(self, sub);
@@ -425,6 +426,6 @@ void Item_Tick_BossGaraga(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

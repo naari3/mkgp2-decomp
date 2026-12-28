@@ -12,6 +12,7 @@ const char *PcbConnStateIdToName(int state_id);
 void Timer_Decrement(void);
 
 unsigned int GlobalTimer_IsRunning(void);
+int TCPConn_LogError(int result, unsigned int socket, const char *context);
 int TCPConn_FreeTxBuffer(void *buffer);
 void *TCPConn_AllocTxBuffer(int *out_size);
 int TCPConn_GetChannelDest(int channel, int index);

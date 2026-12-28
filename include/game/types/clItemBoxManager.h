@@ -22,6 +22,12 @@ public:
 
     void Draw_Inner();
     void Update_Inner();
+
+public:
+    void Update();
+    void Draw();
+    void RegisterResponder(clItemBoxResponder *responder);
+    void UnregisterResponder(clItemBoxResponder *responder);
 };
 
 class clItemBoxManager;

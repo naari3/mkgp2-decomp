@@ -8,7 +8,6 @@ extern "C" {
 extern ItemObjectManager g_itemObjectManager;
 extern int g_itemPoolCursor;
 #include "game/types/mem_fns.h"
-void SpriteSlot_Destroy(SpriteSlot *slot);
 }
 
 static inline ItemObject *ItemPool_Alloc(void)
@@ -43,7 +42,7 @@ static inline ItemObject *ItemPool_SetTick(ItemObject *item, void (*tick)(ItemOb
 static inline void ItemPool_Release(ItemObject *item)
 {
     if (item != 0) {
-        SpriteSlot_Destroy(&item->sprite);
+        item->sprite.Destroy();
         item->inUse = 0;
     }
 }

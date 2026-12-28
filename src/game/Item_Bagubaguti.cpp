@@ -6,7 +6,8 @@
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -48,7 +49,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 10, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(10, 0.0f);
         sub->timers[0] = 900;
         sub->timers[1] = 0;
         sub->timers[2] = 10;
@@ -104,7 +105,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         if (collision == ITEMCOLL_HIT) {
-            KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
+            ItemTracker_GetTargetKart(self)->CancelItem();
             ItemHit_Dispatch(self, 0, 0, 0);
         }
         ItemTracker_SetTrackPhase(self, 0);
@@ -148,7 +149,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x87);
+        self->sprite.InitNonLoop(0x87);
         Item_StartActiveWithPriority(self, 0);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -156,8 +157,8 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -193,6 +194,6 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

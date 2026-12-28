@@ -82,7 +82,8 @@ typedef struct SparkOffsets {
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemTicks.h"
 SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
@@ -93,7 +94,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
     switch (sub->launch) {
     case 1:
         sub->launch = 0;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(0);
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[4][4];
@@ -116,10 +117,10 @@ void Item_Tick_SuperStar(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, g_superStarSpriteClass);
+        self->sprite.InitNonLoop(g_superStarSpriteClass);
         self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HeldTick(self, sub, offsets);
@@ -136,7 +137,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         return;
     }
     Item_HideDuringCoinJump(self, sub->driver);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx) {
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);

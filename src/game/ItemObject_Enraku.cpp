@@ -21,7 +21,7 @@
 extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/Item.h"
@@ -122,7 +122,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             w->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
             if (w->eff != 0) {
                 Vec3_Copy(&w->eff->pos, &self->position);
@@ -239,7 +239,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x44);
+        self->sprite.InitNonLoop(0x44);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -279,8 +279,8 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
     if (w->eff != 0) {
         JointByName_GetWorldPosition(&jp, &self->sprite, g_enrakuEffectJointName);
         Vec3_Subtract_DestFirst(&d, &jp, &self->position);

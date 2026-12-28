@@ -21,7 +21,8 @@
  * timeout ends the flight. */
 
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/Item.h"
 struct KartDriver;
 struct Vec;
@@ -261,9 +262,9 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x45);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(0x45);
+        self->sprite.SetJointVisibilityByName("it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
         KuppaShell_State1_Held(self, w);
@@ -294,6 +295,6 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }

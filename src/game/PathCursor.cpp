@@ -1,4 +1,5 @@
 extern "C" {
+#include "game/types/clLineManager.h"
 #include "game/PathCursor.h"
 
 /*
@@ -250,7 +251,7 @@ void PathCursor::ResetToPath(Waypoint *path) {
     cursor = -1;
     points = path;
     if (path != 0) {
-        count = CourseData_ResolveByKey(teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance, path);
+        count = (teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance)->ResolveByKey(path);
     }
 }
 
@@ -262,7 +263,7 @@ PathCursor::PathCursor(Waypoint *path) {
     cursor = -1;
     points = path;
     if (path != 0) {
-        count = CourseData_ResolveByKey(teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance, path);
+        count = (teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance)->ResolveByKey(path);
     }
     progress = 0;
 }

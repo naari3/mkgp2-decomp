@@ -12,8 +12,6 @@ void clItemBoxManager_Bind(int index);
 void clItemBoxManager_LoadAssets(void);
 void clItemBoxManager_TeardownAssets(void);
 void clItemBoxManager_UnbindCurrent(void);
-void clItemBoxResponder_Rebind(DebrisResponder *self);
-unsigned char clItemBoxResponder_TickDebris(DebrisResponder *self);
 
 }
 

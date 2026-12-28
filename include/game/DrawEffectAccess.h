@@ -8,7 +8,7 @@
 
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectPool.h"
-#include "game/VfxSlot.h"
+#include "game/types/VfxSlot.h"
 #include "game/MathLib.h"
 struct KartDriver;
 extern "C" {

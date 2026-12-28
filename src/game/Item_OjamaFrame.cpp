@@ -12,7 +12,8 @@
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/CameraView.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -260,12 +261,12 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
+        self->sprite.InitNonLoop(0x8D);
         sub->fx = DrawEffect_SpawnDirect(KartShellRibbon_Update);
         if (sub->fx != 0) {
             sub->fx->work.driver = sub->driver;
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

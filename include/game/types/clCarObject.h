@@ -137,6 +137,11 @@ public:
     virtual unsigned char Collide(KartDriver *other);
     virtual int CancelItem();
     virtual unsigned char GrantItem(int count, unsigned char force);
+
+public:
+    void ToggleCoinJump();
+    void SetIsPlayer(unsigned char on);
+    float GetMaxSpeedWithBonus();
 };
 
 #endif /* GAME_TYPES_CLCAROBJECT_H */

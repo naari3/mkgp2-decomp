@@ -4,6 +4,7 @@
  * lazy getter of the singleton (an operator new(1) handle) that the lookup takes
  * as its owner.
  */
+#include "game/types/clLineManager.h"
 #include "game/clGame.h"
 #include "game/clLineManager.h"
 #include "game/GameIds.h"
@@ -12,7 +13,7 @@
 int kDummyOnePointPath[8] = {
     1, 0, 0, 0, -1, 0, 0, 0
 };
-/* CourseData_GetPath (clLineManager.cpp) takes two arguments; this caller
+/* clLineManager::GetPath (clLineManager.cpp) takes two arguments; this caller
  * passes the reverse flag as a third one, so it keeps its own prototype. */
 #include "game/types/operator_new.h"
 #include "game/PathData.h"
@@ -45,7 +46,7 @@ void *PathData::GetByContext(int variant) {
     } else if (variant >= 6) {
         variant = 5;
     }
-    return CourseData_GetPath(GetCourseData(), variant);
+    return GetCourseData()->GetPath(variant);
 }
 
 static inline void FreeIfSet(void *p) {

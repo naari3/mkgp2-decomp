@@ -8,7 +8,6 @@ struct KartDriver;
 
 extern "C" {
 
-int KartSlot_GetHitFaceVariant(struct KartDriver *kart);
 
 }
 

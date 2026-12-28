@@ -18,7 +18,7 @@ static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.
 #include "game/KartItem.h"
 #include "game/MathLib.h"
 #include "game/DrawEffectPool.h"
-#include "game/VfxSlot.h"
+#include "game/types/VfxSlot.h"
 struct DrawEffect;
 #include "game/DrawEffectPool.h"
 #define BANK (self->work.flags[0])
@@ -34,7 +34,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.resource = g_kartFootResources[BANK][ROLE][SLOT];
-        VfxSlot_BindResourceEx(&self->slot, (unsigned char)self->slot.resource, 0);
+        self->slot.BindResourceEx((unsigned char)self->slot.resource, 0);
         if (ROLE == 1) {
             self->rot.z = 0.017453289f * footRoleScale[SLOT];
         }
@@ -51,7 +51,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     self->work.foot.time += 0.6666667f;
     phase = self->work.foot.time;
     if (20.0f < phase) {
-        DrawEffect_Free(self);
+        self->Free();
         return;
     }
     {
@@ -103,7 +103,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
         self->scale *= 0.002f * (phase - 100.0f) + 1.0f;
     }
     Vec pos = self->pos;
-    VfxSlot_SetPositionFromVec(&self->slot, pos);
+    self->slot.SetPositionFromVec(pos);
     DrawEffect_UpdateSlotRotScale(self);
     if ((unsigned char)self->slot.resource == 0x22) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
@@ -113,7 +113,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
             Vec3_Add_DestFirst(&delta, &self->pos, &delta);
         }
         Vec attractor = delta;
-        VfxSlot_SetPositionFromVec(&self->slot, attractor);
+        self->slot.SetPositionFromVec(attractor);
     }
 }
 
@@ -148,5 +148,5 @@ void KartFootEffect_Spawn(DrawEffect *self) {
             }
         }
     }
-    DrawEffect_Free(self);
+    self->Free();
 }

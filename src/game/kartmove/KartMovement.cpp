@@ -353,7 +353,7 @@ static inline void SetRotation(Matrix44 *m, float m00, float m10, float m20,
     m->m[0][2] = m02; m->m[1][2] = m12; m->m[2][2] = m22;
 }
 
-static inline void QuatMatrix(Matrix44 *m, MovementQuat *q) {
+static inline void QuatMatrix(Matrix44 *m, Quatc *q) {
     float xx = q->x*q->x;
     float yy = q->y*q->y;
     float zz = q->z*q->z;
@@ -372,7 +372,7 @@ static inline void QuatMatrix(Matrix44 *m, MovementQuat *q) {
 
 static inline float sinf(float x) { return (float)sin(x); }
 static inline float cosf(float x) { return (float)cos(x); }
-static inline void SetAxisAngle(MovementQuat *q, const float *axis, float angle) {
+static inline void SetAxisAngle(Quatc *q, const float *axis, float angle) {
     float z = axis[2];
     float y = axis[1];
     float x = axis[0];
@@ -384,7 +384,7 @@ static inline void SetAxisAngle(MovementQuat *q, const float *axis, float angle)
 
 void KartMovement::PitchUpAndLift(float, float, float) {
     Matrix44 rotation;
-    MovementQuat q;
+    Quatc q;
     Identity(&rotation);
     SetAxisAngle(&q, this->orientation.m[0], 1.0f);
     QuatMatrix(&rotation, &q);
@@ -872,12 +872,12 @@ void KartMovement::UpdateGroundContact() {
 
 /* ---- KartMovement::ApplyYaw ---- */
 
-static inline double QuatX(const MovementQuat *q) { return q->x; }
-static inline double QuatY(const MovementQuat *q) { return q->y; }
-static inline double QuatZ(const MovementQuat *q) { return q->z; }
-static inline double QuatW(const MovementQuat *q) { return q->w; }
+static inline double QuatX(const Quatc *q) { return q->x; }
+static inline double QuatY(const Quatc *q) { return q->y; }
+static inline double QuatZ(const Quatc *q) { return q->z; }
+static inline double QuatW(const Quatc *q) { return q->w; }
 
-static inline void QSet(MovementQuat *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
+static inline void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
 extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
 /* The rotation is written out here: as an inline function it is over the
@@ -890,7 +890,7 @@ void KartMovement::ApplyYaw() {
     Car_Vec3Normalize(&direction);
     float c = LUTTrig_CosRad((float)(0.017453292519943295 * this->yaw));
     Vec3c target(LUTTrig_SinRad((float)(0.017453292519943295 * this->yaw)), 0.0f, c);
-    MovementQuat q;
+    Quatc q;
     float qx, qy, qz;
     float wz, wy, wx, yz, xz, xy, zz, yy, xx;
     float angle, x, y, z, w;

@@ -30,7 +30,7 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemSpriteInline.h"
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/ItemTicks.h"
 
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
@@ -61,7 +61,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             sub->fx->work.flags[0] = 1;
         }
         for (i = 0; i < 0x80; i++) {
-            slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+            slot = GetRaceContextPtr()->GetIfAlive(i);
             if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
                 kart = slot->ownerKart;
                 if (sub->driver != kart && kart->GetCurrentItemId() != -1) {
@@ -80,12 +80,12 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         if (sub->timers[1] == 0) {
             for (i = 0; i < 0x80; i++) {
-                slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+                slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
                     KartDriver *other = slot->ownerKart;
 
                     if (sub->driver != other && other->GetCurrentItemId() != -1) {
-                        KartDriver_CancelItem(other);
+                        other->CancelItem();
                     }
                 }
             }
@@ -126,7 +126,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Item_BeginFadeIn(self);
         sub->u14.angle = 0.0f;
         self->subStep++;
@@ -146,7 +146,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
                 Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
@@ -170,7 +170,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, g_heartCompoundAnimId);
+        self->sprite.InitNonLoop(g_heartCompoundAnimId);
         self->sprite.flags = 4;
         sub->fx = DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
         Item_SetState(self, ITEM_STATE_ACTIVE);
@@ -197,8 +197,8 @@ void HeartCompoundItem_Update(ItemObject *self) {
         return;
     }
 
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
     if (sub->fx != 0) {
         JointByName_GetLocalMatrix4x3(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {

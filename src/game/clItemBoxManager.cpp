@@ -16,7 +16,6 @@
 #include "game/types/clItemBoxResponder.h"
 
 extern "C" {
-#include "game/clItemBoxResponder.h"
 #include "game/clItemBox.h"
 }
 #include "game/types/ScopedTimer.h"
@@ -39,10 +38,10 @@ extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(void *table)
     return teSingleton<clItemBoxManager>::GetInstance();
 }
 
-extern "C" void clItemBoxManager_Update(clItemBoxManager *self)
+void clItemBoxManager::Update()
 {
     ScopedTimer timer(0x24);
-    self->Update_Inner();
+    this->Update_Inner();
 }
 
 void clItemBoxManager::Update_Inner() {
@@ -69,7 +68,7 @@ void clItemBoxManager::Update_Inner() {
                     box->ResetTimer();
                 } else if (responder->IsCmdSlotFree() == 1) {
                     float x, y, z;
-                    clItemBoxResponder_CmdGetWorldPos(responder, &x, &y, &z);
+                    responder->CmdGetWorldPos(&x, &y, &z);
                     box->TransitionToDebris(x, y, z);
                 }
                 break;
@@ -81,10 +80,10 @@ void clItemBoxManager::Update_Inner() {
     }
 }
 
-extern "C" void clItemBoxManager_Draw(clItemBoxManager *self)
+void clItemBoxManager::Draw()
 {
     ScopedTimer timer(0x24);
-    self->Draw_Inner();
+    this->Draw_Inner();
 }
 
 void clItemBoxManager::Draw_Inner() {
@@ -109,14 +108,14 @@ void clItemBoxManager::Draw_Inner() {
     clItemBoxManager_UnbindCurrent();
 }
 
-extern "C" void clItemBoxManager_RegisterResponder(clItemBoxManager *self, clItemBoxResponder *responder)
+void clItemBoxManager::RegisterResponder(clItemBoxResponder *responder)
 {
-    self->responders.push_back(responder);
+    this->responders.push_back(responder);
 }
 
-extern "C" void clItemBoxManager_UnregisterResponder(clItemBoxManager *self, clItemBoxResponder *responder)
+void clItemBoxManager::UnregisterResponder(clItemBoxResponder *responder)
 {
-    self->responders.remove(responder);
+    this->responders.remove(responder);
 }
 
 clItemBoxManager::clItemBoxManager(void *table)

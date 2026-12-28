@@ -13,7 +13,8 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -152,8 +153,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 0);
             Item_StartSpriteAnim(self, 0);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -249,9 +250,9 @@ void Item_Tick_PrincessBird(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x73);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(0x73);
+        self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_PrincessBird_HeldThrown(self, sub);
@@ -286,6 +287,6 @@ void Item_Tick_PrincessBird(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

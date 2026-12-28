@@ -11,7 +11,7 @@ typedef struct Waypoint {
  * PathCursor::ResetToPath set it up). The path manager embeds one at 0. */
 typedef struct PathCursor PathCursor;
 struct PathCursor {
-    /* 0x000 */ int count;        /* CourseData_ResolveByKey: number of waypoints */
+    /* 0x000 */ int count;        /* clLineManager::ResolveByKey: number of waypoints */
     /* 0x004 */ int cursor;       /* current waypoint, -1 before the first */
     /* 0x008 */ int progress;
     /* 0x00C */ Waypoint *points;

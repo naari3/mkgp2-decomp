@@ -590,7 +590,7 @@ config.libs = [
             Object(Matching, "game/PathManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/model.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/KartAudioChannel.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred,auto"]),
-            Object(Matching, "game/clItemBoxResponder.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"], extab_padding=b""),
+            MslObject(Matching, "game/clItemBoxResponder.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", *cflags_msl_cpp], extab_padding=b""),
             Object(Matching, "game/texconfig.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/extlib.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/Mtx4x4_TransposeTo4x3.cpp", extra_cflags=["-Cpp_exceptions on"]),
@@ -651,7 +651,7 @@ config.libs = [
             Object(Matching, "game/main.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),  #g2
             Object(Matching, "game/SpecialFaceTables.cpp"),
             Object(Matching, "game/RankLog.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-use_lmw_stmw on", "-sym on"]),
-            Object(Matching, "game/DbgMenu.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", "-i include/libc"], extab_padding=b""),  #g2
+            MslObject(Matching, "game/DbgMenu.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", "-i include/libc", *cflags_msl_cpp], extab_padding=b""),  #g2
             MslObject(Matching, "game/clShadowManager.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", *cflags_msl_cpp]),  #g2
             Object(Matching, "game/ShellPile.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemObject_Tick.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),

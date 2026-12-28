@@ -29,6 +29,9 @@ struct LakituStart {
     LakituStart(const char *file, int start, float x, float y, float z);
     ~LakituStart();
     unsigned char UpdateCountdown();
+
+    void SetCountdownHoldFrames(int frames);
+    int RenderJObjIfWithinRange();
 };
 
 #endif /* GAME_TYPES_LAKITUSTART_H */

@@ -12,8 +12,6 @@ struct Waypoint;
 
 extern "C" {
 
-int PathManager_UpdateAll(struct PathManager *path);
-struct Waypoint *Path_LookupCheckpointOffset(struct PathManager *path, int kartIndex, int offsetDelta);
 
 }
 

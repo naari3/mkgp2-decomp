@@ -46,6 +46,19 @@ typedef struct ItemEffectBus {
         tornadoCooldown = o.tornadoCooldown;
     }
     ~ItemEffectBus();
+
+    void Commit(ItemEffectMask mask);
+    void ClearByTable8(unsigned int flags);
+    void RegisterBonkPosition(float x, float y, float z);
+    void ApplyItemEventClear(unsigned int event);
+    void ApplyItemEventSet(unsigned int event, int mode);
+    int ArmTornadoAndQuery(int id);
+    void ApplyItemConfirm(int item);
+    void ClearMask(unsigned long long mask);
+    void OrMask(unsigned long long mask);
+    void TickTornadoCooldown();
+    void SnapshotAndClearSpawnFlags();
+    void SnapshotAndFullReset();
 } ItemEffectBus;
 
 #endif

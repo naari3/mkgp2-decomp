@@ -12,7 +12,8 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
@@ -59,7 +60,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = 0x62;
-        SpriteSlot_InitLoop(&self->sprite, 0x61);
+        self->sprite.InitLoop(0x61);
         w->active = 1;
         Item_StartActiveWithPriority(self, 1);
         ItemHitRegistry_AddEntry(self);
@@ -159,7 +160,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
 
@@ -175,8 +176,8 @@ void Item_Tick_RarryX(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x60);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x60);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.0f;

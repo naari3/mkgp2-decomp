@@ -1388,7 +1388,7 @@ extern "C++" clNormal3D::~clNormal3D() {
             HSD_JObjUnref(root);
         }
         if (archive != 0) {
-            clRom_Release(archive);
+            archive->Release();
         }
     }
     if (savedRotation != 0) {
@@ -1455,7 +1455,7 @@ extern "C" {
 void clNormal3D::ReleaseAnimResource()
 {
     if (this->archive != 0) {
-        clRom_TakeArchiveData(this->archive);
+        this->archive->TakeArchiveData();
     }
 }
 }

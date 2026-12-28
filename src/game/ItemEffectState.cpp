@@ -188,58 +188,55 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
 }
 
 /* 0x8007B44C */
-extern "C" RearTarget *RearTargetPicker_GetTarget(RearTargetPicker *self)
-{
-    if (self->cur.kart == 0) {
+RearTarget *RearTargetPicker::GetTarget() {
+    if (this->cur.kart == 0) {
         return 0;
     }
-    return &self->cur;
+    return &this->cur;
 }
 
 /* 0x8007B468: start over for an item type and choose its range test. */
-extern "C" void RearTargetPicker_Init(RearTargetPicker *self, int type)
-{
-    self->cur.Reset();
-    self->type = type;
-    self->picked = -1;
-    switch (self->type) {
+void RearTargetPicker::Init(int type) {
+    this->cur.Reset();
+    this->type = type;
+    this->picked = -1;
+    switch (this->type) {
     case ITEMTARGET_MELEE:
-        self->find = PMF_OF(&RearTargetPicker::FindMeleeTarget);
+        this->find = PMF_OF(&RearTargetPicker::FindMeleeTarget);
         break;
     case ITEMTARGET_TONGUE:
-        self->find = PMF_OF(&RearTargetPicker::FindTongueTarget);
+        this->find = PMF_OF(&RearTargetPicker::FindTongueTarget);
         break;
     case ITEMTARGET_RANGED:
-        self->find = PMF_OF(&RearTargetPicker::FindRangedTarget);
+        this->find = PMF_OF(&RearTargetPicker::FindRangedTarget);
         break;
     default:
-        PMF_CLEAR(self->find);
+        PMF_CLEAR(this->find);
         break;
     }
 }
 
-/* RearTargetPicker_PickNearest @ 0x8007B534: runs the test over every
+/* RearTargetPicker::PickNearest @ 0x8007B534: runs the test over every
  * kart slot and picks the nearest hit, keeping the previous pick when it
  * still passes. */
-extern "C" int RearTargetPicker_PickNearest(RearTargetPicker *self)
-{
+int RearTargetPicker::PickNearest() {
     RearTarget entries[8];
     int i;
     int best;
 
-    if (self->kart == 0) {
+    if (this->kart == 0) {
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        self->ResetEntry(&entries[i]);
-        if (PMF_IS_SET(self->find)) {
-            PMF_CALL(self, self->find)(RaceSlot_GetDriverPtr(i), &entries[i]);
+        this->ResetEntry(&entries[i]);
+        if (PMF_IS_SET(this->find)) {
+            PMF_CALL(this, this->find)(RaceSlot_GetDriverPtr(i), &entries[i]);
         }
     }
     best = -1;
     for (i = 0; i < 8; i++) {
         if (entries[i].side >= 0) {
-            if (i == self->picked) {
+            if (i == this->picked) {
                 best = i;
                 break;
             }
@@ -251,18 +248,18 @@ extern "C" int RearTargetPicker_PickNearest(RearTargetPicker *self)
         }
     }
     if (best != -1) {
-        if (self->cur.kart == entries[best].kart) {
-            self->cur.repeat++;
+        if (this->cur.kart == entries[best].kart) {
+            this->cur.repeat++;
         } else {
-            self->cur.repeat = 1;
+            this->cur.repeat = 1;
         }
-        self->cur.kart = entries[best].kart;
-        self->cur.distance = entries[best].distance;
-        self->cur.side = entries[best].side;
+        this->cur.kart = entries[best].kart;
+        this->cur.distance = entries[best].distance;
+        this->cur.side = entries[best].side;
     } else {
-        self->ResetEntry(0);
+        this->ResetEntry(0);
     }
-    self->picked = best;
+    this->picked = best;
     return 1;
 }
 

@@ -46,8 +46,6 @@ static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
 
 extern "C" {
 struct DrawEffect;
-void DrawEffect_SetVariant(struct DrawEffect *self, unsigned char variant);
-void DrawEffect_Free(DrawEffect *self);
 void DrawEffect_NoopUpdate(DrawEffect *self);
 struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
 struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos);

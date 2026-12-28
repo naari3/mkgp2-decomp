@@ -235,7 +235,7 @@ DemoRace::DemoRace(int demo, int record) {
     shadow = new clShadow(1000.0f, 0.1f, 512, 512, lights);
     Frame_SetHook(0, shadow);
     g_raceCamera = shadow;
-    RaceContext_ClearSlots(GetRaceContextPtr());
+    GetRaceContextPtr()->ClearSlots();
     ProcessSystemTick(0);
     if (g_cupId == CUP_RB && g_roundIndex == 0) clItemBoxManager_GetOrCreate(0);
     else clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
@@ -267,7 +267,7 @@ DemoRace::DemoRace(int demo, int record) {
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
     lakitu = new LakituStart("jyugemu_start.dat", slot, 0.0f, 0.0f, 0.0f);
-    LakituStart_SetCountdownHoldFrames(lakitu, 320);
+    lakitu->SetCountdownHoldFrames(320);
     flag = new JyugemuFlag(scene);
     reverseFlag = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
     banner = new FinalLapBanner(g_carObjects[0]->GetDriver());
@@ -347,7 +347,7 @@ unsigned char DemoRace::Tick() {
         return 1;
     }
     g_battleRouletteCounter = (BattleRoulette_TickAndGetCounter() * 3 + 1) % 100;
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     float pedal;
     AutoDrive_CalcInput(g_carObjects[0]->GetDriver(), this->paths, &pedal, 0);
     pedal = 1.0f;
@@ -376,8 +376,8 @@ unsigned char DemoRace::Tick() {
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, buttons, 0, brake);
     this->ai->Update();
     if ((unsigned char)IsRaceStarted() == 1) {
-        Waypoint *a = Path_LookupCheckpointOffset(this->paths, 0, 0);
-        Waypoint *b = Path_LookupCheckpointOffset(this->paths, 0, 1);
+        Waypoint *a = this->paths->LookupCheckpointOffset(0, 0);
+        Waypoint *b = this->paths->LookupCheckpointOffset(0, 1);
         Vec v = demoZero1;
         v.x = a->x;
         v.z = a->z;
@@ -392,7 +392,7 @@ unsigned char DemoRace::Tick() {
     if (!this->ready) this->ready = 1;
     g_carObjects[0]->UpdateCamera(this->scene, 0);
     ClSound_UpdateListenerFromCourseCamera();
-    PathManager_UpdateAll(this->paths);
+    this->paths->UpdateAll();
     this->lakitu->UpdateCountdown();
     this->flag->Tick();
     this->reverseFlag->Tick();
@@ -417,7 +417,7 @@ unsigned char DemoRace::Tick() {
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
             g_carObjects[0]->OnFallOff();
-            CarObject_SetIsPlayer(g_carObjects[0], 0);
+            g_carObjects[0]->SetIsPlayer(0);
             g_itemSelects[0]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
@@ -443,7 +443,7 @@ unsigned char DemoRace::Tick() {
             g_lapChangePending = 0;
         }
     }
-    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
+    teSingleton<clItemBoxManager>::GetInstance()->Update();
     CoinSystem_TimedUpdate();
     if (g_raceSound) g_raceSound->Update();
     if (this->time > 0.0f) this->time -= 1.0f;
@@ -466,7 +466,7 @@ void DemoRace::Draw() {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&this->scene);
             clCamera_DebugDraw(this->scene);
-            Object_RenderJObjIfWithinRange(this->lakitu);
+            this->lakitu->RenderJObjIfWithinRange();
             this->flag->Render();
             this->reverseFlag->Render();
             this->banner->RenderIfActive();
@@ -486,7 +486,7 @@ void DemoRace::Draw() {
             }
             g_carObjects[0]->Render(0);
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+            teSingleton<clItemBoxManager>::GetInstance()->Draw();
             DrawManager_FlushFrame();
             this->environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
@@ -540,7 +540,7 @@ DemoRace::~DemoRace() {
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
-    RaceContext_ClearSlots(GetRaceContextPtr());
+    GetRaceContextPtr()->ClearSlots();
     ClRomTable_PurgeAll();
     ProcessSystemTick(0);
     lakitu = 0;

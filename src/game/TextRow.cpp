@@ -44,52 +44,51 @@ TextRow::~TextRow() {
     }
 }
 
-extern "C" void TextRow_Draw(TextRow *row) {
+void TextRow::Draw() {
     void *list = TextRenderer_GetInstance();
-    for (std::vector<TextManager *>::iterator it = row->sprites.begin(); it != row->sprites.end(); it++) {
-        TextRenderer_Draw(list, *it, row->layer);
+    for (std::vector<TextManager *>::iterator it = this->sprites.begin(); it != this->sprites.end(); it++) {
+        TextRenderer_Draw(list, *it, this->layer);
     }
 }
 
-extern "C" void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b,
-                                float spacing) {
-    row->dirty = 1;
+void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
+    this->dirty = 1;
     TextManager *t = new TextManager;
     SetText(t, text);
-    t->color = Color_PackRGBA(r, g, b, row->alpha);
-    SetPos(t, row->x, row->y);
-    t->SetScale(row->sx, row->sy);
-    t->font = row->font;
-    SetAlign(t, row->align);
+    t->color = Color_PackRGBA(r, g, b, this->alpha);
+    SetPos(t, this->x, this->y);
+    t->SetScale(this->sx, this->sy);
+    t->font = this->font;
+    SetAlign(t, this->align);
     t->advance = spacing;
-    row->sprites.push_back(t);
+    this->sprites.push_back(t);
 }
 
-extern "C" void TextRow_Layout(TextRow *row) {
+void TextRow::Layout() {
     float gap;
     float width = 0.0f;
-    float x = row->x;
+    float x = this->x;
     std::vector<TextManager *>::iterator it;
-    if (row->font == 0) {
+    if (this->font == 0) {
         gap = 16.0f;
     } else {
         gap = 24.0f;
     }
-    row->dirty = 0;
-    for (it = row->sprites.begin(); it != row->sprites.end(); it++) {
-        (*it)->font = row->font;
+    this->dirty = 0;
+    for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
+        (*it)->font = this->font;
         SetAlign(*it, 2);
         (*it)->ApplyAlign();
         width += (*it)->cursorX;
     }
-    if (row->align == 1) {
+    if (this->align == 1) {
         x -= 0.5f * width;
-    } else if (row->align == 2) {
+    } else if (this->align == 2) {
         x -= width;
     }
-    for (it = row->sprites.begin(); it != row->sprites.end(); it++) {
+    for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
         SetAlign(*it, 0);
-        SetPos(*it, x, row->y);
+        SetPos(*it, x, this->y);
         x += Advance(*it, gap);
         (*it)->ApplyAlign();
     }
@@ -99,14 +98,14 @@ static inline unsigned int PackColorB(unsigned char r, unsigned char g, unsigned
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
 }
 
-extern "C" void TextRow_SetAlpha(TextRow *row, unsigned char alpha) {
+void TextRow::SetAlpha(unsigned char alpha) {
     TextManager *sprite;
-    row->alpha = alpha;
-    for (std::vector<TextManager *>::iterator it = row->sprites.begin(); it != row->sprites.end(); it++) {
+    this->alpha = alpha;
+    for (std::vector<TextManager *>::iterator it = this->sprites.begin(); it != this->sprites.end(); it++) {
         unsigned char a;
         unsigned int color;
         sprite = *it;
-        a = row->alpha;
+        a = this->alpha;
         color = sprite->color;
         sprite->color = PackColorB(color >> 24, color >> 16, color >> 8, a);
     }

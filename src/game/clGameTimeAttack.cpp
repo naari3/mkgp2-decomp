@@ -5,6 +5,7 @@
  * the vtable through the .data section anchor (target: anchor+0x658).
  * Draw is in its own unit, BtMode_RenderFrame.cpp. */
 /* These class names appear in the original RTTI string pool. */
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
@@ -243,7 +244,7 @@ clGameTimeAttack::clGameTimeAttack() {
     Frame_SetHook(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
-    RaceContext_ClearSlots(GetRaceContextPtr());
+    GetRaceContextPtr()->ClearSlots();
     clItemBoxManager_GetOrCreate(0);
     CoinSystem_Init(0, 2);
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
@@ -281,7 +282,7 @@ clGameTimeAttack::clGameTimeAttack() {
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
             g_taGhostCar->GetDriver()->EquipItem(0x17);
-            ItemEffectBus_OrMask(g_taGhostCar->GetDriver()->itemBus, 0x8000000000ULL);
+            (g_taGhostCar->GetDriver()->itemBus)->OrMask(0x8000000000ULL);
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
@@ -404,7 +405,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
-    RaceContext_ClearSlots(GetRaceContextPtr());
+    GetRaceContextPtr()->ClearSlots();
     ClRomTable_PurgeAll();
     lakitu = 0;
     jyugemuFlag = 0;
@@ -446,7 +447,7 @@ int clGameTimeAttack::Update()
     signed char coins;
     clShadow *camera;
     signed char started;
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     if (g_taSound) g_taSound->Update(__ptmf_test(taMemberFunction) != 0);
     if (g_raceEnded != 1) {
         unsigned long long now = OSGetTime();
@@ -496,7 +497,7 @@ int clGameTimeAttack::Update()
     (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000)
-        CarObject_ToggleCoinJump(g_carObjects[0]);
+        g_carObjects[0]->ToggleCoinJump();
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
         coins = 0;
@@ -527,8 +528,8 @@ int clGameTimeAttack::Update()
             if (IsRaceStarted() == 1) {
                 struct ItemEffectBus *bus = (g_taGhostCar)->GetDriver()->itemBus;
                 if (!(g_taGhostCar)->GetDriver()->goalReached)
-                    ItemEffectBus_ClearMask(bus, 0x8000000000ULL);
-                else ItemEffectBus_OrMask(bus, 0x8000000000ULL);
+                    bus->ClearMask(0x8000000000ULL);
+                else bus->OrMask(0x8000000000ULL);
             }
             (g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
             g_taGhostCar->FrameUpdate(0);
@@ -577,7 +578,7 @@ int clGameTimeAttack::Update()
             (g_carObjects[0])->GetTransformMatrix()[10]);
     } else g_carObjects[0]->UpdateCamera(scene, 0);
     ClSound_UpdateListenerFromCourseCamera();
-    PathManager_UpdateAll(g_taPathManager);
+    g_taPathManager->UpdateAll();
     lakitu->UpdateCountdown();
     jyugemuFlag->Tick();
     jyugemuReverse->Tick();
@@ -612,9 +613,9 @@ int clGameTimeAttack::Update()
     }
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            if (g_finalLapCoinJumpEnabled == 1) CarObject_ToggleCoinJump(g_carObjects[0]);
+            if (g_finalLapCoinJumpEnabled == 1) g_carObjects[0]->ToggleCoinJump();
             (g_carObjects[0])->OnFallOff();
-            CarObject_SetIsPlayer(g_carObjects[0], 0);
+            g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(g_playerData.name, g_playerData.title, g_playerData.titleParam, g_playerData.titleName, GetKartSlotCharId(g_taKartSlot), g_totalRaceTime);
@@ -662,7 +663,7 @@ int clGameTimeAttack::Update()
         }
     }
     hud->FrameUpdate();
-    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
+    teSingleton<clItemBoxManager>::GetInstance()->Update();
     if (g_raceSound) g_raceSound->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;

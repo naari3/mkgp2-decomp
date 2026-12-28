@@ -1,6 +1,6 @@
+#include "game/ItemEffectBusPrivate.h"
 #include <memory>
 #include "game/types/size_t.h"
-#include "game/ItemEffectBus.h"
 #include "game/types/operator_new.h"
 #include "game/ef_speed.h"
 #include "game/types/clCarObject.h"
@@ -171,7 +171,7 @@ extern "C" void EffectSpeed_Stop(SpeedInitOwner *o) {
     o->active = 0;
     o->mode = SPEEDFX_NONE;
     KartDriver *render = o->kart->GetDriver();
-    ItemEffectBus_ClearMask(render->itemBus, 0ULL);
+    render->itemBus->ClearMask(0ULL);
 }
 
 SpeedInitOwner::SpeedInitOwner(clCarObject *p) :
@@ -184,7 +184,7 @@ SpeedInitOwner::SpeedInitOwner(clCarObject *p) :
     active = 0;
     mode = SPEEDFX_NONE;
     KartDriver *render = kart->GetDriver();
-    ItemEffectBus_ClearMask(render->itemBus, 0ULL);
+    render->itemBus->ClearMask(0ULL);
 }
 
 /* 0x80064F58: the first function of the file in the binary. */

@@ -1,13 +1,15 @@
 #ifndef GAME_TYPES_SPRITESLOT_H
 #define GAME_TYPES_SPRITESLOT_H
 
+#include "game/types/Vec.h"
+
 /* An item or effect model with its animation state, colour, UV offset
  * and bound matrix (SpriteSlot.cpp). VfxSlot has the same first 0x64
  * bytes. */
 struct clNormal3D;
 typedef struct SpriteSlot SpriteSlot;
 
-/* SpriteSlot::state, set by SpriteSlot_TickAnim when the frame reaches the
+/* SpriteSlot::state, set by SpriteSlot::TickAnim when the frame reaches the
  * end of the animation row: a row whose `loop` is 0 goes to WRAP and starts
  * over on the next tick, any other row stops at its end (DONE). */
 enum SpriteAnimState {
@@ -17,7 +19,7 @@ enum SpriteAnimState {
 };
 struct SpriteSlot {
     /* 0x000 */ unsigned char flags;
-    /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot_InitLoop, 1 = SpriteSlot_InitNonLoop */
+    /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitLoop, 1 = SpriteSlot::InitNonLoop */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct clNormal3D *object;  /* the model */
     /* 0x008 */ unsigned char cls;
@@ -37,6 +39,26 @@ struct SpriteSlot {
     /* 0x02C */ float translate_dx;  /* also: u */
     /* 0x030 */ float translate_dy;  /* also: v */
     /* 0x034 */ float matrix[3][4];  /* bound by SpriteSlot_SetMatrixSourceEnabled */
+
+    void SetScale(float scale);
+    void SetAnimFrameAndApplyScale(signed char anim, float frame);
+    void SetMatrixSourceEnabled_WithReseed(signed char enabled);
+    void SetTranslateDxDy(float dx, float dy);
+    void SetJointScaleByName(const char *name, float x, float y, float z);
+    void SetJointVisibilityByName(const char *name, int flag, signed char hide);
+    void SetTransform(Vec position, Vec rotation, float scale);
+    void SetScaleUniform(float scale);
+    void SetScaleXYZ(float x, float y, float z);
+    void SetRotationQuatFromVec(Vec v);
+    void SetRotationQuat(float x, float y, float z);
+    void SetPositionFromVec(Vec v);
+    void Destroy();
+    void RegisterDraw();
+    void TickAnim();
+    void InitLoop(unsigned char modelIndex);
+    void InitNonLoop(unsigned char modelIndex);
+
+    void BuildJoint12EulerTransform(struct KartDriver *driver, Vec offset, Vec euler, float scale);
 };
 
 #endif /* GAME_TYPES_SPRITESLOT_H */

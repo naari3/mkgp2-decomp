@@ -59,7 +59,6 @@ struct ItemSelectChildSprite {
 };
 extern "C" {
 struct ItemAliasSprite;
-void ItemAliasSprite_Render(struct ItemAliasSprite *self);
 void SpriteHandle_DrawSingleLayer(int);
 }
 /* Declarations of this unit's functions that other units call (written

@@ -15,7 +15,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/SpriteSlot.h"
-#include "game/SpriteSlot.h"
+#include "game/JointByName.h"
 
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
@@ -436,7 +436,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
             Item_HitOff(self);
             if (sub->effect != 0) {
-                DrawEffect_Free(sub->effect);
+                sub->effect->Free();
             }
             sub->effect = 0;
             ItemTracker_ReleaseLock(sub->child);
@@ -463,8 +463,8 @@ void NebanebaOilItem_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x4c);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.InitNonLoop(0x4c);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         sub->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(self, 3);
         /* fallthrough */

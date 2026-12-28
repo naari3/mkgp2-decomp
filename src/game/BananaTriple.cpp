@@ -45,7 +45,8 @@ const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
 #include "game/Item.h"
 struct KartDriver;
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/BananaTripleDispatchPrivate.h"
 #include "game/ItemFinish.h"
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
@@ -170,8 +171,8 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
             state->timers[0] = 0;
         }
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 6, 0.0f);
-            SpriteSlot_SetScale(&item->sprite, 1.0f);
+            item->sprite.SetAnimFrameAndApplyScale(6, 0.0f);
+            item->sprite.SetScale(1.0f);
         }
         item->step++;
         break;
@@ -275,11 +276,11 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
             if (self->kind != ITEM_JUMBO_BANANA) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 5, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(5, 0.0f);
+                self->sprite.SetScale(0.0f);
             } else {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 0.0f);
+                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                self->sprite.SetScale(0.0f);
             }
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -311,10 +312,8 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         case 0:
             self->sprite.animated = 1;
             Item_HitOnWithShadow(self);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][0],
-                                                JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][1],
-                                                JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN, 1);
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[2] = 0;
@@ -514,14 +513,12 @@ void BananaTriple_Dispatch(ItemObject *item) {
             state->variant = 4;
             break;
         }
-        SpriteSlot_InitNonLoop(&item->sprite, g_bananaTripleSpriteAnims[state->variant]);
+        item->sprite.InitNonLoop(g_bananaTripleSpriteAnims[state->variant]);
         item->sprite.flags = 4;
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
+        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
         state->applyTransform = 1;
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][0],
-                                            JOBJ_HIDDEN, 1);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][1],
-                                            JOBJ_HIDDEN, 0);
+        item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][0], JOBJ_HIDDEN, 1);
+        item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][1], JOBJ_HIDDEN, 0);
         switch (item->kind) {
         case ITEM_BANANA:
         case ITEM_GOLD_BANANA:
@@ -587,7 +584,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
         Mtx44_Translate(matrix, matrix, item->position);
         Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
-    SpriteSlot_TickAnim(&item->sprite);
+    item->sprite.TickAnim();
     if (item->kind == ITEM_GOLD_BANANA) {
         JointByName_GetWorldPosition(&position, &item->sprite, g_bananaHitJointName);
         /* This dispatcher consumes the visibility flag as a signed byte. */

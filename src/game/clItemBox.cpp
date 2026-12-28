@@ -366,9 +366,8 @@ DebrisResponder::DebrisResponder(Vec position, Vec direction) {
     debris->Start(pos, direction);
 }
 
-extern "C" unsigned char clItemBoxResponder_TickDebris(DebrisResponder *self)
-{
-    return DebrisBurst_Tick(self->debris) == 0;
+unsigned char DebrisResponder::TickDebris() {
+    return DebrisBurst_Tick(this->debris) == 0;
 }
 
 #include "game/Matrix44Inline.h"
@@ -401,15 +400,14 @@ extern "C" int clItemBoxResponder_DrawDebris(DebrisBurst *self)
     return 1;
 }
 
-extern "C" void clItemBoxResponder_Rebind(DebrisResponder *self)
-{
+void DebrisResponder::Rebind() {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
         clItemBoxManager_UnbindCurrent();
     }
     g_itemBoxDebrisChannel->Bind();
     g_itemBoxBoundChannel = 2;
-    clItemBoxResponder_DrawDebris(self->debris);
+    clItemBoxResponder_DrawDebris(this->debris);
     clItemBoxManager_UnbindCurrent();
 }
 

@@ -2,7 +2,7 @@
 #define GAME_TYPES_PATHMANAGER_H
 
 /* The race path manager: a cursor over the course path and one entry per
- * kart (RegisterCarObject fills them, PathManager_UpdateAll
+ * kart (RegisterCarObject fills them, PathManager::UpdateAll
  * advances them); PathManager.cpp. */
 #include "game/types/PathCursor.h"
 #include "game/types/PathEntry.h"
@@ -12,7 +12,7 @@ typedef struct PathManager PathManager;
 struct PathManager {
     /* 0x000 */ PathCursor cursor;
     /* 0x010 */ PathEntry entries[8];
-    /* 0x4D0 */ int bonusLap;  /* laps that already gave the timer bonus (PathManager_UpdateAll) */
+    /* 0x4D0 */ int bonusLap;  /* laps that already gave the timer bonus (PathManager::UpdateAll) */
     /* 0x4D4 */ unsigned char active[8];
     /* 0x4DC */ unsigned char pad_4DC[0x4E8 - 0x4DC];
     PathManager(void *pathKey, clCarObject *car, void *driver, float *x, float *y, float *z);
@@ -35,6 +35,9 @@ struct PathManager {
             active[i] = 0;
         }
     }
+
+    Waypoint *LookupCheckpointOffset(int kartIndex, int offsetDelta);
+    int UpdateAll();
 };
 
 #endif /* GAME_TYPES_PATHMANAGER_H */

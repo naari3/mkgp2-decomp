@@ -3,7 +3,7 @@
 
 struct SoundSource;
 
-/* KartAudioChannel::mode (KartAudioChannel_SetMode): the kart's looping
+/* KartAudioChannel::mode (KartAudioChannel::SetMode): the kart's looping
  * tyre SE, 0x51 while gripping, 0x52 while drifting (clCarObject::StartDrift). */
 enum KartAudioMode {
     KARTAUDIO_GRIP = 0,
@@ -21,11 +21,11 @@ struct KartAudioChannel {
     /* 0x007 */ unsigned char pad_007[0x1];
     /* 0x008 */ int channel;
     /* 0x00C */ struct SoundSource *source;  /* also: mtx */
-    /* 0x010 */ float loopTarget;  /* level of mode's looping SE (0x51 / 0x52): MediaBoard_PollCompletion */
+    /* 0x010 */ float loopTarget;  /* level of mode's looping SE (0x51 / 0x52): KartAudioChannel::PollCompletion */
     /* 0x014 */ float loopLevel;   /* ramps to loopTarget by 0.1; above 0 plays the loop, also its pitch */
     /* 0x018 */ unsigned char loopPlaying;
     /* 0x019 */ unsigned char pad_019[0x3];
-    /* 0x01C */ float engineTarget;  /* engine SE (0x50) level: KartAudioChannel_SetEngineVolume */
+    /* 0x01C */ float engineTarget;  /* engine SE (0x50) level: KartAudioChannel::SetEngineVolume */
     /* 0x020 */ float engineLevel;   /* ramps to engineTarget by 0.1; the engine pitch */
     /* 0x024 */ int mode;  /* KartAudioMode: which looping SE plays */
     /* 0x028 */ int pendingStopSE;  /* the voice dispatchers reset it to -1 */
@@ -35,6 +35,22 @@ struct KartAudioChannel {
     /* player: the player's own kart (enabled and muted); enabled: with voices */
     KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx);
     ~KartAudioChannel();
+
+    void PlayThrowConfirmSE(int itemId);
+    void PlayHitConfirmSE(int itemId);
+    void StopSEByItemId(int itemId);
+    unsigned char IsVoicedItem(int id);
+    void PlayJumpSE(int kind);
+    void StopSkidSE(unsigned char clear);
+    void PlayVoice(int ofs);
+    void PlaySEByItemId(int itemId);
+    void SetSurfaceSE(int ground0, int ground1, float speed);
+    void PollCompletion(float value);
+    void SetMode(int state);
+    void SetEngineVolume(float volume);
+    void PlaySE(unsigned int mask);
+    void Update();
+    void StopEngineSE(unsigned char flag);
 };
 
 #endif /* GAME_TYPES_KARTAUDIOCHANNEL_H */

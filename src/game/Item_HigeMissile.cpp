@@ -11,7 +11,8 @@
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
 #include "game/Item.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -168,7 +169,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         sub->child = ItemObject_AllocItemSetEffect();
         Item_BeginFadeIn(self);
         self->subStep++;
@@ -253,7 +254,7 @@ void Item_Tick_HigeMissile(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x80);
+        self->sprite.InitNonLoop(0x80);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -287,14 +288,14 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         if (sub->fx != 0) {
-            DrawEffect_Free(sub->fx);
+            sub->fx->Free();
         }
         sub->fx = 0;
         Item_Dispose(self);
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx != 0) {
         Matrix4_Identity(m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m, m);

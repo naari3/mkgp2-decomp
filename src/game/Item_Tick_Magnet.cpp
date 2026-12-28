@@ -8,7 +8,8 @@
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/Item.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectPool.h"
@@ -21,7 +22,7 @@ void Item_Tick_Magnet(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x94);
+        self->sprite.InitNonLoop(0x94);
         Item_ShowFadingIn(self);
         w->fx = DrawEffect_SpawnDirect(TripleBladeRing_Update);
         self->state = ITEM_STATE_ACTIVE;

@@ -394,9 +394,9 @@ int Backup_ClearBookkeeping(void)
     }
     memset(&g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
     PlayStats_Clear();
-    OperationClockState_CommitDelta(&g_operationClock);
-    OperationClockState_Reset(&g_operationClock);
-    OperationClockState_StartTick(&g_operationClock);
+    g_operationClock.CommitDelta();
+    g_operationClock.Reset();
+    g_operationClock.StartTick();
     return 1;
 }
 
@@ -454,26 +454,26 @@ void Backup_ClearAll(void)
     if (g_backupAvailable != 0 && g_backupBusy == 0) {
         memset(&g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
         PlayStats_Clear();
-        OperationClockState_CommitDelta(&g_operationClock);
-        OperationClockState_Reset(&g_operationClock);
-        OperationClockState_StartTick(&g_operationClock);
+        g_operationClock.CommitDelta();
+        g_operationClock.Reset();
+        g_operationClock.StartTick();
     }
 }
 
 /* Session-time commit and lifetime statistics facade. */
 void OperationClock_Commit(void) {
     if (g_backupAvailable) {
-        OperationClockState_CommitDelta(&g_operationClock);
+        g_operationClock.CommitDelta();
         PlayStats_AddTotalPlaySeconds(g_operationClock.deltaSeconds);
         PlayStats_PublishStatsBlockShadow();
-        OperationClockState_Reset(&g_operationClock);
-        OperationClockState_StartTick(&g_operationClock);
+        g_operationClock.Reset();
+        g_operationClock.StartTick();
     }
 }
 
 unsigned int OperationClock_GetLifetimeSeconds(void) {
     unsigned int seconds = g_backupData.d.stats.totalPlaySeconds;
-    OperationClockState_RefreshCurrent(&g_operationClock);
+    g_operationClock.RefreshCurrent();
     seconds += g_operationClock.currentSeconds;
     if (seconds > 99999999U) seconds = 99999999U;
     return seconds;
@@ -626,7 +626,7 @@ void FrameUpdate(void)
 void Backup_Shutdown(void)
 {
     if (g_backupAvailable != 0) {
-        OperationClockState_CommitDelta(&g_operationClock);
+        g_operationClock.CommitDelta();
         PlayStats_AddTotalPlaySeconds(g_operationClock.deltaSeconds);
         PlayStats_PublishStatsBlockShadow();
         g_backupAvailable = 0;
@@ -680,9 +680,9 @@ int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
 static inline void ClearBootStats() {
     memset(&g_backupData.stats, 0, 0x26c);
     PlayStats_Clear();
-    OperationClockState_CommitDelta(&g_operationClock);
-    OperationClockState_Reset(&g_operationClock);
-    OperationClockState_StartTick(&g_operationClock);
+    g_operationClock.CommitDelta();
+    g_operationClock.Reset();
+    g_operationClock.StartTick();
 }
 static inline void SnapshotBootBackup() {
     g_backupShadowCopy.head = g_backupData.head;
@@ -699,8 +699,8 @@ static inline void FinishBootBackup(void *backup) {
     }
 }
 extern "C" void GameBoot_Init() {
-    OperationClockState_Reset(&g_operationClock);
-    OperationClockState_StartTick(&g_operationClock);
+    g_operationClock.Reset();
+    g_operationClock.StartTick();
     g_scheduleGateReload = 1;
     g_scheduleGateValue = 0;
     g_backupWriteDelay = 0;

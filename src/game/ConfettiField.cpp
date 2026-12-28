@@ -63,7 +63,7 @@ void ConfettiField::Draw() {
     if (!OrthoCam_GetView()->Begin()) {
         return;
     }
-    PreviewLight_Apply(PreviewLight_Get());
+    PreviewLight_Get()->Apply();
     OrthoCam_GetView()->SetupLights();
     HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, 0x40000002);
@@ -85,7 +85,7 @@ void ConfettiField::Draw() {
             GXColor4u8(c.c.r, c.c.g, c.c.b, c.c.a);
         }
     }
-    PreviewLight_Deactivate(PreviewLight_Get());
+    PreviewLight_Get()->Deactivate();
     OrthoCam_GetView()->End();
 }
 

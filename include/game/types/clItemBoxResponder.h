@@ -17,6 +17,9 @@ public:
     float *GetBoundPosVec3();
     bool IsCmdSlotFree();
     void CmdSlotCountdown();
+
+public:
+    void CmdGetWorldPos(float *x, float *y, float *z);
 };
 
 #endif /* GAME_TYPES_CLITEMBOXRESPONDER_H */

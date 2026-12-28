@@ -208,6 +208,6 @@ struct DrawEffectParams_starTrail {
 struct DrawEffectParams_wheelPair {
     float angle;  /* wobble phase, turned by speed each frame */
     float speed;  /* picked again every 30 to 60 frames */
-};  /* rear-wheel pair (DrawEffect_Cb_KartWheel_DualSpawn) */
+};  /* rear-wheel pair (DrawEffect::Cb_KartWheel_DualSpawn) */
 
 #endif

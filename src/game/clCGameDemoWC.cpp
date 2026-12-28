@@ -92,7 +92,7 @@ int clCGameDemoWC::Update() {
         this->event++;
     }
     this->driver->ItemStateMachine_Timed(0, 0.0f, 0.06981111f * distance);
-    TornadoEffect_Tick(this->tornado, GetDisplayBufferIndex());
+    this->tornado->Tick(GetDisplayBufferIndex());
     this->scene->GetEyePosition(&eye);
     this->scene->GetInterest(&target);
     ItemObjectManager_Update();

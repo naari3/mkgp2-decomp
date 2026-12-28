@@ -1,7 +1,7 @@
+#include "game/types/TornadoEffect.h"
 #include "game/KartMovement.h"
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
-#include "game/TornadoEffect.h"
 #include "game/TransitionEffect.h"
 #include "game/types/operator_new.h"
 
@@ -38,7 +38,7 @@ void KartEffectFadeTransit::Tick() {
                 }
                 owner->speedCurve.speedClass = 0;
             }
-            TornadoEffect_SetWarpTransit(this->body, 0);
+            this->body->SetWarpTransit(0);
             this->shadow->BeginFadeCleanup();
         }
     }
@@ -76,7 +76,7 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
         this->elapsed = 0.0f;
         this->kart->response = 0.6f;
         kart_set_level(this->kart, this->level, 0.0f);
-        TornadoEffect_SetWarpTransit(this->body, 1);
+        this->body->SetWarpTransit(1);
         this->shadow->BeginBoostScale();
         if (this->isPlayer == 1) {
             camera_effect()->Start(0.25f, SCREENFX_SHAKE);

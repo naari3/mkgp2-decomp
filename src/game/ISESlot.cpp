@@ -1,4 +1,3 @@
-#include "game/ISESlot.h"
 #include "game/ItemObjectAccess.h"
 #include "game/GameIds.h"
 #include "game/types/ISESlot.h"
@@ -31,8 +30,8 @@ extern "C" {
  * a backward throw, state 6). */
 static inline void AimItem(ISESlot *self) {
     Vec vec;
-    ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
-                                        self->target, &vec, 8.0f);
+    ISE_ScaleColumnDirectionByMagnitude(GetRaceContextPtr()->GetIfAlive(self->kartIdx), self->target, &vec,
+                                        8.0f);
     if (self->state == 6) {
         vec.x *= -1.0f;
         vec.y *= -1.0f;
@@ -229,12 +228,12 @@ int ISESlot::Init(struct KartDriver *owner, int mode, int ownerSlot, int type) {
     this->item = 0;
     this->active = 0;
     if (mode == 6) {
-        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), ownerSlot);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(ownerSlot);
         int index = slot->target;
         if (index < 0) {
             return 0;
         }
-        this->target = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
+        this->target = GetRaceContextPtr()->GetIfAlive(index);
     } else {
         this->target = 0;
     }
@@ -271,20 +270,20 @@ ISESlot::ISESlot() {
 
 /* The final-lap coin jump on the player's kart: the camera shows it every
  * other call while it is armed. (camera.p, not camera.get(): a call to an
- * inline member moves this function after CarObject_SetIsPlayer.) */
-extern "C" void CarObject_ToggleCoinJump(clCarObject *self) {
-    if (self->isPlayer != 0) {
-        if (self->coinJumpEnabled == 1) {
-            self->coinJumpEnabled = 0;
+ * inline member moves this function after clCarObject::SetIsPlayer.) */
+void clCarObject::ToggleCoinJump() {
+    if (this->isPlayer != 0) {
+        if (this->coinJumpEnabled == 1) {
+            this->coinJumpEnabled = 0;
         } else {
-            self->coinJumpEnabled = 1;
+            this->coinJumpEnabled = 1;
         }
-        self->camera.p->SetCoinJumpEnabled(self->coinJumpEnabled);
+        this->camera.p->SetCoinJumpEnabled(this->coinJumpEnabled);
     }
 }
 
 /* Cleared when the kart finishes or the demo ends: the wheel's force
  * feedback and the other player-only effects stop for this kart. */
-extern "C" void CarObject_SetIsPlayer(clCarObject *self, unsigned char on) {
-    self->isPlayer = on;
+void clCarObject::SetIsPlayer(unsigned char on) {
+    this->isPlayer = on;
 }

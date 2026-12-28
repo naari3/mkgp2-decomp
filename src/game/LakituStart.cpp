@@ -30,20 +30,19 @@ const char *g_lakituCountdownJointNames[6] = {
 int g_vsPeerLap;
 }
 
-extern "C" void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
-    self->holdFrames = frames;
+void LakituStart::SetCountdownHoldFrames(int frames) {
+    this->holdFrames = frames;
 }
 
 /* 0x8003D304: draw Lakitu while the countdown animation is still running. */
-extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)
-{
-    if (self->model == 0) {
+int LakituStart::RenderJObjIfWithinRange() {
+    if (this->model == 0) {
         return 0;
     }
-    if (self->frame >= g_lakituStartEndFrame) {
+    if (this->frame >= g_lakituStartEndFrame) {
         return 0;
     }
-    self->model->RenderJObjTree(7);
+    this->model->RenderJObjTree(7);
     return 1;
 }
 

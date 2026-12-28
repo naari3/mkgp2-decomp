@@ -5,7 +5,6 @@
 /* Item-effect state and driver action dispatch. Unconverted bodies retain the original assembly. */
 
 
-void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask);
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered).
  * With four, the callers no longer auto-inline Commit (three are not enough);
@@ -13,42 +12,40 @@ void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask);
 #define ITEMEFFECTBUS_ASSERT(cond) ((void)0)
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask) {
-    ITEMEFFECTBUS_ASSERT(bus != 0);
-    ITEMEFFECTBUS_ASSERT(bus->driver != 0);
+void ItemEffectBus::Commit(ItemEffectMask mask) {
+    ITEMEFFECTBUS_ASSERT(this != 0);
+    ITEMEFFECTBUS_ASSERT(this->driver != 0);
     ITEMEFFECTBUS_ASSERT(mask != 0);
-    ITEMEFFECTBUS_ASSERT(bus->actionMode >= 0);
+    ITEMEFFECTBUS_ASSERT(this->actionMode >= 0);
     if (mask & 0x40000ULL) {
-        if (!(bus->mask & 0x40000ULL)) {
-            bus->driver->SetTiresVisible(2);
+        if (!(this->mask & 0x40000ULL)) {
+            this->driver->SetTiresVisible(2);
         }
     } else if (mask & 0x20ULL) {
-        if (!(bus->mask & 0x20ULL)) {
-            if (bus->actionMode == 1) {
-                bus->driver->SetLeftTireStage(3);
+        if (!(this->mask & 0x20ULL)) {
+            if (this->actionMode == 1) {
+                this->driver->SetLeftTireStage(3);
             } else {
-                bus->driver->SetRightTireStage(3);
+                this->driver->SetRightTireStage(3);
             }
         }
     } else if (mask & 0x8ULL) {
-        if (!(bus->mask & 0x8ULL)) {
-            bus->driver->SetTiresVisible(0);
+        if (!(this->mask & 0x8ULL)) {
+            this->driver->SetTiresVisible(0);
         }
     } else if (mask & 0x10ULL) {
-        if (!(bus->mask & 0x10ULL)) {
-            bus->driver->SetTiresVisible(1);
+        if (!(this->mask & 0x10ULL)) {
+            this->driver->SetTiresVisible(1);
         }
     } else if (mask & 0x400000ULL) {
-        if (!(bus->mask & 0x400000ULL)) {
-            bus->driver->SetTiresVisible(4);
+        if (!(this->mask & 0x400000ULL)) {
+            this->driver->SetTiresVisible(4);
         }
-    } else if (bus->mask & 0x440038ULL) {
-        bus->driver->SetTiresVisible(0);
+    } else if (this->mask & 0x440038ULL) {
+        this->driver->SetTiresVisible(0);
     }
-    bus->mask = mask;
+    this->mask = mask;
 }
-
-#include "game/ItemEffectBus.h"
 
 ItemEffectBus::~ItemEffectBus() {}
 
@@ -70,7 +67,7 @@ ItemEffectBus::ItemEffectBus(struct KartDriver *driver) {
  * (.sdata2 0x806D34B8..0x806D3578; Init's 0.0f in front of them shows that
  * they are defined here, after it).
  * ASSUMED: the four 32-bit values are read from memory in
- * ItemEffectBus_ApplyItemEventClear, which a visible `const unsigned int`
+ * ItemEffectBus::ApplyItemEventClear, which a visible `const unsigned int`
  * is not (the compiler folds it into `li`), and a constant defined after its
  * use lands in .sdata. A one-member struct gives the load; what the
  * original type was is not known. The 64-bit masks are objects too: as
@@ -78,8 +75,8 @@ ItemEffectBus::ItemEffectBus(struct KartDriver *driver) {
  * -inline deferred and the file reversed), so they cannot be written inline. */
 typedef struct ItemEventBits { unsigned int bits; } ItemEventBits;
 
-/* ItemEffectBus_ClearByTable8's masks, one per flag bit, and the flags
- * ItemEffectBus_ApplyItemEventClear picks per item. The group names come
+/* ItemEffectBus::ClearByTable8's masks, one per flag bit, and the flags
+ * ItemEffectBus::ApplyItemEventClear picks per item. The group names come
  * from the items of each case: handling (Teresa, tacks, oil, pie, broken
  * handle, odd tyres), weather (clouds, the off-key speaker), buffs (shield,
  * star, coins, drinks) and bombs (mouse bomb, fake coin). Flags 0x2, 0x4,
@@ -113,7 +110,7 @@ extern const ItemEffectMask kTornadoCooldownClearMask = 0x10000ULL;
 
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags) {
+void ItemEffectBus::ClearByTable8(unsigned int flags) {
     ItemEffectMask clear = 0;
 
     if (flags & 0x1) {
@@ -140,16 +137,16 @@ void ItemEffectBus_ClearByTable8(ItemEffectBus *bus, unsigned int flags) {
     if (flags & 0x80) {
         clear |= kItemClearMask_Weather;
     }
-    ItemEffectBus_Commit(bus, bus->mask & ~clear);
+    Commit(this->mask & ~clear);
 }
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *bus, float x, float y, float z) {
-    bus->bonkPosition[0] = x;
-    bus->bonkPosition[1] = y;
-    bus->bonkPosition[2] = z;
-    bus->bonkPending = 1;
-    ItemEffectBus_Commit(bus, bus->mask | 0x100000000ULL);
+void ItemEffectBus::RegisterBonkPosition(float x, float y, float z) {
+    this->bonkPosition[0] = x;
+    this->bonkPosition[1] = y;
+    this->bonkPosition[2] = z;
+    this->bonkPending = 1;
+    Commit(this->mask | 0x100000000ULL);
 }
 
 static inline void KartDriver_SetNoItems(struct KartDriver *driver, unsigned char on) {
@@ -157,13 +154,13 @@ static inline void KartDriver_SetNoItems(struct KartDriver *driver, unsigned cha
 }
 
 static inline void ItemEffectBus_ClearMaskI(ItemEffectBus *bus, ItemEffectMask mask) {
-    ItemEffectBus_Commit(bus, bus->mask & ~mask);
+    bus->Commit(bus->mask & ~mask);
 }
 
-void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event) {
+void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     unsigned int bits = 0;
 
-    bus->slipYawRate = 0.0f;
+    this->slipYawRate = 0.0f;
     switch (event) {
     case ITEM_TERESA:
     case ITEM_HARISENBON:
@@ -214,7 +211,7 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event) {
         break;
     case ITEM_KYUUSYUU_KINOKO:
     case ITEM_HANSYA_SHIELD:
-        KartDriver_SetNoItems(bus->driver, 0);
+        KartDriver_SetNoItems(this->driver, 0);
         /* `|=` (bits is still 0 here), not `=`: the load goes through a temporary that
          * takes r0, so the zero above is `li r4` (regalloc_patterns 125). */
         bits |= kItemClearGroup_Buff.bits;
@@ -254,80 +251,80 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event) {
     case ITEM_NEZUMI_BAKUDAN:
     case 0x11C:
     case 0x121:
-        bus->slipYawRate = 0.0f;
+        this->slipYawRate = 0.0f;
         bits = kItemClearGroup_Bomb.bits;
         break;
     case ITEM_JUMP_FUUIN_MISILE:
-        ItemEffectBus_ClearMaskI(bus, 0x800000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x800000ULL);
         break;
     case ITEM_AKIKAN:
-        ItemEffectBus_ClearMaskI(bus, 0x0ULL);
+        ItemEffectBus_ClearMaskI(this, 0x0ULL);
         break;
     case ITEM_ITEM_FUUIN_MISILE:
-        ItemEffectBus_ClearMaskI(bus, 0x40000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x40000000ULL);
         break;
     case ITEM_HANAKUSO_BAKUDAN:
-        ItemEffectBus_ClearMaskI(bus, 0x1000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x1000000000ULL);
         break;
     case ITEM_RAKUGAKI_PEN:
-        ItemEffectBus_ClearMaskI(bus, 0x800000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x800000000ULL);
         break;
     case ITEM_TRIPLE_RAKUGAKI_PEN:
-        ItemEffectBus_ClearMaskI(bus, 0x800000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x800000000ULL);
         break;
     case ITEM_KINOKO_NO_KONA:
-        ItemEffectBus_ClearMaskI(bus, 0x2000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x2000000000ULL);
         break;
     case ITEM_GUNYA_GUMMI:
-        ItemEffectBus_ClearMaskI(bus, 0x100000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x100000000000ULL);
         break;
     case ITEM_USA_MIMI:
-        ItemEffectBus_ClearMaskI(bus, 0x2000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x2000000000000ULL);
         break;
     case ITEM_HIGE_MISSILE:
-        ItemEffectBus_ClearMaskI(bus, 0x4000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x4000000000000ULL);
         break;
     case ITEM_DODEKA_ENPITU:
-        ItemEffectBus_ClearMaskI(bus, 0x8000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x8000000000000ULL);
         break;
     case ITEM_KAMEN:
-        ItemEffectBus_ClearMaskI(bus, 0x10000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x10000000000000ULL);
         break;
     case ITEM_OJAMA_FRAME:
-        ItemEffectBus_ClearMaskI(bus, 0x20000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x20000000000000ULL);
         break;
     case 0x68:
     case ITEM_BIKUURI_BALL:
-        ItemEffectBus_ClearMaskI(bus, 0x4000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x4000000000ULL);
         break;
     case ITEM_SUPER_STAR:
-        ItemEffectBus_ClearMaskI(bus, 0x800000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x800000000000ULL);
         break;
     case ITEM_MAGNET:
-        ItemEffectBus_ClearMaskI(bus, 0x400000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x400000000000ULL);
         break;
     case ITEM_UNIBO:
-        ItemEffectBus_ClearMaskI(bus, 0x1000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x1000000000000ULL);
         break;
     case ITEM_BANANA_TRAIN:
-        ItemEffectBus_ClearMaskI(bus, 0x400200000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x400200000000000ULL);
         break;
     case ITEM_PUMP:
-        ItemEffectBus_ClearMaskI(bus, 0x40000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x40000000000ULL);
         break;
     case 0x9E:
-        ItemEffectBus_ClearMaskI(bus, 0x80000000000ULL);
+        ItemEffectBus_ClearMaskI(this, 0x80000000000ULL);
         break;
     default:
         return;
     }
-    ItemEffectBus_ClearByTable8(bus, bits);
+    ClearByTable8(bits);
 }
 
-void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int mode) {
+void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     ItemEffectMask add = 0;
-    bus->actionMode = mode;
-    ItemEffectBus_Commit(bus, bus->mask & 0x8FFFFFFFFFFFFFFFULL);
+    this->actionMode = mode;
+    Commit(this->mask & 0x8FFFFFFFFFFFFFFFULL);
     switch (event) {
     case ITEM_KINOKO_NO_KONA:
         add = 0x0000002000000000ULL;
@@ -477,32 +474,32 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
         add = 0x0000000002000000ULL;
         break;
     }
-    add |= bus->mask;
-    ItemEffectBus_Commit(bus, add);
+    add |= this->mask;
+    Commit(add);
 }
 
 /* Native body; exception tables are compiler emitted. */
-int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus, int id) {
-    bus->tornadoCooldown = 1;
-    ItemEffectBus_Commit(bus, bus->mask | 0x10001ULL);
-    if (bus->mask & 0x40ULL) {
+int ItemEffectBus::ArmTornadoAndQuery(int id) {
+    this->tornadoCooldown = 1;
+    Commit(this->mask | 0x10001ULL);
+    if (this->mask & 0x40ULL) {
         return 0;
     }
-    if (bus->mask & 0x400ULL) {
+    if (this->mask & 0x400ULL) {
         return 0;
     }
-    if (bus->mask & 0x80ULL) {
+    if (this->mask & 0x80ULL) {
         return 0;
     }
-    if (bus->mask & 0x100000000000000ULL) {
+    if (this->mask & 0x100000000000000ULL) {
         return 0;
     }
     return 1;
 }
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item) {
-    ItemEffectMask mask = bus->mask;
+void ItemEffectBus::ApplyItemConfirm(int item) {
+    ItemEffectMask mask = this->mask;
 
     switch (item) {
     case 0x142:
@@ -583,47 +580,47 @@ void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item) {
     case 0x9C:
         break;
     }
-    ItemEffectBus_Commit(bus, mask);
+    Commit(mask);
 }
 
 struct ItemEffectBus;
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask) {
-    ItemEffectBus_Commit(bus, bus->mask & ~mask);
+void ItemEffectBus::ClearMask(unsigned long long mask) {
+    Commit(this->mask & ~mask);
 }
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_OrMask(struct ItemEffectBus *bus, unsigned long long mask) {
-    ItemEffectBus_Commit(bus, mask | bus->mask);
+void ItemEffectBus::OrMask(unsigned long long mask) {
+    Commit(mask | this->mask);
 }
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus) {
+void ItemEffectBus::TickTornadoCooldown() {
     ItemEffectMask clear = 0xC000000000000000ULL;
 
-    if (bus->tornadoCooldown > 0) {
-        bus->tornadoCooldown--;
+    if (this->tornadoCooldown > 0) {
+        this->tornadoCooldown--;
     } else {
         clear |= kTornadoCooldownClearMask;
     }
-    ItemEffectBus_Commit(bus, bus->mask & ~clear);
+    Commit(this->mask & ~clear);
 }
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_SnapshotAndClearSpawnFlags(ItemEffectBus *bus) {
-    bus->snapshot = bus->mask;
-    ItemEffectBus_Commit(bus, bus->mask & 0xFFFFFFFFFFFF3EFFULL);
+void ItemEffectBus::SnapshotAndClearSpawnFlags() {
+    this->snapshot = this->mask;
+    Commit(this->mask & 0xFFFFFFFFFFFF3EFFULL);
 }
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_SnapshotAndFullReset(ItemEffectBus *bus) {
-    bus->snapshot = bus->mask;
-    ItemEffectBus_Commit(bus, bus->mask & 0xFD7FFFDC77FF14FEULL);
-    bus->nextTarget = 0;
-    bus->bonkPending = 0;
-    bus->positionPending = 0;
-    bus->position[0] = 0.0f;
-    bus->position[1] = 0.0f;
-    bus->position[2] = 0.0f;
+void ItemEffectBus::SnapshotAndFullReset() {
+    this->snapshot = this->mask;
+    Commit(this->mask & 0xFD7FFFDC77FF14FEULL);
+    this->nextTarget = 0;
+    this->bonkPending = 0;
+    this->positionPending = 0;
+    this->position[0] = 0.0f;
+    this->position[1] = 0.0f;
+    this->position[2] = 0.0f;
 }

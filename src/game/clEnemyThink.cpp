@@ -54,7 +54,7 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
 }
 
 extern "C" {
-#include "game/KartAudioChannel.h"
+#include "game/types/KartAudioChannel.h"
 
 }
 #include "game/ItemEffectBusPrivate.h"
@@ -72,7 +72,6 @@ extern "C" const int kEnemyItemVariants[3];
 
 #include "game/clEnemyRunInterface.h"
 extern "C" {
-#include "game/KartItemRender.h"
 
 }
 struct KCMatrix {
@@ -136,7 +135,7 @@ extern "C" {
 #include "game/WarpDashMgr.h"
 #include "game/clEnemyRunInterface.h"
 #include "game/types/mtx_fns.h"
-#include "game/TornadoEffect.h"
+#include "game/types/TornadoEffect.h"
 #include "game/ShadowAreaMgr.h"
 #include "game/Profiler.h"
 }
@@ -266,8 +265,7 @@ void clEnemyThink::TimedUpdate() {
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
-#include "game/ItemEffectBus.h"
-#include "game/TornadoEffect.h"
+#include "game/types/TornadoEffect.h"
 #include "game/types/clNormal3D.h"
 static const Vec sKartBounds = {9.6f, 9.6f, 12.0f};
 static const Vec sKartCorners[4] = {
@@ -357,7 +355,7 @@ void clEnemyThink::Update() {
         this->run->StartSpin();
     }
     ItemEffectBus *bus = this->driver->itemBus;
-    ItemEffectBus_SnapshotAndFullReset(bus);
+    bus->SnapshotAndFullReset();
     this->Collide(this->run->GetCollidedKart());
     KCMatrix mat;
     KCMatrix *world = &mat;
@@ -405,14 +403,14 @@ void clEnemyThink::Update() {
     offset.y = offsetData->y;
     offset.z = offsetData->z;
     TransformOffset(&mat, &offset);
-    TornadoEffect_SetMatrixRow(tornado, offset.x, offset.y, offset.z);
-    TornadoEffect_SetModelMatrix(tornado, &mat.m[0][0]);
-    TornadoEffect_Tick(this->tornado.p, 6);
+    tornado->SetMatrixRow(offset.x, offset.y, offset.z);
+    tornado->SetModelMatrix(&mat.m[0][0]);
+    this->tornado.p->Tick(6);
     if (ShadowAreaMgr_QueryPoint(teSingleton<clShadowManager>::ms_instance, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
-        TornadoEffect_TriggerShadowArea(this->tornado.p);
+        this->tornado.p->TriggerShadowArea();
     }
     UpdateItemEffects();
-    ItemEffectBus_TickTornadoCooldown(bus);
+    bus->TickTornadoCooldown();
     if (GetEnemyParam()->IsDebugTextOn()) {
         int row = this->kartId + 0x14;
         float s = this->run->GetSpeed() / 1000.0f / 10.0f;
@@ -426,13 +424,13 @@ void clEnemyThink::Update() {
 extern "C" {
 void clEnemyThink::Render(int arg) {
     if (path != 0) {
-        KartItem_DispatchEffectRenderByState(tornado.p);
+        tornado.p->DispatchEffectRenderByState();
         driver->RenderTimed(1, arg);
-        KartItem_EndRenderOverride(tornado.p);
-        KartItem_FlushRenderIfReady(tornado.p);
+        tornado.p->EndRenderOverride();
+        tornado.p->FlushRenderIfReady();
         driver->RenderTimed(2, arg);
-        KartItem_FlushPendingRender(tornado.p);
-        TornadoEffect_SubmitRender(tornado.p);
+        tornado.p->FlushPendingRender();
+        tornado.p->SubmitRender();
     }
 }
 
@@ -458,8 +456,8 @@ void *clEnemyThink::GetCollidedObject() {
 
 unsigned char clEnemyThink::HasItemBoxHit() { return itemBoxHit; }
 
-unsigned int AI_GetItemType(const clEnemyThink *self) {
-    clEnemyItemDegu *holder = ItemDegu(self);
+unsigned int clEnemyThink::GetItemType() const {
+    clEnemyItemDegu *holder = ItemDegu(this);
     return holder ? (unsigned int)holder->GetItemType() : 0;
 }
 
@@ -497,8 +495,8 @@ float clEnemyThink::GetMatrixYaw() {
     return 0.0f;
 }
 
-unsigned int AI_GetWaypointIndex(const clEnemyThink *self) {
-    clEnemyRunInterface *ctx = self->run.p;
+unsigned int clEnemyThink::GetWaypointIndex() const {
+    clEnemyRunInterface *ctx = this->run.p;
     return ctx ? EnemyRun_GetWaypointIndex(ctx) : (unsigned int)-1;
 }
 
@@ -562,7 +560,7 @@ void clEnemyThink::SetMatrixYaw(float v) {
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     ItemEffectBus *bus = driver->itemBus;
     int item = itemObj->kind;
-    if (!(unsigned char)ItemEffectBus_ArmTornadoAndQuery(bus, item)) {
+    if (!(unsigned char)bus->ArmTornadoAndQuery(item)) {
         return 0;
     }
     if (cooldown > 0) {
@@ -598,8 +596,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     cooldown = EnemyItemTable::Get()->GetCooldown(item);
     switch (EnemyItemTable::Get()->GetReaction(item)) {
     case 1:
-        ItemEffectBus_ApplyItemConfirm(bus, item);
-        TornadoEffect_SetPrimaryItemVisual(tornado.p, item, 1);
+        bus->ApplyItemConfirm(item);
+        tornado.p->SetPrimaryItemVisual(item, 1);
         run->SetItemHitMode(1);
         return 1;
     case 2:
@@ -608,7 +606,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     }
     steering->ApplyItemHit(item, itemObj);
     aux->QueueItemReaction(item);
-    KartItemAudio_PlaySEByItemId(audio.p, item);
+    audio.p->PlaySEByItemId(item);
     return 1;
 }
 
@@ -668,8 +666,8 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
  * and show it on the tornado visuals. */
 static inline void EffectTimer_Start(clEnemyThink *self, ItemEffectBus *bus, int &timer, int duration, int id) {
     timer = duration;
-    ItemEffectBus_ApplyItemConfirm(bus, id);
-    TornadoEffect_SetPrimaryItemVisual(self->tornado.p, id, 1);
+    bus->ApplyItemConfirm(id);
+    self->tornado.p->SetPrimaryItemVisual(id, 1);
 }
 
 /* Count an item effect's timer down; when it runs out, clear the effect
@@ -679,8 +677,8 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
     if (timer > 0) {
         --timer;
         if (timer <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, id);
-            TornadoEffect_ClearItemVisual(self->tornado.p, id);
+            bus->ApplyItemEventClear(id);
+            self->tornado.p->ClearItemVisual(id);
             self->category = -1;
         }
     }
@@ -700,10 +698,10 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
         return 0;
     }
     ItemDegu(this)->SetItem(itemId, 0);
-    KartAudioChannel_PlayVoice(audio.p, 9);
+    audio.p->PlayVoice(9);
     if (kyuusyuuTimer > 0) {
-        ItemEffectBus_ApplyItemEventClear(driver->itemBus, ITEM_KYUUSYUU_KINOKO);
-        TornadoEffect_ClearItemVisual(tornado.p, ITEM_KYUUSYUU_KINOKO);
+        driver->itemBus->ApplyItemEventClear(ITEM_KYUUSYUU_KINOKO);
+        tornado.p->ClearItemVisual(ITEM_KYUUSYUU_KINOKO);
         category = -1;
         kyuusyuuTimer = 0;
     }
@@ -736,9 +734,9 @@ void clEnemyThink::UpdateItemEffects() {
     bus = this->driver->itemBus;
     if (this->cooldown > 0) {
         --this->cooldown;
-        ItemEffectBus_OrMask(bus, 0x80000000000000ULL);
+        bus->OrMask(0x80000000000000ULL);
     } else {
-        ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
+        bus->ClearMask(0x80000000000000ULL);
     }
     ItemDegu(this)->Tick();
     bus = this->driver->itemBus;
@@ -797,45 +795,45 @@ void clEnemyThink::UpdateItemEffects() {
             break;
         case 1:
             ResetEffects(this, -1);
-            ItemEffectBus_ApplyItemConfirm(bus, ITEM_DASH_KINOKO);
-            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_DASH_KINOKO, 1);
+            bus->ApplyItemConfirm(ITEM_DASH_KINOKO);
+            this->tornado.p->SetPrimaryItemVisual(ITEM_DASH_KINOKO, 1);
             this->run->SetItemHitMode(1);
             break;
         case 24:
             this->steering->ClearItem();
             this->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, ITEM_SPECIAL_COIN_M);
-            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_SPECIAL_COIN_M, 1);
+            bus->ApplyItemConfirm(ITEM_SPECIAL_COIN_M);
+            this->tornado.p->SetPrimaryItemVisual(ITEM_SPECIAL_COIN_M, 1);
             this->specialCoinTimer = 30;
             break;
         case 25:
             this->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, ITEM_SUPER_STAR);
-            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_SUPER_STAR, 1);
+            bus->ApplyItemConfirm(ITEM_SUPER_STAR);
+            this->tornado.p->SetPrimaryItemVisual(ITEM_SUPER_STAR, 1);
             this->starTimer = 600;
             break;
         case 26:
             this->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, ITEM_MAGNET);
-            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_MAGNET, 1);
+            bus->ApplyItemConfirm(ITEM_MAGNET);
+            this->tornado.p->SetPrimaryItemVisual(ITEM_MAGNET, 1);
             this->magnetTimer = 600;
             break;
         case 27:
             this->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, ITEM_UNIBO);
-            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_UNIBO, 1);
+            bus->ApplyItemConfirm(ITEM_UNIBO);
+            this->tornado.p->SetPrimaryItemVisual(ITEM_UNIBO, 1);
             this->uniboTimer = 300;
             break;
         case 28:
             this->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, ITEM_BANANA_TRAIN);
-            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_BANANA_TRAIN, 1);
+            bus->ApplyItemConfirm(ITEM_BANANA_TRAIN);
+            this->tornado.p->SetPrimaryItemVisual(ITEM_BANANA_TRAIN, 1);
             this->bananaTrainTimer = 600;
             break;
         case 29:
             this->category = category;
-            ItemEffectBus_ApplyItemConfirm(bus, ITEM_PUMP);
-            TornadoEffect_SetPrimaryItemVisual(this->tornado.p, ITEM_PUMP, 1);
+            bus->ApplyItemConfirm(ITEM_PUMP);
+            this->tornado.p->SetPrimaryItemVisual(ITEM_PUMP, 1);
             this->pumpTimer = 600;
             break;
         }
@@ -877,7 +875,7 @@ static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &ma
     unsigned int color;
     float ground;
     TornadoEffect *tornado = self->tornado.p;
-    TornadoEffect_SetTireStrengthAndRate(tornado, 0.0f, 1.0f);
+    tornado->SetTireStrengthAndRate(0.0f, 1.0f);
     int leftColor = 0;
     int rightColor = 0;
     TransformPoint(mat, sKartCorners[3].x, sKartCorners[3].y, sKartCorners[3].z, left);
@@ -888,7 +886,7 @@ static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &ma
     if (Terrain_GetGroundHeightWithPenetration(&right, &ground, &normal, &color, 10.0f)) {
         rightColor = color;
     }
-    TornadoEffect_SetTerrainTypes(tornado, leftColor, rightColor);
+    tornado->SetTerrainTypes(leftColor, rightColor);
     return tornado;
 }
 

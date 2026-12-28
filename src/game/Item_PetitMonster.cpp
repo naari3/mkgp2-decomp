@@ -11,7 +11,8 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
@@ -255,7 +256,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x69);
+        self->sprite.InitNonLoop(0x69);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->rotation.y = 0.0f;
@@ -297,15 +298,15 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     if (sub->timers[0] == 0) {
         sub->u00.directHit ^= 1;
         if (sub->u00.directHit) {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName(g_itemEye1JointName, JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName(g_itemEye2JointName, JOBJ_HIDDEN, 1);
         } else {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 0);
+            self->sprite.SetJointVisibilityByName(g_itemEye1JointName, JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName(g_itemEye2JointName, JOBJ_HIDDEN, 0);
         }
         sub->timers[0] = 30;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

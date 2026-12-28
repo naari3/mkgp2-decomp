@@ -82,7 +82,6 @@ extern "C" {
 
 #include "game/CardSession.h"
 #include "game/CardReward.h"
-#include "game/clCSOrgKartModel.h"
 #include "game/ItemUnlockGrid.h"
 #include "game/ItemTables.h"
 #include "game/clGame.h"
@@ -1136,7 +1135,7 @@ void ItemWnd::ShowOther() {
             spr[1]->alpha = 1.0f;
         }
         if (item != 0) {
-            ObjGroup_SetColor(item, 1.0f, 1.0f, 1.0f, 0.0f);
+            item->SetColor(1.0f, 1.0f, 1.0f, 0.0f);
         }
         texts[0].ApplyAlign();
         texts[1].ApplyAlign();
@@ -1151,7 +1150,7 @@ void ItemWnd::ShowOther() {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
         if (item != 0) {
-            ObjGroup_SetAlpha(item, f);
+            item->SetAlpha(f);
         }
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
@@ -1159,7 +1158,7 @@ void ItemWnd::ShowOther() {
             timer = 0;
             sub++;
             if (item != 0) {
-                ObjGroup_SetAlpha(item, 1.0f);
+                item->SetAlpha(1.0f);
             }
         }
         break;
@@ -1171,7 +1170,7 @@ void ItemWnd::ShowOther() {
             s = s - 0.4f * f;
         }
         if (item != 0) {
-            ObjGroup_SetColor(item, s, s, s, 1.0f);
+            item->SetColor(s, s, s, 1.0f);
         }
         label.SetColor(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
@@ -1195,9 +1194,9 @@ void ItemWnd::ShowOther() {
         SetTextAlpha(c);
         if (item != 0) {
             if (entry->type == 4) {
-                ObjGroup_SetColor(item, 0.6f, 0.6f, 0.6f, f);
+                item->SetColor(0.6f, 0.6f, 0.6f, f);
             } else {
-                ObjGroup_SetColor(item, 1.0f, 1.0f, 1.0f, f);
+                item->SetColor(1.0f, 1.0f, 1.0f, f);
             }
         }
         if (timer >= 10) {
@@ -1870,10 +1869,9 @@ inline void ItemWnd::LoadKart() {
     }
     item = new clCSOrgKartModel(k, 2, 0, 1);
     item->SetViewOffset(kItemPoses[k].x, kItemPoses[k].y);
-    ObjGroup_SetRotation(item, 0.017453292f * kItemPoses[k].rot[0], 0.017453292f * kItemPoses[k].rot[1],
-                0.017453292f * kItemPoses[k].rot[2]);
-    ObjGroup_SetScale(item, kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
-    ObjGroup_SetAlpha(item, 0.0f);
+    item->SetRotation(0.017453292f * kItemPoses[k].rot[0], 0.017453292f * kItemPoses[k].rot[1], 0.017453292f * kItemPoses[k].rot[2]);
+    item->SetScale(kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
+    item->SetAlpha(0.0f);
 }
 void ItemWnd::Setup(int n, CoinMilestone *e) {
     if (e != 0) {

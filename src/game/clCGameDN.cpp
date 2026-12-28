@@ -6,6 +6,7 @@
  * objects; then Update, Draw, the per-frame physics, the gameplay states
  * and the landing prediction.
  */
+#include "game/types/TornadoEffect.h"
 #include "game/LUT_Trig.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/KartModelFiles.h"
@@ -180,7 +181,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/types/HsdObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
-#include "game/TornadoEffect.h"
 
 
 extern "C" {
@@ -466,7 +466,7 @@ void JumpGauge::Update(clCarObject *car) {
         }
         if (++count >= div) {
             count = 0;
-            float h = TornadoEffect_GetSpinAngle(car->GetTornado());
+            float h = car->GetTornado()->GetSpinAngle();
             memcpy(mtx, car->GetTransformMatrix(), 0x40);
             car->physicsOn = 1;
             car->FrameUpdate(0);
@@ -489,7 +489,7 @@ void JumpGauge::Update(clCarObject *car) {
             delta[12] = step * (x - pos.x);
             delta[13] = step * (y - pos.y);
             delta[14] = step * (z - pos.z);
-            spin = step * (TornadoEffect_GetSpinAngle(car->GetTornado()) - h);
+            spin = step * (car->GetTornado()->GetSpinAngle() - h);
             {
                 float lift = this->lift;
                 KartDriver *r = car->GetDriver();
@@ -593,7 +593,6 @@ void LandingGrid::Update() {
 extern "C" {
 
 #include "game/Terrain.h"
-#include "game/LakituStart.h"
 #include "game/DrawEffectPoolFns.h"
 
 #include "game/CoinMilage.h"
@@ -703,7 +702,7 @@ int clCGameDN::Update() {
     if (ready == 0) {
         ready = 1;
     }
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     gauge->Update(car);
     itemSlot->Update(ready);
     HandlePhysics();
@@ -818,10 +817,10 @@ void clCGameDN::Draw() {
             teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
-            Object_RenderJObjIfWithinRange(lakitu);
+            lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();
             itemSlot->Draw();
-            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+            teSingleton<clItemBoxManager>::GetInstance()->Draw();
             env->RenderSubsystemPass2_Timed();
             Scene_DrawItemsAndFlush();
             env->RenderSubsystemPass4_Timed();

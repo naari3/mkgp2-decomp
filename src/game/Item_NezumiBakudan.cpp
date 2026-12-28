@@ -7,7 +7,8 @@
 #include "game/ItemTimer.h"
 #include "game/types/OrbitItemWork.h"
 #include "game/types/Vec.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 
 /* Item_NezumiBakudan_CircleOnGround: state tick of an item that circles a fixed anchor point on
  * the ground: it orbits with a wobbling yaw, is pulled back onto a 100-unit
@@ -71,7 +72,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         Item_HitOnWithShadow(self);
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
         w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
         w->timers[0] = 900;
         w->timers[1] = 0;
@@ -170,7 +171,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x8F);
+        self->sprite.InitNonLoop(0x8F);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
@@ -179,8 +180,8 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -245,8 +246,8 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         Effect_TwoChild_Res8F_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);

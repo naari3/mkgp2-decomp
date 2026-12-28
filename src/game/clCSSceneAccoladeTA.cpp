@@ -175,18 +175,18 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     rows[0].SetPos(290.0f, 178.0f);
     rows[1].SetPos(290.0f, 209.0f);
     if (isEnglishVersion() == 1) {
-        TextRow_AddText(&rows[0], "Staff ghost car", 0xE0, 0x20, 0x20, -2.0f);
-        TextRow_AddText(&rows[1], "is available !", 0xFF, 0xFF, 0xFF, -2.0f);
+        rows[0].AddText("Staff ghost car", 0xE0, 0x20, 0x20, -2.0f);
+        rows[1].AddText("is available !", 0xFF, 0xFF, 0xFF, -2.0f);
     } else {
-        TextRow_AddText(&rows[0], "スタッフゴースト", 0xE0, 0x20, 0x20, -2.0f);
-        TextRow_AddText(&rows[0], "が出現", 0xFF, 0xFF, 0xFF, -2.0f);
-        TextRow_AddText(&rows[1], "するようになりました！", 0xFF, 0xFF, 0xFF, -2.0f);
+        rows[0].AddText("スタッフゴースト", 0xE0, 0x20, 0x20, -2.0f);
+        rows[0].AddText("が出現", 0xFF, 0xFF, 0xFF, -2.0f);
+        rows[1].AddText("するようになりました！", 0xFF, 0xFF, 0xFF, -2.0f);
     }
     for (int i = 0; i < 2; i++) {
         rows[i].SetVisible(1);
         rows[i].SetLayer(6);
-        TextRow_SetAlpha(&rows[i], 0);
-        TextRow_Layout(&rows[i]);
+        rows[i].SetAlpha(0);
+        rows[i].Layout();
     }
     flash->SetPos(320.0f, 230.0f);
     flash->layer = 5;
@@ -228,8 +228,8 @@ inline void RecordBanner::Update() {
     case 1:
         if (timer <= 10) {
             unsigned char a = 255.0f * (timer / 10.0f);
-            TextRow_SetAlpha(&rows[0], a);
-            TextRow_SetAlpha(&rows[1], a);
+            rows[0].SetAlpha(a);
+            rows[1].SetAlpha(a);
         }
         if (in->held == 1 || timer >= 240) {
             state++;
@@ -242,8 +242,8 @@ inline void RecordBanner::Update() {
     case 2: {
         if (timer <= 10) {
             unsigned char a = 255.0f * (1.0f - timer / 10.0f);
-            TextRow_SetAlpha(&rows[0], a);
-            TextRow_SetAlpha(&rows[1], a);
+            rows[0].SetAlpha(a);
+            rows[1].SetAlpha(a);
         }
         int a = 128.0f * (1.0f - timer / 6.0f);
         if (a < 0) {

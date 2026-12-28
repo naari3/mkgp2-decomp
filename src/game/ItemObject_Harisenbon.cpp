@@ -26,7 +26,7 @@
 
 
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 
 static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
     switch (self->step) {
@@ -152,7 +152,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -175,8 +175,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 2.0f);
+            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            self->sprite.SetScale(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.height, 0);
             sub->u18.height = self->position.y - sub->u18.height;
             sub->timers[0] = 300;
@@ -212,8 +212,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         case 2:
             switch (self->mode) {
             case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 2.0f);
+                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
+                self->sprite.SetScale(2.0f);
                 sub->phase = 2;
                 self->mode++;
             case 1:
@@ -423,18 +423,18 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x2D);
+        self->sprite.InitNonLoop(0x2D);
         self->sprite.flags = 4;
         for (i = 0; i < 2; i++) {
             sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->children[i] != 0) {
                 if (i == 0) {
-                    SpriteSlot_InitNonLoop(&sub->children[i]->sprite, 0x2E);
+                    sub->children[i]->sprite.InitNonLoop(0x2E);
                 } else {
-                    SpriteSlot_InitNonLoop(&sub->children[i]->sprite, 0x2F);
+                    sub->children[i]->sprite.InitNonLoop(0x2F);
                 }
                 sub->children[i]->sprite.flags = 4;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->children[i]->sprite, 1);
+                sub->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
                 sub->children[i]->sprite.animated = 0;
             }
         }
@@ -474,8 +474,8 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self) {
     }
 
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
     JointByName_GetMatrix4x4Transposed(m, &self->sprite, sNullJointName);
     for (i = 0; i < 2; i++) {
         if (sub->children[i] != 0) {
@@ -515,7 +515,7 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self) {
                 Vec3_Copy(&sub->children[i]->position, &self->position);
                 sub->children[i]->scale = self->scale;
                 sub->children[i]->sprite.alpha = self->sprite.alpha;
-                SpriteSlot_TickAnim(&sub->children[i]->sprite);
+                sub->children[i]->sprite.TickAnim();
             }
         }
     }

@@ -5,7 +5,8 @@
 #include "game/ItemMotionInline.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -88,7 +89,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
         }
         heights = *(const struct Heights *)g_taraiHeadHeights;
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
-        joint.y += state->u18.lift + heights.values[KartCharacterParam_GetIdentityIndex(state->target)];
+        joint.y += state->u18.lift + heights.values[state->target->GetIdentityIndex()];
         state->u14.groundY += 0.20000000298023224f;
         if (1.0f < state->u14.groundY) state->u14.groundY = 1.0f;
         {
@@ -97,7 +98,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
             Vec3_Lerp(&item->position, a, b, state->u14.groundY);
         }
         if (state->u18.lift <= 0.0f) {
-            int effect = KartItem_QueryEffectStateFromIse(state->target);
+            int effect = state->target->QueryEffectStateFromIse();
             KartItem_ApplyEffectToTarget(item, state->target, effect);
             switch (effect) {
             case 1:
@@ -141,7 +142,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
                 return;
             }
         }
-        Item_EaseScale(item, 3.0f * KartFxParam_GetConst1p5(state->target));
+        Item_EaseScale(item, 3.0f * state->target->GetConst1p5());
         break;
     case 2:
         switch (item->subStep) {
@@ -165,7 +166,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
         state->anchor.y += state->u14.groundY;
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
         item->rotation.x = BuildOrientationFromYaw(0.05235986411571503f + item->rotation.x);
-        Item_EaseScale(item, 3.0f * KartFxParam_GetConst1p5(state->target));
+        Item_EaseScale(item, 3.0f * state->target->GetConst1p5());
         break;
     case 3:
         switch (item->subStep) {
@@ -214,7 +215,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             Vec bind = g_taraiBindOffset;
-            bind.x = 1.8f + KartCharacterParam_GetVfxBindHeightOffset(state->driver);
+            bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
                 Item_RenderCharacterScaledFromJoint12(item, bind, g_taraiBindRotation, 1, 3.0f);
             }
@@ -341,8 +342,8 @@ void TaraiItem_Dispatch(ItemObject *item)
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        if (item->kind == ITEM_TARAI) SpriteSlot_InitNonLoop(&item->sprite, 0x3d);
-        else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
+        if (item->kind == ITEM_TARAI) item->sprite.InitNonLoop(0x3d);
+        else item->sprite.InitNonLoop(0x3e);
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         TaraiItem_TickActive(item, state);
@@ -375,7 +376,7 @@ void TaraiItem_Dispatch(ItemObject *item)
     }
     Item_Move(item);
     {
-        SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
+        item->sprite.SetTransform(item->position, item->rotation, item->scale);
     }
     ItemObject_TickTimers(state->timers);
 }

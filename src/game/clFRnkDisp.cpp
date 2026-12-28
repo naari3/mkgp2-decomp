@@ -289,7 +289,7 @@ void clFRnkDisp::UpdateReaction() {
     } else if (status->mask & 0x8000000000000ULL) {
         reaction = 6;
     } else if (status->mask & 0x10000000000000ULL) {
-        int n = KartSlot_GetHitFaceVariant(render);
+        int n = render->GetHitFaceVariant();
         if (n < 0) {
             reaction = 7;
         } else {

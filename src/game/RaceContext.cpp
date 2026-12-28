@@ -1,4 +1,5 @@
 extern "C" {
+#include "game/types/RaceContextArray.h"
 #include "game/RaceContext.h"
 #include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
@@ -7,19 +8,19 @@ static inline unsigned char Slot_IsAlive(RaceContextSlot *slot) {
     return slot->type != RACESLOT_FREE;
 }
 
-RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int index) {
+RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
     RaceContextSlot *slot;
     if (index < 0 || index >= 128) {
         return 0;
     }
-    slot = &slots[index];
+    slot = &this->slots[index];
     if (Slot_IsAlive(slot) & 1) {
         return slot;
     }
     return 0;
 }
 
-/* ItemObjectManager_PerFrameUpdate (0x800A45B8): per-frame pass over the
+/* RaceContextArray::PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's
  * matrices and position from its source (a matrix or a position vector)
  * and clears its target. Once the race has started, the second loop pairs
@@ -66,7 +67,7 @@ static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlo
     }
 }
 
-void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots) {
+void RaceContextArray::PerFrameUpdate() {
     int k;
     int i;
     int j;
@@ -76,7 +77,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots) {
     RaceContextSlot *other;
 
     for (k = 0; k < 127; k++) {
-        slot = &slots[k];
+        slot = &this->slots[k];
         if (Slot_IsAlive(slot) == 1) {
             if (slot->srcMtx != 0) {
                 PSMTXCopy(*slot->srcMtx, slot->srcCopy);
@@ -106,10 +107,10 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots) {
     }
 
     for (i = 0; i < 127; i++) {
-        slot = &slots[i];
+        slot = &this->slots[i];
         if (Slot_IsAlive(slot) == 1) {
             for (j = 0; j < 128; j++) {
-                other = &slots[j];
+                other = &this->slots[j];
                 if (i == j || Slot_IsAlive(other) != 1) {
                     continue;
                 }
@@ -170,12 +171,12 @@ static inline void Slot_Clear(RaceContextSlot *slot) {
     slot->lockedBy = -1;
 }
 
-int RaceContextSlot_Free(RaceContextSlot *slots, int index) {
+int RaceContextArray::Free(int index) {
     RaceContextSlot *slot;
     if (index < 0 || index >= 128) {
         return index;
     }
-    slot = &slots[index];
+    slot = &this->slots[index];
     if (Slot_IsAlive(slot) == 1) {
         Slot_Clear(slot);
     }
@@ -203,12 +204,12 @@ static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, stru
     }
 }
 
-int RaceContextSlot_AllocItem(RaceContextSlot *slots, int id, struct ItemObject *item, int ownerIndex,
-                              struct KartDriver *ownerKart) {
+int RaceContextArray::AllocItem(int id, struct ItemObject *item, int ownerIndex,
+                                struct KartDriver *ownerKart) {
     int index;
     for (index = 0; index < 128; index++) {
-        if (slots[index].type == RACESLOT_FREE) {
-            Slot_InitItem(slots, index, id, item, ownerIndex, ownerKart);
+        if (this->slots[index].type == RACESLOT_FREE) {
+            Slot_InitItem(this->slots, index, id, item, ownerIndex, ownerKart);
             return index;
         }
     }
@@ -236,22 +237,22 @@ static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, 
     }
 }
 
-int RaceContextSlot_AllocDriver(RaceContextSlot *slots, int type, int id, float (*srcMtx)[3][4],
-                                struct KartDriver *ownerKart, int driverIndex) {
+int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], struct KartDriver *ownerKart,
+                                  int driverIndex) {
     int index;
     for (index = 0; index < 128; index++) {
-        if (slots[index].type == RACESLOT_FREE) {
-            Slot_InitDriver(slots, index, type, id, srcMtx, ownerKart, driverIndex);
+        if (this->slots[index].type == RACESLOT_FREE) {
+            Slot_InitDriver(this->slots, index, type, id, srcMtx, ownerKart, driverIndex);
             return index;
         }
     }
     return -1;
 }
 
-void RaceContext_ClearSlots(RaceContextSlot *slots) {
+void RaceContextArray::ClearSlots() {
     int index;
     for (index = 0; index < 128; index++) {
-        Slot_Clear(&slots[index]);
+        Slot_Clear(&this->slots[index]);
     }
 }
 
@@ -261,15 +262,14 @@ void RaceContext_ClearSlots(RaceContextSlot *slots) {
 /* The 128 slots are one object, g_raceContexts (clGame.cpp). Its destructor
  * and constructor are the RaceContextArray members; the slot's are at the
  * end of this file. */
-#include "game/types/RaceContextArray.h"
 #include "game/types/operator_new.h"
 
 RaceContextArray::~RaceContextArray() {}
 
-/* The constructor resets every slot with RaceContext_ClearSlots, which the
+/* The constructor resets every slot with RaceContextArray::ClearSlots, which the
  * compiler inlines. */
 RaceContextArray::RaceContextArray() {
-    RaceContext_ClearSlots(slots);
+    ClearSlots();
 }
 
 extern "C" {

@@ -6422,9 +6422,9 @@ void SetPlayerCarObject(struct clCarObject *p)
     g_playerCarObj = p;
 }
 
-RaceContextSlot *GetRaceContextPtr(void)
+RaceContextArray *GetRaceContextPtr(void)
 {
-    return g_raceContexts.slots;
+    return &g_raceContexts;
 }
 
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)

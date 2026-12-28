@@ -140,7 +140,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/DrawEffectPool.h"
 struct SpriteSlot;
 #include "game/Item_WaraiBukuro.h"
@@ -188,7 +188,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = 0x70;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x6B);
+        self->sprite.InitNonLoop(0x6B);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
@@ -219,8 +219,8 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
     JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
     Effect_Res76_MatrixSource_FollowItem(sub->fx, m);
     ItemObject_TickTimers(sub->timers);

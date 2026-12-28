@@ -1,7 +1,7 @@
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/DrawEffect.h"
-#include "game/VfxSlot.h"
+#include "game/types/VfxSlot.h"
 #include "game/VfxLaugh.h"
 
 
@@ -24,7 +24,7 @@ extern "C" void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char vi
             self->rot.z = angles[k];
             self->scale = scale;
             self->slot.alpha = alpha;
-            VfxSlot_SetPositionFromVec(&self->slot, self->pos);
+            self->slot.SetPositionFromVec(self->pos);
             DrawEffect_UpdateSlotRotScale(self);
             self->slot.visible = shown[k];
         } else {
@@ -37,7 +37,7 @@ extern "C" void VfxLaughInner_Tick(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        VfxSlot_BindResourceEx(&self->slot, 0x56, 0);
+        self->slot.BindResourceEx(0x56, 0);
         self->slot.visible = 1;
         self->work.flags[0] = 0;
         self->state++;

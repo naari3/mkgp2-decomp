@@ -8,7 +8,8 @@
 #include "game/types/ShellPileConfig.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
@@ -143,13 +144,13 @@ void ShellPilePiece_Tick(ItemObject *self) {
         case ITEM_HEART:
             break;
         }
-        SpriteSlot_InitNonLoop(&self->sprite, cfg->anim);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->mainJoint, JOBJ_HIDDEN, 1);
+        self->sprite.InitNonLoop(cfg->anim);
+        self->sprite.SetJointVisibilityByName(cfg->mainJoint, JOBJ_HIDDEN, 1);
         for (i = 0; i < cfg->count; i++) {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
+            self->sprite.SetJointVisibilityByName(cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
         }
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
         w->u14.spin = Vec3_Magnitude(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);

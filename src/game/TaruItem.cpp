@@ -9,7 +9,8 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemTracker.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/clGame.h"
 
 /* TaruItem_OnGroundDriftTick (0x800E9E94): the barrel rolling loose on
@@ -335,10 +336,10 @@ void TaruItem_Dispatch(ItemObject *item) {
     float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&item->sprite, 0x3b);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruJointName, JOBJ_HIDDEN, 0);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, JOBJ_HIDDEN, 1);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
+        item->sprite.InitNonLoop(0x3b);
+        item->sprite.SetJointVisibilityByName(g_taruJointName, JOBJ_HIDDEN, 0);
+        item->sprite.SetJointVisibilityByName(g_taruShardJointName, JOBJ_HIDDEN, 1);
+        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
         state->u00.matrixEnabled = 1;
         Item_StartActiveWithPriority(item, 4);
     case ITEM_STATE_ACTIVE:

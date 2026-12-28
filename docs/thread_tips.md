@@ -14389,3 +14389,14 @@ for a header switch that hides the inline destructor from some units.
   that uses it helps; adding a function just for that does not count.
 - After taking keys out of tools/extab_user_renames.json the old objects keep
   the renames: delete build/GNLJ82/src, main.dol and ok, then build.
+- C functions with a `self` argument (12-28): with src/game all C++, the old
+  reasons to keep them ("a caller is C", "the callers' prototype differs") are
+  gone, and about 160 became members with the same code. Where a caller then
+  differs, the C prototype was wrong somewhere: SpriteSlot::SetAnimFrameAndApplyScale
+  takes `signed char`, and three `(unsigned char)` casts had hidden that.
+  An `inline` step function numbers its strings where it is expanded, an
+  ordinary member where it is defined (PcbListener::Poll).
+  Tried and left: WarpZone_* on WarpDashMgr (as members they come out in
+  source order, the target has them reversed), NamCam_* on NamCamFlow (.sbss
+  order), JointByName_* (the slot is the second argument in r4, so they are free
+  functions), Scene_Update/Scene_Draw (null-check wrappers of the virtuals).

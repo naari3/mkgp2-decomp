@@ -2,6 +2,7 @@
  * clHidaka and clHidaka_test01..13 own compiler-emitted vtables and RTTI.
  * The unconverted test00 scene keeps its existing external table. */
 
+#include "game/clItemBoxManager.h"
 #include "game/AnimState.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/KartPreview.h"
@@ -206,16 +207,8 @@ static const char *s_testCourseJointNames[10] = {
     "test_course_start_gate_joint",
     "test_course_coconut_joint",
 };
-/* The course's item boxes (types/clItemBoxManager.h, whose <list> brings
- * constants this unit does not have); only deleted here. */
-class clItemBoxManager {
-public:
-    virtual ~clItemBoxManager();
-};
 #include "game/types/teSingleton.h"
-class clItemBoxManager;
 #include "game/ClRomTable_PurgeAll.h"
-#include "game/clItemBoxManager.h"
 }
 
 #define Pad0() GetInputManager()->GetPlayer(0)
@@ -1237,7 +1230,7 @@ void clHidaka_test02::UpdateCamera() {
     this->scene->SetEyePosition(&this->pos);
     this->scene->SetInterest(&this->target);
     SetCourseScene3D(this->scene);
-    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
+    teSingleton<clItemBoxManager>::GetInstance()->Update();
     this->env->UpdateAndCullZones_Timed();
     if (this->quit) {
         delete teSingleton<clItemBoxManager>::ms_instance;
@@ -1259,7 +1252,7 @@ void clHidaka_test02::Draw() {
         scene->DebugFlush();
         env->RenderObjects_Timed();
         env->RenderSubsystemPass2_Timed();
-        clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+        teSingleton<clItemBoxManager>::GetInstance()->Draw();
         obj->SetJObjFlagsAll(0x800);
         obj->SetJObjPositionVec(&target);
         obj->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);

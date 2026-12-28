@@ -34,7 +34,8 @@ struct Vec;
 #include "game/ItemSpriteInline.h"
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemTicks.h"
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their
@@ -108,8 +109,8 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -130,7 +131,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
             w->timers[0] = 900;
             w->timers[1] = 0;
@@ -198,7 +199,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
-                    SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+                    self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
                     if (self->subStep == 1) {
                         self->subStep = 2;
                     }
@@ -227,7 +228,7 @@ void BombItem_Update(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         work->active = 1;
-        SpriteSlot_InitNonLoop(&item->sprite, 0x4D);
+        item->sprite.InitNonLoop(0x4D);
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
         /* fall through */
@@ -281,8 +282,8 @@ void BombItem_Update(ItemObject *item) {
         return;
     }
     Item_Move(item);
-    SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
-    SpriteSlot_TickAnim(&item->sprite);
+    item->sprite.SetTransform(item->position, item->rotation, item->scale);
+    item->sprite.TickAnim();
     JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
     Effect_TwoChild_Res8F_FollowItem(work->fx, joint, item->scale, item->sprite.alpha);
     ItemObject_TickTimers(work->timers);

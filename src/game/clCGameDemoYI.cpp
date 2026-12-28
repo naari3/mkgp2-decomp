@@ -128,7 +128,7 @@ int clCGameDemoYI::Update() {
     }
     float speed = 0.06981111f * dist;
     driver->ItemStateMachine_Timed(0, 0.0f, speed);
-    TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
+    tornado->Tick(GetDisplayBufferIndex());
     CoinSystem_TimedUpdate();
     Vec eye;
     Vec target;

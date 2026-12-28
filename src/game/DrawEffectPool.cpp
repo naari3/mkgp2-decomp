@@ -32,22 +32,22 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     VfxSpritePopup_TickType0,
     0
 };
-#include "game/VfxSlot.h"
+#include "game/types/VfxSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
 /* Callback of an effect that only holds a model for its owner. */
 void DrawEffect_NoopUpdate(DrawEffect *self) {}
 
-void DrawEffect_SetVariant(DrawEffect *self, unsigned char variant) {
-    if (self != 0) {
-        self->variant = variant;
+void DrawEffect::SetVariant(unsigned char variant) {
+    if (this != 0) {
+        this->variant = variant;
     }
 }
 
-void DrawEffect_Free(DrawEffect *self) {
-    if (self != 0) {
-        VfxSlot_Release(&self->slot);
-        self->active = 0;
+void DrawEffect::Free() {
+    if (this != 0) {
+        this->slot.Release();
+        this->active = 0;
     }
 }
 
@@ -105,7 +105,7 @@ static inline void TickDrawEffectPool(void) {
                     g_drawEffectSlots[i].inView = 0;
                 }
             }
-            VfxSlot_TickAnim(&g_drawEffectSlots[i].slot, g_drawEffectSlots[i].inView);
+            g_drawEffectSlots[i].slot.TickAnim(g_drawEffectSlots[i].inView);
             if (g_drawEffectSlots[i].inView && g_drawEffectSlots[i].slot.draw != 0) {
                 if (g_drawEffectSlots[i].slot.drawArg != 0) {
                     g_drawEffectSlots[i].slot.draw((VfxSlot *)g_drawEffectSlots[i].slot.drawArg);
@@ -130,7 +130,7 @@ extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
 extern "C" void VfxSlotMgr_Shutdown() {
     for(int i=0;i<512;++i) {
         DrawEffect *slot=&g_drawEffectSlots[i];
-        VfxSlot_Release(&slot->slot);
+        slot->slot.Release();
         slot->active=0;
     }
     delete g_normal3DWrapMgr;

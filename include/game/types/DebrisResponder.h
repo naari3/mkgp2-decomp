@@ -8,6 +8,9 @@ typedef struct DebrisResponder {
     DebrisBurst *debris;
     DebrisResponder(Vec, Vec);
     ~DebrisResponder();
+
+    unsigned char TickDebris();
+    void Rebind();
 } DebrisResponder;
 
 #endif /* GAME_TYPES_DEBRISRESPONDER_H */

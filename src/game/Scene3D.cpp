@@ -86,7 +86,7 @@ clCamera::clCamera(const char *name) {
 clCamera::~clCamera() {
     if (archive) {
         HsdRef_Unref((HsdRefObj *)cobj);
-        clRom_Release(archive);
+        archive->Release();
     }
 }
 

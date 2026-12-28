@@ -1,3 +1,4 @@
+#include "game/types/clLineManager.h"
 #include "game/clGameMain.h"
 #include "game/RaceClock.h"
 #include "game/objtable/ZoneTable.h"
@@ -226,7 +227,7 @@ extern "C" void *CourseData_GetDefaultPathKey_Safe(void) {
     if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
         ptr = 0;
     }
-    return CourseData_GetDefaultPathKey(ptr);
+    return ptr->GetDefaultPathKey();
 }
 
 extern "C" BuiltinLightDesc *GetCourseLightDesc(void) {

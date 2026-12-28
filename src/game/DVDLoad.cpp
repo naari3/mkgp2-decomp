@@ -4,7 +4,7 @@
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
- * functions are historical; KartItem_FlushPendingRender is the user.) */
+ * functions are historical; TornadoEffect::FlushPendingRender is the user.) */
 
 unsigned long g_dvdLastReadPage; /* last read end sector (>> 10) */
 unsigned long g_dvdLastReadTick; /* tick of the last read */

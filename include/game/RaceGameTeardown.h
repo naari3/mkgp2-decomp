@@ -19,7 +19,7 @@ static inline void RaceGame_ReleaseManagers(void)
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
-    RaceContext_ClearSlots(GetRaceContextPtr());
+    GetRaceContextPtr()->ClearSlots();
     delete teSingleton<clItemBoxManager>::ms_instance;
     teSingleton<clItemBoxManager>::ms_instance = 0;
     SceneDrawList_Reset();

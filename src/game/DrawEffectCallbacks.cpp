@@ -351,7 +351,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        VfxSlot_BindResourceEx(&self->slot, 0x1B, 0);
+        self->slot.BindResourceEx(0x1B, 0);
         switch (self->work.flags[0]) {
         case 1:
             self->work.flash.size = 1.5f;
@@ -363,8 +363,8 @@ void DrawEffect_HitFlash_Update(DrawEffect *self) {
             self->work.flash.size = 4.5f;
             break;
         }
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-        VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot);
+        self->slot.SetPositionFromVec(self->pos);
+        self->slot.SetRotationXYZFromVec(self->rot);
         self->work.flash.t = 0.0f;
         self->state++;
         break;
@@ -373,12 +373,12 @@ void DrawEffect_HitFlash_Update(DrawEffect *self) {
     }
     self->work.flash.t += 0.1f;
     if (1.0f < self->work.flash.t) {
-        DrawEffect_Free(self);
+        self->Free();
         return;
     }
     self->slot.alpha = 1.0f - self->work.flash.t;
     self->scale = 2.0f * (self->work.flash.t * self->work.flash.size);
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    self->slot.SetScaleUniform(self->scale);
 }
 
 /* DrawEffect_KartSparkTier_Update (0x800CB344): free-flying spark
@@ -392,14 +392,14 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self) {
     case DRAWEFFECT_STATE_SETUP:
         if ((int)(unsigned char)self->work.flags[1] == 4) {
             if (Rand_RangeIntMax(16) % 2) {
-                VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
+                self->slot.BindResourceEx(0x84, 0);
             } else {
-                VfxSlot_BindResourceEx(&self->slot, 0x85, 0);
+                self->slot.BindResourceEx(0x85, 0);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            VfxSlot_BindResourceEx(&self->slot, 0x14, 0);
+            self->slot.BindResourceEx(0x14, 0);
         } else {
-            VfxSlot_BindResourceEx(&self->slot, 0x13, 0);
+            self->slot.BindResourceEx(0x13, 0);
         }
         if ((int)(unsigned char)self->work.flags[1] == 4) {
             self->slot.alpha = 1.0f;
@@ -441,14 +441,14 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self) {
     if (self->work.timers[0] == 0) {
         self->work.scaled.grow -= 0.2f;
         if (self->work.scaled.grow < 0.0f) {
-            DrawEffect_Free(self);
+            self->Free();
             return;
         }
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetScaleUniform(self->scale);
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }
@@ -473,7 +473,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self) {
         }
         break;
     case 1:
-        VfxSlot_BindResource(&self->slot, 0x86);
+        self->slot.BindResource(0x86);
         self->slot.alpha = 1.0f;
         switch (self->work.flags[0]) {
         case 1:
@@ -510,8 +510,8 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self) {
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
-        VfxSlot_SetScaleUniform(self->scale, &self->slot);
+        { self->slot.SetPositionFromVec(self->pos); }
+        self->slot.SetScaleUniform(self->scale);
         break;
     }
     DrawEffect_TickTimers(self->work.timers);
@@ -526,10 +526,10 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->work.target == 0) {
-            DrawEffect_Free(self);
+            self->Free();
             return;
         }
-        VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
+        self->slot.BindResourceEx(0x6D, 0);
         switch (self->work.flags[0]) {
         case 1:
             Vec3_Copy(&self->slot.color, &g_groundTint1);
@@ -565,8 +565,8 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
 }
 
@@ -579,19 +579,19 @@ void DrawEffect_KartSpark_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->work.target == 0) {
-            DrawEffect_Free(self);
+            self->Free();
             return;
         }
         if ((int)(unsigned char)self->work.flags[0] == 4) {
             if (Rand_RangeIntMax(15) < 10) {
-                VfxSlot_BindResourceEx(&self->slot, 0x84, 0);
+                self->slot.BindResourceEx(0x84, 0);
             } else {
-                VfxSlot_BindResourceEx(&self->slot, 0x85, 0);
+                self->slot.BindResourceEx(0x85, 0);
             }
         } else if (Rand_RangeIntMax(16) % 4) {
-            VfxSlot_BindResourceEx(&self->slot, 0x14, 0);
+            self->slot.BindResourceEx(0x14, 0);
         } else {
-            VfxSlot_BindResourceEx(&self->slot, 0x13, 0);
+            self->slot.BindResourceEx(0x13, 0);
         }
         self->slot.visible = 1;
         if ((int)(unsigned char)self->work.flags[0] == 4) {
@@ -624,8 +624,8 @@ void DrawEffect_KartSpark_Update(DrawEffect *self) {
     }
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
-    VfxSlot_SetScaleUniform(self->scale, &self->slot);
+    { self->slot.SetPositionFromVec(self->pos); }
+    self->slot.SetScaleUniform(self->scale);
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }

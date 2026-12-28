@@ -20,7 +20,8 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
@@ -202,7 +203,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             sub->child = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep = (unsigned char)self->subStep + 1;
@@ -214,7 +215,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
@@ -350,13 +351,13 @@ void DokuKinokoItem_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x4a);
+            self->sprite.InitNonLoop(0x4a);
             break;
         case ITEM_GENKAKU_KINOKO:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x4b);
+            self->sprite.InitNonLoop(0x4b);
             break;
         case 0x49:
-            SpriteSlot_InitNonLoop(&self->sprite, 0x17);
+            self->sprite.InitNonLoop(0x17);
             break;
         }
         Item_StartActiveWithPriority(self, 2);
@@ -397,7 +398,7 @@ void DokuKinokoItem_Update(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;
     }

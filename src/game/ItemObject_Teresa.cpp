@@ -26,7 +26,7 @@
  * is not in the stolen state its lifetime is cut short. */
 
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
@@ -161,7 +161,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y, Vec3_HorizontalYawTo(&self->position, &trans), 0.785398f);
     }
-    Item_EaseScale(self, 0.6f * KartFxParam_GetConst1p5(sub->target));
+    Item_EaseScale(self, 0.6f * sub->target->GetConst1p5());
 }
 
 /* ItemObject_Teresa_Tick_HeldAndHoming (0x800E40C8): Teresa (Boo) item held in
@@ -211,7 +211,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
             Item_StartSpriteAnim(self, 5);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -241,8 +241,8 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-            SpriteSlot_SetScale(&self->sprite, 1.5f);
+            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetScale(1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
@@ -330,7 +330,7 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        SpriteSlot_InitNonLoop(&self->sprite, 0x2B);
+        self->sprite.InitNonLoop(0x2B);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_Tick_HeldAndHoming(self, sub);
@@ -369,6 +369,6 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self) {
     }
 
     Item_Move(self);
-    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }

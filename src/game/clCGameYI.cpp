@@ -307,7 +307,6 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/MiniGame.h"
 #include "game/ChallengeGoalCamera.h"
-#include "game/LakituStart.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/CoinMilage.h"
@@ -521,7 +520,7 @@ int clCGameYI::Update() {
     float accelerator, brake;
     Vec eye, interest;
     if (active == 0) active = 1;
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     if (g_raceEnded != 1) {
         input = GetInputManager()->GetPlayer(0);
         if (g_autoAccelerate == 0) accelerator = input->GetAccelerator();
@@ -614,10 +613,10 @@ void clCGameYI::Draw() {
             teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
-            Object_RenderJObjIfWithinRange(lakitu);
+            lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+            teSingleton<clItemBoxManager>::GetInstance()->Draw();
             env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();

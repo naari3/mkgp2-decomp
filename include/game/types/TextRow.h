@@ -20,6 +20,11 @@ struct TextRow {
     unsigned char dirty;
     TextRow();
     ~TextRow();
+
+    void Draw();
+    void AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
+    void Layout();
+    void SetAlpha(unsigned char alpha);
 };
 
 #endif /* GAME_TYPES_TEXTROW_H */

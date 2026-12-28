@@ -14,6 +14,7 @@
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
+#include "game/types/DrawEffect.h"
 #include "game/SceneFog.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -37,7 +38,6 @@ void __assert(const char *, int, const char *);
 /* DrawEffectPool.h is not included: its inline functions renumber this
  * unit's compiler labels. */
 struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
-void DrawEffect_SetVariant(struct DrawEffect *self, unsigned char variant);
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clGame.h"
 }
@@ -672,15 +672,15 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
 
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 0);
+        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(0);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_a_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 1);
+        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(1);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_fire_b_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
-        DrawEffect_SetVariant(DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)), 2);
+        (DrawEffect_SpawnWithMatrix(8, JObjGetMtxPtr(j)))->SetVariant(2);
     }
     p = root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint");
     for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {

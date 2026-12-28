@@ -223,11 +223,11 @@ void clCSModel::Draw() {
     if (model && OrthoCam_GetView() && PreviewLight_Get()) {
         OrthoCam_GetView()->ShiftFrustum(x, y);
         if (OrthoCam_GetView()->Begin()) {
-            PreviewLight_Apply(PreviewLight_Get());
+            PreviewLight_Get()->Apply();
             OrthoCam_GetView()->SetupLights();
             model->RenderJObjTree(7);
             OrthoCam_GetView()->End();
-            PreviewLight_Deactivate(PreviewLight_Get());
+            PreviewLight_Get()->Deactivate();
         }
     }
 }
@@ -556,7 +556,7 @@ void clCSKartModel::Draw() {
     if (!OrthoCam_GetView()->Begin()) {
         return;
     }
-    PreviewLight_Apply(PreviewLight_Get());
+    PreviewLight_Get()->Apply();
     OrthoCam_GetView()->SetupLights();
     kart->RenderJObjTree(7);
     tires->RenderJObjTree(7);
@@ -567,7 +567,7 @@ void clCSKartModel::Draw() {
         ponytail->RenderJObjTree(7);
     }
     OrthoCam_GetView()->End();
-    PreviewLight_Deactivate(PreviewLight_Get());
+    PreviewLight_Get()->Deactivate();
 }
 
 void clCSKartModel::SetViewOffset(float x, float y) {

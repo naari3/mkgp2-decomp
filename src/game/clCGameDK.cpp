@@ -141,7 +141,6 @@ Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/ChallengeGoalCamera.h"
-#include "game/LakituStart.h"
 #include "game/PathCursor.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
@@ -393,7 +392,7 @@ int clCGameDK::Update() {
     if (active == 0) {
         active = 1;
     }
-    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
+    GetRaceContextPtr()->PerFrameUpdate();
     input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
@@ -566,11 +565,11 @@ void clCGameDK::Draw() {
         teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
         Scene_DrawTransparentAndFog(&scene);
         car->Render(0);
-        Object_RenderJObjIfWithinRange(lakitu);
+        lakitu->RenderJObjIfWithinRange();
         input->RenderObjects_Timed();
         NokoNoko_Render();
         shots->Draw();
-        clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
+        teSingleton<clItemBoxManager>::GetInstance()->Draw();
         input->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         water->Draw();

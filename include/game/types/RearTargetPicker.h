@@ -29,6 +29,10 @@ struct RearTargetPicker {
     int FindRangedTarget(KartDriver *target, RearTarget *result);
     int FindTongueTarget(KartDriver *target, RearTarget *result);
     int FindMeleeTarget(KartDriver *target, RearTarget *result);
+
+    RearTarget *GetTarget();
+    void Init(int type);
+    int PickNearest();
 };
 
 #endif /* GAME_TYPES_REARTARGETPICKER_H */

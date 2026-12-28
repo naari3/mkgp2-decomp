@@ -13,12 +13,13 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
+#include "game/types/clLineManager.h"
 #include "game/MathLib.h"
 #include "game/types/clEnemyThink.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-#include "game/TornadoEffect.h"
+#include "game/types/TornadoEffect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartTuningEntry.h"
@@ -367,8 +368,8 @@ void clEnemyRunInterface::GroundedMovement() {
                 float rightDistance=leftDistance;
                 PathFollower *follower=this->path.get();
                 struct clLineManager *course=courseData();
-                Waypoint *path=CourseData_GetPath(course,follower->GetPath());
-                int count=CourseData_ResolveByKey(courseData(),path);
+                Waypoint *path=course->GetPath(follower->GetPath());
+                int count=courseData()->ResolveByKey(path);
                 int index=this->path->GetWaypointIndex()%count;
                 Vec start = {0.0f, 0.0f, 0.0f};
                 set_vector(start, path[index].x, path[index].y, path[index].z);
@@ -380,9 +381,9 @@ void clEnemyRunInterface::GroundedMovement() {
                 float startZ = start.z;
                 float directionZ = direction.z;
                 for (int i=0;i<5;i++) {
-                    Waypoint *candidate=CourseData_GetPath(courseData(),i);
+                    Waypoint *candidate=courseData()->GetPath(i);
                     if (candidate && i!=this->path->GetPath()) {
-                        int n=CourseData_ResolveByKey(courseData(),candidate);
+                        int n=courseData()->ResolveByKey(candidate);
                         int j=this->path->GetWaypointIndex()%n;
                         Vec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
@@ -460,14 +461,14 @@ void clEnemyRunInterface::GroundedMovement() {
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex());
         Vec3_Set(&current,p->x,p->y,p->z);
     } else {
-        Waypoint *p=CourseData_GetPath(courseData(),currentPath);
-        int count=CourseData_ResolveByKey(courseData(),p);
+        Waypoint *p=courseData()->GetPath(currentPath);
+        int count=courseData()->ResolveByKey(p);
         int index=this->path->GetWaypointIndex()%count;
         Vec3_Set(&current,p[index].x,p[index].y,p[index].z);
         int previousPath=this->previousPath;
         if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=CourseData_GetPath(courseData(),previousPath);
-            count=CourseData_ResolveByKey(courseData(),p);
+            p=courseData()->GetPath(previousPath);
+            count=courseData()->ResolveByKey(p);
             index=this->path->GetWaypointIndex()%count;
             Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
@@ -483,14 +484,14 @@ void clEnemyRunInterface::GroundedMovement() {
         Waypoint *p=follower->GetWaypointAhead(follower->GetWaypointIndex()+1);
         Vec3_Set(&next,p->x,p->y,p->z);
     } else {
-        Waypoint *p=CourseData_GetPath(courseData(),currentPath);
-        int count=CourseData_ResolveByKey(courseData(),p);
+        Waypoint *p=courseData()->GetPath(currentPath);
+        int count=courseData()->ResolveByKey(p);
         int index=(this->path->GetWaypointIndex()+1)%count;
         Vec3_Set(&next,p[index].x,p[index].y,p[index].z);
         int previousPath=this->previousPath;
         if (previousPath!=-1 && 1.0f!=pathBlend) {
-            p=CourseData_GetPath(courseData(),previousPath);
-            count=CourseData_ResolveByKey(courseData(),p);
+            p=courseData()->GetPath(previousPath);
+            count=courseData()->ResolveByKey(p);
             index=this->path->GetWaypointIndex()%count;
             Vec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
@@ -770,7 +771,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
             --runChanceFrames;
-            TornadoEffect_SetWarpTransit(tornado, 1);
+            tornado->SetWarpTransit(1);
             return;
         }
     } else if (0.0f < runChanceRate) {
@@ -809,8 +810,8 @@ void clEnemyRunInterface::ApplyMovementForce() {
     } else if (itemHitMode != 0) {
         transitTimer = 120;
     }
-    if (itemHitMode == 2) TornadoEffect_SetWarpTransit(tornado, 1);
-    else TornadoEffect_SetWarpTransit(tornado, 0);
+    if (itemHitMode == 2) tornado->SetWarpTransit(1);
+    else tornado->SetWarpTransit(0);
 }
 
 /* 0x801EDFEC..0x801EE36C */
@@ -1310,7 +1311,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     if (ItemEffectFlags(collidedKart->itemBus).Has(0x80ULL)
         || ItemEffectFlags(effects).Has(0x80ULL)) return 0;
     Vec3c movement;
-    TornadoEffect_SpawnHitEffect(reaction, this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
+    reaction->SpawnHitEffect(this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!wallHit) {
         direction.x *= -1.6f;
         direction.y *= -1.6f;

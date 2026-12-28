@@ -6,7 +6,8 @@
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/speed_curves.h"
@@ -239,18 +240,18 @@ void BlockItem_Update(ItemObject *item) {
     case ITEM_STATE_SPAWN:
         context->active = 1;
         if (item->kind == ITEM_BLOCK_L) {
-            SpriteSlot_InitNonLoop(&item->sprite, 0x47);
+            item->sprite.InitNonLoop(0x47);
         } else {
-            SpriteSlot_InitNonLoop(&item->sprite, 0x48);
+            item->sprite.InitNonLoop(0x48);
         }
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
+        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
         context->u00.matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_l_block_joint", JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_hahen_joint", JOBJ_HIDDEN, 1);
+            item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);
+            item->sprite.SetJointVisibilityByName("item2_hahen_joint", JOBJ_HIDDEN, 1);
         } else {
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_m_block_joint", JOBJ_HIDDEN, 0);
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
+            item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
+            item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
         }
         Item_StartActiveWithPriority(item, 4);
         /* fall through */

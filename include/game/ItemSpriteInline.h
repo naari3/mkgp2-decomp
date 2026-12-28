@@ -9,7 +9,6 @@
 struct KartDriver;
 extern "C" {
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 }
 
 /* Start fading the sprite in: transparent now, alpha animated from here. */
@@ -22,7 +21,7 @@ static inline void Item_BeginFadeIn(ItemObject *item)
 /* Put the sprite back on its matrix source and start fading it in. */
 static inline void Item_ShowFadingIn(ItemObject *item)
 {
-    SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
+    item->sprite.SetMatrixSourceEnabled_WithReseed(1);
     Item_BeginFadeIn(item);
 }
 

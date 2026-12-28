@@ -274,7 +274,7 @@ extern "C" {
 
 /* Item object manager: draw every active item slot and its ground shadow. */
 
-#include "game/SpriteSlot.h"
+#include "game/types/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
 static inline signed char ItemGround_RenderType(Vec pos, float *height) {
@@ -336,7 +336,7 @@ void ItemObjectManager::RenderImpl() {
                     slot->draw(&slot->sprite);
                 }
             } else {
-                SpriteSlot_RegisterDraw(&slot->sprite);
+                slot->sprite.RegisterDraw();
             }
         }
         if (this->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
@@ -374,7 +374,7 @@ void ItemObjectManager::TickActiveItems() {
                 a->tick(a);
             }
             if (!(a->sprite.flags & 4)) {
-                SpriteSlot_TickAnim(&a->sprite);
+                a->sprite.TickAnim();
             }
             if (a->postTick) {
                 a->postTick(a);
