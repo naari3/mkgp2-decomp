@@ -97,7 +97,7 @@ void clCSPartsMsgWindow::Update() {
         if (this->t >= 15.0f) {
             this->state = STATE_SHOWN;
             this->t = 0.0f;
-            this->prompts->ShowPedalAlt();
+            this->prompts->ShowPedalForMessage();
         }
         break;
     case STATE_SHOWN:
