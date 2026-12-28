@@ -100,7 +100,6 @@ struct DefeatDemo;
 struct BossKoopa;
 struct KoopaFireball;
 struct BlackShell;
-void Shell_UpdateState(BlackShell *self);
 class clMenuInput;
 void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
 
@@ -251,6 +250,8 @@ struct BlackShell {
     void UpdateAim(const float *target);
     void AttachToJoint();
     void UpdateRolling();
+
+    void Update();
 };
 
 /* Draws the shell at its matrix and alpha, and its effect. */
@@ -721,7 +722,7 @@ inline BlackShell::~BlackShell() {
  * original, probably). An inline function is generated right behind the
  * function that first names it, last named first: Update is followed by
  * DefeatDemo::Update, the coins' Update, BossKoopa::UpdateAnim (which brings
- * KoopaFireball::Update), Shell_UpdateState and CGameCoin_ProcessInput, the
+ * KoopaFireball::Update), BlackShell::Update and CGameCoin_ProcessInput, the
  * reverse of the order Update calls them in; the constructor is followed by
  * the two helper constructors the same way. The coin class (CGameCoin.hpp)
  * and the input step (types/CoinInput.h) are inline functions of their
@@ -954,47 +955,47 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
-extern "C" inline void Shell_UpdateState(BlackShell *self) { /* 0x8012F45C size:0x458 */
-    if (self->state == BlackShell::SHELL_NONE) {
+inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
+    if (state == BlackShell::SHELL_NONE) {
         return;
     }
-    switch (self->state) {
+    switch (state) {
     case BlackShell::SHELL_HELD:
-        self->AttachToJoint();
-        if (self->t < 60.0f) {
-            self->t += 1.0f;
-            self->alpha = Saturate<float>(self->t / 60.0f, 0.0f, 1.0f);
+        AttachToJoint();
+        if (t < 60.0f) {
+            t += 1.0f;
+            alpha = Saturate<float>(t / 60.0f, 0.0f, 1.0f);
         }
         break;
     case BlackShell::SHELL_DROPPING:
-        self->mtx[1][3] -= 0.2f;
+        mtx[1][3] -= 0.2f;
         break;
     case BlackShell::SHELL_ROLLING:
-        self->UpdateRolling();
+        UpdateRolling();
         break;
     case BlackShell::SHELL_FADING:
-        if (self->t < 30.0f) {
-            self->t += 1.0f;
-            self->alpha = -self->alpha * (self->t / 30.0f) + self->alpha;
+        if (t < 30.0f) {
+            t += 1.0f;
+            alpha = -alpha * (t / 30.0f) + alpha;
         } else {
-            self->state = BlackShell::SHELL_NONE;
-            self->t = 0.0f;
-            self->alpha = 0.0f;
+            state = BlackShell::SHELL_NONE;
+            t = 0.0f;
+            alpha = 0.0f;
         }
         break;
     case BlackShell::SHELL_DROPPED:
-        if (self->t < 30.0f) {
-            self->t += 1.0f;
-            self->AttachToJoint();
-            self->alpha = -self->alpha * (self->t / 30.0f) + self->alpha;
+        if (t < 30.0f) {
+            t += 1.0f;
+            AttachToJoint();
+            alpha = -alpha * (t / 30.0f) + alpha;
         } else {
-            self->state = BlackShell::SHELL_NONE;
-            self->t = 0.0f;
-            self->alpha = 0.0f;
+            state = BlackShell::SHELL_NONE;
+            t = 0.0f;
+            alpha = 0.0f;
         }
         break;
     }
-    self->effect->Update();
+    effect->Update();
 }
 
 inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
@@ -1291,7 +1292,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             steer2 = pad->GetSteering();
             cmd->PushSample(0, QuantizeInput(steer2), QuantizeInput(accel), QuantizeInput(brake));
             cmd->TickAndDetectAndClear();
-            Shell_UpdateState(blackShell);
+            blackShell->Update();
 
             struct ShellUpdate {
                 BlackShell *active;
