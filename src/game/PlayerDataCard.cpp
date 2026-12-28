@@ -465,7 +465,11 @@ extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
     return version;
 }
 
-/* card_unpack: restores the player record from an unpacked card bitpack. */
+/* card_unpack: restores the player record from an unpacked card bitpack.
+ * Returns 0, leaving the record untouched, for a card of the other language
+ * version (COUNTRY), and 0 after the reset for a name NameCheck_CardName
+ * rejects; else 1. With publish 1 it also selects the card's last character
+ * and kart and sets g_allCupsComplete for each finished class. */
 extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish) {
     const char *messages = cardPool;
     unsigned int country;
