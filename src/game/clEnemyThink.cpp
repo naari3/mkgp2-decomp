@@ -110,18 +110,27 @@ struct KCMatrix {
     /* The product by plain indexing. The cursor form above is for the first
      * and the last product of clEnemyThink::Update, which take the first
      * row from the caller's pointer. */
+    static float RowTimesColumn(const float *row, const float *column)
+    {
+        float value = row[0] * column[0];
+        value += row[1] * column[4];
+        value += row[2] * column[8];
+        value += row[3] * column[12];
+        return value;
+    }
     KCMatrix &operator*=(const KCMatrix &b) {
         float out[16];
+        const float *row;
+        const float *column;
         float *output=out;
         const float *right=&b.m[0][0];
         int n=0;
         for (int i=0; i<4; ++i) {
-            for (int j=0; j<4; ++j) {
-                float v=m[i][0]*right[j];
-                v+=m[i][1]*right[4+j];
-                v+=m[i][2]*right[8+j];
-                v+=m[i][3]*right[12+j];
-                output[n+j]=v;
+            row=&(&m[0][0])[n];
+            column=right;
+            for (int j=0; j<4; j++, column++) {
+                float value=RowTimesColumn(row, column);
+                output[n+j]=value;
             }
             n+=4;
         }
@@ -361,7 +370,7 @@ void clEnemyThink::Update() {
     for (int i = 0; i < 3; ++i) {
         scaled.m[i][i] = 1.2f;
     }
-    scaled.multiply<const float *>(mat, scaled.m[0]);
+    scaled *= mat;
     mat = scaled;
     Vec rotation, bounds, center, velocity;
     HalfStep(this, velocity);
