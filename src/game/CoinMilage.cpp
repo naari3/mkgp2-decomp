@@ -142,7 +142,7 @@ extern "C" {
 #include "game/types/RaceHud_support.h"
 #include "game/RoundResult.h"
 
-static inline int TimeRank(float d) {
+static int TimeRank(float d) {
     if (d < 0.0f) {
         return 0;
     }
@@ -155,7 +155,7 @@ static inline int TimeRank(float d) {
     return 3;
 }
 
-static inline int CourseClearIndex(int course, int reverse, int isLong) { return isLong + course * 4 + reverse * 2; }
+static int CourseClearIndex(int course, int reverse, int isLong) { return isLong + course * 4 + reverse * 2; }
 
 } /* extern "C" */
 

@@ -13,7 +13,7 @@ extern "C" {
 ClRomEntry g_clRomTable[40];
 }
 
-static inline ClRomEntry *ClRomTable_Find(const char *path) {
+static ClRomEntry *ClRomTable_Find(const char *path) {
     for (int j = 0; j < 40; j++) {
         if (g_clRomTable[j].path != 0 && strcmp(g_clRomTable[j].path, path) == 0) {
             return &g_clRomTable[j];
@@ -22,7 +22,7 @@ static inline ClRomEntry *ClRomTable_Find(const char *path) {
     return 0;
 }
 
-static inline void ClRomTable_Remove(const char *path) {
+static void ClRomTable_Remove(const char *path) {
     ClRomEntry *found = ClRomTable_Find(path);
     if (found != 0) {
         delete found->rom;

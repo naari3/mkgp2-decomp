@@ -409,7 +409,7 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
 /* A word of the card read as yes or no. It takes a long: a u32 parameter is
  * replaced by the caller's word, and then `progress` in the two result
  * inlines below gets another register. */
-static inline bool CardFlag(long word) { return word != 0; }
+static bool CardFlag(long word) { return word != 0; }
 
 /* card_unpack_v1 decodes a version-0 card (CARDVER_LEGACY_0, the
  * g_cardFieldsV0 schema; see the dispatcher above), whatever its name says. */
@@ -477,7 +477,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
     return 1;
 }
 
-static inline void StoreCardRaceResult(LegacyCardData *dest, int i,
+static void StoreCardRaceResult(LegacyCardData *dest, int i,
     const u32 &rank, const u32 &wins, const u32 &cleared,
     const u32 &visited, const u32 &award)
 {
@@ -490,7 +490,7 @@ static inline void StoreCardRaceResult(LegacyCardData *dest, int i,
     dest->recordClass[i] = progress;
 }
 
-static inline void StoreCardTotalResult(LegacyCardData *dest,
+static void StoreCardTotalResult(LegacyCardData *dest,
     const u32 &rank, const u32 &wins, const u32 &cleared,
     const u32 &visited, const u32 &award)
 {
