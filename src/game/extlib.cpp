@@ -30,13 +30,13 @@ int g_texPaletteHeap = -1;
  * Returns 0 if the channel is not bound (no value otherwise).
  */
 
-typedef enum PObjSetupFlag {
+enum PObjSetupFlag {
     SETUP_NONE = 0,
     SETUP_NORMAL = 1 << 0,
     SETUP_REFLECTION = 1 << 1,
     SETUP_HIGHLIGHT = 1 << 2,
     SETUP_NORMAL_PROJECTION = SETUP_REFLECTION | SETUP_HIGHLIGHT
-} PObjSetupFlag;
+};
 
 #define TEX_COORD_REFLECTION 1
 #define TEX_COORD_HILIGHT 2

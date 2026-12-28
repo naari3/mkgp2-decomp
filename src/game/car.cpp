@@ -119,7 +119,6 @@ struct ItemStateBlock {
 };
 
 class clRankLog;
-struct ItemSecondaryLane;
 
 static inline clRankLog *rank_log(void) {
     clRankLog *log = teSingleton<clRankLog>::ms_instance;
@@ -221,7 +220,6 @@ struct ItemEffectTable {
 
 /* item effect bus with the u64 flag word exposed (flags @ +0x10) */
 
-typedef struct ItemSecondaryLane ItemSecondaryLane;
 
 /* 7-entry x 0x18 item remap descriptor table (.rodata sItemRemapTable) */
 struct ItemRemapEntry {

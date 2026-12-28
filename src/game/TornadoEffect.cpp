@@ -32,7 +32,6 @@ struct DrawEffect;
 /* by value, as the calls pass it; DrawEffectPool.h has the pointer form */
 struct clNormal3D;
 
-typedef struct TornadoEffect TornadoEffect;
 
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */

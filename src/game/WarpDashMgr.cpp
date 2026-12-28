@@ -35,7 +35,6 @@ struct WarpNode {
 
 } /* extern "C" */
 
-typedef struct WarpDashMgr WarpDashMgr;
 /* The two dash managers; an explicit zero initialiser keeps it in .sdata. */
 #pragma explicit_zero_data on
 extern "C" WarpDashMgr *g_warpDashMgrs[2] = { 0, 0 };
