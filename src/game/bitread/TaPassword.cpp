@@ -39,7 +39,7 @@ unsigned char g_taPasswordText[28];
 unsigned char g_taPasswordSavedText[28];
 } /* extern "C" */
 
-static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
+static void FillBytes(unsigned char *p, unsigned char v, int n) {
     int i;
     for (i = 0; i < n; i++) {
         p[i] = v;
@@ -54,7 +54,7 @@ extern "C" void TaPassword_Clear(void) {
 
 /* n bits from bit start of the 125-bit password, which is kept as 25
  * characters of 5 bits, high bit first. */
-static inline unsigned char ReadBits(int start, int n) {
+static unsigned char ReadBits(int start, int n) {
     unsigned char result = 0;
     int i;
     for (i = 0; i < n && i + start < 125; i++) {
@@ -63,12 +63,12 @@ static inline unsigned char ReadBits(int start, int n) {
     return result;
 }
 
-static inline unsigned char EncodeNameChar(const unsigned short *name) {
+static unsigned char EncodeNameChar(const unsigned short *name) {
     return (unsigned char)wchar_to_card_char(name);
 }
 
 /* Writes the low n bits of value at bit start of the password. */
-static inline void WriteBits(int start, int n, unsigned char value) {
+static void WriteBits(int start, int n, unsigned char value) {
     int i;
     for (i = 0; i < n && i + start < 125; i++) {
         int group = (start + i) / 5;
@@ -78,13 +78,13 @@ static inline void WriteBits(int start, int n, unsigned char value) {
     }
 }
 
-static inline void WriteField(int field, int value) {
+static void WriteField(int field, int value) {
     WriteBits(g_taPasswordFieldStart[field], g_taPasswordFieldBits[field], value);
 }
 
 /* The password's check digit: its 4-bit groups summed and folded to 4 bits.
  * */
-static inline unsigned char PackedChecksum(void) {
+static unsigned char PackedChecksum(void) {
     unsigned int sum = 0;
     int i;
     for (i = 0; i < 128; i += 4) {
@@ -97,7 +97,7 @@ static inline unsigned char PackedChecksum(void) {
 }
 
 /* The 25 characters as text (g_taPasswordAlphabet), ended by a 0. */
-static inline void EncodeText(unsigned char *dst) {
+static void EncodeText(unsigned char *dst) {
     unsigned char text[26];
     int i, j;
     for (i = 0; i < 25; i++) {
@@ -117,7 +117,7 @@ static inline void EncodeText(unsigned char *dst) {
     }
 }
 
-static inline void ClearPacked(void) {
+static void ClearPacked(void) {
     unsigned int i;
     for (i = 0; i < 25; i++) {
         g_taPasswordBits[i] = 0;
@@ -125,7 +125,7 @@ static inline void ClearPacked(void) {
 }
 
 /* Swaps the pairs of one of the six tables. */
-static inline void ShufflePacked(int schedule) {
+static void ShufflePacked(int schedule) {
     for (int n = 0; g_taPasswordSwaps[schedule][n][0] != -1; n++) {
         unsigned char tmp = g_taPasswordBits[g_taPasswordSwaps[schedule][n][0]];
         g_taPasswordBits[g_taPasswordSwaps[schedule][n][0]] =
