@@ -173,6 +173,8 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     owner->kart->SetMatrix(mtx.v);
 }
 
+/* Cast a ray against the special collision faces from 25 above the start
+ * pose to vel.y below it; on a hit, put the start pose 25 below the hit. */
 inline void nsCarBodyDamage::clFlyDamage::Snap() {
     clPlaneHitManager *mesh;
     mesh = teSingleton<clPlaneHitManager>::GetInstance();
@@ -389,6 +391,9 @@ static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
     q->z = az * sine;
 }
 
+/* Finish the quaternion q (axis already scaled by the sine) with
+ * w = cos(0.1256637), a 0.2513 rad (14.4 degree) turn, and write its rotation
+ * into the 3x3 part of m. */
 // The cosine is a local of the same inline as the products, declared after yy and xx, so that it
 // is coloured before them (w f29, xx f30, yy f31).
 static inline void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {

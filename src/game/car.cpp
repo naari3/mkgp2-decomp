@@ -308,6 +308,7 @@ static inline unsigned char Flags_Test(unsigned long long flags, unsigned long l
 }
 
 }
+
 extern "C" {
 struct clCarObject;
 /* defined further down in this unit */
@@ -470,6 +471,7 @@ static const unsigned int sNoReflectItems[4] = {
 };
 
 }
+
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* ---- clCarObject and its parts ---- */
@@ -482,10 +484,12 @@ inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
     clPlayCamera *r = h.p;
     return r;
 }
+
 inline ItemStateBlock::ItemStateBlock(clCarObject *o) :
     owner(o), damage(new CarDamageActions(o)), curItemId(-1) {
     ClearActive();
 }
+
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
     owner(o), active(act), itemId(-1), blend(0.0f) {}
 /* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
@@ -501,6 +505,7 @@ public:
 inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == RACESLOT_TA_GHOST && g_gameMode == GAMEMODE_TA;
 }
+
 /* The payload reads its three values from the owner. Declaration order (act, sp, st) sets the
  * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
  * order (regalloc_patterns 91). */
@@ -533,6 +538,7 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
     lanes[1].mode = 0;
     lanes[1].blend = 1.0f;
 }
+
 /* Taking a running item effect off the kart. The callers go through the
  * smart pointers' operator->: reading `.p` numbers the table pointer ahead of
  * these functions' arguments and gives other registers. */
@@ -554,6 +560,7 @@ inline void ItemEffectLane::Clear(clCarObject *owner, struct clEffectSteering *s
         blend = 1.0f;
     }
 }
+
 inline void ItemEffectTable::Clear() {
     for (unsigned int i = 0; i < 2; i++) {
         lanes[i].Clear(owner, steering, speed);
@@ -563,10 +570,12 @@ inline void ItemEffectTable::Clear() {
     squashPhase = 0.0f;
     landingSeTimer = 0.0f;
 }
+
 inline void ItemStateBlock::ClearActive() {
     effect.itemId = -1;
     effect.duration = 0;
 }
+
 inline void ItemSecondaryLane::Clear() {
     if (itemId >= 0) {
         owner->visual.p->ClearItemVisual(itemId);
@@ -621,6 +630,7 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
     }
     mv->speedCurve.progress = progress;
 }
+
 /* The functions of the parts, in files of their own: the unit is built with
  * -sym on, so each file has its own .text behind car.cpp's. */
 #include "src/game/car_BoostVisualBlend.inc"
@@ -668,6 +678,10 @@ static inline float TickTopSpeed(clCarObject *self) {
     }
     return speed;
 }
+
+/* The engine sound level: engineVolume scaled by how far the kart is along
+ * its speed curve (by speed over top speed while the curve is capped, 1.1x
+ * after more than 1/15 s in the air), clamped to 0..engineVolume. */
 static inline float TickEngineVolume(clCarObject *self) {
     unsigned char gate;
     float drift;
@@ -705,21 +719,25 @@ static inline float TickEngineVolume(clCarObject *self) {
     }
     return vol;
 }
+
 /* The source is a const pointer parameter: as a plain pointer (or with the
  * members read directly) the three loads are forwarded from v_vb's stores
  * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
 static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
     d->Set(s->x, s->y, s->z);
 }
+
 static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
     o->Set(x, y, z);
 }
+
 static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
     m->velocity = v;
 }
+
 /* clCarObject::MainUpdate: the quaternion has a constructor and an empty
  * destructor, which is why its four zero stores and its stack slot
  * survive. What each helper below pins down is in
@@ -744,6 +762,7 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
         }
     }
 }
+
 /* RunCollisionSweep is inline: it is generated right behind MainUpdate, its
  * first user, as in the target's exception tables. */
 #include "src/game/car_clCollPlayer.inc"
@@ -1049,6 +1068,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 */
 int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
     return boost.get()->GetLevel();
 }
+
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
     KartMovement *mv;
     ItemEffectBus *bus;
@@ -1082,6 +1102,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
                                   this->movement->orientation.m[2][1], this->movement->orientation.m[2][2]);
     }
 }
+
 clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc, int type,
                          unsigned char player, int pathId, unsigned char camArg, unsigned char flag) :
     clItemBoxResponder(&position.x), clHitReaction(), kartSlot(slot), character(chara), ccClass(cc),
@@ -1153,6 +1174,9 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     }
     g_playerCarObject = this;
 }
+
+/* The player's kart gives the steering wheel back its idle force, damper and
+ * no vibration (unless keepWheelState); the last kart deletes clCollPlayer. */
 clCarObject::~clCarObject() {
     g_playerCarObject = 0;
     if (isPlayer == 1 && keepWheelState == 0 && isPlayer != 0) {
@@ -1216,6 +1240,7 @@ void clCarObject::ApplyInputAI(unsigned char active, float steer, float shownSte
     ApplyInput(steer, accel, brake, active);
     this->shownSteering = shownSteer;
 }
+
 void clCarObject::FrameUpdate(
     unsigned int buttons) { /* 0x8004DECC size:0x114 */
     ScopedTimer timer(METRIC_PLAYER);
@@ -1466,6 +1491,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
         }
     }
 }
+
 void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
     float mtxPrev[16];                                 /* sp+0xa0 */
     Matrix44 mtxC;                                     /* sp+0x60 */
@@ -1632,6 +1658,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     HSD_FObjForceLinearInterp(1);
     this->boost.p->Tick();
 }
+
 void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     unsigned char cond;
     unsigned char b;
@@ -1779,6 +1806,7 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     }
     this->visual.get()->SubmitRender();
 }
+
 /* A drift ends: the title statistics count it, then the tires, the engine sound
  * and the second lane's item go back to normal. */
 void clCarObject::EndDrift() {
@@ -2116,11 +2144,13 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         return 0;
     }
 }
+
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 */
     if (this->audio.get()->IsVoicedItem(channel) && victim != this->driver.get()) {
         this->audio.get()->PlayVoice(0xb);
     }
 }
+
 unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x680 */
     KartDriver *drv2;
 
@@ -2219,6 +2249,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     }
     return ok;
 }
+
 unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clCarObjectFif */
     int effect;
     unsigned char strong;
@@ -2300,6 +2331,7 @@ void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObj
     this->resultSePlayed = 1;
     this->losesCoins = 0;
 }
+
 void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
     this->movement->SetReverse(v);
 }
