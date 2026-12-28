@@ -15658,3 +15658,31 @@ small functions now. What each one decides (350 words):
   file): `static bool HasEffect(const ItemEffectBus *b, unsigned long long mask)
   { const ItemEffectBus *bus = b; return bus->HasFlag(mask); }`, called with the
   local `effects`, gives distance 0. Without the copy 9 words differ.
+
+## Vector and quaternion code goes through Vec3c, Quatc and Matrix44 (12-28)
+
+KartMovement.cpp, CarBodyDamage.cpp, clPlaneHitManager.cpp and WarpDashMgr.cpp
+had private copies of vector operations (`static void Add(Vec &v, const Vec &b)`,
+`Dot`, `Scale`, `Copy`, ...) from the time when we did not know that the
+compiler inlines on its own. About 60 calls are the class's members now
+(`velocity.Add(delta)`, `n.Dot(v)`, `a = b`) with identical code, tried one call
+at a time and then all together. What is left as a private helper:
+
+- **A member called through one more small function.** clDamage::Start had
+  `Quatc::SetAxisAngle` and `Matrix44::SetRotation` written out with a chosen
+  order of locals. Called directly, 12 words differ, all float register numbers;
+  through `static void SetWobbleTurn(Quatc &q, const Vec &axis) {
+  q.SetAxisAngle(axis, 0.2513274f); }` the code is identical. An inline inside an
+  inline numbers its locals in another order. Try this before touching the
+  declaration order.
+- **Two functions with the same few statements share a helper.** In both Start
+  functions the dot product read one vector through a pointer copy. As
+  `Project(n, v)` no copy is needed; `Vec3c::Dot` there gives 228 words.
+- `KartMovement::ForceNormalize`: `Vec3c::Normalize` returns the length, which
+  changes 4 words where nobody uses it.
+- A `Vec` local must become a `Vec3c` first; many do without any change in code.
+
+The tables of random numbers have one pair of readers,
+`NextRand64(int &index)` and `NextRand48` in miyazakishare/DListUtil.h. The
+units that write `scale * g_randTable64[index++] + base` inside a member
+(clWCBlossom, clWCSnow) differ through it, and some count before they read.
