@@ -67,6 +67,13 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub);
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w);
 
+/* The gummy's active steps. */
+enum GunyaStep {
+    GUNYA_HELD = 0,
+    GUNYA_THROWN = 1,
+    GUNYA_BOUNCE = 2
+};
+
 /* The gummy's states: thrown, then bouncing; it rebounds off the kart it
  * hits, circles a kart that pushes it, and else tips over flat and fades. */
 void Item_Tick_GunyaGummi(ItemObject *self) {
@@ -79,13 +86,13 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case GUNYA_HELD:
             Item_GunyaGummi_Held(self, sub);
             break;
-        case 1:
+        case GUNYA_THROWN:
             Item_GunyaGummi_Thrown(self, sub);
             break;
-        case 2:
+        case GUNYA_BOUNCE:
             Item_GunyaGummi_BounceInPlace(self, sub);
             break;
         }
@@ -387,6 +394,13 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Item_HideInFirstPerson(self, sub->target);
 }
 
+/* The steps of the squash (0 is ITEM_STEP_SETUP). */
+enum GunyaSquashStep {
+    GUNYA_TIP_OVER = 1, /* tips over flat as it falls */
+    GUNYA_SQUASH = 2,   /* on the ground: squashes and fades */
+    GUNYA_FALL_AWAY = 3 /* no ground under it: fades as it falls */
+};
+
 /* Tips over flat as it falls; on the ground it squashes and fades, with
  * no ground under it it fades as it falls. */
 void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
@@ -398,7 +412,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
         self->sprite.SetMatrixSourceEnabled(1);
         sub->u14.groundY = 0.0f;
         self->step++;
-    case ITEM_STEP_RUN:
+    case GUNYA_TIP_OVER:
         self->velocity.y += -0.1f;
         self->rotation.x += 0.034906577f;
         if (1.570796f < self->rotation.x) {
@@ -412,10 +426,10 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
                 self->step++;
             }
         } else {
-            self->step = 3;
+            self->step = GUNYA_FALL_AWAY;
         }
         break;
-    case 2:
+    case GUNYA_SQUASH:
         sub->u14.groundY += 0.3f;
         if (0.99f < sub->u14.groundY) {
             sub->u14.groundY = 0.99f;
@@ -425,7 +439,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
             return;
         }
         break;
-    case 3:
+    case GUNYA_FALL_AWAY:
         self->velocity.y += -0.1f;
         self->rotation.x += 0.034906577f;
         if (1.570796f < self->rotation.x) {
