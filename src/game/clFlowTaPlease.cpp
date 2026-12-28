@@ -189,6 +189,10 @@ inline void clFlowTaPlease::UpdateFade() {
     }
 }
 }
+/* Keeps the texts on the panel animation's sample points; after 240 frames
+ * (120 when a button is pressed) fades out over 30 frames and enters the
+ * race (RaceSlot_FillRandomCpus). Returns FLOW_FINISHED from then on,
+ * else -1. */
 int clFlowTaPlease::Update() {
     SpriteAnimSample pos;
     RumbleUpdate();
