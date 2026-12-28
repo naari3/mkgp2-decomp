@@ -165,8 +165,8 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
     kart->throwBack = 0;
-    if (kart->effectState != 0) {
-        kart->effectState->Init(-1);
+    if (kart->targetPicker != 0) {
+        kart->targetPicker->Init(-1);
     }
     kart->showAccessory = 0;
     kart->homingMarker->SetTarget(0);
@@ -266,9 +266,9 @@ int KartDriver::UpdateEquipped() {
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_SetDirection(obj, dir);
             ItemObject_SetOwner(obj, this->contextSlot, this);
-            if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->effectState != 0 &&
-                this->effectState->GetTarget() != 0) {
-                ItemObject_SetHomingTarget(obj, this->effectState->GetTarget()->kart);
+            if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->targetPicker != 0 &&
+                this->targetPicker->GetTarget() != 0) {
+                ItemObject_SetHomingTarget(obj, this->targetPicker->GetTarget()->kart);
             }
         }
     }
@@ -371,9 +371,9 @@ int KartDriver::TickBeroAttack() {
         float scale = 0.0f;
 
         if (this->stageLength < 0.0f) {
-            if (this->effectState != 0 && this->effectState->GetTarget() != 0) {
-                scale = this->effectState->GetTarget()->side;
-                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->effectState->GetTarget()->kart, this);
+            if (this->targetPicker != 0 && this->targetPicker->GetTarget() != 0) {
+                scale = this->targetPicker->GetTarget()->side;
+                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->targetPicker->GetTarget()->kart, this);
             }
         } else {
             scale = this->stageLength;
@@ -413,8 +413,8 @@ int KartDriver::TickBiyoyonPunch() {
         float scale = 0.0f;
 
         if (this->stageLength < 0.0f) {
-            if (this->effectState != 0 && this->effectState->GetTarget() != 0) {
-                int rank = this->effectState->GetTarget()->side;
+            if (this->targetPicker != 0 && this->targetPicker->GetTarget() != 0) {
+                int rank = this->targetPicker->GetTarget()->side;
 
                 if (rank == 1) {
                     rank = 2;
@@ -454,8 +454,8 @@ int KartDriver::TickHammerAttack() {
         float scale = 0.0f;
 
         if (this->stageLength < 0.0f) {
-            if (this->effectState != 0 && this->effectState->GetTarget() != 0) {
-                scale = this->effectState->GetTarget()->side;
+            if (this->targetPicker != 0 && this->targetPicker->GetTarget() != 0) {
+                scale = this->targetPicker->GetTarget()->side;
             }
         } else {
             scale = this->stageLength;
@@ -578,10 +578,10 @@ int KartDriver::CleanupItem(int cleanupMode) {
     }
     if (this->animFrame >= 9.0f) {
         if (this->iseActive == 1) {
-            if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->effectState != 0 &&
-                this->effectState->GetTarget() != 0) {
-                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->effectState->GetTarget()->kart, this);
-                RaceVoice_SetHomingTarget(this->raceSlot, this->effectState->GetTarget()->kart->raceSlot);
+            if (this->itemKind == ITEMTARGET_RANGED && this->homingMarker->IsLockedOn() && this->targetPicker != 0 &&
+                this->targetPicker->GetTarget() != 0) {
+                this->seSlots[this->currentISESlot]->TickIfActiveNotBattle6(this->targetPicker->GetTarget()->kart, this);
+                RaceVoice_SetHomingTarget(this->raceSlot, this->targetPicker->GetTarget()->kart->raceSlot);
             }
             this->seSlots[this->currentISESlot]->StartCleanup(cleanupMode);
         }
@@ -1168,8 +1168,8 @@ unsigned char KartDriver::EquipItem(int item) {
     this->effectPhase = 0;
     this->currentISESlot = slot;
     this->currentItemId = item;
-    if (this->effectState != 0) {
-        this->effectState->Init((signed char)effect);
+    if (this->targetPicker != 0) {
+        this->targetPicker->Init((signed char)effect);
     }
     this->a2BC = -1.0f;
     this->chargeIconPending = 0;
@@ -2065,13 +2065,13 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         itemType = ITEMTARGET_RANGED;
     else if (this->currentItemId == ITEM_KINOKO_HOU_2)
         itemType = ITEMTARGET_RANGED;
-    if (this->effectState) this->effectState->PickNearest();
-    if (this->currentItemId >= 0 && itemType == ITEMTARGET_RANGED && this->effectState) {
-        if (!this->effectState->GetTarget()) {
+    if (this->targetPicker) this->targetPicker->PickNearest();
+    if (this->currentItemId >= 0 && itemType == ITEMTARGET_RANGED && this->targetPicker) {
+        if (!this->targetPicker->GetTarget()) {
             this->homingMarker->SetTarget(0);
             this->homingMarker->Start();
-        } else if (this->effectState->GetTarget()->repeat <= 1) {
-            KartDriver *target = this->effectState->GetTarget()->kart;
+        } else if (this->targetPicker->GetTarget()->repeat <= 1) {
+            KartDriver *target = this->targetPicker->GetTarget()->kart;
             if (target == (KartDriver *)-1) {
                 this->homingMarker->SetTarget(0);
                 this->homingMarker->Stop();
@@ -2339,7 +2339,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->mslDisp = 0;
     this->tireFX = new KartTireFX(characterId, mode, this->wheel[0], this->wheel[1], this->wheel[2], this->wheel[3]);
     if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
-    this->effectState = 0;
+    this->targetPicker = 0;
     this->itemStats = new ItemUseStats(this);
     this->rubDisp = 0;
     this->rubStar = 0;
@@ -2503,7 +2503,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     } else { this->fAllDisp=0; this->mslDisp=0; }
     this->tireFX=new KartTireFX(characterId,mode,this->wheel[0],this->wheel[1],this->wheel[2],this->wheel[3]);
     if (this->tireFX) this->tireFX->SetVisibleAll4Wheels(0);
-    this->effectState=new RearTargetPicker(this);
+    this->targetPicker=new RearTargetPicker(this);
     this->itemStats=new ItemUseStats(this);
     if (this->localPlayer!=0) { this->rubDisp=new clRubDisp(); this->rubStar=new clRubStar(); }
     else { this->rubDisp=0; this->rubStar=0; }
@@ -2550,7 +2550,7 @@ KartDriver::~KartDriver()
     delete itemBus;
     delete shadow;
     delete tireFX;
-    delete effectState;
+    delete targetPicker;
     delete ponytail;
     delete itemStats;
     delete fAllDisp;
@@ -2656,7 +2656,7 @@ void KartDriver::Init()
     hitReaction = 0;
     shadow = 0;
     accessory = 0;
-    effectState = 0;
+    targetPicker = 0;
     itemStats = 0;
     playerName[0] = 0;
     rankIcon = -1;
