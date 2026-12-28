@@ -44,7 +44,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 
 /* Bursts into three puffs of pale smoke with sound 0x87 and is gone. */
-static inline void Item_Explode(ItemObject *self) {
+static void Item_Explode(ItemObject *self) {
     int i;
     DrawEffect *e;
 

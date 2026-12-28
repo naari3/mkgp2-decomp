@@ -121,7 +121,7 @@ void Item_Tick_RarryX(ItemObject *self) {
 }
 
 /* Puffs the Rally-X smoke with sound 0x87, then shrinks away. */
-static inline void Item_RarryX_Smoke(ItemObject *self) {
+static void Item_RarryX_Smoke(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     DrawEffect *e;
 

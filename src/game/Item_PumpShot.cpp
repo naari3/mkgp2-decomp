@@ -224,7 +224,7 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
 }
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
-static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
+static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
     a->SetSpeed(0.0f);
     b->SetSpeed(0.0f);
     a->SetEnabledTimers(self->sprite.frame);
