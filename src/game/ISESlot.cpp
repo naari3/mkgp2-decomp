@@ -210,13 +210,13 @@ int ISESlot::Deactivate() {
  */
 
 /* Literal zero is externalized to 0.0f by postprocess_sdata2. */
-int ISESlot::Init(KartDriver *owner, int mode, int ownerSlot, int type) {
+int ISESlot::Init(KartDriver *owner, int kartSlot, int ownerSlot, int type) {
     if (this->active == 1) {
         return 0;
     }
     this->item = 0;
     this->active = 0;
-    if (mode == 6) {
+    if (kartSlot == RACESLOT_CPU_KART) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(ownerSlot);
         int index = slot->target;
         if (index < 0) {

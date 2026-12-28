@@ -26,7 +26,7 @@ struct ISESlot {
     int FrameUpdate();
     int SetItemLaunch(char val);
     int Deactivate();
-    int Init(struct KartDriver *owner, int mode, int ownerSlot, int type);
+    int Init(struct KartDriver *owner, int kartSlot, int ownerSlot, int type);  /* kartSlot: the owner's RaceSlotType; a CPU kart aims at its race slot's target */
     void Launch();
 };
 
