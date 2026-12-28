@@ -1,7 +1,10 @@
-/* clFlowChara (character select flow), merged TU.
- * .text 0x801C3470..0x801C53A0, .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4.
- * The original source was one C++ TU; functions use CSE'd pool bases into the
- * .data/.rodata of this TU, so they have to live together. */
+/* clFlowChara (.text 0x801C3470..0x801C53A0): the character select step of
+ * the game flow, with the selected character's kart model and stats. The
+ * confirm (or the time running out) goes on to the kart select when the
+ * character has kart variants unlocked, else to the NamCam photo (versus,
+ * no card, or the card asks for a photo), the cup select (Grand Prix) or the
+ * course select. .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4;
+ * the functions reach both through shared pool bases. */
 #include "game/types/MtxTypes.h"
 #include "game/types/KartModelFiles.h"
 #include "game/clFlow.h"
