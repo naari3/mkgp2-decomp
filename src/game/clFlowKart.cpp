@@ -185,6 +185,9 @@ clFlowKart::~clFlowKart() {
     ReleaseResource(RES_CHARA_NAME);
 }
 
+/* The kart choice between the normal and the original kart: opens over 30
+ * frames, then the selection; a choice (or the flow timer) closes it over 50
+ * frames. Returns the next flow once done, -1 until then. */
 int clFlowKart::Update() {
     RumbleUpdate();
     if (pending) {
@@ -346,6 +349,10 @@ void clFlowKart::Draw() {
     }
 }
 
+/* On a press or when time runs out: the kart variant (the original kart's
+ * upgrade from the card's coin mileage) and the next flow, the name camera
+ * in a linked game, without a card or when the card keeps a photo, else the
+ * cup or course choice. -1 until then. */
 int clFlowKart::HandleConfirm() {
     clMenuInput *state;
     PlayerData *pd;
@@ -423,6 +430,8 @@ void clFlowKart::SetupDrivers(int character) {
     }
 }
 
+/* The three stat bars (5 steps each) of the chosen kart; the original kart's
+ * grow with the coin mileage (level 1 without card play). */
 void clFlowKart::UpdateDisplay(int kart) {
 
     int level = 0;
