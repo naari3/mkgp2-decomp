@@ -1,14 +1,14 @@
 /* clCSKartModel, clCSModel and PreviewModel: one TU (0x8013C4A4..0x8013DD38), they share
  * one float pool. -inline deferred emits the functions in reverse source
  * order, so PreviewModel (the later addresses) comes first. */
+#include <list>
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"
 /* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
  * -inline deferred: the definitions are in reverse address order.
- * PreviewList's constructor is in game/PreviewListCtor.h, included before
- * ~PreviewList so it is generated right after it. Under -sym on the two
- * headers' .text follows the file's (clCSModelInterface's inline destructor
- * and Draw, then the constructor). Single-declaration C++ linkage
+ * The layers are std::list<clCSModelInterface *>. Under -sym on the headers'
+ * .text follows the file's (clCSModelInterface's inline destructor and Draw,
+ * then the list's constructor). Single-declaration C++ linkage
  * specifications keep the member definitions on the same no-cleanup parser
  * path as the C entry points.
  */
@@ -23,106 +23,52 @@
 
 #include "game/types/operator_new.h"
 
-#include "game/types/operator_new.h"
-
 #include "game/types/clCSModel.h"
 
-struct ListNodeBase {
-    ListNodeBase *prev;
-    ListNodeBase *next;
-};
-
-struct ListNode : ListNodeBase {
-    clCSModel *data;
-};
-
-struct ListBase {
-    struct iterator {
-        ListNodeBase *node;
-        iterator(ListNodeBase *n) : node(n) {}
-        iterator(const iterator &o) : node(o.node) {}
-        clCSModel *&operator*() const { return ((ListNode *)node)->data; }
-        iterator &operator++() {
-            node = node->next;
-            return *this;
-        }
-        bool operator!=(const iterator &o) const { return node != o.node; }
-    };
-    unsigned long count;
-    ListNodeBase end_;
-    ListBase();
-    ~ListBase() { clear(); }
-    iterator begin() { return iterator(end_.next); }
-    iterator end() { return iterator(&end_); }
-    bool empty() const { return count == 0; }
-    iterator erase(iterator first, iterator last);
-    iterator insert(iterator pos, clCSModel *const &value);
-    void clear() { erase(begin(), end()); }
-    void push_back(clCSModel *const &value) { insert(end(), value); }
-    void EraseFrom(ListNodeBase *e);
-};
-
-struct ListMid : ListBase {
-    ~ListMid() {}
-};
-
-struct PreviewList : ListMid {
-    PreviewList();
-    ~PreviewList();
-};
-
-struct CBase {
-    ListNodeBase *node;
-    CBase(ListNodeBase *n) : node(n) {}
-    CBase &operator++() {
-        node = node->next;
-        return *this;
-    }
-};
-
-struct CIter : CBase {
-    CIter(const ListBase::iterator &o) : CBase(o.node) {}
-    clCSModel *operator*() const { return ((ListNode *)node)->data; }
-    bool operator!=(const ListBase::iterator &o) const { return node != o.node; }
-};
+typedef std::list<clCSModelInterface *> PreviewList;
 
 struct PreviewLists {
     PreviewList lists[8];
-    PreviewLists() {
-        for (int i = 0; i < 8; i++) {
-            lists[i].clear();
-        }
-    }
-    ~PreviewLists() {}
+    PreviewLists();
+    ~PreviewLists();
     void clearAll() {
         for (int i = 0; i < 8; i++) {
             lists[i].clear();
         }
     }
+    void Add(clCSModelInterface *m, int layer) {
+        if (m && layer >= 0 && layer < 8) {
+            lists[layer].push_back(m);
+        }
+    }
     void RenderAll();
+    void Render(int i);
 };
 
 extern "C" { PreviewLists *g_previewLists; }
 
-static inline void RenderRange(CIter first, const ListBase::iterator &last) {
-    for (; first != last; ++first) {
-        (*first)->Draw();
-    }
+static inline void DrawRange(PreviewList::const_iterator first, PreviewList::iterator last) {
+    for (; first != last; ++first) (*first)->Draw();
 }
 
-inline void ListBase::EraseFrom(ListNodeBase *e) {
-    erase(ListBase::iterator(e->next), ListBase::iterator(e));
+inline void PreviewLists::Render(int i) {
+    if (i >= 0 && i < 8) {
+        if (!lists[i].empty()) {
+            DrawRange(lists[i].begin(), lists[i].end());
+            lists[i].clear();
+        }
+    }
 }
 
 inline void PreviewLists::RenderAll() {
     for (int i = 0; i < 8; i++) {
-        PreviewList &l = lists[i];
-        if (!l.empty()) {
-            RenderRange(l.begin(), l.end());
-            l.clear();
+        if (!lists[i].empty()) {
+            DrawRange(lists[i].begin(), lists[i].end());
+            lists[i].clear();
         }
     }
 }
+
 int PreviewModel_InitLists() {
     if (!g_previewLists) {
         g_previewLists = new PreviewLists;
@@ -147,13 +93,8 @@ extern "C" void PreviewModel_ClearLists() {
     }
 }
 
-extern "C" void PreviewModel_Queue(clCSModel *m, int layer) {
-    if (g_previewLists) {
-        clCSModel *v = m;
-        if (v && layer >= 0 && layer < 8) {
-            g_previewLists->lists[layer].push_back(v);
-        }
-    }
+extern "C" void PreviewModel_Queue(clCSModelInterface *m, int layer) {
+    if (g_previewLists) g_previewLists->Add(m, layer);
 }
 
 extern "C" void PreviewModel_RenderAll() {
@@ -161,20 +102,16 @@ extern "C" void PreviewModel_RenderAll() {
 }
 
 extern "C" void PreviewModel_RenderLayer(int layer) {
-    if (g_previewLists && layer >= 0 && layer < 8) {
-        PreviewList &l = g_previewLists->lists[layer];
-        if (!l.empty()) {
-            ListNodeBase *e = &l.end_;
-            CIter b = ListBase::iterator(e->next);
-            RenderRange(b, ListBase::iterator(e));
-            l.EraseFrom(e);
-        }
+    if (g_previewLists) g_previewLists->Render(layer);
+}
+
+PreviewLists::PreviewLists() {
+    for (int i = 0; i < 8; i++) {
+        lists[i].clear();
     }
 }
 
-#include "game/PreviewListCtor.h"
-
-extern "C++" PreviewList::~PreviewList() {}
+PreviewLists::~PreviewLists() {}
 
 /* A menu model from file, drawn with the shared orthographic camera and
  * preview light (both taken here, given back in the destructor). */

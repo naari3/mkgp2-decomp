@@ -1222,7 +1222,7 @@ void ItemWnd::ShowKart() {
     }
     }
     if (kartModel != 0) {
-        PreviewModel_Queue((clCSModel *)kartModel, 5);
+        PreviewModel_Queue(kartModel, 5);
     }
 }
 void ItemWnd::ShowViewUnlock() {

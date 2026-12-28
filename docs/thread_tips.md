@@ -15310,3 +15310,23 @@ in every order (90 forms, 4: isPlayer is loaded first).
 - Name only the steps whose code says what they do (a sub scene it creates,
   the text it draws, a fade in or out). The rest keep their numbers. For
   example, MenuFactoryId names the menuFactory steps that make a sub scene.
+
+## A function the linker drops can decide where a weak function stands (12-28)
+
+clCSModel.cpp had its own three-level list class because the real
+`std::list<clCSModelInterface *>` gave every function but put the list's
+implicit destructor in the wrong place. A compiler-made destructor is
+generated right behind its first user, and with `-inline deferred` the users
+are generated from the last function of the file to the first. The target has
+it ahead of the last C function, so its first user stood behind that function
+in the source and is not in the image: `PreviewLists::PreviewLists()` and
+`~PreviewLists()` are ordinary functions defined there. Every call to them is
+expanded (automatic inlining) and the linker drops the two copies. The extab
+order of the list's constructor gives their order. So before writing a stand-in
+container because of a destructor's address, try the owner's constructor and
+destructor as ordinary functions at the place the address names.
+
+Two forms that came with it: a parameter copied to a local for no reason
+(`T *v = m; push_back(v);`) was the parameter of an expanded member function,
+and `lists[i]` spelled out in a member gives the address of the list's end
+node once where a reference to the list computes it twice.

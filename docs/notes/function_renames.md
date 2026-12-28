@@ -5405,3 +5405,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `DbgScene_DrawTexturedQuad` -> `PaletteSet::DrawTexturedQuad` (0x800D2850, DbgMenu.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `clModel_ListAppend` -> `clModel::Append` (mapobject.cpp, 0x8017BC24): member instead of a free function taking the list head.
+
+- 2026-12-28 fakematch thread: clCSModel.cpp's preview layers are `std::list<clCSModelInterface *>`; the hand-written ListBase/ListMid/PreviewList are gone, `__ct__11PreviewListFv` / `__dt__11PreviewListFv` (0x8013DD08, 0x8013D8C8) are the list's own constructor and destructor, and `PreviewModel_Queue` takes a `clCSModelInterface *`.

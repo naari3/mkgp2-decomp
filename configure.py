@@ -848,7 +848,7 @@ config.libs = [
         "progress_category": "game",
         "objects": [
             Object(Matching, "game/csAnim.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/clCSModel.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            MslObject(Matching, "game/clCSModel.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clCSPartsPedal.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PreviewLight.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/CourseTables.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
