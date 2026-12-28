@@ -436,7 +436,7 @@ public:
         if (flags & 1) {
             PreviewModel_InitLists();
             stCSItemData *v = Item_GetDisplayXform(item);
-            model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
+            model = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
             model->SetScreenPos(114.0f, 358.0f);
             model->SetPos(0.02f * v->pos.x, 0.02f * v->pos.y, 0.02f * v->pos.z);

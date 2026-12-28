@@ -1831,7 +1831,7 @@ inline void ItemWnd::LoadItem() {
         delete itemModel;
         itemModel = 0;
     }
-    itemModel = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+    itemModel = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
     itemModel->SetScreenScale(0.0f, 1.0f);
     itemModel->SetScreenPos(200.0f, 262.0f);
     itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);

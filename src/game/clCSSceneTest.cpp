@@ -291,7 +291,7 @@ public:
         if (p->rot.z < 0.0f) p->rot.z += 360.0f;
         if (p->rot.z >= 360.0f) p->rot.z -= 360.0f;
         if (!model) {
-            model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
+            model = new clCSModel(ItemRes_GetModelPathByKey(item), 1);
             model->SetScreenScale(0.0f, 1.0f);
         }
         if (model) {

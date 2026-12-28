@@ -104,7 +104,7 @@ ItemShowcase::ItemShowcase(int t) {
         pair->SetAlpha(alpha);
     } else {
         stCSItemData *xf = Item_GetDisplayXform(id);
-        model = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+        model = new clCSModel(ItemRes_GetModelPathByKey(itemId), 1);
         model->SetScreenScale(0.0f, 1.0f);
         model->SetScreenPos(320.0f, 150.0f);
         model->SetPos(0.028f * xf->pos.x, 0.028f * xf->pos.y, 0.028f * xf->pos.z);
