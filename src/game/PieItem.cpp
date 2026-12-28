@@ -58,6 +58,9 @@ extern "C" void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *conte
 extern "C" void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context);
 extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context);
 
+/* The pie's tick: thrown and locking on, then its reaction (back to the
+ * hand after a hit, spin down at a wall, circle back when pushed, else fall
+ * and recover). */
 extern "C" void PieItem_Tick(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {

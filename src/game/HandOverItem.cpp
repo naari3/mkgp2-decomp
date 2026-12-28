@@ -54,6 +54,10 @@ void HandOverItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand until used; then it floats by the kart (600 frames, 780 for
+ * the long one; an older hand of the same kart gives up) looking for a kart
+ * within 70 and 45 degrees ahead. Found, it reaches out, takes that kart's
+ * item (sound 0xB1, a hit), and brings it back to the user's hand. */
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
     float inv[4][4];

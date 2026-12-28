@@ -221,6 +221,9 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     return 0;
 }
 
+/* How an item meets this kart: blocked while unhittable, already hit or
+ * shielded, deflected by the reflecting shield, passed through while a
+ * ghost (ITEMFX_REIKONKA), else hit. */
 inline int KartDriver::CheckItemCollision() {
     ItemEffectBus *st = itemBus;
 

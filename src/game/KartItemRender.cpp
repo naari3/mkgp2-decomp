@@ -553,6 +553,9 @@ KartVisual::~KartVisual() {
 
 extern "C" {
 
+/* Visual state 1's extra TEV stage: takes the texture channel the
+ * character's colour lies in (red, green or blue by character) as grey and
+ * adds teal (0, 0x80, 0x80) to the colour so far. */
 void KartItem_RenderCb_Mode1_Post(GXTevStageID stage, unsigned int channel) {
     static const GXColor color = { 0x00, 0x80, 0x80, 0x00 };
 

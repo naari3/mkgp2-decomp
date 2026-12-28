@@ -45,6 +45,8 @@ struct DrawEffect;
 
 void ItemHitFlash_PartTick(DrawEffect *self);
 
+/* Splits a hit flash (green, red or bio bank by type) into its parts, one
+ * effect per resource of the bank's three roles, and frees itself. */
 void ItemHitFlash_Spawn(DrawEffect *self) {
     int bank, role, slot;
     DrawEffect *child;
@@ -76,6 +78,8 @@ void ItemHitFlash_Spawn(DrawEffect *self) {
     self->Free();
 }
 
+/* One part of a hit flash: runs its scale and alpha keys (delayed by its
+ * slot) for 30 frames, kept at its offset from the kart it hit. */
 void ItemHitFlash_PartTick(DrawEffect *self) {
     Vec parent, delta;
     float t0, t1, t2, s0, s1, s2, a0, a1, a2, phase, blend;

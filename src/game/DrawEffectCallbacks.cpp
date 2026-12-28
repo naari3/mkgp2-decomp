@@ -347,6 +347,8 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     }
 }
 
+/* The shell hit flash: grows (size 1.5, 3 or 4.5 by flags[0]) and fades
+ * over 10 frames. */
 void DrawEffect_ShellHit_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
