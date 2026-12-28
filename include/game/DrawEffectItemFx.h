@@ -28,12 +28,12 @@ extern "C" {
 
 void DrawEffect_Cb_ItemBoxBurstSpawner(struct DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(struct DrawEffect *self);
-void DrawEffect_Cb_KartShadow_TwoSlot(struct DrawEffect *self);
+void DrawEffect_Cb_DengekiStickGlow_Init(struct DrawEffect *self);
 void DrawEffect_Cb_ImpactRingSource_Init(struct DrawEffect *self);
 void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *self);
-void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *self, Vec origin, float speed, float alpha);
+void DrawEffect_UVScroll_FollowItem(struct DrawEffect *self, Vec origin, float speed, float alpha);
 void DrawEffect_ImpactRingSource_FollowItem(struct DrawEffect *self, float (*mtx)[4]);
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(struct DrawEffect *self, float (*mtx)[4], float alpha);
+void DrawEffect_DengekiStickGlow_FollowItem(struct DrawEffect *self, float (*mtx)[4], float alpha);
 void Effect_Burst_Res8F_Update(struct DrawEffect *effect);
 void Effect_Explosion_Compound_Update(struct DrawEffect *effect);
 void Effect_KartAttach_Res59_Update(struct DrawEffect *effect);

@@ -1497,7 +1497,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
             SpriteSlot_SetJointScaleByName(&self->sprite, "item_chn96_joint", 1.5f, 1.6f, 1.0f);
         }
         if (self->kind == ITEM_DENGEKI_STICK) {
-            w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_KartShadow_TwoSlot);
+            w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_DengekiStickGlow_Init);
             w->seCh = -1;
         }
         w->timers[0] = 0;
@@ -1597,9 +1597,9 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
-            DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, self->sprite.alpha);
+            DrawEffect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, self->sprite.alpha);
         } else {
-            DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, 0.0f);
+            DrawEffect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, 0.0f);
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {

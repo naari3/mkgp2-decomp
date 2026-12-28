@@ -32,7 +32,7 @@ struct SpriteSlot;
 #include "game/types/math_fns.h"
 
 /* DrawEffectItemFx.h declares these two, but it gives
- * DrawEffect_KartImpactRing_AdvanceByVfxDelta the pointer form, against this
+ * DrawEffect_UVScroll_FollowItem the pointer form, against this
  * unit's by-value view further down. */
 #include "game/DrawEffectItemFx.h"
 #include "game/BananaTriple.h"
@@ -405,9 +405,9 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
     if (*(signed char *)&item->sprite.animated) {
-        DrawEffect_KartImpactRing_AdvanceByVfxDelta(state->effect, item->position, item->scale, item->sprite.alpha);
+        DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {
-        DrawEffect_KartImpactRing_AdvanceByVfxDelta(state->effect, item->position, item->scale, 0.0f);
+        DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, 0.0f);
     }
     if (state->timers[0]) state->timers[0]--;
     if (state->timers[1]) state->timers[1]--;

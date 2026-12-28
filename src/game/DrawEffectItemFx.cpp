@@ -123,7 +123,10 @@ void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self)
     }
 }
 
-void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, Vec origin, float speed, float alpha)
+/* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
+ * its DrawEffect_Cb_UVScroll_Tick effect: places it between the item and
+ * the camera, scales it and fades it in. */
+void DrawEffect_UVScroll_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha)
 {
     Vec delta;
     Vec pos;
@@ -388,7 +391,11 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
+/* The electric stick's effect (ItemObject_Tick_DispatchShellGroup): two
+ * hidden matrix-driven children (resources 0x29 and 0x28) that
+ * DrawEffect_DengekiStickGlow_FollowItem turns toward the camera on the
+ * item's matrix each frame. */
+void DrawEffect_Cb_DengekiStickGlow_Init(DrawEffect *self)
 {
     DrawEffectWork *links = &self->work;
     int i;
@@ -422,7 +429,7 @@ void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
     }
 }
 
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, float (*mtx)[4], float alpha)
+void DrawEffect_DengekiStickGlow_FollowItem(DrawEffect *self, float (*mtx)[4], float alpha)
 {
     float m[4][4];
     float inv[4][4];
