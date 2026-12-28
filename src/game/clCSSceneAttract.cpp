@@ -2516,7 +2516,7 @@ inline unsigned char clCSPartsSales::IsDone() {
 }
 /* push_back, written out: list<SprInst>::push_back is only instantiated
  * after Draw is compiled, too late to be expanded in it. */
-static inline void SprList_PushBack(std::list<SprInst> *l, SprInst *h) {
+static void SprList_PushBack(std::list<SprInst> *l, SprInst *h) {
     l->insert(l->end(), *h);
 }
 
