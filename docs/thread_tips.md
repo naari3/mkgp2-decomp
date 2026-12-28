@@ -15061,8 +15061,14 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
   KartDriver::GetItemBus() was found (KartVisual, car, CoinSystem,
   clEnemyThink all want it).
 - Still written out: the quaternion to matrix steps in KartMovement::ApplyYaw
-  (62 lines differ at best with SetRotation) and in CarBodyDamage's
-  ItemEffectImpact_TryArmInit (f29/f30/f31 rotate).
+  and in CarBodyDamage's ItemEffectImpact_TryArmInit (f29/f30/f31 rotate).
+  ApplyYaw's best natural form (14:46Z): `float angle = target.Cross(direction)`,
+  a Quatc member that loads az, ay, ax, scales each in place and stores x, y,
+  z, w, then `rotation.SetRotation(q.X(), q.Y(), q.Z(), q.W())` with four float
+  parameters and getters that return double. Only registers differ then: angle
+  is f31, wanted f28, and the three loads use the products' registers. The
+  getters must return double (float ones reload q from the stack); with a
+  `const Quatc &` parameter it is the same as with float getters.
 - The out-of-line functions behind KartMovement.cpp are these members:
   0x8019E9C0 Vec3c::Cross, 0x8019EA08 Length, 0x8019EA8C Normalize,
   0x8019EB9C Matrix44::TransformPoint, 0x8019EC18 RotateY. PhysicsStep calls
