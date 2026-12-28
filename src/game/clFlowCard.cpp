@@ -30,7 +30,7 @@
 
 #include "game/types/operator_new.h"
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 
@@ -68,7 +68,8 @@ struct TextManager;
 #include "game/types/clTimerDisp.h"
 
 extern "C" {
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/clFlowItem.h"
 
 #include "game/Debug.h"

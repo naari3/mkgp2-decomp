@@ -275,7 +275,7 @@ extern "C" {
 /* The destructor deletes the kart, the tires,
  * the driver and the part models. */
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 extern "C++" KartPreview::~KartPreview()
 {

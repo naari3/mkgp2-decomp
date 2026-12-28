@@ -70,7 +70,7 @@ extern void AcError_LogIfError(int sock, int err);
 
 #include "game/types/NamCam.h"
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 
 /* Shut the NAM camera down synchronously: keep drawing frames until the
@@ -95,7 +95,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, 
                                   unsigned char alpha);
 
 int NamCam_Init(void) {
-    g_namCam = (NamCam *)Alloc(sizeof(NamCam));
+    g_namCam = new NamCam;
     g_namCam->sock.family = 2;
     g_namCam->sock.port = 0x50;
     g_namCam->sock.addr = acInetAddr(PcbIdToIpString(0));
@@ -145,7 +145,7 @@ int NamCam_End(void) {
             }
         }
     }
-    MemoryManager_TimedFree(g_namCam);
+    delete g_namCam;
     g_namCam = 0;
     return 1;
 }
@@ -161,7 +161,7 @@ extern "C" int NamCam_PollEnd(void)
     NamCam_PollImage(&handle, 0);
     g_namCam->sock.countdown--;
     if (g_namCam->sock.countdown <= 0) {
-        MemoryManager_TimedFree(g_namCam);
+        delete g_namCam;
         g_namCam = 0;
         return 1;
     }
@@ -174,7 +174,7 @@ extern "C" int NamCam_PollEnd(void)
         break;
     case 1:
         if (g_namCam->sock.state == NAMCAM_SOCK_OPEN) {
-            MemoryManager_TimedFree(g_namCam);
+            delete g_namCam;
             g_namCam = 0;
             return 1;
         }

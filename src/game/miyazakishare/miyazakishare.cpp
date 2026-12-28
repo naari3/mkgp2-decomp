@@ -811,17 +811,8 @@ struct HSD_JObj;
 struct HSD_PObj;
 unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 
-/* LUT_Sin12Bit
- *
- * 0x80186998 (size 0x30). 12-bit indexed lookup into a 4096-entry float
- * sine LUT. The input angle is scaled, truncated to int (fctiwz + stfd /
- * lwz idiom for single-precision casts under CW 1.3.2), masked to 12 bits,
- * and used to index the table.
- *
- * Has extab/extabindex entry (large-frame flag from the stack-allocated
- * fctiwz scratch slot), so wrap with #pragma exceptions on / reset to let
- * CW auto-emit the singleton extab + extabindex entries (one each).
- */
+/* The sine and cosine of an angle in degrees, from the 4096-entry table
+ * (0x80186998). */
 float LUT_Sin12Bit(float angle) {
     return g_sinLut[(int)(11.377778f * angle) & 0xFFF];
 }
@@ -962,7 +953,7 @@ unsigned char DList_GetWorldQuad(HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *cor
         return 0;
     }
     while (p < end) {
-        size = CmdSize__Faces(p);
+        size = DListCmdSize(p);
         if (size) {
             p += size;
             continue;
@@ -1038,7 +1029,7 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
         return 0;
     }
     while (p < end) {
-        size = CmdSize__Faces(p);
+        size = DListCmdSize(p);
         if (size) {
             p += size;
             continue;
@@ -1380,7 +1371,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
             return 0;
         }
         while (p < end) {
-            size = CmdSize__Bounds(p);
+            size = DListCmdSize(p);
             if (size) {
                 p += size;
                 continue;
@@ -1423,7 +1414,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
             return 0;
         }
         while (p < end) {
-            size = CmdSize__Bounds(p);
+            size = DListCmdSize(p);
             if (size) {
                 p += size;
                 continue;
@@ -1808,17 +1799,6 @@ extern "C" {
 
 /* ---- DebugDrawMObj (0x80181790..0x80182684) ---- */
 }
-/* LUT_Sin12Bit
- *
- * 0x80186998 (size 0x30). 12-bit indexed lookup into a 4096-entry float
- * sine LUT. The input angle is scaled, truncated to int (fctiwz + stfd /
- * lwz idiom for single-precision casts under CW 1.3.2), masked to 12 bits,
- * and used to index the table.
- *
- * Has extab/extabindex entry (large-frame flag from the stack-allocated
- * fctiwz scratch slot), so wrap with #pragma exceptions on / reset to let
- * CW auto-emit the singleton extab + extabindex entries (one each).
- */
 
 /* The AdjustColorMObj material class (an HSD_MObj subclass with a constant
  * colour of its own) and the helpers that install it and set its alpha over

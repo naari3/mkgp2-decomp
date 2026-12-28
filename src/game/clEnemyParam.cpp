@@ -12,16 +12,12 @@
 
 extern "C" {
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
-struct clEnemyParam4Player {
-    unsigned char dummy;
-
-    clEnemyParam4Player() {
-        DebugPrintf("clEnemyParam4Player _ct\n");
-    }
-};
+inline clEnemyParam4Player::clEnemyParam4Player() {
+    DebugPrintf("clEnemyParam4Player _ct\n");
+}
 
 extern "C" {
 clEnemyParam *g_clEnemyParam;
@@ -471,8 +467,8 @@ float LateralOffset_GetMagnitude(int kart) {
     return 0.0f;
 }
 
-/* clEnemyParam4Player (the name is in its _ct/_dt debug strings): per-course
- * enemy tuning for GP, indexed by cup, cc class and round. */
+/* clEnemyParam4Player: per-course enemy tuning for GP, indexed by cup, cc
+ * class and round. */
 
 
 static inline int CourseTuning_Index(void) {
@@ -491,7 +487,7 @@ static inline const AICourseTuning *CourseTuning_Get(void) {
     return 0;
 }
 
-int clEnemyParam4Player_GetHitPenaltyFrames(clEnemyParam4Player *self) {
+int clEnemyParam4Player::GetHitPenaltyFrames() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
@@ -502,7 +498,7 @@ int clEnemyParam4Player_GetHitPenaltyFrames(clEnemyParam4Player *self) {
     return t->hitFrames;
 }
 
-float clEnemyParam4Player_GetHitPenalty(clEnemyParam4Player *self) {
+float clEnemyParam4Player::GetHitPenalty() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0.0f;
@@ -513,7 +509,7 @@ float clEnemyParam4Player_GetHitPenalty(clEnemyParam4Player *self) {
     return t->hitPenalty;
 }
 
-int clEnemyParam4Player_GetBonkPenaltyFrames(clEnemyParam4Player *self) {
+int clEnemyParam4Player::GetBonkPenaltyFrames() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
@@ -524,7 +520,7 @@ int clEnemyParam4Player_GetBonkPenaltyFrames(clEnemyParam4Player *self) {
     return t->bonkFrames;
 }
 
-float clEnemyParam4Player_GetBonkPenalty(clEnemyParam4Player *self) {
+float clEnemyParam4Player::GetBonkPenalty() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0.0f;
@@ -535,7 +531,7 @@ float clEnemyParam4Player_GetBonkPenalty(clEnemyParam4Player *self) {
     return t->bonkPenalty;
 }
 
-float clEnemyParam4Player_GetTrailGap(clEnemyParam4Player *self) {
+float clEnemyParam4Player::GetTrailGap() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->trailGap;
@@ -543,7 +539,7 @@ float clEnemyParam4Player_GetTrailGap(clEnemyParam4Player *self) {
     return 0.0f;
 }
 
-float clEnemyParam4Player_GetBrakePenalty(clEnemyParam4Player *self) {
+float clEnemyParam4Player::GetBrakePenalty() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->brakePenalty;
@@ -551,7 +547,7 @@ float clEnemyParam4Player_GetBrakePenalty(clEnemyParam4Player *self) {
     return 0.0f;
 }
 
-float clEnemyParam4Player_GetLeadGap(clEnemyParam4Player *self) {
+float clEnemyParam4Player::GetLeadGap() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->leadGap;
@@ -559,7 +555,7 @@ float clEnemyParam4Player_GetLeadGap(clEnemyParam4Player *self) {
     return 0.0f;
 }
 
-float clEnemyParam4Player_GetBoostBonus(clEnemyParam4Player *self) {
+float clEnemyParam4Player::GetBoostBonus() {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->boostBonus;
@@ -573,11 +569,11 @@ extern "C" {
 static inline void Delete4PlayerSingleton(void *p) {
     if (p != 0) {
         DebugPrintf("clEnemyParam4Player _dt\n");
-        MemoryManager_TimedFree(p);
+        delete p;
     }
 }
 
-void clEnemyParam4Player_Release(void) {
+void clEnemyParam4Player::Release(void) {
     if (g_enemyParam4Player != 0) {
         Delete4PlayerSingleton(g_enemyParam4Player);
     }
@@ -585,7 +581,7 @@ void clEnemyParam4Player_Release(void) {
 }
 }
 
-extern "C" clEnemyParam4Player *clEnemyParam4Player_Get(void) {
+clEnemyParam4Player *clEnemyParam4Player::Get(void) {
     if (g_enemyParam4Player == 0) {
         g_enemyParam4Player = new clEnemyParam4Player;
     }
@@ -3808,7 +3804,7 @@ extern "C" {
 static inline void DeleteEnemyParamSingleton(void *p) {
     if (p != 0) {
         DebugPrintf("clEnemyParam _dt\n");
-        MemoryManager_TimedFree(p);
+        delete p;
     }
 }
 
@@ -3827,9 +3823,8 @@ void clEnemyParam_Release(void) {
  * first call it creates the 0x18-byte object (six slots, all -1) and
  * stores it in g_clEnemyParam (.sbss); it returns the slot array.
  *
- * The extab entry (a DELETEPOINTER cleanup with MemoryManager_TimedFree
- * over the constructor) is the compiler's for `new clEnemyParam` (global
- * operator new/delete are Alloc and MemoryManager_TimedFree).
+ * The extab entry (a DELETEPOINTER cleanup with operator delete
+ * over the constructor) is the compiler's for `new clEnemyParam`.
  */
 
 inline clEnemyParam::clEnemyParam() {

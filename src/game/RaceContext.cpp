@@ -262,7 +262,7 @@ void RaceContext_ClearSlots(RaceContextSlot *slots) {
  * and constructor are the RaceContextArray members; the slot's are at the
  * end of this file. */
 #include "game/types/RaceContextArray.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 RaceContextArray::~RaceContextArray() {}
 

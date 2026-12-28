@@ -8,9 +8,10 @@
 extern "C" {
 extern const char lbl_80369C94[], lbl_80369CCC[];
 extern struct ItemSelect *g_itemSelects[4];
-extern clLineManager *g_courseData; /* PathCursor.h has it too; its inlines clash with this unit's PSVECMag */
+#include "game/types/teSingleton.h"
+class clLineManager;
 void DebugPrintf(const char *, ...);
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 void SceneFlow_SetPlayDemoActive(unsigned char flag);
 #include "game/clGame.h"
 void CoinSystem_Shutdown();

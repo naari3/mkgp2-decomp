@@ -66,7 +66,7 @@ clMnCardRenew::~clMnCardRenew() {
 }
 
 void clMnCardRenew::Select() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     int oldCursor = this->cursor;
     this->cursor += in->dir;
     int cursor = this->cursor;
@@ -173,7 +173,7 @@ void clMnCardRenew::ChooseNo() {
 }
 
 void clMnCardRenew::Eject() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
     case SUB_EJECT_START:
         if ((unsigned char)(this->text->state == FlowPanel::STATE_CLOSED) == 1) {
@@ -225,7 +225,7 @@ void clMnCardRenew::Eject() {
 }
 
 void clMnCardRenew::Create() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
     case SUB_SAVE_START:
         if (this->text->state == FlowPanel::STATE_CLOSED) {
@@ -295,7 +295,7 @@ void clMnCardRenew::Create() {
 }
 
 void clMnCardRenew::Update() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == 1;
     int oldState = this->state;
     if (oldState != STATE_INTRO_WAIT && oldState != STATE_EJECT) {

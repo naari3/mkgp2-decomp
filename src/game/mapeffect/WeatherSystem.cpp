@@ -19,11 +19,6 @@
 #include "game/types/KartDriver.h"
 extern "C" {
 #include "game/KartItem.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-/* SDK prototypes written here, not game/types/mtx_fns.h: PSMTXCopy is fed
- * KartDriver::GetKartRootMtx, which returns float * (tried 2026-12-27). */
 #include "game/StrPcbDevice.h"
 
 #include "game/clGame.h"
@@ -42,7 +37,7 @@ static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 #include "game/clsound/ClSound.h"
 #include "game/mapeffect/WeatherSystem.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 /* RaceSound::Command's commands, one per wrapper below. */
 enum RaceSoundCommand {

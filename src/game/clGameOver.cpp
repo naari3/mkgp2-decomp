@@ -24,7 +24,7 @@ struct InputManager;
 #include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-#include "game/singleton/RankLog.h"
+class clRankLog;
 #include "game/MenuInputEnable.h"
 #include "game/PlayStats.h"
 #include "game/types/mem_fns.h"
@@ -39,7 +39,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     ProcessSystemTick(0);
     clButtonLamp_GetInstance()->SetLamp0(1);
     clButtonLamp_GetInstance()->SetLamp1(0);
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     sprite = new Sprite(0x147, 1, 0);
@@ -73,8 +73,8 @@ clGameOver::~clGameOver() {
     SetKartVariant(0);
     g_gameMode = GAMEMODE_GP;
     CardSession_Reset();
-    if (RankLog_Get()) {
-        (RankLog_Get())->Reset();
+    if (teSingleton<clRankLog>::GetInstance()) {
+        (teSingleton<clRankLog>::GetInstance())->Reset();
     }
     g_pendingEnding = -1;
     g_cc150RaceCount = 0;

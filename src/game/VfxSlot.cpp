@@ -4,7 +4,8 @@
 #include "game/ItemModelTables.h"
 #include "game/SpriteSlot.h"
 #include "game/MathLib.h"
-#include "game/singleton/DrawManager.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 struct cLNormal3DWrap_Slot;
 #include "game/types/cLNormal3DWrap_Slot.h"
@@ -114,7 +115,6 @@ void VfxSlot_Release(VfxSlot *self) {
 /* Queue a visible VFX slot for sorted drawing at its joint (or fixed)
  * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
 
-#include "game/singleton/DrawManager.h"
 void VfxSlot_Render(VfxSlot *self);
 #include "game/clDrawManager.h"
 
@@ -134,11 +134,11 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
         Vec3_Copy(&pos, &self->fixedPos);
     }
     if (!(*(signed char *)&self->active & 1)) { /* the flags byte is read signed here */
-        DrawManager_Get()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z,
-                                                0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render,
+                                                                        self, pos.x, pos.y, pos.z, 0.0f);
     } else {
-        DrawManager_Get()->AddSorted_NoDepthBias((void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z,
-                                                 0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((void (*)(void *))VfxSlot_Render,
+                                                                         self, pos.x, pos.y, pos.z, 0.0f);
     }
 }
 

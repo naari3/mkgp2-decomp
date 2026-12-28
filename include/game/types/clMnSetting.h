@@ -65,6 +65,7 @@ struct clMnSetting : clMnCardInfo {
         items[2] = 0x32;
     }
     virtual ~clMnSetting();
+    void SetCup(int value);  /* defined in UISeHelpers.cpp */
 };
 
 #endif

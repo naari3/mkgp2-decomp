@@ -7,7 +7,7 @@
 #include "game/types/TextManager.h"
 
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 
 

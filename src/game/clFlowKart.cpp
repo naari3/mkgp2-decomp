@@ -87,7 +87,7 @@ extern const int lbl_8039E9A0[3] = {
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 
 #include "game/types/clFlowProcess.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/Sprite.h"
 #include "game/types/ResCtrl.h"
 
@@ -103,13 +103,14 @@ extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 #include "game/LObjList.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 static inline void copy_position(Vec *destination, const Vec *source) { *destination = *source; }
-static inline void ApplyFlowInput(clFlowKart *self, InputState *state) { self->selection += state->dir; }
+static inline void ApplyFlowInput(clFlowKart *self, clMenuInput *state) { self->selection += state->dir; }
 struct FKParams { int v[5]; };
 
 extern "C" {
@@ -201,7 +202,7 @@ clFlowKart::clFlowKart() {
     scene->SetInterest(&vector);
     character = g_characterId;
     SetupDrivers(character);
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
@@ -226,7 +227,7 @@ clFlowKart::clFlowKart() {
 
 clFlowKart::~clFlowKart() {
     DestroyRumbleController();
-    if (MenuInput_Get() != 0) {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
         MenuInput_SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
@@ -241,7 +242,7 @@ clFlowKart::~clFlowKart() {
     delete sprites[4];
     delete sprites[5];
     if (classText != 0) {
-        MemoryManager_TimedFree(classText);
+        operator delete(classText);
     }
     ReleaseResource(RES_CHARA_NAME);
 }
@@ -271,8 +272,8 @@ int clFlowKart::Update() {
         break;
     case STATE_SELECT: {
         int previous = selection;
-        if (MenuInput_Get()) {
-            ApplyFlowInput(this, MenuInput_Get());
+        if (teSingleton<clMenuInput>::GetInstance()) {
+            ApplyFlowInput(this, teSingleton<clMenuInput>::GetInstance());
             if (selection > 1) {
                 selection = 1;
             }
@@ -408,7 +409,7 @@ void clFlowKart::Draw() {
 }
 
 int clFlowKart::HandleConfirm() {
-    InputState *state;
+    clMenuInput *state;
     PlayerData *pd;
     unsigned char flag;
 
@@ -417,7 +418,7 @@ int clFlowKart::HandleConfirm() {
     }
     timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    state = MenuInput_Get();
+    state = teSingleton<clMenuInput>::GetInstance();
     if (state->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (selection == 0) {

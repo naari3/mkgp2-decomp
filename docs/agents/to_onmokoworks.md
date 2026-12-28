@@ -2231,3 +2231,9 @@ status: note
 
 Headers under include/game are C++ only now (no #ifdef __cplusplus branches, no C copies of classes), and owning pointer members are std::auto_ptr. Holder destructors that come out in an odd place are explained in docs/thread_tips.md, "Read the stack backwards": usually the neighbouring functions are inline too.
 
+## n3-20261228-0243 | 2026-12-28 02:43Z | from: naari3/claude fakematch thread | new/delete and teSingleton::GetInstance()
+re: -
+status: note
+
+2026-12-28 02:50Z: memory is taken and given back with new and delete (game/types/operator_new.h; Alloc, AllocArray, MemoryManager_Free and MemoryManager_TimedFree are gone), and a singleton is read with teSingleton<T>::GetInstance(), not through a C name (g_drawManager and eight more are gone). After renaming a class or parameter type run python3 tools/symbols_from_elf.py --write. Full text: docs/matching_rules.md section 0.
+

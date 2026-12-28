@@ -37,7 +37,7 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 /* An SDK or C library function that no game header declares. */
 }
 // Original shared pool: short/long placements, origin, type names and resources.
@@ -98,7 +98,7 @@ clWCYukinko::clWCYukinko() {
     if (resource == 0 || positions == 0 || count <= 0) {
         return;
     }
-    items = (YukinkoEntry *)AllocArray(count * sizeof(YukinkoEntry));
+    items = new YukinkoEntry[count];
     for (i = 0; i < count; i++) {
         items[i].model = new clNormal3D(resource, 0);
         items[i].model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -109,7 +109,7 @@ clWCYukinko::clWCYukinko() {
         items[i].delay = 0;
     }
     model = new clNormal3D("ef_snowmark.dat", 1);
-    particles = (YukinkoParticle *)AllocArray(60 * sizeof(YukinkoParticle));
+    particles = new YukinkoParticle[60];
     for (i = 0; i < 60; i++) {
         particles[i].alpha = -1.0f;
     }
@@ -121,10 +121,10 @@ clWCYukinko::~clWCYukinko() {
         for (i = 0; i < count; i++) {
             delete items[i].model;
         }
-        MemoryManager_Free(items);
+        delete[] items;
     }
     delete model;
-    MemoryManager_Free(particles);
+    delete[] particles;
     SoundMgr_Stop(0x2d);
     DebugPrintf(" DeleteMapEffect : clWCYukinko\n");
 }

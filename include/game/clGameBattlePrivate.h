@@ -14,9 +14,10 @@
 #include "game/RaceContext.h"
 
 extern "C" {
-extern struct clScreenEffect *g_screenEffect;
+#include "game/types/teSingleton.h"
+class clScreenEffect;
 #include "game/PathCursor.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 void SceneFlow_SetPlayDemoActive(unsigned char flag);
 #include "game/clGame.h"
 void HSD_FObjForceLinearInterp(int);

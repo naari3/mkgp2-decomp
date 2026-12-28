@@ -21,7 +21,7 @@
 #include "game/types/cLNormal3DWrap_Slot.h"
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
 #include "game/types/mtx_fns.h"
 

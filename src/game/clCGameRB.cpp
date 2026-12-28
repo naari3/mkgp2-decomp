@@ -596,7 +596,7 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 void clCGameRB::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            SINGLETON_INSTANCE(g_drawManager)->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
@@ -604,21 +604,21 @@ void clCGameRB::Draw() {
             environment->RenderSubsystemPass2_Timed();
             rival->car->Render(0);
             ItemObjectManager_Render();
-            clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
+            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
-            SINGLETON_INSTANCE(g_drawManager)->Dispatch();
+            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
+            teSingleton<clDrawManager>::GetInstance()->Dispatch();
             environment->RenderSubsystemPass4_Timed();
-            SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_IRIS);
-            SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_SHAKE);
-            SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_ROULETTE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        SINGLETON_INSTANCE(g_screenEffect)->RenderPass(SCREENFX_FADE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7F);
     }
 }
@@ -715,7 +715,7 @@ int clCGameRB::Update() {
     SprSlot_ClearAll();
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
-    SINGLETON_INSTANCE(g_screenEffect)->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrames == 0) {
             if (won) {
@@ -735,7 +735,7 @@ int clCGameRB::Update() {
         }
         resultFrames++;
     }
-    clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
+    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
     if (g_raceSound) {
         g_raceSound->Update();
     }
@@ -1238,12 +1238,13 @@ extern "C++" float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 
-extern class clLineManager *g_courseData;
+#include "game/types/teSingleton.h"
+class clLineManager;
 extern clObjCollChecker *g_objCollChecker;
 
 /* --- native C++ island (deleting-destructor shape, see clCGamePC.cpp) --- */
@@ -1283,9 +1284,9 @@ static inline void RRDestroyRival(RIRival *rival) {
         }
         delete rival->car;
         if (rival->follower) {
-            MemoryManager_TimedFree(rival->follower);
+            delete rival->follower;
         }
-        MemoryManager_TimedFree(rival);
+        delete rival;
     }
 }
 
@@ -1317,10 +1318,10 @@ clCGameRB::~clCGameRB() {
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete g_courseData;
-        g_courseData = 0;
-        delete g_drawManager;
-        g_drawManager = 0;
+        delete teSingleton<clLineManager>::ms_instance;
+        teSingleton<clLineManager>::ms_instance = 0;
+        delete teSingleton<clDrawManager>::ms_instance;
+        teSingleton<clDrawManager>::ms_instance = 0;
     }
 }
 extern "C" {

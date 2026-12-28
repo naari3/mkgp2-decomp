@@ -9,7 +9,7 @@
 
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 inline ZoneTable::~ZoneTable() {
@@ -20,7 +20,7 @@ inline ZoneTable::~ZoneTable() {
                 items[i] = 0;
             }
         }
-        MemoryManager_Free(items);
+        delete[] items;
     }
     items = 0;
     count = 0;
@@ -129,14 +129,14 @@ ZoneTable::ZoneTable() {
     case CUP_DK:
         if (g_longRoundFlag == 1) {
             count = 1;
-            items = (ZoneVolume **)AllocArray(4);
+            items = new ZoneVolume *[1];
             items[0] = new ZoneVolume(sDKLongZones, 7);
         }
         break;
     case CUP_PC:
         if (g_longRoundFlag == 1) {
             count = 6;
-            items = (ZoneVolume **)AllocArray(24);
+            items = new ZoneVolume *[6];
             items[0] = new ZoneVolume(sPCLongZones1, 10);
             items[1] = new ZoneVolume(sPCLongZones2, 10);
             items[2] = new ZoneVolume(sPCLongZones3, 4);
@@ -148,14 +148,14 @@ ZoneTable::ZoneTable() {
     case CUP_KP:
         if (g_longRoundFlag == 1) {
             count = 2;
-            items = (ZoneVolume **)AllocArray(8);
+            items = new ZoneVolume *[2];
             items[0] = new ZoneVolume(sKPLongZones1, 1);
             items[1] = new ZoneVolume(sKPLongZones2, 1);
         }
         break;
     case CUP_RB:
         count = 2;
-        items = (ZoneVolume **)AllocArray(8);
+        items = new ZoneVolume *[2];
         items[0] = new ZoneVolume(sRBZones1, 1);
         items[1] = new ZoneVolume(sRBZones2, 1);
         break;

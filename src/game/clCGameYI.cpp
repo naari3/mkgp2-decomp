@@ -363,7 +363,8 @@ extern "C" const float g_coinChallengeHudPos[18] = {
 #include "game/FlowScene.h"
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
-#include "game/singleton/ScreenEffect.h"
+#include "game/types/teSingleton.h"
+class clScreenEffect;
 
 /* Last in .text (0x802151C8), so first under -inline deferred. */
 CoinIcons::CoinIcons(int n) {
@@ -412,11 +413,6 @@ CoinIcons::CoinIcons(int n) {
     icons[8] = rc.CreateHandle(0);
     exiting = 0;
     slide = 0.0f;
-}
-
-template <class T> static inline T *PresentOrNull(T *p) {
-    if (!p) p = 0;
-    return p;
 }
 
 #include "game/RaceGameSetup.h"
@@ -484,8 +480,8 @@ clCGameYI::~clCGameYI() {
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
 }
 
 
@@ -582,7 +578,7 @@ int clCGameYI::Update() {
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     UpdateCoinIcons(icons);
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
         if (endDelay > 0) --endDelay;
         else {
@@ -614,30 +610,30 @@ int clCGameYI::Update() {
 void clCGameYI::Draw() {
     if (active) {
         if (scene->Ready() == 1) {
-            PresentOrNull(g_drawManager)->ResetBuckets();
-            PresentOrNull(g_drawManager)->SetMaxClipZ(2000.0f);
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             env->RenderObjects_Timed();
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(PresentOrNull(g_itemBoxManager));
+            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
             env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
-            PresentOrNull(g_drawManager)->Dispatch();
+            clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
+            teSingleton<clDrawManager>::GetInstance()->Dispatch();
             env->RenderSubsystemPass4_Timed();
-            PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_IRIS);
-            PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_SHAKE);
-            PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_ROULETTE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        PresentOrNull(g_screenEffect)->RenderPass(SCREENFX_FADE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7f);
     }
 }

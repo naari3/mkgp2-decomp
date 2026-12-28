@@ -31,7 +31,7 @@ extern "C" {
 double sin(double);
 double cos(double);
 #include "game/clNormal3D.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Debug.h"
 /* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);

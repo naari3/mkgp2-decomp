@@ -368,7 +368,7 @@ int GXChannel::Bind() {
 
 /* ==== GXChannel destructor ==== */
 /* GXChannel's destructor: unbinds the channel if it is still bound (the
- * deleting form frees with operator delete = MemoryManager_TimedFree). */
+ * deleting form frees with operator delete). */
 
 GXChannel::~GXChannel() {
     Unbind();

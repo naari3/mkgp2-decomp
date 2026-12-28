@@ -30,7 +30,7 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 /* jobj.h inlines */
@@ -94,7 +94,7 @@ clDKOstrich::clDKOstrich() {
     model = new clNormal3D(sModel, 0);
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     zone = new ZoneVolume((const ZoneSrc *)sZone, 1);
-    birds = (Ostrich *)AllocArray(0x40);
+    birds = new Ostrich[2];
     const OstrichDesc *desc = sDescs;
     for (int i = 0; i < 2; ++i) {
         birds[i].joint = model->ResolveJointByName(desc[i].joint);
@@ -109,7 +109,7 @@ clDKOstrich::clDKOstrich() {
 clDKOstrich::~clDKOstrich() {
     delete model;
     delete zone;
-    MemoryManager_Free(birds);
+    delete[] birds;
     DebugPrintf(" DeleteMapEffect : clDKOstrich\n");
 }
 

@@ -4407,7 +4407,7 @@ extern "C" {
 /* Generated here, after clGame_GetOrCreate, in the original (the
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
-template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC */
+template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC, strong: this unit owns it */
 extern "C" {
 unsigned char g_lakituDropStarted; /* 806D12E0 */
 unsigned char g_attractKind13Seen; /* 806D12E1 */
@@ -4417,11 +4417,11 @@ unsigned char g_allCupsComplete[3]; /* 806D12E4 */
 
 extern "C" clGame *clGame_GetOrCreate(void)
 {
-    clGame *instance = SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
+    clGame *instance = teSingleton<clGame>::GetInstance();
     if (instance == 0) {
         new clGame;
     }
-    return (clGame *)SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
+    return (clGame *)teSingleton<clGame>::GetInstance();
 }
 
 extern "C" {
@@ -4503,12 +4503,11 @@ extern "C" {
 }
 /* The title tracker singleton; only its virtual destructor is used here. */
 #include "game/types/clRankLog.h"
-extern "C" clRankLog *g_rankLog;
 
 clGame::~clGame()
 {
-    delete g_rankLog;
-    g_rankLog = 0;
+    delete teSingleton<clRankLog>::ms_instance;
+    teSingleton<clRankLog>::ms_instance = 0;
 }
 extern "C" {
 

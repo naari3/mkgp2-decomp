@@ -33,10 +33,10 @@ extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance;
 int g_coinVoiceAlternate;
 signed char g_coinVoiceAlternateInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
-struct clScreenEffect *g_screenEffect;
+class clScreenEffect;
 /* teSingleton<clRankLog>::ms_instance: the first unit that reads it in link
  * order holds it, behind its own globals (see thread_tips, singleton pointers) */
-class clRankLog *g_rankLog;
+class clRankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinVoiceOffsets[2] = { 7, 8 };
 
@@ -84,7 +84,7 @@ struct ItemSecondaryLane;
 #include "game/ItemEffectBusInline.h"
 
 static inline clRankLog *rank_log(void) {
-    clRankLog *log = g_rankLog;
+    clRankLog *log = teSingleton<clRankLog>::ms_instance;
 
     if (log == 0) {
         return 0;
@@ -95,7 +95,7 @@ static inline clRankLog *rank_log(void) {
 /* sdata symbols referenced from asm */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
 #include "game/CoinSystem.h"
@@ -196,7 +196,7 @@ struct ItemEffectTable {
     int OnHit(const struct ItemEffectDesc *desc, int itemId, void *itemObj, int duration);
     void TickLanes();
     void TickStatus();
-    int GenericHandler(int itemId, void *itemObj, int duration);
+    int ApplyTableEffect(int itemId, void *itemObj, int duration);
     inline void Clear();
     inline ItemEffectTable(clCarObject *o);
 };
@@ -517,9 +517,6 @@ struct SpeedInitOwner {
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
-void *operator new(size_t);
-void operator delete(void *) throw(); /* the global allocation operators: no game header declares them, and MSL <new> is not on the include path */
-void *operator new(size_t, const char *, int);
 #include "game/AIOwn.h"
 /* The camera argument of the fade ctor is read through a local, which
  * loads it before the plain .p arguments, as in the target
@@ -1126,7 +1123,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     if (!movement.get()->TryJump(1.0f)) {
         return 0;
     }
-    if ((tracker = g_rankLog) == 0) {
+    if ((tracker = teSingleton<clRankLog>::ms_instance) == 0) {
         tracker = 0;
     }
     if (tracker) {
@@ -1363,19 +1360,20 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     driver.p->hitReaction = this;
-    if (SINGLETON_INSTANCE(clCollPlayer::ms_instance) == 0) {
+    if (clCollPlayer::GetInstance() == 0) {
         new clCollPlayer();
     }
     g_carObjectCount++;
     if (g_gameMode != GAMEMODE_TA) {
         clCarObject *me = this;
-        clCollPlayer *l = SINGLETON_INSTANCE(clCollPlayer::ms_instance);
+        clCollPlayer *l = clCollPlayer::GetInstance();
         l->list.push_back(me);
     }
     {
         ScopedTimer timer(0x28);
         this->MainUpdate(0);
-        clRankLog *tracker = g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
+        clRankLog *tracker =
+            teSingleton<clRankLog>::ms_instance == 0 ? (clRankLog *)0 : teSingleton<clRankLog>::ms_instance;
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
         }
@@ -1387,7 +1385,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     if (g_gameMode != GAMEMODE_TA) {
-        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->frame = 0;
+        clCollPlayer::GetInstance()->frame = 0;
     }
     g_playerCarObject = this;
 }
@@ -1401,10 +1399,10 @@ clCarObject::~clCarObject() {
     }
     {
         clCarObject *const me = this;
-        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->list.remove(me);
+        clCollPlayer::GetInstance()->list.remove(me);
     }
     {
-        if (SINGLETON_INSTANCE(clCollPlayer::ms_instance) != 0) {
+        if (clCollPlayer::GetInstance() != 0) {
             if (--g_carObjectCount <= 0) {
                 delete clCollPlayer::ms_instance;
                 clCollPlayer::ms_instance = 0;
@@ -1490,8 +1488,8 @@ void clCarObject::FrameUpdate(
     clRankLog *t;
 
     this->MainUpdate(buttons);
-    t = g_rankLog;
-    if (t != g_rankLog) {
+    t = teSingleton<clRankLog>::ms_instance;
+    if (t != teSingleton<clRankLog>::ms_instance) {
     } else if (t == 0) {
         t = 0;
     }
@@ -1595,7 +1593,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             if ((this->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
                 KartAudioChannel_PlayVoice(this->audio.p, 1);
                 if (this->movement.p->TryJump(1.0f) != 0) {
-                    clRankLog *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
+                    clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */
                     if (t != 0) {
                         t->IncTotalRaces(this->kartSlot);
                     }
@@ -1612,7 +1610,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->PerFrameStep(buttons);
     this->Tick();
     GetInputManager()->GetPlayer(0);
-    { SINGLETON_INSTANCE(clCollPlayer::ms_instance)->RunCollisionSweep(); }
+    { clCollPlayer::GetInstance()->RunCollisionSweep(); }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
 
@@ -1628,7 +1626,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
                                      mv->orientation.m[3][2], this->movement->yaw, this->movement->velocity.x,
                                      this->movement->velocity.y, this->movement->velocity.z);
         if (this->isPlayer == 1) {
-            SINGLETON_INSTANCE(g_screenEffect)->Start(1.2f, SCREENFX_ROULETTE);
+            teSingleton<clScreenEffect>::GetInstance()->Start(1.2f, SCREENFX_ROULETTE);
         }
         if (this->inWarpZone == 0 && this->isPlayer == 1) {
             KartAudioChannel_PlayVoice(this->audio.get(), 0x12);
@@ -1832,7 +1830,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                     this->coinCount = this->driver.p->coins;
                 }
                 RaceVoice_MarkAnnounced(this->driver.p);
-                if ((t = g_rankLog) == 0) {
+                if ((t = teSingleton<clRankLog>::ms_instance) == 0) {
                     t = 0;
                 }
                 if (t != 0) {
@@ -1979,7 +1977,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             this->postFxV = 1.0f + this->postFxV;
         }
     }
-    if (ShadowAreaMgr_QueryPoint(g_shadowAreaMgr, mtx[12], mtx[13], mtx[14]) == 1) {
+    if (ShadowAreaMgr_QueryPoint(teSingleton<clShadowManager>::ms_instance, mtx[12], mtx[13], mtx[14]) == 1) {
         TornadoEffect_TriggerShadowArea(this->tornado.p);
     }
     {
@@ -2115,7 +2113,7 @@ void clCarObject::EndDrift() {
 
     if (this->drifting != 0) {
         if (this->driftTime >= 5.0f) {
-            if ((t = g_rankLog) == 0) {
+            if ((t = teSingleton<clRankLog>::ms_instance) == 0) {
                 t = 0;
             }
             if (t != 0) {
@@ -2337,7 +2335,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         *oy = rest->previous.m[2][1];
         *oz = rest->previous.m[2][2];
     }
-    if ((stats = g_rankLog) == 0) {
+    if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
         stats = 0;
     }
     if (stats != 0) {
@@ -2347,7 +2345,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         return 1;
     }
     if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
-        if ((stats = g_rankLog) == 0) {
+        if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
             stats = 0;
         }
         if (stats != 0) {
@@ -2584,7 +2582,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     clRankLog *rank;
 
                     fresh = 1;
-                    rank = SINGLETON_INSTANCE(g_rankLog);
+                    rank = teSingleton<clRankLog>::GetInstance();
                     if (rank != 0) {
                         rank->OnMatchEnd(this->kartSlot, this->driver.p, victim);
                     }

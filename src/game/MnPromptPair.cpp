@@ -1,7 +1,8 @@
 /*
- * 0x80167310..0x80167744: MnPromptPair, opening and closing its prompts,
- * then its Draw, Update, destructor and constructor
- * (types/MnPromptPair.h).
+ * MnPromptPair (0x80167310..0x80167744, types/MnPromptPair.h): the pedal and
+ * steering-wheel prompts of the result screens' yes/no and message windows
+ * (clCSPartsYNWindow, clCSPartsMsgWindow). Opening and closing the prompts
+ * come first, then Draw, Update, the destructor and the constructor.
  */
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/MnPromptPair.h"

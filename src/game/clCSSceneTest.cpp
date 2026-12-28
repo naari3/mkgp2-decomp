@@ -22,10 +22,11 @@
 
 #include "game/types/operator_new.h"
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Debug.h"
 class clRankLog;
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
 int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time);
@@ -171,7 +172,7 @@ public:
         Draw2D_TextF1(layer, 40.0f, 164.0f, "ＴＩＴＬＥ ： %d", title);
         Draw2D_TextF1(layer, 40.0f, 188.0f, "ＰＡＲＡＭ ： %d", variant);
         clRankLog *db;
-        if ((db = g_rankLog) == 0) db = 0;
+        if ((db = teSingleton<clRankLog>::ms_instance) == 0) db = 0;
         if (db) {
             char *name = db->GetTitleName(title, variant, character, 0);
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
@@ -213,7 +214,7 @@ public:
     clCSPartsGetItemTest() : clCTaskInterface(0) {
         PreviewModel_InitLists();
         quit = 0; layer = 0; item = 1; model = 0;
-        table = (stCSItemData *)AllocArray(277 * sizeof(stCSItemData));
+        table = new stCSItemData[277];
         cursor = 0; editRepeat = 0;
         for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
     }
@@ -229,7 +230,7 @@ public:
             DebugPrintf("  ITEM_DATA( %ff,%ff,%ff, %ff,%ff,%ff, %ff ),\n", e->pos.x, e->pos.y, e->pos.z, e->rot.x, e->rot.y, e->rot.z, e->scale);
         }
         DebugPrintf("};\n");
-        MemoryManager_Free(table);
+        delete[] table;
     }
     virtual void Update() {
         stCSItemData *p;
@@ -383,7 +384,7 @@ public:
         if (titleId > 255) {
             titleId = 0;
         }
-        if ((db = g_rankLog) == 0) {
+        if ((db = teSingleton<clRankLog>::ms_instance) == 0) {
             db = 0;
         }
         if (db) {

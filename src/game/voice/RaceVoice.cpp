@@ -1010,8 +1010,6 @@ extern int g_goalFanfarePlayerId;
 extern OSTime g_goalFanfarePhaseTime, g_goalCloseCallTime;
 
 extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-const int kVoiceFinalLapCheckpointByTotalLaps[8] = {-1, -1, -1, 1, 2, 3, 4, 4};
-const int kVoiceMidRaceCheckpointByTotalLaps[8] = {-1, -1, 0, 1, 2, -1, 3, 4};
 extern OSTime g_voiceTickTime;
 extern OSTime g_voiceRivalNearWindowStart;
 extern signed char g_voiceRivalNearCount;
@@ -1070,14 +1068,7 @@ extern short g_itemCallItem;
 
 extern OSTime g_coinStreakLastTime;
 
-typedef struct LapTable {
-    int v[8];
-} LapTable;
 extern int g_voiceTotalLaps;
-/* the two checkpoint tables defined above, through the LapTable view;
- * tools/extab_user_renames.json joins the names */
-extern LapTable kVoiceMidRaceCheckpointByTotalLaps_p37;
-extern LapTable kVoiceFinalLapCheckpointByTotalLaps_p37;
 
 extern int g_voiceStreamVolume;
 
@@ -1156,6 +1147,9 @@ OSTime g_goalFanfarePhaseTime;
 OSTime g_goalCloseCallTime;
 
 /* ---- the unit's functions ---- */
+#include "game/voice/RaceVoice.h"
+/* The rest, which no other file calls; some are called above their
+ * definitions. */
 short RaceVoice_RemapVoiceId(short id);
 float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other);
 float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other);
@@ -1184,37 +1178,8 @@ short Voice_LookupCharacterLine(int course, int kart, short variant);
 float VoiceQueue_GetRemainingSeconds(void);
 int VoiceQueue_PushSimple(short id, short priority);
 unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush);
-int VoiceStream_Poll(void);
-void RaceVoice_OnItemMove(void *pos);
-void VoiceSystem_StartGoalFanfare(void);
-int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char shielded);
-int RaceVoice_MarkAnnounced(KartDriver *kart);
-int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b);
-int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target);
-int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target);
-int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target);
-int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, short item, bool childHit);
-int RaceVoice_OnItemHitWall(KartDriver *kart);
-void VoiceSystem_CountCoinStreak(void);
-void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps);
-bool RaceVoice_IsSilent(void);
-int PlaySoundDSP(int soundId);
-int VoiceStream_Play(int id);
-void RaceVoice_LiveTestButton(void);
 int VoiceClip_WrapId(int id);
-int RaceVoice_RestartIntro(int unused);
-int RaceVoice_ResetOvertakeCountdown(int idx);
-int RaceVoice_TickOvertakeTimer(int kart);
-int RaceVoice_SetHomingTarget(int idx, int target);
 int RaceVoice_OnItem99Use(int kart);
-int RaceVoice_OnItemUse(int kart, int item);
-int RaceVoice_SilenceEntry(int kart);
-int VoiceSystem_BindKartCarObject(int kart, struct clCarObject *carObject);
-int VoiceSystem_BindKartDriver(int kart, int playerType, int character, KartDriver *driver);
-int RaceVoice_PlaySyncRecvVoice(void);
-int Race_PerFrameTickAndAudio(void);
-int VoiceSystem_Shutdown(void);
-int VoiceSystem_Init(void);
 
 /* Empties the voice queue. */
 static inline void ResetVoiceQueue(void) {
@@ -2346,16 +2311,17 @@ bool RaceVoice_IsSilent(void) {
 }
 
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
-    LapTable fin = kVoiceFinalLapCheckpointByTotalLaps_p37;
-    LapTable mid = kVoiceMidRaceCheckpointByTotalLaps_p37;
+    /* by number of laps, -1: no line */
+    int finalLapCheckpoint[8] = { -1, -1, -1, 1, 2, 3, 4, 4 };
+    int midRaceCheckpoint[8] = { -1, -1, 0, 1, 2, -1, 3, 4 };
     if (g_voiceSystemInitDone) {
         g_voiceTotalLaps = totalLaps;
         if (totalLaps > 7) {
             totalLaps = 7;
         }
         g_goalTriggerCheckpoint = g_voiceTotalLaps - 1;
-        g_voiceFinalLapCheckpoint = fin.v[totalLaps];
-        g_voiceMidRaceCheckpoint = mid.v[totalLaps];
+        g_voiceFinalLapCheckpoint = finalLapCheckpoint[totalLaps];
+        g_voiceMidRaceCheckpoint = midRaceCheckpoint[totalLaps];
     }
 }
 

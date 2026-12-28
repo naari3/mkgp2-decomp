@@ -7,7 +7,7 @@
  * and the test menu's camera page (CardCreate_Page.cpp).
  */
 #include "game/BootDispatcher.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/NamCam.h"
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
@@ -22,11 +22,11 @@ static inline float NamCam_sinf(float x) { return (float)sin(x); }
 struct NamCamCapture {
     unsigned char active; /* 0x00: the camera is running */
     unsigned char ready;  /* 0x01: tex holds a frame */
-    void *tex;            /* 0x04 */
+    char *tex;            /* 0x04 */
 
-    NamCamCapture() : active(0), ready(0), tex(0) { tex = AllocArray(0x4B000); }
+    NamCamCapture() : active(0), ready(0), tex(0) { tex = new char[0x4B000]; }
     ~NamCamCapture() {
-        MemoryManager_Free(tex);
+        delete[] tex;
         if (CameraAvailable_Get()) {
             Stop();
             tex = 0;

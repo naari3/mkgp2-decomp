@@ -31,7 +31,7 @@ extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
 
 /* sysdolphin/baselib/lobj.h returns struct HSD_LObj *; this unit keeps the light as its TDrawObj view */
 extern TDrawObj *HSD_LObjLoadDesc(void *);
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
 /* see HSD_LObjLoadDesc: lobj.h takes void * / struct HSD_LObj *, this unit its TDrawObj view */
@@ -105,12 +105,8 @@ int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
     return 1;
 }
 
-/* DestroyEntry is the CW deleting destructor of the entry (hidden short
- * flag, `delete this` when flag > 0). The handle release mirrors the
- * canonical HSD ref_DEC / hsdDelete inlines (object.h / class.h). The
- * mangled names are bridged in tools/extab_user_renames.json:
- * __dt__15TDrawEntryOwnerFv -> TransparentDraw_DestroyEntry.
- */
+/* The handle release mirrors the canonical HSD ref_DEC / hsdDelete inlines
+ * (object.h / class.h). */
 } /* extern "C" */
 
 static inline int TDraw_RefDec(TDrawObj *obj) {
@@ -134,12 +130,7 @@ static inline void TDraw_Unref(TDrawObj *obj) {
     }
 }
 
-struct TDrawEntryOwner {
-    TDrawObj *handle;
-    ~TDrawEntryOwner();
-};
-
-TDrawEntryOwner::~TDrawEntryOwner() {
+TDrawEntry::~TDrawEntry() {
     if (handle != 0) {
         handle->next = 0;
         TDraw_Unref(handle);

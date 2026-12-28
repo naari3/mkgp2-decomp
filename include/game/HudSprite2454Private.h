@@ -18,7 +18,7 @@ struct HudSprite2454 {
 };
 extern "C" {
 #include "game/SpriteHandle.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 inline void HudTweenTick(HudTween *t) {
     t->frame++;

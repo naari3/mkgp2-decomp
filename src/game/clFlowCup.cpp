@@ -13,10 +13,11 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
  */
 #include "game/GameIds.h"
 #include "game/clFlow.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/Sprite.h"
 
@@ -294,7 +295,7 @@ clFlowCup::clFlowCup() {
         pageCaption = new Sprite(0xC8, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
     }
-    if (MenuInput_Get() != 0) {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
         MenuInput_SetEnabled(1);
     }
     InitBGM();
@@ -311,7 +312,7 @@ clFlowCup::~clFlowCup() {
 
     DestroyRumbleController();
     g_roundIndex = GetRound();
-    if (MenuInput_Get() != 0) {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
         MenuInput_SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
@@ -413,9 +414,9 @@ int clFlowCup::Update() {
         int prev = this->round;
         int st;
 
-        if (MenuInput_Get() != 0) {
+        if (teSingleton<clMenuInput>::GetInstance() != 0) {
             {
-                InputState *st = MenuInput_Get();
+                clMenuInput *st = teSingleton<clMenuInput>::GetInstance();
                 this->round += st->dir;
             }
             if (this->round > 6) {
@@ -465,9 +466,9 @@ int clFlowCup::Update() {
         case -1:
             CountDown(this);
             GetInputManager()->GetPlayer(0);
-            if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
+            if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
                 SetRumbleMode(0, RUMBLE_FLASH, 1);
-                if (MenuInput_Get() != 0) {
+                if (teSingleton<clMenuInput>::GetInstance() != 0) {
                     MenuInput_SetEnabled(0);
                 }
                 if (this->round == 0) {

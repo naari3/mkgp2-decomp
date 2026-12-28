@@ -24,7 +24,7 @@ extern const int g_cardRenewFadeLength;
 #include "game/CreditMgr.h"
 void PlayerData_ResetForFlow(void); /* clGame.cpp's */
 void CreditHud_SetActiveSlot(int slot); /* CreditHud.cpp's; CreditHud.h is the class's */
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/CardSave_Tick.h"
 #include "game/clCardErrCheck.h"
 #include "game/Sci2CardRW.h"

@@ -47,7 +47,7 @@ void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 #include "game/clGame.h"
 /* as above */
 void __assert(char *, int, char *);
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Debug.h"
 }
 
@@ -122,18 +122,18 @@ clRBBubble::clRBBubble(clNormal3D *root) {
     if (count == 0) {
         return;
     }
-    emitters = (BubbleEmitter *)AllocArray(count * sizeof(BubbleEmitter));
+    emitters = new BubbleEmitter[count];
     int i;
     for (i = 0, j = child(joint); j && i < count; j = next(j), i++) {
         emitters[i].joint = j;
         emitters[i].delay = 0;
         emitters[i].burst = 0;
     }
-    models = (clNormal3D **)AllocArray(BUBBLE_SIZES * sizeof(clNormal3D *));
+    models = new clNormal3D *[BUBBLE_SIZES];
     for (i = 0; i < BUBBLE_SIZES; i++) {
         models[i] = new clNormal3D(sBubbleModels[i], 1);
     }
-    parts = (BubbleParticle *)AllocArray(BUBBLE_PARTICLES * sizeof(BubbleParticle));
+    parts = new BubbleParticle[BUBBLE_PARTICLES];
     for (i = 0; i < BUBBLE_PARTICLES; i++) {
         parts[i].type = BUBBLE_FREE;
     }
@@ -145,7 +145,7 @@ clRBBubble::~clRBBubble() {
         SoundMgr_Stop(0x38);
     }
     if (emitters != 0) {
-        MemoryManager_Free(emitters);
+        delete[] emitters;
     }
     if (models != 0) {
         for (i = 0; i < BUBBLE_SIZES; i++) {
@@ -153,10 +153,10 @@ clRBBubble::~clRBBubble() {
                 delete models[i];
             }
         }
-        MemoryManager_Free(models);
+        delete[] models;
     }
     if (parts != 0) {
-        MemoryManager_Free(parts);
+        delete[] parts;
     }
     DebugPrintf(" DeleteMapEffect : clRBBubble\n");
 }

@@ -16,7 +16,7 @@ int g_globalTimer;
 
 #include "triforce/acsocket.h"
 #include "game/types/mem_fns.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 extern "C" int TCPConn_LogError(int result, unsigned int socket, const char *context) {
     if (result <= 0 && result == -1) {
@@ -90,7 +90,7 @@ void FreeMediaBuffers(void) {
     int i;
 
     for (i = 0; i < 6; i++) {
-        MemoryManager_Free(g_mediaBuffers[i].data);
+        delete[] g_mediaBuffers[i].data;
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = 0;
     }
@@ -106,7 +106,7 @@ void TCPConn_InitBuffers(void) {
 
     for (i = 0; i < 6; i++) {
         g_mediaBuffers[i].busy = 0;
-        g_mediaBuffers[i].data = AllocArray(0xA000);
+        g_mediaBuffers[i].data = new char[0xA000];
     }
     addr = 0xE000;
     skip = g_backupData.cabinet - 1;

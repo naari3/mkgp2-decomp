@@ -7,7 +7,7 @@
  *
  *   clYTaskManager<clMnTaskInterface> (RTTI record 0x806D0040, table
  *     0x804E533C): base of clMnTaskManager, and the menus' task list
- *     (FlowSceneList, types/FlowSceneList.h).
+ *     (clMnTaskManager, types/clMnTaskManager.h).
  *   clYTaskManager<clCTaskInterface>: base of clCTaskManager
  *     (types/clCTaskManager.h).
  *

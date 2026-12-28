@@ -36,7 +36,7 @@ class clCSPartsYNWindow;
 }
 
 #include "game/CSParts.h"
-extern "C" void YnSelectSound(void *);
+#include "game/UISeHelpers.h"
 #include "game/types/MnPromptPair.h"
 #include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/clCSPartsYNWindow.h"
@@ -139,7 +139,7 @@ int clCSPartsYNWindow::SetCursor(int idx) {
             }
             this->cur = idx;
             this->modeTimer = 0.0f;
-            YnSelectSound(this);
+            UiSE_SelectChange();
         }
         return 1;
     }

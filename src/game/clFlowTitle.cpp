@@ -5,7 +5,8 @@
 #include "game/StrPcbDevice.h"
 #include "game/singleton.h"
 
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/clJobRunner.h"
 
@@ -39,12 +40,12 @@ clFlowTitle::clFlowTitle() {
     g_continueAsBattleGuest = 0;
     g_continueAfterGpClear = 0;
     g_creditReadyAtTitle = CreditMgr_GetCoinsNeeded(0) <= 0;
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         StrPcb_GetInstance()->ResetCommandsZero(1);
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
-    delete g_pInputState;
-    g_pInputState = 0;
+    delete teSingleton<clMenuInput>::ms_instance;
+    teSingleton<clMenuInput>::ms_instance = 0;
 }
 
 clFlowTitle::~clFlowTitle() {
@@ -53,7 +54,7 @@ clFlowTitle::~clFlowTitle() {
     }
     RaceFlow_ResetState_FullColdInit();
     RaceSlot_ResetAll();
-    if (MenuInput_Get() == 0) {
+    if (teSingleton<clMenuInput>::GetInstance() == 0) {
         new clMenuInput;
     }
     StrPcb_GetInstance()->ForceRunNeutral();

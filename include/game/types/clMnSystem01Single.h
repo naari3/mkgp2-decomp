@@ -18,7 +18,7 @@
 #include "game/types/PlayerData.h"
 
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/clMnLabel.h"
 extern "C" {
@@ -26,9 +26,7 @@ extern "C" {
 extern int g_cardMode;
 void card_force_backup_now(void);
 bool PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
-void clMnSetting_SetCup(clMnSetting *mgr, int cup);
 clMnTaskInterface *clMnBackTask_Create(int id);
-void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"
 struct clSceneInterface;
 struct clSceneInterface *clMnCard_Create(void);
@@ -56,11 +54,11 @@ static inline void SetCup(int cup) {
     while (cup >= 9) {
         cup -= 8;
     }
-    clMnSetting_SetCup(clMnSetting_GetInstance(), cup);
+    clMnSetting_GetInstance()->SetCup(cup);
 }
 
 struct clMnSystem01Single : clSceneInterface {
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> fade;
     clSceneInterface *task;
     int state;

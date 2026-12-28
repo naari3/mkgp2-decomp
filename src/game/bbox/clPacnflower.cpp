@@ -9,7 +9,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
@@ -67,7 +67,7 @@ clPacnflower::clPacnflower() {
     }
     model = new clNormal3D(resource, 0);
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    frames = (ObjViewFrame *)AllocArray(count * sizeof(ObjViewFrame));
+    frames = new ObjViewFrame[count];
     for (int i = 0; i < count; i++) {
         frames[i].active = 0;
         frames[i].time = 0.0f;
@@ -79,7 +79,7 @@ clPacnflower::~clPacnflower() {
         delete model;
     }
     if (frames != 0) {
-        MemoryManager_Free(frames);
+        delete[] frames;
     }
     DebugPrintf(" DeleteMapEffect : clPacnflower\n");
 }

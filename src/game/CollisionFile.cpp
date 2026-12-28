@@ -52,7 +52,7 @@ static inline int CountCollisionTypes(const CollisionTypeEntry *types) {
 }
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 inline void CollisionFile::Free() {
     if (data != 0) {

@@ -12,7 +12,7 @@
 #include "game/GameIds.h"
 #include "game/singleton.h"
 #include "game/types/operator_new.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/FlowPanel.h"
 
 extern "C" {
@@ -25,8 +25,8 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-#include "game/MenuInput.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/clMenuInput.h"
+class clRankLog;
 
 struct clCSSceneNextRaceGP : clSceneInterface {
     /* state: shows one FlowPanel message, then is done */
@@ -48,8 +48,6 @@ struct clCSSceneNextRaceGP : clSceneInterface {
 
 static void NextRaceGP_CountFrame(float *time);
 
-extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) { return new clCSSceneNextRaceGP; }
-
 inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     state = STATE_INTRO;
     time = 0.0f;
@@ -59,12 +57,14 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     if (g_ccClass == CCCLASS_150) {
         g_cc150RaceCount++;
     }
-    if (RankLog_Get()) {
-        RankLog_Get()->OnRoundComplete();
-        RankLog_Get()->ResetRaceStagingState();
+    if (teSingleton<clRankLog>::GetInstance()) {
+        teSingleton<clRankLog>::GetInstance()->OnRoundComplete();
+        teSingleton<clRankLog>::GetInstance()->ResetRaceStagingState();
     }
     PlayStats_IncPlayCount();
 }
+
+extern "C" clSceneInterface *clCSSceneNextRaceGP_Create(void) { return new clCSSceneNextRaceGP; }
 
 void clCSSceneNextRaceGP::Destroy() { delete this; }
 
@@ -76,7 +76,7 @@ clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
 }
 
 void clCSSceneNextRaceGP::Update() {
-    bool pressed = MenuInput_Get()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     if (done == 1) {
         return;
     }

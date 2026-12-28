@@ -11,7 +11,7 @@
 #include "game/AnimState_Step_private.h"
 #include "game/types/AnimEntry.h"
 #include "game/MathLib.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 AnimState *g_animStatePool[32];
@@ -28,7 +28,7 @@ void AnimStatePool_ZeroInit(void) {
 void AnimStatePool_FreeAll(void) {
     for (int i = 0; i < 32; ++i) {
         if (g_animStatePool[i] != 0) {
-            MemoryManager_TimedFree(g_animStatePool[i]);
+            delete g_animStatePool[i];
             g_animStatePool[i] = 0;
         }
     }
@@ -48,7 +48,7 @@ void AnimStatePool_Free(void *state) {
     int i;
     for (i = 0; i < 32; ++i) {
         if (g_animStatePool[i] == state) {
-            MemoryManager_TimedFree(g_animStatePool[i]);
+            delete g_animStatePool[i];
             g_animStatePool[i] = 0;
             break;
         }

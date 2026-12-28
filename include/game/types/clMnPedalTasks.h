@@ -148,7 +148,7 @@ struct clMnHandleTask : clMnTaskInterface {
     int layer;
     int state;
     std::auto_ptr<clMnHandleFont> part;
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clFloatCounter> scale;
     float x;
     float y;

@@ -417,9 +417,9 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 if (sub->effect != 0) {
                     Vec3_Copy(&sub->effect->pos, &self->position);
                 }
-                excess = Vec3_Magnitude_Wrapper(&self->velocity) - 0.3f;
+                excess = Vec3_Magnitude(&self->velocity) - 0.3f;
                 if (0.0f < excess) {
-                    Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity,
+                    Vec3_Scale(excess * (1.0f / Vec3_Magnitude(&self->velocity)), &self->velocity,
                                &self->velocity);
                 } else {
                     Item_Stop(self);

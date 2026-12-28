@@ -10,7 +10,7 @@
 #include "game/types/clLavaSplash.h"
 extern "C" {
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 /* baselib/dobj.h would redefine types/HSD_DObj.h: the DObj flag calls and
@@ -70,7 +70,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     if (count == 0) {
         return;
     }
-    slots = (BoxSlot *)AllocArray(count * sizeof(BoxSlot));
+    slots = new BoxSlot[count];
     if (!slots) {
         count = 0;
         return;
@@ -130,7 +130,7 @@ clKPBubble::~clKPBubble() {
         delete drop;
     }
     if (slots) {
-        MemoryManager_Free(slots);
+        delete[] slots;
     }
     DebugPrintf(" DeleteMapEffect : clKPBubble\n");
 }

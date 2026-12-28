@@ -363,7 +363,7 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
     if (owner == 0) {
         return;
     }
-    mag = Vec3_Magnitude_Wrapper(&dir);
+    mag = Vec3_Magnitude(&dir);
     if (!mag) {
         return;
     }
@@ -389,7 +389,7 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
     Vec3_Set(&item->velocity, 0.0f, 0.0f,
         0.0f);
     Vec3_Subtract_DestFirst(rebound, &item->position, &kartPosition);
-    Vec3_Scale(13.0f * (1.0f / Vec3_Magnitude_Wrapper(rebound)), rebound, rebound);
+    Vec3_Scale(13.0f * (1.0f / Vec3_Magnitude(rebound)), rebound, rebound);
     if (item->common.target == 0) {
         allowed = 0;
     } else {
@@ -587,8 +587,8 @@ float gravity)
                     item->velocity.y *= 0.8f;
                 }
             } else {
-                speed = Vec3_Magnitude_Wrapper(&item->velocity);
-                inverseLength = 1.0f / Vec3_Magnitude_Wrapper(&nextPosition);
+                speed = Vec3_Magnitude(&item->velocity);
+                inverseLength = 1.0f / Vec3_Magnitude(&nextPosition);
                 Vec3_Scale(inverseLength * speed, &item->velocity, &nextPosition);
             }
             return 1;
@@ -671,8 +671,8 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
         }
         nextPosition.y = groundY + *height;
         Vec3_Subtract_DestFirst(&nextPosition, &nextPosition, &item->position);
-        speed = Vec3_Magnitude_Wrapper(&item->velocity);
-        inverseLength = 1.0f / Vec3_Magnitude_Wrapper(&nextPosition);
+        speed = Vec3_Magnitude(&item->velocity);
+        inverseLength = 1.0f / Vec3_Magnitude(&nextPosition);
         Vec3_Scale(inverseLength * speed, &item->velocity, &nextPosition);
         return 1;
     }
@@ -778,7 +778,7 @@ float increment)
     if (item == 0) {
         return;
     }
-    speed = Vec3_Magnitude_Wrapper(&item->velocity);
+    speed = Vec3_Magnitude(&item->velocity);
     nextSpeed = speed + increment;
     if (maxSpeed < nextSpeed) {
         nextSpeed = maxSpeed;
@@ -815,7 +815,7 @@ float yaw, float length, float bend)
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
             Vec3_Subtract_DestFirst(velocity, &probe, &position);
-            reciprocal = 1.0f / Vec3_Magnitude_Wrapper(velocity);
+            reciprocal = 1.0f / Vec3_Magnitude(velocity);
             Vec3_Scale(length * reciprocal, velocity, velocity);
         }
     }
@@ -1223,7 +1223,7 @@ static inline void Item_SetVelocityAlongGround(ItemObject *self, const Vec *orig
             firstHeight = origin->y - firstHeight;
             probe.y = secondHeight + firstHeight;
             Vec3_Subtract_DestFirst(&self->velocity, &probe, origin);
-            Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity, &self->velocity);
+            Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&self->velocity)), &self->velocity, &self->velocity);
         }
     }
     firstHeight = Vec3_ToYaw(&self->velocity);
@@ -1293,7 +1293,7 @@ Vec position, Vec direction)
     Vec relativePosition;
     float yaw;
     Vec3_Copy(&approach, &direction);
-    Vec3_Magnitude_Wrapper(&approach);
+    Vec3_Magnitude(&approach);
     yaw = Vec3_ToYaw(&approach);
     Mtx44_GetTranslation_RowMajor(&kartPosition, kart->GetKartRootMtx());
     Vec3_Subtract_DestFirst(&relativePosition, &position, &direction);
@@ -1420,7 +1420,7 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
             groundY = pos.y - groundY;
             probe.y = probeY + groundY;
             Vec3_Subtract_DestFirst(vel, &probe, &pos);
-            Vec3_Scale(speed * (1.0f / Vec3_Magnitude_Wrapper(vel)), vel, vel);
+            Vec3_Scale(speed * (1.0f / Vec3_Magnitude(vel)), vel, vel);
         }
     }
     BendInYawFrame(vel, pitch, &groundY);
@@ -1813,7 +1813,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
             r = 1.0f;
         }
         Vec3_Subtract_DestFirst(&d, &kp, &jp);
-        m = Vec3_Magnitude_Wrapper(&d);
+        m = Vec3_Magnitude(&d);
         if (m < r) {
             Vec3_Scale((1.0f / m) * r, &d, &d);
             Vec3_Add_DestFirst(&out, &jp, &d);
@@ -1878,7 +1878,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Vec3_Add_DestFirst(&out, &kp2, &d2);
         Mtx44_GetTranslation_RowMajor(&kp2, KartDriver_GetJointByIdx(target, 0xD));
         Vec3_Subtract_DestFirst(&d2, &g_drawEffectCamera.eye, &kp2);
-        m = Vec3_Magnitude_Wrapper(&d2);
+        m = Vec3_Magnitude(&d2);
         Vec3_Scale(scale * (1.0f / m), &d2, &d2);
         Vec3_Add_DestFirst(&out, &kp2, &d2);
     }
@@ -1947,20 +1947,9 @@ int KartItem_QueryEffectStateFromIse(KartDriver *self)
 /* The item hit code passes the position by value; the C parts above pass
  * the address of their own copy. Same call. */
 
-extern "C" {
-struct clRankLog;
+class clRankLog;
 #include "game/RankLog.h"
-extern struct clRankLog *g_rankLog;
-}
-
-static inline struct clRankLog *RankLog_Get(void)
-{
-    struct clRankLog *log = g_rankLog;
-    if (log == 0) {
-        log = 0;
-    }
-    return log;
-}
+#include "game/types/teSingleton.h"
 
 extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int mode)
 {
@@ -1998,7 +1987,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
             owner->KnockDown(target->raceSlot);
         }
         item->common.driver->hitReaction->PlayHitSE(target, item->kind);
-        log = RankLog_Get();
+        log = teSingleton<clRankLog>::GetInstance();
         if (log != 0 && team >= 0 && team <= 3) {
             ownerTeam = item->common.driver->slot;
             log->OnOpponentDefeated(ownerTeam, ItemClass_GetCategory(item->kind));
@@ -2095,10 +2084,10 @@ static inline int ItemCollision_Classify(KartDriver *kart)
 
 static inline struct clRankLog *RankLog_GetReloaded(void)
 {
-    if (g_rankLog == 0) {
+    if (teSingleton<clRankLog>::ms_instance == 0) {
         return 0;
     }
-    return g_rankLog;
+    return teSingleton<clRankLog>::ms_instance;
 }
 
 static inline int ItemCollision_GetTeam(KartDriver *kart)

@@ -69,7 +69,7 @@ extern "C" {
 #include "game/clFlowItem.h"
 }
 static inline void SetInput(unsigned char enabled) {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     in->enabled = enabled;
     in->held = 0;
     in->edge = 0;
@@ -107,7 +107,7 @@ struct clRsCard : clSceneInterface {
         TASK_PEDAL = 5,
         TASK_HANDLE = 6
     };
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> fader;
     int state, selection;
     NameEntry *name;
@@ -294,7 +294,7 @@ void clRsCardT1::DrawError() {
 }
 
 void clRsCardT1::Update() {
-    InputState *input = MenuInput_Get();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     switch (this->phase) {
     case PHASE_WAIT_START:
         if (!CardSession_IsRwStarted()) {
@@ -360,7 +360,7 @@ void clRsCardT1::Draw() {
 clRsCard::clRsCard() :
     list(new clMnTaskManager), fader(new clIntCounter), state(STATE_INITIAL), selection(0), name(0),
     message(new FlowPanel), entry(0) {
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         SetInput(1);
     }
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
@@ -370,7 +370,7 @@ clRsCard::clRsCard() :
 }
 
 clRsCard::~clRsCard() {
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         SetInput(0);
     }
     delete name;
@@ -399,7 +399,7 @@ void clRsCard::Initial() {
             this->message.get()->SetLayout(FLOWMSG_NO_NEW_CARDS);
         } else {
             g_cardMenuStep = 5;
-            FlowSceneList *list = this->list.get();
+            clMnTaskManager *list = this->list.get();
             list->Add((clMnTaskInterface *)clMnCardT01_Create(TASK_SELECT), 40);
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = STATE_SELECT;
@@ -408,17 +408,17 @@ void clRsCard::Initial() {
         this->state = STATE_RECEIPT;
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         if (Sci2Card_GetReceiptTestFlag()) {
-            FlowSceneList *list = this->list.get();
+            clMnTaskManager *list = this->list.get();
             list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
             this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->state = STATE_NOTICE;
         } else {
-            FlowSceneList *list = this->list.get();
+            clMnTaskManager *list = this->list.get();
             list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
             this->state = STATE_RENEW;
         }
     } else {
-        FlowSceneList *list = this->list.get();
+        clMnTaskManager *list = this->list.get();
         list->Add(new clRsCardT1, 0);
         this->state = STATE_PRINT;
     }
@@ -438,12 +438,12 @@ void clRsCard::Select() {
         if (task) {
             CloseHandleTask(task);
         }
-        clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
+        this->list->Kill(TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
         if (task) {
             ClosePedalTask(task);
         }
-        clMnTaskManager_Kill(this->list.get(), TASK_SELECT);
+        this->list->Kill(TASK_SELECT);
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {
             this->state = STATE_NAME;
@@ -457,7 +457,7 @@ void clRsCard::Select() {
 void clRsCard::Name() {
     this->name->Update();
     if (this->name->IsDone() == 1) {
-        FlowSceneList *list = this->list.get();
+        clMnTaskManager *list = this->list.get();
         list->Add(new clRsCardT1, 0);
         this->state = STATE_PRINT;
         card_force_backup_now();
@@ -480,13 +480,13 @@ void clRsCard::Result() {
         if (task) {
             CloseHandleTask(task);
         }
-        clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
+        this->list->Kill(TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
         if (task) {
             ClosePedalTask(task);
         }
         if (this->selection == 0) {
-            FlowSceneList *list = this->list.get();
+            clMnTaskManager *list = this->list.get();
             list->Add(new clRsCardT1, 0);
             this->state = STATE_PRINT;
         } else if ((int)g_playerData.cardState == CARDVER_CURRENT) {
@@ -494,7 +494,7 @@ void clRsCard::Result() {
         } else {
             PlayerData *player = &g_playerData;
             *player = g_playerDataBackup;
-            FlowSceneList *list = this->list.get();
+            clMnTaskManager *list = this->list.get();
             list->Add(new clRsCardT1, 0);
             this->state = STATE_PRINT;
         }
@@ -509,7 +509,7 @@ void clRsCard::Receipt() {
     if (this->entry->IsDone() == 1) {
         if (this->entry->ok == 1) {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-                FlowSceneList *list = this->list.get();
+                clMnTaskManager *list = this->list.get();
                 list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
                 if (Sci2Card_GetReceiptTestFlag()) {
                     this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
@@ -518,7 +518,7 @@ void clRsCard::Receipt() {
                     this->state = STATE_RENEW;
                 }
             } else {
-                FlowSceneList *list = this->list.get();
+                clMnTaskManager *list = this->list.get();
                 list->Add(new clRsCardT1, 0);
                 this->state = STATE_PRINT;
             }
@@ -532,7 +532,7 @@ void clRsCard::Receipt() {
 
 void clRsCard::Update() {
     if (!this->done) {
-        InputState *input = MenuInput_Get();
+        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         switch (this->state) {
         case STATE_INITIAL:
             Initial();
@@ -570,7 +570,7 @@ void clRsCard::Update() {
             if (task) {
                 ClosePedalTask(task);
             }
-            clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
+            this->list->Kill(TASK_TIMER);
             this->state = STATE_CLOSING;
             ItemDisplay_GetOrCreate()->Hide();
             break;

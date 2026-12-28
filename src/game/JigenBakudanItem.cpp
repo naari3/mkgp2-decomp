@@ -676,7 +676,7 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
         if (context->effect) {
             JointByName_GetWorldPosition(&cameraEffectPosition, &item->sprite, "item_center_joint");
             Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, &g_drawEffectCamera.eye);
-            float magnitude = Vec3_Magnitude_Wrapper(&cameraOffset);
+            float magnitude = Vec3_Magnitude(&cameraOffset);
             magnitude = 1.0f / magnitude;
             magnitude = 2.0f * magnitude;
             magnitude = item->scale * magnitude;

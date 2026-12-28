@@ -45,10 +45,10 @@ extern const int g_continueTimerStart = g_countdownFrames;
 }
 
 CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
-    InputState *in;
+    clMenuInput *in;
     window = new FlowPanel;
     window->showBg = 1;
-    in = MenuInput_Get();
+    in = teSingleton<clMenuInput>::GetInstance();
     in->enabled = 1;
     in->held = 0;
     in->edge = 0;
@@ -78,7 +78,7 @@ void CoinCounter::Update() {
     char buf[0x80];
     int idx;
     int coinsNeeded = CreditMgr_GetCoinsNeeded(slot);
-    window->Update(MenuInput_Get()->held == 1);
+    window->Update(teSingleton<clMenuInput>::GetInstance()->held == 1);
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;
         if (isEnglishVersion() == 0) {
@@ -136,11 +136,11 @@ void clRsContinueTask::Finish() { delete this; }
 
 void clRsContinueTask::Select() {
     bool ready;
-    InputState *in;
+    clMenuInput *in;
     bool active;
     int mode;
     int c;
-    in = MenuInput_Get();
+    in = teSingleton<clMenuInput>::GetInstance();
     mode = detail->Choice();
     active = mode != 0;
 
@@ -188,7 +188,7 @@ void clRsContinueTask::Select() {
             g_continueChosen = 0;
             state = STATE_CLOSE;
             {
-                clRankLog *log = RankLog_Get();
+                clRankLog *log = teSingleton<clRankLog>::GetInstance();
                 if (log) {
                     log->ResetRaceStagingState();
                 }
@@ -205,7 +205,7 @@ void clRsContinueTask::Select() {
             ChoicePanel_Close(detail);
         }
         {
-            clRankLog *log = RankLog_Get();
+            clRankLog *log = teSingleton<clRankLog>::GetInstance();
             if (log) {
                 log->ResetRaceStagingState();
             }
@@ -245,7 +245,7 @@ confirmed:
     }
     state = STATE_CLOSE;
     {
-        clRankLog *log = RankLog_Get();
+        clRankLog *log = teSingleton<clRankLog>::GetInstance();
         if (log) {
             log->OnRoundComplete();
             log->ResetRaceStagingState();
@@ -275,7 +275,7 @@ void clRsContinueTask::Confirm() {
 }
 
 void clRsContinueTask::Update() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == 1) {
         ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
@@ -335,7 +335,7 @@ void clRsContinueTask::Update() {
         if (state == STATE_COIN_COUNT) {
             ChoicePanel_Update(this->detail, 0, 0);
         } else {
-            InputState *in = MenuInput_Get();
+            clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
             ChoicePanel_Update(this->detail, in->dir, 0);
         }
     }
@@ -358,7 +358,7 @@ struct clRsContinue00 : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     int result;
     unsigned char missing;
     unsigned char align11[3];
@@ -372,7 +372,8 @@ extern "C" {
 #include "game/clFlow.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/CardSession.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 #include "game/MenuInputEnable.h"
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
@@ -388,10 +389,10 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
         SetSyncTarget(FLOW_ENTRY_BT);
         PcbRole_PromoteToClientConfirmed();
         PCBComm_PromoteToClientConfirmed();
-        FlowSceneList *target = list.get();
+        clMnTaskManager *target = list.get();
         target->Add(clRsContinueTaskBT_Create(0), 0x28);
     } else {
-        FlowSceneList *target = list.get();
+        clMnTaskManager *target = list.get();
         target->Add(clRsContinueTask_Create(0), 0x28);
     }
 }
@@ -416,7 +417,7 @@ void clRsContinue00::Update() {
         if (list->Count() <= 0) {
             done = 1;
             ItemDisplay_GetOrCreate()->Hide();
-            clRankLog *log = RankLog_Get();
+            clRankLog *log = teSingleton<clRankLog>::GetInstance();
             if (log) {
                 if (g_continueChosen == 1) {
                     log->ResetRaceStagingState();

@@ -74,7 +74,7 @@ void clRsContinue::Update() {
         if (route == ROUTE_FADE_OUT) {
             g_flashFx->FadeOut();
             if (0.0f == g_flashFx->alpha && fader->Value() == 255) {
-                clMnTaskManager_Kill(list.get(), 0);
+                list->Kill(0);
                 done = 1;
             }
         } else {

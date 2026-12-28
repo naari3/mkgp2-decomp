@@ -13,7 +13,7 @@
 extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 static const ZoneSrc sSnowZones[2] = {
     {{{154.16258f, 0.0f, -3856.4094f}, {2851.6177f, 0.0f, -3856.4097f}, {2851.6174f, 0.0f, -2856.4097f}, {154.16261f, 0.0f, -2856.4094f}}, 0, 0.0f, 0.0f},
@@ -38,7 +38,7 @@ clWCSnow::clWCSnow() {
     model = new clNormal3D("ef_snow.dat", 1);
     model->SetFlags(0x40000000, 0);
     table = new ZoneVolume(sSnowZones, 2);
-    particles = (SnowParticle *)AllocArray(50 * sizeof(SnowParticle));
+    particles = new SnowParticle[50];
     for (i = 0; i < 50; i++) {
         particles[i].active = 0;
     }
@@ -46,7 +46,7 @@ clWCSnow::clWCSnow() {
 clWCSnow::~clWCSnow() {
     delete model;
     delete table;
-    MemoryManager_Free(particles);
+    delete[] particles;
     DebugPrintf(" DeleteMapEffect : clWCSnow\n");
 }
 static inline SnowParticle *FindFree(clWCSnow *o) {

@@ -3,7 +3,7 @@
 
 /* clDrawManager (RTTI "clDrawManager", a teSingleton<clDrawManager>): the
  * singleton that collects draw callbacks into depth buckets and runs them
- * back to front. Defined in clDrawManager.cpp; g_drawManager is the instance
+ * back to front. Defined in clDrawManager.cpp; teSingleton<clDrawManager>::ms_instance is the instance
  * (DrawManager_GetOrCreate). */
 
 extern "C" int Clamp_Int(int v, int lo, int hi);
@@ -114,6 +114,6 @@ public:
     }
 };
 
-extern "C" clDrawManager *g_drawManager;
+class clDrawManager;
 
 #endif

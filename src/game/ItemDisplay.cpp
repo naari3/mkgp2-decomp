@@ -10,7 +10,7 @@
 
 extern "C" {
 ItemDisplay *g_pItemDisplay;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 static inline void Sprite_SetPos(Sprite *sprite, float x, float y) {
@@ -103,7 +103,7 @@ extern "C" void ItemDisplay_Destroy(void) {
             if (self->sprite) {
                 delete self->sprite;
             }
-            MemoryManager_TimedFree(self);
+            delete self;
         }
         g_pItemDisplay = 0;
     }
@@ -112,7 +112,7 @@ extern "C" void ItemDisplay_Destroy(void) {
 extern "C" ItemDisplay *ItemDisplay_GetOrCreate(void) {
     ItemDisplay *self;
     if (g_pItemDisplay == 0) {
-        self = (ItemDisplay *)Alloc(sizeof(ItemDisplay));
+        self = new ItemDisplay;
         if (self != 0) {
             self->sprite = 0;
             self->state = ItemDisplay::STATE_IDLE;

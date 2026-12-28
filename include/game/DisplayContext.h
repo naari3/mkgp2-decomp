@@ -3,10 +3,9 @@
 
 #include "game/types/DisplayContext.h"
 
-/* The debug text console's functions (DisplayContext.c). */
+/* The debug text console's functions (DisplayContext.cpp). */
 extern "C" {
 void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-void DisplayContext_Flush(DisplayContext *self);
 /* The shared console that the boot check, the card creation screens and
  * clLiveTest allocate on first use (.sbss, DisplayContext.cpp). */
 extern DisplayContext *g_displayContext;

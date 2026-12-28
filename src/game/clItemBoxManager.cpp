@@ -21,27 +21,22 @@ extern "C" {
 }
 #include "game/types/ScopedTimer.h"
 
-/* One instance, registered by the constructor (g_itemBoxManager). */
+/* One instance, registered by the constructor (teSingleton<clItemBoxManager>::ms_instance). */
 #include "game/singleton.h"
 #include "game/types/clItemBoxManager.h"
-/* The instance pointer (g_itemBoxManager): this unit is its first user in
+/* The instance pointer (teSingleton<clItemBoxManager>::ms_instance): this unit is its first user in
  * link order, so its .sbss holds it. */
 template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;
 
 
 #include "game/types/Vec3c.h"
 
-static inline clItemBoxManager *clItemBoxManager_Get(void)
-{
-    return SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance);
-}
-
 extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(void *table)
 {
-    if (clItemBoxManager_Get() == 0) {
+    if (teSingleton<clItemBoxManager>::GetInstance() == 0) {
         new clItemBoxManager(table);
     }
-    return clItemBoxManager_Get();
+    return teSingleton<clItemBoxManager>::GetInstance();
 }
 
 extern "C" void clItemBoxManager_Update(clItemBoxManager *self)

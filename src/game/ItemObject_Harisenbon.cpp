@@ -329,7 +329,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     self->velocity.x *= 0.8f;
                     self->velocity.y *= -0.3f;
                     self->velocity.z *= 0.8f;
-                    if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
+                    if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         Item_Stop(self);
                         self->subStep = 3;
                         self->mode = 0;

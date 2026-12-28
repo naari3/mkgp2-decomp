@@ -30,7 +30,8 @@ extern "C" {
    the card code reads the message strings that follow it by byte offset. */
 extern const char cardPool[];
 class clRankLog;
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 #include "game/clGame.h"
 #include "game/CardFieldTags.h"
 }
@@ -72,7 +73,7 @@ int PlayerData_ReadCardVersion(void *self, unsigned char *raw);
 unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 #include "game/CardSaveData_Parser.h"
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 #include "game/types/operator_new.h"
 
@@ -294,7 +295,7 @@ extern "C" int card_pack(PlayerData *self, unsigned char *out, int mode) {
     bitpack_write_field(&pack, self->lastKart & 1, messages + 0x12C0, 0);
     title = 0;
     title2 = 0;
-    calc_title_params(g_rankLog == 0 ? 0 : g_rankLog, &title, &title2, self->title, self->titleParam,
+    calc_title_params(teSingleton<clRankLog>::ms_instance == 0 ? 0 : teSingleton<clRankLog>::ms_instance, &title, &title2, self->title, self->titleParam,
                       self->titleName);
     bitpack_write_field(&pack, title & 0x3FF, g_cardTagTitle, 0);
     bitpack_write_field(&pack, title2 & 7, messages + 0x12D0, 0);
@@ -419,7 +420,7 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
         if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) {
             return 0;
         }
-        MemoryManager_TimedFree(pack);
+        delete pack;
     }
     if (publish == 1 && result == 1) {
         self->cardUse = 1;
@@ -516,7 +517,7 @@ extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char
     bitpack_read_field_by_name(pack, messages + 0x12D0, &titleParam, 0);
     bitpack_read_field_by_name(pack, messages + 0x1608, &titleParam2, 0);
     unsigned char param = titleParam | ((titleParam2 & 1) << 3);
-    TitleDecode(g_rankLog == 0 ? 0 : g_rankLog, &self->title, &self->titleParam, &self->titleName, (unsigned short)title,
+    TitleDecode(teSingleton<clRankLog>::ms_instance == 0 ? 0 : teSingleton<clRankLog>::ms_instance, &self->title, &self->titleParam, &self->titleName, (unsigned short)title,
                 param);
     bitpack_read_field_by_name(pack, messages + 0x12EC, &value, 0);
     self->lastGetItem = value;

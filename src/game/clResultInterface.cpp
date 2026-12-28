@@ -6,10 +6,10 @@
 #include "game/RaceHudMethodsPrivate.h"
 #include "game/MenuInputEnable.h"
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
-    if (!MenuInput_Get()) {
+    if (!teSingleton<clMenuInput>::GetInstance()) {
         CreateHudInput();
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     clButtonLamp_GetInstance();
@@ -31,8 +31,8 @@ clResultInterface::~clResultInterface() {
     ItemDisplay_Destroy();
 }
 void clResultInterface::Update() {
-    if (MenuInput_Get()) {
-        InputState *in = g_pInputState;
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        clMenuInput *in = teSingleton<clMenuInput>::ms_instance;
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(in));
     }
     if (!done) {

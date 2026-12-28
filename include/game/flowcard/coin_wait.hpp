@@ -54,7 +54,7 @@ inline void CoinWait::TickPanelOpen() {
  * own, so its load is emitted ahead of the panel's (docs/thread_tips.md,
  * "An enum-typed local is not propagated"). */
 inline void CoinWait::TickChoice() {
-    InputState *in = GetInput();
+    clMenuInput *in = GetInput();
     GetInputManager()->GetPlayer(0);
     bool press = in->Decided();
     InputStep dir = in->dir;

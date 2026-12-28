@@ -34,7 +34,7 @@ Occluder *g_activeOccluders;
 Vec g_cullViewCenter;
 #include "game/types/mtx_fns.h"
 #include "game/PathCursor.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 #include "sysdolphin/baselib/jobj.h"
 struct HSD_JObj;
@@ -260,7 +260,7 @@ extern "C" void Occluder_FreeAll(void)
     while (p) {
         Occluder *next = p->next;
         if (p) {
-            MemoryManager_TimedFree(p);
+            delete p;
         }
         p = next;
     }

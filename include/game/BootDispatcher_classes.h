@@ -36,7 +36,7 @@ public:
                 DrawText(display, 78, y, 7, 1.0f, *line);
             }
             DrawText(display,588,24,7,1.0f,"%02d",remaining/60);
-            DisplayContext_Flush(display);
+            display->Flush();
         }
     }
 };

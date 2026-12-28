@@ -4,8 +4,7 @@
 #include "game/types/size_t.h"
 #include "game/types/DemoRace.h"
 extern "C++" {
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 }
 struct clCSScenePlayDemo : clSceneInterface {
     virtual ~clCSScenePlayDemo();

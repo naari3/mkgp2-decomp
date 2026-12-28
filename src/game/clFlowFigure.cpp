@@ -11,7 +11,7 @@ int g_figurePeerAnimIds[5] = {0x1B18, 0x1B19, 0x1B1A, 0x1B1B, 0x1EC2};
 #include "game/Rumble.h"
 #include "game/os_time.h"
 #include "game/types/Sprite.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 #include "game/types/clFlowFigure.h"
@@ -21,7 +21,8 @@ extern "C" {
 #include "game/CreditMgr.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 }
 
@@ -47,13 +48,13 @@ clFlowFigure::clFlowFigure() {
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
     sprites[1]->SetAnimParam(6936, g_figurePeerAnimIds[peerCount]);
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
 }
 
 clFlowFigure::~clFlowFigure() {
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     SetRumbleOutput(0, 0);
@@ -149,7 +150,7 @@ int AttractJoin_Poll(clFlowFigure *self) {
     unsigned char pressed = 0;
     if (self->inputDelay != 0) {
         self->inputDelay--;
-    } else if (MenuInput_Get()->held == 1) {
+    } else if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         pressed = 1;
     }
     if (g_creditReadyAtTitle == 0) {

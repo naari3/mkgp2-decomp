@@ -19,7 +19,7 @@ unsigned char has_title_changed(void) {
     int title;
     int titleName;
     int titleParam;
-    clRankLog *t = RankLog_Get();
+    clRankLog *t = teSingleton<clRankLog>::GetInstance();
     if (!t || !t->GetTitleResult(&title, &titleParam, &titleName)) return 0;
     if (title == 0) return 0;
     if (title == g_playerData.title && titleParam == g_playerData.titleParam && titleName == g_playerData.titleName) return 0;
@@ -79,7 +79,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     if (!g_playerData.title) {
         hasTitle = 0;
     }
-    clRankLog *tracker = RankLog_Get();
+    clRankLog *tracker = teSingleton<clRankLog>::GetInstance();
     if (tracker) {
         tracker->GetTitleResult(&title, &rank, &character);
     }
@@ -97,7 +97,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     anims[1]->sprite->SetFlag(1);
     texts[0] = new TextManager;
     int charId = g_characterId;
-    texts[0]->SetTexture(RankLog_Get()->GetTitleName(title, rank, charId, character));
+    texts[0]->SetTexture(teSingleton<clRankLog>::GetInstance()->GetTitleName(title, rank, charId, character));
     texts[0]->color = 0xFFFFFF00;
     texts[0]->font = 1;
     texts[0]->SetAlign(1);
@@ -107,7 +107,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     }
     texts[0]->ApplyAlign();
     texts[1] = new TextManager;
-    texts[1]->SetTexture(RankLog_Get()->GetTitleNameGlobal());
+    texts[1]->SetTexture(teSingleton<clRankLog>::GetInstance()->GetTitleNameGlobal());
     texts[1]->color = 0xFFFFFF00;
     texts[1]->SetAlign(1);
     texts[1]->advance = -1.0f;
@@ -162,7 +162,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
 }
 
 void clCSPartsGetTitle::Update() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = RSInput_Pressed(in);
     int i;
     if (pressed == 1) {

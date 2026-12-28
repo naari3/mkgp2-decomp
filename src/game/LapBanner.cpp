@@ -32,7 +32,7 @@ struct HSD_JObj;
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 /* The functions stand in reverse address order: the file is built with
  * -inline deferred, which emits them last to first (target: TriggerBannerAnim,

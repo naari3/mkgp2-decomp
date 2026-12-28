@@ -181,8 +181,8 @@ bool IsSyncReached(void);
 int GetDisplayBufferIndex(void);
 }
 
-static inline InputState *CourseInput() {
-    return SINGLETON_INSTANCE(g_pInputState);
+static inline clMenuInput *CourseInput() {
+    return teSingleton<clMenuInput>::GetInstance();
 }
 
 static inline void SetSpritePosition(Sprite *sprite, float x, float y) {
@@ -262,7 +262,8 @@ extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag; extern enum CcCla
 unsigned char PreloadResource(int id);
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 }
 
@@ -399,7 +400,7 @@ clFlowCourse::clFlowCourse() {
     if (g_ccClass == CCCLASS_50 && g_gameMode == GAMEMODE_VS) {
         firstHalfOnly = 1;
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
@@ -418,7 +419,7 @@ enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
@@ -560,7 +561,7 @@ int clFlowCourse::Update() {
     case clFlowCourse::STATE_SELECT: {
         int previous = this->selection;
         if (CourseInput()) {
-            InputState *in = CourseInput();
+            clMenuInput *in = CourseInput();
             this->selection += in->dir;
             if (this->selection > 15) {
                 this->selection = 15;
@@ -896,7 +897,7 @@ void TickDecision(clFlowCourse *self) {
     if (CourseInput()->held == 1 || self->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (CourseInput()) {
-            InputState *input = CourseInput();
+            clMenuInput *input = CourseInput();
             input->enabled = 0;
             input->held = 0;
             input->edge = 0;

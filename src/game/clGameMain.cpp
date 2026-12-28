@@ -82,7 +82,7 @@ int g_sceneTransitionTimer = -1;
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-#include "game/singleton/RankLog.h"
+class clRankLog;
 
 class clGameMain : public clJobRunner {
 public:
@@ -128,7 +128,7 @@ int clGameMain::Update() {
     CardRegister_Session_Tick();
     SprSlot_ClearAll();
     ret = scene->Update();
-    log = RankLog_Get();
+    log = teSingleton<clRankLog>::GetInstance();
     if (log != 0) {
         log->UpdatePerFrame();
     }
@@ -141,8 +141,8 @@ clGameMain::~clGameMain() {
     g_objCollChecker = 0;
     ZoneTable_Destroy();
     Backup_PublishShadowCopy_Inline();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     HSD_FObjForceLinearInterp(0);
     PlayerData_UsePlay(&g_playerData);
 }
@@ -167,7 +167,7 @@ extern "C" struct clJobRunner *GameMode_DispatchSceneInit(void) {
     case CUP_DN_CHALLENGE:
         return ChallengeDemo_Create();
     }
-    rec = RankLog_Get();
+    rec = teSingleton<clRankLog>::GetInstance();
     if (rec != 0) {
         rec->initStartRace();
         rec->RefreshDerivedStats();
@@ -223,7 +223,7 @@ extern "C" void RaceScene_ClearPlayerSlotPointers(void) {
 
 extern "C" void *CourseData_GetDefaultPathKey_Safe(void) {
     struct clLineManager *ptr;
-    if ((ptr = g_courseData) == 0) {
+    if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
         ptr = 0;
     }
     return CourseData_GetDefaultPathKey(ptr);

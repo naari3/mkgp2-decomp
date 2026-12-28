@@ -221,7 +221,7 @@ inline clCSSceneGetTitle::clCSSceneGetTitle() {
 
 extern "C" {
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 extern void ChoicePanel_Update(ChoicePanel *o, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 
@@ -347,16 +347,16 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
 
 #include "game/types/clRankLog.h"
 
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 
 unsigned char has_title_changed();
 
 void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 
 #include "game/CreditMgr.h"
-#include "game/MenuInput.h"
+#include "game/types/clMenuInput.h"
 
-#include "game/MenuInput.h"
 
 void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 
@@ -380,7 +380,7 @@ extern void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource
 
 #include "game/types/FlashFx.h"
 
-static inline bool RSInput_Pressed(InputState *in) {
+static inline bool RSInput_Pressed(clMenuInput *in) {
     return in->held == 1;
 }
 
@@ -393,7 +393,7 @@ static inline bool RSDetail_Accept(ChoicePanel *d) {
 }
 
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
-    clRankLog *t = RankLog_Get();
+    clRankLog *t = teSingleton<clRankLog>::GetInstance();
     if (s->titleChanged == 1 && t && t->GetTitleResult(&s->title, &s->rank, &s->character) == 1) {
         g_playerData.title = s->title;
         g_playerData.titleParam = s->rank;

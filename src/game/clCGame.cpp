@@ -590,7 +590,8 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
 struct clRankLog;
 
 #include "game/PlayerDataCard.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 struct PlayerData;
 extern "C" void PlayerData_RecordCupClear(struct PlayerData *self, int cup, int mode, unsigned char update);
 #include "game/PlayStats.h"
@@ -629,7 +630,7 @@ static inline void CheckCard(int round, int cc, int cup) {
     }
 }
 int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7clCGameFUci */
-    struct clRankLog *hook = RankLog_Get();
+    struct clRankLog *hook = teSingleton<clRankLog>::GetInstance();
     int result = 0;
     int afterFinal = g_roundIndex > 3 ? 1 : 0;
     if (goal) {

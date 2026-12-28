@@ -9,7 +9,7 @@
 #include "game/types/operator_new.h"
 #include "game/types/clDKFallSound.h"
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 extern "C" {
@@ -30,7 +30,7 @@ clDKFallSound::clDKFallSound(HSD_JObj *root) {
         count++;
     }
     if (count) {
-        positions = (Vec *)AllocArray(count * sizeof(Vec));
+        positions = new Vec[count];
         int i = 0;
         for (j = (root == 0 ? 0 : root->child); j; j = (j == 0 ? 0 : j->next)) {
             if (i >= count) {
@@ -46,7 +46,7 @@ clDKFallSound::clDKFallSound(HSD_JObj *root) {
 
 clDKFallSound::~clDKFallSound() {
     if (positions) {
-        MemoryManager_Free(positions);
+        delete[] positions;
     }
     if (playing) {
         SoundMgr_Stop(0x2A);

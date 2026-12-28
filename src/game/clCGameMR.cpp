@@ -93,7 +93,7 @@ extern void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[
 struct RaceSound; extern RaceSound *g_raceSound;
 Vec g_suikaCamEye;
 Vec g_suikaCamInterest;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
 #include "sound/SoundChannels.h"
@@ -281,10 +281,10 @@ static inline void FreeBufs(clCGameMR *self) {
     if (bufs != 0) {
         for (int i = 0; i < 4; i++) {
             if (bufs->lines[i] != 0) {
-                MemoryManager_TimedFree(bufs->lines[i]);
+                delete bufs->lines[i];
             }
         }
-        MemoryManager_TimedFree(bufs);
+        delete bufs;
     }
 }
 
@@ -314,8 +314,9 @@ inline void ShotVec::Zero() {
 #include "game/types/clRipple.h"
 #include "game/BootDispatcher.h"
 #include "game/JObjInline.h"
-#include "game/singleton/ScreenEffect.h"
-#include "game/singleton/DrawManager.h"
+class clScreenEffect;
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 /*
  * clCGameMR::clCGameMR: the mode's constructor. The goal line is built from
@@ -423,7 +424,7 @@ clCGameMR::clCGameMR() {
     sea = new clSea;
     ripple = new clRipple;
     goalLine = new GoalSegment(-150.37912f, -195.0f, 752.06f, -184.21106f, -195.0f, 842.5418f);
-    slots = (SuikaSlot *)AllocArray(sizeof(SuikaSlot) * 3);
+    slots = new SuikaSlot[3];
     for (unsigned int i = 0; i < 3; i++) {
         SuikaSlot *s = &slots[i];
         s->objA = new clNormal3D(s_jointSets[i].model, 0);
@@ -431,8 +432,8 @@ clCGameMR::clCGameMR() {
         s->objB = new clNormal3D(s_jointSets[i].setModel, 0);
         s->objB->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->count = s_jointSets[i].count;
-        s->bufA = (HSD_JObj **)AllocArray(s->count * 4);
-        s->bufB = (HSD_JObj **)AllocArray(s->count * 4);
+        s->bufA = new HSD_JObj *[s->count];
+        s->bufB = new HSD_JObj *[s->count];
         for (int j = 0; j < s->count; j++) {
             s->bufA[j] = s->objA->ResolveJointByName(s_jointSets[i].joints[j * 2]);
             s->bufB[j] = s->objB->ResolveJointByName(s_jointSets[i].joints[j * 2 + 1]);
@@ -474,17 +475,17 @@ clCGameMR::~clCGameMR() {
     delete this->hud;
     delete this->suikaBall;
     if (this->goalLine != 0) {
-        MemoryManager_TimedFree(this->goalLine);
+        delete this->goalLine;
     }
     delete this->sea;
     delete this->ripple;
     if (this->slots != 0) {
         for (unsigned int i = 0; i < 3; i++) {
             if (this->slots[i].bufA != 0) {
-                MemoryManager_Free(this->slots[i].bufA);
+                delete[] this->slots[i].bufA;
             }
             if (this->slots[i].bufB != 0) {
-                MemoryManager_Free(this->slots[i].bufB);
+                delete[] this->slots[i].bufB;
             }
             if (this->slots[i].objA != 0) {
                 delete this->slots[i].objA;
@@ -493,13 +494,13 @@ clCGameMR::~clCGameMR() {
                 delete this->slots[i].objB;
             }
         }
-        MemoryManager_Free(this->slots);
+        delete[] this->slots;
     }
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
 }
 
 int clCGameMR::Update() {
@@ -639,7 +640,7 @@ int clCGameMR::Update() {
     this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
     this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
     this->hud->FrameUpdate();
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (this->finished != 0) {
         if (this->state == 0) {
             SetChallengeCoins(this->coins);
@@ -674,7 +675,7 @@ void clCGameMR::Draw() {
         return;
     }
     if (this->scene->Ready() == 1) {
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
         Object_RenderJObjIfWithinRange(this->lakitu);
@@ -708,13 +709,13 @@ void clCGameMR::Draw() {
         this->coinBurst->Draw();
         DrawManager_FlushFrame();
         this->environment->RenderSubsystemPass4_Timed();
-        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
         this->hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
     this->hud->DrawAll();
-    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }

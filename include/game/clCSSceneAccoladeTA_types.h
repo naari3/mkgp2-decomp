@@ -27,11 +27,10 @@
  */
 
 extern "C++" {
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 }
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 
@@ -142,7 +141,8 @@ struct RecName {
 struct ItemDisplay;
 
 extern "C" {
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 extern TaEntry g_taRaceRecord;
 #include "game/clFlowItem.h"
 #include "game/types/FlashFx.h"

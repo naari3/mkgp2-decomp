@@ -5,8 +5,6 @@
 #include "game/types/PlayerData.h"
 #include "game/InputJumpMode.h"
 extern "C++" {
-void *operator new(size_t);
-void operator delete(void *) throw();
 }
 #include "game/types/MenuMode.h"
 extern "C" {
@@ -16,12 +14,10 @@ extern enum CcClass g_ccClass;
 extern int g_kartVariant, g_raceRewardItem;
 extern unsigned char g_raceTimerOn, g_lakituStartAnimDone, g_namCamFlag;
 extern unsigned char g_ezTopFirstCreate, g_ezTopUseMenuSystem, g_autoAccelerate;
-extern char __RTTI__16clEzTopInterface[8], clSceneInterface_RTTI_806D0054[8];
-extern void *__vt__14clEzTopForText[], *__vt__16clEzTopInterface[], *__vt__16clSceneInterface[], *__vt__7clEzTop[];
 #include "game/clYokome.h"
 #include "game/CupRoundTable.h"
 #include "game/SpriteHandle.h"
 #include "game/clRom.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 #endif

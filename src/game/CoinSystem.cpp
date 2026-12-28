@@ -581,14 +581,14 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 extern "C" void CoinSystem_Shutdown(void)
 {
     if (g_itemCoinModel) delete g_itemCoinModel;
     if (g_marioCoinModel) delete g_marioCoinModel;
     if (g_coinSparkleModel) delete g_coinSparkleModel;
-    if (g_coinRows) MemoryManager_Free(g_coinRows);
+    if (g_coinRows) delete[] g_coinRows;
     g_itemCoinModel = 0;
     g_marioCoinModel = 0;
     g_coinSparkleModel = 0;
@@ -615,10 +615,11 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 extern "C" {
 struct clRankLog;
 #include "game/SpriteGroupCreate.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/RankLog.h"
 #include "game/Terrain.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 }
 static inline void CoinFill(SpawnRow *table, int mode) {
     int i;
@@ -682,10 +683,10 @@ extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
     }
     if (g_coinRowCount == 0) goto fail;
     {
-        struct clRankLog *log = RankLog_Get();
+        struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
         if (log) log->UpdateTechnicalFlag(g_coinRowCount);
     }
-    g_coinRows = (Coin *)AllocArray(g_coinRowCount * sizeof(Coin));
+    g_coinRows = new Coin[g_coinRowCount];
     if (!g_coinRows) goto fail;
     CoinFill(table, mode);
     g_coinSparkDelay = 0;

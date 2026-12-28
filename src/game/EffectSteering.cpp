@@ -19,8 +19,7 @@
  * functions.
  */
 #include "game/types/size_t.h"
-void *operator new(size_t); void *operator new[](size_t);
-void operator delete(void *); void operator delete[](void *);
+#include "game/types/operator_new.h"
 #include "game/types/nsEffectSteering_clAction.h"
 #include "game/types/clCarObject.h"
 #include "game/StrPcbDevice.h"

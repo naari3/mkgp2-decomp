@@ -17,7 +17,7 @@
 #include "game/StrPcbDevice.h"
 #include "game/singleton.h"
 #include "game/TransitionEffect.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/mtx_fns.h"
 #include "game/Terrain.h"
@@ -338,7 +338,7 @@ static inline double SB_fabsd(double x) {
 }
 
 static inline struct clScreenEffect *CamFx_Get(void) {
-    return SINGLETON_INSTANCE(g_screenEffect);
+    return teSingleton<clScreenEffect>::GetInstance();
 }
 
 static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
@@ -753,7 +753,7 @@ int clPlayCamera::TriggerSpinFlash() {
     }
     spin.Start();
     if (active == 1) {
-        (g_screenEffect == 0 ? 0 : g_screenEffect)->Start(0.15f, SCREENFX_IRIS);
+        (teSingleton<clScreenEffect>::ms_instance == 0 ? 0 : teSingleton<clScreenEffect>::ms_instance)->Start(0.15f, SCREENFX_IRIS);
     }
     return 1;
 }
@@ -813,7 +813,7 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
                            unsigned char isPlayer, unsigned char coinJumpEnabled_, float yaw)
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
       src(src_), coinJumpEnabled(coinJumpEnabled_), snapNext(1),
-      view((float *)MemoryManager_AllocTagged(0x40, "playcamera.cpp", 0x8E)),
+      view((float *)operator new(0x40, "playcamera.cpp", 0x8E)),
       fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {

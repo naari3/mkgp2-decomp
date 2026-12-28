@@ -27,7 +27,7 @@ extern "C" {
 #include "game/LUT_Trig.h"
 #include "game/SpriteHandle.h"
 #include "game/texPalette.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/EnemyItemTable.h"
 }
 
@@ -158,7 +158,7 @@ static inline void ReleaseFacePalettes() {
                 sPalettes[i] = 0;
             }
             if (sBuffers[i]) {
-                MemoryManager_Free(sBuffers[i]);
+                delete[] sBuffers[i];
                 sBuffers[i] = 0;
             }
         }
@@ -169,7 +169,7 @@ static inline void ReleaseFacePalettes() {
                     sPalSlots[i].pal = 0;
                 }
                 if (sPalSlots[i].data) {
-                    MemoryManager_Free(sPalSlots[i].data);
+                    delete[] sPalSlots[i].data;
                     sPalSlots[i].data = 0;
                 }
                 sPalSlots[i].free = 1;
@@ -879,7 +879,7 @@ clEFacePoly::~clEFacePoly() {
                     sPalSlots[idx].pal = 0;
                 }
                 if (sPalSlots[idx].data) {
-                    MemoryManager_Free(sPalSlots[idx].data);
+                    delete[] sPalSlots[idx].data;
                     sPalSlots[idx].data = 0;
                 }
                 s->free = 1;

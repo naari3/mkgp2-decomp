@@ -978,12 +978,12 @@ void CardName_ReleaseTexture(void) {}
 #pragma pop
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 void *g_textRenderer;
 
 void *TextRenderer_GetInstance(void) {
     if (g_textRenderer == 0) {
-        g_textRenderer = Alloc(1);
+        g_textRenderer = operator new(1);
     }
     return g_textRenderer;
 }

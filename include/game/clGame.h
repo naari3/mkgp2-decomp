@@ -111,7 +111,8 @@ extern int g_syncCupId;
 
 /* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
 extern "C++" { class clGame; }
-extern "C" clGame *g_clGameInstance;
+#include "game/types/teSingleton.h"
+class clGame;
 extern "C" clGame *clGame_GetOrCreate(void);
 
 /* Data of this unit that other units use (tools/data_header.py, from the

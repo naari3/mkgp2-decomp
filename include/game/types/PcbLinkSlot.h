@@ -4,12 +4,11 @@
 #include "game/types/bitfields.h"
 #include "game/types/PcbConnState.h"
 
-/* A TCP connection of the cabinet link (TCPConn_*, PcbConn.cpp; the C++
- * destructor there sees it as class PcbConn). 0x60 bytes: PCBComm_Init
- * allocates one per peer and direction. */
-/* TCPConn::mode: the connecting side only sends (TCPConn_PollSend and the
+/* A TCP connection of the cabinet link (PcbConn.cpp). 0x60 bytes:
+ * PCBComm_Init allocates one per peer and direction. */
+/* TCPConn::mode: the connecting side only sends (PollSend and the
  * send queue), the listening side, made from an accepted socket, only
- * receives (TCPConn_PollRecv, TCPConn_ConsumeRxMessage). */
+ * receives (PollRecv, ConsumeRxMessage). */
 enum TCPConnMode {
     TCPCONN_SEND = 0,
     TCPCONN_RECV = 1
@@ -48,6 +47,27 @@ struct TCPConn {
     /* 0x58 */ unsigned char addressTail[8];
 
     TCPConn();
+    ~TCPConn();
+    const char *GetStateName();
+    int PollRecvComplete();
+    int PollRecv();
+    int TryReceiveAck();
+    int PollSend();
+    unsigned char ConsumeRxMessage();
+    unsigned short PeekRxMessage(unsigned short *out_msgType, unsigned char **out_payload);
+    int EnqueueMessage(unsigned short type, unsigned short length, const void *source);
+    int RecycleIfOver();
+    int Reset();
+    unsigned char Poll(unsigned char tick);
+    void Close();
+    void Init(int channel, int socket, int mode);
+
+private:
+    unsigned char PollConnect(); /* the steps of Poll */
+    unsigned char PollClose();
+    unsigned char PollOpen();
+    unsigned short *PeekHeader();
+    void CloseSocket();
 };
 
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot

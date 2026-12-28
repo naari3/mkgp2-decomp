@@ -13,7 +13,7 @@ extern int g_longRoundFlag, g_reverseRoundFlag;
 #include "game/Debug.h"
 /* a sysdolphin helper no header in include/ declares */
 int HSD_GetNbBits(unsigned int);
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
@@ -98,7 +98,7 @@ clKPTrap::clKPTrap() {
         return;
     }
     used = 0;
-    entries = (GrowEntry *)AllocArray(count * sizeof(GrowEntry));
+    entries = new GrowEntry[count];
     /* The clear loop shares `bit` with the bit loop below: only a multi-def
      * counter keeps `li r29,0; mr r30,r29` for the entry offset
      * (regalloc_patterns 73). */
@@ -132,7 +132,7 @@ clKPTrap::clKPTrap() {
             HSD_PObj *pobj = GetJointPObj(a);
             e->faceCount = DList_CountFaces(pobj);
             if (e->faceCount) {
-                e->faces = (SpecialFaceSource *)AllocArray(e->faceCount * 0x34);
+                e->faces = new SpecialFaceSource[e->faceCount];
                 int n = DList_GetWorldFaces(a, pobj, e->faces, e->faceCount);
                 if (n < e->faceCount) {
                     e->faceCount = n;
@@ -166,7 +166,7 @@ clKPTrap::~clKPTrap() {
     if (entries) {
         for (i = 0; i < count; i++) {
             if (entries[i].faces) {
-                MemoryManager_Free(entries[i].faces);
+                delete[] entries[i].faces;
                 entries[i].faces = 0;
                 entries[i].faceCount = 0;
             }
@@ -179,7 +179,7 @@ clKPTrap::~clKPTrap() {
                 entries[i].sub = 0;
             }
         }
-        MemoryManager_Free(entries);
+        delete[] entries;
     }
     DebugPrintf(" DeleteMapEffect : clKPTrap\n");
 }
@@ -216,7 +216,7 @@ void clKPTrap::Update() {
                 clPlaneHitManager *mesh;
                 int f;
                 e->state = GROW_GROWING;
-                mesh = SINGLETON_INSTANCE(g_specialFaceMesh);
+                mesh = teSingleton<clPlaneHitManager>::GetInstance();
                 for (f = 0; f < e->faceCount; f++) {
                     clPlaneHitManager_AddFace(mesh, &e->faces[f]);
                 }

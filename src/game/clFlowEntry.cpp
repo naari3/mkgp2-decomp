@@ -1,5 +1,9 @@
-/* clFlowEntry, 0x801BA1A4..0x801BA9A0: Poll, then Draw, Update, the
- * destructor and the constructor.
+/* clFlowEntry (0x801BA1A4..0x801BA9A0): the entry countdown, in which
+ * linked cabinets gather (button 0x2000 sends this one's entry). When it
+ * ends the race is a versus while this cabinet keeps its link role
+ * (g_localPcbRole), else a Grand Prix; button 0x400 opens a choice whose
+ * option 0 drops the role and leaves at once for a Grand Prix alone. Poll, then
+ * Draw, Update, the destructor and the constructor.
  * Deferred compilation emits the definitions below in reverse source order.
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
@@ -30,7 +34,8 @@ struct InputManager;
 #include "game/clGame.h"
 unsigned char PCBComm_ConfirmHostLobby();
 #include "game/types/BackupData.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 #include "game/BootDispatcher.h"
 }
@@ -54,7 +59,7 @@ clFlowEntry::clFlowEntry() {
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         clean = 0;
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     SetupBgSprites(1);
@@ -72,7 +77,7 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     if (sprite) sprite->SetAnimParam((short)g_entryPeerAnimIds[peers], 0x1B18);
@@ -112,7 +117,7 @@ int clFlowEntry::Update() {
                 ChoicePanel_Close(this->choice);
                 this->cardDone = 1;
             } else {
-                InputState *input = MenuInput_Get();
+                clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
                 if (input) {
                     dir = input->dir;
                     held = input->Decided();

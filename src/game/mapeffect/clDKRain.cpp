@@ -26,7 +26,7 @@ extern const ZoneSrc kDKRainZones[6] = {
 
 extern "C" {
 #include "game/CObjLineBuffer.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 }
 

@@ -84,10 +84,10 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
 
 clMrrItem::clMrrItem(KartDriver *o, int id, int l)
  : owner(o), layer(l), state(STATE_APPEAR), item(Item_GetResourceId(id)),
- cat568(owner->itemStats->GetCountCat5_6_8()),
- cat79(owner->itemStats->GetCountCat7_9()),
- bananas(owner->itemStats->GetCountBanana()),
- shells(owner->itemStats->GetCountShell()), category(0),
+ lastThrown(owner->itemStats->GetCountThrown()),
+ lastDropped(owner->itemStats->GetCountDropped()),
+ lastHammer(owner->itemStats->GetCountHammer()),
+ lastSelfUse(owner->itemStats->GetCountSelfUse()), category(0),
  x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter),
  alpha(new clIntCounter), size(new clFloatCounter), color(new clIntCounter),
  flash(new clIntCounter), offset(new clFloatCounter), burst(0) {
@@ -108,25 +108,25 @@ void clMrrItem::Trigger() {
     if (state < STATE_GONE) {
         ItemUseStats *s = owner->itemStats;
         if (s->GetUsedItemId() > 0) {
-            int a = s->GetCountCat5_6_8();
-            int b = s->GetCountCat7_9();
-            int c = s->GetCountBanana();
-            int d = s->GetCountShell();
-            if (a > cat568) {
+            int thrown = s->GetCountThrown();
+            int dropped = s->GetCountDropped();
+            int hammer = s->GetCountHammer();
+            int selfUse = s->GetCountSelfUse();
+            if (thrown > lastThrown) {
                 category = 1;
-                cat568 = a;
+                lastThrown = thrown;
             }
-            if (b > cat79) {
+            if (dropped > lastDropped) {
                 category = 2;
-                cat79 = b;
+                lastDropped = dropped;
             }
-            if (c > bananas) {
+            if (hammer > lastHammer) {
                 category = 3;
-                bananas = c;
+                lastHammer = hammer;
             }
-            if (d > shells) {
+            if (selfUse > lastSelfUse) {
                 category = 3;
-                shells = d;
+                lastSelfUse = selfUse;
             }
             fade->Set(1.0f, 1.5f, 10);
             alpha->Set(255, 255, 1);
@@ -235,13 +235,13 @@ void clMrrItem::Draw(unsigned char visible) {
     if (state == STATE_POP || state == STATE_PULSE) {
         unsigned char changed = 0;
         ItemUseStats *stats = owner->itemStats;
-        int count = stats->GetCountCat5_6_8();
-        int banana = stats->GetCountBanana();
-        int shell = stats->GetCountShell();
+        int thrown = stats->GetCountThrown();
+        int hammer = stats->GetCountHammer();
+        int selfUse = stats->GetCountSelfUse();
         switch (category) {
         case 1:
-            if (count < cat568) {
-                cat568 = count;
+            if (thrown < lastThrown) {
+                lastThrown = thrown;
                 changed = 1;
             }
             break;
@@ -249,13 +249,13 @@ void clMrrItem::Draw(unsigned char visible) {
         default:
             goto draw;
         case 3:
-            if (banana < bananas) {
+            if (hammer < lastHammer) {
                 changed = 1;
-                bananas = banana;
+                lastHammer = hammer;
             }
-            if (shell < shells) {
+            if (selfUse < lastSelfUse) {
                 changed = 1;
-                shells = shell;
+                lastSelfUse = selfUse;
             }
             break;
         }

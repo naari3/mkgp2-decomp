@@ -3,15 +3,13 @@
 
 /* Switching the menu input on or off, as the flow steps write it: either
  * way the held and edge bits are dropped. The callers test
- * MenuInput_Get() first. Apart from game/MenuInput.h, which many headers
- * include: a new inline there renumbers the @N names of every unit that
- * reaches it (12-25: the build then links another image although every
- * raw object is the same). */
+ * GetInstance() first. */
 
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 
 static inline void MenuInput_SetEnabled(unsigned char on) {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     in->enabled = on;
     in->held = 0;
     in->edge = 0;

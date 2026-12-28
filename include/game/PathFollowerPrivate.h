@@ -7,10 +7,9 @@
 
 #include "game/types/KartDriver.h"
 #include "game/types/PathFollower.h"
+#include "game/PathData.h"
 extern "C" {
 int PathVariant_Select(int);
-void *PathFollower_EnsureGlobalAlloc(void);
-void *PathData_GetByContext(void *, int);
 #include "game/KartItem.h"
 }
 

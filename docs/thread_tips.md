@@ -11954,6 +11954,12 @@ between a formatting commit and a code change, keep the side with the code
 change (`git checkout --theirs` for your own commit being replayed onto a
 formatted main, `--ours` when you replay a formatting commit onto main's
 change) and run the tool on that file again.
+It also reformats the arguments of a macro that stringizes them (`#cond`),
+so the string in .rodata changes: OSAlloc_Game.cpp's ASSERTREPORT calls do
+that, and lane 1 left that file unformatted on 12-28.
+Since 12-28 03:07Z the tool leaves preprocessor lines and calls of a macro
+that stringifies an argument as written (it finds such macros in the file
+and in include/ and src/ headers), so those strings no longer change.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
@@ -12384,7 +12390,7 @@ Still declared (tools/data_order.json). Two readings checked:
   (CInline_GenerateDeferredFuncs). Class data in front of function data is
   therefore what deferred code generation gives: with `-inline deferred`
   clCarObject's vtable moves in front of clCollPlayer's. But the unit then
-  expands functions defined after their callers (GenericHandler,
+  expands functions defined after their callers (ApplyTableEffect,
   SelectAndDispatch, TryStartByCategory, Handle, PerFrameStep change; with
   `deferred,noauto` still five), CmuMainBody is not expanded and the text
   order falls apart (188 lines). Not followed further. Note the two jump
@@ -12499,7 +12505,7 @@ extab order is
     94 95 96 85
 
 (58 ItemSecondaryLane::Handle, 59..63 ItemEffectTable::Apply,
-SelectAndDispatch, GenericHandler, OnHit, ItemEffect_Dispatch, 64/65
+SelectAndDispatch, ApplyTableEffect, OnHit, ItemEffect_Dispatch, 64/65
 TickLanes/TickStatus, 66..68 the three OnApply functions, 69..73
 ItemStateBlock). Every jump is the known rule: an inline function that is
 referenced but not expanded is generated right after its first user. The
@@ -12527,7 +12533,7 @@ per function, objdump labels a multi-section object wrongly):
 - TickLanes/TickStatus defined the same way right after MainUpdate give
   `80 82 93 64 65` (target `80 82 64 65 93`): Quat_Dtor, still pending from
   MainUpdate, is generated when the next definition starts.
-- Handle and GenericHandler expand ApplyBoost in the target although
+- Handle and ApplyTableEffect expand ApplyBoost in the target although
   ApplyBoost (45) is generated much later. An inline helper with
   ApplyBoost's body, defined before the include and called by Handle,
   GenericHandler and ApplyBoost, gives both handlers the target's calls.
@@ -14372,3 +14378,14 @@ for a header switch that hides the inline destructor from some units.
   a local first: `float markX = ...; reverseMark->sprite->x = markX;`.
 - A `__declspec(weak)` function is still inlined, so the clamp functions that
   only StrippedHeaderFunction.h keeps cannot be explained by it.
+- A template's static member may be defined in the header
+  (`template <class T> T *teSingleton<T>::ms_instance;`): every unit gets a weak
+  copy and the linker keeps the first in link order. An explicit
+  specialization is strong. When .sbss moves, look at which of the two the
+  target has: an address inside a later unit's section means a strong one there.
+- MWCC expands a template's member function inside another inline function only
+  if an earlier function of the unit has already instantiated it. Otherwise a
+  call stays (8 or 12 bytes short per use). Moving the caller behind a function
+  that uses it helps; adding a function just for that does not count.
+- After taking keys out of tools/extab_user_renames.json the old objects keep
+  the renames: delete build/GNLJ82/src, main.dol and ok, then build.

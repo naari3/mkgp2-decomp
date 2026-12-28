@@ -19,7 +19,8 @@
 
 class clRankLog;
 
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 
 #include "game/types/clCDispInterface.h"
 

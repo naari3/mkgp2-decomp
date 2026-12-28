@@ -8,7 +8,7 @@
  * of clMnSystem (private) and of the race HUD scene. */
 struct clCardErrCheck {
     virtual ~clCardErrCheck();
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     clCardErrCheck();
     void DrawScenes();
     bool HasEjectTask();

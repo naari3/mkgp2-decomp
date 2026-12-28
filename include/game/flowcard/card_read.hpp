@@ -72,7 +72,7 @@ inline void CardRead::TickCleaning() {
             break;
         }
     }
-    InputState *in = GetInput();
+    clMenuInput *in = GetInput();
     int dir = in->dir;
     bool press = in->Decided();
     if (Sci2Card_IsCardInReader() == 1) {

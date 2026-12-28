@@ -72,7 +72,6 @@ PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
 extern "C" {
 extern char clEzMenu_data_804E4C28[];
-extern char clEzMenu_data_804E4D30[];
 void DebugHook_EzMenuDone(clEzMenu *menu);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int phase);

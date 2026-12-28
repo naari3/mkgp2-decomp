@@ -67,7 +67,7 @@ void clCSSceneGetRace::Update() {
         return;
     }
     bool pressed = false;
-    if (MenuInput_Get()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         pressed = true;
     }
     switch (state) {

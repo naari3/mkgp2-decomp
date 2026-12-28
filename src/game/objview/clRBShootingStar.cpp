@@ -16,7 +16,7 @@ extern "C" {
 
 #include "game/types/clRBShootingStar.h"
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 extern "C" { const char *g_shootingStarModelName = "shooting_star.dat"; const char *g_starDustModelName = "star_dust.dat"; }
 const Vec kShootingStarPoints[12] = {
@@ -56,7 +56,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     model = new clNormal3D(g_shootingStarModelName, 0);
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     billboard = new clNormal3D(g_starDustModelName, 1);
-    matrices = (ShootingStar *)AllocArray(count * sizeof(ShootingStar));
+    matrices = new ShootingStar[count];
     int i;
     for (i = 0, j = JObjChild(joint); i < count && j; i++, j = JObjNext(j)) {
         matrices[i].age = -1.0f;
@@ -65,7 +65,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     for (i = 0; i < count; i++) {
         matrices[i].age = -1.0f;
     }
-    particles = (StarSparkle *)AllocArray(60 * sizeof(StarSparkle));
+    particles = new StarSparkle[60];
     for (i = 0; i < 60; i++) {
         particles[i].age = -1.0f;
     }
@@ -79,10 +79,10 @@ clRBShootingStar::~clRBShootingStar() {
         delete billboard;
     }
     if (matrices) {
-        MemoryManager_Free(matrices);
+        delete[] matrices;
     }
     if (particles) {
-        MemoryManager_Free(particles);
+        delete[] particles;
     }
     DebugPrintf(" DeleteMapEffect : clRBShootingStar\n");
 }

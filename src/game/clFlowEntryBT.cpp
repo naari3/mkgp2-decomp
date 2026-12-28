@@ -129,7 +129,7 @@ int clFlowEntryBT::Update() {
                     }
                     finished = 1;
                 } else {
-                    InputState *ip = MenuInput_Get();
+                    clMenuInput *ip = teSingleton<clMenuInput>::GetInstance();
                     if (ip != 0) {
                         bool e = ip->Decided();
                         dir = ip->dir;
@@ -182,7 +182,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     if (icon != 0) {
@@ -214,7 +214,7 @@ clFlowEntryBT::clFlowEntryBT() {
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         cleaning = 0;
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     SetupBgSprites(1);

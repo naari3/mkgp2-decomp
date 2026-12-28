@@ -1,7 +1,11 @@
 /*
- * 0x8016DA30..0x8016E1C0: debris burst effect (four spawn groups of JObj
- * particles that fall and despawn below the course): draw, update, spawn,
- * group queries, destructor and constructor. The TU owns .rodata
+ * 0x8016DA30..0x8016E1C0: CastleDebris, the four castle pieces of the Bowser
+ * challenge (KP_challenge_ashi.dat, joints KP_castle_hontaiNN). A shell that
+ * lands near one (clCGameKP calls TriggerNear) hides the piece and throws
+ * its fragments (KP_castle_hahen_NN_MM) out at random; they fall and splash
+ * into the lava (clLavaSplash) below y -110. CountActive and AllActive tell
+ * the challenge how many pieces are broken. Draw, Update, TriggerNear, the
+ * two counts, the destructor and the constructor, in that order. The TU owns .rodata
  * 0x8036D690..0x8036D728 (spawn table and names), which CW addresses
  * through one hoisted base.
  */
@@ -45,7 +49,7 @@ void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 /* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
 }
@@ -162,9 +166,9 @@ CastleDebris::~CastleDebris() {
     unsigned int g;
 
     for (g = 0; g < 4; g++) {
-        MemoryManager_Free(groups[g].items);
+        delete[] groups[g].items;
     }
-    MemoryManager_Free(groups);
+    delete[] groups;
     delete model;
     delete splash;
 }
@@ -175,12 +179,12 @@ CastleDebris::CastleDebris() {
     char name[0x100];
 
     model = new clNormal3D(sDebrisModel, 0);
-    groups = (DebrisGroup *)AllocArray(sizeof(DebrisGroup) * 4);
+    groups = new DebrisGroup[4];
     for (g = 0; g < 4; g++) {
         sprintf(name, sDebrisGroupJoint, g + 1);
         groups[g].root = model->ResolveJointByName(name);
         groups[g].active = 0;
-        groups[g].items = (Debris *)AllocArray(sDebrisSpawn[g].count * sizeof(Debris));
+        groups[g].items = new Debris[sDebrisSpawn[g].count];
         for (i = 0; i < sDebrisSpawn[g].count; i++) {
             sprintf(name, sDebrisItemJoint, g + 1, i);
             groups[g].items[i].jobj = model->ResolveJointByName(name);

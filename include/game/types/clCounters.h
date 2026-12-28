@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLCOUNTERS_H
 #define GAME_TYPES_CLCOUNTERS_H
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 /*
  * The frame counters of the menu and flow tasks: clCounterInterface (a

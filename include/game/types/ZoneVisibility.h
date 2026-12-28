@@ -31,8 +31,6 @@ struct Zone {
  * Update runs once a frame). `cur` is the camera's zone id,
  * which ModelDef.mask and clModelMgr test. */
 typedef struct ZoneVisibility ZoneVisibility;
-/* Shows or hides course joints by the floor zone the camera is in
- * (ZoneVisibility.cpp). */
 struct ZoneVisibility {
     /* 0x000 */ struct Zone *zones;
     /* 0x004 */ struct HSD_JObj **joints;

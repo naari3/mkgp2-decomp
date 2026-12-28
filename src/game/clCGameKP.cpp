@@ -71,7 +71,7 @@ struct InputManager;
 #include "game/CoinMilage.h"
 #include "game/KartAudioChannel.h"
 #include "sysdolphin/baselib/debug.h"
-#include "game/MenuInput.h"
+#include "game/types/clMenuInput.h"
 #include "game/RaceClock.h"
 struct RaceSound; extern RaceSound *g_raceSound;
 
@@ -85,7 +85,7 @@ int g_koopaFireballCooldown;
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/PreloadEffectResources.h"
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
@@ -102,7 +102,7 @@ struct KoopaFireball;
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
 class clMenuInput;
-void CGameCoin_ProcessInput(InputState *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
+void CGameCoin_ProcessInput(clMenuInput *s); /* types/CoinInput.h defines it inline; this unit calls it out of line */
 
 }
 
@@ -657,12 +657,12 @@ inline DefeatDemo::~DefeatDemo() {
     delete scene;
 }
 
-#include "game/types/InputState.h"
-static inline InputState *input_state(void) {
-    if (g_pInputState == 0) {
+#include "game/types/clMenuInput.h"
+static inline clMenuInput *input_state(void) {
+    if (teSingleton<clMenuInput>::ms_instance == 0) {
         return 0;
     }
-    return g_pInputState;
+    return teSingleton<clMenuInput>::ms_instance;
 }
 #include "game/types/clMenuInput.h"
 
@@ -676,8 +676,9 @@ struct PlayerDriver : KartDriver {
 #include "game/types/RaceSound.h"
 #include "game/ItemEffectBus.h"
 #include "game/TornadoEffect.h"
-#include "game/singleton/ScreenEffect.h"
-#include "game/singleton/DrawManager.h"
+class clScreenEffect;
+#include "game/types/teSingleton.h"
+class clDrawManager;
 #include "game/QuantizeInput.h"
 
 inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
@@ -915,7 +916,7 @@ clCGameKP::clCGameKP() {
     StrPcb_GetInstance()->ForceRunNeutral();
     StrPcb_GetInstance()->ResetCommandsNeutral(1);
     {
-        InputState *in = input_state();
+        clMenuInput *in = input_state();
         in->enabled = 1;
         in->held = 0;
         in->edge = 0;
@@ -959,8 +960,8 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
 }
 
 extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */
@@ -1290,7 +1291,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         startSePlaying = 0;
     }
     {
-        InputState *input = g_pInputState;
+        clMenuInput *input = teSingleton<clMenuInput>::ms_instance;
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(input));
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
@@ -1406,8 +1407,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 busy = 1;
             }
             if (!busy) {
-                InputState *laneInput =
-                    (InputState *)g_pInputState; /* the no-op cast keeps the target load into r3 */
+                clMenuInput *laneInput = (clMenuInput *)
+                    teSingleton<clMenuInput>::ms_instance; /* the no-op cast keeps the target load into r3 */
                 if (SINGLETON_INSTANCE(laneInput) != 0) {
                     dir = SINGLETON_INSTANCE(laneInput)->dir;
                     if (dir == 1) {
@@ -1576,7 +1577,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     hud->SetTimeLeft(g_raceTimeRemaining);
     hud->FrameUpdate();
     {
-        clScreenEffect *transition = g_screenEffect;
+        clScreenEffect *transition = teSingleton<clScreenEffect>::ms_instance;
         SINGLETON_INSTANCE(transition)->Tick();
     }
 
@@ -1653,7 +1654,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         DrawRace();
     } else if (defeated != 0) {
         if (defeatDemo->scene->Ready() == 1) {
-            DrawManager_Get()->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             TransparentDraw_SortAndDispatch();
             defeatDemo->scene->DebugFlush();
             SceneFog_Apply();
@@ -1664,13 +1665,13 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             demoVfx->Draw();
             particles->Draw();
             DrawManager_FlushFrame();
-            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
             defeatDemo->scene->Render();
         }
     } else {
         if (scene->Ready() == 1) {
-            DrawManager_Get()->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             rival->Draw();
             Object_RenderJObjIfWithinRange(lakitu);
@@ -1678,20 +1679,20 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             env->RenderSubsystemPass2_Timed();
             demoVfx->Draw();
             DrawManager_FlushFrame();
-            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
             scene->Render();
         }
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7F);
 }
 
 void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
     if (this->scene->Ready() == 1) {
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         KartItem_DispatchEffectRenderByState(this->tornado);
         this->rival->Draw();
@@ -1708,8 +1709,8 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         this->demoVfx->Draw();
         DrawManager_FlushFrame();
         this->env->RenderSubsystemPass4_Timed();
-        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
         this->scene->Render();
     }
 }
@@ -1723,7 +1724,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
  * as Draw() has it. */
 extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
     if (self->defeatDemo->scene->Ready() == 1) {
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         TransparentDraw_SortAndDispatch();
         self->defeatDemo->scene->DebugFlush();
         SceneFog_Apply();

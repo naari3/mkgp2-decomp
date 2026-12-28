@@ -6,7 +6,7 @@ extern "C" {
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clRom.h"
 #include "game/types/clRom.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 /* The head of the scene's light list (.sbss 0x806D1130). */
 struct HSD_LObj *g_sceneLights;
 

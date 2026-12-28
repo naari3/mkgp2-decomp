@@ -408,7 +408,7 @@ void clEnemyThink::Update() {
     TornadoEffect_SetMatrixRow(tornado, offset.x, offset.y, offset.z);
     TornadoEffect_SetModelMatrix(tornado, &mat.m[0][0]);
     TornadoEffect_Tick(this->tornado.p, 6);
-    if (ShadowAreaMgr_QueryPoint(g_shadowAreaMgr, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
+    if (ShadowAreaMgr_QueryPoint(teSingleton<clShadowManager>::ms_instance, mat.m[3][0], mat.m[3][1], mat.m[3][2]) == 1) {
         TornadoEffect_TriggerShadowArea(this->tornado.p);
     }
     UpdateItemEffects();

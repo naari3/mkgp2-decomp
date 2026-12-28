@@ -423,7 +423,7 @@ clModelGroup::~clModelGroup() {
 extern "C" {
 #include "game/clGame.h"
 float g_modelCullScale;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 static const ModelDef sDefs_MRA_fuusen_A[2] = {

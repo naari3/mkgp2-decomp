@@ -19,15 +19,14 @@
 
 #include "game/types/PcbLinkSlot.h"
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/clMnLabel.h"
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 void DebugPrintf(const char *fmt, ...);
 #include "game/PCBCheck.h"
 clMnTaskInterface *clMnBackTask_Create(int id);
-void clMnTaskManager_Kill(FlowSceneList *list, int id);
 #include "game/clMnSetting.h"
 struct clSceneInterface;
 struct clSceneInterface *clMnCard_Create(void);
@@ -42,7 +41,7 @@ int Sci2Card_GetUnpackStatusCode(void);
 
 struct clMnSystem01Battle : clSceneInterface {
     /* std::auto_ptr here colours the constructor differently (docs/thread_tips.md). */
-    VHolder<FlowSceneList> list;
+    VHolder<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> fade;
     clSceneInterface *task;
     int state;

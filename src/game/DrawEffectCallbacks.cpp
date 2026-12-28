@@ -241,7 +241,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotZ(roll, m, m);
-    Vec3_Magnitude_Wrapper(&vel);
+    Vec3_Magnitude(&vel);
     type = ground;
     switch (type) {
     case 1:

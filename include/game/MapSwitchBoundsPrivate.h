@@ -11,8 +11,7 @@ unsigned char JObjTree_GetBounds(struct HSD_JObj *root, Vec *min, Vec *max);
 #include "game/types/mtx_fns.h"
 }
 extern "C++" {
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 }
 inline SwitchNode::SwitchNode(HSD_JObj *a,HSD_JObj *b) {
         next=0;lowDetail=0;highDetail=0;

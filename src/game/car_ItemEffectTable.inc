@@ -180,10 +180,12 @@ inline int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int dur
         o->ApplyIncomingItem(&msg, -1);
         return 1;
     }
-    return GenericHandler(sel, itemObj, duration);
+    return ApplyTableEffect(sel, itemObj, duration);
 }
 
-inline int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int duration) { /* 0x800501B0 size:0x140 GenericHandler__15ItemEffectTableFiPvi */
+/* The dash mushroom boosts; any other item with a row in sItemEffectDescs
+ * starts that row's effect (OnHit) unless the kart is guarded. */
+inline int ItemEffectTable::ApplyTableEffect(int itemId, void *itemObj, int duration) { /* 0x800501B0 size:0x140 */
     unsigned int n;
     ItemEffectDesc *desc;
 
@@ -377,7 +379,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     break;
                 case ITEMCAM_FADE: {
                     clScreenEffect *cam;
-                    if ((cam = g_screenEffect) == 0) {
+                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
                         cam = 0;
                     }
                     cam->Start(fxTime, SCREENFX_FADE);
@@ -385,7 +387,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 }
                 case ITEMCAM_FLASH: {
                     clScreenEffect *cam;
-                    if ((cam = g_screenEffect) == 0) {
+                    if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
                         cam = 0;
                     }
                     cam->Start(fxTime, SCREENFX_FLASH);
@@ -553,7 +555,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                         break;
                                     case ITEMCAM_FADE: {
                                         clScreenEffect *cam;
-                                        if ((cam = g_screenEffect) == 0) {
+                                        if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
                                             cam = 0;
                                         }
                                         cam->Start(fxTime, SCREENFX_FADE);
@@ -561,7 +563,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                     }
                                     case ITEMCAM_FLASH: {
                                         clScreenEffect *cam;
-                                        if ((cam = g_screenEffect) == 0) {
+                                        if ((cam = teSingleton<clScreenEffect>::ms_instance) == 0) {
                                             cam = 0;
                                         }
                                         cam->Start(fxTime, SCREENFX_FLASH);
@@ -597,7 +599,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     if (!owner->movement.get()->TryJump(1.0f)) {
         return 0;
     }
-    stats = SINGLETON_INSTANCE(g_rankLog);
+    stats = teSingleton<clRankLog>::GetInstance();
     if (stats) {
         stats->IncTotalRaces(owner->kartSlot);
     }
@@ -667,7 +669,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
     }
     if (ItemBus_TestFlags(bus, 0x1000000000000000ULL) == 1) {
         if (this->laneKindC == 1) {
-            SINGLETON_INSTANCE(g_screenEffect)->Start(1.0f, 1);
+            teSingleton<clScreenEffect>::GetInstance()->Start(1.0f, 1);
         }
     }
 }
@@ -717,7 +719,7 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
         if (owner->movement.get()->TryJump(1.0f) != 0) {
             clRankLog *stats;
 
-            if ((stats = g_rankLog) == 0) {
+            if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
                 stats = 0;
             }
             if (stats != 0) {

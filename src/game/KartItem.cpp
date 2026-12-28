@@ -970,24 +970,24 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     stats = this->itemStats;
     stats->used = 1;
     switch (ItemClass_LookupBounded(stats->itemId)->category) {
-    case 1:
-        stats->banana++;
+    case ITEMCAT_HAMMER:
+        stats->hammer++;
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 10:
-    case 11:
-        stats->shell++;
+    case ITEMCAT_POWERUP:
+    case ITEMCAT_FOOD:
+    case ITEMCAT_KART_GEAR:
+    case ITEMCAT_BURST:
+    case ITEMCAT_DASH:
+        stats->selfUse++;
         break;
-    case 5:
-    case 6:
+    case ITEMCAT_THROW:
+    case ITEMCAT_PIE:
     case 8:
-        stats->cat5_6_8++;
+        stats->thrown++;
         break;
-    case 7:
-    case 9:
-        stats->cat7_9++;
+    case ITEMCAT_DROP:
+    case ITEMCAT_CANNON:
+        stats->dropped++;
         break;
     }
     if (throwBack == 1 && itemClass->canThrowBackward == 0) {
@@ -1758,7 +1758,7 @@ inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
 
-int KartDriver::Render(int mode) {
+int KartDriver::Render(int mode, int context) {
     Vec pos;
     Vec camPos;
     float dist;
@@ -1829,21 +1829,12 @@ int KartDriver::Render(int mode) {
 
 } /* extern "C" */
 
-extern "C"{
-int KartDriver_Render_p26(KartDriver *driver, int mode, int context); /* link name of KartDriver::Render (tools/extab_user_renames.json): the target also passes context in r5, which the member call does not */
-}
 #include "game/types/ScopedTimer.h"
 void KartDriver::RenderTimed(int mode, int context) {
     ScopedTimer timer(23);
-    KartDriver_Render_p26(this, mode, context);
+    this->Render(mode, context);
 }
 
-extern "C"{
-/* _p27/_p28 below: both are defined in this merged unit; called by their own
- * names the compiler would inline them, which the original separate TUs
- * could not. tools/extab_user_renames.json links them to the real symbols. */
-void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
-}
 /* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
 int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     float neutralFrame;
@@ -2073,7 +2064,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     steering = swayY + this->bodyRestY;
     HSD_JObjSetTranslateY(this->body, steering);
     if (this->model && this->driver && this->tireFX) this->tireFX->AddSpinBoth(spin);
-    KartDriver_SetEulerY_4Joints_LastMirrored_p27(this, 0.6f * this->steering);
+    this->SetEulerY_4Joints_LastMirrored(0.6f * this->steering);
     signed char itemType = ItemClass_LookupBounded(this->currentItemId)->targetPick;
     if (this->currentItemId == ITEM_BANANA_HOU_2)
         itemType = ITEMTARGET_RANGED;
@@ -2539,7 +2530,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
 
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 }
 
@@ -2739,24 +2730,24 @@ int ItemUseStats::GetUsedItemId()
     return -1;
 }
 
-int ItemUseStats::GetCountBanana()
+int ItemUseStats::GetCountHammer()
 {
-    return banana;
+    return hammer;
 }
 
-int ItemUseStats::GetCountCat7_9()
+int ItemUseStats::GetCountDropped()
 {
-    return cat7_9;
+    return dropped;
 }
 
-int ItemUseStats::GetCountShell()
+int ItemUseStats::GetCountSelfUse()
 {
-    return shell;
+    return selfUse;
 }
 
-int ItemUseStats::GetCountCat5_6_8()
+int ItemUseStats::GetCountThrown()
 {
-    return cat5_6_8;
+    return thrown;
 }
 
 void ItemUseStats::DecrementForItem(int itemId)

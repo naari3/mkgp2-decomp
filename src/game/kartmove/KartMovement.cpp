@@ -1324,7 +1324,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
  * The exception tables are shared across this span. */
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 KartMovement::~KartMovement() {}

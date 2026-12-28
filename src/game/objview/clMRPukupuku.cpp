@@ -10,7 +10,7 @@
 #include "game/types/operator_new.h"
 extern "C" {
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
@@ -33,7 +33,7 @@ clMRPukupuku::clMRPukupuku() {
     if (model == 0) {
         return;
     }
-    slots = (PukupukuPlacement *)AllocArray(0x60);
+    slots = new PukupukuPlacement[3];
     if (slots == 0) {
         return;
     }
@@ -54,7 +54,7 @@ clMRPukupuku::~clMRPukupuku() {
         delete model;
     }
     if (slots != 0) {
-        MemoryManager_Free(slots);
+        delete[] slots;
     }
     DebugPrintf(" DeleteMapEffect : clMRPukupuku\n");
 }

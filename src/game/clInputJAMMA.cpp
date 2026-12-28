@@ -15,7 +15,7 @@
 
 extern "C" {
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/BackupData.h"
 int g_steeringMaxRange;
 int g_steeringCenterRaw;

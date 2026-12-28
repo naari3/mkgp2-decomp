@@ -137,7 +137,7 @@ inline void CardTaskManager::AddTask(clInterface *task, int kind) {
 }
 inline void CardTaskManager::Initialize() {
     this->count = 0;
-    this->entries = (CardTaskEntry *)AllocArray(32);
+    this->entries = new CardTaskEntry[4];
     for (int i = 0; i < 4; i++) {
         this->entries[i].task = 0;
     }
@@ -170,7 +170,7 @@ CardTaskManager::~CardTaskManager() {
             delete entries[i].task;
         }
     }
-    MemoryManager_Free(entries);
+    delete[] entries;
 }
 inline void nsWakeup::clInterface::After() {}
 inline void nsWakeup::clInterface::Init() {}

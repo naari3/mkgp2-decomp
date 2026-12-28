@@ -10,8 +10,7 @@
  */
 
 extern "C++" {
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 }
 
 #include "game/types/Sprite.h"

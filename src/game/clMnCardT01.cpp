@@ -24,7 +24,7 @@ extern "C" {
 static inline void BuyFadeTick(clIntCounter *f) {
     f->Step();
 }
-inline void clMnCardT01::StepSaveFade(InputState *input) {
+inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
     clIntCounter *f = this->fader.get();
     BuyFadeTick(f);
     if (input->held == 1 || this->fader->Done()) {
@@ -33,7 +33,7 @@ inline void clMnCardT01::StepSaveFade(InputState *input) {
     }
 }
 static inline void UpdateKart(FlowPanel *kart) {
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     kart->Update(input->dir != 0);
 }
 
@@ -56,9 +56,9 @@ clMnCardT01::clMnCardT01(int id) :
     clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0),
     coins(CreditMgr_GetCoinCount(0, -1)), readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
     prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
-    InputState *in;
+    clMenuInput *in;
     int jp;
-    in = MenuInput_Get();
+    in = teSingleton<clMenuInput>::GetInstance();
     in->enabled = 1;
     in->held = 0;
     int initialTimer = g_cardMenuTimeouts[1];
@@ -114,9 +114,9 @@ void clMnCardT01::Finish() {
     delete this;
 }
 void clMnCardT01::Select() {
-    InputState *input;
+    clMenuInput *input;
     unsigned char creditReady;
-    input = MenuInput_Get();
+    input = teSingleton<clMenuInput>::GetInstance();
     int result = detail->Choice();
     bool ready = result == 0;
     int old = cursor;
@@ -221,7 +221,7 @@ void clMnCardT01::ChooseNo() {
 }
 
 void clMnCardT01::Update() {
-    InputState *input = SINGLETON_INSTANCE(g_pInputState);
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     if (input->held == 1) {
         lightTimer = 10;
     }
@@ -272,7 +272,7 @@ void clMnCardT01::Update() {
         ChooseNo();
         break;
     case STATE_SAVE: {
-        InputState *input = SINGLETON_INSTANCE(g_pInputState);
+        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         switch (subState) {
         case SAVE_WRITE:
             if (CardSave_Tick()) {
@@ -329,7 +329,7 @@ void clMnCardT01::Update() {
         if (state == 5) {
             ChoicePanel_Update(detail, 0, 0);
         } else {
-            ChoicePanel_Update(detail, SINGLETON_INSTANCE(g_pInputState)->dir, 0);
+            ChoicePanel_Update(detail, teSingleton<clMenuInput>::GetInstance()->dir, 0);
         }
     }
     counter->Update();

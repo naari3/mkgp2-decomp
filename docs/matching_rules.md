@@ -24,6 +24,13 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-28 02:50Z: memory is taken and given back with `new` and `delete`
+  (game/types/operator_new.h; `Alloc`, `AllocArray`, `MemoryManager_Free` and
+  `MemoryManager_TimedFree` are gone), and a singleton is read with
+  `teSingleton<T>::GetInstance()`, not through a C name (`g_drawManager` and
+  eight more are gone). After renaming a class or a parameter type run
+  `python3 tools/symbols_from_elf.py --write`, so that symbols.txt has the name
+  the sources generate.
 - 2026-12-28 01:45Z: headers under include/game are C++ only. Don't add
   `#ifdef __cplusplus` branches or a C copy of a class; an owning pointer
   member is `std::auto_ptr` (the unit needs `MslObject` and

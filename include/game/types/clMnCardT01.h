@@ -16,7 +16,8 @@
 struct ChoicePanel;
 
 extern "C" {
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/clFlowItem.h"
 #include "game/UISeHelpers.h"
 extern const char *g_noCardWarningText[][3];
@@ -75,6 +76,6 @@ struct clMnCardT01 : clMnCardT0Interface {
     void ChooseNo();
     void ChooseYes();
     void Select();
-    void StepSaveFade(InputState *input);
+    void StepSaveFade(clMenuInput *input);
 };
 #endif

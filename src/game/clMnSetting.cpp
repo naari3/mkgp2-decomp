@@ -1,7 +1,7 @@
 /* clMnSetting and clMnCardInfo: original deferred card-settings unit. */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/operator_new.h"
 typedef unsigned char u8;
 #include "game/clYokome.h"
@@ -9,7 +9,8 @@ extern "C" {
 #include "game/CupRoundTable.h"
 /* MSL <wchar.h>, which game units do not see; declared with the types this unit passes. */
 void wcsncpy(void *, const void *, int);
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 }
 #include "game/types/clMnSetting.h"
 #include "game/clMnSetting.h"
@@ -45,8 +46,8 @@ extern const float g_pedalPromptX = 315.0f;
 extern const float g_pedalPromptY = 457.0f;
 /* The input is not read: the direction comes from the shared input state. */
 extern "C" int MenuInput_GetDir(clInputInterface *input) {
-    InputState *p;
-    p = SINGLETON_INSTANCE(g_pInputState);
+    clMenuInput *p;
+    p = teSingleton<clMenuInput>::GetInstance();
     return p->dir;
 }
 void clMnCardInfo::Init() {

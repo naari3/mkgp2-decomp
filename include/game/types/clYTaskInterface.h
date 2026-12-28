@@ -12,7 +12,7 @@
  * game/LogoAnim.cpp, the first user in link order.
  */
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 struct clYTaskInterface {
     virtual ~clYTaskInterface() {}

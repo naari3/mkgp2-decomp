@@ -13,7 +13,7 @@ struct clRsContinue : clSceneInterface {
     };
     clSceneInterface *child;
     int route;
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> fader;
     clRsContinue();
     virtual ~clRsContinue();

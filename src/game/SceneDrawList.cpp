@@ -74,7 +74,7 @@ extern "C" void SceneDrawList_Reset() {
                 slot->state = 5;
             }
             if (slot->entry) {
-                TransparentDraw_DestroyEntry(slot->entry, 1);
+                delete slot->entry;
             }
             slot->entry = 0;
         }
@@ -85,7 +85,7 @@ extern "C" void SceneDrawList_Reset() {
 }
 
 /* Set up the 32 transparent-draw slots (stride 0x14): each gets a
- * `new TDrawEntry` (operator new = Alloc). */
+ * `new TDrawEntry`. */
 extern "C" void SceneDrawList_Init(void) {
     int i;
 

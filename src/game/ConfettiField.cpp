@@ -25,7 +25,7 @@ const unsigned int kConfettiColors[6] = {
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/objview/part_render_private.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 struct Confetti {
@@ -171,7 +171,7 @@ void ConfettiField::Update() {
 
 ConfettiField::~ConfettiField() {
     if (pieces) {
-        MemoryManager_Free(pieces);
+        delete[] pieces;
     }
     OrthoCam_Release();
     PreviewLight_Release();
@@ -187,7 +187,7 @@ ConfettiField::ConfettiField() {
     spinSpeed = 0.017453292f;
     swaySpeed = 0.1f;
     fallSpeed = 0.05f;
-    pieces = (Confetti *)AllocArray(72 * sizeof(Confetti));
+    pieces = new Confetti[72];
     for (i = 0; i < 72; i++) {
         pieces[i].active = 0;
     }

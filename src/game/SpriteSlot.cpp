@@ -64,7 +64,7 @@ void JointByName_GetLocalMatrix4x3(Mtx dst, SpriteSlot *holder, const char *name
     float(*mtx)[4];
 
     if (holder != 0) {
-        jobj = ResolveJointByName(holder->object, name);
+        jobj = holder->object->ResolveJointByName(name);
         if (jobj != 0) {
             mtx = HSD_JObjGetMtxPtr(jobj);
             if (mtx != 0) {
@@ -79,7 +79,7 @@ void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, con
     float(*mtx)[4];
 
     if (holder != 0) {
-        jobj = ResolveJointByName(holder->object, name);
+        jobj = holder->object->ResolveJointByName(name);
         if (jobj != 0) {
             mtx = HSD_JObjGetMtxPtr(jobj);
             if (mtx != 0) {
@@ -101,7 +101,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
     if (model == 0) {
         return 0;
     }
-    jobj = ResolveJointByName(model, name);
+    jobj = model->ResolveJointByName(name);
     if (jobj == 0) {
         return 0;
     }
@@ -122,7 +122,8 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 
 struct KartDriver;
 #include "game/KartItem.h"
-#include "game/singleton/DrawManager.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 extern "C" void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct KartDriver *driver, Vec offset,
                                            Vec euler, float scale)
@@ -170,7 +171,7 @@ void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x,
     HSD_JObj *jobj;
 
     if (self != 0) {
-        jobj = ResolveJointByName(self->object, name);
+        jobj = self->object->ResolveJointByName(name);
         if (jobj != 0) {
             JObj_SetScale(self->object, jobj, x, y, z);
         }
@@ -183,7 +184,7 @@ void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int
     HSD_JObj *jobj;
 
     if (self != 0) {
-        jobj = ResolveJointByName(self->object, name);
+        jobj = self->object->ResolveJointByName(name);
         if (jobj != 0) {
             if (hide) {
                 self->object->HideJObj(jobj, flag);
@@ -294,9 +295,9 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self) {
     object = self->object;
     object->GetJObjPositionVec(&pos);
     if (!(self->flags & 1)) {
-        DrawManager_Get()->AddSorted_DepthRange(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     } else {
-        DrawManager_Get()->AddSorted_NoDepthBias(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(SpriteSlot_Render, object, pos.x, pos.y, pos.z, 0.0f);
     }
 }
 

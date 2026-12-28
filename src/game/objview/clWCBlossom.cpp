@@ -11,7 +11,7 @@
 #include "game/types/clWCBlossom.h"
 extern "C" {
 #include "game/clNormal3D.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 /* The lines petals start from. */
 static const BlossomEmitter kBlossomEmitters[7] = {
@@ -54,8 +54,8 @@ clWCBlossom::clWCBlossom() {
         break;
     }
     model->SetFlags(0x40000000, 0);
-    directions = (BlossomWind *)AllocArray(0x70);
-    particles = (BlossomPetal *)AllocArray(0x13B0);
+    directions = new BlossomWind[7];
+    particles = new BlossomPetal[70];
     for (i = 0; i < 7; i++) {
         PSVECSubtract(&kBlossomEmitters[i].end, &kBlossomEmitters[i].start, &directions[i].direction);
         PSVECNormalize(&directions[i].direction, &directions[i].direction);
@@ -68,8 +68,8 @@ clWCBlossom::clWCBlossom() {
 
 clWCBlossom::~clWCBlossom() {
     delete model;
-    MemoryManager_Free(directions);
-    MemoryManager_Free(particles);
+    delete[] directions;
+    delete[] particles;
     DebugPrintf(" DeleteMapEffect : clWCBlossom\n");
 }
 

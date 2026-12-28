@@ -1,8 +1,8 @@
 #ifndef GAME_TYPES_COININPUT_H
 #define GAME_TYPES_COININPUT_H
 #include "game/types/clInputInterface.h"
-#include "game/types/InputState.h"
-/* The menu input's per-frame step (game/types/InputState.h) as an inline
+#include "game/types/clMenuInput.h"
+/* The menu input's per-frame step (game/types/clMenuInput.h) as an inline
  * function. ASSUMED: a header of its own. clCGameKP.cpp (-sym on) is the
  * only user; the function's .text is a section of this file behind the coin
  * classes', and it is generated behind the last function clCGameKP::Update
@@ -19,7 +19,7 @@ extern "C" int abs(int);
 /* Steering-wheel coin input: walks the wheel notch position one step at a
  * time towards the clamped stick position and turns notch crossings into
  * coin pulses, then latches the button command for this frame. */
-extern "C" inline void CGameCoin_ProcessInput(InputState *s)
+extern "C" inline void CGameCoin_ProcessInput(clMenuInput *s)
 {
     clInputInterface *pl;
     int target;

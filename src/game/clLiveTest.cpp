@@ -112,6 +112,6 @@ void clLiveTest::Draw() {
         }
         DrawText(context, 10, 320, 7, 1.0f, "PLAY TIME %f",
                  (float)OSTicksToMilliseconds(g_voiceStreamLastPollTime - g_voiceStreamStartTime) / 1000.0f);
-        DisplayContext_Flush(context);
+        context->Flush();
     }
 }

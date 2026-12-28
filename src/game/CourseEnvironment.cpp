@@ -439,7 +439,7 @@ static CourseObject g_courseObjects_vs[] = {
 
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
@@ -1102,8 +1102,8 @@ CourseEnvironment::~CourseEnvironment() {
     TransparentDraw_RemoveByOwner(this->archiveRegistration);
     delete this->archive;
     this->archive = 0;
-    delete g_specialFaceMesh;
-    g_specialFaceMesh = 0;
+    delete teSingleton<clPlaneHitManager>::ms_instance;
+    teSingleton<clPlaneHitManager>::ms_instance = 0;
     WarpDashMgr_Cleanup();
     ShadowAreaMgr_Destroy();
     ProcessSystemTick(0);
@@ -1126,7 +1126,7 @@ CourseEnvironment::CourseEnvironment() {
 }
 }
 
-/* The course's shadow volumes (g_shadowAreaMgr). Nothing here reads it; see
+/* The course's shadow volumes (teSingleton<clShadowManager>::ms_instance). Nothing here reads it; see
  * YamanaScene_Create.cpp for why its slot is this unit's. */
 #include "game/types/teSingleton.h"
 class clShadowManager;

@@ -34,17 +34,17 @@ static inline void EmitTextVertex(short x, short y, unsigned char color, short s
 /* One glyph as a textured quad. An ordinary function that its caller expands:
  * its own copy, which the linker drops, puts the two conversion constants in
  * front of the pool. */
-void DrawGlyph(DisplayContext *self, TextEntry *entry, int s, int t, int dx, int dy)
+void DisplayContext::DrawGlyph(TextEntry *entry, int s, int t, int dx, int dy)
 {
     unsigned char color = entry->color;
     short s0 = s;
-    short s1 = s + self->font->cellWidth;
+    short s1 = s + font->cellWidth;
     short t0 = t;
-    short t1 = t + self->font->cellHeight;
+    short t1 = t + font->cellHeight;
     short x0 = entry->x + dx;
-    short x1 = self->font->cellWidth * entry->scale + x0;
+    short x1 = font->cellWidth * entry->scale + x0;
     short y0 = entry->y + dy;
-    short y1 = self->font->cellHeight * entry->scale + y0;
+    short y1 = font->cellHeight * entry->scale + y0;
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     EmitTextVertex(x0, y0, color, s0, t0);
     EmitTextVertex(x1, y0, color, s1, t0);
@@ -52,7 +52,7 @@ void DrawGlyph(DisplayContext *self, TextEntry *entry, int s, int t, int dx, int
     EmitTextVertex(x0, y1, color, s0, t1);
 }
 
-void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
+void DisplayContext::DrawEntry(TextEntry *entry)
 {
     GXTexObj texture;
     void *image;
@@ -63,7 +63,7 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
     int height;
     void *loaded;
 
-    OSFontHeader *font = self->font;
+    OSFontHeader *font = this->font;
     if (entry->color > 8) entry->color = 8;
     height = font->cellHeight;
     text = entry->text;
@@ -87,13 +87,13 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
         default:
             text = OSGetFontTexture(text, &image, (s32 *)&s, (s32 *)&t, (s32 *)&width);
             if (loaded != image) {
-                GXInitTexObj(&texture, image, self->font->sheetWidth, self->font->sheetHeight,
-                             (GXTexFmt)self->font->sheetFormat, GX_CLAMP, GX_CLAMP, GX_FALSE);
+                GXInitTexObj(&texture, image, this->font->sheetWidth, this->font->sheetHeight,
+                             (GXTexFmt)this->font->sheetFormat, GX_CLAMP, GX_CLAMP, GX_FALSE);
                 GXInitTexObjLOD(&texture, GX_LINEAR, GX_LINEAR, 0.0f, 0.0f, 0.0f, GX_FALSE, GX_FALSE, GX_ANISO_1);
                 GXLoadTexObj(&texture, GX_TEXMAP7);
                 loaded = image;
             }
-            DrawGlyph(self, entry, s, t, dx, dy);
+            DrawGlyph(entry, s, t, dx, dy);
             dx = width * entry->scale + dx;
             break;
         }
@@ -101,10 +101,7 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
 }
 
 #include "game/types/mtx_fns.h"
-/* An accessor: read straight into `count`, the member takes the register the
- * target gives the loop's offset. */
-static inline int DisplayContext_EntryCount(DisplayContext *self) { return self->count; }
-void DisplayContext_Flush(DisplayContext *self)
+void DisplayContext::Flush()
 {
     Mtx texture;
     Mtx position;
@@ -113,15 +110,15 @@ void DisplayContext_Flush(DisplayContext *self)
     int count;
     int i;
 
-    if (self->count > 0) {
+    if (this->count > 0) {
         /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
          * GX enum header there would bring the SDK's libc into every unit
          * that includes it, and some of them build with MSL's. */
-        GXGetCullMode((GXCullMode *)&self->cull);
-        GXGetProjectionv(self->projection);
-        GXGetViewportv(self->viewport);
-        GXGetScissor((u32 *)&self->scissor[0], (u32 *)&self->scissor[1], (u32 *)&self->scissor[2], (u32 *)&self->scissor[3]);
-        font = self->font;
+        GXGetCullMode((GXCullMode *)&cull);
+        GXGetProjectionv(this->projection);
+        GXGetViewportv(viewport);
+        GXGetScissor((u32 *)&scissor[0], (u32 *)&scissor[1], (u32 *)&scissor[2], (u32 *)&scissor[3]);
+        font = this->font;
         GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         C_MTXOrtho(projection, 0.0f, 480.0f, 0.0f,
                    640.0f, 0.0f, -100.0f);
@@ -149,17 +146,17 @@ void DisplayContext_Flush(DisplayContext *self)
         GXSetVtxDescv(sDebugVtxDesc);
         GXSetVtxAttrFmtv(GX_VTXFMT0, sDebugVtxFmt);
         GXSetArray(GX_VA_CLR0, (void *)sDebugColors, sizeof(sDebugColors[0]));
-        count = DisplayContext_EntryCount(self);
+        count = EntryCount();
         for (i = 0; i < count; i++) {
-            TextRenderer_DrawEntry(self, &self->entries[i]);
+            DrawEntry(&entries[i]);
         }
         GXSetChanCtrl(GX_COLOR0A0, GX_TRUE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
-        GXSetScissor(self->scissor[0], self->scissor[1], self->scissor[2], self->scissor[3]);
-        GXSetViewport(self->viewport[0], self->viewport[1], self->viewport[2],
-                      self->viewport[3], self->viewport[4], self->viewport[5]);
-        GXSetProjectionv(self->projection);
-        GXSetCullMode((GXCullMode)self->cull);
-        self->count = 0;
+        GXSetScissor(scissor[0], scissor[1], scissor[2], scissor[3]);
+        GXSetViewport(viewport[0], viewport[1], viewport[2],
+                      viewport[3], viewport[4], viewport[5]);
+        GXSetProjectionv(this->projection);
+        GXSetCullMode((GXCullMode)cull);
+        this->count = 0;
     }
 }
 
@@ -187,11 +184,10 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
 }
 
 #include "game/OSAlloc_Game.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 }
-/* The destructor frees the entry table and the font buffer; `delete` is
- * MemoryManager_TimedFree. */
+/* The destructor frees the entry table and the font buffer. */
 DisplayContext::~DisplayContext() {
     if (this->entries != 0) {
         OSFreeToHeap(__OSCurrHeap, this->entries);

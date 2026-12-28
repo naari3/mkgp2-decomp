@@ -134,7 +134,8 @@ typedef struct TwinOffsets {
 #include "game/types/mtx_fns.h"
 #include "game/clDrawManager.h"
 #include "game/DrawEffectPool.h"
-#include "game/singleton/DrawManager.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
 #include "game/DrawEffectPool.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "sysdolphin/baselib/state.h"
@@ -273,8 +274,7 @@ typedef struct BurstParticle {
     signed char dead;  /* 0x1D */
 } BurstParticle;
 #include "sysdolphin/baselib/displayfunc.h"
-#include "game/MemoryManager_Alloc.h"
-#include "game/singleton/DrawManager.h"
+#include "game/types/operator_new.h"
 void ParticleBurst_Draw(DrawEffect *self);
 /* Named apart from the sinf and cosf that dolphin/types.h declares through
  * cmath.h. */
@@ -300,7 +300,7 @@ struct DebrisResponder;
 void DebrisArray_DrawForward(DrawEffect *);
 static inline clDrawManager *GetDrawManager() {
     clDrawManager *p;
-    if ((p = g_drawManager) == 0) {
+    if ((p = teSingleton<clDrawManager>::ms_instance) == 0) {
         p = 0;
     }
     return p;
@@ -450,7 +450,7 @@ void ParticleBurst_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.active = 1;
-        self->work.particles = (BurstParticle *)AllocArray(36 * sizeof(BurstParticle));
+        self->work.particles = new BurstParticle[36];
         for (i = 0; i < 36; i++) {
             late = i >= 36 / 2 ? BURST_FAR : BURST_NEAR;
             self->work.particles[i].x = 320.0f;
@@ -514,7 +514,7 @@ void ParticleBurst_Update(DrawEffect *self) {
             }
         }
         if (allDead) {
-            MemoryManager_Free(self->work.particles);
+            delete[] self->work.particles;
             DrawEffect_Free(self);
         }
         break;
@@ -524,7 +524,8 @@ void ParticleBurst_Update(DrawEffect *self) {
 void ParticleBurst_DrawCb(DrawEffect *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    DrawManager_Get()->AddSorted_NoDepthBias((void (*)(void *))ParticleBurst_Draw, self, p.x, p.y, p.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((void (*)(void *))ParticleBurst_Draw,
+                                                                     self, p.x, p.y, p.z, 0.0f);
 }
 
 void ParticleBurst_Draw(DrawEffect *self) {
@@ -659,10 +660,10 @@ void TripleBladeRing_DrawCb(DrawEffect *self) {
     float mag;
 
     Vec3_Subtract_DestFirst(&tmp, &g_drawEffectCamera.eye, &self->pos);
-    mag = Vec3_Magnitude_Wrapper(&tmp);
+    mag = Vec3_Magnitude(&tmp);
     Vec3_Scale(1.0f / mag, &tmp, &tmp);
     Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
-    if ((mgr = g_drawManager) == 0) {
+    if ((mgr = teSingleton<clDrawManager>::ms_instance) == 0) {
         mgr = 0;
     }
     mgr->AddSorted_DepthRange((void (*)(void *))TripleBladeRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
@@ -788,10 +789,10 @@ void KartShellRibbon_DrawCb(DrawEffect *self) {
     Vec dir;
 
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper(&dir), &dir, &dir);
+    Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    DrawManager_Get()->AddSorted_DepthRange((void (*)(void *))KartShellRibbonDraw, self, at.x, at.y, at.z,
-                                            0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))KartShellRibbonDraw,
+                                                                    self, at.x, at.y, at.z, 0.0f);
 }
 
 /* KartShellRibbonDraw's tables (copied into locals): panel corners (back
@@ -1095,8 +1096,8 @@ void KartPair3ArmUpdate(ItemObject *self) {
 void CarrotItemEffect_AddDraw(char *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    DrawManager_Get()->AddSorted_NoDepthBias((void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z,
-                                             0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
+        (void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
 /* CarrotItemEffect_Render (0x800B23CC): draws the carrot item effect. Three
@@ -1421,7 +1422,8 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
 void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    DrawManager_Get()->AddSorted_NoDepthBias(TwinSpriteOverlay_Render, self, p.x, p.y, p.z, 0.0f);
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(TwinSpriteOverlay_Render, self, p.x, p.y,
+                                                                     p.z, 0.0f);
 }
 
 /* Screen offsets of the twin overlay sprites; Render copies the first three. */

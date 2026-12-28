@@ -1,8 +1,40 @@
 #ifndef GAME_TYPES_CLMENUINPUT_H
 #define GAME_TYPES_CLMENUINPUT_H
 
-/* The menu input singleton (RTTI "clMenuInput"): the class is in
- * game/types/InputState.h (InputState is its other name). */
-#include "game/types/InputState.h"
+/* The step the stick or wheel asks for this frame. */
+typedef enum InputStep {
+    INPUT_STEP_PREV = -1,
+    INPUT_STEP_NONE = 0,
+    INPUT_STEP_NEXT = 1
+} InputStep;
+
+/* The menu input singleton (RTTI name), 0x28 bytes. The flow
+ * steps read the stick direction and the button edges through it and set
+ * `enabled` (with held/edge cleared) while they take input. */
+#include "game/types/teSingleton.h"
+
+class clMenuInput : public teSingleton<clMenuInput> {
+public:
+    clMenuInput() : enabled(0), flag5(1), armed(1) {
+        int *w = &notch;
+        for (int i = 0; i < 8; i++) w[i] = 0;
+    }
+    virtual ~clMenuInput() {}
+    unsigned char enabled; /* 0x04: the per-frame update (CGameCoin_ProcessInput) runs only while set */
+    unsigned char flag5;   /* 0x05: 1 after construction */
+    unsigned char armed;   /* 0x06: the wheel went back towards the centre since the last step */
+    int notch;             /* 0x08: wheel position in steps, -3..3 */
+    int idleTimer;         /* 0x0C: frames until the PCB commands are reset */
+    int cooldown;          /* 0x10: frames before the next step counts */
+    InputStep dir;         /* 0x14: the step taken this frame */
+    int held;              /* 0x18: button command this frame, 1 = decide (FlowCardCheck also tests 3) */
+    int edge;              /* 0x1C: the previous frame's command; a repeated command other than 1 reads as 0 */
+    unsigned int buttons;  /* 0x20: button bits this frame */
+    unsigned int prevButtons; /* 0x24 */
+    /* The decide button is down. ASSUMED name; the byte result is seen: the
+     * flow screens truncate the comparison before they keep it in a bool
+     * (clFlowEntry, clFlowEntryBT, clFlowCard's card and coin states). */
+    unsigned char Decided() { return held == 1; }
+};
 
 #endif /* GAME_TYPES_CLMENUINPUT_H */

@@ -7,7 +7,7 @@
  * call them: triforce/amuart.h takes long and long * (these pass an int *) and
  * does not declare AmUart_Open1. */
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
 int AmUart_SetMaxRead(int ch, unsigned short max);
 int AmUart_Close1(void);

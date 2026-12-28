@@ -227,9 +227,10 @@ inline void ShotVec::Zero() {
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
 #include "game/StrPcbDevice.h"
-#include "game/singleton/ScreenEffect.h"
-#include "game/singleton/ItemBoxManager.h"
-#include "game/singleton/DrawManager.h"
+class clScreenEffect;
+class clItemBoxManager;
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
@@ -376,8 +377,8 @@ clCGameDK::~clCGameDK() {
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
 }
 
 int clCGameDK::Update() {
@@ -512,7 +513,7 @@ int clCGameDK::Update() {
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     NkUpdateIcons(icons);
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
         if (endDelay > 0) {
             endDelay--;
@@ -561,29 +562,29 @@ void clCGameDK::Draw() {
         return;
     }
     if (scene->Ready() == 1) {
-        DrawManager_Get()->ResetBuckets();
-        DrawManager_Get()->SetMaxClipZ(2000.0f);
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
         Scene_DrawTransparentAndFog(&scene);
         car->Render(0);
         Object_RenderJObjIfWithinRange(lakitu);
         input->RenderObjects_Timed();
         NokoNoko_Render();
         shots->Draw();
-        clItemBoxManager_Draw(ItemBoxManager_Get());
+        clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
         input->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         water->Draw();
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
         input->RenderSubsystemPass4_Timed();
-        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
     hud->DrawMasked(g_hudPartMask16);
     hud->DrawAll();
-    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }

@@ -171,7 +171,7 @@ struct KartDriver {
     int AddTirePitch(float value);
     int AddTireSpin(float value);
     unsigned char IsHidden();
-    int Render(int mode);
+    int Render(int mode, int context);
     int SetEulerY_4Joints_LastMirrored(float y);
     int AddTireYaw(float value);
     int SetWheel0TranslateY(float y);

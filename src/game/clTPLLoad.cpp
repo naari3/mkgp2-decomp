@@ -11,9 +11,7 @@
 #include "game/clTPLLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/clTPLLoad.h"
-void *operator new[](size_t);
 #include "game/types/operator_new.h"
-void operator delete[](void *);
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"
 #include <dolphin/gx.h>
@@ -21,7 +19,7 @@ void operator delete[](void *);
 #include <dolphin/mtx.h>
 extern "C" {
 #include "game/texPalette.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 clTPLexp::~clTPLexp() {
     refs--;
@@ -39,7 +37,7 @@ clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     TEXPalette *pal = palette;
     int num = count;
     TPLTexture *out;
-    textures = (TPLTexture *)AllocArray(num * sizeof(TPLTexture));
+    textures = new TPLTexture[num];
     out = textures;
     for (i = 0; i < num; i++, out++) {
         TEXDescriptor *entry = TEXGetPaletteEntry(pal, i);

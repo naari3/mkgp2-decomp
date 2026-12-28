@@ -9,7 +9,6 @@
 struct KartDriver;
 struct SharedRef;
 
-/* The lock-on marker a homing item shows over its target (HomingMarker.cpp). */
 struct HomingMarker {
     SharedRef *ref;
     KartDriver *driver;

@@ -27,9 +27,9 @@ struct clCameraChecker : clInterface {
         char *handle;
         if (NamCam_PollImage(&handle,0)==0) return CHECK_BUSY;
         self->timeout=300;
-        void *buffer=AllocArray(0x4B000);
+        char *buffer = new char[0x4B000];
         unsigned int loaded=NamCam_LoadImage(handle,buffer,imageInfo)!=0;
-        MemoryManager_Free(buffer);
+        delete[] buffer;
         if (!loaded) {
             DebugPrintf(g_cameraCheckRetryMsg,--self->retries);
             if (self->retries<=0) { self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); return CHECK_BUSY; }

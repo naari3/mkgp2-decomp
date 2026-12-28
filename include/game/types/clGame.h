@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLGAME_H
 
 /* clGame: the race context singleton (teSingleton<clGame>, clGame.cpp). Its
- * instance, teSingleton<clGame>::ms_instance, is g_clGameInstance. */
+ * instance is teSingleton<clGame>::ms_instance. */
 #include "game/types/teSingleton.h"
 
 extern "C++" {

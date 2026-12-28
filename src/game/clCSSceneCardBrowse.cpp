@@ -9,7 +9,7 @@
 #include "game/Rumble.h"
 #include "game/KartPreview.h"
 #include "game/clGame.h"
-#include "game/MenuInput.h"
+#include "game/types/clMenuInput.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clCSSceneCardBrowse.h"
@@ -21,7 +21,7 @@ extern "C" struct clSceneInterface *clCSSceneCardBrowse_Create(void) {
 /* Shared small-data constants used by the scene helpers. */
 
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -54,7 +54,8 @@ class clRankLog;
  * tables, followed by the scene text pool. */
 #include "game/speed_curves.h"
 #include "game/InputButtons.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 
 /* RGB colours, three words each. */
 struct OptionColor { unsigned int r, g, b; };
@@ -361,7 +362,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     nameX = 388.0f + x;
     Draw2D_WTextF1Alpha(layer, nameX, 152.0f + y, alpha, this->player->name);
     Draw2D_TextF0Alpha(layer, imageX, 188.0f + y, alpha, GetLangText(LANG_BROWSE_TITLE, -1));
-    clRankLog *global = RankLog_Get();
+    clRankLog *global = teSingleton<clRankLog>::GetInstance();
     title = "";
     if (global) {
         title = global->GetTitleNameGlobal();
@@ -803,8 +804,8 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
 void clCSSceneCardBrowse::UpdatePage(int mode) {
     switch (mode) {
     case clCSSceneCardBrowse::PAGE_BASIC:
-        if (MenuInput_Get()) {
-            int dir = MenuInput_Get()->dir;
+        if (teSingleton<clMenuInput>::GetInstance()) {
+            int dir = teSingleton<clMenuInput>::GetInstance()->dir;
             if (dir == INPUT_STEP_NEXT) {
                 if (this->volume < 4) {
                     UiSE_CursorMove();
@@ -847,8 +848,8 @@ void clCSSceneCardBrowse::UpdatePage(int mode) {
         }
         break;
     case clCSSceneCardBrowse::PAGE_ITEM:
-        if (MenuInput_Get()) {
-            int dir = MenuInput_Get()->dir;
+        if (teSingleton<clMenuInput>::GetInstance()) {
+            int dir = teSingleton<clMenuInput>::GetInstance()->dir;
             if (dir == INPUT_STEP_NEXT) {
                 UiSE_CursorMove();
                 this->selItem++;

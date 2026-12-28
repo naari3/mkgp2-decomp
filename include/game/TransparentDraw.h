@@ -16,7 +16,6 @@ struct BuiltinLightDesc;
 
 extern "C" {
 
-void TransparentDraw_DestroyEntry(void*, int);
 int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc);
 int TransparentDraw_RemoveByOwner(int owner);
 

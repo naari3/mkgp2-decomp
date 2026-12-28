@@ -18,7 +18,7 @@
 #include <dolphin/gx.h>
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
 #include "game/types/CardTaskManager.h"
@@ -208,8 +208,6 @@ static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error 
 #ifdef __MWERKS__
 #include "game/types/operator_new.h"
 #else
-inline void *operator new(size_t n) { return Alloc(n); }
-inline void operator delete(void *p) { MemoryManager_TimedFree(p); }
 #endif
 
 #include "game/types/ScopedTimer.h"
@@ -290,14 +288,14 @@ static inline void Shutdown()
     ClSound_Shutdown();
     InputMgr_Shutdown();
     StrPcb_Shutdown();
-    if (g_bootTextBuffer) MemoryManager_TimedFree(g_bootTextBuffer);
+    if (g_bootTextBuffer) delete g_bootTextBuffer;
     g_bootTextBuffer=0;
-    MemoryManager_Free(g_bootTextChars);
+    delete[] g_bootTextChars;
     g_bootTextChars=0;
     PlayStats_ShutdownStub();
     Backup_Shutdown();
-    delete g_clGameInstance;
-    g_clGameInstance=0;
+    delete teSingleton<clGame>::ms_instance;
+    teSingleton<clGame>::ms_instance=0;
     AcLib_Shutdown();
     char *tail=(char *)OSGetArenaHi()-256;
     memset(tail,0,256);
@@ -457,7 +455,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     g_cameraCheckFailed=0;
     HSD_InitComponent(component);
     VIWaitForRetrace(); VIWaitForRetrace();
-    g_bootTimer=(BootTimer *)Alloc(4);
+    g_bootTimer=new BootTimer;
     while (!AmSys_IsStarted()) {
         Stopwatch wait;
         wait.Start();
@@ -497,7 +495,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         g_bootTextCols=640/g_bootTextBuffer->width+1;
         g_bootTextRows=480/g_bootTextBuffer->height;
         g_bootTextCells=g_bootTextCols*g_bootTextRows;
-        g_bootTextChars=(char *)AllocArray(g_bootTextCells);
+        g_bootTextChars=new char[g_bootTextCells];
         memset(g_bootTextChars,0,g_bootTextCells);
     }
     TextRenderer_GetInstance();

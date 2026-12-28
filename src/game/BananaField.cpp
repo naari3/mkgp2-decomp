@@ -10,10 +10,9 @@
 #include "game/types/BananaField.h"
 extern "C" {
 
-/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
-
 #include "game/clNormal3D.h"
 
+/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 void BananaField::Render() {
     Banana *b;
     float yofs;
@@ -44,14 +43,12 @@ void BananaField::Render() {
     }
 }
 
-/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
- * and starts its hit animation. */
-
 #include "game/types/Vec.h"
-
 #include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 
+/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
+ * and starts its hit animation. */
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     Banana *b;
     Vec pos;
@@ -82,7 +79,7 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
 
 } /* extern "C" */
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
@@ -201,7 +198,7 @@ BananaField::BananaField(int course) {
         count = 0;
         return;
     }
-    items = (Banana *)AllocArray(count * sizeof(Banana));
+    items = new Banana[count];
     for (i = 0; i < count; i++) {
         items[i].state = BANANA_IDLE;
         items[i].pos.x = spawn[i].x;
@@ -214,11 +211,10 @@ BananaField::BananaField(int course) {
 }
 extern "C" {
 
-/* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
- * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
-
 #include "game/types/mtx_fns.h"
 
+/* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
+ * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
 bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     const Vec *ext = &g_bananaKartHalfExtents[chara];
     Vec rel;

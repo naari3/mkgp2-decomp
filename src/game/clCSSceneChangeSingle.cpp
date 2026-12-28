@@ -7,13 +7,14 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/types/operator_new.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/FlowPanel.h"
 
 extern "C" {
 #include "game/clGame.h"
 #include "game/clFlow.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 }
 
 #include "game/types/clSceneInterface.h"
@@ -48,7 +49,7 @@ inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     unused14 = 1;
     panel = 0;
     panel = new FlowPanel;
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
 }
@@ -60,7 +61,7 @@ clCSSceneChangeSingle::~clCSSceneChangeSingle() {
         delete panel;
         panel = 0;
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
 }
@@ -73,7 +74,7 @@ void clCSSceneChangeSingle::Update() {
         done = 1;
         return;
     }
-    bool pressed = MenuInput_Get()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (state) {
     case STATE_INTRO:
         panel->SetLayout(FLOWMSG_NO_CHALLENGER);
