@@ -1011,55 +1011,12 @@ static inline float WallRowProduct(const float *row, const float *column) {
     return value;
 }
 
-/* Indexed rows let identity initialization and multiplication share a base. */
-struct WallCollisionMatrix {
-    float m[4][4];
-    WallCollisionMatrix() {}
-    void setTranslation(float x, float y, float z) {
-        m[3][0] = x;
-        m[3][1] = y;
-        m[3][2] = z;
-    }
-    WallCollisionMatrix(const WallCollisionMatrix &other) {
-        for (int i = 0; i < 16; ++i) ((float *)m)[i] = ((const float *)other.m)[i];
-    }
-    void identity() {
-        for (int i = 0; i < 4; ++i)
-            for (int j = 0; j < 4; ++j) m[i][j] = 0.0f;
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-    WallCollisionMatrix &operator*=(const WallCollisionMatrix &b) {
-        WallCollisionMatrix result;
-        const float *column;
-        float *output = result.m[0];
-        const float *right = b.m[0];
-        int n = 0;
-        for (int i = 0; i < 4; i++) {
-            column = right;
-            for (int j = 0; j < 4; j++, column++) {
-                float value = WallRowProduct(m[i], column);
-                output[n + j] = value;
-            }
-            n += 4;
-        }
-        for (int i = 0; i < 16; i++) ((float *)m)[i] = ((float *)result.m)[i];
-        return *this;
-    }
-    WallCollisionMatrix(float yaw) {
-        identity();
-        float cosine = cosf(yaw);
-        float sine = sinf(yaw);
-        m[0][0] = cosine;
-        m[2][0] = sine;
-        m[2][2] = cosine;
-        m[0][2] = -sine;
-    }
-    void applyYaw(float yaw) {
-        WallCollisionMatrix rotation(yaw);
-        rotation *= *this;
-        *this = rotation;
-    }
-};
+static inline void WallApplyYaw(Matrix44 &matrix, float yaw) {
+    Matrix44 rotation;
+    rotation.SetRotationY(yaw);
+    rotation *= matrix;
+    matrix = rotation;
+}
 
 void clEnemyRunInterface::WallCollisionCheck() {
     Vec hitPosition;
@@ -1070,9 +1027,10 @@ void clEnemyRunInterface::WallCollisionCheck() {
         position.y = hitPosition.y;
         position.z = hitPosition.z;
     }
-    WallCollisionMatrix original(*(WallCollisionMatrix *)&world);
-    original.applyYaw(matrixYaw);
-    original.setTranslation(position.x, position.y, position.z);
+    Matrix44 original;
+    for (int i = 0; i < 16; ++i) original.v[i] = world.v[i];
+    WallApplyYaw(original, matrixYaw);
+    original.SetTranslation(position.x, position.y, position.z);
     Vec3c endpoint;
     Vec3c *ep = WallEndpoint(endpoint);
     unsigned char applied = 0;
@@ -1089,7 +1047,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
             position.x += correction.x;
             position.y += correction.y;
             position.z += correction.z;
-            original.setTranslation(position.x, position.y, position.z);
+            original.SetTranslation(position.x, position.y, position.z);
             if (!applied) {
                 float length = correction.Length();
                 float force = length;
