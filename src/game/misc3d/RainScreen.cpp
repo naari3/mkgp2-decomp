@@ -1,5 +1,6 @@
-/* rain_l.dat's overlay (0x8018D64C..0x8018D968): draw, update, destructor
- * and the constructor. */
+/* RainScreen (0x8018D64C..0x8018D968): the rain streaks drawn in front of
+ * the camera (rain_l.dat, a billboard), used by clDKRain inside its rain
+ * zones. Draw, Update, the destructor and the constructor, in that order. */
 struct HSD_JObj;
 struct HSD_MObj;
 #include "game/miyazakishare/DListUtil.h"
