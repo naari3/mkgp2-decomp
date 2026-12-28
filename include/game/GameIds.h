@@ -264,10 +264,10 @@ enum GameSprite {
     RES_COUNT_1 = 0xB1E, /* .. 4 = 0xB22 */
     /* tpl2_challenge_pop.tpl, tpl2_*cp_pop.tpl, tpl2_*sprite_itD_pop.tpl:
      * challenge race pop-ups. */
-    RES_POP_FINISH = 0xB1A,
+    RES_POP_FINISH = 0xB1A,     /* "FINISH!" */
     RES_POP_TIME_UP = 0xB1B,
     RES_POP_MISS = 0x14B6,
-    RES_POP_SUCCESS_E = 0xCD7,
+    RES_POP_SUCCESS_E = 0xCD7,  /* "SUCCESS!" (tpl2_E_cp_pop.tpl) */
     RES_POP_FAILURE_E = 0xCD8,
     RES_POP_HIT_THE_RIVAL = 0x1557, /* "ライバルにぶつかってなすりつけろ!" */
     RES_POP_HIT_THE_RIVAL_E = 0xD77,
@@ -510,8 +510,6 @@ enum FlowSprite {
     RES_VS_WAIT_DIGIT_0 = 0x1B18,      /* tpl2_JP_sp_VSwait.tpl: gold "0" .. "3" */
     RES_VS_WAIT_DIGIT_4 = 0x1EC2,      /* tpl2_sp_VSwait_04.tpl: gold "4", added later */
     RES_DK_COIN_DIGIT_0 = 0x14BA,      /* tpl2_JP_DK_CHALLENGE.tpl: coin digits 0 .. 9 */
-    RES_CHALLENGE_FINISH = 0xB1A,      /* tpl2_challenge_pop.tpl: "FINISH!" */
-    RES_CHALLENGE_SUCCESS = 0xCD7,     /* tpl2_E_cp_pop.tpl: "SUCCESS!" */
     RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
     RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
     RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */
