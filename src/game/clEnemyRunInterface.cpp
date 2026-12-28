@@ -38,6 +38,7 @@
 #include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 #include "game/clEnemyParam.h"
+#include "game/types/RivalPatternEntry.h"
 
 /* The TU's .rodata (0x803BD920..0x803BDED4), in the order the compiler
  * emits it: the shared tables (no code here reads the curves), then the zero initialisers of the local vectors in
@@ -140,7 +141,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     lateralWander=0.0f;
     lateralPosition=0.0f;
     wanderTimer=0;
-    avoidanceMode=-1;
+    avoidanceMode=RIVAL_NONE;
     avoidanceTimer=0;
     runChanceRate=0.0f;
     runChanceFrames=0;
@@ -293,7 +294,7 @@ void clEnemyRunInterface::GroundedMovement() {
             avoidanceOffset=0.0f;
             selectedPath=-1;
             previousSelectedPath=-1;
-            avoidanceMode=-1;
+            avoidanceMode=RIVAL_NONE;
         }
         break;
     case -1: default:
@@ -313,14 +314,14 @@ void clEnemyRunInterface::GroundedMovement() {
                 }
             }
             switch (avoidanceMode) {
-            case 0: case 1: {
+            case RIVAL_SHIFT_TOWARD: case RIVAL_SHIFT_AWAY: {
                 Vec position;
                 Vec3_Set(&position,this->position.x,this->position.y,this->position.z);
                 Vec other;
                 Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&other,&other,&position);
                 Vec2_RotateY(&other,&other,-matrixYaw);
-                if (avoidanceMode==0) {
+                if (avoidanceMode==RIVAL_SHIFT_TOWARD) {
                     if (0.0f<other.x) avoidanceOffset=magnitude;
                     else avoidanceOffset=-magnitude;
                 } else {
@@ -329,7 +330,7 @@ void clEnemyRunInterface::GroundedMovement() {
                 }
                 break;
             }
-            case 2: case 3: {
+            case RIVAL_PATH_TOWARD: case RIVAL_PATH_AWAY: {
                 Vec other;
                 Mtx44_GetTranslation_RowMajor(&other,pair->nearestDriver->GetKartRootMtx());
                 float leftDistance=0.0f;
@@ -375,10 +376,10 @@ void clEnemyRunInterface::GroundedMovement() {
                 float pathSide=direction.x*(other.z-startZ)-directionZ*(other.x-start.x);
                 previousSelectedPath=selectedPath;
                 if (pathSide>0.0f) {
-                    if (avoidanceMode==2) selectedPath=left;
+                    if (avoidanceMode==RIVAL_PATH_TOWARD) selectedPath=left;
                     else selectedPath=right;
                 } else {
-                    if (avoidanceMode==2) selectedPath=right;
+                    if (avoidanceMode==RIVAL_PATH_TOWARD) selectedPath=right;
                     else selectedPath=left;
                 }
                 if (selectedPath!=-1) {
@@ -388,7 +389,7 @@ void clEnemyRunInterface::GroundedMovement() {
                 }
                 break;
             }
-            case -1: default: avoidanceTimer=30; break;
+            case RIVAL_NONE: default: avoidanceTimer=30; break;
             }
         }
         break;
