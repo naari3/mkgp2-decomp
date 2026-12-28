@@ -327,18 +327,6 @@ typedef struct ProjFxEntry {
     int activeFlag;       /* 0x10 */
 } ProjFxEntry;
 
-/* 0x1EC-byte hit event record built on the stack and dispatched virtually:
- * an ItemObject too (kind 0x08, position 0xA0); see ObstacleHitEvent. */
-typedef struct OnHitEvent {
-    char pad_0x0[0x8];
-    int kind;               /* 0x8 */
-    char pad_0xc[0x94];
-    float posX;             /* 0xa0: impact midpoint */
-    float posY;             /* 0xa4 */
-    float posZ;             /* 0xa8 */
-    char pad_0xac[0x140];   /* total 0x1ec */
-} OnHitEvent;
-
 struct KartDriver;
 
 static inline unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
@@ -2321,7 +2309,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     copy = *evt;
     if (evt->head.kind == ITEM_BANANA) {
         id = ITEM_BANANA;
-    } else if (evt->head.kind == 8) {
+    } else if (evt->head.kind == ITEM_DENGEKI_STICK) {
         id = 0x11c;
     } else {
         return 0;
@@ -2463,7 +2451,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     float mB[16];               /* sp+0x14 */
     float *pA = mA;
     float *pB = mB;
-    OnHitEvent ev;              /* sp+0x94 */
+    ItemObject ev;              /* sp+0x94: the hit, as an item */
     ItemEffectBus *bus;          /* r25 */
     unsigned char fresh;        /* r26 */
     float (*rm)[4];             /* r29: the victim's root matrix, translation in column 3 */
@@ -2560,7 +2548,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         b27 = Flags_Test(vf, 0x20000000ULL);
         b26 = Flags_Test(this->driver->itemBus->mask, 0x10000000ULL);
         b25 = Flags_Test(vf, 0x10000000ULL);
-        memset(&ev, 0, 0x1ec);
+        memset(&ev, 0, sizeof(ev));
         {
             float *t2;
             int j;
@@ -2572,32 +2560,32 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             mx = 0.5f * (rm[0][3] + pB[12]);
             my = 0.5f * (rm[1][3] + pB[13]);
             mz = 0.5f * (rm[2][3] + pB[14]);
-            ev.posX = mx;
-            ev.posY = my;
-            ev.posZ = mz;
+            ev.position.x = mx;
+            ev.position.y = my;
+            ev.position.z = mz;
         }
         if (b28 == 1 && b27 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x122);
+                victim->hitReaction->ApplyIncomingItem(&ev, 0x122);
             } else {
                 ev.kind = ITEM_MIDORI_KOURA;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
+                victim->hitReaction->ApplyIncomingItem(&ev, -1);
             }
         } else if (b28 == 0 && b27 == 1) {
             ev.kind = ITEM_HAMMER_M;
-            this->ApplyIncomingItem((ItemObject *)&ev, -1);
+            this->ApplyIncomingItem(&ev, -1);
         } else if (b26 == 1 && b25 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x123);
+                victim->hitReaction->ApplyIncomingItem(&ev, 0x123);
             } else {
                 ev.kind = ITEM_MIDORI_KOURA;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
+                victim->hitReaction->ApplyIncomingItem(&ev, -1);
             }
         } else if (b26 == 0 && b25 == 1) {
             ev.kind = ITEM_HAMMER_M;
-            this->ApplyIncomingItem((ItemObject *)&ev, 0x123);
+            this->ApplyIncomingItem(&ev, 0x123);
         }
         return 1;
     }
