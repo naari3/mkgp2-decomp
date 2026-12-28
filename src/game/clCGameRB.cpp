@@ -1,3 +1,6 @@
+/* 0x8013558C..0x801375D8: clCGameRB, the challenge game of the RAINBOW STAGE
+ * (CUP_RB_CHALLENGE): a race against one computer rival (RIRival), which
+ * follows fixed routes (RRPathFollower) and picks its tactics each frame. */
 #include "game/Clamp.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/RaceSound.h"
