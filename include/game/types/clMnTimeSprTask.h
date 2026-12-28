@@ -3,6 +3,14 @@
 #include "game/FlowCountdown.h"
 #include "game/types/clMnTaskInterface.h"
 /* One of the fifteen blinking timer dots (vtable __vt__17clMnTimeLightsSpr). */
+/* clMnTimeLightsSpr::active: one countdown light's blink. */
+enum TimeLightStep {
+    TIMELIGHT_OFF = 0,
+    TIMELIGHT_POP = 1,   /* the tint grows in (set by clMnTimeSprTask) */
+    TIMELIGHT_FADE = 2,  /* the light fades out (48 frames) */
+    TIMELIGHT_RESET = 3  /* the counters go back to rest, then off */
+};
+
 struct clMnTimeLightsSpr : clMnTaskInterface {
     int active;
     int index;
@@ -16,7 +24,7 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
         y = py;
     }
     clMnTimeLightsSpr(int idx, int layer_)
-        : clMnTaskInterface(idx), active(0), layer(layer_), x(0.0f), y(0.0f),
+        : clMnTaskInterface(idx), active(TIMELIGHT_OFF), layer(layer_), x(0.0f), y(0.0f),
           scale(new clFloatCounter), fade(new clIntCounter) {
         if (idx < 0 || idx > 14) {
             index = 0;

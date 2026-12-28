@@ -706,7 +706,7 @@ void clMnTimeLightsSpr::Update() {
     c[0].Show(px, py, 1.0f);
     c[1].Show(px, py, 1.0f);
     switch (active) {
-    case 1:
+    case TIMELIGHT_POP:
         c[1].SetColor(col);
         scale->Step();
         fade->Step();
@@ -715,22 +715,22 @@ void clMnTimeLightsSpr::Update() {
             c[1].SetScale(1.0f);
             c[1].SetColor(0xFFFFFF00);
             fade->Set(0xFF, 0, 0x30);
-            active = 2;
+            active = TIMELIGHT_FADE;
         }
         c[0].DrawOnce(layer);
         c[1].DrawOnce(layer);
         break;
-    case 2:
+    case TIMELIGHT_FADE:
         c[0].SetColor(col);
         fade->Step();
         if (fade->Done()) {
             c[0].SetColor(0xFFFFFF00);
-            active = 3;
+            active = TIMELIGHT_RESET;
         }
         c[0].DrawOnce(layer);
         break;
-    case 3:
-        active = 0;
+    case TIMELIGHT_RESET:
+        active = TIMELIGHT_OFF;
         scale->Set(1.0f, 1.0f, 1);
         fade->Set(0, 0, 1);
         break;
@@ -794,7 +794,7 @@ void clMnTimeSprTask::Update() {
             clMnTaskInterface *t = this->list->Find(frac / 4);
             if (t) {
                 clMnTimeLightsSpr *dot = CastCountdownDot(t);
-                dot->active = 1;
+                dot->active = TIMELIGHT_POP;
                 dot->scale->Set(1.2f, 1.0f, 8);
                 dot->fade->Set(0xFF, 0, 8);
             }
