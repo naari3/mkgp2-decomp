@@ -26,8 +26,6 @@ extern "C" {
 #include "game/MenuInputEnable.h"
 }
 
-extern "C" int AttractJoin_Poll(clFlowFigure *self);
-
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
     SetLocalPcbRole(0);
@@ -103,7 +101,7 @@ int clFlowFigure::Update() {
     if (syncValue < 6.0f && sprites[2] != 0) {
         sprites[2]->SetAnimTime(6.0f - syncValue);
     }
-    return AttractJoin_Poll(this);
+    return PollJoin();
 }
 
 void clFlowFigure::Draw() {
@@ -134,32 +132,32 @@ void clFlowFigure::Draw() {
     }
 }
 
-/* AttractJoin_Poll comes first in .text: -inline deferred emits in reverse order. */
+/* PollJoin comes first in .text: -inline deferred emits in reverse order. */
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
 extern "C" {
 #include "game/PlayStats.h"
-int AttractJoin_Poll(clFlowFigure *self) {
-    if (self->next != -1) {
-        return self->next;
+int clFlowFigure::PollJoin() {
+    if (next != -1) {
+        return next;
     }
     InputPlayer *player = GetInputManager()->GetPlayer(0);
     if (player->IsHeld(0x400)) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     unsigned char pressed = 0;
-    if (self->inputDelay != 0) {
-        self->inputDelay--;
+    if (inputDelay != 0) {
+        inputDelay--;
     } else if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         pressed = 1;
     }
     if (g_creditReadyAtTitle == 0) {
-        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+        if (coins != (float)CreditMgr_GetCoinCount(0, -1)) {
             pressed = 1;
         }
     }
-    if (self->syncValue <= 0.0f || CountPeersWithRole(1) == 0) {
-        self->next = FLOW_TITLE;
+    if (syncValue <= 0.0f || CountPeersWithRole(1) == 0) {
+        next = FLOW_TITLE;
     } else if (pressed) {
         unsigned char confirmed = 0;
         if (CreditMgr_AcceptorIsAbsent()) {
@@ -171,27 +169,27 @@ int AttractJoin_Poll(clFlowFigure *self) {
         }
         if (confirmed) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
-            if (self->syncValue <= 0.5f || player->GetHeld(0x400) != 0) {
+            if (syncValue <= 0.5f || player->GetHeld(0x400) != 0) {
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
-                self->next = FLOW_CARD;
+                next = FLOW_CARD;
             } else {
                 g_pcbCreditChanged = 1;
                 SetLocalPcbRole(1);
-                self->next = FLOW_ENTRY;
+                next = FLOW_ENTRY;
             }
-            SetSyncTarget(self->next);
+            SetSyncTarget(next);
         } else {
-            if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+            if (coins != (float)CreditMgr_GetCoinCount(0, -1)) {
                 g_pcbCreditChanged = 1;
             }
         }
     } else {
-        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) {
+        if (coins != (float)CreditMgr_GetCoinCount(0, -1)) {
             g_pcbCreditChanged = 1;
         }
     }
-    self->coins = (float)CreditMgr_GetCoinCount(0, -1);
-    return self->next;
+    coins = (float)CreditMgr_GetCoinCount(0, -1);
+    return next;
 }
 }

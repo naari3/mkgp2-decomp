@@ -4480,3 +4480,4 @@ Same day, sources:
 | 0x80208E2C | `CollisionMgr_Render` | `Render__16clObjCollCheckerFv` |
 | 0x80243C70 | `ItemPanel_Draw` | `DrawItemPanel__9clMrrFaceFv` |
 | 0x80244128 | `ItemPanel_DrawCaution` | `DrawCaution__9clMrrFaceFfff` |
+| 0x801DA1C4 | `AttractJoin_Poll` | `PollJoin__12clFlowFigureFv` |
