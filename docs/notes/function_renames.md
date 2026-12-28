@@ -5100,3 +5100,5 @@ follow.
 | 0x801EC9AC | PickRunChance__19clEnemyRunInterfaceFv | PickStartDash__19clEnemyRunInterfaceFv |
 | 0x804E2404 | g_enemyRunChances | g_enemyStartDashes |
 | 0x806CFEF8 | g_enemyRunChanceCount | g_enemyStartDashCount |
+
+2026-12-28 (lane 2): clFlowChara.cpp: `GetFrameIdxFromVisualIdx__11clFlowCharaFi` -> `CharacterAtSlot__11clFlowCharaFi` (it returns the CharacterId in a slot of the selection screen; g_characterId is set from it).
