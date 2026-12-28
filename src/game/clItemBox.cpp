@@ -93,20 +93,20 @@ void clItemBoxManager_TeardownAssets() {
     g_itemBoxDebrisJoint = 0;
 }
 
-/* Binds channel 0 (box A), 1 (box B) or 2 (debris) for drawing. */
+/* Binds a channel (enum ItemBoxChannel) for drawing. */
 void clItemBoxManager_Bind(int index) {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
         clItemBoxManager_UnbindCurrent();
     }
     switch (index) {
-    case 0:
+    case ITEMBOX_CHANNEL_A:
         g_itemBoxChannelA->Bind();
         break;
-    case 1:
+    case ITEMBOX_CHANNEL_B:
         g_itemBoxChannelB->Bind();
         break;
-    case 2:
+    case ITEMBOX_CHANNEL_DEBRIS:
         g_itemBoxDebrisChannel->Bind();
         break;
     default:
@@ -119,13 +119,13 @@ void clItemBoxManager_Bind(int index) {
 /* Unbind the channel clItemBoxManager_Bind bound. */
 void clItemBoxManager_UnbindCurrent() {
     switch (g_itemBoxBoundChannel) {
-    case 0:
+    case ITEMBOX_CHANNEL_A:
         g_itemBoxChannelA->Unbind();
         break;
-    case 1:
+    case ITEMBOX_CHANNEL_B:
         g_itemBoxChannelB->Unbind();
         break;
-    case 2:
+    case ITEMBOX_CHANNEL_DEBRIS:
         g_itemBoxDebrisChannel->Unbind();
         break;
     default:
