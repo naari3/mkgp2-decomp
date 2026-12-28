@@ -214,9 +214,9 @@ extern "C" {
 struct DrawEffect;
 #include "game/DrawEffectItemFx.h"
 
-static inline void Recover(ItemObject *item, int kind)
+static inline void Recover(ItemObject *item, int reaction)
 {
-    Item_React(item, kind);
+    Item_React(item, reaction);
 }
 
 void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
@@ -312,8 +312,8 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             if (collision == ITEMCOLL_HELD) RaceVoice_OnItemHeld(context->driver, ItemTracker_GetTargetKart(item));
             Item_HitOffKeepTarget(item, &context->target);
             if (collision == ITEMCOLL_HIT) { Item_SetStep(item, 3); return; }
-            if (collision == ITEMCOLL_BLOCKED) { Recover(item, 1); return; }
-            Recover(item, 3);
+            if (collision == ITEMCOLL_BLOCKED) { Recover(item, ITEM_REACT_BLOCKED); return; }
+            Recover(item, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_DEFLECTED: {
             RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
@@ -329,25 +329,25 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             Item_HitOff(item);
             if ((int)item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_Stop(item);
-                Recover(item, 4);
+                Recover(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            Recover(item, 6);
+            Recover(item, ITEM_REACT_PUSHED);
             return;
         }
         if (Item_CheckWallCollision(item, 0, 0)) {
             Item_HitOffAndStop(item);
-            Recover(item, 7);
+            Recover(item, ITEM_REACT_WALL);
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->u14.t)) {
             Item_HitOff(item);
-            Recover(item, 9);
+            Recover(item, ITEM_REACT_FELL);
             return;
         }
         if (context->timers[1] == 0) {
             Item_HitOff(item);
-            Recover(item, 5);
+            Recover(item, ITEM_REACT_TIMEOUT);
         }
         break;
     }
@@ -442,7 +442,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                     if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
                     if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(ITEMFX_HANDLE_KIN);
                     bus->ClearMask(ITEMFX_KIN_STUCK);
-                    Recover(item, 0);
+                    Recover(item, ITEM_REACT_HIT_KART);
                     context->u00.attached = 1;
                     return;
                 }
@@ -470,7 +470,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                     if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
                     if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(ITEMFX_HANDLE_KIN);
                     bus->ClearMask(ITEMFX_KIN_STUCK);
-                    Recover(item, 0);
+                    Recover(item, ITEM_REACT_HIT_KART);
                     context->u00.attached = 0;
                     return;
                 }
