@@ -195,16 +195,6 @@ extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and T
 
 #include "game/types/clCamera.h"
 
-class InputAxes {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual float StickX();
-    virtual void v14();
-    virtual float StickZ();
-    virtual float StickY();
-};
-
 class clHidaka_test02;
 
 #include "game/types/KartModelFiles.h"
@@ -977,9 +967,9 @@ void clHidaka_test02::PollInput()
     this->zoomP = 0.0f;
     this->zoomN = 0.0f;
     pad = Pad0();
-    x = ((InputAxes *)pad)->StickX();
-    y = ((InputAxes *)pad)->StickY();
-    z = ((InputAxes *)pad)->StickZ();
+    x = pad->GetSteering();
+    y = pad->GetBrake();
+    z = pad->GetAccelerator();
     neg = 0.0f;
     if (x < neg) {
         neg = FAbs_FloatAsDouble(x);
