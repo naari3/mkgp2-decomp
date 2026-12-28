@@ -908,7 +908,7 @@ typedef struct Seg {
 #include <stdint.h>
 #endif
 
-/* RaceEntry::state: what the kart's item last did (Item.c's wall test, and
+/* RaceEntry::state: what the kart's item last did (Item.cpp's wall test, and
  * the RaceVoice_OnItem* calls the items make for each ITEMCOLL result). */
 enum RaceVoiceEvent {
     RACEVOICE_NONE = 0,
