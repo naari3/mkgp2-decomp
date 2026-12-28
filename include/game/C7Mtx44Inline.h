@@ -4,7 +4,6 @@
 /* Private native matrix helpers for the 0x800D3278 and 0x800D4174 TUs. */
 #include "game/MathInline.h"
 
-extern const float lbl_806D5920;
 extern const float lbl_806D592C;
 extern const float lbl_806D5930;
 

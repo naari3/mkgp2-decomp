@@ -6,7 +6,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char HitMessageOverlay_data_80419DD4[];
 extern unsigned char g_hitMessageEnabled;
 #ifdef __cplusplus
 }

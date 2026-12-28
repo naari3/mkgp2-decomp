@@ -103,7 +103,6 @@ Vec g_suikaCamInterest;
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/clCGameDK.h"
 #include "game/Terrain.h"
 
 #pragma section R ".extab_user"
