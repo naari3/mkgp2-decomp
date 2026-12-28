@@ -24,8 +24,9 @@ enum KartRenderPass {
     KART_RENDER_KART = 4
 };
 
-/* Merged from 53 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* A kart and its driver: the models, the item and hit state, the effects
+ * and sounds attached to it (KartDriver::InitFull, KartItem.cpp). Members
+ * are named as far as some unit reads them; the rest is padding. */
 typedef struct KartDriver KartDriver;
 struct KartDriver {
     /* 0x000 */ struct clNormal3D *model;  /* also: kart */
@@ -217,7 +218,7 @@ struct KartDriver {
     int GetCurrentItemId();
     void ResetOnTimeout();
     void ResetOnGoal();
-    int KnockDown();
+    int KnockDown(int hitSlot); /* the slot of the kart that hit; unused */
     int SetAnimWallHitA();
     int SetAnimWallHitB();
     int SetAnimSpin();

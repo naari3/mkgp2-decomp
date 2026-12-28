@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/OSAlloc_Game.h"
+#include "game/types/mem_fns.h"
 
 /* ClStream (0x80194184..0x801954F4): the streamed audio players, five
  * slots read from DVD into a ring buffer (g_ClStreams). */
@@ -48,16 +49,9 @@ unsigned char g_clStreamBus1Volume = 0x80;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
-extern void *memcpy(void *, const void *, unsigned long);
 #include "game/Debug.h"
 /* MusyX stream calls: musyx/musyx.h needs the MSL C headers (math.h,
  * stdint.h), which this unit builds without. */
-extern void sndStreamMixParameter(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
-extern void sndStreamFrq(unsigned int, unsigned int);
-extern void sndStreamADPCMParameter(unsigned int, void *);
-extern void sndStreamARAMUpdate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-extern unsigned char sndStreamActivate(unsigned int);
-extern void sndStreamDeactivate(unsigned int);
 static inline unsigned char StreamVolume(ClStream *s) {
     unsigned int volume;
     if (g_clStreamAttractMode) {
@@ -175,7 +169,6 @@ void ClStream_UpdateAll(void) {
 #include "game/types/DVDFileInfo.h"
 
 /* MSL string.h is not available to this unit */
-extern void *memset(void *, int, unsigned long);
 
 void ClStream::FillChunk() {
     unsigned int rem;
@@ -449,7 +442,6 @@ void ClStream_SetGameVolume(unsigned char volume) {
 }
 
 /* MusyX, see the note above sndStreamMixParameter */
-extern void sndStreamFree(unsigned int handle);
 
 void ClStream_Shutdown(void) {
     int i;
@@ -473,9 +465,6 @@ void ClStream_Shutdown(void) {
 }
 
 /* MusyX, see the note above sndStreamMixParameter */
-extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
-    unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
-    unsigned int, int (*)(int, unsigned int, int, unsigned int, ClStream *), ClStream *, unsigned int);
 
 void ClStream_Init(void) {
     int i;

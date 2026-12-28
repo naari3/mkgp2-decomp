@@ -128,7 +128,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     t = sin(2.0f * sub->u14.angle);
     v.y = 5.0f * t + 5.0f;
     v.z = 10.0f * (float)sin(sub->u14.angle);
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
+    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m, v);
     Item_EaseScale(self, 2.0f);
 }

@@ -7,6 +7,7 @@
  * an inline in a widely included header shifts other TUs' @N extab names.
  */
 #include "game/types/Matrix44.h"
+#include "game/types/struct_copy.h"
 
 static inline void Mtx44Identity(Matrix44 *m)
 {
@@ -52,7 +53,7 @@ static inline void Mtx44RotateY(Matrix44 *out, const Matrix44 *in, float angle)
     s = Mtx44Sin(angle);
     rot.v[0] = c; rot.v[8] = s; rot.v[10] = c; rot.v[2] = -s;
     Mtx44Concat(&rot, &rot, in);
-    *out = rot;
+    STRUCT_COPY(out, &rot);
 }
 
 /* out = RotX(angle) * in */
@@ -65,7 +66,7 @@ static inline void Mtx44RotateX(Matrix44 *out, const Matrix44 *in, float angle)
     s = Mtx44Sin(angle);
     rot.v[10] = c; rot.v[6] = s; rot.v[5] = c; rot.v[9] = -s;
     Mtx44Concat(&rot, &rot, in);
-    *out = rot;
+    STRUCT_COPY(out, &rot);
 }
 
 static inline void Mtx44SetTranslation(Matrix44 *m, float x, float y, float z)

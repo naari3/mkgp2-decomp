@@ -31,7 +31,7 @@ static inline void PlaySE(ItemObject *self)
 static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
 {
     float m2[4][4];
-    Mtx_TransposeToMtx44(m2, KartDriver_GetKartRootMtx(sub->target));
+    Mtx_TransposeToMtx44(m2, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
 
@@ -107,7 +107,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         Item_Stop(self);
         sub->u14.t = 0.0f;
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
+        Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(m, m);
         Mtx44_TransformVec3(&sub->anchor, m, self->position);
         self->step++;

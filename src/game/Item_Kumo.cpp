@@ -24,7 +24,6 @@
 
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 typedef struct ScalarCurve4 {
@@ -307,7 +306,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     }
 
     Vec kartPos;
-    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     Vec offset = sFollowOffset;
     camera = &g_drawEffectCamera.eye;
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));

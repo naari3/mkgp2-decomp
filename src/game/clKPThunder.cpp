@@ -1,6 +1,9 @@
-/* clKPThunder (0x8016FE44..0x801706C8): deferred emission puts Draw, Update,
- * destructor, constructor in target order. RTTI, base list and vtable are
- * compiler-emitted. */
+/* clKPThunder (0x8016FE44..0x801706C8): the lightning over the volcano on
+ * the Bowser cup's course (skythunder.dat, KP_sky_kasan.dat). Up to five
+ * strikes run at once, each at a random child of the anchor joint for 80
+ * frames, with a random pause between new ones; Draw shows two of the four
+ * bolt joints at a visible strike. Deferred emission puts Draw, Update,
+ * destructor and constructor in target order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPThunder.h"
 extern "C" {
@@ -9,7 +12,9 @@ extern "C" {
 }
 
 static inline HSD_JObj *GetChild(HSD_JObj *j) {
-    if (j == 0) return 0;
+    if (j == 0) {
+        return 0;
+    }
     return j->child;
 }
 
@@ -44,11 +49,14 @@ clKPThunder::clKPThunder(HSD_JObj *at) {
 }
 
 clKPThunder::~clKPThunder() {
-    if (volcano) delete volcano;
-    if (thunder) delete thunder;
+    if (volcano) {
+        delete volcano;
+    }
+    if (thunder) {
+        delete thunder;
+    }
     DebugPrintf(" DeleteMapEffect : clKPThunder\n");
 }
-
 
 void clKPThunder::Update() {
     int i;
@@ -56,16 +64,22 @@ void clKPThunder::Update() {
     int v;
     unsigned char found;
     CourseSpark *s;
-    if (this->thunder == 0) return;
+    if (this->thunder == 0) {
+        return;
+    }
     for (i = 0; i < 5; i++) {
         s = &this->sparks[i];
         if (s->active) {
-            if (++s->timer > 0x50) s->active = 0;
+            if (++s->timer > 0x50) {
+                s->active = 0;
+            }
         } else if (this->cooldown == 0) {
             v = (int)((float)this->count * g_randTable64[this->randomIndex]);
             found = 0;
             for (j = 0; j < 5; j++) {
-                if (this->sparks[j].active && this->sparks[j].index == v) found = 1;
+                if (this->sparks[j].active && this->sparks[j].index == v) {
+                    found = 1;
+                }
             }
             if (!found) {
                 s->active = 1;
@@ -77,8 +91,12 @@ void clKPThunder::Update() {
         }
     }
     this->randomIndex++;
-    if (this->randomIndex >= 0x40) this->randomIndex = 0;
-    if (this->cooldown > 0) this->cooldown--;
+    if (this->randomIndex >= 0x40) {
+        this->randomIndex = 0;
+    }
+    if (this->cooldown > 0) {
+        this->cooldown--;
+    }
 }
 
 extern "C" {
@@ -86,12 +104,14 @@ extern "C" {
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 void __assert(char *, int, char *);
-unsigned char Cull_SphereVisible(Vec *p, float r);
+#include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/jobj.h"
 }
 #include "game/JObjTree.h"
 static inline void Check(HSD_JObj *j, int line) {
-    if (!j) __assert("jobj.h", line, "jobj");
+    if (!j) {
+        __assert("jobj.h", line, "jobj");
+    }
 }
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
 static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
@@ -121,37 +141,62 @@ static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     s->volcano->SetJObjRotationZ(j->rotate.z);
 }
 void clKPThunder::Draw() {
-    if (this->thunder == 0 || this->volcano == 0) return;
-    for (int i=0; i<5; i++) {
+    if (this->thunder == 0 || this->volcano == 0) {
+        return;
+    }
+    for (int i = 0; i < 5; i++) {
         CourseSpark *spark = &this->sparks[i];
         if (spark->active) {
             HSD_JObj *j = JObjChild(this->root);
-            for (int n=0; n<spark->index; n++) j=JObjNext(j);
+            for (int n = 0; n < spark->index; n++) {
+                j = JObjNext(j);
+            }
             Check(j, 0x3E4);
             float pos[3];
-            pos[0]=j->translate.x; pos[1]=j->translate.y; pos[2]=j->translate.z;
+            pos[0] = j->translate.x;
+            pos[1] = j->translate.y;
+            pos[2] = j->translate.z;
             if (Cull_SphereVisible((Vec *)pos, 2200.0f)) {
-                for (int k=0; k<4; k++) HSD_JObjSetFlags(this->joints[k], JOBJ_HIDDEN);
+                for (int k = 0; k < 4; k++) {
+                    HSD_JObjSetFlags(this->joints[k], JOBJ_HIDDEN);
+                }
                 unsigned char alphaA, alphaB;
                 HSD_JObj *a, *b;
                 switch (spark->index & 3) {
-                case 0: a=this->joints[0]; b=this->joints[1]; break;
-                case 1: a=this->joints[2]; b=this->joints[3]; break;
-                case 2: a=this->joints[0]; b=this->joints[2]; break;
-                case 3: a=this->joints[3]; b=this->joints[1]; break;
-                default: a=0; b=0; break;
+                case 0:
+                    a = this->joints[0];
+                    b = this->joints[1];
+                    break;
+                case 1:
+                    a = this->joints[2];
+                    b = this->joints[3];
+                    break;
+                case 2:
+                    a = this->joints[0];
+                    b = this->joints[2];
+                    break;
+                case 3:
+                    a = this->joints[3];
+                    b = this->joints[1];
+                    break;
+                default:
+                    a = 0;
+                    b = 0;
+                    break;
                 }
-                alphaA=255.0f - 255.0f * Clamp01((float)(spark->timer-5)/60.0f);
-                alphaB=255.0f - 255.0f * Clamp01((float)(spark->timer-10)/60.0f);
+                alphaA = 255.0f - 255.0f * Clamp01((float)(spark->timer - 5) / 60.0f);
+                alphaB = 255.0f - 255.0f * Clamp01((float)(spark->timer - 10) / 60.0f);
                 if (alphaA) {
                     SetJObjDObjsFlag(a, alphaA);
                     HSD_JObjClearFlags(a, JOBJ_HIDDEN);
                 }
-                if (alphaB && spark->timer>5) {
+                if (alphaB && spark->timer > 5) {
                     SetJObjDObjsFlag(b, alphaB);
                     HSD_JObjClearFlags(b, JOBJ_HIDDEN);
                 }
-                if (j) ApplyTransform(this,j);
+                if (j) {
+                    ApplyTransform(this, j);
+                }
                 this->thunder->RenderJObjTree(7);
                 unsigned char alpha = alphaA > alphaB ? alphaA : alphaB;
                 float opacity = (float)alpha / 255.0f;

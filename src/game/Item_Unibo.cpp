@@ -85,7 +85,7 @@ void Item_Tick_UniboAttached(ItemObject *self)
     w->u18.angle = BuildOrientationFromYaw(-0.087266445f + w->u18.angle);
     Vec3_Set(&self->position, 0.0f, 5.0f, 10.0f * w->u14.t);
     Vec2_RotateY(&self->position, &self->position, w->u18.angle);
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
+    Mtx_TransposeToMtx44(m, w->driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m, self->position);
     self->rotation.y = BuildOrientationFromYaw(-0.17453289f + self->rotation.y);
     self->scale = 0.8f * w->u14.t;

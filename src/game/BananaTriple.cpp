@@ -1,4 +1,3 @@
-/* ---- BananaTriple_StuckOnDriverTick ---- */
 #include "game/ItemTimer.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -15,7 +14,7 @@
 #include "game/BananaTriple.h"
 /* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
  * banana render offsets, then the joint names and offsets of the item units
- * that follow (TaruItem.c to ItemObject_Enraku.c), which have no .rodata of
+ * that follow (TaruItem.cpp to ItemObject_Enraku.cpp), which have no .rodata of
  * their own. */
 static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
@@ -90,7 +89,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state)
 void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state)
 {
     Vec root;
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
+    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     switch (item->step) {
     case ITEM_STEP_SETUP:
         if (state->rebound) {
@@ -147,7 +146,6 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state)
     else item->sprite.animated = 1;
 }
 
-/* ---- BananaTriple_OnImpactTick ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 
@@ -191,7 +189,6 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-/* ---- BananaTriple_Tick_HeldAndHoming ---- */
 /* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
  * lying on the ground (state 2). w is the item's work area (BananaWork).
@@ -478,7 +475,6 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
 #ifdef __MWERKS__
 #endif
 
-/* ---- BananaTriple_Dispatch ---- */
 /* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
 #include "game/ItemTicks.h"
 

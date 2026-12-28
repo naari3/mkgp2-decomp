@@ -44,6 +44,8 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self);
 void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z);
 void SpriteSlot_SetScaleUniform(SpriteSlot *slot, float scale);
 
+struct KartDriver;
+void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
 #ifdef __cplusplus
 }
 #endif

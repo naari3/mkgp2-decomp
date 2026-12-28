@@ -24,6 +24,11 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-28 01:20Z: the last .c files of src/game (Item, CoinSystem, ClSound)
+  are .cpp, and no .cpp there has a C part any more: no `#pragma cplusplus`, no
+  C_REGION markers (game/types/c_region.h and tools/c_regions.py are gone, so
+  the 2026-11-10 12:12Z line no longer applies to src/game). Only
+  src/game/autodata/*.c stays C.
 - 2026-12-28 00:45Z: src/game is C++. 127 of its .c files are .cpp now, with
   the same code; new units there are .cpp, and nobody turns one back into C to
   get a match. What changes in the source and how to find it:

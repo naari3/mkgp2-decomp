@@ -147,7 +147,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectSpriteFx.h"
-#define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 
@@ -158,7 +157,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub)
     Mtx44 inv;
     DrawEffect *e;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
+    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Mtx44_Inverse_GaussJordan(inv, m);

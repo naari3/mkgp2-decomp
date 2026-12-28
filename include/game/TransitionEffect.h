@@ -31,15 +31,11 @@ struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 #endif
 
 #ifdef __cplusplus
-#ifndef TESINGLETON_OWN /* for units with their own teSingleton */
 #include "game/types/clScreenEffect.h"
-#endif
 extern "C" {
 #endif
 /* Methods of clScreenEffect (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-int TransitionEffect_Start(struct clScreenEffect *self, float duration, int mode);
-int TransitionEffect_SetQuadColor(struct clScreenEffect *self, int mode, float r, float g, float b, float alpha);
 #ifdef __cplusplus
 }
 #endif

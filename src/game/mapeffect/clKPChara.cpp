@@ -78,11 +78,17 @@ static const CoursePropData *sLongReverseProps[3] = { &sNokoPata0LongRev, &sNoko
 
 static inline const CoursePropData **SelectCourseProps() {
     if (!g_longRoundFlag) {
-        if (!g_reverseRoundFlag) return sNormalProps;
-        else return sReverseProps;
+        if (!g_reverseRoundFlag) {
+            return sNormalProps;
+        } else {
+            return sReverseProps;
+        }
     } else {
-        if (!g_reverseRoundFlag) return sLongProps;
-        else return sLongReverseProps;
+        if (!g_reverseRoundFlag) {
+            return sLongProps;
+        } else {
+            return sLongReverseProps;
+        }
     }
 }
 
@@ -99,7 +105,9 @@ inline void clKPCharaData_NokoPata::Update() {
             v.y = k->GetKartRootMtx()[1][3];
             v.z = k->GetKartRootMtx()[2][3];
             PSVECSubtract(&v, (const Vec *)data, &v);
-            if (PSVECSquareMag(&v) < 250000.0f) near = 1;
+            if (PSVECSquareMag(&v) < 250000.0f) {
+                near = 1;
+            }
             break;
         }
     }
@@ -110,7 +118,9 @@ inline void clKPCharaData_NokoPata::Update() {
             frame = 41.0f;
         } else {
             nt = (frame += 1.0f);
-            if (nt > 40.0f) frame = 0.0f;
+            if (nt > 40.0f) {
+                frame = 0.0f;
+            }
         }
         break;
     case STATE_NOTICE:
@@ -126,7 +136,9 @@ inline void clKPCharaData_NokoPata::Update() {
             frame = 101.0f;
         } else {
             nt = (frame += 1.0f);
-            if (nt > 100.0f) frame = 60.0f;
+            if (nt > 100.0f) {
+                frame = 60.0f;
+            }
         }
         break;
     case STATE_RETURN:
@@ -169,13 +181,24 @@ clKPChara::clKPChara() {
     while (*items) {
         clKPCharaData *node;
         switch ((*items)->kind) {
-        case KPCHARA_NOKO: node = new clKPCharaData_NokoPata(*items); break;
-        case KPCHARA_PATA: node = new clKPCharaData_NokoPata(*items); break;
-        case KPCHARA_MKOOPA: node = new clKPCharaData_MKoopa(*items); break;
-        default: node = new clKPCharaData(*items); break;
+        case KPCHARA_NOKO:
+            node = new clKPCharaData_NokoPata(*items);
+            break;
+        case KPCHARA_PATA:
+            node = new clKPCharaData_NokoPata(*items);
+            break;
+        case KPCHARA_MKOOPA:
+            node = new clKPCharaData_MKoopa(*items);
+            break;
+        default:
+            node = new clKPCharaData(*items);
+            break;
         }
-        if (nodes) nodes->Append(node);
-        else nodes = node;
+        if (nodes) {
+            nodes->Append(node);
+        } else {
+            nodes = node;
+        }
         items++;
     }
 }
@@ -218,7 +241,8 @@ void clKPChara::Draw() {
             models[d->kind]->Exec();
             models[d->kind]->SetJObjPositionVec(&d->position);
             models[d->kind]->SetJObjRotationY(d->yaw);
-            models[d->kind]->SetJObjScaleXYZ(sKinds[d->kind].scale, sKinds[d->kind].scale, sKinds[d->kind].scale);
+            models[d->kind]->SetJObjScaleXYZ(sKinds[d->kind].scale, sKinds[d->kind].scale,
+                                             sKinds[d->kind].scale);
             models[d->kind]->RenderJObjTree(7);
         }
     }

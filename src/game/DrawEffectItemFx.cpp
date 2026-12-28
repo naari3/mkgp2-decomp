@@ -87,38 +87,15 @@ static inline int Flash_AnimDone(DrawEffect *self)
     return self->slot.animDone;
 }
 
-void Effect_KartJoint15_Res7B_Update(DrawEffect *effect);
-void Effect_KartAttach_Res59_Update(DrawEffect *effect);
-void Effect_Burst_Res8F_Update(DrawEffect *effect);
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec position, float scale, float alpha);
-void Effect_TwoChild_Res8F_Update(DrawEffect *effect);
 void Effect_Spark_Res72_Update(DrawEffect *effect);
 void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect);
 void Effect_DriftExplosion_Res79_Update(DrawEffect *effect);
 void Effect_Res77or78_Variant_Update(DrawEffect *effect);
-void Effect_Explosion_Compound_Update(DrawEffect *effect);
-void Effect_KartJoint12_3Stage_Update(DrawEffect *effect);
-void VfxEffect_UpdateChildPosScaleAlpha_Helper(DrawEffect *self, Vec pos, float scale, float alpha);
-void Effect_Res5F_Init(DrawEffect *effect);
-void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, Vec position, float scale, float alpha);
-void Effect_Res7Eor62_Variant_Init(DrawEffect *effect);
-void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, float (*matrix)[4]);
-void Effect_Res76_MatrixSource_Init(DrawEffect *effect);
 void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
-void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self);
-void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self);
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, float (*mtx)[4], float alpha);
-void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self);
 void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self);
-void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, float (*mtx)[4]);
-void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self);
 void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self);
 void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self);
-void DrawEffect_Cb_ItemBoxBurstSpawner(DrawEffect *self);
-void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self);
-void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, Vec origin, float speed, float alpha);
-void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self);
 
 void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self)
 {
@@ -200,11 +177,11 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
             VfxSlot_BindResourceEx(&self->slot, 0x39, 0);
             break;
         }
-        Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(self->work.driver));
+        Mtx_TransposeToMtx44(inv, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv, inv);
         Mtx44_TransformVec3(&self->work.offset, inv, self->pos);
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->work.driver, 0xF));
-        Mtx_TransposeToMtx44(inv2, KartDriver_GetKartRootMtx(self->work.driver));
+        Mtx_TransposeToMtx44(inv2, self->work.driver->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(inv2, inv2);
         Mtx44_TransformVec3(&joint, inv2, joint);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->work.offset);
@@ -225,7 +202,7 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
         return;
     }
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
-    Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->work.driver));
+    Mtx_TransposeToMtx44(root, self->work.driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->pos, root, self->work.offset);
     self->scale = self->work.flash.t * self->work.flash.size;
     VfxSlot_SetPositionFromVec(&self->slot, self->pos);
@@ -372,7 +349,7 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
 {
     Vec kartPos;
 
-    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(self->work.driver));
+    Mtx44_GetTranslation_RowMajor(&kartPos, self->work.driver->GetKartRootMtx());
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x4A, 0);
@@ -737,7 +714,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
         self->work.timers[0] = 10;
         self->work.shrink.step = self->scale / 20.0f;
         if (self->work.driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->work.kartPos, KartDriver_GetKartRootMtx(self->work.driver));
+            Mtx44_GetTranslation_RowMajor(&self->work.kartPos, self->work.driver->GetKartRootMtx());
         }
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -756,7 +733,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     Vec3_Scale(0.8f, &self->vel, &self->vel);
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     if (self->work.driver != 0) {
-        Mtx44_GetTranslation_RowMajor(&cur, KartDriver_GetKartRootMtx(self->work.driver));
+        Mtx44_GetTranslation_RowMajor(&cur, self->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&delta, &cur, &self->work.kartPos);
         Vec3_Add_DestFirst(&self->work.origin, &self->work.origin, &delta);
         Vec3_Copy(&self->work.kartPos, &cur);
@@ -936,7 +913,7 @@ void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
         group->children[0] = 0; group->children[1] = 0; group->children[2] = 0;
         DrawEffect_Free(effect); return;
     }
-    Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(group->driver));
+    Mtx_TransposeToMtx44(matrix, group->driver->GetKartRootMtx());
     Mtx44_TransformVec3(&effect->pos, matrix, group->offset);
     for (i = 0; i < 3; ++i) {
         updateChild(g_kartJointStageParams[i], group, effect, i);
@@ -1308,7 +1285,7 @@ void Effect_Burst_Res8F_Update(DrawEffect *effect) {
 
 void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
     Vec position;
-    if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(effect->work.driver));
+    if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&position, effect->work.driver->GetKartRootMtx());
     switch (effect->state) {
     case 0:
         VfxSlot_BindResourceEx(&effect->slot, 0x59, 0);
@@ -1342,7 +1319,7 @@ void Effect_KartAttach_Res59_Update(DrawEffect *effect) {
 
 void Effect_KartJoint15_Res7B_Update(DrawEffect *effect) {
     Vec root;
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->work.driver));
+    Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
         Vec joint;

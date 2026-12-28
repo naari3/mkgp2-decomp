@@ -56,7 +56,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 10;
         if (sub->target) {
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-            Mtx_TransposeToMtx44(m1, KartDriver_GetKartRootMtx(sub->target));
+            Mtx_TransposeToMtx44(m1, sub->target->GetKartRootMtx());
             Mtx44_Inverse_GaussJordan(inv, m1);
             Mtx44_TransformVec3(&sub->anchor, inv, self->position);
             Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
@@ -85,7 +85,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
         } else {
             self->sprite.animated = 1;
         }
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
+        Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
     }
     Item_EaseScale(self, 1.0f);

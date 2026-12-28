@@ -16,6 +16,7 @@ void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, u
 /* The inverse: title byte, sub and index from code and lo. */
 void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx, unsigned int code, int lo);
 
+const char *ItemRes_LookupDatPathByKey(int key);
 #ifdef __cplusplus
 }
 #endif

@@ -53,7 +53,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
 {
     struct Heights { float values[11]; } heights;
     Vec root, joint;
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
+    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     if (FinalLapCoinJump_CheckActiveForObject(state->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
     switch (item->step) {

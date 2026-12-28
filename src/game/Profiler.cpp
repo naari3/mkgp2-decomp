@@ -7,12 +7,12 @@
  * format buffer in that order, which two units linked one after the other
  * cannot give (the format buffer's functions come first in .text). */
 #include "game/Profiler.h"
+#include "game/CObjLineBuffer.h"
 #include "game/types/va_list.h"
 #include "game/types/BackupData.h"
 
 extern "C" {
 /* game/CObjLineBuffer.h does not build here: it brings game/types/nsWakeup.h, which needs <memory> */
-extern unsigned char IsDisplayModeEnabled(int mode);
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);

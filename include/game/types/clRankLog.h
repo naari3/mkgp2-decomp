@@ -17,10 +17,10 @@ public:
     void IncTotalRaces(int slot);
     void MarkAllCoursesClearedIfDistance(int slot, float dist);
     void OnItemBoxHit(int slot);
-    void IncCurrentRaceScore(int slot);
+    void IncCurrentRaceScore(int slot, int unused); /* callers pass 0 */
     void OnPlayerVictory(int slot, int kind);
     void OnOpponentDefeated(int slot, int kind);
-    void IncPerfectCount(int slot);
+    void IncPerfectCount(int slot, int kind); /* the item's category; unused */
     void OnHit(int slot);
     void OnMatchEnd(int slot, const KartDriver *a, const KartDriver *b);
     void OnPlayerDefeated(int slot);

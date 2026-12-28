@@ -13,6 +13,7 @@ void Rand_SetSeedDebug(unsigned int seed);
 
 void ReplayRandCursor_Reset(void);
 int ReplayRandCursor_Advance(void *items, int count, int unused);
+unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 
 #ifdef __cplusplus
 }

@@ -1,8 +1,3 @@
-#include "game/types/c_region.h"
-#include "game/LObjList.h"
-#include "game/Scene3D.h"
-#include "game/GameIds.h"
-C_REGION_BEGIN
 /*
  * 0x8014219C..0x8014388C: clCSPartsPlatform, the podium of the result
  * screen. A camera fly-in over a stage
@@ -15,8 +10,12 @@ C_REGION_BEGIN
  * the RTTI names are made when the first member function is read, before the
  * file names the constructor and Spawn pool when they are generated.
  */
+#include "game/types/str_fns.h"
+#include "game/DemoKartScene.h"
+#include "game/LObjList.h"
+#include "game/Scene3D.h"
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
-C_REGION_END
 #include "game/miyazakishare/DListUtil.h"
 
 #include "game/types/MtxTypes.h"
@@ -64,12 +63,10 @@ int g_podiumPropRefs;
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void __assert(const char *file, int line, const char *expr);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clNormal3D.h"
 #include "game/LUT_Trig.h"
 /* SDK and C library prototypes; see the note above */
-extern int sprintf(char *buf, const char *fmt, ...);
 #include "game/types/mtx_fns.h"
 }
 

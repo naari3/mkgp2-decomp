@@ -21,7 +21,6 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemFinish.h"
-#define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 
 
@@ -76,7 +75,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 1:
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
-        Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+        Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {

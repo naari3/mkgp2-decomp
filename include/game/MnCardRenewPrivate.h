@@ -16,7 +16,8 @@
 #include "game/types/clMnCardRenew.h"
 extern "C" {
 extern unsigned char g_cardRenewSaving;
-extern int g_cardRenewWriteStep; extern const int g_cardRenewFadeLength;
+extern int g_cardRenewWriteStep;
+extern const int g_cardRenewFadeLength;
 #include "game/clFlowItem.h"
 #include "game/UISeHelpers.h"
 #include "game/clMnSetting.h"
@@ -31,9 +32,13 @@ void CreditHud_SetActiveSlot(int slot); /* CreditHud.cpp's; CreditHud.h is the c
 }
 /* True when the game can start: free play, or enough coins are in
  * (CreditMgr_GetCoinsNeeded returns the coins still missing). */
-static inline bool CreditReady(clMnCardRenew *s) {
- if(CreditMgr_GetPlayState(CREDIT_SLOT_GAME)==PLAYSTATE_FREE_PLAY) return 1;
- if(CreditMgr_GetCoinsNeeded(s->slot)==0) return 1;
- return 0;
+inline bool clMnCardRenew::CreditReady() {
+    if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
+        return 1;
+    }
+    if (CreditMgr_GetCoinsNeeded(this->slot) == 0) {
+        return 1;
+    }
+    return 0;
 }
 #endif

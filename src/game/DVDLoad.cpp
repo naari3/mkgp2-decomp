@@ -81,7 +81,6 @@ typedef struct Archive {
 /* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern "C" int DVDOpen(const char *path, DVDFileInfo *info);
 extern "C" int DVDClose(DVDFileInfo *info);
-unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage);
 #include "sysdolphin/baselib/memory.h"
 #include "sysdolphin/baselib/archive.h"
 #include "game/types/mem_fns.h"

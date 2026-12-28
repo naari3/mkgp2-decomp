@@ -67,7 +67,7 @@ void Tornado_HomingChildTick(ItemObject *self)
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(self->common.driver));
+        Mtx44_GetTranslation_RowMajor(&kartPos, self->common.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&self->common.anchor, &kartPos, &work->tornado.children[0]->position);
         Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
         work->tornado.finished = 0;

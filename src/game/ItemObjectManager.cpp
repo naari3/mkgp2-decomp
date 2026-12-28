@@ -9,7 +9,6 @@
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 extern "C" {
-/* ---- ItemObject::CheckKartCollision ---- */
 /* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull.
  * The kart is a vertical cone of height 60*scale whose radius blends from
  * 10*scale*k at the base to 40*scale*k at the top. On contact, collision priorities
@@ -79,7 +78,6 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
     }
 }
 
-/* ---- ItemObject::CheckPairCollision ---- */
 /* 0x800D7ACC->CheckPairCollision(): sphere test between two item
  * objects; on overlap the lower-priority one (or both on a tie) is pushed out
  * along the centre line and flagged as hit. */
@@ -131,7 +129,6 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
     }
 }
 
-/* ---- ItemObject_RaycastWallStub ---- */
 #include "game/Terrain.h"
 
 unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, Vec *outPos, Vec *outNormal)
@@ -139,7 +136,6 @@ unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, Vec *outPos, Vec *out
     return Terrain_RaycastWall(&from, &to, outPos, outNormal);
 }
 
-/* ---- ItemObject_GetGroundTypeAt ---- */
 #include "game/ItemGroundProbe.h"
 
 signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
@@ -147,7 +143,6 @@ signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
     return ItemGround_QueryType(&position, height, normal);
 }
 
-/* ---- ItemObject_SpawnWithAlias ---- */
 /* ItemObject_SpawnWithAlias (0x800D7D08): allocates an item object for an
  * item id, resolving alias ids to their source item first. Id 0x10E (or
  * 0x45 spawned with arg 0x10E) is forced to the plain 0x45 item. */
@@ -207,16 +202,12 @@ ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind)
     return ItemObject_CreateAliased(id, aliasKind);
 }
 
-/* ---- ItemObject_FreeToPool ---- */
-
 void ItemObject_FreeToPool(ItemObject *item)
 {
     if (item != 0) {
         ItemPool_Release(item);
     }
 }
-
-/* ---- ItemObject_AllocFromPool ---- */
 
 ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 {
@@ -261,7 +252,6 @@ void ItemObjectManager_Update(void)
 }
 }
 
-/* ---- ItemObjectManager_Init ---- */
 /* Item-object slot pool initialization, 0x800D81E0 (168 bytes).
  * clNormal3D allocation cleanup is emitted by the C++ new expression.
  */
@@ -295,7 +285,6 @@ void ItemObjectManager_Init(void) {
 
 extern "C" {
 
-/* ---- ItemObjectManager::RenderImpl ---- */
 /* Item object manager: draw every active item slot and its ground shadow. */
 
 #include "game/SpriteSlot.h"
@@ -384,7 +373,6 @@ void ItemObjectManager::RenderImpl()
     }
 }
 
-/* ---- ItemObjectManager::TickActiveItems ---- */
 /* ItemObjectManager::TickActiveItems (0x800D85B8): per-frame update of the
  * 256 item objects: run each live item's tick callbacks and sprite anim,
  * refresh its world position (optionally from a named joint) and collision

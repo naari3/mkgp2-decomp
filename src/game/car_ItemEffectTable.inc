@@ -380,7 +380,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
-                    TransitionEffect_Start(cam, fxTime, SCREENFX_FADE);
+                    cam->Start(fxTime, SCREENFX_FADE);
                     break;
                 }
                 case ITEMCAM_FLASH: {
@@ -388,7 +388,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                     if ((cam = g_screenEffect) == 0) {
                         cam = 0;
                     }
-                    TransitionEffect_Start(cam, fxTime, SCREENFX_FLASH);
+                    cam->Start(fxTime, SCREENFX_FLASH);
                     break;
                 }
                 }
@@ -556,7 +556,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                         if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
-                                        TransitionEffect_Start(cam, fxTime, SCREENFX_FADE);
+                                        cam->Start(fxTime, SCREENFX_FADE);
                                         break;
                                     }
                                     case ITEMCAM_FLASH: {
@@ -564,7 +564,7 @@ inline void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__
                                         if ((cam = g_screenEffect) == 0) {
                                             cam = 0;
                                         }
-                                        TransitionEffect_Start(cam, fxTime, SCREENFX_FLASH);
+                                        cam->Start(fxTime, SCREENFX_FLASH);
                                         break;
                                     }
                                     }
@@ -599,7 +599,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     }
     stats = SINGLETON_INSTANCE(g_rankLog);
     if (stats) {
-        TitleStats_IncTotalRaces(stats, owner->kartSlot);
+        stats->IncTotalRaces(owner->kartSlot);
     }
     KartAudioChannel_PlaySE(owner->audio.get(), 0x56);
     return 1;
@@ -667,7 +667,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus
     }
     if (ItemBus_TestFlags(bus, 0x1000000000000000ULL) == 1) {
         if (this->laneKindC == 1) {
-            TransitionEffect_Start(SINGLETON_INSTANCE(g_screenEffect), 1.0f, 1);
+            SINGLETON_INSTANCE(g_screenEffect)->Start(1.0f, 1);
         }
     }
 }
@@ -721,7 +721,7 @@ int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *o
                 stats = 0;
             }
             if (stats != 0) {
-                TitleStats_IncTotalRaces(stats, owner->kartSlot);
+                stats->IncTotalRaces(owner->kartSlot);
             }
             KartAudioChannel_PlaySE(owner->audio.get(), 0x56);
         }

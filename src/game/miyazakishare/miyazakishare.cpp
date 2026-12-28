@@ -1,4 +1,11 @@
+/* miyazakishare (0x80181790..0x801869F8): shared helpers of Miyazaki's
+ * code: lookup-table sine and cosine, display-list readers and writers for
+ * HSD PObjs (vertex layout, world quads and faces, index get/set, bounds),
+ * DObj/TObj/MObj tree helpers (translate, material buffers, render flags,
+ * the AdjustColor MObj class), curves (sine arc, quadratic Bezier) and
+ * debug line and quad drawing. */
 #include "game/Scene3D.h"
+#include "game/types/math_fns.h"
 extern "C" {
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
@@ -568,7 +575,7 @@ MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 #include <dolphin/gx.h>
-extern double tan(double);
+#include "game/types/math_fns.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
@@ -1688,7 +1695,8 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
 }
 
 extern "C" void AdjustColorMObj_InitClass(void) {
-    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, g_myClassLibraryName, g_adjustColorMObjClassName, 0x54, 0x24);
+    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, g_myClassLibraryName, g_adjustColorMObjClassName,
+                     0x54, 0x24);
     g_adjustColorMObjClass.load = AdjustColorMObj_Load;
     g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
 }
@@ -1741,8 +1749,8 @@ void Curve_QuadBezier(Vec *p0, Vec *p1, Vec *p2, Vec *out, float t) {
     out->z = p0->z * uu + p1->z * b1 + p2->z * tt;
 }
 
-void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
-                  unsigned char a, unsigned char zalways) {
+void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
+                     unsigned char zalways) {
     struct HSD_CObj *cobj;
 
     if (p0 == 0) {
@@ -1778,8 +1786,8 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     }
 }
 
-void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b,
-                  unsigned char a, unsigned char zalways) {
+void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
+                    unsigned char zalways) {
     struct HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0) {
@@ -1816,8 +1824,8 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     }
 }
 
-void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g,
-                 unsigned char b, unsigned char a, unsigned char zalways) {
+void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g, unsigned char b,
+                    unsigned char a, unsigned char zalways) {
     struct HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0 || p2 == 0 || p3 == 0) {
@@ -1856,7 +1864,8 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     }
 }
 
-void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth) {
+void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b,
+                          unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];
     float fov;
     float aspect;

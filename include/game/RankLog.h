@@ -11,20 +11,8 @@ struct clRankLog;
 extern "C" {
 #endif
 
-void TitleStats_ResetRaceStagingState(clRankLog *log);
 
 void Empty_NokoNokoHook(int hook, int value, int text);
-void RankLog_OnHit(clRankLog *, int);
-void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);
-void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
-void RankLog_OnPlayerDefeated(clRankLog *, int);
-void RankLog_OnPlayerVictory(clRankLog *, int, int);
-void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
-void TitleStats_IncCurrentRaceScore(clRankLog *, int, int);
-void TitleStats_IncPerfectCount(clRankLog *stats, int score, signed char flag);
-void TitleStats_IncTotalRaces(clRankLog *stats, int score);
-void TitleStats_MarkAllCoursesClearedIfDistance(clRankLog *, int, float dist);
-void TitleStats_OnItemBoxHit(clRankLog *, int);
 void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
 struct clRankLog *TitleTracker_GetOrCreateSingleton(void);
 
@@ -33,9 +21,7 @@ struct clRankLog *TitleTracker_GetOrCreateSingleton(void);
 #endif
 
 #ifdef __cplusplus
-#ifndef TESINGLETON_OWN /* for units with their own teSingleton */
 #include "game/types/clRankLog.h"
-#endif
 #endif
 
 #endif /* GAME_RANKLOG_H */

@@ -99,56 +99,96 @@ static MileageEntry mileageEntries[10] = {
 };
 
 clFlowNamcam::clFlowNamcam() {
-    SetSyncTarget(FLOW_NAMCAM); PreloadResource(0x18dd);
-    for(int i=0;i<11;i++) available[i]=0;
-    available[0]=1;
-    if(GetCoinMilage(&g_playerData)<mileageEntries[0].miles) available[rand()%10+1]=1;
-    else for(int i=1;i<11;i++) if(GetCoinMilage(&g_playerData)>=mileageEntries[i-1].miles) available[i]=1;
-    if(!IsCardValid()) for(int i=1;i<11;i++) available[i]=1;
-    for(int i=0;i<11;i++) {
-        if(i==0) {
-            icons[i]=new Sprite(0x1b2,0,0);
-            icons[i]->SetAnimParam(0xc32,mileageCharacter[g_characterId][1]); icons[i]->Preload();
-            labels[i]=new Sprite(0x1ae,0,0);
-            labels[i]->SetAnimParam(0x1cb7,mileageCharacter[g_characterId][0]); labels[i]->Preload();
+    SetSyncTarget(FLOW_NAMCAM);
+    PreloadResource(0x18dd);
+    for (int i = 0; i < 11; i++) {
+        available[i] = 0;
+    }
+    available[0] = 1;
+    if (GetCoinMilage(&g_playerData) < mileageEntries[0].miles) {
+        available[rand() % 10 + 1] = 1;
+    } else {
+        for (int i = 1; i < 11; i++) {
+            if (GetCoinMilage(&g_playerData) >= mileageEntries[i - 1].miles) {
+                available[i] = 1;
+            }
+        }
+    }
+    if (!IsCardValid()) {
+        for (int i = 1; i < 11; i++) {
+            available[i] = 1;
+        }
+    }
+    for (int i = 0; i < 11; i++) {
+        if (i == 0) {
+            icons[i] = new Sprite(0x1b2, 0, 0);
+            icons[i]->SetAnimParam(0xc32, mileageCharacter[g_characterId][1]);
+            icons[i]->Preload();
+            labels[i] = new Sprite(0x1ae, 0, 0);
+            labels[i]->SetAnimParam(0x1cb7, mileageCharacter[g_characterId][0]);
+            labels[i]->Preload();
         } else {
-            if(available[i]) {
-                icons[i]=new Sprite(0x1b3,0,0);
-                icons[i]->SetAnimParam(0xc3f,mileageEntries[i-1].label); icons[i]->Preload();
-                icons[i]->alpha=0.7f;
+            if (available[i]) {
+                icons[i] = new Sprite(0x1b3, 0, 0);
+                icons[i]->SetAnimParam(0xc3f, mileageEntries[i - 1].label);
+                icons[i]->Preload();
+                icons[i]->alpha = 0.7f;
                 icons[i]->SetScale(0.6f);
                 count++;
-            } else icons[i]=new Sprite(0x1b1,1,0);
-            labels[i]=new Sprite(0x1ae,0,0);
-            labels[i]->SetAnimParam(0x1cb7,mileageEntries[i-1].title); labels[i]->Preload();
+            } else {
+                icons[i] = new Sprite(0x1b1, 1, 0);
+            }
+            labels[i] = new Sprite(0x1ae, 0, 0);
+            labels[i]->SetAnimParam(0x1cb7, mileageEntries[i - 1].title);
+            labels[i]->Preload();
         }
-        icons[i]->SetPos(51.0f*(float)i+65.0f,308.0f);
+        icons[i]->SetPos(51.0f * (float)i + 65.0f, 308.0f);
         icons[i]->SetFlag(1);
-        labels[i]->SetPos(320.0f,137.0f);
+        labels[i]->SetPos(320.0f, 137.0f);
         labels[i]->SetFlag(1);
     }
-    background=new Sprite(0x1ad, 0, 320.0f, 240.0f);
-    title=new Sprite(0x5e, 1, 65.0f, 308.0f);
-    frameA=new Sprite(0x5f, 1, 320.0f, 240.0f);
-    frameB=new Sprite(0x63, 1, 320.0f, 240.0f);
-    slots[0]=new Sprite(0x60, 0, 320.0f, 440.0f);
-    slots[1]=new Sprite(0x61, 0, 320.0f, 440.0f);
-    complete=0; captured=0; slot=0; selection=0; counter=0; cursorL=0; cursorR=0; syncWait=0;
-    namcam=new NamCamCapture;
-    next=-1;
+    background = new Sprite(0x1ad, 0, 320.0f, 240.0f);
+    title = new Sprite(0x5e, 1, 65.0f, 308.0f);
+    frameA = new Sprite(0x5f, 1, 320.0f, 240.0f);
+    frameB = new Sprite(0x63, 1, 320.0f, 240.0f);
+    slots[0] = new Sprite(0x60, 0, 320.0f, 440.0f);
+    slots[1] = new Sprite(0x61, 0, 320.0f, 440.0f);
+    complete = 0;
+    captured = 0;
+    slot = 0;
+    selection = 0;
+    counter = 0;
+    cursorL = 0;
+    cursorR = 0;
+    syncWait = 0;
+    namcam = new NamCamCapture;
+    next = -1;
     namcam->Start();
-    if(MenuInput_Get()) { MenuInput_SetEnabled(1); }
-    SetupBgSprites(0); g_confirmFlag=0;
-    unsigned char allow=1;
-    if(g_gameMode != GAMEMODE_VS && !g_playerData.camera) allow=0;
-    if(!allow || !CameraAvailable_Get() || CameraOff_Get() == 1) {
-        if(g_gameMode == GAMEMODE_GP) next=FLOW_CUP;
-        else if(g_gameMode == GAMEMODE_TA) next=FLOW_COURSE;
-        skip=1; prompt=0; ticks=0xd2;
+    if (MenuInput_Get()) {
+        MenuInput_SetEnabled(1);
+    }
+    SetupBgSprites(0);
+    g_confirmFlag = 0;
+    unsigned char allow = 1;
+    if (g_gameMode != GAMEMODE_VS && !g_playerData.camera) {
+        allow = 0;
+    }
+    if (!allow || !CameraAvailable_Get() || CameraOff_Get() == 1) {
+        if (g_gameMode == GAMEMODE_GP) {
+            next = FLOW_CUP;
+        } else if (g_gameMode == GAMEMODE_TA) {
+            next = FLOW_COURSE;
+        }
+        skip = 1;
+        prompt = 0;
+        ticks = 0xd2;
     } else {
-        skip=0;
-        prompt=new Sprite(0xcd, 0, 0.0f, 0.0f);
-        ticks=0; PlaySoundDSP(0x272); InitRumbleController(1); SetRumbleOutput(0,1);
+        skip = 0;
+        prompt = new Sprite(0xcd, 0, 0.0f, 0.0f);
+        ticks = 0;
+        PlaySoundDSP(0x272);
+        InitRumbleController(1);
+        SetRumbleOutput(0, 1);
     }
     EndScreenFade(0);
 }
@@ -299,8 +339,7 @@ void clFlowNamcam::Draw() {
     dw = g_backupData.namCamOffsetX;
     dh = g_backupData.namCamOffsetY;
     if (skip == 0) {
-        namcam->Draw(98.0f, 2.0f,
-                              542.0f, 286.0f, dw, dh);
+        namcam->Draw(98.0f, 2.0f, 542.0f, 286.0f, dw, dh);
     }
     for (i = 0; i < 0xb; i++) {
         if (i != selection) {
@@ -432,10 +471,6 @@ void DrawNamCamFrame(void *ctx, void *tex, int x, int y) {
     float right = 239.25f;
     float bottom = 207.625f;
 
-    DrawNamCamImage(ctx, tex, 0x140, 0xf0, 6,
-                    (int)left - x - 7,
-                    (int)top - y - 0xa,
-                    (int)right - x - 7,
-                    (int)bottom - y - 0xa,
-                    0x80, 0x80, 4);
+    DrawNamCamImage(ctx, tex, 0x140, 0xf0, 6, (int)left - x - 7, (int)top - y - 0xa, (int)right - x - 7,
+                    (int)bottom - y - 0xa, 0x80, 0x80, 4);
 }

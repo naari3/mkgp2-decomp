@@ -90,7 +90,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
     float p0;
     int i;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->target));
+    Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sClampOffset);
     switch (self->step) {
@@ -330,7 +330,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
     float p0;
     ItemEffectBus *bus;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->target));
+    Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
     Mtx44_TransformVec3(&target, m, sClampOffset59);
     switch (self->step) {
@@ -520,7 +520,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
         }
         if (w->target != 0) {
             Vec kartPos;
-            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+            Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &kartPos);
             Vec3_Copy(&w->motion, &self->velocity);
             Item_Stop(self);
@@ -553,7 +553,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
         Vec kartPos;
         w->motion.y += -0.2f;
         Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+        Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->anchor);
     }
     switch (self->mode) {

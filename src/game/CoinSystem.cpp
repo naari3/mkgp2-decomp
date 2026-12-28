@@ -1,4 +1,3 @@
-#pragma cplusplus on
 #include "game/CoinSystem.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -7,7 +6,6 @@
 #include "game/clNormal3D.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
-#pragma push
 /*
  * 0x80138CE4..0x80139898: course object activation and the per-frame update/draw.
  *
@@ -47,15 +45,9 @@ void CoinRows_Draw(void);
 
 
 #include "game/JObjNav.h"
-/* 4x4 matrix helpers, compiled as C. */
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 
 #include "game/Matrix44Inline.h"
 
-C_REGION_END
-#pragma cplusplus reset
 
 extern "C" void CoinSystem_RespawnWaitingCoins(void)
 {
@@ -184,11 +176,6 @@ extern "C" void CoinRows_DrawTimed(void)
     ScopedTimer t(0x25);
     CoinRows_Draw();
 }
-#pragma pop
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
-C_REGION_BEGIN
 
 /* CoinSystem_UpdateAll (0x80139898): per-frame update of the course coins.
  * First every kart in a valid slot picks up the idle coins (state 2) it is
@@ -453,8 +440,8 @@ void CoinSystem_UpdateAll(void)
             c->cur.y = c->owner->GetKartRootMtx()[1][3];
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
             if (GetCourseScene3D() != 0) {
-                CObj_GetEyePosition(GetCourseScene3D(), &eye);
-                CObj_GetInterest(GetCourseScene3D(), &at);
+                GetCourseScene3D()->GetEyePosition(&eye);
+                GetCourseScene3D()->GetInterest(&at);
                 PSVECSubtract(&eye, &at, &dir);
                 PSVECNormalize(&dir, &dir);
             } else {
@@ -529,8 +516,6 @@ void CoinSystem_UpdateAll(void)
     }
 }
 
-C_REGION_END
-#pragma cplusplus on
 /*
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
@@ -545,10 +530,6 @@ extern "C" void CoinSystem_TimedUpdate(void)
     ScopedTimer t(0x25);
     CoinSystem_UpdateAll();
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
-C_REGION_BEGIN
 
 /* CoinSystem_RemoveCoins (0x8013A5BC): take up to `n` coins away from
  * `owner`. Coins in state 4 that belong to the owner are counted; every coin
@@ -603,16 +584,11 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n)
     return removed;
 }
 
-C_REGION_END
-#pragma cplusplus on
 /*
  * 0x8013A6F8..0x8013A778: coin system shutdown.
  */
 
-extern "C" {
 #include "game/MemoryManager_Alloc.h"
-
-}
 
 extern "C" void CoinSystem_Shutdown(void)
 {
@@ -627,7 +603,6 @@ extern "C" void CoinSystem_Shutdown(void)
     g_coinRowCount = 0;
 }
 
-C_REGION_BEGIN
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
@@ -643,13 +618,9 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
  * (i, offset, cursor) and increment order fix the register assignment.
  */
 /* TU-local observed ownership and coin-row layouts. */
-C_REGION_END
 #include "game/ItemBoxSpawn.h"
 extern "C" {
-extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
-extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 struct clRankLog;
-extern int g_coinsCollectedBySlot[4];
 #include "game/SpriteGroupCreate.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/RankLog.h"
@@ -667,9 +638,11 @@ static inline void CoinFill(SpawnRow *table, int mode)
          * beside the index and the spawn cursor.
          * natural: `Coin *c = &g_coinRows[i];` and c->pos.x = ... (12-27,
          * lane 2: CoinSystem_Init 74 lines off with g_coinRows[i].field, 179
-         * with a Coin pointer). Fable thread, 12-27: the loop written straight in
- * CoinSystem_Init with g_coinRows[i] and table[i] and a nested table lookup
- * is 36 lines off, mostly table and i swapping r30 and r29. */
+         * with a Coin pointer). 12-28, as C++: written straight in
+         * CoinSystem_Init with g_coinRows[i] and table[i] it is 19 lines off,
+         * all of them r29 and r30 swapped (table and the byte offset share
+         * r30 in the target) plus the offset set by li instead of from i;
+         * the same loop here in the inline function is 34 off. */
         for (i = 0, offset = i; i < g_coinRowCount;
              ++cursor, offset += sizeof(Coin), ++i) {
             float height;
@@ -719,7 +692,7 @@ extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
     if (g_coinRowCount == 0) goto fail;
     {
         struct clRankLog *log = RankLog_Get();
-        if (log) RankLog_UpdateTechnicalFlag(log, g_coinRowCount);
+        if (log) log->UpdateTechnicalFlag(g_coinRowCount);
     }
     g_coinRows = (Coin *)AllocArray(g_coinRowCount * sizeof(Coin));
     if (!g_coinRows) goto fail;

@@ -15,6 +15,7 @@
  * FadeTrack's constructor is in the menu rows' header's .text, hence last.
  */
 #include "game/sprite/Sprite.h"
+#include "game/clCSSceneCreators.h"
 #include "game/GameIds.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -493,7 +494,6 @@ static inline void SetItemSprites(ItemWnd *w, float alpha) {
 }
 
 struct clSceneInterface;
-extern "C" struct clSceneInterface *clCSSceneCoinMilage_Create(void);
 void clGetCoinSum::Draw() {
         (spr.get())->Draw();
         if (isEnglishVersion() == 0) {

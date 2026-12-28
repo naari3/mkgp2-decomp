@@ -9,10 +9,11 @@
 #include "game/GameIds.h"
 #include "game/types/SuspParam.h"
 #include "game/Terrain.h"
+#include "game/types/math_fns.h"
 extern "C" {
+/* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
+ * every other unit declares the function. */
 float Saturate_Double(float, float, float);
-double cos(double);
-double sin(double);
 }
 #include "game/kartmove/KartMatrix.h"
 #include "game/kartmove/SpeedCurve.h"

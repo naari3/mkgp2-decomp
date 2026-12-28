@@ -153,7 +153,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         if (i != 0 && sub->items[i - 1] != 0) {
             Vec3_Copy(&tgt, &sub->items[i - 1]->position);
         } else {
-            Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+            Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
             {
                 Mtx44_TransformVec3(&tgt, m, tgt);

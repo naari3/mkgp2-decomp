@@ -1,4 +1,3 @@
-/* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
@@ -299,16 +298,16 @@ static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self)
 /* Steps the two joint-scale animations and applies them to the item's joints. */
 static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b)
 {
-    AnimState_SetGlobalScale(a, 0.0f);
-    AnimState_SetGlobalScale(b, 0.0f);
-    AnimState_SetEnabledTimers(a, self->sprite.frame);
-    AnimState_SetEnabledTimers(b, self->sprite.frame);
-    AnimState_Step(a);
-    AnimState_Step(b);
-    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, AnimState_GetTotalScaleX(a),
-                                   AnimState_GetTotalScaleY(a), AnimState_GetTotalScaleZ(a));
-    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, AnimState_GetTotalScaleX(b),
-                                   AnimState_GetTotalScaleY(b), AnimState_GetTotalScaleZ(b));
+    a->SetGlobalScale(0.0f);
+    b->SetGlobalScale(0.0f);
+    a->SetEnabledTimers(self->sprite.frame);
+    b->SetEnabledTimers(self->sprite.frame);
+    a->Step();
+    b->Step();
+    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, a->GetTotalScaleX(),
+                                   a->GetTotalScaleY(), a->GetTotalScaleZ());
+    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, b->GetTotalScaleX(),
+                                   b->GetTotalScaleY(), b->GetTotalScaleZ());
 }
 
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
@@ -357,9 +356,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
             }
         }
         if (sub->timers[1] == 0) {
-            yaw = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+            yaw = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
             yaw = BuildOrientationFromYaw(yaw + sub->swing);
-            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(sub->driver));
+            Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone, g_pumpAimRadius);
             if (sub->target != 0 && (KART_FLAGS(sub->target) & 0x0080000000000000ULL) != 0) {
                 sub->target = 0;
@@ -414,8 +413,8 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     self->scale = Mtx44_GetZAxisScale(m);
     Vec3_Set(&self->position, 0.0f, 1.0f, 0.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
-    self->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+    self->rotation.x = Mtx44_GetPitchOfPosZ_Padded(sub->driver->GetKartRootMtx());
+    self->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
     Matrix4_Identity(r);
     Matrix4_PreMultiplyTranslation(0.0f, -1.0f, 0.0f, r, r);
     Matrix4_PreMultiplyRotY(1.570796f, r, r);
@@ -445,7 +444,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         it = ItemObject_SpawnWithAlias(0x9E, 0xFF);
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
-            it->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
+            it->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
             it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
             it->common.owner = sub->owner;
             it->common.driver = sub->driver;
@@ -509,7 +508,6 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
     }
 }
 
-/* ---- Item_Tick_Pump ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"

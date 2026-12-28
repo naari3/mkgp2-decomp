@@ -23,8 +23,6 @@
 
 #include "game/clMnLabel.h"
 extern "C" {
-extern void *teSingleton_clMenuInput_vtable_803FDF28[];
-extern void *clMenuInput_vtable_803FDF40[];
 #include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *fmt, ...);
 #include "game/PCBCheck.h"

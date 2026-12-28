@@ -22,7 +22,6 @@ static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
-extern "C" void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z); /* DrawEffectHitFx.c takes the variant as unsigned char; this unit passes an int */
 #include "game/ItemAlias.h"
 
 typedef struct BurstPos {
@@ -163,7 +162,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w)
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(w->target));
+    Mtx44_GetTranslation_RowMajor(&p, w->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &p, &w->offset);
     Item_EaseScale(self, 2.0f);
 }

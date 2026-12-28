@@ -12,6 +12,7 @@
  * goal, SetReverseWarning from Lakitu's reverse-driving flag (SE 0x47).
  * Commands 6, 7 and 8 (item states and SE 0xBF) are not understood yet. */
 #include "game/types/RaceSound.h"
+#include "dolphin/mtx.h"
 #include "game/GameIds.h"
 
 #include "game/types/Vec.h"
@@ -23,12 +24,6 @@ extern "C" {
  * include path), and no shared game header declares these. */
 /* SDK prototypes written here, not game/types/mtx_fns.h: PSMTXCopy is fed
  * KartDriver::GetKartRootMtx, which returns float * (tried 2026-12-27). */
-extern void PSMTXCopy(const float (*)[4], float (*)[4]);
-extern void PSVECSubtract(const Vec *, const Vec *, Vec *);
-extern float PSVECSquareMag(const Vec *);
-extern float PSVECMag(const Vec *);
-extern void PSVECNormalize(const Vec *, Vec *);
-extern float PSVECDotProduct(const Vec *, const Vec *);
 #include "game/StrPcbDevice.h"
 
 #include "game/clGame.h"

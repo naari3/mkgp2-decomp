@@ -67,7 +67,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 {
     Vec kartPos;
 
-    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+    Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
     switch (self->step) {
     case 0:
         if (w->rebound) {

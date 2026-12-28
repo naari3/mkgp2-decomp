@@ -1,4 +1,3 @@
-/* ---- OnaraItem_Tick ---- */
 /* OnaraItem_Tick (0x800FBBD4): the onara (item 0x51; this unit was
  * BombItem.c). State 0 waits for the use flag, then lights the kart wave
  * glow, plays its sound at the kart and starts a 10-frame countdown. State 1
@@ -37,7 +36,7 @@ void OnaraItem_Tick(ItemObject *self)
             if (glow != 0) {
                 glow->work.driver = self->common.driver;
             }
-            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(self->common.driver));
+            Mtx44_GetTranslation_RowMajor(&pos, self->common.driver->GetKartRootMtx());
             SoundMgr_PlaySE_Positional(0xB7, pos, 0);
             self->common.timers[0] = 10;
             self->state++;
@@ -49,7 +48,7 @@ void OnaraItem_Tick(ItemObject *self)
             if (cloud != 0) {
                 cloud->common.aliased = self->common.aliased;
                 cloud->common.aliasKind = self->common.aliasKind;
-                Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->common.driver));
+                Mtx_TransposeToMtx44(m, self->common.driver->GetKartRootMtx());
                 Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
                 cloud->common.owner = self->common.owner;
                 cloud->common.driver = self->common.driver;
@@ -428,7 +427,7 @@ void HighBeamItem_Tick(ItemObject *self)
                 break;
             }
             Item_HideDuringCoinJump(self, self->common.driver);
-            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->common.driver));
+            Mtx_TransposeToMtx44(root, self->common.driver->GetKartRootMtx());
             Matrix4_Identity(local);
             Matrix4_PreMultiplyRotX(0.087266445f, local, local);
             Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);

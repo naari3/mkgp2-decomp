@@ -1,4 +1,3 @@
-/* ---- RaceContextSlot_GetIfAlive ---- */
 extern "C" {
 #include "game/RaceContext.h"
 #include "game/GameIds.h"
@@ -22,8 +21,6 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
     return 0;
 }
 
-/* ---- RaceContext.cpp ---- */
-/* ---- ItemObjectManager_PerFrameUpdate ---- */
 /* ItemObjectManager_PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's
  * matrices and position from its source (a matrix or a position vector)
@@ -292,8 +289,6 @@ RaceContextArray::RaceContextArray()
 
 extern "C" {
 
-/* ---- ISE_ScaleColumnDirectionByMagnitude ---- */
-
 #include "game/PathCursor.h"
 
 int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
@@ -312,7 +307,6 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
     return 1;
 }
 
-/* ---- ItemObject_TryAcquireTarget ---- */
 /* ItemObject_TryAcquireTarget (0x800A4F64): homing lock-on test. The target
  * must be free, within maxDist and inside +-halfAngle degrees of the item's
  * heading. Karts of types 0..3 that designate this seeker take priority.
@@ -371,7 +365,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
 extern "C++" RaceContextSlot::~RaceContextSlot() {}
 
 /* The constructor follows the destructor (it opened the next unit,
- * Terrain_FlagsToTypeId.c, before: RaceContextArray's constructor calls it
+ * Terrain_FlagsToTypeId.cpp, before: RaceContextArray's constructor calls it
  * as __ct__15RaceContextSlotFv). */
 extern "C++" RaceContextSlot::RaceContextSlot()
 {

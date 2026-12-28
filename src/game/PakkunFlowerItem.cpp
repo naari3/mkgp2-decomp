@@ -53,7 +53,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
                     float dist;
                     KartDriver *kart = slot->ownerKart;
 
-                    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(kart));
+                    Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
                     Mtx44_GetTranslation_ColMajor(&pos, m);
                     yaw = Mtx44_GetYawOfPosZ(m);
                     BuildOrientationFromYaw(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
@@ -77,7 +77,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
         float dist;
         float yaw;
 
-        Mtx44_GetTranslation_RowMajor(&target, KartDriver_GetKartRootMtx(hand->common.target));
+        Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
         dist = Vec3_HorizontalDistance(&hand->position, &target);
         yaw = Vec3_HorizontalYawTo(&hand->position, &target);
         switch (hand->flowerReturn.step) {
@@ -207,7 +207,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
-            self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
+            self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }

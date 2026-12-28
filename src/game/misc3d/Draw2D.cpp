@@ -1,3 +1,5 @@
+/* 0x80167744..0x80169978: immediate-mode 2D helpers: clock digits, a screen
+ * fill, sprites and printf-style text. */
 #include "game/misc3d/Draw2D.h"
 #include "game/TextRenderer_Draw.h"
 #include <stdarg.h>
@@ -6,8 +8,6 @@
 #include "game/types/ResCtrl.h"
 #include "game/FlowScene.h"
 
-/* 0x80167744..0x80169978: immediate-mode 2D helpers: clock digits, a screen
- * fill, sprites and printf-style text. */
 
 extern "C" {
 #include <stdio.h>

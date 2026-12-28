@@ -58,6 +58,8 @@ void KartItem_ApplyEffectToTarget(struct ItemObject *item, struct KartDriver *ta
 int KartItem_QueryEffectStateFromIse(struct KartDriver *);
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir);
 
+void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
+int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float targetHeight, float heightStep, float gravity);
 #ifdef __cplusplus
 }
 #endif

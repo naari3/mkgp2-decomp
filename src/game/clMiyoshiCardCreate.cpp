@@ -1,3 +1,8 @@
+/* clMiyoshi (0x80061054..0x8006178C): a debug
+ * job that writes a made-up card. A menu picks the character, the clears of
+ * each class, used / gold / location-test flags, the wins, the mileage and
+ * the items; its last row builds g_playerData from them (Construct) and
+ * saves it to the card. Also the card command and test-word name tables. */
 extern "C" {
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
@@ -101,7 +106,8 @@ extern "C" struct clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
     MemoryManager_TimedFree(g_miyoshiState);
     g_miyoshiState = 0;
-    /* Counterintuitive but authoritative: call when the pointer is NULL. */
+    /* `== 0` as in the target: a slip in the original, which so deletes only
+     * a null pointer and never frees the context here. */
     if (g_displayContext == 0) {
         delete g_displayContext;
         g_displayContext = 0;

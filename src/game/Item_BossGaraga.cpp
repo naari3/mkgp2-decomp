@@ -94,7 +94,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             sub->fx = DrawEffect_SpawnDirect(Effect_SeC2_PositionalUpdate);
             sub->u18.animSpeed = 0.0f;
             Vec3_Copy(&sub->anchor, &self->position);
-            Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+            Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
             t.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t);
             self->subStep++;
@@ -141,7 +141,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         if (!Kart_IsFlag200(sub->target)) {
-            Mtx44_GetTranslation_RowMajor(&t2, KartDriver_GetKartRootMtx(sub->target));
+            Mtx44_GetTranslation_RowMajor(&t2, sub->target->GetKartRootMtx());
             t2.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t2);
         }
@@ -163,7 +163,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
                     sub->fx->finished = 1;
                 }
                 sub->fx = 0;
-                Mtx44_GetTranslation_RowMajor(&t3, KartDriver_GetKartRootMtx(sub->target));
+                Mtx44_GetTranslation_RowMajor(&t3, sub->target->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &t3);
                 Vec3_Set(&sub->vel, 0.0f, 1.0f, 1.0f);
                 Vec2_RotateY(&sub->vel, &sub->vel, BuildOrientationFromYaw(3.141592f + self->rotation.y));
@@ -198,7 +198,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
         }
         sub->vel.y += -0.1f;
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&t4, KartDriver_GetKartRootMtx(sub->target));
+        Mtx44_GetTranslation_RowMajor(&t4, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &t4, &sub->anchor);
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
@@ -224,7 +224,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.y = 0.0f;
         }
         if (sub->target) {
-            Mtx44_GetTranslation_RowMajor(&kpos, KartDriver_GetKartRootMtx(sub->target));
+            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
             Vec3_Copy(&sub->vel, &self->velocity);
             Item_Stop(self);
@@ -251,7 +251,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     } else {
         sub->vel.y += -0.1f;
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
+        Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
     }
     switch (self->mode) {

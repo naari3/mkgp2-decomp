@@ -1,5 +1,7 @@
-/* clWCBlossom (0x80196028..0x80196AA0): deferred generation, definitions in
- * reverse address order. The compiler emits the vtable, base list, RTTI
+/* clWCBlossom (0x80196028..0x80196AA0): the cherry blossom petals blowing
+ * across the Wario cup's course (ef_cherryblossom.dat, or the night and dawn
+ * versions by course variant), sent from seven emitters along their wind
+ * directions. Deferred generation, definitions in reverse address order. The compiler emits the vtable, base list, RTTI
  * records and class names. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
@@ -38,10 +40,18 @@ clWCBlossom::clWCBlossom() {
     cooldownRandom = 0;
     velocityRandom = 0;
     switch (g_courseVariantIdx) {
-    case 0: model = new clNormal3D("ef_cherryblossom.dat", 1); break;
-    case 1: model = new clNormal3D("ef_cherryblossom_night.dat", 1); break;
-    case 2: model = new clNormal3D("ef_cherryblossom_dawn.dat", 1); break;
-    default: model = new clNormal3D("ef_cherryblossom.dat", 1); break;
+    case 0:
+        model = new clNormal3D("ef_cherryblossom.dat", 1);
+        break;
+    case 1:
+        model = new clNormal3D("ef_cherryblossom_night.dat", 1);
+        break;
+    case 2:
+        model = new clNormal3D("ef_cherryblossom_dawn.dat", 1);
+        break;
+    default:
+        model = new clNormal3D("ef_cherryblossom.dat", 1);
+        break;
     }
     model->SetFlags(0x40000000, 0);
     directions = (BlossomWind *)AllocArray(0x70);
@@ -69,35 +79,47 @@ extern "C" {
 float Saturate_Double(float v, float lo, float hi);
 }
 
-inline BlossomPetal * clWCBlossom::FindFreeParticle() {
+inline BlossomPetal *clWCBlossom::FindFreeParticle() {
     for (BlossomPetal *p = this->particles; p < this->particles + 70; p++) {
-        if (-1.0f == p->age) return p;
+        if (-1.0f == p->age) {
+            return p;
+        }
     }
     return 0;
 }
 inline float clWCBlossom::PositionRandom(float scale, float base) {
-    if (this->positionRandom >= 64) this->positionRandom = 0;
+    if (this->positionRandom >= 64) {
+        this->positionRandom = 0;
+    }
     return scale * g_randTable64[this->positionRandom++] + base;
 }
 
 inline float clWCBlossom::VelocityRandom(float scale, float base) {
-    if (this->velocityRandom >= 48) this->velocityRandom = 0;
+    if (this->velocityRandom >= 48) {
+        this->velocityRandom = 0;
+    }
     return scale * g_randTable48[this->velocityRandom++] + base;
 }
 
 inline float clWCBlossom::SpinRandom(float scale, float base) {
-    if (this->spinRandom >= 48) this->spinRandom = 0;
+    if (this->spinRandom >= 48) {
+        this->spinRandom = 0;
+    }
     return scale * g_randTable48[this->spinRandom++] + base;
 }
 
 inline float clWCBlossom::PhaseRandom(float scale, float base) {
-    if (this->phaseRandom >= 48) this->phaseRandom = 0;
+    if (this->phaseRandom >= 48) {
+        this->phaseRandom = 0;
+    }
     return scale * g_randTable48[this->phaseRandom++] + base;
 }
 
 void clWCBlossom::Update() {
     clCamera *scene = GetCourseScene3D();
-    if (scene == 0) return;
+    if (scene == 0) {
+        return;
+    }
     Vec camera;
     Vec delta;
     Mtx rotation;
@@ -134,7 +156,9 @@ void clWCBlossom::Update() {
                 p->phase = PhaseRandom(360.0f, 0.0f);
                 p->phaseStep = PhaseRandom(5.0f, 3.0f);
             }
-            if (this->cooldownRandom >= 64) this->cooldownRandom = 0;
+            if (this->cooldownRandom >= 64) {
+                this->cooldownRandom = 0;
+            }
             this->directions[i].cooldown = (int)(3.0f * g_randTable64[this->cooldownRandom++] + 7.0f);
         }
     }
@@ -151,7 +175,9 @@ void clWCBlossom::Update() {
             } else {
                 p->alpha = Saturate_Double(1.0f - 0.016666668f * (p->age - 300.0f), 0.0f, 1.0f);
             }
-            if (p->alpha <= 0.0f) p->age = -1.0f;
+            if (p->alpha <= 0.0f) {
+                p->age = -1.0f;
+            }
         }
     }
 }

@@ -1,5 +1,3 @@
-/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
-#define CLMENUINPUT_CONSTRUCTED
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
 #include "game/DrawManagerFrame.h"
@@ -92,7 +90,7 @@ int g_koopaFireballCooldown;
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
-#include "game/clMenuInput.h"
+#include "game/CardCreate_Page.h"
 #include "game/ServiceButtonPrivate.h"
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
@@ -477,15 +475,6 @@ static inline int CoinHitIsNear(int hit) {
     return near != 0;
 }
 
-/* Copy the SDK vector as an aggregate, preserving its component bits. */
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
-static inline void CoinVec_Copy(Vec *dst, const Vec *src) {
-    *dst = *src;
-}
-C_REGION_END
-#pragma cplusplus on
 #include "game/HomingMarker.h"
 
 inline void CoinShell::Aim(const float *target) {
@@ -1250,8 +1239,6 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     Vec at;
     Vec shellPos;
     Vec coinPos;
-    Vec eye2;
-    Vec at2;
     float tmp[3][4];
     float spawnMtx[3][4];
     float steer;
@@ -1628,9 +1615,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         scene->GetEyePosition(&eye);
         scene->GetInterest(&at);
         ItemObjectManager_Update();
-        CoinVec_Copy(&at2, &at);
-        CoinVec_Copy(&eye2, &eye);
-        VfxSlotMgr_Update(eye2, at2);
+        VfxSlotMgr_Update(eye, at);
     }
     if (g_raceSound != 0) {
         g_raceSound->Update();

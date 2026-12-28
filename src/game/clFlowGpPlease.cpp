@@ -55,11 +55,14 @@ public:
 
 clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(FLOW_GP_PLEASE);
-    active = 0; timer = 0; next = -1;
+    active = 0;
+    timer = 0;
+    next = -1;
     SetupBgSprites(0);
     MenuInput_SetEnabled(1);
     Sprite *sprite = new Sprite(0x14f, 0, 0);
-    sprite->x = 320.0f; sprite->y = 240.0f;
+    sprite->x = 320.0f;
+    sprite->y = 240.0f;
     sprite->SetAnimParam(0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
     sprite->SetAnimParam(0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
     sprite->Preload();
@@ -67,7 +70,8 @@ clFlowGpPlease::clFlowGpPlease() {
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
     list.push_back(panel);
     sprite = new Sprite(0x193, 1, 0);
-    sprite->x = 320.0f; sprite->y = 384.0f;
+    sprite->x = 320.0f;
+    sprite->y = 384.0f;
     panel = new nsMenuUtil::clMenuNode(sprite, 10);
     FadeNodeIn(panel);
     list.push_back(panel);
@@ -79,13 +83,16 @@ clFlowGpPlease::clFlowGpPlease() {
         list.push_back(panel);
     }
     sprite = new Sprite(0x195, 1, 0);
-    sprite->x = 320.0f; sprite->y = 150.0f;
+    sprite->x = 320.0f;
+    sprite->y = 150.0f;
     sprite->SetAnimParam(0x1732, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     sprite = new Sprite(0x194, 1, 0);
-    sprite->x = 320.0f; sprite->y = 280.0f;
-    sprite->scaleX = 1.05f; sprite->scaleY = 1.0f;
+    sprite->x = 320.0f;
+    sprite->y = 280.0f;
+    sprite->scaleX = 1.05f;
+    sprite->scaleY = 1.0f;
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     panel = new nsMenuUtil::clSpriteNode(320.0f, 114.0f, 0x17ae, 7, 20);
@@ -138,20 +145,25 @@ void clFlowGpPlease::Draw() {
 int clFlowGpPlease::Poll() {
     int character;
     int slot;
-    if (next != -1) return next;
+    if (next != -1) {
+        return next;
+    }
     InputState *input = MenuInput_Get();
     unsigned char pressed = input->held == 1;
     ++timer;
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
-        active = 1; timer = 0;
+        active = 1;
+        timer = 0;
         nsMenuUtil::clMenuNode *p = new nsMenuUtil::clFilterNode(0, 0, 0, 0, 7);
         p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
         list.push_back(p);
     }
     if (active == 1 && timer > 31) {
         slot = RaceSlot_FillRandomCpus(0, g_characterId, 5);
-        FlowCoinDisplay_Show(-1); SetTimerModeEnabled(1);
-        g_lakituStartAnimDone = 0; g_autoAccelerate = 0;
+        FlowCoinDisplay_Show(-1);
+        SetTimerModeEnabled(1);
+        g_lakituStartAnimDone = 0;
+        g_autoAccelerate = 0;
         character = g_characterId;
         RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
         g_itemChoiceMode = 1;

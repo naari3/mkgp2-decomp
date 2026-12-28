@@ -23,6 +23,5 @@ extern void *__vt__14clEzTopForText[], *__vt__16clEzTopInterface[], *__vt__16clS
 #include "game/SpriteHandle.h"
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
-void __dt__11clJobRunnerFv(void *, int);
 }
 #endif

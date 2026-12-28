@@ -25,4 +25,16 @@ extern void HSD_FObjReqAnimAll(HSD_FObj* fobj, float frame);
 
 void HSD_AObjReqAnim(HSD_AObj* aobj, float frame);
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* The animation pass of aobj.c that game units drive themselves: the
+ * update callback is the joint class's animate method (HSD_JObjInfo). */
+void HSD_AObjInitEndCallBack(void);
+void HSD_AObjInvokeCallBacks(void);
+void HSD_AObjInterpretAnim(HSD_AObj* aobj, void* obj, void (*update_func)(void));
+#ifdef __cplusplus
+}
+#endif
+
 #endif

@@ -31,16 +31,10 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *grou
     DrawEffect_Free(effect);
 }
 
-void Effect_HitFlash_Update(DrawEffect *effect);
-void Effect_ExplosionPiece_Update(DrawEffect *effect);
-void Effect_KartOrbitSpark_Update(DrawEffect *effect);
 void Effect_SparkPlain_Update(DrawEffect *effect);
 void Effect_StarBurst_Update(DrawEffect *effect);
-void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_SparkSprayCompound_Update(DrawEffect *effect);
 struct DrawEffect;
 extern "C" void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z);
-void Effect_Cluster16_Update(DrawEffect *effect);
 
 /* ---- Effect_Cluster16_Update (0x800C6074) ---- */
 /* A trail of sixteen sprites that follow one another. */
@@ -303,7 +297,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         effect->pos.z += Rand_RangeFloat(-1.5f, 1.5f);
         if (effect->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+            Mtx44_GetTranslation_RowMajor(&translation, effect->work.driver->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &translation);
         } else {
             Vec3_Copy(&effect->work.offset, &effect->pos);
@@ -321,7 +315,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         effect->scale = effect->work.twinkle.size * pulse;
         if (effect->work.driver) {
             Vec translation;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+            Mtx44_GetTranslation_RowMajor(&translation, effect->work.driver->GetKartRootMtx());
             Vec3_Add_DestFirst(&effect->pos, &translation, &effect->work.offset);
         } else {
             Vec3_Copy(&effect->pos, &effect->work.offset);
@@ -362,7 +356,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
         else effect->work.piece.alpha = 1.0f;
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         effect->work.piece.spin = 0.017453289f * Rand_RangeFloat(-2.0f, 2.0f);
-        if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.offset, KartDriver_GetKartRootMtx(effect->work.driver));
+        if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.offset, effect->work.driver->GetKartRootMtx());
         Vec3_Set(&effect->work.origin, 0.0f, 0.0f, 0.0f);
         effect->work.timers[0] = 15;
         effect->work.piece.pull = 1.0f;
@@ -397,7 +391,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     effect->vel.y += 0.01f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
     if (effect->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+        Mtx44_GetTranslation_RowMajor(&translation, effect->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&delta, &translation, &effect->work.offset);
         Vec3_Scale(effect->work.piece.pull, &delta, &delta);
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
@@ -447,7 +441,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         effect->work.hitBurst.spin = 0.017453289f * Rand_RangeFloat(-10.0f, 10.0f);
         effect->work.timers[0] = 30;
-        if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.offset, KartDriver_GetKartRootMtx(effect->work.driver));
+        if (effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.offset, effect->work.driver->GetKartRootMtx());
         if (effect->work.item) {
             Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &effect->work.item->position);
             Rand_RangeFloat(-5.0f, 5.0f);
@@ -475,7 +469,7 @@ void Effect_HitFlash_Update(DrawEffect *effect) {
     else effect->work.hitBurst.stretch -= 0.01f;
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->vel);
     if (effect->work.driver) {
-        Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+        Mtx44_GetTranslation_RowMajor(&translation, effect->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&delta, &translation, &effect->work.offset);
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
         Vec3_Copy(&effect->work.offset, &translation);

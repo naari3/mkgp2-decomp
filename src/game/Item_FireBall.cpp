@@ -369,7 +369,7 @@ static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w)
         Item_Finish(self);
     }
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);
-    Mtx44_GetTranslation_RowMajor(&tp, KartDriver_GetKartRootMtx(w->target));
+    Mtx44_GetTranslation_RowMajor(&tp, w->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &tp, &w->offset);
     Item_EaseScale(self, 1.2f);
 }

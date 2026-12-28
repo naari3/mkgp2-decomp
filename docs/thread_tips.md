@@ -11733,12 +11733,8 @@ What the fixes look like (all keep the objects identical):
   `extern "C" { }`: wrap it in `extern "C++" { }` in the header. MWCC takes
   templates under C linkage, clang does not. Never wrap the whole header:
   its plain function declarations must keep C linkage.
-- A mixed unit (`#pragma cplusplus on/off/reset`) is one C++ file for clang.
-  The parts MWCC compiles as C need `C_REGION_BEGIN/END`
-  (include/game/types/c_region.h, `tools/c_regions.py`). Count `reset` as
-  "back to what it was before the last on/off", which `c_regions.py` gets
-  wrong when resets nest (CoinSystem.c, Scene3D.c, BananaTriple.c,
-  SpriteHandle.cpp, Tachometer.c were placed by hand).
+- src/game has no unit left that switches language (12-28: the C parts of
+  .cpp files are C++ too, and the C_REGION markers are gone).
 - Code in a C part still compiles as C++ on the host, so `void *` to a typed
   pointer needs a cast: `(HSD_JObj *)Object_GetRootJObj(obj)`. A function
   passed as `void *`: `DrawEffect_SpawnDirect((void *)Fn)`. A string in a
@@ -11936,6 +11932,19 @@ sorted, the file's own function brace style); run it until it prints
 "none". It changes no code, but a file with a PC port patch then fails that
 patch's hunks, so leave patched files alone (CardCreate_Page, KartItem and
 Sci2Card_BuildRetryReceiptLine were done on 12-23).
+`python3 -I tools/format_bodies.py FILE...` goes further for code that is
+indented but crammed (`if(x) a=b; else c;`, several statements per line): it
+clang-formats every function body to one statement per line with braces on
+every if/for/while, and leaves file-scope tables, struct bodies and comments
+alone. Lane 2 ran it on 24 files in 0x80140000..0x801D0000 on 12-28 with the
+dol unchanged; the same PC-patch caution applies (ClSound.c was skipped).
+
+A sprite view whose own inline constructor calls Sprite_CreateWithParams
+with constants can be a plain `Sprite` built with Sprite's four-argument
+constructor, `new Sprite(anim, loop, x, y)`, when the unit defines that
+inline as clFlow.cpp does (scale 1, rotation and alpha 0). On 12-28 this
+replaced clFlowTaPlease's C8ParamSprite (kept on 12-03 for its two-argument
+constructor) and resultscene's ResultParamsSprite with the dol unchanged.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
@@ -13769,9 +13778,9 @@ it first; and a header with `extern "C++"` must not be reached for the first
 time inside a namespace (clMiyazaki.cpp's views): MWCC takes it, the host does
 not.
 
-Units with their own teSingleton template (car.cpp, RankLog.cpp) define
-TESINGLETON_OWN before RankLog.h / TransitionEffect.h, which then only
-forward-declare the class.
+RankLog.cpp defines TESINGLETON_DTOR_SPECIALIZED before the first header: its
+~teSingleton<clRankLog> is an explicit specialization, because the template's
+own destructor puts its extab entry last instead of third.
 
 ## A type name out of order can mean two files (12-27, fable thread)
 
@@ -14164,8 +14173,8 @@ tools/helpers/proto_check.py` lists what is left. What settled about 350 of 477:
   among the outer function's copies, so there is no Kick helper.
 A hand-built menu input (`Alloc(0x28)`, then both clMenuInput tables stored
 through `*(void **)p`) can be `new clMenuInput` (12-27, lane 1 in main.cpp,
-lane 2 in clFlow and clFlowTitle): define CLMENUINPUT_CONSTRUCTED before
-the first include of game/types/InputState.h and give the unit's section of
+lane 2 in clFlow and clFlowTitle): (12-28: the class has
+one form for every unit, no switch) and give the unit's section of
 tools/extab_user_renames.json the four keys clCGameKP.cpp has
 (`__vt__11clMenuInput`, `__vt__26teSingleton<11clMenuInput>`,
 `__dt__26teSingleton<11clMenuInput>Fv`,
@@ -14291,3 +14300,32 @@ file name. What to look at when converting one:
   parameter list; a cast in the call costs a register copy (DrawNamCamImage).
 - The host compiler rejects a jump past an initialised local: put braces
   around the case body. The code stays the same.
+- An assignment of a struct that holds an array or another struct makes the
+  compiler write its operator=, and the function doing it is emitted after
+  the ones that follow it. If the target has the function in its own place,
+  copy with STRUCT_COPY (game/types/struct_copy.h: CoinRows_Draw's matrix
+  rotation, AcLib_Update).
+- A struct passed by value needs no copy made by hand: `f(pos)` gives the
+  code that C needed `posCopy = pos; f(posCopy)` for (Item.cpp).
+- Three hand variants of one queue loop in ClSound.c became one inline
+  function with array indexing. When callers of a C helper each need their own
+  form, try the plain one again as C++.
+- Constant tables used by a local initialiser (`Float3 d = {..}`) stand in
+  .rodata where the compiler parses them. Tables ahead of a named table mean
+  the inline function that holds them is defined ahead of it
+  (Item_HomingSteerAngle in Item.cpp).
+- `unsigned char x = a == 0` or a call `f(a == 0)` with an int parameter goes
+  through bool: `f(a == 0 ? 1 : 0)` (CameraOff_Set in CardCreate_Page.cpp).
+
+## A unit that holds only the weak copies of a class (2026-12-28)
+
+clMenuInput.cpp was the end of CardCreate_Page.cpp. The signs: with the
+class's inline destructor visible, CardCreate_Page.o grew by exactly the
+vtables, RTTI records and type names that clMenuInput.cpp began with, at the
+right offsets of .rodata, .data and .sdata; the two were neighbours in every
+section; and in .text the class's destructor came first, then three small
+functions, then the base's destructor, which is the order in which
+`-inline deferred` works off its queue (the functions it still has, then what
+the first weak destructor needed). So a small unit whose .rodata starts with
+type names is worth joining to the one in front of it. It also ends the need
+for a header switch that hides the inline destructor from some units.

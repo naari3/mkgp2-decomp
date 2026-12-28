@@ -83,21 +83,7 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 
-void EffectVfx88_DustHelix_Tick(DrawEffect *self);
-void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float scale, float alpha);
-void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
-void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self);
-void EffectVfx4E_TextSplash_Tick(DrawEffect *self);
-void EffectVfx7F_PulseFan_Tick(DrawEffect *self);
-void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha);
-void Effect_SmokeCloud_Update(DrawEffect *e);
-void Effect_KartGlow_Update(DrawEffect *self);
-void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_KartAuraChild_Update(DrawEffect *effect);
-void Effect_KartAuraCompound_Update(DrawEffect *effect);
-void Effect_KartWaveGlow_Update(DrawEffect *effect);
-void Effect_SmokeRing3_Update(DrawEffect *effect);
-void Effect_DustBurst4_Update(DrawEffect *self);
 
 void Effect_DustBurst4_Update(DrawEffect *self) {
     Vec delta;
@@ -201,7 +187,7 @@ void Effect_KartWaveGlow_Update(DrawEffect *effect) {
         DrawEffect_Free(effect);
         return;
     }
-    Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(effect->work.driver));
+    Mtx_TransposeToMtx44(matrix, effect->work.driver->GetKartRootMtx());
     {
         Vec offset = { 0.0f, 10.0f, -10.0f };
         Mtx44_TransformVec3(&effect->pos, matrix, offset);
@@ -256,7 +242,7 @@ void Effect_KartAuraChild_Update(DrawEffect *effect) {
         if (effect->finished) {
             Vec3_Subtract_DestFirst(&effect->vel, &effect->work.origin, &effect->work.offset);
             if (effect->work.driver)
-                Mtx44_GetTranslation_RowMajor(&effect->work.offset, KartDriver_GetKartRootMtx(effect->work.driver));
+                Mtx44_GetTranslation_RowMajor(&effect->work.offset, effect->work.driver->GetKartRootMtx());
             ++effect->state;
         }
         break;
@@ -272,7 +258,7 @@ void Effect_KartAuraChild_Update(DrawEffect *effect) {
         if (effect->work.driver) {
             Vec translation;
             Vec delta;
-            Mtx44_GetTranslation_RowMajor(&translation, KartDriver_GetKartRootMtx(effect->work.driver));
+            Mtx44_GetTranslation_RowMajor(&translation, effect->work.driver->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&delta, &translation, &effect->work.offset);
             Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
             Vec3_Copy(&effect->work.offset, &translation);
@@ -343,8 +329,7 @@ void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4],
 /* Effect_KartGlow_Update (0x800C3CC8): glow (resource 0x49) orbiting the
  * kart at radius 8. It fades in while its timer runs and fades out after. */
 
-/* Only referenced through a hard-coded address in HeartCompoundItem.c, so
- * keep the linker from dead-stripping it. */
+/* Spawned by HeartCompoundItem.cpp. */
 void Effect_KartGlow_Update(DrawEffect *self)
 {
     float m[4][4];
@@ -375,7 +360,7 @@ void Effect_KartGlow_Update(DrawEffect *self)
     }
 
     if (self->work.driver != 0) {
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->work.driver));
+        Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
         Vec3_Set(&self->pos, 0.0f, 8.0f, 8.0f);
         Vec2_RotateY(&self->pos, &self->pos, self->work.turn.yaw);
         Mtx44_TransformVec3(&self->pos, m, self->pos);
@@ -882,7 +867,7 @@ void EffectVfx88_DustHelix_Tick(DrawEffect *self)
         Vec3_Set(&self->vel, 0.0f, 0.0f, 4.0f * Rand_RangeFloat(0.8f, 1.2f));
         Vec2_RotateY(&self->vel, &self->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
         if (self->work.driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&self->work.offset, KartDriver_GetKartRootMtx(self->work.driver));
+            Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         }
         self->work.tumble.fall = Rand_RangeFloat(0.5f, 1.5f);
         self->state++;
@@ -905,7 +890,7 @@ void EffectVfx88_DustHelix_Tick(DrawEffect *self)
     if (self->work.driver != 0) {
         Vec kartPos;
         Vec delta;
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(self->work.driver));
+        Mtx44_GetTranslation_RowMajor(&kartPos, self->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&delta, &kartPos, &self->work.offset);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
         Vec3_Copy(&self->work.offset, &kartPos);

@@ -2,8 +2,8 @@
 #define NS_EFFECT_SPEED_CLASSES_H
 #include "game/types/size_t.h"
 #include "game/ItemEffectBus.h"
+#include "game/MemoryManager_Alloc.h"
 extern "C" {
-void *MemoryManager_AllocTagged(unsigned long, const char *, int);
 extern const char g_efSpeedSourceFile[];
 }
 inline void *operator new(size_t n, const char *file, int line) { return MemoryManager_AllocTagged(n,file,line); }

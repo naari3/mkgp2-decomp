@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SpriteSlot.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
 #include "game/JointByName.h"
@@ -52,20 +53,20 @@ static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
 static const Vec s_congaHeldRotations = { 0.0f, 2.6179934f, 0.0f };
 
 /* Held-item and shell poses (.data 0x80420808..0x80420F28). */
-ShellPose g_shellPoses[13] = {
-    { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 1, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 2, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f }, { 0, 0, 0, 3, 0, 0, 0, 0xCB, 0, 0, 0, 0 }, { 1.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f }, { 0, 0, 0, 4, 0, 0, 0, 0xC0, 0, 0, 0, 0 }, { 0.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f }, { 0, 0, 0, 5, 0, 0, 0, 0xC0, 0, 0, 0, 0 }, { 0.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f }, { 0, 0, 0, 6, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -2.5f, 0.5f, 0.5f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f }, { 0, 0, 0, 7, 0, 0, 0, 0xBB, 0, 0, 0, 0 }, { -2.5f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f }, { 0, 0, 0, 9, 0, 0, 0, 0xBB, 0, 0, 0, 0 }, { -0.5f, 0.0f, 0.4f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f }, { 0, 0, 0, 0xA, 0, 0, 0, 0x85, 0, 0, 0, 0 }, { -1.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f }, { 0, 0, 0, 8, 0, 0, 0, 0x90, 0, 0, 0, 0 }, { -2.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f }, { 0, 0, 0, 0xB, 0, 0, 0, 0xCB, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f }, { 0, 0, 0, 0x81, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 0x86, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }
+ShellPose g_shellPoses[13][2] = {
+    { { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 1, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 2, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f } }, { 3, 203, 0.0f, { 1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f } }, { 4, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f } }, { 5, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f } }, { 6, 92, 0.0f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f } }, { 7, 187, 0.0f, { -2.5f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f } }, { 9, 187, 0.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f } }, { 10, 133, 0.0f, { -1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f } }, { 8, 144, 0.0f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f } }, { 11, 203, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } }, { 129, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
+    { { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } }, { 134, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }
 };
 Vec g_shellLerpEnds[2] = {
     { -1.0f, 0.0f, 2.5f },
@@ -120,7 +121,6 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
  * (scaled by the Kinopio boost bonus) and hits drivers in range every 30
  * frames, then fades out. */
 
-extern "C" void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 struct SpriteSlot;
 #include "game/SoundMgr_SE.h"
 #include "game/Item.h"
@@ -218,7 +218,7 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
                 break;
             }
             self->scale = 1.5f * KartCharacterParam_GetHeldItemScale(w->driver);
-            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
+            Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotY(3.141592f, m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);
@@ -255,12 +255,8 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-extern "C" void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 #include "game/DrawEffectCoinFx.h"
 /* by-value call sites; the parameter is laid out like the argument copy */
-extern "C" void SpriteSlot_SetPositionFromVec(struct SpriteSlot *self, Vec v);
-extern "C" void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec rot);
-extern "C" void SpriteSlot_SetScaleXYZ(struct SpriteSlot *slot, float x, float y, float z);
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
 static inline float LerpScalar(float a, float b, float t)
@@ -330,7 +326,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     t = sub->u14.angle;
     self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     if (sub->applyTransform == 0) {
@@ -362,8 +358,6 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * the kart, faces it, and fades out once the driver's trio flag drops or
  * its 600-frame life ends. */
 
-extern "C" void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
-extern "C" void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale); /* with SpriteSlot.h in place of the local copies the unit's code changes */
 
 void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
 {
@@ -406,12 +400,12 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
         self->scale = 2.0f * KartFxParam_GetConst1p5(w->driver);
         Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
         if (w->driver != 0) {
-            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
+            Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Vec3_Scale(KartFxParam_GetConst1p5(w->driver), &scaled, &w->offset);
             Mtx44_TransformVec3(&self->position, root, scaled);
         }
         if (w->driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(w->driver));
+            Mtx44_GetTranslation_RowMajor(&kart, w->driver->GetKartRootMtx());
             self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
         if (!(w->driver->itemBus->mask & 0x20000000ULL)) {
@@ -505,11 +499,11 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     }
     if (w->driver != 0) {
         float m[4][4];
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
+        Mtx_TransposeToMtx44(m, w->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, w->offset);
     }
     if (w->driver != 0) {
-        self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
+        self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
     }
     Item_HideDuringCoinJump(self, w->driver);
 }
@@ -577,11 +571,11 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
         } else {
             v.y = 5.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
         }
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);
     }
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
     }
     if (sub->timers[0] == 0) {
@@ -618,7 +612,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
     sub->offset.y += sub->u14.angle;
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     Item_HideDuringCoinJump(self, sub->driver);
@@ -660,7 +654,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
 
     if (work->driver != 0) {
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(work->driver));
+        Mtx_TransposeToMtx44(m, work->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
@@ -686,7 +680,6 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
-extern "C" void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #include "game/types/math_fns.h"
 
 static inline float sinf(float x)
@@ -800,7 +793,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             sub->fx = 0;
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(sub->driver));
+                Mtx_TransposeToMtx44(inv, sub->driver->GetKartRootMtx());
                 Mtx44_Inverse_GaussJordan(inv, inv);
                 Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }
@@ -905,7 +898,6 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * offset/rotation (kind 0x21 spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-extern "C" void SpriteSlot_InitLoop(struct SpriteSlot *self, unsigned char modelIndex);
 
 void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 {
@@ -1053,7 +1045,6 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/DrawEffectPool.h"
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
-extern "C" void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy); /* with SpriteSlot.h in place of the local copies the unit's code changes */
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 {
@@ -1257,7 +1248,6 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * boost bonus, and drives a child effect until the release flag is set
  * (kinds 0x14/0x15 play an SE when dropped). */
 
-extern "C" void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
 
 void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 {
@@ -1445,7 +1435,6 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
  * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
 
-extern "C" void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 #include "game/DrawEffectItemFx.h"
 
 void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
@@ -1498,7 +1487,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
             self->variant = 12;
             break;
         }
-        SpriteSlot_InitNonLoop(&self->sprite, g_shellPoses[self->variant].anim);
+        SpriteSlot_InitNonLoop(&self->sprite, g_shellPoses[self->variant][0].anim);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = 0.0f;
         ItemTracker_AcquireLock(self);
@@ -1521,7 +1510,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
-            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant].se, self->position, 0);
+            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant][0].se, self->position, 0);
         }
     }
     if (w->grow < 1.0f) {
@@ -1589,17 +1578,17 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     } else {
         self->sprite.animated = 1;
     }
-    self->scale = g_shellPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetHeldItemScale(w->driver);
+    self->scale = g_shellPoses[self->variant][0].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetHeldItemScale(w->driver);
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
-    Vec3_Lerp(&lp, g_shellPoses[self->variant].far, g_shellPoses[self->variant].near, sinf(3.141592f * w->grow));
+    Vec3_Lerp(&lp, g_shellPoses[self->variant][1].pos, g_shellPoses[self->variant][0].pos, sinf(3.141592f * w->grow));
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
         Vec3_Lerp(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
     }
-    rot.x = 0.017453289f * g_shellPoses[self->variant].rot.x;
-    rot.y = 0.017453289f * g_shellPoses[self->variant].rot.y;
-    rot.z = 0.017453289f * g_shellPoses[self->variant].rot.z;
+    rot.x = 0.017453289f * g_shellPoses[self->variant][0].rot.x;
+    rot.y = 0.017453289f * g_shellPoses[self->variant][0].rot.y;
+    rot.z = 0.017453289f * g_shellPoses[self->variant][0].rot.z;
     KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == ITEM_BIYOYON_PUNCH) {
@@ -1626,7 +1615,6 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     ItemObject_TickTimers(w->timers);
 }
 
-/* ---- ItemObject_Tick_AwaitInitThenFree ---- */
 /* A placeholder item: it waits for the launch request, then frees itself. */
 
 void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)

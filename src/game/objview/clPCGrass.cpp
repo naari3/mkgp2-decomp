@@ -1,6 +1,7 @@
 /* clPCGrass (0x8018D068..0x8018D64C): the PC course's grass. -inline deferred:
  * the functions are written in reverse address order. */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/DemoKartScene.h"
 #include "game/JObjTree.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_JObj.h"
@@ -11,7 +12,6 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
 static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
-extern "C" void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 extern "C" float Float_Abs(float x) {
@@ -22,27 +22,64 @@ extern "C" float Float_Abs(float x) {
 }
 
 clPCGrass::clPCGrass() {
-    int mask=0;
+    int mask = 0;
     int i, n;
-    models=0;
-    count=0;
-    angle=0.0f;
+    models = 0;
+    count = 0;
+    angle = 0.0f;
     switch (g_courseVariantIdx) {
-    case 0: if (!g_longRoundFlag) mask=0; else mask=0; break;
-    case 1: if (!g_longRoundFlag) mask=5; else mask=8; break;
-    case 2: if (!g_longRoundFlag) mask=9; else mask=8; break;
-    case 3: if (!g_longRoundFlag) mask=18; else mask=16; break;
+    case 0:
+        if (!g_longRoundFlag) {
+            mask = 0;
+        } else {
+            mask = 0;
+        }
+        break;
+    case 1:
+        if (!g_longRoundFlag) {
+            mask = 5;
+        } else {
+            mask = 8;
+        }
+        break;
+    case 2:
+        if (!g_longRoundFlag) {
+            mask = 9;
+        } else {
+            mask = 8;
+        }
+        break;
+    case 3:
+        if (!g_longRoundFlag) {
+            mask = 18;
+        } else {
+            mask = 16;
+        }
+        break;
     }
-    for (i=0;i<5;i++) if (mask & (1<<i)) count++;
-    if (count==0) return;
-    models=(clNormal3D **)AllocArray(count*4);
-    if (!models) { count=0; return; }
-    for (i=0;i<count;i++) models[i]=0;
-    n=0;
-    for (i=0;i<5;i++) {
-        if (n>=count) break;
-        if (mask & (1<<i)) {
-            models[n]=new clNormal3D(grassFiles[i],0);
+    for (i = 0; i < 5; i++) {
+        if (mask & (1 << i)) {
+            count++;
+        }
+    }
+    if (count == 0) {
+        return;
+    }
+    models = (clNormal3D **)AllocArray(count * 4);
+    if (!models) {
+        count = 0;
+        return;
+    }
+    for (i = 0; i < count; i++) {
+        models[i] = 0;
+    }
+    n = 0;
+    for (i = 0; i < 5; i++) {
+        if (n >= count) {
+            break;
+        }
+        if (mask & (1 << i)) {
+            models[n] = new clNormal3D(grassFiles[i], 0);
             n++;
         }
     }
@@ -51,7 +88,9 @@ clPCGrass::clPCGrass() {
 clPCGrass::~clPCGrass() {
     int i;
     if (count > 0) {
-        for (i=0; i<count; i++) delete models[i];
+        for (i = 0; i < count; i++) {
+            delete models[i];
+        }
         MemoryManager_Free(models);
     }
 }
@@ -60,19 +99,26 @@ void clPCGrass::Update() {
     float a, odd, even;
     int i, n;
     HSD_JObj *j, *root;
-    if (models == 0 || count == 0) return;
+    if (models == 0 || count == 0) {
+        return;
+    }
     angle += 1.0f;
-    a=angle;
-    if (a >= 60.0f) angle = a - 60.0f;
+    a = angle;
+    if (a >= 60.0f) {
+        angle = a - 60.0f;
+    }
     odd = 0.3f * Float_Abs(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
     even = 0.3f * Float_Abs(LUT_CosineDeg(3.0f * angle)) + 1.0f;
-    for (i=0; i<count; i++) {
+    for (i = 0; i < count; i++) {
         if (models[i]) {
-            n=0;
-            root=models[i]->GetRootJObj();
-            for (j=JObjChild(root); j; j=JObjNext(j)) {
-                if (n & 1) HSD_JObjSetScaleY(j, odd);
-                else HSD_JObjSetScaleY(j, even);
+            n = 0;
+            root = models[i]->GetRootJObj();
+            for (j = JObjChild(root); j; j = JObjNext(j)) {
+                if (n & 1) {
+                    HSD_JObjSetScaleY(j, odd);
+                } else {
+                    HSD_JObjSetScaleY(j, even);
+                }
                 n++;
             }
         }

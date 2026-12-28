@@ -105,7 +105,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         Vec3_Scale(0.2f, &self->velocity, &self->velocity);
         if (self->kind == 0x67 && w->driver) {
             w->u14.t = 0.0f;
-            Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetKartRootMtx(w->driver));
+            Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
         Vec se = self->position;
         SoundMgr_PlaySE_Positional(0xBC, se, 0);
@@ -118,7 +118,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
                 w->u14.t = 1.0f;
             }
             if (w->u14.t < 1.0f) {
-                Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(w->driver));
+                Mtx44_GetTranslation_RowMajor(&t, w->driver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
                 Vec3_Scale(1.0f - (float)sin(1.570796f * w->u14.t), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);

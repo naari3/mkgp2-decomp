@@ -28,7 +28,6 @@ struct SpriteSlot;
 #include "game/types/math_fns.h"
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
-extern "C" int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float targetHeight, float heightStep, float gravity);
 
 static inline float sinf(float x)
 {
@@ -161,7 +160,7 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w)
         return;
     }
     Vec3_AddNormalizedXZ(self, &w->rebound, w->launchPos);
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(w->target));
+    Mtx44_GetTranslation_RowMajor(&root, w->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &root, &w->rebound);
     GreenShell_Spin(self, w);
 }

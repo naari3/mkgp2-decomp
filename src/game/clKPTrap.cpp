@@ -1,5 +1,9 @@
-/* clKPTrap: draw, update, destructor and constructor (0x801706C8..0x80170EE0).
- * Deferred code generation emits these definitions in reverse source order. */
+/* clKPTrap (0x801706C8..0x80170EE0): the walls that spring up on the
+ * Bowser cup's course (KP_jkabe.dat). Each waits until a kart still racing
+ * enters its trigger zone; once Kamek's spell (MapEffectFA) is cast, its faces
+ * join the special face mesh (they become solid) and it grows up with an
+ * overshoot. Draw, update, destructor and constructor: deferred code
+ * generation emits the definitions in reverse source order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
 #include "game/singleton.h"
@@ -28,19 +32,22 @@ static const char sKPAtariA[] = "_kabe_atari_A_joint";
 static const char sKPHaniA[] = "_kabe_hani_A_joint";
 
 static inline HSD_PObj *GetPObj(HSD_DObj *d) {
-    if (d) return d->pobj;
+    if (d) {
+        return d->pobj;
+    }
     return 0;
 }
 static inline HSD_PObj *GetJointPObj(HSD_JObj *j) {
     return GetPObj(HSD_JObjGetDObj(j));
 }
 static inline Vec *GetPosition(HSD_JObj *j) {
-    if (!j) __assert("jobj.h",0x3E4,"jobj");
+    if (!j) {
+        __assert("jobj.h", 0x3E4, "jobj");
+    }
     return &j->translate;
 }
 
 extern "C" {
-/* a .sbss word no source file defines yet (symbols.txt only); its users declare it */
 #include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
@@ -66,66 +73,86 @@ clKPTrap::clKPTrap() {
     unsigned int mask;
     int used;
     DebugPrintf(" CreateMapEffect : clKPTrap\n");
-    model=0; entries=0; count=0;
-    model=new clNormal3D("KP_jkabe.dat",0);
-    if (!model) return;
-    if (g_longRoundFlag==0) {
-        if (g_reverseRoundFlag==0) mask=0x16;
-        else mask=0x114;
-    } else {
-        if (g_reverseRoundFlag==0) mask=0xEA;
-        else mask=0x1E8;
+    model = 0;
+    entries = 0;
+    count = 0;
+    model = new clNormal3D("KP_jkabe.dat", 0);
+    if (!model) {
+        return;
     }
-    count=HSD_GetNbBits(mask);
-    if (count==0) return;
-    used=0;
-    entries=(GrowEntry *)AllocArray(count*sizeof(GrowEntry));
+    if (g_longRoundFlag == 0) {
+        if (g_reverseRoundFlag == 0) {
+            mask = 0x16;
+        } else {
+            mask = 0x114;
+        }
+    } else {
+        if (g_reverseRoundFlag == 0) {
+            mask = 0xEA;
+        } else {
+            mask = 0x1E8;
+        }
+    }
+    count = HSD_GetNbBits(mask);
+    if (count == 0) {
+        return;
+    }
+    used = 0;
+    entries = (GrowEntry *)AllocArray(count * sizeof(GrowEntry));
     /* The clear loop shares `bit` with the bit loop below: only a multi-def
      * counter keeps `li r29,0; mr r30,r29` for the entry offset
      * (regalloc_patterns 73). */
-    for (bit=0;bit<count;bit++) {
-        entries[bit].jobj=0;
-        entries[bit].faces=0;
-        entries[bit].faceCount=0;
-        entries[bit].trigger=0;
-        entries[bit].state=GROW_WAIT;
-        entries[bit].t=0.0f;
-        entries[bit].scale=0.0f;
-        entries[bit].sub=0;
+    for (bit = 0; bit < count; bit++) {
+        entries[bit].jobj = 0;
+        entries[bit].faces = 0;
+        entries[bit].faceCount = 0;
+        entries[bit].trigger = 0;
+        entries[bit].state = GROW_WAIT;
+        entries[bit].t = 0.0f;
+        entries[bit].scale = 0.0f;
+        entries[bit].sub = 0;
     }
-    for (bit=0;bit<32;bit++) {
-        if (mask & (1<<bit)) {
-            GrowEntry *e=&entries[used];
+    for (bit = 0; bit < 32; bit++) {
+        if (mask & (1 << bit)) {
+            GrowEntry *e = &entries[used];
             char name[32];
-            sprintf(name,"KP_castle_jkabe_%02d_atari_joint",bit);
-            HSD_JObj *a=model->ResolveJointByName(name);
-            sprintf(name,"KP_castle_jkabe_%02d_hani_joint",bit);
-            HSD_JObj *b=model->ResolveJointByName(name);
-            sprintf(name,"KP_castle_jkabe_%02d_joint",bit);
-            e->jobj=model->ResolveJointByName(name);
-            if (!e->jobj || !a || !b) continue;
-            DListQuadInfo face;
-            if (DList_GetWorldQuads(b,GetJointPObj(b),&face,1)) {
-                e->trigger=new ZoneVolume((const ZoneSrc *)&face,1);
+            sprintf(name, "KP_castle_jkabe_%02d_atari_joint", bit);
+            HSD_JObj *a = model->ResolveJointByName(name);
+            sprintf(name, "KP_castle_jkabe_%02d_hani_joint", bit);
+            HSD_JObj *b = model->ResolveJointByName(name);
+            sprintf(name, "KP_castle_jkabe_%02d_joint", bit);
+            e->jobj = model->ResolveJointByName(name);
+            if (!e->jobj || !a || !b) {
+                continue;
             }
-            HSD_PObj *pobj=GetJointPObj(a);
-            e->faceCount=DList_CountFaces(pobj);
+            DListQuadInfo face;
+            if (DList_GetWorldQuads(b, GetJointPObj(b), &face, 1)) {
+                e->trigger = new ZoneVolume((const ZoneSrc *)&face, 1);
+            }
+            HSD_PObj *pobj = GetJointPObj(a);
+            e->faceCount = DList_CountFaces(pobj);
             if (e->faceCount) {
-                e->faces=(SpecialFaceSource *)AllocArray(e->faceCount*0x34);
-                int n=DList_GetWorldFaces(a,pobj,e->faces,e->faceCount);
-                if (n<e->faceCount) e->faceCount=n;
+                e->faces = (SpecialFaceSource *)AllocArray(e->faceCount * 0x34);
+                int n = DList_GetWorldFaces(a, pobj, e->faces, e->faceCount);
+                if (n < e->faceCount) {
+                    e->faceCount = n;
+                }
             }
             /* The target copies the joint position into a stack Vec member by
              * member (lfs/stfs) and keeps it in memory across the MapEffectFA
              * allocation; a plain struct copy uses lwz/stw instead. */
-            Vec *pp=GetPosition(e->jobj);
+            Vec *pp = GetPosition(e->jobj);
             Vec pos;
-            Vec *ppos=&pos;
-            ppos->x=pp->x; ppos->y=pp->y; ppos->z=pp->z;
-            e->sub=new MapEffectFA;
-            e->sub->position=*ppos;
-            e->sub->radius=2.0f;
-            if (++used>=count) break;
+            Vec *ppos = &pos;
+            ppos->x = pp->x;
+            ppos->y = pp->y;
+            ppos->z = pp->z;
+            e->sub = new MapEffectFA;
+            e->sub->position = *ppos;
+            e->sub->radius = 2.0f;
+            if (++used >= count) {
+                break;
+            }
         }
     }
 }
@@ -231,4 +258,3 @@ void clKPTrap::Draw() {
         e->sub->Draw();
     }
 }
-

@@ -29,7 +29,6 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self)
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-/* ---- clCamera ---- */
 #include "game/types/math_fns.h"
 #include "game/Profiler.h"
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
@@ -71,7 +70,7 @@ clCamera::clCamera(const char *name) {
     farClip = 0.0f;
     archive = FileLoader_Open(name);
     if (archive) {
-        desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), "scene_data");
+        desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
         if (desc->camera) {
             cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);

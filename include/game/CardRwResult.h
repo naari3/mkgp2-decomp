@@ -18,7 +18,10 @@ enum CardRwResult {
     CARDRW_ERR_UNUSABLE_CARD = 103, /* THIS CARD CAN NOT BE USED (status 2 '1') */
     CARDRW_ERR_JAM = 104,          /* E53 CARD R/W CARD JAM ERROR */
     CARDRW_ERR_PRINTER = 105,      /* E54 CARD R/W PRINTER ERROR */
-    CARDRW_ERR_SYSTEM = 106        /* E55 CARD R/W SYSTEM ERROR */
+    CARDRW_ERR_SYSTEM = 106,       /* E55 CARD R/W SYSTEM ERROR */
+    /* Nothing in the image stores it, but the readers handle it: shown as
+     * E55 by the card flows, "ERROR : ???" by CardCreate_Page. */
+    CARDRW_ERR_UNKNOWN = 255
 };
 
 /* g_cardUnpackStatus (Sci2Card_GetUnpackStatusCode): what the last card

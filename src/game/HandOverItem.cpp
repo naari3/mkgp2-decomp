@@ -1,5 +1,4 @@
 #include "game/MathLib.h"
-/* ---- HandOverItem_HandToHandTick ---- */
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemTimer.h"
@@ -60,7 +59,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         }
         break;
     case 2: {
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
@@ -210,7 +209,6 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
     }
 }
 
-/* ---- HandOverItem_Tick ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/HandOverWork.h"
 #include "game/types/Vec.h"

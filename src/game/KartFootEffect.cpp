@@ -28,7 +28,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     Vec parent, delta;
     float t0,t1,t2,s0,s1,s2,a0,a1,a2,phase,blend;
     Vec *camera;
-    if (self->work.driver) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(self->work.driver));
+    if (self->work.driver) Mtx44_GetTranslation_RowMajor(&parent,self->work.driver->GetKartRootMtx());
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.resource=g_kartFootResources[BANK][ROLE][SLOT];

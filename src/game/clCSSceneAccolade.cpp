@@ -1,3 +1,10 @@
+/*
+ * 0x8014ADB4..0x8014D540: clCSSceneAccolade, the cup / race result screen
+ * after a grand prix or versus race (result stage and platform, the prize
+ * or reward item, a new title through clCSSceneGetTitle, the cup-clear
+ * coins), with the pump models it stands on (ObjTrio / ObjPair and their
+ * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
+ */
 #include "game/GameIds.h"
 #include "game/KartPreview.h"
 #include "game/TextRenderer_Draw.h"
@@ -7,13 +14,6 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
-/*
- * 0x8014ADB4..0x8014D540: clCSSceneAccolade, the cup / race result screen
- * after a grand prix or versus race (result stage and platform, the prize
- * or reward item, a new title through clCSSceneGetTitle, the cup-clear
- * coins), with the pump models it stands on (ObjTrio / ObjPair and their
- * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
- */
 
 #include "game/types/size_t.h"
 

@@ -37,8 +37,6 @@ extern void DrawEffect_HitFlash_Update(DrawEffect *effect);
 void DrawEffect_KartDustRing_Update(DrawEffect *self);
 void DrawEffect_SmokeRingTimed_Update(DrawEffect *self);
 void DrawEffect_KartSparkTier_Update(DrawEffect *self);
-void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind);
-void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength);
 extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
 
 extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)

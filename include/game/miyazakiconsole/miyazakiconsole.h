@@ -1,9 +1,10 @@
 #ifndef MIYAZAKICONSOLE_H
 #define MIYAZAKICONSOLE_H
 
-extern "C" {
-unsigned long strlen(const char *);
+#include "libc/string.h"
 #include "game/MemoryManager_Alloc.h"
+
+extern "C" {
 /* miyazakiconsole.cpp: printf-style text at a console cell */
 void DbgConsole_Printf(int x, int y, const char *fmt, ...);
 void DbgConsole_Init(void);
@@ -41,7 +42,7 @@ enum DbgMenuKey {
     DBGMENU_KEY_CANCEL = 11  /* button 0x400; closes a popup */
 };
 
-typedef void (*MenuCallback)(int msg, void *user, int cursor, int arg3, int arg4);
+typedef int (*MenuCallback)(int msg, void *user, int cursor, int arg3, unsigned int arg4);
 
 struct MenuItem {
     char name[0x24];

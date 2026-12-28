@@ -4,10 +4,8 @@
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffect.h"
 struct clNormal3D;
-#pragma cplusplus off
-#include "game/types/c_region.h"
 #include "game/Scene3D.h"
-C_REGION_BEGIN
+extern "C" {
 #include "game/ObjectChainRenderPrivate.h"
 #include "game/GameIds.h"
 #include "game/JObjInline.h"
@@ -46,10 +44,8 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, str
     next = obj->GetFirstChildJObj(node);
     if (next) ObjectChain_RenderInZRange(cam, arg, next, obj, hi, lo);
 }
-C_REGION_END
-#pragma cplusplus reset
+}
 
-#pragma cplusplus on
 #include "game/SceneFog.h"
 #include "game/types/size_t.h"
 #include "game/CourseEnvironmentPrivate.h"
@@ -445,7 +441,7 @@ extern "C" {
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clGame.h"
-int TransparentDraw_RemoveByOwner(int owner);
+#include "game/TransparentDraw.h"
 /* The special-face manager (game/types/clPlaneHitManager.h) as far as this
  * unit uses it: the header needs <vector>, which this unit cannot include. */
 class clPlaneHitManager {
@@ -469,7 +465,7 @@ clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones); /* mapeffect
 struct WarpDashMgr;
 struct WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id); /* game/WarpDashMgr.h needs MSL's vector, not on the game units' include path */
 #include "game/ShadowAreaMgr.h"
-extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.c */
+extern struct FaceSourceGroup *const g_specialFaceGroupsByCup[][2]; /* SpecialFaceTables.cpp */
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
 #include "game/types/operator_new.h"

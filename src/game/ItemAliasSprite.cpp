@@ -3,6 +3,7 @@
  * floats below make its .sdata2 (-rostr). */
 extern "C" {
 #include "game/types/ItemDescriptor.h"
+#include "game/ItemRes_LookupDatPathByKey.h"
 #include "game/GameIds.h"
 #include "game/types/ResCtrl.h"
 #include "src/game/ItemAliasSprite_tables.inc"
@@ -230,7 +231,6 @@ unsigned char ItemUnlock_Contains(int id) {
 
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
  * path for a key. */
-extern const char *ItemRes_LookupDatPathByKey(int key);
 
 const char *ItemRes_GetDatPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
 

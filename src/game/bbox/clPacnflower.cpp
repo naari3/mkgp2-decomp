@@ -1,3 +1,8 @@
+/* clPacnflower (0x8018A32C..0x8018A8D4): the Piranha Plant ("pakkun")
+ * props by the road: two of MRA_pacnflower.dat on the Mario cup's course,
+ * five of DKA_pacn.dat on the DK cup's. A kart within 300 units makes one
+ * snap (its animation jumps to frame 45, and sound 41 plays at the loudest
+ * of the props set off that frame); sound 40 loops at the nearest one. */
 #include "game/types/clPacnflower.h"
 #include "game/GameIds.h"
 extern "C" {
@@ -25,7 +30,6 @@ extern "C" const Vec sPacnPos[5] = {
     {205.2887f, 1.6334f, -1755.09f},
 };
 extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8231854f, -2.219989f};
-
 
 clPacnflower::clPacnflower() {
     const char *resource;
@@ -58,11 +62,13 @@ clPacnflower::clPacnflower() {
     case CUP_WC: /* no sound props on this course */
         break;
     }
-    if (!resource || !pos || !rot || count == 0) return;
-    model = new clNormal3D(resource,0);
+    if (!resource || !pos || !rot || count == 0) {
+        return;
+    }
+    model = new clNormal3D(resource, 0);
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     frames = (ObjViewFrame *)AllocArray(count * sizeof(ObjViewFrame));
-    for (int i=0; i<count; i++) {
+    for (int i = 0; i < count; i++) {
         frames[i].active = 0;
         frames[i].time = 0.0f;
     }
@@ -94,22 +100,31 @@ static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {
 void clPacnflower::Update() {
     unsigned int triggered;
     int i;
-    if (count == 0) return;
-    if (!SoundMgr_IsActive(40)) SoundMgr_PlaySE(40);
+    if (count == 0) {
+        return;
+    }
+    if (!SoundMgr_IsActive(40)) {
+        SoundMgr_PlaySE(40);
+    }
     SoundMgr_SetPosNearest(40, pos, count);
     triggered = 0;
-    for (i=0; i<count; i++) {
+    for (i = 0; i < count; i++) {
         ObjViewFrame *f = &frames[i];
         KartDriver *kart;
         int j;
         if (f->active == 0) {
             float time = AdvanceFrameTime(f, 1.0f);
-            if (time > 44.0f) f->time = 0.0f;
+            if (time > 44.0f) {
+                f->time = 0.0f;
+            }
         } else {
             float time = AdvanceFrameTime(f, 1.0f);
-            if (time > 90.0f) { f->time = 0.0f; f->active = 0; }
+            if (time > 90.0f) {
+                f->time = 0.0f;
+                f->active = 0;
+            }
         }
-        for (j=0; j<8; j++) {
+        for (j = 0; j < 8; j++) {
             kart = RaceSlot_GetDriverPtr(j);
             if (kart) {
                 Vec p;
@@ -129,18 +144,22 @@ void clPacnflower::Update() {
         }
     }
     if (triggered && SoundMgr_IsReady(41)) {
-        unsigned char best=0, pan, pitch;
+        unsigned char best = 0, pan, pitch;
         int k;
-        for (k=0; k<count; k++) {
+        for (k = 0; k < count; k++) {
             if (triggered & (1 << k)) {
                 unsigned char volume, p, q;
                 if (SoundMgr_Calc3DParams(41, &pos[k], &volume, &p, &q) && volume > best) {
-                    pan=p; best=volume; pitch=q;
+                    pan = p;
+                    best = volume;
+                    pitch = q;
                 }
             }
         }
         if (best && SoundMgr_PlaySE(41)) {
-            SoundMgr_SetVolume(41,best); SoundMgr_SetPan(41,pan); SoundMgr_SetSurround(41,pitch);
+            SoundMgr_SetVolume(41, best);
+            SoundMgr_SetPan(41, pan);
+            SoundMgr_SetSurround(41, pitch);
         }
     }
 }
@@ -171,4 +190,3 @@ void clPacnflower::Draw() {
         }
     }
 }
-

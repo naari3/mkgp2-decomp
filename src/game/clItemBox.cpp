@@ -1,4 +1,5 @@
 #include "game/types/clItemBox.h"
+#include "game/clItemBox.h"
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
 /*
@@ -44,10 +45,6 @@ HSD_JObj *g_itemBoxDebrisJoint;
 
 #include "sysdolphin/baselib/jobj.h"
 
-void clItemBoxManager_UnbindCurrent(void);
-void clItemBoxManager_Bind(int index);
-void clItemBoxManager_TeardownAssets(void);
-void clItemBoxManager_LoadAssets(void);
 }
 
 

@@ -1,5 +1,6 @@
 #ifndef TAMODE_FRAMEUPDATE_PRIVATE_H
 #define TAMODE_FRAMEUPDATE_PRIVATE_H
+#include "game/PlayStats.h"
 
 #include "game/PlayerData.h"
 #include "game/CoinSystem.h"
@@ -62,6 +63,5 @@ int __ptmf_test(const void *);
 #include "game/types/mtx_fns.h"
 int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time);
 
-void PlayStats_IncTaBestRecord(void);
 }
 #endif

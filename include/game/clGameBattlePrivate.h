@@ -1,5 +1,6 @@
 #ifndef GAME_CLGAMEBATTLE_PRIVATE_H
 #define GAME_CLGAMEBATTLE_PRIVATE_H
+#include "game/Rand.h"
 
 #include "game/Debug.h"
 #include "game/CalcSoundDirection.h"
@@ -19,7 +20,6 @@ extern struct clScreenEffect *g_screenEffect;
 void SceneFlow_SetPlayDemoActive(unsigned char flag);
 #include "game/clGame.h"
 void HSD_FObjForceLinearInterp(int);
-unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 }
 
 

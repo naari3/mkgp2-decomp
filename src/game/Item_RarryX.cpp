@@ -220,7 +220,7 @@ void Item_Tick_RarryX(ItemObject *self)
                         Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, 11));
                         Vec3_Lerp(&o->position, j10, j11, 0.5f);
                         o->position.y += 4.0f;
-                        o->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver));
+                        o->rotation.y = Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx());
                         o->common.owner = w->owner;
                         o->common.driver = w->driver;
                     }

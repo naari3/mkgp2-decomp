@@ -28,8 +28,9 @@ extern "C" {
 float g_boostBlendLevel;
 float g_boostBlendScale;
 int g_carObjectCount;
+#include "game/types/teSingleton.h"
 class clCollPlayer;
-clCollPlayer *g_carObjectList;
+extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance; }
 int g_coinVoiceAlternate;
 signed char g_coinVoiceAlternateInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
@@ -79,7 +80,6 @@ class clRankLog;
 #include "game/KartItem.h"
 struct ItemSecondaryLane;
 #include "game/ItemAlias.h"
-#define TESINGLETON_OWN
 #include "game/RankLog.h"
 
 #include "game/ItemEffectBusInline.h"
@@ -117,8 +117,6 @@ extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* Kart
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
 #include "game/Tachometer.h"
-extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
-extern void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
 #include "libc/string.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
@@ -342,9 +340,7 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 #include "game/voice/RaceVoice.h"
 extern "C" {
-float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
 struct clCarObject;
-unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
 /* defined further down in this unit */
 void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -541,8 +537,6 @@ inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
 /* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
-/* One instance, registered by the constructor (g_carObjectList). */
-#include "game/types/teSingletonCarList.h"
 /* The karts of a race, for the kart-kart collision sweep. */
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
@@ -992,9 +986,6 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
 /* The constructor (exceptions on). Members are owned-pointer holders built
  * from tagged new-expressions; the compiler's extab destroys the built
  * members and bases when a later constructor throws. */
-/* g_carObjectList is teSingleton<clCollPlayer>::ms_instance; every read
- * maps a null instance to 0 (the singleton's accessor, written out). */
-
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     int i;
     float keySpeed;
@@ -1085,7 +1076,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
         tracker = 0;
     }
     if (tracker) {
-        TitleStats_IncTotalRaces(tracker, kartSlot);
+        tracker->IncTotalRaces(kartSlot);
     }
     KartAudioChannel_PlaySE(audio.get(), 0x56);
     if (spin == 1) {
@@ -1317,13 +1308,13 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     driver.p->hitReaction = this;
-    if ((g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList) == 0) {
+    if (SINGLETON_INSTANCE(clCollPlayer::ms_instance) == 0) {
         new clCollPlayer();
     }
     g_carObjectCount++;
     if (g_gameMode != GAMEMODE_TA) {
         clCarObject *me = this;
-        clCollPlayer *l = (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList);
+        clCollPlayer *l = SINGLETON_INSTANCE(clCollPlayer::ms_instance);
         l->list.push_back(me);
     }
     {
@@ -1341,7 +1332,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     if (g_gameMode != GAMEMODE_TA) {
-        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->frame = 0;
+        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->frame = 0;
     }
     g_playerCarObject = this;
 }
@@ -1356,13 +1347,13 @@ clCarObject::~clCarObject()
     }
     {
         clCarObject *const me = this;
-        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->list.remove(me);
+        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->list.remove(me);
     }
     {
-        if ((g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList) != 0) {
+        if (SINGLETON_INSTANCE(clCollPlayer::ms_instance) != 0) {
             if (--g_carObjectCount <= 0) {
-                delete g_carObjectList;
-                g_carObjectList = 0;
+                delete clCollPlayer::ms_instance;
+                clCollPlayer::ms_instance = 0;
             }
         }
     }
@@ -1547,7 +1538,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                 if (this->movement.p->TryJump(1.0f) != 0) {
                     clRankLog *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
-                        TitleStats_IncTotalRaces(t, this->kartSlot);
+                        t->IncTotalRaces(this->kartSlot);
                     }
                     KartAudioChannel_PlaySE(this->audio.p, 0x56);
                     this->driver.p->SetAnimSpin();
@@ -1563,7 +1554,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->Tick();
     GetInputManager()->GetPlayer(0);
     {
-        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->RunCollisionSweep();
+        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->RunCollisionSweep();
     }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
@@ -1579,7 +1570,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
                             this->movement->yaw, this->movement->velocity.x, this->movement->velocity.y,
                             this->movement->velocity.z);
         if (this->isPlayer == 1) {
-            TransitionEffect_Start(SINGLETON_INSTANCE(g_screenEffect), 1.2f, SCREENFX_ROULETTE);
+            SINGLETON_INSTANCE(g_screenEffect)->Start(1.2f, SCREENFX_ROULETTE);
         }
         if (this->inWarpZone == 0 && this->isPlayer == 1) {
             KartAudioChannel_PlayVoice(this->audio.get(), 0x12);
@@ -1696,7 +1687,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
 }
 void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
     float mtxPrev[16];          /* sp+0xa0 */
-    float mtxC[16];             /* sp+0x60 */
+    Matrix44 mtxC;              /* sp+0x60 */
     Vec v_scaled = {0.0f, 0.0f, 0.0f};
     KartDriver *drv;
     clRankLog *t;
@@ -1782,7 +1773,7 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
                     t = 0;
                 }
                 if (t != 0) {
-                    RankLog_OnPlayerDefeated(t, this->kartSlot);
+                    t->OnPlayerDefeated(this->kartSlot);
                 }
                 ItemEffectBus_RegisterBonkPosition(this->driver.p->itemBus, v_pos.x, v_pos.y, v_pos.z);
             }
@@ -1852,8 +1843,8 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
         this->position.z = pz;
     }
     TornadoEffect_SetSpinAngle(this->tornado.p, this->movement.p->driveWheelSpin);
-    TornadoEffect_ComposeRenderMatrix(this->tornado.p, this->movement.p->previous.m[0], mtxC);
-    Mtx4x4_TransposeTo4x3(mtxC, this->worldMatrix);
+    TornadoEffect_ComposeRenderMatrix(this->tornado.p, &this->movement.p->previous, &mtxC);
+    Mtx4x4_TransposeTo4x3(&mtxC, this->worldMatrix);
     drv = this->driver.p;
     drv->SetWheel0TranslateY(-this->movement.p->GetWheelDrop(0));
     drv = this->driver.p;
@@ -2066,7 +2057,7 @@ void clCarObject::EndDrift() {
                 t = 0;
             }
             if (t != 0) {
-                TitleStats_MarkAllCoursesClearedIfDistance(t, this->kartSlot, this->driftTime);
+                t->MarkAllCoursesClearedIfDistance(this->kartSlot, this->driftTime);
             }
         }
     }
@@ -2260,7 +2251,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         stats = 0;
     }
     if (stats != 0) {
-        TitleStats_OnItemBoxHit(stats, kartSlot);
+        stats->OnItemBoxHit(kartSlot);
     }
     if (driver.get()->GetCurrentItemId() >= 0) {
         return 1;
@@ -2270,7 +2261,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
             stats = 0;
         }
         if (stats != 0) {
-            TitleStats_IncCurrentRaceScore(stats, kartSlot, 0);
+            stats->IncCurrentRaceScore(kartSlot, 0);
         }
     }
     RaceVoice_SilenceEntry(GetKartStartSlot(kartSlot));
@@ -2367,7 +2358,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
             if (ItemEffectBus_HasFlag(bus, 0x40ULL) == 1) {
                 stats = rank_log();
                 if (stats != 0 && id < 0x115) {
-                    TitleStats_IncPerfectCount(stats, this->kartSlot, (signed char)ItemClass_GetCategory(id));
+                    stats->IncPerfectCount(this->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
         }
@@ -2375,7 +2366,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
     stats = rank_log();
     if (stats) {
-        RankLog_OnHit(stats, this->kartSlot);
+        stats->OnHit(this->kartSlot);
     }
     switch (this->stateBlock->TryStart(id, itemObj)) {
     case 2:
@@ -2503,7 +2494,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     fresh = 1;
                     rank = SINGLETON_INSTANCE(g_rankLog);
                     if (rank != 0) {
-                        RankLog_OnMatchEnd(rank, this->kartSlot, this->driver.p, victim);
+                        rank->OnMatchEnd(this->kartSlot, this->driver.p, victim);
                     }
                 }
             }
@@ -2619,7 +2610,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        RankLog_OnPlayerVictory(log, this->kartSlot, (signed char)ItemClass_GetCategory(item));
+        log->OnPlayerVictory(this->kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
 }

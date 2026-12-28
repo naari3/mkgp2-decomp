@@ -17,26 +17,13 @@ typedef enum InputStep {
 #ifdef __cplusplus
 #include "game/types/teSingleton.h"
 
-/* Most units only read the fields and delete the instance through its
- * virtual destructor, so they see both members declared only. Units that
- * construct it define CLMENUINPUT_CONSTRUCTED before the first include
- * (game/types/clMenuInput.h does), which gives them the inline
- * constructor and destructor (they emit weak copies of the
- * destructors and the tables; game/clMenuInput.cpp holds the strong
- * destructor). */
 class clMenuInput : public teSingleton<clMenuInput> {
 public:
-#ifdef CLMENUINPUT_CONSTRUCTED
     clMenuInput() : enabled(0), flag5(1), armed(1) {
         int *w = &notch;
         for (int i = 0; i < 8; i++) w[i] = 0;
     }
-#endif
-#if defined(CLMENUINPUT_CONSTRUCTED) && !defined(CLMENUINPUT_DTOR_DEFINED)
     virtual ~clMenuInput() {}
-#else
-    virtual ~clMenuInput();
-#endif
     unsigned char enabled; /* 0x04: the per-frame update (CGameCoin_ProcessInput) runs only while set */
     unsigned char flag5;   /* 0x05: 1 after construction */
     unsigned char armed;   /* 0x06: the wheel went back towards the centre since the last step */

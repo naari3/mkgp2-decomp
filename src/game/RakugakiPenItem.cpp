@@ -231,7 +231,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             work->timers[1] = 10;
         }
         if (work->timers[2] == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
-            if (work->target != 0) Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetKartRootMtx(work->target));
+            if (work->target != 0) Mtx44_GetTranslation_RowMajor(&work->anchor, work->target->GetKartRootMtx());
             JointByName_GetMatrix4x4Transposed(spriteMtx, &item->sprite, "item_center_joint");
             Mtx44_GetTranslation_ColMajor(&item->position, spriteMtx);
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
@@ -240,7 +240,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(work->target));
+            Mtx44_GetTranslation_RowMajor(&root, work->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &root);
             Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
             item->step = 2;
@@ -258,7 +258,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
         Vec fallingRoot;
-        Mtx44_GetTranslation_RowMajor(&fallingRoot, KartDriver_GetKartRootMtx(work->target));
+        Mtx44_GetTranslation_RowMajor(&fallingRoot, work->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &fallingRoot, &work->anchor);
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
         break;
@@ -282,7 +282,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
         else work->timers[0] = 0;
         if (item->mode == 5) item->velocity.y = 0.0f;
         if (work->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&initialRoot, KartDriver_GetKartRootMtx(work->target));
+            Mtx44_GetTranslation_RowMajor(&initialRoot, work->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &initialRoot);
             Vec3_Copy(&work->vel, &item->velocity);
             Item_Stop(item);
@@ -309,7 +309,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
     } else {
         work->vel.y += -0.1f;
         Vec3_Add_DestFirst(&work->anchor, &work->anchor, &work->vel);
-        Mtx44_GetTranslation_RowMajor(&followingRoot, KartDriver_GetKartRootMtx(work->target));
+        Mtx44_GetTranslation_RowMajor(&followingRoot, work->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &followingRoot, &work->anchor);
     }
     switch (item->mode) {
@@ -479,7 +479,6 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-void RakugakiPenItem_Tick(ItemObject *item);
 
 void RakugakiPenItem_Tick(ItemObject *item)
 {

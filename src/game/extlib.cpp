@@ -108,9 +108,7 @@ int GXChannel::PushTransform(Mtx mtx)
 }
 
 /* ==== GXChannel_PushChannelColors ==== */
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
+extern "C" {
 /*
  * GXChannel_PushChannelColors @ 0x8007D2AC: the game's copy of sysdolphin's
  * HSD_TExpSetReg (texp.c), built in extlib.cpp. Collects the constant
@@ -162,16 +160,9 @@ void GXChannel_PushChannelColors(TECnst *clist)
             if (clist->comp == 1) {
                 switch (clist->ctype) {
                 case 0: {
-                    GXColor col;
-                    col = *(GXColor *)clist->val;
+                    GXColor col = *(GXColor *)clist->val;
                     col.a = reg[clist->reg].a;
-                    {
-                        GXColor *dst = &reg[clist->reg];
-                        dst->r = col.r;
-                        dst->g = col.g;
-                        dst->b = col.b;
-                        dst->a = col.a;
-                    }
+                    reg[clist->reg] = col;
                     break;
                 }
                 case 2: {
@@ -280,8 +271,7 @@ void GXChannel_PushChannelColors(TECnst *clist)
     }
 }
 
-C_REGION_END
-#pragma cplusplus reset
+}
 
 extern "C" void HSD_ClearVtxDesc(void);
 /* ==== GXChannel::Unbind ==== */

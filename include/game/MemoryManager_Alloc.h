@@ -11,7 +11,7 @@ extern "C" {
 
 void *Alloc(unsigned long size);
 void *AllocArray(unsigned long);
-void *MemoryManager_AllocTagged(unsigned int size, const char *file, int line);
+void *MemoryManager_AllocTagged(unsigned long size, const char *file, int line);
 void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *p);
 

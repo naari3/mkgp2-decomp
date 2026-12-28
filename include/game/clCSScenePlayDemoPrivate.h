@@ -91,7 +91,6 @@ void SpriteHandle_ResetAll();
 void EnemyItemDegu_ResetItemCycle();
 #include "game/Rand.h"
 void srand(unsigned int seed);
-unsigned char RandSeedDebug_SetEnable(unsigned char enable);
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"

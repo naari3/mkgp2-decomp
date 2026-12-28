@@ -210,7 +210,6 @@ FlowDispatcher::~FlowDispatcher()
     }
 }
 
-/* ---- MainGameLoop ---- */
 #include "game/CreditHud.h"
 extern "C" {
 #include "game/types/BackupData.h"
@@ -319,7 +318,6 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
     Game_Shutdown();
 }
 
-/* ---- FlowDispatcher_Create ---- */
 /* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
  * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
  * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */

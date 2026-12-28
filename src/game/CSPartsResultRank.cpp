@@ -1,7 +1,3 @@
-#include "game/types/c_region.h"
-#include "game/GameIds.h"
-#include "game/types/CSAnimKey.h"
-C_REGION_BEGIN
 /*
  * 0x8014388C..0x80143F8C: clCSParts (the model-chain result part, its
  * forwarding virtuals and dtor) and clCSPartsResultRank, the rank badge on
@@ -10,7 +6,8 @@ C_REGION_BEGIN
  * and with -sym on: clCSParts's members are in the class body
  * and go to CSParts.h's .text after this file's.
  */
-C_REGION_END
+#include "game/GameIds.h"
+#include "game/types/CSAnimKey.h"
 
 #include "game/CSParts.h"
 

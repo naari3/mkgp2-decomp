@@ -26,6 +26,7 @@ struct HSD_MatAnimJoint;
 struct HSD_ShapeAnimJoint;
 struct HSD_Joint;
 void HSD_JObjAddAnimAll(HSD_JObj* jobj, struct HSD_AnimJoint* ajoint, struct HSD_MatAnimJoint* matjoint, struct HSD_ShapeAnimJoint* sjoint);
+void HSD_JObjCheckDepend(HSD_JObj* jobj);
 void HSD_JObjCheckDependAll(HSD_JObj* jobj);
 void HSD_JObjClearFlags(HSD_JObj* jobj, unsigned int mask);
 void HSD_JObjClearFlagsAll(HSD_JObj* jobj, unsigned int flags);

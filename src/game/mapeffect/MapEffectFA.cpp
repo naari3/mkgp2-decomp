@@ -1,6 +1,8 @@
-/* The fairy map effect. Built with -inline deferred, which emits the
- * functions in reverse source order (target: draw, update, destructor,
- * constructor). */
+/* MapEffectFA (0x8016F158..0x8016FC14): Kamek (KPC_kameck.dat, shared by
+ * all of them) appearing by the Bowser cup's track and casting a spell
+ * (magic_stick, magic_pink, magic_white). clKPTrap gives one to each of its
+ * walls. Built with -inline deferred, which emits the functions in reverse
+ * source order (target: draw, update, destructor, constructor). */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"

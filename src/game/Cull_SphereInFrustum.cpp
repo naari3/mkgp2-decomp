@@ -42,8 +42,6 @@ struct HSD_PObj;
 unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 #include "game/types/math_fns.h"
 unsigned char Occluder_ProjectToView(OccluderShape *s);
-void Occluder_FreeAll(void);
-void Occluder_CollectFromJObj(HSD_JObj *jobj);
 
 }
 

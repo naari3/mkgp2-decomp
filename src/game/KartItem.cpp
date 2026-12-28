@@ -1290,7 +1290,7 @@ void KartDriver::ResetOnGoal() {
         this->driver->HideJObj(this->headSadJoint, JOBJ_HIDDEN);
     }
 }
-int KartDriver::KnockDown() {
+int KartDriver::KnockDown(int) {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }

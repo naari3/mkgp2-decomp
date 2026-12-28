@@ -1,4 +1,3 @@
-/* ---- SoundMgr_StopSE_OrSpecial ---- */
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
 #include "game/mapeffect/WeatherSystem.h"
@@ -18,7 +17,6 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
     }
 }
 
-/* ---- SoundMgr_PlaySE_WithChannel ---- */
 /* Play an SE id, tagging it with a channel number in bits 27..30. Ids 0 and
  * 0xBF are "no sound". */
 #include "game/types/Vec.h"
@@ -33,7 +31,6 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
     }
 }
 
-/* ---- SoundMgr_PlaySE_Positional ---- */
 /* SoundMgr_PlaySE_Positional @ 0x800DFD28: start a sound effect and set its
  * volume and pan from a world position.
  *
@@ -102,7 +99,6 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
 }
 
 
-/* ---- SoundMgr_CountActiveSEInstances ---- */
 /* Index of the first of the 8 channels on which the SE id is not playing,
  * or -1 if it plays on all of them (or id is 0). */
 

@@ -9,6 +9,7 @@ struct KartDriver;
 struct AnimState;
 struct ItemObject;
 struct DebrisResponder;
+struct BurstParticle;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
  * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
@@ -26,6 +27,7 @@ typedef struct DrawEffectWork {
         unsigned char *target;  /* object the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
         struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
+        struct BurstParticle *particles;  /* ParticleBurst_Update's 36 particles */
         struct AnimState *animations[2];
     };
     /* 0x08 */ unsigned char pad_08[0x8];
@@ -50,6 +52,17 @@ typedef struct DrawEffectWork {
     /* 0xC8 */ unsigned char pad_C8[0x38];
 } DrawEffectWork;
 
+/* The work area of the rotating six-blade ring that follows the magnet
+ * item: its two blade effects, the phases and the item's matrix. */
+typedef struct TripleBladeRingWork {
+    /* 0x00 */ DrawEffect *slotA;  /* blade model 0x90 */
+    /* 0x04 */ DrawEffect *slotB;  /* blade model 0x91 */
+    /* 0x08 */ float masterPhase;  /* counts 0..90 by one a frame */
+    /* 0x0C */ float phaseSin;     /* sin-shaped phase */
+    /* 0x10 */ float phases[3];    /* per-arm blade phases */
+    /* 0x1C */ float mtx[16];      /* the item's matrix (4x4) */
+} TripleBladeRingWork;
+
 struct DrawEffect {
     /* 0x000 */ signed char active;
     /* 0x001 */ unsigned char pad_001[0x3];
@@ -70,7 +83,10 @@ struct DrawEffect {
     /* 0x0C8 */ signed char inView;  /* result of the test */
     /* 0x0C9 */ signed char finished;  /* set by the owner to end the effect */
     /* 0x0CA */ unsigned char pad_0CA[0x2];
-    /* 0x0CC */ DrawEffectWork work;
+    /* 0x0CC */ union {
+        DrawEffectWork work;
+        TripleBladeRingWork ring;  /* TripleBladeRing_* (DrawEffectSpriteFx.cpp) */
+    };
 };
 
 /* The first two values of DrawEffect::state (and step): the first case of an

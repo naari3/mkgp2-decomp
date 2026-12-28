@@ -1,14 +1,12 @@
 #include "game/types/nsEffectSpeed.h"
+#include "game/ef_speed.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 
 extern "C" {
 #include "game/car.h"
-/* game/MemoryManager_Alloc.h declares it with another type ("illegal function overloading") */
-void MemoryManager_TimedFree(void *p);
 }
 
-extern "C" void EffectSpeed_Stop(SpeedInitOwner *o);
 
 
 extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";
@@ -56,7 +54,6 @@ static inline bool Start(SpeedInitOwner *o, int mode, SpeedInitAction *const *ho
     o->active = *holder;
     return true;
 }
-
 
 
 /* 0x80065688 */
@@ -137,7 +134,6 @@ void nsEffectSpeed::clActionMueScale::Reset() {
     owner->kart->SetGripScale(1.0f);
     value = 0.0f;
 }
-
 
 
 SpeedInitOwner::SpeedInitOwner(clCarObject *p)

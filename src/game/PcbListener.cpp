@@ -5,7 +5,6 @@
 #include "triforce/acsocket.h"
 extern "C" {
 
-/* ---- PcbListener_GetStateName ---- */
 #include "game/TCPConn.h"
 
 const char *PcbListener_GetStateName(TCPListenState *self)
@@ -37,8 +36,6 @@ int PcbListener_Rearm(TCPListenState* self)
     }
     return 1;
 }
-
-/* ---- TCPListen_Poll ---- */
 
 /* The five steps of the poll, in the order of their error strings in .sdata2
  * (accept, listen, bind, close, open). They are ordinary functions: the
@@ -157,7 +154,6 @@ unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause)
     return 0;
 }
 
-/* ---- PcbListener::closeSocket ---- */
 #include "game/types/BackupData.h"
 } /* extern "C" */
 extern "C" {

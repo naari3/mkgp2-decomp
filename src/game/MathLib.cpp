@@ -244,7 +244,7 @@ void Vec2_RotateY(Vec *out, const Vec *in, float angle) {
 /* Vec2_RotateZ / Vec2_RotateY / Vec2_RotateX (0x800D6188..0x800D6338, 0x90 each).
  *
  * Rotate a Vec about one axis using the 16-bit binary-angle LUT helpers
- * (LUTTrig_SinRad / LUTTrig_CosRad, game/LUT_Trig.c). Each fn rotates the two
+ * (LUTTrig_SinRad / LUTTrig_CosRad, LUT_Trig.cpp). Each fn rotates the two
  * off-axis components and passes the on-axis component through. Each has
  * an extab/extabindex entry (compiled with -Cpp_exceptions on, CW
  * auto-emit, same as Vec3_Scale).

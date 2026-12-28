@@ -32,7 +32,9 @@
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clFlowRoulette.h"
 inline FlowChildOwner::FlowChildOwner() : payload(new SpritePairOwner(0x74, -1, 0x1875, -1, 5)) {}
-inline FlowChildOwner::~FlowChildOwner() throw() { delete payload; }
+inline FlowChildOwner::~FlowChildOwner() throw() {
+    delete payload;
+}
 struct WeightedEntry { int id, weight; };
 
 #include "game/UISeHelpers.h"
@@ -80,14 +82,18 @@ int sRouletteBottomId = 71;
 int sRouletteResultId = 85;
 }
 
-static inline int resolve_item(int id, const int *unlocked)
-{
+static inline int resolve_item(int id, const int *unlocked) {
     switch (id) {
-    case -2: return unlocked[1];
-    case -3: return unlocked[2];
-    case -4: return unlocked[0];
-    case -5: return unlocked[3];
-    case -6: return unlocked[4];
+    case -2:
+        return unlocked[1];
+    case -3:
+        return unlocked[2];
+    case -4:
+        return unlocked[0];
+    case -5:
+        return unlocked[3];
+    case -6:
+        return unlocked[4];
     }
     return id;
 }
@@ -122,16 +128,20 @@ struct RandomState {
 };
 
 static inline void StopRoll(RandomState *roll) {
-    UI_PlaySeToggle(0); roll->active = 1; roll->last = roll->selected;
+    UI_PlaySeToggle(0);
+    roll->active = 1;
+    roll->last = roll->selected;
 }
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
-clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
-{
+clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f) {
     int i, j, character;
     SetSyncTarget(FLOW_ROULETTE);
-    for (i = 0; i < 3; ++i)
-        for (j = 0; j < 4; ++j) textures[i][j] = 0;
+    for (i = 0; i < 3; ++i) {
+        for (j = 0; j < 4; ++j) {
+            textures[i][j] = 0;
+        }
+    }
     for (i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
             textures[i][j] = new TextManager;
@@ -157,7 +167,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
     selected[0] = 0x2B;
     selected[1] = 0x3D;
     selected[2] = 0x32;
-    for (int i = 0; i < 5; ++i) groups[i] = 0;
+    for (int i = 0; i < 5; ++i) {
+        groups[i] = 0;
+    }
     SpriteGroup_CreateOrInit(&groups[0], &sRouletteSlotLeftId, 0, 116.0f, 160.0f);
     SpriteGroup_CreateOrInit(&groups[1], &sRouletteSlotCenterId, 0, 320.0f, 160.0f);
     SpriteGroup_CreateOrInit(&groups[2], &sRouletteSlotRightId, 0, 524.0f, 160.0f);
@@ -179,11 +191,14 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
     local.y = 360.0f;
     local.z = 1.0f;
     sprite[0] = local.CreateHandle(5);
-    if ((character = g_characterId) < 0 || character >= CHARA_COUNT) character = 0;
+    if ((character = g_characterId) < 0 || character >= CHARA_COUNT) {
+        character = 0;
+    }
     {
         PlayerData *pd = &g_playerData;
-        for (i = 0; i < 5; ++i)
+        for (i = 0; i < 5; ++i) {
             unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
+        }
     }
     child.payload->SetFrontPos(346.0f, 454.0f);
     child.payload->SetFrontHandlePos(400.0f, 450.0f);
@@ -199,11 +214,21 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
             if (roll <= sum) {
                 selected[i] = g_itemSelectWeights[i][j].id;
                 switch (selected[i]) {
-                case -2: selected[i] = unlocked[1]; break;
-                case -3: selected[i] = unlocked[2]; break;
-                case -4: selected[i] = unlocked[0]; break;
-                case -5: selected[i] = unlocked[3]; break;
-                case -6: selected[i] = unlocked[4]; break;
+                case -2:
+                    selected[i] = unlocked[1];
+                    break;
+                case -3:
+                    selected[i] = unlocked[2];
+                    break;
+                case -4:
+                    selected[i] = unlocked[0];
+                    break;
+                case -5:
+                    selected[i] = unlocked[3];
+                    break;
+                case -6:
+                    selected[i] = unlocked[4];
+                    break;
                 }
                 if (selected[i] >= 0 && selected[i] < 0x115) {
                     random[i]->selected = selected[i];
@@ -217,7 +242,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
         textures[i][1]->SetTexture(Item_GetShortDescription(selected[i], 0));
         textures[i][2]->SetTexture(Item_GetShortDescription(selected[i], 1));
         textures[i][3]->SetTexture(Item_GetShortDescription(selected[i], 2));
-        for (int j = 0; j < 4; ++j) TexMgr_Apply(textures[i][j]);
+        for (int j = 0; j < 4; ++j) {
+            TexMgr_Apply(textures[i][j]);
+        }
     }
     for (i = 0; i < 3; ++i) {
         for (j = 0; j < g_itemReelSizes[i]; ++j) {
@@ -232,8 +259,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f)
 }
 
 /* clFlowRoulette::~clFlowRoulette @ 0x801CC104 */
-clFlowRoulette::~clFlowRoulette()
-{
+clFlowRoulette::~clFlowRoulette() {
     DestroyRumbleController();
     FlowTimer_Set(-1.0f);
     ItemDisplay_GetOrCreate()->Stop();
@@ -258,7 +284,9 @@ clFlowRoulette::~clFlowRoulette()
             groups[i] = 0;
         }
     }
-    for (int i = 0; i < SPRITE_COUNT; ++i) SpriteHandle_Destroy(sprite[i]);
+    for (int i = 0; i < SPRITE_COUNT; ++i) {
+        SpriteHandle_Destroy(sprite[i]);
+    }
     for (int i = 0; i < 3; ++i) {
         if (random[i]) {
             delete random[i];
@@ -274,11 +302,21 @@ static inline void RandomState_Step(RandomState *roll) {
         do {
             item = roll->table[Rand15() % roll->count].id;
             switch (item) {
-            case -2: item = roll->unlocked[1]; break;
-            case -3: item = roll->unlocked[2]; break;
-            case -4: item = roll->unlocked[0]; break;
-            case -5: item = roll->unlocked[3]; break;
-            case -6: item = roll->unlocked[4]; break;
+            case -2:
+                item = roll->unlocked[1];
+                break;
+            case -3:
+                item = roll->unlocked[2];
+                break;
+            case -4:
+                item = roll->unlocked[0];
+                break;
+            case -5:
+                item = roll->unlocked[3];
+                break;
+            case -6:
+                item = roll->unlocked[4];
+                break;
             }
         } while (item == roll->last);
         roll->last = item;
@@ -330,14 +368,20 @@ int clFlowRoulette::Update() {
         this->groups[i]->SetKey(0x17a4, value < 0 ? -1 : value + 0x17a3);
     }
     for (i = 0; i < 5; ++i) {
-        if (this->groups[i]) this->groups[i]->sprite->AdvanceAnim(0.0165f);
+        if (this->groups[i]) {
+            this->groups[i]->sprite->AdvanceAnim(0.0165f);
+        }
     }
     SpriteHandle_RecomputeCull(this->sprite[0]);
     this->child.payload->Tick();
     if (this->stage <= STAGE_PRESSED) {
         this->timeLeft -= 0.016666668f;
-        if (this->timeLeft < 0.0f) this->timeLeft = -1.0f;
-    } else this->timeLeft = -1.0f;
+        if (this->timeLeft < 0.0f) {
+            this->timeLeft = -1.0f;
+        }
+    } else {
+        this->timeLeft = -1.0f;
+    }
     FlowTimer_Set(this->timeLeft);
     FlowTimer_UpdateDigits();
     ItemDisplay_GetOrCreate()->Update();
@@ -353,11 +397,15 @@ void clFlowRoulette::Draw() {
     int j;
 
     for (k = 0; k < 5; k++) {
-        if (this->groups[k]) this->groups[k]->sprite->Draw();
+        if (this->groups[k]) {
+            this->groups[k]->sprite->Draw();
+        }
     }
     ctx = TextRenderer_GetInstance();
     for (i = 0; i < 3; i++) {
-        for (j = 0; j < 4; j++) TextRenderer_Draw(ctx, this->textures[i][j], 5);
+        for (j = 0; j < 4; j++) {
+            TextRenderer_Draw(ctx, this->textures[i][j], 5);
+        }
     }
     this->child.payload->Draw();
     ItemDisplay_GetOrCreate()->Draw();
@@ -366,71 +414,84 @@ void clFlowRoulette::Draw() {
 /* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or
    timeout), fade the labels in, and return the next scene id (-1 = stay). */
 int clFlowRoulette::Decide() {
-    if(this->result!=-1) return this->result;
-    if(this->intro<=15) return -1;
-    InputState *input=MenuInput_Get();
-    unsigned char automatic=0;
-    if(this->timeLeft<=0.0f && this->stage<STAGE_STOP1) automatic=1;
-    if(input->held==1 || automatic) {
-        SetRumbleMode(0, RUMBLE_FLASH,1);
+    if (this->result != -1) {
+        return this->result;
+    }
+    if (this->intro <= 15) {
+        return -1;
+    }
+    InputState *input = MenuInput_Get();
+    unsigned char automatic = 0;
+    if (this->timeLeft <= 0.0f && this->stage < STAGE_STOP1) {
+        automatic = 1;
+    }
+    if (input->held == 1 || automatic) {
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
         ++this->stage;
-        if(this->stage==STAGE_PRESSED) {
-            if(this->groups[4]) {
+        if (this->stage == STAGE_PRESSED) {
+            if (this->groups[4]) {
                 this->groups[4]->Reload(0x54);
-                this->groups[4]->sprite->layer=6;
+                this->groups[4]->sprite->layer = 6;
                 this->groups[4]->sprite->SetFlag(0);
             }
-            this->stage=STAGE_STOP1;
+            this->stage = STAGE_STOP1;
         }
-        if(this->stage==STAGE_STOP1) {
+        if (this->stage == STAGE_STOP1) {
             UI_StopSeDecide();
             StopRoll(this->random[0]);
-            this->CommitSlotAnim(0,this->selected[0]);
-            this->countdown=180;
+            this->CommitSlotAnim(0, this->selected[0]);
+            this->countdown = 180;
         }
-        if(this->stage==STAGE_HURRY2 && this->countdown>151) this->countdown=151;
-        if(this->stage==STAGE_HURRY3 && this->countdown>121) this->countdown=121;
+        if (this->stage == STAGE_HURRY2 && this->countdown > 151) {
+            this->countdown = 151;
+        }
+        if (this->stage == STAGE_HURRY3 && this->countdown > 121) {
+            this->countdown = 121;
+        }
     }
-    if(this->countdown!=0) {
-        if(150.0f==(float)--this->countdown) {
+    if (this->countdown != 0) {
+        if (150.0f == (float)--this->countdown) {
             StopRoll(this->random[1]);
-            this->CommitSlotAnim(1,this->selected[1]);
-            this->textures[0][0]->color=0xE02020FF;
-            this->textures[0][1]->color=0xFFFFFFFF;
-            this->textures[0][2]->color=0xFFFFFFFF;
-            this->textures[0][3]->color=0xFFFFFFFF;
-        } else if(120.0f==(float)this->countdown) {
+            this->CommitSlotAnim(1, this->selected[1]);
+            this->textures[0][0]->color = 0xE02020FF;
+            this->textures[0][1]->color = 0xFFFFFFFF;
+            this->textures[0][2]->color = 0xFFFFFFFF;
+            this->textures[0][3]->color = 0xFFFFFFFF;
+        } else if (120.0f == (float)this->countdown) {
             StopRoll(this->random[2]);
-            this->CommitSlotAnim(2,this->selected[2]);
-            this->textures[1][0]->color=0xE02020FF;
-            this->textures[1][1]->color=0xFFFFFFFF;
-            this->textures[1][2]->color=0xFFFFFFFF;
-            this->textures[1][3]->color=0xFFFFFFFF;
+            this->CommitSlotAnim(2, this->selected[2]);
+            this->textures[1][0]->color = 0xE02020FF;
+            this->textures[1][1]->color = 0xFFFFFFFF;
+            this->textures[1][2]->color = 0xFFFFFFFF;
+            this->textures[1][3]->color = 0xFFFFFFFF;
             this->groups[3]->Reload(0x45);
-            SpriteHandle_SetCornerAlpha(this->sprite[0],0);
-        } else if(this->countdown==0) {
-            SetRumbleOutput(0,0);
-            if(g_gameMode==GAMEMODE_GP) this->result=FLOW_GP_PLEASE;
-            else this->result=FLOW_BT_PLEASE;
+            SpriteHandle_SetCornerAlpha(this->sprite[0], 0);
+        } else if (this->countdown == 0) {
+            SetRumbleOutput(0, 0);
+            if (g_gameMode == GAMEMODE_GP) {
+                this->result = FLOW_GP_PLEASE;
+            } else {
+                this->result = FLOW_BT_PLEASE;
+            }
         }
-        if(this->countdown<=170 && this->countdown>=160) {
-            unsigned char alpha=(int)(255.0f*(1.0f-(float)(this->countdown-160)/10.0f));
-            this->textures[0][0]->color=0xE0202000|alpha;
-            this->textures[0][1]->color=0xFFFFFF00|alpha;
-            this->textures[0][2]->color=0xFFFFFF00|alpha;
-            this->textures[0][3]->color=0xFFFFFF00|alpha;
-        } else if(this->countdown<=140 && this->countdown>=130) {
-            unsigned char alpha=(int)(255.0f*(1.0f-(float)(this->countdown-130)/10.0f));
-            this->textures[1][0]->color=0xE0202000|alpha;
-            this->textures[1][1]->color=0xFFFFFF00|alpha;
-            this->textures[1][2]->color=0xFFFFFF00|alpha;
-            this->textures[1][3]->color=0xFFFFFF00|alpha;
-        } else if(this->countdown<=110 && this->countdown>=100) {
-            unsigned char alpha=(int)(255.0f*(1.0f-(float)(this->countdown-100)/10.0f));
-            this->textures[2][0]->color=0xE0202000|alpha;
-            this->textures[2][1]->color=0xFFFFFF00|alpha;
-            this->textures[2][2]->color=0xFFFFFF00|alpha;
-            this->textures[2][3]->color=0xFFFFFF00|alpha;
+        if (this->countdown <= 170 && this->countdown >= 160) {
+            unsigned char alpha = (int)(255.0f * (1.0f - (float)(this->countdown - 160) / 10.0f));
+            this->textures[0][0]->color = 0xE0202000 | alpha;
+            this->textures[0][1]->color = 0xFFFFFF00 | alpha;
+            this->textures[0][2]->color = 0xFFFFFF00 | alpha;
+            this->textures[0][3]->color = 0xFFFFFF00 | alpha;
+        } else if (this->countdown <= 140 && this->countdown >= 130) {
+            unsigned char alpha = (int)(255.0f * (1.0f - (float)(this->countdown - 130) / 10.0f));
+            this->textures[1][0]->color = 0xE0202000 | alpha;
+            this->textures[1][1]->color = 0xFFFFFF00 | alpha;
+            this->textures[1][2]->color = 0xFFFFFF00 | alpha;
+            this->textures[1][3]->color = 0xFFFFFF00 | alpha;
+        } else if (this->countdown <= 110 && this->countdown >= 100) {
+            unsigned char alpha = (int)(255.0f * (1.0f - (float)(this->countdown - 100) / 10.0f));
+            this->textures[2][0]->color = 0xE0202000 | alpha;
+            this->textures[2][1]->color = 0xFFFFFF00 | alpha;
+            this->textures[2][2]->color = 0xFFFFFF00 | alpha;
+            this->textures[2][3]->color = 0xFFFFFF00 | alpha;
         }
     }
     return this->result;
@@ -440,8 +501,7 @@ int clFlowRoulette::Decide() {
    animation keys from the item descriptor, recolour the slot's four labels,
    and pin each label to its layout anchor (evaluated at the anim's end time,
    then the anim time is restored). */
-void clFlowRoulette::CommitSlotAnim(int slot, int item)
-{
+void clFlowRoulette::CommitSlotAnim(int slot, int item) {
     Sprite *sprite;
     float savedTime;
     SpriteAnimSample pos;

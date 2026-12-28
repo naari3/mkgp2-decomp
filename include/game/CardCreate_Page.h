@@ -1,15 +1,13 @@
 #ifndef GAME_CARDCREATE_PAGE_H
 #define GAME_CARDCREATE_PAGE_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
+/* Functions of CardCreate_Page.cpp that other units call: the service menu's
+ * card receipts, with the full flow and as a test. */
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-
+void Sci2Card_StartFullReceipt(void);
+void Sci2Card_StartTestReceipt(void);
 #ifdef __cplusplus
 }
 #endif

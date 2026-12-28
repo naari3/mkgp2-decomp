@@ -137,7 +137,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
             state->u14.t = 1.0f;
         }
         state->u18.angle = BuildOrientationFromYaw(0.034906577f + state->u18.angle);
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(state->target));
+        Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = g_onchiSpeakerKartOffset;
         Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->u18.angle));
@@ -160,7 +160,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
     }
     case 2: {
         Vec kart;
-        Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(state->target));
+        Mtx44_GetTranslation_RowMajor(&kart, state->target->GetKartRootMtx());
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(item, 0);
@@ -199,7 +199,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state)
         else state->timers[0] = 0;
         if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
         if (state->target) {
-            Mtx44_GetTranslation_RowMajor(&initialRoot, KartDriver_GetKartRootMtx(state->target));
+            Mtx44_GetTranslation_RowMajor(&initialRoot, state->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&state->anchor, &item->position, &initialRoot);
             Vec3_Copy(&state->vel, &item->velocity);
             Item_Stop(item);
@@ -240,7 +240,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state)
     } else {
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
-        Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
+        Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
     }
 }

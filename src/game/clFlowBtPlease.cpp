@@ -140,10 +140,8 @@ static const char *characterNamesRoman[13] = {
     nameMametchiRoman
 };
 
-#include "game/types/c_region.h"
 #include "game/SpriteHandle.h"
 #include "game/singleton/RankLog.h"
-C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
     if (isEnglishVersion() == 0) {
         return characterNamesKana[character];
@@ -156,7 +154,6 @@ static inline int RankingNameOffset(void) {
     }
     return -6;
 }
-C_REGION_END
 
 enum RankingDriverMode { RankingDriverNormal, RankingDriverAlternate = 2 };
 

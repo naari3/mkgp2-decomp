@@ -21,9 +21,6 @@ float g_tachometer_displaySpeed;
 float g_tachometer_slideX;
 unsigned int g_tachSprites[6];
 
-int Tachometer_SetMaxSpeedRef(float value);
-int Tachometer_SetSlideX(float value);
-int Tachometer_SetCoinCount(int count);
 
 int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
     if (!g_tachometer_isInitialized) return 0;
@@ -134,7 +131,6 @@ static TachGlyphPos s_tachPos[40] = {
     { 26, 621.0f, 383.0f }
 };
 static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
-
 
 
 /* Two steps of Tachometer_RenderDigits as ordinary functions, which it

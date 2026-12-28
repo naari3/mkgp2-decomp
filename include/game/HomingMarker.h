@@ -8,15 +8,6 @@
 struct SharedRef;
 
 #ifdef __cplusplus
-extern "C" {
-#endif
-
-
-void __dt__12HomingMarkerFv(void *self, int flags);
-
-#ifdef __cplusplus
-}
-
 #include "game/types/HomingMarker.h"
 #endif
 

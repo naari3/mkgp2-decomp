@@ -5,6 +5,7 @@
  * as its owner.
  */
 #include "game/clGame.h"
+#include "game/clLineManager.h"
 #include "game/GameIds.h"
 #include "game/PathCursor.h"
 /* The path given for a round outside the course table: one point. */
@@ -14,7 +15,6 @@ int kDummyOnePointPath[8] = {
 void *g_pathFollowerGlobalAlloc;
 /* CourseData_GetPath (clLineManager.cpp) takes two arguments; this caller
  * passes the reverse flag as a third one, so it keeps its own prototype. */
-extern "C" struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int idx);
 #include "game/MemoryManager_Alloc.h"
 #include "game/PathData.h"
 

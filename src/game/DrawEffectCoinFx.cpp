@@ -23,24 +23,6 @@ unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectCoinFx.h"
 
-void Effect_DustScatter_Update(DrawEffect *effect);
-void Effect_SpinBurst_Update(DrawEffect *effect);
-void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float matrix[4][4], float alpha);
-void Effect_TwoChild_Res35_36_Init(DrawEffect *effect);
-void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_BindRes31or34_Init(DrawEffect *effect);
-void Effect_TwoChildRotate_FromPhase150(DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect);
-void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, float matrix[4][4], float phase);
-void Effect_SeC2_PositionalUpdate(DrawEffect *effect);
-void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_BindRes25_Init(DrawEffect *effect);
-void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_SparkSprayCompound_Init(DrawEffect *effect);
-void Effect_FourSpark_Res65_68_Update(DrawEffect *effect);
-void Effect_KartTrailRes3A_Update(DrawEffect *effect);
-void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,Vec position,float scale,float alpha);
-void CoinJumpFx_SpawnSlots(DrawEffect *effect);
 
 void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
     int i,j;
@@ -168,7 +150,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  float root[4][4];
  float inverse[4][4];
  float matrix[4][4];
- Mtx_TransposeToMtx44(root,KartDriver_GetKartRootMtx(effect->work.driver));
+ Mtx_TransposeToMtx44(root,effect->work.driver->GetKartRootMtx());
  switch(effect->state) {
  case DRAWEFFECT_STATE_SETUP: {
   VfxSlot_BindResource(&effect->slot,0x3A);
@@ -211,7 +193,7 @@ void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
     int i;
     DrawEffectWork *group=&effect->work;
     Vec root;
-    if(group->driver) Mtx44_GetTranslation_RowMajor(&root,KartDriver_GetKartRootMtx(group->driver));
+    if(group->driver) Mtx44_GetTranslation_RowMajor(&root,group->driver->GetKartRootMtx());
     switch(effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for(i=0;i<4;++i) {
@@ -620,7 +602,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         effect->work.timers[0] = Rand_RangeInt(0, 15);
         if (effect->work.driver) {
             Vec root;
-            Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->work.driver));
+            Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &root);
         }
         effect->state = 1;
@@ -639,7 +621,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
     } else {
         Vec root;
         Vec3_Add_DestFirst(&effect->work.offset, &effect->work.offset, &effect->vel);
-        Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(effect->work.driver));
+        Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
         Vec3_Add_DestFirst(&effect->pos, &root, &effect->work.offset);
     }
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
@@ -674,7 +656,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
         effect->work.scaled.base=0.4f*Rand_RangeFloat(0.7f,1.3f);
         effect->work.scaled.grow=1.0f;
         effect->work.timers[0]=30;
-        if(effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.kartPos,KartDriver_GetKartRootMtx(effect->work.driver));
+        if(effect->work.driver) Mtx44_GetTranslation_RowMajor(&effect->work.kartPos,effect->work.driver->GetKartRootMtx());
         ++effect->state;
         break;
     }
@@ -692,7 +674,7 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
     Vec3_Add_DestFirst(&effect->work.origin,&effect->work.origin,&effect->vel);
     if(effect->work.driver) {
         Vec kartPosition, delta;
-        Mtx44_GetTranslation_RowMajor(&kartPosition,KartDriver_GetKartRootMtx(effect->work.driver));
+        Mtx44_GetTranslation_RowMajor(&kartPosition,effect->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&delta,&kartPosition,&effect->work.kartPos);
         Vec3_Add_DestFirst(&effect->work.offset,&effect->work.offset,&delta);
         Vec3_Copy(&effect->work.kartPos,&kartPosition);

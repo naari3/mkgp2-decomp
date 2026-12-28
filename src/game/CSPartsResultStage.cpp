@@ -1,14 +1,11 @@
-#include "game/types/c_region.h"
-#include "game/GameIds.h"
-#include "game/types/CSAnimKey.h"
-C_REGION_BEGIN
 /*
  * 0x80143F8C..0x80144258: clCSPartsResultStage, the cup/stage banner on the
  * result screen: the cup's name sprite (by mode), the course's (by the
  * long-round flag), both from [cup][2] tables, and in a GP once g_roundIndex
  * reaches 4 the final-round sprite 0x15F4.
  */
-C_REGION_END
+#include "game/GameIds.h"
+#include "game/types/CSAnimKey.h"
 
 #include "game/CSParts.h"
 

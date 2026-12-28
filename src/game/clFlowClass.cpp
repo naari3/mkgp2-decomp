@@ -1,5 +1,6 @@
-/* clFlowClass (0x801C1F88..0x801C3470): deferred original unit, definitions
- * follow reverse text order. */
+/* clFlowClass (0x801C1F88..0x801C3470): the cc class select step of the
+ * game flow (50/100/150 cc, or the extra/mirror pair). Built with deferred
+ * inlining, so the definitions follow reverse address order. */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
@@ -22,10 +23,9 @@ struct InputManager;
 #include "game/types/PcbLinkSlot.h"
 }
 static inline float interpolate(float start, float end, int frame, float duration) {
-    float step = (end-start)/duration;
+    float step = (end - start) / duration;
     return step * frame + start;
 }
-static inline int selection(const clFlowClass *self) { return self->selection; }
 #include "game/SpritePosInline.h"
 extern "C" {
 #include "game/SpriteHandle.h"
@@ -94,71 +94,86 @@ clFlowClass::clFlowClass() {
 }
 
 clFlowClass::~clFlowClass() {
-        EndScreenFade(1);
-        if (MenuInput_Get()) {
-            MenuInput_SetEnabled(0);
-        }
-        FlowTimer_Set(-1.0f);
-        DestroyRumbleController();
-        ReleaseResource(0x166F);
-        ReleaseResource(0x1AE0);
-        ReleaseResource(0x1ADF);
-        ReleaseResource(0x1ADE);
-        ReleaseResource(0x1666);
-        ReleaseResource(0x1B12);
-        ReleaseResource(0x1B13);
-        /* fakematch (unrolled): the three class sprites are deleted last
+    EndScreenFade(1);
+    if (MenuInput_Get()) {
+        MenuInput_SetEnabled(0);
+    }
+    FlowTimer_Set(-1.0f);
+    DestroyRumbleController();
+    ReleaseResource(0x166F);
+    ReleaseResource(0x1AE0);
+    ReleaseResource(0x1ADF);
+    ReleaseResource(0x1ADE);
+    ReleaseResource(0x1666);
+    ReleaseResource(0x1B12);
+    ReleaseResource(0x1B13);
+    /* fakematch (unrolled): the three class sprites are deleted last
          * to first, one by one.
          * natural: for (int i = 2; i >= 0; i--) delete this->sprites[i];
          * (12-27, lane 2: the destructor's code changes). */
-        delete this->sprites[2];
-        delete this->sprites[1];
-        delete this->sprites[0];
-        delete this->indicator;
-        SpriteSystem_ReleaseResources();
-        if (g_gameMode == GAMEMODE_VS) {
-            g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode;
-        }
+    delete this->sprites[2];
+    delete this->sprites[1];
+    delete this->sprites[0];
+    delete this->indicator;
+    SpriteSystem_ReleaseResources();
+    if (g_gameMode == GAMEMODE_VS) {
+        g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode;
+    }
 }
 
 int clFlowClass::Update() {
     RumbleUpdate();
-    if (this->advance) { ++this->state; this->advance=0; }
+    if (this->advance) {
+        ++this->state;
+        this->advance = 0;
+    }
     this->elapsed += 1.0f;
     switch (this->state) {
     case STATE_INTRO: {
         if (!this->sprites[1] && this->elapsed > 3.0f) {
-            this->sprites[1] = new Sprite(4,1,0);
-            if (g_gameMode == GAMEMODE_VS) this->sprites[1]->SetPos(320.0f,230.0f);
-            else this->sprites[1]->SetPos(320.0f,204.0f);
+            this->sprites[1] = new Sprite(4, 1, 0);
+            if (g_gameMode == GAMEMODE_VS) {
+                this->sprites[1]->SetPos(320.0f, 230.0f);
+            } else {
+                this->sprites[1]->SetPos(320.0f, 204.0f);
+            }
         }
         if (!this->sprites[2] && this->elapsed > 5.0f) {
-            this->sprites[2] = new Sprite(9,1,0);
-            if (g_gameMode == GAMEMODE_VS) this->sprites[2]->SetPos(491.0f,230.0f);
-            else this->sprites[2]->SetPos(491.0f,204.0f);
+            this->sprites[2] = new Sprite(9, 1, 0);
+            if (g_gameMode == GAMEMODE_VS) {
+                this->sprites[2]->SetPos(491.0f, 230.0f);
+            } else {
+                this->sprites[2]->SetPos(491.0f, 204.0f);
+            }
         }
         if (g_gameMode != GAMEMODE_VS && !this->indicatorStarted && this->elapsed > 10.0f) {
-            this->indicatorStarted=1;
+            this->indicatorStarted = 1;
             this->indicator = new Sprite(0x14, 1, 314.0f, 360.0f);
         }
-        for (int i=0;i<3;++i) {
-            AnimIds anims = {{ 333, 2, 332 }};
+        for (int i = 0; i < 3; ++i) {
+            AnimIds anims = { { 333, 2, 332 } };
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f)) {
-                this->sprites[i]->SetupAnim(anims.values[i],1,0);
+                this->sprites[i]->SetupAnim(anims.values[i], 1, 0);
                 this->sprites[i]->SetFlag(1);
                 --this->count;
             }
         }
         if (this->extra && !this->extra->AdvanceAnim(0.0165f)) {
-            this->extra->SetupAnim(0x46,1,0); this->extra->SetFlag(1); --this->count;
+            this->extra->SetupAnim(0x46, 1, 0);
+            this->extra->SetFlag(1);
+            --this->count;
         }
-        if (this->count==0 && this->elapsed > 15.0f) {
-            g_flowHintFade=1; g_flowHintVariant=0;
+        if (this->count == 0 && this->elapsed > 15.0f) {
+            g_flowHintFade = 1;
+            g_flowHintVariant = 0;
             FlowTimer_Set(this->timeLeft);
             this->left = new Sprite(0x9C, 1, 233.0f, 240.0f);
             this->right = new Sprite(0x9C, 1, 405.0f, 240.0f);
-            SetRumbleOutput(0,1); if (g_gameMode != GAMEMODE_VS) SetRumbleOutput(1,1);
-            this->advance=1;
+            SetRumbleOutput(0, 1);
+            if (g_gameMode != GAMEMODE_VS) {
+                SetRumbleOutput(1, 1);
+            }
+            this->advance = 1;
         }
         break;
     }
@@ -166,22 +181,31 @@ int clFlowClass::Update() {
         clInputInterface *player = GetInputManager()->GetPlayer(0);
         if (g_gameMode != GAMEMODE_VS) {
             if (player->GetHeld(0x400)) {
-                SetRumbleMode(1, RUMBLE_FLASH,1);
+                SetRumbleMode(1, RUMBLE_FLASH, 1);
                 if (!this->mode) {
-                    this->sprites[1]->SetPos(208.0f,204.0f);
-                    this->sprites[2]->SetPos(431.0f,204.0f);
-                    g_gameMode=GAMEMODE_TA; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); this->mode=GAMEMODE_TA;
-                    if (this->selection==0) {
-                        this->sprites[0]->SetupAnim(0x14D,1,0); this->sprites[0]->SetFlag(1);
-                        this->sprites[1]->SetupAnim(2,1,0); this->sprites[1]->SetFlag(1);
-                        PlaySelectChangeSE(); this->selection=1;
+                    this->sprites[1]->SetPos(208.0f, 204.0f);
+                    this->sprites[2]->SetPos(431.0f, 204.0f);
+                    g_gameMode = GAMEMODE_TA;
+                    FlowGuide_SetText(0x1AE0);
+                    FlowModeBanner_SetAnim(0);
+                    this->mode = GAMEMODE_TA;
+                    if (this->selection == 0) {
+                        this->sprites[0]->SetupAnim(0x14D, 1, 0);
+                        this->sprites[0]->SetFlag(1);
+                        this->sprites[1]->SetupAnim(2, 1, 0);
+                        this->sprites[1]->SetFlag(1);
+                        PlaySelectChangeSE();
+                        this->selection = 1;
                     }
                 }
-            } else if (this->mode==GAMEMODE_TA) {
-                this->sprites[0]->SetPos(148.0f,204.0f);
-                this->sprites[1]->SetPos(320.0f,204.0f);
-                this->sprites[2]->SetPos(491.0f,204.0f);
-                g_gameMode=GAMEMODE_GP; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); this->mode=GAMEMODE_GP;
+            } else if (this->mode == GAMEMODE_TA) {
+                this->sprites[0]->SetPos(148.0f, 204.0f);
+                this->sprites[1]->SetPos(320.0f, 204.0f);
+                this->sprites[2]->SetPos(491.0f, 204.0f);
+                g_gameMode = GAMEMODE_GP;
+                FlowGuide_SetText(0x1ADF);
+                FlowModeBanner_SetAnim(0);
+                this->mode = GAMEMODE_GP;
             }
         }
         if (MenuInput_Get()) {
@@ -189,123 +213,209 @@ int clFlowClass::Update() {
             InputState *in = MenuInput_Get();
             this->selection += in->dir;
             if (this->mode) {
-                if (this->selection>2) this->selection=2;
-                if (this->selection<1) this->selection=1;
+                if (this->selection > 2) {
+                    this->selection = 2;
+                }
+                if (this->selection < 1) {
+                    this->selection = 1;
+                }
             } else {
-                if (this->selection>2) this->selection=2;
-                if (this->selection<0) this->selection=0;
+                if (this->selection > 2) {
+                    this->selection = 2;
+                }
+                if (this->selection < 0) {
+                    this->selection = 0;
+                }
             }
-            if (this->selection==2) this->selectedSpecial=1; else this->selectedSpecial=0;
+            if (this->selection == 2) {
+                this->selectedSpecial = 1;
+            } else {
+                this->selectedSpecial = 0;
+            }
             if (old != this->selection) {
-                AnimIds leave = {{ 333, 331, 332 }};
-                AnimIds enter = {{ 12, 2, 7 }};
-                this->sprites[old]->SetupAnim(leave.values[old],1,0); this->sprites[old]->SetFlag(1);
-                this->sprites[this->selection]->SetupAnim(enter.values[this->selection],1,0); this->sprites[this->selection]->SetFlag(1);
+                AnimIds leave = { { 333, 331, 332 } };
+                AnimIds enter = { { 12, 2, 7 } };
+                this->sprites[old]->SetupAnim(leave.values[old], 1, 0);
+                this->sprites[old]->SetFlag(1);
+                this->sprites[this->selection]->SetupAnim(enter.values[this->selection], 1, 0);
+                this->sprites[this->selection]->SetFlag(1);
                 PlaySelectChangeSE();
             }
         }
         if (!this->mode) {
-            this->left->SetPos(233.0f,240.0f);
-            if (this->selection==0) {
-                if (this->left) this->left->SetScale(1.0f,1.0f);
-                if (this->right) this->right->SetScale(0.0f,1.0f);
-            } else if (this->selection==1) {
-                if (this->left) this->left->SetScale(-1.0f,1.0f);
-                if (this->right) this->right->SetScale(1.0f,1.0f);
-            } else if (this->selection==2) {
-                if (this->left) this->left->SetScale(0.0f,1.0f);
-                if (this->right) this->right->SetScale(-1.0f,1.0f);
+            this->left->SetPos(233.0f, 240.0f);
+            if (this->selection == 0) {
+                if (this->left) {
+                    this->left->SetScale(1.0f, 1.0f);
+                }
+                if (this->right) {
+                    this->right->SetScale(0.0f, 1.0f);
+                }
+            } else if (this->selection == 1) {
+                if (this->left) {
+                    this->left->SetScale(-1.0f, 1.0f);
+                }
+                if (this->right) {
+                    this->right->SetScale(1.0f, 1.0f);
+                }
+            } else if (this->selection == 2) {
+                if (this->left) {
+                    this->left->SetScale(0.0f, 1.0f);
+                }
+                if (this->right) {
+                    this->right->SetScale(-1.0f, 1.0f);
+                }
             }
         } else {
-            this->left->SetPos(320.0f,240.0f);
-            this->right->SetScale(0.0f,0.0f);
-            if (this->selection==1) { if (this->left) this->left->SetScale(1.0f,1.0f); }
-            else if (this->selection==2) { if (this->left) this->left->SetScale(-1.0f,1.0f); }
+            this->left->SetPos(320.0f, 240.0f);
+            this->right->SetScale(0.0f, 0.0f);
+            if (this->selection == 1) {
+                if (this->left) {
+                    this->left->SetScale(1.0f, 1.0f);
+                }
+            } else if (this->selection == 2) {
+                if (this->left) {
+                    this->left->SetScale(-1.0f, 1.0f);
+                }
+            }
         }
-        if (this->left) this->left->AdvanceAnim(0.0165f);
-        if (this->right) this->right->AdvanceAnim(0.0165f);
-        for (int i=0;i<3;++i) if (this->sprites[i]) this->sprites[i]->AdvanceAnim(0.0165f);
-        if (this->indicator) this->indicator->AdvanceAnim(0.0165f);
-        if (this->extra) this->extra->AdvanceAnim(0.0165f);
+        if (this->left) {
+            this->left->AdvanceAnim(0.0165f);
+        }
+        if (this->right) {
+            this->right->AdvanceAnim(0.0165f);
+        }
+        for (int i = 0; i < 3; ++i) {
+            if (this->sprites[i]) {
+                this->sprites[i]->AdvanceAnim(0.0165f);
+            }
+        }
+        if (this->indicator) {
+            this->indicator->AdvanceAnim(0.0165f);
+        }
+        if (this->extra) {
+            this->extra->AdvanceAnim(0.0165f);
+        }
         if (this->TickConfirm() != -1) {
-            delete this->left; delete this->right;
-            this->left=0; this->right=0; this->advance=1;
+            delete this->left;
+            delete this->right;
+            this->left = 0;
+            this->right = 0;
+            this->advance = 1;
         }
         break;
     }
     case STATE_CLEAR_OTHERS:
-        for (int i=0;i<3;++i) {
+        for (int i = 0; i < 3; ++i) {
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f) && i != this->selection) {
-                delete this->sprites[i]; this->sprites[i]=0; --this->count;
+                delete this->sprites[i];
+                this->sprites[i] = 0;
+                --this->count;
             }
         }
-        if (this->extra && !this->extra->AdvanceAnim(0.0165f)) { delete this->extra; this->extra=0; --this->count; }
-        if (this->count==0) this->advance=1;
+        if (this->extra && !this->extra->AdvanceAnim(0.0165f)) {
+            delete this->extra;
+            this->extra = 0;
+            --this->count;
+        }
+        if (this->count == 0) {
+            this->advance = 1;
+        }
         break;
     case STATE_CONFIRM: {
-        AnimIds anims = {{ 11, 1, 6 }};
-        this->sprites[this->selection]->SetupAnim(anims.values[this->selection],1,0);
+        AnimIds anims = { { 11, 1, 6 } };
+        this->sprites[this->selection]->SetupAnim(anims.values[this->selection], 1, 0);
         this->sprites[this->selection]->AdvanceAnim(0.0165f);
-        FlowGuide_Close(); SetRumbleOutput(0,0); SetRumbleOutput(1,0); this->advance=1;
+        FlowGuide_Close();
+        SetRumbleOutput(0, 0);
+        SetRumbleOutput(1, 0);
+        this->advance = 1;
         break;
     }
     case STATE_EXIT:
-        if (!this->sprites[this->selection]->AdvanceAnim(0.0165f) && !FlowGuide_IsActive()) return this->result;
+        if (!this->sprites[this->selection]->AdvanceAnim(0.0165f) && !FlowGuide_IsActive()) {
+            return this->result;
+        }
         break;
     case STATE_VS_SYNC:
-        for (int i=0;i<3;++i) {
+        for (int i = 0; i < 3; ++i) {
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f)) {
-                AnimIds anims = {{ 12, 2, 7 }};
-                this->sprites[i]->SetupAnim(anims.values[i],1,0); this->sprites[i]->SetFlag(1);
-                SetSyncTarget(FLOW_CLASS + 1); this->fading=1; StartScreenFade(0.0f);
+                AnimIds anims = { { 12, 2, 7 } };
+                this->sprites[i]->SetupAnim(anims.values[i], 1, 0);
+                this->sprites[i]->SetFlag(1);
+                SetSyncTarget(FLOW_CLASS + 1);
+                this->fading = 1;
+                StartScreenFade(0.0f);
             }
         }
-        if (this->extra) this->extra->AdvanceAnim(0.0165f);
-        if (g_currentSceneState==FLOW_CLASS + 1) {
+        if (this->extra) {
+            this->extra->AdvanceAnim(0.0165f);
+        }
+        if (g_currentSceneState == FLOW_CLASS + 1) {
             SetSyncTarget(FLOW_CLASS + 1);
-            if (IsSyncReached()) { g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode; this->result=FLOW_CHARA; }
+            if (IsSyncReached()) {
+                g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode;
+                this->result = FLOW_CHARA;
+            }
             if (this->result != FLOW_CLASS + 1) {
-                delete this->extra; this->extra=0;
-                this->selection=g_ccClass; this->advance=1; this->ticks=0; this->fading=0;
+                delete this->extra;
+                this->extra = 0;
+                this->selection = g_ccClass;
+                this->advance = 1;
+                this->ticks = 0;
+                this->fading = 0;
                 EndScreenFade(0);
-                for (int i=0;i<3;++i) {
-                    AnimIds chosen = {{ 13, 3, 8 }};
-                    AnimIds other = {{ 10, 0, 5 }};
+                for (int i = 0; i < 3; ++i) {
+                    AnimIds chosen = { { 13, 3, 8 } };
+                    AnimIds other = { { 10, 0, 5 } };
                     if (this->sprites[i]) {
-                        if (i==this->selection) {
-                            this->sprites[i]->SetupAnim(chosen.values[i],1,0);
-                            this->startX=this->sprites[i]->x; this->startY=this->sprites[i]->y;
-                        } else this->sprites[i]->SetupAnim(other.values[i],1,0);
+                        if (i == this->selection) {
+                            this->sprites[i]->SetupAnim(chosen.values[i], 1, 0);
+                            this->startX = this->sprites[i]->x;
+                            this->startY = this->sprites[i]->y;
+                        } else {
+                            this->sprites[i]->SetupAnim(other.values[i], 1, 0);
+                        }
                     }
                 }
             }
         }
         break;
     case STATE_VS_SHOW_PICK:
-        for (int i=0;i<3;++i) {
+        for (int i = 0; i < 3; ++i) {
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f)) {
-                if (i==this->selection) {
-                    AnimIds anims = {{ 12, 2, 7 }};
-                    this->sprites[i]->SetupAnim(anims.values[i],1,0); this->sprites[i]->SetFlag(1);
-                } else { delete this->sprites[i]; this->sprites[i]=0; }
+                if (i == this->selection) {
+                    AnimIds anims = { { 12, 2, 7 } };
+                    this->sprites[i]->SetupAnim(anims.values[i], 1, 0);
+                    this->sprites[i]->SetFlag(1);
+                } else {
+                    delete this->sprites[i];
+                    this->sprites[i] = 0;
+                }
             }
         }
         ++this->ticks;
-        if (this->ticks>=20 && this->ticks<=39) {
-            this->sprites[this->selection]->x = interpolate(this->startX,320.0f,this->ticks-20,20.0f);
-            this->sprites[this->selection]->y = interpolate(this->startY,230.0f,this->ticks-20,20.0f);
+        if (this->ticks >= 20 && this->ticks <= 39) {
+            this->sprites[this->selection]->x = interpolate(this->startX, 320.0f, this->ticks - 20, 20.0f);
+            this->sprites[this->selection]->y = interpolate(this->startY, 230.0f, this->ticks - 20, 20.0f);
         }
-        if (this->ticks>110) {
-            AnimIds anims = {{ 11, 1, 6 }};
-            this->sprites[this->selection]->SetupAnim(anims.values[this->selection],1,0);
-            this->advance=1; this->count=1; FlowGuide_Close();
+        if (this->ticks > 110) {
+            AnimIds anims = { { 11, 1, 6 } };
+            this->sprites[this->selection]->SetupAnim(anims.values[this->selection], 1, 0);
+            this->advance = 1;
+            this->count = 1;
+            FlowGuide_Close();
         }
         break;
     case STATE_VS_EXIT:
         if (this->sprites[this->selection] && !this->sprites[this->selection]->AdvanceAnim(0.0165f)) {
-            delete this->sprites[this->selection]; this->sprites[this->selection]=0; --this->count;
+            delete this->sprites[this->selection];
+            this->sprites[this->selection] = 0;
+            --this->count;
         }
-        if (this->count==0) return this->result;
+        if (this->count == 0) {
+            return this->result;
+        }
         break;
     }
     return -1;

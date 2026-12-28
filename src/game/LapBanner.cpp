@@ -59,7 +59,7 @@ static inline void set_mtx_dirty(HSD_JObj *jobj) {
 }
 
 static inline void set_position_x(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = Object_GetRootJObj(obj);
+    HSD_JObj *jobj = obj->GetRootJObj();
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3B8, "jobj");
@@ -69,7 +69,7 @@ static inline void set_position_x(struct clNormal3D *obj, float v) {
 }
 
 static inline void set_position_y(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = Object_GetRootJObj(obj);
+    HSD_JObj *jobj = obj->GetRootJObj();
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3C6, "jobj");
@@ -79,7 +79,7 @@ static inline void set_position_y(struct clNormal3D *obj, float v) {
 }
 
 static inline void set_position_z(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = Object_GetRootJObj(obj);
+    HSD_JObj *jobj = obj->GetRootJObj();
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3D4, "jobj");
@@ -89,7 +89,7 @@ static inline void set_position_z(struct clNormal3D *obj, float v) {
 }
 
 static inline void set_rotation_y(struct clNormal3D *obj, float v) {
-    HSD_JObj *jobj = Object_GetRootJObj(obj);
+    HSD_JObj *jobj = obj->GetRootJObj();
 
     if (jobj == 0) {
         __assert("jobj.h", 0x2B8, "jobj");
@@ -123,9 +123,9 @@ FinalLapBanner::FinalLapBanner(void *drv)
     if (obj == 0) {
         return;
     }
-    clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
+    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
     Vec pos = { 0.8f, 0.8f, 0.8f };
-    HSD_JObjSetScale(Object_GetRootJObj(obj), &pos);
+    HSD_JObjSetScale(obj->GetRootJObj(), &pos);
     driver = (KartDriver *)drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
 }
 
@@ -159,7 +159,7 @@ int FinalLapBanner::UpdateAndDriveAnim() {
 
     advance_timer(this);
 
-    mtx = KartDriver_GetKartRootMtx(this->driver);
+    mtx = this->driver->GetKartRootMtx();
 
     set_position_x(this->obj, mtx[0][3]);
     set_position_y(this->obj, 28.0f + mtx[1][3]);
@@ -167,16 +167,16 @@ int FinalLapBanner::UpdateAndDriveAnim() {
 
     cobj = GetCourseScene3D();
     if (cobj != 0) {
-        CObj_GetEyePosition(cobj, &eye);
-        CObj_GetInterest(cobj, &at);
+        cobj->GetEyePosition(&eye);
+        cobj->GetInterest(&at);
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
         set_rotation_y(this->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
     }
 
-    clNormal3D_Exec(this->obj);
-    Object_DriveAnimMatrix(this->obj);
+    this->obj->Exec();
+    this->obj->DriveAnimMatrix();
     return 1;
 }
 
@@ -189,7 +189,7 @@ int FinalLapBanner::RenderIfActive() {
     if (this->active == 0) {
         return 0;
     }
-    Object_RenderJObjTree(obj, 7);
+    obj->RenderJObjTree(7);
     return 1;
 }
 
@@ -197,6 +197,6 @@ void FinalLapBanner::TriggerBannerAnim() {
 
     this->active = 1;
     this->timer = 0.0f;
-    clNormal3D_SetAnimLoop(this->obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
+    this->obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 150.0f);
     JyugemuReverseFlag::SetEnable(0);
 }

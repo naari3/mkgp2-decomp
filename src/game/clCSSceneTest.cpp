@@ -35,7 +35,6 @@ int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char 
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
-void PreviewModel_ClearLists();
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
 #include "game/CourseTables.h"

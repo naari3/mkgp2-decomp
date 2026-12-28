@@ -2,6 +2,7 @@
  * one float pool. -inline deferred emits the functions in reverse source
  * order, so PreviewModel (the later addresses) comes first. */
 #include "game/GameIds.h"
+#include "game/KartPreview.h"
 /* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
  * -inline deferred: the definitions are in reverse address order.
  * PreviewList's constructor is in game/PreviewListCtor.h, included before
@@ -29,12 +30,6 @@ extern "C" {
 #include "game/types/operator_new.h"
 
 #include "game/types/clCSModel.h"
-
-extern "C" {
-
-void PreviewModel_RenderLayer(int layer);
-void PreviewModel_RenderAll(void);
-}
 
 struct ListNodeBase {
     ListNodeBase *prev;
@@ -111,7 +106,6 @@ struct PreviewLists {
 
 extern "C" { PreviewLists *g_previewLists; }
 
-extern "C" int PreviewModel_InitLists(void);
 
 static inline void RenderRange(CIter first, const ListBase::iterator &last) {
     for (; first != last; ++first) {
@@ -324,7 +318,6 @@ struct HSD_JObj;
 extern "C" {
 
 #include "game/types/KartModelFiles.h"
-
 
 
 #include "game/types/str_fns.h"

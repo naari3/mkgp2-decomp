@@ -1,4 +1,3 @@
-/* ---- Backup.cpp ---- */
 /* The backup record (g_backupData, published as g_backupShadowCopy)
  * @ 0x80073F6C..0x8007593C: the PCB id to IP address table lookups, factory defaults, publishing, the card capture
  * stamp, the time attack records, the clear commands of the test mode, the
@@ -9,6 +8,7 @@
 
 extern "C" {
 #include "game/Backup.h"
+#include "game/PCBCheck.h"
 #include "triforce/acsocket.h"
 #include "game/Backup_GetMinutesSinceBoot_private.h"
 #include "game/types/CoinCounters.h"
@@ -71,7 +71,6 @@ extern void AmCoin_GetStats(CoinCounters *out);
 extern unsigned int wcslen(const wchar *s); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/PlayStats.h"
 #include "game/OperationClockState.h"
-extern unsigned char PcbSync_AlwaysZero_Stub(void);
 
 /* Applies the IP address of PCB `id` (0: this cabinet) to the network
  * interface. */

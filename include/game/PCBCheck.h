@@ -88,7 +88,12 @@ extern unsigned char g_pcbSyncReady;
 
 int BootPCBCheck_Exit(void);
 void DebugOverlay_DumpPcbState(void);
+int CommBroadcast_GetKartRankNibble(int);
+void CommBroadcast_SetKartLap(int kart, signed char lap);
+unsigned char CommBroadcast_GetKartLap(int kart);
 
+unsigned char PcbSync_AllKartsInValidSelectState(void);
+unsigned char PcbSync_AnyJoinedIsHost(void);
 #ifdef __cplusplus
 }
 #endif

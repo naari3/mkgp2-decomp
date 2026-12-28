@@ -5,12 +5,10 @@
  */
 #include "game/ItemClassTable.h"
 
-/* ---- ItemAliasTable_LookupSlotIndex ---- */
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
 
-/* ---- ItemTable_PopulateAliasedSlots ---- */
 /* ItemTable_PopulateAliasedSlots (0x800D76E8): copies the class entry of
  * each alias source into item ids 0x9F..0x114, then fills the fixed extra
  * slots 0x109..0x114 from their base items. */
