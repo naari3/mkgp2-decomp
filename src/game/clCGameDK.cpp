@@ -84,8 +84,6 @@ static const IconPos s_iconPos[8] = {
     { 520.0f, 421.25f }, { 450.0f, 419.25f }, { 485.0f, 421.25f }, { 515.0f, 419.25f },
     { 545.0f, 419.25f }, { 565.0f, 426.25f }, { 580.0f, 433.25f }, { 598.0f, 433.25f },
 };
-/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
- * type check retains the original RTTI-name pool order. */
 
 #include "game/types/Vec3c.h"
 #include "game/types/clInputInterface.h"
@@ -142,6 +140,8 @@ static inline KartDriver *NkGetRender(clCGameDK *self) {
 
 #include "game/JObjInline.h"
 
+/* Shows count shown (at most 99) in the counter's two digit icons, the tens
+ * blank below 10. */
 static inline void NkSetCounter(IconSet *icons, int shown) {
     if (shown > 99) {
         shown = 99;
@@ -156,6 +156,7 @@ static inline void NkSetCounter(IconSet *icons, int shown) {
     icons->icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
 }
 
+/* Slides the counter off to the right once it is leaving, and draws it. */
 static inline void NkUpdateIcons(IconSet *icons) {
     int i;
     if (icons->exiting != 0) {
@@ -210,9 +211,6 @@ class clItemBoxManager;
 class clDrawManager;
 
 
-/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
- * RTTI type check preserves the original name pool. */
-
 static inline int NkFindFreeShot(clCGameCoinBase *s) {
     int idx = 0;
     for (int i = 0; i < 6; i++) {
@@ -224,6 +222,7 @@ static inline int NkFindFreeShot(clCGameCoinBase *s) {
     return idx;
 }
 
+/* Throws a coin from pos with velocity dir, when card play is on. */
 static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
@@ -245,6 +244,8 @@ static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
     }
 }
 
+/* When the kart at pos knocks out a Koopa Troopa within radius, throws a
+ * coin from it, away from the kart and along the kart's velocity. */
 static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit, Vec &dir, Vec3c &vel) {
     if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
         self->car->GetVelocity(&vel);
@@ -274,7 +275,7 @@ clCGameDK::clCGameDK() {
     float speed;
 
     RaceGame_InitManagers();
-    input = new CourseEnvironment;
+    environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
@@ -327,6 +328,7 @@ clCGameDK::clCGameDK() {
 #include "game/RaceGameTeardown.h"
 #include "game/MtxTranslationInline.h"
 
+/* Frees everything the constructor made and the race managers. */
 clCGameDK::~clCGameDK() {
     if (g_raceSound != 0) {
         delete g_raceSound;
@@ -347,7 +349,7 @@ clCGameDK::~clCGameDK() {
     if (lights != 0) {
         ObjUnref(lights);
     }
-    delete input;
+    delete environment;
     delete icons;
     delete hud;
     NokoNoko_Shutdown();
@@ -405,7 +407,7 @@ int clCGameDK::Update() {
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
-    this->input->UpdateAndCullZones_Timed();
+    this->environment->UpdateAndCullZones_Timed();
     water->Update();
 
     mtx = car->GetDriver()->GetKartRootMtx();
@@ -527,6 +529,8 @@ int clCGameDK::Update() {
 
 #include "game/SceneDrawInline.h"
 
+/* Draws the course, the kart, the Koopa Troopas, the coins, the items, the
+ * water and effects, the HUD and the screen effects. */
 void clCGameDK::Draw() {
     if (active == 0) {
         return;
@@ -537,16 +541,16 @@ void clCGameDK::Draw() {
         Scene_DrawTransparentAndFog(&scene);
         car->Render(0);
         lakitu->RenderJObjIfWithinRange();
-        input->RenderObjects_Timed();
+        environment->RenderObjects_Timed();
         NokoNoko_Render();
         shots->Draw();
         teSingleton<clItemBoxManager>::GetInstance()->Draw();
-        input->RenderSubsystemPass2_Timed();
+        environment->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         water->Draw();
         DrawEffect_TickAndCull();
         DrawManager_FlushFrame();
-        input->RenderSubsystemPass4_Timed();
+        environment->RenderSubsystemPass4_Timed();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
