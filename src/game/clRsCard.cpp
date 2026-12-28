@@ -140,15 +140,20 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"
 }
-inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel), phase(PHASE_WAIT_START) {
+inline clRsCardT1::clRsCardT1() :
+    clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel),
+    phase(PHASE_WAIT_START) {
     PreloadResource(RES_BLANK);
     PreloadResource(0x72F);
     PreloadResource(RES_SEL_CARD_MARIO);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     message->showBg = 1;
     message->autoClose = 0;
-    if (CardSession_IsRwDone() == 1) message.get()->SetLayout(FLOWMSG_TAKE_CARD);
-    else message.get()->SetLayout(FLOWMSG_SAVING);
+    if (CardSession_IsRwDone() == 1) {
+        message.get()->SetLayout(FLOWMSG_TAKE_CARD);
+    } else {
+        message.get()->SetLayout(FLOWMSG_SAVING);
+    }
     CardSession_AbortForService();
     CardSession_Start(1);
     CardSession_RequestEject();
@@ -189,7 +194,9 @@ extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM }
 };
 
-clRsCardT1::~clRsCardT1() { list->KillAll(); }
+clRsCardT1::~clRsCardT1() {
+    list->KillAll();
+}
 
 inline void clRsCardT1::SetError(int error) {
     switch (error) {
@@ -289,10 +296,16 @@ void clRsCardT1::Update() {
     InputState *input = MenuInput_Get();
     switch (this->phase) {
     case PHASE_WAIT_START:
-        if (!CardSession_IsRwStarted()) DebugPrintf("clRsCardT1::run Wait card printer\n");
-        else { DebugPrintf("clRsCardT1::run Card printer is ok\n"); this->phase = PHASE_PRINT; }
+        if (!CardSession_IsRwStarted()) {
+            DebugPrintf("clRsCardT1::run Wait card printer\n");
+        } else {
+            DebugPrintf("clRsCardT1::run Card printer is ok\n");
+            this->phase = PHASE_PRINT;
+        }
         break;
-    case PHASE_PRINT: CheckErrors(); break;
+    case PHASE_PRINT:
+        CheckErrors();
+        break;
     case PHASE_WAIT_EJECT:
         if (card_rw_get_substate() == CARDCMD_DONE) {
             this->message->Close();
@@ -313,7 +326,10 @@ void clRsCardT1::Update() {
                 this->message.get()->SetLayout(FLOWMSG_RENEW_DUE);
                 this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                 this->phase = PHASE_NO_PLAYS;
-            } else { this->message->Close(); this->phase = PHASE_CLOSE; }
+            } else {
+                this->message->Close();
+                this->phase = PHASE_CLOSE;
+            }
         }
         break;
     case PHASE_NO_PLAYS:
@@ -324,9 +340,14 @@ void clRsCardT1::Update() {
         }
         break;
     case PHASE_CLOSE:
-        if (this->message->state == 0) { this->finishState = 1; this->phase = PHASE_ERROR; }
+        if (this->message->state == 0) {
+            this->finishState = 1;
+            this->phase = PHASE_ERROR;
+        }
         break;
-    case PHASE_ERROR: DrawError(); break;
+    case PHASE_ERROR:
+        DrawError();
+        break;
     }
     this->message->Update(0);
 }
@@ -335,9 +356,12 @@ void clRsCardT1::Draw() {
     this->message->Draw();
 }
 
-clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
-    state(STATE_INITIAL), selection(0), name(0), message(new FlowPanel), entry(0) {
-    if (MenuInput_Get()) SetInput(1);
+clRsCard::clRsCard() :
+    list(new clMnTaskManager), fader(new clIntCounter), state(STATE_INITIAL), selection(0), name(0),
+    message(new FlowPanel), entry(0) {
+    if (MenuInput_Get()) {
+        SetInput(1);
+    }
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new NameEntry(IsAsciiKeyboard());
     message->showBg = 1;
@@ -345,14 +369,20 @@ clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
 }
 
 clRsCard::~clRsCard() {
-    if (MenuInput_Get()) SetInput(0);
+    if (MenuInput_Get()) {
+        SetInput(0);
+    }
     delete name;
     list->KillAll();
 }
 
-extern "C" struct clSceneInterface *clRsCard_Create() { return new clRsCard; }
+extern "C" struct clSceneInterface *clRsCard_Create() {
+    return new clRsCard;
+}
 
-void clRsCard::Destroy() { delete this; }
+void clRsCard::Destroy() {
+    delete this;
+}
 
 void clRsCard::Initial() {
     if (!Sci2Card_IsCardInReader()) {
@@ -373,8 +403,9 @@ void clRsCard::Initial() {
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = STATE_SELECT;
         }
-    } else if ((int)g_playerData.cardState != CARDVER_CURRENT) this->state = STATE_RECEIPT;
-    else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
+    } else if ((int)g_playerData.cardState != CARDVER_CURRENT) {
+        this->state = STATE_RECEIPT;
+    } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         if (Sci2Card_GetReceiptTestFlag()) {
             FlowSceneList *list = this->list.get();
             list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
@@ -398,19 +429,27 @@ void clRsCard::Select() {
         this->selection = dynamic_cast<clMnCardT01 *>(task)->cursor;
         int result = dynamic_cast<clMnCardT01 *>(task)->timer;
         task = this->list->Find(TASK_TIMER);
-        if (task) SetTaskTimer(task, result);
+        if (task) {
+            SetTaskTimer(task, result);
+        }
     } else {
         task = this->list->Find(TASK_HANDLE);
-        if (task) CloseHandleTask(task);
+        if (task) {
+            CloseHandleTask(task);
+        }
         clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
-        if (task) ClosePedalTask(task);
+        if (task) {
+            ClosePedalTask(task);
+        }
         clMnTaskManager_Kill(this->list.get(), TASK_SELECT);
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {
             this->state = STATE_NAME;
             ItemDisplay_GetOrCreate()->Start(0x1AD8);
-        } else this->state = STATE_CLOSE;
+        } else {
+            this->state = STATE_CLOSE;
+        }
     }
 }
 
@@ -432,13 +471,19 @@ void clRsCard::Result() {
         this->selection = dynamic_cast<clMnCardRenew *>(task)->cursor;
         int result = dynamic_cast<clMnCardRenew *>(task)->timer;
         task = this->list->Find(TASK_TIMER);
-        if (task) SetTaskTimer(task, result);
+        if (task) {
+            SetTaskTimer(task, result);
+        }
     } else {
         task = this->list->Find(TASK_HANDLE);
-        if (task) CloseHandleTask(task);
+        if (task) {
+            CloseHandleTask(task);
+        }
         clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
-        if (task) ClosePedalTask(task);
+        if (task) {
+            ClosePedalTask(task);
+        }
         if (this->selection == 0) {
             FlowSceneList *list = this->list.get();
             list->Add(new clRsCardT1, 0);
@@ -456,7 +501,9 @@ void clRsCard::Result() {
 }
 
 void clRsCard::Receipt() {
-    if (!this->entry) this->entry = new CardEntry(1);
+    if (!this->entry) {
+        this->entry = new CardEntry(1);
+    }
     this->entry->Update();
     if (this->entry->IsDone() == 1) {
         if (this->entry->ok == 1) {
@@ -466,13 +513,17 @@ void clRsCard::Receipt() {
                 if (Sci2Card_GetReceiptTestFlag()) {
                     this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                     this->state = STATE_NOTICE;
-                } else this->state = STATE_RENEW;
+                } else {
+                    this->state = STATE_RENEW;
+                }
             } else {
                 FlowSceneList *list = this->list.get();
                 list->Add(new clRsCardT1, 0);
                 this->state = STATE_PRINT;
             }
-        } else this->state = STATE_CLOSE;
+        } else {
+            this->state = STATE_CLOSE;
+        }
         delete this->entry;
         this->entry = 0;
     }
@@ -482,7 +533,9 @@ void clRsCard::Update() {
     if (!this->done) {
         InputState *input = MenuInput_Get();
         switch (this->state) {
-        case STATE_INITIAL: Initial(); break;
+        case STATE_INITIAL:
+            Initial();
+            break;
         case STATE_NOTICE:
             this->fader->Step();
             if (this->fader->Done() || input->held == 1) {
@@ -490,18 +543,32 @@ void clRsCard::Update() {
                 this->state = STATE_CLOSE;
             }
             break;
-        case STATE_SELECT: Select(); break;
-        case STATE_NAME: Name(); break;
-        case STATE_RENEW: Result(); break;
-        case STATE_PRINT:
-            if (!this->list->Find(TASK_PRINT)) this->state = STATE_CLOSE;
+        case STATE_SELECT:
+            Select();
             break;
-        case STATE_RECEIPT: Receipt(); break;
+        case STATE_NAME:
+            Name();
+            break;
+        case STATE_RENEW:
+            Result();
+            break;
+        case STATE_PRINT:
+            if (!this->list->Find(TASK_PRINT)) {
+                this->state = STATE_CLOSE;
+            }
+            break;
+        case STATE_RECEIPT:
+            Receipt();
+            break;
         case STATE_CLOSE: {
             clMnTaskInterface *task = this->list->Find(TASK_HANDLE);
-            if (task) CloseHandleTask(task);
+            if (task) {
+                CloseHandleTask(task);
+            }
             task = this->list->Find(TASK_PEDAL);
-            if (task) ClosePedalTask(task);
+            if (task) {
+                ClosePedalTask(task);
+            }
             clMnTaskManager_Kill(this->list.get(), TASK_TIMER);
             this->state = STATE_CLOSING;
             ItemDisplay_GetOrCreate()->Hide();
@@ -515,14 +582,18 @@ void clRsCard::Update() {
             break;
         }
         this->list->Update();
-        if (this->entry) this->entry->Draw();
+        if (this->entry) {
+            this->entry->Draw();
+        }
         this->message->Update(0);
     }
 }
 
 void clRsCard::Draw() {
     if (!this->done) {
-        if (this->state == STATE_NAME) this->name->Draw();
+        if (this->state == STATE_NAME) {
+            this->name->Draw();
+        }
         this->list->Draw();
         this->message->Draw();
         HSD_StateInvalidate(-1);

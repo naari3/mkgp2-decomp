@@ -50,7 +50,6 @@ static const Obj987Position sLongPositions[4] = {
 };
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 
-
 clWCYukinko::clWCYukinko() {
     int i;
     const char *resource;
@@ -66,22 +65,36 @@ clWCYukinko::clWCYukinko() {
     resource = 0;
     if (g_longRoundFlag == 0) {
         switch (g_courseVariantIdx) {
-        case 0: resource = "map_chara_yukinko_short_A.dat"; break;
-        case 1: resource = "map_chara_yukinko_short_B.dat"; break;
-        case 2: resource = "map_chara_yukinko_short_C.dat"; break;
+        case 0:
+            resource = "map_chara_yukinko_short_A.dat";
+            break;
+        case 1:
+            resource = "map_chara_yukinko_short_B.dat";
+            break;
+        case 2:
+            resource = "map_chara_yukinko_short_C.dat";
+            break;
         }
         positions = sShortPositions;
         count = 2;
     } else {
         switch (g_courseVariantIdx) {
-        case 0: resource = "map_chara_yukinko_long_A.dat"; break;
-        case 1: resource = "map_chara_yukinko_long_B.dat"; break;
-        case 2: resource = "map_chara_yukinko_long_C.dat"; break;
+        case 0:
+            resource = "map_chara_yukinko_long_A.dat";
+            break;
+        case 1:
+            resource = "map_chara_yukinko_long_B.dat";
+            break;
+        case 2:
+            resource = "map_chara_yukinko_long_C.dat";
+            break;
         }
         positions = sLongPositions;
         count = 4;
     }
-    if (resource == 0 || positions == 0 || count <= 0) return;
+    if (resource == 0 || positions == 0 || count <= 0) {
+        return;
+    }
     items = (YukinkoEntry *)AllocArray(count * sizeof(YukinkoEntry));
     for (i = 0; i < count; i++) {
         items[i].model = new clNormal3D(resource, 0);
@@ -94,7 +107,9 @@ clWCYukinko::clWCYukinko() {
     }
     model = new clNormal3D("ef_snowmark.dat", 1);
     particles = (YukinkoParticle *)AllocArray(60 * sizeof(YukinkoParticle));
-    for (i = 0; i < 60; i++) particles[i].alpha = -1.0f;
+    for (i = 0; i < 60; i++) {
+        particles[i].alpha = -1.0f;
+    }
 }
 
 clWCYukinko::~clWCYukinko() {
@@ -112,29 +127,41 @@ clWCYukinko::~clWCYukinko() {
 }
 
 static inline float NextScale(Owner *o) {
-    if (o->scaleIndex >= 48) o->scaleIndex = 0;
+    if (o->scaleIndex >= 48) {
+        o->scaleIndex = 0;
+    }
     return g_randTable48[o->scaleIndex++];
 }
 static inline float NextVelocity(Owner *o) {
-    if (o->velocityIndex >= 64) o->velocityIndex = 0;
+    if (o->velocityIndex >= 64) {
+        o->velocityIndex = 0;
+    }
     return g_randTable64[o->velocityIndex++];
 }
 static inline float NextDelay(Owner *o) {
-    if (o->delayIndex >= 64) o->delayIndex = 0;
+    if (o->delayIndex >= 64) {
+        o->delayIndex = 0;
+    }
     return g_randTable64[o->delayIndex++];
 }
 static inline YukinkoParticle *FindFree(Owner *o) {
     int i;
     for (i = 0; i < 60; i++) {
-        if (-1.0f == o->particles[i].alpha) return &o->particles[i];
+        if (-1.0f == o->particles[i].alpha) {
+            return &o->particles[i];
+        }
     }
     return 0;
 }
 #include "game/JObjInline.h"
 
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
-    if (j == 0) __assert("jobj.h", 0x47C, "jobj");
-    if (j != 0 && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
+    if (j == 0) {
+        __assert("jobj.h", 0x47C, "jobj");
+    }
+    if (j != 0 && HSD_JObjMtxIsDirty(j)) {
+        HSD_JObjSetupMatrixSub(j);
+    }
     p->pos.x = j->mtx[0][3];
     p->pos.y = j->mtx[1][3];
     p->pos.z = j->mtx[2][3];
@@ -158,17 +185,19 @@ static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->velocity.z = 10.0f;
 }
 static inline void UpdateParticle(YukinkoParticle *p) {
-            if (-1.0f != p->alpha) {
-                p->pos.x += p->xAxis.x * p->velocity.x + p->yAxis.x * p->velocity.y + p->zAxis.x * p->velocity.z;
-                p->pos.y += p->xAxis.y * p->velocity.x + p->yAxis.y * p->velocity.y + p->zAxis.y * p->velocity.z;
-                p->pos.z += p->xAxis.z * p->velocity.x + p->yAxis.z * p->velocity.y + p->zAxis.z * p->velocity.z;
-                p->scale += p->growth;
-                p->velocity.z -= 0.2f;
-                if (p->velocity.z < 5.0f) {
-                    p->alpha = 0.2f * p->velocity.z;
-                    if (p->velocity.z < 0.0f) p->alpha = -1.0f;
-                }
+    if (-1.0f != p->alpha) {
+        p->pos.x += p->xAxis.x * p->velocity.x + p->yAxis.x * p->velocity.y + p->zAxis.x * p->velocity.z;
+        p->pos.y += p->xAxis.y * p->velocity.x + p->yAxis.y * p->velocity.y + p->zAxis.y * p->velocity.z;
+        p->pos.z += p->xAxis.z * p->velocity.x + p->yAxis.z * p->velocity.y + p->zAxis.z * p->velocity.z;
+        p->scale += p->growth;
+        p->velocity.z -= 0.2f;
+        if (p->velocity.z < 5.0f) {
+            p->alpha = 0.2f * p->velocity.z;
+            if (p->velocity.z < 0.0f) {
+                p->alpha = -1.0f;
             }
+        }
+    }
 }
 void clWCYukinko::Update() {
     YukinkoParticle *p;
@@ -179,7 +208,7 @@ void clWCYukinko::Update() {
     if (count != 0) {
         GetCourseScene3D()->GetEyePosition(&eye);
         nearestDist = -1.0f;
-        Vec nearest = {0.0f, 0.0f, 0.0f};
+        Vec nearest = { 0.0f, 0.0f, 0.0f };
         for (i = 0; i < count; i++) {
             entry = &items[i];
             entry->model->GetJObjPositionVec(&pos);
@@ -187,20 +216,28 @@ void clWCYukinko::Update() {
             distance = PSVECSquareMag(&diff);
             if (nearestDist < 0.0f || distance < nearestDist) {
                 nearestDist = distance;
-                nearest.x = pos.x; nearest.y = pos.y; nearest.z = pos.z;
+                nearest.x = pos.x;
+                nearest.y = pos.y;
+                nearest.z = pos.z;
             }
-            if (entry->scrollJoint != 0) JObjTree_TranslateTObjs(entry->scrollJoint, 0.0f, 0.1f);
+            if (entry->scrollJoint != 0) {
+                JObjTree_TranslateTObjs(entry->scrollJoint, 0.0f, 0.1f);
+            }
             if (entry->delay != 0) {
                 entry->delay--;
             } else {
                 if (entry->sourceJoint != 0 && distance < 2250000.0f) {
                     p = FindFree(this);
-                    if (p != 0) Spawn(this, p, entry->sourceJoint);
+                    if (p != 0) {
+                        Spawn(this, p, entry->sourceJoint);
+                    }
                 }
                 entry->delay = (int)(5.0f * NextDelay(this)) + 2;
             }
         }
-        if (!SoundMgr_IsActive(0x2D)) SoundMgr_PlaySE(0x2D);
+        if (!SoundMgr_IsActive(0x2D)) {
+            SoundMgr_PlaySE(0x2D);
+        }
         SoundMgr_SetPos(0x2D, &nearest);
         for (i = 0; i < 60; i++) {
             UpdateParticle(&particles[i]);
@@ -208,27 +245,27 @@ void clWCYukinko::Update() {
     }
 }
 
-static inline void DrawParticles(Owner *o, float (*view)[4], int& i) {
+static inline void DrawParticles(Owner *o, float (*view)[4], int &i) {
     YukinkoParticle *p;
-        GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);
-        Mtx m;
-        for (i = 0; i < 60; i++) {
-            p = &o->particles[i];
-            if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
-                PSMTXScale(m, p->scale, p->scale, p->scale);
-                PSMTXConcat(m, view, m);
-                m[0][3] = p->pos.x;
-                m[1][3] = p->pos.y;
-                m[2][3] = p->pos.z;
-                o->model->SetColorAlphaOnly(p->alpha, 0);
-                ch.PushTransform(m);
-            }
+    GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);
+    Mtx m;
+    for (i = 0; i < 60; i++) {
+        p = &o->particles[i];
+        if (-1.0f != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
+            PSMTXScale(m, p->scale, p->scale, p->scale);
+            PSMTXConcat(m, view, m);
+            m[0][3] = p->pos.x;
+            m[1][3] = p->pos.y;
+            m[2][3] = p->pos.z;
+            o->model->SetColorAlphaOnly(p->alpha, 0);
+            ch.PushTransform(m);
         }
+    }
 }
 
 void clWCYukinko::Draw() {
     int i;
-    float (*view)[4];
+    float(*view)[4];
     YukinkoEntry *items;
     Vec pos;
     Vec projected;

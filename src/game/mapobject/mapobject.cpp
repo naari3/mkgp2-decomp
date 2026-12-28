@@ -391,17 +391,27 @@ void clModel::Update() {
 }
 
 clModelMgr::~clModelMgr() {
-    if (groups) delete groups;
+    if (groups) {
+        delete groups;
+    }
 }
 
 inline clModel::~clModel() {
-    if (next) delete next;
+    if (next) {
+        delete next;
+    }
 }
 
 clModelGroup::~clModelGroup() {
-    if (next) delete next;
-    if (models) delete models;
-    if (obj) delete obj;
+    if (next) {
+        delete next;
+    }
+    if (models) {
+        delete models;
+    }
+    if (obj) {
+        delete obj;
+    }
 }
 
 /* Course map objects: which models each course loads (clModelMgr), and the
@@ -1487,7 +1497,6 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
     { 0, 0 }
 };
 
-
 clModelMgr::clModelMgr(void *model) {
     const ModelEntry *e;
     float scale;
@@ -1717,7 +1726,6 @@ void clModelGroup::Append(clModelGroup *node) {
     }
 }
 
-
 extern "C" void clModel_ListAppend(clModel *, clModel *);
 
 clModelGroup::clModelGroup(ModelEntry *entry) {
@@ -1726,18 +1734,32 @@ clModelGroup::clModelGroup(ModelEntry *entry) {
     obj = 0;
     obj = new clNormal3D(entry->desc, 0);
     obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    for (int i = 0; ; i++) {
-        ModelDef *d = (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */
-        if (d->type == MODEL_END) break;
+    for (int i = 0;; i++) {
+        ModelDef *d =
+            (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */
+        if (d->type == MODEL_END) {
+            break;
+        }
         clModel *m;
         switch (d->type) {
-        case MODEL_POS: m = new clModelP(obj, d); break;
-        case MODEL_POS_ROT: m = new clModelPR(obj, d); break;
-        case MODEL_PATH: m = new clModelM(obj, d); break;
-        default: m = new clModel(obj, d); break;
+        case MODEL_POS:
+            m = new clModelP(obj, d);
+            break;
+        case MODEL_POS_ROT:
+            m = new clModelPR(obj, d);
+            break;
+        case MODEL_PATH:
+            m = new clModelM(obj, d);
+            break;
+        default:
+            m = new clModel(obj, d);
+            break;
         }
-        if (models) clModel_ListAppend(models, m);
-        else models = m;
+        if (models) {
+            clModel_ListAppend(models, m);
+        } else {
+            models = m;
+        }
     }
 }
 

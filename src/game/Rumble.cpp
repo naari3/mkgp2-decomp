@@ -58,13 +58,25 @@ static inline void RumbleApply(RumbleState *r) {
         StatusOutput_Update(clButtonLamp_GetInstance());
     } else {
         unsigned char on = 0, off = 0;
-        if (r->out[0]) on |= 4;
-        if (!r->out[0]) off |= 4;
-        if (r->out[1]) on |= 8;
-        if (!r->out[1]) off |= 8;
+        if (r->out[0]) {
+            on |= 4;
+        }
+        if (!r->out[0]) {
+            off |= 4;
+        }
+        if (r->out[1]) {
+            on |= 8;
+        }
+        if (!r->out[1]) {
+            off |= 8;
+        }
         if (StrPcb_GetInstance()) {
-            if (on) StrPcb_GetInstance()->SetStatusBits(on, 0);
-            if (off) StrPcb_GetInstance()->ClearStatusBits(off);
+            if (on) {
+                StrPcb_GetInstance()->SetStatusBits(on, 0);
+            }
+            if (off) {
+                StrPcb_GetInstance()->ClearStatusBits(off);
+            }
         }
     }
 }
@@ -74,7 +86,9 @@ inline RumbleState::~RumbleState() {
     out[1] = base[1];
     RumbleApply(this);
 }
-inline void RumbleState::operator delete(void *p) { MemoryManager_TimedFree(p); }
+inline void RumbleState::operator delete(void *p) {
+    MemoryManager_TimedFree(p);
+}
 
 static inline void Rumble_Tick(RumbleState *r) {
     int ch;
@@ -82,22 +96,41 @@ static inline void Rumble_Tick(RumbleState *r) {
      * 2026-12-25): the cursor is the original's. */
     for (ch = 0; ch < 2; ++ch) {
         switch (r->mode[ch]) {
-        case 1: r->out[ch] = !r->out[ch]; r->mode[ch] = 0; break;
-        case 2: if (r->timer[ch] % 10 == 0) r->out[ch] = !r->out[ch]; break;
-        case 3: if (r->timer[ch] % 4 == 0) r->out[ch] = !r->out[ch]; break;
-        case 4: r->out[ch] = !r->out[ch]; break;
-        default: r->out[ch] = r->base[ch]; break;
+        case 1:
+            r->out[ch] = !r->out[ch];
+            r->mode[ch] = 0;
+            break;
+        case 2:
+            if (r->timer[ch] % 10 == 0) {
+                r->out[ch] = !r->out[ch];
+            }
+            break;
+        case 3:
+            if (r->timer[ch] % 4 == 0) {
+                r->out[ch] = !r->out[ch];
+            }
+            break;
+        case 4:
+            r->out[ch] = !r->out[ch];
+            break;
+        default:
+            r->out[ch] = r->base[ch];
+            break;
         }
         if (r->mode[ch]) {
             ++r->timer[ch];
-            if (r->duration[ch] >= 0 && r->timer[ch] >= r->duration[ch]) r->mode[ch] = 0;
+            if (r->duration[ch] >= 0 && r->timer[ch] >= r->duration[ch]) {
+                r->mode[ch] = 0;
+            }
         }
     }
     RumbleApply(r);
 }
 
 extern "C" void RumbleUpdate(void) {
-    if (g_rumble) Rumble_Tick(g_rumble);
+    if (g_rumble) {
+        Rumble_Tick(g_rumble);
+    }
 }
 
 extern "C" void DestroyRumbleController(void) {

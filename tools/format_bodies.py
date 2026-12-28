@@ -14,6 +14,7 @@ CFG = """BasedOnStyle: LLVM
 IndentWidth: 4
 ColumnLimit: 110
 SortIncludes: Never
+SortUsingDeclarations: Never
 IncludeBlocks: Preserve
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortBlocksOnASingleLine: Never

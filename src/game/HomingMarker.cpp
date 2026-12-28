@@ -94,8 +94,8 @@ int g_homingSharedEffectRefs;
 float ClampFloat(float, float, float);
 }
 
-static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, G2DSprite *slot, float x, float y, int mode,
-                             int blend) {
+static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, G2DSprite *slot, float x, float y,
+                               int mode, int blend) {
     if (sub->on) {
         float rot = sub->rot;
         int o = kMarkerSlots[k].obj;
@@ -105,9 +105,9 @@ static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, G2DSprite *
             slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
             slot->SetAngle(rot);
             slot->SetRGBA((int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
-                        (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
-                        (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
-                        (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
+                          (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
+                          (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
+                          (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
             slot->drawMode = mode;
             slot->SetBlend(4, blend);
             fx->objs[o]->DrawAtZ(slot, -1.0f);
@@ -128,9 +128,9 @@ static inline void DrawLayer(SharedEffect *fx, RefSub *sub, int k, int si, float
             slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
             slot->SetAngle(rot);
             slot->SetRGBA((int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
-                        (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
-                        (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
-                        (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
+                          (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
+                          (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
+                          (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
             fx->slots[si].drawMode = mode;
             slot->SetBlend(4, blend);
             fx->objs[o]->DrawAtZ(slot, -1.0f);
@@ -221,16 +221,29 @@ inline void RefSub::ApproachSize(float size, float t) {
     sx = Approach(sx, size, t);
     sy = Approach(sy, size, t);
 }
-inline void RefSub::SetScalar(const float &scale, float rotation, float red, float green, float blue, float alpha) {
-    on = 1; sy = scale; sx = scale; rot = rotation;
-    color[0] = red; color[1] = green; color[2] = blue; color[3] = alpha;
+inline void RefSub::SetScalar(const float &scale, float rotation, float red, float green, float blue,
+                              float alpha) {
+    on = 1;
+    sy = scale;
+    sx = scale;
+    rot = rotation;
+    color[0] = red;
+    color[1] = green;
+    color[2] = blue;
+    color[3] = alpha;
 }
 inline void RefSub::Set(float scale, float rotation, const float *rgb, float alpha) {
     SetScalar(scale, rotation, rgb[0], rgb[1], rgb[2], alpha);
 }
 inline void RefSub::SetRGBA(float scale, float rotation, const float *rgba) {
-    on = 1; sy = scale; sx = scale; rot = rotation;
-    color[0] = rgba[0]; color[1] = rgba[1]; color[2] = rgba[2]; color[3] = rgba[3];
+    on = 1;
+    sy = scale;
+    sx = scale;
+    rot = rotation;
+    color[0] = rgba[0];
+    color[1] = rgba[1];
+    color[2] = rgba[2];
+    color[3] = rgba[3];
 }
 inline void RefSub::Fade(float scale, float rotation, const float *rgb, float t) {
     ApproachSize(scale, t);
@@ -240,7 +253,8 @@ inline void RefSub::Fade(float scale, float rotation, const float *rgb, float t)
     color[2] = Interpolate(color[2], rgb[2], t);
     color[3] += -color[3] * t;
 }
-inline void RefSub::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t, float alpha) {
+inline void RefSub::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t,
+                                    float alpha) {
     float blue = Interpolate(a[2], b[2], t);
     float green = Interpolate(a[1], b[1], t);
     on = 1;
@@ -264,15 +278,22 @@ float WrapFloat(float, float, float);
 }
 extern const float kColorCyan[4], kColorWhite[4], kColorRed[4];
 
-static inline float Clamp(float v) { return ClampFloat(v, 0.0f, 1.0f); }
+static inline float Clamp(float v) {
+    return ClampFloat(v, 0.0f, 1.0f);
+}
 static inline float Pulse(float v) {
     v = WrapFloat(v, 0.0f, 10.0f);
-    if (v >= 5.0f) v = 1.0f - (v - 5.0f) / 5.0f;
-    else v = v / 5.0f;
+    if (v >= 5.0f) {
+        v = 1.0f - (v - 5.0f) / 5.0f;
+    } else {
+        v = v / 5.0f;
+    }
     return v;
 }
 void SharedRef::Update() {
-    if (id == PHASE_OFF) return;
+    if (id == PHASE_OFF) {
+        return;
+    }
     switch (id) {
     case PHASE_APPEAR: {
         if (this->t < 10.0f) {
@@ -286,23 +307,37 @@ void SharedRef::Update() {
             subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
             subs[2].Set(22.0f * t + 42.0f, 0.0f, kColorWhite, 1.0f - t);
         }
-        subs[3].on = 0; subs[4].on = 0;
-        if (++this->t >= 15.0f) { this->t = 0.0f; id = PHASE_SEARCH; }
+        subs[3].on = 0;
+        subs[4].on = 0;
+        if (++this->t >= 15.0f) {
+            this->t = 0.0f;
+            id = PHASE_SEARCH;
+        }
         break;
     }
     case PHASE_SEARCH: {
         float t = Pulse(this->t);
         subs[0].Set(32.0f, 0.0f, kColorCyan, t);
         subs[1].Set(42.0f, 0.0f, kColorCyan, 1.0f);
-        subs[2].on = 0; subs[3].on = 0; subs[4].on = 0;
-        if (++this->t >= 30.0f) { if (active) id = PHASE_LOCKING; this->t = 0.0f; }
+        subs[2].on = 0;
+        subs[3].on = 0;
+        subs[4].on = 0;
+        if (++this->t >= 30.0f) {
+            if (active) {
+                id = PHASE_LOCKING;
+            }
+            this->t = 0.0f;
+        }
         break;
     }
     case PHASE_LOCKING: {
         if (this->t < 15.0f) {
             float t = WrapFloat(this->t, 0.0f, 10.0f);
-            if (t >= 5.0f) t = 1.0f - (t - 5.0f) / 5.0f;
-            else t = t / 5.0f;
+            if (t >= 5.0f) {
+                t = 1.0f - (t - 5.0f) / 5.0f;
+            } else {
+                t = t / 5.0f;
+            }
             subs[0].Set(32.0f, 0.0f, kColorCyan, t);
             subs[1].Set(42.0f, 0.0f, kColorCyan, t);
             subs[2].on = 0;
@@ -322,10 +357,16 @@ void SharedRef::Update() {
         }
         if (this->t >= 2.0f) {
             float t = 1.0f - Clamp((this->t - 2.0f) / 20.0f);
-            if (t > 0.0f) subs[4].Set(800.0f * t, 0.7853982f * t, kColorRed, t);
-            else subs[4].on = 0;
+            if (t > 0.0f) {
+                subs[4].Set(800.0f * t, 0.7853982f * t, kColorRed, t);
+            } else {
+                subs[4].on = 0;
+            }
         }
-        if (++this->t >= 30.0f) { id = PHASE_LOCKED; this->t = 0.0f; }
+        if (++this->t >= 30.0f) {
+            id = PHASE_LOCKED;
+            this->t = 0.0f;
+        }
         break;
     }
     case PHASE_LOCKED: {
@@ -340,23 +381,32 @@ void SharedRef::Update() {
         subs[1].Set(120.0f, 0.0f, kColorRed, 1.0f);
         t = WrapFloat(this->t, 0.0f, 15.0f);
         subs[2].SetRGBA(-30.0f * Clamp(t / 10.0f) + 150.0f, 0.0f, kColorWhite);
-        if (t < 7.0f) subs[2].color[3] = 1.0f;
-        else {
+        if (t < 7.0f) {
+            subs[2].color[3] = 1.0f;
+        } else {
             float phase = t - 7.0f;
             phase *= 0.5f;
             subs[2].color[3] = 1.0f - Clamp(phase);
         }
         subs[3].on = 1;
-        subs[3].sy = 56.0f; subs[3].sx = 56.0f;
+        subs[3].sy = 56.0f;
+        subs[3].sx = 56.0f;
         t = WrapFloat(this->t, 0.0f, 30.0f) / 30.0f;
         subs[3].rot = 0.7853982f * t;
-        subs[3].color[0] = kColorRed[0]; subs[3].color[1] = kColorRed[1];
-        subs[3].color[2] = kColorRed[2]; subs[3].color[3] = kColorRed[3];
+        subs[3].color[0] = kColorRed[0];
+        subs[3].color[1] = kColorRed[1];
+        subs[3].color[2] = kColorRed[2];
+        subs[3].color[3] = kColorRed[3];
         t = WrapFloat(this->t, 0.0f, 30.0f);
-        if (t < 15.0f) subs[3].color[3] = 1.0f - Clamp(t / 15.0f);
-        else subs[3].color[3] = Clamp((t - 15.0f) / 15.0f);
+        if (t < 15.0f) {
+            subs[3].color[3] = 1.0f - Clamp(t / 15.0f);
+        } else {
+            subs[3].color[3] = Clamp((t - 15.0f) / 15.0f);
+        }
         subs[4].on = 0;
-        if (++this->t >= 60.0f) this->t = 0.0f;
+        if (++this->t >= 60.0f) {
+            this->t = 0.0f;
+        }
         break;
     }
     case PHASE_RELEASE: {
@@ -365,13 +415,18 @@ void SharedRef::Update() {
         subs[1].Blend(42.0f, 0.0f, kColorCyan, 1.0f, t);
         subs[3].ApproachSize(300.0f, t);
         subs[3].rot += (0.87266463f - subs[3].rot) * t;
-        subs[3].color[0] = kColorRed[0]; subs[3].color[1] = kColorRed[1];
-        subs[3].color[2] = kColorRed[2]; subs[3].color[3] = kColorRed[3];
+        subs[3].color[0] = kColorRed[0];
+        subs[3].color[1] = kColorRed[1];
+        subs[3].color[2] = kColorRed[2];
+        subs[3].color[3] = kColorRed[3];
         subs[3].color[3] += -subs[3].color[3] * t;
         t = Clamp(this->t / 5.0f);
         subs[2].Fade(120.0f, 0.0f, kColorWhite, t);
         subs[4].on = 0;
-        if (++this->t >= 10.0f) { id = PHASE_SEARCH; this->t = 0.0f; }
+        if (++this->t >= 10.0f) {
+            id = PHASE_SEARCH;
+            this->t = 0.0f;
+        }
         break;
     }
     }
@@ -503,7 +558,7 @@ void HomingMarker::Update() {
 
     scene = GetCourseScene3D();
     if (scene && this->kart) {
-        float (*m)[4] = this->kart->GetKartRootMtx();
+        float(*m)[4] = this->kart->GetKartRootMtx();
 
         this->target.x = m[0][3];
         this->target.y = m[1][3];
@@ -511,8 +566,8 @@ void HomingMarker::Update() {
         this->target.x = 5.0f * m[0][1] + this->target.x;
         this->target.y = 5.0f * m[1][1] + this->target.y;
         this->target.z = 5.0f * m[2][1] + this->target.z;
-        scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth,
-                          this->target.x, this->target.y, this->target.z);
+        scene->ProjectPoint(&this->target.x, &this->target.y, &this->target.z, &depth, this->target.x,
+                            this->target.y, this->target.z);
     }
     state = this->ref->id;
     switch (state) {
