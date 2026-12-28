@@ -10,6 +10,7 @@
  * and only ~Quatc, generated early, opens this header's .text there. */
 struct Quatc {
     float x, y, z, w;
+    void Set(float px, float py, float pz, float pw) { x = px; y = py; z = pz; w = pw; }
     Quatc() { x = y = z = w = 0.0f; }
     ~Quatc() {}
     void SetAxisAngle(const Vec &axis, float angle)

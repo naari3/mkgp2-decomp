@@ -587,27 +587,23 @@ static inline void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x
  * default size limit (inline_max_size 512). `z = qz = ...` keeps the three
  * products in order z, y, x. */
 void KartMovement::ApplyYaw() {
-    float dz = this->orientation.m[2][2];
-    float dx = this->orientation.m[2][0];
-    Vec3c direction(dx, 0.0f, dz);
+    Vec3c direction(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
     direction.Normalize();
-    float c = LUTTrig_CosRad((float)(0.017453292519943295 * this->yaw));
-    Vec3c target(LUTTrig_SinRad((float)(0.017453292519943295 * this->yaw)), 0.0f, c);
+    Vec3c target(LUTTrig_SinRad(0.017453292519943295 * this->yaw), 0.0f, LUTTrig_CosRad(0.017453292519943295 * this->yaw));
     Quatc q;
     float qx, qy, qz;
     float wz, wy, wx, yz, xz, xy, zz, yy, xx;
     float angle, x, y, z, w;
-    float sw, scale, half;
     target.Cross(direction);
     angle = target.x + target.y + target.z;
     if (0.0f != angle) {
-        half = 0.5f * angle;
-        scale = LUTTrig_SinRad(half) / angle;
-        sw = LUTTrig_CosRad(half);
+        float half = 0.5f * angle;
+        float scale = LUTTrig_SinRad(half) / angle;
+        float sw = LUTTrig_CosRad(half);
         z = qz = target.z*scale;
         y = qy = target.y*scale;
         x = qx = target.x*scale;
-        QSet(&q, qx, qy, qz, sw);
+        q.Set(qx, qy, qz, sw);
         Matrix44 rotation;
         rotation.Identity();
         x = QuatX(&q);
