@@ -391,7 +391,7 @@ void Effect_MutekiRings_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_SparkSprayCompound_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
         Vec3_Copy(&effect->pos, &position);

@@ -835,9 +835,9 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                Effect_MutekiRings_FollowItem(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_SparkSprayCompound_FollowItem(sub->fx, v, 2.0f * self->scale, 0.0f);
+                Effect_MutekiRings_FollowItem(sub->fx, v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SPECIAL_COIN_L:
@@ -863,9 +863,9 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(sub->fx, v, self->scale, self->sprite.alpha);
+                Effect_MutekiRings_FollowItem(sub->fx, v, self->scale, self->sprite.alpha);
             } else {
-                Effect_SparkSprayCompound_FollowItem(sub->fx, v, self->scale, 0.0f);
+                Effect_MutekiRings_FollowItem(sub->fx, v, self->scale, 0.0f);
             }
             break;
         case ITEM_USO_ALARM:
@@ -989,27 +989,27 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
+                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SHELL_BODY:
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(w->fx, self->position, 2.6f * self->scale,
+                Effect_MutekiRings_FollowItem(w->fx, self->position, 2.6f * self->scale,
                                                      self->sprite.alpha);
             } else {
-                Effect_SparkSprayCompound_FollowItem(w->fx, self->position, 2.6f * self->scale, 0.0f);
+                Effect_MutekiRings_FollowItem(w->fx, self->position, 2.6f * self->scale, 0.0f);
             }
             break;
         case ITEM_TAMAGO_BODY:
             Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale),
+                Effect_MutekiRings_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale),
                                                      self->sprite.alpha);
             } else {
-                Effect_SparkSprayCompound_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
+                Effect_MutekiRings_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
             }
             break;
         case ITEM_SHIELD:
@@ -1171,9 +1171,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&v, &self->sprite, "it_q_00_center_joint");
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
+                Effect_MutekiRings_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
             }
         }
         break;
@@ -1392,9 +1392,9 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
         if (self->sprite.animated) {
-            Effect_SparkSprayCompound_FollowItem(w->fx, v, k, self->sprite.alpha);
+            Effect_MutekiRings_FollowItem(w->fx, v, k, self->sprite.alpha);
         } else {
-            Effect_SparkSprayCompound_FollowItem(w->fx, v, k, 0.0f);
+            Effect_MutekiRings_FollowItem(w->fx, v, k, 0.0f);
         }
         break;
     case ITEM_CAKE:

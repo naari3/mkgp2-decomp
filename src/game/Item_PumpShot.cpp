@@ -102,7 +102,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub) {
+static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
     for (i = 0; i < 5; i++) {
@@ -228,10 +228,10 @@ void Item_Tick_PumpShot(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_PumpShot_DustBurst(self, sub);
+            Item_PumpShot_InkSplat(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_PumpShot_DustBurst(self, sub);
+            Item_PumpShot_InkSplat(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             Item_PumpShot_OrbitBack(self, sub);
@@ -441,10 +441,10 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             it->common.homing = sub->target;
         }
         if (self->sprite.animated) {
-            it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
+            it = (ItemObject *)DrawEffect_SpawnDirect(PompSplat_Spawn);
             PlaceAtNozzle((DrawEffect *)it, self);
             ((DrawEffect *)it)->work.driver = sub->driver;
-            KartBurstShard_SpawnSet((DrawEffect *)it);
+            PompSplat_Spawn((DrawEffect *)it);
         }
         SoundMgr_PlaySE_Positional(0xD0, self->position, 0);
         sub->fire = 0;

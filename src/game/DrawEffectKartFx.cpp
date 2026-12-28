@@ -14,7 +14,7 @@
 #include "game/types/RayColors.h"
 #include "game/types/FlameCurve.h"
 #include "game/types/StatePair.h"
-#include "game/types/HornBlastCurve.h"
+#include "game/types/BazookaBlastCurve.h"
 #include "game/singleton.h"
 
 /* Shared effect parameter pool, addressed from one section base. */
@@ -111,7 +111,7 @@ extern const char *g_mutekiStarJointNames[3];
 
 /* .data: the curves and scales of the kart effects below, then the star
  * aura joint names. */
-HornBlastCurve g_hornBlastCurves[3] = {
+BazookaBlastCurve g_bazookaBlastCurves[3] = {
     { { 0.0f, 2.0f, 4.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
     { { 2.0f, 3.0f, 4.0f }, { 0.0f, 0.5f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
     { { 4.0f, 5.5f, 7.0f }, { 1.0f, 1.5f, 2.0f }, { 1.0f, 0.5f, 0.0f } }
@@ -876,7 +876,7 @@ void KartFx_TubuTick(DrawEffect *self)
 void KartFx_BazookaBlastTick(DrawEffect *self)
 {
     DrawEffectWork *ext;
-    HornBlastCurve *curve;
+    BazookaBlastCurve *curve;
     int i;
     int j;
 
@@ -934,7 +934,7 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
         if (ext->children[i] != 0) {
 
             Vec3_Copy(&ext->children[i]->pos, &self->pos);
-            curve = &g_hornBlastCurves[i];
+            curve = &g_bazookaBlastCurves[i];
             if (curve->keys[0] <= ext->clock.time && ext->clock.time < curve->keys[2]) {
                 for (j = 0; j < 2; j++) {
                     if (curve->keys[j] <= ext->clock.time && ext->clock.time < curve->keys[j + 1]) {

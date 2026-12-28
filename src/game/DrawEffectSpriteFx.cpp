@@ -1212,10 +1212,11 @@ void CarrotItemEffect_Update(ItemObject *self) {
     }
 }
 
-/* KartBurstShard_SpawnSet (0x800B1FBC): one-shot DrawEffect callback that
- * spawns a KartFadeInEffect at the parent's translation plus 6 burst shards
- * fanned around Z by the angle table, then frees itself. */
-void KartBurstShard_SpawnSet(DrawEffect *self) {
+/* PompSplat_Spawn (0x800B1FBC): one-shot DrawEffect callback that
+ * spawns a pump squash (PompSquash_Update) at the parent's translation plus
+ * 6 ink tips (InkTip_Update) fanned around Z by the angle table, then frees
+ * itself. */
+void PompSplat_Spawn(DrawEffect *self) {
     float m[4][4];
     Vec pos;
     DrawEffect *child;

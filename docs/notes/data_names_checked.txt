@@ -1502,7 +1502,7 @@ g_twinOverlayAnimB_track0b
 g_twinOverlayAnimB_track11
 g_twinOverlayAnimB
 g_charaPopJointNames
-g_hornBlastCurves
+g_bazookaBlastCurves
 g_subFlameCurves
 g_kartTrailScale
 g_boostRayColors

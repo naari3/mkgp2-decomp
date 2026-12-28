@@ -24,7 +24,7 @@ void CharaPop12_SpawnAll(DrawEffect *effect);
 void CourseInteractMover_Update(ItemObject *self);
 void DebrisArray_Update(DrawEffect *self);
 void KartAttachedSpin_Update(ItemObject *self);
-void KartBurstShard_SpawnSet(DrawEffect *self);
+void PompSplat_Spawn(DrawEffect *self);
 void KartShellRibbon_Update(DrawEffect *self);
 void SpawnRisingTextAndBurst(DrawEffect *effect);
 void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);

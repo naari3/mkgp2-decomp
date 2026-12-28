@@ -32,7 +32,7 @@ void Effect_KlaxonWave_Update(DrawEffect *effect);
 void Effect_BossGaraga_Update(DrawEffect *effect);
 void Effect_MutekiRings_Init(DrawEffect *effect);
 void Effect_SpinBurst_Update(DrawEffect *effect);
-void Effect_SparkSprayCompound_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha);
+void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha);
 void Effect_UsoAlarmLights_Init(DrawEffect *effect);
 
 }

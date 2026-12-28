@@ -46,7 +46,7 @@ static inline void NebanebaOilItem_Fall(float *v, float g) {
     *v = *v + g;
 }
 
-static void NebanebaOilItem_SpawnHitFlash(Vec pos, KartDriver *driver) {
+static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
     int i;
     DrawEffect *fx;
 
@@ -285,7 +285,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOffKeepTarget(self, &sub->target);
             Item_PopUp(self, 0.5f);
             SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
-            NebanebaOilItem_SpawnHitFlash(self->position, sub->target);
+            NebanebaOilItem_SpawnHitSplash(self->position, sub->target);
             NebanebaOilItem_DropChildren(sub);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
