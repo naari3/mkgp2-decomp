@@ -46,6 +46,18 @@ enum AcSocketError {
     AC_EALREADY = 69      /* previous non-blocking connect still running */
 };
 
+/* The socket address acBind / acConnect / acAccept take (16 bytes, laid
+ * out as BSD's sockaddr_in). */
+typedef struct AcSockAddrIn {
+    unsigned char len;
+    unsigned char family;  /* AC_AF_INET */
+    unsigned short port;
+    unsigned int addr;
+    unsigned char zero[8];
+} AcSockAddrIn;
+
+enum { AC_AF_INET = 2 };
+
 #ifdef __cplusplus
 extern "C" {
 #endif

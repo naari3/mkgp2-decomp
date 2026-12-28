@@ -55,10 +55,10 @@ void TCPConn::Init(int channel, int socket, int mode)
     cycleEnabled = 1;
     active = 1;
     ResetTransfer();
-    memset(&addressLength, 0, 16);
-    addressFamily = 2;
-    port = 5000 + portCycle;
-    address = PcbIdToIp_GetCached(this->channel);
+    memset(&address, 0, sizeof(address));
+    address.family = AC_AF_INET;
+    address.port = 5000 + portCycle;
+    address.addr = PcbIdToIp_GetCached(this->channel);
 }
 
 inline void TCPConn::CloseSocket()
@@ -78,7 +78,7 @@ inline void TCPConn::CloseSocket()
                 if (--portCycle < 0) {
                     portCycle = 8;
                 }
-                port = 5000 + portCycle;
+                address.port = 5000 + portCycle;
             }
             cycleEnabled = 1;
             socket = -1;
@@ -395,7 +395,7 @@ unsigned char TCPConn::PollClose()
     }
     if (cycleEnabled != 0) {
         if (--portCycle < 0) portCycle = 8;
-        port = 5000 + portCycle;
+        address.port = 5000 + portCycle;
     }
     cycleEnabled = 1;
     socket = -1;
@@ -415,7 +415,7 @@ unsigned char TCPConn::PollConnect()
     if (socket < 0) return 0;
     if (state == PCBCONN_ACTIVE) return 1;
     if (connectPhase == 0) {
-        acConnect(socket, &addressLength, 16);
+        acConnect(socket, &address, sizeof(address));
         ++connectPhase;
     }
     if (connectPhase == 1) {

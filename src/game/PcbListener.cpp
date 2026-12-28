@@ -22,10 +22,10 @@ PcbListener::PcbListener() {
     acceptedSocket = -1;
     portCycle = 0;
     addressSize = 16;
-    memset(&addressLength, 0, 16);
-    addressFamily = 2;
-    port = 5000 + portCycle;
-    address = 0;
+    memset(&address, 0, sizeof(address));
+    address.family = AC_AF_INET;
+    address.port = 5000 + portCycle;
+    address.addr = 0;
     if (g_backupData.listenSocket != -1) {
         socket = g_backupData.listenSocket;
         state = PCBCONN_ACCEPT;
@@ -139,19 +139,20 @@ unsigned char PcbListener::CloseSocket() {
     if (++portCycle > 8) {
         portCycle = 0;
     }
-    port = 5000 + portCycle;
+    address.port = 5000 + portCycle;
     socket = -1;
     state = PCBCONN_OPEN;
     pending = 0;
     return 1;
 }
 
+/* Binds the socket to our address; on failure logs it and closes. */
 unsigned char PcbListener::PollBind() {
     int result;
     if (socket < 0) {
         return 0;
     }
-    result = acBind(socket, &addressLength, 16);
+    result = acBind(socket, &address, sizeof(address));
     if (result < 0) {
         TCPConn_LogError(result, socket, "bind");
         state = PCBCONN_CLOSE;
@@ -160,6 +161,7 @@ unsigned char PcbListener::PollBind() {
     return 1;
 }
 
+/* Starts listening (backlog 5); on failure logs it and closes. */
 unsigned char PcbListener::PollListen() {
     int result;
     if (socket < 0) {
@@ -175,6 +177,9 @@ unsigned char PcbListener::PollListen() {
     return 1;
 }
 
+/* Starts one acAccept and polls it: 1 once a peer is accepted (ACTIVE).
+ * A failed accept is logged and retried; past `timeout` failures the
+ * listener closes. */
 unsigned char PcbListener::PollAccept() {
     if (socket < 0) {
         return 0;
@@ -183,8 +188,8 @@ unsigned char PcbListener::PollAccept() {
         return 1;
     }
     if (pending == 0) {
-        memset(&acceptedLength, 0, 16);
-        acAccept(socket, &acceptedLength, (unsigned int *)&addressSize);
+        memset(&accepted, 0, sizeof(accepted));
+        acAccept(socket, &accepted, (unsigned int *)&addressSize);
         ++pending;
     }
     if (pending == 1) {
