@@ -1362,8 +1362,6 @@ int KartDriver::SetAnimSpin() {
     return 1;
 }
 
-typedef unsigned char u8;
-typedef int s32;
 #include "game/types/Quat.h"
 struct ItemEffectBus;
 struct KartHelper;

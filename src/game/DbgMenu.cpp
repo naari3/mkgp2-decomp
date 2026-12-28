@@ -43,7 +43,6 @@ public:
     clHidaka_base *scene; /* the debug scene picked from g_dbgSceneEntries, while it runs */
     clHidaka() { sel = 8; scene = 0; }
 };
-typedef clHidaka DbgMenu;
 
 #include "game/types/DbgPaletteSet.h"
 
