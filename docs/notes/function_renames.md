@@ -4149,3 +4149,19 @@ Only the symbol names change (the objects always had the mangled ones; the entri
 | 0x801A0584 | `SpriteAnim_Load` | `Load__6SpriteFiUcPs` |
 | 0x801A08B8 | `SpriteAnim_Create` | `__ct__6SpriteFiiff` |
 | 0x801A0A30 | `Sprite_InitWithAnim` | `__ct__6SpriteFiUcPs` |
+
+clMiyazaki.cpp no longer wraps its functions in `namespace viewN` (they gave each function its own prototypes of the others); its console callbacks have one signature, MenuCallback:
+
+| address | old symbol | symbol |
+|---|---|---|
+| 8017D660 | `MapDebug_OnFileMenu` | `MapDebug_OnFileMenu__FiPviiUi` |
+| 8017DF00 | `MapDebug_UpdateEdit` | `MapDebug_UpdateEdit__Fv` |
+| 8017E6A8 | `MiyazakiConsole_AddPathNode` | `MiyazakiConsole_AddPathNode__Fv` |
+| 8017F1E8 | `MiyazakiConsole_FxPlayerMenu` | `MiyazakiConsole_FxPlayerMenu__FiPviiUi` |
+| 8017E824 | `MiyazakiConsole_LoadCamera` | `MiyazakiConsole_LoadCamera__FPCc` |
+| 8017CE1C | `MiyazakiConsole_OnCharacterMenu` | `MiyazakiConsole_OnCharacterMenu__FiPviiUi` |
+| 8017EB58 | `MiyazakiConsole_OnNumberMenu` | `MiyazakiConsole_OnNumberMenu__FiPviiUi` |
+| 8017EFFC | `MiyazakiConsole_OpenVoicePlayer` | `MiyazakiConsole_OpenVoicePlayer__FUi` |
+| 8017F538 | `clMiyazaki_MenuCallback` | `clMiyazaki_MenuCallback__FiPviiUi` |
+| 801805AC | `DbgMenu_SetCallback` | `SetCallback__4MenuFPFiPviiUi_i` |
+| 8017EC90 | `MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi` | `MiyazakiConsole_VoicePlayerMenu__FiPviiUi` |

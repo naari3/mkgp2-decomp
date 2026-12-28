@@ -6,14 +6,9 @@
 
 /* Virtual input view: axis slots 0x10/0x14 return floats here. */
 #include "game/types/clInputInterface.h"
-
-struct HSD_CObj;
-struct MapDebugCamera : VObject {
-    virtual ~MapDebugCamera();
-    struct HSD_CObj *cobj;
-    virtual unsigned char Begin();
-    virtual void End();
-};
+#include "game/types/clCamera.h"
+#include "game/InputMgr.h"
+#include "sysdolphin/baselib/cobj.h"
 
 /* One node of the map debug path editor (0x38 bytes): four control points,
  * the selected one, and the next node. */
@@ -42,22 +37,15 @@ struct clPathNode {
     void Append(clPathNode *n);
 };
 
-extern "C" {
-extern MapDebugCamera *g_miyazakiViewerCamera;
+/* clMiyazaki.cpp's, defined there. */
+extern clCamera *g_miyazakiViewerCamera;
 extern clNormal3D *g_miyazakiViewerModel;
 extern unsigned int g_miyazakiViewerMode;
 extern int g_miyazakiViewerTool, g_miyazakiViewerPopupKind, g_miyazakiViewerFilter;
 extern int g_miyazakiAccelHeldFrames, g_miyazakiBrakeHeldFrames;
 extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
 extern Vec g_miyazakiViewerEye, g_miyazakiViewerDir;
-extern bool g_miyazakiViewerDrawNormals;
-extern unsigned char g_miyazakiViewerMenuShown, g_dbgMenuActive;
-struct InputManager;
-struct InputManager *GetInputManager(void);
-#include "game/InputMgr.h"
 unsigned char MiyazakiConsole_AddPathNode();
-#include "sysdolphin/baselib/cobj.h"
-}
 
 static inline void MapDebugRemoveNode(clPathNode *node) {
     if (node == 0) return;
