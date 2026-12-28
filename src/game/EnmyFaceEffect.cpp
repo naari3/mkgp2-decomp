@@ -1055,7 +1055,7 @@ static void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offse
     offset->z += offset->z;
 }
 
-static inline void FillTopFaceUV(float *uv, const float *rect) {
+static void FillTopFaceUV(float *uv, const float *rect) {
     float top, left, right, bottom;
     left = rect[0];
     bottom = rect[3];
@@ -1071,7 +1071,7 @@ static inline void FillTopFaceUV(float *uv, const float *rect) {
     uv[7] = top;
 }
 
-static inline void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
+static void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float z, x;
     x = offset->x;
@@ -1091,7 +1091,7 @@ static inline void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, 
         FIFO.f32 = f;
     }
 }
-static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
+static void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float f;
     for (int k = 0; k < 4; ++k) {
@@ -1109,14 +1109,14 @@ static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *off
     }
 }
 
-static inline void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
+static void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
     for (i = 0; i < 2; ++i) {
         DrawFaceQuadPlain(draw, tex, offset, 0xffffffff);
         tex += 8;
         draw += 4;
     }
 }
-static inline void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
+static void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
     for (i = 0; i < 2; ++i) {
         DrawFaceQuad(draw, tex, offset, 0xffffffff);
         tex += 8;
@@ -1130,7 +1130,7 @@ struct FaceMtxRef {
     float (*rows)[4];
     FaceMtxRef(float (*matrix)[4]) : rows(matrix) {}
 };
-static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase,
+static void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase,
                                      FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
     int j;
     int i;
@@ -1159,7 +1159,7 @@ static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase,
         alternateBase += 4;
     }
 }
-static inline void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
+static void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
     for (int i = 0; i < 2; ++i) {
         DrawFaceQuad(vertexBase, uvBase, offset, color);
         uvBase += 8;
