@@ -54,6 +54,22 @@ void HandOverItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* The magic hand's step after ITEM_STEP_THROWN, and the sub steps of both
+ * (0 is ITEM_STEP_SETUP). */
+enum HandOverStep {
+    HANDOVER_STEAL = 3 /* a kart was found ahead */
+};
+enum HandOverThrownSubStep {
+    HANDOVER_SEARCH = 1,
+    HANDOVER_GIVE_UP = 2 /* nobody found in time: fades out */
+};
+enum HandOverStealSubStep {
+    HANDOVER_REACH = 1,      /* flies to the kart and takes its item */
+    HANDOVER_GRAB = 2,       /* the grab animation */
+    HANDOVER_BRING_BACK = 3, /* back to its own kart, which gets the item */
+    HANDOVER_FADE_OUT = 4
+};
+
 /* In the hand until used; then it floats by the kart (600 frames, 780 for
  * the long one; an older hand of the same kart gives up) looking for a kart
  * within 70 and 45 degrees ahead. Found, it reaches out, takes that kart's
@@ -113,14 +129,14 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 it = &g_itemObjectManager.slots[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;
-                    if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == 2 &&
-                        it->subStep == 1) {
+                    if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == ITEM_STEP_THROWN &&
+                        it->subStep == HANDOVER_SEARCH) {
                         isub->timers[0] = 0;
                     }
                 }
             }
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case HANDOVER_SEARCH:
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m),
                                                                0.785398f, 70.0f);
             if (sub->target != 0) {
@@ -129,7 +145,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 self->subStep++;
             }
             break;
-        case 2:
+        case HANDOVER_GIVE_UP:
             if (Item_FadeStep(self, 0.1f)) {
                 Item_Finish(self);
                 return;
@@ -155,7 +171,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         Item_HideInFirstPerson(self, sub->driver);
         break;
     }
-    case 3: {
+    case HANDOVER_STEAL: {
         Vec pa;
         Mtx44_GetTranslation_RowMajor(&pa, KartDriver_GetJointByIdx(sub->target, 0xC));
         pa.y = pa.y + sub->target->GetVfxBindHeightOffset();
@@ -170,7 +186,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             sub->blend = 0.0f;
             self->subStep++;
             self->mode = 0;
-        case ITEM_STEP_RUN:
+        case HANDOVER_REACH:
             switch (self->mode) {
             case 0:
                 Item_StartSpriteAnim(self, 2);
@@ -190,7 +206,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 break;
             }
             break;
-        case 2:
+        case HANDOVER_GRAB:
             switch (self->mode) {
             case 0:
                 Item_StartSpriteAnim(self, 3);
@@ -204,7 +220,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 break;
             }
             break;
-        case 3:
+        case HANDOVER_BRING_BACK:
             switch (self->mode) {
             case 0:
                 sub->u14.angle = 0.0f;
@@ -221,7 +237,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 break;
             }
             break;
-        case 4:
+        case HANDOVER_FADE_OUT:
             Item_HideInFirstPerson(self, sub->driver);
             Vec3_Copy(&self->position, &pb);
             if (Item_FadeStep(self, 0.1f)) {
@@ -230,7 +246,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             }
             break;
         }
-        if ((char)self->subStep != 4) {
+        if ((char)self->subStep != HANDOVER_FADE_OUT) {
             sub->blend += 0.1f;
             if (1.0f < sub->blend) {
                 sub->blend = 1.0f;
