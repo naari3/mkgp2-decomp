@@ -1,5 +1,5 @@
-/* FlowPanel: the three-line text panel of the flow screens (kart select and
- * friends), 0x801D8DF8..0x801DA1C4 in address order: SetText, SetPos, SetLayer, Close,
+/* FlowPanel: the three-line message panel of the flow and card screens
+ * (FlowPanel.h lists its users), 0x801D8DF8..0x801DA1C4 in address order: SetText, SetPos, SetLayer, Close,
  * Open, FlowPanel::SetLayout, Draw, Update, Destroy, ctor.
  * One unit: all of them share one float pool. SetLayer and Destroy are
  * extern "C" functions.
@@ -17,10 +17,10 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
-#include "game/FlowKartPosition_private.h"
+#include "game/FlowPanelLayout_private.h"
 #include "game/types/Sprite.h"
 #include "game/types/size_t.h"
-#include "game/FlowKartSetup_private.h"
+#include "game/FlowPanelSetup_private.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowPanelNative.h"
 #include "game/SpriteHandle.h"
@@ -307,7 +307,7 @@ static const FlowPanelEntry sPanelTextsEN[32] = {
     {{-1, 0x1D00}, {"Please call an attendant.", "Please confirm card", "R/W connections."}, 0, 0},
 };
 /* The panel layout: the panel position, then the text and icon offsets. */
-extern "C" const FKPosition g_flowPanelOffsets[10] = {
+extern "C" const FlowPanelOffset g_flowPanelOffsets[10] = {
     { 320.0f, 230.0f },
     { 0.0f, -45.0f },
     { 0.0f, -5.0f },
@@ -329,7 +329,7 @@ void FlowPanel::SetLayout(int kind) {
         nextLayout = kind;
     }
     if (isEnglishVersion() == 1 && layout == FLOWMSG_RENEW_DUE) {
-        FKPosition p;
+        FlowPanelOffset p;
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[4];
         texts[0]->SetPos(p.x - 10.0f, p.y);
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[5];
@@ -344,7 +344,7 @@ void FlowPanel::SetLayout(int kind) {
 
 unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     int i;
-    FKPosition p;
+    FlowPanelOffset p;
     if (state != STATE_CLOSED) {
         memcpy(&pending, entry, sizeof(pending));
         nextLayout = -1;
@@ -371,18 +371,18 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     }
     if (entry->align == 1) {
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[1];
-        FKPlaceText(texts[0], p);
+        PanelPlaceText(texts[0], p);
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[2];
-        FKPlaceText(texts[1], p);
+        PanelPlaceText(texts[1], p);
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[3];
-        FKPlaceText(texts[2], p);
+        PanelPlaceText(texts[2], p);
     } else {
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[4];
-        FKPlaceText(texts[0], p);
+        PanelPlaceText(texts[0], p);
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[5];
-        FKPlaceText(texts[1], p);
+        PanelPlaceText(texts[1], p);
         p = g_flowPanelOffsets[0] + g_flowPanelOffsets[6];
-        FKPlaceText(texts[2], p);
+        PanelPlaceText(texts[2], p);
     }
     float scale;
     if (isEnglishVersion() == 0) {
@@ -398,17 +398,17 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     icons[1]->Clear();
     icons[1]->resId = entry->resource[1];
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[7];
-    FKShowIcon(icons[1], p);
+    PanelShowIcon(icons[1], p);
     icons[0]->resId = 0x1E86;
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[9];
-    FKShowIcon(icons[0], p);
+    PanelShowIcon(icons[0], p);
     icons[2]->Clear();
     icons[2]->resId = entry->resource[0];
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[8];
-    FKShowIcon(icons[2], p);
+    PanelShowIcon(icons[2], p);
     iconMode = entry->iconMode;
     if (iconMode == 2) {
-        FKShowIcon(icons[1], g_flowPanelOffsets[0] + g_flowPanelOffsets[9]);
+        PanelShowIcon(icons[1], g_flowPanelOffsets[0] + g_flowPanelOffsets[9]);
     }
     if (entry->iconMode == 3) {
         if (busyIcon) {
@@ -418,7 +418,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         }
         busyIcon->SetFlag(1);
         busyIcon->layer = 6;
-        FKSetSpritePos(busyIcon, g_flowPanelOffsets[0] + g_flowPanelOffsets[7]);
+        PanelSetSpritePos(busyIcon, g_flowPanelOffsets[0] + g_flowPanelOffsets[7]);
     }
     /* Never true: layout was set to -1 above and FlowPanel::SetLayout sets
      * it only after Open returns. */
@@ -472,36 +472,36 @@ void FlowPanel::SetLayer(int v) {
 }
 
 void FlowPanel::SetPos(float x, float y) {
-    FKPosition p;
+    FlowPanelOffset p;
     if (frame) {
         frame->SetPos(x, y);
     }
     if (align == 1) {
-        p = FKOffset(x, y, g_flowPanelOffsets[1]);
-        FKPlaceText(texts[0], p);
-        p = FKOffset(x, y, g_flowPanelOffsets[2]);
-        FKPlaceText(texts[1], p);
-        p = FKOffset(x, y, g_flowPanelOffsets[3]);
-        FKPlaceText(texts[2], p);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[1]);
+        PanelPlaceText(texts[0], p);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[2]);
+        PanelPlaceText(texts[1], p);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[3]);
+        PanelPlaceText(texts[2], p);
     } else {
-        p = FKOffset(x, y, g_flowPanelOffsets[4]);
-        FKPlaceText(texts[0], p);
-        p = FKOffset(x, y, g_flowPanelOffsets[5]);
-        FKPlaceText(texts[1], p);
-        p = FKOffset(x, y, g_flowPanelOffsets[6]);
-        FKPlaceText(texts[2], p);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[4]);
+        PanelPlaceText(texts[0], p);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[5]);
+        PanelPlaceText(texts[1], p);
+        p = PanelOffsetAt(x, y, g_flowPanelOffsets[6]);
+        PanelPlaceText(texts[2], p);
     }
-    p = FKOffset(x, y, g_flowPanelOffsets[7]);
-    FKShowIconAt(icons[1], p);
-    p = FKOffset(x, y, g_flowPanelOffsets[9]);
-    FKShowIconAt(icons[0], p);
-    p = FKOffset(x, y, g_flowPanelOffsets[8]);
-    FKShowIconAt(icons[2], p);
+    p = PanelOffsetAt(x, y, g_flowPanelOffsets[7]);
+    PanelShowIconAt(icons[1], p);
+    p = PanelOffsetAt(x, y, g_flowPanelOffsets[9]);
+    PanelShowIconAt(icons[0], p);
+    p = PanelOffsetAt(x, y, g_flowPanelOffsets[8]);
+    PanelShowIconAt(icons[2], p);
     if (iconMode == 2) {
-        FKShowIconAt(icons[1], FKOffset(x, y, g_flowPanelOffsets[9]));
+        PanelShowIconAt(icons[1], PanelOffsetAt(x, y, g_flowPanelOffsets[9]));
     }
     if (iconMode == 3) {
-        FKSetSpritePos(busyIcon, FKOffset(x, y, g_flowPanelOffsets[7]));
+        PanelSetSpritePos(busyIcon, PanelOffsetAt(x, y, g_flowPanelOffsets[7]));
     }
 }
 
