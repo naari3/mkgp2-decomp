@@ -1,7 +1,9 @@
 /*
  * 0x80171754..0x8017218C: clLensFlare, a screen-space flare that follows a
- * world position: draw, update (projects the anchor to the screen and fades
- * in or out), destructor and two constructors. Real C++ ctors for their EH
+ * world position (a sun joint): draw, update, destructor and two
+ * constructors. Update turns the flare toward the anchor's screen position
+ * and fades it in while the anchor is on screen and not covered (its ZProbe
+ * reads the far plane there) and out otherwise. Real C++ ctors for their EH
  * actions. Deferred generation emits the definitions in reverse source order;
  * the compiler owns the vtable and RTTI. Mangled names are bridged in
  * tools/extab_user_renames.json.
