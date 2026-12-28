@@ -231,8 +231,8 @@ void clCSPartsConquer::Update() {
             state = STATE_STAMP;
             t = 0.0f;
             SpriteGroup_CreateOrInit(&anims[2], &sResultSceneMarkerId, 0, pos.x, pos.y);
-            anims[2]->SetAnimParamCached(0x1EA2, s_cupParam[slot][frameOff]);
-            anims[2]->SetAnimParamCached(0x1EAA, s_cupParam[slot][frameOn]);
+            anims[2]->SetAnimParamCached(RES_TROPHY_1, s_cupParam[slot][frameOff]);
+            anims[2]->SetAnimParamCached(RES_TROPHY_2, s_cupParam[slot][frameOn]);
         }
         break;
     case STATE_STAMP:

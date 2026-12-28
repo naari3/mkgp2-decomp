@@ -132,7 +132,7 @@ clFlowTaPlease::clFlowTaPlease() :
     C8SetDigit(sprite, Time_GetClockDigit(4, time), digit3);
     C8SetDigit(sprite, Time_GetClockDigit(5, time), digit4);
     C8SetDigit(sprite, Time_GetClockDigit(7, time), digit5);
-    sprite->SetAnimParam(0x13B9, 0x13DE);
+    sprite->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_TRIPLE_KINOKO);
     sprite->SetAnimParam(0x1E1D, 0x1E20);
     sprite->SetAnimParam(0x17A4, 0x17A6);
     sprite->Preload();
