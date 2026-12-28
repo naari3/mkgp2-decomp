@@ -9,6 +9,22 @@ static s32 DmaChan;
 static void WriteDmaCallback(s32 chan, OSContext* context);
 static void ReadDmaCallback(s32 chan, OSContext* context);
 
+/* Command bytes, sent in the top byte of a 4-byte word whose low byte is
+ * AddCheck's check value. The baseboard answers 1 (register commands) or
+ * 4 (interrupt and control commands) in the status byte when it accepts. */
+#define AMEXI_SET_ADDR   0x01000000 /* register address in bits 8-23 */
+#define AMEXI_WRITE_DATA 0x02000000 /* byte in bits 16-23 */
+#define AMEXI_READ_DATA  0x03000000
+#define AMEXI_WRITE_DMA  0x05000000
+#define AMEXI_IRQ_STATUS 0x82000000
+#define AMEXI_IRQ_ACK    0x83000000
+#define AMEXI_IRQ_MASK_R 0x86000000
+#define AMEXI_IRQ_MASK_W 0x87000000
+#define AMEXI_CONTROL    0xFF000000
+#define AMEXI_BASEBOARD_ID 0x06041000 /* EXIGetID of the GC-AM base PCB */
+
+/* Puts the 8-bit check value of the command's top 24 bits in its low byte
+ * (polynomial 0x11B, MSB first). */
 static u32 AddCheck(u32 cmd) {
     u32 v = cmd;
     u32 bit;
@@ -22,6 +38,7 @@ static u32 AddCheck(u32 cmd) {
     return (cmd & 0xFFFFFF00) | (v & 0xFF);
 }
 
+/* Detaches the baseboard's EXI channel (AmSys_ExiRelease's last release). */
 BOOL exi_disconnect(s32 chan) {
     if (EXIDetach(chan) != TRUE) {
         OSReport("exi_disconnect > EXIDetach function is error!\n");
@@ -31,6 +48,8 @@ BOOL exi_disconnect(s32 chan) {
     return TRUE;
 }
 
+/* Checks that the device on chan is the AM baseboard and sets up the lock
+ * the register calls share. FALSE if the id is wrong. */
 BOOL exi_connect2(s32 chan, u32 dev) {
     u32 id;
 
@@ -38,7 +57,7 @@ BOOL exi_connect2(s32 chan, u32 dev) {
         OSReport("exi_connect2 > EXIGetID function is error!\n");
         return FALSE;
     }
-    if (id != 0x06041000) {
+    if (id != AMEXI_BASEBOARD_ID) {
         OSReport("exi_connect2 > ID is different from GC-AM BASE PCB ID!\n");
         return FALSE;
     }
@@ -46,6 +65,8 @@ BOOL exi_connect2(s32 chan, u32 dev) {
     return TRUE;
 }
 
+/* Writes one baseboard register: the address, then the byte. FALSE if the
+ * board did not accept either. */
 BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data) {
     BOOL err = FALSE;
     u32 status;
@@ -55,7 +76,7 @@ BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data) {
     OSWaitSemaphore(&Sem);
     if (EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd1 = AddCheck(0x01000000 | (addr << 8));
+            cmd1 = AddCheck(AMEXI_SET_ADDR | (addr << 8));
             err |= !EXIImm(chan, &cmd1, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
@@ -69,7 +90,7 @@ BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data) {
     }
     if (!err && EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd2 = AddCheck(0x02000000 | (data << 16));
+            cmd2 = AddCheck(AMEXI_WRITE_DATA | (data << 16));
             err |= !EXIImm(chan, &cmd2, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
@@ -85,6 +106,7 @@ BOOL AmExi_WriteReg(s32 chan, u32 dev, u16 addr, u8 data) {
     return !err;
 }
 
+/* Reads one baseboard register into data. */
 BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data) {
     BOOL err = FALSE;
     u32 status;
@@ -94,7 +116,7 @@ BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data) {
     OSWaitSemaphore(&Sem);
     if (EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd1 = AddCheck(0x01000000 | (addr << 8));
+            cmd1 = AddCheck(AMEXI_SET_ADDR | (addr << 8));
             err |= !EXIImm(chan, &cmd1, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
@@ -108,7 +130,7 @@ BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data) {
     }
     if (!err && EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd2 = AddCheck(0x03000000);
+            cmd2 = AddCheck(AMEXI_READ_DATA);
             err |= !EXIImm(chan, &cmd2, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 2, EXI_READ, NULL);
@@ -125,6 +147,8 @@ BOOL AmExi_ReadReg(s32 chan, u32 dev, u16 addr, u8* data) {
     return !err;
 }
 
+/* Writes len bytes from buf to the board at addr by DMA. Without sync it
+ * returns once the DMA has started, and WriteDmaCallback releases the bus. */
 BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync) {
     BOOL err = FALSE;
     u32 status;
@@ -134,7 +158,7 @@ BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync
     OSWaitSemaphore(&Sem);
     if (EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd1 = AddCheck(0x01000000 | (addr << 8));
+            cmd1 = AddCheck(AMEXI_SET_ADDR | (addr << 8));
             err |= !EXIImm(chan, &cmd1, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
@@ -148,7 +172,7 @@ BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync
     }
     if (!err && EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd2 = AddCheck(0x05000000);
+            cmd2 = AddCheck(AMEXI_WRITE_DMA);
             err |= !EXIImm(chan, &cmd2, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
@@ -180,6 +204,7 @@ BOOL AmExi_WriteBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync
     return !err;
 }
 
+/* Reads len bytes at addr into buf by DMA; sync as AmExi_WriteBlock. */
 BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync) {
     BOOL err = FALSE;
     u32 status;
@@ -189,7 +214,7 @@ BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync)
     OSWaitSemaphore(&Sem);
     if (EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd1 = AddCheck(0x01000000 | (addr << 8));
+            cmd1 = AddCheck(AMEXI_SET_ADDR | (addr << 8));
             err |= !EXIImm(chan, &cmd1, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
@@ -203,7 +228,7 @@ BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync)
     }
     if (!err && EXILock(chan, dev, NULL)) {
         if (EXISelect(chan, dev, EXI_FREQ_16M)) {
-            cmd2 = AddCheck(0x03000000);
+            cmd2 = AddCheck(AMEXI_READ_DATA);
             err |= !EXIImm(chan, &cmd2, 4, EXI_WRITE, NULL);
             err |= !EXISync(chan);
             err |= !EXIImm(chan, &status, 1, EXI_READ, NULL);
@@ -233,6 +258,8 @@ BOOL AmExi_ReadBlock(s32 chan, u32 dev, u16 addr, void* buf, u32 len, BOOL sync)
     return !err;
 }
 
+/* Ends an AmExi_WriteBlock or AmExi_ReadBlock that did not wait: reads the
+ * board's status after a write, then releases the bus and the lock. */
 static void WriteDmaCallback(s32 chan, OSContext* context) {
     u32 status;
 
@@ -249,14 +276,16 @@ static void ReadDmaCallback(s32 chan, OSContext* context) {
     OSSignalSemaphore(&Sem);
 }
 
+/* Spins until the channel has nothing in flight (any state but attached). */
 void AmExi_WaitIdle(s32 chan) {
     while (EXIGetState(chan) & ~8) {
     }
 }
 
+/* The baseboard's pending interrupt bits. */
 BOOL AmExi_ReadIrqStatus(s32 chan, u32 dev, u16* data) {
     BOOL err = FALSE;
-    u32 cmd = AddCheck(0x82000000);
+    u32 cmd = AddCheck(AMEXI_IRQ_STATUS);
     u8 status;
 
     OSWaitSemaphore(&Sem);
@@ -284,9 +313,10 @@ BOOL AmExi_ReadIrqStatus(s32 chan, u32 dev, u16* data) {
     return !err;
 }
 
+/* Clears the given interrupt bits. */
 BOOL AmExi_AckIrq(s32 chan, u32 dev, u16 data) {
     BOOL err = FALSE;
-    u32 cmd = AddCheck(0x83000000 | (data << 8));
+    u32 cmd = AddCheck(AMEXI_IRQ_ACK | (data << 8));
     u8 status;
 
     OSWaitSemaphore(&Sem);
@@ -311,9 +341,10 @@ BOOL AmExi_AckIrq(s32 chan, u32 dev, u16 data) {
     return !err;
 }
 
+/* Sets or reads which baseboard interrupts are enabled. */
 BOOL AmExi_WriteIrqMask(s32 chan, u32 dev, u16 data) {
     BOOL err = FALSE;
-    u32 cmd = AddCheck(0x87000000 | (data << 8));
+    u32 cmd = AddCheck(AMEXI_IRQ_MASK_W | (data << 8));
     u8 status;
 
     OSWaitSemaphore(&Sem);
@@ -340,7 +371,7 @@ BOOL AmExi_WriteIrqMask(s32 chan, u32 dev, u16 data) {
 
 BOOL AmExi_ReadIrqMask(s32 chan, u32 dev, u16* data) {
     BOOL err = FALSE;
-    u32 cmd = AddCheck(0x86000000);
+    u32 cmd = AddCheck(AMEXI_IRQ_MASK_R);
     u8 status;
 
     OSWaitSemaphore(&Sem);
@@ -368,9 +399,10 @@ BOOL AmExi_ReadIrqMask(s32 chan, u32 dev, u16* data) {
     return !err;
 }
 
+/* Writes the baseboard's control word. */
 BOOL AmExi_WriteControl(s32 chan, u32 dev, u16 data) {
     BOOL err = FALSE;
-    u32 cmd = AddCheck(0xFF000000 | (data << 8));
+    u32 cmd = AddCheck(AMEXI_CONTROL | (data << 8));
     u8 status;
 
     OSWaitSemaphore(&Sem);
@@ -395,6 +427,7 @@ BOOL AmExi_WriteControl(s32 chan, u32 dev, u16 data) {
     return !err;
 }
 
+/* Sets the handler for the baseboard's EXI interrupt. */
 void AmExi_SetExiCallback(s32 chan, EXICallback callback) {
     EXISetExiCallback(chan, callback);
 }
