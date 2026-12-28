@@ -24,7 +24,7 @@ void RaceSound_SetPowerUpLoop(unsigned char on);
 void RaceSound_CountDuckLoopBF(unsigned char on);
 
 /* Sound effects. */
-unsigned char SoundMgr_PlaySE(int sound_id);
+unsigned char SoundMgr_PlaySE(int id);
 unsigned char SoundMgr_Stop(unsigned int id);
 unsigned char SoundMgr_FadeOut(unsigned int id, unsigned char step);
 unsigned char SoundMgr_IsActive(unsigned int id);
