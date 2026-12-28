@@ -521,7 +521,7 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_effectModelTable[128].archive);
         FileLoader_Open(g_effectModelTable[115].archive);
         FileLoader_Open(g_effectModelTable[116].archive);
-        PreloadResource(0xc68);
+        PreloadResource(RES_FACEFX_PIE);
         break;
     case ITEM_ONARA:
         FileLoader_Open(g_effectModelTable[100].archive);
@@ -546,7 +546,7 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_effectModelTable[82].archive);
         FileLoader_Open(g_effectModelTable[83].archive);
         FileLoader_Open(g_effectModelTable[130].archive);
-        PreloadResource(0xc66);
+        PreloadResource(RES_FACEFX_PEN);
         break;
     case ITEM_PAKKUN_FLOWER:
         FileLoader_Open(g_itemDescriptorTable[85].model);
@@ -688,7 +688,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_HANAKUSO_BAKUDAN:
         FileLoader_Open(g_itemDescriptorTable[112].model);
-        PreloadResource(0xc6b);
+        PreloadResource(RES_FACEFX_WARIO);
         break;
     case ITEM_POOKA:
         FileLoader_Open(g_itemDescriptorTable[113].model);
@@ -754,7 +754,7 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_itemDescriptorTable[128].model);
         FileLoader_Open(g_effectModelTable[118].archive);
         PreloadEffectResources(0x1b);
-        PreloadResource(0xc6a);
+        PreloadResource(RES_FACEFX_WALUIGI);
         break;
     case ITEM_SPANNER:
         FileLoader_Open(g_itemDescriptorTable[129].model);
@@ -777,7 +777,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_DODEKA_ENPITU:
         FileLoader_Open(g_itemDescriptorTable[134].model);
-        PreloadResource(0xc67);
+        PreloadResource(RES_FACEFX_PENCIL);
         break;
     case ITEM_BAGUBAGUTI:
         FileLoader_Open(g_itemDescriptorTable[135].model);
@@ -795,9 +795,9 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_itemDescriptorTable[139].model);
         FileLoader_Open(g_itemDescriptorTable[140].model);
         PreloadEffectResources(0x1b);
-        PreloadResource(0xc63);
-        PreloadResource(0xc64);
-        PreloadResource(0xc65);
+        PreloadResource(RES_FACEFX_MASK_1);
+        PreloadResource(RES_FACEFX_MASK_2);
+        PreloadResource(RES_FACEFX_MASK_3);
         break;
     case ITEM_OJAMA_FRAME:
         FileLoader_Open(g_itemDescriptorTable[141].model);
@@ -821,7 +821,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_SUPER_STAR:
         FileLoader_Open(g_itemDescriptorTable[147].model);
-        PreloadResource(0x14ab);
+        PreloadResource(0x14AB); /* tpl2_JP_cp_itw06.tpl */
         PreloadEffectResources(0x1a);
         break;
     case ITEM_MAGNET:
@@ -851,7 +851,7 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_effectModelTable[83].archive);
         FileLoader_Open(g_effectModelTable[130].archive);
         FileLoader_Open(g_effectModelTable[148].archive);
-        PreloadResource(0xc69);
+        PreloadResource(RES_FACEFX_PUMP);
         break;
     }
 }

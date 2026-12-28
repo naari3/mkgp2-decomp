@@ -246,6 +246,17 @@ enum GameSprite {
     RES_CP_DROP = 0xC31,
     /* tpl2_cp_namCAM_CPU.tpl */
     RES_CP_FACE_MARIO = 0xC49,
+    /* tpl2_cp_namCAM_ef_*.tpl: what an item paints over a player's camera
+     * face. */
+    RES_FACEFX_MASK_1 = 0xC63, /* ef_men1 .. 3 = 0xC65 (ITEM_KAMEN) */
+    RES_FACEFX_MASK_2 = 0xC64,
+    RES_FACEFX_MASK_3 = 0xC65,
+    RES_FACEFX_PEN = 0xC66,
+    RES_FACEFX_PENCIL = 0xC67,
+    RES_FACEFX_PIE = 0xC68,
+    RES_FACEFX_PUMP = 0xC69,
+    RES_FACEFX_WALUIGI = 0xC6A, /* moustache (ITEM_HIGE_MISSILE) */
+    RES_FACEFX_WARIO = 0xC6B, /* ITEM_HANAKUSO_BAKUDAN */
     /* tpl2_JP_res_TA.tpl: time attack result. */
     RES_TA_BAND = 0x152F,
     RES_TA_TIME = 0x1530,
