@@ -80,22 +80,25 @@ struct PlayerData {
     void Construct(int character, int count, int clears100, int clears150,
                    unsigned char used, unsigned char gold, unsigned char locTest,
                    int wins, int mileage, unsigned char allItems);
-    void RefreshAllCupsComplete();
+    void RefreshAllCupsComplete(); /* sets g_allCupsComplete[cc] for each class now complete */
     void RecordRoundClear(int cup, int round, unsigned char update);
     void SetMissGp();
     void GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana, int unused);
-    void IncPlayCount();
+    void IncPlayCount(); /* up to 50 */
     void SetLastCharacter(int character); /* out of range (0..12) stores 0 */
-    void IncStreak();
+    void IncStreak(); /* up to 31 */
     int GetCupRank(int cc, int cup);
     /* 150cc: the cup's round 3 (round 7 with ura set) is cleared */
     unsigned char IsCupCleared150(int cup, int ura);
     unsigned char FromLegacyCard(struct LegacyCardData *card);
+    /* A new card: no name, ranks or extras, the first 14 items unlocked,
+     * volume 2, NamCam and live voice on; updateCardUse 1 also reports the
+     * cleared card-use flag. */
     void Reset(unsigned char updateCardUse);
     void GrantItem(int id, unsigned char select);
-    unsigned char HasExtraItem();
+    unsigned char HasExtraItem(); /* any of extraFlags[0..2] */
     int CountItems();
-    int GetItemTotal();
+    int GetItemTotal(); /* how many items there are, counted as CountItems counts */
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];
