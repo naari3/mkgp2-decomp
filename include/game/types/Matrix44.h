@@ -41,31 +41,10 @@ struct Matrix44 {
 #ifdef __cplusplus
     void Identity()
     {
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                m[i][j] = 0.0f;
-            }
-        }
-        m[3][3] = 1.0f;
-        m[2][2] = 1.0f;
-        m[1][1] = 1.0f;
-        m[0][0] = 1.0f;
-    }
-    /* The same as Identity, over the flat array. */
-    void Init()
-    {
         for (int i = 0; i < 16; i++) {
             v[i] = 0.0f;
         }
         m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-    void Copy(const Matrix44 &o)
-    {
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                m[i][j] = o.m[i][j];
-            }
-        }
     }
     void Set(const Matrix44 &o)
     {
@@ -105,7 +84,7 @@ struct Matrix44 {
     /* From a 3x4 matrix with the translation in its last column. */
     void SetTransposed(float (*src)[4])
     {
-        Init();
+        Identity();
         m[0][0] = src[0][0];
         m[1][0] = src[0][1];
         m[2][0] = src[0][2];
@@ -127,8 +106,8 @@ struct Matrix44 {
     }
     void SetRotationX(float angle)
     {
-        Init();
-        float c = cosf(angle);
+        Identity();
+        float c = (float)cos(angle);
         float s = sinf(angle);
         m[2][2] = c;
         m[2][1] = -s;
@@ -137,7 +116,7 @@ struct Matrix44 {
     }
     void SetRotationY(float angle)
     {
-        Init();
+        Identity();
         float c = (float)cos(angle);
         float s = sinf(angle);
         m[0][0] = c;
@@ -147,8 +126,8 @@ struct Matrix44 {
     }
     void SetRotationZ(float angle)
     {
-        Init();
-        float c = cosf(angle);
+        Identity();
+        float c = (float)cos(angle);
         float s = sinf(angle);
         m[0][0] = c;
         m[0][1] = s;

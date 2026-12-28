@@ -567,8 +567,8 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
 /* ---- KartMovement::SyncPrevMatrices ---- */
 
 void KartMovement::SyncPrevMatrices() {
-    matrixD8.Copy(orientation);
-    previous.Copy(orientation);
+    matrixD8.Set(orientation);
+    previous.Set(orientation);
 }
 
 /* ---- KartMovement::ApplyYaw ---- */

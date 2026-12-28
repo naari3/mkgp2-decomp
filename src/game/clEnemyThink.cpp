@@ -188,7 +188,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     hitTimer = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
     Matrix44 m;
-    m.Init();
+    m.Identity();
     m.SetTranslation(position.x, position.y, position.z);
     Mtx4x4_TransposeTo4x3(&m, matrix);
     driver->hitReaction = this;

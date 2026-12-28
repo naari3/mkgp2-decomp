@@ -1324,7 +1324,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             Quatc rotation;
             rotation.SetAxisAngle(axis, 0.08726646f);
             Matrix44 step;
-            step.Init();
+            step.Identity();
             step.SetRotation(rotation);
             orientation *= step;
             this->movement.p->SetRotation(orientation.v);

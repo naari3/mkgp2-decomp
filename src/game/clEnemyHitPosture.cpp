@@ -52,8 +52,8 @@ extern const float kEnemyKartExtent[3] = {9.6f, 9.6f, 12.0f};
 class clEnemyHitPostureInterface {
 public:
     clEnemyHitPostureInterface() : timer(0), scale(0.0f) {
-        rot.Init();
-        trans.Init();
+        rot.Identity();
+        trans.Identity();
     }
     virtual ~clEnemyHitPostureInterface();
     virtual int Start(int item) = 0;
@@ -470,8 +470,8 @@ HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
     timer = 0;
     savedItem = 0;
     unused2C = 0;
-    rot.Init();
-    trans.Init();
+    rot.Identity();
+    trans.Identity();
     normal.reset(new clEnemyHitNormal);
     small.reset(new clEnemyHitSmall);
     medium.reset(new clEnemyHitMedium);
@@ -526,8 +526,8 @@ void HitPostureMgr::Update() {
             a->timer--;
             active = 1;
         }
-        rot.Copy(cur->rot);
-        trans.Copy(cur->trans);
+        rot.Set(cur->rot);
+        trans.Set(cur->trans);
         if (!(unsigned char)active) {
             kart->itemBus->slipYawRate = 0.0f;
             cur = 0;

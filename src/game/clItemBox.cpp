@@ -370,7 +370,7 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;
-    m.Init();
+    m.Identity();
     m.RotateY(particle->rotation);
     m.RotateX(particle->spin);
     m.SetTranslation(particle->x, particle->y, particle->z);

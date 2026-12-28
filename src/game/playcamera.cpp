@@ -138,9 +138,9 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
     if (isPlayer == 1) {
         introFade = 1.0f;
     }
-    view.m->Init();
+    view.m->Identity();
     RotateByYaw(180.0f + yaw);
-    mtx.Init();
+    mtx.Identity();
     courseCamWeight = 0.0f;
     courseCam = -1;
     if (isPlayer == 1) {
@@ -189,7 +189,7 @@ static inline void Mtx44S_RotY(Matrix44 *dst, float deg) {
     float c;
     float s;
 
-    rot.Init();
+    rot.Identity();
     c = cosf(0.017453292519943295 * deg);
     s = sinf(0.017453292519943295 * deg);
     rot.v[0] = c;

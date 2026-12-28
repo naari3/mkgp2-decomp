@@ -911,7 +911,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);
     SetMatrixRow(0.0f, 0.0f, 0.0f);
-    this->localMatrix.Init();
+    this->localMatrix.Identity();
     this->steer = 0.0f;
     this->initialTireStrength = 0.0f;
     this->fullTireStrength = 0;
