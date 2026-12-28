@@ -258,7 +258,7 @@ struct BLObstacles {
  * Draw, the first function generated: "clCGame", the one name short enough
  * for .sdata2, is the first object of the unit's pool (0x806D7318), ahead
  * of Draw's 0x806D7320. */
-static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
+static clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
     return dynamic_cast<clCGamePC *>(p);
 }
 
@@ -320,7 +320,7 @@ clCGamePC::clCGamePC() {
     SetResourceLoadingFlag(1);
 }
 
-static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
+static void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
     if (obstacles) {
         int i;
         for (i = 0; i < 7; i++) {

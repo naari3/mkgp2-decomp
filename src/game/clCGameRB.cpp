@@ -774,7 +774,7 @@ clCGameRB::clCGameRB() {
     SetResourceLoadingFlag(1);
 }
 
-static inline void RRDestroyRival(RIRival *rival) {
+static void RRDestroyRival(RIRival *rival) {
     if (rival) {
         if (rival->path && rival->pathSlot >= 0) {
             rival->path->ResetCursorForKart(rival->pathSlot);
@@ -822,7 +822,7 @@ clCGameRB::~clCGameRB() {
 }
 
 /* The index of the route point nearest pos. */
-static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
+static int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     int best = 0;
     float bestDist = 0.0f;
     for (int i = 0; i < count; i++) {
@@ -841,7 +841,7 @@ static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
 
 /* The direction the route runs in at point i (level, unit length): towards the
  * next point, or from the one before at the last. */
-static inline void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
+static void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
     if (i == last) {
         dir->x = pts[i].x - pts[i - 1].x;
         dir->y = 0.0f;
@@ -900,7 +900,7 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
 /* The follower comes in untyped: the conversion makes a copy of the pointer,
  * so a caller that has already read f->lane reads it again here (as the
  * target does in RIRival::Tactics). */
-static inline void RivalRun_SetLane(void *follower, int lane) {
+static void RivalRun_SetLane(void *follower, int lane) {
     RRPathFollower *f = (RRPathFollower *)follower;
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
@@ -908,7 +908,7 @@ static inline void RivalRun_SetLane(void *follower, int lane) {
     }
 }
 
-static inline float RivalRun_RandF() {
+static float RivalRun_RandF() {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 

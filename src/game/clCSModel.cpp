@@ -47,7 +47,7 @@ struct PreviewLists {
 
 extern "C" { PreviewLists *g_previewLists; }
 
-static inline void DrawRange(PreviewList::const_iterator first, PreviewList::iterator last) {
+static void DrawRange(PreviewList::const_iterator first, PreviewList::iterator last) {
     for (; first != last; ++first) (*first)->Draw();
 }
 
