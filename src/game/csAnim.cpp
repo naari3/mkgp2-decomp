@@ -39,7 +39,7 @@ clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_) :
     res.resId = resId;
     res.mode = res20;
     if (res20 <= -1 || res20 >= 5) {
-        res.mode = 0;
+        res.mode = RESCTRL_TEV_MODULATE;
     }
     switch (mode) {
     case 1: /* additive */
