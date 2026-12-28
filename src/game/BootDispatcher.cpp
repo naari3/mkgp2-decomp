@@ -375,7 +375,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
 }
 
-static inline void Shutdown()
+extern "C" void Game_Shutdown(void)
 {
     GXDrawDone();
     PcbComm_Shutdown();
@@ -399,11 +399,6 @@ static inline void Shutdown()
     memset(tail,0,256);
     *(int *)tail=1;
     AmBoot_Reboot(0,tail);
-}
-
-extern "C" void Game_Shutdown(void)
-{
-    Shutdown();
 }
 
 extern "C" void Frame_Begin(void)
@@ -433,7 +428,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
     }
 }
 
-static void PostDrawOverlay()
+extern "C" void Frame_PostDrawOverlay(void)
 {
     if (g_bootStatsOverlay==1) {
         OverlayText(1,12,28,"MAIN  BD ID %s",g_bootState.serial);
@@ -448,12 +443,7 @@ static void PostDrawOverlay()
     GXInvalidateTexAll();
 }
 
-extern "C" void Frame_PostDrawOverlay(void)
-{
-    PostDrawOverlay();
-}
-
-static void UpdatePerFrameState()
+extern "C" void Frame_UpdatePerFrameState(void)
 {
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
@@ -471,11 +461,6 @@ static void UpdatePerFrameState()
     ClSound_Update();
     FrameUpdate();
     CreditMgr_PollInsertAndPlay(0);
-}
-
-extern "C" void Frame_UpdatePerFrameState(void)
-{
-    UpdatePerFrameState();
 }
 
 /* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
@@ -519,13 +504,13 @@ extern "C" unsigned char ServiceButton_Handler() {
             while (menu->pageId!=0x20) {
                 Timer_Decrement();
                 PCBComm_Process(1,1);
-                PostDrawOverlay();
-                UpdatePerFrameState();
+                Frame_PostDrawOverlay();
+                Frame_UpdatePerFrameState();
                 menu->Update();
                 menu->Draw();
             }
             delete menu;
-            Shutdown();
+            Game_Shutdown();
             return 0;
         }
     } else if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)) {
@@ -533,8 +518,8 @@ extern "C" unsigned char ServiceButton_Handler() {
         for (int i=0;i<6;i++) {
             Timer_Decrement();
             PCBComm_Process(1,1);
-            PostDrawOverlay();
-            UpdatePerFrameState();
+            Frame_PostDrawOverlay();
+            Frame_UpdatePerFrameState();
         }
         return 1;
     }

@@ -246,14 +246,6 @@ static inline int ClampSlot(int slot) {
     return slot;
 }
 
-static inline int EmblemResOf(int slot) {
-    slot = ClampSlot(slot);
-    if (slot == RACESLOT_CPU_KART) {
-        return -1;
-    }
-    return kEmblemRes[slot];
-}
-
 static inline int NameResOf(int chara, int slot, unsigned char useSlotWins) {
     if ((slot < 0 || slot > 3) && slot != 6) {
         slot = 0;
@@ -282,16 +274,6 @@ static inline int NameResOf(int chara, int slot, unsigned char useSlotWins) {
         }
     }
     return kCpuNameRes[chara];
-}
-
-static inline unsigned char IsEmblemId(int id) {
-    unsigned char r;
-    if (id >= 0xC3F && id <= 0xC48) {
-        r = 1;
-    } else {
-        r = 0;
-    }
-    return r;
 }
 
 /* Same body as NameResOf; calling it instead keeps `res` in another
@@ -327,12 +309,26 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
     return kCpuNameRes[chara];
 }
 
-int FaceEffect_GetEmblemRes(int slot) { return EmblemResOf(slot); }
+int FaceEffect_GetEmblemRes(int slot) {
+    slot = ClampSlot(slot);
+    if (slot == RACESLOT_CPU_KART) {
+        return -1;
+    }
+    return kEmblemRes[slot];
+}
 
-unsigned char FaceEffect_IsEmblemId(int id) { return IsEmblemId(id); }
+unsigned char FaceEffect_IsEmblemId(int id) {
+    unsigned char r;
+    if (id >= 0xC3F && id <= 0xC48) {
+        r = 1;
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
 int FaceEffect_EmblemIndex(int id) {
-    if (IsEmblemId(id) == 0) {
+    if (FaceEffect_IsEmblemId(id) == 0) {
         return -1;
     }
     EmblemRes *e = sEmblems;
@@ -377,7 +373,7 @@ unsigned char FaceEffect_GetRes(int *photo, int *name, int *emblem, int slot, in
     if (ok == 1 && slot != 6) {
         *photo = kPhotoRes[slot];
         *name = NameResOf(chara, slot, useSlotWins);
-        *emblem = EmblemResOf(slot);
+        *emblem = FaceEffect_GetEmblemRes(slot);
         return 1;
     }
     *emblem = -1;
@@ -390,7 +386,7 @@ unsigned char FaceEffect_GetSlotRes(int *photo, int *name, int *emblem, int slot
     if (IsSlotActive(slot) == 1) {
         *photo = kPhotoRes[slot];
         *name = NameResOf(chara, slot, 1);
-        *emblem = EmblemResOf(slot);
+        *emblem = FaceEffect_GetEmblemRes(slot);
         return 1;
     }
     *emblem = -1;

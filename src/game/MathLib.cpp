@@ -79,22 +79,6 @@ static inline void MathLib_FillZ(float rotation[4][4], float angle) {
     rotation[1][1] = cosine;
 }
 
-static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4]) {
-    PSMTX44Identity(dst);
-    dst[0][0] = src[0][0];
-    dst[0][1] = src[1][0];
-    dst[0][2] = src[2][0];
-    dst[1][0] = src[0][1];
-    dst[1][1] = src[1][1];
-    dst[1][2] = src[2][1];
-    dst[2][0] = src[0][2];
-    dst[2][1] = src[1][2];
-    dst[2][2] = src[2][2];
-    dst[3][0] = src[0][3];
-    dst[3][1] = src[1][3];
-    dst[3][2] = src[2][3];
-}
-
 static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v) {
     out->x = m[3][0] + (v.z * m[2][0] + (v.x * m[0][0] + v.y * m[1][0]));
     out->y = m[3][1] + (v.z * m[2][1] + (v.x * m[0][1] + v.y * m[1][1]));
@@ -583,21 +567,21 @@ void Mtx44_GetTranslation_RowMajor(Vec *out, float m[3][4]) {
 float Mtx44_GetPitchOfPosZ_Padded(float src[3][4]) {
     float m[4][4];
 
-    Mtx_TransposeToMtx44_Inline(m, src);
+    Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetPitchOfPosZ(m);
 }
 
 float Mtx44_GetYawOfPosZ_Padded(float src[3][4]) {
     float m[4][4];
 
-    Mtx_TransposeToMtx44_Inline(m, src);
+    Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetYawOfPosZ(m);
 }
 
 float Mtx44_GetPitchOfNegX(float src[3][4]) {
     float m[4][4];
 
-    Mtx_TransposeToMtx44_Inline(m, src);
+    Mtx_TransposeToMtx44(m, src);
     return Mtx44_GetPitchOfNegX_Lean(m);
 }
 
@@ -704,7 +688,19 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
  * their own, Mtx_TransposeToMtx44.c and DbgScene_CopyMatrix3x4Transpose.c). */
 
 void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
-    Mtx_TransposeToMtx44_Inline(dst, src);
+    PSMTX44Identity(dst);
+    dst[0][0] = src[0][0];
+    dst[0][1] = src[1][0];
+    dst[0][2] = src[2][0];
+    dst[1][0] = src[0][1];
+    dst[1][1] = src[1][1];
+    dst[1][2] = src[2][1];
+    dst[2][0] = src[0][2];
+    dst[2][1] = src[1][2];
+    dst[2][2] = src[2][2];
+    dst[3][0] = src[0][3];
+    dst[3][1] = src[1][3];
+    dst[3][2] = src[2][3];
 }
 
 void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]) {

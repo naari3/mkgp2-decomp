@@ -120,24 +120,6 @@ static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
 
 /* ---- popup service ---- */
 
-static inline int CloseMsgPopup() {
-    if (g_popupTasks == 0) {
-        return 0;
-    }
-    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
-    if (t) {
-        clMnPopup *p = dynamic_cast<clMnPopup *>(t);
-        if (p->state < clMnPopup::STATE_CLOSE) {
-            p->scaleX.get()->Set(1.8f, 2.0f, 5);
-            p->scaleY.get()->Set(0.57f, 0.63f, 5);
-            p->scale.get()->Set(1.0f, 1.1f, 5);
-            p->state = clMnPopup::STATE_CLOSE;
-        }
-        return 1;
-    }
-    return 0;
-}
-
 /* MsgPopup_Open below has the same body written out: calling this helper from
  * it gives its flag r3 where the target has r4. */
 static inline int OpenMsgPopup(int msg) {
@@ -231,7 +213,21 @@ extern "C" int MsgPopup_Open(int msg) {
 }
 
 extern "C" int MsgPopup_Close(void) {
-    return CloseMsgPopup();
+    if (g_popupTasks == 0) {
+        return 0;
+    }
+    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
+    if (t) {
+        clMnPopup *p = dynamic_cast<clMnPopup *>(t);
+        if (p->state < clMnPopup::STATE_CLOSE) {
+            p->scaleX.get()->Set(1.8f, 2.0f, 5);
+            p->scaleY.get()->Set(0.57f, 0.63f, 5);
+            p->scale.get()->Set(1.0f, 1.1f, 5);
+            p->state = clMnPopup::STATE_CLOSE;
+        }
+        return 1;
+    }
+    return 0;
 }
 
 extern "C" int MsgPopup_Finish(void) {
@@ -264,7 +260,7 @@ extern "C" void clMnPopupManager_Update(void) {
     }
     if (g_popupState.pending != -1) {
         if (t) {
-            CloseMsgPopup();
+            MsgPopup_Close();
         } else {
             int msg = g_popupState.pending;
             g_popupState.pending = -1;
