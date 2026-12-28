@@ -1476,9 +1476,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
         KartMovement *m = this->movement.get();
-        m->velocity.Set(0.0f, 0.0f, 0.0f);
-        m->fallVelocity.Set(0.0f, 0.0f, 0.0f);
-        m->movementOffset.Set(0.0f, 0.0f, 0.0f);
+        m->ClearVelocity();
         this->autoRun.get()->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
         CarObject_SetWarpVelocity(this->movement.get(), vel);

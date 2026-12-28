@@ -120,6 +120,12 @@ struct KartMovement {
     void SetTravelProgress(float p);
     unsigned char TryJump(float f);
     void SyncPrevMatrices();
+    void ClearVelocity()
+    {
+        velocity.Set(0.0f, 0.0f, 0.0f);
+        fallVelocity.Set(0.0f, 0.0f, 0.0f);
+        movementOffset.Set(0.0f, 0.0f, 0.0f);
+    }
     void SetMatrix(float *m);
     void SetRotation(float *m);
     void OrientFromCorners();

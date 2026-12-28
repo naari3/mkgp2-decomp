@@ -34,9 +34,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, ItemObject *source, in
     }
     self->owner->ShakeWheel();
     KartMovement *m4 = self->owner->movement.get();
-    m4->velocity.Set(0.0f, 0.0f, 0.0f);
-    m4->fallVelocity.Set(0.0f, 0.0f, 0.0f);
-    m4->movementOffset.Set(0.0f, 0.0f, 0.0f);
+    m4->ClearVelocity();
     self->effect = sBossGrabItems[idx].effect;
 }
 inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { /* 0x80051304 size:0x344 */
@@ -86,9 +84,7 @@ inline int ItemStateBlock::TryStartByCategory(int itemId, ItemObject *source) { 
         this->damage.get()->TornadoLift(&this->owner->movement->orientation);
         this->owner->ShakeWheel();
         KartMovement *m = this->owner->movement.get();
-        m->velocity.Set(0.0f, 0.0f, 0.0f);
-        m->fallVelocity.Set(0.0f, 0.0f, 0.0f);
-        m->movementOffset.Set(0.0f, 0.0f, 0.0f);
+        m->ClearVelocity();
         bb = this->owner->camera.get();
         bb->SetHoldMode(CAMHOLD_FIXED_XZ);
         Vec3c vt;
@@ -133,9 +129,7 @@ inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) { /* 0x
     this->damage.get()->TryArmFly(&a, &d, &this->owner->movement->orientation);
     this->owner->ShakeWheel();
     KartMovement *m = this->owner->movement.get();
-    m->velocity.Set(0.0f, 0.0f, 0.0f);
-    m->fallVelocity.Set(0.0f, 0.0f, 0.0f);
-    m->movementOffset.Set(0.0f, 0.0f, 0.0f);
+    m->ClearVelocity();
     bb = this->owner->camera.get();
     bb->SetHoldMode(CAMHOLD_RISE);
     Vec3c p; /* sp+0xc */
