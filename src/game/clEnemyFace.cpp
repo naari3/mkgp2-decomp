@@ -81,7 +81,7 @@ void EnemyFace_Preload() {
     PreloadResource(RES_CP_DROP);
     PreloadResource(RES_CP_RANK_BADGE_1);
     PreloadResource(RES_CP_FACE_MARIO);
-    PreloadResource(0xC32);
+    PreloadResource(RES_CP_MARIO_CAP);
 }
 
 void clEnemyFace::Sort() {

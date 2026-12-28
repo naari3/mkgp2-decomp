@@ -284,6 +284,7 @@ enum GameSprite {
     RES_CP_SWIRL = 0xC2F,
     RES_CP_SPLASH = 0xC30,
     RES_CP_DROP = 0xC31,
+    RES_CP_MARIO_CAP = 0xC32,  /* Mario's cap and moustache (0xC33 is Luigi's) */
     /* tpl2_cp_namCAM_CPU.tpl */
     RES_CP_FACE_MARIO = 0xC49,
     /* tpl2_cp_namCAM_ef_*.tpl: what an item paints over a player's camera
