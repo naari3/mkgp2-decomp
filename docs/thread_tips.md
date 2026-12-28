@@ -15391,3 +15391,21 @@ them went back into the caller with the same image. The other half (a
 `dynamic_cast` with its own name, `Lerp`-like products, casts to a narrower
 type) is needed: the function's own parameters and return type change the
 order of the loads or the registers.
+
+## A pool that starts with constants no function reads in that order: a dropped class at the end of the file (clEzNamCam2, 12-28 20:30Z)
+
+Under `-inline deferred` the last function of the file is generated first, so
+the first run of the pool belongs to the end of the file. clEzNamCam2's pool
+opened with twelve constants in an order no function gives, and the ones only
+its own functions read came later. They are the photo position debug scene's
+(clEzNamCamDebug), which the linker dropped: written at the end of the file
+the scene gives both runs, and .rodata (its type name, positions and format
+strings) stays identical, which it also was with the class in the middle, so
+.rodata alone did not show the place.
+
+- The constant of an int to float conversion (0x4330...) is numbered when its
+  function is finished, behind the literals of that function. In the target
+  0.0, the conversion constant, 0.75 therefore means two functions.
+- An out-of-line call (ResCtrl's constructor and Clear) numbers nothing. A 0.0
+  that comes late means the zero is a literal of a later function.
+- Mark such a class ASSUMED with the evidence (matching_rules §0).

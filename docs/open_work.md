@@ -777,9 +777,6 @@ own .sdata2 in splits.txt now; see docs/notes/function_renames.md and
 thread_tips "A unit that reads its strings off another unit's first object
 is the tail of that file"). Left as autodata:
 
-- **clEzNamCam2** (sdata2_806DA570): as literals, `(int)lbl` folds at
-  compile time and the stack frame changes; named kNamCamNamePos/
-  kNamCamModePos objects and literals in NamCamCountTask.h did not help.
 - **clDNStartDino** (sdata2_806DB500): tools/own_pool.py gets the pool right
   (all but the named eight-byte table at 0x806DB500 in front), but
   Hinoko::Spawn changes registers around the inlined SetEmberPosition: the
@@ -795,6 +792,17 @@ is the tail of that file"). Left as autodata:
   owned it is the other way round in both register files, so what changes is
   the order in which the two address bases and the 0.5 load are created, not
   one expression.
+  12-28 20:30Z (fable thread): with every label written as its literal the
+  pool is the target's to the last byte; Spawn is the only thing left, 12
+  words, all register numbers (the scale base r10 for r9, the table base r9
+  for r10, 0.5 in f2 for f5). 7,200 generated forms of SetPosition and its
+  call (member, free function or written out; the scale by reference, by
+  value, as three floats or a Vec; 0.5 as a literal, a local, a parameter or
+  shared with the caller; the parameters in any order; six ways to form the
+  product): 12 at best, with and without the cast. 0.5 is coloured last in the
+  target, so it was a local born before the others; a local that holds a
+  literal is folded, and an array, a Vec or a reference costs three
+  instructions.
 
 ## unk members left in include/game (lanes 1 and 3, 12-23; checked 12-27, unchanged)
 
@@ -890,14 +898,13 @@ tools/ changed.
 
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
 
-**State 12-25 19:00Z (lane 3), biggest first; checked again 12-27, unchanged.** 10 files, 1,417 bytes, 264
+**State 12-25 19:00Z (lane 3), biggest first; sdata2_806DA570 (clEzNamCam2) went 12-28.** Then 10 files, 1,417 bytes, 264
 objects. Users are taken from the built objects' undefined symbols.
 
 | autodata | Objects | Bytes | Read by | Range / lane | Why it stays |
 |---|---:|---:|---|---|---|
 | sdata2_806D51BC + sdata2_806D52E0 | 129 | 544 | DrawEffectKartFx | below 0x80140000, lane 1 | literal order: eight constants sit where no function of the unit numbers them (table below) |
 | sdata2_806DB500 | 32 | 140 | clDNStartDino | 0x801D0000 and up, lane 3 | owning it changes Hinoko::Spawn's registers |
-| sdata2_806DA570 | 32 | 144 | clEzNamCam2 | lane 3 | the pool was numbered in two passes, and the first one belongs to code that is not in the image (table below) |
 | sdata2_806DA080 | 21 | 139 | card2 18, PlayerDataCard 13 | lane 2 | two units read one pool |
 | sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
 | rodata_803F1C9C | 3 | 38 | MWRTTI_bad_cast | library, lane 3 | CW writes "std::bad_cast" before "std::exception"; the target has them the other way round (the unit's comment). Tried 12-27 (lane 3, unit compiled alone with the literal): exception::what inline (adds its own string), `throw()` on every member, ~exception out of line, a non-inline bad_cast constructor defined here, the destructor first: always "std::bad_cast" first. The RTTI records in .sdata already come out exception first, as in the target; only the two names are swapped. 12-28 (fable thread): a mention of `typeid(exception)` anywhere, or ~exception defined last in the file, puts exception first. But the range starts at 0x803F1C9C, which is not on 8 bytes, and no other unit's .rodata starts there: MWRTTI.cpp and this file are one file, and in one file both names come in front of the throw string while the target has the throw string first (tried: inline and in-class members, a helper for the throw, dropped users of either class, `#pragma RTTI` in every place, both orders, deferred or not, every compiler from 1.3 to 3.0a5) |
@@ -943,7 +950,6 @@ boundaries.
 |---|---|---|
 | sdata2_806D2380 | Terrain.c | the `const volatile float &` sentinel read needs an object, not a literal |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess Confirmed 12-28 (lane 1): with DrawEffectKartFx's .sdata2 split extended to 0x806D53E0 and both autodata files deleted, one unreferenced function added as the last of the file that stores 2.0f, 0.0f, 1.0f, 0.1f, 5.0f, 3.0f, 0.2f, 0.05f in that order makes main.dol identical (MWLD strips the function, its constants stay). Put first in the file instead, it changes nothing. Not committed: the body is a guess and would be a fakematch mark. |
-| sdata2_806DA570 | clEzNamCam2 | the pool was numbered in two passes, and the first belongs to code that is not in the image. Measured 12-24 (fable thread): the `(int)lbl` reads no longer block it (four `float` locals with the literal values keep the run-time conversion and give the same code), and `OWN_POOL_RUN=0x806DA570 python3 -I tools/own_pool.py game/clEzNamCam2.cpp` writes every label as a literal (the unit's object also reads 0x806DA84C..0x806DA85C, so the run has to be named). The compiled pool then follows the functions from the last to the first, as `-inline deferred` does: capture rectangle, 640, 480, 320, 240, 1.0, 0.0, 160, 0.25, 1.1, ... The target has, behind the two position pairs: 640, 480, 320, 240, 1.0 (read by Update), 160 (DrawPrompt), 144 (DrawLabels), 0.0, the int conversion constant (only NamCamImage::Draw, the unit's first function), 0.75 (DrawLabels, which reads it before 144), the string and 1.25 (constructor); then a second pass in the same last-to-first order with what is left: capture rectangle (Update), 0.25, 1.1, 108, 180, 532 (TickCountdown), 0.85, 1.5 (clEzNamCamCount::Update), 16, 12, 305, 140, 0.8, 1.0667, 120 (NamCamImage::Draw). Strings, named `const float`, function-local `static const float` and the conversion constant are all numbered when code is generated (measured), and literal arguments of inline setters are numbered with their caller, so the first pass is functions generated ahead of clEzNamCam2::Update: defined behind it in the file and removed by the linker (my reading: an earlier version of the screen, clEzNamCam2 being the second). Only guessed stand-ins would reproduce it; not written. Second look 12-24 16:35Z (fable thread, `OWN_POOL_KEEP=1` leaves the literal form to look at): the unit's .text is in the reverse of the source order, so the numbering order is the address order (clEzNamCam2::Draw, Update, DrawPrompt, TickCountdown, DrawLabels, ..., the constructor, then the header sections with clEzNamCamCount::Update and NamCamImage::Draw). Read as one pass in that order the target differs from our pool in four places only: Update does not number the capture rectangle or 0.0 (it reads both), TickCountdown numbers nothing (it reads 0.0 four times, 0.25, 1.1, 108, 180, 532), 0.0 and the conversion constant come between DrawLabels' 144 and its 0.75, and the capture rectangle and TickCountdown's five values come behind the constructor's 1.25, where only ~clNamcamMenuInterface and functions the linker dropped are generated. The tail (0.85, 1.5, then NamCamImage::Draw's seven) is ordinary. Tried, each with the pool printed: the capture helper as an ordinary function defined in front of the constructor (Update still expands it, same size, and numbers the rectangle first); the helper in a header of its own (no change); integer zeros in the GXInitTexObjLOD call (folded at parse, no change); dead `(float)player` code between the two DrawLabels calls (leaves nothing); the rectangle as function-local `static const float` (folded, Update 0x40 shorter). 640, 480, 320, 240, 1.0 stand together in eight units' pools (the full-screen sprite calls), so that group is not special to this unit Third look (12-24 16:15Z): the capture rectangle as named constants. `static const float` is folded to ints and leaves the pool; `extern const float` defined before the helper keeps only 100.75, at the pool front; declared before and defined after the functions keeps all four at the pool front and makes Update 0x40 longer (run-time conversion). None puts them after the constructor's 1.25. |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
 
 **.sdata2 pools read by several units**: sdata2_806D8798 (ChoicePanel's
