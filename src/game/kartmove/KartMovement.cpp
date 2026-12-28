@@ -42,7 +42,6 @@ SuspParam g_suspParams[2] = {
 extern "C" {
 #include "game/types/SpeedTable.h"
 
-extern double __fabs(double);
 } /* extern "C" */
 
 #include "game/types/Vec3c.h"
@@ -350,8 +349,6 @@ static inline float Dot(const Vec &a, const Vec &b) {
     return z + (x+y);
 }
 
-static inline float Abs(float v) { return __fabs(v); }
-
 static inline void Clear(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 
 static inline float SteeringMagnitude(float value) {
@@ -544,7 +541,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         if (angle > 0.0f && speed > 0.0f) {
             float delta = (float)(57.29577951308232*asinf(speed/(brake/LUTTrig_SinRad((float)(0.017453292519943295*angle)))));
             if (this->airborne == 1 || this->liftVelocity.y > 0.0f) delta = 0.0f;
-            if (this->liftVelocity.y > 0.0f) delta += Abs(3.5f*yawTurn);
+            if (this->liftVelocity.y > 0.0f) delta += fabsf(3.5f*yawTurn);
             this->prevYaw = this->yaw;
             if (this->steerTurn > 0.0f) { this->yaw += delta; this->yawDelta = delta; }
             else { this->yaw -= delta; this->yawDelta = -delta; }
@@ -560,7 +557,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     if (wheelsOff != 0 && this->liftVelocity.y <= 0.0f) {
         this->fallVelocity.y += -1.16f;
-        float magnitude = Abs(this->fallVelocity.y);
+        float magnitude = fabsf(this->fallVelocity.y);
         if (magnitude > this->maxFallSpeed) this->fallVelocity.y *= this->maxFallSpeed / magnitude;
     }
     {
@@ -589,7 +586,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         angle = (float)(57.29577951308232*asinf(angle));
         angle = Saturate<float>(angle, -this->config->yawLimit, this->config->yawLimit);
         float yawCorrection = angle;
-        if (Abs(angle) > this->config->yawThreshold) {
+        if (fabsf(angle) > this->config->yawThreshold) {
             this->yawThresholdExceeded = 1;
             if (this->jumpBoost == 1 || this->unk2FD == 1) {
                 float basis = angle;
@@ -600,7 +597,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             } else {
                 float offset = this->config->yawOffset;
                 float gain = this->config->yawGain;
-                float turnMagnitude = Abs(turn);
+                float turnMagnitude = fabsf(turn);
                 yawCorrection *= YawScale(gain, offset, turnMagnitude);
                 this->yaw -= yawCorrection;
             }
@@ -635,7 +632,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         this->wheelSpin += sign*(0.016666668f*(invX*Car_Vec3Length(&this->velocity)));
         float rotation = this->speedScale*(invY*(this->speedCurve.reverse == 0 ? this->speedCurve.driveSpeed : -this->speedCurve.driveSpeed));
         float minimum = invY*Car_Vec3Length(&this->velocity);
-        if (Abs(rotation) < Abs(minimum)) rotation = minimum;
+        if (fabsf(rotation) < fabsf(minimum)) rotation = minimum;
         if (active == 1) this->driveWheelSpin += 0.016666668f*rotation;
     }
     ApplyYaw();
@@ -909,12 +906,12 @@ void KartMovement::UpdateSuspension() {
             float d = *tgt - v;
             if (d < 0.0f) {
                 v = d * p->rateDown + v;
-                if (v < *tgt || (float)__fabs(v - *tgt) < 0.1f) {
+                if (v < *tgt || fabsf(v - *tgt) < 0.1f) {
                     v = *tgt;
                 }
             } else {
                 v = d * p->rateUp + v;
-                if (v > *tgt || (float)__fabs(v - *tgt) < 0.1f) {
+                if (v > *tgt || fabsf(v - *tgt) < 0.1f) {
                     v = *tgt;
                 }
             }
@@ -1374,7 +1371,7 @@ static inline float LookupSpeed(KartMovement *k) {
     float s = 0.0f;
     for (i = 0; i < k->speedCurve.speedTable[k->speedCurve.speedClass].count; i++) {
         const SpeedTable *t = &k->speedCurve.speedTable[k->speedCurve.speedClass];
-        if ((float)__fabs(t->pts[i].key - t->maxProgress) < 1.0f) {
+        if (fabsf(t->pts[i].key - t->maxProgress) < 1.0f) {
             s = k->speedCurve.speedTable[k->speedCurve.speedClass].pts[i].speed;
             break;
         }

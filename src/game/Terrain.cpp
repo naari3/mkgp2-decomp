@@ -19,6 +19,7 @@
 #include "game/Terrain.h"
 #include "game/MathInline.h"
 #include "game/clPlaneHitManager.h"
+#include "game/types/math_fns.h"
 
 struct clPlaneHitManager;
 
@@ -513,7 +514,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float 
                     }
                     found = 1;
                 } else {
-                    float a = __fabs(h);
+                    float a = fabsf(h);
                     if (best >= a) {
                         best = a;
                         bestNormal[0] = tri->plane[0];

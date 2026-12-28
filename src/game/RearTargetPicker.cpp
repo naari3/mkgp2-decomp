@@ -16,6 +16,7 @@
 #include "game/types/pmf.h"
 #include "game/types/RearTarget.h"
 #include "game/types/RearTargetPicker.h"
+#include "game/types/math_fns.h"
 
 
 #include "game/PathCursor.h"
@@ -128,7 +129,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) {
+    if (fabsf(delta.y - matrix[1][3]) > 40.0f) {
         return 0;
     }
     delta.x -= matrix[0][3];
@@ -148,10 +149,10 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);
     dot = PSVECDotProduct(&right, &delta);
-    if (PSVECDotProduct(&forward, &delta) < 0.0f && (float)__fabs(dot) < 0.5f) {
+    if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
     }
-    if ((float)__fabs(dot) < 0.5f) {
+    if (fabsf(dot) < 0.5f) {
         result->side = 0;
     } else if (dot < 0.0f) {
         result->side = 2;
@@ -181,7 +182,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) {
+    if (fabsf(delta.y - matrix[1][3]) > 40.0f) {
         return 0;
     }
     delta.x -= matrix[0][3];
@@ -201,10 +202,10 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);
     dot = PSVECDotProduct(&right, &delta);
-    if (PSVECDotProduct(&forward, &delta) < 0.0f && (float)__fabs(dot) < 0.5f) {
+    if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
     }
-    if ((float)__fabs(dot) < 0.6f) {
+    if (fabsf(dot) < 0.6f) {
         result->side = 0;
     } else if (dot < 0.0f) {
         result->side = 2;
@@ -254,7 +255,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (PSVECDotProduct(&forward, &delta) < 0.0f) {
         return 0;
     }
-    if ((float)__fabs(dot) < 0.6f) {
+    if (fabsf(dot) < 0.6f) {
         result->side = 0;
     } else if (dot < 0.0f) {
         target->SetAnimWallHitA();

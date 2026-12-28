@@ -1100,7 +1100,7 @@ void KartFx_LandSmokeTick(DrawEffect *self)
         Mtx44_TransformVec3(&side, root, side);
         Vec3_Subtract_DestFirst(&side, &side, &trans);
         self->work.driftRing.spin = side.x * self->vel.z - side.z * self->vel.x > 0.0f ? 0.02f : -0.02f;
-        self->work.driftRing.squash = __fabs(LUTTrig_SinRad(self->work.driftRing.spin));
+        self->work.driftRing.squash = fabsf(LUTTrig_SinRad(self->work.driftRing.spin));
         self->work.timers[1] = Rand_RangeInt(0, 5);
         self->work.timers[0] = self->work.timers[1] + 4;
         self->state++;

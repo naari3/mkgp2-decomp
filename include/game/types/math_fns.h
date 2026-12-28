@@ -26,5 +26,6 @@ inline float tanf(float x) { return (float)tan(x); }
 inline float asinf(float x) { return (float)asin(x); }
 inline float atanf(float x) { return (float)atan(x); }
 inline float atan2f(float y, float x) { return (float)atan2(y, x); }
+inline float fabsf(float x) { return (float)__fabs(x); } /* __fabs: the fabs instruction */
 
 #endif /* GAME_TYPES_MATH_FNS_H */

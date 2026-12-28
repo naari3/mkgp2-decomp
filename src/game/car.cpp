@@ -688,7 +688,7 @@ static inline float TickTopSpeed(clCarObject *self) {
     KartMovement *mv = self->movement.p;
     float speed = 0.0f;
     for (int i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
-        if ((float)__fabs(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
+        if (fabsf(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
                           mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
             speed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
             break;
@@ -961,7 +961,7 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
 
     keySpeed = 0.0f;
     for (i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
-        if ((float)__fabs(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
+        if (fabsf(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
                           mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
             keySpeed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
             break;
@@ -1731,7 +1731,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 v_nb.y = 0.0f;
                 PfsVecNormalize(&v_nb);
                 PfsVecCross(&v_na, &v_nb, &v_na);
-                if ((float)__fabs(v_na.z + (v_na.x + v_na.y)) < 0.17453292f) {
+                if (fabsf(v_na.z + (v_na.x + v_na.y)) < 0.17453292f) {
                     flag = 1;
                 }
             }

@@ -546,7 +546,7 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
         float k = this->wheelScale;
         if (TE_StateHasFlagLo(this->driver->itemBus, 0x10) == 1) {
-            k *= 1.0f + (1.0f - (float)__fabs(sinf(this->spinAngle)));
+            k *= 1.0f + (1.0f - fabsf(sinf(this->spinAngle)));
         }
         out->m[3][1] += this->wheelHeight * (k - 1.0f);
     }

@@ -400,7 +400,7 @@ void clEnemyRunInterface::GroundedMovement() {
     float yaw=this->yaw;
     float bend=atan2f(ahead->x-this->position.x, ahead->z-this->position.z)-yaw;
     groundedAngle(bend);
-    float angle=(float)__fabs(57.29578f*bend);
+    float angle=fabsf(57.29578f*bend);
     if (45.0f<=angle) angle=45.0f;
     float target=groundedTargetSpeed(angle,maximumSpeed,minimumSpeed);
     float delta=target-this->speed;
@@ -482,7 +482,7 @@ void clEnemyRunInterface::GroundedMovement() {
     } else Vec3_Set(&offset,avoidanceOffset,0.0f,0.0f);
     float wander = lateralWander;
     float difference=offset.x-lateralPosition;
-    if (wander<(float)__fabs(difference)) {
+    if (wander<fabsf(difference)) {
         if (difference>0.0f) offset.x-=wander;
         else offset.x+=wander;
     }
@@ -563,7 +563,7 @@ void clEnemyRunInterface::GroundedMovement() {
     if (enabled) this->yaw+=turn;
     if (advanced) {
         float zero=0.0f;
-        slipStrength=(float)__fabs(57.29578f*normalized);
+        slipStrength=fabsf(57.29578f*normalized);
         slipStrength-=3.4f;
         if (slipStrength<zero) slipStrength=zero;
         slipStrength*=0.8f;

@@ -83,7 +83,7 @@ protected:
         if (ang < 1.5707964f || 4.712389f < ang) {
             float sv = sinf(ang);
             trans.m[3][0] = 0.0f;
-            trans.m[3][1] = __fabs(h * sv);
+            trans.m[3][1] = fabsf(h * sv);
             trans.m[3][2] = 0.0f;
         } else {
             trans.m[3][0] = 0.0f;

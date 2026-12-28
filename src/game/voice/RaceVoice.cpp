@@ -7,6 +7,7 @@
  * RaceVoice_FindEntryByPlayer, ...) are expanded. In a function whose expanded
  * size passes the total limit it leaves them as calls. */
 #include "game/VoiceIds.h"
+#include "game/types/math_fns.h"
 extern "C" {
 static short g_charGoalVoices[14] = {
     VOICE_LIVE_S001, VOICE_LIVE_S002, VOICE_LIVE_S005, VOICE_LIVE_S003,
@@ -5308,7 +5309,7 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     if (fwdDot > 0.0f) {
         return -1.0f;
     }
-    sideDot = (float)__fabs(sideDot);
+    sideDot = fabsf(sideDot);
     if (sideDot > 0.8f) {
         return -1.0f;
     }
@@ -5359,7 +5360,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     if (fwdDot < 0.0f) {
         return -1.0f;
     }
-    sideDot = (float)__fabs(sideDot);
+    sideDot = fabsf(sideDot);
     if (sideDot > 0.8f) {
         return -1.0f;
     }

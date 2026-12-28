@@ -420,7 +420,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
         int swp = i;
 
         for (k = i; k < 4; k++) {
-            float ftmp = __fabs(gjm[k][i]);
+            float ftmp = fabsf(gjm[k][i]);
             if (ftmp > max) {
                 max = ftmp;
                 swp = k;

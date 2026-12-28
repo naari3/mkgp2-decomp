@@ -15005,6 +15005,10 @@ Sprite were turned after these were known:
   with the sysdolphin headers have already seen `extern float sinf(float)`.
   Four calls keep the cast because sinf/cosf gives other code there
   (CarBodyDamage, clEnemyRunInterface, KartMovement, HitPostureMgr.h).
+  `fabsf` is there too, for `(float)__fabs(x)`; about ten places keep the
+  cast (G2DLoad, SpriteHandle, KartItem, WarpDashMgr, CalcSoundDirection,
+  playcamera), the inline gives other code there. `MathInline_sqrtf` is now
+  called `sqrtf`.
 - ResCtrl's `Show`, `SetSize`, `SetScale`, `SetScaleXY`, `SetColor` and
   `Vec3c::Set` for the member stores they are made of, about 27 files.
 - Challenge and demo scenes: `ChallengeGame_WidenView`,
