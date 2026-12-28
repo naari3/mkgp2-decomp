@@ -243,7 +243,7 @@ inline bool nsCarBodyDamage::clDamage::Tick() {
         timer--;
     }
     start.Translate(vel);
-    Multiply(&mtx, &rot);
+    mtx *= rot;
     mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     owner->kart->SetRotation(mtx.v);
     owner->kart->SetVelocity(&vel);
@@ -276,7 +276,7 @@ inline bool nsCarBodyDamage::clFlyDamage::Tick() {
     } else {
         start.Translate(vel);
         Snap();
-        Multiply(&mtx, &rot);
+        mtx *= rot;
         mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
         vel.y += -1.0f;
         timer--;

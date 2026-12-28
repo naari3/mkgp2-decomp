@@ -28,6 +28,24 @@ struct Quatc {
 /* A 4x4 float matrix (row major). KartMovement reads it as m[row][col],
  * CoinSystem walks it as v[16]. */
 typedef struct Matrix44 Matrix44;
+#ifdef __cplusplus
+inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
+#endif
+#ifdef __cplusplus
+inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
+#endif
+#ifdef __cplusplus
+inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
+#endif
+#ifdef __cplusplus
+inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
+#endif
+#ifdef __cplusplus
+inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
+#endif
+#ifdef __cplusplus
+inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
+#endif
 struct Matrix44 {
     union {
         float m[4][4];
@@ -179,29 +197,6 @@ struct Matrix44 {
         value += row[3] * column[12];
         return value;
     }
-    /* this = this * b */
-    Matrix44 &operator*=(const Matrix44 &b)
-    {
-        Matrix44 result;
-        const float *row;
-        const float *column;
-        float *output = result.v;
-        const float *right = b.v;
-        int n = 0;
-        for (int i = 0; i < 4; i++) {
-            row = &v[n];
-            column = right;
-            for (int j = 0; j < 4; j++, column++) {
-                float value = RowTimesColumn(row, column);
-                output[n + j] = value;
-            }
-            n += 4;
-        }
-        for (int i = 0; i < 16; i++) {
-            v[i] = result.v[i];
-        }
-        return *this;
-    }
     /* Turned by `angle` about the y axis first: this = RotY(angle) * this */
     void RotateY(float angle)
     {
@@ -234,24 +229,24 @@ static inline void AccumulateProduct(float &value, float right, float left) {
     value += left * right;
 }
 
-/* a = a * b. For a matrix inside the kart: as Matrix44::operator*= the row
- * pointer starts at the member, here it starts at the kart. */
-static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
+/* a = a * b */
+inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b) {
     Matrix44 product;
     float *out = product.v;
-    const float *right = b->v;
+    const float *right = b.v;
     int index = 0;
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
-            float value = a->m[i][0] * right[j];
-            AccumulateProduct(value, right[4 + j], a->m[i][1]);
-            AccumulateProduct(value, right[8 + j], a->m[i][2]);
-            AccumulateProduct(value, right[12 + j], a->m[i][3]);
+            float value = a.v[index] * right[j];
+            AccumulateProduct(value, right[4 + j], a.v[index + 1]);
+            AccumulateProduct(value, right[8 + j], a.v[index + 2]);
+            AccumulateProduct(value, right[12 + j], a.v[index + 3]);
             out[index + j] = value;
         }
         index += 4;
     }
-    a->Set(product);
+    a.Set(product);
+    return a;
 }
 #endif
 
