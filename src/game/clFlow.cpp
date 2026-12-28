@@ -144,12 +144,6 @@ extern "C"{
 #include "game/FlowScene.h"
 /* The flow scenes (each defined in its own unit), seen here only to be
  * created; the constructors are in those units. */
-/* The flow scenes this file creates. clFlowGpPlease and clFlowBtPlease
- * are size-only stand-ins: each holds a std::list, and with <list> (MSL
- * C++ headers) this
- * unit emits std::sqrtf's weak _half/_three statics. clFlow links before
- * every other unit that has them, so its copy would be the one kept, while
- * the target keeps them behind it (tried 12-22: .sdata2 16 bytes long). */
 #include "game/types/clFlowTitle.h"
 #include "game/types/clFlowEntry.h"
 #include "game/types/clFlowFigure.h"
@@ -165,10 +159,9 @@ extern "C"{
 #include "game/clFlowCourse.h"
 #include "game/types/clFlowRoulette.h"
 #include "game/types/clFlowItem.h"
-/* size-only stand-in for clFlowGpPlease.cpp's class (see the note above) */
-struct clFlowGpPlease : clFlowProcess { char state[0x1c - 4]; clFlowGpPlease(); int Update(); void Draw(); };
+#include "game/types/clFlowGpPlease.h"
 #include "game/types/clFlowTaPlease.h"
-struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); int Update(); void Draw(); };
+#include "game/types/clFlowBtPlease.h"
 
 extern "C"{
 #include "game/StrPcbDevice.h"

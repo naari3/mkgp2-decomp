@@ -37,22 +37,7 @@ inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     holder->Draw();
 }
 
-typedef std::list<nsMenuUtil::clMenuNode *> GpNodeList;
-
-/* clFlow.cpp, which creates this scene, sees it only through a size-only
- * stand-in (its <list> member would pull the MSL C++ headers in there) */
-class clFlowGpPlease : public clFlowProcess {
-public:
-    clFlowGpPlease();
-    virtual ~clFlowGpPlease();
-    virtual int Update();
-    virtual void Draw();
-    int Poll();
-    GpNodeList list;
-    int timer;
-    unsigned char active;
-    int next;
-};
+#include "game/types/clFlowGpPlease.h"
 
 clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(FLOW_GP_PLEASE);
