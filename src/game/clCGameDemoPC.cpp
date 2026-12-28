@@ -1,7 +1,8 @@
 /*
- * 0x80127584..0x80127ECC: challenge demo where the kart spins up its
- * tornado at frame 150 and releases it at frame 190.
+ * 0x80127584..0x80127ECC: challenge demo where the kart spins out at
+ * frame 150 (SetAnimSpin, tyre effects off) and recovers at frame 190.
  */
+#include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
@@ -39,7 +40,7 @@ clCGameDemoPC::clCGameDemoPC() {
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     tornado->ResetTireStrength(0.0f, 1.0f);
-    tornado->SetTerrainTypes(1, 1);
+    tornado->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     joint = normal->ResolveJointByName(g_challengeDemoPLPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);

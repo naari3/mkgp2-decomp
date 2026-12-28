@@ -1,3 +1,4 @@
+#include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"
@@ -865,7 +866,7 @@ clCGameKP::clCGameKP() {
     driver->effectsEnabled = 1;
     tornado = new TornadoEffect(1, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     tornado->ResetTireStrength(0.0f, 1.0f);
-    tornado->SetTerrainTypes(1, 1);
+    tornado->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     audio->StopEngineSE(1);
     rival = new KartPreview(g_characterId, kartMtx);
