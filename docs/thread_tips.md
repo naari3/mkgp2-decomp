@@ -15357,3 +15357,19 @@ old class is still there (identical code), then the type, then the symbols.
   numbered by its declaration, a cast on the `get()` keeps the two apart
   (ItemEffectTable's constructor, clEzNamCam2::Update). It is a last resort:
   try accessors and expanded helpers first.
+
+## One class per unit, one destructor kept in another (2026-12-28)
+
+- A class in an unnamed namespace gives each unit its own copy of its inline
+  constructor under its own name, so the linker keeps them all. That is why
+  FadeTrack's constructor is in the target six times; no rename after the
+  compiler is needed.
+- A list element whose erase calls no destructor, while arrays of the same
+  class pass one: the class has `~T() {}` written in it. The compiler leaves
+  out the call to an empty destructor it can see, and still emits the copy
+  where an array needs its address (G2DSprite: clCSSceneAttract's list,
+  HomingMarker's and clEzMenu's arrays). A view struct "without the
+  destructor" is not needed. The linked copy is the first unit's; if nothing
+  kept in that unit uses it, a dropped function did (SpriteHandle.cpp).
+- A list element with only an assignment operator copies through it when its
+  copy constructor is `T(const T &o) { *this = o; }`.
