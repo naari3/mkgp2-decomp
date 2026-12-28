@@ -10,8 +10,6 @@ extern "C" {
 
 void Jyugemu_ReverseFlag_Render(void *p);
 
-void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
-
 #ifdef __cplusplus
 }
 #endif

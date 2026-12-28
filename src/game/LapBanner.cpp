@@ -27,7 +27,7 @@
 #include "sysdolphin/baselib/jobj.h"
 struct clNormal3D;
 #include "game/clNormal3D.h"
-#include "game/JyugemuReverseFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
 struct HSD_JObj;
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
@@ -45,7 +45,7 @@ static inline void advance_timer(FinalLapBanner *self) {
     self->timer += 1.0f;
     if (self->timer >= 150.0f) {
         self->active = 0;
-        SetEnable__18JyugemuReverseFlagFUc(1);
+        JyugemuReverseFlag::SetEnable(1);
     }
 }
 
@@ -198,5 +198,5 @@ void FinalLapBanner::TriggerBannerAnim() {
     this->active = 1;
     this->timer = 0.0f;
     clNormal3D_SetAnimLoop(this->obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
-    SetEnable__18JyugemuReverseFlagFUc(0);
+    JyugemuReverseFlag::SetEnable(0);
 }
