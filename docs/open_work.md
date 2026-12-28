@@ -204,7 +204,7 @@ which are the natural MSL `sqrtf` idiom or hardware registers.
 ## Low-range prototypes and data externs left (lane 1, 12-25 15:10Z)
 
 12-28 21:10Z: 76 prototypes and 10 data externs left in game_lo (`left --area
-game_lo`), 3 of the prototypes without a reason, all in clNormal3D.cpp and
+game_lo`), 5 of the prototypes without a reason, all in clNormal3D.cpp and
 CardSaveData_Parser.cpp (the fable thread's files). 12-27 01:00Z: 495
 prototypes and 41 data externs, every one with a reason. `python3 -I tools/recheck_reasons.py --range 80000000-800D0000`
 tries each against the headers again and prints its reason beside what the
