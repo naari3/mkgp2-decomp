@@ -230,7 +230,7 @@ int KartDriver::UpdateEquipped() {
         this->equipTimer--;
         if (this->equipTimer == 0) {
             ClearCurrentItem(this);
-            this->currentState = 0;
+            this->currentState = KARTANIM_HANDLE;
             this->animLoop = 1;
             this->returnBlend = 1.2f;
         }
@@ -1248,7 +1248,7 @@ int KartDriver::GetCurrentItemId() {
 
 void KartDriver::ResetOnTimeout() {
     ClearCurrentItem(this);
-    this->currentState = 0x2B;
+    this->currentState = KARTANIM_LOSES;
     this->animFrame = 0.0f;
     this->dt = 1.0f;
     this->finished = 1;
@@ -1265,7 +1265,7 @@ void KartDriver::ResetOnTimeout() {
 }
 void KartDriver::ResetOnGoal() {
     ClearCurrentItem(this);
-    this->currentState = 0x2A;
+    this->currentState = KARTANIM_WIN;
     this->animLoop = 0;
     this->animFrame = 0.0f;
     this->dt = 1.0f;
@@ -1892,7 +1892,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
             };
             if ((this->returnBlend += this->speed) >= 1.0f) {
-                this->currentState = 0;
+                this->currentState = KARTANIM_HANDLE;
                 this->animLoop = 1;
             }
         } else if (this->currentState != KARTANIM_HANDLE) {
@@ -1926,7 +1926,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 };
                 this->returnBlend += this->speed;
                 if (this->returnBlend >= 1.0f) {
-                    this->currentState = 0;
+                    this->currentState = KARTANIM_HANDLE;
                     this->animLoop = 1;
                 }
             }
@@ -2616,7 +2616,7 @@ void KartDriver::Init()
     returnBlend = 0.0f;
     animFrame = 0.0f;
     frameEnd = 60.0f;
-    currentState = 0;
+    currentState = KARTANIM_HANDLE;
     animLoop = 1;
     hitDir = 0;
     face = 0;
