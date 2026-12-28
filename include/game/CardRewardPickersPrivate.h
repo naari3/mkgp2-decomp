@@ -10,6 +10,7 @@
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 
+/* One reward table: g_rewardItemLists[0] for rounds 0..3, [1] for 4..7. */
 struct RewardItemList {
     const int *items;
     int count;
