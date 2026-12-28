@@ -35,6 +35,7 @@ struct PathEntry {
     /* 0x08C */ struct clCarObject *item;  /* the kart */
     /* 0x090 */ struct KartDriver *kart;
     /* 0x094 */ int unused94;
+    void SetSegmentNode(int segment, int first, int second, int reverseFirst, int reverseSecond);
 };
 
 #endif /* GAME_TYPES_PATHENTRY_H */

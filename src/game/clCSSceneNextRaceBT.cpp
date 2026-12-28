@@ -22,8 +22,6 @@ extern "C" {
 extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
 
-static SpriteBox *MakeDim(ResCtrl *rc);
-static SpriteBox *MakeTitle(ResCtrl *rc);
 
 NetJoinPopup::NetJoinPopup() {
     state = STATE_OPEN;
@@ -35,13 +33,13 @@ NetJoinPopup::NetJoinPopup() {
     spr->SetPos(320.0f, 250.0f);
     spr->layer = 2;
     ResCtrl rc;
-    boxes[2] = MakeDim(&rc);
+    boxes[2] = rc.MakeDim();
     rc.Clear();
     rc.resId = 0x1E88;
     rc.Show(320.0f, 250.0f, 1.0f);
     boxes[0] = new SpriteBox(&rc, 2);
     boxes[0]->SetActive(0);
-    boxes[1] = MakeTitle(&rc);
+    boxes[1] = rc.MakeTitle();
     boxes[1]->SetActive(0);
     for (int i = 0; i < 3; i++) {
         boxes[i]->Cull();
@@ -126,23 +124,23 @@ void NetJoinPopup::Update() {
     }
 }
 
-static SpriteBox *MakeTitle(ResCtrl *rc) {
-    rc->Clear();
-    rc->resId = 0x1AEA;
-    rc->Show(320.0f, 130.0f, 1.0f);
-    return new SpriteBox(rc, 2);
+inline SpriteBox *ResCtrl::MakeTitle() {
+    Clear();
+    resId = 0x1AEA;
+    Show(320.0f, 130.0f, 1.0f);
+    return new SpriteBox(this, 2);
 }
 
 /* Both helpers are expanded in the NetJoinPopup constructor; their stand-alone
  * copies are emitted here (480, 240 and 130 sit in the float pool before
  * Update's values, the constructor's own 250 after them) and dropped by the
  * linker. */
-static SpriteBox *MakeDim(ResCtrl *rc) {
-    rc->mode = RESCTRL_TEV_COLOR;
-    rc->SetSize(640.0f, 480.0f);
-    rc->Show(320.0f, 240.0f, 1.0f);
-    rc->SetColor(0);
-    return new SpriteBox(rc, 2);
+inline SpriteBox *ResCtrl::MakeDim() {
+    mode = RESCTRL_TEV_COLOR;
+    SetSize(640.0f, 480.0f);
+    Show(320.0f, 240.0f, 1.0f);
+    SetColor(0);
+    return new SpriteBox(this, 2);
 }
 
 void NetJoinPopup::Draw() {

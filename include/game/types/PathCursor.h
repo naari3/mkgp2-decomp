@@ -6,6 +6,7 @@ struct Waypoint {
     int flag;
     float x, y, z;
     float SegmentYaw(const Waypoint *b) const;
+    float WaypointDistance(float x, float y, float z) const;
 };
 
 /* Cursor over a course path's waypoint list (constructor and

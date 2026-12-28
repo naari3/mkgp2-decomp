@@ -162,11 +162,11 @@ inline float PathManager::Distance(int a, int b)
 }
 
 /* Puts the kart on the first node of its lap segment (1, or the other one). */
-static void SetSegmentNode(PathEntry *e, int segment, int first, int second, int reverseFirst, int reverseSecond) {
+inline void PathEntry::SetSegmentNode(int segment, int first, int second, int reverseFirst, int reverseSecond) {
     if (g_reverseRoundFlag == 0) {
-        if (segment == 1) e->node = first; else e->node = second;
+        if (segment == 1) node = first; else node = second;
     } else {
-        if (segment == 1) e->node = reverseFirst; else e->node = reverseSecond;
+        if (segment == 1) node = reverseFirst; else node = reverseSecond;
     }
 }
 
@@ -197,13 +197,13 @@ int PathManager::UpdateAll()
         if (e->pathVariant != e->kart->lapSegment) {
             int variant = e->kart->lapSegment;
             if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
-                SetSegmentNode(e, variant, 0x2E, 0x65, 0xE, 0x47);
+                e->SetSegmentNode(variant, 0x2E, 0x65, 0xE, 0x47);
             }
             if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
-                SetSegmentNode(e, variant, 0x38, 0xB7, 0x47, 0x141);
+                e->SetSegmentNode(variant, 0x38, 0xB7, 0x47, 0x141);
             }
             if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
-                SetSegmentNode(e, variant, 0x3B, 0xA3, 0x24, 0x82);
+                e->SetSegmentNode(variant, 0x3B, 0xA3, 0x24, 0x82);
             }
             e->pathVariant = variant;
         }

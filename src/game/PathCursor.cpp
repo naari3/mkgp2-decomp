@@ -29,14 +29,14 @@ void PathCursor::ResetToPath(Waypoint *path) {
 /* Keep squared distance in the dx web so the sqrt input and return share
  * the target FPR, while the first two squared terms use a scratch register.
  */
-static float WaypointDistance(const Waypoint *p, float x, float y, float z) {
+inline float Waypoint::WaypointDistance(float x, float y, float z) const {
     float dx;
     float dy;
     float dz;
 
-    dx = p->x - x;
-    dy = p->y - y;
-    dz = p->z - z;
+    dx = this->x - x;
+    dy = this->y - y;
+    dz = this->z - z;
     dx = dx * dx + dy * dy + dz * dz;
     return PathCursor_Sqrt(dx);
 }
@@ -48,7 +48,7 @@ inline float PathCursor::Distance(float x, float y, float z) {
         return -1.0f;
     }
     p = &points[cursor];
-    return WaypointDistance(p, x, y, z);
+    return p->WaypointDistance(x, y, z);
 }
 
 inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
@@ -58,7 +58,7 @@ inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
         return -1.0f;
     }
     p = &points[PathCursor_Wrap(this, step)];
-    return WaypointDistance(p, x, y, z);
+    return p->WaypointDistance(x, y, z);
 }
 
 /* The waypoint nearest (x, y, z) closer than maxDist, or -1. outDist gets
