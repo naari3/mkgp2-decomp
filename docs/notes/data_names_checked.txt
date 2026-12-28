@@ -1532,8 +1532,8 @@ sPieces43
 sPile43
 sPieces44
 sPile44
-g_shellPoses
-g_shellLerpEnds
+g_hammerPoses
+g_mametchStickOffsets
 g_handheldItemPoses
 g_effectAnchorsKind0C
 g_handheldPosesKind1E

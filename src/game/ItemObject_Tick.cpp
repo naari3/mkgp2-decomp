@@ -21,7 +21,7 @@
 #include "game/types/CameraView.h"
 #include "game/types/EffectAnchor.h"
 #include "game/types/ShellHoldWork.h"
-#include "game/types/ShellPose.h"
+#include "game/types/HammerPose.h"
 #include "game/ItemTracker.h"
 /* The shared speed curve table opens the unit's .rodata (0x8032E060); the
  * file is built with read-only strings (-rostr). The scale pulse of the
@@ -64,23 +64,25 @@ static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
 static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
 static const Vec s_congaHeldRotations = { 0.0f, 2.6179934f, 0.0f };
 
-/* Held-item and shell poses (.data 0x80420808..0x80420F28). */
-ShellPose g_shellPoses[13][2] = {
-    { { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 1, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 2, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f } }, { 3, 203, 0.0f, { 1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f } }, { 4, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f } }, { 5, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f } }, { 6, 92, 0.0f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f } }, { 7, 187, 0.0f, { -2.5f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f } }, { 9, 187, 0.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f } }, { 10, 133, 0.0f, { -1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f } }, { 8, 144, 0.0f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f } }, { 11, 203, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } }, { 129, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } }, { 134, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }
+/* The hammers' held poses, by variant (.data 0x80420808..0x80420F28). */
+HammerPose g_hammerPoses[13][2] = {
+    { { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 1, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } }, /* it_l_02_hummer_l.dat */
+    { { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 2, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } }, /* it_l_02_hummer_m.dat */
+    { { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f } }, { 3, 203, 0.0f, { 1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_q_02_kinoko_hummer.dat */
+    { { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f } }, { 4, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_s_02_piko_hummer.dat */
+    { { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f } }, { 5, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_s_02_piko_hummer_ms.dat */
+    { { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f } }, { 6, 92, 0.0f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f } } }, /* it_r_02_10t_hummer.dat */
+    { { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f } }, { 7, 187, 0.0f, { -2.5f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_t_02_momster_hummer.dat */
+    { { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f } }, { 9, 187, 0.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 0.0f, 0.0f } } }, /* it_p_02_harisen.dat */
+    { { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f } }, { 10, 133, 0.0f, { -1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_m_02_furaipan.dat */
+    { { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f } }, { 8, 144, 0.0f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_c_08_thunder_stick.dat */
+    { { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f } }, { 11, 203, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_o_02_biyo_punch.dat */
+    { { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } }, { 129, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_u_02_spana.dat */
+    { { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } }, { 134, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } } /* it_v_02_pencil.dat */
 };
-Vec g_shellLerpEnds[2] = {
+/* Mametch's thunder stick offsets, in place of its pose's (the stick grows
+ * from [1] to [0]). */
+Vec g_mametchStickOffsets[2] = {
     { -1.0f, 0.0f, 2.5f },
     { -1.0f, 0.0f, 0.0f }
 };
@@ -220,7 +222,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
             self->variant = 12;
             break;
         }
-        self->sprite.InitNonLoop(g_shellPoses[self->variant][0].anim);
+        self->sprite.InitNonLoop(g_hammerPoses[self->variant][0].modelIndex);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
         ItemTracker_AcquireLock(self);
@@ -244,7 +246,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
                                 ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
-            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant][0].se, self->position, 0);
+            SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position, 0);
         }
     }
     if (w->grow < 1.0f) {
@@ -312,18 +314,18 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
         self->sprite.animated = 1;
     }
     self->scale =
-        g_shellPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
+        g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
-    Vec3_Lerp(&lp, g_shellPoses[self->variant][1].pos, g_shellPoses[self->variant][0].pos,
+    Vec3_Lerp(&lp, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
               sinf(3.141592f * w->grow));
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
-        Vec3_Lerp(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
+        Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(3.141592f * w->grow));
     }
-    rot.x = 0.017453289f * g_shellPoses[self->variant][0].rot.x;
-    rot.y = 0.017453289f * g_shellPoses[self->variant][0].rot.y;
-    rot.z = 0.017453289f * g_shellPoses[self->variant][0].rot.z;
+    rot.x = 0.017453289f * g_hammerPoses[self->variant][0].rot.x;
+    rot.y = 0.017453289f * g_hammerPoses[self->variant][0].rot.y;
+    rot.z = 0.017453289f * g_hammerPoses[self->variant][0].rot.z;
     self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == ITEM_BIYOYON_PUNCH) {
