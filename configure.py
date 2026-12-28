@@ -629,7 +629,7 @@ config.libs = [
             Object(Matching, "game/RakugakiPenItem.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/Item.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/TransparentDraw.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/TornadoEffect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            Object(Matching, "game/KartVisual.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/CarBodyDamage.cpp", extab_padding=b"", extra_cflags=[*cflags_msl_cpp]),
             Object(Matching, "game/KartEffectFadeTransit.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/KartItemRender.cpp", extab_padding=b"", extra_cflags=["-inline deferred", "-i include/libc"]),

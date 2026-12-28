@@ -1,10 +1,10 @@
-#ifndef GAME_TYPES_TORNADOEFFECT_H
-#define GAME_TYPES_TORNADOEFFECT_H
+#ifndef GAME_TYPES_KARTVISUAL_H
+#define GAME_TYPES_KARTVISUAL_H
 
 /*
  * The kart's visual controller (0x154 bytes): wheel and tire effects, the
  * tornado model and its draw effect. The constructor (0x80056EC0) is in
- * TornadoEffect.cpp, the destructor (TornadoEffect::~TornadoEffect, 0x80056C4C) in
+ * KartVisual.cpp, the destructor (KartVisual::~KartVisual, 0x80056C4C) in
  * KartItemRender.cpp.
  * C++ only (Vec3c has a destructor).
  */
@@ -16,7 +16,7 @@ struct clNormal3D;
 
 #include "game/types/Vec3c.h"
 
-struct TornadoEffect {
+struct KartVisual {
     unsigned char mode;
     int characterId;
     unsigned char tireEffectsEnabled;
@@ -65,9 +65,9 @@ struct TornadoEffect {
     int wheelScaleChange;
     int primaryItem;
     int secondaryItem;
-    TornadoEffect(unsigned char mode, KartDriver *driver, float x, float y, int chara,
+    KartVisual(unsigned char mode, KartDriver *driver, float x, float y, int chara,
                   unsigned char tires, float z);
-    ~TornadoEffect();
+    ~KartVisual();
 
     void TriggerShadowArea();
     void SetPrimaryItemVisual(int item, int flag);

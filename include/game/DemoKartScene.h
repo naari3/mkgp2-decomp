@@ -32,7 +32,7 @@ extern "C++" {
 #include "game/types/clNormal3D.h"
 
 #include "game/types/KartDriver.h"
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 
 #include "game/clGame.h"
 
@@ -79,7 +79,7 @@ void ClRomTable_ClearPaths(void);
 #include "game/SceneDrawList.h"
 #include "game/TransparentDraw.h"
 #include "game/BootDispatcher.h"
-struct TornadoEffect;
+struct KartVisual;
 int ClRomTable_PurgeAll(void);
 int clRom_PurgeAll(void);
 }

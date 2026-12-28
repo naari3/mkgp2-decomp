@@ -52,7 +52,7 @@ clCGameDemoKP::clCGameDemoKP() {
         effectJoints[i] = 0;
     }
     driver = 0;
-    tornado = 0;
+    visual = 0;
     anchor = 0;
     PSMTXIdentity(matrix);
     vfx = 0;
@@ -68,7 +68,7 @@ clCGameDemoKP::clCGameDemoKP() {
     normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     anchor = normal->ResolveJointByName(g_demoKPPlayerJointName);
     if (g_characterId == CHARA_BOWSER) {
         extra = new clNormal3D("boss_meka_koopa.dat", 0);
@@ -112,7 +112,7 @@ clCGameDemoKP::~clCGameDemoKP() {
     delete normal;
     delete extra;
     delete effect;
-    delete tornado;
+    delete visual;
     delete driver;
     delete vfx;
     DemoScene_ReleaseManagers();
@@ -223,7 +223,7 @@ int clCGameDemoKP::Update() {
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
-    tornado->Tick(GetDisplayBufferIndex());
+    visual->Tick(GetDisplayBufferIndex());
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);

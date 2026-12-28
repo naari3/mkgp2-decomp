@@ -8,7 +8,7 @@ struct clACamera;
 struct clNormal3D;
 struct CollisionFile;
 struct KartDriver;
-struct TornadoEffect;
+struct KartVisual;
 struct HSD_JObj;
 #include "game/types/MtxTypes.h"
 
@@ -21,7 +21,7 @@ struct clCGameDemoYI : clCGameDemo {
     clNormal3D *normal;
     CollisionFile *collision;
     KartDriver *driver;
-    TornadoEffect *tornado;
+    KartVisual *visual;
     Mtx matrix;
     HSD_JObj *joint;
     SpawnRow coins[51]; /* 50 joints of the model and the end row */

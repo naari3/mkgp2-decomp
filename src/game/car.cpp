@@ -17,7 +17,7 @@
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/WarpAutoRun.h"
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include "game/types/clCarObject.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/KartAudioChannel.h"
@@ -550,7 +550,7 @@ inline void ItemEffectLane::Clear(clCarObject *owner, struct clEffectSteering *s
                                   struct clEffectSpeed *speed) {
     const int id = itemId;
     if (id >= 0) {
-        owner->tornado.p->ClearItemVisual(id);
+        owner->visual.p->ClearItemVisual(id);
         owner->audio.p->StopSEByItemId(id);
         owner->driver.p->itemBus->ApplyItemEventClear(id);
         steering->ReleaseAndClear();
@@ -579,7 +579,7 @@ inline void ItemStateBlock::ClearActive() {
 }
 inline void ItemSecondaryLane::Clear() {
     if (itemId >= 0) {
-        owner->tornado.p->ClearItemVisual(itemId);
+        owner->visual.p->ClearItemVisual(itemId);
         owner->audio.p->StopSEByItemId(itemId);
         owner->driver.p->itemBus->ApplyItemEventClear(itemId);
         itemId = -1;
@@ -915,7 +915,7 @@ inline void ItemStateBlock::CancelCurItem() {
     int id = GetCurItemId();
     if (id >= 0) {
         clCarObject *kart = owner;
-        kart->tornado.p->ClearItemVisual(id);
+        kart->visual.p->ClearItemVisual(id);
         kart->audio.p->StopSEByItemId(id);
         kart->driver->itemBus->ApplyItemEventClear(id);
         curItemId = -1;
@@ -949,7 +949,7 @@ static inline void Car_StartItemHit(clCarObject *self, ItemEffectBus *bus) {
     int itemId = table->effectItemId;
     unsigned char hasItem = table->lanes[0].itemId >= 0;
     bus->ApplyItemEventSet(itemId, (hasItem == 1) ? table->lanes[0].mode : 0);
-    self->tornado.p->SetSecondaryItemVisual(itemId, 1);
+    self->visual.p->SetSecondaryItemVisual(itemId, 1);
     self->audio.p->PlayHitConfirmSE(itemId);
 }
 
@@ -1073,14 +1073,14 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     audio.get()->PlaySE(0x56);
     if (spin == 1) {
         driver.get()->SetAnimSpin();
-        tornado.get()->SuppressTireEffect();
+        visual.get()->SuppressTireEffect();
         hopping = 1;
     }
     return 1;
 }
 
 void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 */
-    tornado.get()->SetSquashY(y);
+    visual.get()->SetSquashY(y);
 }
 
 void clCarObject::SetVelocity(Vec *v) { /* 0x8004F540 size:0x20 */
@@ -1184,8 +1184,8 @@ KartDriver *clCarObject::GetDriver() { /* 0x8004F13C size:0x8 */
     return driver.get();
 }
 
-TornadoEffect *clCarObject::GetTornado() { /* 0x8004F134 size:0x8 */
-    return tornado.get();
+KartVisual *clCarObject::GetVisual() { /* 0x8004F134 size:0x8 */
+    return visual.get();
 }
 
 KartMovement *clCarObject::GetMovement() { /* 0x8004F12C size:0x8 */
@@ -1269,10 +1269,10 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     driver(new("car.cpp", 0x182)
                KartDriver(kartSlot, character, worldMatrix, GetKartStartSlot(kartSlot), 0, type)),
     input(new("car.cpp", 0x183) InputCmd(0x3c)),
-    tornado(new("car.cpp", 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character, isPlayer, y)),
+    visual(new("car.cpp", 0x184) KartVisual(1, driver.get(), x, 0.0f, character, isPlayer, y)),
     camera(new("car.cpp", 0x185) clPlayCamera(character, type, GetKartStartSlot(kartSlot), movement.get(),
                                               player, camArg, 0, z)),
-    fade(new("car.cpp", 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
+    fade(new("car.cpp", 0x186) KartEffectFadeTransit(movement.p, visual.p, CameraArg(camera), player)),
     stateBlock(new("car.cpp", 0x187) ItemStateBlock(this)),
     steering(new("car.cpp", 0x188) clEffectSteering(this, isPlayer)),
     speed(new("car.cpp", 0x189) clEffectSpeed(this)),
@@ -1382,7 +1382,7 @@ void clCarObject::ApplyInput(
             } else {
                 this->movement.get()->SetTravelProgress(0.0f);
             }
-            this->tornado.get()->ResetTireStrength(0.0f, 0.0f);
+            this->visual.get()->ResetTireStrength(0.0f, 0.0f);
         }
         this->raceStarted = active;
     }
@@ -1425,7 +1425,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     bus->SnapshotAndFullReset();
     this->ProcessWarp();
     if (this->coinCount < this->driver->coins) {
-        this->tornado.p->StartWarpTransit();
+        this->visual.p->StartWarpTransit();
     }
     this->coinCount = this->driver->coins;
     this->steerInput = this->steering.p->TickAndGet();
@@ -1455,8 +1455,8 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         this->brakeInput = 0.0f;
         this->audio.p->SetLoopVolume(0.0f);
         this->audio.p->SetSurfaceSE(0, 0.0f, 0);
-        this->tornado.p->SetTerrainTypes(0, 0);
-        this->tornado.p->ResetTireStrength(0.0f, 0.0f);
+        this->visual.p->SetTerrainTypes(0, 0);
+        this->visual.p->ResetTireStrength(0.0f, 0.0f);
         this->itemHitCooldown = 0x2d;
         break;
     case CAR_EFFECT_ENDED:
@@ -1510,7 +1510,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                     }
                     this->audio.p->PlaySE(0x56);
                     this->driver.p->SetAnimSpin();
-                    this->tornado.p->SuppressTireEffect();
+                    this->visual.p->SuppressTireEffect();
                     this->hopping = 1;
                 }
             } else if (this->isPlayer != 0) {
@@ -1570,9 +1570,9 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         this->steerInput = 0.0f;
         this->accelInput = 1.0f;
         this->brakeInput = 0.0f;
-        this->tornado.get()->SetWarpTransit(1);
+        this->visual.get()->SetWarpTransit(1);
     } else if (dash == WARPRUN_ENDED) {
-        this->tornado.get()->SetWarpTransit(0);
+        this->visual.get()->SetWarpTransit(0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);
     zone = WarpZone_FindContaining(mgr, mv->orientation.m[3][0], mv->orientation.m[3][1],
@@ -1812,8 +1812,8 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         this->position.y = py;
         this->position.z = pz;
     }
-    this->tornado.p->SetSpinAngle(this->movement.p->driveWheelSpin);
-    this->tornado.p->ComposeRenderMatrix(&this->movement.p->previous, &mtxC);
+    this->visual.p->SetSpinAngle(this->movement.p->driveWheelSpin);
+    this->visual.p->ComposeRenderMatrix(&this->movement.p->previous, &mtxC);
     Mtx4x4_TransposeTo4x3(&mtxC, this->worldMatrix);
     drv = this->driver.p;
     drv->SetWheel0TranslateY(-this->movement.p->GetWheelDrop(0));
@@ -1824,9 +1824,9 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     drv = this->driver.p;
     drv->SetWheel3TranslateY(-this->movement.p->GetWheelDrop(3));
     drv = this->driver.p;
-    drv->SetTirePitchAndPropeller(this->tornado.p->GetSpinAngle());
+    drv->SetTirePitchAndPropeller(this->visual.p->GetSpinAngle());
     drv = this->driver.p;
-    drv->SetTireYaw(this->tornado.p->GetSpinAngle());
+    drv->SetTireYaw(this->visual.p->GetSpinAngle());
     if (this->isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }
@@ -1887,7 +1887,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         }
     }
     if (teSingleton<clShadowManager>::ms_instance->QueryPoint(mtx[12], mtx[13], mtx[14]) == 1) {
-        this->tornado.p->TriggerShadowArea();
+        this->visual.p->TriggerShadowArea();
     }
     {
         Vec3c row;
@@ -1904,10 +1904,10 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         row.x = rx;
         row.y = ry;
         row.z = rz;
-        this->tornado.p->SetMatrixRow(rx, ry, rz);
+        this->visual.p->SetMatrixRow(rx, ry, rz);
     }
-    this->tornado.p->SetModelMatrix(mtx);
-    this->tornado.p->SetSteer(this->steerInput);
+    this->visual.p->SetModelMatrix(mtx);
+    this->visual.p->SetSteer(this->steerInput);
     {
         KartMovement *mv3;
 
@@ -1918,33 +1918,33 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             KartMovement *mv4;
 
             if (this->stateBlock.p->damage.p->IsActive() == 0) {
-                this->tornado.p->SetTerrainTypes(terrainL, terrainR);
+                this->visual.p->SetTerrainTypes(terrainL, terrainR);
             }
             {
                 KartAudioChannel *snd = this->audio.p;
                 snd->SetSurfaceSE(terrainL, terrainR, this->movement.p->CalcSpeedWithCoinBonus(0));
             }
             if (this->movement.p->landed == 1) {
-                this->tornado.p->ResumeTireEffect(2.3f * this->airTime);
+                this->visual.p->ResumeTireEffect(2.3f * this->airTime);
                 this->ShakeWheel();
             }
             mv4 = this->movement.p;
             cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
             if (cond == 1) {
                 this->audio.p->SetLoopVolume(1.0f);
-                this->tornado.p->SetTireStrengthAndRate(1.0f, 0.0f);
+                this->visual.p->SetTireStrengthAndRate(1.0f, 0.0f);
             } else {
                 this->audio.p->SetLoopVolume(0.0f);
-                this->tornado.p->SetTireStrengthAndRate(0.0f, 1.0f);
+                this->visual.p->SetTireStrengthAndRate(0.0f, 1.0f);
             }
         } else {
             if (this->stateBlock.p->damage.p->IsActive() == 1) {
-                this->tornado.p->SetTerrainTypes(0, 0);
+                this->visual.p->SetTerrainTypes(0, 0);
             }
             this->audio.p->SetLoopVolume(0.0f);
             this->audio.p->SetSurfaceSE(0, 0, 0.0f);
-            this->tornado.p->ResetTireStrength(0.0f, 0.0f);
-            this->tornado.p->SuppressTireEffect();
+            this->visual.p->ResetTireStrength(0.0f, 0.0f);
+            this->visual.p->SuppressTireEffect();
         }
     }
     if (this->movement.p->airborne == 1) {
@@ -1965,7 +1965,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         }
     }
     this->audio.p->SetEngineVolume(TickEngineVolume(this));
-    st = this->tornado.p->wheelScaleChange;
+    st = this->visual.p->wheelScaleChange;
     mode = -1;
     if (st != 0) {
         if (st == 1) {
@@ -1988,30 +1988,30 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     } else {
         this->audio.p->PlayTireSE(mode);
     }
-    this->tornado.p->Tick(this->kartSlot);
+    this->visual.p->Tick(this->kartSlot);
     this->audio.p->Update();
 }
 
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     if (this->firstPersonView == 0 || this->isPlayer == 0 || this->camera.get()->IsRenderReady() == 1) {
         if (this->kartSlot == RACESLOT_TA_GHOST) {
-            this->tornado.get()->SetSecondaryVisualState(10, 0);
+            this->visual.get()->SetSecondaryVisualState(10, 0);
         }
-        this->tornado.get()->DispatchEffectRenderByState();
+        this->visual.get()->DispatchEffectRenderByState();
         this->driver.get()->RenderTimed(KART_RENDER_DRIVER, 1);
         if (this->kartType > 1) {
             HSD_TObjSetReflectionOffset(this->postFxU, this->postFxV);
         }
         this->driver.get()->RenderTimed(KART_RENDER_KART, 1);
-        this->tornado.get()->EndRenderOverride();
+        this->visual.get()->EndRenderOverride();
         if (this->kartType > 1) {
             HSD_TObjClearReflectionOffset();
         }
-        this->tornado.get()->FlushRenderIfReady();
+        this->visual.get()->FlushRenderIfReady();
         this->driver.get()->RenderTimed(KART_RENDER_TIRES, 1);
-        this->tornado.get()->FlushPendingRender();
+        this->visual.get()->FlushPendingRender();
     }
-    this->tornado.get()->SubmitRender();
+    this->visual.get()->SubmitRender();
 }
 /* A drift ends: the title statistics count it, then the tires, the engine sound
  * and the second lane's item go back to normal. */
@@ -2031,15 +2031,15 @@ void clCarObject::EndDrift() {
     this->driftTime = 0.0f;
     this->movement.p->unk2D0 = 0;
     this->movement.p->jumpBoost = 0;
-    this->tornado.p->SetFullTireStrength(0);
-    this->tornado.p->SetTargetLean(0.0f);
+    this->visual.p->SetFullTireStrength(0);
+    this->visual.p->SetTargetLean(0.0f);
     this->driver.p->itemBus->ClearMask(ITEMFX_SHIELD);
     this->audio.p->SetMode(KARTAUDIO_GRIP);
     sl = this->secondary.p;
     if (sl->itemId >= 0) {
         switch (sl->itemId) {
         case ITEM_SHIELD:
-            sl->owner->tornado.p->SetPrimaryItemVisual(sl->itemId, 1);
+            sl->owner->visual.p->SetPrimaryItemVisual(sl->itemId, 1);
             sl->owner->audio.p->PlayThrowConfirmSE(sl->itemId);
             sl->owner->driver.p->itemBus->ApplyItemConfirm(sl->itemId);
             break;
@@ -2072,7 +2072,7 @@ void clCarObject::EndDrift() {
         case 0xfa:
         case 0x101:
         case 0x107:
-            sl->owner->tornado.p->SetPrimaryItemVisual(sl->itemId, 1);
+            sl->owner->visual.p->SetPrimaryItemVisual(sl->itemId, 1);
             sl->owner->audio.p->PlayThrowConfirmSE(sl->itemId);
             sl->owner->driver.p->itemBus->ApplyItemConfirm(sl->itemId);
             sl->owner->driver.p->itemBus->SnapshotAndClearSpawnFlags();
@@ -2087,8 +2087,8 @@ void clCarObject::StartDrift() {
     this->driftTime = 0.0f;
     this->movement.p->jumpBoost = 1;
     this->audio.p->SetMode(KARTAUDIO_DRIFT);
-    this->tornado.p->SetFullTireStrength(1);
-    this->tornado.p->SetTargetLean((this->steerInput < 0.0f) ? 7.0f : -7.0f);
+    this->visual.p->SetFullTireStrength(1);
+    this->visual.p->SetTargetLean((this->steerInput < 0.0f) ? 7.0f : -7.0f);
 }
 
 void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B49C size:0x520 */
@@ -2310,7 +2310,7 @@ int clCarObject::HandleObstacleHit(
         this->hopping = 0;
         eventMode = ItemEffectTable_GetEventMode(this->effectTable.get());
         bus->ApplyItemEventSet(id, eventMode);
-        this->tornado.get()->SetSecondaryItemVisual(id, 1);
+        this->visual.get()->SetSecondaryItemVisual(id, 1);
         this->audio.get()->PlayHitConfirmSE(id);
         this->secondary->Clear();
         LoseHitCoin();
@@ -2374,7 +2374,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         this->hopping = 0;
         this->secondary->Clear();
         bus->ApplyItemEventSet(id, 0);
-        this->tornado.get()->SetSecondaryItemVisual(id, 1);
+        this->visual.get()->SetSecondaryItemVisual(id, 1);
         this->audio.get()->PlayHitConfirmSE(id);
         LoseHitCoin();
         this->itemHitCooldown = 0x2d;
@@ -2393,7 +2393,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         this->secondary->Clear();
         eventMode = ItemEffectTable_GetEventMode(this->effectTable.get());
         bus->ApplyItemEventSet(id2, eventMode);
-        this->tornado.get()->SetSecondaryItemVisual(id2, 1);
+        this->visual.get()->SetSecondaryItemVisual(id2, 1);
         this->audio.get()->PlayHitConfirmSE(id2);
         LoseHitCoin();
         return 1;

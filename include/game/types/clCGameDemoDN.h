@@ -6,7 +6,7 @@
 struct clACamera;
 struct clNormal3D;
 struct KartDriver;
-struct TornadoEffect;
+struct KartVisual;
 struct HSD_JObj;
 #include "game/types/MtxTypes.h"
 
@@ -23,7 +23,7 @@ struct clCGameDemoDN : clCGameDemo {
     int drawHandle;
     clNormal3D *normal;
     KartDriver *driver;
-    TornadoEffect *tornado;
+    KartVisual *visual;
     Mtx matrix;
     HSD_JObj *joint;
     std::vector<clMapEffectParts *> objs; /* clDNFlash, clDNLensflare, clDNStartCamera */

@@ -12,7 +12,7 @@ double cos(double);
 }
 
 struct KartDriver;
-struct TornadoEffect;
+struct KartVisual;
 class clEnemyHitPostureInterface;
 class clEnemyHitNormal;
 class clEnemyHitSmall;
@@ -111,7 +111,7 @@ struct Mtx44f {
 
 class HitPostureMgr {
 public:
-    HitPostureMgr(KartDriver *kart, TornadoEffect *effect);
+    HitPostureMgr(KartDriver *kart, KartVisual *effect);
     ~HitPostureMgr();
 
     void Update();
@@ -128,7 +128,7 @@ public:
     void ClearItem();
 
     KartDriver *kart;
-    TornadoEffect *effect;
+    KartVisual *effect;
     int unused08;   /* unused*: cleared by the constructor, never read */
     int state;
     unsigned char hold;

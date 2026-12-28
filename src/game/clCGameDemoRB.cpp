@@ -15,7 +15,7 @@
 #include "game/MiniGame.h"
 #include "game/JObjInline.h"
 
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
@@ -38,7 +38,7 @@ clCGameDemoRB::clCGameDemoRB() {
     normal = 0;
     obj = 0;
     driver = 0;
-    tornado = 0;
+    visual = 0;
     PSMTXIdentity(matrix);
     joint = 0;
     DemoScene_InitManagers();
@@ -48,9 +48,9 @@ clCGameDemoRB::clCGameDemoRB() {
     normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
-    tornado->ResetTireStrength(0.0f, 1.0f);
-    tornado->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
+    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
+    visual->ResetTireStrength(0.0f, 1.0f);
+    visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     joint = normal->ResolveJointByName(g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {
@@ -72,7 +72,7 @@ clCGameDemoRB::~clCGameDemoRB() {
     delete scene;
     delete normal;
     delete obj;
-    delete tornado;
+    delete visual;
     delete driver;
     DemoScene_ReleaseManagers();
 }
@@ -116,7 +116,7 @@ int clCGameDemoRB::Update() {
     }
     driver->itemBus->SnapshotAndFullReset();
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
-    tornado->Tick(GetDisplayBufferIndex());
+    visual->Tick(GetDisplayBufferIndex());
     driver->itemBus->TickStruckFrames();
     Vec eye;
     Vec target;

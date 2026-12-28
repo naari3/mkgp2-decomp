@@ -24,7 +24,7 @@ clCGameDemoWC::clCGameDemoWC() {
     drawHandle = -1;
     normal = 0;
     driver = 0;
-    tornado = 0;
+    visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
     DemoScene_InitManagers();
@@ -34,7 +34,7 @@ clCGameDemoWC::clCGameDemoWC() {
     normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = normal->ResolveJointByName(g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
@@ -89,7 +89,7 @@ int clCGameDemoWC::Update() {
         this->event++;
     }
     this->driver->ItemStateMachine_Timed(0, 0.0f, 0.06981111f * distance);
-    this->tornado->Tick(GetDisplayBufferIndex());
+    this->visual->Tick(GetDisplayBufferIndex());
     this->scene->GetEyePosition(&eye);
     this->scene->GetInterest(&target);
     ItemObjectManager_Update();
@@ -142,7 +142,7 @@ clCGameDemoWC::~clCGameDemoWC() {
     delete scene;
     delete normal;
     delete blossom;
-    delete tornado;
+    delete visual;
     delete driver;
     DemoScene_ReleaseManagers();
 }

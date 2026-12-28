@@ -32,7 +32,7 @@ clCGameDemoDK::clCGameDemoDK() {
     drawHandle = -1;
     normal = 0;
     driver = 0;
-    tornado = 0;
+    visual = 0;
     joint = 0;
     PSMTXIdentity(matrix);
     DemoScene_InitManagers();
@@ -42,7 +42,7 @@ clCGameDemoDK::clCGameDemoDK() {
     normal->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    visual = new KartVisual(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     joint = normal->ResolveJointByName(g_challengeDemoDKPlayerJoint);
     driver->EquipItem(6);
     ProcessSystemTick(0);
@@ -61,7 +61,7 @@ clCGameDemoDK::~clCGameDemoDK() {
     delete scene;
     delete normal;
     delete shells;
-    delete tornado;
+    delete visual;
     delete driver;
     DemoScene_ReleaseManagers();
 }
@@ -104,7 +104,7 @@ int clCGameDemoDK::Update() {
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
-    tornado->Tick(GetDisplayBufferIndex());
+    visual->Tick(GetDisplayBufferIndex());
     Vec t;
     Vec eye;
     Vec target;

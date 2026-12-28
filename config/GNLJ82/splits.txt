@@ -325,7 +325,7 @@ game/KartItemRender.cpp:
 	.data       start:0x803F776C end:0x803F9880
 	.sdata2     start:0x806D28A8 end:0x806D28C8
 
-game/TornadoEffect.cpp:
+game/KartVisual.cpp:
 	extab       start:0x800075FC end:0x800076B0
 	extabindex  start:0x800207EC end:0x800208A0
 	.text       start:0x80056CB0 end:0x80058DE8

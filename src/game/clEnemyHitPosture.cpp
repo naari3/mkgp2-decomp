@@ -15,7 +15,7 @@
  * it is defined in (this file, <deque>, <memory>, <cdeque>), which
  * gives the target's .text order with no reorder tool.
  */
-#include "game/types/TornadoEffect.h"
+#include "game/types/KartVisual.h"
 #include <deque>
 #include "game/MathLib.h"
 #include "game/types/Vec.h"
@@ -453,7 +453,7 @@ void clEnemyHitJump::Update() {
     trans.SetTrans(0.0f, Scaled(s, 5.0f), 0.0f);
 }
 
-HitPostureMgr::HitPostureMgr(KartDriver *kart, TornadoEffect *effect) {
+HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
     int i;
     EnemyItemTable::Get();
     this->kart = kart;
@@ -666,9 +666,9 @@ extern const int kEnemyPostureDurations[POSTURE_COUNT] = {0, 30, 60, 90, 60, 0, 
 
 }
 
-DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(1) {
+DriveBehavior::DriveBehavior(KartDriver *owner, KartVisual *visual) : queue(1) {
     this->owner = owner;
-    this->tornado = tornado;
+    this->visual = visual;
     EnemyItemTable::Get();
     direction = 0;
     itemLocked = 0;

@@ -18,7 +18,7 @@ class clEnemyRunInterface;
 class HitPostureMgr;
 struct KartAudioChannel;
 struct CollisionObject;
-struct TornadoEffect;
+struct KartVisual;
 struct KartDriver;
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
@@ -54,7 +54,7 @@ public:
     void UpdateItemEffects();
 
     AIOwn<KartDriver> driver;               /* 0x10 */
-    AIOwn<TornadoEffect> tornado;             /* 0x14 */
+    AIOwn<KartVisual> visual;             /* 0x14 */
     AIOwn<KartAudioChannel> audio;                 /* 0x18 */
     AIOwn<CollisionObject> body;                  /* 0x1C */
     AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
