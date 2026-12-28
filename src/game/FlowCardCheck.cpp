@@ -1431,8 +1431,8 @@ static inline void ClearPage(clFlowCCInterface **pages, const int &index) {
  * (date, items, the two character item pages, GP 50/100/150cc, battle),
  * creating it if needed; the old page is freed once it has closed. Button
  * 0x2000, a new accelerator press (one held when the screen opened must be
- * let go first) or the end of the 30 seconds leaves. Rumble outputs 0 and 1
- * are on while browsing. */
+ * let go first) or the end of the 30 seconds leaves. Both cabinet lamps
+ * (SetRumbleOutput) are lit while browsing. */
 int clFlowCardCheck::Update() {
     clMenuInput *in = input_state();
     switch (state) {
