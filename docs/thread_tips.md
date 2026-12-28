@@ -10389,6 +10389,10 @@ Lane 1 pools (12-22): SpriteSlot, KartPreview and DbgMenu own their .sdata2.
   0.0f)` became a plain `static` helper defined above the inline
   (SpriteSlotAnim.h), so its 0.0f is pooled first (see "Static helpers place
   their literals where they are defined").
+  12-28: better. The file is reversed; InitLoop, TickAnim and the reseed call
+  the member SetAnimFrameAndApplyScale itself, SetTransform calls the three
+  setters above it, and the 0.0f comes from a small member at the end of the
+  file (ClearAnimSpeed) that is inline everywhere and that the linker dropped.
 - `x = x + 1.0f` loads the constant first; the target's `lfs x; lfs c` order is
   `x += 1.0f` (DbgMenu TplTest_UpdateCamera) or `t = x; t += 1.0f`
   (KartPreview Animate).

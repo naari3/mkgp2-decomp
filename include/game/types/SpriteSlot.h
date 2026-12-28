@@ -42,6 +42,7 @@ struct SpriteSlot {
 
     void SetScale(float scale);
     void SetAnimFrameAndApplyScale(signed char anim, float frame);
+    void ClearAnimSpeed();
     void SetMatrixSourceEnabled_WithReseed(signed char enabled);
     void SetTranslateDxDy(float dx, float dy);
     void SetJointScaleByName(const char *name, float x, float y, float z);
@@ -52,9 +53,11 @@ struct SpriteSlot {
     void SetRotationQuatFromVec(Vec v);
     void SetRotationQuat(float x, float y, float z);
     void SetPositionFromVec(Vec v);
+    void SetPosition(float x, float y, float z);
     void Destroy();
     void RegisterDraw();
     void TickAnim();
+    void AdvanceFrame();
     void InitLoop(unsigned char modelIndex);
     void InitNonLoop(unsigned char modelIndex);
 

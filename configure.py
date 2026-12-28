@@ -605,7 +605,7 @@ config.libs = [
             Object(Matching, "game/texconfig.cpp", extab_padding=b""),
             Object(Matching, "game/extlib.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/Mtx4x4_TransposeTo4x3.cpp"),
-            Object(Matching, "game/SpriteSlot.cpp", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/SpriteSlot.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/VfxSlot.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/Tachometer.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/KartTireFX.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),

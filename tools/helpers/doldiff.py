@@ -1,5 +1,7 @@
-import struct
-a=open('/home/claude/mkgp2-decomp/orig/GNLJ82/sys/main.dol','rb').read();b=open('/home/claude/mkgp2-decomp/build/GNLJ82/main.dol','rb').read()
+"""First bytes in which build/GNLJ82/main.dol differs from the original (nothing: the same)."""
+import os,struct
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')+'/'
+a=open(R+'orig/GNLJ82/sys/main.dol','rb').read();b=open(R+'build/GNLJ82/main.dol','rb').read()
 print(len(a),len(b))
 h=a[:0x100];offs=struct.unpack('>18I',h[:72]);addrs=struct.unpack('>18I',h[72:144]);sz=struct.unpack('>18I',h[144:216])
 n=0
