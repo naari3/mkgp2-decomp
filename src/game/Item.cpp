@@ -172,6 +172,7 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
     return 0.0f;
 }
 
+/* The kart the item touched (its hit-registry slot), or 0. */
 static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -257,6 +258,8 @@ inline void ItemObject::LogDefeat(int team) {
     }
 }
 
+/* Kart slot 0 to 3: a kart there that has reached the goal is no longer
+ * hit (ItemCollision_Check). */
 static inline int ItemCollision_IsRacer(KartDriver *kart)
 {
     if (kart == 0) {
@@ -649,6 +652,7 @@ float KartDriver::GetHeldItemScale() const
     return Item_HeldScaleForChara(this->chara);
 }
 
+/* How far above the hand joint a held item sits, by character (0.2 to 0.5). */
 static inline float Item_HeldHeightForChara(int chara)
 {
     switch (chara) {
@@ -674,6 +678,8 @@ float KartDriver::GetVfxBindHeightOffset() const
     return Item_HeldHeightForChara(this->chara);
 }
 
+/* The scale of the effects drawn on a kart (DrawEffectKartFx), by
+ * character: 0.9 for the small ones up to 1.15 for Bowser and DK. */
 float KartDriver::GetFxSizeFactor() const
 {
     switch (this->chara) {

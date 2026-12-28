@@ -6161,6 +6161,10 @@ const char *GetCharacterName(int i)
     return g_characterDataTable[i].name;
 }
 
+/* The model files of a character's kart (enum KartType; -1 is the normal
+ * kart, the enhanced original kart uses the original's models). The test
+ * lets chara 13 and 14 through, the NO CHARA rows of g_characterDataTable,
+ * though this table has only CHARA_COUNT columns. */
 KartModelFiles *GetKartModelNameEntry(int chara, int kart)
 {
     int k;
@@ -6170,10 +6174,10 @@ KartModelFiles *GetKartModelNameEntry(int chara, int kart)
     }
     k = kart;
     if (kart == -1) {
-        k = 0;
+        k = KART_NORMAL;
     }
-    if (kart == 3) {
-        k = 2;
+    if (kart == KART_ORIGINAL_ENHANCED) {
+        k = KART_ORIGINAL;
     }
     return &g_kartModelFileNames[k][chara];
 }
@@ -6193,6 +6197,8 @@ int GetKartStartSlot(int driver)
     return -1;
 }
 
+/* Copies start position i of the course to the non-null outputs; 0 when
+ * there is none. */
 int GetStartPosition(int i, float *x, float *y, float *z)
 {
     Vec *p = GetStartPositionPtr(i);
