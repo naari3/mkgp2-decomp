@@ -22,6 +22,8 @@ struct ZoneVolume {
     ~ZoneVolume();
     unsigned char Contains(Vec *pos);
     void Draw();
+
+    void Build(const ZoneSrc *src, int count);
 };
 
 #endif /* GAME_TYPES_ZONEVOLUME_H */
