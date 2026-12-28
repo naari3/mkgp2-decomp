@@ -898,7 +898,7 @@ tools/ changed.
 
 ## Data left in src/game/autodata, and why (lane 3, 12-24)
 
-**State 12-25 19:00Z (lane 3), biggest first; sdata2_806DA570 (clEzNamCam2) went 12-28.** Then 10 files, 1,417 bytes, 264
+**State 12-25 19:00Z (lane 3), biggest first; sdata2_806DA570 (clEzNamCam2) and rodata_803F1C9C (MWRTTI) went 12-28; the 4 files below are what is left.** On 12-25: 10 files, 1,417 bytes, 264
 objects. Users are taken from the built objects' undefined symbols.
 
 | autodata | Objects | Bytes | Read by | Range / lane | Why it stays |
@@ -906,8 +906,6 @@ objects. Users are taken from the built objects' undefined symbols.
 | sdata2_806D51BC + sdata2_806D52E0 | 129 | 544 | DrawEffectKartFx | below 0x80140000, lane 1 | literal order: eight constants sit where no function of the unit numbers them (table below) |
 | sdata2_806DB500 | 32 | 140 | clDNStartDino | 0x801D0000 and up, lane 3 | owning it changes Hinoko::Spawn's registers |
 | sdata2_806DA080 | 21 | 139 | card2 18, PlayerDataCard 13 | lane 2 | two units read one pool |
-| sdata2_806D2380 | 9 | 48 | Terrain | lane 1 | the `const volatile float &` sentinel read needs an object |
-| rodata_802E9828 | 1 | 16 | Terrain | lane 1 | see Terrain.c |
 
 Named pools still written as `lbl_` objects in their own unit (`restoration.py
 left`, "compiler-made data"): 181 in 6 files on 12-28 (586 in 41 on 12-25),
@@ -943,7 +941,6 @@ boundaries.
 
 | autodata | Unit | Why it stays |
 |---|---|---|
-| sdata2_806D2380 | Terrain.c | the `const volatile float &` sentinel read needs an object, not a literal |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess Confirmed 12-28 (lane 1): with DrawEffectKartFx's .sdata2 split extended to 0x806D53E0 and both autodata files deleted, one unreferenced function added as the last of the file that stores 2.0f, 0.0f, 1.0f, 0.1f, 5.0f, 3.0f, 0.2f, 0.05f in that order makes main.dol identical (MWLD strips the function, its constants stay). Put first in the file instead, it changes nothing. Not committed: the body is a guess and would be a fakematch mark. |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
 
@@ -1174,8 +1171,7 @@ disagree, and the caller's type is what produces its code:
 
 ## .c units whose original was C++ (2026-12-27, lane 3)
 
-- Scene3D.c (clCamera): as C++, `Vec v = s_cameraOrigin` (file-scope const) becomes float loads
-  instead of the target's word copy (CObj_ProjectPoint, ~clCamera) and the data stops matching.
+- Scene3D.cpp is C++ since 12-28.
 - clGame.c is clGame.cpp since 12-27: compiled whole as C++ it matches once the card-name check's
   NAMECODE_* calls cast to the byte-string types (game/types/namecode_str.h) and GetCoinSpawnTable's
   `cc = g_ccClass == CCCLASS_150` is written `? 1 : 0` (a C++ bool converted to int is masked to a
