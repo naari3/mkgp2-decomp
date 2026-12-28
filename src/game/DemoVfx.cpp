@@ -1,7 +1,9 @@
 /*
- * 0x8016EACC..0x8016F158: screen-space particle layer (three layers, 60
- * particles placed in view space from normalized screen coordinates):
- * draw, update/spawn, destructor, constructor.
+ * DemoVfx (0x8016EACC..0x8016F158): the embers (ef_hinokos.dat, hinoko =
+ * flying sparks) in front of the camera in the Bowser castle race and its
+ * demo (clCGameKP, clCGameDemoKP): three layers, 60 particles placed in view
+ * space from normalized screen coordinates. Draw, Update (which also spawns),
+ * the destructor and the constructor, in that order.
  */
 
 #include "game/types/MtxTypes.h"
