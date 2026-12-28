@@ -127,7 +127,7 @@ struct Matrix44 {
     }
     void SetRotationX(float angle)
     {
-        Identity();
+        Init();
         float c = cosf(angle);
         float s = sinf(angle);
         m[2][2] = c;
@@ -137,7 +137,7 @@ struct Matrix44 {
     }
     void SetRotationY(float angle)
     {
-        Identity();
+        Init();
         float c = cos(angle);
         float s = sinf(angle);
         m[0][0] = c;
@@ -147,7 +147,7 @@ struct Matrix44 {
     }
     void SetRotationZ(float angle)
     {
-        Identity();
+        Init();
         float c = cosf(angle);
         float s = sinf(angle);
         m[0][0] = c;
@@ -195,6 +195,20 @@ struct Matrix44 {
         }
         Set(product);
         return *this;
+    }
+    void RotateYInit(float angle)
+    {
+        Matrix44 rotation;
+        rotation.Init();
+        float c = cosf(angle);
+        float s = sinf(angle);
+        rotation.v[0] = c;
+        rotation.v[8] = s;
+        rotation.v[10] = c;
+        rotation.v[2] = -s;
+
+        rotation *= *this;
+        *this = rotation;
     }
     /* Turned by `angle` about the y axis first: this = RotY(angle) * this */
     void RotateY(float angle)
