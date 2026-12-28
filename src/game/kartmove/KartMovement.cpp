@@ -1005,10 +1005,6 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
 
 /* ---- KartMovement::RotateByYaw ---- */
 
-static void TransformVector(Vec3c *v, const Matrix44 *m) {
-    TransformCorner(v, m, v);
-}
-
 /* Turns the kart, its velocity and impulse by angle degrees about the
  * vertical. */
 void KartMovement::RotateByYaw(float angle) {
@@ -1016,8 +1012,8 @@ void KartMovement::RotateByYaw(float angle) {
     this->yaw += angle;
     transform.Identity();
     transform.RotateY(0.017453292519943295 * angle);
-    TransformVector(&this->velocity, &transform);
-    TransformVector(&this->impulse, &transform);
+    transform.TransformPoint(&this->velocity, this->velocity);
+    transform.TransformPoint(&this->impulse, this->impulse);
     this->orientation *= transform;
     this->matrixD8 *= transform;
 }
