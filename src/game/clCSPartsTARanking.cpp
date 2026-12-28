@@ -126,6 +126,14 @@ class clRankLog;
 
 using namespace std;
 
+/* Columns of a record row in xs: place, character, five name glyphs, the
+ * title's glyphs, then the nine time digits. */
+enum {
+    TACOL_TITLE = 7,
+    TACOL_TITLE_GLYPHS = 0x16,
+    TACOL_TIME = TACOL_TITLE + TACOL_TITLE_GLYPHS
+};
+
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
 extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
@@ -133,9 +141,9 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0),
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
-        float x = xs[7];
-        for (int i = 0; i < 0x16; i++) {
-            xs[7 + i] = x;
+        float x = xs[TACOL_TITLE];
+        for (int i = 0; i < TACOL_TITLE_GLYPHS; i++) {
+            xs[TACOL_TITLE + i] = x;
             x += 9.0f;
         }
     } else {
@@ -149,9 +157,9 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f),
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
     if (isEnglishVersion()) {
-        float x = xs[7];
-        for (int i = 0; i < 0x16; i++) {
-            xs[7 + i] = x;
+        float x = xs[TACOL_TITLE];
+        for (int i = 0; i < TACOL_TITLE_GLYPHS; i++) {
+            xs[TACOL_TITLE + i] = x;
             x += 9.0f;
         }
     } else {
@@ -168,9 +176,9 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f),
 extern "C++" void clCSPartsTARanking::AdjustColumns()
 {
     if (isEnglishVersion()) {
-        float x = xs[7];
-        for (int i = 0; i < 0x16; i++) {
-            xs[7 + i] = x;
+        float x = xs[TACOL_TITLE];
+        for (int i = 0; i < TACOL_TITLE_GLYPHS; i++) {
+            xs[TACOL_TITLE + i] = x;
             x += 9.0f;
         }
     } else {
@@ -222,7 +230,7 @@ void clCSPartsTARanking::Show() {
         /* title: one label per character (2-byte SJIS or 1-byte ASCII), padded with blanks */
         int pos = 0;
         int n;
-        for (n = 0; n < 0x16; n++) {
+        for (n = 0; n < TACOL_TITLE_GLYPHS; n++) {
             const char *c = title + pos;
             unsigned short ch;
             int wide;
@@ -239,15 +247,15 @@ void clCSPartsTARanking::Show() {
             }
             pos++;
             res = Glyph_GetNormalResource(ch);
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[7 + n], y, res, 7));
+            this->vec.push_back(new PanelIcon(960.0f + this->xs[TACOL_TITLE + n], y, res, 7));
             PreloadResource(res);
         }
-        for (; n < 0x16; n++) {
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[7 + n], y, RES_BLANK, 7));
+        for (; n < TACOL_TITLE_GLYPHS; n++) {
+            this->vec.push_back(new PanelIcon(960.0f + this->xs[TACOL_TITLE + n], y, RES_BLANK, 7));
         }
         for (int d = 0; d < 9; d++) {
             int digit = Time_GetClockDigit(d, time);
-            this->vec.push_back(new PanelIcon(960.0f + this->xs[0x1d + d], y, 0x1ce8 + digit, 7));
+            this->vec.push_back(new PanelIcon(960.0f + this->xs[TACOL_TIME + d], y, 0x1ce8 + digit, 7));
         }
         y += 36.0f;
     }
