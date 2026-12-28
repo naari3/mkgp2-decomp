@@ -45,11 +45,11 @@ extern "C" void BlockItem_Update(ItemObject *item) {
     case ITEM_STATE_SPAWN:
         context->active = 1;
         if (item->kind == ITEM_BLOCK_L) {
-            item->sprite.InitNonLoop(0x47); /* it_l_03_l_block.dat */
+            item->sprite.Init(0x47); /* it_l_03_l_block.dat */
         } else {
-            item->sprite.InitNonLoop(0x48); /* it_l_03_m_block.dat */
+            item->sprite.Init(0x48); /* it_l_03_m_block.dat */
         }
-        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        item->sprite.SetMatrixSourceEnabled(1);
         context->u00.matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
             item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);

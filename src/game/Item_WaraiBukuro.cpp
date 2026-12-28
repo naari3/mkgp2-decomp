@@ -35,6 +35,15 @@ struct SpriteSlot;
 
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
+/* The laughing bag (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). Held
+ * until used, then thrown and flying for 300 frames
+ * (Item_WaraiBukuro_HeldThrown). A kart it hits gets it stuck above
+ * it, swinging and laughing (DrawEffect_Cb_WaraiLine), for 480 frames (660 with
+ * longLife; Item_WaraiBukuro_ClingToKart); an item striking that kart
+ * knocks it off. A blocking kart, an item, a wall, a fall or the end of its
+ * time make it settle on the ground and fade; a kart that holds it off
+ * sends it back; pushed, it circles the pusher. */
+
 /* Scale keyframes of the two laugh-bag animations (.data, ahead of the
  * jump tables of the functions below). */
 struct WaraiBukuroScaleKeys {
@@ -66,7 +75,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x5D); /* it_j_01_waraibukuro.dat */
+        self->sprite.Init(0x5D); /* it_j_01_waraibukuro.dat */
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -149,7 +158,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -405,12 +414,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             switch (mode) {
             case 1:
                 if (self->sprite.anim != 3) {
-                    self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+                    self->sprite.SetAnim(2, 0.0f);
                     SoundMgr_PlaySE_Positional(0xA5, self->position, 0);
                 }
                 break;
             case 2:
-                self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+                self->sprite.SetAnim(3, 0.0f);
                 SoundMgr_PlaySE_Positional(0xA6, self->position, 0);
                 break;
             }
@@ -435,7 +444,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
+                self->sprite.SetAnim(4, 0.0f);
             }
             break;
         case 3:
@@ -443,7 +452,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = BuildOrientationFromYaw(0.034906577f + w->u18.amplitude);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
+                self->sprite.SetAnim(4, 0.0f);
             }
             break;
         }
@@ -476,8 +485,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->timers[0] = 10;
             Vec3_Set(&w->vel, 0.0f, 2.0f, -1.0f);
             Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            self->sprite.SetScale(0.0f);
+            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetSpeed(0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;

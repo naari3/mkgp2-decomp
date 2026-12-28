@@ -32,11 +32,6 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
 
-/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
- * keeps the two tick functions from auto-inlining this one, which the unit
- * used to get from `#pragma auto_inline off`. */
-#define RAKUGAKIPEN_ASSERT(cond) ((void)0)
-
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
@@ -57,7 +52,7 @@ void RakugakiPenItem_Tick(ItemObject *item) {
 
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x54); /* it_j_00_rakugaki_pen.dat */
+        item->sprite.Init(0x54); /* it_j_00_rakugaki_pen.dat */
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
         RakugakiPenItem_FlightAndLockOnTick(item, work);
@@ -111,9 +106,9 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
-            item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            item->sprite.SetScale(2.0f);
+            item->sprite.SetMatrixSourceEnabled(1);
+            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetSpeed(2.0f);
             Item_BeginFadeIn(item);
             item->scale = 0.6f;
             item->subStep++;
@@ -146,16 +141,16 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec groundPos = item->position;
             ItemObject_GetGroundTypeAt(groundPos, &work->u14.groundY, 0);
             work->u14.groundY = item->position.y - work->u14.groundY;
-            item->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            item->sprite.SetScale(2.0f);
+            item->sprite.SetAnim(1, 0.0f);
+            item->sprite.SetSpeed(2.0f);
             work->timers[0] = 300;
             work->timers[1] = 0;
             item->subStep++;
         }
         case ITEM_STEP_RUN:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
-                item->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
-                item->sprite.SetScale(2.0f);
+                item->sprite.SetAnim(2, 0.0f);
+                item->sprite.SetSpeed(2.0f);
                 item->subStep++;
             }
             break;
@@ -183,8 +178,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Item_HitOffKeepTarget(item, &work->target);
             Item_PopUp(item, 0.1f);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            item->sprite.SetScale(0.0f);
+            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetSpeed(0.0f);
             SoundMgr_PlaySE_Positional(0x84, item->position, 0);
             Item_React(item, ITEM_REACT_BLOCKED);
             return;
@@ -198,8 +193,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case 4:
             Item_ReportHitKeepTarget(item, &work->driver, &work->target);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            item->sprite.SetScale(0.0f);
+            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetSpeed(0.0f);
             Item_React(item, ITEM_REACT_TETHER);
             return;
         case 5:
@@ -212,8 +207,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Vec3_Copy(&item->position, &joint);
-            item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            item->sprite.SetScale(0.0f);
+            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetSpeed(0.0f);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(item, 0.2f);
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
@@ -234,8 +229,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                        &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
             Item_Stop(item);
-            item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            item->sprite.SetScale(0.0f);
+            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetSpeed(0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
             effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Tick);
@@ -357,8 +352,8 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             if (0.03f < work->u18.step) {
                 work->u18.step = 0.03f;
             }
-            item->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
-            item->sprite.SetScale(60.0f / (1.0f / work->u18.step));
+            item->sprite.SetAnim(3, 0.0f);
+            item->sprite.SetSpeed(60.0f / (1.0f / work->u18.step));
             work->timers[1] = 0;
             work->timers[2] = 10;
             item->subStep++;
@@ -421,8 +416,8 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
             item->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
             item->rotation.z = 0.0f;
-            item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            item->sprite.SetScale(0.0f);
+            item->sprite.SetAnim(0, 0.0f);
+            item->sprite.SetSpeed(0.0f);
             Vec root;
             Mtx44_GetTranslation_RowMajor(&root, work->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &root);
@@ -521,7 +516,6 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     int i;
     Vec velocity;
 
-    RAKUGAKIPEN_ASSERT(item != 0);
     if (kind != 3) {
         count = 5;
     }
@@ -549,6 +543,8 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
                 break;
             case 2:
                 Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
+                break;
+            default:
                 break;
             }
             Vec3_Copy(&effect->vel, &velocity);

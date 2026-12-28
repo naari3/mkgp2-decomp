@@ -33,7 +33,7 @@
  * Held in the hand until used, then thrown (speed 10) and flying for 300
  * frames, steering by Item_HomingScanAndSteer (Item_UsaMimi_Homing). On a
  * kart it rides along it; when the rebound ends it gives the hit and puts
- * the carrot on the driver's head (CarrotItemEffect_Update) if it struck
+ * the rabbit ears on the driver's head (UsaMimiEars_Update) if it struck
  * directly, puffs smoke at the head and fades (Item_UsaMimi_HitRebound). A
  * blocking kart, an item, a wall or its time running out make it drop and
  * fade; pushed, it circles the pusher. */
@@ -47,7 +47,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x8E); /* it_w_02_rabbit_jump.dat */
+        self->sprite.Init(0x8E); /* it_w_02_rabbit_jump.dat */
         Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -55,7 +55,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                self->sprite.SetAnim(0, 0.0f);
                 Item_ShowFadingIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -114,7 +114,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.SetAnim(1, 0.0f);
         Item_HitOnWithShadow(self);
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;
@@ -201,9 +201,9 @@ static inline void SetForward(Vec *p, float z) {
 
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec root;
-    Vec hand;
+    Vec head;
     int i;
-    ItemObject *carrot;
+    ItemObject *ears;
     DrawEffect *e;
 
     Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
@@ -215,14 +215,14 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                carrot = ItemObject_AllocFromPool(CarrotItemEffect_Update);
-                carrot->common.target = sub->target;
+                ears = ItemObject_AllocFromPool(UsaMimiEars_Update);
+                ears->common.target = sub->target;
             }
-            Mtx44_GetTranslation_RowMajor(&hand, KartDriver_GetJointByIdx(sub->target, 0xF));
+            Mtx44_GetTranslation_RowMajor(&head, KartDriver_GetJointByIdx(sub->target, 0xF));
             for (i = 0; i < 5; i++) {
                 e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
-                    Vec3_Copy(&e->pos, &hand);
+                    Vec3_Copy(&e->pos, &head);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
                     Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));

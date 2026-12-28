@@ -14,10 +14,10 @@ typedef struct ItemModelRow {
 
 typedef struct EffectModelRow {
     const char *archive;
-    signed char mode;  /* mode 1 advances frame through lastFrame */
+    signed char mode;  /* 0: the model runs its own animation; 1: VfxSlot::TickAnim steps the frame up to lastFrame */
     unsigned char pad05[3];
     int lastFrame;
-    signed char loop;  /* restart at the end of the animation */
+    signed char loop;  /* mode 1: start over at lastFrame (SPRITE_ANIM_WRAP), else hold it */
     unsigned char pad0D[3];
     int pad10;
 } EffectModelRow;

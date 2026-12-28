@@ -5,11 +5,9 @@
  * map's tree functions (0x80089834..0x80089C58) are this unit's template
  * instances and follow the header's destructor.
  *
- * Built with -RTTI on, -inline noauto,deferred and -sym on. Deferred
- * inlining emits the functions in reverse source order, so they are written
- * here from the last address to the first. The base dtor (__dt__31clNodeManager<Pc,P10clNormal3D>Fv) is
- * the inline template dtor from game/types/clNodeManager.h: generated right
- * after the ctor that first uses the base vtable, placed in the header's
+ * ModelHandle, the shared model, is a class template too (clRefNode).
+ * The base dtor (__dt__31clNodeManager<Pc,P10clNormal3D>Fv) is the
+ * inline template dtor from game/types/clNodeManager.h: generated right after the ctor that first uses the base vtable, placed in the header's
  * own .text after every function of this file.
  */
 
@@ -18,7 +16,6 @@
 #include "game/types/clNormal3D.h"
 #include "game/clNormal3D.h"
 #include "game/types/size_t.h"
-#include "game/types/cLNormal3DWrap_Slot.h"
 #include "game/types/clNormal3DNodeManager.h"
 
 #include "game/types/operator_new.h"
@@ -26,6 +23,7 @@
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/mtx.h"
 #include "sysdolphin/baselib/tobj.h"
+#include "game/types/HSD_JObj.h"
 extern "C" {
 
 int g_normal3DWrapActiveCount; /* active slot count */
@@ -33,28 +31,38 @@ int g_normal3DWrapPeakCount; /* peak active slot count */
 
 }
 
-void ModelHandle::SetInstance(clNormal3D *instance) {
-    this->m_instance = instance;
+/* The template's members are generated at the end of the file, in the order the
+ * class declares them, so the calls to them are not expanded. */
+template <class K, class V>
+void clRefNode<K, V>::SetInstance(V instance) {
+    m_instance = instance;
 }
 
-ModelHandle::ModelHandle(const char *archive, clNormal3D *instance) {
-    m_archive = archive;
+template <class K, class V>
+clRefNode<K, V>::clRefNode(K key, V instance) {
+    m_archive = key;
     m_instance = instance;
     m_refcount = 1;
 }
 
-int ModelHandle::DecRefcountToZero() {
-    return --this->m_refcount <= 0 ? 1 : 0;
+template <class K, class V>
+int clRefNode<K, V>::DecRefcountToZero() {
+    return --m_refcount <= 0 ? 1 : 0;
 }
 
-void ModelHandle::IncRefcount() {
-    this->m_refcount++;
+template <class K, class V>
+void clRefNode<K, V>::IncRefcount() {
+    m_refcount++;
 }
-clNormal3D *ModelHandle::GetInstance() {
-    return this->m_instance;
+
+template <class K, class V>
+V clRefNode<K, V>::GetInstance() {
+    return m_instance;
 }
-const char *ModelHandle::GetArchive() {
-    return this->m_archive;
+
+template <class K, class V>
+K clRefNode<K, V>::GetArchive() {
+    return m_archive;
 }
 
 void cLNormal3DWrap_Slot::Render() {
@@ -70,7 +78,7 @@ void cLNormal3DWrap_Slot::Render() {
         obj->SetRotationQuat(rot[0], rot[1], rot[2]);
     }
     obj->SetColorRGBA(0, color[0], color[1], color[2], color[3]);
-    obj->ClearJObjFlagsAll(0x800);
+    obj->ClearJObjFlagsAll(JOBJ_RBILLBOARD);
     obj->SetJObjFlagsAll(renderFlags);
     if (uvMtxValid == 1) {
         HSD_TObjSetUVMtx(uvMtx);
@@ -283,22 +291,3 @@ extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount()
 {
     return g_normal3DWrapPeakCount;
 }
-
-/* fakematch (pragma): the members of the map's tree are instantiated at the
- * end of the unit, and the image has them built with automatic inlining
- * (__tree::destroy expands itself three levels deep, 0x3C8 bytes), while no
- * function of this file is inlined automatically (-inline noauto). How the
- * original build had both is not known. With `-inline deferred,auto` and no
- * pragma only the one-line members of ModelHandle are in the way: they are
- * expanded, where the image calls them (12-25; nothing else in the file
- * decides between auto and noauto); up to five compiled-out assertions in
- * each of them do not stop that (12-28). A ModelHandle.cpp of its own does not fit
- * either: its code lies between this file's functions and the map members.
- * Also possible (12-27): the default settings, not deferred, with the functions
- * in address order. ModelHandle's members then follow their callers and are
- * called, the map's members are expanded, and every function has the target's
- * code without a pragma. What is missing there: clNormal3DNodeManager's table
- * and names come behind its base's, unless something that stores the table (a
- * second constructor, dropped by the linker) stands before the destructor.
- * natural: no pragma. */
-#pragma auto_inline on

@@ -21,7 +21,7 @@
 #include "game/types/CameraView.h"
 #include "game/types/EffectAnchor.h"
 #include "game/types/ShellHoldWork.h"
-#include "game/types/ShellPose.h"
+#include "game/types/HammerPose.h"
 #include "game/ItemTracker.h"
 /* The shared speed curve table opens the unit's .rodata (0x8032E060); the
  * file is built with read-only strings (-rostr). The scale pulse of the
@@ -64,23 +64,25 @@ static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
 static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
 static const Vec s_congaHeldRotations = { 0.0f, 2.6179934f, 0.0f };
 
-/* Held-item and shell poses (.data 0x80420808..0x80420F28). */
-ShellPose g_shellPoses[13][2] = {
-    { { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 1, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 2, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f } }, { 3, 203, 0.0f, { 1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f } }, { 4, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f } }, { 5, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f } }, { 6, 92, 0.0f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f } }, { 7, 187, 0.0f, { -2.5f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f } }, { 9, 187, 0.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f } }, { 10, 133, 0.0f, { -1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f } }, { 8, 144, 0.0f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f } }, { 11, 203, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } }, { 129, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } },
-    { { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } }, { 134, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }
+/* The hammers' held poses, by variant (.data 0x80420808..0x80420F28). */
+HammerPose g_hammerPoses[13][2] = {
+    { { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 1, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } }, /* it_l_02_hummer_l.dat */
+    { { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f } }, { 2, 92, 0.0f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 0.0f, 0.0f } } }, /* it_l_02_hummer_m.dat */
+    { { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f } }, { 3, 203, 0.0f, { 1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_q_02_kinoko_hummer.dat */
+    { { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f } }, { 4, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_s_02_piko_hummer.dat */
+    { { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f } }, { 5, 192, 0.0f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_s_02_piko_hummer_ms.dat */
+    { { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f } }, { 6, 92, 0.0f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 0.0f, 0.0f } } }, /* it_r_02_10t_hummer.dat */
+    { { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f } }, { 7, 187, 0.0f, { -2.5f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_t_02_momster_hummer.dat */
+    { { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f } }, { 9, 187, 0.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 0.0f, 0.0f } } }, /* it_p_02_harisen.dat */
+    { { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f } }, { 10, 133, 0.0f, { -1.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_m_02_furaipan.dat */
+    { { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f } }, { 8, 144, 0.0f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_c_08_thunder_stick.dat */
+    { { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f } }, { 11, 203, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_o_02_biyo_punch.dat */
+    { { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f } }, { 129, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }, /* it_u_02_spana.dat */
+    { { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f } }, { 134, 92, 0.0f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } } /* it_v_02_pencil.dat */
 };
-Vec g_shellLerpEnds[2] = {
+/* Mametch's thunder stick offsets, in place of its pose's (the stick grows
+ * from [1] to [0]). */
+Vec g_mametchStickOffsets[2] = {
     { -1.0f, 0.0f, 2.5f },
     { -1.0f, 0.0f, 0.0f }
 };
@@ -220,8 +222,8 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
             self->variant = 12;
             break;
         }
-        self->sprite.InitNonLoop(g_shellPoses[self->variant][0].anim);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.Init(g_hammerPoses[self->variant][0].modelIndex);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
@@ -244,7 +246,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
                                 ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
-            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant][0].se, self->position, 0);
+            SoundMgr_PlaySE_Positional(g_hammerPoses[self->variant][0].se, self->position, 0);
         }
     }
     if (w->grow < 1.0f) {
@@ -312,23 +314,23 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
         self->sprite.animated = 1;
     }
     self->scale =
-        g_shellPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
+        g_hammerPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
-    Vec3_Lerp(&lp, g_shellPoses[self->variant][1].pos, g_shellPoses[self->variant][0].pos,
+    Vec3_Lerp(&lp, g_hammerPoses[self->variant][1].pos, g_hammerPoses[self->variant][0].pos,
               sinf(3.141592f * w->grow));
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
-        Vec3_Lerp(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
+        Vec3_Lerp(&lp, g_mametchStickOffsets[1], g_mametchStickOffsets[0], sinf(3.141592f * w->grow));
     }
-    rot.x = 0.017453289f * g_shellPoses[self->variant][0].rot.x;
-    rot.y = 0.017453289f * g_shellPoses[self->variant][0].rot.y;
-    rot.z = 0.017453289f * g_shellPoses[self->variant][0].rot.z;
+    rot.x = 0.017453289f * g_hammerPoses[self->variant][0].rot.x;
+    rot.y = 0.017453289f * g_hammerPoses[self->variant][0].rot.y;
+    rot.z = 0.017453289f * g_hammerPoses[self->variant][0].rot.z;
     self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == ITEM_BIYOYON_PUNCH) {
-        self->sprite.SetAnimFrameAndApplyScale(1, 20.0f * w->grow);
-        self->sprite.SetScale(0.0f);
+        self->sprite.SetAnim(1, 20.0f * w->grow);
+        self->sprite.SetSpeed(0.0f);
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
@@ -400,38 +402,38 @@ void ItemObject_Tick_Food(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_CAKE:
-            self->sprite.InitNonLoop(0xC); /* it_m_00_cake.dat */
+            self->sprite.Init(0xC); /* it_m_00_cake.dat */
             break;
         case ITEM_NINNIKU:
-            self->sprite.InitNonLoop(0xD); /* it_o_04_garlic_ball.dat */
+            self->sprite.Init(0xD); /* it_o_04_garlic_ball.dat */
             break;
         case ITEM_POWER_ESA:
-            self->sprite.InitLoop(0xE); /* it_s_00_power_esa.dat */
+            self->sprite.InitBillboard(0xE); /* it_s_00_power_esa.dat */
             break;
         case ITEM_MONSTER_ESA:
-            self->sprite.InitLoop(0xF); /* it_t_04_monster_esa.dat */
+            self->sprite.InitBillboard(0xF); /* it_t_04_monster_esa.dat */
             break;
         case ITEM_STAR_BANANA:
-            self->sprite.InitNonLoop(0x10); /* it_r_00_star_banana.dat */
+            self->sprite.Init(0x10); /* it_r_00_star_banana.dat */
             break;
         case ITEM_MELON:
-            self->sprite.InitNonLoop(0x11); /* it_p_04_melon.dat */
+            self->sprite.Init(0x11); /* it_p_04_melon.dat */
             break;
         case ITEM_HONOO_NO_MOTO:
-            self->sprite.InitLoop(0x12); /* it_n_02_base_fire.dat */
+            self->sprite.InitBillboard(0x12); /* it_n_02_base_fire.dat */
             break;
         case ITEM_OISII_BANANA:
-            self->sprite.InitNonLoop(0x13); /* it_r_04_delicious_banana.dat */
+            self->sprite.Init(0x13); /* it_r_04_delicious_banana.dat */
             break;
         case ITEM_NIKU:
-            self->sprite.InitNonLoop(0x14); /* it_n_04_mert.dat */
+            self->sprite.Init(0x14); /* it_n_04_mert.dat */
             break;
         case ITEM_PRINCESS_DRINK:
-            self->sprite.InitNonLoop(0x15); /* it_m_04_princess_drink.dat */
+            self->sprite.Init(0x15); /* it_m_04_princess_drink.dat */
             break;
         }
         self->sprite.flags = 4;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         switch (self->kind) {
         case ITEM_POWER_ESA:
@@ -561,32 +563,32 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
-            self->sprite.InitNonLoop(0x16); /* it_q_00_miracle_kinoko.dat */
+            self->sprite.Init(0x16); /* it_q_00_miracle_kinoko.dat */
             break;
         case ITEM_DASH_KINOKO:
-            self->sprite.InitNonLoop(0x17); /* it_f_00_dash_kinoko.dat */
+            self->sprite.Init(0x17); /* it_f_00_dash_kinoko.dat */
             break;
         case ITEM_GENKI_KINOKO:
-            self->sprite.InitNonLoop(0x18); /* it_q_04_genki_kinoko.dat */
+            self->sprite.Init(0x18); /* it_q_04_genki_kinoko.dat */
             break;
         case ITEM_KYODAIKA_KINOKO:
-            self->sprite.InitNonLoop(0x19); /* it_f_04_big_kinoko.dat */
+            self->sprite.Init(0x19); /* it_f_04_big_kinoko.dat */
             break;
         case ITEM_KYUUSYUU_KINOKO:
-            self->sprite.InitNonLoop(0x1A); /* it_f_01_kyusyu_kinoko.dat */
+            self->sprite.Init(0x1A); /* it_f_01_kyusyu_kinoko.dat */
             break;
         case ITEM_NURUNURU_KINOKO:
-            self->sprite.InitNonLoop(0x1B); /* it_f_03_nuru_kinoko.dat */
+            self->sprite.Init(0x1B); /* it_f_03_nuru_kinoko.dat */
             break;
         case ITEM_TOUMEI_KINOKO:
-            self->sprite.InitNonLoop(0x1C); /* it_f_02_toumei_kinoko.dat */
+            self->sprite.Init(0x1C); /* it_f_02_toumei_kinoko.dat */
             break;
         case ITEM_HEAVY_KINOKO:
-            self->sprite.InitNonLoop(0x1D); /* it_f_07_heavy_kinoko.dat */
+            self->sprite.Init(0x1D); /* it_f_07_heavy_kinoko.dat */
             break;
         }
         self->sprite.flags = 4;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.fade = 0.0f;
         w->phase = 0.0f;
@@ -598,7 +600,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         case ITEM_DASH_KINOKO:
             break;
         case ITEM_GENKI_KINOKO:
-            self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+            self->sprite.SetAnim(3, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_KYODAIKA_KINOKO:
@@ -611,11 +613,11 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
             self->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
             w->child = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (w->child != 0) {
-                w->child->sprite.InitNonLoop(0x1B); /* it_f_03_nuru_kinoko.dat */
+                w->child->sprite.Init(0x1B); /* it_f_03_nuru_kinoko.dat */
                 w->child->sprite.SetTranslateDxDy(0.0f, -0.008333334f);
                 w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
                 w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
-                w->child->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                w->child->sprite.SetMatrixSourceEnabled(1);
             }
             break;
         }
@@ -771,26 +773,26 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_WARIO_CAR:
-            self->sprite.InitNonLoop(0x1E); /* it_o_00_wario_car.dat */
+            self->sprite.Init(0x1E); /* it_o_00_wario_car.dat */
             break;
         case ITEM_SHELL_BODY:
-            self->sprite.InitNonLoop(0x1F); /* it_n_00_shell_body.dat */
+            self->sprite.Init(0x1F); /* it_n_00_shell_body.dat */
             break;
         case ITEM_TAMAGO_BODY:
-            self->sprite.InitNonLoop(0x20); /* it_p_00_egg_body.dat */
+            self->sprite.Init(0x20); /* it_p_00_egg_body.dat */
             break;
         case ITEM_REIKONKA:
-            self->sprite.InitNonLoop(0x21); /* it_t_05_reikonka.dat */
+            self->sprite.Init(0x21); /* it_t_05_reikonka.dat */
             break;
         case ITEM_SHIELD:
-            self->sprite.InitLoop(0x22); /* it_g_00_shield.dat */
+            self->sprite.InitBillboard(0x22); /* it_g_00_shield.dat */
             break;
         case ITEM_HANSYA_SHIELD:
-            self->sprite.InitLoop(0x23); /* it_g_01_reflect_shield.dat */
+            self->sprite.InitBillboard(0x23); /* it_g_01_reflect_shield.dat */
             break;
         }
         self->sprite.flags = 4;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.spin = 0.0f;
         switch (self->kind) {
@@ -912,22 +914,22 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_STAR:
-            self->sprite.InitNonLoop(0x24); /* it_l_00_star.dat */
+            self->sprite.Init(0x24); /* it_l_00_star.dat */
             break;
         case ITEM_SPECIAL_COIN_L:
-            self->sprite.InitNonLoop(0x25); /* it_l_04_special_coin_l.dat */
+            self->sprite.Init(0x25); /* it_l_04_special_coin_l.dat */
             break;
         case ITEM_SPECIAL_COIN_M:
-            self->sprite.InitNonLoop(0x26); /* it_l_04_special_coin_m.dat */
+            self->sprite.Init(0x26); /* it_l_04_special_coin_m.dat */
             break;
         case ITEM_FAIRY:
-            self->sprite.InitNonLoop(0x27); /* it_s_04_fairy.dat */
+            self->sprite.Init(0x27); /* it_s_04_fairy.dat */
             break;
         case ITEM_MONSTER_SHIELD:
-            self->sprite.InitNonLoop(0x28); /* it_t_00_monster_shield.dat */
+            self->sprite.Init(0x28); /* it_t_00_monster_shield.dat */
             break;
         case ITEM_USO_ALARM:
-            self->sprite.InitNonLoop(0x29); /* it_e_04_uso_alarm.dat */
+            self->sprite.Init(0x29); /* it_e_04_uso_alarm.dat */
             break;
         }
         self->sprite.flags = 4;
@@ -943,7 +945,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_FAIRY:
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetAnim(0, 0.0f);
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_MONSTER_SHIELD:
@@ -953,10 +955,10 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetAnim(0, 0.0f);
             break;
         }
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         self->sprite.alpha += 0.1f;
@@ -978,7 +980,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             if (sub->fx != 0) {
                 sub->fx->finished = 1;
             }
@@ -1331,7 +1333,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x28); /* it_t_00_monster_shield.dat */
+        self->sprite.Init(0x28); /* it_t_00_monster_shield.dat */
         switch (self->variant) {
         case 0:
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 0);
@@ -1423,8 +1425,8 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 0.0f;
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-        self->sprite.SetScale(2.0f);
+        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
         Item_PropagateHitToAllDrivers(self, sub->driver);
         self->step++;
@@ -1496,8 +1498,8 @@ void ItemObject_Tick_Conga(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x2A); /* it_r_05_conga.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.Init(0x2A); /* it_r_05_conga.dat */
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->timers[0] = 0;
         w->sePlaying = 0;

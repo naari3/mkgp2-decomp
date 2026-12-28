@@ -27,6 +27,9 @@
 #include "game/ItemTicks.h"
 struct SpriteSlot;
 
+/* Rally-X (ITEM_RARRY_X, it_s_03_rarry_x.dat): held until used, then
+ * the kart lets out a smoke screen three times, 30 frames apart
+ * (ITEM_RARRY_X_HIT, Item_Tick_RarryXSmoke), and the item goes. */
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
 static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
 
@@ -41,8 +44,8 @@ void Item_Tick_RarryX(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x60); /* it_s_03_rarry_x.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.Init(0x60); /* it_s_03_rarry_x.dat */
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.0f;
@@ -133,7 +136,7 @@ static inline void Item_RarryX_Smoke(ItemObject *self) {
     }
 }
 
-/* Class 98 (no row tick): the smoke Item_Tick_RarryX drops three times, 30
+/* ITEM_RARRY_X_HIT (no row tick): the smoke Item_Tick_RarryX drops three times, 30
  * frames apart, between the kart's joints 10 and 11; it stays 900 frames as a
  * hit area (compare DrawEffect_Cb_RallyXSmoke_Tick, the driver's Rally-X smoke). */
 void Item_Tick_RarryXSmoke(ItemObject *self) {
@@ -143,7 +146,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_RARRY_X_HIT;
-        self->sprite.InitLoop(0x61); /* smoke_poly.dat */
+        self->sprite.InitBillboard(0x61); /* smoke_poly.dat */
         w->active = 1;
         Item_StartActiveWithPriority(self, 1);
         ItemHitRegistry_AddEntry(self);

@@ -4489,8 +4489,7 @@ clGame::clGame() {
     g_raceRewardItem = -1;
     g_consecutiveWinsTier = 0;
     g_syncCupId = -1;
-    memset(&g_playerData, 0, 0x1DC);
-    g_playerData.Reset(1);
+    PlayerData_ResetForFlow();
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
     creditReady = CreditMgr_GetCoinsNeeded(0) <= 0;
@@ -4589,9 +4588,8 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 
 void RaceFlow_ResetState_FullColdInit(void)
 {
-    memset(&g_playerData, 0, 0x1DC);
-    g_playerData.Reset(1);
-    ResetCourseRanks(g_rankSlots, 0.0f, 1);
+    PlayerData_ResetForFlow();
+    RankSlot_ResetAll();
     TaPassword_Clear();
 
     g_cardUse = 0;

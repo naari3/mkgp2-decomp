@@ -58,7 +58,6 @@ int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int charId, int pos, float score, float time);
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time);
 void CoinSystem_TimedUpdate();
-float Saturate_Double(float, float, float);
 }
 struct HSD_LObj;
 #include "game/types/CourseEnvironment.h"

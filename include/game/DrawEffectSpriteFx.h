@@ -18,7 +18,7 @@ void OjamaScreen_Update(ItemObject *self);
 
 extern "C" {
 
-void CarrotItemEffect_Update(ItemObject *self);
+void UsaMimiEars_Update(ItemObject *self);
 void ToonSmoke_SpawnAll(DrawEffect *parent);
 void CharaPop_SpawnParts(DrawEffect *effect);
 void BananaTrainOrbit_Update(ItemObject *self);

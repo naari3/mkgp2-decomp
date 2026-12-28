@@ -69,8 +69,8 @@ void ItemObject_Tick_Klaxon(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x2C); /* it_c_05_klaxon.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.Init(0x2C); /* it_c_05_klaxon.dat */
+        self->sprite.SetMatrixSourceEnabled(1);
         Item_StartSpriteAnim(self, 0);
         self->sprite.alpha = 0.0f;
         Item_SetState(self, ITEM_STATE_ACTIVE);

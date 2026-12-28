@@ -23,6 +23,7 @@
 #include "game/DrawEffectPool.h"
 
 #include "game/Item.h"
+#include "game/types/SpriteSlot.h"
 
 /* rear-wheel joint table {2, 3} */
 
@@ -190,7 +191,7 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if ((signed char)effect->slot.animDone == 1) {
+    if ((signed char)effect->slot.state == SPRITE_ANIM_DONE) {
         effect->Free();
         return;
     }

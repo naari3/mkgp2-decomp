@@ -70,16 +70,16 @@ void Item_Tick_KartPart(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_ONBORO_HANDLE:
-            self->sprite.InitNonLoop(0x5A); /* it_c_03_old_handle.dat */
+            self->sprite.Init(0x5A); /* it_c_03_old_handle.dat */
             break;
         case ITEM_DEKATIBI_TIYA:
-            self->sprite.InitNonLoop(0x5B); /* it_c_02_dekachibi_tire.dat */
+            self->sprite.Init(0x5B); /* it_c_02_dekachibi_tire.dat */
             break;
         case ITEM_KAKUKAKU_TIYA:
-            self->sprite.InitNonLoop(0x5C); /* it_c_01_kaku_tire.dat */
+            self->sprite.Init(0x5C); /* it_c_01_kaku_tire.dat */
             break;
         }
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         w->applyTransform = 1;
         self->sprite.flags = 4;
         self->hitPriority = 2;
@@ -210,7 +210,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetAnim(0, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -248,13 +248,13 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            self->sprite.SetAnim(1, 0.0f);
             w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             Effect_GlowTrail_SetVariantAndColor(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
-                self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+                self->sprite.SetAnim(2, 0.0f);
                 self->subStep++;
             }
             break;

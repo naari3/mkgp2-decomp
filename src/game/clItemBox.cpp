@@ -1,3 +1,4 @@
+#include "game/Clamp.h"
 #include "game/types/clItemBox.h"
 #include "game/clItemBox.h"
 #include "game/clNormal3D.h"
@@ -234,7 +235,7 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
         particle.vy = ry + 1.5f * dy;
         particle.vz = rz + 1.5f * dz;
         particle.acceleration = 0.75f;
-        particle.scale = Saturate_Double(3.0f * HSD_Randf(), 0.2f, 3.0f);
+        particle.scale = Saturate<float>(3.0f * HSD_Randf(), 0.2f, 3.0f);
         particle.rotation = 360.0f * HSD_Randf();
         particle.spin = 360.0f * HSD_Randf();
         particle.age = 0.3f;
@@ -346,7 +347,7 @@ inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
         p.vy = y + by;
         p.vz = z + bz;
         p.acceleration = 0.75f;
-        p.scale = Saturate_Double(3.0f * HSD_Randf(), 0.2f, 3.0f);
+        p.scale = Saturate<float>(3.0f * HSD_Randf(), 0.2f, 3.0f);
         p.rotation = 360.0f * HSD_Randf();
         p.spin = 360.0f * HSD_Randf();
         p.age = 0.3f;

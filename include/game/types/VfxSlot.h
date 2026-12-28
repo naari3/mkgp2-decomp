@@ -7,16 +7,18 @@
  * 0x64, then its draw callback and a fixed position. */
 typedef struct VfxSlot VfxSlot;
 struct VfxSlot {
-    /* 0x000 */ unsigned char active;
-    /* 0x001 */ unsigned char kind;  /* BindResource*: 0x11, or 0x10 when unlit */
+    /* 0x000 */ unsigned char flags;  /* VfxSlot_RegisterDraw: 1 sorted without depth bias, 2 hidden,
+                                       * 8 placed at fixedPos; a slot with its own draw callback
+                                       * may use it otherwise (TireSprite_Queue: the terrain variant) */
+    /* 0x001 */ unsigned char kind;  /* never read: 0x10 = billboard (BindResourceEx), 0x11 = model */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot::BindResource acquires */
     /* 0x008 */ signed char resource;
     /* 0x009 */ unsigned char pad_009[0x1];
-    /* 0x00A */ unsigned char animDone;
+    /* 0x00A */ unsigned char state;  /* enum SpriteAnimState, for g_effectModelTable rows of mode 1 */
     /* 0x00B */ unsigned char pad_00B[0x1];
     /* 0x00C */ float animFrame;
-    /* 0x010 */ float scale;
+    /* 0x010 */ float speed;  /* frames per tick (SetAnimSpeed) */
     /* 0x014 */ signed char visible;
     /* 0x015 */ unsigned char pad_015[0x3];
     /* 0x018 */ float alpha;
@@ -41,7 +43,7 @@ struct VfxSlot {
     void Release();
     void TickAnim(int update);
     void BindResource(int resource);
-    void BindResourceEx(unsigned int resource, int lit);
+    void BindResourceEx(unsigned int resource, int noBillboard);
     void StartVisible();
 
     void SetPositionFromVec(Vec pos);

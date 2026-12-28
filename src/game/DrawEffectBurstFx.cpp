@@ -330,7 +330,7 @@ void DrawEffect_Cb_Smoke_Tick(DrawEffect *self) {
             self->work.timers[0] = 500;
             self->work.sparkle.fadeStep = 0.01f;
             self->work.sparkle.peakAlpha = 0.5f;
-            self->slot.active = 1;
+            self->slot.flags = 1;
         }
         self->state++;
     case DRAWEFFECT_STATE_RUN:

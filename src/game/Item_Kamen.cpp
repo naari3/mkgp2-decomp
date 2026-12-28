@@ -63,16 +63,16 @@ void Item_Tick_Kamen(ItemObject *self) {
         }
         switch (self->variant) {
         case 0:
-            self->sprite.InitNonLoop(0x8A); /* it_w_00_mask_01.dat */
+            self->sprite.Init(0x8A); /* it_w_00_mask_01.dat */
             break;
         case 1:
-            self->sprite.InitNonLoop(0x8B); /* it_w_00_mask_02.dat */
+            self->sprite.Init(0x8B); /* it_w_00_mask_02.dat */
             break;
         case 2:
-            self->sprite.InitNonLoop(0x8C); /* it_w_00_mask_03.dat */
+            self->sprite.Init(0x8C); /* it_w_00_mask_03.dat */
             break;
         }
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -80,7 +80,7 @@ void Item_Tick_Kamen(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                self->sprite.SetAnim(0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -276,15 +276,15 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
             sub->u14.t = 1.0f;
             Vec3_Copy(&sub->anchor, &tgt);
             sub->timers[0] = 20;
-            self->sprite.SetAnimFrameAndApplyScale(9, 0.0f);
-            self->sprite.SetScale(5.0f);
+            self->sprite.SetAnim(9, 0.0f);
+            self->sprite.SetSpeed(5.0f);
             self->step++;
         }
         break;
     case 2:
         if (sub->timers[0] == 0) {
             sub->timers[0] = 5;
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetAnim(0, 0.0f);
             self->step++;
         }
         break;

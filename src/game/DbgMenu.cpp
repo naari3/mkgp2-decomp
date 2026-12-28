@@ -64,6 +64,7 @@
 #include "dolphin/gx/GXGeometry.h"
 #include "game/types/teSingleton.h"
 #include "game/ClRomTable_PurgeAll.h"
+#include "game/types/HSD_JObj.h"
 typedef clInputInterface InputPlayer;
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
@@ -200,8 +201,8 @@ public:
     virtual void Draw();
     virtual ~clHidaka_test00();
     clHidaka_test00() {
-        g_dbgSprMng2TestResId = 0x2AFA; /* the TIME UP logo (RES_TIMEUP_LOGO, clTimeupDisp.cpp) */
-        PreloadResource(0x2AFA);
+        g_dbgSprMng2TestResId = RES_TIMEUP_LOGO;
+        PreloadResource(RES_TIMEUP_LOGO);
     }
 };
 
@@ -1229,7 +1230,7 @@ void clHidaka_test02::Draw() {
         env->RenderObjects_Timed();
         env->RenderSubsystemPass2_Timed();
         teSingleton<clItemBoxManager>::GetInstance()->Draw();
-        obj->SetJObjFlagsAll(0x800);
+        obj->SetJObjFlagsAll(JOBJ_RBILLBOARD);
         obj->SetJObjPositionVec(&target);
         obj->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);
         obj->DriveAnimMatrix();

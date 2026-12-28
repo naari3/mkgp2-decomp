@@ -31,6 +31,15 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
+/* The gunya gummi (ITEM_GUNYA_GUMMI, it_w_05_gunya_gumi.dat), a wobbly
+ * jelly. Held in the hand, wobbling (g_gunyaGummiHeldAnim), then thrown and
+ * homing for 300 frames (Item_GunyaGummi_Thrown); off a wall it bounces on
+ * the spot (Item_GunyaGummi_BounceInPlace) until it lands or falls. A kart
+ * it hits or that blocks it gets the hit as it bounces off
+ * (Item_GunyaGummi_ReboundOffKart); an item, a wall, landing, a fall or the
+ * end of its time squash it (Item_GunyaGummi_SquashOnLanding); pushed, it
+ * circles the pusher. */
+
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
 int g_gunyaGummiHeldAnimCh8Keys[6] = { 0, 1, 12, 42, 60, -2 };
 float g_gunyaGummiHeldAnimCh8Values[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
@@ -60,7 +69,7 @@ void Item_Tick_GunyaGummi(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x92); /* it_w_05_gunya_gumi.dat */
+        self->sprite.Init(0x92); /* it_w_05_gunya_gumi.dat */
         Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -119,10 +128,10 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetAnim(0, 0.0f);
+        self->sprite.SetMatrixSourceEnabled(1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
-        w->anim->SetGlobalScale(1.5f);
+        w->anim->SetSpeed(1.5f);
         Item_BeginFadeIn(self);
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -252,7 +261,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.SetAnim(1, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;
@@ -377,7 +386,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         sub->u14.groundY = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:

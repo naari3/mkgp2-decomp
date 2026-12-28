@@ -125,10 +125,12 @@ void ItemObjectManager::TickActiveItems() {
     this->frame++;
     ItemHitRegistry_PruneStale();
 }
+extern "C" signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal);
+
 
 /* Item object manager: draw every active item slot and its ground shadow. */
 static inline signed char ItemGround_RenderType(Vec pos, float *height) {
-    return ItemGround_QueryType(&pos, height, 0);
+    return ItemObject_GetGroundTypeAt(pos, height, 0);
 }
 
 /* Ground pitch along the slot's forward and lateral axes. */

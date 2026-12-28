@@ -62,7 +62,7 @@ extern "C" void PieItem_Tick(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x51); /* it_b_02_pie.dat */
+        item->sprite.Init(0x51); /* it_b_02_pie.dat */
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
         PieItem_FlightAndLockOnTick(item, context);
@@ -121,7 +121,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
     case ITEM_STEP_RUN:
         switch(item->subStep) {
         case 0:
-            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            item->sprite.SetMatrixSourceEnabled(1);
             context->child=ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(item);
             ++item->subStep;
@@ -132,7 +132,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             case 1:
                 item->sprite.animated=1;
                 context->launch=0;
-                item->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                item->sprite.SetMatrixSourceEnabled(0);
                 ItemObject_FreeToPool(context->child);
                 context->child=0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, item, 0);

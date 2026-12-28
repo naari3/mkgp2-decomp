@@ -97,16 +97,6 @@ int clCGameDemoWC::Update() {
     return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 15 : -2;
 }
 
-static inline float Clamp(float v, float lo, float hi) {
-    if (v < lo) {
-        return lo;
-    }
-    if (v > hi) {
-        return hi;
-    }
-    return v;
-}
-
 void clCGameDemoWC::Draw() {
     unsigned char alpha;
     float frame;
@@ -119,10 +109,10 @@ void clCGameDemoWC::Draw() {
         alpha = 0;
         frame = this->frame;
         if (frame < 30.0f) {
-            alpha = 255.0f - 255.0f * Clamp(frame / 30.0f, 0.0f, 1.0f);
+            alpha = 255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f);
         }
         if (frame > 240.0f) {
-            alpha = 255.0f - 255.0f * Clamp((270.0f - frame) / 30.0f, 0.0f, 1.0f);
+            alpha = 255.0f - 255.0f * DemoClamp((270.0f - frame) / 30.0f, 0.0f, 1.0f);
         }
         if (alpha) {
             DebugDraw_ScreenFill(this->scene, 0, 0, 0, alpha, 0, 1.0f);

@@ -268,12 +268,7 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     firstX = end->x;
     ++end;
     maxX = end->x;
-    if (firstX < maxX) {
-        minX = firstX;
-    } else {
-        minX = maxX;
-        maxX = firstX;
-    }
+    SortBounds(firstX, minX, maxX);
 
     FaceRayBounds bounds;
     bounds.minZ = minZ;

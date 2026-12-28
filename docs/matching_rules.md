@@ -91,8 +91,18 @@ below say the same thing.
   Item_AdvanceTrackedHomingState), which only happens when the later address
   comes earlier in the source. Both are turned; `tools/helpers/reverse_check.py`
   passes for about 120 more. `docs/thread_tips.md`, "A copy of a later function".
+- 2026-12-28 10:50Z: a small function that the target calls although automatic
+  inlining would expand it is not a reason for `noauto`, a pragma, an assumed
+  assertion or address order. Try first: a template (generated at the end of
+  the file, so its callers never see it), statements written out until it is
+  over 30, `it++` for `++it`. `Saturate<float>`, `Saturate<int>` and
+  `Clamp<int>` of game/Clamp.h replace Saturate_Double, Saturate_Int and
+  Clamp_Int. docs/thread_tips.md, "A small function that is called where it
+  should be expanded".
+  Vtables or class names in the opposite order after turning a file round mean
+  that the virtual functions belong in the class body (same section).
 - 2026-12-28 09:50Z: those files are turned as well, so reversed source with
-  `-inline deferred` is now the normal form of a file in src/game. The last 24
+  `-inline deferred` is now the normal form of a file in src/game. The last 11
   files with two functions or more still stand in address order because turning
   them changes the object; what they need first is in docs/thread_tips.md. When
   a file calls none of the small functions that exist for a job, look for the

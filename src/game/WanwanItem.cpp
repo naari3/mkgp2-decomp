@@ -86,7 +86,7 @@ void WanwanItem_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x4e); /* it_l_05_wanwan.dat */
+        self->sprite.Init(0x4e); /* it_l_05_wanwan.dat */
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
@@ -157,7 +157,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     case 1:
         switch (self->subStep) {
         case 0:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -187,8 +187,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         switch (self->subStep) {
         case 0:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            self->sprite.SetScale(0.5f);
+            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetSpeed(0.5f);
             work->timers[0] = 600;
             work->timers[1] = 30;
             work->timers[2] = 0;

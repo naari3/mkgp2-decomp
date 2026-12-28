@@ -29,9 +29,8 @@ void CourseBanner::Update() {
         if (timer >= 5) { timer = 0; state = STATE_HIDDEN; }
         break;
     }
-    case STATE_SHOWN: goto tick;
+    case STATE_SHOWN: break;
     }
-tick:
     timer++;
 }
 

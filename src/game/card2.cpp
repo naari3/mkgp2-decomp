@@ -291,15 +291,6 @@ static inline int Resolve(PlayerData *p, int idx) {
     return id;
 }
 
-/* The same lookup as Resolve above, for callers that pass the record as
- * bytes. */
-static inline int CheckRemapBytes(PlayerData *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && self->extraFlags[r->flagIdx] == 1) {
-        return r->resultId;
-    }
-    return -1;
-}
-
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/RoundResult.h"
 
@@ -780,9 +771,9 @@ void PlayerData::MarkCourseVisited() {
 
 /* Hands g_pendingEnding to the round result and clears it. With update,
  * raises cup's rank (a CupId; challenge ids count as their stage) in the
- * current class to CUPRANK_CLEARED, or CUPRANK_URA_CLEARED for mode 1, and
- * sets rankImproved when the rank was lower. */
-void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
+ * current class to CUPRANK_CLEARED, or CUPRANK_URA_CLEARED with ura (a
+ * round past the fourth), and sets rankImproved when the rank was lower. */
+void PlayerData_RecordCupClear(PlayerData *self, int cup, int ura, unsigned char update) {
     int pending = g_pendingEnding;
     RoundResult *result = RoundResult_GetInstance();
     result->ending = pending;
@@ -794,7 +785,7 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
         if (cup >= CUP_MR_CHALLENGE && cup <= CUP_DN_CHALLENGE) {
             normalized = cup - 8;
         }
-        if (mode == 0) {
+        if (ura == 0) {
             if (CupRank(&old, cc, normalized) < CUPRANK_CLEARED) {
                 RoundResult *p = RoundResult_GetInstance();
                 p->rankImproved = 1;
@@ -856,7 +847,7 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
-        r = CheckRemapBytes(self, remap, id);
+        r = CheckRemap(self, remap, id);
         if (r >= 0) {
             id = r;
             break;

@@ -16,9 +16,9 @@ enum AnimTimerState {
 typedef AnimState AnimState;
 struct AnimState {
     /* 0x000 */ AnimEntry *entries;
-    /* 0x004 */ int value4;
+    /* 0x004 */ int value4;  /* ANIMTRACK_VALUE4; never read */
     /* 0x008 */ float timer[8];
-    /* 0x028 */ float weight;
+    /* 0x028 */ float speed;  /* added to each running timer per Step (SetSpeed) */
     /* 0x02C */ signed char keyCount[8];
     /* 0x034 */ signed char lastKey[8];
     /* 0x03C */ signed char timerOn[8];  /* AnimTimerState of each key track */
@@ -26,18 +26,18 @@ struct AnimState {
     /* 0x048 */ Vec pos[4];
     /* 0x078 */ Vec rot[4];
     /* 0x0A8 */ Vec scale[4];
-    /* 0x0D8 */ float d[4];
+    /* 0x0D8 */ float value[4];  /* ANIMTRACK_VALUE tracks; GetTotalValue multiplies them */
 
     AnimState(struct AnimEntry *entries);
     void Reset(struct AnimEntry *entries);
     void Init(AnimEntry *newEntries);
     int Step();
     void SetEnabledTimers(float t);
-    void SetGlobalScale(float scale);
+    void SetSpeed(float speed);
     float GetTotalScaleX();
     float GetTotalScaleY();
     float GetTotalScaleZ();
-    float GetTotalWeight();
+    float GetTotalValue();
 };
 
 #endif /* GAME_TYPES_ANIMSTATE_H */

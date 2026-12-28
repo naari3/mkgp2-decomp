@@ -41,9 +41,9 @@ void Item_Tick_BananaTrain(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x95); /* it_k_03_triple_banana.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+        self->sprite.Init(0x95); /* it_k_03_triple_banana.dat */
+        self->sprite.SetMatrixSourceEnabled(1);
+        self->sprite.SetAnim(3, 0.0f);
         self->sprite.flags = 4;
         self->sprite.animated = 0;
         for (i = 0; i < 3; i++) {
@@ -52,7 +52,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
                 sub->items[i]->common.owner = sub->owner;
                 sub->items[i]->common.driver = sub->driver;
                 sub->items[i]->parent = self;
-                sub->items[i]->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
+                sub->items[i]->sprite.Init(0x96); /* it_k_03_triple_banana_model.dat */
                 sub->items[i]->sprite.flags = 4;
                 sub->items[i]->hitPriority = 3;
                 sub->items[i]->hitState = ITEMHIT_OFF;
@@ -100,7 +100,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         self->sprite.alpha = 0.0f;
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
-                sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                sub->items[i]->sprite.SetMatrixSourceEnabled(1);
                 if (i != 0) {
                     sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 1);
                 }
@@ -115,7 +115,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         Item_HideInFirstPerson(self, sub->driver);
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
-                JointByName_GetLocalMatrix4x3(sub->items[i]->sprite.matrix, &self->sprite,
+                JointByName_GetMatrix(sub->items[i]->sprite.matrix, &self->sprite,
                                               g_bananaTrainJointNames[i]);
                 Mtx44_GetTranslation_RowMajor(&sub->items[i]->position, sub->items[i]->sprite.matrix);
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
@@ -128,7 +128,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
             self->rotation.y = Vec3_ToYaw(&sub->launchDir);
             for (i = 0; i < 3; i++) {
                 if (sub->items[i] != 0) {
-                    sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                    sub->items[i]->sprite.SetMatrixSourceEnabled(0);
                     sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 0);
                     sub->items[i]->sprite.alpha = 1.0f;
                     Mtx_TransposeToMtx44(m, sub->items[i]->sprite.matrix);

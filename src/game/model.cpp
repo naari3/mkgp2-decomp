@@ -42,21 +42,80 @@ HSD_JObjInfo g_mjobjClassInfo = { model_jobj_ClassInit };
 MObjClassView g_modelMObjClassInfo = { MObj_ClassInit };
 MObjClassView g_mobj1ClassInfo = { MObj1_ClassInit };
 
-/* Set an MJObj's RGBA colour from float channels (0.0 .. 1.0). */
-extern "C" void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
-{
-    int ir = 0.5f * (255.0f * r);
-    int ig = 0.5f * (255.0f * g);
-    int ib = 0.5f * (255.0f * b);
-    int ia;
-
-    a = (a > 1.0f) ? 1.0f : a;
-    a = (a < 0.0f) ? 0.0f : a;
-    ia = 255.0f * a;
-
-    if (hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
-        MJObj_SetColorRGBA(self, ir & 0xFF, ig & 0xFF, ib & 0xFF, ia & 0xFF);
+#define CLAMP_U8(dst, v) \
+    if ((v) > 0xff) { \
+        (dst) = 0xff; \
+    } else if ((v) < 0) { \
+        (dst) = 0; \
+    } else { \
+        (dst) = (v); \
     }
+
+/* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
+void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a) {
+    if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
+        __assert("model.c", 0x31, "hsdIsDerivedFrom(mjobj, &mJObj)");
+    }
+    CLAMP_U8(self->rgba[0], r)
+    CLAMP_U8(self->rgba[1], g)
+    CLAMP_U8(self->rgba[2], b)
+    CLAMP_U8(self->rgba[3], a)
+}
+
+/* MJObj member init: run the parent class init, then default the RGBA
+ * colour to opaque white. */
+int MJObj_InitMember_RGBA(void *obj) {
+    MJObj *self = (MJObj *)obj;
+    int ret = hsdJObj.parent.init(self);
+    int i;
+
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; i < 4; i++) {
+        self->rgba[i] = 0xff;
+    }
+    return 0;
+}
+
+void model_jobj_ClassInit() {
+    hsdInitClassInfo(&g_mjobjClassInfo, &hsdJObj, "my class library", "model jobj", 0x54, 0x8C);
+    g_mjobjClassInfo.parent.init = MJObj_InitMember_RGBA;
+}
+
+int MObj_InitMember(MObjView *self, void *desc) {
+    int result = hsdMObj.load(self, desc);
+    if (result != 0) {
+        return result;
+    }
+    self->ext.owner = (unsigned int)g_mobjLoadOwner;
+    return 0;
+}
+
+void MObj_ClassInit() {
+    hsdInitClassInfo(&g_modelMObjClassInfo, &hsdMObj, "my class library", "model mobj", 0x54, 0x24);
+    g_modelMObjClassInfo.load = MObj_InitMember;
+}
+
+void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list) {
+    HSD_TExp *parent = (HSD_TExp *)g_modelMObjClassInfo.setupTev(self, tobjTop, list);
+    /* the word at 0x20 is the address of the owning MJObj's rgba */
+    HSD_TExp *color = HSD_TExpCnst((unsigned char *)self->ext.owner, 1, 0, (HSD_TExp **)list);
+    HSD_TExp *result;
+    HSD_TExp *alpha = HSD_TExpCnst((unsigned char *)self->ext.owner + 3, 6, 0, (HSD_TExp **)list);
+    result = HSD_TExpTev((HSD_TExp **)list);
+    HSD_TExpOrder(result, 0, 4);
+    HSD_TExpColorOp(result, 1, 0, 1, 1);
+    HSD_TExpColorIn(result, 1, parent, 7, 0, 1, color, 1, parent);
+    HSD_TExpAlphaOp(result, 1, 0, 0, 1);
+    HSD_TExpAlphaIn(result, 5, parent, 7, 0, 5, alpha, 5, parent);
+    return result;
+}
+
+void MObj1_ClassInit() {
+    hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, "my class library", "model mobj 1", 0x54,
+                     0x24);
+    g_mobj1ClassInfo.setupTev = MObj1_TEVStateInit;
 }
 
 extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj **outJObj) {
@@ -81,79 +140,19 @@ extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj *
     *outModel = (HSD_JObj *)model;
 }
 
-void MObj1_ClassInit() {
-    hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, "my class library", "model mobj 1", 0x54,
-                     0x24);
-    g_mobj1ClassInfo.setupTev = MObj1_TEVStateInit;
-}
+/* Set an MJObj's RGBA colour from float channels (0.0 .. 1.0). */
+extern "C" void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
+{
+    int ir = 0.5f * (255.0f * r);
+    int ig = 0.5f * (255.0f * g);
+    int ib = 0.5f * (255.0f * b);
+    int ia;
 
-void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list) {
-    HSD_TExp *parent = (HSD_TExp *)g_modelMObjClassInfo.setupTev(self, tobjTop, list);
-    /* the word at 0x20 is the address of the owning MJObj's rgba */
-    HSD_TExp *color = HSD_TExpCnst((unsigned char *)self->ext.owner, 1, 0, (HSD_TExp **)list);
-    HSD_TExp *result;
-    HSD_TExp *alpha = HSD_TExpCnst((unsigned char *)self->ext.owner + 3, 6, 0, (HSD_TExp **)list);
-    result = HSD_TExpTev((HSD_TExp **)list);
-    HSD_TExpOrder(result, 0, 4);
-    HSD_TExpColorOp(result, 1, 0, 1, 1);
-    HSD_TExpColorIn(result, 1, parent, 7, 0, 1, color, 1, parent);
-    HSD_TExpAlphaOp(result, 1, 0, 0, 1);
-    HSD_TExpAlphaIn(result, 5, parent, 7, 0, 5, alpha, 5, parent);
-    return result;
-}
+    a = (a > 1.0f) ? 1.0f : a;
+    a = (a < 0.0f) ? 0.0f : a;
+    ia = 255.0f * a;
 
-void MObj_ClassInit() {
-    hsdInitClassInfo(&g_modelMObjClassInfo, &hsdMObj, "my class library", "model mobj", 0x54, 0x24);
-    g_modelMObjClassInfo.load = MObj_InitMember;
-}
-
-int MObj_InitMember(MObjView *self, void *desc) {
-    int result = hsdMObj.load(self, desc);
-    if (result != 0) {
-        return result;
+    if (hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
+        MJObj_SetColorRGBA(self, ir & 0xFF, ig & 0xFF, ib & 0xFF, ia & 0xFF);
     }
-    self->ext.owner = (unsigned int)g_mobjLoadOwner;
-    return 0;
-}
-
-void model_jobj_ClassInit() {
-    hsdInitClassInfo(&g_mjobjClassInfo, &hsdJObj, "my class library", "model jobj", 0x54, 0x8C);
-    g_mjobjClassInfo.parent.init = MJObj_InitMember_RGBA;
-}
-
-/* MJObj member init: run the parent class init, then default the RGBA
- * colour to opaque white. */
-int MJObj_InitMember_RGBA(void *obj) {
-    MJObj *self = (MJObj *)obj;
-    int ret = hsdJObj.parent.init(self);
-    int i;
-
-    if (ret != 0) {
-        return ret;
-    }
-    for (i = 0; i < 4; i++) {
-        self->rgba[i] = 0xff;
-    }
-    return 0;
-}
-
-static inline void ClampU8(unsigned char *dst, int v) {
-    if (v > 0xff) {
-        *dst = 0xff;
-    } else if (v < 0) {
-        *dst = 0;
-    } else {
-        *dst = v;
-    }
-}
-
-/* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
-void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a) {
-    if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
-        __assert("model.c", 0x31, "hsdIsDerivedFrom(mjobj, &mJObj)");
-    }
-    ClampU8(&self->rgba[0], r);
-    ClampU8(&self->rgba[1], g);
-    ClampU8(&self->rgba[2], b);
-    ClampU8(&self->rgba[3], a);
 }

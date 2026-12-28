@@ -61,7 +61,7 @@ void ItemObject_Tick_Enraku(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x44); /* it_b_04_enmaku.dat */
+        self->sprite.Init(0x44); /* it_b_04_enmaku.dat */
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -126,7 +126,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             w->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
             if (w->eff != 0) {
                 Vec3_Copy(&w->eff->pos, &self->position);

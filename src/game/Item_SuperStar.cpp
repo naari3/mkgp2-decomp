@@ -47,7 +47,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
     switch (sub->launch) {
     case 1:
         sub->launch = 0;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+        self->sprite.SetMatrixSourceEnabled(0);
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[4][4];
@@ -70,10 +70,10 @@ void Item_Tick_SuperStar(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(g_superStarModelIndex);
+        self->sprite.Init(g_superStarModelIndex);
         self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         HeldTick(self, sub, offsets);

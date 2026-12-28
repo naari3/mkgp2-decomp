@@ -5,6 +5,7 @@
  * are inline functions of types/Vec3c.h, kartmove/KartMatrix.h and
  * kartmove/SpeedCurve.h: PhysicsStep is too long to expand them, so the
  * compiler generates one copy of each behind it. */
+#include "game/Clamp.h"
 #include "game/KartMovement.h"
 #include "game/GameIds.h"
 #include "game/types/SuspParam.h"
@@ -15,7 +16,6 @@
 extern "C" {
 /* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
  * every other unit declares the function. */
-float Saturate_Double(float, float, float);
 }
 #include "game/kartmove/KartMatrix.h"
 #include "game/kartmove/SpeedCurve.h"
@@ -373,7 +373,7 @@ static inline void ProjectAdd(Vec &v, const Vec &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
 
-static inline float ProjectionDot(const Vec *const a, const Vec *const b) {
+static inline float Dot(const Vec *const a, const Vec *const b) {
     float x = a->x * b->x;
     float y = a->y * b->y;
     float z = a->z * b->z;
@@ -490,7 +490,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         if (alignment > 0.0f)
         {
             float correction = alignment*this->config->alignResponse;
-            targetResponse = Saturate_Double(targetResponse + correction, MinimumResponse(this), 1.0f);
+            targetResponse = Saturate<float>(targetResponse + correction, MinimumResponse(this), 1.0f);
         }
         if (this->response > targetResponse) {
             this->response -= this->config->responseFall;
@@ -530,10 +530,10 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             Add(this->velocity, velocity);
         }
     }
-    brake = Saturate_Double(this->spdScale * LUTTrig_SinRad(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
+    brake = Saturate<float>(this->spdScale * LUTTrig_SinRad(1.5707964f*(this->currentSpeed/160.0f)+4.712389f)+1.0f, 0.3f, 1.0f);
     if (this->jumpBoost == 1 || this->unk2FD == 1) brake *= 0.9f*this->config->drag;
     else {
-        Saturate_Double(0.3f+this->response, 0.0f, 1.0f);
+        Saturate<float>(0.3f+this->response, 0.0f, 1.0f);
         float response = this->response;
         float drag = this->config->drag;
         brake *= 0.82f * (1.0f - response) + 0.85f * (drag * response);
@@ -587,9 +587,9 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         desired.y = 0.0f;
         Car_Vec3Normalize(&desired);
         float angle = Car_Vec3CrossInPlace(&velocity, &desired);
-        angle = Saturate_Double(angle, -1.0f, 1.0f);
+        angle = Saturate<float>(angle, -1.0f, 1.0f);
         angle = (float)(57.29577951308232*(float)asin(angle));
-        angle = Saturate_Double(angle, -this->config->yawLimit, this->config->yawLimit);
+        angle = Saturate<float>(angle, -this->config->yawLimit, this->config->yawLimit);
         float yawCorrection = angle;
         if (Abs(angle) > this->config->yawThreshold) {
             this->yawThresholdExceeded = 1;
@@ -624,7 +624,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         forward.y = 0.0f;
         Car_Vec3Normalize(&forward);
         float speed = Car_Vec3Length(&this->velocity);
-        float factor = Saturate_Double(ScaleOffset(1.0f + Dot(velocity, forward), 0.5f, 0.3f), 0.5f, 1.0f);
+        float factor = Saturate<float>(ScaleOffset(1.0f + Dot(velocity, forward), 0.5f, 0.3f), 0.5f, 1.0f);
         SpeedCurve_UpdateSpeedCap(&this->speedCurve, (float)(3.6*(speed*factor)));
     }
     }
@@ -659,7 +659,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     {
         Vec3c delta(this->posXYZ.x, this->posXYZ.y, this->posXYZ.z);
         Sub(delta, this->supportPoint);
-        float height = -ProjectionDot(&delta, &this->supportNormal);
+        float height = -Dot(&delta, &this->supportNormal);
         Vec3c projected(this->supportNormal.x, this->supportNormal.y, this->supportNormal.z);
         ProjectScale(projected, height);
         ProjectAdd(projected, this->posXYZ);
@@ -797,8 +797,6 @@ static inline void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
     dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
 }
 
-static inline void Clear0(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
-
 void KartMovement::UpdateGroundContact() {
     Vec3c up;
     Vec normal;
@@ -807,7 +805,7 @@ void KartMovement::UpdateGroundContact() {
     unsigned char contact = 0;
     float lift;
     float uy, ux, uz;
-    Clear0(this->groundNormal);
+    Clear(this->groundNormal);
     lift = 0.0f;
     uy = this->orientation.m[1][1]; uz = this->orientation.m[1][2]; ux = this->orientation.m[1][0];
     up.x = ux; up.y = uy; up.z = uz;
@@ -992,7 +990,7 @@ static inline void ScaleCollisionVector(Vec3c &v, float scale) {
     v.z *= scale;
 }
 
-static inline void SetJumpNormal(Vec &n, float x, float y, float z) {
+static inline void SetVector(Vec &n, float x, float y, float z) {
     n.x = x;
     n.y = y;
     n.z = z;
@@ -1043,7 +1041,7 @@ void KartMovement::CollisionUpdate() {
             this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
             this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
             if (corner < 2) {
-                Saturate_Double(PlainDot(forward, hitNormal), 0.5f, 1.0f);
+                Saturate<float>(PlainDot(forward, hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * this->steerTurn;
                 float c, s;
                 double angle = 0.017453292519943295 * yawChange;
@@ -1093,7 +1091,7 @@ void KartMovement::CollisionUpdate() {
                         if (this->wheelGrounded[3] == 1) ++count;
                         if (count > 1 && !(this->liftVelocity.y > 0.0f)) {
                             this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
-                            SetJumpNormal(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
+                            SetVector(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
                             RemoveNormal(this->velocity, this->supportNormal);
                             this->fallVelocity.z = this->fallVelocity.y = this->fallVelocity.x = 0.0f;
                             this->supportPoint = this->posXYZ;
@@ -1106,12 +1104,11 @@ void KartMovement::CollisionUpdate() {
                 Vec3c n(hit->x, hit->y, hit->z);
                 if (this->hitTimer == 0) {
                     float damping=this->wallDamping;
-                    this->velocity.x *= damping; this->velocity.y *= damping; this->velocity.z *= damping;
+                    ScaleCollisionVector(this->velocity, damping);
                     this->velocity.x += hitNormal.x; this->velocity.y += hitNormal.y; this->velocity.z += hitNormal.z;
                 }
-                n.x *= 0.35f; n.y *= 0.35f; n.z *= 0.35f;
-                float dot = this->velocity.z*n.z + (this->velocity.x*n.x + this->velocity.y*n.y);
-                this->velocity.x -= n.x*dot; this->velocity.y -= n.y*dot; this->velocity.z -= n.z*dot;
+                ScaleCollisionVector(n, 0.35f);
+                RemoveNormal(this->velocity, n);
                 this->hitTimer = 15;
                 if (this->speedCurve.progress > 2000.0f) {
                     float speed = 0.99f*this->speedCurve.progress;
@@ -1131,14 +1128,6 @@ void KartMovement::CollisionUpdate() {
     } while (collided && retries < 16);
 }
 
-/* ---- KartMovement::AddHorizontalImpulse ---- */
-
-static inline void ForceSet(Vec &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
-
-static inline void ForceAdd(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
-
-static inline void ForceScale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
-
 static inline float ForceLength(const Vec &v) {
     return MathInline_sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
 }
@@ -1148,15 +1137,8 @@ static inline void ForceNormalize(Vec &v) {
     if (len <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
     } else {
-        ForceScale(v, 1.0f / len);
+        Scale(v, 1.0f / len);
     }
-}
-
-static inline float ForceDot(const Vec *const a, const Vec *const b) {
-    float x = a->x * b->x;
-    float y = a->y * b->y;
-    float z = a->z * b->z;
-    return z + (x + y);
 }
 
 /* Adds a thousandth of the component along `n`, horizontally. `n` is itself
@@ -1168,17 +1150,17 @@ static inline void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
 
 void KartMovement::AddHorizontalImpulse(const Vec *input) {
     Vec v;
-    ForceSet(v, input->x, input->y, input->z);
+    SetVector(v, input->x, input->y, input->z);
     v.y = 0.0f;
     if (ForceLength(v) <= 0.0f) return;
     Vec n;
-    ForceSet(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
+    SetVector(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
     ForceNormalize(n);
-    ForceAddAlong(v, &n, ForceDot(&n, &v));
-    ForceAdd(this->impulse, v);
+    ForceAddAlong(v, &n, Dot(&n, &v));
+    Add(this->impulse, v);
     float len = ForceLength(this->impulse);
     if (len > 1000.0f) {
-        ForceScale(this->impulse, 1000.0f / len);
+        Scale(this->impulse, 1000.0f / len);
     }
 }
 
@@ -1242,14 +1224,6 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     this->orientation.m[3][2] = position.z;
 }
 
-/* ---- KartMovement::TryJump ---- */
-
-static inline void SetV3(Vec *d, float x, float y, float z) {
-    d->x = x;
-    d->y = y;
-    d->z = z;
-}
-
 static inline void RemoveComponent(Vec *v, Vec *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
     v->x -= n->x * d;
@@ -1278,11 +1252,9 @@ unsigned char KartMovement::TryJump(float f) {
         return 0;
     }
     liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
-    SetV3(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
+    SetVec(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
     RemoveComponent(&velocity, &supportNormal);
-    fallVelocity.x = zero;
-    fallVelocity.y = zero;
-    fallVelocity.z = zero;
+    SetVector(fallVelocity, zero, zero, zero);
     supportPoint.x = posXYZ.x;
     supportPoint.y = posXYZ.y;
     supportPoint.z = posXYZ.z;
@@ -1344,7 +1316,7 @@ void KartMovement::SetMatrix(float *m) {
     for (i = 0; i < 16; i++) {
         ((float *)this->orientation.m)[i] = m[i];
     }
-    SetV3(&this->posXYZ, m[12], m[13], m[14]);
+    SetVec(&this->posXYZ, m[12], m[13], m[14]);
     UpdateYaw();
 }
 
@@ -1358,14 +1330,10 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
     orientation.m[3][1] = y;
     orientation.m[3][2] = z;
 
-    posXYZ.x = x;
-    posXYZ.y = y;
-    posXYZ.z = z;
+    SetVector(posXYZ, x, y, z);
 
     if (flag == 1) {
-        prevPos.x = x;
-        prevPos.y = y;
-        prevPos.z = z;
+        SetVector(prevPos, x, y, z);
     }
 }
 

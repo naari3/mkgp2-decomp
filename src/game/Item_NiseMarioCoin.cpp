@@ -42,7 +42,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x82); /* it_u_03_coin.dat */
+        self->sprite.Init(0x82); /* it_u_03_coin.dat */
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -124,7 +124,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         case 1:
             self->sprite.animated = 1;
             sub->launch = 0;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
             Item_NextStep(self);
             break;

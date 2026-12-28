@@ -66,9 +66,9 @@ void TornadoItem_HoldTick(ItemObject *self) {
         for (i = 0; i < 3; i++) {
             sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->tornado.children[i] != 0) {
-                sub->tornado.children[i]->sprite.InitNonLoop(0x4f); /* tornado_item.dat */
+                sub->tornado.children[i]->sprite.Init(0x4f); /* tornado_item.dat */
                 sub->tornado.children[i]->sprite.flags = 4;
-                sub->tornado.children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                sub->tornado.children[i]->sprite.SetMatrixSourceEnabled(1);
                 switch (i) {
                 case 0:
                     sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
@@ -176,7 +176,7 @@ void Tornado_FlightTick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_TATUMAKI_HIT;
-        self->sprite.InitNonLoop(0x50); /* tornado.dat */
+        self->sprite.Init(0x50); /* tornado.dat */
         self->sprite.animated = 0;
         self->hitPriority = 5;
         self->hitState = ITEMHIT_OFF;
@@ -187,7 +187,7 @@ void Tornado_FlightTick(ItemObject *self) {
         for (i = 0; i < 3; i++) {
             sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->tornado.children[i] != 0) {
-                sub->tornado.children[i]->sprite.InitNonLoop(0x50); /* tornado.dat */
+                sub->tornado.children[i]->sprite.Init(0x50); /* tornado.dat */
                 if (i == 0) {
                     sub->tornado.children[i]->sprite.SetTranslateDxDy(0.08888889f, 0.0f);
                 }

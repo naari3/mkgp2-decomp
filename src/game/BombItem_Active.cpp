@@ -61,7 +61,7 @@ void BombItem_Update(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         work->active = 1;
-        item->sprite.InitNonLoop(0x4D); /* it_o_05_bom_hei.dat */
+        item->sprite.Init(0x4D); /* it_o_05_bom_hei.dat */
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
         /* fall through */
@@ -118,8 +118,8 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetMatrixSourceEnabled(1);
+            self->sprite.SetAnim(0, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
@@ -140,7 +140,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            self->sprite.SetAnim(1, 0.0f);
             w->fx[0] = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
             w->timers[0] = 900;
             w->timers[1] = 0;
@@ -208,7 +208,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
                 if (landed != 0) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
-                    self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+                    self->sprite.SetAnim(2, 0.0f);
                     if (self->subStep == 1) {
                         self->subStep = 2;
                     }

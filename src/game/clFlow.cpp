@@ -720,9 +720,6 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
 } /* extern "C" */
 
 /* ==== FlowGuide_Open (0x801B8918) ==== */
-static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
-    sprite->SetPos(x, y);
-}
 extern "C" int FlowGuide_Open(int value) {
     if (!g_flowActive) {
         return 0;
@@ -732,7 +729,7 @@ extern "C" int FlowGuide_Open(int value) {
     g_flowGuideSprite = new Sprite(0xC8, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, value);
     g_flowGuideSprite->Preload();
-    SpriteObj_SetPos(g_flowGuideSprite, -26.0f, 45.0f);
+    g_flowGuideSprite->SetPos(-26.0f, 45.0f);
     g_flowGuideState = 0;
     return 1;
 }
@@ -752,7 +749,7 @@ int FlowGuide_SetText(int value) {
     sprite->SetupAnim(0x1DD, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)value);
     g_flowGuideSprite->Preload();
-    SpriteObj_SetPos(g_flowGuideSprite, -26.0f, 45.0f);
+    g_flowGuideSprite->SetPos(-26.0f, 45.0f);
     g_flowGuideSprite->SetFlag(1);
     return 1;
 }
@@ -771,7 +768,7 @@ int FlowGuide_Close(void) {
     sprite->SetupAnim(0xC7, 0, 0);
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)g_flowGuideMsgId);
     g_flowGuideSprite->Preload();
-    SpriteObj_SetPos(g_flowGuideSprite, -26.0f, 45.0f);
+    g_flowGuideSprite->SetPos(-26.0f, 45.0f);
     g_flowGuideSprite->SetFlag(0);
     g_flowGuideState = 2;
     return 1;
@@ -1022,7 +1019,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         g_flowCoinUnitsDigit = g_flowCoinSprite->FindParam(0x1D64);
         g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);
         g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(0x1D66);
-        SpriteObj_SetPos(g_flowCoinSprite, 560.0f, 453.0f);
+        g_flowCoinSprite->SetPos(560.0f, 453.0f);
         g_flowCoinSprite->SetFlag(1);
         g_flowCoinSprite->layer = 7;
         if (cost != -1) {

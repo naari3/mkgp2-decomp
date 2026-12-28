@@ -5,6 +5,7 @@
  * sprite set (HudResSet) and the ResTrio holder it draws with.
  */
 
+#include "game/Clamp.h"
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"
 #include "game/clsound/ClSound.h"
@@ -298,7 +299,7 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, i
     clCTaskInterface(id), active(act), layer(ly), state(STATE_COUNT), t(0.0f), score(score),
     coinModel(new clCSModel("mario_coin.dat", 0)),
     sparkModel(new clCSModel("k_kira13.dat", 1)), confetti(new ConfettiField), counter(0),
-    step(new HudResSet(Clamp_Int(GetChallengeCoins(), 0, 15), score, ly)) {
+    step(new HudResSet(Clamp<int>(GetChallengeCoins(), 0, 15), score, ly)) {
     int i;
     glow = 0;
     if (active == 1) {

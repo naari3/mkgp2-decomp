@@ -1,6 +1,7 @@
 /* clMnCardT01 (0x801FB720..0x801FC614): the card menu's buy screen: asks
  * whether to buy a card and, once the coins are in, writes a new one. */
 #include "game/ItemDisplay.h"
+#include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
 #include "game/ChoicePanelClass.h"
@@ -55,7 +56,7 @@ static inline unsigned char CardCreditReady() {
 clMnCardT01::clMnCardT01(int id) :
     clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0),
     coins(CreditMgr_GetCoinCount(0, -1)), readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
-    prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
+    prompt(new SpritePairOwner(0x74, 0x4A, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 4)) {
     clMenuInput *in;
     int jp;
     in = teSingleton<clMenuInput>::GetInstance();

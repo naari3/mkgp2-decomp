@@ -147,7 +147,8 @@ enum ChallengeCounterSprite {
     RES_CH_COUNTER_PLATE = 0x14B9,   /* the blue plate behind it */
     RES_CH_COUNTER_SLASH = 0x14C4,   /* "/" */
     RES_CH_COUNTER_TIMES = 0x14C5,   /* the multiplication sign */
-    RES_CH_COUNTER_NOKONOKO = 0x14C7 /* a Koopa Troopa */
+    RES_CH_COUNTER_NOKONOKO = 0x14C7, /* a Koopa Troopa (the coin is RES_CHALLENGE_COIN) */
+    RES_CH_COUNTER_COIN_CAPTION = 0x14C8 /* "集めたコインの数" */
 };
 
 /* The yes / no buttons of the menus (sprite_sel_3_1.tpl; clMnYesNo.h,
@@ -162,6 +163,11 @@ enum YesNoSprite {
 /* The "!" warning sign (tpl2_Nam_target.tpl; clMrrCaution.h, clMrrDisp2.cpp). */
 enum NamTargetSprite {
     RES_NAM_TARGET_ALERT = 0x1CD4
+};
+
+/* The "TIME UP" logo (tpl2_TIME_UP.tpl; clTimeupDisp.cpp). */
+enum TimeupSprite {
+    RES_TIMEUP_LOGO = 0x2AFA
 };
 
 /* The golden laurel wreath of the race result's rank display

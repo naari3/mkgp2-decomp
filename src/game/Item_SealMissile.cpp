@@ -55,9 +55,9 @@ void Item_Tick_SealMissile(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-            self->sprite.InitNonLoop(0x58); /* it_e_05_jump_seal.dat */
+            self->sprite.Init(0x58); /* it_e_05_jump_seal.dat */
         } else {
-            self->sprite.InitNonLoop(0x59); /* it_c_12_cans.dat */
+            self->sprite.Init(0x59); /* it_c_12_cans.dat */
         }
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
@@ -113,7 +113,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -384,7 +384,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
                 dist = 2.0f;
             }
             Vec3_Copy(&w->anchor, &self->position);
-            self->sprite.SetScale(dist / 2.0f);
+            self->sprite.SetSpeed(dist / 2.0f);
             if (0.1f < dist) {
                 self->rotation.y = AngleStepTowards_Shortest(
                     self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), 0.017453289f);
@@ -558,7 +558,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.flags = 4;
             Item_StartSpriteAnim(self, 3);
             Item_Stop(self);
@@ -707,7 +707,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.flags = 0;
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);

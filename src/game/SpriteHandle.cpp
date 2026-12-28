@@ -1343,29 +1343,7 @@ extern "C" void SpriteHandlePool_GC(void) {
         if (!h->keep) {
             h->active = 0;
             SpriteList *l = g_spriteList;
-            if (n->prev != 0) {
-                n->prev->next = n->next;
-            }
-            if (n->next != 0) {
-                n->next->prev = n->prev;
-            }
-            if (l->head == n) {
-                l->head = n->next;
-            }
-            if (l->tail == n) {
-                l->tail = n->prev;
-            }
-            n->prev = 0;
-            n->next = 0;
-            if (l->freeTail != 0) {
-                l->freeTail->next = n;
-            }
-            n->prev = l->freeTail;
-            if (l->freeHead == 0) {
-                l->freeHead = n;
-            }
-            l->freeTail = n;
-            l->count--;
+            l->Release(n);
         }
         n = next;
     }

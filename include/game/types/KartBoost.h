@@ -1,15 +1,15 @@
-#ifndef GAME_TYPES_KARTEFFECTFADETRANSIT_H
-#define GAME_TYPES_KARTEFFECTFADETRANSIT_H
+#ifndef GAME_TYPES_KARTBOOST_H
+#define GAME_TYPES_KARTBOOST_H
 
 /* A kart's speed boost (Apply starts it, Tick runs it down and puts the
  * kart back in speed class 0). */
-typedef struct KartEffectFadeTransit KartEffectFadeTransit;
+typedef struct KartBoost KartBoost;
 struct KartMovement;
 struct KartVisual;
 struct clPlayCamera;
-struct KartEffectFadeTransit {
-    KartEffectFadeTransit(struct KartMovement *kart, struct KartVisual *body, struct clPlayCamera *shadow, unsigned char isPlayer);
-    ~KartEffectFadeTransit();
+struct KartBoost {
+    KartBoost(struct KartMovement *kart, struct KartVisual *body, struct clPlayCamera *shadow, unsigned char isPlayer);
+    ~KartBoost();
     void Reset();
     void Tick();
     void Apply(int level, float duration);
@@ -31,4 +31,8 @@ struct KartEffectFadeTransit {
     /* 0x018 */ int level;       /* speed class while boosted, 0 = idle */
 };
 
-#endif /* GAME_TYPES_KARTEFFECTFADETRANSIT_H */
+/* car.cpp asks this whether a drift should shake the wheel; in the shipped
+ * game it always says no. */
+extern "C" unsigned char KartBoost_CheckDriftShake(KartBoost *boost, float driftTime);
+
+#endif /* GAME_TYPES_KARTBOOST_H */

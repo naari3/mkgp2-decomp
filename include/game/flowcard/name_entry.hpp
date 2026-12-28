@@ -9,6 +9,7 @@
  *
  * The includer sets up the sprite and menu node classes first
  * (OwnedSprite, FadeObj; flowcard/menu_input.hpp). */
+#include <dolphin/gx/GXEnum.h>
 #include "game/BootDispatcher.h"
 #include "game/clFlow.h"
 #include "game/Rumble.h"
@@ -603,9 +604,9 @@ inline void NameEntry::DrawKeys() {
                 rc.resId = 0x1913;
                 rc.Show(k->x, k->y, 1.0f);
                 float a = k->blink == 1 ? 1.0f : CardSinF(3.141592653589793 * k->t2);
-                rc.blendMode = 1;
-                rc.blendSrc = 4;
-                rc.blendDst = 1;
+                rc.blendMode = GX_BM_BLEND;
+                rc.blendSrc = GX_BL_SRCALPHA;
+                rc.blendDst = GX_BL_ONE;
                 unsigned char al = (int)(255.0f * a);
                 rc.SetColor(PackColor(255, 255, 255, al));
                 rc.DrawOnce(7);

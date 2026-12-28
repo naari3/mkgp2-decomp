@@ -1,6 +1,8 @@
 #ifndef GAME_CLSOUND_CLSOUND_H
 #define GAME_CLSOUND_CLSOUND_H
 
+#include "game/Clamp.h"
+
 /* The sound effect and BGM stream driver (src/game/clsound/ClSound.cpp):
  * MusyX voices addressed by sound id, their 3D placement against the
  * camera listener, the BGM stream slots and the volume settings. Only
@@ -17,7 +19,6 @@ void ClSound_Update(void);
 void ClSound_DrawDebugEvents(void);
 void *SoundHeap_Alloc(unsigned long size);
 void SoundHeap_Free(void *ptr);
-unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
 /* Sound effects, by sound id. SoundMgr_Play returns 0 before the system
  * is up, for an id past the table or when all 32 voices are busy, else 1

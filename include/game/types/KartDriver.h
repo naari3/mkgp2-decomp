@@ -168,18 +168,18 @@ struct KartDriver {
     inline void DetachModel();
     int GetSlot() const { return slot; }
     float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
-    int AddTirePitch(float value);
+    int AddFrontTireSpin(float value);
     int AddTireSpin(float value);
     unsigned char IsHidden();
     int Render(int mode, int context);
     int SetSteerYaw(float y);
-    int AddTireYaw(float value);
+    int AddRearTireSpin(float value);
     int SetWheel0TranslateY(float y);
     int SetWheel1TranslateY(float y);
     int SetWheel2TranslateY(float y);
     int SetWheel3TranslateY(float y);
-    int SetTireYaw(float value);
-    int SetTirePitchAndPropeller(float pitch);
+    int SetRearTireSpin(float value);
+    int SetFrontTireSpinAndPropeller(float pitch);
     int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode);
     unsigned char IsBehind(struct Vec *from, struct Vec *to);
     int ShowCannonAmmo(int ammo);

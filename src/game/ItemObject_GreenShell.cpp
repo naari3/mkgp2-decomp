@@ -60,13 +60,13 @@ void ItemObject_Tick_Shell(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            self->sprite.InitNonLoop(0x41); /* it_a_00_green_shell.dat */
+            self->sprite.Init(0x41); /* it_a_00_green_shell.dat */
             break;
         case ITEM_BLACK_KOURA:
-            self->sprite.InitNonLoop(0x42); /* it_a_03_black_shell.dat */
+            self->sprite.Init(0x42); /* it_a_03_black_shell.dat */
             break;
         case ITEM_GOLD_KOURA:
-            self->sprite.InitNonLoop(0x43); /* it_a_05_gold_shell.dat */
+            self->sprite.Init(0x43); /* it_a_05_gold_shell.dat */
             break;
         }
         self->hitPriority = 3;
@@ -174,7 +174,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             w->setEffect = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -185,7 +185,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                self->sprite.SetMatrixSourceEnabled(0);
                 Item_FreeAndClear(&w->setEffect);
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
@@ -388,7 +388,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
         for (i = 0; i < 15; i++) {
-            e = DrawEffect_SpawnDirect(Effect_SpinBurst_Update);
+            e = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
             if (e != 0) {
                 e->variant = self->kind;
                 Vec3_Copy(&e->pos, &self->position);

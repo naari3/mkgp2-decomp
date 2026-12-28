@@ -27,14 +27,12 @@ static inline void Vec3_NormalizeInline(Vec *out, Vec v) {
         out->y = v.y / mag;
         out->z = v.z / mag;
     } else {
-        out->x = 0.0f;
-        out->y = 0.0f;
-        out->z = 1.0f;
+        Vec3_Set(out, 0.0f, 0.0f, 1.0f);
     }
 }
 
 static inline void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b) {
-    PSVECScale(n, out, 2.0f);
+    Vec3_Scale(2.0f, out, n);
     PSVECScale(out, out, a.z * b.z + (a.x * b.x + a.y * b.y));
 }
 
@@ -124,9 +122,9 @@ static inline void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
 }
 
 static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
-    float h = MathInline_sqrtf(d->x * d->x + d->z * d->z);
+    float h = Vec3_HorizontalMagnitude(d);
     float ny = -d->y;
-    *yaw = atan2(d->x, d->z);
+    *yaw = Vec3_ToYaw(d);
     *pitch = atan2(ny, h);
 }
 
@@ -176,9 +174,7 @@ int Rand_RangeInt(int min, int max) {
 }
 
 void Vec3_Copy(Vec *dst, const Vec *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+    Vec3_Set(dst, src->x, src->y, src->z);
 }
 
 void Vec3_Set(Vec *dst, float x, float y, float z) {
@@ -269,7 +265,7 @@ float Vec3_HorizontalMagnitude(const Vec *v) {
  * them at the top. */
 
 float Vec3_ToPitch(const Vec *v) {
-    return atan2(-v->y, MathInline_sqrtf(v->x * v->x + v->z * v->z));
+    return atan2(-v->y, Vec3_HorizontalMagnitude(v));
 }
 
 /* Same compiler setup as Vec3_ToYawPitch: GC/2.7; the const source lets the
@@ -280,10 +276,10 @@ float Vec3_ToYaw(const Vec *v) {
 }
 
 void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw) {
-    float horizontal = MathInline_sqrtf(v->x * v->x + v->z * v->z);
+    float horizontal = Vec3_HorizontalMagnitude(v);
     float up = -v->y;
 
-    *outYaw = atan2(v->x, v->z);
+    *outYaw = Vec3_ToYaw(v);
     *outPitch = atan2(up, horizontal);
 }
 
@@ -295,9 +291,7 @@ void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src) {
         dst->y = src->y / mag;
         dst->z = src->z / mag;
     } else {
-        dst->x = 0.0f;
-        dst->y = 0.0f;
-        dst->z = 1.0f;
+        Vec3_Set(dst, 0.0f, 0.0f, 1.0f);
     }
 }
 
@@ -305,9 +299,7 @@ void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
     float x = Lerp1(first.x, second.x, t);
     float y = Lerp1(first.y, second.y, t);
     float z = Lerp1(first.z, second.z, t);
-    out->x = x;
-    out->y = y;
-    out->z = z;
+    Vec3_Set(out, x, y, z);
 }
 
 void Matrix4_Copy(float dst[4][4], float src[4][4]) {
@@ -431,22 +423,7 @@ void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, f
 }
 
 void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
-    dst[0][0] = s * src[0][0];
-    dst[1][0] = s * src[1][0];
-    dst[2][0] = s * src[2][0];
-    dst[3][0] = s * src[3][0];
-    dst[0][1] = s * src[0][1];
-    dst[1][1] = s * src[1][1];
-    dst[2][1] = s * src[2][1];
-    dst[3][1] = s * src[3][1];
-    dst[0][2] = s * src[0][2];
-    dst[1][2] = s * src[1][2];
-    dst[2][2] = s * src[2][2];
-    dst[3][2] = s * src[3][2];
-    dst[0][3] = src[0][3];
-    dst[1][3] = src[1][3];
-    dst[2][3] = src[2][3];
-    dst[3][3] = src[3][3];
+    Mtx44_Scale_PerAxis(dst, src, s, s, s);
 }
 
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
@@ -522,7 +499,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     dir.y = 0.0f;
     dir.z = 1.0f;
     Mtx44_Xform(&dir, m, dir);
-    PSVECSubtract(&dir, &pos, &dir);
+    Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
@@ -535,7 +512,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4]) {
     dir.y = 0.0f;
     dir.z = 1.0f;
     Mtx44_Xform(&dir, m, dir);
-    PSVECSubtract(&dir, &pos, &dir);
+    Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2(dir.x, dir.z);
 }
 
@@ -548,7 +525,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     dir.y = 0.0f;
     dir.z = 0.0f;
     Mtx44_Xform(&dir, m, dir);
-    PSVECSubtract(&dir, &pos, &dir);
+    Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
@@ -561,7 +538,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     dir.y = 0.0f;
     dir.z = 1.0f;
     Mtx44_Xform(&dir, m, dir);
-    PSVECSubtract(&dir, &pos, &dir);
+    Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     GetAngles(&dir, pitch, yaw);
 }
 
@@ -573,7 +550,7 @@ float Mtx44_GetZAxisScale(float src[4][4]) {
     v.x = m[3][0];
     v.y = m[3][1];
     v.z = m[3][2];
-    PSVECScale(&v, &v, -1.0f);
+    Vec3_Scale(-1.0f, &v, &v);
     MathLib_Mtx44Translate(m, m, v);
     v.x = 0.0f;
     v.y = 0.0f;
@@ -664,19 +641,19 @@ float Vec3_DistanceSqrt(const Vec *a, const Vec *b) {
 
 float Vec3_HorizontalDistance(const Vec *a, const Vec *b) {
     Vec d;
-    PSVECSubtract(a, b, &d);
+    Vec3_Subtract_DestFirst(&d, a, b);
     return MathInline_sqrtf(d.x * d.x + d.z * d.z);
 }
 
 float Vec3_PitchTo(const Vec *from, const Vec *to) {
     Vec d;
-    PSVECSubtract(to, from, &d);
+    Vec3_Subtract_DestFirst(&d, to, from);
     return atan2(-d.y, MathInline_sqrtf(d.x * d.x + d.z * d.z));
 }
 
 float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {
     Vec d;
-    PSVECSubtract(to, from, &d);
+    Vec3_Subtract_DestFirst(&d, to, from);
     return atan2(d.x, d.z);
 }
 
@@ -713,11 +690,11 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
     Vec r;
     Vec neg;
 
-    PSVECScale(&dir, &neg, -1.0f);
+    Vec3_Scale(-1.0f, &neg, &dir);
     Vec3_ScaleByDot(&r, &normal, normal, neg);
-    PSVECSubtract(&r, &neg, &r);
+    Vec3_Subtract_DestFirst(&r, &r, &neg);
     Vec3_NormalizeInline(&r, r);
-    PSVECScale(&r, &r, len);
+    Vec3_Scale(len, &r, &r);
     out->x = r.x;
     out->y = r.y;
     out->z = r.z;

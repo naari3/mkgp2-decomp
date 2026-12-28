@@ -37,7 +37,7 @@ struct SpriteSlot;
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
 Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
 /* The unit's initialised small data (.sdata 0x806CF3C8..0x806CF3E0). */
-int g_heartCompoundAnimId = 70;
+int g_heartCompoundModelIndex = 0x46; /* it_m_05_heart.dat */
 float g_heartCarryScale = 0.5f;
 float g_heartCarryPhaseStep = 0.043633223f;
 float g_heartCarryRollAmp = 0.17453289f;
@@ -52,7 +52,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(g_heartCompoundAnimId);
+        self->sprite.Init(g_heartCompoundModelIndex);
         self->sprite.flags = 4;
         sub->fx = DrawEffect_SpawnDirect(Effect_HeartCompound_Update);
         Item_SetState(self, ITEM_STATE_ACTIVE);
@@ -82,7 +82,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (sub->fx != 0) {
-        JointByName_GetLocalMatrix4x3(jm, &self->sprite, "heart_k_center_joint");
+        JointByName_GetMatrix(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
             Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, self->sprite.alpha);
         } else {
@@ -111,7 +111,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         Item_BeginFadeIn(self);
         sub->u14.angle = 0.0f;
         self->subStep++;
@@ -131,7 +131,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
                 Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());

@@ -21,6 +21,7 @@
  *
  * -sym on: the four weak DamageOwner destructors are the .text of
  * game/DamageOwner.h, so they land behind the Tick functions. */
+#include "game/Clamp.h"
 #include "game/types/clPlaneHitManager.h"
 #include "game/types/Quatc.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -146,7 +147,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (r > 0) {
         angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
     }
-    float amp = 45.0f * Mtx44Sin(3.1415927f * Saturate_Double((float)timer / 60.0f, 0.0f, 1.0f));
+    float amp = 45.0f * Mtx44Sin(3.1415927f * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;
     start.v[12] = amp * Mtx44Cos(angle) + base.x;
     start.v[13] += axis.y;
@@ -188,7 +189,7 @@ inline void nsCarBodyDamage::clFlyDamage::Snap() {
 
 /* 0x80054C00 */
 inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
-    t = Saturate_Double(0.05f + t, 0.0f, 1.0f);
+    t = Saturate<float>(0.05f + t, 0.0f, 1.0f);
     if (timer <= 0) {
         owner->kart->SetMaxFallSpeed(14.0f);
         owner->kart->physicsOn = 1;
@@ -611,14 +612,8 @@ int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
 }
 
 // Scalar length arguments preserve the matrix-row evaluation boundary.
-static inline float ArmLengthSquared(float x, float y, float z) {
-    float yy = y * y;
-    float xx = x * x;
-    float zz = z * z;
-    return zz + (xx + yy);
-}
 static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
-    float squared = ArmLengthSquared(src->x, src->y, src->z);
+    float squared = LengthSquared(src->x, src->y, src->z);
     *v = *src;
     float length = MathInline_sqrtf(squared);
     if (length <= 0.0f) {
@@ -627,9 +622,7 @@ static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
         v->x = 0.0f;
     } else {
         float inv = 1.0f / length;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
+        Scale(v, inv);
     }
 }
 

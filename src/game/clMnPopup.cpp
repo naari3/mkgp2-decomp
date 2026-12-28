@@ -61,7 +61,7 @@ public:
     int state;
     float x;
     float y;
-    int badge;
+    int picture;
     clMnPopup(int msg, int layer_, int id);
     virtual ~clMnPopup() {
         delete[] texts;
@@ -70,7 +70,7 @@ public:
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
-    void UpdateBadge();
+    void UpdatePicture();
 };
 
 /* Popup used for POPUP_INSERT_N_COINS (the coin message). */
@@ -286,7 +286,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     : clMnTaskInterface(id), msgId(msg), layer(layer_), counter(0), fade(new clIntCounter),
       scaleX(new clFloatCounter), scaleY(new clFloatCounter),
       scale(new clFloatCounter), state(STATE_INIT), x(0.0f), y(0.0f),
-      badge(MsgPopup_GetBadge(msg)) {
+      picture(MsgPopup_GetPicture(msg)) {
     int i;
     fade->Set(0, 0x7F, 0xA);
     scaleX.get()->Set(1.1f, 2.0f, 0xA);
@@ -309,17 +309,18 @@ void clMnPopup::Finish() {
     delete this;
 }
 
-void clMnPopup::UpdateBadge() {
+void clMnPopup::UpdatePicture() {
     ResCtrl unused;
     float s = scale.get()->Value();
-    int b = badge;
-    if (msgId != 0x18) {
+    int b = picture;
+    if (msgId != POPUP_SAVING) {
         if (b != 0) {
             ctrls[3].resId = b;
             ctrls[3].SetScale(s);
             ctrls[3].Show(134.0f * s + x, y, 1.0f);
         }
     } else {
+        /* POPUP_SAVING: the picture is a four-frame animation */
         int res;
         int c = counter;
         if (c >= 0 && c < 12) {
@@ -408,7 +409,7 @@ void clMnPopup::Update() {
         float py = y;
         ctrls[2].Show(px, py, 1.0f);
     }
-    UpdateBadge();
+    UpdatePicture();
     LayoutPopupTexts(this, s, line);
     fade->Step();
     scaleX->Step();
@@ -426,7 +427,7 @@ void clMnPopup::Draw() {
             int i;
             ctrls[1].DrawOnce(layer);
             ctrls[2].DrawOnce(layer);
-            if (badge != 0) {
+            if (picture != 0) {
                 ctrls[3].DrawOnce(layer);
             }
             for (i = 0; i < 4; i++) {

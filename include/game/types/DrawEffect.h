@@ -90,7 +90,7 @@ struct DrawEffect {
     void SetAverageTireStrength(float left, float right);
     void SetTerrainTypes(signed char left, signed char right);
     void SetDrawSpecialEffect(unsigned char value);
-    void SetWarpTransit(unsigned char value);
+    void SetDashFx(unsigned char value);
     void SetPendingTireStrength(float value);
     void SetVariant(unsigned char variant);
     void Free();

@@ -195,7 +195,7 @@ static inline void MorphSides(MorphNode *n, float angles[2]) {
         alpha = Clamp(alpha);
         material = n->obj[side] ? n->obj[side]->mobj : 0;
         if (material) {
-            SetMObjFlag((HSD_MObj *)material, 255.0f * alpha);
+            MObj_SetAdjustColorAlpha((HSD_MObj *)material, 255.0f * alpha);
         }
         MorphBlend(n, side, blend);
     }

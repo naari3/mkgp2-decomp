@@ -349,8 +349,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
 
     OrthoCam_Acquire();
     PreviewLight_Acquire();
-    view_x = 0.0f;
-    view_y = 0.0f;
+    SetViewOffset(0.0f, 0.0f);
     chara = ch;
     anim_state = 0;
     frame = 0.0f;

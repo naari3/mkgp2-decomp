@@ -49,7 +49,15 @@ ItemBendParam g_kannsyakuDamaPieceBends[7] = {
 };
 
 /* The unit's initialised small data (.sdata 0x806CF3E0..0x806CF3E8). */
-unsigned char g_kannsyakuDamaSpriteAnims[] = "cdefgh";
+unsigned char g_kannsyakuDamaModelIndex[] = { /* by variant: it_c_11_kansyaku_*.dat */
+    0x63, /* aka, red */
+    0x64, /* ki, yellow */
+    0x65, /* ao, blue */
+    0x66, /* orenge */
+    0x67, /* midori, green */
+    0x68, /* murasaki, purple */
+    0
+};
 
 static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
@@ -65,12 +73,12 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x62); /* it_c_11_kansyakudama.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.Init(0x62); /* it_c_11_kansyakudama.dat */
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetJointVisibilityByName("kansaku_motion_80f_purple_joint", JOBJ_HIDDEN, 1);
         Item_BeginFadeIn(self);
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-        self->sprite.SetScale(0.0f);
+        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetSpeed(0.0f);
         w->child = ItemObject_AllocItemSetEffect();
         if (w->child) {
             w->child->variant = 1;
@@ -79,7 +87,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         Item_RenderFlyingFromKart(self, w->child, 1, -0.5f, 0.0f, 0.8f);
         if (w->child) {
-            self->sprite.SetAnimFrameAndApplyScale(1, w->child->sprite.frame);
+            self->sprite.SetAnim(1, w->child->sprite.frame);
         }
         Item_HideInFirstPerson(self, w->driver);
         if (w->launch) {
@@ -120,7 +128,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_KANNSYAKU_DAMA;
-        self->sprite.InitNonLoop(g_kannsyakuDamaSpriteAnims[self->variant]);
+        self->sprite.Init(g_kannsyakuDamaModelIndex[self->variant]);
         sub->active = 1;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:

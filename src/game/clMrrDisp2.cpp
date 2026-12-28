@@ -36,6 +36,7 @@ struct clMrrItemEffect {
 };
 extern "C" {
 #include "game/SpriteHandle.h"
+#include <dolphin/gx/GXEnum.h>
 }
 inline void MrrTweenTick(clCounterInterface *t) {
     t->frame++;
@@ -68,9 +69,9 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     c.z = 1.0f;
     c.SetScale(scale);
     c.rotation = size->Value();
-    c.blendMode = 1;
-    c.blendSrc = 1;
-    c.blendDst = 1;
+    c.blendMode = GX_BM_BLEND;
+    c.blendSrc = GX_BL_ONE;
+    c.blendDst = GX_BL_ONE;
     unsigned int color = (unsigned char)alpha->Value();
     c.SetColor((color << 24) | (color << 16) | (color << 8) | 255);
     if (draw) {
@@ -494,7 +495,7 @@ extern "C" void clMrrDisp2_Load(void) {
     PreloadResource(RES_CP_MARK_DOWN);
     PreloadResource(0xC2D);
     PreloadResource(RES_NAM_EXPLOSION);
-    PreloadResource(0x1CD4);
+    PreloadResource(RES_NAM_TARGET_ALERT);
     PreloadResource(0x1CD6);
     if (g_gameMode != GAMEMODE_TA) {
         for (i = 0; i < 5; ++i) {

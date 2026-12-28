@@ -107,18 +107,18 @@ void ItemObject_Tick_Harisenbon(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x2D); /* it_c_04_harisenbon_A.dat */
+        self->sprite.Init(0x2D); /* it_c_04_harisenbon_A.dat */
         self->sprite.flags = 4;
         for (i = 0; i < 2; i++) {
             sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->children[i] != 0) {
                 if (i == 0) {
-                    sub->children[i]->sprite.InitNonLoop(0x2E); /* it_c_04_harisenbon_B.dat */
+                    sub->children[i]->sprite.Init(0x2E); /* it_c_04_harisenbon_B.dat */
                 } else {
-                    sub->children[i]->sprite.InitNonLoop(0x2F); /* it_c_04_harisenbon_C.dat */
+                    sub->children[i]->sprite.Init(0x2F); /* it_c_04_harisenbon_C.dat */
                 }
                 sub->children[i]->sprite.flags = 4;
-                sub->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                sub->children[i]->sprite.SetMatrixSourceEnabled(1);
                 sub->children[i]->sprite.animated = 0;
             }
         }
@@ -222,7 +222,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -245,8 +245,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            self->sprite.SetScale(2.0f);
+            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.height, 0);
             sub->u18.height = self->position.y - sub->u18.height;
             sub->timers[0] = 300;
@@ -282,8 +282,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         case 2:
             switch (self->mode) {
             case 0:
-                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
-                self->sprite.SetScale(2.0f);
+                self->sprite.SetAnim(4, 0.0f);
+                self->sprite.SetSpeed(2.0f);
                 sub->phase = 2;
                 self->mode++;
             case 1:

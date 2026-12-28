@@ -111,14 +111,10 @@ void KartInfoPanel::SetItem(int item, unsigned char loadText) {
     }
 }
 
-static inline void SetChildPos(Sprite *child, float x, float y) {
-    child->SetPos(x, y);
-}
-
 void KartInfoPanel::SetPos(float x, float y) {
     this->x = x;
     this->y = y;
-    SetChildPos(sprite.get(), this->x, this->y);
+    sprite.get()->SetPos(this->x, this->y);
 }
 
 void KartInfoPanel::SetAlpha(float v) {

@@ -37,7 +37,8 @@ struct KartVisual {
     float pendingTireStrength;
     int leftTerrainType;   /* enum TerrainType */
     int rightTerrainType;
-    unsigned char flagD0, flagD1, warpTransit;  /* flagD0 / D1: cleared at init, never read */
+    unsigned char flagD0, flagD1;  /* cleared at init, never read */
+    unsigned char dashFx;  /* dash effects on (boost, warp run; PulseDashFx: 15 frames after a coin) */
     int scaleMode;
     char padD8[8];
     Vec3c targetScale;
@@ -59,7 +60,7 @@ struct KartVisual {
     int visualStateFrames;
     int secondaryVisualStateFrames;
     int itemCooldown;
-    int warpFrames;
+    int dashFxFrames;  /* PulseDashFx countdown, -1 while held by SetDashFx */
     int shadowAreaFrames;
     int scaleChange;
     int wheelScaleChange;
@@ -90,8 +91,8 @@ struct KartVisual {
     void SetTargetLean(float v);
     void ResumeTireEffect(float v);
     void SetTerrainTypes(unsigned int leftFlags, unsigned int rightFlags);  /* TerrainFlag words */
-    void SetWarpTransit(unsigned char on);
-    void StartWarpTransit();
+    void SetDashFx(unsigned char on);
+    void PulseDashFx();
     void Tick(int display);
     void SubmitRender();
     void InitDetails(KartDriver *drv, float x, float y, float z);

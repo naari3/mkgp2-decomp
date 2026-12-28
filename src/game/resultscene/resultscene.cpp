@@ -6,6 +6,7 @@
  * are generated behind clCSSceneEnding::Update, which names them, and sit
  * in their headers' .text behind this file's; the static initializer follows
  * them. */
+#include "game/Clamp.h"
 #include <vector>
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
@@ -439,7 +440,7 @@ void clStaffrollTask::Update() {
         backdrop.SetColor(-0x100);
     }
     if (timer > 3042.2917f) {
-        a = 480.0f - Saturate_Double(1.5f * (timer - 3042.2917f), 0.0f, 480.0f);
+        a = 480.0f - Saturate<float>(1.5f * (timer - 3042.2917f), 0.0f, 480.0f);
         if (fade < 0.0f && timer - 3042.2917f - 460.0f >= 0.0f) {
             fade = 0.0f;
         }

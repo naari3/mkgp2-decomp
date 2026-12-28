@@ -67,7 +67,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x89); /* it_v_05_chibi.dat */
+        self->sprite.Init(0x89); /* it_v_05_chibi.dat */
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -76,7 +76,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
                 Item_BeginFadeIn(self);
-                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                self->sprite.SetMatrixSourceEnabled(1);
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(2.0f, 2.9670591f, 1.2f, self, 1);
@@ -84,7 +84,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
                 switch (sub->launch) {
                 case 1:
                     self->sprite.animated = 1;
-                    self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                    self->sprite.SetMatrixSourceEnabled(0);
                     self->sprite.alpha = 0.0f;
                     sub->launch = 0;
                     Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);

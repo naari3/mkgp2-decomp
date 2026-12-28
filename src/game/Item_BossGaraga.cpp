@@ -59,7 +59,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x6A); /* it_s_05_boss_gyaraga.dat */
+        self->sprite.Init(0x6A); /* it_s_05_boss_gyaraga.dat */
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_BossGaraga_HeldThrown(self, sub);
@@ -110,7 +110,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.0f;

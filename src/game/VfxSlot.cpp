@@ -10,6 +10,7 @@
 #include "game/types/clDrawManager.h"
 #include "game/cLNormal3DWrap.h"
 #include "game/clDrawManager.h"
+#include "game/types/HSD_JObj.h"
 class clDrawManager;
 
 struct cLNormal3DWrap_Slot;
@@ -25,13 +26,14 @@ struct clNormal3DNodeManager;
 
 void VfxSlot_RegisterDraw(VfxSlot *self);
 
-/* Bind a VFX slot to a model resource like VfxSlot::BindResource; an unlit
- * slot (lit == 0) also gets render flag 0x800. */
-void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
+/* Bind a VFX slot to a model resource like VfxSlot::BindResource; with
+ * noBillboard 0 (what every caller passes) the model turns to face the camera
+ * (JOBJ_RBILLBOARD), as the sprite-like effects do. */
+void VfxSlot::BindResourceEx(unsigned int resource, int noBillboard) {
     cLNormal3DWrap_Slot *slot;
 
-    this->active = 0;
-    if (lit == 0) {
+    this->flags = 0;
+    if (noBillboard == 0) {
         this->kind = 0x10;
     } else {
         this->kind = 0x11;
@@ -39,8 +41,8 @@ void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
     this->resource = resource;
     this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
     slot = this->slot;
-    if (lit == 0) {
-        slot->SetRenderFlags(0x800);
+    if (noBillboard == 0) {
+        slot->SetRenderFlags(JOBJ_RBILLBOARD);
     }
     slot->SetAnimSpeed(0.0f);
     StartVisible();
@@ -49,7 +51,7 @@ void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
 /* Bind a VFX slot to a model resource: acquire a cLNormal3DWrap slot,
  * reset its animation and register the slot's draw callback. */
 void VfxSlot::BindResource(int resource) {
-    this->active = 0;
+    this->flags = 0;
     this->kind = 0x11;
     this->resource = resource;
     this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
@@ -59,14 +61,11 @@ void VfxSlot::BindResource(int resource) {
 
 /* The state both bind functions leave: shown, unscaled, white, at frame 0. */
 void VfxSlot::StartVisible() {
-    this->scale = 1.0f;
+    this->speed = 1.0f;
     this->visible = 1;
     this->alpha = 1.0f;
     Vec3_Set(&this->color, 1.0f, 1.0f, 1.0f);
-    if (this->slot != 0) {
-        this->animDone = 0;
-        this->animFrame = 0.0f;
-    }
+    SetAnimFrame(0.0f);
     this->draw = VfxSlot_RegisterDraw;
 }
 
@@ -80,22 +79,22 @@ void VfxSlot::TickAnim(int update) {
             }
             break;
         case 1:
-            switch ((signed char)this->animDone) {
-            case 0:
-                this->animFrame += this->scale;
+            switch ((signed char)this->state) {
+            case SPRITE_ANIM_PLAYING:
+                this->animFrame += this->speed;
                 if (g_effectModelTable[(unsigned char)this->resource].lastFrame <= this->animFrame) {
                     this->animFrame = g_effectModelTable[(unsigned char)this->resource].lastFrame;
                     if (g_effectModelTable[(unsigned char)this->resource].loop) {
-                        this->animDone = 2;
+                        this->state = SPRITE_ANIM_WRAP;
                     } else {
-                        this->animDone = 1;
+                        this->state = SPRITE_ANIM_DONE;
                     }
                 }
                 break;
-            case 2:
+            case SPRITE_ANIM_WRAP:
                 SetAnimFrame(0.0f);
                 break;
-            case 1:
+            case SPRITE_ANIM_DONE:
             default:
                 break;
             }
@@ -123,7 +122,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;
     int flags;
 
-    if (self->slot == 0 || !self->visible || ((flags = *(signed char *)&self->active) & 2)) {
+    if (self->slot == 0 || !self->visible || ((flags = *(signed char *)&self->flags) & 2)) {
         return;
     }
     if (self->alpha <= 0.0f) {
@@ -134,7 +133,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }
-    if (!(self->active & 1)) {
+    if (!(self->flags & 1)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render,
                                                                         self, pos.x, pos.y, pos.z, 0.0f);
     } else {
@@ -153,7 +152,7 @@ void VfxSlot::Release() {
 
 void VfxSlot::SetAnimFrame(float frame) {
     if (this->slot != 0) {
-        this->animDone = 0;
+        this->state = SPRITE_ANIM_PLAYING;
         this->animFrame = frame;
     }
 }
@@ -161,7 +160,7 @@ void VfxSlot::SetAnimFrame(float frame) {
 /* VfxSlot animation speed/frame setters; no-ops while the slot is unbound. */
 void VfxSlot::SetAnimSpeed(float speed) {
     if (this->slot != 0) {
-        this->scale = speed;
+        this->speed = speed;
     }
 }
 

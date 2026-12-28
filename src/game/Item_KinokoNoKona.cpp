@@ -42,7 +42,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x57); /* it_q_03_kinoko_powder.dat */
+        self->sprite.Init(0x57); /* it_q_03_kinoko_powder.dat */
         Item_StartSpriteAnim(self, 8);
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
@@ -98,26 +98,26 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             sub->child = ItemObject_AllocItemSetEffect();
-            self->sprite.SetScale(0.0f);
+            self->sprite.SetSpeed(0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
             g = sub->child;
             if (g != 0) {
-                self->sprite.SetAnimFrameAndApplyScale(self->sprite.anim, g->sprite.frame);
+                self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);
             }
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                self->sprite.SetMatrixSourceEnabled(0);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
-                self->sprite.SetScale(1.0f);
+                self->sprite.SetSpeed(1.0f);
                 Item_NextStep(self);
                 break;
             case 2:

@@ -46,7 +46,6 @@ extern const float g_faceIconScaleY;
 extern const float g_resultGPSlotX[6];
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
-float Saturate_Double(float v, float lo, float hi);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
 class clRankLog;
 void wcscpy(void *dst, const short *src);

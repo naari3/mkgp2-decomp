@@ -39,7 +39,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        self->sprite.InitNonLoop(0x87); /* it_v_03_bag.dat */
+        self->sprite.Init(0x87); /* it_v_03_bag.dat */
         Item_StartActiveWithPriority(self, 0);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:
@@ -47,8 +47,8 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                self->sprite.SetMatrixSourceEnabled(1);
+                self->sprite.SetAnim(0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -102,7 +102,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;
-        self->sprite.SetAnimFrameAndApplyScale(10, 0.0f);
+        self->sprite.SetAnim(10, 0.0f);
         sub->timers[0] = 900;
         sub->timers[1] = 0;
         sub->timers[2] = 10;

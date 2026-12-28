@@ -3,6 +3,7 @@
  * versions by course variant), sent from seven emitters along their wind
  * directions. Deferred generation, definitions in reverse address order. The compiler emits the vtable, base list, RTTI
  * records and class names. */
+#include "game/Clamp.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -71,12 +72,6 @@ clWCBlossom::~clWCBlossom() {
     delete[] directions;
     delete[] particles;
     DebugPrintf(" DeleteMapEffect : clWCBlossom\n");
-}
-
-/* game/Clamp.h defines Saturate_Double (StrPcbDevice.cpp's copy), so this
- * file declares it. */
-extern "C" {
-float Saturate_Double(float v, float lo, float hi);
 }
 
 inline BlossomPetal *clWCBlossom::FindFreeParticle() {
@@ -176,9 +171,9 @@ void clWCBlossom::Update() {
             p->phase = p->phase + p->phaseStep;
             p->age = p->age + p->ageStep;
             if (p->age < 30.0f) {
-                p->alpha = Saturate_Double(0.03f * p->age, 0.0f, 1.0f);
+                p->alpha = Saturate<float>(0.03f * p->age, 0.0f, 1.0f);
             } else {
-                p->alpha = Saturate_Double(1.0f - 0.016666668f * (p->age - 300.0f), 0.0f, 1.0f);
+                p->alpha = Saturate<float>(1.0f - 0.016666668f * (p->age - 300.0f), 0.0f, 1.0f);
             }
             if (p->alpha <= 0.0f) {
                 p->age = -1.0f;

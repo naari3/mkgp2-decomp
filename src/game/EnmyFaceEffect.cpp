@@ -1114,7 +1114,7 @@ static inline void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *o
 }
 static inline void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
     for (i = 0; i < 2; ++i) {
-        DrawFaceQuad(draw, tex, offset, 0xffffffff);
+        DrawFaceQuadCached(draw, tex, offset, 0xffffffff);
         tex += 8;
         draw += 4;
     }
@@ -1288,7 +1288,7 @@ void clEFacePoly::DrawPoly() {
         FaceDrawVec *draw = vertexBase;
         float *tex = uvBase;
         for (int i = 0; i < 2; ++i) {
-            DrawFaceQuad(draw, tex, &offset, 0xffffffff);
+            DrawFaceQuadCached(draw, tex, &offset, 0xffffffff);
             tex += 8;
             draw += 4;
         }
@@ -1305,7 +1305,7 @@ void clEFacePoly::DrawPoly() {
         FillTopFaceUV(uvBase, rect);
         offset.x += offset.x;
         offset.z += offset.z;
-        DrawFaceQuad(vertexBase, uvBase, &offset, 0xffffffff);
+        DrawFaceQuadCached(vertexBase, uvBase, &offset, 0xffffffff);
     }
     int kind = effect->anim;
     if (kind != -1) {

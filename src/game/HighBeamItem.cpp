@@ -55,8 +55,8 @@ void HighBeamItem_Tick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x52); /* it_b_01_high_beam.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.Init(0x52); /* it_b_01_high_beam.dat */
+        self->sprite.SetMatrixSourceEnabled(1);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
@@ -159,7 +159,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
         if (work->fx[0] != 0) {
             work->fx[0]->slot.BindResource(0x4F); /* ef_it_b_01_high_beam.dat */
             work->fx[0]->slot.SetMatrixSourceEnabled(1);
-            work->fx[0]->slot.active = 4;
+            work->fx[0]->slot.flags = 4;
             work->fx[0]->slot.SetAnimSpeed(0.3f);
             work->fx[0]->slot.visible = 0;
         }
@@ -168,7 +168,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
             if (work->fx[i] != 0) {
                 work->fx[i]->slot.BindResource(0x8A); /* maruboke_g.dat */
                 work->fx[i]->slot.SetMatrixSourceEnabled(1);
-                work->fx[i]->slot.active = 4;
+                work->fx[i]->slot.flags = 4;
                 work->fx[i]->slot.visible = 0;
             }
         }

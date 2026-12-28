@@ -997,7 +997,7 @@ trees take about 10 GB with `--keep`.
 - `0.0f + x` written with a literal is folded away, while the target keeps the `fadds`. The addition comes from an inline function called with 0.0f (`SpriteSlot_SelectRow(self, 0, 0.0f)`): an inlined parameter is not folded. A piece that used an `extern` float for a pooled zero in an addition is a hint for such an inline.
 - A `static` helper that every caller inlines still gets an out-of-line copy unless it is `static inline`. The function-by-function comparison does not notice an extra function, only the dol comparison does.
 - The source uses plain literals (0.0f, 1.0f, "jobj.h", "jobj" with `-rostr`, which puts strings of up to 8 bytes in .sdata2), but the TU does not own its .sdata2 0x806D5960..0x806D5978 yet: the compiler pools 1.0f before 0.0f, the game has 0.0f first. tools/postprocess_sdata2.py turns the literals into references to the autodata objects, so the build still matches.
-- What was learned about pool order (all of GC/1.3.2..2.7 agree): entries are numbered in the order functions are emitted and, inside a function, in source order of the expression, not in the order of the final loads (`g(o, x, 0, 1.0f, 0.0f, 0.0f)` loads f3 before f2 and still pools 1.0f first). Literals of inline functions count where they are expanded; an unused inline, a dead initialiser, default arguments and locals holding the constant change nothing; `static const float` objects are folded to literals, non-static ones are emitted and folded as well. With `-inline deferred` the order follows emission (reverse source) too. So the first emitted function that uses a float decides, and here that is SpriteSlot_SetAnimFrameAndApplyScale with 1.0f first. The likely explanation is a function emitted before it and stripped by the linker; that cannot be restored without inventing one, so the pool stays in autodata.
+- What was learned about pool order (all of GC/1.3.2..2.7 agree): entries are numbered in the order functions are emitted and, inside a function, in source order of the expression, not in the order of the final loads (`g(o, x, 0, 1.0f, 0.0f, 0.0f)` loads f3 before f2 and still pools 1.0f first). Literals of inline functions count where they are expanded; an unused inline, a dead initialiser, default arguments and locals holding the constant change nothing; `static const float` objects are folded to literals, non-static ones are emitted and folded as well. With `-inline deferred` the order follows emission (reverse source) too. So the first emitted function that uses a float decides, and here that is SpriteSlot_SetAnim with 1.0f first. The likely explanation is a function emitted before it and stripped by the linker; that cannot be restored without inventing one, so the pool stays in autodata.
 - Trap while testing: `ninja -t commands` keeps the old flags until configure runs again (b.sh), so a flag edited in configure.py is not in the command line yet.
 
 ## 2D draw TU: game/misc3d/Draw2D.cpp, 0x80167744..0x80169978 (2026-12-03)
@@ -10371,7 +10371,7 @@ or a macro); nothing in the three units shows which.
   dedups need the same members in every copy, or a full rebuild
   (`rm -rf build/GNLJ82/src`) to catch this.
 - The `*SpeedCurves` bases are local aggregate initializer templates:
-  KartFx_DispatchGroupD_RingBurst copies 8 words from base+0x588 (a
+  KartFx_DispatchLanding copies 8 words from base+0x588 (a
   `float angles[8]` template of zeros) and, after the eight
   BuildOrientationFromYaw calls, `color[3] = {0.5, 1.0, 1.6}` and
   `order[8] = {1, 1}` from base+0x5A8. Writing those locals (C89: the second
@@ -10389,6 +10389,10 @@ Lane 1 pools (12-22): SpriteSlot, KartPreview and DbgMenu own their .sdata2.
   0.0f)` became a plain `static` helper defined above the inline
   (SpriteSlotAnim.h), so its 0.0f is pooled first (see "Static helpers place
   their literals where they are defined").
+  12-28: better. The file is reversed; InitBillboard (was InitLoop), TickAnim and the reseed call
+  the member SetAnim itself, SetTransform calls the three
+  setters above it, and the 0.0f comes from a small member at the end of the
+  file (ClearAnimSpeed) that is inline everywhere and that the linker dropped.
 - `x = x + 1.0f` loads the constant first; the target's `lfs x; lfs c` order is
   `x += 1.0f` (DbgMenu TplTest_UpdateCamera) or `t = x; t += 1.0f`
   (KartPreview Animate).
@@ -14137,7 +14141,7 @@ one is not known, no unit that expands it was recognised (12-27).
 
 Checked the same way without a match (for each, every function the unit calls
 and the constants it reads, in order): clCSPartsTARanking, clDKBirdB,
-CourseEnvironment, KartEffectFadeTransit, Terrain, ef_speed, Draw2D, NokoNoko.
+CourseEnvironment, KartBoost, Terrain, ef_speed, Draw2D, NokoNoko.
 
 clMnYesNoWindow.cpp is one more case of "a one-line Create stays a call when the
 constructor has 30 statements or fewer and an estimate over 512" (12-25 section
@@ -14522,7 +14526,7 @@ for a header switch that hides the inline destructor from some units.
 - C functions with a `self` argument (12-28): with src/game all C++, the old
   reasons to keep them ("a caller is C", "the callers' prototype differs") are
   gone, and about 160 became members with the same code. Where a caller then
-  differs, the C prototype was wrong somewhere: SpriteSlot::SetAnimFrameAndApplyScale
+  differs, the C prototype was wrong somewhere: SpriteSlot::SetAnim
   takes `signed char`, and three `(unsigned char)` casts had hidden that.
   An `inline` step function numbers its strings where it is expanded, an
   ordinary member where it is defined (PcbListener::Poll).
@@ -14779,12 +14783,67 @@ or `opt_unroll_instr_count 200`. So a run of the same call with rising indices
 in the target was written out in the source (or came from a macro); it is not
 an unrolled loop. This holds for the places marked "fakematch (unrolled)".
 
-## Functions left out of line in a file that inlines (2026-12-28)
+## A small function that is called where it should be expanded (2026-12-28)
 
-`-inline deferred,noauto` gives HomingMarker.cpp and DVDLoad.cpp the same
-object with their functions reversed; plain `-inline deferred` does not. Both
-also match in address order with the default. The four files that need `noauto`
-are clRsCard, clMnTaskInterface, cLNormal3DWrap and clPCGrass.
+With automatic inlining on, a small function stays a call for a reason, and
+the reason is usually visible in the source. Nine files that needed
+`-inline noauto`, a pragma, an assumed assertion or address order were solved
+with one of these; try them in this order:
+
+1. **It is a template.** A function template, or a member of a class template
+   that is defined outside the class, is generated at the end of the file
+   that uses it, so its callers never see a body. Signs: it stands behind the
+   file's other functions (behind the header's destructors, before
+   `__sinit_`), or its first user in link order owns the only copy and the
+   whole game calls it. `Saturate` and `Clamp` (game/Clamp.h, copies in
+   StrPcbDevice.cpp), WrapRange/ClampRange in HomingMarker.cpp, AbsValue in
+   clPCGrass.cpp, clRefNode<K, V> (ModelHandle) in cLNormal3DWrap.cpp.
+   - Function templates come out in the REVERSE order of their definitions,
+     members of a class template in the order the class DECLARES them.
+   - Under `-sym on` they go to the `.text` of the file that holds the
+     definition: behind the .cpp's own functions when defined there, behind
+     the headers' functions when defined in a header.
+   - A member defined inside the class is `inline` and is expanded.
+2. **It is over 30 statements.** Count what the original may have written
+   longer: a clamp or swap as a macro with if / else if / else (model.cpp's
+   `CLAMP_U8`, four of them), `a[i++] = b[j++] = c;` as two statements
+   (StrPcb::InputTick), a `default: break;` in a switch (OjamaFrame's
+   OrbitKart, RakugakiPen's Item_SpawnHitBurstParticles).
+3. **Its estimate is over 512.** The estimate includes every inline function
+   it calls, so `it++` on an std::list iterator weighs far more than `++it`
+   and gives the same code (clMnTaskManager::Sort).
+
+### Tables and class names in the wrong order: the virtuals belong in the class
+
+A reversed file whose code agrees but whose vtables, RTTI records or class
+name strings come out in the opposite order has its virtual functions written
+outside the class. A strong function that is the class's key makes the table
+come out in the order of the SOURCE; functions written in the class (or marked
+`inline`) make it come out behind the first function that needs it, in the
+order of the code. Signs in the image: a class's functions stand behind the
+first function that uses them (a `Reset` behind the one `Init` that calls it,
+a row of destructors behind the owner's destructor), the rest class by class
+at the end. Written that way EffectSteering, CourseEnvironment
+(clMapEffect), clAreaData and mapobject turn; all four had looked like proof
+of address order. The functions come out in the order the class declares them.
+
+`python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
+Its verdict on RTTI names is stricter than main.dol, so build before giving up.
+Still in address order (11): CardSaveData_Parser, clFloatCntSchedule, DVDLoad,
+playcamera, SpriteHandle, clNormal3D, MnCardSys, CarBodyDamage,
+Backup, mapeffect, Sprite. clFloatCntSchedule is probably no
+file at all: its destructors are weak copies that a dropped function of the
+file in front (clMnSetting) left; put there, the code agrees and only the
+order of the five tables does not.
+clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
+BlendQuatLerp and BlendQuatLerp stays a call; it is 13 statements short of that
+(3 with HSD_JObjGetRotation written out twice).
+Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
+(`dont_inline`; CourseBanner::Update is 5 statements short of the limit),
+DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
+DVDLoad_WaitIfSamePage and DVDLoad_RecordOpStart, which it does contain),
+ItemEffectBus::Commit (4), KartDriver::TickKlaxon (5), BBox::Hide and
+HideList, MObj_SetBuffer and its two callers, ResourceSlot::Load (2).
 
 ## No `__rlwimi` in game code any more (2026-12-28)
 
@@ -14803,11 +14862,9 @@ Inserting an alpha byte into a colour has plain forms that give the same
 Compiled with `noauto`, 207 of 465 game files give the same object and 258 do
 not. In 60 of the 258 (46 deferred, 14 plain) a function that the image keeps
 as an ordinary (strong) symbol is also expanded inside another function of the
-file, which only automatic inlining does. So the four files that need
-`noauto` are the exceptions, not a hint that the rest was built without it.
-What auto expands there and the target calls: `clMnTaskManager::Sort` in
-Update, `Float_Abs` in clPCGrass::Update, clRsCardT1's constructor and others
-in clRsCard, the map's tree members in cLNormal3DWrap. Why is unknown.
+file, which only automatic inlining does. Three of the four files that needed
+`noauto` then are solved ("A small function that is called where it should be
+expanded", above); clRsCard is left.
 
 ## A copy of a later function: the file is upside down (2026-12-28)
 
@@ -14844,3 +14901,16 @@ and the static ones of a file) and finds their bodies written out elsewhere;
 `--apply` puts the call in wherever main.dol stays the same. The first run over
 the item files replaced about 200 places. The ones it refuses mostly sit in a
 large function, past the size limit on inlining.
+
+Constants in .sdata2 follow the same rule. A `const` scalar local that the
+compiler does not fold (a 64-bit one, or an `unsigned int` whose address or
+reference is taken) gets its place when the function is generated, together
+with the function's float literals; a brace-initialised local gets it when the
+source is read, before all of those. ItemEffectBus had its 26 masks at file
+scope, in address order, four of them in a one-member struct. Reversed, each
+function declares its own masks and all of that goes away; the four 32-bit
+ones are passed by `const unsigned int &`.
+
+The reaction ticks of the items (`*_OrbitBack`, `*_TetherToKart`) are nearly
+the same in 40 files, but each file has its own function in the image, so they
+are real copies; a shared header inline does not match.

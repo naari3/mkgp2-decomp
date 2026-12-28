@@ -81,8 +81,8 @@ void TaraiItem_Dispatch(ItemObject *item)
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        if (item->kind == ITEM_TARAI) item->sprite.InitNonLoop(0x3d); /* it_b_03_tarai.dat */
-        else item->sprite.InitNonLoop(0x3e); /* it_b_05_gold_tarai.dat */
+        if (item->kind == ITEM_TARAI) item->sprite.Init(0x3d); /* it_b_03_tarai.dat */
+        else item->sprite.Init(0x3e); /* it_b_05_gold_tarai.dat */
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         TaraiItem_TickActive(item, state);

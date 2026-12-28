@@ -658,6 +658,14 @@ static inline void EffectTimer_Start(clEnemyThink *self, ItemEffectBus *bus, int
     self->visual.p->SetPrimaryItemVisual(id, 1);
 }
 
+/* Start an item effect that is remembered by its number; the caller sets the
+ * timer. */
+static inline void EffectItem_Start(clEnemyThink *self, ItemEffectBus *bus, int effect, int id) {
+    self->effectItem = effect;
+    bus->ApplyItemConfirm(id);
+    self->visual.p->SetPrimaryItemVisual(id, 1);
+}
+
 /* Count an item effect's timer down; when it runs out, clear the effect
  * from the item bus and the tornado visuals. Each timer is named after its
  * item event id (highBeamTimer for 0x52). */
@@ -789,39 +797,27 @@ void clEnemyThink::UpdateItemEffects() {
             break;
         case EFFECT_SPECIAL_COIN:
             this->posture->ClearItem();
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_SPECIAL_COIN_M);
-            this->visual.p->SetPrimaryItemVisual(ITEM_SPECIAL_COIN_M, 1);
+            EffectItem_Start(this, bus, effectItem, ITEM_SPECIAL_COIN_M);
             this->specialCoinTimer = 30;
             break;
         case EFFECT_SUPER_STAR:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_SUPER_STAR);
-            this->visual.p->SetPrimaryItemVisual(ITEM_SUPER_STAR, 1);
+            EffectItem_Start(this, bus, effectItem, ITEM_SUPER_STAR);
             this->starTimer = 600;
             break;
         case EFFECT_MAGNET:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_MAGNET);
-            this->visual.p->SetPrimaryItemVisual(ITEM_MAGNET, 1);
+            EffectItem_Start(this, bus, effectItem, ITEM_MAGNET);
             this->magnetTimer = 600;
             break;
         case EFFECT_UNIBO:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_UNIBO);
-            this->visual.p->SetPrimaryItemVisual(ITEM_UNIBO, 1);
+            EffectItem_Start(this, bus, effectItem, ITEM_UNIBO);
             this->uniboTimer = 300;
             break;
         case EFFECT_BANANA_TRAIN:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_BANANA_TRAIN);
-            this->visual.p->SetPrimaryItemVisual(ITEM_BANANA_TRAIN, 1);
+            EffectItem_Start(this, bus, effectItem, ITEM_BANANA_TRAIN);
             this->bananaTrainTimer = 600;
             break;
         case EFFECT_PUMP:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_PUMP);
-            this->visual.p->SetPrimaryItemVisual(ITEM_PUMP, 1);
+            EffectItem_Start(this, bus, effectItem, ITEM_PUMP);
             this->pumpTimer = 600;
             break;
         }

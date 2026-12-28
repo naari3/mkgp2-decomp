@@ -54,7 +54,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     ItemWorkCommon *state = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x85);
+        self->sprite.Init(0x85); /* it_v_00_block.dat */
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
@@ -118,7 +118,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     switch (state->launch) {
     case 1:
         self->sprite.animated = 1;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+        self->sprite.SetMatrixSourceEnabled(0);
         self->sprite.alpha = 1.0f;
         state->launch = 0;
         Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);

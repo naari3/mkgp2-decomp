@@ -1818,16 +1818,16 @@ extern "C" void MObjDefaultClass_Restore(void) {
     }
 }
 
-extern "C" void SetMObjFlag(HSD_MObj *mobj, unsigned char v) {
+extern "C" void MObj_SetAdjustColorAlpha(HSD_MObj *mobj, unsigned char alpha) {
     if (hsdObjIsDescendantOf(mobj, &g_adjustColorMObjClass)) {
-        mobj->x23 = v;
+        mobj->adjustAlpha = alpha;
     }
 }
 
-extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, unsigned char v) {
+extern "C" void JObj_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha) {
     HSD_DObj *dobj;
     for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObjGetNext(dobj)) {
-        SetMObjFlag(DObjGetMObj(dobj), v);
+        MObj_SetAdjustColorAlpha(DObjGetMObj(dobj), alpha);
     }
 }
 
@@ -1835,7 +1835,7 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
     if (jobj == 0) {
         return;
     }
-    SetJObjDObjsFlag(jobj, v);
+    JObj_SetAdjustColorAlpha(jobj, v);
     if (!(jobj->flags & JOBJ_INSTANCE)) {
         for (jobj = jobj->child; jobj != 0; jobj = jobj->next) {
             JObjTree_SetAdjustColorAlpha(jobj, v);

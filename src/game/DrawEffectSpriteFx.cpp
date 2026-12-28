@@ -1,5 +1,6 @@
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
+#include "game/Matrix44Inline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/AnimState.h"
@@ -60,9 +61,9 @@
 #include "game/types/operator_new.h"
 #include "game/clItemBox.h"
 
-/* .data: the carrot offsets per character, the two AnimState descriptions
+/* .data: the rabbit ears offsets per character, the two AnimState descriptions
  * of PompInkDrip and the chara pop joint names. */
-Vec g_carrotEffectOffsets[CHARA_COUNT] = {
+Vec g_usaMimiEarsOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 4.5f, 0.0f },
     { 0.0f, 2.0f, 0.0f },
@@ -274,14 +275,6 @@ struct BurstParticle {
     signed char dead;  /* 0x1D */
 };
 void ParticleBurst_Draw(DrawEffect *self);
-/* Named apart from the sinf and cosf that dolphin/types.h declares through
- * cmath.h. */
-static inline float BurstSin(float x) {
-    return (float)sin(x);
-}
-static inline float BurstCos(float x) {
-    return (float)cos(x);
-}
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
 /* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
@@ -377,9 +370,9 @@ void RisingTextSprite_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitLoop(0x91); /* it_w_04_effect.dat */
+        self->sprite.InitBillboard(0x91); /* it_w_04_effect.dat */
         self->sprite.flags = 1;
-        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+        self->sprite.SetAnim(3, 0.0f);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
@@ -428,7 +421,7 @@ void ParticleBurst_Update(DrawEffect *self) {
     allDead = 1;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.active = 1;
+        self->slot.flags = 1;
         self->work.particles = new BurstParticle[36];
         for (i = 0; i < 36; i++) {
             late = i >= 36 / 2 ? BURST_FAR : BURST_NEAR;
@@ -445,8 +438,8 @@ void ParticleBurst_Update(DrawEffect *self) {
                 speed = Rand_RangeFloat(8.0f, 15.0f);
             }
             angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
-            self->work.particles[i].vx = speed * BurstSin(angle);
-            self->work.particles[i].vy = speed * BurstCos(angle);
+            self->work.particles[i].vx = speed * Mtx44Sin(angle);
+            self->work.particles[i].vy = speed * Mtx44Cos(angle);
             self->work.particles[i].rot = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(360.0f));
             self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
             if (0.0f < self->work.particles[i].vx) {
@@ -924,7 +917,7 @@ void OjamaScreen_Update(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->sprite.InitNonLoop(0x8D); /* it_w_01_ojama.dat */
+        self->sprite.Init(0x8D); /* it_w_01_ojama.dat */
         self->sprite.flags = 1;
         self->draw = (void (*)(void *))OjamaScreen_AddDraw;
         self->drawArg = self;
@@ -1155,22 +1148,23 @@ void OjamaScreen_Render(ItemObject *self) {
     }
 }
 
-/* CarrotItemEffect_Update (0x800B2164): the carrot worn on the driver's head.
- * The first tick sets up the sprite and the 600-frame life; the effect ends
- * early once its bus bit is gone (or, after 3 frames, when bit 16 is set it
- * clears bit 49).  While visible the sprite follows joint 15 of the kart,
- * scaled by 2 and offset per character. */
-void CarrotItemEffect_Update(ItemObject *self) {
+/* UsaMimiEars_Update (0x800B2164): the rabbit ears a kart hit by the usa
+ * mimi wears on its driver's head (it_w_02_rabbit_jump.dat with the carrot
+ * hidden), for 600 frames. They go early once the kart loses ITEMFX_USA_MIMI,
+ * or when an item strikes it (ITEMFX_ITEM_STRUCK, from the third frame on),
+ * which also clears ITEMFX_USA_MIMI. While visible they follow joint 15 of
+ * the kart, scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
+void UsaMimiEars_Update(ItemObject *self) {
     ItemEffectBus *bus;
     float joint[4][4];
     float m[4][4];
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x8E); /* it_w_02_rabbit_jump.dat */
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.Init(0x8E); /* it_w_02_rabbit_jump.dat */
+        self->sprite.SetAnim(1, 0.0f);
         self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->common.timers[0] = 600;
         self->common.timers[1] = 3;
         self->common.timers[2] = 60;
@@ -1201,7 +1195,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->common.target, 15));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
-        Mtx44_Translate(m, m, g_carrotEffectOffsets[self->common.target->GetCharaIndex()]);
+        Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);
         Matrix4_Multiply(m, m, joint);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
@@ -1321,7 +1315,7 @@ void PompInkDrip_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.active = 1;
+        self->slot.flags = 1;
         self->work.children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->work.children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->work.children[1]->slot.BindResource(0x94); /* ef_pomp_ink_tare.dat */
@@ -1425,7 +1419,7 @@ void PompInkDrip_Render(void *arg) {
         wrap = self->work.children[1]->slot.slot;
         sx = self->work.animations[1]->GetTotalScaleX();
         sy = self->work.animations[1]->GetTotalScaleY();
-        w = self->work.animations[1]->GetTotalWeight();
+        w = self->work.animations[1]->GetTotalValue();
         {
             float k = 0.04f;
             scaleX = sx * k;
@@ -1458,7 +1452,7 @@ void BananaTrainScatter_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
+        self->sprite.Init(0x96); /* it_k_03_triple_banana_model.dat */
         Vec3_Set(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
         Vec2_RotateX(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-45.0f)));
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
@@ -1501,7 +1495,7 @@ void BananaTrainOrbit_Update(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
+        self->sprite.Init(0x96); /* it_k_03_triple_banana_model.dat */
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         self->state++;
         break;
@@ -1546,11 +1540,11 @@ void CharaPop_Part_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         int i;
 
-        self->sprite.InitNonLoop(0x9A); /* AT_demo_cut10.dat */
+        self->sprite.Init(0x9A); /* AT_demo_cut10.dat */
         self->scale = 1.0f;
         self->sprite.SetTransform(self->position, self->rotation, self->scale);
         self->sprite.TickAnim();
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         for (i = 0; i < 14; i++) {
             if (self->variant != i) {
                 self->sprite.SetJointVisibilityByName(g_charaPopJointNames[i], JOBJ_HIDDEN, 1);

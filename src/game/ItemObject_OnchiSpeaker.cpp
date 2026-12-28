@@ -49,7 +49,7 @@ void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x40); /* it_j_02_onchi_speaker.dat */
+        item->sprite.Init(0x40); /* it_j_02_onchi_speaker.dat */
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
@@ -115,7 +115,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            item->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             item->subStep++;
@@ -353,7 +353,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
         item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
         item->rotation.y =
-            BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
+            BuildOrientationFromYaw(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
             if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {

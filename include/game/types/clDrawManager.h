@@ -6,7 +6,6 @@
  * back to front. Defined in clDrawManager.cpp; teSingleton<clDrawManager>::ms_instance is the instance
  * (DrawManager_GetOrCreate). */
 
-extern "C" int Clamp_Int(int v, int lo, int hi);
 extern "C" void DebugPrintf(const char *fmt, ...);
 
 typedef void (*DrawCallback)(void *);
@@ -71,6 +70,7 @@ struct DrawBucket {
 
 class clDrawManager;
 typedef clDrawManager DrawManager;
+#include "game/Clamp.h"
 #include "game/types/teSingleton.h"
 
 class clDrawManager : public teSingleton<clDrawManager> {
@@ -109,7 +109,7 @@ public:
         node->callback = callback;
         node->object = object;
         node->z = z;
-        int bucket = Clamp_Int((int)(z * inverseStep), 0, bucketCount - 1);
+        int bucket = Clamp<int>((int)(z * inverseStep), 0, bucketCount - 1);
         return buckets[bucket].Insert(node);
     }
 };

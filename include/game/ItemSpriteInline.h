@@ -21,7 +21,7 @@ static inline void Item_BeginFadeIn(ItemObject *item)
 /* Put the sprite back on its matrix source and start fading it in. */
 static inline void Item_ShowFadingIn(ItemObject *item)
 {
-    item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+    item->sprite.SetMatrixSourceEnabled(1);
     Item_BeginFadeIn(item);
 }
 

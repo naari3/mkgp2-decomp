@@ -4,6 +4,7 @@
 #include "game/HudSprite2454Private.h"
 #include "game/types/clMslDisp.h"
 #include "game/SpriteHandle.h"
+#include <dolphin/gx/GXEnum.h>
 
 clMslDisp::clMslDisp() {
     flag = 0;
@@ -21,9 +22,9 @@ void clMslDisp::Update() {
         float px = x;
         float py = y;
         c.Show(px, py, 1.0f);
-        c.blendMode = 1;
-        c.blendSrc = 1;
-        c.blendDst = 1;
+        c.blendMode = GX_BM_BLEND;
+        c.blendSrc = GX_BL_ONE;
+        c.blendDst = GX_BL_ONE;
         c.DrawOnce(3);
     }
 }

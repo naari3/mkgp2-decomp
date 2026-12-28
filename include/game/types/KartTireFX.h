@@ -7,17 +7,28 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 
+/* Which tire the wheels of one side show (KartTireFX::SetLeftStage,
+ * SetRightStage, SetVisibleAll4Wheels; ItemEffectBus::Commit picks it from
+ * the item effect). */
+enum KartTireStage {
+    TIRE_STAGE_NORMAL = 0,
+    TIRE_STAGE_KAKU = 1,      /* square tires (ITEMFX_KAKUKAKU_TIYA) */
+    TIRE_STAGE_OIL = 2,       /* ITEMFX_OIL */
+    TIRE_STAGE_PUNK = 3,      /* punctured, one side (ITEMFX_PUNCTURE) */
+    TIRE_STAGE_SNOW = 4       /* ITEMFX_YUKI_GUMO */
+};
+
 class KartTireFX {
 public:
-    KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
+    KartTireFX(int characterId, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                HSD_JObj *srcRR);
     ~KartTireFX();
 
     unsigned char loaded; /* 0x00 */
-    float frontSpin;      /* 0x04 */
-    float rearSpin;       /* 0x08 */
-    Vec scale;           /* 0x0C */
-    int leftStage;        /* 0x18 */
+    float frontSpin;      /* 0x04: X rotation of the front wheel joints */
+    float rearSpin;       /* 0x08: X rotation of the rear wheel joints */
+    Vec scale;           /* 0x0C: wheel scale at stage 0 (g_kartTireScaleByCharacter) */
+    int leftStage;        /* 0x18: enum KartTireStage */
     int rightStage;       /* 0x1C */
     clNormal3D *model;    /* 0x20 */
     HSD_JObj *src[4];     /* 0x24 */
@@ -58,15 +69,15 @@ public:
     HSD_JObj *snowTireRL; /* 0xBC */
     HSD_JObj *snowTireRR; /* 0xC0 */
     int ApplyAndRender();
-    void SetPitch(float value);
-    void SetYaw(float value);
-    void AddSpinBoth(float delta);
-    void AddPitch(float delta);
-    void AddYaw(float delta);
+    void SetFrontSpin(float value);
+    void SetRearSpin(float value);
+    void AddSpin(float delta);
+    void AddFrontSpin(float delta);
+    void AddRearSpin(float delta);
     void SetVisibleAll4Wheels(int stage);
     void SetLeftStage(int stage);
     void SetRightStage(int stage);
-    unsigned char ResolveJoints(int kind, int mode);
+    unsigned char ResolveJoints(int characterId, int mode);
     void ShowGearStageJObjs();
 };
 

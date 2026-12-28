@@ -1,4 +1,5 @@
 
+#include "game/Clamp.h"
 #include "game/SceneFog.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
@@ -445,7 +446,7 @@ int clCGameDK::Update() {
     NokoNoko_UpdateAll();
     if (g_raceEnded != 1) {
         defeated = NokoNoko_CountDefeated();
-        NkSetCounter(icons, Clamp_Int(defeated, 0, count));
+        NkSetCounter(icons, Clamp<int>(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
             won = 1;
@@ -522,12 +523,12 @@ int clCGameDK::Update() {
                 }
                 if (won != 0) {
                     hud->ShowChallengeResult(1, CalcResultText(1, 0),
-                                             Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     car->GetDriver()->ResetOnGoal();
                 } else {
                     hud->ShowChallengeResult(0, CalcResultText(0, 0),
-                                             Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                                             Clamp<int>(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     car->GetDriver()->ResetOnTimeout();
                 }

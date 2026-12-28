@@ -355,7 +355,6 @@ void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 
 void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 
-extern int Clamp_Int(int v, int lo, int hi);
 extern void UiSE_SelectChange(void);
 
 static inline int Popup_CountIdle(ChoicePanel *o) {
@@ -604,7 +603,6 @@ inline ResultFlakes::ResultFlakes() {
 
 extern "C" {
 
-extern float Saturate_Double(float v, float lo, float hi);
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {
     float s[3][4];
@@ -640,8 +638,8 @@ static inline void Slot_Place(ResultKartSlot *k) {
 }
 
 static inline void Slot_Tick(ResultKartSlot *k) {
-    k->driver->AddTireYaw(0.15f);
-    k->driver->AddTirePitch(0.15f);
+    k->driver->AddRearTireSpin(0.15f);
+    k->driver->AddFrontTireSpin(0.15f);
     k->driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
 }
 

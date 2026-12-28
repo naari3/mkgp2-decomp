@@ -35,10 +35,19 @@
 struct Vec;
 struct KartDriver;
 
-/* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
+/* The pump (ITEM_PUMP, it_w_09_pump.dat on its stand it_w_09_pump_dodai.dat).
+ * Held in the hand (Item_Pump_Held), then mounted on the kart for 600
+ * frames while the kart carries ITEMFX_PUMP (Item_Pump_MountedAimFire): it
+ * swings from side to side and fires a ball 10 frames after each pump
+ * stroke, aimed at the nearest kart within 100 units and 15 degrees of its
+ * aim if there is one (ITEM_PUMP_HIT, Item_Tick_PumpShot;
+ * it_w_09_pump_ball.dat), then fades. A ball flies
+ * homing for 300 frames; it splats ink on a kart or an item it hits
+ * (Item_PumpShot_InkSplat), bursts sideways at a wall, fades at the end of
+ * its time and, pushed, circles the pusher. */
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */
-int g_pumpSpriteClass = 151;
+int g_pumpModelIndex = 0x97; /* it_w_09_pump.dat */
 float g_pumpHandHeight = 1.0f;
 float g_pumpHandYaw = -2.6179934f;
 float g_pumpHandScale = 0.8f;
@@ -46,7 +55,7 @@ float g_pumpSwingStep = 0.069813155f;
 float g_pumpSwingMax = 1.0471973f;
 float g_pumpAimRadius = 100.0f;
 float g_pumpAimCone = 0.26179934f;
-int g_pumpChildSpriteClass = 152;
+int g_pumpStandModelIndex = 0x98; /* it_w_09_pump_dodai.dat, the stand on the kart */
 extern Vec g_pumpMountOffsets[CHARA_COUNT];
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
@@ -109,13 +118,13 @@ void Item_Tick_Pump(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop((unsigned char)g_pumpSpriteClass);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.Init((unsigned char)g_pumpModelIndex);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.flags = 4;
         sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (sub->child) {
-            sub->child->sprite.InitNonLoop((unsigned char)g_pumpChildSpriteClass);
-            sub->child->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            sub->child->sprite.Init((unsigned char)g_pumpStandModelIndex);
+            sub->child->sprite.SetMatrixSourceEnabled(1);
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
         sub->animB = AnimStatePool_Alloc(g_pumpAnimB);
@@ -156,7 +165,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+        self->sprite.SetAnim(2, 0.0f);
         self->sprite.alpha = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -209,8 +218,8 @@ static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self) {
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
 static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
-    a->SetGlobalScale(0.0f);
-    b->SetGlobalScale(0.0f);
+    a->SetSpeed(0.0f);
+    b->SetSpeed(0.0f);
     a->SetEnabledTimers(self->sprite.frame);
     b->SetEnabledTimers(self->sprite.frame);
     a->Step();
@@ -249,7 +258,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         break;
     case 2:
         sub->timers[1] = 10;
-        self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+        self->sprite.SetAnim(0, 0.0f);
         self->subStep++;
     case 3:
         if (sub->swingRight) {
@@ -275,7 +284,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
                 sub->target = 0;
             }
             sub->fire = 1;
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            self->sprite.SetAnim(1, 0.0f);
             self->subStep++;
         } else if (sub->timers[0] == 0) {
             self->subStep = 5;
@@ -376,7 +385,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x99); /* it_w_09_pump_ball.dat */
+        self->sprite.Init(0x99); /* it_w_09_pump_ball.dat */
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;

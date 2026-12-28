@@ -1,3 +1,4 @@
+#include "game/Clamp.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/clEnemyParam.h"
 #include "game/types/clDrawManager.h"
@@ -426,9 +427,9 @@ unsigned char DemoRace::Tick() {
     float threshold = 2700.0f - duration;
     float remaining = this->time;
     if (remaining > threshold)
-        this->fade = Saturate_Double((remaining - threshold) / duration, 0.0f, 1.0f);
+        this->fade = Saturate<float>((remaining - threshold) / duration, 0.0f, 1.0f);
     else if (remaining < duration)
-        this->fade = Saturate_Double(1.0f - remaining / duration, 0.0f, 1.0f);
+        this->fade = Saturate<float>(1.0f - remaining / duration, 0.0f, 1.0f);
     else this->fade = 0.0f;
     return 0;
 }

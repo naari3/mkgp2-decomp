@@ -67,9 +67,9 @@ AnimState::AnimState(AnimEntry *entries) {
         scale[i].x = 1.0f;
         scale[i].y = 1.0f;
         scale[i].z = 1.0f;
-        d[i] = 1.0f;
+        value[i] = 1.0f;
     }
-    weight = 1.0f;
+    speed = 1.0f;
     Init((AnimEntry *)entries);
 }
 
@@ -87,9 +87,9 @@ void AnimState::Reset(AnimEntry *entries) {
         this->scale[i].x = 1.0f;
         this->scale[i].y = 1.0f;
         this->scale[i].z = 1.0f;
-        this->d[i] = 1.0f;
+        this->value[i] = 1.0f;
     }
-    this->weight = 1.0f;
+    this->speed = 1.0f;
     Init((AnimEntry *)entries); /* the second argument goes straight through */
 }
 
@@ -154,7 +154,7 @@ void AnimState::Init(AnimEntry *newEntries) {
                 scale[scaleCount.v[2]++].z = *e->floats;
                 break;
             case ANIMTRACK_VALUE:
-                d[j++] = *e->floats;
+                value[j++] = *e->floats;
                 break;
             case ANIMTRACK_VALUE4:
                 value4 = (int)e->data;
@@ -203,7 +203,7 @@ static inline void AnimState_Apply(AnimState *s, AnimEntry *e, char type, signed
         s->scale[scaleCount[2]++].z = v;
         break;
     case ANIMTRACK_VALUE:
-        s->d[(*valueCount)++] = v;
+        s->value[(*valueCount)++] = v;
         break;
     }
 }
@@ -245,7 +245,7 @@ int AnimState::Step() {
                     key = this->keyCount[i] - 1;
                     break;
                 case ANIMTIMER_RUN:
-                    this->timer[i] += this->weight;
+                    this->timer[i] += this->speed;
                     n = this->keyCount[i];
                     for (m = 0; m < n; m++) {
                         if ((float)e->ints[m] <= this->timer[i]) {
@@ -340,8 +340,8 @@ void AnimState::SetEnabledTimers(float t) {
     }
 }
 
-void AnimState::SetGlobalScale(float scale) {
-    weight = scale;
+void AnimState::SetSpeed(float speed) {
+    this->speed = speed;
 }
 
 float AnimState::GetTotalScaleX() {
@@ -356,6 +356,6 @@ float AnimState::GetTotalScaleZ() {
     return scale[3].z * (scale[2].z * (scale[0].z * scale[1].z));
 }
 
-float AnimState::GetTotalWeight() {
-    return d[3] * (d[2] * (d[0] * d[1]));
+float AnimState::GetTotalValue() {
+    return value[3] * (value[2] * (value[0] * value[1]));
 }

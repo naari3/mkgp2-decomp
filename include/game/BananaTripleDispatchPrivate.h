@@ -7,7 +7,7 @@
 #include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/BananaWork.h"
-extern unsigned char g_bananaTripleSpriteAnims[6];
+extern unsigned char g_bananaTripleModelIndex[6];
 extern const char g_bananaHitJointName[];
 struct DrawEffect;
 #include "game/DrawEffectSpawn.h"

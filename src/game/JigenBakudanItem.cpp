@@ -89,10 +89,10 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         switch (item->kind) {
-        case ITEM_JIGEN_BAKUDAN_SMALL: item->sprite.InitNonLoop(0x30); break;
-        case ITEM_JIGEN_BAKUDAN_BIG: item->sprite.InitNonLoop(0x32); break;
-        case ITEM_HANDLE_KIN: item->sprite.InitNonLoop(0x34); break;
-        case ITEM_MEMAI_KIN: item->sprite.InitNonLoop(0x36); break;
+        case ITEM_JIGEN_BAKUDAN_SMALL: item->sprite.Init(0x30); break;
+        case ITEM_JIGEN_BAKUDAN_BIG: item->sprite.Init(0x32); break;
+        case ITEM_HANDLE_KIN: item->sprite.Init(0x34); break;
+        case ITEM_MEMAI_KIN: item->sprite.Init(0x36); break;
         }
         item->sprite.flags = 4;
         switch (item->kind) {
@@ -101,8 +101,8 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
             for (int i = 0; i < 2; ++i) {
                 context->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
                 if (context->children[i]) {
-                    context->children[i]->sprite.InitNonLoop(0x31); /* it_d_00_time_bomb_s_time.dat */
-                    context->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                    context->children[i]->sprite.Init(0x31); /* it_d_00_time_bomb_s_time.dat */
+                    context->children[i]->sprite.SetMatrixSourceEnabled(1);
                     context->children[i]->sprite.flags = 4;
                 }
             }
@@ -110,8 +110,8 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
         case ITEM_HANDLE_KIN:
             context->children[0] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (context->children[0]) {
-                context->children[0]->sprite.InitNonLoop(0x35); /* it_d_02_handle_virus_handole.dat */
-                context->children[0]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                context->children[0]->sprite.Init(0x35); /* it_d_02_handle_virus_handole.dat */
+                context->children[0]->sprite.SetMatrixSourceEnabled(1);
                 context->children[0]->sprite.flags = 4;
             }
             break;
@@ -193,7 +193,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if ((unsigned int)context->children[i]->sprite.anim != digit) {
-                    context->children[i]->sprite.SetAnimFrameAndApplyScale(digit, 0.0f);
+                    context->children[i]->sprite.SetAnim(digit, 0.0f);
                     if (i == 0) SoundMgr_PlaySE_Positional(0x97, item->position, 0);
                 }
                 Vec3_Copy(&context->children[i]->position, &item->position);
@@ -213,7 +213,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
     }
     case ITEM_HANDLE_KIN:
         if (context->children[0]) {
-            JointByName_GetLocalMatrix4x3(context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
+            JointByName_GetMatrix(context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
             Vec3_Copy(&context->children[0]->position, &item->position);
             context->children[0]->scale = item->scale;
             context->children[0]->sprite.alpha = item->sprite.alpha;
@@ -254,7 +254,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            item->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 1;
@@ -281,7 +281,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             case 1:
                 item->sprite.animated = 1;
                 context->launch = 0;
-                item->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                item->sprite.SetMatrixSourceEnabled(0);
                 item->sprite.alpha = 1.0f;
                 if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 0;
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);

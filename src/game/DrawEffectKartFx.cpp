@@ -340,7 +340,7 @@ extern const Vec g_driftSparkColor;
 
 static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 {
-    return self->slot.animDone;
+    return self->slot.state;
 }
 
 /* rear-wheel joint table {2, 3} */
@@ -524,7 +524,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     return pitch;
 }
 
-/* KartFx_DispatchGroupB_AuxStarBurst: the flame tip, grain and bazooka blast
+/* KartFx_DispatchDash: the flame tip, grain and bazooka blast
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
 void KartFx_TipFireTick(DrawEffect *);
@@ -543,10 +543,11 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
 #include "game/clDrawManager.h"
 #include "game/DrawEffectKartFx.h"
+#include "game/types/SpriteSlot.h"
 
 static inline void RenderIfUnmasked(VfxSlot *self)
 {
-    switch (self->active & 2) {
+    switch (self->flags & 2) {
     case 0: {
         Vec position;
         clDrawManager *manager;
@@ -617,11 +618,11 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload, ItemEffec
 void KartFx_WaterRingTick(DrawEffect *self);
 void KartFx_WaterTipTick(DrawEffect *self);
 void KartFx_LandSmokeTick(DrawEffect *self);
-void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_BazookaBlastTick(DrawEffect *self);
 void KartFx_TubuTick(DrawEffect *self);
 void KartFx_TipFireTick(DrawEffect *self);
-void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchDash(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -641,12 +642,16 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
     RenderIfUnmasked(self);
 }
 
-void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+/* While dashFx is on (KartVisual::SetDashFx: a speed boost, a warp run, a
+ * short pulse after a coin): two flame tips at the hands; on the frame it turns
+ * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
+ * blasts, those two not for a remote kart in versus mode. */
+void KartFx_DispatchDash(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     int edge = 0;
-    if (payload->previousWarpTransit == 0 && payload->warpTransit != 0) edge = 1;
-    payload->previousWarpTransit = payload->warpTransit;
+    if (payload->previousDashFx == 0 && payload->dashFx != 0) edge = 1;
+    payload->previousDashFx = payload->dashFx;
     if (payload->timer != 0) --payload->timer;
-    if (enabled && payload->warpTransit) {
+    if (enabled && payload->dashFx) {
         { int i; for (i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TipFireTick);
             if (effect) {
@@ -958,12 +963,14 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
     }
 }
 
-/* KartFx_DispatchGroupD_RingBurst: the kart effect controller (KartFxState)
- * bursts a ring of smoke puffs, or water drops and a water ring. Local declaration order preserves the target stack layout. Native EH is
- * compiler-generated; no resource is owned here.
- */
+/* KartFx_DispatchLanding: the kart effect controller (KartFxState) on a
+ * landing. pendingTireStrength comes from KartVisual::ResumeTireEffect (car.cpp
+ * passes 2.3 x air time after a hop); at half of it 0.1 or more both wheels on
+ * the same terrain give a ring of smoke puffs (road, sand, mud) or water drops
+ * and a water ring (water). Local declaration order preserves the target stack
+ * layout. */
 
-void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     Vec position;
     float base[4][4];
     signed char kind;
@@ -976,7 +983,7 @@ void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, It
     Mtx_TransposeToMtx44(base, payload->kart->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&position, base);
     switch (kind) {
-    case 1: case 2: case 3:
+    case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
         if (enabled) {
             float angles[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
             angles[0] = BuildOrientationFromYaw(1.2217302f);
@@ -1012,7 +1019,7 @@ void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, It
             }
         }
         break;
-    case 4:
+    case TERRAIN_WATER_SPLASH:
         if (enabled) {
             float angle = 0.0f;
             { int i; for (i = 0; i < 24; ++i) {
@@ -1057,13 +1064,13 @@ void KartFx_LandSmokeTick(DrawEffect *self)
 
         self->slot.BindResourceEx(0x1C, 0); /* land_smoke.dat */
         switch (self->variant) {
-        case 1:
+        case TERRAIN_ROAD:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
             break;
-        case 2:
+        case TERRAIN_SAND:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 0.9f);
             break;
-        case 3:
+        case TERRAIN_MUD:
             Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
@@ -1534,20 +1541,20 @@ void KartFx_TireMarkTick(DrawEffect *self)
 
         switch (c->flags[1]) {
         case TERRAIN_ROAD:
-            self->slot.active = 0;
+            self->slot.flags = 0;
             break;
         case TERRAIN_MUD:
-            self->slot.active = 2;
+            self->slot.flags = 2;
             break;
         case TERRAIN_SAND:
-            self->slot.active = 4;
+            self->slot.flags = 4;
             break;
         default:
-            self->slot.active = 0;
+            self->slot.flags = 0;
             break;
         }
         if (c->flags[0] == 5) {
-            self->slot.active++;
+            self->slot.flags++;
         }
         self->slot.draw = (void (*)(VfxSlot *))TireSprite_Queue;
         self->slot.alpha = 0.8f;
@@ -1606,9 +1613,9 @@ void KartFx_TireMarkTick(DrawEffect *self)
                     Chain_Link(c->children[i], c->children[i - 1]);
                     if (c->children[i] != 0 && c->children[i - 1] != 0) {
                         if (c->children[i]->work.flags[2] == 0) {
-                            c->children[i - 1]->slot.active |= 1;
+                            c->children[i - 1]->slot.flags |= 1;
                         } else {
-                            *(signed char *)&c->children[i - 1]->slot.active &= ~1;  /* read as signed here (clrrwi) */
+                            *(signed char *)&c->children[i - 1]->slot.flags &= ~1;  /* read as signed here (clrrwi) */
                         }
                     }
                 }
@@ -2486,19 +2493,19 @@ void KartFx_ShieldTick(DrawEffect *e) {
         e->slot.visible=0;
         if (e->variant==0) {
             e->work.children[1]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[1]) { e->work.children[1]->slot.BindResourceEx(0x2D, 0); e->work.children[1]->slot.visible=0; }
+            if(e->work.children[1]) { e->work.children[1]->slot.BindResourceEx(0x2D, 0); /* sield_arrow.dat */ e->work.children[1]->slot.visible=0; }
         }
         if (e->variant==0) {
             e->work.children[2]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[2]) { e->work.children[2]->slot.BindResourceEx(0x2E, 0); e->work.children[2]->slot.visible=0; }
+            if(e->work.children[2]) { e->work.children[2]->slot.BindResourceEx(0x2E, 0); /* sield_glow.dat */ e->work.children[2]->slot.visible=0; }
         }
         if (e->variant!=0) {
             e->work.children[3]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[3]) { e->work.children[3]->slot.BindResourceEx(0x33, 0); e->work.children[3]->slot.visible=0; }
+            if(e->work.children[3]) { e->work.children[3]->slot.BindResourceEx(0x33, 0); /* ef_it_g_01_reflect_shield_arrow.dat */ e->work.children[3]->slot.visible=0; }
         }
         if (e->variant==0) {
             e->work.children[4]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-            if(e->work.children[4]) { e->work.children[4]->slot.BindResource(0x30); e->work.children[4]->slot.visible=0; e->work.children[4]->slot.SetMatrixSourceEnabled(1); }
+            if(e->work.children[4]) { e->work.children[4]->slot.BindResource(0x30); /* sield_wave.dat */ e->work.children[4]->slot.visible=0; e->work.children[4]->slot.SetMatrixSourceEnabled(1); }
         }
         e->work.charge.scale=1.0f; e->work.flags[0]=0; e->work.flags[1]=-1; e->state=2; e->step=0;
         break;
@@ -2641,8 +2648,8 @@ void KartFx_ShieldTick(DrawEffect *e) {
     }
     e->slot.SetPositionFromVec(e->pos);
     DrawEffect_UpdateSlotRotScale(e);
-    if(Kart_IsFirstPersonViewer(e->work.driver)) e->slot.active|=2;
-    else e->slot.active&=~2;
+    if(Kart_IsFirstPersonViewer(e->work.driver)) e->slot.flags|=2;
+    else e->slot.flags&=~2;
     /* fakematch (cast): a byte cursor walks the effect's children[1..4].
      * natural: `work->children[i]` with `work = &e->work`, which only puts
      * the `i = 1` one instruction too early (12-27; the same with do / while
@@ -2659,8 +2666,8 @@ void KartFx_ShieldTick(DrawEffect *e) {
     cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
-            if(Kart_IsFirstPersonViewer(e->work.driver)) cursor->child->slot.active|=2;
-            else cursor->child->slot.active&=~2;
+            if(Kart_IsFirstPersonViewer(e->work.driver)) cursor->child->slot.flags|=2;
+            else cursor->child->slot.flags&=~2;
             Vec3_Copy(&cursor->child->pos,&e->pos);
             cursor->child->scale=e->scale;
             if(i==4) cursor->child->scale*=0.9f;
@@ -2752,7 +2759,7 @@ void KartFx_SwingTick(DrawEffect *effect) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
-    if ((int)effect->slot.animDone == 1) {
+    if ((int)effect->slot.state == SPRITE_ANIM_DONE) {
         effect->Free();
         return;
     }
@@ -2773,7 +2780,7 @@ void KartFx_DashLineTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         effect->slot.BindResourceEx(0x8c, 0); /* eff_line_dash_w.dat */
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         Vec3_Set(&cameraOffset, 0.0f, 0.0f, 50.0f);
         Mtx44_TransformVec3(&cameraOffset, g_drawEffectCamera.world, cameraOffset);
         Vec3_Subtract_DestFirst(&cameraOffset, &cameraOffset, &g_drawEffectCamera.eye);
@@ -3055,7 +3062,7 @@ void KartFx_ElecAuraTick(DrawEffect *effect) {
             if (piece) piece->work.driver = effect->work.driver;
             effect->work.timers[0] = Rand_RangeInt(10, 30);
         }
-        if ((int)effect->slot.animDone == 2) {
+        if ((int)effect->slot.state == SPRITE_ANIM_WRAP) {
             if (ItemEffectBus_HasFlag(kartState, ITEMFX_DENGEKI_STICK) == 0 && (kartState->mask & ITEMFX_THUNDER_SHOCK) == 0) effect->work.flags[0] = 0;
         }
     } else {
@@ -3407,9 +3414,9 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         switch (Rand_RangeIntMax(15) % 3) {
-        case 0: effect->slot.BindResourceEx(0x37, 0); break;
-        case 1: effect->slot.BindResourceEx(0x38, 0); break;
-        case 2: effect->slot.BindResourceEx(0x39, 0); break;
+        case 0: effect->slot.BindResourceEx(0x37, 0); /* klaxon_note1.dat */ break;
+        case 1: effect->slot.BindResourceEx(0x38, 0); /* klaxon_note2.dat */ break;
+        case 2: effect->slot.BindResourceEx(0x39, 0); /* klaxon_note3.dat */ break;
         }
         Vec3_Set(&effect->work.offset, 0.0f, 0.0f, 0.0f);
         Vec3_Set(&effect->vel, 0.0f, 0.0f, 3.0f);
@@ -3498,11 +3505,11 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         switch (Rand_RangeIntMax(15) % 3) {
-        case 0: effect->slot.BindResourceEx(0x37, 0); break;
-        case 1: effect->slot.BindResourceEx(0x38, 0); break;
-        case 2: effect->slot.BindResourceEx(0x39, 0); break;
+        case 0: effect->slot.BindResourceEx(0x37, 0); /* klaxon_note1.dat */ break;
+        case 1: effect->slot.BindResourceEx(0x38, 0); /* klaxon_note2.dat */ break;
+        case 2: effect->slot.BindResourceEx(0x39, 0); /* klaxon_note3.dat */ break;
         }
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         effect->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-45.0f, 45.0f));
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
@@ -3543,7 +3550,7 @@ void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(0x3B, 0); /* klaxon_spark.dat */
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
         effect->state = DRAWEFFECT_STATE_RUN;
@@ -3601,7 +3608,7 @@ void KartFx_CreamTick(DrawEffect *effect)
     case 0:
         if (effect->variant == 0) effect->slot.BindResourceEx(0x73, 0); /* cream_l.dat */
         else effect->slot.BindResourceEx(0x74, 0); /* eff_plate_cream_s.dat */
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         Vec3_Copy(&effect->pos, &positions[effect->variant]);
         if (effect->variant != 0)
             effect->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
@@ -4520,7 +4527,7 @@ void DrawEffect_Cb_ChangeSmoke(DrawEffect *self)
         break;
     }
 
-    if ((int)self->slot.animDone == 1) {
+    if ((int)self->slot.state == SPRITE_ANIM_DONE) {
         DrawEffect_HideAndFree(self);
         return;
     }
@@ -4949,10 +4956,10 @@ void DrawEffect::SetDrawSpecialEffect(unsigned char value)
     }
 }
 
-void DrawEffect::SetWarpTransit(unsigned char value)
+void DrawEffect::SetDashFx(unsigned char value)
 {
     if (this != 0) {
-        KartFx_StateOf(this)->warpTransit = value;
+        KartFx_StateOf(this)->dashFx = value;
     }
 }
 
@@ -5019,7 +5026,7 @@ void KartFx_MasterTick(DrawEffect *self)
                 eff->work.driver = fx->kart;
             }
         }
-        if (5.0f < fx->speed && fx->warpTransit != 0) {
+        if (5.0f < fx->speed && fx->dashFx != 0) {
             if (fx->kart->effectsEnabled != 0) {
                 fx->sparkAccum += 0.2f * fx->speed;
                 while (1.0f <= fx->sparkAccum) {
@@ -5034,9 +5041,9 @@ void KartFx_MasterTick(DrawEffect *self)
             fx->sparkAccum = 0.0f;
         }
         KartFx_DispatchGroupA(self, fx, bus, enabled);
-        KartFx_DispatchGroupB_AuxStarBurst(self, fx, bus, enabled);
+        KartFx_DispatchDash(self, fx, bus, enabled);
         KartFx_DispatchByStateBits(self, fx, bus, enabled);
-        KartFx_DispatchGroupD_RingBurst(self, fx, bus, enabled);
+        KartFx_DispatchLanding(self, fx, bus, enabled);
         KartFx_DispatchByTerrain(self, fx, bus, enabled);
         break;
     }

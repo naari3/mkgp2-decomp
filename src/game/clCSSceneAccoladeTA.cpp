@@ -24,6 +24,7 @@
  */
 /* The head of .rodata: tables of shared headers, in this order. Nothing here
  * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */
+#include "game/Clamp.h"
 #include "game/speed_curves.h"
 #include "game/types/ResCtrl.h"
 #include "game/shared_param_table.h"
@@ -138,7 +139,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != CCCLASS_50) {
-        Saturate_Double((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
+        Saturate<float>((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
         if (rank == 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,

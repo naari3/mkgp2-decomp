@@ -799,7 +799,7 @@ clCSSceneAttract, DbgMenu, clFlow, the 0x80140000-0x801D0000 screens) wait.
 Folding pass on 12-23: 63 → 35. Folded (each byte-identical): PcbConn/PcbListener
 (derive from TCPConn/TCPListenState), clEnemyParam CourseTuning (AICourseTuning),
 HitEffect.h users (DrawEffect), DrawEffectItemFx and Onchi Speaker effects (DrawEffect),
-KartEffectFadeTransit (KartMovement), clEnemyThinkBox FramePairRecord (AIPairRecord),
+KartBoost (KartMovement), clEnemyThinkBox FramePairRecord (AIPairRecord),
 clCGameWC/BiribiriLand hit info (ItemObject), KartItem AnimStateObj (KartDriver),
 csAnim_Reset (clCSAnim), ClStream StreamBuf, DrawEffectKartFx trail payload (KartFxState),
 Item.c GabyouSprite (ItemObject), the twelve Gabyou/Onchi work-area contexts

@@ -38,7 +38,14 @@ const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
 struct KartDriver;
 struct SpriteSlot;
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
-unsigned char g_bananaTripleSpriteAnims[] = "7897:";
+unsigned char g_bananaTripleModelIndex[] = { /* by variant */
+    0x37, /* it_a_01_banana.dat */
+    0x38, /* it_a_06_banana_gold.dat */
+    0x39, /* it_r_03_jumbo_banana.dat */
+    0x37, /* it_a_01_banana.dat */
+    0x3A, /* it_a_04_doku_banana_hou.dat */
+    0
+};
 
 /* BananaTriple_Tick_HeldAndHoming (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
@@ -94,9 +101,9 @@ void BananaTriple_Dispatch(ItemObject *item) {
             state->variant = 4;
             break;
         }
-        item->sprite.InitNonLoop(g_bananaTripleSpriteAnims[state->variant]);
+        item->sprite.Init(g_bananaTripleModelIndex[state->variant]);
         item->sprite.flags = 4;
-        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        item->sprite.SetMatrixSourceEnabled(1);
         state->applyTransform = 1;
         item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][0], JOBJ_HIDDEN, 1);
         item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][1], JOBJ_HIDDEN, 0);
@@ -219,11 +226,11 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
             if (self->kind != ITEM_JUMBO_BANANA) {
-                self->sprite.SetAnimFrameAndApplyScale(5, 0.0f);
-                self->sprite.SetScale(0.0f);
+                self->sprite.SetAnim(5, 0.0f);
+                self->sprite.SetSpeed(0.0f);
             } else {
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-                self->sprite.SetScale(0.0f);
+                self->sprite.SetAnim(0, 0.0f);
+                self->sprite.SetSpeed(0.0f);
             }
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -437,8 +444,8 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
             state->timers[0] = 0;
         }
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            item->sprite.SetAnimFrameAndApplyScale(6, 0.0f);
-            item->sprite.SetScale(1.0f);
+            item->sprite.SetAnim(6, 0.0f);
+            item->sprite.SetSpeed(1.0f);
         }
         item->step++;
         break;
