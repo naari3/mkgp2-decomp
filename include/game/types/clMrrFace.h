@@ -15,11 +15,13 @@ struct clMrrFace {
     float x, y, scale;
     unsigned char flip;
     int resource, photo, variant, texture;
-    struct clMrrCaution *caution; /* pulsing warning over the face (ItemPanel_DrawCaution) */
+    struct clMrrCaution *caution; /* pulsing warning over the face (DrawCaution) */
     VObject *unusedObject;
     struct clMrrItem *item;       /* the item the rival holds */
     clFaceEffect *mark;
     clMrrFace(KartDriver *, int);
+    void DrawItemPanel();
+    void DrawCaution(float x, float y, float scale);
 };
 struct RivalPosition { float x, y, z; };
 #include "game/types/PathCursor.h"

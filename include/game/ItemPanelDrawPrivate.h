@@ -7,7 +7,6 @@ extern "C" {
 extern const float g_itemPanelFacePartOffsets[12];
 extern const float g_faceIconScaleX,g_faceIconScaleY;
 #include "game/SpriteHandle.h"
-void ItemPanel_DrawCaution(clMrrFace *,float,float,float);
 #include "game/KartItem.h"
 }
 inline void SetMarkPos(clFaceEffect *m,float px,float py) { m->x=px; m->y=py; }

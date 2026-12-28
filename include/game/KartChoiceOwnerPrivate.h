@@ -17,6 +17,7 @@ public:
     int variant, resource, value, texture, photo;
     float scale;
     clFaceRank(KartDriver *, int);
+    void Draw();
 };
 extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
@@ -31,7 +32,5 @@ unsigned char PreloadResource(int id);
 #include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
 #include "game/KartVariantBindings.h"
-void clFRnkDisp_UpdateReaction(clFRnkDisp *);
-void clFaceRank_Draw(clFaceRank *);
 }
 #endif

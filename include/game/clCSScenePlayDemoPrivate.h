@@ -26,7 +26,6 @@ extern struct ItemSelect *g_itemSelects[4];
 #include "game/types/teSingleton.h"
 class clScreenEffect;
 #include "game/RaceClock.h"
-void CollisionMgr_Render(void *);
 void AutoDrive_DebugDraw();
 struct KartDriver *RaceSlot_GetDriverPtr(int);
 void CoinRows_DrawTimed();

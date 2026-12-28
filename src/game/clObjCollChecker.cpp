@@ -208,7 +208,8 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
     }
 }
 
-extern "C" void CollisionMgr_Render(void *self) {}
+/* The debug draw: empty in this build. */
+void clObjCollChecker::Render() {}
 
 /* Clears the last test's result. Parsed before Update, so its zero vector
  * is the first object of the unit's .rodata and Update's own is the second. */

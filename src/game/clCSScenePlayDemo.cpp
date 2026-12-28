@@ -473,7 +473,7 @@ void DemoRace::Draw() {
             this->environment->RenderObjects_Timed();
             this->environment->RenderSubsystemPass2_Timed();
             this->ai->RenderAll(1);
-            CollisionMgr_Render(this->collision);
+            this->collision->Render();
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();

@@ -85,7 +85,7 @@ void clGameBattle::Draw()
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             ai->RenderAll(1);
-            CollisionMgr_Render(collision);
+            collision->Render();
             AutoDrive_DebugDraw();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {

@@ -796,7 +796,7 @@ void clGameSingle::Draw() {
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
         this->ai->RenderAll(1);
-        CollisionMgr_Render(this->coll);
+        this->coll->Render();
         AutoDrive_DebugDraw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();

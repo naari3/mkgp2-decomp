@@ -9,7 +9,6 @@ extern "C" {
 
 struct clObjCollChecker;
 struct CollisionObject;
-void CollisionMgr_Render(void *p);
 
 }
 
