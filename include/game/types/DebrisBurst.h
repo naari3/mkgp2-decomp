@@ -6,15 +6,18 @@
 struct Vec;
 struct Vec3c;
 
+/* Pieces of a broken item box. */
+enum { DEBRIS_PIECES = 15 };
+
 typedef struct DebrisBurst DebrisBurst;
 struct DebrisBurst {
     /* 0x000 */ unsigned char active;
     /* 0x001 */ unsigned char pad_001[0x3];
-    /* 0x004 */ DebrisParticle particles[15];
+    /* 0x004 */ DebrisParticle particles[DEBRIS_PIECES];
     DebrisBurst()
     {
         active = 0;
-        for (int i = 0; i < 15; ++i) {
+        for (int i = 0; i < DEBRIS_PIECES; ++i) {
             particles[i].age = 0.0f;
         }
     }
