@@ -30,8 +30,8 @@ struct clNormal3D {
     HSD_JObj *root;       /* +0x2c */
     HSD_JObj *model;      /* +0x30: built by clModelM_Construct; used instead of root when set */
     AnimRow *row;         /* +0x34: the attached animation */
-    unsigned char flag_38;        /* +0x38 */
-    unsigned char flag_39;        /* +0x39 */
+    unsigned char unused38;       /* +0x38 only cleared */
+    unsigned char ownsModel;      /* +0x39 the joints are released without an archive too */
     unsigned char _pad_3a[2];     /* +0x3a */
     HSD_JObj *boundJoint; /* +0x3c: the joint mtx/animMtx drive (the root by default) */
     HSD_JObj **table;     /* +0x40: every joint of the model */

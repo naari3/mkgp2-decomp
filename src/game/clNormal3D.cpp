@@ -160,17 +160,6 @@ void JObj_SetScale(void *object, HSD_JObj *jobj, float x, float y, float z) {
     }
 }
 
-/* clNormal3D::ShowJObj / clNormal3D::HideJObj
- *
- * 0x800316B8 (size 0x30) and 0x800316E8 (size 0x30). Conditional tail-call
- * wrappers around HSD_JObj show/hide implementations.
- *
- * Calling convention quirk: r3 (first arg) is passed in but unused, and the
- * callee is invoked with the JObj pointer in r3 and flags in r4. To reproduce
- * this CW codegen, declare a leading unused argument so the parameters land in
- * r4 / r5 and CW emits the mr r3,r4 / mr r4,r5 shift before the bl.
- */
-
 extern void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
 extern void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 
@@ -435,9 +424,9 @@ extern "C" inline void Object_CopyFieldsRotPosScale(clNormal3D *object, HSD_JObj
 extern "C" void ObjectTree_BlendOrCopy(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst,
                             HSD_JObj *blend, float weight)
 {
-    HSD_JObj *s;
-    HSD_JObj *d;
-    HSD_JObj *b;
+    HSD_JObj *srcChild;
+    HSD_JObj *dstChild;
+    HSD_JObj *blendChild;
 
     if (src == 0 || dst == 0) {
         return;
@@ -451,13 +440,13 @@ extern "C" void ObjectTree_BlendOrCopy(clNormal3D *object, HSD_JObj *src, HSD_JO
         return;
     }
     if (blend != 0) {
-        for (s = src->child, d = dst->child, b = blend->child; s != 0;
-             s = s->next, d = d->next, b = b->next) {
-            ObjectTree_BlendOrCopy(object, s, d, b, weight);
+        for (srcChild = src->child, dstChild = dst->child, blendChild = blend->child; srcChild != 0;
+             srcChild = srcChild->next, dstChild = dstChild->next, blendChild = blendChild->next) {
+            ObjectTree_BlendOrCopy(object, srcChild, dstChild, blendChild, weight);
         }
     } else {
-        for (s = src->child, d = dst->child; s != 0; s = s->next, d = d->next) {
-            ObjectTree_BlendOrCopy(object, s, d, 0, 0.0f);
+        for (srcChild = src->child, dstChild = dst->child; srcChild != 0; srcChild = srcChild->next, dstChild = dstChild->next) {
+            ObjectTree_BlendOrCopy(object, srcChild, dstChild, 0, 0.0f);
         }
     }
 }
@@ -470,8 +459,6 @@ void clNormal3D::BlendOrCopyTimed(HSD_JObj *source, HSD_JObj *destination, float
         HSD_JObjSetMtxDirty(blend);
     }
 }
-#ifdef __MWERKS__
-#endif
 
 /* clNormal3D::BlendQuatLerp (0x800326D0): blend two JObj transforms into a
  * third one.  Position and scale are linearly interpolated; the rotation is
@@ -487,9 +474,9 @@ extern void C_QUATLerp(const Quat *p, const Quat *q, Quat *r, float t);
 void clNormal3D::BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst,
                               HSD_JObj *blend, float weight)
 {
-    Quat q0;
-    Quat q1;
-    Quat tmp;
+    Quat srcRotation;
+    Quat dstRotation;
+    Quat combined;
     float diff;
 
     blend->translate.x = src->translate.x * (1.0f - weight) + dst->translate.x * weight;
@@ -499,18 +486,18 @@ void clNormal3D::BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst,
     blend->scale.y = src->scale.y * (1.0f - weight) + dst->scale.y * weight;
     blend->scale.z = src->scale.z * (1.0f - weight) + dst->scale.z * weight;
 
-    HSD_JObjGetRotation(src, &q0);
-    HSD_JObjGetRotation(dst, &q1);
-    PSQUATSubtract(&q0, &q1, &tmp);
-    diff = PSQUATDotProduct(&tmp, &tmp);
-    PSQUATAdd(&q0, &q1, &tmp);
-    if (diff > PSQUATDotProduct(&tmp, &tmp)) {
-        q1.x = -q1.x;
-        q1.y = -q1.y;
-        q1.z = -q1.z;
-        q1.w = -q1.w;
+    HSD_JObjGetRotation(src, &srcRotation);
+    HSD_JObjGetRotation(dst, &dstRotation);
+    PSQUATSubtract(&srcRotation, &dstRotation, &combined);
+    diff = PSQUATDotProduct(&combined, &combined);
+    PSQUATAdd(&srcRotation, &dstRotation, &combined);
+    if (diff > PSQUATDotProduct(&combined, &combined)) {
+        dstRotation.x = -dstRotation.x;
+        dstRotation.y = -dstRotation.y;
+        dstRotation.z = -dstRotation.z;
+        dstRotation.w = -dstRotation.w;
     }
-    C_QUATLerp(&q0, &q1, &blend->rotate, weight);
+    C_QUATLerp(&srcRotation, &dstRotation, &blend->rotate, weight);
 }
 
 int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
@@ -528,7 +515,6 @@ int clNormal3D::CountJObjs(HSD_JObj *jobj, int count)
     return count;
 }
 
-/* 0x80032A70: set three float fields if the object is bound and a >= min. */
 int clNormal3D::StartAnim(float frame, float speed, float endFrame)
 {
     if (this->root == 0) {
@@ -895,7 +881,7 @@ extern "C" {
 /* Observed Normal3D loading fields and asset-row pointer layout only. */
 
 extern void clModelM_Construct(AnimRow*, HSD_JObj**, HSD_JObj**);
-extern int clNormal3D_FlattenJObjTree(HSD_JObj *, HSD_JObj**, int);
+extern int lGetJObjList(HSD_JObj *, HSD_JObj**, int);
 #include "game/Debug.h"
 
 static inline void* FirstAnimation(void** list)
@@ -929,7 +915,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     }
     this->count = CountJObjs(this->root, 0);
     this->table = new HSD_JObj*[this->count];
-    flattened = clNormal3D_FlattenJObjTree(this->root, this->table, 0);
+    flattened = lGetJObjList(this->root, this->table, 0);
     if (flattened != this->count) {
         DebugPrintf("clNormal3D::load::lGetJObjList is over member\n");
         for (;;) {}
@@ -949,7 +935,7 @@ extern "C" {
 
 extern "C++" clNormal3D::~clNormal3D() {
     GXDrawDone();
-    if (archive != 0 || flag_39 == 1) {
+    if (archive != 0 || ownsModel == 1) {
         if (model != 0) {
             HSD_JObjUnref(model);
         } else if (root != 0) {
@@ -984,8 +970,8 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     quatRotations    = 0;
     root       = 0;   /* intentional double-store */
     model      = 0;
-    flag_38    = 0;
-    flag_39    = 0;
+    unused38    = 0;
+    ownsModel = 0;
     table      = 0;
     count      = -1;
     boundJoint = 0;
@@ -1000,14 +986,14 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
 
 extern "C" {
 
-int clNormal3D_FlattenJObjTree(HSD_JObj* jobj, HSD_JObj** table, int index)
+int lGetJObjList(HSD_JObj* jobj, HSD_JObj** table, int index)
 {
     HSD_JObj* child;
     if (jobj != 0) {
         table[index++] = jobj;
         if (!(jobj->flags & JOBJ_INSTANCE)) {
             for (child = jobj->child; child != 0; child = child->next) {
-                index = clNormal3D_FlattenJObjTree(child, table, index);
+                index = lGetJObjList(child, table, index);
             }
         }
     }
