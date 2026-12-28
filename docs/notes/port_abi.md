@@ -689,7 +689,7 @@ difference in the object file; main.dol is the same).
 Left as they are, with the reason:
 
 - Floats and whole numbers stored in `void *` tables (most of the hits in
-  autodata/rodata_80383CF8.c, now src/game/KartParamSets.c): a word is a word on both machines.
+  autodata/rodata_80383CF8.c, now src/game/KartParamSets.c (now `src/game/KartParamSets.cpp`)): a word is a word on both machines.
 - `main_rodata_80328C94` (scene table, third word 0x10000 / 0x1000000),
   `RaceScene_GetPerspFovyForCup_data_8040B7AC` (0x01000000 in 7-word rows),
   `lbl_8041FF60` / `lbl_804203B4` (0xB0000): no C reader of those words, so the
@@ -779,7 +779,7 @@ object changed.
 
 `tools/port_abi/libc_decls.py [--fix]` lists and rewrites them. It does not
 compare pointer types with each other and leaves the `wcs*` functions alone.
-Left: src/game/Rand.c declares `unsigned short rand(void)`; with `int` the
+Left: src/game/Rand.c (now `src/game/Rand.cpp`) declares `unsigned short rand(void)`; with `int` the
 object changes (the truncation is how the original was written), and the low
 16 bits of the result are the same on the host.
 
@@ -803,7 +803,7 @@ Changed, all byte-identical under MWCC:
   src/game/CourseEnvironment.cpp. All of them are still writable data.
 - Shell pile configuration blocks (ex `src/game/autodata/data_8041EEC0.c`):
   now typed `ShellPilePieceDef` / `ShellPileConfig` statics in
-  `src/game/ShellPile.c`, read by name, so nothing is word-packed any more.
+  `src/game/ShellPile.c` (now `src/game/ShellPile.cpp`), read by name, so nothing is word-packed any more.
 - `JointTracks_rodata_803EB3DC`, `DNStartDino_tail_rodata_803D6850`: nine
   track pointers followed by six inline keys. The key frames are 16-bit, so
   they use the new `HALF_WORDS(a, b)` in `include/game/types/text_word.h`

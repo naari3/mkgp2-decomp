@@ -201,7 +201,7 @@ below say the same thing.
   gone, joined into `game/clEnemyParam.cpp` as its first functions. A
   `[unit-claim]` on clEnemyParam.cpp covers them.
 - 2026-12-24 13:35Z: `game/ItemHitRegistry.c` is gone, joined into
-  `game/Item.c` as its first functions (contiguous text, it searches
+  `game/Item.c` (now `game/Item.cpp`) as its first functions (contiguous text, it searches
   Item.c's kind table). A `[unit-claim]` on Item.c covers the registry.
 - 2026-12-24 11:45Z: the continue screen is one unit. `game/SceneRoleRender.cpp`,
   `game/ContinueSceneDraw.cpp` and `game/ContinueSceneTick.cpp` joined
@@ -488,13 +488,13 @@ below say the same thing.
 - 2026-11-09 22:45Z: 14 more test-menu units (`CardRW_Renew_Page.c` .. `CameraTest_Page.cpp`, .text 0x8006B32C..0x80070EA8)
   are appended to `game/CardCreate_Page.cpp` (27 units, still Matching). The 9 remaining pages from
   `FlashFadeOverlay_Draw.c` on stay split until their two near misses match.
-- 2026-11-09 22:15Z: `game/fn_801C9288.cpp` is merged into `game/clFlowRound.c` (Matching).
+- 2026-11-09 22:15Z: `game/fn_801C9288.cpp` is merged into `game/clFlowRound.c` (now `game/clFlowRound.cpp`) (Matching).
 - 2026-11-09 21:50Z: when merging TUs, take each TU's flags from its real compile command
   (`ninja -t commands`): lib groups such as `game_extab`, `game_ai`, `game_801077C8` set
   `-Cpp_exceptions on` for every unit, and a section merged with exceptions off loses its extab
   entries and the exception-safe `new`. `tools/merge_tus.py` does this since 3edd2cdc; check a
   merged unit by comparing its extabindex function list with the target object.
-- 2026-11-09 21:40Z: 18 units 0x801B7EF8..__ct__6clFlowFv are one TU, `game/fn_801B7EF8.c`
+- 2026-11-09 21:40Z: 18 units 0x801B7EF8..__ct__6clFlowFv are one TU, `game/fn_801B7EF8.c` (now `game/clFlow.cpp`)
   (board n3-20261109-2110).
 - 2026-11-09 21:15Z: test-menu pages UI_PageDispatcher..CardCreate_Page (13 units) are one TU,
   `game/CardCreate_Page.cpp`; the 23 pages after it belong to the same TU and are not merged yet
@@ -775,7 +775,7 @@ without those flags ninja tries to download tools and fails.
   `#pragma cplusplus on` / `#pragma cplusplus off` (not `reset`); and put
   `#pragma exceptions off` / `reset` around a C function that keeps a manual
   entry, or it gets an automatic one too. Worked example: the
-  VSMode/BtMode merge (`src/game/VSMode_FrameUpdate.c`, 122d9dbc).
+  VSMode/BtMode merge (`src/game/VSMode_FrameUpdate.c` (now `src/game/clGameBattle.cpp`), 122d9dbc).
 - **`global:` renames break `#pragma force_active` (silent dead-strip).**
   `tools/postprocess_extab_user.py` globalizes a `"global:<name>"` symbol with
   llvm-objcopy, which moves it into the global part of `.symtab` but does NOT

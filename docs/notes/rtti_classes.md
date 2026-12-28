@@ -372,7 +372,7 @@ clCGameDemoRB converted in game/ChallengeDemoUra.cpp with canonical clCGameDemo/
 ## r7_c20_20261111
 Source: Codex worker r7_c20_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-clCSKartModel converted in game/KartPreview.c without merging PreviewModel.c: inline base dtor plus external base Draw preserves the existing base table, while global: on the compiler-emitted base RTTI lets the untouched table reference it. Deferred reverse definitions and pooled ctor literals retain text/string order. All 12 methods and six sections 100%; DATA_ALIGN4_WEAK_TUS for 8048EACC start, clang OK, full DOL SHA-1 unchanged. Uses existing rules; no new compiler-source rule.
+clCSKartModel converted in game/KartPreview.c (now `game/KPPlayerKart.cpp`) without merging PreviewModel.c: inline base dtor plus external base Draw preserves the existing base table, while global: on the compiler-emitted base RTTI lets the untouched table reference it. Deferred reverse definitions and pooled ctor literals retain text/string order. All 12 methods and six sections 100%; DATA_ALIGN4_WEAK_TUS for 8048EACC start, clang OK, full DOL SHA-1 unchanged. Uses existing rules; no new compiler-source rule.
 
 ## r7_c24_20261111
 Source: Codex worker r7_c24_20261111 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
@@ -797,7 +797,7 @@ definition. `FlowCardCheck_hooks.cpp` stays a separate unit.
 
 ### clMiyoshi (GC/1.3.2, 2026-12-01)
 
-`game/clMiyoshiCardCreate.c` (a C file with a C++ region) now declares
+`game/clMiyoshiCardCreate.c` (now `game/clMiyoshiCardCreate.cpp`) (a C file with a C++ region) now declares
 `class clMiyoshi : public clJobRunner`; built with `-RTTI on -rostr -inline
 deferred`, definitions reversed, the hand-written names, base list and table
 removed, and the unit takes `.sdata` 0x806CEEC0..0x806CEEF0 (Draw's four
@@ -829,7 +829,7 @@ copy). The unit takes `.sdata` 0x806CFDC0..0x806CFDD0 (the two records).
 
 ### clFlowCup (2026-12-01)
 
-`game/clFlowCup.c` (built as C++) now declares `class clFlowCup : public
+`game/clFlowCup.c` (now `game/clFlowCup.cpp`) (built as C++) now declares `class clFlowCup : public
 clFlowProcess` with one layout: the nine tiles at 0x20 are
 `{state, timer, frame, sprite}` rows (as `CupTile_StateChange.cpp` already
 had them), followed by the music sprite, its state and the selected track
@@ -2443,7 +2443,7 @@ compiler emits all six tables, base lists, RTTI records and names.
 
 ### clCGame in MiniGameBase.cpp (GC/1.3.2, 2026-12-01, lane 3)
 
-**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer __sinit_MiniGame_c compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
+**Later the same day**: `MiniGameBase.cpp` was merged into `src/game/MiniGame.c` (now `src/game/clCGame.cpp`) together with `NokoNokoChallenge_GetCoinDivisor.c` and the head of `ZoneList.c` (one translation unit 0x80122E80..0x8012347C, `-inline deferred`, static initializer __sinit_MiniGame_c compiler-generated; docs/regalloc_patterns.md section 121). The class text below is unchanged apart from the file name; `Update` and `Draw` are now defined in that unit.
 
 `clCGame : clJobRunner` (float x4) now lives in `MiniGameBase.cpp`, flags
 `-Cpp_exceptions on -RTTI on -rostr`. `~clCGame` is declared first, so it is
@@ -2623,7 +2623,7 @@ the weak `teSingleton<clCollPlayer>` destructor. main.dol unchanged.
 
 ### clGame + teSingleton<clGame> (clGame.c, GC/1.3.2, 2026-12-01, lane 1)
 
-`src/game/clGame.c` replaces `NameCheck_CardName.c`, `RaceSys_8009B98C.c`,
+`src/game/clGame.c` (now `src/game/clGame.cpp`) replaces `NameCheck_CardName.c`, `RaceSys_8009B98C.c`,
 `RaceScene_GetPerspFovyForCup.c`, `SetCourseParams.c` (itself 14 merged
 parts) and `autodata/data_8040DE94.c`; main.dol unchanged. One TU,
 0x80099994..0x8009DD64: the name "teSingleton<clGame>" sits at the end of

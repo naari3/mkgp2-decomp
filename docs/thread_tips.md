@@ -194,7 +194,7 @@ Remaining in range (not done, why), as of PR #247:
 - Next unsplit work in G6 starts at 0x80209A84 (card reward state, then FlowFader fn_8020A6CC.. and ItemDisplay). Parked residuals are listed in PRs #198/#203/#210/#220.
 - (G3 wrap-up) Group 3 stopped at 0x8014388C. Next unit 0x8014388C..0x80144430 = ModelFx family (base vtable EE48: __dt__9clCSPartsFv + 4 thin wrappers, derived dtors 8014388C/80143F8C/80144258, ctors 8014393C/8014403C/80144308). The derived ctors index rodata struct CSPartsResultStage_rodata_80361970 (0x29C) with `addi base,off; lwzx` = 2D member arrays [cup][mode]. Unmatched list for G3 range: 0x801077C8–0x801223E8 and 0x8014388C–0x8015A6E4.
 - (G3) "Pooled" rodata access (`lis/addi r31` once, then `addi r3,r31,0x2b4; lwz r4,8(r3)` or `addi r4,r31,0x164; lfsx`) did not reproduce with an extern struct (CW folds the offsets). PoseChar ctor (fn_80143450) stays asm for that reason; likely needs the TU to own the .rodata.
-- (G3) HSD JObj inlines with exact asserts (0x25D dirty, 0x47C GetMtxPtr, 0x495/0x496 CopyMtx, 0x383/0x38F/0x39B GetScaleXYZ, 0x3E4 GetTranslation, 0x2FA GetRotationY) are in src/game/PodiumPose.c — take MtxPtr (float(*)[4]) params, not float*, so the stack-mtx null assert folds away; use extern lbl_806D7AA0/AA8/AC0 not string literals (literals land in .sdata).
+- (G3) HSD JObj inlines with exact asserts (0x25D dirty, 0x47C GetMtxPtr, 0x495/0x496 CopyMtx, 0x383/0x38F/0x39B GetScaleXYZ, 0x3E4 GetTranslation, 0x2FA GetRotationY) are in src/game/PodiumPose.c (now `src/game/clCSPartsPlatform.cpp`) — take MtxPtr (float(*)[4]) params, not float*, so the stack-mtx null assert folds away; use extern lbl_806D7AA0/AA8/AC0 not string literals (literals land in .sdata).
 
 ## Range 1 notes (0x80003100..0x8009B98C, 2026-10-25)
 - Writable globals that dtk puts in `.sdata2`: declare `extern T *const lbl;` and write via `*(T **)&lbl = x`. That fixed the "global load scheduled above prologue saves" pattern and the no-reload-after-member-store pattern (Sci2Card_Lifetime.cpp).
@@ -548,7 +548,7 @@ It dumps MWCC's AST / per-pass PCode / colouring order (GC/1.3.2 code is debugge
 - merge_tus.py and C++ (test-menu merge, 11-09): `.c` and `.cpp` TUs can be mixed; each section is wrapped in `#pragma cplusplus on/off`, declarations inside `extern "C" { }` count as top-level, C++ keywords are never suffixed. `--pool-global` keeps data2c's scope instead of making every pool object `static`: use it when most functions name ONE pool object (`lis/addi sym`, must stay a global) and only a few use the anchor; then make just the anchored objects `static` by hand (CardCreate_Page). data2c lists the externs the pool needs on stderr: prepend `void f();` / `extern char lbl[];` lines. A merge does not have to cover the whole original TU: units that own no data section can stay split and reference the pool by extern (13 of 36 merged). Classes with mangled members are not handled (the `_pN` suffix would change the mangled names).
 - merge_tus.py, fn_801B7EF8 merge (11-09, 18 units, C/C++ with classes): (1) exceptions / lmw / -O4,s of each section now come from the TU's real compile command, because a lib group can set `-Cpp_exceptions on` for every unit (missing this gave `new` without the exception-safe saved register and dropped extab entries); (2) `prune-renames` also maps mangled names whose class names got the `_pN` suffix (`__ct__16CourseSprite_p17Fiii` -> the TU's old rename of `__ct__12CourseSpriteFiii`), so run it after the first ninja and build again; (3) a .bss pool shared by sections goes at the top, unsuffixed, inside `#pragma cplusplus on` + `extern "C" { }`: a C TU lays .bss out in first-use order, C++ in definition order; sections that declared the objects with their own types get `#define name_pN ((T **)name)`.
 - Inline-wrapper lever seen three times in `Sci2Card_BuildRetryReceiptLine`: when the target keeps call results in the "wrong" saved registers or does not coalesce a copy, wrap the call (or a two-arm `if` returning a pointer) in a `static inline` returning the value; the inline result is a frontend temp numbered differently from named locals (414 -> 114 -> 4 diff lines). The last 4 lines (address of the scratch buffer created before the destination address) went away by writing 25 unrolled byte stores as `for (i = 0; i < 25; i++) buf[i] = 'A'; buf[i] = 0;`.
-- The 53 race voice TUs (0x801A1798..0x801B70EC) are now `game/voice/RaceVoice.c`. The merged text is preprocessed output: tidy a section only when you work on it, and keep the `_pN` suffix on names that differ between sections.
+- The 53 race voice TUs (0x801A1798..0x801B70EC) are now `game/voice/RaceVoice.c` (now `game/voice/RaceVoice.cpp`). The merged text is preprocessed output: tidy a section only when you work on it, and keep the `_pN` suffix on names that differ between sections.
 - After a merge, read the target's `addi rX,anchor,N` offsets to find the real object boundaries of the pool (regalloc_patterns 40) before touching the functions. tools/data2c.py emits the pool objects (now also `.string16` and mixed word/relocation objects).
 - Editing symbols.txt triggers a full resplit (more than 2 minutes): run ninja with a long timeout.
 - Rebase conflicts in the two extab json files are per-TU keys: take origin/main and re-apply only your TU's key.
@@ -566,7 +566,7 @@ It dumps MWCC's AST / per-pass PCode / colouring order (GC/1.3.2 code is debugge
 - §43 (`new T(...)` written as Alloc + ctor call) has no candidate left among the >= 80% near misses (scan of `x = Alloc(..); if (x) ...` in near-miss bodies: CardCreate_Page only, and its diff is the .data anchor, see gave_up). No leversweep lever added.
 - leversweep lever `block-local-counter` (regalloc_patterns 46, 11-09): wraps the later loops of a shared function-level counter in `{ int i; for (...) }` (plus per-loop variants and "first counter declared last"). Batch over the >= 85% near misses: fires on 2 functions only (Draw__16clRBShootingStarFv, fn_8018B31C), 0 matches. Draw__16clRBShootingStarFv gets every register (24 -> 4 lines) but objdiff drops to 96.4 because the `li r29,0; mr r31,r29` IV-init copy is still missing (same finding as the gave_up row).
 - `python3 tools/fmt_args_detect.py [--all] [--md docs/sweeps/fmt_args.md]` (rule debug-format-arg-count, regalloc_patterns 49): compares the `%` conversions of each varargs call's format string (read from the DOL through the literal, `lbl_X`, or `pool + 0xNN`) with the arguments passed. 11-09: 0 mismatches inside near-miss functions; `--all` lists 26 in matched code (mostly calls whose first `%` string is not the format, plus `"%s retry %d"` with one argument in FileLoader_LoadBin/Open, harmless there).
-- fn_801C9288 merged into game/clFlowRound.c (11-09, Matching): a near miss that sits right before its data owner's TU is worth retrying after the owner's compiler/flags were corrected. On GC/1.3.2 as its own TU it was 91.3% and the 11-08 merge draft 89.7%; inside the TU on its real flags (GC/2.6, -inline deferred, defined ahead of Draw under `#pragma defer_codegen off`) the same source gave 96.8%, and the rest was a declaration-order sweep of the three case-block locals (`int anim; param; pos;`, assigned pos, param, anim) plus `opt_common_subs off` for the reloaded offset constant. The callers in the TU kept calling it (no auto-inline).
+- fn_801C9288 merged into game/clFlowRound.c (now `game/clFlowRound.cpp`) (11-09, Matching): a near miss that sits right before its data owner's TU is worth retrying after the owner's compiler/flags were corrected. On GC/1.3.2 as its own TU it was 91.3% and the 11-08 merge draft 89.7%; inside the TU on its real flags (GC/2.6, -inline deferred, defined ahead of Draw under `#pragma defer_codegen off`) the same source gave 96.8%, and the rest was a declaration-order sweep of the three case-block locals (`int anim; param; pos;`, assigned pos, param, anim) plus `opt_common_subs off` for the reloaded offset constant. The callers in the TU kept calling it (no auto-inline).
 
 - merge_tus.py `--suffix-base N` + `--pool-external` (11-09): extend an already merged TU. Run `apply` on the
   new range into a scratch unit with the same pool file, then append its sections to the merged file, join the two
@@ -763,7 +763,7 @@ trees take about 10 GB with `--keep`.
 - A helper that the target calls (`bl`) but that sits earlier in the same
   file gets auto-inlined once the pieces are joined. If none of the file's
   small functions are inlined in the target, a file-wide
-  `#pragma auto_inline off` is the faithful setting (game/bbox/BBox.c).
+  `#pragma auto_inline off` is the faithful setting (game/bbox/BBox.c (now `game/bbox/BBox.cpp`)).
 - `-inline deferred` emits a file's functions in reverse source order, so a
   group of pieces whose callers inline functions that sit *later* in the
   address order is one deferred-inlining TU written the other way round.
@@ -783,7 +783,7 @@ trees take about 10 GB with `--keep`.
   for inline helpers shared with other files (`DObjGetNext__FP8HSD_DObj` ->
   `DObjGetNext`) have to be carried over to the new unit's path; entries
   that only bridged names between the pieces can go.
-- game/mapeffect/WeatherSystem.c is one deferred-inlining file that also
+- game/mapeffect/WeatherSystem.c (now `game/RaceSound.cpp`) is one deferred-inlining file that also
   holds the `SoundMgr_` front-end wrappers (they used to sit in src/sound/).
   Written with the real `ClSound_` signatures, the wrappers match without
   the `MORE_REG_ARGS` forwarding trick, and WeatherSystem_Update matches
@@ -976,12 +976,12 @@ trees take about 10 GB with `--keep`.
   list for cutting. Entries read from both sides of a boundary are left
   out: named constants, or code borrowing another TU's literal.
 
-## Math library TU: game/MathLib.c, 0x800D2D24..0x800D6568 (2026-12-03)
+## Math library TU: game/MathLib.c (now `game/MathLib.cpp`), 0x800D2D24..0x800D6568 (2026-12-03)
 - 41 single-function units (Vec3_*, Mtx44_*, Matrix4*, Vec2, Rand_Range*) shared one float pool (0x806D5920..0x806D5960), so they are one TU. Their mixed `mw_version` settings (1.3, 1.3.2, 2.0, 2.6, 2.7) were approximations: the whole TU compiles with **GC/2.0** and `-Cpp_exceptions on`, no pragma. When pieces of one TU needed different compilers, try every compiler on the merged file (`tools/pragmasweep.py fn UNIT FN` on a few functions shows the common one quickly).
 - **Pointer to const changes scheduling under GC/2.0**: with `const float *source` the loads are hoisted over the stores (`lfs f1; lfs f0; stfs f1; ...`), with `float *source` each copy stays `lfs f0; stfs f0`. Matrix4_Copy and the matrix parameter of Mtx44_GetZAxisScale are not const. Suspect this before reaching for `#pragma scheduling off`.
 - Merge recipe used: rename every piece's static/inline helpers to `NAME__<piece>` first (pieces carry different helpers under one name), join, compile, then collapse helpers whose bodies are identical. Type clashes between the pieces' private prototypes: keep the first prototype and cast at the few call sites.
 
-## Sprite effect TU: game/DrawEffectSpriteFx.c, 0x800B0654..0x800B4C28 (2026-12-03)
+## Sprite effect TU: game/DrawEffectSpriteFx.c (now `game/DrawEffectSpriteFx.cpp`), 0x800B0654..0x800B4C28 (2026-12-03)
 - 29 units (VfxSpritePopup .. DebrisArray) read one float pool and one .rodata anchor, so they are one TU: GC/1.3.2, reversed source + `-inline deferred`, like its seven neighbours. It owns .rodata 0x80328EB8..0x80329908 and .sdata2 0x806D5018..0x806D5168. KartFootEffect.c stays apart: its .rodata lies after this TU's although its code is later too.
 - The .rodata order gives the source order away: under deferred, a local aggregate initialiser is emitted where its function is parsed, a file-level table where it is defined. Two functions copying from ONE initialiser (0x803292E0, the voice-line ids) means one inline function with the local table, called from both (NameSprites_Select).
 - To move tables into local initialisers one at a time, first put every remaining file-level table right before the function it belongs to, in address order; then each conversion keeps the section order.
@@ -992,7 +992,7 @@ trees take about 10 GB with `--keep`.
 - `x | 0xFFFFFFFFFFFFFF00LL` truncated to int gives `li r0,-0x100; or` under GC/1.3.2 (the piece had used GC/2.6 for that).
 - tools/pool_literals.py does not understand `extern "C" const float a, b;` lists: remove those by hand.
 
-## Sprite slot TU: game/SpriteSlot.c, 0x800D6568..0x800D748C (2026-12-03)
+## Sprite slot TU: game/SpriteSlot.c (now `game/SpriteSlot.cpp`), 0x800D6568..0x800D748C (2026-12-03)
 - 19 units share the 0.0f/1.0f pool at 0x806D5960; the whole file compiles with GC/2.0 (the pieces had mixed versions).
 - `0.0f + x` written with a literal is folded away, while the target keeps the `fadds`. The addition comes from an inline function called with 0.0f (`SpriteSlot_SelectRow(self, 0, 0.0f)`): an inlined parameter is not folded. A piece that used an `extern` float for a pooled zero in an addition is a hint for such an inline.
 - A `static` helper that every caller inlines still gets an out-of-line copy unless it is `static inline`. The function-by-function comparison does not notice an extra function, only the dol comparison does.
@@ -1006,7 +1006,7 @@ trees take about 10 GB with `--keep`.
 - The `__rlwimi(-0x100, a, 0, 24, 31)` intrinsic in five text functions was a stand-in for the inline `PackColor(0xFF, 0xFF, 0xFF, 255.0f * alpha)` that the RGBA functions already used. Draw2D_TimeRGBA's private copy of the digit function is Time_GetClockDigit inlined.
 - Open: the TU's .rodata is 0x8036A390..0x8036C8B0 (Draw2D_TimeRGBA addresses its table from the base 0x8036A390) and runs against the function order, so the original was compiled with deferred inlining and the zeroed 256-character buffers are local initialisers. Zero blocks nothing refers to lie between them (0x100 after Draw2D_TextF0's, 0x200 after Draw2D_TextF0RGBA's, 0x200/0x600/0x200/0x6A8 after the wide ones): most likely buffers of text functions the linker removed. Until those can be written the block stays in autodata, and the float pool too (its order, 640/480 first, does not follow the emitted functions either).
 
-## Steering board TU: game/StrPcbDevice.c, 0x80036E7C..0x80038778 (2026-12-03)
+## Steering board TU: game/StrPcbDevice.c (now `game/StrPcbDevice.cpp`), 0x80036E7C..0x80038778 (2026-12-03)
 - 7 units (StrPcb_Tick .. StrPcb_Lifetime_nm1) are one TU: GC/2.0, `-inline deferred` (source written last function first), `-sym on`, `-rostr`. It owns .sdata2 0x806D23D8..0x806D2420: floats, the two int-to-float doubles and the strings "" and "E20" come out in the game's order from plain literals.
 - The pieces had needed GC/1.3, GC/2.6 and three flag sets between them; one compiler fits all once the file is whole.
 - `~StrPcbBuffer` is inline in the class. StrPcb_Shutdown expands it, and the out-of-line copy the constructor's exception table needs (dtor_8003871C) lands after the TU's own text with `-sym on` (without it, right after the constructor).
@@ -1014,7 +1014,7 @@ trees take about 10 GB with `--keep`.
 - game/StrPcb.c (dtor_80036E40, right before this TU) is a different, older unit with a misleading name; it was left alone.
 
 ## Draw utility TU: 0x80181790..0x801869C8, now three units (2026-12-04)
-- The 15 units DebugDraw .. LUT_Sin12Bit share one float pool and are one TU compiled with `-inline deferred` (GC/1.3.2): every function matches in one reversed file except JObjTree_SetMObjBuffers. It is kept as game/miyazakishare/DebugDrawMObj.c (4 units), game/mobjclass/MObjBuffer.cpp (unchanged) and game/miyazakishare/DListUtil.c (10 units) until that function is solved.
+- The 15 units DebugDraw .. LUT_Sin12Bit share one float pool and are one TU compiled with `-inline deferred` (GC/1.3.2): every function matches in one reversed file except JObjTree_SetMObjBuffers. It is kept as game/miyazakishare/DebugDrawMObj.c (4 units), game/mobjclass/MObjBuffer.cpp (unchanged) and game/miyazakishare/DListUtil.c (now `game/miyazakishare/miyazakishare.cpp`) (10 units) until that function is solved.
 - JObjTree_SetMObjBuffers expands itself three levels deep in the game, while its two sister walkers (JObjTree_SetAdjustColorAlpha, JObjTree_TranslateTObjs) go five deep. MObjBuffer.cpp gets that with `#pragma inline_depth(3)`, which cannot be used in the whole TU: with deferred inlining the value at the end of the file applies to every function (a value set inside `#pragma push`/`pop` has no effect at all). Tried without success: global depths 2 and 4..8, one to three inline wrapper levels on each of the three call sites, early-return forms of the three functions, a wrapper around the allocation. The real source must make this chain cost more than it does as written now.
 - Reversing a merged file whose pieces were already deferred: those pieces are written last function first already, so reversing the whole file flips them the wrong way. The function-by-function comparison pairs by name and does not notice; compare the symbol order of the built object with the target's.
 - Type views unified on the way: DListVec is Vec3, BoundsVec is DListVec, DListPObj is HSD_PObj, DListVtxEntry and DListAttrEntry are VtxAttrEntry. The three private dlist headers still carry three copies of the same inline helpers (CmdSize, ReadPosition, MatrixDirty, SetupMatrix) under different names: a later clean-up.
@@ -1093,7 +1093,7 @@ trees take about 10 GB with `--keep`.
 - ResourceSlot_Load and PreloadResource (solved 12-04, was a marked `auto_inline off` fakematch): target PreloadResource expands itself four levels deep and calls ResourceSlot_Load at each level; as written, Load is light enough to be auto-inlined at level 0, which then leaves depth for only two self levels. Two compiled-out assertions (`((void)0);`, marked ASSUMED) in Load make it too heavy to inline and everything matches, with the two TEX helpers as plain `static` functions. One is not enough; 2 to 32 all work. Inliner pragmas, C++ mode, `inline` keywords and hand-expanding the helpers did not (the last leaves Load 14 lines off). See "Draw utility TU, solved" for the rule.
 - The pool 0x806D6D88..0x806D6DD8 is owned (12-04; the 4 zero bytes at 0x806D6DD4 are the padding in front of the 8-aligned next file, game/autodata/sdata2_806D6DD8.c). What the literal order needed: in Resource_LoadTexUV the two `+= 0.5f` stand before `fx = 1.0f / w` (pool starts 0.5, 1.0); in SpriteHandle_CreateEx `iw`/`ih` are declared first and assigned after the `+= 0.5f` lines (same pool order, and the registers of the two constants swap otherwise); in SpriteHandle_UpdateClipFlags the half size is `s->texW / 2.0f` (with `* 0.5f` the constant becomes the first fmadds operand; as an extern float it did not). The former g_glyphClipMinXY / MaxX / MaxY "globals" were the literals 0, 640 and 480 of this pool.
 
-## Draw utility TU, solved: game/miyazakishare/DListUtil.c, 0x80181790..0x801869F8 (2026-12-04)
+## Draw utility TU, solved: game/miyazakishare/DListUtil.c (now `game/miyazakishare/miyazakishare.cpp`), 0x80181790..0x801869F8 (2026-12-04)
 
 - This replaces the "three units" notes above (the `-inline deferred` paragraph, the mobjclass paragraph and "Draw utility TU ... now three units"): DebugDrawMObj.c, MObjBuffer.cpp, DListUtil.c, objview/DObjGetNext.c and objview/DObjGetMObj.c are ONE unit with no `inline_depth` pragma and no renames.
 - How far a recursive function expands into itself is not only `inline_depth`: the inliner also weighs the statements of the chain it expands, and it counts statements that leave no code. Measured with JObjTree_SetAdjustColorAlpha's shape (tree walker -> per-DObj loop -> leaf): a leaf of up to 6 plain call statements gives 4 fully expanded levels, 8 gives 3, 30 stops the leaf being inlined at all; `;` alone is not counted, but an expression statement such as `x;` or `((void)0);` is. Three `((void)0);` anywhere in the JObjTree_SetMObjBuffers chain (walker, JObj_SetMObjBuffers, MObj_SetBuffer) turn its default expansion into the target's, with the sister walkers untouched.
@@ -1106,7 +1106,7 @@ trees take about 10 GB with `--keep`.
 
 ## clNormal3D group 0x80030D48: Object.c now holds clNormal3D.c (2026-12-04)
 
-- game/Object.c and game/clNormal3D.c are joined (0x80030D48..0x80032AAC). Object_CopyFieldsRotPosScale is a real `inline` function again instead of `extern inline` plus a second definition: with Object_CopyFieldsRotPosScale, ObjectTree_BlendOrCopy and ObjectTree_BlendOrCopy_Timed in ONE C++ region, and everything _Timed needs declared in front of the inline function, the weak out-of-line copy is emitted behind _Timed (0x8003267C). In C mode, or with a `#pragma cplusplus on` between the two functions, it comes out in front of _Timed.
+- game/Object.c and game/clNormal3D.c (now `game/clNormal3D.cpp`) are joined (0x80030D48..0x80032AAC). Object_CopyFieldsRotPosScale is a real `inline` function again instead of `extern inline` plus a second definition: with Object_CopyFieldsRotPosScale, ObjectTree_BlendOrCopy and ObjectTree_BlendOrCopy_Timed in ONE C++ region, and everything _Timed needs declared in front of the inline function, the weak out-of-line copy is emitted behind _Timed (0x8003267C). In C mode, or with a `#pragma cplusplus on` between the two functions, it comes out in front of _Timed.
 - Still four more units in the group (clNormal3D_Exec.cpp, Object_DriveAnimAndSkin.cpp, Normal3DScale.c, Object_AnimBinding.cpp). The blocker is Object_DriveAnimAndSkin, which sits in the middle. Measured 12-04 with clNormal3D_CountJObjs defined in front of it:
   - The all-in-one helper PrepareRotations is not inlined as soon as ANY definition of CountJObjs with a loop is visible (recursive or not, a call to another function instead of the recursion included); a three-line CountJObjs lets it inline. PrepareRotations itself calls CountJObjs out of line in that state, so it is the helper's own inlining that is refused, not its size: `#pragma inline_max_size` 300..4000 changes nothing, compiled-out assertions (the DListUtil.c / SpriteHandle.cpp answer) in CountJObjs, the helper or the function change nothing either (in CountJObjs they only reduce its own 8 self levels), and defining CountJObjs behind the helper does not help.
   - With the CountJObjs call and the allocation written in the function body and the passes in helpers (`SaveAll(self)` / `ResetAll(self)`, each declaring its own index and calling the by-reference helpers), the function has the target's size and is 8 lines off: the clear loop's index is r28, the target has r29, the register the save loop's index uses. One shared index variable, one helper with a `bool`, swapped branches, a count temporary and a helper taking the count as a parameter all stay at 8 or get worse.
@@ -1228,7 +1228,7 @@ from the first unit's command line (`#pragma push`, `exceptions`,
 merged, configure lines removed, rename keys moved. Autodata units that sit
 between the units in splits.txt are not arguments: leave them out.
 
-- First use: 12 PcbConn / TCPConn units became `game/PcbConn.c` and matched
+- First use: 12 PcbConn / TCPConn units became `game/PcbConn.c` (now `game/PcbConn.cpp`) and matched
   on the first build. What had to be fixed by hand was only what two blocks
   declared differently (a second `struct` for the same timeout, a prototype
   with `int` against `unsigned int`).
@@ -1767,7 +1767,7 @@ autodata .rodata unit, the units whose objects have a relocation to it.
 - Still open from the scan: CardRW_ErrorDisplay.c + CardCreate_Page.cpp
   share lbl_8030E598. Done 12-18 (lane 2): Flow_TransitionTo joined
   FlowDispatcher.cpp (it compiles the same under `-sym on`), PcbIdToIp ..
-  Backup_Shutdown are game/Backup.c (GameBoot_Init.cpp still apart, see
+  Backup_Shutdown are game/Backup.c (now `game/Backup.cpp`) (GameBoot_Init.cpp still apart, see
   "Backup.c" above).
 - DONE 12-04: the clNormal3D run 0x80030D24..0x80034A3C is
   game/clNormal3D.cpp, see "clNormal3D is one file" below.
@@ -1860,7 +1860,7 @@ joined, with the reason:
   order) reads shares a file with it, or the file is `-inline deferred`.
   It finds interleaved pools that tools/float_pool_bounds.py --groups misses
   (no shared entry needed).
-- game/KartItemRender.c = KartItem_FlushRender.c + twelve KartItem_RenderCb_*
+- game/KartItemRender.c (now `game/KartItemRender.cpp`) = KartItem_FlushRender.c + twelve KartItem_RenderCb_*
   units, 0x80056388..0x80056CB0, `-inline deferred`. Signs: the eight GXColor
   constants 0x806D28A8..0x806D28C8 sit in REVERSE of the .text order of the
   callbacks that read them, and the dispatcher that passes the callbacks on
@@ -2108,7 +2108,7 @@ object.
 - `tools/own_pool.py` says "tail of ... may be 8-aligned but would start at
   0x...4" when the piece left behind begins with a float and holds a double
   later. Split the tail by hand into a 4-byte file and the rest, and add the
-  4-byte file to `src/game/autodata/align4.txt` (game/Scene3D.c:
+  4-byte file to `src/game/autodata/align4.txt` (game/Scene3D.c (now `game/Scene3D.cpp`):
   sdata2_806D22F4.c + sdata2_806D22F8.c). After editing align4.txt delete the
   object: ninja does not rebuild it for the changed rule.
 - "pool alignment 8 but run starts at 0x...4" for a unit usually means the
@@ -3053,7 +3053,7 @@ sits in front of the first function's own constants is a dropped function.
 - GetKartParamBlock.c defines its tables (.rodata 0x80317680..0x80317948):
   one `[3][3]` pointer table per character, the table of those, and the
   `[16][3]` cc-variant table of which only 8 rows are set. The parameter
-  sets themselves are the data-only unit src/game/KartParamSets.c (ex
+  sets themselves are the data-only unit src/game/KartParamSets.c (now `src/game/KartParamSets.cpp`) (ex
   autodata rodata_80383CF8.c; between RaceVoice and clLiveTest in link
   order, so it was its own file in the original).
 - `extern:` renames (tools/postprocess_extab_user.py) undefine the compiler's
@@ -3430,7 +3430,7 @@ linker removes it from .text and only the constants remain.
 
 ## KartJointData.c: the kart joint names and animation tuning (2026-12-18)
 
-- New data-only unit `src/game/KartJointData.c` (`-rostr`): .rodata
+- New data-only unit `src/game/KartJointData.c` (now `src/game/KartJointData.cpp`) (`-rostr`): .rodata
   0x80313648..0x80315378 (258 joint names, written as literals in the
   tables), .data 0x803FE918..0x803FED28 (20 tables of 13), .sdata
   0x806CF018..0x806CF0D0 (g_kartSteerStep and the 44 g_kartAnim* floats).
@@ -8661,7 +8661,7 @@ Followed the same day:
   (same size, other code).
 - clDNBress.cpp `*(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;`
   is a copy into an existing object, not looked at.
-tools/data_key_check.py prints `UNRES src/game/Item_Kamen.c @68
+tools/data_key_check.py prints `UNRES src/game/Item_Kamen.c (now `src/game/Item_Kamen.cpp`) @68
 sTargetOffset`: the key is right but main.elf keeps the name `@68` at that
 address, as with displayfunc.c's zOne; harmless, not looked into.
 
