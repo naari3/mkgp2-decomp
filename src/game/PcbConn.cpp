@@ -109,6 +109,8 @@ void TCPConn::Close()
     }
 }
 
+/* Runs the connection's states as far as they go this frame (close, wait
+ * 5 ticks, open, connect); 1 while it is connected. */
 unsigned char TCPConn::Poll(unsigned char tick)
 {
     if (active == 0) return 0;
@@ -461,6 +463,9 @@ unsigned char TCPConn::PollConnect()
 
 static inline unsigned char TCPConn_Readable(int socket) { return TCPConn_SelectReady(socket, 0); }
 
+/* Moves the unread bytes to the front of the buffer and starts a receive
+ * into the rest when the socket has data (180 frames without any cut the
+ * connection). */
 int TCPConn::PollRecv()
 {
     int result;
@@ -483,6 +488,10 @@ int TCPConn::PollRecv()
     return result;
 }
 
+/* Waits for the receive started by PollRecv and appends what came to the
+ * buffer (ended by an empty header). The other side closing (0 bytes) or
+ * 180 failures in a row cut the connection. The byte count, or 0 when no
+ * receive was pending. */
 int TCPConn::PollRecvComplete()
 {
     int received;
