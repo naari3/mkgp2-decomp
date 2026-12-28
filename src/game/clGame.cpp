@@ -5892,7 +5892,6 @@ static const NameCharacterSets sCharacterSets[10] = {
 };
 
 
-#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
@@ -6060,14 +6059,14 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].driver = 0;
 #ifdef __MWERKS__
-        g_raceSlotCounters[i] = 0;
+        ((int *)g_raceSlotCounters)[i] = 0;
 #else
         {
             /* Only four counters exist: this eight-word clear runs on into
              * the first four words of the rank table that follows them. */
             unsigned char *counter = i < 4
                 ? g_raceSlotCounters + 4 * i
-                : g_rankSlots + 4 * (i - 4);
+                : (unsigned char *)g_rankSlots + 4 * (i - 4);
             for (int byte = 0; byte < 4; ++byte) {
                 counter[byte] = 0;
             }
@@ -6469,7 +6468,6 @@ void *GetDisplayContext(int i)
     return g_displayContextBanks + (i << 15);
 }
 
-#undef g_raceSlotCounters
 
 #include "libc/stdlib.h"
 
