@@ -9,8 +9,8 @@
  */
 
 struct Cell {
-    struct Cell *prev;
-    struct Cell *next;
+    Cell *prev;
+    Cell *next;
     long size;
 };
 

@@ -74,7 +74,7 @@ void CamView::SetupLights() {
 }
 
 unsigned char CamView::Begin() {
-    struct HSD_CObj *cobj = this->cobj;
+    HSD_CObj *cobj = this->cobj;
     if (cobj == 0) {
         return 0;
     }
@@ -118,7 +118,7 @@ inline CamView::CamView() {
     float aspect;
     float nearZ;
     active = 0;
-    cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)&g_orthoCamDesc);
+    cobj = HSD_CObjLoadDesc((HSD_CObjDesc *)&g_orthoCamDesc);
     if (cobj) {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         nearZ = HSD_CObjGetNear(cobj);

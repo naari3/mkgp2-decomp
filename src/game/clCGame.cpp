@@ -585,7 +585,7 @@ struct clRankLog;
 
 class clRankLog;
 struct PlayerData;
-extern "C" void PlayerData_RecordCupClear(struct PlayerData *self, int cup, int mode, unsigned char update);
+extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update);
 
 int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
     SetSyncTarget(SYNC_PLAY_END);

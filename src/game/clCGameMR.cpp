@@ -79,7 +79,7 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/CoinMilage.h"
 struct SuikaBallObj;
-extern void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius); /* SuikaBallObj.cpp has no header for it */
+extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius); /* SuikaBallObj.cpp has no header for it */
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
@@ -164,7 +164,7 @@ extern "C" const Vec g_suikaBallFenceEdges[4][2] = {
 #include <dolphin/gx/GXVert.h>
 
 static inline void DrawCardWalls() {
-    struct HSD_CObj *cobj;
+    HSD_CObj *cobj;
     float top;
     float bottom;
     int i;

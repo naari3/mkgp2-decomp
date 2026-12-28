@@ -61,7 +61,7 @@ SuikaBallObj::~SuikaBallObj() {
     obj = 0;
 }
 extern "C" {
-void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius)
+void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius)
 {
  Mtx kick_rotation;
  Vec contact, normal, delta, work, center, right, forward;

@@ -243,7 +243,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
 
 /* Boss grab item effect: copies the pose into the grab state. */
 
-int C7ItemOwners::BossGrab(const struct Matrix44 *pose, const void *item, int duration) {
+int C7ItemOwners::BossGrab(const Matrix44 *pose, const void *item, int duration) {
     if (this->active != 0) {
         return 0;
     }
@@ -309,7 +309,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
-int C7ItemOwners::TryArm(Vec3c *position, Vec3c *velocity, struct Matrix44 *pose) {
+int C7ItemOwners::TryArm(Vec3c *position, Vec3c *velocity, Matrix44 *pose) {
     if (this->active != 0) {
         return 0;
     }
@@ -508,7 +508,7 @@ void nsCarBodyDamage::clFlyDamage::Init() {
  * Built with GC/2.6: with a const pose, the compiler keeps pose[8..15]
  * in registers across both matrix copies as in the target. */
 
-int C7ItemOwners::TornadoLift(const struct Matrix44 *pose) {
+int C7ItemOwners::TornadoLift(const Matrix44 *pose) {
     nsCarBodyDamage::clTornadoDamage *st;
     int i;
 
@@ -603,7 +603,7 @@ void nsCarBodyDamage::clSlipDamage::Init() {
 
 
 /* 0x80053E8C: arm the impact action if none is running. */
-int C7ItemOwners::TryArmImpact(Vec3c *velocity, struct Matrix44 *pose, int timer) {
+int C7ItemOwners::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
     if (this->active != 0) {
         return 0;
     }

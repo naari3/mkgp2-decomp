@@ -41,7 +41,7 @@ Vec g_cullViewCenter;
 
 struct HSD_JObj;
 struct HSD_PObj;
-unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 unsigned char Occluder_ProjectToView(OccluderShape *s);
 
 }

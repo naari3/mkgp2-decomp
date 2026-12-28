@@ -104,7 +104,7 @@ int ISESlot::TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart) {
 /* Forward an equipment-slot command to the bound item's work bytes. */
 
 int ISESlot::StopEffect(int idx, unsigned char value) {
-    struct ItemObject *item;
+    ItemObject *item;
     if (this->active == 0) {
         return 0;
     }
@@ -169,7 +169,7 @@ int ISESlot::FrameUpdate() {
 }
 
 int ISESlot::SetItemLaunch(char val) {
-    struct ItemObject *item;
+    ItemObject *item;
     if (this->active == 0) {
         return 0;
     }
@@ -217,7 +217,7 @@ int ISESlot::Deactivate() {
  */
 
 /* Literal zero is externalized to 0.0f by postprocess_sdata2. */
-int ISESlot::Init(struct KartDriver *owner, int mode, int ownerSlot, int type) {
+int ISESlot::Init(KartDriver *owner, int mode, int ownerSlot, int type) {
     if (this->active == 1) {
         return 0;
     }

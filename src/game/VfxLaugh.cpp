@@ -5,7 +5,7 @@
 #include "game/VfxLaugh.h"
 
 
-extern "C" void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha)
+extern "C" void VfxLaugh_Tick(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha)
 {
     if (self != 0 && self->state) {
         self->slot.visible = visible;

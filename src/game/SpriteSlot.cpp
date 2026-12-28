@@ -123,7 +123,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 struct KartDriver;
 class clDrawManager;
 
-void SpriteSlot::BuildJoint12EulerTransform(struct KartDriver *driver, Vec offset, Vec euler, float scale)
+void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec euler, float scale)
 {
     float joint[4][4];
     float m[4][4];

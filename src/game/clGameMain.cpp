@@ -174,7 +174,7 @@ extern "C" struct clJobRunner *GameMode_DispatchSceneInit() {
  * for each of the 4 players). */
 extern "C" {
 clCarObject *g_carObjects[4];
-struct ItemSelect *g_itemSelects[4];
+ItemSelect *g_itemSelects[4];
 int g_carPathIds[4];
 }
 
