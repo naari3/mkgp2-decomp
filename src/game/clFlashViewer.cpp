@@ -1,4 +1,5 @@
 /* clFlashViewer: sprite animation browser, original deferred translation unit. */
+#include "game/clFlashViewer.h"
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/InputManager.h"

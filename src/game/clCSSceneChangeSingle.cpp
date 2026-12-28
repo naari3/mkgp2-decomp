@@ -3,6 +3,7 @@
  * clSceneInterface __vt__16clSceneInterface). Shows one FlowPanel message, then drops
  * the local PCB role back to 0.
  */
+#include "game/clCSSceneChangeSingle.h"
 #include "game/FlowPanelMsg.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"

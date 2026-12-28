@@ -8,6 +8,9 @@
  * 8 stage - 1, 9 type, 10 dir, 11..16 the time digits). */
 /* The getters come first in .text. The data is defined above them, so
  * .rodata and .bss keep the order of the definitions. */
+/* Not game/bitread/TaPassword.h: it declares TaPassword_Build with the
+ * callers' int parameters, and the definition's bytes and unsigned int
+ * make the two forms clash (see the header). */
 #include "game/TextRenderer_Draw.h"
 #include "game/os_time.h"
 #include "libc/stdint.h"

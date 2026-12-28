@@ -15,6 +15,7 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    Update__15ItemSelectStateFv and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/clFlowItem.h"
 #include "game/clGame.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/clTimerDisp.h"

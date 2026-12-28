@@ -13,6 +13,7 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
+#include "game/clEnemyRunInterface.h"
 #include "game/types/clLineManager.h"
 #include "game/MathLib.h"
 #include "game/types/clEnemyThink.h"

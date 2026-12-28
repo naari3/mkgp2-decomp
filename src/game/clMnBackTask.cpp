@@ -5,6 +5,7 @@
  * (clMnTimeSprTask with its digits and lights).
  */
 
+#include "game/clMnBackTask.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/ResCtrl.h"
 #include "game/clNormal3D.h"

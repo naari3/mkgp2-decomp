@@ -5,6 +5,7 @@
  * clEnemyFace's, which one file would have shared. Split from clEnemyFace.cpp
  * 12-22. Built with -inline deferred: the definitions are in the reverse of
  * their .text order. */
+#include "game/TireSprite.h"
 #include "game/types/clEnemyFace.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clCamera.h"

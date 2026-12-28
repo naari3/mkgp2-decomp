@@ -1,5 +1,6 @@
 #include "dolphin/os.h"
 extern "C" {
+#include "game/clstream/ClStream.h"
 #include "game/OSAlloc_Game.h"
 #include "game/types/mem_fns.h"
 

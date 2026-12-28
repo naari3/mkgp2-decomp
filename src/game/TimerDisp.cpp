@@ -4,6 +4,7 @@
  * card / continue screens.
  */
 
+#include "game/TimerDisp.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"

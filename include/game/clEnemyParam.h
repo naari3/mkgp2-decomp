@@ -55,7 +55,7 @@ float RivalPattern_GetMagnitude(int);
  * users' own declarations). */
 extern "C" {
 extern int g_aiLapBonusSet;
-extern char kAIKartSpeedScales[];
+extern const float kAIKartSpeedScales[8]; /* the eight karts' speed scales (AI_CalcLapSpeedBonus_pool.h) */
 }
 
 #endif /* GAME_CLENEMYPARAM_H */

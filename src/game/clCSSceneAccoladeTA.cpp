@@ -24,6 +24,7 @@
  */
 /* The head of .rodata: tables of shared headers, in this order. Nothing here
  * reads them; the name entry's come with clCSSceneAccoladeTA_types.h. */
+#include "game/clCSSceneAccoladeTA.h"
 #include "game/Clamp.h"
 #include "game/speed_curves.h"
 #include "game/types/ResCtrl.h"

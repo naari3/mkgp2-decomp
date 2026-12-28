@@ -2,6 +2,7 @@
  * (the item-use gauge), 0x80242DEC..0x80245700: one TU, they share one
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
+#include "game/clMrrDisp2.h"
 #include "game/types/PathManager.h"
 #include "game/types/clEnemyParam.h"
 #include "game/types/PathCursor.h"

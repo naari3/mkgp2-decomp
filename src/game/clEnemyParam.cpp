@@ -4,6 +4,7 @@
  * item-list table clEnemyParam) with their release and getter, and the
  * per-race item-list and speed tuning tables.
  */
+#include "game/clEnemyParam.h"
 #include "game/types/size_t.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"

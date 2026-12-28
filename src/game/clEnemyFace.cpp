@@ -2,6 +2,7 @@
  * .text is TireSprite.cpp.
  * Built with -inline deferred: the definitions are in the reverse of their
  * .text order. */
+#include "game/clEnemyFace.h"
 #include "game/ItemEffectFlags.h"
 #include "game/types/clEnemyFace.h"
 #include "game/types/KartDriver.h"

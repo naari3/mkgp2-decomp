@@ -7,6 +7,7 @@
  * from the other constants of the function that reads them.
  * ASSUMED: a file of its own that holds nothing else; no code is linked
  * between the two units. */
+#include "game/CoinInputConst.h"
 extern const unsigned int g_kpHeldButtonBit = 1;
 extern const unsigned int g_kpAccelButtonBit = 2;
 extern const float g_kpPedalThreshold = 0.7f;

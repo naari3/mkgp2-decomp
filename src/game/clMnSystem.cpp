@@ -3,6 +3,7 @@
  * reverse of their .text order. The secondary clCardErrCheck base of
  * clMnSystem is private, so its RTTI is absent from the public base list while
  * MWCC still emits its deleting-destructor adjustment. */
+#include "game/clMnSystem.h"
 #include "game/singleton.h"
 #include "game/types/StrPcb.h"
 #include "game/types/ResCtrl.h"

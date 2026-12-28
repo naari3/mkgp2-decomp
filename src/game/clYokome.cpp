@@ -11,6 +11,7 @@
  * digit helpers that used to follow in this file are clFloatCntScheduler.cpp.
  */
 
+#include "game/clYokome.h"
 #include "game/FlowScene.h"
 #include "game/InputButtons.h"
 #include "game/types/mem_fns.h"

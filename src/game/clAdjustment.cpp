@@ -1,4 +1,5 @@
 /* clAdjustment: compiler-owned vtable and RTTI. */
+#include "game/clAdjustment.h"
 #include "game/types/operator_new.h"
 #include "game/types/clAdjustment.h"
 #include "game/SpriteHandle.h"

@@ -4,6 +4,7 @@
  * and the one print of the race results on the card face.
  */
 
+#include "game/CardSession.h"
 #include "game/types/PlayerData.h"
 #include "game/Sci2CardRW.h"
 

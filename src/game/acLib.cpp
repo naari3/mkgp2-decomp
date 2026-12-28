@@ -1,4 +1,5 @@
 /* acLib reset handling. */
+#include "game/acLib.h"
 #include "game/types/struct_copy.h"
 #include "game/acLib_private.h"
 
