@@ -3,6 +3,7 @@
  * Text and automatic EH/index match exactly. Keep the selected radius in
  * the scale expression so it remains a temporary across the magnitude call.
  */
+#include "game/types/Matrix44.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
@@ -17,7 +18,6 @@
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
-struct PieReturnMatrix { float m[4][4]; };
 struct PieReturnTable { float value[11]; };
 extern "C" {
 #include "game/Item.h"
@@ -367,8 +367,8 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 
 void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
 {
-    PieReturnMatrix world;
-    PieReturnMatrix inverse;
+    Matrix44 world;
+    Matrix44 inverse;
     PieReturnTable radius;
     Vec hand;
     float yaw;

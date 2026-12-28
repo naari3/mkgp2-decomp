@@ -5,7 +5,7 @@
  * speed and steering along the path its PathFollower picks. clEnemyThink
  * owns one, of either steering variant. C++ only. */
 #include "game/types/Vec3c.h"
-#include "game/types/EnemyRunMatrix.h"
+#include "game/types/Matrix44.h"
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
@@ -15,7 +15,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 
 struct KartDriver;
 struct KartVisual;
-struct PhysicsGroundMatrix;
+struct Matrix44;
 
 class clEnemyRunInterface {
 public:
@@ -45,7 +45,7 @@ public:
     int itemBoost;  /* 2: SetItemBoost(1) asked for a boost: boostTimer starts at 120 */
     int boostTimer; /* frames left; movement is scaled by 1 + 0.0125 * boostTimer */
     Vec3c push,collision;
-    EnemyRunMatrix world;
+    Matrix44 world;
     CollisionObject *collidedObject; /* 0x124: the kart collision shape that hit this kart */
     KartDriver *collidedKart;    /* 0x128: driver of the kart hit this frame */
     Vec3c vector12C;
@@ -101,12 +101,12 @@ public:
     float CalcRivalAvoidance();
     void ApplyMovementForce();
     void ApplyCollisionForce();
-    void AlignToGround(Vec *position, PhysicsGroundMatrix *orientation, float yaw);
+    void AlignToGround(Vec *position, Matrix44 *orientation, float yaw);
     void WallCollisionCheck();
     bool KartCollisionCheck();
     void RenewLine();
     Vec3c *GetPositionPtr();
-    EnemyRunMatrix *GetOrientMatrixPtr();
+    Matrix44 *GetOrientMatrixPtr();
 };
 
 class clEnemyRunType1 : public clEnemyRunInterface {

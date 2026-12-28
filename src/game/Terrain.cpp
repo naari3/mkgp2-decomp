@@ -20,6 +20,7 @@
 #include "game/MathInline.h"
 #include "game/clPlaneHitManager.h"
 #include "game/types/math_fns.h"
+#include "game/types/Vec3c.h"
 
 struct clPlaneHitManager;
 
@@ -79,7 +80,7 @@ inline unsigned char TerrainStepper::TriangleEdgeTest(TerrainTri *tri, const Ter
                 normal.x = -(tri->verts[next].z - tri->verts[e].z);
                 normal.y = 0.0f;
                 normal.z = tri->verts[next].x - tri->verts[e].x;
-                len = sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z);
+                len = Car_Vec3Length(&normal);
                 inv = 1.0f / len;
                 normal.x *= inv;
                 normal.y *= inv;
@@ -207,8 +208,7 @@ unsigned char TerrainStepper::WallSegmentTest(TerrainCell *list, TerrainSegment 
                 normal.x = -(wall->z1 - wall->z0);
                 normal.y = 0.0f;
                 normal.z = wall->x1 - wall->x0;
-                len = sqrtf(normal.x * normal.x + normal.y * normal.y +
-                                       normal.z * normal.z);
+                len = Car_Vec3Length(&normal);
                 inv = 1.0f / len;
                 normal.x *= inv;
                 normal.y *= inv;

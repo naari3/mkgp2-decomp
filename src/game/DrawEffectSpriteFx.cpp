@@ -4,7 +4,8 @@
  * ears). */
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/AnimState.h"
@@ -942,7 +943,7 @@ void OjamaScreen_Update(ItemObject *self) {
     }
 
     if (c->se < 0) {
-        c->se = SoundMgr_CountActiveSEInstances(0xCD);
+        c->se = SoundMgr_FindFreeSEChannel(0xCD);
         if (c->se >= 0) {
             SoundMgr_PlaySE_Positional(0xCD, g_drawEffectCamera.eye, c->se);
         }

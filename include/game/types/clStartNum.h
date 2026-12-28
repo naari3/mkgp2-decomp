@@ -43,7 +43,7 @@ struct clStartNum : clCTaskInterface {
     int state;
     int sprites[3];
     int kind;
-    std::auto_ptr<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> fade;   /* in STATE_SLIDE_IN the halves' distance, then the alpha */
     std::auto_ptr<clIntCounter> scale;
     clStartNum(int kind_, int layer_, int id_)
         : clCTaskInterface(id_), layer(layer_), state(0), kind(kind_), fade(new clIntCounter),

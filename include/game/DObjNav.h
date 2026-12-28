@@ -20,6 +20,11 @@ static inline HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj)
     return dobj != 0 ? dobj->mobj : 0;
 }
 
+static inline HSD_PObj *HSD_DObjGetPObj(HSD_DObj *dobj)
+{
+    return dobj != 0 ? dobj->pobj : 0;
+}
+
 #ifdef __cplusplus
 }
 #endif

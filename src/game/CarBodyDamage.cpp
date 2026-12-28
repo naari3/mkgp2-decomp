@@ -163,8 +163,8 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    Mtx44RotateY(&mtx, &mtx, 0.10471976f);
-    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+    mtx.RotateY(0.10471976f);
+    mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     axis.y += -0.85f;
     timer--;
     if (axis.y < 0.0f) {
@@ -209,8 +209,8 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    Mtx44RotateY(&mtx, &mtx, 0.20943952f);
-    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+    mtx.RotateY(0.20943952f);
+    mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     timer--;
     owner->kart->SetMatrix(mtx.v);
 }
@@ -245,7 +245,7 @@ inline bool nsCarBodyDamage::clDamage::Tick() {
     start.v[13] += vel.y;
     start.v[14] += vel.z;
     Mtx44Concat(&mtx, &mtx, &rot);
-    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+    mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     owner->kart->SetRotation(mtx.v);
     owner->kart->SetVelocity(&vel);
     return true;
@@ -280,7 +280,7 @@ inline bool nsCarBodyDamage::clFlyDamage::Tick() {
         start.v[14] += vel.z;
         Snap();
         Mtx44Concat(&mtx, &mtx, &rot);
-        Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+        mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
         vel.y += -1.0f;
         timer--;
         owner->kart->SetMatrix(mtx.v);
@@ -342,28 +342,13 @@ nsCarBodyDamage::clDamage::~clDamage() {}
 /* 0x80054660 */
 CarDamageActions::~CarDamageActions() {}
 
-static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x8005453C: reset the impact effect state. */
 void nsCarBodyDamage::clDamage::Init() {
 
     vel.Set(0.0f, 0.0f, 0.0f);
-    ImpactMtx_Identity(&start, 0.0f, 1.0f);
-    ImpactMtx_Identity(&mtx, 0.0f, 1.0f);
-    ImpactMtx_Identity(&rot, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
+    rot.Identity();
     axis.Set(0.0f, 0.0f, 0.0f);
     timer = 0;
     angle = 0.0f;
@@ -390,58 +375,7 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     out->z = z;
 }
 
-static inline void Normalize(Vec3c *v) {
-    float length = sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / length;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
-
-static inline float LengthSquared(float x, float y, float z) {
-    // Preserve the rounded component products before summing X + Y, then Z.
-    float yy = y * y;
-    float xx = x * x;
-    float zz = z * z;
-    return zz + (xx + yy);
-}
-
-static inline void Scale(Vec3c *a, float scale) {
-    a->x *= scale;
-    a->y *= scale;
-    a->z *= scale;
-}
-
-// Scalar length arguments preserve the matrix-row evaluation boundary.
-static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
-    float squared = LengthSquared(src->x, src->y, src->z);
-    *v = *src;
-    float length = sqrtf(squared);
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / length;
-        Scale(v, inv);
-    }
-}
-
 // Axis normalization uses zero consistently for the degenerate-vector checks.
-static inline void ArmAxisNormalize(Vec3c *v) {
-    Normalize(v);
-}
-
-static inline void ArmSet(Vec3c *v, float x, float y, float z) {
-    v->Set(x, y, z);
-}
-
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
 static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
@@ -488,28 +422,28 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->vel=*velocity;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
     for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
-    for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
-    self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
+    self->rot.Identity();
     self->timer=timer;
     Vec3c up;
-    ArmNormalizeCopy(&up,(Vec3c*)&self->start.m[1][0]);
+    up.Set(self->start.m[1][0], self->start.m[1][1], self->start.m[1][2]);
+    up.Normalize();
     const Vec3c* p=&self->vel;
     float dx=up.x*p->x, dy=up.y*p->y, dz=up.z*p->z;
     float dot=dz+(dx+dy);
-    up.x*=dot; up.y*=dot; up.z*=dot;
-    self->vel.x-=up.x; self->vel.y-=up.y; self->vel.z-=up.z;
+    up.Scale(dot);
+    self->vel.Sub(up);
     Vec3c v;
     v = self->vel;
-    Normalize(&v);
+    Car_Vec3Normalize(&v);
     Vec3c axis;
     CopyVector(&axis,&up);
     CrossVector(&axis,&v,&axis);
-    float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
+    float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
-        ArmAxisNormalize(&axis);
+        Car_Vec3Normalize(&axis);
         self->axis = axis;
     } else {
-        ArmSet(&self->axis, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
+        self->axis.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
     }
     Quatc q;
     ArmAxisAngle(&q,&self->axis);
@@ -556,28 +490,13 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     return 1;
 }
 
-static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x80053C70: reset the quake effect and flag the owner's car. */
 void nsCarBodyDamage::clTornadoDamage::Init() {
 
     base.Set(0.0f, 0.0f, 0.0f);
     axis.Set(0.0f, 0.0f, 0.0f);
-    QuakeMtx_Identity(&start, 0.0f, 1.0f);
-    QuakeMtx_Identity(&mtx, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;
@@ -616,71 +535,16 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     return 1;
 }
 
-static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x8005399C: reset the jump effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
 
     vel.Set(0.0f, 0.0f, 0.0f);
-    JumpMtx_Identity(&start, 0.0f, 1.0f);
-    JumpMtx_Identity(&mtx, 0.0f, 1.0f);
-    JumpMtx_Identity(&rot, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
+    rot.Identity();
     spin.Set(0.0f, 0.0f, 0.0f);
     timer = 0x22;
     owner->kart->SetMaxFallSpeed(35.0f);
-}
-
-static inline void NormalizeCopy(Vec3c *v, const Vec3c *src) {
-    float z = src->z;
-    float y = src->y;
-    *v = *src;
-    float length = sqrtf(LengthSquared(src->x, y, z));
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / length;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
-
-static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
-    float z = row[2];
-    float y = row[1];
-    v->Set(row[0], y, z);
-    float length = sqrtf(LengthSquared(row[0], y, z));
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inverse = 1.0f / length;
-        v->x *= inverse;
-        v->y *= inverse;
-        v->z *= inverse;
-    }
-}
-
-static inline void Subtract(Vec3c *a, const Vec3c *b) {
-    a->x -= b->x;
-    a->y -= b->y;
-    a->z -= b->z;
 }
 
 static inline float HalfCos() {
@@ -724,21 +588,22 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     self->vel=*position;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
     for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
-    for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
-    self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
+    self->rot.Identity();
     Vec3c v;
-    NormalizeCopy(&v,velocity);
+    v.Set(velocity->x, velocity->y, velocity->z);
+    v.Normalize();
     Vec3c up;
-    NormalizeRow(&up, self->start.m[1]);
-    {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); Scale(&up,dot);}
-    Subtract(&v,&up);
-    Normalize(&v);
+    up.Set(self->start.m[1][0], self->start.m[1][1], self->start.m[1][2]);
+    up.Normalize();
+    {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); up.Scale(dot);}
+    v.Sub(up);
+    Car_Vec3Normalize(&v);
     Vec3c axis;
     CopyVector(&axis, &v);
     CrossVector(&axis, &up, &axis);
-    float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
+    float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
-        Normalize(&axis);
+        Car_Vec3Normalize(&axis);
         self->spin = axis;
     } else {
         self->spin.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
@@ -759,30 +624,12 @@ int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose
     return 1;
 }
 
-/* JumpMtx_Identity, QuakeMtx_Identity and ImpactMtx_Identity below have the
- * same body. One copy at file scope, outside the merged files' namespaces,
- * gave another main.dol (12-27), so each file keeps its own. */
-static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x80053168: reset the keyframe buffers and arm the owner's car. */
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
     pos.Set(0.0f, 0.0f, 0.0f);
-    KeyframeMtx_Identity(&start, 0.0f, 1.0f);
-    KeyframeMtx_Identity(&mtx, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;

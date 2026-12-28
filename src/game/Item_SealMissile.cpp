@@ -45,7 +45,7 @@ struct KartDriver;
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w);
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w);
-void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w);
+void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 
@@ -67,7 +67,7 @@ void Item_Tick_SealMissile(ItemObject *self) {
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_SealMissile_ClampOn59(self, w);
+                Item_SealMissile_ClampOnJump(self, w);
             } else {
                 Item_SealMissile_ClampOn(self, w);
             }
@@ -310,7 +310,8 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
 }
 
-void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
+/* Item_SealMissile_ClampOn for ITEM_JUMP_FUUIN_MISILE (0x59). */
+void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     float m[4][4];
     Vec rootPos;
     Vec target;
@@ -455,7 +456,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0x9D);
+            w->seCh = SoundMgr_FindFreeSEChannel(0x9D);
             if (w->seCh >= 0) {
                 SoundMgr_PlaySE_Positional(0x9D, self->position, w->seCh);
             }
@@ -695,7 +696,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             return;
         }
         if (w->seCh < 0) {
-            w->seCh = SoundMgr_CountActiveSEInstances(0x96);
+            w->seCh = SoundMgr_FindFreeSEChannel(0x96);
             if (w->seCh >= 0) {
                 SoundMgr_PlaySE_Positional(0x96, self->position, w->seCh);
             }

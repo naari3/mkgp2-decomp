@@ -27,7 +27,7 @@
 /* The items that are only an effect and a hit area: the explosions
  * (ITEM_BOMB_EXPLOSION, which hits every kart in its radius for one frame,
  * and ITEM_SMALL_EXPLOSION, a third of its size, which hits nothing), the
- * smoke clouds (Item_Tick_SwarmCloud) and the surprise ball's burst
+ * smoke clouds (Item_Tick_SmokeCloud) and the surprise ball's burst
  * (ITEM_BIKUURI_BALL_HIT, 10 frames). */
 #define EFFECT (w->fx)
 
@@ -84,11 +84,11 @@ void Item_Tick_Explosion(ItemObject *self) {
 
 /* ITEM_ENRAKU_HIT, ITEM_KINOKO_NO_KONA_HIT and ITEM_ONARA_HIT, which
  * ITEM_ENRAKU, ITEM_KINOKO_NO_KONA and ITEM_ONARA turn into
- * (g_itemAliasTable): a cloud that spawns the item smoke swarm
+ * (g_itemAliasTable): the smoke cloud; it spawns the item smoke effect
  * (DrawEffect_Cb_ItemSmoke_Swarm), hovers about 10 units over the ground
  * for 900 frames and registers as a hit area; ITEM_ONARA_HIT also drifts
  * with the driver's kart. */
-void Item_Tick_SwarmCloud(ItemObject *self) {
+void Item_Tick_SmokeCloud(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec t;
     Vec d;

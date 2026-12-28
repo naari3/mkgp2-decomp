@@ -24,7 +24,8 @@
 #include "game/ItemBoxDebrisUpdate.h"
 #include "game/types/DebrisResponder.h"
 #include "game/types/Vec3c.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -53,6 +54,8 @@ HSD_JObj *g_itemBoxDebrisJoint;
 
 }
 
+/* Loads item_box.dat twice, once for the box (joints A and B; A is a
+ * vertical billboard) and once for the debris, and makes their channels. */
 void clItemBoxManager_LoadAssets() {
     if (g_itemBoxModel == 0) {
         g_itemBoxModel = new clNormal3D("item_box.dat", 1);
@@ -60,7 +63,7 @@ void clItemBoxManager_LoadAssets() {
                                  JOBJ_HIDDEN);
         g_itemBoxJointB = g_itemBoxModel->ResolveJointByName("item_box_b_box_joint");
         g_itemBoxJointA = g_itemBoxModel->ResolveJointByName("item_box_a_box_joint");
-        HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
+        HSD_JObjSetFlags(g_itemBoxJointA, JOBJ_VBILLBOARD);
     }
     if (g_itemBoxDebrisModel == 0) {
         g_itemBoxDebrisModel = new clNormal3D("item_box.dat", 0);
@@ -89,6 +92,7 @@ void clItemBoxManager_TeardownAssets() {
     g_itemBoxDebrisJoint = 0;
 }
 
+/* Binds channel 0 (box A), 1 (box B) or 2 (debris) for drawing. */
 void clItemBoxManager_Bind(int index) {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
@@ -206,11 +210,6 @@ void clItemBox::Draw() {
     DrawModel();
 }
 
-/* clItemBox::TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
- * the debris step (state 2) and burst all 15 debris pieces out of the box:
- * each flies in a random direction (flipped to the hit's side), biased by
- * 1.5x the hit direction, with a random scale and spin. */
-
 inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     unsigned int i;
     float rx;
@@ -242,6 +241,10 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     }
 }
 
+/* clItemBox::TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
+ * the debris step (state 2) and burst all 15 debris pieces out of the box:
+ * each flies in a random direction (flipped to the hit's side), biased by
+ * 1.5x the hit direction, with a random scale and spin. */
 void clItemBox::TransitionToDebris(float hx, float hy, float hz) {
     state = ITEMBOX_DEBRIS;
     step = g_itemBoxStepTable[state];
@@ -367,10 +370,10 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;
-    Mtx44Identity(&m);
-    Mtx44RotateY(&m, &m, particle->rotation);
-    Mtx44RotateX(&m, &m, particle->spin);
-    Mtx44SetTranslation(&m, particle->x, particle->y, particle->z);
+    m.Init();
+    m.RotateY(particle->rotation);
+    m.RotateX(particle->spin);
+    m.SetTranslation(particle->x, particle->y, particle->z);
     m.v[0] *= particle->scale; m.v[4] *= particle->scale; m.v[8] *= particle->scale;
     m.v[1] *= particle->scale; m.v[5] *= particle->scale; m.v[9] *= particle->scale;
     m.v[2] *= particle->scale; m.v[6] *= particle->scale; m.v[10] *= particle->scale;

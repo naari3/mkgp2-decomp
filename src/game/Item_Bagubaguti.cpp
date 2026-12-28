@@ -141,7 +141,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     self->velocity.y += -0.1f;
     Item_EaseScale(self, 2.4f);
     if (sub->seCh < 0) {
-        sub->seCh = SoundMgr_CountActiveSEInstances(0xD2);
+        sub->seCh = SoundMgr_FindFreeSEChannel(0xD2);
         if (sub->seCh >= 0) {
             SoundMgr_PlaySE_Positional(0xD2, self->position, sub->seCh);
         }

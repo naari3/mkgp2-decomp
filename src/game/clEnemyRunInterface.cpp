@@ -129,16 +129,16 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     matrixYaw=0.017453292f*GetCourseStartYaw();
     yaw=matrixYaw;
     roll=0.0f;
-    world.identity();
+    world.Init();
     float angle=matrixYaw;
-    EnemyRunMatrix rotation;
-    rotation.identity();
+    Matrix44 rotation;
+    rotation.Init();
     float c=(float)cos(angle);
     float s=sinf(angle);
-    rotation.m[0]=c;
-    rotation.m[8]=s;
-    rotation.m[10]=c;
-    rotation.m[2]=-s;
+    rotation.v[0]=c;
+    rotation.v[8]=s;
+    rotation.v[10]=c;
+    rotation.v[2]=-s;
     rotation*=world;
     world=rotation;
     cooldown=400;
@@ -176,35 +176,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* 0x801EFFA4..0x801F05A8 */
 /* Native reconstruction. */
 
-/* The world matrix reset: zero and one are loaded once and stored. */
-static inline void smoothingReset(EnemyRunMatrix &matrix) {
-    float zero=0.0f;
-    float one=1.0f;
-    for (int i=0;i<16;i++) matrix.m[i]=zero;
-    matrix.m[0]=matrix.m[5]=matrix.m[10]=matrix.m[15]=one;
-}
-static inline void smoothingIdentity(EnemyRunMatrix &matrix) {
-    for(int i=0;i<16;i++) matrix.m[i]=0.0f;
-    matrix.m[0]=matrix.m[5]=matrix.m[10]=matrix.m[15]=1.0f;
-}
-static inline void smoothingMultiply(EnemyRunMatrix &a, const EnemyRunMatrix &b) {
-    EnemyRunMatrix out;
-    float *result=out.m;
-    int n=0;
-    for(int i=0;i<4;i++) {
-        for(int j=0;j<4;j++) {
-            float sum;
-            float left0, right0, left1, right1, left2, right2, left3, right3;
-            left0=a.m[i*4]; right0=b.m[j]; sum=left0*right0;
-            left1=a.m[i*4+1]; right1=b.m[4+j]; sum+=left1*right1;
-            left2=a.m[i*4+2]; right2=b.m[8+j]; sum+=left2*right2;
-            left3=a.m[i*4+3]; right3=b.m[12+j]; sum+=left3*right3;
-            result[n+j]=sum;
-        }
-        n+=4;
-    }
-    for(int k=0;k<16;k++) a.m[k]=out.m[k];
-}
 static void TravelForward(clEnemyRunInterface *self);
 void clEnemyRunInterface::UpdateSmoothing() {
     if(!path.get()) return;
@@ -222,16 +193,16 @@ void clEnemyRunInterface::UpdateSmoothing() {
         TravelForward(this);
     }
     ApplyCollisionForce();
-    smoothingReset(world);
+    world.Init();
     WallCollisionCheck();
     if(KartCollisionCheck()==1) WallCollisionCheck();
-    AlignToGround(&position, (PhysicsGroundMatrix *)&world, matrixYaw);
-    EnemyRunMatrix scale;
-    smoothingIdentity(scale);
-    scale.m[0]=this->scale;
-    scale.m[5]=this->scale;
-    scale.m[10]=this->scale;
-    smoothingMultiply(scale,world);
+    AlignToGround(&position, &world, matrixYaw);
+    Matrix44 scale;
+    scale.Init();
+    scale.v[0]=this->scale;
+    scale.v[5]=this->scale;
+    scale.v[10]=this->scale;
+    scale *= world;
     world=scale;
     float targetMin;
     float targetMax=targetMaximumSpeed;
@@ -736,7 +707,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
-        float length = MovementLength(delta);
+        float length = delta.Length();
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
             delta.Scale(scale);
@@ -752,7 +723,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
-        float length = MovementLength(delta);
+        float length = delta.Length();
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
             delta.Scale(scale);
@@ -787,16 +758,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
 
 /* 0x801EDFEC..0x801EE36C */
 
-static inline float vector_length(const Vec3c &v) {
-    return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
-}
-
-static inline void subtract_vector(Vec3c &dest, const Vec &src) {
-    dest.x -= src.x;
-    dest.y -= src.y;
-    dest.z -= src.z;
-}
-
 static inline void set_scaled(Vec &dest, float ax, float ay, float az, float factor) {
     dest.x = ax * factor;
     dest.y = ay * factor;
@@ -826,7 +787,7 @@ static inline void apply_push(clEnemyRunInterface *self, Vec *const push) {
         }
     }
 
-    subtract_vector(self->position, *push);
+    self->position.Sub(*push);
 }
 
 void clEnemyRunInterface::ApplyCollisionForce() {
@@ -843,7 +804,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     float angleDelta;
     float dz;
 
-    len = vector_length(collision);
+    len = collision.Length();
     limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
@@ -851,7 +812,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     if (active != 0) {
-        subtract_vector(position, collision);
+        position.Sub(collision);
     }
 
     scale = 0.92f;
@@ -875,7 +836,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
         this->push.z += callVec.z;
     }
 
-    len = vector_length(this->push);
+    len = this->push.Length();
     limit = g_enemyPushLimit;
     if (limit < len) {
         scale = limit / len;
@@ -892,63 +853,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
 
 /* 0x801ED798..0x801EDFEC */
 
-static inline void CopyGroundMatrix(PhysicsGroundMatrix &to, const PhysicsGroundMatrix &from)
-{
-    for (int i = 0; i < 16; ++i) ((float *)to.m)[i] = ((const float *)from.m)[i];
-}
-
-static inline void SetGroundTranslation(PhysicsGroundMatrix &matrix, float x, float y, float z)
-{
-    matrix.m[3][0] = x;
-    matrix.m[3][1] = y;
-    matrix.m[3][2] = z;
-}
-
-static inline void AccumulateGroundProduct(float &value, float right, float left)
-{
-    value += left * right;
-}
-
-static inline void MultiplyGroundMatrix(PhysicsGroundMatrix &rotation,
-                                        const PhysicsGroundMatrix &original)
-{
-    PhysicsGroundMatrix product;
-    float *output = (float *)product.m;
-    int col;
-    int index;
-    int row;
-    float value;
-    index = 0;
-    for (row = 0; row < 4; ++row) {
-        for (col = 0; col < 4; ++col) {
-            value = rotation.m[row][0] * original.m[0][col];
-            AccumulateGroundProduct(value, original.m[1][col], rotation.m[row][1]);
-            AccumulateGroundProduct(value, original.m[2][col], rotation.m[row][2]);
-            AccumulateGroundProduct(value, original.m[3][col], rotation.m[row][3]);
-            output[index + col] = value;
-        }
-        index += 4;
-    }
-    CopyGroundMatrix(rotation, product);
-}
-
-static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
-{
-    PhysicsGroundMatrix rotation;
-    for (int row = 0; row < 4; ++row)
-        for (int col = 0; col < 4; ++col) rotation.m[row][col] = 0.0f;
-    rotation.m[0][0] = rotation.m[1][1] = rotation.m[2][2] = rotation.m[3][3] = 1.0f;
-    float cosine = cosf(yaw);
-    float sine = sinf(yaw);
-    rotation.m[0][0] = cosine;
-    rotation.m[2][0] = sine;
-    rotation.m[2][2] = cosine;
-    rotation.m[0][2] = -sine;
-    MultiplyGroundMatrix(rotation, original);
-    original = rotation;
-}
-
-void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orientation, float yaw) {
+void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, float yaw) {
     airborne = 0;
     unsigned char wasAirborne = spinning;
     float airborneHeight = position->y;
@@ -959,10 +864,10 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
     if (collisionTimer > 0) --collisionTimer;
     else collisionTimer = 0;
 
-    PhysicsGroundMatrix original;
-    CopyGroundMatrix(original, *orientation);
-    ApplyYaw(original, yaw);
-    SetGroundTranslation(original, position->x, position->y, position->z);
+    Matrix44 original;
+    original.Set(*orientation);
+    original.RotateY(yaw);
+    original.SetTranslation(position->x, position->y, position->z);
     float penetration = 10.0f * scale;
     float fallbackPenetration = 100.0f * scale;
     for (int corner = 0; corner < 4; ++corner) {
@@ -971,9 +876,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
         scaled.Scale(scale);
-        corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
-        corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
-        corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
+        original.Transform(scaled, &corners[corner]);
         Vec query = {0.0f, 0.0f, 0.0f};
         query = corners[corner];
         if (Terrain_GetGroundHeightWithPenetration(&query, &height, 0, 0, penetration)) {
@@ -1042,64 +945,6 @@ static inline Vec3c *WallEndpoint(Vec3c &value) {
     return result;
 }
 
-static inline float WallRowProduct(const float *row, const float *column) {
-    float value = row[0] * column[0];
-    value += row[1] * column[4];
-    value += row[2] * column[8];
-    value += row[3] * column[12];
-    return value;
-}
-
-/* Indexed rows let identity initialization and multiplication share a base. */
-struct WallCollisionMatrix {
-    float m[4][4];
-    WallCollisionMatrix() {}
-    void setTranslation(float x, float y, float z) {
-        m[3][0] = x;
-        m[3][1] = y;
-        m[3][2] = z;
-    }
-    WallCollisionMatrix(const WallCollisionMatrix &other) {
-        for (int i = 0; i < 16; ++i) ((float *)m)[i] = ((const float *)other.m)[i];
-    }
-    void identity() {
-        for (int i = 0; i < 4; ++i)
-            for (int j = 0; j < 4; ++j) m[i][j] = 0.0f;
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-    WallCollisionMatrix &operator*=(const WallCollisionMatrix &b) {
-        WallCollisionMatrix result;
-        const float *column;
-        float *output = result.m[0];
-        const float *right = b.m[0];
-        int n = 0;
-        for (int i = 0; i < 4; i++) {
-            column = right;
-            for (int j = 0; j < 4; j++, column++) {
-                float value = WallRowProduct(m[i], column);
-                output[n + j] = value;
-            }
-            n += 4;
-        }
-        for (int i = 0; i < 16; i++) ((float *)m)[i] = ((float *)result.m)[i];
-        return *this;
-    }
-    WallCollisionMatrix(float yaw) {
-        identity();
-        float cosine = cosf(yaw);
-        float sine = sinf(yaw);
-        m[0][0] = cosine;
-        m[2][0] = sine;
-        m[2][2] = cosine;
-        m[0][2] = -sine;
-    }
-    void applyYaw(float yaw) {
-        WallCollisionMatrix rotation(yaw);
-        rotation *= *this;
-        *this = rotation;
-    }
-};
-
 void clEnemyRunInterface::WallCollisionCheck() {
     Vec hitPosition;
     Vec hitNormal;
@@ -1109,9 +954,10 @@ void clEnemyRunInterface::WallCollisionCheck() {
         position.y = hitPosition.y;
         position.z = hitPosition.z;
     }
-    WallCollisionMatrix original(*(WallCollisionMatrix *)&world);
-    original.applyYaw(matrixYaw);
-    original.setTranslation(position.x, position.y, position.z);
+    Matrix44 original;
+    original.Set(world);
+    original.RotateY(matrixYaw);
+    original.SetTranslation(position.x, position.y, position.z);
     Vec3c endpoint;
     Vec3c *ep = WallEndpoint(endpoint);
     unsigned char applied = 0;
@@ -1121,16 +967,16 @@ void clEnemyRunInterface::WallCollisionCheck() {
         SetScaledWallVector(scaled, &offset, scale);
         Vec3c correction;
         Vec3c normal;
-        endpoint.Set(original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]), original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]), original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]));
+        original.Transform(scaled, &endpoint);
         if (Terrain_RaycastWall(&position, ep, &correction, &normal)) {
-            subtract_vector(correction, endpoint);
+            correction.Sub(endpoint);
             correction.y = 0.0f;
             position.x += correction.x;
             position.y += correction.y;
             position.z += correction.z;
-            original.setTranslation(position.x, position.y, position.z);
+            original.SetTranslation(position.x, position.y, position.z);
             if (!applied) {
-                float length = sqrtf(correction.x * correction.x + correction.y * correction.y + correction.z * correction.z);
+                float length = correction.Length();
                 float force = length;
                 if (2.9f < length) force = 2.9f;
                 if (corner < 2) force *= 0.5f;
@@ -1167,7 +1013,7 @@ static inline float RelativeHitYaw(float yaw, float heading)
 static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
     movement = position;
-    subtract_vector(movement, previous);
+    movement.Sub(previous);
     movement.Scale(scale);
     position.x = previous.x + movement.x;
     position.y = previous.y + movement.y;
@@ -1287,7 +1133,7 @@ void clEnemyRunInterface::StartSpin() {
             this->spinning = 1;
             this->owner->SetAnimSpin();
             this->vectorA8.y = 2.5f;
-            set_vector(this->vectorB4, 0.0f, 0.0f, 0.0f);
+            this->vectorB4.Set(0.0f, 0.0f, 0.0f);
         }
     }
 }
@@ -1451,7 +1297,7 @@ float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }
 float clEnemyRunInterface::GetYaw() { return this->yaw; }
 float clEnemyRunInterface::GetYawF() { return this->yaw; }
 float clEnemyRunInterface::GetMatrixYaw() { return this->matrixYaw; }
-EnemyRunMatrix *clEnemyRunInterface::GetOrientMatrixPtr() { return &world; }
+Matrix44 *clEnemyRunInterface::GetOrientMatrixPtr() { return &world; }
 float clEnemyRunInterface::GetAngularVelocity() { return this->angularVelocity; }
 float clEnemyRunInterface::GetSpeed() { return this->speed; }
 }

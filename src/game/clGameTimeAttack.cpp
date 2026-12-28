@@ -226,7 +226,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_firstPersonView = 0;
     ProcessSystemTick("OK clGame::setting()");
     SetResourceLoadingFlag(0);
-    SceneDrawList_Init();
+    SceneLights_Init();
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
@@ -417,7 +417,7 @@ clGameTimeAttack::~clGameTimeAttack()
     CoinSystem_Shutdown();
     g_raceCamera = 0;
     AutoDrivePath_Free();
-    SceneDrawList_Reset();
+    SceneLights_Reset();
     teSingleton<clScreenEffect>::DeleteInstance();
     teSingleton<clLineManager>::DeleteInstance();
     ProcessSystemTick("effect autorun light free!");

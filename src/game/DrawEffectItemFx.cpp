@@ -1236,7 +1236,7 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
             }
         }
         if (group->flags[0] < 0) {
-            group->flags[0] = SoundMgr_CountActiveSEInstances(0xBA);
+            group->flags[0] = SoundMgr_FindFreeSEChannel(0xBA);
             if (group->flags[0] >= 0) {
                 SoundMgr_PlaySE_Positional(0xBA, self->pos, group->flags[0]);
             }

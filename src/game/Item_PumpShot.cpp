@@ -20,7 +20,7 @@
 #include "game/DrawEffectSpriteFx.h"
 #include "game/SoundMgr_SE.h"
 #include "game/clGame.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"

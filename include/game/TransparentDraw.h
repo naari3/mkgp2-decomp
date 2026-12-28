@@ -6,18 +6,18 @@
 
 extern "C" {
 
-int TransparentDraw_SortAndDispatch();
-int TransparentDraw_RemoveByOwner(int owner);
+int SceneLights_SelectNearest();
+int SceneLights_RemoveByOwner(int owner);
 
 }
 
-#include "game/types/TDrawEntry.h"
+#include "game/types/SceneLightEntry.h"
 struct BuiltinLightDesc;
 
 extern "C" {
 
-int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc);
-int TransparentDraw_RemoveByOwner(int owner);
+int SceneLightEntry_Init(SceneLightEntry *self, BuiltinLightDesc *desc);
+int SceneLights_RemoveByOwner(int owner);
 
 }
 

@@ -23,7 +23,7 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemDispose.h"

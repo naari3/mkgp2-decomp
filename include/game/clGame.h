@@ -168,6 +168,7 @@ char *CourseVariantTableLookup(void);
 const char *GetCollisionBinFilename(void);
 const char *GetCourseModelFilename(void);
 CourseObject *GetCourseObjectTable(void);
+const char **GetJointNameTable(void);
 
 }
 

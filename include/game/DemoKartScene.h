@@ -73,7 +73,7 @@ struct InputManager *GetInputManager(void);
 void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);
 clDrawManager *DrawManager_GetOrCreate(void);
-void SceneDrawList_Init(void);
+void SceneLights_Init(void);
 void ClRomTable_ClearPaths(void);
 #include "game/ItemObjectManager.h"
 #include "game/SceneDrawList.h"
@@ -101,7 +101,7 @@ static inline void DemoScene_InitManagers(void)
 {
     SetResourceLoadingFlag(0);
     DrawManager_GetOrCreate();
-    SceneDrawList_Init();
+    SceneLights_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
@@ -115,7 +115,7 @@ static inline void DemoScene_ReleaseManagers(void)
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
+    SceneLights_Reset();
     teSingleton<clDrawManager>::DeleteInstance();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
@@ -128,7 +128,7 @@ static inline void DemoScene_ReleaseManagers(void)
 static inline void DemoScene_BeginDraw(clACamera **scene)
 {
     teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-    TransparentDraw_SortAndDispatch();
+    SceneLights_SelectNearest();
     (*scene)->DebugFlush();
     SceneFog_Apply();
 }
@@ -142,7 +142,7 @@ static inline void DemoScene_FinishSetup(clACamera **scene, clNormal3D **normal,
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(*scene);
-    *drawHandle = SceneDrawList_RegisterArchive((*normal)->archive, 4);
+    *drawHandle = SceneLights_RegisterArchive((*normal)->archive, 4);
     SetResourceLoadingFlag(1);
 }
 

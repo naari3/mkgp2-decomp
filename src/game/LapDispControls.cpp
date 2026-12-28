@@ -10,8 +10,8 @@ extern "C" {
 static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
 clLapDisp::clLapDisp(int mode_, int layer_)
-    : layer(layer_), state(STATE_WAIT), position(mode_), slide(new clFloatCounter),
-      scale(new clFloatCounter), currentLap(0), currentLapFloor(1) {
+    : layer(layer_), state(STATE_WAIT), gameMode(mode_), slide(new clFloatCounter),
+      scale(new clFloatCounter), currentLap(0), minLap(1) {
     PreloadResource(RES_CP_LAP);
     PreloadResource(RES_CP_LAP_1);
     if (g_longRoundFlag == 1) {
@@ -29,7 +29,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
-    SpriteLayer_SetResource(sprites[0], 0xB3B);
+    SpriteLayer_SetResource(sprites[0], RES_CP_LAP);
 }
 
 clLapDisp::~clLapDisp() {
@@ -43,12 +43,12 @@ void clLapDisp::SetCurrentLap(int currentLap) {
     if (currentLap > totalLaps) {
         clamped = totalLaps;
     }
-    if (currentLap < currentLapFloor) {
-        clamped = currentLapFloor;
+    if (currentLap < minLap) {
+        clamped = minLap;
     }
     if (clamped != this->currentLap) {
         this->currentLap = clamped;
-        SpriteLayer_SetResource(sprites[1], this->currentLap + 0xB3B);
+        SpriteLayer_SetResource(sprites[1], this->currentLap + RES_CP_LAP);
     }
 }
 void clLapDisp::SetTotalLaps(int totalLaps) {
@@ -60,7 +60,7 @@ void clLapDisp::SetTotalLaps(int totalLaps) {
         clamped = 1;
     }
     this->totalLaps = clamped;
-    SpriteLayer_SetResource(sprites[2], this->totalLaps + 0xB44);
+    SpriteLayer_SetResource(sprites[2], this->totalLaps + RES_CP_LAP_TOTAL_0);
 }
 void clLapDisp::Update() {
     switch (state) {
@@ -120,12 +120,12 @@ void clLapDisp::Update() {
         }
     }
     if (state != STATE_SHOWN) {
-        int position = this->position;
+        int gameMode = this->gameMode;
         float offset = slide->Value();
         float scale = this->scale->Value();
         for (int i = 0; i < 3; i++) {
-            SpriteHandle_SetPos(sprites[i], sLapDispBasePos[position][0] + sLapDispSpriteOffsets[i][0] - offset,
-                                sLapDispBasePos[position][1] + sLapDispSpriteOffsets[i][1]);
+            SpriteHandle_SetPos(sprites[i], sLapDispBasePos[gameMode][0] + sLapDispSpriteOffsets[i][0] - offset,
+                                sLapDispBasePos[gameMode][1] + sLapDispSpriteOffsets[i][1]);
             SpriteHandle_SetScale(sprites[i], scale, scale);
         }
     }

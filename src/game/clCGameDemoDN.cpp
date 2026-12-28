@@ -66,7 +66,7 @@ clCGameDemoDN::~clCGameDemoDN() {
     Frame_SetHook(0, 0);
     g_playerRenderObj = 0;
     if (drawHandle >= 0) {
-        TransparentDraw_RemoveByOwner(drawHandle);
+        SceneLights_RemoveByOwner(drawHandle);
     }
     SetPlayerCarObject(0);
     SetCourseScene3D(0);

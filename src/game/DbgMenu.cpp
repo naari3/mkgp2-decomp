@@ -273,7 +273,7 @@ public:
     clHidaka_test02() {
         DrawManager_GetOrCreate();
         SpriteHandle_ResetAll();
-        SceneDrawList_Init();
+        SceneLights_Init();
         ClRomTable_ClearPaths();
         ItemObjectManager_Init();
         VfxSlotMgr_Init();
@@ -1244,7 +1244,7 @@ clHidaka_test02::~clHidaka_test02() {
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
+    SceneLights_Reset();
     teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();
 }

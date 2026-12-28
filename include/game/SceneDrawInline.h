@@ -13,7 +13,7 @@
 template <class Camera>
 inline void Scene_DrawTransparentAndFog(Camera **scene)
 {
-    TransparentDraw_SortAndDispatch();
+    SceneLights_SelectNearest();
     (*scene)->DebugFlush();
     SceneFog_Apply();
 }

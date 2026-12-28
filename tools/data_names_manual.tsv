@@ -12,7 +12,7 @@ lbl_806D0FE0	g_romListHead	head of the clRom / FileLoader list
 lbl_806D0FE4	g_romListTail	tail of the clRom / FileLoader list
 lbl_806D0FE8	g_romActiveCount	live clRom count (++ in FileLoader_Open, -- in clRom_Release)
 lbl_806D0FEC	g_romActiveCountPeak	highest g_romActiveCount seen
-lbl_805987E0	g_transparentDrawSlots	TDrawSlot[32] of TransparentDraw_SortAndDispatch / SceneDrawList
+lbl_805987E0	g_sceneLightSlots	SceneLightSlot[32]: the scene light pool (SceneLights_*)
 lbl_8059F480	g_backupShadowCopy	copy of the backup block written by Backup_PublishShadowCopy
 lbl_806CED58	g_collisionData	the two pointers set by Collision_SetGlobalData, read by Terrain_*
 lbl_806D1060	g_shadowAreaMgr	ShadowAreaMgr singleton
@@ -48,7 +48,7 @@ lbl_806D2238	g_dvdLoadCallback	function pointer called around DVD loads (DVDLoad
 lbl_804FE080	g_backupBufferTexture	640x480 framebuffer copy (BackupBuffer_InitAsTexture, GXCopyTex)
 lbl_80677CC8	g_coinsCollectedBySlot	per kart slot coin counters (CoinSystem_UpdateAll)
 lbl_806D0F90	g_cardTaskManager	CardTaskManager destroyed by Game_Shutdown / ServiceButton_Handler
-lbl_806D10F4	g_sceneDrawListNextId	next archive id handed out by SceneDrawList_RegisterArchive
+lbl_806D10F4	g_sceneLightsNextId	next owner id handed out by SceneLights_RegisterArchive
 lbl_803FE7E8	g_cardTaskFactories	{text, create} table used by the CardTaskManager constructor
 lbl_80598678	g_clRomTable	table cleared by ClRomTable_PurgeAll
 lbl_806CEFA0	g_texPaletteHeap	heap handle used by TEXLoadPalette / TEXReleasePalette

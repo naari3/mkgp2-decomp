@@ -72,8 +72,8 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
 extern "C" {
 
 }
-struct KCMatrix {
-    float m[4][4];
+#include "game/types/Matrix44.h"
+struct KCMatrix : Matrix44 {
     KCMatrix() {
         m[3][3]=m[2][2]=m[1][1]=m[0][0]=0.0f;
         m[1][3]=m[1][2]=m[1][0]=m[0][3]=m[0][2]=m[0][1]=0.0f;
@@ -105,27 +105,6 @@ struct KCMatrix {
             n+=4;
         }
         for(int i=0;i<16;++i) (&m[0][0])[i]=out[i];
-        return *this;
-    }
-    /* The product by plain indexing. The cursor form above is for the first
-     * and the last product of clEnemyThink::Update, which take the first
-     * row from the caller's pointer. */
-    KCMatrix &operator*=(const KCMatrix &b) {
-        float out[16];
-        float *output=out;
-        const float *right=&b.m[0][0];
-        int n=0;
-        for (int i=0; i<4; ++i) {
-            for (int j=0; j<4; ++j) {
-                float v=m[i][0]*right[j];
-                v+=m[i][1]*right[4+j];
-                v+=m[i][2]*right[8+j];
-                v+=m[i][3]*right[12+j];
-                output[n+j]=v;
-            }
-            n+=4;
-        }
-        for (int i=0; i<16; ++i) (&m[0][0])[i]=out[i];
         return *this;
     }
 };
@@ -252,7 +231,7 @@ clEnemyThink::~clEnemyThink() {
 
 /* 0x801E8140: per-frame update with a profiler slot */
 void clEnemyThink::TimedUpdate() {
-    ScopedTimer timer(0x27);
+    ScopedTimer timer(METRIC_ENEMY);
     Update();
 }
 
@@ -361,7 +340,7 @@ void clEnemyThink::Update() {
     for (int i = 0; i < 3; ++i) {
         scaled.m[i][i] = 1.2f;
     }
-    scaled.multiply<const float *>(mat, scaled.m[0]);
+    scaled *= mat;
     mat = scaled;
     Vec rotation, bounds, center, velocity;
     HalfStep(this, velocity);

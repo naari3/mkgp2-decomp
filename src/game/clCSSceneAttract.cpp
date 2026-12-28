@@ -2883,7 +2883,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
 
     DrawManager_GetOrCreate();
     SpriteHandle_ResetAll();
-    SceneDrawList_Init();
+    SceneLights_Init();
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();
@@ -3297,7 +3297,7 @@ void clCSPartsSales2::Draw() {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             this->lists[this->mode]->ApplyForCObj();
             if (g_salesPages[this->mode].transparent) {
-                TransparentDraw_SortAndDispatch();
+                SceneLights_SelectNearest();
             }
             this->objs[this->mode]->DebugFlush();
             if (this->env != 0 && g_salesPages[this->mode].env) {
@@ -3454,7 +3454,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
-    SceneDrawList_Reset();
+    SceneLights_Reset();
     teSingleton<clDrawManager>::DeleteInstance();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -4345,7 +4345,7 @@ inline clCSPartsExplain::clCSPartsExplain()
     lobjs = 0;
     scene = 0;
     clItemBoxManager_GetOrCreate(kDemoCoinTable);
-    CoinSystem_Init(kDemoCoinTable, 2);
+    CoinSystem_Init(kDemoCoinTable, COIN_KIND_MARIO);
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

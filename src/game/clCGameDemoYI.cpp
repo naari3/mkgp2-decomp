@@ -72,14 +72,14 @@ clCGameDemoYI::clCGameDemoYI() {
         coins[i].flags = 1;
     }
     coins[50].flags = 2;
-    CoinSystem_Init(coins, 1);
+    CoinSystem_Init(coins, COIN_KIND_ITEM);
     CoinRows_CollectAll();
 }
 
 clCGameDemoYI::~clCGameDemoYI() {
     Frame_SetHook(0, 0);
     if (drawHandle >= 0) {
-        TransparentDraw_RemoveByOwner(drawHandle);
+        SceneLights_RemoveByOwner(drawHandle);
     }
     CoinSystem_Shutdown();
     SetPlayerCarObject(0);
@@ -140,7 +140,7 @@ int clCGameDemoYI::Update() {
 void clCGameDemoYI::Draw() {
     if (scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        TransparentDraw_SortAndDispatch();
+        SceneLights_SelectNearest();
         scene->DebugFlush();
         CameraFrustum frustum = *scene->GetFrustum();
         /* sic: adds to the top plane's x, y, z and d. Widening the frustum

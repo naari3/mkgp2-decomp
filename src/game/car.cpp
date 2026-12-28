@@ -4,7 +4,8 @@
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
 #include "game/Clamp.h"
 #include "game/car.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/clCamera.h"
 #include <list>
@@ -658,9 +659,7 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
     mv->movementOffset.x += v[0];
     mv->movementOffset.y += v[1];
     mv->movementOffset.z += v[2];
-    len = sqrtf(mv->movementOffset.x * mv->movementOffset.x +
-                           mv->movementOffset.y * mv->movementOffset.y +
-                           mv->movementOffset.z * mv->movementOffset.z);
+    len = Car_Vec3Length(&mv->movementOffset);
     if (len > mv->movementOffset.scale) {
         float k = mv->movementOffset.scale / len;
         mv->movementOffset.x *= k;
@@ -669,19 +668,6 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
     }
 }
 
-/* Returns the length the vector had. */
-static inline float TickNormalize(Vec3c *v) {
-    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    if (len <= 0.0f) {
-        v->x = v->y = v->z = 0.0f;
-        return 0.0f;
-    }
-    float inv = 1.0f / len;
-    v->x *= inv;
-    v->y *= inv;
-    v->z *= inv;
-    return len;
-}
 /* The speed at the top of the current speed table: the entry whose key is
  * the table's maximum progress. */
 static inline float TickTopSpeed(clCarObject *self) {
@@ -752,16 +738,6 @@ static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float z = a->x * b->y - a->y * b->x;
     o->Set(x, y, z);
 }
-static inline void PfsVecNormalize(Vec3c *v) {
-    float len = sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
-    if (len <= 0.0f) {
-        v->x = v->y = v->z = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        v->Scale(inv);
-    }
-}
-
 static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
     m->velocity = v;
 }
@@ -769,7 +745,6 @@ static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
  * destructor, which is why its four zero stores and its stack slot
  * survive. What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
-struct CmuMtx { float f[16]; };
 static inline void CmuSlotTick(ItemSecondaryLane *slot) {
     if (slot->itemId >= 0) {
         unsigned char expired = 0;
@@ -809,10 +784,10 @@ static inline void CmuQuatAxisAngle(Quatc *q, const Vec3c *axis, float angle) {
  *   chained assignment (stores 15, 10, 5, 0), then nine plain assignments.
  *   The seven sums are unnamed: their registers follow the statement order,
  *   and the order of the adds in the binary is the scheduler's second pass. */
-static inline void CmuMtxFromQuat(CmuMtx *m, const Quatc *q) {
+static inline void CmuMtxFromQuat(Matrix44 *m, const Quatc *q) {
     int i;
     for (i = 0; i < 16; i++) {
-        m->f[i] = 0.0f;
+        m->v[i] = 0.0f;
     }
     float xx = q->x * q->x;
     float yy = q->y * q->y;
@@ -823,22 +798,22 @@ static inline void CmuMtxFromQuat(CmuMtx *m, const Quatc *q) {
     float wx = q->w * q->x;
     float wy = q->w * q->y;
     float wz = q->w * q->z;
-    m->f[0] = m->f[5] = m->f[10] = m->f[15] = 1.0f;
-    m->f[0] = 1.0f - 2.0f * (yy + zz);
-    m->f[4] = 2.0f * (xy - wz);
-    m->f[8] = 2.0f * (xz + wy);
-    m->f[1] = 2.0f * (xy + wz);
-    m->f[5] = 1.0f - 2.0f * (xx + zz);
-    m->f[9] = 2.0f * (yz - wx);
-    m->f[2] = 2.0f * (xz - wy);
-    m->f[6] = 2.0f * (yz + wx);
-    m->f[10] = 1.0f - 2.0f * (xx + yy);
+    m->v[0] = m->v[5] = m->v[10] = m->v[15] = 1.0f;
+    m->v[0] = 1.0f - 2.0f * (yy + zz);
+    m->v[4] = 2.0f * (xy - wz);
+    m->v[8] = 2.0f * (xz + wy);
+    m->v[1] = 2.0f * (xy + wz);
+    m->v[5] = 1.0f - 2.0f * (xx + zz);
+    m->v[9] = 2.0f * (yz - wx);
+    m->v[2] = 2.0f * (xz - wy);
+    m->v[6] = 2.0f * (yz + wx);
+    m->v[10] = 1.0f - 2.0f * (xx + yy);
 }
 
-static inline void CmuMtxMul(CmuMtx *a, const CmuMtx *b, float *t, const float *row) {
+static inline void CmuMtxMul(Matrix44 *a, const Matrix44 *b, float *t, const float *row) {
     const float *column;
     float *output = t;
-    const float *right = b->f;
+    const float *right = b->v;
     int n = 0;
     int i;
     int j;
@@ -855,7 +830,7 @@ static inline void CmuMtxMul(CmuMtx *a, const CmuMtx *b, float *t, const float *
         n += 4;
     }
     for (i = 0; i < 16; ++i) {
-        a->f[i] = t[i];
+        a->v[i] = t[i];
     }
 }
 /* RunCollisionSweep is inline: it is generated right behind MainUpdate, its
@@ -927,24 +902,24 @@ static inline void Car_ApplyWaitingItem(clCarObject *self, ItemEffectBus *bus, i
 }
 
 /* Copies the kart's previous orientation; returns the first row. */
-static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *movement) {
-    m->f[0] = movement->previous.m[0][0];
-    m->f[1] = movement->previous.m[0][1];
-    m->f[2] = movement->previous.m[0][2];
-    m->f[3] = movement->previous.m[0][3];
-    m->f[4] = movement->previous.m[1][0];
-    m->f[5] = movement->previous.m[1][1];
-    m->f[6] = movement->previous.m[1][2];
-    m->f[7] = movement->previous.m[1][3];
-    m->f[8] = movement->previous.m[2][0];
-    m->f[9] = movement->previous.m[2][1];
-    m->f[10] = movement->previous.m[2][2];
-    m->f[11] = movement->previous.m[2][3];
-    m->f[12] = movement->previous.m[3][0];
-    m->f[13] = movement->previous.m[3][1];
-    m->f[14] = movement->previous.m[3][2];
-    m->f[15] = movement->previous.m[3][3];
-    return m->f;
+static inline const float *CmuMtxCopyPrevious(Matrix44 *m, const KartMovement *movement) {
+    m->v[0] = movement->previous.m[0][0];
+    m->v[1] = movement->previous.m[0][1];
+    m->v[2] = movement->previous.m[0][2];
+    m->v[3] = movement->previous.m[0][3];
+    m->v[4] = movement->previous.m[1][0];
+    m->v[5] = movement->previous.m[1][1];
+    m->v[6] = movement->previous.m[1][2];
+    m->v[7] = movement->previous.m[1][3];
+    m->v[8] = movement->previous.m[2][0];
+    m->v[9] = movement->previous.m[2][1];
+    m->v[10] = movement->previous.m[2][2];
+    m->v[11] = movement->previous.m[2][3];
+    m->v[12] = movement->previous.m[3][0];
+    m->v[13] = movement->previous.m[3][1];
+    m->v[14] = movement->previous.m[3][2];
+    m->v[15] = movement->previous.m[3][3];
+    return m->v;
 }
 
 /* ~clCarObject: the members' AIOwn holders and the two bases are destroyed
@@ -1420,24 +1395,24 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     case CAR_EFFECT_NONE: {
         /* Tilted by more than 45 degrees: turn the kart back upright, five
          * degrees a frame. */
-        CmuMtx orientation;
-        CmuMtx step;
+        Matrix44 orientation;
+        Matrix44 step;
         float product[16];
         const float *row = CmuMtxCopyPrevious(&orientation, this->movement.p);
-        if (orientation.f[5] < cosf(0.7853981852531433)) {
+        if (orientation.v[5] < cosf(0.7853981852531433)) {
             Vec3c up;
             Vec3c kartUp;
             Vec3c axis;
             axis.Set(0.0f, 1.0f, 0.0f);
             PfsVecCopy(&up, &axis);
-            kartUp.Set(orientation.f[4], orientation.f[5], orientation.f[6]);
+            kartUp.Set(orientation.v[4], orientation.v[5], orientation.v[6]);
             PfsVecCross(&axis, &kartUp, &up);
-            PfsVecNormalize(&axis);
+            axis.Normalize();
             Quatc rotation;
             CmuQuatAxisAngle(&rotation, &axis, 0.08726646f);
             CmuMtxFromQuat(&step, &rotation);
             CmuMtxMul(&orientation, &step, product, row);
-            this->movement.p->SetRotation(orientation.f);
+            this->movement.p->SetRotation(orientation.v);
         }
         break;
     }
@@ -1726,10 +1701,10 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 Vec3c v_nb; /* sp+0x24 */
                 v_na.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
-                PfsVecNormalize(&v_na);
+                v_na.Normalize();
                 PfsVecCopy(&v_nb, &v_vb);
                 v_nb.y = 0.0f;
-                PfsVecNormalize(&v_nb);
+                v_nb.Normalize();
                 PfsVecCross(&v_na, &v_nb, &v_na);
                 if (fabsf(v_na.z + (v_na.x + v_na.y)) < 0.17453292f) {
                     flag = 1;
@@ -1815,7 +1790,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         m[6] = vm[9];
         m[10] = vm[10];
         m[14] = vm[11];
-        float spdJ = TickNormalize(&vel);
+        float spdJ = vel.Normalize();
         float ratio = spdJ / 220.0f;
         TickRotate(m, &vel, &vel);
         vel.Scale(ratio);
@@ -1984,7 +1959,7 @@ void clCarObject::EndDrift() {
         switch (sl->itemId) {
         case ITEM_SHIELD:
             sl->owner->visual.p->SetPrimaryItemVisual(sl->itemId, 1);
-            sl->owner->audio.p->PlayThrowConfirmSE(sl->itemId);
+            sl->owner->audio.p->PlayItemConfirmSE(sl->itemId);
             sl->owner->driver.p->itemBus->ApplyItemConfirm(sl->itemId);
             break;
         case ITEM_CAKE:
@@ -2017,7 +1992,7 @@ void clCarObject::EndDrift() {
         case 0x101:
         case 0x107:
             sl->owner->visual.p->SetPrimaryItemVisual(sl->itemId, 1);
-            sl->owner->audio.p->PlayThrowConfirmSE(sl->itemId);
+            sl->owner->audio.p->PlayItemConfirmSE(sl->itemId);
             sl->owner->driver.p->itemBus->ApplyItemConfirm(sl->itemId);
             sl->owner->driver.p->itemBus->SnapshotAndClearSpawnFlags();
             break;
@@ -2188,8 +2163,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         audio.get()->PlaySE(0x4c);
     }
     mv = movement.get();
-    sq = sqrtf(mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y +
-                          mv->velocity.z * mv->velocity.z);
+    sq = mv->velocity.Length();
     if (sq > 0.0f) {
         float k = 10.0f;
         *ox = k * (0.016666668f * mv->velocity.x);

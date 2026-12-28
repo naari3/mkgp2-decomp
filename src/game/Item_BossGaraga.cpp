@@ -24,7 +24,7 @@
 
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemFinish.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 
 #include "game/DrawEffectPool.h"
 #include "game/ItemAlias.h"

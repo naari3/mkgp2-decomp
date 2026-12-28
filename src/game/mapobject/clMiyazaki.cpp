@@ -350,7 +350,7 @@ int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int sub) 
             g_miyazakiBrakeHeldFrames=0;
             {
                 Menu *streamMenu;
-                if (ListStreamFiles(streamMenu)) SceneDrawList_Init();
+                if (ListStreamFiles(streamMenu)) SceneLights_Init();
             }
             break;
         case 4:
@@ -713,7 +713,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
         g_miyazakiViewerModel = 0;
     }
     if (g_miyazakiViewerDrawId >= 0) {
-        TransparentDraw_RemoveByOwner(g_miyazakiViewerDrawId);
+        SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
         g_miyazakiViewerDrawId = -1;
     }
     if (name == 0) {
@@ -727,7 +727,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     }
     g_miyazakiViewerModel->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     SetCourseScene3D(g_miyazakiViewerCamera);
-    g_miyazakiViewerDrawId = SceneDrawList_RegisterArchive(g_miyazakiViewerModel->archive, 4);
+    g_miyazakiViewerDrawId = SceneLights_RegisterArchive(g_miyazakiViewerModel->archive, 4);
     if (g_miyazakiViewerMode == 1) {
         g_miyazakiViewerEye.x = 0.0f;
         g_miyazakiViewerDir.x = 0.0f;
@@ -1091,7 +1091,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
             break;
         }
         if (g_miyazakiViewerCamera && g_miyazakiViewerModel && g_miyazakiViewerCamera->Ready() == 1) {
-            TransparentDraw_SortAndDispatch();
+            SceneLights_SelectNearest();
             g_miyazakiViewerCamera->DebugFlush();
             if (g_miyazakiViewerDrawNormals) g_miyazakiViewerModel->Exec();
             g_miyazakiViewerModel->RenderJObjTree(7);
@@ -1109,10 +1109,10 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
             g_miyazakiViewerModel = 0;
         }
         if (g_miyazakiViewerDrawId >= 0) {
-            TransparentDraw_RemoveByOwner(g_miyazakiViewerDrawId);
+            SceneLights_RemoveByOwner(g_miyazakiViewerDrawId);
             g_miyazakiViewerDrawId = -1;
         }
-        SceneDrawList_Reset();
+        SceneLights_Reset();
         if (g_miyazakiViewerCamera) {
             delete g_miyazakiViewerCamera;
             g_miyazakiViewerCamera = 0;

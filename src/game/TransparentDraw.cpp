@@ -1,25 +1,27 @@
 /*
- * TransparentDraw @ 0x80065990..0x8006609C (.text)
- *
- * Transparent-draw entry registration / destruction / sort-and-dispatch.
- * A global slot table (g_transparentDrawSlots, 32 slots of 0x14 bytes in .bss) holds
- * registered entries; SortAndDispatch links their draw objects into a chain
- * (head in g_transparentDrawHead) ordered by squared XZ camera distance.
+ * The scene light pool, 0x80065990..0x8006609C (the file name is an old
+ * guess; SceneDrawList.cpp holds the rest). A slot table
+ * (g_sceneLightSlots, 32 slots of 0x14 bytes in .bss) holds the lights
+ * that SceneLights_RegisterArchive copied out of scene archives, each as an
+ * HSD light (SceneLightEntry). Each frame SceneLights_SelectNearest makes
+ * the current HSD lights: the state 0 light (the ambient one), the first
+ * state 1 light, then up to 7 of the state 2-4 lights nearest the camera
+ * in XZ.
  *
  * Functions:
- *   0x80065990 TransparentDraw_InitEntry        (0x1E4)
- *   0x80065B74 TDrawEntry::~TDrawEntry      (0xE8)
- *   0x80065C5C TDrawEntry::TDrawEntry       (0x40)
- *   0x80065C9C TransparentDraw_SortAndDispatch  (0x33C)
- *   0x80065FD8 TransparentDraw_RemoveByOwner    (0xC4)
+ *   0x80065990 SceneLightEntry_Init        (0x1E4)
+ *   0x80065B74 SceneLightEntry::~SceneLightEntry      (0xE8)
+ *   0x80065C5C SceneLightEntry::SceneLightEntry       (0x40)
+ *   0x80065C9C SceneLights_SelectNearest  (0x33C)
+ *   0x80065FD8 SceneLights_RemoveByOwner    (0xC4)
  */
 
 #include "game/TransparentDraw.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"
 #include "game/Scene3D.h"
-#include "game/types/TDrawEntry.h"
-#include "game/types/TDrawSlot.h"
+#include "game/types/SceneLightEntry.h"
+#include "game/types/SceneLightSlot.h"
 #include "game/types/operator_new.h"
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
@@ -28,15 +30,15 @@ extern "C" {
 
 /* slot table row (0x14 bytes) */
 
-extern unsigned char g_transparentDrawActive;  /* .sbss: transparent draw system active */
-extern TDrawObj *g_transparentDrawHead;      /* .sbss: draw chain head */
-extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
+extern unsigned char g_sceneLightsActive;  /* .sbss: the pool is set up (SceneLights_Init) */
+extern SceneLightObj *g_sceneLightsHead;      /* .sbss: head of the current light chain */
+extern SceneLightSlot g_sceneLightSlots[32];  /* .bss: slot table */
 
-/* sysdolphin/baselib/lobj.h returns struct HSD_LObj *; this unit keeps the light as its TDrawObj view */
-extern TDrawObj *HSD_LObjLoadDesc(void *);
-/* see HSD_LObjLoadDesc: lobj.h takes void * / struct HSD_LObj *, this unit its TDrawObj view */
+/* sysdolphin/baselib/lobj.h returns struct HSD_LObj *; this unit keeps the light as its SceneLightObj view */
+extern SceneLightObj *HSD_LObjLoadDesc(void *);
+/* see HSD_LObjLoadDesc: lobj.h takes void * / struct HSD_LObj *, this unit its SceneLightObj view */
 extern void HSD_LObjDeleteCurrentAll(int);
-extern void HSD_LObjAddCurrent(TDrawObj *);
+extern void HSD_LObjAddCurrent(SceneLightObj *);
 
 
 /* Light types (HSD LOBJ_TYPE_MASK). */
@@ -46,10 +48,10 @@ enum { TDRAW_LIGHT_INFINITE = 1, TDRAW_LIGHT_POINT = 2, TDRAW_LIGHT_SPOT = 3 };
  * (object.h / class.h). */
 } /* extern "C" */
 
-int TransparentDraw_RemoveByOwner(int owner) {
+int SceneLights_RemoveByOwner(int owner) {
     int i;
 
-    if (g_transparentDrawActive == 0) {
+    if (g_sceneLightsActive == 0) {
         return 0;
     }
     if (owner == -1) {
@@ -57,33 +59,33 @@ int TransparentDraw_RemoveByOwner(int owner) {
     }
 
     for (i = 0; i < 32; i++) {
-        if (owner == g_transparentDrawSlots[i].owner && g_transparentDrawSlots[i].owner != -1) {
-            g_transparentDrawSlots[i].owner = -1;
-            g_transparentDrawSlots[i].state = 5;
+        if (owner == g_sceneLightSlots[i].owner && g_sceneLightSlots[i].owner != -1) {
+            g_sceneLightSlots[i].owner = -1;
+            g_sceneLightSlots[i].state = 5;
         }
     }
     return 1;
 }
 
-int TransparentDraw_SortAndDispatch() {
-    TDrawObj *chain;
+int SceneLights_SelectNearest() {
+    SceneLightObj *chain;
     int i;
     float mtx[3][4];
     Vec cam;
     Vec v;
 
-    if (g_transparentDrawActive == 0) {
+    if (g_sceneLightsActive == 0) {
         return 0;
     }
 
-    g_transparentDrawHead = 0;
+    g_sceneLightsHead = 0;
 
     {
         int n;
         for (n = 0; n < 32; n++) {
-            if (g_transparentDrawSlots[n].owner != -1 && g_transparentDrawSlots[n].state == 0) {
-                g_transparentDrawHead = g_transparentDrawSlots[n].entry->handle;
-                chain = g_transparentDrawHead;
+            if (g_sceneLightSlots[n].owner != -1 && g_sceneLightSlots[n].state == 0) {
+                g_sceneLightsHead = g_sceneLightSlots[n].entry->handle;
+                chain = g_sceneLightsHead;
                 break;
             }
         }
@@ -91,7 +93,7 @@ int TransparentDraw_SortAndDispatch() {
 
     HSD_LObjDeleteCurrentAll(0);
 
-    if (g_transparentDrawHead == 0) {
+    if (g_sceneLightsHead == 0) {
         return 0;
     }
 
@@ -102,33 +104,33 @@ int TransparentDraw_SortAndDispatch() {
     GetCourseScene3D()->GetEyePosition(&cam);
 
     for (i = 0; i < 32; i++) {
-        TDrawPos *pos;
-        if (g_transparentDrawSlots[i].owner != -1 &&
-            (pos = g_transparentDrawSlots[i].entry->handle->pos) != 0) {
+        SceneLightPos *pos;
+        if (g_sceneLightSlots[i].owner != -1 &&
+            (pos = g_sceneLightSlots[i].entry->handle->pos) != 0) {
             v.x = pos->x - cam.x;
             v.y = 0.0f;
             v.z = pos->z - cam.z;
             PSMTXMultVec(mtx, &v, &v);
-            g_transparentDrawSlots[i].dist = v.x * v.x + v.z * v.z;
-            g_transparentDrawSlots[i].rank = 0;
+            g_sceneLightSlots[i].dist = v.x * v.x + v.z * v.z;
+            g_sceneLightSlots[i].rank = 0;
         } else {
-            g_transparentDrawSlots[i].rank = -1;
+            g_sceneLightSlots[i].rank = -1;
         }
     }
 
     {
         int k;
         for (k = 0; k < 31; k++) {
-            TDrawSlot *a = &g_transparentDrawSlots[k];
+            SceneLightSlot *a = &g_sceneLightSlots[k];
             if (a->rank != -1) {
                 if (a->state == 2 || a->state == 3 || a->state == 4) {
                     int j;
                     for (j = k + 1; j < 32; j++) {
-                        if (g_transparentDrawSlots[j].rank != -1) {
-                            if (a->dist > g_transparentDrawSlots[j].dist) {
+                        if (g_sceneLightSlots[j].rank != -1) {
+                            if (a->dist > g_sceneLightSlots[j].dist) {
                                 a->rank = a->rank + 1;
                             } else {
-                                g_transparentDrawSlots[j].rank = g_transparentDrawSlots[j].rank + 1;
+                                g_sceneLightSlots[j].rank = g_sceneLightSlots[j].rank + 1;
                             }
                         }
                     }
@@ -140,9 +142,9 @@ int TransparentDraw_SortAndDispatch() {
     }
 
     for (i = 0; i < 32; i++) {
-        if (g_transparentDrawSlots[i].owner != -1 && g_transparentDrawSlots[i].state == 1) {
-            chain->next = g_transparentDrawSlots[i].entry->handle;
-            chain = g_transparentDrawSlots[i].entry->handle;
+        if (g_sceneLightSlots[i].owner != -1 && g_sceneLightSlots[i].state == 1) {
+            chain->next = g_sceneLightSlots[i].entry->handle;
+            chain = g_sceneLightSlots[i].entry->handle;
             break;
         }
     }
@@ -155,10 +157,10 @@ int TransparentDraw_SortAndDispatch() {
                 break;
             }
             for (i = 0; i < 32; i++) {
-                if (g_transparentDrawSlots[i].owner != -1 && order == g_transparentDrawSlots[i].rank) {
+                if (g_sceneLightSlots[i].owner != -1 && order == g_sceneLightSlots[i].rank) {
                     count++;
-                    chain->next = g_transparentDrawSlots[i].entry->handle;
-                    chain = g_transparentDrawSlots[i].entry->handle;
+                    chain->next = g_sceneLightSlots[i].entry->handle;
+                    chain = g_sceneLightSlots[i].entry->handle;
                     break;
                 }
             }
@@ -166,11 +168,11 @@ int TransparentDraw_SortAndDispatch() {
     }
 
     chain->next = 0;
-    HSD_LObjAddCurrent(g_transparentDrawHead);
+    HSD_LObjAddCurrent(g_sceneLightsHead);
     return 1;
 }
 
-TDrawEntry::TDrawEntry() {
+SceneLightEntry::SceneLightEntry() {
     handle = 0;
     desc.class_name = 0;
     desc.next = 0;
@@ -185,7 +187,7 @@ TDrawEntry::TDrawEntry() {
     desc.u.data = 0;
 }
 
-static inline int TDraw_RefDec(TDrawObj *obj) {
+static inline int SceneLight_RefDec(SceneLightObj *obj) {
     unsigned char unreferenced;
     if ((unreferenced = (obj->refcount == (unsigned short)0xFFFF))) {
         return unreferenced;
@@ -193,28 +195,28 @@ static inline int TDraw_RefDec(TDrawObj *obj) {
     return obj->refcount-- == 0;
 }
 
-static inline void TDraw_Delete(TDrawObj *obj) {
+static inline void SceneLight_Delete(SceneLightObj *obj) {
     if (obj != 0) {
         obj->vt->fn30(obj);
         obj->vt->fn34(obj);
     }
 }
 
-static inline void TDraw_Unref(TDrawObj *obj) {
-    if (obj != 0 && TDraw_RefDec(obj)) {
-        TDraw_Delete(obj);
+static inline void SceneLight_Unref(SceneLightObj *obj) {
+    if (obj != 0 && SceneLight_RefDec(obj)) {
+        SceneLight_Delete(obj);
     }
 }
 
-TDrawEntry::~TDrawEntry() {
+SceneLightEntry::~SceneLightEntry() {
     if (handle != 0) {
         handle->next = 0;
-        TDraw_Unref(handle);
+        SceneLight_Unref(handle);
         handle = 0;
     }
 }
 
-int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
+int SceneLightEntry_Init(SceneLightEntry *self, BuiltinLightDesc *desc) {
     if (self->handle != 0) {
         return 0;
     }

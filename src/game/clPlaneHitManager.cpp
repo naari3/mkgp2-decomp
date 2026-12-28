@@ -69,22 +69,6 @@ unsigned char clPlaneHitManager::RaycastFaces(const Vec *from, const Vec *to, Ve
 
 FaceRaySegment::~FaceRaySegment() {}
 
-static inline void NormalizeFaceVector(Vec3c &v) {
-    float yy = v.y * v.y;
-    float xx = v.x * v.x;
-    float zz = v.z * v.z;
-    float xy = xx + yy;
-    float length = sqrtf(zz + xy);
-    if (length <= 0.0f) {
-        v.x = v.y = v.z = 0.0f;
-    } else {
-        float inv = 1.0f / length;
-        v.x *= inv;
-        v.y *= inv;
-        v.z *= inv;
-    }
-}
-
 static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge, float dx, float dy, float dz) {
     float edgeZ = edge.z, edgeY = edge.y;
     cross.Set(edge.x, edgeY, edgeZ);
@@ -195,7 +179,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     out->x = origin.x + offset.x;
     out->y = origin.y + offset.y;
     out->z = origin.z + offset.z;
-    NormalizeFaceVector(offset);
+    offset.Normalize();
     offset.x *= -2.0f;
     offset.y *= -2.0f;
     offset.z *= -2.0f;
@@ -274,9 +258,6 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     return 0;
 }
 
-static inline void SetVector(Vec3c *v, float x, float y, float z) {
-    v->Set(x, y, z);
-}
 static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
@@ -285,40 +266,18 @@ static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
     out->y = y;
     out->z = z;
 }
-static inline void Normalize(Vec3c *v) {
-    float yy = v->y * v->y;
-    float xx = v->x * v->x;
-    float zz = v->z * v->z;
-    float xy = xx + yy;
-    float len = sqrtf(zz + xy);
-    if (len <= 0.0f) {
-        v->x = v->y = v->z = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
 extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, const SpecialFaceSource *src) {
     Vec3c a, b;
-    SetVector(&a,
-        src->vertices[1].x - src->vertices[0].x,
-        src->vertices[1].y - src->vertices[0].y,
-        src->vertices[1].z - src->vertices[0].z);
-    Normalize(&a);
-    SetVector(&b,
-        src->vertices[2].x - src->vertices[0].x,
-        src->vertices[2].y - src->vertices[0].y,
-        src->vertices[2].z - src->vertices[0].z);
-    Normalize(&b);
+    a.Set(src->vertices[1].x - src->vertices[0].x, src->vertices[1].y - src->vertices[0].y, src->vertices[1].z - src->vertices[0].z);
+    a.Normalize();
+    b.Set(src->vertices[2].x - src->vertices[0].x, src->vertices[2].y - src->vertices[0].y, src->vertices[2].z - src->vertices[0].z);
+    b.Normalize();
     CrossVector(&b, &a, &b);
     self->normal = b;
     self->distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
     for (int i = 0; i < src->count; i++) {
         int next = (i + 1) % src->count;
-        SetVector(&self->edges[i], src->vertices[next].x - src->vertices[i].x,
-                  src->vertices[next].y - src->vertices[i].y, src->vertices[next].z - src->vertices[i].z);
+        self->edges[i].Set(src->vertices[next].x - src->vertices[i].x, src->vertices[next].y - src->vertices[i].y, src->vertices[next].z - src->vertices[i].z);
     }
 }
 

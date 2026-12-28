@@ -181,15 +181,7 @@ inline void ItemStateBlock::Explosion(int idx, const ItemObject *source) { /* 0x
     d.x = vx;
     d.y = vy;
     d.z = vz;
-    mag = sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
-    if (mag <= 0.0f) {
-        d.x = d.y = d.z = 0.0f;
-    } else {
-        float inv = 1.0f / mag;
-        d.x = d.x * inv;
-        d.y = d.y * inv;
-        d.z = d.z * inv;
-    }
+    Car_Vec3Normalize(&d);
     this->damage.get()->TryArmFly(&a, &d, &this->owner->movement->orientation);
     this->owner->ShakeWheel();
     {

@@ -3,12 +3,12 @@
 
 #include "game/InputJumpMode.h"
 
-/* One sample of InputCmd's ring (InputCmd::PushSample): x, y and z are the
- * steering, accelerator and brake, code is passed with them (0 from the
- * karts), live is set when the sample is pushed (ClearSamples clears it). */
+/* One sample of InputCmd's ring (InputCmd::PushSample): the steering,
+ * accelerator and brake; code is passed with them (0 from the karts), live
+ * is set when the sample is pushed (ClearSamples clears it). */
 typedef struct InputCmdSample {
     InputCmdSample();
-    float x, y, z;
+    float steer, accel, brake;
     int code;
     unsigned char live;
     unsigned char pad11[3];
@@ -35,7 +35,7 @@ typedef struct InputCmd {
     int DetectGesturePattern();
     void ClearSamples();
     void TickAndDetectAndClear();
-    void PushSample(int code, float x, float y, float z);
+    void PushSample(int code, float steer, float accel, float brake);
     void SetCooldown(int cooldown);
     unsigned char GetDetectedFlag();
 } InputCmd;

@@ -542,7 +542,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     if (self->kind == ITEM_RAI_UN) {
         if (sub->seCh < 0) {
             if (sub->seLoop != 0) {
-                sub->seCh = SoundMgr_CountActiveSEInstances(0x92);
+                sub->seCh = SoundMgr_FindFreeSEChannel(0x92);
                 if (sub->seCh >= 0) {
                     SoundMgr_PlaySE_Positional(0x92, self->position, sub->seCh);
                 }
@@ -554,7 +554,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     if (self->kind == ITEM_AMA_GUMO) {
         if (sub->seCh < 0) {
             if (sub->seLoop != 0) {
-                sub->seCh = SoundMgr_CountActiveSEInstances(0x9B);
+                sub->seCh = SoundMgr_FindFreeSEChannel(0x9B);
                 if (sub->seCh >= 0) {
                     SoundMgr_PlaySE_Positional(0x9B, self->position, sub->seCh);
                 }

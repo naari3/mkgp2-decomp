@@ -9,7 +9,7 @@
  */
 #include "game/Clamp.h"
 #include "game/types/clPlayCamera.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/math_fns.h"
 #include "game/kartmove/KartMatrix.h"
 #include "game/types/Vec3c.h"
 #include "game/KartMovement.h"
@@ -28,7 +28,7 @@
 #include "game/types/HSD_CObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/PCCourseCamEntry.h"
-#include "game/types/Mtx44S.h"
+#include "game/types/Matrix44.h"
 #include "game/types/Mtx34Orthonormalize.h"
 
 /* .rodata 0x802EE320..0x802EE50B: play camera tables */
@@ -125,7 +125,7 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
 };
 
 float SB_Radians(float degrees);
-void Mtx44S_RotY180(Mtx44S *m);
+void Mtx44S_RotY180(Matrix44 *m);
 float SB_FadeAngle(float t);
 
 static inline void Mtx44_Identity(float *m) {
@@ -193,29 +193,24 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
 /* The deleting destructor: the view matrix buffer is a PlayCamMtxBuf. */
 clPlayCamera::~clPlayCamera() {}
 
-/* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
-static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
-    Mtx44S rot;
+static inline void Mtx44S_RotY(Matrix44 *dst, float deg) {
+    Matrix44 rot;
     float c;
     float s;
-    int i;
 
-    for (i = 0; i < 16; i++) {
-        rot.v[i] = 0.0f;
-    }
-    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
+    rot.Init();
     c = cosf(0.017453292519943295 * deg);
     s = sinf(0.017453292519943295 * deg);
     rot.v[0] = c;
     rot.v[8] = s;
     rot.v[10] = c;
     rot.v[2] = -s;
-    Mtx44S_Mul(&rot, &rot, dst);
+    rot *= *dst;
     *dst = rot;
 }
 
 void clPlayCamera::RotateByYaw(float yaw) {
-    Mtx44S_RotY((Mtx44S *)view.m, yaw);
+    Mtx44S_RotY((Matrix44 *)view.m, yaw);
 }
 
 void clPlayCamera::BeginBoostScale() {
@@ -350,8 +345,8 @@ static inline double SB_fabsd(double x) {
     return __fabs(x);
 }
 
-static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
-    Mtx44S rot;
+static inline void Mtx44S_RotX(Matrix44 *dst, float deg) {
+    Matrix44 rot;
     float rad;
     float c;
     float s;
@@ -368,7 +363,7 @@ static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
     rot.v[6] = s;
     rot.v[5] = c;
     rot.v[9] = -s;
-    Mtx44S_Mul(&rot, &rot, dst);
+    rot *= *dst;
     *dst = rot;
 }
 
@@ -469,7 +464,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
             hi = FadedDistance(lo, hi);
             {
-                Mtx44S m;
+                Matrix44 m;
                 float out[3][4];
                 int i;
                 for (i = 0; i < 16; i++) {
@@ -512,8 +507,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 courseCamWeight = 0.0f;
             }
             {
-                Mtx44S m;
-                Mtx44S m2;
+                Matrix44 m;
+                Matrix44 m2;
                 float out[3][4];
                 float dx;
                 float dz;
@@ -601,6 +596,13 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
     return hi;
 }
 
+/* Four small functions whose constants stand between those of SetHoldMode
+ * and of Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f, 90.0f).
+ * Mtx44S_RotY180 and SB_FadeAngle are used above.
+ * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
+ * generated at these two places, but the functions that did it are gone from
+ * the binary; using these two in the constructor and in Tick changes the
+ * code there, so the originals looked different. */
 float SB_FadeAngle(float t) {
     return 90.0f * t;
 }
@@ -609,18 +611,10 @@ float SB_Zoom(float sat) {
     return 15.0f * sat;
 }
 
-void Mtx44S_RotY180(Mtx44S *m) {
+void Mtx44S_RotY180(Matrix44 *m) {
     Mtx44S_RotY(m, 180.0f);
 }
 
-/* Four more functions that only leave their constants behind, between the
- * ones of SetHoldMode and of
- * Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
- * 90.0f). Mtx44S_RotY180 and SB_FadeAngle are used below.
- * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
- * generated at these two places, but the functions that did it are gone from
- * the binary; using these two in the constructor and in Tick changes the
- * code there, so the originals looked different. */
 float SB_YawFlipped(float yaw) {
     return 180.0f + yaw;
 }
@@ -634,17 +628,7 @@ void clPlayCamera::SetHoldMode(int value) {
     GetCourseScene3D()->GetEyePosition(&cam);
     SetVec(&camPos, cam.x, cam.y, cam.z);
     SetVec(&axis, src->matrixD8.v[8], 0.0f, src->matrixD8.v[10]);
-    len = sqrtf(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z);
-    if (len <= 0.0f) {
-        axis.z = 0.0f;
-        axis.y = 0.0f;
-        axis.x = 0.0f;
-    } else {
-        inv = 1.0f / len;
-        axis.x *= inv;
-        axis.y *= inv;
-        axis.z *= inv;
-    }
+    Car_Vec3Normalize(&axis);
     unused94 = 0.0f;
 }
 

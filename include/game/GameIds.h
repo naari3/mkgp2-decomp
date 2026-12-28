@@ -246,7 +246,8 @@ enum GameSprite {
     RES_POP_HIT_THE_RIVAL_E = 0xD77,
     /* tpl2_cp_001.tpl: race HUD. */
     RES_CP_LAP = 0xB3B,
-    RES_CP_LAP_1 = 0xB3C,
+    RES_CP_LAP_1 = 0xB3C,     /* the current lap's digits 1..9 follow LAP: RES_CP_LAP + lap */
+    RES_CP_LAP_TOTAL_0 = 0xB44, /* the lap count's digits: RES_CP_LAP_TOTAL_0 + laps */
     RES_CP_COINS = 0xB73,
     RES_CP_COIN_ICON = 0xB74,
     RES_CP_DEMO_PRIZE = 0xBFF,

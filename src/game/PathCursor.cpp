@@ -6,10 +6,6 @@
 #include "game/clLineManager.h"
 #include "game/types/operator_new.h"
 #include "game/types/PathCursor.h"
-extern "C" {
-class clLineManager;
-} /* extern "C" */
-
 static float PathCursor_Sqrt(float x);
 
 /* Start the cursor on the path with the given key. */
@@ -65,6 +61,9 @@ static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, 
     return WaypointDistance(p, x, y, z);
 }
 
+/* The waypoint nearest (x, y, z) closer than maxDist, or -1. outDist gets
+ * the distance to the waypoint four ahead of the cursor, which this search
+ * leaves where it was. */
 int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {
     int i;
     int saved;
@@ -123,6 +122,10 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     return dist * dot;
 }
 
+/* The first waypoint, `from` to `to` steps past `start`, that the point
+ * (x, z) has not passed yet, judged along the segment from the waypoint
+ * before it; outDist gets how far short of that waypoint the point is.
+ * -1 if none. */
 int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, float z, float *outDist) {
     int best;
     int saved;

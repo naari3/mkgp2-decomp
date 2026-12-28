@@ -57,7 +57,7 @@ void Item_Tick_PumpShot(struct ItemObject *self);
 void Item_Tick_RarryX(struct ItemObject *self);
 void Item_Tick_SealMissile(struct ItemObject *self);
 void Item_Tick_SuperStar(struct ItemObject *self);
-void Item_Tick_SwarmCloud(struct ItemObject *self);
+void Item_Tick_SmokeCloud(struct ItemObject *self);
 void Item_Tick_TibikkoGusuri(struct ItemObject *self);
 void Item_Tick_Triple(struct ItemObject *self);
 void Item_Tick_Unibo(struct ItemObject *self);

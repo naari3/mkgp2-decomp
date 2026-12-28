@@ -36,7 +36,7 @@ struct KartAudioChannel {
     KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx);
     ~KartAudioChannel();
 
-    void PlayThrowConfirmSE(int itemId);
+    void PlayItemConfirmSE(int itemId);
     void PlayHitConfirmSE(int itemId);
     void StopSEByItemId(int itemId);
     unsigned char IsVoicedItem(int id);

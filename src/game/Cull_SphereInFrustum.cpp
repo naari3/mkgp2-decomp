@@ -169,15 +169,8 @@ extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, 
     }
 }
 
-static inline HSD_PObj *DObjPObj(HSD_DObj *d) {
-    return d != 0 ? d->pobj : 0;
-}
-
-static inline HSD_PObj *PObjNext(HSD_PObj *p) {
-    return p != 0 ? p->next : 0;
-}
-
 #include "game/DObjNav.h"
+#include "game/PObjNav.h"
 
 extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
@@ -190,7 +183,7 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 
         for (jobj = root; jobj; jobj = next) {
             for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = HSD_DObjGetNext(dobj)) {
-                for (HSD_PObj *pobj = DObjPObj(dobj); pobj; pobj = PObjNext(pobj)) {
+                for (HSD_PObj *pobj = HSD_DObjGetPObj(dobj); pobj; pobj = HSD_PObjGetNext(pobj)) {
                     if (DList_GetWorldQuad(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
                         Occluder *o = new Occluder(&v[0], &v[1], &v[2], &v[3]);
                         Occluder *p;

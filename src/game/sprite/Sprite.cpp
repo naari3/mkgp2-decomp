@@ -3,7 +3,8 @@
  * their resources). */
 extern "C" {
 #include "game/sprite/Sprite.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 #include "game/clRom.h"
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"

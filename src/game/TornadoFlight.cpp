@@ -245,7 +245,7 @@ void Tornado_FlightTick(ItemObject *self) {
 
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (sub->common.rollSeCh < 0) {
-        sub->common.rollSeCh = SoundMgr_CountActiveSEInstances(0x82);
+        sub->common.rollSeCh = SoundMgr_FindFreeSEChannel(0x82);
         if (sub->common.rollSeCh >= 0) {
             SoundMgr_PlaySE_Positional(0x82, self->position, sub->common.rollSeCh);
         }

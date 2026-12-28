@@ -1608,7 +1608,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
     } else if (defeated != 0) {
         if (defeatDemo->scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-            TransparentDraw_SortAndDispatch();
+            SceneLights_SelectNearest();
             defeatDemo->scene->DebugFlush();
             SceneFog_Apply();
             demo = defeatDemo;
@@ -1678,7 +1678,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
 extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
     if (self->defeatDemo->scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
-        TransparentDraw_SortAndDispatch();
+        SceneLights_SelectNearest();
         self->defeatDemo->scene->DebugFlush();
         SceneFog_Apply();
         self->demoVfx->Draw();

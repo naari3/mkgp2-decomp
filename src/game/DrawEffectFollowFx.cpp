@@ -19,7 +19,7 @@
 #include "game/Item.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 
 /* g_effectModelTable rows of the shell pieces, it_a_00_green_shell_piece1..5.dat
  * and it_a_05_gold_shell_piece1..5.dat; Effect_ShellShard_Update picks one of
@@ -488,7 +488,7 @@ void Effect_BossGaraga_Update(DrawEffect *effect) {
         return;
     }
     if (effect->work.flags[0] < 0) {
-        effect->work.flags[0] = SoundMgr_CountActiveSEInstances(0xC2);
+        effect->work.flags[0] = SoundMgr_FindFreeSEChannel(0xC2);
         if (effect->work.flags[0] >= 0) {
             SoundMgr_PlaySE_Positional(0xC2, effect->pos, effect->work.flags[0]);
         }
