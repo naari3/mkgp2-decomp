@@ -459,11 +459,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     st->start.Set(*pose);
     st->mtx.Set(*pose);
     st->timer = 0x3C;
-    float x, y, z;
-    z = st->start.v[14];
-    y = st->start.v[13];
-    x = st->start.v[12];
-    st->base.Set(x, y, z);
+    st->base.Set(st->start.m[3][0], st->start.m[3][1], st->start.m[3][2]);
     st->owner->kart->physicsOn = 0;
     return 1;
 }
@@ -547,11 +543,7 @@ int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int
     spin->start.Set(*pose);
     spin->mtx.Set(*pose);
     spin->timer = duration;
-    float x, y, z;
-    z = spin->start.v[14];
-    y = spin->start.v[13];
-    x = spin->start.v[12];
-    spin->pos.Set(x, y, z);
+    spin->pos.Set(spin->start.m[3][0], spin->start.m[3][1], spin->start.m[3][2]);
     spin->owner->kart->physicsOn = 0;
     spin->item = item;
     (spin->owner->kart->GetDriver()->itemBus)->OrMask(ITEMFX_SPIN);
