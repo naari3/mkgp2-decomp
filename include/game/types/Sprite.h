@@ -30,8 +30,10 @@ struct Sprite {
     void SetLayer(int l) { layer = l; }
     void SetAlpha(float a) { alpha = a; }
     void SetScaleY(float sy) { scaleY = sy; }
-    void SetAnimParam(short key, short value);
     /* Members defined in game/sprite/Sprite.cpp. */
+    /* Replaces the first parameter of the sprite's file equal to key with
+     * value: 1 if one was found, 0 if not or without a file. */
+    int SetAnimParam(short key, short value);
     const char * GetName();
     unsigned char IsPlaying();
     float GetLength();
