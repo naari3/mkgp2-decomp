@@ -366,6 +366,8 @@ static inline int PcbConn_GetCloseCount(const TCPConn *conn)
     return conn->closeCount;
 }
 
+/* Debug overlay: the link listener's state; per cabinet its connections,
+ * role, step and queued input frames; and the disc read times. */
 void DebugOverlay_DumpPcbState(void)
 {
     PcbListener *listener;
@@ -415,7 +417,7 @@ void DebugOverlay_DumpPcbState(void)
     OverlayText(1, 0, 8, "ROM READ MAX  : %f sec", DVDLoad_GetMaxReadSec());
 }
 
-/* Takes the host's course choice (message 4). */
+/* Takes the host's course choice (PCBMSG_HOST_SNAPSHOT). */
 int SyncSlot_ApplyCourseChoice(void) {
     CourseSelectEntry *entry = GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
     SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.reverse);

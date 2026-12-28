@@ -367,6 +367,10 @@ static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z)
     return grid;
 }
 
+/* The ground under pos (above or below it): the first collision triangle of
+ * pos's grid cell that pos lies over gives the height of its plane at pos's
+ * x and z, its normal and its attribute. 0 outside the grid or with no
+ * triangle there. */
 extern "C" unsigned char Terrain_GetGroundHeight(Vec *pos, float *outHeight, Vec *outNormal, unsigned int *outAttr)
 {
     ScopedTimer timer(METRIC_GRCHK);
