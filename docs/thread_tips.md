@@ -15681,6 +15681,14 @@ at a time and then all together. What is left as a private helper:
 - `KartMovement::ForceNormalize`: `Vec3c::Normalize` returns the length, which
   changes 4 words where nobody uses it.
 - A `Vec` local must become a `Vec3c` first; many do without any change in code.
+- **Copying a matrix: `Matrix44::Set`.** `previous.Set(movement->orientation)` in
+  car.cpp replaced a pointer local, a loop and a mode read in a chosen place.
+- **A const local instead of a no-op cast.** `long cup = g_cupId;` and
+  `(BackupData *)&g_backupData` were there to keep a value in a register of its
+  own; `const int cup = g_cupId;` and `BackupData *const calibration =
+  &g_backupData;` do the same and say so.
+- Locals loaded in a chosen order (`z = ..; y = ..; x = ..; pos.Set(x, y, z);`)
+  are often just `pos.Set(m[3][0], m[3][1], m[3][2]);`.
 
 The tables of random numbers have one pair of readers,
 `NextRand64(int &index)` and `NextRand48` in miyazakishare/DListUtil.h. The

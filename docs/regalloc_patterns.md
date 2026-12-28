@@ -4177,6 +4177,8 @@ Two marked fakematches in `game/auto_ONKARTHIT_block.c` (now `game/car.cpp`) wer
 
 **Natural form.** Each block is its own local, and it is written and read through a pointer local: `float prev[16]; float *mp = prev; for (i = 0; i < 16; i++) mp[i] = mv->mtx[i];`. A local whose address is only held by a pointer local (a) keeps its stores even when nothing reads them, and (b) is not in the worst-case set, so loads through other pointers run ahead of its stores. The same thing kept the kart position slots in section 130, item 4. In a non-inlined function the earlier-declared array gets the higher stack offset.
 
+**Since 12-28** the matrix copy in PerFrameStep is simply `Matrix44 previous; previous.Set(movement->orientation);`: the shared member function with its loop gives the pointer local by itself (its `this`), and nothing around it needs a chosen order any more. Try the shared class first; a pointer local by hand is only the fallback.
+
 **Sign to look for:** a copy into a local that needs named temporaries to get "N loads first"; locals that only stay in memory when packed into one struct or marked volatile; a struct of unrelated float blocks.
 
 **Bookkeeping.** Adding or removing locals renumbers the unit's `@N` symbols: `tools/extab_renumber.py SRC --write`, then check the data keys by hand (`objdump -t` of the object, the `@N` in .data/.rodata). `--write` can put an extab name on a key that a data rename used (here `@3120`): re-add the data name under its new number.
