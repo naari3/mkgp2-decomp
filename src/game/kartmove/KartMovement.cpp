@@ -1003,47 +1003,12 @@ void KartMovement::AddHorizontalImpulse(const Vec *input) {
 
 /* ---- KartMovement::PitchUpAndLift ---- */
 
-static inline void SetRotation(Matrix44 *m, float m00, float m10, float m20,
-                               float m01, float m11, float m21,
-                               float m02, float m12, float m22) {
-    m->m[0][0] = m00; m->m[1][0] = m10; m->m[2][0] = m20;
-    m->m[0][1] = m01; m->m[1][1] = m11; m->m[2][1] = m21;
-    m->m[0][2] = m02; m->m[1][2] = m12; m->m[2][2] = m22;
-}
-
-static inline void QuatMatrix(Matrix44 *m, Quatc *q) {
-    float xx = q->x*q->x;
-    float yy = q->y*q->y;
-    float zz = q->z*q->z;
-    float xy = q->x*q->y;
-    float xz = q->x*q->z;
-    float yz = q->y*q->z;
-    float wx = q->w*q->x;
-    float wy = q->w*q->y;
-    float wz = q->w*q->z;
-    SetRotation(m, 1.0f - 2.0f*(yy+zz),
-                2.0f*(xy-wz), 2.0f*(xz+wy),
-                2.0f*(xy+wz), 1.0f - 2.0f*(xx+zz),
-                2.0f*(yz-wx), 2.0f*(xz-wy),
-                2.0f*(yz+wx), 1.0f - 2.0f*(xx+yy));
-}
-
-static inline void SetAxisAngle(Quatc *q, const float *axis, float angle) {
-    float z = axis[2];
-    float y = axis[1];
-    float x = axis[0];
-    float half = 0.5f * angle;
-    float s = sinf(half);
-    q->x = x*s; q->y = y*s; q->z = z*s;
-    q->w = cosf(half);
-}
-
 void KartMovement::PitchUpAndLift(float, float, float) {
     Matrix44 rotation;
     Quatc q;
     rotation.Identity();
-    SetAxisAngle(&q, this->orientation.m[0], 1.0f);
-    QuatMatrix(&rotation, &q);
+    q.SetAxisAngle(*(Vec *)this->orientation.m[0], 1.0f);
+    rotation.SetRotation(q);
     Vec position;
     position.x = this->orientation.m[3][0];
     position.y = 50.0f + this->orientation.m[3][1];

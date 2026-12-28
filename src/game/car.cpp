@@ -744,74 +744,6 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
         }
     }
 }
-static inline void CmuQuatAxisAngle(Quatc *q, const Vec3c *axis, float angle) {
-    float half = 0.5f * angle;
-    float az = axis->z;
-    float ay = axis->y;
-    float ax = axis->x;
-    float s = sinf(half);
-    q->x = ax * s;
-    q->y = ay * s;
-    q->z = az * s;
-    q->w = cosf(half);
-}
-
-/* Quaternion to matrix (docs/regalloc_patterns.md sections 124 and 129):
- * - the zero loop comes first: `q->w` is then read in another block than the
- *   one that stored it, and the forwarded load stays `frsp w, c`;
- * - nine products declared in the textbook order, then the diagonal as one
- *   chained assignment (stores 15, 10, 5, 0), then nine plain assignments.
- *   The seven sums are unnamed: their registers follow the statement order,
- *   and the order of the adds in the binary is the scheduler's second pass. */
-static inline void CmuMtxFromQuat(Matrix44 *m, const Quatc *q) {
-    int i;
-    for (i = 0; i < 16; i++) {
-        m->v[i] = 0.0f;
-    }
-    float xx = q->x * q->x;
-    float yy = q->y * q->y;
-    float zz = q->z * q->z;
-    float xy = q->x * q->y;
-    float xz = q->x * q->z;
-    float yz = q->y * q->z;
-    float wx = q->w * q->x;
-    float wy = q->w * q->y;
-    float wz = q->w * q->z;
-    m->v[0] = m->v[5] = m->v[10] = m->v[15] = 1.0f;
-    m->v[0] = 1.0f - 2.0f * (yy + zz);
-    m->v[4] = 2.0f * (xy - wz);
-    m->v[8] = 2.0f * (xz + wy);
-    m->v[1] = 2.0f * (xy + wz);
-    m->v[5] = 1.0f - 2.0f * (xx + zz);
-    m->v[9] = 2.0f * (yz - wx);
-    m->v[2] = 2.0f * (xz - wy);
-    m->v[6] = 2.0f * (yz + wx);
-    m->v[10] = 1.0f - 2.0f * (xx + yy);
-}
-
-static inline void CmuMtxMul(Matrix44 *a, const Matrix44 *b, float *t, const float *row) {
-    const float *column;
-    float *output = t;
-    const float *right = b->v;
-    int n = 0;
-    int i;
-    int j;
-    for (i = 0; i < 4; i++) {
-        column = right;
-        for (j = 0; j < 4; j++, column++) {
-            float value = row[0] * column[0];
-            value += row[1] * column[4];
-            value += row[2] * column[8];
-            value += row[3] * column[12];
-            output[n + j] = value;
-        }
-        row += 4;
-        n += 4;
-    }
-    for (i = 0; i < 16; ++i) {
-        a->v[i] = t[i];
-    }
-}
 /* RunCollisionSweep is inline: it is generated right behind MainUpdate, its
  * first user, as in the target's exception tables. */
 #include "src/game/car_clCollPlayer.inc"
@@ -878,27 +810,6 @@ static inline void Car_ApplyWaitingItem(clCarObject *self, ItemEffectBus *bus, i
     case 2:
         break;
     }
-}
-
-/* Copies the kart's previous orientation; returns the first row. */
-static inline const float *CmuMtxCopyPrevious(Matrix44 *m, const KartMovement *movement) {
-    m->v[0] = movement->previous.m[0][0];
-    m->v[1] = movement->previous.m[0][1];
-    m->v[2] = movement->previous.m[0][2];
-    m->v[3] = movement->previous.m[0][3];
-    m->v[4] = movement->previous.m[1][0];
-    m->v[5] = movement->previous.m[1][1];
-    m->v[6] = movement->previous.m[1][2];
-    m->v[7] = movement->previous.m[1][3];
-    m->v[8] = movement->previous.m[2][0];
-    m->v[9] = movement->previous.m[2][1];
-    m->v[10] = movement->previous.m[2][2];
-    m->v[11] = movement->previous.m[2][3];
-    m->v[12] = movement->previous.m[3][0];
-    m->v[13] = movement->previous.m[3][1];
-    m->v[14] = movement->previous.m[3][2];
-    m->v[15] = movement->previous.m[3][3];
-    return m->v;
 }
 
 /* ~clCarObject: the members' AIOwn holders and the two bases are destroyed
@@ -1375,9 +1286,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         /* Tilted by more than 45 degrees: turn the kart back upright, five
          * degrees a frame. */
         Matrix44 orientation;
-        Matrix44 step;
-        float product[16];
-        const float *row = CmuMtxCopyPrevious(&orientation, this->movement.p);
+        orientation.Set(this->movement->previous);
         if (orientation.v[5] < cosf(0.7853981852531433)) {
             Vec3c up;
             Vec3c kartUp;
@@ -1388,9 +1297,11 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             PfsVecCross(&axis, &kartUp, &up);
             axis.Normalize();
             Quatc rotation;
-            CmuQuatAxisAngle(&rotation, &axis, 0.08726646f);
-            CmuMtxFromQuat(&step, &rotation);
-            CmuMtxMul(&orientation, &step, product, row);
+            rotation.SetAxisAngle(axis, 0.08726646f);
+            Matrix44 step;
+            step.Init();
+            step.SetRotation(rotation);
+            orientation *= step;
             this->movement.p->SetRotation(orientation.v);
         }
         break;

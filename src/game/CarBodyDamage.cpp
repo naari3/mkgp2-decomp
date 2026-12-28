@@ -542,42 +542,6 @@ void nsCarBodyDamage::clFlyDamage::Init() {
     owner->kart->SetMaxFallSpeed(35.0f);
 }
 
-static inline float HalfCos() {
-    float half = 0.08975979f;
-    return cosf(half);
-}
-
-static inline void AxisAngle(Quatc *q, float x, float y, float z) {
-    float half = 0.08975979f;
-    float sine = sinf(half);
-    q->x = x * sine;
-    q->y = y * sine;
-    q->z = z * sine;
-}
-
-static inline void QuaternionMatrix(FxMatrix *m, const Quatc *q) {
-    // Round the component products before combining matrix entries.
-    float xx = q->x * q->x;
-    float yy = q->y * q->y;
-    float zz = q->z * q->z;
-    float xy = q->x * q->y;
-    float xz = q->x * q->z;
-    float yz = q->y * q->z;
-    float wx = q->w * q->x;
-    float wy = q->w * q->y;
-    float wz = q->w * q->z;
-    float two = 2.0f, one = 1.0f;
-    m->m[0][0] = one - two * (yy + zz);
-    m->m[1][0] = two * (xy - wz);
-    m->m[2][0] = two * (xz + wy);
-    m->m[0][1] = two * (xy + wz);
-    m->m[1][1] = one - two * (xx + zz);
-    m->m[2][1] = two * (yz - wx);
-    m->m[0][2] = two * (xz - wy);
-    m->m[1][2] = two * (yz + wx);
-    m->m[2][2] = one - two * (xx + yy);
-}
-
 extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose) {
     self->Init();
     self->vel=*position;
@@ -604,9 +568,8 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
         self->spin.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
     }
     Quatc q;
-    AxisAngle(&q,self->spin.x,self->spin.y,self->spin.z);
-    q.w=HalfCos();
-    QuaternionMatrix(&self->rot,&q);
+    q.SetAxisAngle(self->spin, 0.17951958f);
+    self->rot.SetRotation(q);
 }
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */

@@ -12,6 +12,16 @@ struct Quatc {
     float x, y, z, w;
     Quatc() { x = y = z = w = 0.0f; }
     ~Quatc() {}
+    void SetAxisAngle(const Vec &axis, float angle)
+    {
+        float half = 0.5f * angle;
+        float az = axis.z, ay = axis.y, ax = axis.x;
+        float s = sinf(half);
+        x = ax * s;
+        y = ay * s;
+        z = az * s;
+        w = cosf(half);
+    }
 };
 #endif
 
@@ -133,6 +143,27 @@ struct Matrix44 {
         m[0][1] = s;
         m[1][1] = c;
         m[1][0] = -s;
+    }
+    void SetRotation(const Quatc &q)
+    {
+        float xx = q.x * q.x;
+        float yy = q.y * q.y;
+        float zz = q.z * q.z;
+        float xy = q.x * q.y;
+        float xz = q.x * q.z;
+        float yz = q.y * q.z;
+        float wx = q.w * q.x;
+        float wy = q.w * q.y;
+        float wz = q.w * q.z;
+        m[0][0] = 1.0f - 2.0f * (yy + zz);
+        m[1][0] = 2.0f * (xy - wz);
+        m[2][0] = 2.0f * (xz + wy);
+        m[0][1] = 2.0f * (xy + wz);
+        m[1][1] = 1.0f - 2.0f * (xx + zz);
+        m[2][1] = 2.0f * (yz - wx);
+        m[0][2] = 2.0f * (xz - wy);
+        m[1][2] = 2.0f * (yz + wx);
+        m[2][2] = 1.0f - 2.0f * (xx + yy);
     }
     static float RowTimesColumn(const float *row, const float *column)
     {
