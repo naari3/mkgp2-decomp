@@ -430,7 +430,9 @@ unsigned char ResCtrl::IsOnScreen() {
     return 1;
 }
 
-#include "src/game/SpriteHandle_lists.inc"
+/* ASSUMED, not in the target: the unit holds the kept copy of ~G2DSprite, so
+ * something in it that the linker dropped destroyed an array of them. */
+void SpriteHandle_FreeSprites(G2DSprite *sprites) { delete[] sprites; }
 
 /* The id a resource id stands for: itself. */
 int SpriteResId_Resolve(int x) { return x; }

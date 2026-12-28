@@ -157,8 +157,6 @@ struct clRom;
 #include "game/clGameMain.h"
 #include "game/CourseTables.h"
 #include "game/clTPLLoad.h"
-/* G2DSprite's constructor, called by name: SprDraw below stands for the class without its destructor */
-void G2DNodeDesc_ctor(void *d);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/CoinSystem.h"
 #include "game/types/clCSModel.h"
@@ -1029,23 +1027,11 @@ struct SprCacheVal {
     TPLHolder *res;
 };
 
-/* A G2DSprite's storage (0x94 bytes). G2DSprite's destructor is out of line
- * in this tree, and the list's erase calls nothing, so this view keeps it
- * out; the copy is G2DSprite's assignment. */
-struct SprDraw {
-    char pad0[0x2C];
-    int drawMode;       /* G2DSprite::drawMode */
-    char pad30[0x94 - 0x30];
-    SprDraw() {}
-    SprDraw(const SprDraw &o) { *(G2DSprite *)this = *(const G2DSprite *)&o; }
-};
-
 /* One queued sprite draw: its texture holder and sprite. */
 struct SprInst {
     TPLHolder *res;
-    SprDraw d;
+    G2DSprite d;
     SprInst(TPLHolder *r) {
-        G2DNodeDesc_ctor(&d);
         res = r;
     }
     ~SprInst();
@@ -1076,7 +1062,7 @@ public:
             G2D_Begin(0);
             e = layers[layer].end();
             for (n = layers[layer].begin(); n != e; ++n) {
-                n->res->DrawAtZ((G2DSprite *)&n->d, -1.0f);
+                n->res->DrawAtZ(&n->d, -1.0f);
             }
             G2D_End();
             layers[layer].clear();
@@ -2569,15 +2555,15 @@ inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int fla
         return;
     }
     SprInst inst(res);
-    res->InitSprite((G2DSprite *)&inst.d);
-    inst.res->SelectTexture((G2DSprite *)&inst.d, 0);
-    ((G2DSprite *)&inst.d)->SetRect((G2DRect *)&e->x, 0, 0);
-    ((G2DSprite *)&inst.d)->SetPos(x, y, 1.0f);
-    ((G2DSprite *)&inst.d)->SetScale(sx, sy);
-    ((G2DSprite *)&inst.d)->SetAngle(rot);
-    ((G2DSprite *)&inst.d)->SetRGBA((int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
+    res->InitSprite(&inst.d);
+    inst.res->SelectTexture(&inst.d, 0);
+    inst.d.SetRect((G2DRect *)&e->x, 0, 0);
+    inst.d.SetPos(x, y, 1.0f);
+    inst.d.SetScale(sx, sy);
+    inst.d.SetAngle(rot);
+    inst.d.SetRGBA((int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
     if (flags & 1) {
-        ((G2DSprite *)&inst.d)->SetBlend(4, 1);
+        inst.d.SetBlend(4, 1);
     }
     if (flags & 2) {
         inst.d.drawMode = G2D_DRAW_TINT;

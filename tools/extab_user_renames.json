@@ -18,10 +18,6 @@
   "src/game/clCSSceneAttract.cpp": {
     "G2DNodeDesc_ctor": "__ct__9G2DSpriteFv"
   },
-  "src/game/STLContainer.cpp": {
-    "__RTTI__Q23std9exception": "exception_RTTI_806CED60",
-    "__RTTI__Q23std11logic_error": "logic_error_RTTI_806CED68"
-  },
   "src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp": {
     "@11": "extern:lbl_803F1CAC",
     "@13": "extern:lbl_803F1C9C"
