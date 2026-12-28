@@ -452,7 +452,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
             round = g_roundIndex;
             cup = g_cupId;
             GPSpeedParams *t = GetEnemyParam()->GetKartTuningGPSpeedParams(cup, round, nearest);
-            if (p->catchupTimer == 0) p->catchupTimer = (int)(60.0f * t->cooldown);
+            if (p->catchupTimer == 0) p->catchupTimer = (int)(60.0f * t->duration);
             p->catchupDistanceSq = distance;
         } else {
             for (int i = 0; i < 8; ++i) {
@@ -616,14 +616,14 @@ static inline float GPCatchup(AIPairRecord *record, int kart) {
         if (record->rankDifference < 0) {
             float distance;
             --record->catchupTimer;
-            if (record->catchupTimer <= 0) record->catchupTimer = -(int)(60.0f * (0.25f * params->cooldown));
-            distance = 10.0f * (1000.0f * params->retreatDistance);
+            if (record->catchupTimer <= 0) record->catchupTimer = -(int)(60.0f * (0.25f * params->duration));
+            distance = 10.0f * (1000.0f * params->aheadDistance);
             if (distance * distance < record->catchupDistanceSq) return 0.0f;
-            return params->retreatA + params->retreatB;
+            return params->aheadA + params->aheadB;
         } else {
-            float distance = 10.0f * (1000.0f * params->normalDistance);
+            float distance = 10.0f * (1000.0f * params->behindDistance);
             if (distance * distance < record->catchupDistanceSq) return 0.0f;
-            return params->normalA + params->normalB;
+            return params->behindA + params->behindB;
         }
     } else {
         if (record->catchupTimer < 0) ++record->catchupTimer;
