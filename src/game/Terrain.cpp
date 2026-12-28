@@ -352,7 +352,7 @@ static float GetX(const Vec &v) { return v.x; }
  * pos's grid cell that pos lies over gives the height of its plane at pos's
  * x and z, its normal and its attribute. 0 outside the grid or with no
  * triangle there. */
-extern "C" unsigned char Terrain_GetGroundHeight(Vec *pos, float *outHeight, Vec *outNormal, unsigned int *outAttr)
+extern "C" unsigned char Terrain_GetGroundHeight(const Vec *pos, float *outHeight, Vec *outNormal, unsigned int *outAttr)
 {
     ScopedTimer timer(METRIC_GRCHK);
     TerrainGrid *grid = g_collisionData.grid;
