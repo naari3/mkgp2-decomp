@@ -129,7 +129,7 @@ extern u32 g_amJvsInitTimer;
 s32 AmJvs_SetGpOut(s32 node, u8 n, u8* data);
 s32 AmJvs_SetGpOutNoLock(s32 node, u8 n, u8* data);
 s32 AmJvs_GetAnalog(s32 node, u32 ch);
-s32 AmJvs_GetAnalogInfo(s32 node, u8* slots, u8* bits);
+s32 AmJvs_GetAnalogInfo(s32 node, u8* chans, u8* bits);
 s32 AmJvs_DecCoin(s32 node, u8 idx, s16 v);
 s32 AmJvs_DecCoinNoLock(s32 node, u8 idx, s16 v);
 s32 AmJvs_GetCoins(s32 node, s16** out, u8* count);
