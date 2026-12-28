@@ -31,7 +31,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* A plain static helper of ItemObject_Tick_Kind3b_Dossun, inlined there:
+/* A plain static helper of ItemObject_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
     switch (self->step) {
@@ -403,12 +403,12 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     }
 }
 
-/* ItemObject_Tick_Kind3b_Dossun (0x800EDE8C): per-frame tick of the Dossun
+/* ItemObject_Tick_Dossun (0x800EDE8C): per-frame tick of the Dossun
  * (Thwomp) item. State 1 is held/flying, state 2 dispatches on the drop
  * sub-state, sub-state 3 reels the item back to the kart's joint 13 before
  * it is retired. */
 
-void ItemObject_Tick_Kind3b_Dossun(ItemObject *self) {
+void ItemObject_Tick_Dossun(ItemObject *self) {
     DossunWork *w = (DossunWork *)(self->work);
 
     switch (self->state) {

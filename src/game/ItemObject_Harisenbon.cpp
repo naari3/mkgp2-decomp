@@ -355,7 +355,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     }
 }
 
-/* ItemObject_Tick_Kind2d_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
+/* ItemObject_Tick_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
  * with its two child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
  * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
  * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
@@ -409,7 +409,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     }
 }
 
-void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self) {
+void ItemObject_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
     HarisenbonWork *sub = (HarisenbonWork *)(self->work);

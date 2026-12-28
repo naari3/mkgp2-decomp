@@ -375,7 +375,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
 }
 
 struct DrawEffect;
-void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
+void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:

@@ -126,7 +126,7 @@ HandheldPose g_handheldPosesKind24[6] = {
 };
 ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 
-/* ItemObject_Tick_Kind2a_Conga (0x800DFF34): the conga (ITEM_CONGA,
+/* ItemObject_Tick_Conga (0x800DFF34): the conga (ITEM_CONGA,
  * it_r_05_conga.dat), a drum whose beat hits karts around the holder.
  * Phase 0 shows the conga in the character's hand and fades it in, starting
  * its SE once it is triggered. Phase 1 grows the ring over the kart
@@ -136,7 +136,7 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
 struct SpriteSlot;
 struct KartDriver;
 
-void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
+void ItemObject_Tick_Conga(ItemObject *self) {
     int i;
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;

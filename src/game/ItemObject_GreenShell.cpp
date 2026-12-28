@@ -381,13 +381,13 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     }
 }
 
-/* ItemObject_Tick_Kind3dTo3f_GreenShell (0x800EFC84): per-frame tick of
+/* ItemObject_Tick_Shell (0x800EFC84): per-frame tick of
  * the green shell items (kinds 0x3D..0x3F). State 1 is held/flying, state 2
  * dispatches on how the shell left the flying state: hit rebound, tether
  * back to the kart, shatter, orbit, or a fade on the ground. Kind 0x3F
  * also drives a spark spray, and the shell's trail effect follows it. */
 
-void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self) {
+void ItemObject_Tick_Shell(ItemObject *self) {
     int i;
     GreenShellWork *w = (GreenShellWork *)(self->work);
 

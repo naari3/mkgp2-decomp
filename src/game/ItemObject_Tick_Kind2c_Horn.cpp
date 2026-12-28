@@ -1,4 +1,4 @@
-/* ItemObject_Tick_Kind2c_Horn (0x800E4F18): horn held in the character's
+/* ItemObject_Tick_Klaxon (0x800E4F18): horn held in the character's
  * hand. It fades in and out with the hold state, hits drivers in range and
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
@@ -55,7 +55,7 @@ static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out) {
     }
 }
 
-void ItemObject_Tick_Kind2c_Horn(ItemObject *self) {
+void ItemObject_Tick_Klaxon(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
     Vec pos;
