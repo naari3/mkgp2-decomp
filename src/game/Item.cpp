@@ -341,11 +341,11 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     return result;
 }
 
-/* Apply a hit item's effect to its target kart: mode 2/3 raise the
- * target's effect-bus spin flag (2 also plays the positional hit SE),
- * mode 1 knocks the target down, notifies the owner's item handler and
- * logs the defeat for rank tracking. */
-extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int mode)
+/* Apply a hit item's effect to its target kart by the collision result:
+ * ITEMCOLL_BLOCKED and ITEMCOLL_DEFLECTED set ITEMFX_HIT_BLOCKED (a block
+ * by ITEMFX_SHIELD also plays the shield SE); ITEMCOLL_HIT knocks the
+ * target down, plays the owner's hit SE and logs the hit (clRankLog). */
+extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int collision)
 {
     ItemEffectBus *bus;
 
@@ -353,7 +353,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         return;
     }
     bus = target->itemBus;
-    switch (mode) {
+    switch (collision) {
     case ITEMCOLL_BLOCKED:
         if (bus->mask & ITEMFX_SHIELD) {
             SoundMgr_PlaySE_Positional(0xD4, item->position, 0);

@@ -44,7 +44,7 @@ void Item_RenderHandheldByCharacter(struct ItemObject *self, Vec offset, Vec rot
 void Item_SpawnGroundExplosionAndFX(struct ItemObject *self);
 void KartDriver_GetJoint13_WorldPos(Vec *out, struct KartDriver *kart);
 void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *kart);
-void KartItem_ApplyEffectToTarget(struct ItemObject *item, struct KartDriver *target, int mode);
+void KartItem_ApplyEffectToTarget(struct ItemObject *item, struct KartDriver *target, int collision); /* collision: KartDriver::GetItemCollision */
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir);
 
 void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
