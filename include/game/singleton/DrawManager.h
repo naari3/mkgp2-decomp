@@ -9,13 +9,9 @@
 #include "game/singleton.h"
 
 struct clDrawManager;
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern struct clDrawManager *g_drawManager;
-#ifdef __cplusplus
 }
-#endif
 
 static inline struct clDrawManager *DrawManager_Get(void) {
     return SINGLETON_INSTANCE(g_drawManager);

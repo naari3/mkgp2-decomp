@@ -28,8 +28,7 @@ extern "C" {
 #include "game/KartItem.h"
 int ReleaseResource(int id);
 int Item_GetResourceId(int itemDestId);
-}
-extern "C" {
+
 int GetDisplayBufferIndex(void);
 #include "game/FaceEffect.h"
 }

@@ -13,9 +13,7 @@ struct CourseSelectEntry;
 
 struct clJobRunner;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clJobRunner *clFlow_Create(void);
 struct CupCourseEntry *CupCourse_GetRoundEntry(int round);
@@ -50,22 +48,16 @@ void PlayCourseNameVoice(unsigned int course);
 void StartScreenFade(float duration);
 void EndScreenFade(unsigned char reset);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern unsigned char g_continueAfterGpClear;
 extern unsigned char g_continueAsBattleGuest;
 extern unsigned char g_continueChosen;
 extern signed char g_flowHintFade;
 extern signed char g_flowHintVariant;
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLFLOW_H */

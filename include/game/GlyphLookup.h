@@ -6,16 +6,12 @@
  * own). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int Glyph_GetAltResource(unsigned short ch);
 int Glyph_GetLargeResource(unsigned short ch);
 int Glyph_GetNormalResource(unsigned short ch);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_GLYPHLOOKUP_H */

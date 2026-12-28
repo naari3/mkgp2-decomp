@@ -29,7 +29,7 @@ struct clRsContinueTask : clMnCardT0Interface {
     unsigned char align32[2];
     CoinCounter *counter;
     ChoicePanel *detail;
-    CoinPromptHolder prompt;
+    std::auto_ptr<SpritePairOwner> prompt;
     clRsContinueTask(int id);
     void Select();
     void Confirm();

@@ -7,14 +7,10 @@
 #include "game/types/ItemObject.h"
 #include "game/ItemStateInline.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-#ifdef __cplusplus
 }
-#endif
 
 /* Take the sprite off the kart's matrix and launch the item `distance`
  * ahead, bent by `bend`, from `origin` (0: the kart). */

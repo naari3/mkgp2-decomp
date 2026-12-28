@@ -4,9 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void PlayStats_AccumulatePlayTime(unsigned char catchUp);
 int PlayStats_BeginPlaySession(void);
@@ -40,8 +38,6 @@ void PlayStats_ShutdownStub(void);
 void PlayStats_IncTaBestRecord(void);
 void PlayStats_IncTaPlay(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_PLAYSTATS_H */

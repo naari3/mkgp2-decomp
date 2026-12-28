@@ -148,12 +148,8 @@ extern const KartParamSet kKartParams_Yoshi_50cc_Normal;
 extern const KartParamSet kKartParams_Yoshi_50cc_Original;
 extern const KartParamSet kKartParams_Yoshi_50cc_Enhanced;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 const KartParamSet *GetKartParamBlock(int charId, int ccClass, int kartVariant, int ccVariant);
-#ifdef __cplusplus
 }
-#endif
 
 #endif

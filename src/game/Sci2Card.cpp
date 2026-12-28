@@ -3,12 +3,8 @@
  * 0x8007660C..0x80077E24: the constructor, the packet builder, the
  * singleton, Tick (the link state machine; a unit of its own before), then
  * the command senders and the reply tests. The senders and tests were six
- * C units after this one (Sci2Card_SendCmds, card_send_track_data,
- * Sci2Card_GetResponsePayload, Sci2Card_ForceFail, card_eject,
- * Sci2Card_Status) that took the record as their first argument and wrote
- * the inline StartCommand out by hand. Their method names are guesses from
- * the C names, which tools/extab_user_renames.json gives back to the
- * symbols. The file is built -use_lmw_stmw on (SendCmdRegister and
+ * units after this one until they were joined. The method names are guesses.
+ * The file is built -use_lmw_stmw on (SendCmdRegister and
  * SendTrackData save five or more registers with stmw; the other functions
  * save four or fewer and get single stores either way).
  */

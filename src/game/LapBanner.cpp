@@ -13,7 +13,7 @@
  *   0x800886A0 FinalLapBanner::~FinalLapBanner    (0x60)
  *
  * The JObj setter idiom (assert line numbers 0x3B8/0x3C6/0x3D4/0x2B8/0x2B9/
- * 0x25D) is the one of Object_SetJObjRotationX/Y/Z (clNormal3D.cpp).
+ * 0x25D) is the one of clNormal3D::SetJObjRotationX/Y/Z (clNormal3D.cpp).
  */
 
 #include "game/speed_curves.h"

@@ -907,7 +907,6 @@ typedef struct Seg {
 #include <stddef.h>
 #include <stdint.h>
 #endif
-struct CarObject;
 
 /* RaceEntry::state: what the kart's item last did (Item.c's wall test, and
  * the RaceVoice_OnItem* calls the items make for each ITEMCOLL result). */
@@ -1097,9 +1096,9 @@ extern OSTime g_voiceStreamTime;
 extern unsigned char g_voiceSpareFlag;
 extern float g_voiceSoundOptionLevel;
 
-/* The voice system's zero data (.sbss 0x806D16F0..0x806D17F0): a C unit
- * emits tentative definitions last and reversed, so they stand here,
- * highest address first. */
+/* The voice system's zero data (.sbss 0x806D16F0..0x806D17F0): .sbss
+ * definitions are emitted last first, so they stand here highest address
+ * first. */
 int g_voiceStreamVolume;
 OSTime g_voiceStreamTime;
 OSTime g_voiceStreamStartTime;

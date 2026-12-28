@@ -75,7 +75,10 @@ static inline bool HasEnoughCredit() {
     return 0;
 }
 
-#include "game/types/CoinPromptHolder.h"
+extern "C++" {
+#include <memory>
+}
+#include "game/types/SpritePairOwner.h"
 
 #include "game/types/CoinCounter.h"
 
@@ -86,7 +89,7 @@ struct ContinueScene : clMnCardT0Interface {
     unsigned char started;
     CoinCounter *counter;
     ChoicePanel *detail;
-    CoinPromptHolder prompt;
+    std::auto_ptr<SpritePairOwner> prompt;
     ContinueScene(int id);
     ~ContinueScene();
     virtual void _key4();

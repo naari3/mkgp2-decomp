@@ -13,11 +13,7 @@ typedef struct AICourseTuning {
 } AICourseTuning;
 /* C++ gives a namespace-scope const internal linkage: these tables are
  * read from other files. */
-#ifdef __cplusplus
 #define POOL_EXTERN extern
-#else
-#define POOL_EXTERN
-#endif
 POOL_EXTERN const float AI_CalcLapSpeedBonus_rodata_8039FD90[270] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f,
     66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,

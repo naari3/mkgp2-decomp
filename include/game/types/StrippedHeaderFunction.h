@@ -11,7 +11,7 @@
  * behind every other header's, which is where the target has them:
  *   clResultType00, 01, 02: the @8@ thunk behind Destroy;
  *   clGame.cpp: __sinit_clGame_cpp behind ~teSingleton<clGame>.
- *   resultscene.cpp: __sinit behind ~SpriteHolder.
+ *   resultscene.cpp: __sinit behind ~auto_ptr<Sprite>.
  * Without it they land at the end of the main file's .text, in front of
  * the header functions.
  *

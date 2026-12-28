@@ -9,13 +9,9 @@
 #include "game/singleton.h"
 
 struct clItemBoxManager;
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern struct clItemBoxManager *g_itemBoxManager;
-#ifdef __cplusplus
 }
-#endif
 
 static inline struct clItemBoxManager *ItemBoxManager_Get(void) {
     return SINGLETON_INSTANCE(g_itemBoxManager);

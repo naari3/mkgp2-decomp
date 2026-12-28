@@ -21,7 +21,6 @@
 #include "game/types/PopupInfo.h"
 #include "game/types/InputState.h"
 #include "game/types/ResCtrl.h"
-#include "game/types/SpriteHolder.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/BackupData.h"
 #include "game/singleton.h"
@@ -48,9 +47,6 @@ void ChoicePanel_TickConfirm(ChoicePanel *o);
 void ChoicePanel_PlaceTexts(ChoicePanel *o);
 void ChoicePanel_UpdateCredits(ChoicePanel *o);
 
-}
-inline SpriteHolder::~SpriteHolder() throw() {
-    delete (Sprite *)s;
 }
 extern "C" {
 static inline PopupInfo *PopupInfo_Get(int k) {
@@ -110,7 +106,7 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     y = by + *offset++;
     label->SetPos(x, y);
 
-    PopupSprite_SetPos((Sprite *)cursor.s, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
+    PopupSprite_SetPos(cursor.get(), 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
 }
 
 inline ChoicePanel::~ChoicePanel() {
@@ -178,13 +174,13 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     }
     for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) ((TextManager *)*it)->ApplyAlign();
     ChoicePanel_UpdateCredits(this);
-    PopupSprite_SetPos((Sprite *)frame.s, 320.0f, 250.0f);
-    PopupSprite_SetPos((Sprite *)cursor.s, 320.0f, 250.0f);
-    ((Sprite *)cursor.s)->rot = mode == 0 ? 0.0f : 3.141592f;
-    PopupSprite_SetPos((Sprite *)prompt0.s, 193.0f, 450.0f);
-    ((Sprite *)prompt0.s)->SetFlag(1);
-    PopupSprite_SetPos((Sprite *)prompt1.s, 346.0f, 454.0f);
-    ((Sprite *)prompt1.s)->SetFlag(1);
+    PopupSprite_SetPos(frame.get(), 320.0f, 250.0f);
+    PopupSprite_SetPos(cursor.get(), 320.0f, 250.0f);
+    cursor->rot = mode == 0 ? 0.0f : 3.141592f;
+    PopupSprite_SetPos(prompt0.get(), 193.0f, 450.0f);
+    prompt0->SetFlag(1);
+    PopupSprite_SetPos(prompt1.get(), 346.0f, 454.0f);
+    prompt1->SetFlag(1);
     ChoicePanel_RefreshLayout(this);
 }
 
@@ -232,7 +228,7 @@ extern "C" inline void ChoicePanel_TickConfirm(ChoicePanel *o) {
             o->labels.at(0)->SetTexture("");
             o->labels.at(1)->SetTexture("");
         }
-        ((Sprite *)o->cursor.s)->Release();
+        o->cursor->Release();
         ChoicePanel_RefreshLayout(o);
         o->state = 4;
     }
@@ -255,7 +251,7 @@ extern "C" inline void ChoicePanel_TickHide(ChoicePanel *o) {
         o->fadeFrame = 0;
         o->state = 5;
         o->showPrompts = 0;
-        ((Sprite *)o->frame.s)->SetupAnim(0x11, 1, 0);
+        o->frame->SetupAnim(0x11, 1, 0);
     }
 }
 
@@ -402,9 +398,9 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             o->fadeFrame++;
         }
         int cnt = Popup_CountIdle(o);
-        if (cnt == 2 && ((Sprite *)o->cursor.s)->IsRunning() != 1) {
-            ((Sprite *)o->cursor.s)->SetupAnim(0x9c, 1, 0);
-            ((Sprite *)o->cursor.s)->SetFlag(1);
+        if (cnt == 2 && o->cursor->IsRunning() != 1) {
+            o->cursor->SetupAnim(0x9c, 1, 0);
+            o->cursor->SetFlag(1);
             o->state = 1;
             if (MenuInput_Get()) {
                 InputState *input = MenuInput_Get();
@@ -454,7 +450,7 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
         o->sprites.at(1)->SetupAnim(anim, 1, 0);
         o->sprites.at(0)->SetFlag(1);
         o->sprites.at(1)->SetFlag(1);
-        ((Sprite *)o->cursor.s)->rot = o->mode == 0 ? 0.0f : 3.141592f;
+        o->cursor->rot = o->mode == 0 ? 0.0f : 3.141592f;
         ChoicePanel_RefreshLayout(o);
         o->shownMode = o->mode;
     }
@@ -462,10 +458,10 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
     for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
         ((Sprite *)(*it))->AdvanceAnim(0.0165f);
     }
-    ((Sprite *)o->frame.s)->AdvanceAnim(0.0165f);
-    ((Sprite *)o->cursor.s)->AdvanceAnim(0.0165f);
-    ((Sprite *)o->prompt0.s)->AdvanceAnim(0.0165f);
-    ((Sprite *)o->prompt1.s)->AdvanceAnim(0.0165f);
+    o->frame->AdvanceAnim(0.0165f);
+    o->cursor->AdvanceAnim(0.0165f);
+    o->prompt0->AdvanceAnim(0.0165f);
+    o->prompt1->AdvanceAnim(0.0165f);
     ChoicePanel_UpdateCredits(o);
     ChoicePanel_PlaceTexts(o);
 }

@@ -12,7 +12,7 @@ struct KartHelper;
 struct clNormal3D;
 struct KartTireFX;
 
-/* What KartDriver::Render / KartDriver_RenderTimed draw: everything, or one
+/* What KartDriver::Render / KartDriver::RenderTimed draw: everything, or one
  * part, so that a caller can draw the parts in separate passes (car.cpp
  * draws the driver, the kart body with the reflection offset, then the
  * tyres). */
@@ -71,12 +71,12 @@ struct KartDriver {
     /* 0x174 */ unsigned char showAccessory;
     /* 0x178 */ int equipTimer;  /* the equip timer KartDriver::UpdateEquipped counts down */
     /* 0x17C */ float (*matrixSource)[4];  /* also: matrix */
-    /* 0x180 */ float matrix[3][4];  /* RenderObj_ItemStateMachine's world matrix copy */
+    /* 0x180 */ float matrix[3][4];  /* KartDriver::ItemStateMachine's world matrix copy */
     /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
     /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
     /* 0x1B8 */ int wallHitTimer;
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
-    /* 0x1C0 */ float steering;  /* 0x1C0..0x1F0: the animation state of RenderObj_ItemStateMachine (KartItem.cpp) */
+    /* 0x1C0 */ float steering;  /* 0x1C0..0x1F0: the animation state of KartDriver::ItemStateMachine (KartItem.cpp) */
     /* 0x1C4 */ float smoothSteering;
     /* 0x1C8 */ float turnBlend;
     /* 0x1CC */ float dt;  /* added to the item timers each tick */
@@ -104,9 +104,9 @@ struct KartDriver {
     /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
     /* 0x23C */ int rank;  /* race position, 0 = first (was airState; also: slot) */
     /* 0x240 */ int lap;
-    /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartDriver_RecordRank) */
+    /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartDriver::RecordRank) */
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
-    /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; RenderObj_ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
+    /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; KartDriver::ToggleLapSegment flips it, PathManager, clCGameRB and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and KartDriver::HandleStar also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartDriver::TickEffectStage_b) */
@@ -117,20 +117,20 @@ struct KartDriver {
     /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
     /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
-    /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartMovement_CanReceiveItem refuses every item */
+    /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartDriver::CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
     /* 0x2B2 */ unsigned char noItemsClearPending;
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
     /* 0x2B4 */ int effectPhase;
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
-    /* 0x2BC */ float a2BC;  /* set when an item is equipped (KartMovement_EquipItem) */
+    /* 0x2BC */ float a2BC;  /* set when an item is equipped (KartDriver::EquipItem) */
     /* 0x2C0 */ long currentItemId;
     /* 0x2C4 */ signed char itemKind;  /* enum ItemTargetPick of the held item (game/types/ItemClassRow.h) */
     /* 0x2C5 */ unsigned char finished;
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, RaceSound: player */
-    /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: RenderObj_ItemStateMachine */
+    /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: KartDriver::ItemStateMachine */
     /* 0x2D8 */ int turnBank;    /* 5 at Init */
     /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
@@ -160,12 +160,11 @@ struct KartDriver {
     /* 0x378 */ struct clRubDisp *rubDisp;  /* drawn while rubDispId != -1 */
     /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
     /* 0x380 */ struct clRubStar *rubStar;
-#ifdef __cplusplus
     /* start is the start matrix. */
     KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode);
     KartDriver();
     void Init();  /* clears the members */
-    ~KartDriver(); /* link name KartDriver_Dtor */
+    ~KartDriver();
     inline void DetachModel();
     int GetSlot() const { return slot; }
     float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
@@ -175,8 +174,6 @@ struct KartDriver {
     int Render(int mode);
     int SetEulerY_4Joints_LastMirrored(float y);
     int TriggerSlotC3Action(float value);
-#endif
-#ifdef __cplusplus
     int SetWheel0TranslateY(float y);
     int SetWheel1TranslateY(float y);
     int SetWheel2TranslateY(float y);
@@ -237,7 +234,6 @@ struct KartDriver {
     int ItemStateMachine(int input, float steering, float spin);
     int ItemStateMachine_Timed(int input, float steering, float spin);
     int InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int mode);
-#endif
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

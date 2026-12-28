@@ -25,7 +25,6 @@
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
 #ifdef __MWERKS__
-#include "libc/stddef.h"
 #endif
 #include "game/singleton.h"
 #include "game/ItemSelectState.h"

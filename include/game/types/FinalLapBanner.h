@@ -11,13 +11,11 @@ typedef struct FinalLapBanner {
     struct KartDriver *driver; /* 0x4 the kart it follows */
     unsigned char active;   /* 0x8 */
     float timer;            /* 0xC */
-#ifdef __cplusplus
     FinalLapBanner(void *renderObj);
     ~FinalLapBanner();
     int UpdateAndDriveAnim();
     int RenderIfActive();
     void TriggerBannerAnim();
-#endif
 } FinalLapBanner;
 
 #endif /* GAME_TYPES_FINALLAPBANNER_H */

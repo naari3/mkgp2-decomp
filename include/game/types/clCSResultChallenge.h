@@ -6,7 +6,9 @@
 #include "game/types/clYTaskInterface.h"
 #include "game/types/VObj.h"
 #include "game/types/VHolder.h"
-#include "game/types/PtrHolder.h"
+#include <memory>
+
+#include "game/types/clCSModel.h"
 #include "game/types/Spark.h"
 
 struct ConfettiField;
@@ -31,8 +33,8 @@ public:
     int state;  /* enum State */
     float t;
     int score;  /* the challenge result shown as the record (time left, Koopas beaten, ...) */
-    PtrHolder coinModel;
-    PtrHolder sparkModel;
+    std::auto_ptr<clCSModel> coinModel;
+    std::auto_ptr<clCSModel> sparkModel;
     float cx;
     float cy;
     char pad34[4];

@@ -8,8 +8,7 @@
  * destructors after the constructor. docs/notes/rtti_classes.md,
  * "clEnemyThink".
  *
- * Most accessors still read the object through the byte views they were
- * matched with; they keep their C names, which the rest of the game calls.
+ * Most accessors are free functions with C names.
  */
 #include "game/types/size_t.h"
 #include "game/ItemTracker.h"

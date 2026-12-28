@@ -5,7 +5,6 @@
 #include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
-/* Classes with constructors: declared as C++. */
 
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"

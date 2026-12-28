@@ -519,11 +519,8 @@ extern "C" {
 extern const char *g_biribiriObjFiles[];
 }
 
-#include "game/types/CarObject.h"
-struct BLPlayerCar : CarObject {
-    BLPlayerCar(Vec *pos, int chara)
-        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
-};
+#include "game/types/clCarObject.h"
+#include "game/PlayerCharacter.h"
 #include "game/types/KartDriver.h"
 
 struct BLObstacles {
@@ -593,7 +590,8 @@ clCGamePC::clCGamePC() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = (clCarObject *)new BLPlayerCar(&pos, g_characterId);
+    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
+                          GetCourseStartYaw(), 0, 0, 1, 3, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();

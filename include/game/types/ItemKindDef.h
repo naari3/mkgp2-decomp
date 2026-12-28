@@ -9,12 +9,8 @@ typedef struct ItemKindDef {
     int params[5]; /* 0x4 */
 } ItemKindDef;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern const ItemKindDef g_itemHitKinds[24];
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TYPES_ITEMKINDDEF_H */

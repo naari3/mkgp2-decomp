@@ -35,7 +35,6 @@ typedef struct FlowPanel {
     /* 0x4C */ struct Sprite *frame;    /* the panel frame: open / close animation */
     /* 0x50 */ struct ResCtrl *icons[3];
     /* 0x5C */ struct TextManager *texts[3];
-#ifdef __cplusplus
     enum State {
         STATE_CLOSED = 0,
         STATE_OPENING = 1,   /* Open: until the frame animation ends */
@@ -52,7 +51,6 @@ typedef struct FlowPanel {
     void SetPos(float x, float y);
     void SetText(const char *text, int idx);
     void SetLayout(int kind);
-#endif
 } FlowPanel;
 
 #endif /* GAME_TYPES_FLOWPANEL_H */

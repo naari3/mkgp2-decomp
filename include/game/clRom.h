@@ -8,9 +8,7 @@
 
 #include "game/types/HSD_JObj.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clRom;
 void *DVDFile_LoadSync(const char *path);
@@ -23,8 +21,6 @@ void clRom_TakeArchiveData(struct clRom *p);
 int Collision_RegisterSpecialFaces(void);
 unsigned int clRom_GetPeakCount(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLROM_H */

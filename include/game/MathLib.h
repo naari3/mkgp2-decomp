@@ -6,9 +6,7 @@
 
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 float AngleStepForward_OrSnap(float current, float target, float step);
 float AngleStepTowards_Shortest(float cur, float target, float step);
@@ -65,26 +63,20 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal);
 void Vec3_ToYawPitch(const Vec *v, float *outPitch, float *outYaw);
 void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/Matrix.h"
 struct EulerAngles;
 struct MgrVec;
 struct Mtx34;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 float Mtx44_GetPitchOfNegX_Lean(float m[4][4]);
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw);
 void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t);
 
-#ifdef __cplusplus
 }
-#endif
 
 struct EulerAngles;
 struct MgrVec;

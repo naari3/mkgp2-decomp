@@ -6,10 +6,8 @@
 typedef struct RenderTargetHolder {
     unsigned char active;
     void *rt;
-#ifdef __cplusplus
     RenderTargetHolder();
     void Free();
-#endif
 } RenderTargetHolder;
 
 #endif /* GAME_TYPES_RENDERTARGETHOLDER_H */

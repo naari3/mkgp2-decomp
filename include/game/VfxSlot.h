@@ -6,9 +6,7 @@
 
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct VfxSlot;
 void VfxSlot_BindResourceEx(struct VfxSlot *slot, unsigned int res, int flags);
@@ -27,8 +25,6 @@ void VfxSlot_SetScaleVec3(struct VfxSlot *slot, float x, float y, float z);
 void VfxSlot_SetUVScroll(void *slot, float u, float v);
 void VfxSlot_TickAnim(struct VfxSlot *slot, int step);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_VFXSLOT_H */

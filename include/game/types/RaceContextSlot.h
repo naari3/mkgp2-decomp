@@ -4,7 +4,7 @@
 #include "game/types/Vec.h"
 
 /* RaceContextSlot::type: the kart slot a KartDriver was made for
- * (KartDriver_Init's id: 0-3 the race karts, 4 the time-attack ghost, 6 a
+ * (KartDriver::InitModels's id: 0-3 the race karts, 4 the time-attack ghost, 6 a
  * CPU kart), or an item. Items home in on and lock onto the race karts and
  * the CPU karts. */
 enum RaceSlotType {
@@ -69,10 +69,8 @@ struct RaceContextSlot {
     };
     /* 0x0B4 */ struct KartDriver *ownerKart;  /* the kart itself, or the kart that owns the item */
     /* 0x0B8 */ struct KartDriver *targetKart;
-#ifdef __cplusplus
     RaceContextSlot();
     ~RaceContextSlot();
-#endif
 };
 
 #endif /* GAME_TYPES_RACECONTEXTSLOT_H */

@@ -6,13 +6,9 @@
  * the inline. */
 
 struct DrawEffect;
-#ifdef __cplusplus
 extern "C" {
-#endif
 void DrawEffect_Free(struct DrawEffect *self);
-#ifdef __cplusplus
 }
-#endif
 
 /* Free the effect and clear the pointer to it. */
 static inline void DrawEffect_FreeAndClear(struct DrawEffect **slot)

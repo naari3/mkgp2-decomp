@@ -7,14 +7,10 @@
 #include "game/types/ItemObject.h"
 
 struct SpriteSlot;
-#ifdef __cplusplus
 extern "C" {
-#endif
 void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
-#ifdef __cplusplus
 }
-#endif
 
 /* Start sprite animation `anim` from its first frame, at scale 1. */
 static inline void Item_StartSpriteAnim(ItemObject *item, int anim)

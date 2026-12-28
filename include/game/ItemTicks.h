@@ -7,9 +7,7 @@
 
 struct ItemObject;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void BananaTriple_Dispatch(struct ItemObject *self);
 void OnaraItem_Tick(struct ItemObject *self);
@@ -90,8 +88,6 @@ void TaruItem_Dispatch(struct ItemObject *self);
 void TornadoItem_HoldTick(struct ItemObject *self);
 void WanwanItem_Tick(struct ItemObject *self);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMTICKS_H */

@@ -36,7 +36,7 @@ inline CardEntry::CardEntry(unsigned char items)
     (p->labels.at(3))->SetPos(p->bx + p->offs[3][0], p->by + p->offs[3][1]);
     float cx = p->ax + 0.5f * (p->bx - p->ax);
     float cy = p->ay + 0.5f * (p->by - p->ay);
-    Sprite *c = (Sprite *)p->cursor.s;
+    Sprite *c = p->cursor.get();
     c->x = cx;
     c->y = cy;
     msg->showBg = 1;

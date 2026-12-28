@@ -84,13 +84,13 @@ clMnCardT01::clMnCardT01(int id)
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);
     counter = new CoinCounter(2);
-    prompt.p->Reset();
-    prompt.p->SetFrontPos(346.0f, 454.0f);
-    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
-    prompt.p->SetBackPos(193.0f, 450.0f);
-    prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    prompt.p->Tick();
-    prompt.p->FadeIn();
+    prompt->Reset();
+    prompt->SetFrontPos(346.0f, 454.0f);
+    prompt->SetFrontHandlePos(400.0f, 450.0f);
+    prompt->SetBackPos(193.0f, 450.0f);
+    prompt->SetBackHandlePos(244.0f, 450.0f);
+    prompt->Tick();
+    prompt->FadeIn();
     window->showBg = 1;
 }
 
@@ -183,7 +183,7 @@ void clMnCardT01::Select() {
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
-    prompt.p->FadeOut();
+    prompt->FadeOut();
     ChoicePanel_Close(detail);
     UiSE_Decide2();
     state = STATE_SAVE;
@@ -305,7 +305,7 @@ void clMnCardT01::Update() {
         }
         break;
     case STATE_FINISH:
-        prompt.p->FadeOut();
+        prompt->FadeOut();
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         if (detail->state == 6) {
             state = STATE_DONE;
@@ -330,7 +330,7 @@ void clMnCardT01::Update() {
     }
     counter->Update();
     UpdateKart(window.get());
-    prompt.p->Tick();
+    prompt->Tick();
 }
 
 void clMnCardT01::Draw() {
@@ -341,7 +341,7 @@ void clMnCardT01::Draw() {
         counter->Draw();
     }
     window->Draw();
-    prompt.p->Draw();
+    prompt->Draw();
 }
 
 extern "C" {

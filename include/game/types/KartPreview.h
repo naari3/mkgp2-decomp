@@ -65,9 +65,7 @@ struct KartPreview {
     int AnimFireballHit();
     void StartPose();
     void Clear();
-#ifdef __cplusplus
     void SetAnim(int anim);
-#endif
 };
 
 typedef char KartPreview_size_check[sizeof(KartPreview) == 0x168 ? 1 : -1];

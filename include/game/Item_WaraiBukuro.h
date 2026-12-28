@@ -5,9 +5,7 @@
  * users' own declarations). */
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern const char g_itemCenterJointName[];
 extern const char g_itemEye1JointName[];
 extern const char g_itemEye2JointName[];
@@ -16,8 +14,6 @@ extern const Vec g_bossGaragaHeldOffset;
 extern const Vec g_bossGaragaHeldRotation;
 extern const Vec g_rarryXHeldOffset;
 extern const Vec g_rarryXHeldRotation;
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEM_WARAIBUKURO_H */

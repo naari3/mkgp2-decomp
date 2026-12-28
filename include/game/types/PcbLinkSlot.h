@@ -89,7 +89,7 @@ typedef struct PcbLinkInfo {
     /* 0x16 */ unsigned short name[6];
     /* 0x22 */ unsigned short wins;
     /* 0x24 */ unsigned short losses;
-    /* 0x26 */ unsigned char title[3]; /* get_title_name arguments */
+    /* 0x26 */ unsigned char title[3]; /* clRankLog::GetTitleName arguments */
     /* 0x29 */ unsigned char pad_29[3];
 } PcbLinkInfo;
 
@@ -146,14 +146,10 @@ typedef struct PcbLinkSlot {
     unsigned char pad_A3A[2];
 } PcbLinkSlot;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern PcbLinkSlot g_pcbLinkSlots[4]; /* one per cabinet, PCBCheck.cpp */
 PcbLinkSlot *PcbSlot_GetByIndex(int index);
 PcbSyncSnapshot *SyncSlot_GetRecv(void);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TYPES_PCBLINKSLOT_H */

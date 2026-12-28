@@ -8,7 +8,7 @@ extern "C" {
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
  * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot_Load,
- * ResourceSlot_Clear), the handle pool's draw functions and the handle API.
+ * ResourceSlot::ResourceSlot), the handle pool's draw functions and the handle API.
  * One float pool (0x806D6D88..) proves the four former units are one file.
  * Most of the file is C; the parts that need classes are C++ regions.
  */

@@ -141,8 +141,7 @@ extern "C" {
 extern void SpriteHandle_ResetAll(void);
 }
 
-#include "game/types/SpriteHolder.h"
-
+#include <memory>
 
 #include "game/types/ResCtrl.h"
 
@@ -150,7 +149,6 @@ extern void SpriteHandle_ResetAll(void);
 
 #include "game/types/SpritePairOwner.h"
 
-#define CHOICEPANEL_PART SpriteHolder
 #include "game/types/ChoicePanel.h"
 
 extern "C" {
@@ -265,7 +263,6 @@ static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {
     s->y = y;
 }
 
-
 static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }
@@ -349,32 +346,21 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
     for (i = 0; i < 3; i++) ResultStar_Draw(p, &p->e[i]);
 }
 
-}
-
-extern "C" {
 #include "game/types/clRankLog.h"
 
 #include "game/singleton/RankLog.h"
 
 unsigned char has_title_changed();
-}
-
-extern "C" {
 
 void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
-}
 
-extern "C" {
 #include "game/CreditMgr.h"
 #include "game/MenuInput.h"
 
 #include "game/MenuInput.h"
 
-
 void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
-}
 
-extern "C" {
 extern int Clamp_Int(int v, int lo, int hi);
 extern void UiSE_SelectChange(void);
 
@@ -388,16 +374,10 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
 }
 
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
-}
 
-
-extern "C" {
 extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
 extern void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y);
-}
-
-extern "C" {
 
 #include "game/types/FlashFx.h"
 
@@ -412,7 +392,6 @@ static inline int RSDetail_Mode(ChoicePanel *d) {
 static inline bool RSDetail_Accept(ChoicePanel *d) {
     return RSDetail_Mode(d) == 0;
 }
-
 
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
     clRankLog *t = RankLog_Get();
@@ -433,9 +412,7 @@ static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
 void ChoicePanel_Close(ChoicePanel *o) ;
 
 int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused) ;
-}
 
-extern "C" {
 extern int rand(void);
 
 static inline void ResultSparkle_Reset(ResultSparkle *sub) {
@@ -475,16 +452,11 @@ static inline void ResultFlakes_Spawn(ResultFlakes *p) {
     }
 }
 
-}
-
-extern "C" {
 extern unsigned long strlen(const char *text);
 extern ResultMessageRecord g_resultMessageRecords[99];
 
 /* Initialize cached lengths for the existing result-message records. */
-}
 
-extern "C" {
 extern const float kStaffRollColors[][4];
 
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
@@ -763,10 +735,5 @@ static inline void Fade_Update(ResultFade *f) {
 
 }
 
-/* Keep the primary destructor in the first group. The later group also needs
- * this body available for the original member-destructor inline expansion. */
-inline SpriteHolder::~SpriteHolder() throw() {
-    delete (Sprite *)s;
-}
 
 #endif

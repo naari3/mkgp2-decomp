@@ -8,7 +8,6 @@ struct KartMovement;
 struct TornadoEffect;
 struct clPlayCamera;
 struct KartEffectFadeTransit {
-#ifdef __cplusplus
     KartEffectFadeTransit(struct KartMovement *kart, struct TornadoEffect *body, struct clPlayCamera *shadow, unsigned char isPlayer);
     ~KartEffectFadeTransit();
     void Reset();
@@ -22,7 +21,6 @@ struct KartEffectFadeTransit {
         elapsed = 0.0f;
         level = 0;
     }
-#endif
     /* 0x000 */ unsigned char isPlayer;  /* also shakes the camera */
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ struct KartMovement *kart;

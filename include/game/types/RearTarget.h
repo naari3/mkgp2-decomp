@@ -12,7 +12,6 @@ struct RearTarget {
     /* 0x08 */ int side;   /* 0 behind, 1 right, 2 left; -1 none */
     /* 0x0C */ int repeat; /* frames the same kart was picked */
 
-#ifdef __cplusplus
     void Reset()
     {
         kart = 0;
@@ -20,7 +19,6 @@ struct RearTarget {
         side = -1;
         repeat = 0;
     }
-#endif
 };
 
 #endif /* GAME_TYPES_REARTARGET_H */

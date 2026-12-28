@@ -4,25 +4,19 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct KartDriver;
 struct ItemObject;
 void EffectActor_BindKartTargetPair(struct ItemObject *o, struct KartDriver *kart, struct KartDriver *target);
 void KartPair3ArmUpdate(struct ItemObject *self);
 
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void CarrotItemEffect_Update(struct ItemObject *self);
 void CelebPop17_SpawnAll(struct DrawEffect *parent);
@@ -40,8 +34,6 @@ void VfxBannerSequence_Tick(struct DrawEffect *self);
 void VfxSpritePopup_TickType0(struct DrawEffect *p);
 void VfxSpritePopup_TickType1(struct DrawEffect *p);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_DRAWEFFECTSPRITEFX_H */

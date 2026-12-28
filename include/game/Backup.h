@@ -4,9 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void Backup_PublishShadowCopy(void);
 int Backup_PublishShadowCopy_Inline(void);
@@ -19,15 +17,11 @@ struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRo
 float TaRecord_GetTime_Current(int row);
 void card_backup(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/TaEntry.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int Backup_ClearBookkeeping(void);
 int Backup_ClearHiScores(void);
@@ -43,20 +37,10 @@ float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int re
 extern const char *g_buildTime;
 extern const char *g_buildDate;
 
-#ifdef __cplusplus
-}
-#endif
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void Backup_Shutdown(void);
 void FrameUpdate(void);
 void GameBoot_Init();
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_BACKUP_H */

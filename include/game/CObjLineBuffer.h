@@ -6,16 +6,12 @@
 
 struct CameraFrustum;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct CameraFrustum *CObj_GetFrustum(struct clCamera *self);
 
 unsigned char IsDisplayModeEnabled(int mode);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_COBJLINEBUFFER_H */

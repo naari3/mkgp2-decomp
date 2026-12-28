@@ -4266,3 +4266,26 @@ Methods called by C names until now (the C prototypes are gone from the headers,
 | 0x800A28D4 | `BtMode_RenderFrame` | `Draw__16clGameTimeAttackFv` |
 | 0x80121EAC | `ResCtrl_Init` | `__ct__7ResCtrlFv` |
 | 0x80122120 | `EffectSlot_dtor` | `__dt__9G2DSpriteFv` |
+| 0x8015E8AC | `__dt__12SpriteHolderFv` | `__dt__Q23std17auto_ptr<6Sprite>Fv` |
+| 0x801CCA30 | `__dt__14FlowChildOwnerFv` | `__dt__Q23std27auto_ptr<15SpritePairOwner>Fv` |
+| 0x80149320 | `__dt__9PtrHolderFv` | `__dt__Q23std20auto_ptr<9clCSModel>Fv` |
+| 0x800656B8 | `__dt__14SpeedMueHolderFv` | `__dt__Q23std45auto_ptr<Q213nsEffectSpeed16clActionMueScale>Fv` |
+| 0x80065748 | `__dt__16SpeedScaleHolderFv` | `__dt__Q23std47auto_ptr<Q213nsEffectSpeed18clActionSpeedScale>Fv` |
+
+2026-12-28 (fakematch thread), headers of the game:
+
+- Game headers are C++ only: 336 files lost their `#ifdef __cplusplus`
+  branches. The C declaration of a class (`struct X` with a `vtable` member
+  and function prototypes) is gone wherever a C++ class stood next to it.
+  Kept: the few headers that .c files of the SDK side still include.
+- Gone: `game/types/CarObject.h`, `CICar.h`, `BLPlayerCar.h`, `RCPlayerCar.h`
+  (the class is `clCarObject`; the player's kart number comes from
+  `PlayerCharacter.h`, `GetChara()`), `game/types/c_bool.h`,
+  `types/SpriteHolder.h`, `types/CoinPromptHolder.h`, `types/PtrHolder.h`,
+  `types/nsEffectSpeed.h` (the classes are in ef_speed.cpp, its only user),
+  `ef_speed_holders.inc`, `clCSResultChallenge_holders.inc`.
+- Members that were a holder struct with `.p` / `.s` are `std::auto_ptr`:
+  ChoicePanel (frame, cursor, prompt0, prompt1; the `CHOICEPANEL_PART` switch
+  is gone), CreditHud, FlashFx, KartInfoPanel (`KARTINFOPANEL_SPRITE` is
+  gone), clFlowRoulette, the continue and card scenes' coin prompt,
+  clCSResultChallenge's two models, SpeedInitOwner.

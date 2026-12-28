@@ -4,6 +4,4 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/Sprite.h"
-extern "C" {
-}
 #endif

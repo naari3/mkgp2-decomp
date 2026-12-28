@@ -115,11 +115,11 @@ clRsContinueTask::clRsContinueTask(int id)
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     counter = new CoinCounter(CREDIT_SLOT_NEXT_RACE);
     TimerDisp_GetOrCreate()->SetTime((float)timer / 60.0f);
-    prompt.p->SetFrontPos(346.0f, 454.0f);
-    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
-    prompt.p->SetBackPos(193.0f, 450.0f);
-    prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    prompt.p->Reset();
+    prompt->SetFrontPos(346.0f, 454.0f);
+    prompt->SetFrontHandlePos(400.0f, 450.0f);
+    prompt->SetBackPos(193.0f, 450.0f);
+    prompt->SetBackHandlePos(244.0f, 450.0f);
+    prompt->Reset();
 }
 
 clRsContinueTask::~clRsContinueTask() {
@@ -296,7 +296,7 @@ void clRsContinueTask::Update() {
             this->coins = coins;
             creditReady = HasEnoughCredit();
             state = STATE_SELECT;
-            prompt.p->FadeIn();
+            prompt->FadeIn();
         }
         break;
     case STATE_SELECT:
@@ -315,7 +315,7 @@ void clRsContinueTask::Update() {
         break;
     case STATE_CLOSE:
         TimerDisp_GetOrCreate()->Reset();
-        prompt.p->FadeOut();
+        prompt->FadeOut();
         ChoicePanel_Close(this->detail);
         state = STATE_FINISH;
         ItemDisplay_GetOrCreate()->Hide();
@@ -330,7 +330,7 @@ void clRsContinueTask::Update() {
         break;
     }
     list->Update();
-    prompt.p->Tick();
+    prompt->Tick();
     if (this->detail) {
         if (state == STATE_COIN_COUNT) {
             ChoicePanel_Update(this->detail, 0, 0);
@@ -344,7 +344,7 @@ void clRsContinueTask::Update() {
 
 void clRsContinueTask::Draw() {
     list->Draw();
-    prompt.p->Draw();
+    prompt->Draw();
     if (detail) {
         ChoicePanel_Draw(detail);
     }

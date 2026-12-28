@@ -5,9 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 float *EnemyParam_GetKartSpeedScales(void);
 int PathFollower_GetCooldown2Seconds(void);
@@ -17,8 +15,6 @@ void EnemyParam_ReleaseAux(void);
 float EnemyParam_GetSlipScalePercent(void);
 int EnemyParam_GetStartPhaseSeconds(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ENEMYPARAMAUX_H */

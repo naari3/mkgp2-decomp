@@ -28,10 +28,8 @@ struct SpriteAnimHandle {
         }
     }
     void Flush();
-#ifdef __cplusplus
     void SetKey(int key, int param);
     void SetAnimParamCached(int oldParam, int newParam);
     void Reload(int arg);
-#endif
 };
 #endif

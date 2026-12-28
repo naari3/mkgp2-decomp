@@ -6,9 +6,7 @@
 
 struct PlayerData;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 unsigned char PlayerData_IsCurrentCupStageCleared(struct PlayerData *p);
 /* RankLog's title checks read the streak as a signed byte; with the
@@ -20,8 +18,6 @@ unsigned char RoundIsUnlocked(struct PlayerData *p, int round);
 /* mode is never read; every caller passes 1 */
 int card_pack(struct PlayerData *self, unsigned char *out, int mode);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_PLAYERDATACARD_H */

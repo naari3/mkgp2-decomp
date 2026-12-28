@@ -74,10 +74,8 @@ struct ItemObject {
             float radiusScale;  /* scales both ends of the kart collision cone */
         } kartCollision;
     };
-#ifdef __cplusplus
     void CheckKartCollision(ItemObject *item);
     void CheckPairCollision(ItemObject *b);
-#endif
 };
 
 /* ItemObject::state, as every item's tick dispatches it: 0 binds the sprite

@@ -3,10 +3,6 @@
 
 /* The game's pointer vector (std::vector<T> laid out as cap/count/data):
  * PtrVec_InsertFill is its insert(pos, n, value), PtrVec_At its at(). */
-extern "C" {
-void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
-void **PtrVec_At(void *vec, int index);
-}
 
 template <class T> struct PtrVecData {
     int cap;

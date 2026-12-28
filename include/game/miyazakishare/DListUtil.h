@@ -7,9 +7,7 @@
  * object's faces in world space.
  */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct HSD_JObj;
 struct HSD_MObj;
@@ -56,19 +54,13 @@ void DebugDraw_Line(struct Vec *p0, struct Vec *p1, unsigned char r, unsigned ch
 void DebugDraw_Point(struct Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern float g_randTable48[];
 extern float g_randTable64[64];
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_MIYAZAKISHARE_DLISTUTIL_H */

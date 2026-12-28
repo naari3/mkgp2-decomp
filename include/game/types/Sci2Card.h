@@ -1,12 +1,8 @@
 #ifndef GAME_TYPES_SCI2CARD_H
 #define GAME_TYPES_SCI2CARD_H
 
-/* Sci2Card: the card reader link on SCI2 (game/Sci2Card.cpp). C units see
- * the fields only and call the methods by their C names (Sci2Card_SendCmdPing
- * and so on, with the record as the first argument). The method names are
- * guesses; the inline methods are C++ and
- * use the UART declarations below. */
-#ifdef __cplusplus
+/* Sci2Card: the card reader link on SCI2 (game/Sci2Card.cpp). The
+ * method names are guesses. */
 /* The UART functions (triforce/amuart.c) as Sci2Port and Sci2Card's inlines
  * call them: triforce/amuart.h takes long and long * (these pass an int *) and
  * does not declare AmUart_Open1. */
@@ -23,9 +19,6 @@ int AmUart_Open1(unsigned char *rxBuf, unsigned short rxSize, unsigned char *txB
 }
 #include "game/Debug.h"
 #include "game/types/Sci2Port.h"
-#else
-struct Sci2Port;
-#endif
 
 /* Sci2Card::m_state, the steps of one command exchange (Sci2Card::Tick). */
 enum Sci2CardState {
@@ -61,7 +54,6 @@ enum Sci2CardCmd {
 };
 
 typedef struct Sci2Card {
-#ifdef __cplusplus
     Sci2Card();
     void AllocAndOpenSci2();
     unsigned char BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
@@ -282,7 +274,7 @@ typedef struct Sci2Card {
         return 0;
     }
 
-    /* fakematch (hand): Sci2Card_Tick's forms of SendBuffer, RecvByte and
+    /* fakematch (hand): Sci2Card::Tick's forms of SendBuffer, RecvByte and
      * Receive. The counters and pointers go through references to Tick's
      * locals, which gives the target's register choice in Tick; the natural
      * members above give it everywhere except in case 3 and the receive loop
@@ -383,7 +375,6 @@ typedef struct Sci2Card {
         }
         return 0;
     }
-#endif
     int m_state;
     unsigned char m_status[4];
     unsigned char *m_txBuf;

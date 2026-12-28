@@ -8,9 +8,7 @@
 
 struct PlayerData;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int GetCoinMilage(struct PlayerData *playerData);
 void AddCoinMilage(struct PlayerData *p, int n);
@@ -23,8 +21,6 @@ void PlayerData_SetLastKart(struct PlayerData *p, int kart); /* lastKart, 0 outs
 extern BitpackEntry g_cardVersionBitFields[3];
 extern BitpackEntry g_cardFieldLayout[73];
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_PLAYERDATA_H */

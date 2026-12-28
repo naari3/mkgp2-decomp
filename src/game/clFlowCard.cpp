@@ -59,8 +59,7 @@ struct FlowPanel;
 struct ChoicePanel;
 
 struct TextManager;
-#include "game/types/SpriteHolder.h"
-#define CHOICEPANEL_PART SpriteHolder
+#include <memory>
 #include "game/types/ChoicePanel.h"
 
 #include "game/types/FlowPanel.h"

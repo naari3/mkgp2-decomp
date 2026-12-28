@@ -636,7 +636,6 @@ int g_liveSpriteCount;            /* .sbss live-sprite counter */
 int g_sprSlotCount;
 int g_spriteAnimDataRefCount;
 
-/* Linked as Sprite_Destroy. */
 extern "C++" Sprite::~Sprite() {
     void *handle;
     handle = data;
@@ -648,7 +647,6 @@ extern "C++" Sprite::~Sprite() {
     g_liveSpriteCount = g_liveSpriteCount - 1;
 }
 
-/* Linked as Sprite_CreateWithParams. */
 extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha) {
     name = 0;
     data = 0;
@@ -665,7 +663,6 @@ extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, 
     g_liveSpriteCount++;
 }
 
-/* Linked as SpriteAnim_Create. */
 extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
     name = 0;
     data = 0;
@@ -682,7 +679,6 @@ extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
     g_liveSpriteCount++;
 }
 
-/* Linked as Sprite_InitWithAnim. */
 extern "C++" Sprite::Sprite(int anim, unsigned char preload, short *params) {
     name = 0;
     data = 0;

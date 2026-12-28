@@ -7,14 +7,10 @@
 
 #include "game/types/ItemObject.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 void ItemObject_FreeToPool(struct ItemObject *self);
-#ifdef __cplusplus
 }
-#endif
 
 static inline void Item_Dispose(ItemObject *item)
 {

@@ -6,9 +6,7 @@
 
 struct Vec;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct DrawEffect;
 void CoinJumpFx_SpawnSlots(struct DrawEffect *);
@@ -19,15 +17,11 @@ void Effect_DustScatter_Update(struct DrawEffect *);
 void Effect_TwoChildRotate_FromPhase150(struct DrawEffect *fx, Vec pos, float size, float alpha);
 void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/DrawEffect.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void Effect_ApplyParentToChildPair_DcDe(struct DrawEffect *effect, float matrix[4][4], float alpha);
 void Effect_ApplyUvScrollAlong_E4(struct DrawEffect *effect, Vec position, float scale, float alpha);
@@ -41,8 +35,6 @@ void Effect_SpinBurst_Update(struct DrawEffect *effect);
 void Effect_TwoChildPlace_AndForward_E4(struct DrawEffect *effect, Vec position, float scale, float alpha);
 void Effect_TwoChild_Res35_36_Init(struct DrawEffect *effect);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_DRAWEFFECTCOINFX_H */

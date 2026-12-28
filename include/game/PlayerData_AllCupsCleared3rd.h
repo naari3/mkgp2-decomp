@@ -6,14 +6,10 @@
 
 struct PlayerData;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 bool PlayerData_AllCupsCleared3rd(struct PlayerData *p, int cc);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_PLAYERDATA_ALLCUPSCLEARED3RD_H */

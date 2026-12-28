@@ -204,7 +204,7 @@ static inline bool NkShouldHoldBrake(float accel, float brake) {
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 
-static inline int GetChara() { return g_characterId; }
+#include "game/PlayerCharacter.h"
 
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"

@@ -4488,11 +4488,9 @@ with the functions written highest address first.
   it, so it comes out right behind that function (the HudResSet holder's
   destructor behind the constructor, ResTrio's destructor and TextManager's
   constructor behind the HudResSet constructor).
-- PtrHolder's destructor is the last function generated and is expanded in
-  the class destructor: it is a plain (not inline) function read before
-  every other function, in a file of its own (its .text is the unit's
-  last), and the unit inlines automatically. clCSSceneAccolade.cpp calls
-  the same copy.
+- The clCSModel holder's destructor is generated last. It is an ordinary
+  `std::auto_ptr<clCSModel>` (solved 12-28; before, a plain function in an
+  included file of its own): see "Read the stack backwards" below.
 - A function whose .text lies at the end of the main file's (ResTrio's
   destructor) is an inline function defined in the main file.
 - `use_lmw_stmw` pragmas around single functions can be the unit's flag:
@@ -4514,11 +4512,33 @@ with the functions written highest address first.
   inline function). Compiled-out assertions (`((void)0);`) stop the
   inlining only from somewhere between 21 and 32 statements, far too
   many to be believed, so the pragma stays. With `-inline deferred,noauto`
-  everything else is right but PtrHolder's destructor is not expanded
-  (class destructor 368 instead of 456); declared `inline` it is expanded
-  but generated behind the constructor instead of last, also when an
-  inline function uses it before its definition. Explicit instantiation of
-  a template holder does not move its destructor either.
+  the class destructor does not get its holder's destructor expanded.
+
+### Read the stack backwards: a function that comes out late was named early (12-28)
+
+One generated function pushes everything it names for the first time, in the
+order it names it, and the last pushed comes out first. So the functions
+between two source functions, read backwards, are the order in which the
+first one names them, and a function that sits "in the wrong place" between
+two ordinary functions says that those are pushed the same way, i.e. they are
+inline too:
+
+- clCSResultChallenge: behind the class constructor come ~HudResSet holder,
+  the HudResSet constructor (with ~ResTrio and TextManager's constructor),
+  then ~auto_ptr<clCSModel>. Backwards: the models are named first, then the
+  1848-byte HudResSet constructor, then the holder. The constructor is an
+  `inline` one (too large to be expanded) and nothing else is needed.
+- ef_speed: behind ~SpeedInitOwner come ~clActionSpeedScale and
+  ~clActionMueScale; behind the constructor ~auto_ptr<Mue>, Mue::Reset,
+  ~auto_ptr<SpeedScale>, SpeedScale::Reset. Both action classes and their
+  base are inline throughout, also the base's destructor (that puts the three
+  vtables in the target's order Mue, clAction, SpeedScale).
+- clMnBackTask: the two auto_ptr destructors come first because a function
+  read last (dropped by the linker) names them.
+
+So before inventing a plain (not inline) destructor in a file of its own, make
+the neighbours inline. `gord`: list the functions in generation order by
+sorting the .extabindex relocations by their extab offset.
 
 ## Coin classes of the challenge games live in CGameCoin.hpp (12-22)
 
@@ -6446,15 +6466,6 @@ change needed, for the next stand-in that turns out to be an MSL class:
 
 Left as VHolder, with what was tried:
 
-- `VHolder<clCamera>` and `VHolder<LObjList>` (clMnPedalTasks.h): explicit
-  specialisations whose destructors clMnBackTask_holders.inc writes out of
-  line. Tried as plain std::auto_ptr members: every function matches and
-  the two destructors land at their addresses (0x8020203C, 0x802020B8) by
-  themselves, so the .text side needs no device. Only the unit's extab
-  order differs: the target has the two destructors' entries first, before
-  clMnBackTask::Draw's; as template instances their entries come last,
-  after the constructor's. What makes them be generated that early is the
-  open question.
 - `clCSResultChallenge::step`: with auto_ptr, Draw swaps r28/r29 in the
   spark loop. Tried `HudResSet_Draw(step.get())`, `(&*step)`, a local
   pointer first, and the helper as a member `step->Draw()`.
@@ -12003,7 +12014,7 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
 - RaceDigitList_Insert: returns the iterator by hidden pointer; clRecDisp
   and RaceDigitGapPrivate.h call it with their own DigitList/LapNode views.
 - ResourceSlot_Load/Clear: in a C region of SpriteHandle.cpp.
-- PtrHolder_Destroy: a deleting destructor written out by hand (flag
+- PtrHolder_Destroy (removed 12-28, nothing called it): a deleting destructor written out by hand (flag
   argument, returns this).
 - ItemStateGuard_IsActive/PruneIfDeadAndReport: members of C7ItemOwners
   since 12-24 (types/C7ItemOwners.h is the shared header; Prune returns

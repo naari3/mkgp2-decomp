@@ -7,25 +7,19 @@
 struct DrawEffect;
 struct Vec;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void DrawEffect_KartWheel_TripleChildSpawn(struct DrawEffect *);
 void DrawEffect_KartWheel_TripleChildUpdate(struct DrawEffect *child, Vec pos, float scale, float alpha);
 
 void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
 
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/DrawEffect.h"
 struct Mtx34;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void EffectVfx4E_TextSplash_Tick(struct DrawEffect *self);
 void EffectVfx7F_PulseFan_Tick(struct DrawEffect *self);
@@ -39,8 +33,6 @@ void Effect_SmokeCloud_DriveSubslots(struct DrawEffect *e, Vec pos, Vec dir, flo
 void Effect_SmokeCloud_Update(struct DrawEffect *e);
 void Effect_SmokeRing3_Update(struct DrawEffect *effect);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_DRAWEFFECTSMOKEFX_H */

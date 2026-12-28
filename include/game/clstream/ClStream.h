@@ -4,9 +4,7 @@
 /* game/clstream/ClStream.cpp: the streamed music and voice channels. A stream
  * is named by its slot index; the Play functions return it. */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void ClStream_UpdateAll(void);
 unsigned char ClStream_IsActive(unsigned int i);
@@ -23,8 +21,6 @@ void ClStream_SetGameVolume(unsigned char volume);
 void ClStream_Shutdown(void);
 void ClStream_Init(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLSTREAM_CLSTREAM_H */

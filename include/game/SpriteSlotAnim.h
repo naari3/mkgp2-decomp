@@ -6,12 +6,6 @@
 #include "game/types/SpriteSlot.h"
 
 struct clNormal3D;
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
 
 static inline SpriteAnimEntry *SpriteSlot_GetAnim(SpriteSlot *slot)
 {

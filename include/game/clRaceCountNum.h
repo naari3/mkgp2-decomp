@@ -6,16 +6,12 @@
 
 struct clCTaskInterface;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id);
 void clRaceCountNum_Load(void);
 void clRaceCountNum_Unload(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLRACECOUNTNUM_H */

@@ -8,8 +8,7 @@ struct KartDriver;
 class clRankLog : public teSingleton<clRankLog> {
 public:
     virtual ~clRankLog();
-    /* RankLog.cpp; the symbols keep the old C names (RankLog_*, TitleStats_*,
-     * TitleTracker_*), which C units and callers without the class still use. */
+    /* RankLog.cpp */
     void initStartRace();
     void Reset();
     void ResetRaceStagingState();

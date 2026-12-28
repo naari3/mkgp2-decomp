@@ -13,7 +13,7 @@
 #include "game/types/clCSPartsPlatform.h"
 #include "game/types/ConfettiField.h"
 #include "game/types/ResCtrl.h"
-#include "game/types/SpriteHolder.h"
+#include <memory>
 
 struct ResultKartSet;
 struct ResultFade;
@@ -118,7 +118,7 @@ struct clMessageTask : clCSSceneEnding::clTaskInterface {
     int phase;              /* 0 fade in, 1 hold, 2 fade out */
     unsigned char done;
     ResCtrl message;        /* the message picture (0x179F or 0x17A0) */
-    SpriteHolder sprite;
+    std::auto_ptr<Sprite> sprite;
 };
 
 #endif /* GAME_TYPES_CLCSSCENEENDING_H */

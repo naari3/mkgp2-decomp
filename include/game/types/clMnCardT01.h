@@ -26,7 +26,10 @@ void CreditHud_SetActiveSlot(int slot);
 
 }
 
-#include "game/types/CoinPromptHolder.h"
+extern "C++" {
+#include <memory>
+}
+#include "game/types/SpritePairOwner.h"
 
 #include "game/types/ChoicePanel.h"
 
@@ -62,7 +65,7 @@ struct clMnCardT01 : clMnCardT0Interface {
     CoinCounter *counter;
     ChoicePanel *detail;
     std::auto_ptr<FlowPanel> window;
-    CoinPromptHolder prompt;
+    std::auto_ptr<SpritePairOwner> prompt;
     clMnCardT01(int id);
     virtual ~clMnCardT01();
     virtual void Finish();

@@ -6,15 +6,11 @@
 
 struct ItemObject;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int ItemHitRegistry_AddEntry(struct ItemObject *item);
 unsigned char ItemHitRegistry_RemoveEntry(struct ItemObject *item, int unused, int *outTotal);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMHITREGISTRY_H */

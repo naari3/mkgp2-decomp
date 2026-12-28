@@ -1,5 +1,5 @@
 /* cmd.cpp of the original: input command detection (jump / drift inputs),
- * 0x8005AA04..0x8005B118. The detection part is still written as C. */
+ * 0x8005AA04..0x8005B118. The detection part is free functions. */
 extern "C" {
 /* cmd.cpp (the name in its assert strings): the gesture detector of the
  * input command buffer.

@@ -81,7 +81,6 @@ void ClRomTable_ClearPaths(void);
 #include "game/BootDispatcher.h"
 struct TornadoEffect;
 void TornadoEffect_Tick(struct TornadoEffect *e, int display);
-void TornadoEffect_Dtor(TornadoEffect *t, int del);
 int ClRomTable_PurgeAll(void);
 int clRom_PurgeAll(void);
 }

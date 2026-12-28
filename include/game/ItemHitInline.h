@@ -11,13 +11,9 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemMotionInline.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
-#ifdef __cplusplus
 }
-#endif
 
 /* Take the tracker lock and start hitting. */
 static inline void Item_HitOn(ItemObject *item)

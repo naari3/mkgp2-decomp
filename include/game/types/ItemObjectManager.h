@@ -10,10 +10,8 @@ typedef struct ItemObjectManager {
     struct clNormal3D *shadowObj;
     int frame;
 
-#ifdef __cplusplus
     void RenderImpl();
     void TickActiveItems();
-#endif
 } ItemObjectManager;
 
 #endif /* GAME_TYPES_ITEMOBJECTMANAGER_H */

@@ -7,9 +7,7 @@
 struct ItemObject;
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void ItemObjectManager_Init(void);
 void ItemObjectManager_Render(void);
@@ -20,20 +18,14 @@ signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, Vec *normal);
 struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 void ItemObject_FreeToPool(struct ItemObject *self);
 
-#ifdef __cplusplus
 }
-#endif
 
 struct Vec;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, struct Vec *outPos, struct Vec *outNormal);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMOBJECTMANAGER_H */

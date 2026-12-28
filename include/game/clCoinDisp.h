@@ -6,15 +6,11 @@
 
 class clCoinDisp;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clCoinDisp *clCoinDisp_Create(int layer);
 void clCoinDisp_Load(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLCOINDISP_H */

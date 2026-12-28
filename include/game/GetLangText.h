@@ -91,14 +91,10 @@ enum LangTextId {
     LANG_CALL_ATTENDANT = 0x99     /* 係員を呼んでください。 */
 };
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 const char *GetLangText(unsigned int id, int lang);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_GETLANGTEXT_H */

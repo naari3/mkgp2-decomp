@@ -7,9 +7,7 @@
  * and halfwords, which is what its code was compiled against, so the owner
  * does not include this header. The first argument is unused (the rank log). */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 /* code = idx | hi << 6, sub = lo, from the packed title byte (0x42 = hi 0xF). */
 void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, unsigned char title, unsigned char lo, int idx);
@@ -17,8 +15,6 @@ void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, u
 void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx, unsigned int code, int lo);
 
 const char *ItemRes_LookupDatPathByKey(int key);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMRES_LOOKUPDATPATHBYKEY_H */

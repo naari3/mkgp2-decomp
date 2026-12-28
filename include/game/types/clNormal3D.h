@@ -21,7 +21,7 @@ struct clNormal3D {
     float loopFrame;      /* +0x0c: where the frame goes back to past endFrame */
     float endFrame;       /* +0x10: 0 = no loop */
     float speed;          /* +0x14: added to frame by Exec */
-    float (*mtx)[4];      /* +0x18: copied into boundJoint each frame (Object_BindMatrixSource);
+    float (*mtx)[4];      /* +0x18: copied into boundJoint each frame (clNormal3D::BindMatrixSource);
                            * when set, the getters use it, not the root joint */
     float (*animMtx)[4];  /* +0x1c: the same, set by SetAnimBinding */
     Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */

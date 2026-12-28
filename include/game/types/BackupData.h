@@ -41,7 +41,7 @@ typedef struct BackupData {
     /* 0x018 */ long long time; /* OSGetTime() at the last publish */
     /* 0x020 */ signed char region; /* 0..2; 2 skips play time and card cups */
     /* 0x021 */ signed char cabinet; /* PCB ID 1..4 (GetDisplayBufferIndex is cabinet - 1) */
-    /* 0x022 */ signed char steeringPower; /* STEERING POWER 0..2 (StrPcb_SetIntensityMode) */
+    /* 0x022 */ signed char steeringPower; /* STEERING POWER 0..2 (StrPcb::SetIntensityMode) */
     /* 0x023 */ unsigned char cardRwAvailable; /* PCB flag bit 4: the CARD R/W option can be set */
     /* 0x024 */ unsigned char cardRw; /* CARD R/W on */
     /* 0x025 */ unsigned char camera; /* CAMERA on (CameraOff is its inverse) */
@@ -83,13 +83,9 @@ typedef char BackupData_size_check[sizeof(BackupData) == 0x6A20 ? 1 : -1];
 /* Backup.cpp, the owner, sees the record through the views in
  * game/BackupShadowCopy.h (BackupRecord). */
 #ifndef GAME_BACKUP_SHADOW_COPY_H
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern BackupData g_backupData;
-#ifdef __cplusplus
 }
-#endif
 #endif
 
 #endif /* GAME_TYPES_BACKUPDATA_H */

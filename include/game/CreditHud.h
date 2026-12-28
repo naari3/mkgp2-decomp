@@ -1,11 +1,12 @@
 #ifndef GAME_CREDITHUD_H
 #define GAME_CREDITHUD_H
+#include <memory>
 #include "game/types/size_t.h"
 
 /*
  * Coin / credit counter HUD (0x80218B5C..0x80218F40): an animated sprite
- * (ctor Sprite_InitWithAnim, dtor Sprite_Destroy) whose digit frames are
- * patched through the short pointers returned by SpriteAnim_FindParam.
+ * (ctor Sprite::Sprite, dtor Sprite_Destroy) whose digit frames are
+ * patched through the short pointers returned by Sprite::FindParam.
  */
 
 extern "C++" {
@@ -15,19 +16,9 @@ void operator delete(void *p) throw();
 
 #include "game/types/Sprite.h"
 
-extern "C++" { /* includers may wrap this header in extern "C" */
-template <class T> struct OwnPtr {
-    T *p;
-    OwnPtr() {}
-    OwnPtr(T *q) : p(q) {}
-    void operator=(T *q) { p = q; }
-    ~OwnPtr() throw() { delete p; }
-};
-}
-
 struct CreditHud {
     int x0;
-    OwnPtr<Sprite> sprite;
+    std::auto_ptr<Sprite> sprite;
     short *coin10;
     short *coin1;
     short *per10;

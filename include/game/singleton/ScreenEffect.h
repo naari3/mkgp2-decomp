@@ -9,13 +9,9 @@
 #include "game/singleton.h"
 
 struct clScreenEffect;
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern struct clScreenEffect *g_screenEffect;
-#ifdef __cplusplus
 }
-#endif
 
 static inline struct clScreenEffect *ScreenEffect_Get(void) {
     return SINGLETON_INSTANCE(g_screenEffect);

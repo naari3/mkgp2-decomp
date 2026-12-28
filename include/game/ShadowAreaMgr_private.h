@@ -68,17 +68,13 @@ typedef struct ShadowAreaSrc {
     Vec3f pad;
 } ShadowAreaSrc;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 #include "game/MemoryManager_Alloc.h"
 struct HSD_JObj;
 #include "game/clNormal3D.h"
 
 
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/teSingleton.h"
 #include "game/types/clNormal3D.h"
@@ -104,6 +100,5 @@ typedef clShadowManager ShadowAreaMgr;
 static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) { return p ? p->pobj : 0; }
 static inline HSD_DObj *DObjNext(HSD_DObj *p) { return p ? p->next : 0; }
 static inline HSD_PObj *PObjNext(HSD_PObj *p) { return p ? p->next : 0; }
-
 
 #endif

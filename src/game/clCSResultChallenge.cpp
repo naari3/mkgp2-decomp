@@ -101,10 +101,6 @@ extern const ScoreTextIds g_challengeScoreTextIds[8] = {
 static const short sRecordDigitTex[10] = {
     0x23E7, 0x23E9, 0x23EB, 0x23ED, 0x23EF, 0x23F1, 0x23F3, 0x23F5, 0x23F7, 0x23F9,
 };
-/* PtrHolder's destructor is this unit's, read from a file of its own just in
- * front of the functions: its .text is the unit's last and it is the last
- * function generated. */
-#include "src/game/clCSResultChallenge_holders.inc"
 #include "game/BootDispatcher.h"
 #include "game/clCSResultChallenge.h"
 
@@ -112,8 +108,7 @@ static const short sRecordDigitTex[10] = {
  * are written highest address first. clCSResultChallenge's table, record and
  * names are written first, with its inline Finish, in front of every
  * function and string literal; the functions of the included files (Finish,
- * TextManager's constructor, the HudResSet holder's destructor, PtrHolder's
- * destructor) get .text sections of their own behind the main file's, in the
+ * TextManager's constructor, the destructors of the std::auto_ptr members) get .text sections of their own behind the main file's, in the
  * order their bodies are first read. */
 
 static inline unsigned int HudColor_SetAlpha(unsigned int c, int a) {
@@ -153,11 +148,11 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
     for (i = 0; i < 5; i++) {
         if (self->sparks[i].life >= 0) {
             float a = 1.0f - self->sparks[i].life / 10.0f;
-            ((self->sparkModel.p))->SetScreenPos(self->sparks[i].x, self->sparks[i].y);
-            ((self->sparkModel.p))->SetAlpha(a);
+            self->sparkModel->SetScreenPos(self->sparks[i].x, self->sparks[i].y);
+            self->sparkModel->SetAlpha(a);
             float sc = 0.1f * a;
-            ((self->sparkModel.p))->SetScale(sc, sc, sc);
-            self->sparkModel.p->Draw();
+            self->sparkModel->SetScale(sc, sc, sc);
+            self->sparkModel->Draw();
         }
     }
 }
@@ -175,7 +170,7 @@ static void Record_Rise(clCSResultChallenge *self);
 static void Record_WaitIntro(clCSResultChallenge *self);
 static void Record_WaitExit(clCSResultChallenge *self);
 
-HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
+inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int idx;
     int i;
     short v;
@@ -300,12 +295,12 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int score, i
     } else {
         counter = CreateCpopFail(layer);
     }
-    coinModel.p->SetScreenScale(0.0f, 1.0f);
-    coinModel.p->SetScale(0.1f, 0.1f, 0.1f);
-    coinModel.p->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
-    sparkModel.p->SetScreenScale(0.0f, 1.0f);
-    sparkModel.p->SetScale(0.1f, 0.1f, 0.1f);
-    sparkModel.p->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    coinModel->SetScreenScale(0.0f, 1.0f);
+    coinModel->SetScale(0.1f, 0.1f, 0.1f);
+    coinModel->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    sparkModel->SetScreenScale(0.0f, 1.0f);
+    sparkModel->SetScale(0.1f, 0.1f, 0.1f);
+    sparkModel->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
     cx = 320.0f;
     cy = 700.0f;
     rot = 0.0f;
@@ -392,9 +387,9 @@ void clCSResultChallenge::Draw() {
         this->confetti->Draw();
     }
     HudResSet_Draw(this->step.p);
-    ((this->coinModel.p))->SetScreenPos(this->cx, this->cy);
-    ((this->coinModel.p))->SetRotationY(0.017453292f * this->rot);
-    this->coinModel.p->Draw();
+    this->coinModel->SetScreenPos(this->cx, this->cy);
+    this->coinModel->SetRotationY(0.017453292f * this->rot);
+    this->coinModel->Draw();
     Record_DrawSparks(this);
 }
 

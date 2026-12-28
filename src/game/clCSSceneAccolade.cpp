@@ -58,18 +58,6 @@ extern const char *g_accoladeWinnerText[4];
 
 }
 
-#include "game/types/PtrHolder.h"
-
-inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
-    if (self != 0) {
-        delete self->p;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
 /* ObjTrio and ObjPair have the layout of TripleHolder and PairHolder
  * (game/types/ItemHolders.h) but are inline here, with a fixed place and
  * scale; the holders' members are out of line for ItemShowcase.cpp. */

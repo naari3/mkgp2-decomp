@@ -6,14 +6,10 @@
 
 struct clSceneInterface;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clSceneInterface *clCSSceneChangeSingle_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLCSSCENECHANGESINGLE_H */

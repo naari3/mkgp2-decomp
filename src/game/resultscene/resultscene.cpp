@@ -1,7 +1,7 @@
 /* resultscene (0x8015BED4..0x8015F0FC): clCSSceneEnding, the ending scene,
  * and its tasks: the staff roll (clStaffrollTask), the accolade
  * (clAccoladeTask) and the messages (clMessageTask). */
-/* -inline deferred -sym on. ~SpriteHolder (resultscene_shared.h) and the
+/* -inline deferred -sym on. ~auto_ptr<Sprite> and the
  * inline half of clCSSceneEnding::clTaskInterface (types/clCSSceneEnding.h)
  * are generated behind clCSSceneEnding::Update, which names them, and sit
  * in their headers' .text behind this file's. The static initializer
@@ -154,7 +154,7 @@ unsigned char clMessageTask::IsFinished() {
 void clMessageTask::Draw() {
     if (done != 1) {
         message.DrawOnce(3);
-        ((Sprite *)sprite.s)->Draw();
+        sprite->Draw();
     }
 }
 
@@ -168,7 +168,7 @@ void clMessageTask::Update() {
     case 0: {
         float t = (float)timer / 30.0f;
         unsigned int c;
-        ((Sprite *)sprite.s)->alpha = t;
+        sprite->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.SetColor(c);
         if (timer >= 30) {
@@ -186,7 +186,7 @@ void clMessageTask::Update() {
     case 2: {
         float t = 1.0f - (float)timer / 30.0f;
         unsigned int c;
-        ((Sprite *)sprite.s)->alpha = t;
+        sprite->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.SetColor(c);
         if (timer >= 30) {
@@ -198,7 +198,7 @@ void clMessageTask::Update() {
     }
     }
     timer++;
-    ((Sprite *)sprite.s)->AdvanceAnim(0.0165f);
+    sprite->AdvanceAnim(0.0165f);
 }
 
 clMessageTask::~clMessageTask() {

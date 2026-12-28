@@ -8,9 +8,7 @@
  * two samples, the current one at index. A wall hit leaves the wall's
  * normal and the hit point in normal / pos (Terrain_WallSegmentTest). */
 typedef struct TerrainStepper TerrainStepper;
-#ifdef __cplusplus
 extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *, float, float, float);
-#endif
 struct TerrainStepper {
     TerrainSample samples[2];
     Vec normal;
@@ -18,7 +16,6 @@ struct TerrainStepper {
     int index;
     unsigned char pad_4C[4];
     float delta[3];
-#ifdef __cplusplus
 
     TerrainStepper(float x, float y, float z)
     {
@@ -44,7 +41,6 @@ struct TerrainStepper {
     }
 
     ~TerrainStepper();
-#endif
 };
 
 #endif /* GAME_TYPES_TERRAINSTEPPER_H */

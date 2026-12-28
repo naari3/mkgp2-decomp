@@ -6,15 +6,11 @@
 
 struct LakituStart;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void LakituStart_SetCountdownHoldFrames(struct LakituStart *lakitu, int frames);
 int Object_RenderJObjIfWithinRange(struct LakituStart *self);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_LAKITUSTART_H */

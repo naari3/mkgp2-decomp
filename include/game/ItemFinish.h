@@ -8,13 +8,9 @@
 
 #include "game/types/ItemObject.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void ItemObject_FreeToPool(struct ItemObject *self);
-#ifdef __cplusplus
 }
-#endif
 
 static inline void Item_Finish(ItemObject *item)
 {

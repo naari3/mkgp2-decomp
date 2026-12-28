@@ -6,15 +6,11 @@
 
 struct clSceneInterface;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 unsigned char has_title_changed();
 struct clSceneInterface *clCSSceneGetTitle_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_RESULTSCENE_RESULTSCENE_NM1_H */

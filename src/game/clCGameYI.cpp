@@ -327,7 +327,6 @@ struct InputManager;
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
-struct CICar;
 #include "game/PreloadEffectResources.h"
 
 #include "game/CoinSystem.h"
@@ -335,15 +334,7 @@ struct CICar;
 
 /* Construction views: the kart and the scene are built in place by their
  * init functions, without a vtable store of their own. */
-struct CICar {
-    unsigned char opaque[0x118];
-    CICar(const float* x,const float* z) {
-        int character=g_characterId;
-        float yaw=GetCourseStartYaw();
-        int display=GetDisplayBufferIndex();
-        CarObject_Init(this,display,character,*x,*z,yaw,0,0,1,6,0,0);
-    }
-};
+#include "game/PlayerCharacter.h"
 
 /* Coin counter sprites: [4] tens digit, [5] ones digit. */
 struct CoinIcons {
@@ -438,7 +429,7 @@ clCGameYI::clCGameYI() {
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
     RaceGame_StartWithCamera(&shadow);
     float x,z; GetStartPosition(0,&x,0,&z);
-    car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabled=0;
+    car=new clCarObject(GetDisplayBufferIndex(),GetChara(),x,z,GetCourseStartYaw(),0,0,1,6,0,0); car->coinSePending=0; car->coinBonusEnabled=0;
     {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}
     {KartDriver*r=car->GetDriver(); r->localPlayer=1;}
     SetPlayerCarObject(car);

@@ -6,14 +6,10 @@
 
 #include "game/types/clMnTaskInterface.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clMnTaskInterface *clRsContinueTaskBT_Create(int);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_BATTLECONTINUESCENE_H */

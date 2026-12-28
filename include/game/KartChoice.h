@@ -6,14 +6,10 @@
 
 struct clFRnkDisp;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clFRnkDisp *clFRnkDisp_Create(int layer);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_KARTCHOICE_H */

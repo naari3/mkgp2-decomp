@@ -1686,7 +1686,7 @@ unsigned char clHidaka_test13::Update()
     if (Pad0()->IsPressed(1) == 1) {
         return 1;
     }
-    /* The C name: obj->Update() returns int, and the test then changes the code. */
+    /* tested as the int Update returns */
     if (obj != 0 && obj->Update()) {
         delete obj;
         obj = 0;

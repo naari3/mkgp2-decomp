@@ -16,14 +16,8 @@
  * (TextManager_Dtor).
  * With TEXTMANAGER_STRINGNODE_DTOR the inline definition is in
  * game/flowcard/string_node.hpp (clFlowCard: see there).
- * C units see the members only.
  */
-#ifdef __cplusplus
 extern "C" void TexMgr_Init(void *self);
-#else
-void TexMgr_Init(void *self);
-typedef struct TextManager TextManager;
-#endif
 
 struct TextManager {
     float x, y;                 /* 0x000 TextManager::SetPos */
@@ -37,7 +31,6 @@ struct TextManager {
     float z;                    /* 0x224 TextManager::SetPosZ, used when mode == 1 */
     int mode;                   /* 0x228 0 or 1 */
     float advance;              /* 0x22C extra advance per glyph */
-#ifdef __cplusplus
     TextManager() { TexMgr_Init(this); }
 #ifdef TEXTMANAGER_STRINGNODE_DTOR
     ~TextManager();
@@ -59,7 +52,6 @@ struct TextManager {
         font = 1;
         color = c;
     }
-#endif /* __cplusplus */
 };
 
 #endif /* GAME_TYPES_TEXTMANAGER_H */

@@ -1,6 +1,5 @@
 #ifndef GAME_PCBCHECK_H
 #define GAME_PCBCHECK_H
-#include "game/types/c_bool.h"
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -11,9 +10,7 @@ struct CommKartSlot;
 struct CommCpuSlot;
 struct PcbLinkSlot;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int BootPCBCheck_Display(void);
 int BootPCBCheck_Init(void);
@@ -21,15 +18,9 @@ void CommBroadcast_ClearTable(void);
 int DrawLinkErrorOverlay(void);
 int CountPeersInBattleWithRole(int role);
 int CountPeersWithRole(int role);
-#ifdef __cplusplus
 bool IsSyncReached(void);
 bool PcbSlot_IsReadyByIndex(int pcbIdx);
 bool PcbSyncTable_MyFlagIsSet(void);
-#else
-bool IsSyncReached(void);
-bool PcbSlot_IsReadyByIndex(int pcbIdx);
-bool PcbSyncTable_MyFlagIsSet(void);
-#endif
 unsigned char PCBComm_ConfirmHostBattle(void);
 int PCBComm_Init(void);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
@@ -50,28 +41,20 @@ int SyncSlot_ApplyCourseChoice(void);
 struct PcbSyncSnapshot *SyncSlot_GetHostSend(void);
 struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern unsigned int g_pcbCreditChanged;
 extern unsigned char g_pcbLinkError;
-#ifdef __cplusplus
 }
-#endif
 
 struct CommCpuSlot;
 struct CommKartSlot;
 struct CommRingEntry;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 unsigned char CommBroadcast_PendingCount(void);
 void CommBroadcast_SetKartRankNibble(int kart, int rank);
@@ -94,8 +77,6 @@ unsigned char CommBroadcast_GetKartLap(int kart);
 
 unsigned char PcbSync_AllKartsInValidSelectState(void);
 unsigned char PcbSync_AnyJoinedIsHost(void);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_PCBCHECK_H */

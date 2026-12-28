@@ -6,15 +6,11 @@
 
 class clMrrDisp2;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clMrrDisp2 *clMrrDisp2_Create(int layer);
 void clMrrDisp2_Load(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLMRRDISP2_H */

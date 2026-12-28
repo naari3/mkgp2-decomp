@@ -8,12 +8,9 @@
 #include "game/types/Sprite.h"
 #include "game/types/KartDriver.h"
 #include "game/AIOwn.h"
-struct RankingSpriteSlot {
-    Sprite *p;
-    RankingSpriteSlot() {}
-    RankingSpriteSlot(Sprite *q) : p(q) {}
-    ~RankingSpriteSlot() throw() { delete p; }
-};
+extern "C++" {
+#include <memory>
+}
 struct RankingPlacement {
     float x, y, z, start, field10, field14, rx, ry;
 };

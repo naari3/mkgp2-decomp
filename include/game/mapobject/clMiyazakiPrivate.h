@@ -45,7 +45,6 @@ extern int g_miyazakiViewerTool, g_miyazakiViewerPopupKind, g_miyazakiViewerFilt
 extern int g_miyazakiAccelHeldFrames, g_miyazakiBrakeHeldFrames;
 extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
 extern Vec g_miyazakiViewerEye, g_miyazakiViewerDir;
-unsigned char MiyazakiConsole_AddPathNode();
 
 static inline void MapDebugRemoveNode(clPathNode *node) {
     if (node == 0) return;

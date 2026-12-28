@@ -20,8 +20,7 @@ struct clCamera {
     virtual void Render();
     void DebugFlush();
     clCamera(const char *name);
-    /* Scene3D.c. The names are guesses; the four getters are linked under C
-     * names (CObj_*), which C units call. */
+    /* Scene3D.c. The names are guesses. */
     float (*GetViewMatrix_Cached())[4];
     float (*GetProjMatrix_Cached())[4];
     int GetEyePosition(void *output);

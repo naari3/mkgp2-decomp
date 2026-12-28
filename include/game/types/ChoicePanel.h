@@ -3,26 +3,19 @@
 
 /*
  * The two-button yes/no panel of the card, continue and result screens
- * (ChoicePanel_ctor / ChoicePanel_dtor, keyed in
+ * (ChoicePanel::ChoicePanel / ChoicePanel::~ChoicePanel, keyed in
  * game/resultscene/resultscene_nm1.cpp). 0x8C bytes.
  *
  * The panel owns two button sprites (A on the left at ax/ay, B on the right
  * at bx/by), four labels (two per button, placed at the button plus offs[i]),
  * a frame, a cursor drawn between the buttons that points at the selected
  * one, and two prompt sprites shown once the panel is open.
- *
- * A unit may define before the include:
- *   CHOICEPANEL_PART         the frame/cursor/prompt slots (default Sprite *;
- *                            the defining unit uses its owning SpriteHolder).
  */
+#include <memory>
 #include <vector>
 
 struct Sprite;
 struct TextManager;
-
-#ifndef CHOICEPANEL_PART
-#define CHOICEPANEL_PART Sprite *
-#endif
 
 struct ChoicePanel {
     /* mode: the button selected at first (0 = A, 1 = B); active: input is
@@ -53,10 +46,10 @@ struct ChoicePanel {
     unsigned char changed;           /* 0x4C relayout needed */
     char pad4d[3];
     std::vector<TextManager *> labels; /* 0x50 four labels */
-    CHOICEPANEL_PART frame;          /* 0x5C */
-    CHOICEPANEL_PART cursor;         /* 0x60 */
-    CHOICEPANEL_PART prompt0;        /* 0x64 */
-    CHOICEPANEL_PART prompt1;        /* 0x68 */
+    std::auto_ptr<Sprite> frame;          /* 0x5C */
+    std::auto_ptr<Sprite> cursor;         /* 0x60 */
+    std::auto_ptr<Sprite> prompt0;        /* 0x64 */
+    std::auto_ptr<Sprite> prompt1;        /* 0x68 */
     float offs[4][2];                /* 0x6C label offsets from their button */
 
     /* 2 while nothing is chosen yet, else the chosen button. */

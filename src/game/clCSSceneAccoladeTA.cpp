@@ -35,8 +35,7 @@ static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
  * the inline functions of game/ChoicePanelInline.h. */
 struct Sprite;
 struct TextManager;
-#include "game/types/SpriteHolder.h"
-#define CHOICEPANEL_PART SpriteHolder
+#include <memory>
 #include "game/clCSSceneAccoladeTA_types.h"
 #include "game/ChoicePanelInline.h"
 

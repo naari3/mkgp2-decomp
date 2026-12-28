@@ -49,7 +49,5 @@ struct clCSKartModel : clCSModelInterface {
 
 /* The setters (game/KartPreview.cpp); they do nothing until the models are
  * loaded. */
-extern "C" {
-}
 
 #endif /* GAME_TYPES_CLCSKARTMODEL_H */

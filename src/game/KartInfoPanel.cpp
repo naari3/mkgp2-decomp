@@ -3,20 +3,13 @@
  * "please" flow. Draw, the setters, KartInfoPanel::SetItem and the
  * constructor are one class in one unit; the C-named methods keep C linkage.
  *
- * The sprite member is the owning SpritePtr in the whole unit; the C-style
- * methods reach the raw Sprite through .p or operator->.
+ * The sprite member is a std::auto_ptr; the C-style
+ * methods reach the raw Sprite through get() or operator->.
  */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/Sprite.h"
-struct SpritePtr {
-    Sprite *p;
-    SpritePtr(Sprite *s) : p(s) {}
-    ~SpritePtr();
-    Sprite *operator->() { return p; }
-};
-#define KARTINFOPANEL_SPRITE SpritePtr
 #include "game/types/KartInfoPanel.h"
 #include "game/FlowKartDraw_private.h"
 #include "game/ItemTables.h"
@@ -66,7 +59,7 @@ static inline void SetChildPos(Sprite *child, float x, float y) {
 void KartInfoPanel::SetPos(float x, float y) {
     this->x = x;
     this->y = y;
-    SetChildPos(sprite.p, this->x, this->y);
+    SetChildPos(sprite.get(), this->x, this->y);
 }
 
 void KartInfoPanel::SetItem(int item, unsigned char loadText) {
@@ -136,7 +129,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     sprite->SetPos(x, y);
     ResetAlpha(this);
     t = sprite->GetTime();
-    spr = sprite.p;
+    spr = sprite.get();
     spr->SetAnimTime(spr->GetLength());
     wmemset(name.buf, 0, 0x21);
     if (HasText(g_kartInfoPanelEntries[kind].name) == 1) {

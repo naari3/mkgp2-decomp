@@ -7,14 +7,10 @@
  * files call are declared here.
  */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
-#include "game/types/c_bool.h"
 
 struct KartDriver;
-struct CarObject;
 
 /* System lifetime and per-race setup. */
 int VoiceSystem_Init(void);
@@ -53,19 +49,13 @@ int RaceVoice_ResetOvertakeCountdown(int idx);
 int RaceVoice_TickOvertakeTimer(int kart);
 int RaceVoice_OnItemHitWall(struct KartDriver *kart);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 struct PathManager;
 extern struct PathManager *g_raceRankingPathObject;
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_VOICE_RACEVOICE_H */

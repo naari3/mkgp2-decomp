@@ -21,7 +21,6 @@ struct NokoNoko {
     /* 0x034 */ int model2; /* NokoModel blended from */
     /* 0x038 */ float blend;
     /* 0x03C */ float frame2;
-#ifdef __cplusplus
     NokoNoko(Vec *pos);
     void Update();
     ~NokoNoko() {}
@@ -30,7 +29,6 @@ struct NokoNoko {
     void Draw();
     void SpawnHitEffect();
     unsigned char TryHit(Vec *pos, float r, Vec *out);
-#endif
 };
 
 #endif /* GAME_TYPES_NOKONOKO_H */

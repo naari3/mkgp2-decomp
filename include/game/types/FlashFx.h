@@ -1,13 +1,15 @@
 #ifndef GAME_TYPES_FLASHFX_H
 #define GAME_TYPES_FLASHFX_H
 
+#include <memory>
+
 /* The fading two-sprite flash of the result screens (FlashFx.cpp); one
  * instance, g_flashFx. */
 #include "game/CreditHud.h"
 
 struct FlashFx {
-    OwnPtr<Sprite> body;
-    OwnPtr<Sprite> ring;
+    std::auto_ptr<Sprite> body;
+    std::auto_ptr<Sprite> ring;
     int state;
     float alpha;
     float speed;

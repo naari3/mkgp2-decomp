@@ -34,11 +34,9 @@
 /* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"
 
-template <class T> struct Own {
-    T *p;
-    Own(T *q) : p(q) {}
-    ~Own() throw() { delete p; }
-};
+extern "C++" {
+#include <memory>
+}
 
 #include "game/types/TextManager.h"
 
@@ -923,7 +921,7 @@ void ItemWnd::ShowItem() {
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
         float pos[12];
-        char buf[0x40]; // SpriteAnim_Sample writes a 0x30-byte sprite node record.
+        char buf[0x40]; // Sprite::Sample writes a 0x30-byte sprite node record.
         spr[1]->Sample(RES_BLANK, (SpriteAnimSample *)pos);
         texts[3].SetPos(pos[0], pos[1]);
         spr[1]->Sample(0x1ECF, (SpriteAnimSample *)pos);

@@ -87,7 +87,7 @@ struct clCamera;
 /* Read through inlines in the clCarObject call: written in place, the globals
  * are loaded at another point and the code changes. */
 static inline int GetCC() { return g_ccClass; }
-static inline int GetChara() { return g_characterId; }
+#include "game/PlayerCharacter.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"

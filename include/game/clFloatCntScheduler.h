@@ -5,14 +5,10 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int Fraction_GetDigit(int value, int pos);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLFLOATCNTSCHEDULER_H */

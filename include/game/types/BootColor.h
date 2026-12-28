@@ -9,7 +9,6 @@ typedef struct BootColor {
     unsigned char g;
     unsigned char b;
     unsigned char a;
-#ifdef __cplusplus
     BootColor &operator=(const BootColor &o)
     {
         r = o.r;
@@ -18,7 +17,6 @@ typedef struct BootColor {
         a = o.a;
         return *this;
     }
-#endif
 } BootColor;
 
 #endif /* GAME_TYPES_BOOTCOLOR_H */

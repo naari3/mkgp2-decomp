@@ -9,9 +9,7 @@
 struct ItemObject;
 struct KartDriver;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 unsigned char ItemObject_GetWorkByte(struct ItemObject *itemObj, int idx);
 void ItemObject_SetLaunch(struct ItemObject *item, int value);
@@ -22,8 +20,6 @@ struct KartDriver *ItemTracker_GetTargetKart(struct ItemObject *self);
 void ItemTracker_ReleaseLock(struct ItemObject *self);
 void ItemTracker_SetTrackPhase(struct ItemObject *self, int phase);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMTRACKER_H */

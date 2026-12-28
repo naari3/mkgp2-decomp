@@ -11,10 +11,8 @@ typedef enum InputStep {
 /* The menu input singleton g_pInputState: a clMenuInput
  * (`clMenuInput : teSingleton<clMenuInput>`, RTTI), 0x28 bytes. The flow
  * steps read the stick direction and the button edges through it and set
- * `enabled` (with held/edge cleared) while they take input. C++ units see
- * the class (InputState is its other name); C units see the same fields
- * behind the vtable pointer. */
-#ifdef __cplusplus
+ * `enabled` (with held/edge cleared) while they take input. InputState is
+ * its other name. */
 #include "game/types/teSingleton.h"
 
 class clMenuInput : public teSingleton<clMenuInput> {
@@ -41,21 +39,5 @@ public:
     unsigned char Decided() { return held == 1; }
 };
 typedef clMenuInput InputState;
-#else
-typedef struct InputState {
-    void *vtable;
-    unsigned char enabled; /* 0x04 */
-    unsigned char flag5;   /* 0x05 */
-    unsigned char armed;   /* 0x06 */
-    int notch;             /* 0x08 */
-    int idleTimer;         /* 0x0C */
-    int cooldown;          /* 0x10 */
-    InputStep dir;         /* 0x14 */
-    int held;              /* 0x18 */
-    int edge;              /* 0x1C */
-    unsigned int buttons;  /* 0x20 */
-    unsigned int prevButtons; /* 0x24 */
-} InputState;
-#endif
 
 #endif /* GAME_TYPES_INPUTSTATE_H */

@@ -8,17 +8,13 @@
 struct ItemModelSet;
 struct ModelBank;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void ItemModelSet_Destroy(void);
 struct ItemModelSet *ItemModelSet_GetInstance(void);
 void ModelBank_Destroy(void);
 struct ModelBank *ModelBank_GetInstance(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_MODELBANK_H */

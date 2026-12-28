@@ -6,7 +6,7 @@
  * button lamps, a singleton behind clButtonLamp_GetInstance
  * (game/clButtonLamp.cpp). Each frame StatusOutput_Update
  * (game/clButtonLamp.cpp) turns mode[] into on/off states and sends
- * them to the PCB through StrPcb_SetStatusBits / StrPcb_ClearStatusBits.
+ * them to the PCB through StrPcb::SetStatusBits / StrPcb::ClearStatusBits.
  * 0x14 bytes.
  *
  * The card, continue and menu screens drive lamp 0 (on while waiting for

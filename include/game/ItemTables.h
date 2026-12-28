@@ -5,9 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 char *ItemRes_LookupByKey_Thunk(int key);
 int ItemUnlock_Get(int, int);
@@ -19,8 +17,6 @@ unsigned int Item_GetOverlayIcon(unsigned int itemDestId);
 int Item_GetResourceId(int itemDestId);
 int Item_GetTier(int);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMTABLES_H */

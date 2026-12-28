@@ -6,9 +6,7 @@
  * camera listener, the BGM stream slots and the volume settings. Only
  * the functions other files call are declared here. */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct Vec;
 
@@ -61,8 +59,6 @@ void ClSound_SetAttractMode(unsigned char on);
 void clSound_setAttractVolume(unsigned char volume);
 void clSound_setSystemVolume(unsigned char volume);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLSOUND_CLSOUND_H */

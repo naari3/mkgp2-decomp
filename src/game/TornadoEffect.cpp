@@ -1073,7 +1073,7 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, 
     self->model->SetJObjScaleXYZ(1.0f, 3.0f, 1.0f);
 }
 
-/* .sbss 0x806D10A8..0x806D10B0, last definition first (C unit). The draw
+/* .sbss 0x806D10A8..0x806D10B0, last definition first. The draw
  * manager pointer stands in this file's data, 4 bytes behind the counter. */
 unsigned int g_tornadoSecondaryVisualCount;
 clDrawManager *g_drawManager;

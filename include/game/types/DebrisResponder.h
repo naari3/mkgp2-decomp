@@ -6,10 +6,8 @@
 
 typedef struct DebrisResponder {
     DebrisBurst *debris;
-#ifdef __cplusplus
     DebrisResponder(Vec, Vec);
     ~DebrisResponder();
-#endif
 } DebrisResponder;
 
 #endif /* GAME_TYPES_DEBRISRESPONDER_H */

@@ -65,7 +65,7 @@ struct RIRival {
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
-struct CarObject; struct LakituStart; struct CourseEnvironment; 
+struct LakituStart; struct CourseEnvironment; 
 struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct HudManager;
 struct clObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
@@ -1335,7 +1335,7 @@ extern "C" {
 
 #include "game/types/CourseEnvironment.h"
 static inline int RIGetCC() { return (int)g_ccClass; }
-static inline int RIGetChara() { return (int)g_characterId; }
+#include "game/PlayerCharacter.h"
 
 
 #include "game/RaceGameSetup.h"
@@ -1372,7 +1372,7 @@ clCGameRB::clCGameRB() {
     RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
+    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();

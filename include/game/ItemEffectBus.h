@@ -7,9 +7,7 @@
 
 struct ItemEffectBus;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void ItemEffectBus_ApplyItemConfirm(struct ItemEffectBus *bus, int);
 void ItemEffectBus_ApplyItemEventClear(struct ItemEffectBus *bus, unsigned int event);
@@ -23,8 +21,6 @@ void ItemEffectBus_SnapshotAndClearSpawnFlags(struct ItemEffectBus *bus);
 void ItemEffectBus_SnapshotAndFullReset(struct ItemEffectBus *bus);
 void ItemEffectBus_TickTornadoCooldown(struct ItemEffectBus *bus);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMEFFECTBUS_H */

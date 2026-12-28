@@ -91,7 +91,7 @@ float g_nokoNokoSpeedScale = 1.0f;
  * turn back on contact with another NokoNoko, the player or a wall, and keeps
  * it on the ground. */
 
-/* in reverse: the unit was C here, which emits zero data last-defined first */
+/* in reverse: .sbss definitions are emitted last first */
 NokoNoko *g_nokonokoHead;
 int g_nokonokoRandIndex;
 unsigned char g_nokonokoEnable;

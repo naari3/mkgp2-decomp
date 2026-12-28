@@ -170,7 +170,7 @@ int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, flo
     return best;
 }
 
-/* Waypoint_FindNearest @ 0x80046680 (0x1D8).
+/* PathCursor::FindNearest @ 0x80046680 (0x1D8).
  * Keep squared distance in the dx web so the sqrt input and return share
  * the target FPR, while the first two squared terms use a scratch register.
  * Private copies leave the already-matched PathCursor family unchanged.

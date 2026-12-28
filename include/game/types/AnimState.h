@@ -5,7 +5,7 @@
 
 struct AnimEntry;
 
-/* AnimState::timerOn[i], how AnimState_Step runs key track i. */
+/* AnimState::timerOn[i], how AnimState::Step runs key track i. */
 enum AnimTimerState {
     ANIMTIMER_OFF = 0,    /* held at the first key */
     ANIMTIMER_RUN = 1,
@@ -28,7 +28,6 @@ struct AnimState {
     /* 0x0A8 */ Vec scale[4];  /* also: c */
     /* 0x0D8 */ float d[4];
 
-#ifdef __cplusplus
     AnimState(void *entries);
     void Reset(void *entries);
     void Init(AnimEntry *newEntries);
@@ -39,7 +38,6 @@ struct AnimState {
     float GetTotalScaleY();
     float GetTotalScaleZ();
     float GetTotalWeight();
-#endif
 };
 
 #endif /* GAME_TYPES_ANIMSTATE_H */

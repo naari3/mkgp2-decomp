@@ -41,9 +41,7 @@ typedef struct TDrawEntry {
     BuiltinLightPointDesc point;     /* 0x4C, desc.u of a point light */
     BuiltinLightSpotDesc spot;       /* 0x58, desc.u of a spot light */
     unsigned char pad_6C[0x18];
-#ifdef __cplusplus
     TDrawEntry(); /* TransparentDraw.cpp */
-#endif
 } TDrawEntry;
 
 #endif /* GAME_TYPES_TDRAWENTRY_H */

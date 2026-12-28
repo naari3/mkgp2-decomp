@@ -21,12 +21,10 @@ typedef struct RaceSound {
     /* 0x02C */ unsigned char muted;    /* SoundMgr_* SE starters do nothing */
     /* 0x030 */ int player;
     /* 0x034 */ float matrix[8][3][4];
-#ifdef __cplusplus
     RaceSound(unsigned char kind);
     ~RaceSound();
     void Update();
     void Command(unsigned int cmd, int on);
-#endif
 } RaceSound;
 
 #endif /* GAME_TYPES_RACESOUND_H */

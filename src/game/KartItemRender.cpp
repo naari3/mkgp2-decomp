@@ -574,7 +574,7 @@ extern void HSD_MObjClearOverride(void); /* no game header declares tev.c's func
 }
 
 
-/* The kart's visual controller is destroyed here (TornadoEffect_Dtor):
+/* The kart's visual controller is destroyed here (TornadoEffect::~TornadoEffect):
  * the draw effect lets go of its callbacks and the tornado model goes. */
 TornadoEffect::~TornadoEffect() {
     DrawEffect_ReleaseCallbackResources(effect);

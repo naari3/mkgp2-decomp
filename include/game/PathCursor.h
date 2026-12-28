@@ -62,13 +62,9 @@ static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float 
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern struct clLineManager *g_courseData;
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -76,18 +72,12 @@ extern struct clLineManager *g_courseData;
 #include "game/types/PathCursor.h"
 struct Waypoint;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int Path_CountWaypointsAndSnapGround(struct Waypoint *list);
 
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 #include "game/types/PathCursor.h"
-#endif
 
 #endif

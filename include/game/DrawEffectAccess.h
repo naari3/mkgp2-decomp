@@ -11,13 +11,9 @@
 #include "game/VfxSlot.h"
 #include "game/MathLib.h"
 struct KartDriver;
-#ifdef __cplusplus
 extern "C" {
-#endif
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
-#ifdef __cplusplus
 }
-#endif
 #include "game/KartItem.h"
 
 static inline void DrawEffect_TickTimer(unsigned int *t)

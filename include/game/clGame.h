@@ -14,9 +14,7 @@ struct RankSlot;
 struct clCamera;
 
 #include "game/GameIds.h"
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct CharacterData *GetCharacterDataEntry(int id);
 const char *GetCollisionFilename(void);
@@ -66,15 +64,11 @@ void SetSyncTarget(int);
 int SetTimerModeEnabled(int enable);
 int RaceSlot_FillRandomCpus(int, int, int);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 struct KartDriver;
 struct RaceContextSlot;
 extern unsigned char g_allCupsComplete[3];
@@ -113,22 +107,16 @@ extern int g_roundIndex;
 extern unsigned char g_roundItemChoices[3];
 extern int g_spawnedKartCount;
 extern int g_syncCupId;
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 /* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
 extern "C++" { class clGame; }
 extern "C" clGame *g_clGameInstance;
 extern "C" clGame *clGame_GetOrCreate(void);
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 struct clCamera;
 extern float g_pcbSendInfoValue;
 extern unsigned char g_pcbSendHeadFlag2;
@@ -141,9 +129,7 @@ extern int g_courseObjectLap;
 extern struct clCamera *g_courseScene3D;
 extern unsigned char g_lakituDropStarted;
 extern int g_battleRouletteCounter;
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -151,9 +137,7 @@ extern int g_battleRouletteCounter;
 #include "game/types/SpawnRow.h"
 #include "game/types/RankEntry.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int BattleRoulette_TickAndGetCounter(void);
 const char *DebugOverlay_GetCupLabel(int i);
@@ -166,9 +150,7 @@ void PlayerData_ApplyItemUnlockById(int id);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);
 struct RankEntry *RaceResult_GetRankEntry(int i);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -179,17 +161,13 @@ struct RankEntry *RaceResult_GetRankEntry(int i);
 
 #include "game/types/CourseObject.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void *CourseVariantTableLookup(void);
 const char *GetCollisionBinFilename(void);
 const char *GetCourseModelFilename(void);
 CourseObject *GetCourseObjectTable(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLGAME_H */

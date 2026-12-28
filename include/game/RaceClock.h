@@ -4,9 +4,7 @@
 /* The race's HUD, clock, lap and place, shared by the game modes
  * (clGameSingle, clGameTimeAttack, clGameBattle) and the race code.
  * Defined in clGameMain.cpp. */
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct HudManager;
 extern struct HudManager *g_raceHud;
@@ -23,8 +21,6 @@ extern int g_vsSharedSeed;
 extern unsigned char g_finalLapBannerShown;
 extern unsigned char g_lapChangePending;
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_RACECLOCK_H */

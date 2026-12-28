@@ -8,32 +8,22 @@ struct KartTuningEntry;
 struct GPSpeedParams;
 typedef struct clEnemyParam clEnemyParam;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 /* The parameter object is a singleton; these read the tables and ignore it. */
 clEnemyParam *GetEnemyParam(void);
 void clEnemyParam_Release(void);
 void clEnemyParam4Player_Release(void); /* the four-player parameter singleton */
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/Vec.h"
-#ifdef __cplusplus
 class clEnemyThink;
-#else
-typedef struct clEnemyThink clEnemyThink;
-#endif
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 float AI_CalcDistanceSpeedBonus(int, int, int);
 float AI_CalcLapSpeedBonus(int, int, int, int);
@@ -67,29 +57,15 @@ int clEnemyParam4Player_GetHitPenaltyFrames(struct clEnemyParam4Player *self);
 float clEnemyParam4Player_GetLeadGap(struct clEnemyParam4Player *self);
 float clEnemyParam4Player_GetTrailGap(struct clEnemyParam4Player *self);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern int g_tableVariant;
 extern char kAIKartSpeedScales[];
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 #include "game/types/clEnemyParam.h"
-extern "C" {
-#endif
-/* Methods of clEnemyParam (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GAME_CLENEMYPARAM_H */

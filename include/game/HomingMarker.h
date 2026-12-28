@@ -7,8 +7,6 @@
 
 struct SharedRef;
 
-#ifdef __cplusplus
 #include "game/types/HomingMarker.h"
-#endif
 
 #endif /* GAME_HOMINGMARKER_H */

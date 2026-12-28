@@ -7,9 +7,7 @@
 struct DrawEffect;
 struct Vec;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 /* Draws the effect at a position with a scale and an opacity. */
 void DrawEffect_ApplyScaleAndIntensity(struct DrawEffect *effect, Vec position, float scale, float intensity);
@@ -21,8 +19,6 @@ void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 void Effect_SparkSpray_PlaceChildren(struct DrawEffect *effect, Vec position, float scale, float alpha);
 
 void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z); /* DrawEffectHitFx.c takes the variant as unsigned char; this unit passes an int */
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_DRAWEFFECTHITFX_H */

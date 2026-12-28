@@ -6,14 +6,10 @@
 
 struct clLapDisp;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clLapDisp *clLapDisp_Create(int mode, int layer);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_LAPDISPCONTROLS_H */
