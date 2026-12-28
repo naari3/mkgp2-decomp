@@ -129,7 +129,7 @@ enum {
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
+clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -145,7 +145,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0),
     delete s;
 }
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
+clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -166,7 +166,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f),
  * compiled before them used 9 and 16. The constructors do not call it: with
  * the call the loop counter and the offset swap r3/r4. Name and exact body
  * are guesses. */
-extern "C++" void clCSPartsTARanking::AdjustColumns()
+void clCSPartsTARanking::AdjustColumns()
 {
     if (isEnglishVersion()) {
         float x = xs[TACOL_TITLE];
@@ -280,16 +280,16 @@ void clCSPartsTARanking::Show() {
     SetRumbleOutput(0, 1);
 }
 
-extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
+clCSPartsTARanking::~clCSPartsTARanking() {
     for (PanelItem **it = vec.begin(); it != vec.end(); it++) { delete *it; }
 }
 
-extern "C++" void clCSPartsTARanking::Start() {
+void clCSPartsTARanking::Start() {
     this->state = STATE_OPEN;
     this->timer = 0.0f;
 }
 
-extern "C++" void clCSPartsTARanking::Close() {
+void clCSPartsTARanking::Close() {
     this->state = STATE_CLOSE;
     this->timer = 0.0f;
     PanelItem *e;
@@ -302,7 +302,7 @@ extern "C++" void clCSPartsTARanking::Close() {
     this->reverseMark->FadeOut();
 }
 
-extern "C++" void clCSPartsTARanking::Update() {
+void clCSPartsTARanking::Update() {
     if (this->state != STATE_HIDDEN && this->visible) {
         int row = IsCardPlayAvailable() == 1 ? 0 : 1;
         switch (this->state) {
@@ -356,7 +356,7 @@ extern "C++" void clCSPartsTARanking::Update() {
     }
 }
 
-extern "C++" void clCSPartsTARanking::Draw() {
+void clCSPartsTARanking::Draw() {
     if (this->state != STATE_HIDDEN && this->visible) {
         for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
             DrawItem(*it);

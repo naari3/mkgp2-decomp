@@ -28,15 +28,15 @@ extern "C" void clCSPartsGoal_Load(void) {
     PreloadResource(0x139F);
 }
 
-extern "C++" clCSPartsGoal::clCSPartsGoal(int layer_, int id) : clCTaskInterface(id) {
+clCSPartsGoal::clCSPartsGoal(int layer_, int id) : clCTaskInterface(id) {
     layer = layer_;
     done = 0;
     t = 0.0f;
 }
 
-extern "C++" clCSPartsGoal::~clCSPartsGoal() {}
+clCSPartsGoal::~clCSPartsGoal() {}
 
-extern "C++" void clCSPartsGoal::Update() {
+void clCSPartsGoal::Update() {
     float t;
     float a;
     float s;
@@ -104,5 +104,5 @@ extern "C++" void clCSPartsGoal::Update() {
     }
 }
 
-extern "C++" void clCSPartsGoal::Draw() {
+void clCSPartsGoal::Draw() {
 }

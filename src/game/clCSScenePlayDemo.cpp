@@ -265,9 +265,9 @@ DemoRace::DemoRace(int demo, int record) {
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
     } else {
-        g_itemSelects[0]->AddSlotItem(0x3d, 1);
-        g_itemSelects[0]->AddSlotItem(0x2b, 1);
-        g_itemSelects[0]->AddSlotItem(0x32, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_TERESA, 1);
+        g_itemSelects[0]->AddSlotItem(ITEM_BANANA, 1);
     }
     g_raceEnded = 0;
     g_finalRacePosition = 6;
