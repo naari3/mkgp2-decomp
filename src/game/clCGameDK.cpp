@@ -178,7 +178,7 @@ inline void IconSet::UpdateIcons() {
     }
 }
 
-static inline bool NkShouldHoldBrake(float accel, float brake) {
+static bool NkShouldHoldBrake(float accel, float brake) {
     bool holding = false;
     if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
         holding = true;

@@ -192,7 +192,7 @@ extern "C" {
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
-static inline void ResetDesc(ResCtrl *rc) {
+static void ResetDesc(ResCtrl *rc) {
     if (rc) {
         rc->Clear();
     }
@@ -383,7 +383,7 @@ clCGameDN::~clCGameDN() {
 
 #include "game/types/Vec3c.h"
 #include "game/types/mem_fns.h"
-static inline float MultiplySpeed(float factor, float speed) { return factor * speed; }
+static float MultiplySpeed(float factor, float speed) { return factor * speed; }
 
 /* The slow motion of a small hop: the kart's physics runs once every div
  * frames and its matrix, tyre spin and sway are interpolated in between
@@ -574,7 +574,7 @@ class clScreenEffect;
 inline float JDCamera::Wave() const { return LUTTrig_CosRad(0.017453292f * t); }
 
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
-static inline float Square(const float &a) { return a * a; }
+static float Square(const float &a) { return a * a; }
 
 /* HOP: the eye swings out to the side of the kart; FLIGHT: it waits at the
  * point PredictLanding chose; LANDED: it drifts on for 30 frames (easing out)
@@ -831,7 +831,7 @@ struct InputManager;
 #include "game/MtxTranslationInline.h"
 }
 
-static inline float WrapAngle(float a) {
+static float WrapAngle(float a) {
     while (a >= 360.0f) {
         a -= 360.0f;
     }
@@ -868,7 +868,7 @@ inline unsigned char Rect::InRect(const XZ &p) const {
     return 1;
 }
 
-static inline unsigned char InStartZone(float (*mtx)[4]) {
+static unsigned char InStartZone(float (*mtx)[4]) {
     XZ p = {0.0f, 0.0f};
 
     p.x = mtx[0][3];
@@ -1119,7 +1119,7 @@ void clCGameDN::UpdateGameplay() {
     }
 }
 
-static inline float DistXZ(const Vec *a, const Vec *b) {
+static float DistXZ(const Vec *a, const Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
