@@ -34,6 +34,8 @@ struct SuikaBallObj {
         this->inner = inner; this->outer = outer; this->restitution = restitution;
         this->gravity = gravity; this->airDrag = airDrag; this->groundDrag = groundDrag;
     }
+
+    void UpdatePhysics(float (*kart)[4], Vec *kart_velocity, float radius);
 };
 
 #endif /* GAME_TYPES_SUIKABALLOBJ_H */

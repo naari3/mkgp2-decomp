@@ -5359,3 +5359,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `Occluder_ProjectToView` -> `OccluderShape::ProjectToView` (0x80137E50, Cull_SphereInFrustum.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `ChallengeGoalCamera_Update` -> `ChallengeGoalCamera::Update` (0x80124AE8, ChallengeGoalCamera.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `SuikaBallObj_UpdatePhysics` -> `SuikaBallObj::UpdatePhysics` (0x801240E4, SuikaBallObj.cpp): member instead of a free function taking the object.
