@@ -197,8 +197,7 @@ extern class clShadow *g_raceCamera;
 #include "game/types/clCSPlayDemoDeleteView.h"
 #include "game/CalcSoundDirection.h"
 #include "game/SceneDrawList.h"
-/* game/clRom.h declares it with another type ("illegal function overloading") */
-int clRom_PurgeAll(void);
+#include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
