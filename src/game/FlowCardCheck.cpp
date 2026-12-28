@@ -1027,6 +1027,9 @@ void clFlowCCCharaItem::OnHidden() {}
 
 void clFlowCCCharaItem::Unused14() {}
 
+/* The card check page of GP progress at class cc (page cc + 5 of 8): a star
+ * per round cleared in each cup and the cup's crown once all are cleared;
+ * Rainbow Road stays blank until every other cup is complete. */
 clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     PlayerData *pd = &g_playerData;
     for (int k = 0; k < 9; k++) {
