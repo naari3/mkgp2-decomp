@@ -111,7 +111,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
 
 /* SpriteSlot::BuildJoint12EulerTransform (0x800D68D4): build the world matrix
  * of an attachment from driver joint 12: rotate by an Euler triple (Y, Z, X),
- * translate by an offset scaled by 1/KartDriver::GetConst1p5, compose with the
+ * translate by an offset scaled by 1/KartDriver::GetItemSizeFactor, compose with the
  * joint matrix, then apply a uniform scale. */
 
 struct KartDriver;
@@ -123,7 +123,7 @@ void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec 
     float m[4][4];
     Vec t;
 
-    scale = scale / driver->GetConst1p5();
+    scale = scale / driver->GetItemSizeFactor();
     driver->GetJointMatrixTransposed(12, joint);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotY(euler.y, m, m);

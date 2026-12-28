@@ -259,7 +259,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     }
-    Item_EaseScale(self, 0.8f * w->target->GetConst1p5());
+    Item_EaseScale(self, 0.8f * w->target->GetItemSizeFactor());
     if (Kart_IsFirstPersonViewer(w->target)) {
         self->sprite.animated = 0;
     } else {

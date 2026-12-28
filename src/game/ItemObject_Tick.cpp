@@ -394,11 +394,11 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
         w->timers[0] = 600;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
-        self->scale = 2.0f * w->driver->GetConst1p5();
+        self->scale = 2.0f * w->driver->GetItemSizeFactor();
         Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
         if (w->driver != 0) {
             Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
-            Vec3_Scale(w->driver->GetConst1p5(), &scaled, &w->offset);
+            Vec3_Scale(w->driver->GetItemSizeFactor(), &scaled, &w->offset);
             Mtx44_TransformVec3(&self->position, root, scaled);
         }
         if (w->driver != 0) {
@@ -484,12 +484,12 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         t = 1.0f;
     }
     {
-        radius = 5.0f * w->driver->GetConst1p5();
+        radius = 5.0f * w->driver->GetItemSizeFactor();
         len = Vec3_HorizontalMagnitude(&w->offset);
         Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
         u = 1.0f - t;
         Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
-        radius = 3.0f * w->driver->GetConst1p5();
+        radius = 3.0f * w->driver->GetItemSizeFactor();
         w->offset.y = radius * t + w->offset.y * u;
     }
     if (w->driver != 0) {
@@ -1353,7 +1353,7 @@ void ItemObject_Tick_Food(ItemObject *self) {
         self->sprite.alpha = 1.0f;
     }
     self->scale =
-        g_handheldItemPoses[self->variant].scale * w->driver->GetConst1p5() * w->driver->GetHeldItemScale();
+        g_handheldItemPoses[self->variant].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (g_handheldItemPoses[self->variant].onKart) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
@@ -1562,7 +1562,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
         self->sprite.animated = 1;
     }
     self->scale =
-        g_shellPoses[self->variant][0].scale * w->driver->GetConst1p5() * w->driver->GetHeldItemScale();
+        g_shellPoses[self->variant][0].scale * w->driver->GetItemSizeFactor() * w->driver->GetHeldItemScale();
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }

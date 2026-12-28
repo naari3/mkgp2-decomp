@@ -375,8 +375,8 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             context->u00.attached = 0;
             Vec initialPosition;
             Mtx44_GetTranslation_RowMajor(&initialPosition, KartDriver_GetJointByIdx(context->target, 15));
-            float radius = radii[context->target->GetIdentityIndex()].y;
-            float ownerScale = context->driver->GetConst1p5();
+            float radius = radii[context->target->GetCharaIndex()].y;
+            float ownerScale = context->driver->GetItemSizeFactor();
             initialPosition.y = ownerScale * radius + initialPosition.y;
             Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialPosition);
             switch (item->kind) {
@@ -394,18 +394,18 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         }
         case 1: {
             switch (item->kind) {
-            case ITEM_JIGEN_BAKUDAN_SMALL: Item_EaseScale(item, 0.7f * context->target->GetConst1p5()); break;
-            case ITEM_JIGEN_BAKUDAN_BIG: Item_EaseScale(item, 0.7f * context->target->GetConst1p5()); break;
-            case ITEM_HANDLE_KIN: Item_EaseScale(item, 0.5f * context->target->GetConst1p5()); break;
-            case ITEM_MEMAI_KIN: Item_EaseScale(item, 0.5f * context->target->GetConst1p5()); break;
+            case ITEM_JIGEN_BAKUDAN_SMALL: Item_EaseScale(item, 0.7f * context->target->GetItemSizeFactor()); break;
+            case ITEM_JIGEN_BAKUDAN_BIG: Item_EaseScale(item, 0.7f * context->target->GetItemSizeFactor()); break;
+            case ITEM_HANDLE_KIN: Item_EaseScale(item, 0.5f * context->target->GetItemSizeFactor()); break;
+            case ITEM_MEMAI_KIN: Item_EaseScale(item, 0.5f * context->target->GetItemSizeFactor()); break;
             }
             if ((int)item->sprite.anim == 1) context->u14.t += 0.016666668f;
             else context->u14.t += 0.033333335f;
             if (1.0f < context->u14.t) context->u14.t = 1.0f;
             Vec targetPosition;
             Mtx44_GetTranslation_RowMajor(&targetPosition, KartDriver_GetJointByIdx(context->target, 15));
-            float radius = radii[context->target->GetIdentityIndex()].y;
-            float ownerScale = context->driver->GetConst1p5();
+            float radius = radii[context->target->GetCharaIndex()].y;
+            float ownerScale = context->driver->GetItemSizeFactor();
             targetPosition.y = ownerScale * radius + targetPosition.y;
             Vec scaledOffset;
             Vec3_Scale(1.0f - context->u14.t, &scaledOffset, &context->anchor);
@@ -488,8 +488,8 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                     context->u00.attached = 0;
                     Vec newPosition;
                     Mtx44_GetTranslation_RowMajor(&newPosition, KartDriver_GetJointByIdx(context->target, 15));
-                    targetValue = radii[context->target->GetIdentityIndex()].y;
-                    float nextScale = context->driver->GetConst1p5();
+                    targetValue = radii[context->target->GetCharaIndex()].y;
+                    float nextScale = context->driver->GetItemSizeFactor();
                     newPosition.y = nextScale * targetValue + newPosition.y;
                     Vec3_Subtract_DestFirst(&context->anchor, &item->position, &newPosition);
                     Mtx44_GetTranslation_RowMajor(&newPosition, context->target->GetKartRootMtx());

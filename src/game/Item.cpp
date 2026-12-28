@@ -1629,7 +1629,8 @@ float KartDriver::GetBoostFxSizeFactor() const
     default: return 1.0f;
     }
 }
-float KartDriver::GetConst1p5()
+/* The size factor of the items a kart uses or is hit by: 1.5 for every kart. */
+float KartDriver::GetItemSizeFactor()
 {
     return 1.5f;
 }
@@ -1660,7 +1661,8 @@ float KartDriver::GetHeldItemScale() const
 {
     return Item_HeldScaleForChara(this->chara);
 }
-int KartDriver::GetIdentityIndex() const
+/* The character as an index into per-character tables (an unknown id gives 0). */
+int KartDriver::GetCharaIndex() const
 {
     switch (this->chara) {
     case CHARA_MARIO: return 0;

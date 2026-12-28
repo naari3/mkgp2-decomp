@@ -231,7 +231,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
         item->rotation.y =
             BuildOrientationFromYaw(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
-        Item_EaseScale(item, 0.8f * work->target->GetConst1p5());
+        Item_EaseScale(item, 0.8f * work->target->GetItemSizeFactor());
         if (item->subStep == 3 && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timers[1] = 10;

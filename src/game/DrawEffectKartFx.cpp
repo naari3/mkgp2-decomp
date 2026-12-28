@@ -3333,7 +3333,7 @@ void KartFx_StarTick(DrawEffect *effect) {
         Vec offset;
         Vec position;
         float matrix[4][4];
-        Vec3_Copy(&offset, &offsets[payload->driver->GetIdentityIndex()]);
+        Vec3_Copy(&offset, &offsets[payload->driver->GetCharaIndex()]);
         Vec3_Set(&position, 0.0f, 0.0f, offset.z);
         Vec3_Scale(effect->scale, &position, &position);
         Vec2_RotateY(&position, &position,
@@ -4519,7 +4519,7 @@ void DrawEffect_Cb_ChangeSmoke(DrawEffect *self)
         return;
     }
 
-    self->scale = 4.0f * self->work.driver->GetConst1p5();
+    self->scale = 4.0f * self->work.driver->GetItemSizeFactor();
     Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
     Vec3_Set(&off, 0.0f, 5.0f, 0.0f);
     Mtx44_TransformVec3(&world, m, off);
@@ -4737,7 +4737,7 @@ void DrawEffect_Cb_Refresh(DrawEffect *self)
     if (self->variant == 0) {
         self->slot.alpha *= 0.5f;
     }
-    self->scale = 0.8f * self->work.driver->GetConst1p5();
+    self->scale = 0.8f * self->work.driver->GetItemSizeFactor();
     if (self->variant == 0) {
         self->slot.SetScaleUniform(self->scale);
     } else {
@@ -4792,7 +4792,7 @@ void DrawEffect_Cb_RefreshBand(DrawEffect *self)
         self->slot.alpha = 1.0f;
     }
 
-    self->scale = 0.6f * self->work.driver->GetConst1p5();
+    self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
     s = self->scale * (0.5f * self->work.ramp.t + 1.0f);
     self->slot.SetScaleVec3(s, self->scale, s);
 
@@ -4867,7 +4867,7 @@ void KartFx_KyuusyuuTick(DrawEffect *self)
     }
 
     KartDriver_GetJoint13_WorldPos(&self->pos, self->work.driver);
-    self->scale = 0.6f * self->work.driver->GetConst1p5();
+    self->scale = 0.6f * self->work.driver->GetItemSizeFactor();
     if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {

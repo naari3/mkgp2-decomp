@@ -1200,7 +1200,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->common.target, 15));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
-        Mtx44_Translate(m, m, g_carrotEffectOffsets[self->common.target->GetIdentityIndex()]);
+        Mtx44_Translate(m, m, g_carrotEffectOffsets[self->common.target->GetCharaIndex()]);
         Matrix4_Multiply(m, m, joint);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);

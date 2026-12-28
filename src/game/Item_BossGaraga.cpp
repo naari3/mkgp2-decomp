@@ -156,7 +156,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
         w = sub->u14.t;
         self->rotation.y = self->rotation.y * (1.0f - w) +
                            w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
-        Item_EaseScale(self, sub->target->GetConst1p5());
+        Item_EaseScale(self, sub->target->GetItemSizeFactor());
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
             if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {

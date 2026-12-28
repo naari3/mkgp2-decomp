@@ -151,7 +151,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         }
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
         joint.y +=
-            self->scale + (state->u18.lift + kMameBlockCharacterLift[state->target->GetIdentityIndex()]);
+            self->scale + (state->u18.lift + kMameBlockCharacterLift[state->target->GetCharaIndex()]);
         Vec3_Lerp(&self->position, joint, self->position, state->u14.t);
         if (state->u18.lift <= 0.0f) {
             result = state->target->QueryEffectStateFromIse();

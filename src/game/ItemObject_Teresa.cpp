@@ -167,7 +167,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y, Vec3_HorizontalYawTo(&self->position, &trans), 0.785398f);
     }
-    Item_EaseScale(self, 0.6f * sub->target->GetConst1p5());
+    Item_EaseScale(self, 0.6f * sub->target->GetItemSizeFactor());
 }
 
 /* ItemObject_Teresa_Tick_HeldAndHoming (0x800E40C8): Teresa (Boo) item held in

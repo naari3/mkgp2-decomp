@@ -1363,7 +1363,7 @@ void Effect_BombRing_Update(DrawEffect *effect) {
         effect->scale *= 0.12f;
         effect->work.ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(effect->work.driver, 15));
-        effect->pos.y = 4.0f * effect->work.driver->GetConst1p5() + joint.y;
+        effect->pos.y = 4.0f * effect->work.driver->GetItemSizeFactor() + joint.y;
         Vec3_Subtract_DestFirst(&effect->work.offset, &effect->pos, &root);
         effect->work.timers[0] = 5;
         ++effect->state;
