@@ -1,3 +1,9 @@
+/* miyazakishare (0x80181790..0x801869F8): shared helpers of Miyazaki's
+ * code: lookup-table sine and cosine, display-list readers and writers for
+ * HSD PObjs (vertex layout, world quads and faces, index get/set, bounds),
+ * DObj/TObj/MObj tree helpers (translate, material buffers, render flags,
+ * the AdjustColor MObj class), curves (sine arc, quadratic Bezier) and
+ * debug line and quad drawing. */
 #include "game/Scene3D.h"
 #include "game/types/math_fns.h"
 extern "C" {
