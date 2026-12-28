@@ -169,6 +169,7 @@ unsigned char clEnemyHitSmall::IsBlocking() { return 0; }
 
 unsigned char clEnemyHitSmall::IsDone() { return 0; }
 
+/* Rolls to g_enemyHitSmallAngle and back over 30 frames. */
 void clEnemyHitSmall::Update() {
     float x = (float)(30 - timer);
     float f;
@@ -194,6 +195,7 @@ unsigned char clEnemyHitMedium::IsBlocking() { return 0; }
 
 unsigned char clEnemyHitMedium::IsDone() { return 0; }
 
+/* One roll of g_enemyHitMediumAngle over 60 frames (Large: 720 degrees over 90). */
 void clEnemyHitMedium::Update() {
     float ang = g_enemyHitMediumAngle * ((float)(60 - timer) / 60.0f);
     rot.RotateX(ang);
@@ -228,6 +230,7 @@ unsigned char clEnemyHitFuttobi::IsBlocking() { return 1; }
 
 unsigned char clEnemyHitFuttobi::IsDone() { return 0; }
 
+/* Thrown up in an arc 70 high while rolling a full turn, over 60 frames. */
 void clEnemyHitFuttobi::Update() {
     float angle;
     float f;
@@ -252,6 +255,8 @@ unsigned char clEnemyHitGaraga::IsBlocking() { return 1; }
 
 unsigned char clEnemyHitGaraga::IsDone() { return 0; }
 
+/* Spins and shrinks (to 0.2) while lifted up to 16 for the item's duration;
+ * the last 10 frames set it down again. */
 void clEnemyHitGaraga::Update() {
     float k = g_enemyHitGaragaScale;
     int d = EnemyItemTable::Get()->GetDuration(item);
@@ -291,6 +296,9 @@ unsigned char clEnemyHitPress::IsBlocking() { return 1; }
 
 unsigned char clEnemyHitPress::IsDone() { return 0; }
 
+/* Pressed flat (height 0.2 growing back to 1, a little wider) over 30 frames.
+ * Only the first stage can run: the timer starts at 30, so e never reaches 30,
+ * and the third test repeats e < 30 (probably meant 70). */
 void clEnemyHitPress::Update() {
     int e = 30 - timer;
     if (e < 30) {
@@ -341,6 +349,7 @@ unsigned char clEnemyHitSlip::IsBlocking() { return 0; }
 
 unsigned char clEnemyHitSlip::IsDone() { return 1; }
 
+/* Spins round g_enemyHitSlipAngle over 60 frames. */
 void clEnemyHitSlip::Update() {
     float ang = (1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - timer));
     rot.RotateY(ang);
@@ -358,6 +367,8 @@ unsigned char clEnemyHitTornado::IsBlocking() { return 1; }
 
 unsigned char clEnemyHitTornado::IsDone() { return 0; }
 
+/* Carried up in a spiral to 50 over 90 frames, dropped in 15, then grows
+ * from half height back to full in 15. */
 void clEnemyHitTornado::Update() {
     int e = 120 - timer;
     if (phase == 0) {
@@ -425,6 +436,7 @@ unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 /* --- steering actions --- */
 
+/* A hop 5 high over 20 frames. */
 void clEnemyHitJump::Update() {
     float s = sinf(Mul2((float)(20 - timer) / 20.0f, 3.1415927f));
     trans.SetTranslation(0.0f, Scaled(s, 5.0f), 0.0f);
@@ -479,6 +491,9 @@ HitPostureMgr::HitPostureMgr(KartDriver *kart, KartVisual *effect) {
 
 HitPostureMgr::~HitPostureMgr() { EnemyItemTable::Release(); }
 
+/* Once a frame: runs the current posture until its timer ends, and ends the
+ * item effect when the item's timer does. A kart that was hit while held
+ * (POSTURE_AIR) is pressed flat once it is let go, for the item's duration + 30. */
 void HitPostureMgr::Update() {
     clEnemyHitPostureInterface *a;
     rot.Identity();
@@ -545,6 +560,7 @@ float HitPostureMgr::GetScale() { return scale; }
 
 float *HitPostureMgr::GetPush() { return push; }
 
+/* Starts a posture with no item (only when no item effect is running). */
 inline void HitPostureMgr::ForceAction(int state) {
     ItemEffectBus *bus;
     int t;
@@ -569,6 +585,10 @@ void HitPostureMgr::ForcePosture(int state) {
     ForceAction(state);
 }
 
+/* A computer kart struck by item: starts the item's effect, its posture from
+ * EnemyItemTable and, for items with push-back, a push of 6 along the other
+ * object's velocity. While held the kart only waits in POSTURE_AIR.
+ * Ignored unless the kart is in POSTURE_NORMAL. */
 void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
     ItemEffectBus *bus;
     EnemyItemTable *tbl;
@@ -625,6 +645,7 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
 
 void HitPostureMgr::SetHold(int hold) { this->hold = hold; }
 
+/* Ends the item's effect and visual. */
 void HitPostureMgr::ClearItem() {
     ItemEffectBus *bus = kart->itemBus;
     bus->ApplyItemEventClear(item);
@@ -661,6 +682,8 @@ DriveBehavior::DriveBehavior(KartDriver *owner, KartVisual *visual) : queue(1) {
 
 DriveBehavior::~DriveBehavior() { EnemyItemTable::Release(); }
 
+/* Once a frame: applies the current drive step and moves to the next queued
+ * one when it ends. */
 void DriveBehavior::Update() {
     mtx.Identity();
     ApplyDriveType(item);
@@ -712,6 +735,8 @@ float DriveBehavior::GetSpeedFactor() { return speedFactor; }
 
 unsigned char DriveBehavior::ShouldSpin() { return spin; }
 
+/* Replaces the queue with two steps: a plain one lasting the posture's time
+ * (kEnemyPostureDurations), then the item's drive type for its duration. */
 void DriveBehavior::QueueItemReaction(int id) {
     DriveStep q;
     DriveStep p;
@@ -754,6 +779,7 @@ void DriveBehavior::QueueItemReaction(int id) {
 
 static inline float DriveWave(float phase) { return sinf(3.1415927f * phase); }
 
+/* The next yaw of a weave between -limit and limit. */
 inline float DriveBehavior::Weave(float limit, float step) {
     float current = yawBias;
     if (current > limit) {
@@ -765,6 +791,9 @@ inline float DriveBehavior::Weave(float limit, float step) {
     return step * direction + yawBias;
 }
 
+/* Sets this frame's yaw bias, scale matrix, item lock, no-spin and spin flags
+ * and speed factor from the item's drive type. Note: the yaw bias set when a
+ * step starts is overwritten here every frame. */
 void DriveBehavior::ApplyDriveType(int item) {
     float yaw;
     float turnStep;
