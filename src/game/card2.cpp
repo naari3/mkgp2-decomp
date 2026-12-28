@@ -955,8 +955,8 @@ void PlayerData_SetLastKart(PlayerData *p, int kart) {
     p->lastKart = kart;
 }
 
-void AddCoinMilage(PlayerData *p, int n) {
-    p->coinMilage += n;
+void AddCoinMilage(PlayerData *p, int coins) {
+    p->coinMilage += coins;
     if (p->coinMilage >= 99999) {
         p->coinMilage = 99999;
     }
