@@ -506,6 +506,10 @@ inline void CoinIcons::UpdateIcons() {
 
 #include "game/ChallengeInput.h"
 
+/* The Yoshi Island coin challenge: drive and pick up targetCoins coins before
+ * the time runs out. With a card, every divisor coins earns an award (the
+ * coin before each step flags the bonus sound). After the goal or time-out
+ * the result overlay shows, then the scene goes to the result. */
 int clCGameYI::Update() {
     int before;
     int after;
