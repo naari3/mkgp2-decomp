@@ -92,7 +92,7 @@ extern const char *g_biribiriObjFiles[7] = {
 };
 
 /* Obstacle gates: two posts, gate yaw, post model, electric pole flag. */
-extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
+extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
     {{113.0f, 0.0f, -1700.0f}, {-113.0f, 0.0f, -1700.0f}, 0.0f, 0, 0},
     {{113.0f, 0.0f, -3900.0f}, {-113.0f, 0.0f, -3900.0f}, 0.0f, 1, 0},
     {{113.0f, 0.0f, -5800.0f}, {-113.0f, 0.0f, -5800.0f}, 0.0f, 2, 0},
@@ -124,7 +124,7 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
     if (GetCourseScene3D() != 0) {
         GetCourseScene3D()->GetEyePosition(&camera);
     }
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         float lift;
         obs->obstacles[i].phase += 1.0f;
         if (obs->obstacles[i].phase >= 120.0f) {
@@ -221,7 +221,7 @@ extern const char *g_biribiriObjFiles[];
 
 struct BLObstacles {
     clNormal3D *model[7];
-    BiribiriObstacle obstacles[9];
+    BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     BLObstacles() {
         int i;
         unsigned int j;
@@ -232,7 +232,7 @@ struct BLObstacles {
             }
         }
         model[6]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-        for (j = 0; j < 9; j++) {
+        for (j = 0; j < BIRIBIRI_OBSTACLES; j++) {
             Vec d;
             obstacles[j].a = g_biribiriObstacles[j].a;
             obstacles[j].b = g_biribiriObstacles[j].b;
@@ -397,7 +397,7 @@ inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     unsigned int i;
     Vec d;
 
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         if (obstacles[i].hit == 0) {
             float dot;
             PSVECSubtract(pos, &obstacles[i].a, &d);
@@ -537,7 +537,7 @@ int clCGamePC::Update() {
 inline void BiribiriObstacles::DrawObstacles() {
     unsigned int i;
 
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         int model = g_biribiriObstacles[i].model;
         float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {

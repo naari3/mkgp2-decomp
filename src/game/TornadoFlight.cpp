@@ -27,8 +27,9 @@
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
 
-/* Held and thrown tornadoes keep three child sprites in the common
- * child slot and the two slots that follow it. */
+/* Held and thrown tornadoes keep TORNADO_CHILDREN child sprites in the
+ * common child slot and the two slots that follow it. */
+enum { TORNADO_CHILDREN = 3 };
 union TornadoFlightWork {
     ItemWorkCommon common;
     struct {
@@ -41,7 +42,7 @@ union TornadoFlightWork {
         Vec previousTargetPosition;
         unsigned char *fx;
         unsigned char pad50[12];
-        ItemObject *children[3];
+        ItemObject *children[TORNADO_CHILDREN];
     } tornado;
 };
 
@@ -63,7 +64,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TORNADO_CHILDREN; i++) {
             sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(ITEMMODEL_TORNADO_ITEM);
@@ -122,7 +123,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
                 Item_InitLaunchFromKart(1.0f, 0.0f, shot, &sub->common.anchor);
             }
         }
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TORNADO_CHILDREN; i++) {
             ItemObject_FreeToPool(sub->tornado.children[i]);
             sub->tornado.children[i] = 0;
         }
@@ -134,7 +135,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
     Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;
-    for (; i < 3; i++) {
+    for (; i < TORNADO_CHILDREN; i++) {
         if (sub->tornado.children[i] == 0) {
             continue;
         }
@@ -184,7 +185,7 @@ void Tornado_FlightTick(ItemObject *self) {
         sub->tornado.widthScale = 1.0f;
         sub->common.rollSeCh = -1;
 
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TORNADO_CHILDREN; i++) {
             sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(ITEMMODEL_TORNADO);
@@ -231,7 +232,7 @@ void Tornado_FlightTick(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
 
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < TORNADO_CHILDREN; i++) {
             ItemObject_FreeToPool(sub->tornado.children[i]);
             sub->tornado.children[i] = 0;
         }
@@ -259,7 +260,7 @@ void Tornado_FlightTick(ItemObject *self) {
     }
 
     j = 0;
-    for (; j < 3; j++) {
+    for (; j < TORNADO_CHILDREN; j++) {
         if (sub->tornado.children[j] == 0) {
             continue;
         }

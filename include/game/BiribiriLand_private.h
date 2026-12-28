@@ -9,9 +9,11 @@ typedef struct BiribiriObstacle {
     unsigned char hit;
     unsigned char pad[3];
 } BiribiriObstacle;
+/* The course's electric (biribiri) obstacles. */
+enum { BIRIBIRI_OBSTACLES = 9 };
 typedef struct BiribiriObstacles {
     struct clNormal3D *model[7];
-    BiribiriObstacle obstacles[9];
+    BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     void DestroyObstacles();
     unsigned char CheckHit(Vec *pos);
     void DrawObstacles();
