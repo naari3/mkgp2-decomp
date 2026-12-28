@@ -36,6 +36,12 @@ static const int animIds[4] = {0, 5, 42, 43};
 static const char *drivers[CHARA_COUNT] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};
 static const char *tireFiles[CHARA_COUNT] = {"sp_tire_set_mario.dat", "sp_tire_set_luigi.dat", "sp_tire_set_wario.dat", "sp_tire_set_peach.dat", "sp_tire_set_koopa.dat", "sp_tire_set_kinopio.dat", "sp_tire_set_donkey.dat", "sp_tire_set_yoshi.dat", "sp_tire_set_pacman.dat", "sp_tire_set_mspacman.dat", "sp_tire_set_monster.dat", "sp_tire_set_waluigi.dat", "sp_tire_set_mametch.dat"};
 
+/* A kart for the select screens, optionally with its driver (and Peach's
+ * pony tail). Variant 2 and up use the character's own tyre set, others the
+ * shared one; the tyres are moved onto the kart's tyre joints and every
+ * special tyre shape in the file (big, square, oil, punk, snow) is hidden.
+ * The driver starts in the pose at frame 30 of anims[0], with only the
+ * "pa" and "fin" hands hidden. */
 clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
@@ -169,6 +175,9 @@ clCSOrgKartModel::~clCSOrgKartModel() {
     PreviewLight_Release();
 }
 
+/* Plays the driver animation for animSel (2 and 3 their own, anything else
+ * anims[1]) on a loop of animEnd frames. With kartMtx the kart follows that
+ * matrix (it sits in a 3D scene) instead of the preview camera. */
 void clCSOrgKartModel::Update() {
     if (kartMtx != 0) {
         kart->SetAnimBinding(kartMtx, 0);
