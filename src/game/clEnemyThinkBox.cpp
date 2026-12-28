@@ -909,7 +909,7 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
 /* FrameUpdatePairs for the linked games, without the rank difference. */
-static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
+static inline void UpdateRecord(AIPairRecord *record, Vec *player, float pz) {
     if (record && record->driver) {
         float (*m)[4] = record->driver->GetKartRootMtx();
         float z, y, x;
@@ -926,7 +926,8 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
         record->distanceSquared *= record->distanceSquared;
         record->distanceSquared *= 3.0f;
         SetVec(&from, x, y, z);
-        for (i = 0, other = base; i < 8; ++i, ++other) {
+        for (i = 0; i < 8; ++i) {
+            other = &g_aiPairRecords[i];
             if (record != other && other->driver) {
                 float (*n)[4] = other->driver->GetKartRootMtx();
                 Vec to;
@@ -983,11 +984,11 @@ static void ResetSpeedBonus(AIPairRecord *record) {
         record->inSpeedRange = 0;
     }
 }
-static void UpdateRecords(int &i, AIPairRecord *base, Vec *position, float bonus, float pz) {
+static void UpdateRecords(int &i, Vec *position, float bonus, float pz) {
     for (i = 0; i < 8; ++i) {
-        AIPairRecord *record = &base[i];
+        AIPairRecord *record = &g_aiPairRecords[i];
         record->speedBonus = bonus;
-        UpdateRecord(record, base, position, pz);
+        UpdateRecord(record, position, pz);
     }
 }
 static float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
@@ -995,16 +996,11 @@ static float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(se
 /* The hosting cabinet's frame: refresh the pair records and hand out the group bonus. */
 void clEnemyThinkBoxVSsvr::Update() {
     KartDriver *player;
-    AIPairRecord *base;
     AIPairRecord *record;
     int i;
-    /* fakematch (cast): the frame limit borrows base's register. natural: `int
-     * maxFrames = g_aiStartPhaseFrames;` as in the GP box's Update, 5 lines
-     * off, base and record change registers. 12-28: all orders of the four
-     * locals. */
-    base = (AIPairRecord *)g_aiStartPhaseFrames;
+    int maxFrames = g_aiStartPhaseFrames;
     ++this->frame;
-    if ((int)base < this->frame) this->frame = (int)base;
+    if (maxFrames < this->frame) this->frame = maxFrames;
     if (GetPlayerCarObject())
         player = (GetPlayerCarObject())->GetDriver();
     else
@@ -1015,8 +1011,7 @@ void clEnemyThinkBoxVSsvr::Update() {
         position.z = player->GetKartRootMtx()[2][3];
         position.y = 0.0f;
     }
-    base = g_aiPairRecords;
-    UpdateRecords(i, base, &position, 0.0f, position.z);
+    UpdateRecords(i, &position, 0.0f, position.z);
     {
         int setting = GroupBonusRule_Find();
         if (setting >= 0) {
@@ -1024,17 +1019,18 @@ void clEnemyThinkBoxVSsvr::Update() {
             int count = 0;
             float range = GetRangeSq(setting);
             for (i = 0; i < 8; ++i) {
-                record = &base[i];
+                record = &g_aiPairRecords[i];
                 ClassifyRecord(record, range, &count, &states[i]);
             }
             if (count > GroupBonusRule_GetMinCount(setting)) {
                 float bonus = GroupBonusRule_GetBonus(setting);
-                for (i = 0; i < 8; ++base, ++i) {
-                    if (base && states[i] == GROUP_BONUS) base->speedBonus = bonus;
+                for (i = 0; i < 8; ++i) {
+                    record = &g_aiPairRecords[i];
+                    if (record && states[i] == GROUP_BONUS) record->speedBonus = bonus;
                 }
             }
         } else {
-            for (i = 0, record = base; i < 8; ++i, ++record) ResetSpeedBonus(record);
+            for (i = 0; i < 8; ++i) ResetSpeedBonus(&g_aiPairRecords[i]);
         }
     }
 }
