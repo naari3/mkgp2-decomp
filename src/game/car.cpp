@@ -1501,7 +1501,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             mv->SyncPrevMatrices();
         }
     }
-    fwdSpeed = mtxPrev[4] * this->movement.p->orientation.m[1][0] +
+    fwdSpeed = mtxPrev[4] * this->movement->orientation.m[1][0] +
                mtxPrev[5] * this->movement->orientation.m[1][1] +
                mtxPrev[6] * this->movement->orientation.m[1][2];
     if (this->rumbleCooldown > 0) {
@@ -1684,7 +1684,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         if (mv3->jumping == 0 && mv3->airborne == 0) {
             KartMovement *mv4;
 
-            if (this->stateBlock.p->damage->IsActive() == 0) {
+            if (this->stateBlock->damage->IsActive() == 0) {
                 this->visual->SetTerrainTypes(terrainL, terrainR);
             }
             {
@@ -1705,7 +1705,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
                 this->visual->SetTireStrengthAndRate(0.0f, 1.0f);
             }
         } else {
-            if (this->stateBlock.p->damage->IsActive() == 1) {
+            if (this->stateBlock->damage->IsActive() == 1) {
                 this->visual->SetTerrainTypes(0, 0);
             }
             this->audio->SetLoopVolume(0.0f);

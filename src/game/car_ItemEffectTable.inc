@@ -28,7 +28,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
     if (!found) {
         return 0;
     }
-    if (this->owner->stateBlock.p->damage.p->IsActive() == 1) {
+    if (this->owner->stateBlock->damage->IsActive() == 1) {
         return 1;
     }
     found2 = 0;
@@ -40,7 +40,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         }
         p++;
     }
-    if (HIE_IsTibikkoOrGunyaRunning(this->owner->effectTable.p) == 1 && !found2) {
+    if (HIE_IsTibikkoOrGunyaRunning(this->owner->effectTable.get()) == 1 && !found2) {
         return 1;
     }
     ok = 1;
@@ -62,7 +62,7 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         break;
     case ITEM_KYODAIKA_KINOKO:
         this->blend = 8.0f;
-        this->owner->movement.p->scale = 1.5f;
+        this->owner->movement->scale = 1.5f;
         break;
     case 0x141:
         this->owner->CancelEffects();
@@ -117,9 +117,9 @@ inline int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Han
         return 1;
     }
     this->itemId = itemId;
-    this->owner->visual.p->SetPrimaryItemVisual(this->itemId, 1);
-    this->owner->audio.p->PlayItemConfirmSE(this->itemId);
-    this->owner->driver.p->itemBus->ApplyItemConfirm(this->itemId);
+    this->owner->visual->SetPrimaryItemVisual(this->itemId, 1);
+    this->owner->audio->PlayItemConfirmSE(this->itemId);
+    this->owner->driver->itemBus->ApplyItemConfirm(this->itemId);
     return 2;
 }
 
@@ -283,10 +283,10 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
         KartMovement *mov;
 
         owner->ShakeWheel();
-        mov = owner->movement.p;
+        mov = owner->movement.get();
         Car_ScaleSpeed(mov, 0.35f);
         if (owner->itemHitCooldown <= 0) {
-            owner->movement.p->PitchUpAndLift(0.0f, 0.0f, 0.0f);
+            owner->movement->PitchUpAndLift(0.0f, 0.0f, 0.0f);
             owner->itemHitCooldown = 0x2d;
         }
     } else {
@@ -354,8 +354,8 @@ inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct
                 float fxTime = d4->camDuration;
                 switch (camk) {
                 case ITEMCAM_SPIN:
-                    owner->camera.p->TriggerSpinFlash();
-                    owner->visual.p->SetSquashY(0.5f);
+                    owner->camera->TriggerSpinFlash();
+                    owner->visual->SetSquashY(0.5f);
                     break;
                 case ITEMCAM_FADE:
                     teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
@@ -471,8 +471,8 @@ inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectStee
                 float fxTime = d4->camDuration;
                 switch (camk) {
                 case ITEMCAM_SPIN:
-                    owner->camera.p->TriggerSpinFlash();
-                    owner->visual.p->SetSquashY(0.5f);
+                    owner->camera->TriggerSpinFlash();
+                    owner->visual->SetSquashY(0.5f);
                     break;
                 case ITEMCAM_FADE:
                     teSingleton<clScreenEffect>::GetInstance()->Start(fxTime, SCREENFX_FADE);
@@ -499,7 +499,7 @@ inline void ItemEffectLane::Resume(clCarObject *owner, struct clEffectSteering *
                                    struct clEffectSpeed *speed, unsigned char kind) {
     if (itemId >= 0) {
         ApplyEffects(owner, steering, speed, kind, 0);
-        owner->visual.p->SetSecondaryItemVisual(itemId, 1);
+        owner->visual->SetSecondaryItemVisual(itemId, 1);
     }
 }
 
