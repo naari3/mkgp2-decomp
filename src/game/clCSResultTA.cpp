@@ -2,6 +2,7 @@
  * the race time in clock digits and the rank it took in the time attack
  * records (TaRecord_GetLastInsertedRank), with that record's entry. */
 #include "game/types/RaceHud_support.h"
+#include "game/GameIds.h"
 #include "game/types/clRankLog.h"
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
@@ -110,7 +111,7 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     banner = new clCSPartsResultStage;
     unused64 = 0;
     banner->SetLayer(ly);
-    box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
+    box = new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 4);
     box->Reset();
     box->SetFrontPos(286.0f, 454.0f);
     box->SetFrontHandlePos(345.0f, 450.0f);
