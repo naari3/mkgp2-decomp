@@ -947,11 +947,6 @@ int Glyph_GetNormalResource(unsigned short c) {
     return RES_BLANK;
 }
 
-static inline void ReleaseNormalGlyph(unsigned short id) {
-    CharEntry *glyph = &sGlyphTable[id];
-    ReleaseResource(glyph->normalResource);
-}
-
 /* Releases the normal-font picture of every glyph the text holds and empties it. */
 extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
     TextManager *self = (TextManager *)text;
@@ -960,7 +955,8 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
         if (id == 0xFFFF) {
             break;
         }
-        ReleaseNormalGlyph(id);
+        CharEntry *glyph = &sGlyphTable[id];
+        ReleaseResource(glyph->normalResource);
     }
     self->glyphs[0] = 0xFFFF;
 }
