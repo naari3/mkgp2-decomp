@@ -1,5 +1,6 @@
-/* clWCSnow (0x80197130..0x80197F24): the falling snow particles. */
-// clWCSnow: compiler-emitted RTTI and virtual table, deferred function order.
+/* clWCSnow (0x80197130..0x80197F24): the falling snow particles, drawn
+ * while the camera is inside one of two zones of the Wario cup's course
+ * (sSnowZones) and moved with the camera. Deferred function order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"

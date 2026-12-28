@@ -1,5 +1,7 @@
-/* clMnCardT00 (0x801FAB58..0x801FB720): the card read/print/cleaning task;
- * RTTI and vtable emitted by C++. */
+/* clMnCardT00 (0x801FAB58..0x801FB720): the card menu's read task: a reader
+ * cleaning that a yes/no lets the player stop, then the card read; an
+ * unreadable or unusable card gets its message and is ejected, and the read
+ * is tried again. */
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/InputPlayer.h"
