@@ -34,7 +34,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         w->timers[0] = 10;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        e = DrawEffect_SpawnDirect(Effect_DustBurst4_Update);
+        e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
         }

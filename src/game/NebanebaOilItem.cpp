@@ -51,7 +51,7 @@ static void NebanebaOilItem_SpawnHitFlash(Vec pos, KartDriver *driver) {
     DrawEffect *fx;
 
     for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
@@ -71,7 +71,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
     DrawEffect *fx;
 
     for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             if (target == 0) {
@@ -369,7 +369,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     self->position.y = 1.2f * self->scale + groundY;
                     Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                     self->velocity.y = 0.0f;
-                    sub->effect = DrawEffect_SpawnDirect(EffectVfx4E_TextSplash_Tick);
+                    sub->effect = DrawEffect_SpawnDirect(Effect_OilPool_Tick);
                     if (sub->effect != 0) {
                         Vec3_Copy(&sub->effect->pos, &self->position);
                     }

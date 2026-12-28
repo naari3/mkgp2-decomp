@@ -19,17 +19,17 @@ Vec g_groundTint2 = { 1.0f, 1.0f, 0.9f };
 
 Vec g_groundTint3 = { 0.65f, 0.55f, 0.25f };
 
-extern void DrawEffect_KartSpark_Update(DrawEffect *self);
+extern void DrawEffect_MudOrWater_Update(DrawEffect *self);
 
 static inline void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
 }
 
-extern void DrawEffect_HitFlash_Update(DrawEffect *effect);
+extern void DrawEffect_ShellHit_Update(DrawEffect *effect);
 
-void DrawEffect_KartDustRing_Update(DrawEffect *self);
+void DrawEffect_KartSmokeRing_Update(DrawEffect *self);
 void DrawEffect_SmokeRingTimed_Update(DrawEffect *self);
-void DrawEffect_KartSparkTier_Update(DrawEffect *self);
+void DrawEffect_MudOrWaterTier_Update(DrawEffect *self);
 extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
 
 extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir)
@@ -38,7 +38,7 @@ extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Ve
 
     if (kind != 0) {
         if (!(500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, &pos))) {
-            e = DrawEffect_SpawnDirect(DrawEffect_HitFlash_Update);
+            e = DrawEffect_SpawnDirect(DrawEffect_ShellHit_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, &pos);
                 e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&dir));
@@ -112,7 +112,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         yaw = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         spread = 0.5f * speed;
         for (i = 0; i < count; i++) {
-            self = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            self = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.5f;
@@ -174,7 +174,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
         yaw2 = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         spread2 = 0.5f * speed;
         for (i = 0; i < count; i++) {
-            self = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
+            self = DrawEffect_SpawnDirect(DrawEffect_MudOrWaterTier_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread2 * Rand_RangeFloat(0.8f, 1.2f));
@@ -243,7 +243,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         break;
     case 2:
     case 3:
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             e->pos.y += 1.5f;
@@ -286,7 +286,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         }
         break;
     case 5:
-        e = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_MudOrWaterTier_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             Vec3_Copy(&e->vel, &vel);
@@ -319,7 +319,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     case 1:
     case 2:
     case 3:
-        e = DrawEffect_SpawnDirect(DrawEffect_KartDustRing_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_KartSmokeRing_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->pos.y += 1.5f;
@@ -330,7 +330,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     case 4:
     case 5:
         for (i = 0; i < 4; i++) {
-            DrawEffect *s = DrawEffect_SpawnDirect(DrawEffect_KartSpark_Update);
+            DrawEffect *s = DrawEffect_SpawnDirect(DrawEffect_MudOrWater_Update);
             if (s != 0) {
                 Vec3_Copy(&s->pos, &pos);
                 s->pos.y += 1.0f;
@@ -342,7 +342,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
     }
 }
 
-void DrawEffect_HitFlash_Update(DrawEffect *self) {
+void DrawEffect_ShellHit_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -376,12 +376,12 @@ void DrawEffect_HitFlash_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* DrawEffect_KartSparkTier_Update (0x800CB344): free-flying spark
+/* DrawEffect_MudOrWaterTier_Update (0x800CB344): free-flying spark
  * (resource 0x13/0x14, or 0x84/0x85 for kind 4) that sinks and drifts with
  * its velocity; size and lifetime (5/15/35 frames) follow the tier in
  * +0x190, kind 5 is half size. */
 
-void DrawEffect_KartSparkTier_Update(DrawEffect *self) {
+void DrawEffect_MudOrWaterTier_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -512,12 +512,12 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_KartDustRing_Update (0x800CAE78): coloured dust puff
+/* DrawEffect_KartSmokeRing_Update (0x800CAE78): coloured dust puff
  * (resource 0x6D) trailing a tracked item at a random offset. The colour
  * comes from the tier in +0x190; it grows and fades once the item stops
  * homing or its 5..10-frame timer runs out. */
 
-void DrawEffect_KartDustRing_Update(DrawEffect *self) {
+void DrawEffect_KartSmokeRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->work.target == 0) {
@@ -565,11 +565,11 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_KartSpark_Update (0x800CABEC): spark (resource 0x13/0x14, or
- * 0x84/0x85 for tier 4) trailing a tracked item at a random offset; it
+/* DrawEffect_MudOrWater_Update (0x800CABEC): mud (resource 0x13/0x14
+ * [doro_l/_s.dat]) or water (0x84/0x85, for tier 4) trailing a tracked item at a random offset; it
  * fades once the item stops homing or its 10..40-frame timer runs out. */
 
-void DrawEffect_KartSpark_Update(DrawEffect *self) {
+void DrawEffect_MudOrWater_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:

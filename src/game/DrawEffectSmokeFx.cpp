@@ -35,7 +35,7 @@ static inline float ChildLineScale(float inverseLength, float offset, float chil
     return factor * offset;
 }
 
-/* per child: three times, three scales, three alphas (as Effect_KartJoint12_3Stage_Update's) */
+/* per child: three times, three scales, three alphas (as Effect_BazookaBlast_Update's) */
 DustCurve g_dustBurstCurves[4] = {
     { { 0.0f, 2.0f, 5.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 1.0f, 0.0f } },
@@ -81,9 +81,9 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
 
 /* joints of the shock ring (Effect_ExplosionDrops_Update), in order */
 
-void Effect_KartAuraChild_Update(DrawEffect *effect);
+void Effect_HeartChild_Update(DrawEffect *effect);
 
-void Effect_DustBurst4_Update(DrawEffect *self) {
+void Effect_SurpriseBall_Update(DrawEffect *self) {
     Vec delta;
     int i;
     DrawEffectWork *group = &self->work;
@@ -131,7 +131,7 @@ void Effect_DustBurst4_Update(DrawEffect *self) {
     }
 }
 
-void Effect_SmokeRing3_Update(DrawEffect *effect) {
+void Effect_StarRing_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
     switch (effect->state) {
@@ -173,7 +173,7 @@ void Effect_SmokeRing3_Update(DrawEffect *effect) {
     }
 }
 
-void Effect_KartWaveGlow_Update(DrawEffect *effect) {
+void Effect_WarioGas_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -209,7 +209,7 @@ void Effect_KartAuraCompound_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 6; ++i) {
-            group->children[i] = DrawEffect_SpawnDirect(Effect_KartAuraChild_Update);
+            group->children[i] = DrawEffect_SpawnDirect(Effect_HeartChild_Update);
             if (group->children[i]) {
                 Vec3_Copy(&group->children[i]->pos, &effect->pos);
             }
@@ -240,7 +240,7 @@ void Effect_KartAuraCompound_Update(DrawEffect *effect) {
     }
 }
 
-void Effect_KartAuraChild_Update(DrawEffect *effect) {
+void Effect_HeartChild_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         effect->slot.BindResourceEx(0x49, 0);
@@ -334,11 +334,11 @@ void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], f
     }
 }
 
-/* Effect_KartGlow_Update (0x800C3CC8): glow (resource 0x49 [heart.dat]) orbiting the
+/* Effect_Heart_Update (0x800C3CC8): a heart (resource 0x49 [heart.dat]) orbiting the
  * kart at radius 8. It fades in while its timer runs and fades out after. */
 
 /* Spawned by HeartCompoundItem.cpp. */
-void Effect_KartGlow_Update(DrawEffect *self) {
+void Effect_Heart_Update(DrawEffect *self) {
     float m[4][4];
     Vec pos;
 
@@ -579,11 +579,11 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* EffectVfx4E_TextSplash_Tick (0x800C3124): ground-aligned text splash
+/* Effect_OilPool_Tick (0x800C3124): a ground-aligned oil pool
  * (resource 0x4E [oil_base.dat]). It pops in with a sine overshoot, re-aligns to the
  * ground slope whenever it moves, and shrinks or fades on finish. */
 
-void EffectVfx4E_TextSplash_Tick(DrawEffect *self) {
+void Effect_OilPool_Tick(DrawEffect *self) {
     float m[4][4];
     int dirty = 0;
 
@@ -671,11 +671,11 @@ void EffectVfx4E_TextSplash_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* EffectVfx82_FieldItemDropPuff_Tick (0x800C2F48): resource 0x82 [it_j_00_rakugaki_pen_ink.dat] puff left
+/* Effect_RakugakiInk_Tick (0x800C2F48): resource 0x82 [it_j_00_rakugaki_pen_ink.dat] puff left
  * where a field item drops. Grows to 2x while drifting down, holds for 120
  * frames, then fades out. */
 
-void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self) {
+void Effect_RakugakiInk_Tick(DrawEffect *self) {
     switch (self->state) {
     case 0:
         self->slot.BindResource(0x82);
@@ -714,7 +714,7 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self) {
+void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
 
@@ -839,12 +839,12 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float sca
     }
 }
 
-/* EffectVfx88_DustHelix_Tick (0x800C27D4): tumbling dust chunk (resource
+/* Effect_PeachFeather_Tick (0x800C27D4): tumbling dust chunk (resource
  * 0x88) thrown out in a random direction; its horizontal speed decays,
  * it falls with a tumble-dependent rate and follows the kart's motion.
  * It fades after 10 frames, or 120 when spawned without a kart. */
 
-void EffectVfx88_DustHelix_Tick(DrawEffect *self) {
+void Effect_PeachFeather_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(0x88);

@@ -93,7 +93,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             for (i = 0; i < 6; i++) {
-                e = DrawEffect_SpawnDirect(EffectVfx88_DustHelix_Tick);
+                e = DrawEffect_SpawnDirect(Effect_PeachFeather_Tick);
                 if (e) {
                     Vec3_Copy(&e->pos, &self->position);
                     e->work.driver = sub->target;

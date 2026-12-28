@@ -87,7 +87,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
         break;
     }
     for (i = 0; i < 4; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e) {
             Vec3_Copy(&e->pos, &pos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));

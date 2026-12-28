@@ -275,7 +275,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
         }
     }
     for (i = 0; i < 0; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        fx = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &item->position);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));

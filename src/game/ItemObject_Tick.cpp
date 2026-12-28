@@ -732,7 +732,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
         sub->u14.angle = 0.0f;
         switch (self->kind) {
         case ITEM_STAR:
-            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_SPECIAL_COIN_L:
         case ITEM_SPECIAL_COIN_M:
@@ -746,7 +746,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
-            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
             self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
@@ -942,7 +942,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
         case ITEM_WARIO_CAR:
         case ITEM_SHELL_BODY:
         case ITEM_TAMAGO_BODY:
-            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_REIKONKA:
             break;
@@ -1082,7 +1082,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
-            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_DASH_KINOKO:
             break;
@@ -1314,7 +1314,7 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
         case ITEM_POWER_ESA:
         case ITEM_STAR_BANANA:
         case ITEM_PRINCESS_DRINK:
-            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_CAKE:
         case ITEM_NINNIKU:

@@ -10,10 +10,10 @@
 #include "game/types/math_fns.h"
 #include "game/DrawEffectBurstFx.h"
 
-void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self);
-void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self);
-void DrawEffect_SmokePuff_Update(DrawEffect *self);
-void DrawEffect_SparkDescend_Update(DrawEffect *self);
+void DrawEffect_Cb_Smoke_Tick(DrawEffect *self);
+void DrawEffect_Cb_Fog_Tick(DrawEffect *self);
+void DrawEffect_WaterRing_Update(DrawEffect *self);
+void DrawEffect_WaterTip_Update(DrawEffect *self);
 
 void DrawEffect_Splatter_Update(DrawEffect *self) {
     DrawEffect *e;
@@ -22,7 +22,7 @@ void DrawEffect_Splatter_Update(DrawEffect *self) {
     int i;
 
     for (i = 0; i < 8; i++) {
-        e = DrawEffect_SpawnDirect(DrawEffect_SparkDescend_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_WaterTip_Update);
         if (e != 0) {
             yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;
             Vec3_Set(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
@@ -34,14 +34,14 @@ void DrawEffect_Splatter_Update(DrawEffect *self) {
         }
         base += 0.785398f;
     }
-    e = DrawEffect_SpawnDirect(DrawEffect_SmokePuff_Update);
+    e = DrawEffect_SpawnDirect(DrawEffect_WaterRing_Update);
     if (e != 0) {
         Vec3_Copy(&e->pos, &self->pos);
     }
     self->Free();
 }
 
-void DrawEffect_SparkDescend_Update(DrawEffect *self) {
+void DrawEffect_WaterTip_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -73,7 +73,7 @@ void DrawEffect_SparkDescend_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_SmokePuff_Update(DrawEffect *self) {
+void DrawEffect_WaterRing_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -98,11 +98,12 @@ void DrawEffect_SmokePuff_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_Cb_KartTwoPlaneRing_Tick (0x800CA5EC): owns two child planes
+/* DrawEffect_Cb_YellowAura_Tick (0x800CA5EC): owns two yellow aura planes
+ * (eff_tip_aura_yellow.dat)
  * (spawned on the first tick) and keeps each one pushed a fixed distance
  * from the parent along the camera->parent direction. */
 
-void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self) {
+void DrawEffect_Cb_YellowAura_Tick(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     float dist[2] = { 6.0f, -6.0f };
     float alpha[2] = { 0.5f, 0.1f };
@@ -145,7 +146,7 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
-            e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartFlatBurst_Tick);
+            e = DrawEffect_SpawnDirect(DrawEffect_Cb_Fog_Tick);
             if (e != 0) {
                 e->pos.x = Rand_RangeFloat(-20.0f, 20.0f);
                 e->pos.y = Rand_RangeFloat(2.0f, 5.0f);
@@ -161,11 +162,11 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_Cb_KartFlatBurst_Tick (0x800CA2C4): flat burst plane
+/* DrawEffect_Cb_Fog_Tick (0x800CA2C4): a fog plane
  * (resource 0x12 [kiri.dat]) with a random roll. It fades in over 15 frames, then
  * keeps growing and fades out once its timer runs down. */
 
-void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self) {
+void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
     switch (self->state) {
     case 0:
         self->slot.BindResourceEx(0x12, 0);
@@ -203,7 +204,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self) {
+void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -287,7 +288,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartSparkleSpray_Tick);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_Smoke_Tick);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->variant = self->variant;
@@ -301,12 +302,12 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_Cb_KartSparkleSpray_Tick (0x800C9BE8): sparkle spray puff
+/* DrawEffect_Cb_Smoke_Tick (0x800C9BE8): sparkle spray puff
  * (resource 0x6D [eff_smoke_normal_w.dat]) with a random roll that drifts backward. Variant 0 is a
  * small long-lived puff; other variants are large, grow slowly and fade
  * in to half opacity. */
 
-void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self) {
+void DrawEffect_Cb_Smoke_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(0x6D, 0);

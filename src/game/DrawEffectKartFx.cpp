@@ -3870,7 +3870,7 @@ void KartFx_CurseTick(DrawEffect *effect) {
 }
 
 /* DrawEffect_Cb_KartWheel_DualSpawn (0x800B7C9C): parent of two wheel
- * children (DrawEffect_KartWheel_TripleChildSpawn), one per rear wheel.
+ * children (DrawEffect_Kakukaku_SpawnChildren), one per rear wheel.
  * It fades in while the driver has status flag 8 or 0x10 set, spins at a
  * random rate and drives both children each frame. */
 
@@ -3883,8 +3883,8 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        d->children[0] = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
-        d->children[1] = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
+        d->children[0] = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
+        d->children[1] = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
         self->slot.alpha = 0.0f;
         d->wheelPair.angle = 0.0f;
         d->wheelPair.speed = 0.0f;
@@ -4418,7 +4418,7 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
             n = 1;
         }
         for (i = 0; i < n; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e == 0) {
                 continue;
             }

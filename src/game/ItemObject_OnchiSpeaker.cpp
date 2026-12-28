@@ -38,7 +38,7 @@
 struct SpriteSlot;
 
 /* DrawEffectItemFx.h declares these two, but it gives
- * DrawEffect_UVScroll_FollowItem the pointer form, against this
+ * DrawEffect_OnchiSoundWave_FollowItem the pointer form, against this
  * unit's by-value view further down. */
 
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
@@ -101,7 +101,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->timers[0] = 1800;
             state->timers[1] = 10;
             state->timers[2] = 0;
-            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_UVScroll_Tick);
+            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSoundWave_Tick);
             if (state->effect) {
                 state->effect->work.driver = state->target;
                 state->effect->work.target = item;
@@ -125,7 +125,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
                 break;
             }
         } else if (state->timers[2] == 0) {
-            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KartWheelSmokeOrbital_Tick);
+            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KlaxonNote_Tick);
             if (smoke) {
                 JointByName_GetWorldPosition(&smoke->pos, &item->sprite, g_onchiSpeakerJointName);
                 smoke->work.driver = state->target;
@@ -422,9 +422,9 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     if (item->sprite.animated) {
-        DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
+        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {
-        DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, 0.0f);
+        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
     }
     if (state->timers[0]) {
         state->timers[0]--;

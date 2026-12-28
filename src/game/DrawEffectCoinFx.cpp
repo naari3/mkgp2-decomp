@@ -353,7 +353,7 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
     }
 }
 
-void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
+void Effect_MutekiRings_Init(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
     switch (effect->state) {
@@ -740,7 +740,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
     ItemObject_TickTimers(effect->work.timers);
 }
 
-void Effect_DustScatter_Update(DrawEffect *effect) {
+void Effect_InkSplat_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
         Vec cameraPoint;

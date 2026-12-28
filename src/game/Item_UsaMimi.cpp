@@ -115,7 +115,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             }
             Mtx44_GetTranslation_RowMajor(&hand, KartDriver_GetJointByIdx(sub->target, 0xF));
             for (i = 0; i < 5; i++) {
-                e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &hand);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

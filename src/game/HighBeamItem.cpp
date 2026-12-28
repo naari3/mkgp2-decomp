@@ -41,7 +41,7 @@ void OnaraItem_Tick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->common.launch) {
-            glow = DrawEffect_SpawnDirect(Effect_KartWaveGlow_Update);
+            glow = DrawEffect_SpawnDirect(Effect_WarioGas_Update);
             if (glow != 0) {
                 glow->work.driver = self->common.driver;
             }

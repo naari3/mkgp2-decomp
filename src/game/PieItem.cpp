@@ -252,7 +252,7 @@ static inline void PieItem_React(ItemObject *item, int mode)
 {
     Item_React(item, mode);
 }
-#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
+#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
@@ -386,7 +386,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
+            for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
             PieItem_React(item, ITEM_REACT_PUSHED);
             return;
         }

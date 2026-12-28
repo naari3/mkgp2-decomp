@@ -36,7 +36,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
 
     for (i = 0; i < 3; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -187,7 +187,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         sub->launch = 0;
         Item_FreeAndClear(&sub->child);
         for (i = 0; i < 6; i++) {
-            e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);

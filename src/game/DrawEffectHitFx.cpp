@@ -378,7 +378,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     effect->slot.SetScaleUniform(effect->scale);
 }
 
-void Effect_ExplosionPiece_Update(DrawEffect *effect) {
+void Effect_SmokePiece_Update(DrawEffect *effect) {
     Vec translation;
     Vec delta;
     switch (effect->state) {
@@ -504,7 +504,7 @@ void Effect_ExplosionPiece_Update(DrawEffect *effect) {
     DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
 }
 
-void Effect_HitFlash_Update(DrawEffect *effect) {
+void Effect_HitSplash_Update(DrawEffect *effect) {
     Vec translation;
     Vec delta;
     switch (effect->state) {

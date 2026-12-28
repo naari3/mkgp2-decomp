@@ -59,7 +59,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     unsigned char k;
 
     for (i = 0; i < 6; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -362,7 +362,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
+        w->fx = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
         if (w->fx != 0) {
             w->fx->variant = self->kind;
         }

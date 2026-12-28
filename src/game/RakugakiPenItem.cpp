@@ -52,9 +52,9 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     signedKind = kind;
     for (i = 0; i < count; i++) {
         if (signedKind != 2) {
-            effect = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+            effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         } else {
-            effect = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         }
         if (effect != 0) {
             effect->variant = 2;
@@ -490,7 +490,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             item->sprite.SetScale(0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
-            effect = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+            effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Tick);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
                 Vec3_Set(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);

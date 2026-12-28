@@ -123,7 +123,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
             }
             Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
             for (i = 0; i < 3; i++) {
-                e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &kpos);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

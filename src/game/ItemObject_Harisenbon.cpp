@@ -225,7 +225,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 sub->timers[0] = 900;
                 sub->phase = 3;
                 ItemHitRegistry_AddEntry(self);
-                sub->smoke = DrawEffect_SpawnDirect(Effect_SmokeRing3_Update);
+                sub->smoke = DrawEffect_SpawnDirect(Effect_StarRing_Update);
                 if (sub->smoke != 0) {
                     Vec3_Copy(&sub->smoke->pos, &self->position);
                 }

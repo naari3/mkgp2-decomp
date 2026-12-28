@@ -57,7 +57,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
     for (i = 0; i < 5; i++) {
-        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
@@ -68,7 +68,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
                 BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + self->rotation.y));
         }
     }
-    e = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+    e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Tick);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
         Vec3_Set(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
@@ -83,7 +83,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         int i;
         DrawEffect *e;
         for (i = 0; i < 5; i++) {
-            e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
             if (e) {
                 e->variant = 2;
                 Vec3_Copy(&e->pos, &self->position);
@@ -106,7 +106,7 @@ static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
     for (i = 0; i < 5; i++) {
-        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
@@ -157,7 +157,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_HIT) {
             ItemHit_Dispatch(self, 0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
-                e = DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
+                e = DrawEffect_SpawnDirect(PompInkDrip_Update);
                 e->work.driver = sub->target;
             }
         }

@@ -83,7 +83,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
         for (i = 0; i < 3; i++) {
-            e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
@@ -183,7 +183,7 @@ static inline void Item_Explode(ItemObject *self) {
     DrawEffect *e;
 
     for (i = 0; i < 3; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

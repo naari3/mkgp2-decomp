@@ -84,11 +84,11 @@ static inline int Flash_AnimDone(DrawEffect *self) {
 
 void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self);
-void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self);
+void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self);
 void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self);
 void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self);
 
-void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self) {
+void DrawEffect_Cb_OnchiSoundWave_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(0x3E, 0);
@@ -116,9 +116,9 @@ void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self) {
 }
 
 /* Called by the Onchi Speaker (ItemObject_OnchiSpeaker.cpp) each frame for
- * its DrawEffect_Cb_UVScroll_Tick effect: places it between the item and
+ * its DrawEffect_Cb_OnchiSoundWave_Tick effect: places it between the item and
  * the camera, scales it and fades it in. */
-void DrawEffect_UVScroll_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha) {
+void DrawEffect_OnchiSoundWave_FollowItem(DrawEffect *self, Vec origin, float speed, float alpha) {
     Vec delta;
     Vec pos;
 
@@ -138,11 +138,11 @@ void DrawEffect_UVScroll_FollowItem(DrawEffect *self, Vec origin, float speed, f
     }
 }
 
-/* DrawEffect_Cb_KartWheelSmokeOrbital_Tick (0x800C968C): smoke puff (one
- * of resources 0x37..0x39) thrown in the kart's local frame toward joint
+/* DrawEffect_Cb_KlaxonNote_Tick (0x800C968C): a music note (one
+ * of resources 0x37..0x39 [klaxon_note1..3.dat]) thrown in the kart's local frame toward joint
  * 0xF, with +-15 degree jitter. It grows and fades over 20 frames. */
 
-void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self) {
+void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
     float inv[4][4];
     float inv2[4][4];
     float root[4][4];
@@ -283,11 +283,11 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The impact ring item's effect (KartImpactRingItem_Update.cpp): binds
+/* The fire ring item's effect (KartImpactRingItem_Update.cpp): binds
  * resource 0x4B [_flame_tip.dat] hidden; the item drives it each frame with
- * DrawEffect_ImpactRingSource_FollowItem, which grows it in and spawns a
- * DrawEffect_Cb_KartImpactRing_Tick ring piece. */
-void DrawEffect_Cb_ImpactRingSource_Init(DrawEffect *self) {
+ * DrawEffect_FlameTip_FollowItem, which grows it in and spawns a
+ * DrawEffect_Cb_KoopaFire_Tick flame. */
+void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(0x4B);
@@ -300,7 +300,7 @@ void DrawEffect_Cb_ImpactRingSource_Init(DrawEffect *self) {
     }
 }
 
-void DrawEffect_ImpactRingSource_FollowItem(DrawEffect *self, float (*mtx)[4]) {
+void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     Vec pos;
     DrawEffect *e;
 
@@ -318,7 +318,7 @@ void DrawEffect_ImpactRingSource_FollowItem(DrawEffect *self, float (*mtx)[4]) {
         self->slot.SetRotationXYZ(BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
         self->slot.SetScaleUniform(self->scale);
         self->slot.visible = 1;
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartImpactRing_Tick);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KoopaFire_Tick);
         if (e != 0) {
             e->work.driver = self->work.driver;
             Vec3_Copy(&e->pos, &self->pos);
@@ -333,11 +333,11 @@ void DrawEffect_ImpactRingSource_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     }
 }
 
-/* DrawEffect_Cb_KartImpactRing_Tick (0x800C8F3C): impact ring (resource
- * 0x4A) that follows the kart at a fixed offset, spins, grows and fades out
+/* DrawEffect_Cb_KoopaFire_Tick (0x800C8F3C): a flame (resource
+ * 0x4A [_koopa_fire2.dat]) that follows the kart at a fixed offset, spins, grows and fades out
  * once its 20-frame timer runs down. */
 
-void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self) {
+void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self) {
     Vec kartPos;
 
     Mtx44_GetTranslation_RowMajor(&kartPos, self->work.driver->GetKartRootMtx());
@@ -869,11 +869,12 @@ void Effect_ThunderUp_FollowItem(DrawEffect *self, Vec pos, float scale, float a
     }
 }
 
-/* ---- Effect_KartJoint12_3Stage_Update (0x800C7918) ---- */
-/* Three sprites (resources 0x5C..0x5E) following a point on the kart; each
+/* ---- Effect_BazookaBlast_Update (0x800C7918) ---- */
+/* Three sprites (resources 0x5C..0x5E [bazooka_exp_l/_s, bazooka_flash])
+ * following a point on the kart; each
  * runs its own two-stage scale and alpha curve over the effect's age. */
 
-void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
+void Effect_BazookaBlast_Update(DrawEffect *effect) {
     int i;
     float matrix[4][4];
     DrawEffectWork *group = &effect->work;
@@ -973,7 +974,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
             effect->work.children[0] = 0;
             angle = 0.0f;
             for (i = 0; i < 6; ++i) {
-                piece = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                piece = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (piece) {
                     Vec offset;
                     Vec3_Set(&piece->vel, 0.0f, 0.0f, 1.0f);

@@ -1241,7 +1241,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
         Vec origin = self->position;
         Item_SetVelocityAlongGround(self, &origin, yaw);
         for (i = 0; i < 6; ++i) {
-            effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &self->position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
@@ -1254,7 +1254,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
             }
         }
-        effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
+        effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
             Mtx_TransposeToMtx44(inverseMatrix, self->common.driver->GetKartRootMtx());
             Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);

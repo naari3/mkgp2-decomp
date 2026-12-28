@@ -91,7 +91,7 @@ void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
     case ITEM_HANDLE_KIN: case ITEM_MEMAI_KIN:
         if (context->aliased == 0) {
             for (int i = 0; i < 3; ++i) {
-                DrawEffect *effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                DrawEffect *effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (effect) {
                     Vec3_Copy(&effect->pos, &item->position);
                     Vec3_Set(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

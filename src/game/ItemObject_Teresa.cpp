@@ -45,7 +45,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
 
     JointByName_GetWorldPosition(&jpos, &self->sprite, "teresa_4_center_joint");
     for (i = 0; i < 6; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &jpos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));

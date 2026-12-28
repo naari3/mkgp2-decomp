@@ -33,7 +33,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
     int i;
 
     for (i = 0; i < 8; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (e != 0) {
             if (src->kind == ITEM_FIRE_BALL_M) {
                 e->variant = 3;
