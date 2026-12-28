@@ -714,7 +714,7 @@ config.libs = [
             Object(Matching, "game/JvsInput.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clInputInterface.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/Metrics.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/ItemEffectBus.cpp", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/ItemEffectBus.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/Sci2CardRW.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/KartItem.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/ItemSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),

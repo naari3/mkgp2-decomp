@@ -14848,3 +14848,16 @@ and the static ones of a file) and finds their bodies written out elsewhere;
 `--apply` puts the call in wherever main.dol stays the same. The first run over
 the item files replaced about 200 places. The ones it refuses mostly sit in a
 large function, past the size limit on inlining.
+
+Constants in .sdata2 follow the same rule. A `const` scalar local that the
+compiler does not fold (a 64-bit one, or an `unsigned int` whose address or
+reference is taken) gets its place when the function is generated, together
+with the function's float literals; a brace-initialised local gets it when the
+source is read, before all of those. ItemEffectBus had its 26 masks at file
+scope, in address order, four of them in a one-member struct. Reversed, each
+function declares its own masks and all of that goes away; the four 32-bit
+ones are passed by `const unsigned int &`.
+
+The reaction ticks of the items (`*_OrbitBack`, `*_TetherToKart`) are nearly
+the same in 40 files, but each file has its own function in the image, so they
+are real copies; a shared header inline does not match.
