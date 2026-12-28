@@ -1253,6 +1253,10 @@ void clTestMode::Draw()
 }
 extern "C" {
 
+/* Test mode: the top menu. SERVICE moves down the eleven entries (the card
+ * entry is skipped when the reader is not fitted or is off, region 2 skips
+ * the three card entries), TEST opens page pageCursor + 1, the last entry
+ * leaves test mode. */
 int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *player;
@@ -1806,6 +1810,12 @@ extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: wheel and pedal calibration. It first lets the steering board
+ * centre the wheel ("HANDLE INITIALIZE WAIT", BeginTimedNeutral and
+ * TimerTick; status 2 shows PCB INITIALIZE ERROR), then shows the wheel
+ * and pedals against the values taken on entry. SERVICE saves the present
+ * readings and the wheel position as the new neutral and goes on to the
+ * switch test. */
 extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
 {
     int steer;
@@ -1971,6 +1981,8 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Test mode: the item and cancel button lamps; TEST turns the chosen one on
+ * or off, EXIT turns both off and goes back to the I/O test. */
 extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -2222,6 +2234,8 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the monitor test menu; TEST shows the chosen pattern
+ * (clAdjustment) until TEST again, the last entry goes back. */
 extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3698,6 +3712,11 @@ extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the closing time of each weekday (schedule.day, hour 0 =
+ * OFF, 1..24, minutes in steps of 15), shown with the window of 10 minutes
+ * either side and the clock. TEST on a day edits its hour, then its
+ * minutes (sub 1, 2; an hour of 0 skips the minutes); SERVICE steps the
+ * value. EXIT saves. */
 extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
 {
     OSCalendarTime t;
@@ -3800,6 +3819,10 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Bookkeeping, page 1: operating time, plays, coins and service credits. TEST on NEXT goes to the card
+ * page, on EXIT to the top menu; the other bookkeeping pages follow in turn
+ * (card, Grand Prix, versus, time trial, staff ghost, character, then back
+ * here). */
 extern "C" int OperationTime_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3856,6 +3879,8 @@ extern "C" int OperationTime_Page(TestPage *self, int phase, int startCursor)
 }
 extern "C" {
 
+/* Bookkeeping: card plays and the share of plays by mode and class (see
+ * OperationTime_Page for the page order). */
 int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
@@ -3913,6 +3938,8 @@ int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Bookkeeping: Grand Prix plays, the share with a card, and the all-cups
+ * results by class (see OperationTime_Page). */
 extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3967,6 +3994,7 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCur
 }
 extern "C" {
 
+/* Bookkeeping: versus plays and their share by course (see OperationTime_Page). */
 int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & sDebugCard50ccNames);
@@ -4053,6 +4081,7 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Bookkeeping: time trial plays and their share by course (see OperationTime_Page). */
 extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 {
     char *tables = (*(char(*)[]) & sDebugCard50ccNames);
@@ -4137,6 +4166,7 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 }
 extern "C" {
 
+/* Bookkeeping: the best time trial time of each course (see OperationTime_Page). */
 int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
 {
     PlayStats *s;
@@ -4189,6 +4219,8 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
 }
 extern "C" {
 
+/* Bookkeeping: each character's share of plays without a card and of new
+ * cards (see OperationTime_Page). */
 int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & sDebugCard50ccNames);
@@ -4265,6 +4297,9 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: clears the high scores, the bookkeeping or the whole backup
+ * after a NO / YES question (sub 1 NO, 2 YES, then COMPLETE! shown for
+ * 1.5 seconds), and saves. */
 extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -4454,6 +4489,8 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Runs the test mode page self->next (enum TestPage) for this phase; the
+ * game options page has a version for each region. 0 for an unknown page. */
 int UI_PageDispatcher(TestPage *self, int phase)
 {
     switch (((unsigned int)self->next)) {
