@@ -114,6 +114,9 @@ short g_kartSelectCharaSprites[14] = {
 
 }
 
+/* The kart choice (normal or original kart) for the chosen character, with
+ * 20 seconds on the clock. The "tuned" mark on the original kart is drawn
+ * tinted until the card's coin mileage reaches the character's second level. */
 clFlowKart::clFlowKart() {
     Vec vector;
     int character;
@@ -296,6 +299,8 @@ int clFlowKart::Update() {
     return -1;
 }
 
+/* The selected kart in 3D, the character's name and weight class, and the
+ * panel of the selected side. */
 void clFlowKart::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
