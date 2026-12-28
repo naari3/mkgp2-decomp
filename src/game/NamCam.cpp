@@ -63,17 +63,12 @@ extern void AcError_LogIfError(int sock, int err);
  * (or the countdown runs out), then free the receiver. Returns 1 when it
  * is gone. */
 
-/* Shut the NAM camera down synchronously: keep drawing frames until the
- * socket has gone busy and then idle again (each wait times out after
- * 120 frames), then free the receiver. */
-
-/* Allocate the NAM camera receiver: a 512 KiB frame buffer followed by
- * the socket state, set up for port 80 on PCB 0's address. */
-
 int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
+/* Allocate the NAM camera receiver: a 512 KiB frame buffer followed by
+ * the socket state, set up for port 80 on PCB 0's address. */
 int NamCam_Init() {
     g_namCam = new NamCam;
     g_namCam->sock.family = 2;
@@ -91,6 +86,9 @@ int NamCam_Init() {
     return 1;
 }
 
+/* Shut the NAM camera down synchronously: keep drawing frames and polling
+ * until the socket state is CLOSE, then while it stays CLOSE (each wait
+ * times out after 120 frames), then free the receiver. */
 int NamCam_End() {
     char *handle1;
     char *handle2;
