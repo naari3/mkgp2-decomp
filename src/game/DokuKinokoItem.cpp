@@ -263,7 +263,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-static inline void DokuKinokoItem_Fall(float *v, float g) {
+static void DokuKinokoItem_Fall(float *v, float g) {
     *v += g;
 }
 

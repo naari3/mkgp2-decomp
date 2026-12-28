@@ -58,14 +58,14 @@ DemoVfx::~DemoVfx() {
     model = 0;
 }
 
-static inline float Rand64(int *idx) {
+static float Rand64(int *idx) {
     if (*idx >= 64) {
         *idx = 0;
     }
     return g_randTable64[(*idx)++];
 }
 
-static inline float Rand48(int *idx) {
+static float Rand48(int *idx) {
     if (*idx >= 48) {
         *idx = 0;
     }
