@@ -19,7 +19,8 @@ extern "C" const float g_faceRankHudPos[2][2] = {
 /* Where the face moves while a reaction plays; the head of the
  * unit's .sdata2 pool (8 bytes, so a named object there, before the code's
  * literals). */
-extern "C" const float g_faceRankCenterPos[2] = { 320.0f, 100.0f };
+#include "game/types/Vec2.h"
+extern "C" const Vec2 g_faceRankCenterPos = { 320.0f, 100.0f };
 
 clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f), variant(render_->slot), texture(0xc24), photo(-1),
@@ -312,8 +313,8 @@ void clFRnkDisp::UpdateReaction() {
             selected = reaction;
             x = g_faceRankHudPos[hudRow][0];
             y = g_faceRankHudPos[hudRow][1];
-            vx = 0.2f * (g_faceRankCenterPos[0] - x);
-            vy = 0.2f * (g_faceRankCenterPos[1] - y);
+            vx = 0.2f * (g_faceRankCenterPos.x - x);
+            vy = 0.2f * (g_faceRankCenterPos.y - y);
             state = STATE_MOVE_IN;
             faceEffect->SetMode(selected);
         }
@@ -323,9 +324,9 @@ void clFRnkDisp::UpdateReaction() {
         vy *= 0.9f;
         x += vx;
         y += vy;
-        if (x >= g_faceRankCenterPos[0]) {
-            x = g_faceRankCenterPos[0];
-            y = g_faceRankCenterPos[1];
+        if (x >= g_faceRankCenterPos.x) {
+            x = g_faceRankCenterPos.x;
+            y = g_faceRankCenterPos.y;
             state = STATE_SHOW;
             faceEffect->Force(selected);
         }
@@ -342,8 +343,8 @@ void clFRnkDisp::UpdateReaction() {
         break;
     case STATE_MOVE_BACK:
         if (changed) {
-            vx = 0.2f * (g_faceRankCenterPos[0] - x);
-            vy = 0.2f * (g_faceRankCenterPos[1] - y);
+            vx = 0.2f * (g_faceRankCenterPos.x - x);
+            vy = 0.2f * (g_faceRankCenterPos.y - y);
             state = STATE_MOVE_IN;
         } else {
             vx *= 0.9f;

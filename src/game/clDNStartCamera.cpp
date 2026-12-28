@@ -33,9 +33,8 @@
 struct KartDriver;
 
 
-extern const float g_dnStartCameraArea[4];
-
-extern const float g_dnStartCameraArea[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
+#include "game/types/Rect.h"
+extern const Rect g_dnStartCameraArea = {300.0f, -7900.0f, 1500.0f, -300.0f};
 
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */
@@ -120,8 +119,8 @@ void clDNStartCamera::Update() {
     float a;
     float x = m[0][3];
     float z = m[2][3];
-    if (x >= g_dnStartCameraArea[0] && x <= g_dnStartCameraArea[2] && z >= g_dnStartCameraArea[1] &&
-        z <= g_dnStartCameraArea[3]) {
+    if (x >= g_dnStartCameraArea.minX && x <= g_dnStartCameraArea.maxX && z >= g_dnStartCameraArea.minZ &&
+        z <= g_dnStartCameraArea.maxZ) {
         hidden = 0;
         for (int i = 0; i < 10; i++) {
             a = HSD_JObjGetTranslationX(men[i]) - x;
