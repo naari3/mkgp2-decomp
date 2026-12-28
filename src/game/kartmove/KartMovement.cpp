@@ -1183,10 +1183,6 @@ static inline void QuatMatrix(Matrix44 *m, Quatc *q) {
                 2.0f*(yz+wx), 1.0f - 2.0f*(xx+yy));
 }
 
-static inline float sinf(float x) { return (float)sin(x); }
-
-static inline float cosf(float x) { return (float)cos(x); }
-
 static inline void SetAxisAngle(Quatc *q, const float *axis, float angle) {
     float z = axis[2];
     float y = axis[1];

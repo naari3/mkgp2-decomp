@@ -168,11 +168,6 @@ static inline void SetPosV(VfxSlot *slot, Vec v) { slot->SetPositionFromVec(v); 
 #include "game/DrawEffectSmokeFx.h"
 
 
-static inline float sinf(float x)
-{
-    return sin(x);
-}
-
 class clScreenEffect;
 
 #include "game/TransitionEffect.h"
