@@ -1,6 +1,6 @@
-/* Item class 112: the shot "killer 2" (class 111, Item_Tick_Hou2) turns into
- * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
- * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
+/* ITEM_KILLER_2_HIT: the shot ITEM_KILLER_2 (Item_Tick_Hou2) turns into
+ * when fired (g_itemAliasTable). Item_Killer2Shot_Fly is its homing flight
+ * step: lock on, fly at 30 (40 above 50 cc), report the hit. */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
