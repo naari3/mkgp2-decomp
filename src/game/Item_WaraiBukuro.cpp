@@ -35,6 +35,15 @@ struct SpriteSlot;
 
 static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
 
+/* The laughing bag (ITEM_WARAI_BUKURO, it_j_01_waraibukuro.dat). Held
+ * until used, then thrown and flying for 300 frames
+ * (Item_WaraiBukuro_HeldThrown). A kart it hits gets it stuck above
+ * it, swinging and laughing (DrawEffect_Cb_WaraiLine), for 480 frames (660 with
+ * longLife; Item_WaraiBukuro_ClingToKart); an item striking that kart
+ * knocks it off. A blocking kart, an item, a wall, a fall or the end of its
+ * time make it settle on the ground and fade; a kart that holds it off
+ * sends it back; pushed, it circles the pusher. */
+
 /* Scale keyframes of the two laugh-bag animations (.data, ahead of the
  * jump tables of the functions below). */
 struct WaraiBukuroScaleKeys {
