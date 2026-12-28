@@ -7,10 +7,10 @@
  * there. The views are tagged so that they add no unnamed types
  * (and no @N numbers) to the units that include DrawEffect.h. */
 
-struct DrawEffectParams_foot {
+struct DrawEffectParams_hitFlash {
     float time;       /* frames x 2/3 since the spawn */
-    float keyOffset;  /* added to the key times (footBase) */
-};  /* KartFootEffect_Tick */
+    float keyOffset;  /* added to the key times (hitFlashDelay) */
+};  /* ItemHitFlash_PartTick */
 struct DrawEffectParams_scaled {
     float base;  /* scale = base * grow */
     float grow;

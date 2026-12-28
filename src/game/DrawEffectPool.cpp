@@ -11,14 +11,14 @@ extern "C" {
 #include "game/DrawEffectSpriteFx.h"
 CameraView g_drawEffectCamera;
 #include "game/DrawEffectBurstFx.h"
-#include "game/KartFootEffect.h"
+#include "game/ItemHitFlash.h"
 #include "game/DrawEffectKartFx.h"
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
     KartFx_MasterTick,
-    KartFootEffect_Spawn,
-    KartFootEffect_Spawn,
-    KartFootEffect_Spawn,
+    ItemHitFlash_Spawn,
+    ItemHitFlash_Spawn,
+    ItemHitFlash_Spawn,
     DrawEffect_WaterSplash_Update,
     DrawEffect_Cb_YellowAura_Tick,
     DrawEffect_Cb_Fog_Spawner,

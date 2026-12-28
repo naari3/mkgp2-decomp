@@ -556,7 +556,7 @@ config.libs = [
             MslObject(Matching, "game/CardTaskManager_RenderOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred,auto", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/RaceContext.cpp", extab_padding=b""),
             MslObject(Matching, "game/STLContainer.cpp", extab_padding=b"\x02\x55", extra_cflags=["-sym on", *cflags_msl_cpp]),
-            Object(Matching, "game/KartFootEffect.cpp"),
+            Object(Matching, "game/ItemHitFlash.cpp"),
             Object(Matching, "game/SceneDrawList.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BombItem_Active.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/Backup.cpp", extab_padding=b""),

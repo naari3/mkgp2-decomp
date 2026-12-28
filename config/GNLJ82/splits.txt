@@ -982,7 +982,7 @@ game/DrawEffectSpriteFx.cpp:
 	.sbss       start:0x806D14B0 end:0x806D14B8
 	.sdata2     start:0x806D5018 end:0x806D5168
 
-game/KartFootEffect.cpp:
+game/ItemHitFlash.cpp:
 	extab       start:0x8000A710 end:0x8000A720
 	extabindex  start:0x80022C04 end:0x80022C1C
 	.text       start:0x800B4C28 end:0x800B510C
