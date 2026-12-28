@@ -56,6 +56,8 @@ inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) 
     out->z = PSVECDotProduct(&row, dir);
 }
 
+/* An accessor the target has out of line too (8 bytes, after the unit's
+ * other code): with type compared directly it goes (tried 12-28). */
 static int Col_GetType(const CollisionObject *o) { return o->type; }
 
 inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
