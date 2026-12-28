@@ -23,7 +23,9 @@ struct clMrrItem {
     virtual ~clMrrItem();
     KartDriver *owner;
     int layer;
-    int state, item, cat568, cat79, bananas, shells, category;
+    /* last*: the kart's ItemUseStats counts when last looked at; category:
+     * which group went up (1 thrown, 2 dropped, 3 hammer or self-use, 4 gone). */
+    int state, item, lastThrown, lastDropped, lastHammer, lastSelfUse, category;
     float x,y,scale;
     std::auto_ptr<clFloatCounter> fade;
     std::auto_ptr<clIntCounter> alpha;

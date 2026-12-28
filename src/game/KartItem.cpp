@@ -970,24 +970,24 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
     stats = this->itemStats;
     stats->used = 1;
     switch (ItemClass_LookupBounded(stats->itemId)->category) {
-    case 1:
-        stats->banana++;
+    case ITEMCAT_HAMMER:
+        stats->hammer++;
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 10:
-    case 11:
-        stats->shell++;
+    case ITEMCAT_POWERUP:
+    case ITEMCAT_FOOD:
+    case ITEMCAT_KART_GEAR:
+    case ITEMCAT_BURST:
+    case ITEMCAT_DASH:
+        stats->selfUse++;
         break;
-    case 5:
-    case 6:
+    case ITEMCAT_THROW:
+    case ITEMCAT_PIE:
     case 8:
-        stats->cat5_6_8++;
+        stats->thrown++;
         break;
-    case 7:
-    case 9:
-        stats->cat7_9++;
+    case ITEMCAT_DROP:
+    case ITEMCAT_CANNON:
+        stats->dropped++;
         break;
     }
     if (throwBack == 1 && itemClass->canThrowBackward == 0) {
@@ -2730,24 +2730,24 @@ int ItemUseStats::GetUsedItemId()
     return -1;
 }
 
-int ItemUseStats::GetCountBanana()
+int ItemUseStats::GetCountHammer()
 {
-    return banana;
+    return hammer;
 }
 
-int ItemUseStats::GetCountCat7_9()
+int ItemUseStats::GetCountDropped()
 {
-    return cat7_9;
+    return dropped;
 }
 
-int ItemUseStats::GetCountShell()
+int ItemUseStats::GetCountSelfUse()
 {
-    return shell;
+    return selfUse;
 }
 
-int ItemUseStats::GetCountCat5_6_8()
+int ItemUseStats::GetCountThrown()
 {
-    return cat5_6_8;
+    return thrown;
 }
 
 void ItemUseStats::DecrementForItem(int itemId)
