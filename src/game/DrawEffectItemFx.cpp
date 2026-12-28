@@ -377,7 +377,7 @@ void DrawEffect_Cb_KoopaFire_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The electric stick's effect (ItemObject_Tick_DispatchShellGroup): two
+/* The electric stick's effect (ItemObject_Tick_Hammer): two
  * hidden matrix-driven children (resources 0x29 and 0x28) that
  * DrawEffect_DengekiStickGlow_FollowItem turns toward the camera on the
  * item's matrix each frame. */

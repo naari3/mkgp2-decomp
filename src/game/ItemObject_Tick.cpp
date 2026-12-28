@@ -666,7 +666,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 }
 
-/* ItemObject_Tick_Dispatch24To29 (0x800E1298): item kinds 0x24..0x29
+/* ItemObject_Tick_Powerup (0x800E1298): ITEM_STAR..ITEM_USO_ALARM
  * (star, the two special coins, fairy, monster shield, fake alarm). Holds the item in the character's hand with a
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
@@ -675,7 +675,7 @@ static inline float sinf(float x) {
     return sin(x);
 }
 
-void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
+void ItemObject_Tick_Powerup(ItemObject *self) {
     float inv[4][4];
     float m[4][4];
     float jm[4][4];
@@ -881,12 +881,12 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds
- * 0x1E..0x23. The item stays in the character's hand with a per-kind
+/* ItemObject_Tick_KartGear (0x800E1E70): the kart bodies and
+ * gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item stays in the character's hand with a per-kind
  * offset/rotation (ITEM_REIKONKA spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
+void ItemObject_Tick_KartGear(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec rot;
@@ -1024,13 +1024,13 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
     }
 }
 
-/* ItemObject_Tick_Dispatch16To1d (0x800E246C): handheld item kinds
- * 0x16..0x1D held by the character until the release flag is set.
+/* ItemObject_Tick_Mushroom (0x800E246C): the mushrooms
+ * (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the character until the release flag is set.
  * ITEM_KYODAIKA_KINOKO pulses its scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a
  * second sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
  * others drive a child effect from a named joint. */
 
-void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
+void ItemObject_Tick_Mushroom(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     PulseTable tbl;
     float m[4][4];
@@ -1226,13 +1226,13 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
     ItemObject_TickTimers((unsigned int *)w->timers);
 }
 
-/* ItemObject_Tick_Dispatch0cTo15 (0x800E2CF0): handheld item kinds
- * 0x0C..0x15. Each kind is held either by the character's hand or by the
+/* ItemObject_Tick_Food (0x800E2CF0): the food items
+ * (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by the character's hand or by the
  * kart's joint 12 with a per-kind offset/rotation, scaled by the driver's
  * boost bonus, and drives a child effect until the release flag is set
- * (kinds 0x14/0x15 play an SE when dropped). */
+ * (ITEM_NIKU and ITEM_PRINCESS_DRINK play an SE when dropped). */
 
-void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
+void ItemObject_Tick_Food(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec ofs;
@@ -1413,13 +1413,14 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* ItemObject_Tick_DispatchShellGroup (0x800E33C4): shell-type items held
- * on the kart (kinds 1..0xB, 0x89, 0x8F). The item is attached to the
+/* ItemObject_Tick_Hammer (0x800E33C4): the hammers and other
+ * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
+ * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the
  * kart's joint 12, grows in with a sine pulse after being fired, hits the
- * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
- * drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
+ * kart that touches it and fades out on the hold flag 0x18C. ITEM_DENGEKI_STICK
+ * also drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 
-void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
+void ItemObject_Tick_Hammer(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
     Vec lp;
     Vec rot;

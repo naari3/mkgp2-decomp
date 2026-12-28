@@ -3,8 +3,9 @@
 
 #include "game/types/KartDriver.h"
 
-/* Work area (ItemObject::work) of the shells held on the kart, kinds
- * 1..0xB, 0x89, 0x8F (ItemObject_Tick_DispatchShellGroup). */
+/* Work area (ItemObject::work) of the hammers and other swung items held
+ * on the kart: ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH, ITEM_SPANNER and
+ * ITEM_DODEKA_ENPITU (ItemObject_Tick_Hammer). */
 typedef struct ShellHoldWork ShellHoldWork;
 struct ShellHoldWork {
     /* 0x000 */ unsigned char fired;  /* set through ItemObject_SetWorkByte: pulse again */
