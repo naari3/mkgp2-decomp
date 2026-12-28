@@ -42,8 +42,8 @@ struct clFlowCard : clFlowProcess {
     int state;
     CardBuy *buy;
     CardEntry *entry;
-    unsigned char newCard;
-    unsigned char readOk;
+    unsigned char usedUp;     /* the card read has no plays left: offer a new card */
+    unsigned char legacyCard; /* a version 0/1 card: ask whether to carry it over */
     clFlowCard();
     ~clFlowCard();
     virtual int Update();

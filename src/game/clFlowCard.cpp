@@ -279,10 +279,10 @@ struct CardRead {
     float timeLeft;
     Own<FlowPanel> msg;
     int next;
-    unsigned char newCard;
-    unsigned char readOk;
-    unsigned char prompted;
-    unsigned char skip;
+    unsigned char usedUp;      /* the card has no plays left */
+    unsigned char legacyCard;  /* a version 0/1 card (cardState is not CARDVER_CURRENT) */
+    unsigned char prompted;    /* the insert message was shown once (the 20 s restart) */
+    unsigned char cardsOff;    /* cards are off: only the notice, no panel */
     unsigned char statusAsked; /* the status was asked once after the cancel */
     const char *errTex;
     int errCode;
@@ -431,8 +431,8 @@ clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
     state = STATE_READ;
     buy = 0;
     entry = 0;
-    newCard = 0;
-    readOk = 0;
+    usedUp = 0;
+    legacyCard = 0;
     SetSyncTarget(FLOW_CARD);
     next = -1;
     InitBGM();
@@ -463,8 +463,8 @@ int clFlowCard::Update() {
     if (state == STATE_READ) {
         read->Update();
         if (read->IsDone() == 1) {
-            newCard = read->newCard;
-            readOk = read->readOk;
+            usedUp = read->usedUp;
+            legacyCard = read->legacyCard;
             delete read;
             read = 0;
             SpriteHandle_ResetAll();
@@ -473,10 +473,10 @@ int clFlowCard::Update() {
                 state = STATE_DONE;
             } else if (g_gameMode == GAMEMODE_VS) {
                 state = STATE_DONE;
-            } else if (readOk == 1) {
+            } else if (legacyCard == 1) {
                 entry = new CardEntry(0);
                 state = STATE_ENTRY;
-            } else if (newCard == 1) {
+            } else if (usedUp == 1) {
                 buy = new CardBuy(0);
                 state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {
@@ -507,13 +507,13 @@ int clFlowCard::Update() {
         entry->Update();
         if (entry->IsDone() == 1) {
             if (entry->ok == 0) {
-                newCard = 0;
+                usedUp = 0;
             }
             delete entry;
             entry = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
-            if (newCard == 1) {
+            if (usedUp == 1) {
                 buy = new CardBuy(1);
                 state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {

@@ -9,10 +9,10 @@
 inline CardRead::CardRead(unsigned char m)
     : mode(m), panel(new ChoicePanel(1, 0, 1)), state(STATE_OPEN), retries(g_gameMode == GAMEMODE_VS ? 2 : 3), timeLeft(20.0f),
       msg(new FlowPanel()) {
-    newCard = 0;
-    readOk = 0;
+    usedUp = 0;
+    legacyCard = 0;
     prompted = 0;
-    skip = 0;
+    cardsOff = 0;
     statusAsked = 0;
     errTex = "";
     errCode = 0;
@@ -25,7 +25,7 @@ inline CardRead::CardRead(unsigned char m)
         state = STATE_NOTICE;
         timeLeft = -1.0f;
         next = STATE_DONE;
-        skip = 1;
+        cardsOff = 1;
     } else {
         FlowGuide_Open(0x1AD4);
         if (Sci2Card_IsCardInReader() == 1) {
@@ -123,7 +123,7 @@ inline void CardRead::TickRead() {
             case CARDREAD_VALID:
             case CARDREAD_REWRITTEN:
                 if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
-                    this->readOk = 1;
+                    this->legacyCard = 1;
                 }
                 ChoicePanel_Choose(this->panel.p, 0, 0);
                 Finish();
@@ -134,10 +134,10 @@ inline void CardRead::TickRead() {
                 break;
             case CARDREAD_NO_PLAYS:
                 if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
-                    this->readOk = 1;
+                    this->legacyCard = 1;
                 }
                 Finish();
-                this->newCard = 1;
+                this->usedUp = 1;
                 this->state = CardRead::STATE_FINISH;
                 break;
             default:
@@ -347,7 +347,7 @@ inline void CardRead::Update() {
     case CardRead::STATE_ERROR:
         break;
     }
-    if (this->skip == 0 && this->state != CardRead::STATE_INSERT) {
+    if (this->cardsOff == 0 && this->state != CardRead::STATE_INSERT) {
         ChoicePanel_Update(this->panel.p, 0, 0);
     }
     this->msg.p->Update(GetInput()->held == 1);
