@@ -15539,3 +15539,29 @@ of the owner's header, then main.dol is compared. What came up on the way:
   wchar.h: 16 bit characters are `unsigned short` there for C++ units).
 - One unit may need `volatile` or another width where the others do not. Then
   keep the unit's own line and say in the comment which statement needs it.
+
+## A pointer parameter that is `const` changes the code (12-28 22:00Z)
+
+GC/2.6 treats loads through a pointer to const as reads that no store in the
+function can change. Two results, both exact at once where years of forms
+without `const` were not:
+
+- **PlayerData_IsUraUnlocked** no longer needs GC/1.2.5n. With `PlayerData *p`
+  its loop over eight bytes unrolls to `lbz 442..449(r3)`; with `const
+  PlayerData *p` (or a const member function) it unrolls to `lbz 443(r3);
+  addi r3,r3,1`, the target's form. An unrolled loop whose pointer is stepped by
+  hand in the target is a sign of a pointer to const, or of a global's address
+  (card2.cpp's CompletionStage).
+- **Terrain_GetGroundHeightWithPenetration** has no fakematch left. With
+  `const Vec *pos` and x taken through a one-line accessor (`static float
+  GetX(const Vec &v) { return v.x; }`), plain statements give the order of the
+  loads and every register. The volatile views and the helpers are gone. Without
+  the accessor x and the no-ground height swap f0 and f1 (40 lines).
+
+So for a function that only differs in the order of loads and stores, or in
+FPR numbers, first try `const` on each pointer parameter it never writes
+through, on `this`, and small accessors that take a const reference. A
+prototype of an `extern "C"` function has to change with it (the header).
+Tried with the same idea and no change: clEzNamCam2's voice call (404 forms),
+dnBress's smoke boxes, KartMovement's bounce (380 forms),
+clDNStartDino's ember (1,323 forms, 10 words at best).
