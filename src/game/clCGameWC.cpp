@@ -431,6 +431,5 @@ clCGameWC::~clCGameWC() {
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
 }

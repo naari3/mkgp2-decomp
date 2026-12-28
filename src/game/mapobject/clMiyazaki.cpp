@@ -156,8 +156,7 @@ clMiyazaki::~clMiyazaki() {
     }
     DbgMenu_CloseAll();
     DbgConsole_Free();
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
 }
 
 

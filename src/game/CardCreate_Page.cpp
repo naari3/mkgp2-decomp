@@ -1281,8 +1281,7 @@ clTestMode::clTestMode(int pageId_)
         this->openedByExtra = 1;
         UI_PageDispatcher((TestPage *)this, TESTPHASE_ENTER);
         Backup_PublishShadowCopy_Inline();
-        delete teSingleton<clMenuInput>::ms_instance;
-        teSingleton<clMenuInput>::ms_instance = 0;
+        teSingleton<clMenuInput>::DeleteInstance();
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
     SpriteSystem_EnsureInit();

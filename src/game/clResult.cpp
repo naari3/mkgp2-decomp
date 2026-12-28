@@ -34,8 +34,7 @@ clResult::~clResult() {
     RoundResult_Destroy();
     PreviewLight_Release();
     CardName_ReleaseTexture();
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
     TaPassword_ClearSavedText();
     delete display;
     if (g_continueChosen == 1) {

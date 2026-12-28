@@ -406,8 +406,7 @@ clCGameDN::~clCGameDN() {
     SpriteHandle_ResetAll();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
 }
 
 #include "game/types/Vec3c.h"

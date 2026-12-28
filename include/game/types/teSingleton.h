@@ -23,6 +23,10 @@ public:
      * target's code at every use (docs/notes/singleton-getter.md). When the first use
      * in a unit is in an inline function, MWCC leaves it a call there. */
     static T *GetInstance() { return ms_instance == 0 ? 0 : ms_instance; }
+    static void DeleteInstance() {
+        delete ms_instance;
+        ms_instance = 0;
+    }
     static T *ms_instance;
 };
 

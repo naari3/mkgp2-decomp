@@ -9,8 +9,7 @@
 struct clSeqEnding : clJobRunner {
     virtual ~clSeqEnding()
     {
-        delete teSingleton<clMenuInput>::ms_instance;
-        teSingleton<clMenuInput>::ms_instance = 0;
+        teSingleton<clMenuInput>::DeleteInstance();
         delete scene;
     }
     virtual int Update()

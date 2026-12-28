@@ -943,8 +943,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
 }
 
 extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */

@@ -48,8 +48,7 @@ clFlowTitle::clFlowTitle() {
         StrPcb_GetInstance()->ResetCommandsZero(1);
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
 }
 
 clFlowTitle::~clFlowTitle() {

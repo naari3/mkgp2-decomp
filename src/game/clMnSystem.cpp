@@ -81,8 +81,7 @@ clMnSystem::~clMnSystem() {
     }
     SpriteHandle_ResetAll();
     clButtonLamp::Destroy();
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
 }
 
 extern "C" clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }

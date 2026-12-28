@@ -238,8 +238,7 @@ inline void CourseEnsureInput() {
 }
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
     clButtonLamp::Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -376,8 +375,7 @@ clFlow::~clFlow() {
         delete g_flowTimerRingSprites[j];
         g_flowTimerRingSprites[j] = 0;
     }
-    delete teSingleton<clMenuInput>::ms_instance;
-    teSingleton<clMenuInput>::ms_instance = 0;
+    teSingleton<clMenuInput>::DeleteInstance();
     clButtonLamp::Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();

@@ -198,8 +198,7 @@ clGameMain::~clGameMain() {
     g_objCollChecker = 0;
     ZoneTable_Destroy();
     Backup_PublishShadowCopy_Inline();
-    delete teSingleton<clDrawManager>::ms_instance;
-    teSingleton<clDrawManager>::ms_instance = 0;
+    teSingleton<clDrawManager>::DeleteInstance();
     HSD_FObjForceLinearInterp(0);
     PlayerData_UsePlay(&g_playerData);
 }

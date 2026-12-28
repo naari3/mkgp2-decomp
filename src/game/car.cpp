@@ -1331,8 +1331,7 @@ clCarObject::~clCarObject() {
     {
         if (clCollPlayer::GetInstance() != 0) {
             if (--g_carObjectCount <= 0) {
-                delete clCollPlayer::ms_instance;
-                clCollPlayer::ms_instance = 0;
+                clCollPlayer::DeleteInstance();
             }
         }
     }

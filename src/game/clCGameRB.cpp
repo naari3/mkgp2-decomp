@@ -834,10 +834,8 @@ clCGameRB::~clCGameRB() {
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete teSingleton<clLineManager>::ms_instance;
-        teSingleton<clLineManager>::ms_instance = 0;
-        delete teSingleton<clDrawManager>::ms_instance;
-        teSingleton<clDrawManager>::ms_instance = 0;
+        teSingleton<clLineManager>::DeleteInstance();
+        teSingleton<clDrawManager>::DeleteInstance();
     }
 }
 
