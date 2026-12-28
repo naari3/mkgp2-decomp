@@ -5014,3 +5014,13 @@ cabinet plays with cards, not whether a card is valid.
 | Address | Old | New |
 |---|---|---|
 | 0x8023F65C | `IsCardValid` | `IsCardPlayAvailable` |
+
+## 2026-12-28 07:10Z: Course_GetNameSprite (lane 3)
+
+The "short ids" are the course name sprites of tpl2_JP_sp_COURSEname01
+(ResourceTable), two per cup; the second index is the round or selection
+parity, not a mirror flag. Data: g_courseShortIds -> g_courseNameSprites.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801D8D5C | `GetCourseShortIdByCupAndMirror` | `Course_GetNameSprite` |

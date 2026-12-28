@@ -12,7 +12,7 @@ float Course_GetRecordCursorX(int cup, int longRound);
 short Cup_GetPanelSpriteId(int cup);
 short Round_GetLabelAnimId(int round);
 /* round % 2 picks which of the cup's two courses. */
-short GetCourseShortIdByCupAndMirror(int cup, int round);
+short Course_GetNameSprite(int cup, int round);
 
 }
 

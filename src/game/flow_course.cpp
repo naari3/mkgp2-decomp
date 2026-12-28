@@ -86,7 +86,7 @@ short g_cupMapIds[8][2] = {
 namespace course_sel {
 extern "C" {
 /* Course select: applies the cup/variant pair at index and loads its course. */
-short GetCourseShortIdByCupAndMirror(int cup, int mirror);
+short Course_GetNameSprite(int cup, int round);
 
 }
 }
@@ -173,7 +173,7 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-short GetCourseShortIdByCupAndMirror(int cup, int round);
+short Course_GetNameSprite(int cup, int round);
 /* (still course_update's block; see the note above) */
 int SetCourseParams(int cup, int longRound, int variant, int reverse);
 void SetSyncTarget(int);
@@ -200,7 +200,7 @@ static inline void UpdatePreview(clFlowCourse *self, int selection) {
     *self->mapIdA = g_cupMapIds[cup][0];
     *self->mapIdB = g_cupMapIds[cup][1];
     self->preview.Clear();
-    self->preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), selection % 2);
+    self->preview.resId = Course_GetNameSprite(FlowCourseCup(cup), selection % 2);
     self->preview.Show(265.0f, 388.0f, 1.0f);
 }
 static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
@@ -381,7 +381,7 @@ clFlowCourse::clFlowCourse() {
     *mapIdA = mapIds[cup][0];
     *mapIdB = mapIds[cup][1];
     preview.Clear();
-    preview.resId = GetCourseShortIdByCupAndMirror(FlowCourseCup(cup), sel % 2);
+    preview.resId = Course_GetNameSprite(FlowCourseCup(cup), sel % 2);
     preview.Show(265.0f, 388.0f, 1.0f);
     preview.SetColor(0xFFFFFF00);
     leftFrame = new Sprite(0x16E, 1, 310.0f, 215.0f, 1.0f, 1.0f, 0.0f, 0.0f);
@@ -1214,7 +1214,7 @@ void clFlowCourse::SetCourse(int index) {
         cupId = CUP_MR;
         break;
     }
-    this->preview.resId = course_sel::GetCourseShortIdByCupAndMirror(cupId, index % 2);
+    this->preview.resId = course_sel::Course_GetNameSprite(cupId, index % 2);
     this->preview.Show(265.0f, 388.0f, 1.0f);
 }
 namespace course_update {
