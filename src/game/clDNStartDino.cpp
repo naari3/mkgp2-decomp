@@ -32,6 +32,17 @@
 #include "game/types/clMapAnimManager.h"
 #include "game/types/FirePuff.h"
 #include "game/types/Ember.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/clMapEffectParts.h"
+#include "game/types/clDNStartDino.h"
+#include "game/speed_curves.h"
+#include "game/clGame.h"
+#include "game/types/clCamera.h"
+#include "game/unused_zero.h"
+#include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
 
 struct KartDriver;
 
@@ -74,9 +85,6 @@ extern const float lbl_806DB570; /* 0.05f */
 extern const char lbl_806DB574[7]; /* "jobj.h", the file name of jobj.h's asserts */
 extern const char lbl_806DB57C[5]; /* "jobj" */
 #include "sysdolphin/baselib/debug.h"
-#include "game/Debug.h"
-#include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
 }
 #pragma pop
 
@@ -116,9 +124,6 @@ struct Hinoko {
     void MoveEmber(Ember *e);
     void DrawHinoko();
 };
-
-#include "game/types/clMapEffectParts.h"
-#include "game/types/clDNStartDino.h"
 
 inline void clDNStartDino::Animate() {
     if (challenge == 1) {
@@ -633,12 +638,6 @@ extern const char *const kDNStartDino_waterfallAnimated[2] = {
     (const char *)&kDNStartDino_waterfallUvJoint, 0
 };
 
-#include "game/speed_curves.h"
-#include "game/clGame.h"
-#include "game/types/clCamera.h"
-#include "game/unused_zero.h"
-#include "game/JObjInline.h"
-#include "game/MtxTranslationInline.h"
 extern const TrackSet kNoTracks = {{0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern const TrackKey kYIA_booB_a_boo_Tracks0[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
 extern const TrackKey kYIA_booB_a_boo_Tracks1[6] = { { 0, 0, 0.0f }, { 60, 0, 62.72f }, { 120, 0, 0.0f }, { 180, 0, 62.72f }, { 240, 0, 0.52f }, { -1, 0, 0.0f } };

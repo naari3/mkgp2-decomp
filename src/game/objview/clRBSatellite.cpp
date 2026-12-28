@@ -12,6 +12,8 @@
 #include "game/types/clMapEffectParts.h"
 #include "game/JObjNav.h"
 #include "game/types/HSD_JObj.h"
+#include "game/JObjInline.h"
+#include "game/types/clRBSatellite.h"
 
 extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
@@ -19,10 +21,6 @@ extern "C" {
  * include path), and no shared game header declares these. */
 #include "sysdolphin/baselib/jobj.h"
 }
-
-#include "game/JObjInline.h"
-
-#include "game/types/clRBSatellite.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 

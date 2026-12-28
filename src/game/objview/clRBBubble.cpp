@@ -28,17 +28,8 @@ struct HSD_CObj;
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/GXChannel.h"
-
-extern "C" {
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-/* SDK and sysdolphin prototypes on the game-side types this file uses:
- * baselib/dobj.h redefines types/HSD_DObj.h, and dolphin/mtx.h needs the
- * MSL C headers, which this unit builds without. */
-#include "sysdolphin/baselib/mobj.h"
-/* as above */
-void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
-void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -46,6 +37,17 @@ void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 #include "game/JObjInline.h"
 #include "game/types/operator_new.h"
 #include "game/Debug.h"
+#include "game/types/clRBBubble.h"
+#include "game/JObjNav.h"
+
+extern "C" {
+/* SDK and sysdolphin prototypes on the game-side types this file uses:
+ * baselib/dobj.h redefines types/HSD_DObj.h, and dolphin/mtx.h needs the
+ * MSL C headers, which this unit builds without. */
+#include "sysdolphin/baselib/mobj.h"
+/* as above */
+void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
+void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin.
@@ -80,10 +82,6 @@ struct BubbleParticle {
     Vec pos;
     float age, scale, speed, frequency, amplitude, offset, alpha;
 };
-
-#include "game/types/clRBBubble.h"
-
-#include "game/JObjNav.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 

@@ -9,19 +9,25 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
 #include "game/singleton.h"
+#include "game/Debug.h"
+#include "game/types/operator_new.h"
+#include "game/clNormal3D.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/RaceClock.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+#include "game/clPlaneHitManager.h"
+#include "game/JObjNav.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 extern int g_longRoundFlag, g_reverseRoundFlag;
-#include "game/Debug.h"
 /* a sysdolphin helper no header in include/ declares */
 int HSD_GetNbBits(unsigned int);
-#include "game/types/operator_new.h"
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 int sprintf(char *, const char *, ...);
-#include "game/clNormal3D.h"
-#include "sysdolphin/baselib/jobj.h"
 /* SDK and C library prototypes; see the note above */
 }
 
@@ -54,16 +60,6 @@ static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {
     }
     *translate = jobj->translate;
 }
-
-extern "C" {
-#include "game/RaceClock.h"
-#include "game/clGame.h"
-#include "game/KartItem.h"
-#include "game/clPlaneHitManager.h"
-}
-#include "game/JObjNav.h"
-
-#include "game/JObjInline.h"
 
 /* Sets up the walls the round uses (by number: 1, 2, 4 on the short round,
  * 2, 4, 8 reversed; 1, 3, 5, 6, 7 on the long round, 3, 5, 6, 7, 8

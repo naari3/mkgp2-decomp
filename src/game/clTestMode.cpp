@@ -18,16 +18,41 @@
 #include "game/types/PcbLinkSlot.h"
 #include "game/CardRwResult.h"
 #include "game/clTestMode.h"
-extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/DebugCardNames.h"
+#include "game/types/NamCamCapture.h"
+#include "game/speed_curves.h"
+#include "game/clsound/ClSound.h"
+#include "game/DisplayContext.h"
+#include "game/types/clInputInterface.h"
+#include "game/InputMgr.h"
+#include "game/Backup.h"
+#include "game/BootDispatcher.h"
+#include "game/types/operator_new.h"
+#include "game/WrapInRange.h"
+#include "game/CardSave_Tick.h"
+#include "game/Sci2Card.h"
+#include "game/Sci2Card_Status.h"
+#include "game/clGame.h"
+#include "game/types/clAdjustment.h"
+#include "game/SpriteHandle.h"
+#include "game/NamCam.h"
+#include "game/JvsInput.h"
+#include "game/types/clInputJAMMA.h"
+#include "game/PCBCheck.h"
+#include "game/types/clJobRunner.h"
+#include "game/TCPConn.h"
+#include "game/CreditMgr.h"
+#include "game/types/DisplayContext.h"
+#include "game/types/Sprite.h"
+#include "game/types/clTestMode.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+extern "C" {
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
 /* Option labels of the card-create debug page (.sdata). */
-}
-#include "game/types/NamCamCapture.h"
-#include "game/speed_curves.h"
-extern "C" {
+
 /* The "WINS" figure the card debug page shows for each rank. */
 
 struct TestMenuLine g_gameTestItems[16] = {
@@ -827,12 +852,7 @@ CardFlowStep g_renewSteps[16] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
-}
 
-#include "game/clsound/ClSound.h"
-
-extern "C" {
-#include "game/DisplayContext.h"
 /* Defined below, after the pages that call it. */
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned char retry, unsigned char recover);
 
@@ -880,17 +900,13 @@ int UI_PageDispatcher(TestPage *self, int phase);
 
 }
 
-#include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 extern "C"{
 struct InputManager;
-#include "game/InputMgr.h"
 }
 #include <dolphin/os.h>
 extern "C"{
 
-#include "game/Backup.h"
-#include "game/BootDispatcher.h"
 }
 
 extern "C"{
@@ -944,10 +960,6 @@ struct CardCreateState {
 };
 extern "C"{
 
-#include "game/types/operator_new.h"
-#include "game/WrapInRange.h"
-
-#include "game/CardSave_Tick.h"
 }
 
 struct RenewCount {
@@ -956,8 +968,6 @@ struct RenewCount {
 };
 extern "C"{
 
-#include "game/Sci2Card.h"
-#include "game/Sci2Card_Status.h"
 }
 /* the error code of the card unit, for the card test and renew pages */
 static int CardRW_CheckError()
@@ -1003,7 +1013,6 @@ inline BackupData *TestPage::GetBackup() {
 
 extern "C"{
 
-#include "game/clGame.h"
 }
 /* Starts the card data transfer at step st and returns st, or the card
  * reader's current error in its place. */
@@ -1061,10 +1070,8 @@ extern int g_printFontSent;
 
 }
 
-#include "game/types/clAdjustment.h"
 extern "C"{
 
-#include "game/SpriteHandle.h"
 }
 
 /* The camera test edits BackupData::panel.namCamOffsetY ("V POSITION", -12..12,
@@ -1072,7 +1079,6 @@ extern "C"{
 extern "C"{
 
 extern Sprite *g_testModeSprite;
-#include "game/NamCam.h"
 }
 extern "C"{
 Sprite *g_testModeSprite;
@@ -1088,10 +1094,6 @@ static void DestroyImage(void)
     }
 }
 
-#include "game/JvsInput.h"
-
-#include "game/types/clInputJAMMA.h"
-
 extern "C"{
 
 extern int g_bootCountdownFrames;
@@ -1106,7 +1108,6 @@ static unsigned char CameraCheck_IsReady(void)
 
 extern "C"{
 
-#include "game/PCBCheck.h"
 }
 typedef struct TestPage TestPage;
 
@@ -1133,20 +1134,12 @@ inline void TestPage::DrawStandardItems(TestMenuLine *items) {
 }
 }
 
-#include "game/types/clJobRunner.h"
 extern "C"{
-#include "game/TCPConn.h"
 /* triforce/amjvs.h returns unsigned char; the code here uses the whole
  * register (no clrlwi before the test). */
 extern unsigned int AmJvs_GetBaseStatus(void);
 void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h, which needs <memory>, declares it too */
 }
-#include "game/CreditMgr.h"
-#include "game/types/DisplayContext.h"
-#include "game/types/Sprite.h"
-#include "game/types/clTestMode.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner". */
 

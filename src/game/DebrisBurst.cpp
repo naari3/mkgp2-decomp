@@ -14,6 +14,13 @@
 #include "game/types/Vec.h"
 
 #include "game/types/HSD_JObj.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/clLavaSplash.h"
+#include "game/types/CastleDebris.h"
+#include "game/types/mtx_fns.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/types/operator_new.h"
+#include "game/JObjInline.h"
 
 struct Debris {
     HSD_JObj *jobj;
@@ -35,20 +42,11 @@ struct DebrisSpawn {
     Vec pos;
 };
 
-#include "game/types/clNormal3D.h"
-
-#include "game/types/clLavaSplash.h"
-
-#include "game/types/CastleDebris.h"
-
 extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 #include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
-#include "sysdolphin/baselib/jobj.h"
-#include "game/types/operator_new.h"
 /* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
 }
@@ -61,8 +59,6 @@ static const DebrisSpawn sDebrisSpawn[DEBRIS_GROUPS] = {
     {10, {68.5f, -55.0f, 72.0f}},
     {9, {-70.5f, -55.0f, 70.5f}},
 };
-
-#include "game/JObjInline.h"
 
 CastleDebris::CastleDebris() {
     unsigned int g;

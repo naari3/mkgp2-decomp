@@ -5,11 +5,35 @@
 #include "game/types/clResultType01.h"
 #include "game/types/clMenuInput.h"
 #include "game/singleton/TimerDisp.h"
-#include "game/RaceHudSceneCtorPrivate.h"
 #include "game/types/FlashFx.h"
 #include "game/SpriteHandle.h"
 #include "game/PreviewModel.h"
 #include "game/types/operator_new.h"
+#include "game/types/clButtonLamp.h"
+#include "game/FlowScene.h"
+#include "game/types/clSceneInterface.h"
+#include "game/clFlowItem.h"
+
+struct FlowSceneHost {
+    virtual ~FlowSceneHost();
+    virtual void HostUpdate()=0;
+    virtual void HostDraw()=0;
+    std::auto_ptr<clMnTaskManager> list;
+    FlowSceneHost();
+};
+struct RaceHudScene : clSceneInterface, FlowSceneHost {
+    int position,state;
+    RaceHudScene();
+    virtual ~RaceHudScene();
+};
+extern "C" {
+struct FlashFx;
+struct FlashFx *FlashFx_GetInstance(void);
+
+}
+static inline void CreateHudInput() {
+    new clMenuInput;
+}
 
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {

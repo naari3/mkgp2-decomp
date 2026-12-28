@@ -7,7 +7,6 @@
 #include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
-#include "game/MapEffectFAPrivate.h"
 #include "game/types/math_fns.h"
 #include "game/speed_curves.h"
 #include "game/clNormal3D.h"
@@ -16,6 +15,21 @@
 #include "game/RaceSound.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
+#include "game/mapobject/mapobject.h"
+#include "game/types/MapEffectFA.h"
+#include "game/types/MapEffectDef.h"
+
+/* MapEffectFA.cpp's data (the Kamek model shared by all of them, the spell
+ * models and their files) and what the unit includes. */
+
+extern "C" {
+extern int g_mapEffectFARefCount;
+extern clNormal3D *g_mapEffectFASharedModel;
+extern HSD_JObj *g_mapEffectFASharedJoint;
+extern clNormal3D *g_mapEffectFAModels[3];
+extern const char *g_magicEffectFiles[3];
+extern unsigned char g_mobjBufferMode1[];
+}
 
 /* The model and joint the effects share, and how many effects use them. */
 extern "C" {

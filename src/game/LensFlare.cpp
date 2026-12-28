@@ -19,14 +19,16 @@
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/HSD_DObj.h"
+#include "game/types/CameraFrustum.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/clLensFlare.h"
+#include "game/Debug.h"
+#include "game/clNormal3D.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/clGame.h"
+#include "game/JObjInline.h"
 
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
-
-#include "game/types/CameraFrustum.h"
-
-#include "game/types/clNormal3D.h"
-
-#include "game/types/clLensFlare.h"
 
 extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
@@ -35,16 +37,11 @@ extern "C" {
 /* video.c defines HSD_VIData as HSD_VIInfo, which starts with the current
  * render mode (current.vi.rmode); this unit reads only that part. */
 extern GXRenderModeObj HSD_VIData;
-#include "game/Debug.h"
-#include "game/clNormal3D.h"
-#include "sysdolphin/baselib/jobj.h"
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
-#include "game/clGame.h"
 /* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
-#include "game/JObjInline.h"
 }
 
 static HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {

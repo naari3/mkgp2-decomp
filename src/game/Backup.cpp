@@ -5,7 +5,6 @@
  * shutdown commit and the boot-time load. */
 
 #include "dolphin/os.h"
-extern "C" {
 #include "game/Backup.h"
 #include "game/PCBCheck.h"
 #include "triforce/acsocket.h"
@@ -17,15 +16,20 @@ extern "C" {
 #include "game/types/HiScoreName.h"
 #include "game/types/OperationClockState.h"
 #include "game/types/PlayStats.h"
-
 #include "game/types/PcbIpEntry.h"
+#include "game/BootDispatcher.h"
+#include "game/clGame.h"
+#include "game/GameIds.h"
+#include "game/Debug.h"
+#include "game/CreditMgr.h"
+#include "game/clInputJAMMA.h"
+#include "game/types/mem_fns.h"
+#include "game/OperationClockState.h"
+extern "C" {
 
 /* The speed table of the shared header opens this file's .rodata
  * (0x80310DE0..0x803114C0), as in every unit that includes it. */
 #include "game/speed_curves.h"
-#include "game/BootDispatcher.h"
-#include "game/clGame.h"
-#include "game/GameIds.h"
 
 /* Each cabinet's own address and the address of its peer. */
 PcbIpEntry g_pcbIpTable[4] = {
@@ -34,7 +38,6 @@ PcbIpEntry g_pcbIpTable[4] = {
     { "192.168.29.152", "192.168.29.106" },
     { "192.168.29.153", "192.168.29.107" }
 };
-#include "game/Debug.h"
 
 typedef wchar_t wchar;
 
@@ -71,12 +74,8 @@ unsigned char g_scheduleGateValue = 1;
 /* triforce/amcoin.h takes a CoinStats *; this unit fills its own CoinCounters view */
 extern void AmCoin_GetStats(CoinCounters *out);
 extern int BackupWriteSlot1(unsigned int chan, void *data);
-#include "game/CreditMgr.h"
-#include "game/clInputJAMMA.h"
-#include "game/types/mem_fns.h"
 extern unsigned int wcslen(const wchar *s); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/PlayStats.h"
-#include "game/OperationClockState.h"
 } /* extern "C" */
 
 extern "C" int Backup_LoadFromMemoryOrInit(void);
