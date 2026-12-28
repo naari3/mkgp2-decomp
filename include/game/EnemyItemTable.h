@@ -63,6 +63,14 @@ enum EnemyEffectKind {
     EFFECT_PUMP = 29
 };
 
+/* EnemyItemTable::GetReaction: what clEnemyThink does before the posture
+ * (clEnemyThink::ApplyIncomingItem). */
+enum EnemyHitReaction {
+    HITREACT_NONE = 0,
+    HITREACT_BOOST = 1,      /* the mushroom cannon: a boost, no posture */
+    HITREACT_LOSE_ITEM = 2   /* heart, magic hand, pakkun, bagubaguti: the held item is cancelled */
+};
+
 /* EnemyItemTable::GetDriveType: what DriveBehavior does while a hit by the
  * item plays (clEnemyHitPosture.cpp). The weaves swing the yaw bias between
  * +-g_enemyWeaveLimit; the veers hold it at 20 or 40 degrees. */

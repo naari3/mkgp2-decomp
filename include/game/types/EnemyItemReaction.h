@@ -7,7 +7,7 @@ typedef struct EnemyItemReaction {
     int duration;    /* frames */
     int cooldown;
     float driveParam;
-    int reaction;    /* 1 = confirm only, 2 = cancel held item */
+    int reaction;    /* enum EnemyHitReaction (EnemyItemTable.h) */
     int driveType;   /* enum EnemyDriveType (EnemyItemTable.h) */
     int pushBack;
     int effectKind;

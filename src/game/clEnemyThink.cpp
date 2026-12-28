@@ -543,12 +543,12 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     }
     cooldown = EnemyItemTable::Get()->GetCooldown(item);
     switch (EnemyItemTable::Get()->GetReaction(item)) {
-    case 1:
+    case HITREACT_BOOST:
         bus->ApplyItemConfirm(item);
         visual.p->SetPrimaryItemVisual(item, 1);
         run->SetItemBoost(1);
         return 1;
-    case 2:
+    case HITREACT_LOSE_ITEM:
         ItemDegu(this)->Cancel();
         break;
     }
