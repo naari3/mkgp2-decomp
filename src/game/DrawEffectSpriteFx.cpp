@@ -132,6 +132,7 @@ AnimEntry g_twinOverlayAnimB[6] = {
 
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
+/* Defined below. */
 void ToonSmoke_Update(DrawEffect *e);
 void CharaPop_Part_Update(ItemObject *self);
 /*
@@ -288,35 +289,19 @@ float g_risingTextAccel = 0.4f;
 float g_risingTextBoostGrowth = 1.5f;
 float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
-struct DebrisResponder;
-/* Narrow layout from target access and existing DrawForward ABI. */
+/* Defined below. */
 void DebrisArray_DrawForward(DrawEffect *);
-
-
 void PompInkDrip_Render(void *arg);
-
 void PompInkDrip_AddDraw(VfxSlot *self);
-
 void PompSquash_Update(DrawEffect *self);
-
 void InkTip_Update(DrawEffect *self);
-
 void OjamaScreen_Render(ItemObject *self);
-
 void OjamaScreen_AddDraw(char *self);
-
 void OjamaFrameBoardDraw(DrawEffect *self);
-
 void OjamaFrameBoard_DrawCb(DrawEffect *self);
-
-
 void ParticleBurst_DrawCb(DrawEffect *self);
-
 void ParticleBurst_Update(DrawEffect *self);
-
 void RisingTextSprite_Update(ItemObject *self);
-
-
 void DebrisArray_DrawCb(DrawEffect *self);
 
 /* DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
