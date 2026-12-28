@@ -48,7 +48,6 @@ extern "C" {
 }
 
 /* Fall recovery state. */
-#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 }
 
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle);
@@ -181,7 +180,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
-            PARTICLES(0,0.0f)
+            for (i = 0; i < 8; ++i) {
+                DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                if (effect) {
+                    InitializeParticle(effect, item, context, 0, 0.0f);
+                }
+            }
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
             if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {PieItem_React(item, ITEM_REACT_HIT_KART); return;}
             Item_PopUp(item, 0.2f);
@@ -218,7 +222,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             item->hitState=ITEMHIT_OFF;
             if(item->hitSource==1) {
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
-                PARTICLES(0,0.0f)
+                for (i = 0; i < 8; ++i) {
+                    DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                    if (effect) {
+                        InitializeParticle(effect, item, context, 0, 0.0f);
+                    }
+                }
                 Vec3_Add_DestFirst(&item->velocity,&item->velocity,&item->hitImpulse);
                 Item_PopUp(item, 0.1f);
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
@@ -235,7 +244,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 context->u14.groundY=Vec3_ToYaw(&wall);
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
                 angle=context->u14.groundY;
-                PARTICLES(2,angle)
+                for (i = 0; i < 8; ++i) {
+                    DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                    if (effect) {
+                        InitializeParticle(effect, item, context, 2, angle);
+                    }
+                }
                 PieItem_React(item, ITEM_REACT_WALL);
                 return;
             }
@@ -269,7 +283,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 groundPitch=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
                 item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,0.17453289f);
                 if(item->rotation.x==groundPitch) {
-                    PARTICLES(3,0.0f)
+                    for (i = 0; i < 8; ++i) {
+                        DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                        if (effect) {
+                            InitializeParticle(effect, item, context, 3, 0.0f);
+                        }
+                    }
                     Vec3_Set(&item->velocity,0.0f,0.0f,0.6f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
                     ++item->subStep;

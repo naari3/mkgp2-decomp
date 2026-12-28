@@ -52,6 +52,8 @@ struct KartAudioChannel {
     void Update();
     void StopEngineSE(unsigned char flag);
     void FollowSource(unsigned int se);
+    /* Sound effect `id` on this kart's channel. */
+    int ChannelSe(int id) { return ((channel & 0xF) << 27) | id; }
 };
 
 #endif /* GAME_TYPES_KARTAUDIOCHANNEL_H */

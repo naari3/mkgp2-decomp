@@ -34,9 +34,6 @@ class clRankLog;
 #include "game/RankLog.h"
 }
 
-#define LABEL(p, slot, text, y) p->DrawText(slot, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
-#define COUNT_LABEL(p, text, y) p->DrawText(0, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->coinsNeeded)
-#define TEXTURE(p, slot, text, x) p->DrawText(slot, text, x, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
@@ -140,41 +137,41 @@ finish:
     if (coinsNeeded > 0) {
         if (isEnglishVersion() == 1) {
             if (changed) {
-                LABEL(this, 0, "Please insert", 46.0f);
-                COUNT_LABEL(this, "　　more %d coin(s)", 76.0f);
+                DrawText(0, "Please insert", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+                DrawText(0, "　　more %d coin(s)", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
             } else {
-                LABEL(this, 0, "Please insert", 46.0f);
-                COUNT_LABEL(this, "　　　　　　 %d coin(s)", 76.0f);
+                DrawText(0, "Please insert", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+                DrawText(0, "　　　　　　 %d coin(s)", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
             }
         } else if (multiple) {
             if (changed) {
-                COUNT_LABEL(this, "あと%d00円", 46.0f);
-                LABEL(this, 0, "　　入れてください", 76.0f);
+                DrawText(0, "あと%d00円", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             } else {
-                COUNT_LABEL(this, "%d00円", 46.0f);
-                LABEL(this, 0, "　　入れてください", 76.0f);
+                DrawText(0, "%d00円", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             }
         } else {
             if (changed) {
-                COUNT_LABEL(this, "コインをあと%d枚", 46.0f);
-                LABEL(this, 0, "　　入れてください", 76.0f);
+                DrawText(0, "コインをあと%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             } else {
-                COUNT_LABEL(this, "コインを%d枚", 46.0f);
-                LABEL(this, 0, "　　入れてください", 76.0f);
+                DrawText(0, "コインを%d枚", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, coinsNeeded);
+                DrawText(0, "　　入れてください", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             }
         }
     } else {
         if (isEnglishVersion() == 1) {
             if (coinsNeeded < 0) {
-                LABEL(this, 0, "Step on gas pedal", 46.0f);
-                LABEL(this, 0, "　　　　　　to start", 76.0f);
+                DrawText(0, "Step on gas pedal", -105.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+                DrawText(0, "　　　　　　to start", -105.0f, 76.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
             }
         } else {
-            TEXTURE(this, 0, GetLangText(LANG_CHALLENGE_YES, -1), -45.0f);
+            DrawText(0, GetLangText(LANG_CHALLENGE_YES, -1), -45.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
         }
     }
     DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    TEXTURE(this, 1, GetLangText(LANG_CHALLENGE_NO, -1), -57.0f);
+    DrawText(1, GetLangText(LANG_CHALLENGE_NO, -1), -57.0f, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
 }
 };
 

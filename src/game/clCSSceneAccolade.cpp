@@ -221,7 +221,6 @@ extern "C" const char *g_accoladeWinnerText[4] = {
     "優勝した",
     "には賞品が贈られました！",
 };
-#define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
 /* 0x230-byte text drawer. */
 #include "game/types/TextManager.h"
@@ -1041,19 +1040,19 @@ void clCSSceneAccolade::Draw()
                 float dy;
                 float yy;
 
-                SPR(0, photo, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha);
+                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha, photo, 0);
                 dy = 0.0f;
                 if (!FaceEffect_IsEmblemId(nameplate)) {
                     dy = -7.1428576f;
                 }
                 yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;
-                SPR(0, nameplate, 0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, this->portraitAlpha);
+                Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, this->portraitAlpha, nameplate, 0);
                 if (i < 3) {
-                    SPR(0, i + 0x14DB, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha, i + 0x14DB, 0);
                 } else {
-                    SPR(0, 0x14DE, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha);
-                    SPR(0, i + 0x14DC, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, this->portraitAlpha);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha, 0x14DE, 0);
+                    Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, this->portraitAlpha, i + 0x14DC, 0);
                 }
                 q = &sRankNamePos[kart][i];
                 Draw2D_WTextF0Alpha(0, q->x, q->y, this->portraitAlpha, slot->name);

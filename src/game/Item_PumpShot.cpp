@@ -61,7 +61,6 @@ float g_pumpAimCone = 0.26179934f;
 int g_pumpStandModelIndex = 0x98; /* it_w_09_pump_dodai.dat, the stand on the kart */
 extern Vec g_pumpMountOffsets[CHARA_COUNT];
 
-#define KART_FLAGS(k) ((k)->itemBus->mask)
 
 /* The pump's nozzle joint (where shots leave) and its body joint. */
 static const char sNozzleJoint[] = "item_jnt26_1_joint";
@@ -291,7 +290,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
                                                                g_pumpAimRadius);
-            if (sub->target != 0 && (KART_FLAGS(sub->target) & ITEMFX_UNHITTABLE) != 0) {
+            if (sub->target != 0 && sub->target->itemBus->HasFlag(ITEMFX_UNHITTABLE)) {
                 sub->target = 0;
             }
             sub->fire = 1;
@@ -315,7 +314,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     }
 
     Item_HideInFirstPerson(self, sub->driver);
-    if (sub->timers[2] == 0 && (KART_FLAGS(sub->driver) & ITEMFX_PUMP) == 0) {
+    if (sub->timers[2] == 0 && !sub->driver->itemBus->HasFlag(ITEMFX_PUMP)) {
         sub->timers[0] = 0;
     }
 

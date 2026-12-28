@@ -44,7 +44,6 @@
  * spins and carries ITEMFX_BOSS_GARAGA, then lets go and fades; an item
  * striking the kart knocks it off. A blocking kart, an item, a wall, a fall
  * or the end of its time make it fade; pushed, it circles the pusher. */
-#define KART_FLAGS(k) ((k)->itemBus->mask)
 
 static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
 static const Vec sHeldRotation = { 0.785398f, 2.356194f, 0.0f };
@@ -276,7 +275,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
 
 static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
     unsigned char result;
-    if ((KART_FLAGS(kart) & ITEMFX_SPIN) == 0) {
+    if ((kart->itemBus->mask & ITEMFX_SPIN) == 0) {
         result = 0;
     } else {
         result = 1;
@@ -319,7 +318,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f == sub->u14.t && Kart_IsSpinning(sub->target) == 1) {
                 self->subStep++;
             }
-            if (!(KART_FLAGS(sub->target) & ITEMFX_BOSS_GARAGA)) {
+            if (!sub->target->itemBus->HasFlag(ITEMFX_BOSS_GARAGA)) {
                 self->subStep = 3;
             }
             break;
@@ -328,7 +327,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f < sub->u18.animSpeed) {
                 sub->u18.animSpeed = 1.0f;
             }
-            if (!(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
+            if (!sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
                 sub->u14.t = 0.0f;
                 self->subStep++;
             }
@@ -357,7 +356,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             t2.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t2);
         }
-        if (1.0f != sub->u14.t || !(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
+        if (1.0f != sub->u14.t || !sub->target->itemBus->HasFlag(ITEMFX_SPIN)) {
             Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
