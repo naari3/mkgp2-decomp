@@ -84,24 +84,24 @@ clDNStartCamera::~clDNStartCamera() {
 
 /* One camera flash: fires at its joint after a random wait (under 60
  * frames); while the press area is hidden it waits a full second instead. */
-static void UpdateFlash(clDNStartCamera *self, int i) {
-    FlashPart *fp = &self->flashes[i].fp;
+void clDNStartCamera::UpdateFlash(int i) {
+    FlashPart *fp = &flashes[i].fp;
     if (!fp->active) {
-        if (--self->flashes[i].timer > 0) {
+        if (--flashes[i].timer > 0) {
             return;
         }
-        if (self->hidden == 1) {
-            self->flashes[i].timer = 60;
+        if (hidden == 1) {
+            flashes[i].timer = 60;
             return;
         }
-        HSD_JObj *j = self->flashJoints[i];
+        HSD_JObj *j = flashJoints[i];
         HSD_JObjSetupMatrix(j);
-        Mtx_GetTranslation(&self->flashes[i].pt.pos, j->mtx);
-        self->flashes[i].fp.Start(&self->flashes[i].pt);
+        Mtx_GetTranslation(&flashes[i].pt.pos, j->mtx);
+        flashes[i].fp.Start(&flashes[i].pt);
     } else {
         fp->Tick();
         if (!fp->active) {
-            self->flashes[i].timer = rand() % 60;
+            flashes[i].timer = rand() % 60;
         }
     }
 }
@@ -130,7 +130,7 @@ void clDNStartCamera::Update() {
         }
     }
     for (int i = 0; i < 6; i++) {
-        UpdateFlash(this, i);
+        UpdateFlash(i);
     }
     if (hidden == 0) {
         cam->Exec();

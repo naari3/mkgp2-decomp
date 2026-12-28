@@ -28,7 +28,6 @@ wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 }
 
 static unsigned char HasText(short v);
-static void ResetAlpha(ItemInfoPanel *self);
 
 /* An item description panel of layout k: takes the positions of the name
  * and three text lines from the layout's anchor keys at the end of its
@@ -47,7 +46,7 @@ ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanel
     x = 0.0f;
     y = 0.0f;
     sprite->SetPos(x, y);
-    ResetAlpha(this);
+    ResetAlpha();
     t = sprite->GetTime();
     spr = sprite.get();
     spr->SetAnimTime(spr->GetLength());
@@ -74,11 +73,11 @@ ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanel
     sprite->SetAnimTime(t);
 }
 
-/* An ordinary function expanded into the constructor (the linker drops its
- * copy): its 1.0f is pooled here, ahead of the constructor's 0.0f. */
-static void ResetAlpha(ItemInfoPanel *self) {
-    self->sprite->SetAlpha(1.0f);
-    self->alpha = 1.0f;
+/* A member expanded into the constructor (the linker drops its copy): its
+ * 1.0f is pooled here, ahead of the constructor's 0.0f. */
+void ItemInfoPanel::ResetAlpha() {
+    sprite->SetAlpha(1.0f);
+    alpha = 1.0f;
 }
 
 static unsigned char HasText(short v) { return v >= 0; }

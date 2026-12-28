@@ -4174,7 +4174,8 @@ extern "C" unsigned char AI_CheckItemSuppression(int kart, int item, int value) 
 }
 
 /* A random whole number in the first matching row's range. In a linked game
- * the shared seed of the sync packet is used, so every cabinet gets the same. */
+ * the shared seed of the sync packet is used, so every cabinet gets the same.
+ * The kart that asks is passed but not read. */
 extern "C" int EnemyParam_RollRandRange(clEnemyThink *self) {
     int i;
 
