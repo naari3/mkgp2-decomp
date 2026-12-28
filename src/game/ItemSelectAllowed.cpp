@@ -55,6 +55,9 @@ const int g_roundItemTable[8][4][3] = {
     }
 };
 
+/* 1 on an item-select round with a card in (the player picks the items);
+ * otherwise g_roundItemChoices gets the round's three items and the result
+ * is 0. */
 unsigned char IsItemSelectAllowed(void) {
     int selected[3] = {ITEM_MIDORI_KOURA, ITEM_TERESA, ITEM_TARAI};
     /* Enum-typed, so each is read once and kept (docs/thread_tips.md, "An
@@ -64,9 +67,9 @@ unsigned char IsItemSelectAllowed(void) {
     g_roundItemChoices[0] = selected[0];
     g_roundItemChoices[1] = selected[1];
     g_roundItemChoices[2] = selected[2];
-    DebugPrintf("IsItemSelect : %d\n", IsSpecialItemRound() == 1 ? 1 : 0);
+    DebugPrintf("IsItemSelect : %d\n", IsItemSelectRound() == 1 ? 1 : 0);
     DebugPrintf("getCardUse   : %d\n", g_cardUse == 1 ? 1 : 0);
-    if (IsSpecialItemRound() == 1 && g_cardUse == 1) {
+    if (IsItemSelectRound() == 1 && g_cardUse == 1) {
         return 1;
     }
     cup = (CupId)g_cupId;

@@ -1,4 +1,5 @@
-/* clTitleDisp2, the HUD part that shows the player's title and name. */
+/* clTitleDisp2, the HUD part that shows the player's title: its mark and its
+ * name (clRankLog::GetTitleNameGlobal), not the player's own name. */
 #include "game/TitleNameHudUpdate.h"
 #include "game/types/clRankLog.h"
 #include "game/types/ResCtrl.h"
@@ -14,7 +15,7 @@ extern "C" {
 #include "libc/string.h"
 }
 
-/* Title position, and the per-character scale and spacing of the name
+/* Title position, and the per-character scale and spacing of the title name
  * (index isEnglishVersion()). */
 static const Vec2 sTitlePos = {132.0f, 448.0f};
 static const float sCharScale[2] = {0.8f, 0.6f};

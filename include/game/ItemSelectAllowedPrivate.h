@@ -14,7 +14,10 @@ extern unsigned char g_cardUse;
 #include "game/PlayerData.h"
 extern "C" void DebugPrintf(const char *, ...);
 
-static inline unsigned char IsSpecialItemRound(void) {
+/* The rounds whose items the player picks with a card in (the debug string
+ * calls it IsItemSelect): every fourth round, the Koopa cup, and the first
+ * round of the RB cup. */
+static inline unsigned char IsItemSelectRound(void) {
     if (g_roundIndex == 3 || g_roundIndex == 7) return 1;
     if (g_cupId == CUP_KP) return 1;
     if (g_cupId == CUP_RB && (g_roundIndex == 0 || g_roundIndex == 4)) return 1;
