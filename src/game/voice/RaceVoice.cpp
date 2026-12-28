@@ -3499,9 +3499,15 @@ unsigned char VoiceEvent_PushRace(void) {
     return 1;
 }
 
+/* The call one second after the start, by each kart's boost level then
+ * (4 = the best start). Grand Prix: the player's driver and Z016-Z018 at
+ * level 4, else the driver and Z019 or Z020, or Z021 alone. Versus: one or
+ * two karts at level 4 get their drivers and Z016-Z018; with four karts,
+ * three at level 4 get the other's driver and Z022 and all four get Z023;
+ * anything else gets Z021. Once a race. */
 void RaceVoice_TickOpeningCall(void) {
     OSTime now = OSGetTime();
-    int count, finished, i;
+    int count, boosted, i;
     if (!g_voiceOpeningCallDone) {
         if (!IsRaceStarted()) {
             g_voiceOpeningTime = now;
@@ -3545,16 +3551,16 @@ void RaceVoice_TickOpeningCall(void) {
                 }
             } else if (g_gameMode == GAMEMODE_VS) {
                 count = 0;
-                finished = 0;
+                boosted = 0;
                 for (i = 0; i < 8; i++) {
                     if (g_raceEntryArray[i].participant) {
                         count++;
                         if (g_raceEntryArray[i].car->GetBoostLevel() == 4) {
-                            finished++;
+                            boosted++;
                         }
                     }
                 }
-                if (finished == 1 || finished == 2) {
+                if (boosted == 1 || boosted == 2) {
                     for (i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() == 4) {
@@ -3574,7 +3580,7 @@ void RaceVoice_TickOpeningCall(void) {
                         VoiceQueue_Push(VOICE_LIVE_Z018, 0, 0, 0);
                         break;
                     }
-                } else if (count == 4 && finished == 3) {
+                } else if (count == 4 && boosted == 3) {
                     for (i = 0; i < 8; i++) {
                         if (g_raceEntryArray[i].participant &&
                             g_raceEntryArray[i].car->GetBoostLevel() != 4) {
@@ -3584,7 +3590,7 @@ void RaceVoice_TickOpeningCall(void) {
                         }
                     }
                     VoiceQueue_Push(VOICE_LIVE_Z022, 0, 0, 0);
-                } else if (count == 4 && finished == 4) {
+                } else if (count == 4 && boosted == 4) {
                     VoiceQueue_Push(VOICE_LIVE_Z023, 0, 0, 0);
                 } else {
                     VoiceQueue_Push(VOICE_LIVE_Z021, 0, 0, 0);
