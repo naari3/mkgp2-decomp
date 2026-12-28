@@ -636,6 +636,10 @@ void clFlowCCItem::Draw() {
     }
 }
 
+/* Moves the cursor delta places over the 5 x 12 grid in reading order,
+ * wrapping at both ends and skipping the items the player has not unlocked
+ * (with none unlocked it would never stop), then shows the item's icon,
+ * name, three description lines and overlay icon. 0 does nothing. */
 void clFlowCCItem::Select(int delta) {
     if (delta != 0) {
         PlayerData *pd = &g_playerData;
