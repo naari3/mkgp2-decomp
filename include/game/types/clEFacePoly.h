@@ -131,6 +131,7 @@ public:
     void Update();
     void Start(int item);
     void FadeInAndHold();
+    void FadeIn();
 
     void FadeOutSlow();
 

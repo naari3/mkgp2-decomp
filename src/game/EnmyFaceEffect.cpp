@@ -262,7 +262,6 @@ void clEFacePolyEffect::Start(int item) {
     }
 }
 
-static void FadeIn(clEFacePolyEffect *e);
 static void RiseStep(Vec3c &v);
 static void RiseStart(Vec3c &v);
 
@@ -395,7 +394,7 @@ void clEFacePolyEffect::Update() {
             break;
         case 11:
             RiseStep(pos2);
-            FadeIn(this);
+            FadeIn();
             if (alpha >= 1.0f) {
                 alpha = 1.0f;
                 state = 12;
@@ -817,7 +816,7 @@ void clEFacePolyEffect::UpdSlide() {
     }
 }
 
-static void FadeIn(clEFacePolyEffect *e) { e->alpha += 0.025f; }
+void clEFacePolyEffect::FadeIn() { alpha += 0.025f; }
 
 static void RiseStep(Vec3c &v) {
     v.z += -0.25f;
