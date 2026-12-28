@@ -196,7 +196,7 @@ void clEnemyRunInterface::UpdateSmoothing() {
     world.Init();
     WallCollisionCheck();
     if(KartCollisionCheck()==1) WallCollisionCheck();
-    AlignToGround(&position, (PhysicsGroundMatrix *)&world, matrixYaw);
+    AlignToGround(&position, &world, matrixYaw);
     Matrix44 scale;
     scale.Init();
     scale.v[0]=this->scale;
@@ -853,16 +853,9 @@ void clEnemyRunInterface::ApplyCollisionForce() {
 
 /* 0x801ED798..0x801EDFEC */
 
-static inline void CopyGroundMatrix(PhysicsGroundMatrix &to, const PhysicsGroundMatrix &from)
+static inline void CopyGroundMatrix(Matrix44 &to, const Matrix44 &from)
 {
     for (int i = 0; i < 16; ++i) ((float *)to.m)[i] = ((const float *)from.m)[i];
-}
-
-static inline void SetGroundTranslation(PhysicsGroundMatrix &matrix, float x, float y, float z)
-{
-    matrix.m[3][0] = x;
-    matrix.m[3][1] = y;
-    matrix.m[3][2] = z;
 }
 
 static inline void AccumulateGroundProduct(float &value, float right, float left)
@@ -870,46 +863,14 @@ static inline void AccumulateGroundProduct(float &value, float right, float left
     value += left * right;
 }
 
-static inline void MultiplyGroundMatrix(PhysicsGroundMatrix &rotation,
-                                        const PhysicsGroundMatrix &original)
-{
-    PhysicsGroundMatrix product;
-    float *output = (float *)product.m;
-    int col;
-    int index;
-    int row;
-    float value;
-    index = 0;
-    for (row = 0; row < 4; ++row) {
-        for (col = 0; col < 4; ++col) {
-            value = rotation.m[row][0] * original.m[0][col];
-            AccumulateGroundProduct(value, original.m[1][col], rotation.m[row][1]);
-            AccumulateGroundProduct(value, original.m[2][col], rotation.m[row][2]);
-            AccumulateGroundProduct(value, original.m[3][col], rotation.m[row][3]);
-            output[index + col] = value;
-        }
-        index += 4;
-    }
-    CopyGroundMatrix(rotation, product);
+static inline void WallApplyYaw(Matrix44 &matrix, float yaw) {
+    Matrix44 rotation;
+    rotation.SetRotationY(yaw);
+    rotation *= matrix;
+    matrix = rotation;
 }
 
-static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
-{
-    PhysicsGroundMatrix rotation;
-    for (int row = 0; row < 4; ++row)
-        for (int col = 0; col < 4; ++col) rotation.m[row][col] = 0.0f;
-    rotation.m[0][0] = rotation.m[1][1] = rotation.m[2][2] = rotation.m[3][3] = 1.0f;
-    float cosine = cosf(yaw);
-    float sine = sinf(yaw);
-    rotation.m[0][0] = cosine;
-    rotation.m[2][0] = sine;
-    rotation.m[2][2] = cosine;
-    rotation.m[0][2] = -sine;
-    MultiplyGroundMatrix(rotation, original);
-    original = rotation;
-}
-
-void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orientation, float yaw) {
+void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, float yaw) {
     airborne = 0;
     unsigned char wasAirborne = spinning;
     float airborneHeight = position->y;
@@ -920,10 +881,10 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
     if (collisionTimer > 0) --collisionTimer;
     else collisionTimer = 0;
 
-    PhysicsGroundMatrix original;
+    Matrix44 original;
     CopyGroundMatrix(original, *orientation);
-    ApplyYaw(original, yaw);
-    SetGroundTranslation(original, position->x, position->y, position->z);
+    WallApplyYaw(original, yaw);
+    original.SetTranslation(position->x, position->y, position->z);
     float penetration = 10.0f * scale;
     float fallbackPenetration = 100.0f * scale;
     for (int corner = 0; corner < 4; ++corner) {
@@ -1001,21 +962,6 @@ static inline void SetScaledWallVector(Vec3c &out, const Vec *const v, float sca
 static inline Vec3c *WallEndpoint(Vec3c &value) {
     Vec3c *result = &value;
     return result;
-}
-
-static inline float WallRowProduct(const float *row, const float *column) {
-    float value = row[0] * column[0];
-    value += row[1] * column[4];
-    value += row[2] * column[8];
-    value += row[3] * column[12];
-    return value;
-}
-
-static inline void WallApplyYaw(Matrix44 &matrix, float yaw) {
-    Matrix44 rotation;
-    rotation.SetRotationY(yaw);
-    rotation *= matrix;
-    matrix = rotation;
 }
 
 void clEnemyRunInterface::WallCollisionCheck() {

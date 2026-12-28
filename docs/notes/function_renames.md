@@ -5301,3 +5301,12 @@ AngleSin/AngleCos, Mtx44Sin/Mtx44Cos, NamCam_sinf/cosf and CardSinF are the
 - 2026-12-28 lane 2: KartPreview is KPPlayerKart: only clCGameKP makes one, from g_characterId and the kart matrix; it is the player's kart and driver in the Koopa challenge, which hold and throw the shells on the item button. All 12 `__11KartPreview` symbols are `__12KPPlayerKart`; clCGameKP::rival is playerKart; unit `game/KartPreview.cpp` -> `game/KPPlayerKart.cpp`, header types/KartPreview.h -> types/KPPlayerKart.h. No mkgp2-pc patch involved.
 
 - 2026-12-28 lane 2: clCGameKP.cpp: struct CoinShell (inline only, no symbols) is BlackShell, the it_a_03_black_shell the player's kart picks up and throws at Koopa (not a shell Koopa throws); clCGameKP::shellSet is blackShell.
+## One Matrix44 class (12-28)
+
+The enemy run code's matrix types (EnemyRunMatrix, WallCollisionMatrix,
+PhysicsGroundMatrix), Mtx44f (HitPostureMgr) and DriveMtx (DriveBehavior) are
+`Matrix44` (game/types/Matrix44.h), with their functions as its members.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801ED798 | AlignToGround__19clEnemyRunInterfaceFP3VecP19PhysicsGroundMatrixf | AlignToGround__19clEnemyRunInterfaceFP3VecP8Matrix44f |

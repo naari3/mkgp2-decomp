@@ -15,7 +15,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 
 struct KartDriver;
 struct KartVisual;
-struct PhysicsGroundMatrix;
+struct Matrix44;
 
 class clEnemyRunInterface {
 public:
@@ -101,7 +101,7 @@ public:
     float CalcRivalAvoidance();
     void ApplyMovementForce();
     void ApplyCollisionForce();
-    void AlignToGround(Vec *position, PhysicsGroundMatrix *orientation, float yaw);
+    void AlignToGround(Vec *position, Matrix44 *orientation, float yaw);
     void WallCollisionCheck();
     bool KartCollisionCheck();
     void RenewLine();
