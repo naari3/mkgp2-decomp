@@ -1,3 +1,6 @@
+/* DrawEffect callbacks, 0x800C4C30..0x800C64A8: sparks, star bursts, glow
+ * trails, spark sprays, the sparks circling a kart, smoke pieces and hit
+ * splashes. */
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"

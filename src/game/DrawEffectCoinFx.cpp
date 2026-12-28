@@ -1,3 +1,8 @@
+/* DrawEffect callbacks, 0x800CC1DC..0x800CE4C4, mostly effects that follow an
+ * item or a kart: the magnet rings (ef_9syu_*), the klaxon wave, the pooka
+ * balloon, the star rings, the refresh standby glow, the boss garaga beam, the
+ * guru swirl, the shield spheres, the uso alarm lights, the shell shards and
+ * the ink splats. */
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
 #include "game/DrawEffectFreeInline.h"

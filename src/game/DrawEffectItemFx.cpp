@@ -1,3 +1,7 @@
+/* DrawEffect callbacks, 0x800C64A8..0x800C9BE8, the items' own effects: item
+ * smoke, Koopa fire, the dossun press, the onchi speaker's sound wave, klaxon
+ * notes, flame tips, the dengeki stick glow, the Rally-X smoke, bomb rings,
+ * explosions, bazooka blasts, rain and snow and the thunder. */
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTimer.h"
 #include "game/DrawEffectSlotInline.h"

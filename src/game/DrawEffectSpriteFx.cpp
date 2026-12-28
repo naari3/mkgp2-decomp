@@ -1,3 +1,7 @@
+/* Effect callbacks, 0x800B0654..0x800B4C28: toon smoke, the character pop,
+ * particle bursts, debris, the pump's ink, the ojama screen and frame, rising
+ * text, the magnet ring and item models drawn on a kart (banana train, rabbit
+ * ears). */
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
 #include "game/Matrix44Inline.h"
