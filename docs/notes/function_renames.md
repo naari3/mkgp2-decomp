@@ -5355,3 +5355,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `SceneLightEntry_Init` -> `SceneLightEntry::Init` (0x80065990, TransparentDraw.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `Frustum_Build` -> `CameraFrustum::Build` (0x8013879C, Cull_SphereInFrustum.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `Occluder_ProjectToView` -> `OccluderShape::ProjectToView` (0x80137E50, Cull_SphereInFrustum.cpp): member instead of a free function taking the object.
