@@ -661,25 +661,7 @@ inline void SharedEffect::DrawLayerAt(HomingReticleLayer *sub, int marker, G2DSp
 
 inline void SharedEffect::DrawLayer(HomingReticleLayer *sub, int marker, int slotIndex, float x, float y,
                              int drawMode, int blend) {
-    if (sub->on) {
-        float rot = sub->rot;
-        int obj = kMarkerSlots[marker].obj;
-
-        if (objs[obj]) {
-            G2DSprite *slot = &slots[slotIndex];
-
-            slot->SetPos(x, y, 1.0f);
-            slot->SetScale(sub->sx / kMarkerSlots[marker].rect.width, sub->sy / kMarkerSlots[marker].rect.height);
-            slot->SetAngle(rot);
-            slot->SetRGBA((int)ClampRange<float>(255.0f * sub->color[0], 0.0f, 255.0f),
-                          (int)ClampRange<float>(255.0f * sub->color[1], 0.0f, 255.0f),
-                          (int)ClampRange<float>(255.0f * sub->color[2], 0.0f, 255.0f),
-                          (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
-            slots[slotIndex].drawMode = drawMode;
-            slot->SetBlend(4, blend);
-            objs[obj]->DrawAtZ(slot, -1.0f);
-        }
-    }
+    DrawLayerAt(sub, marker, &slots[slotIndex], x, y, drawMode, blend);
 }
 
 /* Draws the five layers at the marker's screen position, unless it is off
