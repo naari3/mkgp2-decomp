@@ -5385,3 +5385,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `SpeedCurve_UpdateSpeedCap` -> `SpeedCurve::UpdateSpeedCap` (0x8019EF90, SpeedCurve.h): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `Flow_TransitionTo` -> `FlowDispatcher::TransitionTo` (0x8002BCA0, FlowDispatcher.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `DebugOverlay_Dispatch` -> `FlowDispatcher::DrawDebugOverlay` (0x8002BE18, FlowDispatcher.cpp): member instead of a free function taking the object.

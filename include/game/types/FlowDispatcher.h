@@ -15,7 +15,7 @@
  *   FlowDispatcher::TransitionTo       deletes the current runner and builds the next:
  *                           -4 the sequence menu, -1 the next row of the
  *                           table, otherwise that row
- *   DebugOverlay_Dispatch   draws debug overlay page `overlay` (1-13:
+ *   FlowDispatcher::DrawDebugOverlay   draws debug overlay page `overlay` (1-13:
  *                           frame times, profiler bars, memory, sound,
  *                           PCB, kart physics, build stamp)
  *
@@ -41,6 +41,8 @@ struct FlowDispatcher {
     ~FlowDispatcher();
 
     void TransitionTo(int index);
+
+    void DrawDebugOverlay();
 };
 
 extern "C" {

@@ -41,7 +41,6 @@ extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/clJobRunner.h"
 #include "dolphin/gx/GXManage.h"
-void DebugOverlay_Dispatch(FlowDispatcher *);
 unsigned char ServiceButton_Handler(void);
 struct InputManager;
 #include "game/WrapInRange.h"
@@ -122,7 +121,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
 {
     unsigned char error = 0;
     while (!error) {
-        DebugOverlay_Dispatch(self);
+        self->DrawDebugOverlay();
         MetricsTable_ResetAll();
         CardPrint_TickResults();
         {
@@ -222,36 +221,35 @@ FlowDispatcher::~FlowDispatcher()
  * timers), 7 heap use, 9 the main bars with their sum, 10 sound events,
  * 11 the PCB link, 12 the local kart's physics, 13 the build stamp and the
  * card's plays left. */
-extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
-{
+void FlowDispatcher::DrawDebugOverlay() {
     float frame;
     float update;
     float draw;
     float other;
     long total, used, count;
-    switch (self->overlay) {
+    switch (overlay) {
     case 1:
         frame = MetricsTable_Get(METRIC_SYSTEM);
         update = MetricsTable_Get(METRIC_NOWJOB);
         draw = MetricsTable_Get(METRIC_DRAW);
         other = MetricsTable_Get(METRIC_BACKUPBUFFER);
-        ++self->frames;
-        self->total[0] += update;
-        self->total[1] += draw;
-        self->total[2] += frame - (update + draw);
-        OverlayText(1, 0, 2, "JOB    ave  %f", self->average[0]);
-        OverlayText(1, 0, 3, "DRAW   ave  %f", self->average[1]);
-        OverlayText(1, 0, 4, "RENDER ave  %f", self->average[2]);
+        ++frames;
+        this->total[0] += update;
+        this->total[1] += draw;
+        this->total[2] += frame - (update + draw);
+        OverlayText(1, 0, 2, "JOB    ave  %f", average[0]);
+        OverlayText(1, 0, 3, "DRAW   ave  %f", average[1]);
+        OverlayText(1, 0, 4, "RENDER ave  %f", average[2]);
         OverlayText(1, 0, 5, "SYNC        %f", other);
         OverlayText(1, 0, 6, "ALL         %f", frame);
-        if (self->frames >= 60) {
-            self->average[0] = self->total[0] / self->frames;
-            self->average[1] = self->total[1] / self->frames;
-            self->average[2] = self->total[2] / self->frames;
-            self->frames = 0;
-            self->total[0] = 0.0f;
-            self->total[1] = 0.0f;
-            self->total[2] = 0.0f;
+        if (frames >= 60) {
+            average[0] = this->total[0] / frames;
+            average[1] = this->total[1] / frames;
+            average[2] = this->total[2] / frames;
+            frames = 0;
+            this->total[0] = 0.0f;
+            this->total[1] = 0.0f;
+            this->total[2] = 0.0f;
         }
         break;
     case 2:
