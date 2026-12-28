@@ -89,6 +89,8 @@ static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver
     return Vec3_HorizontalYawTo(origin, &targetPosition);
 }
 
+/* The kart (not owner) nearest in angle to currentYaw within 45 degrees
+ * and 300 units of scanOrigin, or 0. */
 static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
     KartDriver *bestDriver;
@@ -1088,6 +1090,10 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
     Vec2_RotateY(&velocity, &velocity, firstHeight);
 }
 
+/* The blast of an item fired from the kart: turns the item along its
+ * direction on the ground, throws six smoke pieces in random directions,
+ * starts the bazooka blast effect where it is (relative to its driver's
+ * kart) and plays sound 0x62 there. */
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)
 {
     float inverseMatrix[4][4];
@@ -1277,6 +1283,9 @@ inline void ItemObject::FadeIn(float rate) {
     if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
+/* Places a held item at its driver's hand (joint 12): scaled by scale and
+ * the character's hand scale, raised by height (scaled) plus the
+ * character's hand height, turned by yaw. Mode 1 also fades it in. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
     float root[4][4];
@@ -1875,6 +1884,9 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
     Vec3_Add_DestFirst(pos, pos, &step);
 }
 
+/* The point 15 units (Wario x1.1, Bowser and DK x1.2) from the driver's
+ * kart towards target on the ground plane, at target's height; straight
+ * along world z when target is right above or below. */
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
