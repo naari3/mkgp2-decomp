@@ -10,10 +10,10 @@ struct ItemClassColor;
 extern "C" {
 
 int Chara_GetIconId(int chara);
-const char *Chara_GetName(int id, int lang);
+const char *Chara_GetName(int chara, int lang);
 int Cup_GetModelResource(int cup, int mode);
-const char *Cup_GetName(int id, int lang);
-const char *Course_GetChallengeText(int course, int kind, int lang);
+const char *Cup_GetName(int cup, int lang);
+const char *Course_GetChallengeText(int course, int line, int lang);
 ItemClassColor *ItemClass_GetColor(int id);
 struct stCSItemData *Item_GetDisplayXform(int item);
 
@@ -24,7 +24,7 @@ struct stCSItemData *Item_GetDisplayXform(int item);
 extern "C" {
 extern const char *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
-const char *Course_GetName(int id, int kind, int lang);
+const char *Course_GetName(int cup, int round, int lang);
 int Cup_GetSpriteResource(int course, int kind, int variant);
 const char *Round_GetName(int id, int lang);
 

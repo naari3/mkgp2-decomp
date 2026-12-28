@@ -552,16 +552,18 @@ extern "C" const char *GetLangText(unsigned int id, int lang) {
     return g_langTexts[id][lang];
 }
 
-const char *Chara_GetName(int id, int lang) {
-    if (id < 0 || id >= 0xD) {
+/* The character's name; chara is a CharacterId. */
+const char *Chara_GetName(int chara, int lang) {
+    if (chara < 0 || chara >= 0xD) {
         return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isEnglishVersion();
     }
-    return g_langTexts[id + 4][lang];
+    return g_langTexts[chara + 4][lang];
 }
 
+/* "Round1" .. "Round4" for round 0-3; 4-7 give the same four texts again. */
 extern "C" const char *Round_GetName(int id, int lang) {
     if (id < 0 || id >= 8) {
         return g_langTextFallback;
@@ -572,37 +574,43 @@ extern "C" const char *Round_GetName(int id, int lang) {
     return g_langTexts[id + 0x11][lang];
 }
 
-const char *Cup_GetName(int id, int lang) {
-    if (id < 1 || id > 8) {
+/* The cup's name ("MARIO CUP" ...); cup is CUP_MR .. CUP_WALUIGI. */
+const char *Cup_GetName(int cup, int lang) {
+    if (cup < 1 || cup > 8) {
         return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isEnglishVersion();
     }
-    return g_langTexts[id + 0x18][lang];
+    return g_langTexts[cup + 0x18][lang];
 }
 
-const char *Course_GetName(int id, int kind, int lang) {
-    if (id < 1 || id > 8) {
+/* The name of one of the cup's two courses: round 0 the first ("MARIO
+ * HIGHWAY"), round 1 the second ("MARIO BEACH"). */
+const char *Course_GetName(int cup, int round, int lang) {
+    if (cup < 1 || cup > 8) {
         return g_langTextFallback;
     }
-    if (kind < 0 || kind >= 2) {
+    if (round < 0 || round >= 2) {
         return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isEnglishVersion();
     }
-    return g_langTexts[0x28 + id + kind * 8][lang];
+    return g_langTexts[0x28 + cup + round * 8][lang];
 }
 
-const char *Course_GetChallengeText(int course, int kind, int lang) {
+/* Line `line` (0-4) of the challenge's description for the cup's challenge
+ * course (CUP_MR .. or CUP_MR_CHALLENGE ..); the text set depends on the
+ * region setting and on whether cards can be used. */
+const char *Course_GetChallengeText(int course, int line, int lang) {
     int idx;
     const ChallengeTextRow *row;
 
     if (course <= 0 || course >= CUP_COUNT) {
         return g_langTextFallback;
     }
-    if (kind < 0 || kind >= 5) {
+    if (line < 0 || line >= 5) {
         return g_langTextFallback;
     }
     if (lang < 0) {
@@ -615,14 +623,14 @@ const char *Course_GetChallengeText(int course, int kind, int lang) {
     }
     if (!g_backupData.options.region) {
         row = g_challengeTextRowsRegion0;
-        return row[idx].lines[kind];
+        return row[idx].lines[line];
     }
     if (IsCardPlayAvailable() == 1) {
         row = g_challengeTextRowsCard;
-        return row[idx].lines[kind];
+        return row[idx].lines[line];
     }
     row = g_challengeTextRowsNoCard;
-    return row[idx].lines[kind];
+    return row[idx].lines[line];
 }
 
 int Chara_GetIconId(int id) {
