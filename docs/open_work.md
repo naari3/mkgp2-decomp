@@ -823,7 +823,7 @@ test never passes and its use still cannot name it.
 ## Local structs that copy a shared type (lane 2, 12-23)
 
 `python3 -I tools/partial_views.py --md` lists structs defined inside a .c/.cpp whose
-named members sit at the offsets and sizes of a type in include/game. Count on 12-23
+named members sit at the offsets and sizes of a type in include/game. 12-28 21:10Z (lane 1): 8 left, and the ones looked at are unrelated records that only share offsets (ShadowTree's joint Proxy against GXChannel, MapEffectFA's EffectKey against CSAnimKey, DebrisBurst's Debris against KartTireFX; also EffectSteering's ESRing / Bitpack, clRBBubble / Ember, clDKOstrich / HomingMarker, clDKBirdB / JDCamera, clWater / SwitchNode by name). The rest of this section is the 12-23 history. Count on 12-23
 before the folding pass: 63 local structs in 43 files looked like partial copies of 49 shared types.
 Earlier on 12-23 the objview headers and 17 item/effect views were folded already
 (Gabyou*, GabyouTriple, TaruItem, Item_FireBall, NebanebaOilItem and friends), so they are not
