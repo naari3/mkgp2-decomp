@@ -28,14 +28,6 @@
 
 ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
 
-static void CrossInto(Vec3c *o, const Vec3c &a, const Vec3c &b) {
-    float cx, cy, cz;
-    cy = a.z * b.x - a.x * b.z;
-    cz = a.x * b.y - a.y * b.x;
-    cx = a.y * b.z - a.z * b.y;
-    o->Set(cx, cy, cz);
-}
-
 /* Once per entry: for each of the six faces of the shadow box, keeps its
  * first corner and its normal (from the first three corners) and copies the
  * faces. 1 when done now, 0 when the entry was set up already. */
@@ -56,7 +48,7 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
         Vec3c b(s->vertex[2].x - s->vertex[0].x, s->vertex[2].y - s->vertex[0].y,
                 s->vertex[2].z - s->vertex[0].z);
         b.Normalize();
-        CrossInto(&b, a, b);
+        CrossVec(&b, &a, &b);
         edge->normal = b;
     }
     this->faces = *src;

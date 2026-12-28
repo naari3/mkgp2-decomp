@@ -355,17 +355,6 @@ static void Project(Vec3c &n, const Vec3c &v) {
     n.Scale(dot);
 }
 
-/* out = a x b; out may be a or b. */
-static void CrossVector(Vec *out, const Vec *a, const Vec *b) {
-    float x, y, z;
-    x = a->y * b->z - a->z * b->y;
-    y = a->z * b->x - a->x * b->z;
-    z = a->x * b->y - a->y * b->x;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
-
 /* One frame's turn of the wobble: 0.2513 rad (14.4 degrees) about axis. */
 static void SetWobbleTurn(Quatc &q, const Vec &axis) {
     q.SetAxisAngle(axis, 0.2513274f);
@@ -391,7 +380,7 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
     v.Normalize();
     Vec3c axis;
     SetVec(&axis, up.x, up.y, up.z);
-    CrossVector(&axis,&v,&axis);
+    CrossVec(&axis,&v,&axis);
     if (axis.Dot(axis) > 0.0f) {
         axis.Normalize();
         this->axis = axis;
@@ -510,7 +499,7 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     v.Normalize();
     Vec3c axis;
     SetVec(&axis, v.x, v.y, v.z);
-    CrossVector(&axis, &up, &axis);
+    CrossVec(&axis, &up, &axis);
     float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
         axis.Normalize();

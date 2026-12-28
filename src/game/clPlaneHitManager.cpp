@@ -240,14 +240,6 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     return 0;
 }
 
-static void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
-    float x = a->y * b->z - a->z * b->y;
-    float y = a->z * b->x - a->x * b->z;
-    float z = a->x * b->y - a->y * b->x;
-    out->x = x;
-    out->y = y;
-    out->z = z;
-}
 /* The face's plane (normal from its first three corners, and distance) and
  * its edge vectors corner to next corner. */
 inline void SpecialFaceNative::BuildPlaneAndEdges(const SpecialFaceSource *src) {
@@ -256,7 +248,7 @@ inline void SpecialFaceNative::BuildPlaneAndEdges(const SpecialFaceSource *src) 
     a.Normalize();
     b.Set(src->vertices[2].x - src->vertices[0].x, src->vertices[2].y - src->vertices[0].y, src->vertices[2].z - src->vertices[0].z);
     b.Normalize();
-    CrossVector(&b, &a, &b);
+    CrossVec(&b, &a, &b);
     normal = b;
     distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
     for (int i = 0; i < src->count; i++) {
