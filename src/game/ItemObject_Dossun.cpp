@@ -251,7 +251,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 Item_SetStep(self, 3);
             } else {
                 self->hitState = ITEMHIT_OFF;
-                Item_React(self, 9);
+                Item_React(self, ITEM_REACT_FELL);
             }
         }
         break;
@@ -299,7 +299,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                     self->subStep = 2;
                     self->mode = 0;
                 } else {
-                    Item_HitOffAndReact(self, 0);
+                    Item_HitOffAndReact(self, ITEM_REACT_HIT_KART);
                     return;
                 }
                 return;
@@ -383,7 +383,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             break;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);

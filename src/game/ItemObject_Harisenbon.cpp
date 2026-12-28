@@ -276,7 +276,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             } else {
                 sub->phase = 0;
             }
-            Item_React(self, 0);
+            Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
@@ -284,7 +284,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 sub->smoke->finished = 1;
             }
             sub->smoke = 0;
-            Item_React(self, 3);
+            Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
@@ -302,9 +302,9 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_KnockUp(self, 0.2f);
-                Item_React(self, 4);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
             } else {
-                Item_React(self, 6);
+                Item_React(self, ITEM_REACT_PUSHED);
             }
             return;
         }
@@ -336,7 +336,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 }
             }
             if (res == 0 && sub->phase != 0) {
-                Item_HitOffAndReact(self, 9);
+                Item_HitOffAndReact(self, ITEM_REACT_FELL);
                 return;
             }
         }
