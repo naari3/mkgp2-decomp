@@ -750,30 +750,30 @@ void ClSound_UpdateVoices(void) {
             continue;
         }
         id = voice->id & ~0x78000000;
-        if ((voice->flags & 6) == 2) {
+        if ((voice->flags & CLVOICE_STATE) == CLVOICE_FADING) {
             if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
                 ResetVoice(voice);
                 continue;
             }
             {
-                unsigned int step = (voice->flags >> 11) & 7;
+                unsigned int step = (voice->flags >> CLVOICE_FADE_STEP_SHIFT) & 7;
                 if (voice->volume > step) {
                     voice->volume -= step;
-                    voice->flags |= 0x10;
+                    voice->flags |= CLVOICE_DIRTY_VOLUME;
                 } else {
                     voice->volume = 0;
-                    voice->flags |= 0x10;
-                    voice->flags = (voice->flags & ~6) | 4;
+                    voice->flags |= CLVOICE_DIRTY_VOLUME;
+                    voice->flags = (voice->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
                 }
             }
-        } else if ((voice->flags & 6) == 4) {
+        } else if ((voice->flags & CLVOICE_STATE) == CLVOICE_STOPPING) {
             if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
                 ResetVoice(voice);
                 continue;
             }
             if (voice->volume) {
                 voice->volume = 0;
-                voice->flags |= 0x10;
+                voice->flags |= CLVOICE_DIRTY_VOLUME;
             } else {
                 if (sndFXKeyOff(voice->handle)) {
                     ResetVoice(voice);
@@ -804,19 +804,20 @@ void ClSound_UpdateVoices(void) {
                 }
             } else if (sndFXCheck(voice->handle) == -1) {
                 voice->handle = -1;
-                if ((g_soundDefs[id].attributes & 1) && !(voice->flags & 0x400)) {
-                    voice->flags |= ((g_soundDefs[id].attributes & 2) ? 0 : 0x200) | 0x410;
+                if ((g_soundDefs[id].attributes & 1) && !(voice->flags & CLVOICE_RESTARTED)) {
+                    voice->flags |= ((g_soundDefs[id].attributes & 2) ? 0 : CLVOICE_DIRTY_REVERB) | CLVOICE_RESTARTED |
+                                    CLVOICE_DIRTY_VOLUME;
                     if (voice->pan != 64) {
-                        voice->flags |= 0x20;
+                        voice->flags |= CLVOICE_DIRTY_PAN;
                     }
                     if (voice->surround != 64) {
-                        voice->flags |= 0x40;
+                        voice->flags |= CLVOICE_DIRTY_SURROUND;
                     }
                     if (voice->pitch != 0x2000) {
-                        voice->flags |= 0x80;
+                        voice->flags |= CLVOICE_DIRTY_PITCH;
                     }
                     if (voice->speed != 0x2000) {
-                        voice->flags |= 0x100;
+                        voice->flags |= CLVOICE_DIRTY_SPEED;
                     }
                     continue;
                 }
@@ -825,8 +826,8 @@ void ClSound_UpdateVoices(void) {
                 continue;
             }
         }
-        if (voice->flags & 0x3f0) {
-            if (voice->flags & 0x10) {
+        if (voice->flags & CLVOICE_DIRTY) {
+            if (voice->flags & CLVOICE_DIRTY_VOLUME) {
                 unsigned int volume;
                 unsigned char scaled = (g_soundSystemVolume * (voice->volume * voice->scale)) >> 14;
                 if (g_soundDefs[id].mode == 0) {
@@ -843,31 +844,31 @@ void ClSound_UpdateVoices(void) {
                     volume = (int)(product * gain);
                 }
                 sndFXCtrl(voice->handle, 7, volume);
-                voice->flags &= ~0x10;
+                voice->flags &= ~CLVOICE_DIRTY_VOLUME;
             }
-            if (voice->flags & 0x20) {
+            if (voice->flags & CLVOICE_DIRTY_PAN) {
                 sndFXCtrl(voice->handle, 10, voice->pan);
-                voice->flags &= ~0x20;
+                voice->flags &= ~CLVOICE_DIRTY_PAN;
             }
-            if (voice->flags & 0x40) {
+            if (voice->flags & CLVOICE_DIRTY_SURROUND) {
                 sndFXCtrl(voice->handle, 0x83, voice->surround);
-                voice->flags &= ~0x40;
+                voice->flags &= ~CLVOICE_DIRTY_SURROUND;
             }
-            if (voice->flags & 0x80) {
+            if (voice->flags & CLVOICE_DIRTY_PITCH) {
                 sndFXCtrl14(voice->handle, 0x80, voice->pitch);
-                voice->flags &= ~0x80;
+                voice->flags &= ~CLVOICE_DIRTY_PITCH;
             }
-            if (voice->flags & 0x100) {
+            if (voice->flags & CLVOICE_DIRTY_SPEED) {
                 sndFXCtrl14(voice->handle, 0x84, voice->speed);
-                voice->flags &= ~0x100;
+                voice->flags &= ~CLVOICE_DIRTY_SPEED;
             }
-            if (voice->flags & 0x200) {
+            if (voice->flags & CLVOICE_DIRTY_REVERB) {
                 if (g_soundReverbOn) {
                     sndFXCtrl(voice->handle, 0x5b, 127);
                 } else {
                     sndFXCtrl(voice->handle, 0x5b, 0);
                 }
-                voice->flags &= ~0x200;
+                voice->flags &= ~CLVOICE_DIRTY_REVERB;
             }
         }
     }
@@ -932,15 +933,15 @@ unsigned char ClSound_Update3DVoice(int index, const Vec *position) {
     }
     if ((unsigned char)volume != g_soundVoices[index].volume) {
         g_soundVoices[index].volume = volume;
-        g_soundVoices[index].flags |= 0x10;
+        g_soundVoices[index].flags |= CLVOICE_DIRTY_VOLUME;
     }
     if ((unsigned char)pan != g_soundVoices[index].pan) {
         g_soundVoices[index].pan = pan;
-        g_soundVoices[index].flags |= 0x20;
+        g_soundVoices[index].flags |= CLVOICE_DIRTY_PAN;
     }
     if ((unsigned char)surround != g_soundVoices[index].surround) {
         g_soundVoices[index].surround = surround;
-        g_soundVoices[index].flags |= 0x40;
+        g_soundVoices[index].flags |= CLVOICE_DIRTY_SURROUND;
     }
     return 1;
 }
@@ -953,7 +954,7 @@ unsigned char ClSound_GetDefaultVolume(int i) {
 static inline int FindSlot(unsigned int id) {
     int i;
     for (i = 0; i < 32; i++) {
-        if (id == g_soundVoices[i].id && !(g_soundVoices[i].flags & 6)) {
+        if (id == g_soundVoices[i].id && !(g_soundVoices[i].flags & CLVOICE_STATE)) {
             return i;
         }
     }
@@ -969,7 +970,7 @@ unsigned char ClSound_SetPitch(unsigned int id, unsigned short vol) {
     if (i >= 0) {
         if (vol != g_soundVoices[i].pitch) {
             g_soundVoices[i].pitch = vol;
-            g_soundVoices[i].flags |= 0x80;
+            g_soundVoices[i].flags |= CLVOICE_DIRTY_PITCH;
         }
         return 1;
     }
@@ -985,7 +986,7 @@ unsigned char ClSound_SetSurround(unsigned int id, unsigned char vol) {
     if (i >= 0) {
         if (vol != g_soundVoices[i].surround) {
             g_soundVoices[i].surround = vol;
-            g_soundVoices[i].flags |= 0x40;
+            g_soundVoices[i].flags |= CLVOICE_DIRTY_SURROUND;
         }
         return 1;
     }
@@ -1001,7 +1002,7 @@ unsigned char ClSound_SetPan(unsigned int id, unsigned char vol) {
     if (i >= 0) {
         if (vol != g_soundVoices[i].pan) {
             g_soundVoices[i].pan = vol;
-            g_soundVoices[i].flags |= 0x20;
+            g_soundVoices[i].flags |= CLVOICE_DIRTY_PAN;
         }
         return 1;
     }
@@ -1017,7 +1018,7 @@ unsigned char ClSound_SetVolume(unsigned int id, unsigned char vol) {
     if (i >= 0) {
         if (vol != g_soundVoices[i].volume) {
             g_soundVoices[i].volume = vol;
-            g_soundVoices[i].flags |= 0x10;
+            g_soundVoices[i].flags |= CLVOICE_DIRTY_VOLUME;
         }
         return 1;
     }
@@ -1027,7 +1028,7 @@ unsigned char ClSound_SetVolume(unsigned int id, unsigned char vol) {
 static inline void SetVol(int i, unsigned char vol) {
     if (vol != g_soundVoices[i].scale) {
         g_soundVoices[i].scale = vol;
-        g_soundVoices[i].flags |= 0x10;
+        g_soundVoices[i].flags |= CLVOICE_DIRTY_VOLUME;
     }
 }
 
@@ -1139,9 +1140,9 @@ unsigned char ClSound_StopAll(void) {
     }
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
-        if (s->id != 0xFFFFFFFF && !(s->flags & 6)) {
+        if (s->id != 0xFFFFFFFF && !(s->flags & CLVOICE_STATE)) {
             SoundQueue_Stop(s->id);
-            s->flags = (s->flags & ~6) | 4;
+            s->flags = (s->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
         }
     }
     return 1;
@@ -1154,9 +1155,9 @@ unsigned char ClSound_StopGroup(unsigned int group) {
     }
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
-        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
+        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & CLVOICE_STATE)) {
             SoundQueue_Stop(s->id);
-            s->flags = (s->flags & ~6) | 4;
+            s->flags = (s->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
         }
     }
     return 1;
@@ -1170,7 +1171,7 @@ unsigned char ClSound_Stop(unsigned int id) {
     i = FindSlot(id);
     if (i >= 0) {
         SoundQueue_Stop(g_soundVoices[i].id);
-        g_soundVoices[i].flags = (g_soundVoices[i].flags & ~6) | 4;
+        g_soundVoices[i].flags = (g_soundVoices[i].flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
     }
     return 1;
 }
@@ -1181,12 +1182,12 @@ unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed) {
     if (!ClSound_Initialized) {
         return 1;
     }
-    v = ClampU8(speed, 1, 7) << 11;
+    v = ClampU8(speed, 1, 7) << CLVOICE_FADE_STEP_SHIFT;
     for (i = 0; i < 32; i++) {
         ClSoundVoice *s = &g_soundVoices[i];
-        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & 6)) {
+        if (s->id != 0xFFFFFFFF && group == s->group && !(s->flags & CLVOICE_STATE)) {
             SoundQueue_Stop(s->id);
-            s->flags = v | ((s->flags & ~6) | 2);
+            s->flags = v | ((s->flags & ~CLVOICE_STATE) | CLVOICE_FADING);
         }
     }
     return 1;
@@ -1202,7 +1203,8 @@ unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
     c = ClampU8(speed, 1, 7);
     if (slot >= 0) {
         SoundQueue_Stop(g_soundVoices[slot].id);
-        g_soundVoices[slot].flags = (c << 11) | ((g_soundVoices[slot].flags & ~6) | 2);
+        g_soundVoices[slot].flags =
+            (c << CLVOICE_FADE_STEP_SHIFT) | ((g_soundVoices[slot].flags & ~CLVOICE_STATE) | CLVOICE_FADING);
     }
     return 1;
 }
@@ -1262,15 +1264,15 @@ unsigned char SoundMgr_Play(unsigned int id) {
             return 1;
         }
         SoundQueue_Stop(g_soundVoices[slot].id);
-        g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~6) | 4;
+        g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
     }
     if (g_soundDefs[index].mode == 2) {
         for (i = 0; i < 32; i++) {
             ClSoundVoice *voice = &g_soundVoices[i];
             if (voice->id != 0xFFFFFFFF && voice->group == g_soundDefs[index].group &&
-                category == (voice->id & 0x78000000) && (voice->flags & 6) == 0) {
+                category == (voice->id & 0x78000000) && (voice->flags & CLVOICE_STATE) == 0) {
                 SoundQueue_Stop(voice->id);
-                voice->flags = (voice->flags & ~6) | 4;
+                voice->flags = (voice->flags & ~CLVOICE_STATE) | CLVOICE_STOPPING;
             }
         }
     }
@@ -1282,7 +1284,8 @@ unsigned char SoundMgr_Play(unsigned int id) {
     if (i >= 32) {
         return 0;
     }
-    g_soundVoices[i].flags = (((g_soundDefs[index].attributes >> 1) & 1) ? 0 : 0x200) | 0x11;
+    g_soundVoices[i].flags =
+        (((g_soundDefs[index].attributes >> 1) & 1) ? 0 : CLVOICE_DIRTY_REVERB) | CLVOICE_DIRTY_VOLUME | CLVOICE_IN_USE;
     g_soundVoices[i].id = id;
     g_soundVoices[i].group = g_soundDefs[index].group;
     g_soundVoices[i].category = g_soundDefs[index].category;
@@ -1295,7 +1298,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
     g_soundVoices[i].speed = 0x2000;
     g_soundVoices[i].delay = g_soundDefs[index].reserved14;
     if (g_soundVoices[i].pitch != 0x2000) {
-        g_soundVoices[i].flags |= 0x80;
+        g_soundVoices[i].flags |= CLVOICE_DIRTY_PITCH;
     }
     SoundQueue_Push(g_soundVoices[i].id);
     return 1;
