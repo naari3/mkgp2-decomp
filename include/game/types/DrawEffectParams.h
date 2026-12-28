@@ -176,7 +176,7 @@ struct DrawEffectParams_ray {
     float strength;   /* alpha factor, from the kart's exhaust growth */
     float t;          /* 0 to 1; speed, colour and fade follow it */
     float charScale;  /* per-character scale */
-};  /* KartFx_DispatchGroupE_StateByte, KartFx_DriftBlurTick */
+};  /* KartFx_DispatchByTerrain, KartFx_DriftBlurTick */
 struct DrawEffectParams_charge {
     float scale;  /* pulse factor around 1 */
     float t;      /* phase of the current step */

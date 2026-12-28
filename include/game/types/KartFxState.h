@@ -10,26 +10,25 @@
  * dispatch groups (KartFxDispatchA/B, KartFx_DispatchByStateBits, D, E),
  * which spawn the kart's effects into these slots;
  * DrawEffect::ReleaseCallbackResources ends them all. TornadoEffect fills
- * some of it through setters named for what it passes: terrain types
- * (state), draw special effect (auxAccel), average tire strength (charge),
- * warp transit (active) and pending tire strength (strength). */
+ * terrain, drawSpecial, tireStrength, warpTransit and pendingTireStrength
+ * through the DrawEffect setters of the same names. */
 typedef struct KartFxState KartFxState;
 struct KartFxState {
     /* 0x000 */ KartDriver *kart;
     /* 0x004 */ unsigned char pad_004[0x4];
-    /* 0x008 */ signed char state[2];  /* state byte this frame and last (ring kind) */
+    /* 0x008 */ signed char terrain[2];  /* the left and right wheels' terrain types (TornadoEffect: SetTerrainTypes) */
     /* 0x00A */ unsigned char pad_00A[0x2];
     /* 0x00C */ Vec prevRoot;   /* kart root position last frame */
     /* 0x018 */ Vec travel;     /* moved since last frame */
     /* 0x024 */ float speed;    /* length of travel, at most 15 */
     /* 0x028 */ Vec viewPos;    /* kart position in view space */
     /* 0x034 */ float viewDist;
-    /* 0x038 */ signed char auxAccel;
+    /* 0x038 */ signed char drawSpecial;  /* SetDrawSpecialEffect */
     /* 0x039 */ unsigned char pad_039[0x3];
-    /* 0x03C */ float charge;
-    /* 0x040 */ signed char active;
+    /* 0x03C */ float tireStrength;  /* average of both wheels (SetAverageTireStrength) */
+    /* 0x040 */ signed char warpTransit;  /* SetWarpTransit */
     /* 0x041 */ unsigned char pad_041[0x3];
-    /* 0x044 */ float strength;    /* ring burst */
+    /* 0x044 */ float pendingTireStrength;  /* SetPendingTireStrength; the ring burst reads and clears it */
     /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */
     /* 0x04C */ DrawEffect *spin;
     /* 0x050 */ DrawEffect *elec;   /* KartFx_ElecTick: dengeki stick or thunder strike */
@@ -51,7 +50,7 @@ struct KartFxState {
     /* 0x078 */ DrawEffect *itemSeal;
     /* 0x07C */ DrawEffect *onchiSound;
     /* 0x080 */ unsigned char timer;
-    /* 0x081 */ unsigned char previousActive;
+    /* 0x081 */ unsigned char previousWarpTransit;
     /* 0x082 */ unsigned char mutekiCooldown;
     /* 0x083 */ unsigned char pad_083[0x1];
     /* 0x084 */ DrawEffect *kyuusyuu;
