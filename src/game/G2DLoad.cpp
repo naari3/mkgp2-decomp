@@ -587,13 +587,14 @@ inline void G2DSprite::LoadMatrix() {
     GXLoadTexMtxImm(matrix, GX_TEXMTX0, GX_MTX2x4);
 }
 
-/* 0x801F7344: selects texture 0 and resets the description. */
+/* 0x801F7344: SelectSpriteTexture's body for texture 0. InitSprite calling
+ * SelectSpriteTexture(s, 0) swaps the registers of index and count and
+ * nothing else (13 lines; about 60 forms of the parameter, a local copy, the
+ * check in a helper of its own, 12-28). */
 inline void TPLHolder::SelectSpriteTextureU43(G2DSprite *s) {
     unsigned int count = p->count;
     unsigned int index = 0;
-    /* The bounds check is a byte-sized bool tested with a record-form
-     * extrwi., the same as TPLHolder::SelectTexture's (index >= count) test. */
-    if ((count == 0) & 0xFF) {
+    if ((unsigned char)(index >= count) > 0) {
         __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     }
     unsigned int last = count - 1;
@@ -604,54 +605,17 @@ inline void TPLHolder::SelectSpriteTextureU43(G2DSprite *s) {
     TPLTexture *entries = p->textures;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
-    float h = s->texHeight;
-    float w = s->texWidth;
-    Vec2f origin;
-    origin.x = 0.0f;
-    origin.y = 0.0f;
-    float invW = 1.0f / s->texWidth;
-    float invH = 1.0f / s->texHeight;
-    s->width = w;
-    s->height = h;
-    s->u0 = 0.5f * invW;
-    s->u1 = invW * ((origin.x + w) - 0.5f);
-    s->v1 = 0.5f * invH;
-    s->v0 = invH * ((origin.y + h) - 0.5f);
-    s->LoadMatrix();
+    s->SetRect(0.0f, 0.0f, s->texWidth, s->texHeight, 0, 0);
 }
 
 void TPLHolder::InitSprite(G2DSprite *s) {
     SelectSpriteTextureU43(s);
     s->drawMode = 0;
-    s->x = 320.0f;
-    s->y = 240.0f;
-    s->z = 1.0f;
-    float h, w;
-    G2DSprite_GetWrapSize(&w, &h);
-    if (s->x >= w) {
-        s->x -= w;
-    } else if (s->x < -w) {
-        s->x += w;
-    }
-    if (s->y >= h) {
-        s->y -= h;
-    } else if (s->y < -h) {
-        s->y += h;
-    }
-    s->angle = 0.0f;
-    while (s->angle > 6.283184f) {
-        s->angle -= 6.283184f;
-    }
-    while (s->angle < 0.0f) {
-        s->angle += 6.283184f;
-    }
-    s->rotSin = sinf(s->angle);
-    s->rotCos = -cosf(s->angle);
+    s->SetPos(320.0f, 240.0f, 1.0f);
+    s->SetAngle(0.0f);
     s->scaleX = 1.0f;
     s->scaleY = 1.0f;
-    for (int i = 0; i < 4; i++) {
-        s->colors[i] = -1;
-    }
+    s->SetColor(-1);
 }
 
 /* 0x801F7198: selects texture `index` of the owner's bank. */
@@ -668,20 +632,7 @@ inline void TPLHolder::SelectSpriteTexture(G2DSprite *s, unsigned int index) {
     TPLTexture *entries = p->textures;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
-    float h = s->texHeight;
-    float w = s->texWidth;
-    Vec2f origin;
-    origin.x = 0.0f;
-    origin.y = 0.0f;
-    float invW = 1.0f / s->texWidth;
-    float invH = 1.0f / s->texHeight;
-    s->width = w;
-    s->height = h;
-    s->u0 = 0.5f * invW;
-    s->u1 = invW * ((origin.x + w) - 0.5f);
-    s->v1 = 0.5f * invH;
-    s->v0 = invH * ((origin.y + h) - 0.5f);
-    s->LoadMatrix();
+    s->SetRect(0.0f, 0.0f, s->texWidth, s->texHeight, 0, 0);
 }
 void TPLHolder::SelectTexture(G2DSprite *s, unsigned int index) { SelectSpriteTexture(s, index); }
 
@@ -713,13 +664,7 @@ void G2DSprite::SetPos(float x, float y, float z) {
 }
 
 void G2DSprite::SetPos(Vec2f *pos, float z) {
-    float y = pos->y;
-    float x = pos->x;
-
-    this->x = x;
-    this->y = y;
-    this->z = z;
-    Wrap();
+    SetPos(pos->x, pos->y, z);
 }
 
 void G2DSprite::SetCenter(Vec2f *base, float z) {
@@ -770,14 +715,9 @@ void G2DSprite::SetBlend(int src, int dst) {
 }
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
-void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY) {
+inline void G2DSprite::SetRect(float x, float y, float w, float h, unsigned char flipX, unsigned char flipY) {
     float invW = 1.0f / texWidth;
     float invH = 1.0f / texHeight;
-    float x, y, h;
-    h = rect->height;
-    y = rect->y;
-    x = rect->x;
-    float w = rect->width;
     width = w;
     height = h;
     float left = (0.5f + x) * invW;
@@ -800,42 +740,13 @@ void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY)
     }
     LoadMatrix();
 }
+
+void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY) {
+    SetRect(rect->x, rect->y, rect->width, rect->height, flipX, flipY);
+}
 }
 
 /* 0x801F6C2C: the same for a rectangle with two leading words. */
-static inline float TextureScaleCoordinate(float coordinate, float inverseSize) { return coordinate * inverseSize; }
 void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY) {
-    float invHeight;
-    float invWidth;
-    float y;
-    float x;
-    float height;
-    float width;
-    invWidth = 1.0f / texWidth;
-    invHeight = 1.0f / texHeight;
-    height = rect->height;
-    y = rect->y;
-    x = rect->x;
-    width = rect->width;
-    this->width = width;
-    this->height = height;
-    float left = TextureScaleCoordinate(0.5f + x, invWidth);
-    float right = invWidth * ((x + width) - 0.5f);
-    float top = TextureScaleCoordinate(0.5f + y, invHeight);
-    float bottom = invHeight * ((y + height) - 0.5f);
-    if (flipX) {
-        u0 = right;
-        u1 = left;
-    } else {
-        u0 = left;
-        u1 = right;
-    }
-    if (flipY) {
-        v1 = bottom;
-        v0 = top;
-    } else {
-        v1 = top;
-        v0 = bottom;
-    }
-    LoadMatrix();
+    SetRect(rect->x, rect->y, rect->width, rect->height, flipX, flipY);
 }

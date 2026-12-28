@@ -1214,7 +1214,9 @@ inline void Ember::SetPosition(const Vec *position, float velocityZ) {
      * 12-25 17:10Z (lane 3): stores or loads through a cursor advanced by
      * hand (`*dst++ = ...`, `vx = *src++;`, both, with `*=`): 12 lines.
      * 12-28: 900 forms with loops over the three components (unrolled by
-     * the compiler; scale in an array or read in place): 23 at best. */
+     * the compiler; scale in an array or read in place): 23 at best.
+     * Later 12-28: 60 forms with compound and chained assignments: 6 again
+     * (`vx = sx *= vx;`), 10 with `sx = vx = vx * sx;`. */
     vx = vel.x;
     vx = (float)(vx * sx);
     pos.x = half * vx + position->x;

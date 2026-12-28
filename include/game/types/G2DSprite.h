@@ -65,6 +65,7 @@ struct G2DSprite : G2DDrawDesc {
     void SetRGBA(int r, int g, int b, int a);
     void SetColor(unsigned int color);
     void SetBlend(int src, int dst);
+    void SetRect(float x, float y, float w, float h, unsigned char flipX, unsigned char flipY);
     void SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY);
     void SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY);
     void LoadMatrix();
