@@ -5,7 +5,7 @@
  * stand in reverse address order (Reset first, GetCoinMilage last). The data
  * keeps its parse order: the item grant tables with the unit's pool (.rodata
  * 0x8039C718), the default player names, PlayerData::Construct's {0,0,0}
- * template, then the card field tables. The functions keep C linkage.
+ * template, then the card field tables. The free functions keep C linkage.
  * PlayerDataCard.cpp before it reads the same pools, but the GC/1.2.5n unit
  * PlayerData_AllCupsCleared3rd sits between the two.
  */
@@ -353,6 +353,9 @@ static inline int CheckRemapBytes(PlayerData *self, const UnlockRemap *r, int id
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
 
+/* How far the current class (g_ccClass) is through all eight cup rows:
+ * 1 once every row has its round 3 cleared (cupRank 4), 2 once every row
+ * has round 7 cleared (cupRank 9), else 0. */
 static inline int CompletionStage(void) {
     int stage = 0;
     int count = 0;
@@ -378,6 +381,8 @@ static inline int CompletionStage(void) {
     }
     return stage;
 }
+/* The cup's round 3, its last front round, is cleared (cupRank 4), as
+ * PlayerData_HasReachedRound(p, cc, cup, 3). */
 static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     int rank;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
@@ -397,6 +402,8 @@ static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     }
     return 0;
 }
+/* Every cup but CUP_RB has its round 3 cleared in class cc; the callers
+ * then set g_allCupsComplete[cc]. */
 static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     unsigned char all = 1;
     int cup;
