@@ -187,6 +187,10 @@ clKPTrap::~clKPTrap() {
     DebugPrintf(" DeleteMapEffect : clKPTrap\n");
 }
 
+/* A waiting wall arms its spell when a kart that has not finished is in
+ * its trigger zone. When the spell lets go, its faces join the special
+ * face mesh and it grows in 20 frames: up to 1.5 times its height over the
+ * first 15 on a sine, then back to its full height. */
 void clKPTrap::Update() {
     int i;
     GrowEntry *e;
