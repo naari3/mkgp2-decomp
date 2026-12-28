@@ -18,7 +18,7 @@ enum PlayerDataSize {
 /* PlayerData::cardState: the card's format version, read from the card
  * (PlayerData_ReadCardVersion). PlayerData_LoadFromCard unpacks CURRENT with
  * the bit-packed layout and the two older versions through
- * card_unpack_legacy_dispatch. */
+ * LegacyCardData::Unpack. */
 /* PlayerData::cupRank: how far the player has come in a cup, counted in
  * rounds: round r (0-3) is cleared at r + 1, the reverse (URA) rounds 4-7
  * at r + 2, so the cup is CLEARED at 5 and its URA side at 10. */

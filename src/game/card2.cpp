@@ -1443,8 +1443,8 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
                 result = card_unpack(self, pack, publish);
             }
         } else if (self->cardState == CARDVER_LEGACY_1 || self->cardState == CARDVER_LEGACY_0) {
-            CardData_InitDefaults(&legacy, 1);
-            result = card_unpack_legacy_dispatch(&legacy, raw, 0);
+            legacy.InitDefaults(1);
+            result = legacy.Unpack(raw, 0);
             if (result == 0) {
                 DebugPrintf("_gamecard.unpack is failed\n");
             }
@@ -1701,8 +1701,8 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     }
     this->lastCharacter = card->chara;
     for (int i = 0; i < 60; i++) {
-        int item = Items_ResolveOwnedAlias(card, i);
-        if (Items_PlayerOwnsAnyAlias(card, item, 1) == 1) {
+        int item = card->ResolveOwnedAlias(i);
+        if (card->OwnsAnyAlias(item, 1) == 1) {
             GrantItem(ItemAlias_DestToSource(item, 0), 0);
         }
     }
