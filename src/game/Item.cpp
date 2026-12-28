@@ -1179,8 +1179,10 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     }
 }
 
-/* ==== ItemObject_TargetFirstHomingMatch (0x800db2b0) ==== */
-static inline ItemObject *find_homing(ItemObject *self, KartDriver *target) {
+/* ==== ItemObject_KnockOffStuckOnTarget (0x800db2b0) ==== */
+/* Another jigen bakudan or kin (ITEM_JIGEN_BAKUDAN_SMALL..ITEM_HANDLE_KIN,
+ * ITEM_MEMAI_KIN) already stuck on `target`. */
+static inline ItemObject *Item_FindStuckOnTarget(ItemObject *self, KartDriver *target) {
     int i;
     for (i = 0; i < 0x100; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
@@ -1197,8 +1199,10 @@ static inline ItemObject *find_homing(ItemObject *self, KartDriver *target) {
     }
     return 0;
 }
-void ItemObject_TargetFirstHomingMatch(ItemObject *self, KartDriver *target) {
-    ItemObject *item = find_homing(self, target);
+/* When `self` sticks to `target`, the one stuck there before it is sent
+ * off (JigenBakudanItem). */
+void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
+    ItemObject *item = Item_FindStuckOnTarget(self, target);
     if (item != 0) {
         item->common.launch = 1;
     }
@@ -2068,7 +2072,7 @@ static inline int ItemCollision_Classify(KartDriver *kart)
     return ITEMCOLL_HIT;
 }
 
-static inline struct clRankLog *RankLog_GetReloaded(void)
+static inline struct clRankLog *RankLog_Get(void)
 {
     if (teSingleton<clRankLog>::ms_instance == 0) {
         return 0;
@@ -2084,7 +2088,7 @@ static inline int ItemCollision_GetTeam(KartDriver *kart)
 static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 {
     ItemWorkCommon *w = &self->common;
-    struct clRankLog *log = RankLog_GetReloaded();
+    struct clRankLog *log = RankLog_Get();
 
     if (log != 0 && team >= 0 && team <= 3) {
         int t = w->driver->slot;

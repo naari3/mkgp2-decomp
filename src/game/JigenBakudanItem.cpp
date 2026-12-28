@@ -434,7 +434,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             if (1.0f == context->u14.t) {
                 if (context->u00.attached == 0) {
                     context->u00.attached = 1;
-                    ItemObject_TargetFirstHomingMatch(item, context->target);
+                    ItemObject_KnockOffStuckOnTarget(item, context->target);
                 }
                 if (context->launch != 0) {
                     context->launch = 0;
