@@ -14,6 +14,8 @@ struct clCamera;
 struct LObjList;
 struct PoseChar;
 
+/* The result screen's podium: a camera fly-in over the stage with the posed
+ * characters (clCSPartsPlatform.cpp). */
 struct clCSPartsPlatform : clCSPartsInerface {
     /* state: the podium camera. Each phase lasts g_podiumCamPhaseFrames[state];
      * the arc phases move the eye along g_podiumCamEyeAt's curve. SWEEP goes

@@ -37,8 +37,7 @@ int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs 
 #include "game/types/operator_new.h"
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);
 
-void *operator new(size_t size)
-{
+void *operator new(size_t size) {
     ScopedTimer timer(0x13);
     char buf[0x200];
     void *ptr;
@@ -47,7 +46,8 @@ void *operator new(size_t size)
         snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     if (size == 0) {
@@ -59,14 +59,14 @@ void *operator new(size_t size)
         DebugPrintf("memory empty\n");
         DebugPrintf("operator new[]\n");
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     return ptr;
 }
 
-void *operator new[](size_t size)
-{
+void *operator new[](size_t size) {
     ScopedTimer timer(0x13);
     char buf[0x200];
     void *ptr;
@@ -75,7 +75,8 @@ void *operator new[](size_t size)
         snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     if (size == 0) {
@@ -87,14 +88,14 @@ void *operator new[](size_t size)
         DebugPrintf("memory empty\n");
         DebugPrintf("operator new\n");
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     return ptr;
 }
 
-void operator delete(void *ptr) throw()
-{
+void operator delete(void *ptr) throw() {
     ScopedTimer timer(0x13);
     char buf[0x200];
 
@@ -102,7 +103,8 @@ void operator delete(void *ptr) throw()
         snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     if (ptr == 0) {
@@ -112,8 +114,7 @@ void operator delete(void *ptr) throw()
     OSFreeToHeap(__OSCurrHeap, ptr);
 }
 
-void operator delete[](void *ptr) throw()
-{
+void operator delete[](void *ptr) throw() {
     ScopedTimer timer(0x13);
     char buf[0x200];
 
@@ -121,7 +122,8 @@ void operator delete[](void *ptr) throw()
         snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     if (ptr == 0) {
@@ -131,8 +133,7 @@ void operator delete[](void *ptr) throw()
     OSFreeToHeap(__OSCurrHeap, ptr);
 }
 
-void *operator new(size_t size, char *tag)
-{
+void *operator new(size_t size, char *tag) {
     ScopedTimer timer(0x13);
     char buf[0x200];
     void *ptr;
@@ -141,7 +142,8 @@ void *operator new(size_t size, char *tag)
         snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     if (size == 0) {
@@ -153,7 +155,8 @@ void *operator new(size_t size, char *tag)
         DebugPrintf("memory empty\n");
         DebugPrintf("operator new\n");
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     return ptr;
@@ -164,8 +167,7 @@ void *operator new(size_t size, char *tag)
  * first three messages and a ScopedTimer was generated before the tagged
  * operator new (the destructor copy that follows it brings operator
  * delete's message). Its name and exact body are not known. */
-void *MemoryManager_AllocMessage(unsigned long size, char *tag)
-{
+void *MemoryManager_AllocMessage(unsigned long size, char *tag) {
     ScopedTimer timer(0x13);
     char buf[0x200];
     void *ptr;
@@ -174,7 +176,8 @@ void *MemoryManager_AllocMessage(unsigned long size, char *tag)
         snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
         DebugPrintf(buf);
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     if (size == 0) {
@@ -185,7 +188,8 @@ void *MemoryManager_AllocMessage(unsigned long size, char *tag)
     if (ptr == 0) {
         DebugPrintf("memory empty\n");
         DebugPrintf("stop request\n");
-        for (;;) {}
+        for (;;) {
+        }
     }
 
     return ptr;

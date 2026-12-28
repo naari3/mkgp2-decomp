@@ -89,8 +89,7 @@ static inline void NormalizeFaceVector(Vec3c &v) {
     }
 }
 
-static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge,
-                                float dx, float dy, float dz) {
+static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge, float dx, float dy, float dz) {
     float edgeZ = edge.z, edgeY = edge.y;
     cross.x = edge.x;
     cross.y = edgeY;
@@ -103,14 +102,24 @@ static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge,
     cross.z = z;
 }
 
-unsigned char SpecialFaceNative::RaycastSegment(
-        const FaceRayBounds *bounds, const FaceRaySegment *ray, Vec *out, Vec *normal) {
-    if (bounds->minZ > this->maxZ) return 0;
-    if (bounds->maxZ < this->minZ) return 0;
-    if (bounds->maxX < this->minX) return 0;
-    if (bounds->minX > this->maxX) return 0;
+unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, const FaceRaySegment *ray,
+                                                Vec *out, Vec *normal) {
+    if (bounds->minZ > this->maxZ) {
+        return 0;
+    }
+    if (bounds->maxZ < this->minZ) {
+        return 0;
+    }
+    if (bounds->maxX < this->minX) {
+        return 0;
+    }
+    if (bounds->minX > this->maxX) {
+        return 0;
+    }
     float normalX = this->normal.x, normalY = this->normal.y, normalZ = this->normal.z;
-    if (normalX * ray->delta.x + normalY * ray->delta.y + normalZ * ray->delta.z > 0.0f) return 0;
+    if (normalX * ray->delta.x + normalY * ray->delta.y + normalZ * ray->delta.z > 0.0f) {
+        return 0;
+    }
     float startY = ray->endpoints[0].y, startZ = ray->endpoints[0].z;
     Vec3c a;
     a.x = ray->endpoints[0].x;
@@ -131,8 +140,12 @@ unsigned char SpecialFaceNative::RaycastSegment(
     float ax = a.x * normalX, ay = a.y * normalY, az = a.z * normalZ;
     float bx = b.x * normalX, by = b.y * normalY, bz = b.z * normalZ;
     float da = az + (ax + ay), db = bz + (bx + by);
-    if (da > 0.0f && db > 0.0f) return 0;
-    if (da < 0.0f && db < 0.0f) return 0;
+    if (da > 0.0f && db > 0.0f) {
+        return 0;
+    }
+    if (da < 0.0f && db < 0.0f) {
+        return 0;
+    }
     const Vec *vertex;
     int count = this->source.count;
     vertex = this->source.vertices + count;
@@ -143,7 +156,8 @@ unsigned char SpecialFaceNative::RaycastSegment(
         dirY = ray->delta.y;
         originZ = ray->endpoints[0].z;
         originY = ray->endpoints[0].y;
-        const Vec3c *edge = (const Vec3c *)((const char *)vertex + sizeof(SpecialFaceSource) + sizeof(Vec3c) + sizeof(float));
+        const Vec3c *edge =
+            (const Vec3c *)((const char *)vertex + sizeof(SpecialFaceSource) + sizeof(Vec3c) + sizeof(float));
         Vec3c cross;
         CrossRayEdge(cross, *edge, dirX, dirY, dirZ);
         Vec3c relative;
@@ -154,7 +168,9 @@ unsigned char SpecialFaceNative::RaycastSegment(
         relative.y -= vertex->y;
         relative.z -= vertex->z;
         float x = cross.x * relative.x, y = cross.y * relative.y, z = cross.z * relative.z;
-        if (z + (x + y) > 0.0f) return 0;
+        if (z + (x + y) > 0.0f) {
+            return 0;
+        }
     }
 
     float ny, nx, nz;
@@ -171,7 +187,9 @@ unsigned char SpecialFaceNative::RaycastSegment(
     float denom = zz + (xx + yy);
     float offsetY, offsetZ, offsetX, reciprocal;
     reciprocal = denom;
-    if (denom != 0.0f) reciprocal = 1.0f / denom;
+    if (denom != 0.0f) {
+        reciprocal = 1.0f / denom;
+    }
     Vec origin;
     origin.x = ray->endpoints[0].x;
     origin.y = ray->endpoints[0].y;
@@ -214,15 +232,15 @@ static inline void SubtractFrom(Vec *v, Vec *other) {
 
 /* `high` holds the other end on entry. */
 static inline void SortBounds(float first, float &low, float &high) {
-    if (first < high) low = first;
-    else {
+    if (first < high) {
+        low = first;
+    } else {
         low = high;
         high = first;
     }
 }
 
-unsigned char clPlaneHitManager::Raycast(
-        const Vec *from, const Vec *to, Vec *out, Vec *normal) {
+unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *out, Vec *normal) {
     FaceRaySegment ray;
     float endY, endX, startZ, startY, startX, endZ;
     endZ = to->z;
@@ -254,8 +272,9 @@ unsigned char clPlaneHitManager::Raycast(
     firstX = end->x;
     ++end;
     maxX = end->x;
-    if (firstX < maxX) minX = firstX;
-    else {
+    if (firstX < maxX) {
+        minX = firstX;
+    } else {
         minX = maxX;
         maxX = firstX;
     }
@@ -268,7 +287,9 @@ unsigned char clPlaneHitManager::Raycast(
     SpecialFaceNative **p = this->faces.begin();
     int count = this->faces.size();
     while (count-- > 0) {
-        if (*p && (*p)->RaycastSegment(&bounds, &ray, out, normal) == 1) return 1;
+        if (*p && (*p)->RaycastSegment(&bounds, &ray, out, normal) == 1) {
+            return 1;
+        }
         ++p;
     }
     return 0;
@@ -293,8 +314,9 @@ static inline void Normalize(Vec3c *v) {
     float zz = v->z * v->z;
     float xy = xx + yy;
     float len = MathInline_sqrtf(zz + xy);
-    if (len <= 0.0f) { v->x = v->y = v->z = 0.0f; }
-    else {
+    if (len <= 0.0f) {
+        v->x = v->y = v->z = 0.0f;
+    } else {
         float inv = 1.0f / len;
         v->x *= inv;
         v->y *= inv;
@@ -320,10 +342,8 @@ extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, c
     self->distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
     for (int i = 0; i < src->count; i++) {
         int next = (i + 1) % src->count;
-        SetVector(&self->edges[i],
-            src->vertices[next].x - src->vertices[i].x,
-            src->vertices[next].y - src->vertices[i].y,
-            src->vertices[next].z - src->vertices[i].z);
+        SetVector(&self->edges[i], src->vertices[next].x - src->vertices[i].x,
+                  src->vertices[next].y - src->vertices[i].y, src->vertices[next].z - src->vertices[i].z);
     }
 }
 
@@ -331,23 +351,36 @@ inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
     source = *src;
     SpecialFace_BuildPlaneAndEdges(this, &source);
     minX = source.vertices[0].x;
-    for (int i = 1; i < source.count; i++)
-        if (minX > source.vertices[i].x) minX = source.vertices[i].x;
+    for (int i = 1; i < source.count; i++) {
+        if (minX > source.vertices[i].x) {
+            minX = source.vertices[i].x;
+        }
+    }
     maxX = source.vertices[0].x;
-    for (int i = 1; i < source.count; i++)
-        if (maxX < source.vertices[i].x) maxX = source.vertices[i].x;
+    for (int i = 1; i < source.count; i++) {
+        if (maxX < source.vertices[i].x) {
+            maxX = source.vertices[i].x;
+        }
+    }
     minZ = source.vertices[0].z;
-    for (int i = 1; i < source.count; i++)
-        if (minZ > source.vertices[i].z) minZ = source.vertices[i].z;
+    for (int i = 1; i < source.count; i++) {
+        if (minZ > source.vertices[i].z) {
+            minZ = source.vertices[i].z;
+        }
+    }
     maxZ = source.vertices[0].z;
-    for (int i = 1; i < source.count; i++)
-        if (maxZ < source.vertices[i].z) maxZ = source.vertices[i].z;
+    for (int i = 1; i < source.count; i++) {
+        if (maxZ < source.vertices[i].z) {
+            maxZ = source.vertices[i].z;
+        }
+    }
 }
 
 clPlaneHitManager::clPlaneHitManager(const FaceSourceGroup *src, int extra) {
     faces.reserve(src->count + extra);
-    for (int i = 0; i < src->count; i++)
+    for (int i = 0; i < src->count; i++) {
         faces.push_back(new SpecialFaceNative(&src->data[i]));
+    }
 }
 
 /* The counter is a plain int compared with size(). */

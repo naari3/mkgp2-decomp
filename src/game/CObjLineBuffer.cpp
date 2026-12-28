@@ -8,8 +8,7 @@ extern "C" {
  * in the linked program sets it. */
 int g_enabledDisplayMode;
 
-unsigned char IsDisplayModeEnabled(int mode)
-{
+unsigned char IsDisplayModeEnabled(int mode) {
     if (mode == 1) {
         return 1;
     }
@@ -24,8 +23,7 @@ unsigned char IsDisplayModeEnabled(int mode)
 
 } /* extern "C" */
 
-int clCamera::SetMode(unsigned char value)
-{
+int clCamera::SetMode(unsigned char value) {
     mode = value;
     return 1;
 }

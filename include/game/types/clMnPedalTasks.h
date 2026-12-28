@@ -105,7 +105,7 @@ extern const AnimResStep kPedalAnimSteps[14];
 
 /* Animated countdown banner. */
 struct clMnPedalSprTask : clMnTaskInterface {
-    /* state: scales in, stays until _Close, scales out */
+    /* state: scales in, stays until Close, scales out */
     enum State {
         STATE_OPENING = 0,
         STATE_OPEN = 1,
@@ -129,15 +129,16 @@ struct clMnPedalSprTask : clMnTaskInterface {
     }
     clMnPedalSprTask(int type_, int layer_, int id);
     ~clMnPedalSprTask();
+    void Close();
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
 };
 
 /* The steering-wheel prompt (vtable __vt__14clMnHandleTask); built by
- * clMnHandleTask_Create, faded out by clMnHandleTask_Close. */
+ * clMnHandleTask_Create, faded out by Close. */
 struct clMnHandleTask : clMnTaskInterface {
-    /* state: scales in, stays until _Close, scales out */
+    /* state: scales in, stays until Close, scales out */
     enum State {
         STATE_OPENING = 0,
         STATE_OPEN = 1,
@@ -158,6 +159,7 @@ struct clMnHandleTask : clMnTaskInterface {
     }
     clMnHandleTask(int layer_, int id);
     ~clMnHandleTask();
+    void Close();
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
@@ -165,9 +167,7 @@ struct clMnHandleTask : clMnTaskInterface {
 
 extern "C" {
 clMnHandleTask *clMnHandleTask_Create(int layer, int id);
-void clMnHandleTask_Close(clMnHandleTask *self);
 clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id);
-void clMnPedalSprTask_Close(clMnPedalSprTask *self);
 }
 
 #endif

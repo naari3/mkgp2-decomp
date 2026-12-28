@@ -17,6 +17,7 @@ void operator delete(void *);
 #include "game/types/SpecialFaceSource.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/MapEffectFA.h"
+/* The walls that spring up on the Bowser cup's course (clKPTrap.cpp). */
 struct clKPTrap : clMapEffectParts {
     virtual ~clKPTrap();
     virtual void Update();

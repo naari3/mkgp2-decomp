@@ -14,6 +14,13 @@ extern "C" unsigned char PreloadResource(int id);
 #include "game/MemoryManager_Alloc.h"
 extern "C" int NamCam_End(void);
 
+/* The owners of this header are not std::auto_ptr. Under -sym on the inline
+ * functions of each header get a .text of their own, ordered by the first one
+ * generated, and the target has all these destructors together, in this order,
+ * behind Draw; as std::auto_ptr they move into <memory>'s .text, which the
+ * destructor of `fade` opens earlier (tried 2026-12-28, also with <memory>
+ * included last). NamCamByteHolder owns both the GX state and a byte nothing
+ * uses: the target calls one destructor for the two. */
 struct NamCamByteHolder {
     unsigned char *p;
     NamCamByteHolder(unsigned char *q) : p(q) {}

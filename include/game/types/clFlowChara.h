@@ -30,7 +30,6 @@ public:
     int selection;                  /* 0x004 */
     int state;                      /* 0x008 State */
     unsigned char pending;          /* 0x00C */
-    unsigned char padD[3];
     int frame;                      /* 0x010 */
     Sprite* sprites[13];       /* 0x014 */
     Sprite* leftArrow;         /* 0x048 */
@@ -40,7 +39,6 @@ public:
     int result;                     /* 0x060 */
     unsigned char complete;         /* 0x064 */
     unsigned char display;          /* 0x065 */
-    unsigned char pad66[2];
     int cursor;                  /* 0x068 */
     float timeLeft;               /* 0x06C */
     clCamera* owner;                /* 0x070 the 3D scene camera */

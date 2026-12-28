@@ -31,8 +31,7 @@ struct KartDriver;
 #include "game/ItemHitInline.h"
 #include "game/DrawEffectSmokeFx.h"
 
-static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -50,8 +49,7 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
     for (i = 0; i < 5; i++) {
@@ -61,9 +59,9 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-            Vec2_RotateY(&e->vel, &e->vel,
-                         BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) +
-                                                 self->rotation.y));
+            Vec2_RotateY(
+                &e->vel, &e->vel,
+                BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + self->rotation.y));
         }
     }
     e = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
@@ -75,8 +73,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
     self->state = ITEM_STATE_DONE;
 }
 
-static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP: {
         int i;
@@ -101,8 +98,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
     for (i = 0; i < 5; i++) {
@@ -120,8 +116,7 @@ static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
     self->state = ITEM_STATE_DONE;
 }
 
-void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
     float speedCap;
@@ -149,7 +144,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -169,8 +164,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -216,8 +211,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 #include "game/SpriteSlot.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_PumpShot(ItemObject *self)
-{
+void Item_Tick_PumpShot(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -282,8 +276,7 @@ static const char sNozzleJoint[] = "item_jnt26_1_joint";
 static const char sBodyJoint[] = "item_jnt25_1_joint";
 
 /* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
-static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self)
-{
+static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self) {
     float m[4][4];
     Vec jp;
     Vec tr;
@@ -296,29 +289,27 @@ static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self)
 }
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
-static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b)
-{
+static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
     a->SetGlobalScale(0.0f);
     b->SetGlobalScale(0.0f);
     a->SetEnabledTimers(self->sprite.frame);
     b->SetEnabledTimers(self->sprite.frame);
     a->Step();
     b->Step();
-    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, a->GetTotalScaleX(),
-                                   a->GetTotalScaleY(), a->GetTotalScaleZ());
-    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, b->GetTotalScaleX(),
-                                   b->GetTotalScaleY(), b->GetTotalScaleZ());
+    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, a->GetTotalScaleX(), a->GetTotalScaleY(),
+                                   a->GetTotalScaleZ());
+    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, b->GetTotalScaleX(), b->GetTotalScaleY(),
+                                   b->GetTotalScaleZ());
 }
 
-void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
-{
+void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     float joint[4][4];
     float m[4][4];
     float prev[4][4];
     float r[4][4];
     Vec pos;
     float yaw;
-    ItemObject *it;  /* also holds the burst effect below: a variable of its own allocates differently */
+    ItemObject *it; /* also holds the burst effect below: a variable of its own allocates differently */
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -359,7 +350,8 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
             yaw = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
             yaw = BuildOrientationFromYaw(yaw + sub->swing);
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
-            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone, g_pumpAimRadius);
+            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
+                                                               g_pumpAimRadius);
             if (sub->target != 0 && (KART_FLAGS(sub->target) & 0x0080000000000000ULL) != 0) {
                 sub->target = 0;
             }
@@ -461,9 +453,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     }
 }
 
-
-void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
-{
+void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     float m0[4][4];
     float m1[4][4];
     ItemObject *o;
@@ -543,8 +533,7 @@ AnimEntry g_pumpAnimB[7] = {
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 
-void Item_Tick_Pump(ItemObject *self)
-{
+void Item_Tick_Pump(ItemObject *self) {
     LauncherItemWork *sub = (LauncherItemWork *)self->work;
 
     switch (self->state) {

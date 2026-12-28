@@ -129,7 +129,7 @@ void clMnCardInfo::Reset() {}
 void clMnCardInfo::CopyName(void *dst) { wcsncpy(dst, name, 5); }
 clMnSetting::~clMnSetting() {
     JobRunner_Destroy();
-    CupRoundTable_Destroy();
+    CupRoundTable::Destroy();
     DebugPrintf("clMnSetting _dt\n");
 }
 extern "C" clMnSetting *clMnSetting_GetInstance(void) {

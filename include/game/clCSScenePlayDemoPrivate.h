@@ -3,6 +3,7 @@
 /* Declarations for clCSScenePlayDemo.cpp (the attract-mode demo race scene
  * and its DemoRace): the race globals and functions the unit uses. */
 #include "game/GameIds.h"
+#include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/clGameMain.h"
 #include "game/clEnemyParam.h"
@@ -91,8 +92,8 @@ void srand(unsigned int seed);
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
-void *memset(void *, int, unsigned long);
-void *memcpy(void *, const void *, unsigned long);
+void *memset(void *, int, size_t);
+void *memcpy(void *, const void *, size_t);
 int DVDOpen(const char *, DVDFileInfo *);
 void *OSAllocFromHeap(int heap, unsigned long size);
 int DVDLoad_WaitIfSamePage(unsigned int offset);

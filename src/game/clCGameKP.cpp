@@ -266,7 +266,7 @@ inline void CoinShell::Draw() {
 }
 
 inline void KoopaFireball::Draw() {
-    float (*proj)[4];
+    float(*proj)[4];
     int i;
     float scale;
     float alpha;
@@ -317,7 +317,9 @@ inline void BossKoopa::Draw() {
 }
 
 #include "game/types/ShotVec.h"
-inline void ShotVec::Zero() { x = y = z = 0.0f; }
+inline void ShotVec::Zero() {
+    x = y = z = 0.0f;
+}
 
 #define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_KP
@@ -393,7 +395,7 @@ static inline float (*CoinJObj_GetMtxPtr(HSD_JObj *jobj))[4] {
 }
 
 static inline void Shell_AttachToJoint(CoinShell *self) {
-    float (*jm)[4];
+    float(*jm)[4];
     float m[3][4];
 
     if (self->joint != 0) {
@@ -460,18 +462,24 @@ static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec &pos,
 }
 
 inline unsigned char CoinShell::IsReady() {
-    if (this->state == CoinShell::SHELL_HELD && this->t >= 60.0f) return 1;
+    if (this->state == CoinShell::SHELL_HELD && this->t >= 60.0f) {
+        return 1;
+    }
     return 0;
 }
 
 inline unsigned char CoinShell::IsFlying() {
-    if (this->state == CoinShell::SHELL_ROLLING) return 1;
+    if (this->state == CoinShell::SHELL_ROLLING) {
+        return 1;
+    }
     return 0;
 }
 
 static inline int CoinHitIsNear(int hit) {
     unsigned char near = 1;
-    if (!(hit == 0 || hit == 1)) near = 0;
+    if (!(hit == 0 || hit == 1)) {
+        near = 0;
+    }
     return near != 0;
 }
 
@@ -485,7 +493,9 @@ inline void CoinShell::Aim(const float *target) {
 }
 
 inline void CoinShell::UpdateAim(const float *target) {
-    if (this->state == CoinShell::SHELL_HELD) Aim(target);
+    if (this->state == CoinShell::SHELL_HELD) {
+        Aim(target);
+    }
 }
 
 inline void CoinShell::Arm(const float *target) {
@@ -503,13 +513,21 @@ inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
     Vec d;
     float dy;
     for (int i = 0; i < 64; i++) {
-        if (this->flames[i].life < 0.0f) continue;
+        if (this->flames[i].life < 0.0f) {
+            continue;
+        }
         PSVECSubtract((Vec *)&pos, &this->flames[i].pos, &d);
         d.y = 0.0f;
-        if (!(PSVECSquareMag(&d) < 400.0f)) continue;
+        if (!(PSVECSquareMag(&d) < 400.0f)) {
+            continue;
+        }
         dy = pos.y - d.y;
-        if (dy < 0.0f) dy = -dy;
-        if (dy < 5.0f) return 1;
+        if (dy < 0.0f) {
+            dy = -dy;
+        }
+        if (dy < 5.0f) {
+            return 1;
+        }
     }
     return 0;
 }
@@ -551,7 +569,6 @@ inline void CoinShell::Launch() {
         LaunchFromJoint();
     }
 }
-
 
 inline void KoopaFireball::SetActive(unsigned char on) {
     if (this->active != on) {
@@ -641,8 +658,7 @@ inline DefeatDemo::~DefeatDemo() {
 }
 
 #include "game/types/InputState.h"
-static inline InputState *input_state(void)
-{
+static inline InputState *input_state(void) {
     if (g_pInputState == 0) {
         return 0;
     }
@@ -752,7 +768,9 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
 
 inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
 
-    for (int k = 0; k < 4; k++) anims[k] = 0;
+    for (int k = 0; k < 4; k++) {
+        anims[k] = 0;
+    }
     state = KOOPA_IDLE;
     reqState = KOOPA_IDLE;
     frame = 0.0f;
@@ -989,7 +1007,7 @@ extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0
 }
 
 inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
-    float (*mtx)[4];
+    float(*mtx)[4];
     int i;
     float m[3][4];
     Vec d;
@@ -1221,9 +1239,11 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
         HSD_JObjSetScaleX(this->flash, 0.5f * s + 0.5f);
         HSD_JObjSetScaleZ(this->flash, 0.5f * s + 0.5f);
         if (this->frame < 198.0f) {
-            HSD_JObjSetScaleY(this->flash, 8.0f * Saturate_Double((this->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
+            HSD_JObjSetScaleY(this->flash,
+                              8.0f * Saturate_Double((this->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
         } else {
-            HSD_JObjSetScaleY(this->flash, 9.0f - 8.8f * Saturate_Double((this->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
+            HSD_JObjSetScaleY(this->flash,
+                              9.0f - 8.8f * Saturate_Double((this->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
         }
     }
 }
@@ -1335,9 +1355,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 break;
             case CoinShell::SHELL_HELD:
                 if (!busy) {
-                    if (shell.active->IsReady()
-                        && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF))
-                        && rival->AnimThrowShell()) {
+                    if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) &&
+                        rival->AnimThrowShell()) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
                         SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
@@ -1387,7 +1406,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 busy = 1;
             }
             if (!busy) {
-                InputState *laneInput = (InputState *)g_pInputState; /* the no-op cast keeps the target load into r3 */
+                InputState *laneInput =
+                    (InputState *)g_pInputState; /* the no-op cast keeps the target load into r3 */
                 if (SINGLETON_INSTANCE(laneInput) != 0) {
                     dir = SINGLETON_INSTANCE(laneInput)->dir;
                     if (dir == 1) {
@@ -1426,8 +1446,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         if (lane != laneTarget) {
             laneT += 1.0f;
             if (laneT < 15.0f) {
-                yaw = s_laneYaw[lane]
-                    + laneT * (s_laneYaw[laneTarget] - s_laneYaw[lane]) / 15.0f;
+                yaw = s_laneYaw[lane] + laneT * (s_laneYaw[laneTarget] - s_laneYaw[lane]) / 15.0f;
                 pos.y += 5.0f * LUT_Sin12Bit(12.0f * laneT);
             } else {
                 yaw = s_laneYaw[laneTarget];

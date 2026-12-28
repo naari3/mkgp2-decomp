@@ -11,17 +11,23 @@ extern "C" {
 struct HSD_LObj *g_sceneLights;
 
 int LObjList::ApplyForCObj() {
-    if (!this->archive) return 0;
+    if (!this->archive) {
+        return 0;
+    }
     HSD_LObjDeleteCurrentAll(0);
     for (int i = 0; i < 8; ++i) {
-        if (this->lights[i]) HSD_LObjAddCurrent(this->lights[i]);
+        if (this->lights[i]) {
+            HSD_LObjAddCurrent(this->lights[i]);
+        }
     }
     return 1;
 }
 extern "C++" LObjList::~LObjList() {
     if (archive) {
         for (int i = 0; i < 8; ++i) {
-            if (lights[i]) HSD_LObjRemoveAll(lights[i]);
+            if (lights[i]) {
+                HSD_LObjRemoveAll(lights[i]);
+            }
         }
         clRom_Release(archive);
     }
@@ -53,20 +59,26 @@ BuiltinLightDesc g_sceneDefaultLightDesc = {
 extern "C" {
 #include "sysdolphin/baselib/archive.h"
 
-static inline void LoadSeparateLights(LObjList* self) {
+static inline void LoadSeparateLights(LObjList *self) {
     int i;
     for (i = 0; i < 8; ++i) {
-        BuiltinSceneLight* entry = self->scene->lights[i];
-        if (!entry) break;
-        if (entry->desc) self->lights[i] = HSD_LObjLoadDesc(entry->desc);
+        BuiltinSceneLight *entry = self->scene->lights[i];
+        if (!entry) {
+            break;
+        }
+        if (entry->desc) {
+            self->lights[i] = HSD_LObjLoadDesc(entry->desc);
+        }
     }
 }
-static inline void LoadSceneLights(LObjList* self, unsigned char chainLights) {
+static inline void LoadSceneLights(LObjList *self, unsigned char chainLights) {
     int i;
     if (self->scene->lights) {
         if (chainLights == 1) {
-            BuiltinLightDesc* prev = self->scene->lights[0]->desc;
-            if (!prev) return;
+            BuiltinLightDesc *prev = self->scene->lights[0]->desc;
+            if (!prev) {
+                return;
+            }
             for (i = 1; self->scene->lights[i]; ++i) {
                 prev->next = self->scene->lights[i]->desc;
                 prev = self->scene->lights[i]->desc;
@@ -75,7 +87,9 @@ static inline void LoadSceneLights(LObjList* self, unsigned char chainLights) {
         } else {
             LoadSeparateLights(self);
         }
-        if (!g_sceneLights) g_sceneLights = HSD_LObjLoadDesc(&g_sceneDefaultLightDesc);
+        if (!g_sceneLights) {
+            g_sceneLights = HSD_LObjLoadDesc(&g_sceneDefaultLightDesc);
+        }
     }
 }
 
@@ -85,7 +99,7 @@ extern "C++" LObjList::LObjList(const char* path, unsigned char chainLights) {
     for (i = 0; i < 8; ++i) lights[i] = 0;
     archive = FileLoader_Open(path);
     if (archive) {
-        scene = (BuiltinSceneDesc*)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
+        scene = (BuiltinSceneDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
         LoadSceneLights(this, chainLights);
     }
 }

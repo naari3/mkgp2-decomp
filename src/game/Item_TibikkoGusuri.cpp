@@ -21,8 +21,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 
-static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -40,8 +39,7 @@ static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -55,8 +53,7 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     Vec pos;
     int i;
@@ -106,8 +103,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int collision;
 
@@ -129,7 +125,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -145,7 +141,8 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -181,9 +178,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-
-static inline void Item_Explode(ItemObject *self)
-{
+static inline void Item_Explode(ItemObject *self) {
     int i;
     DrawEffect *e;
 
@@ -191,8 +186,7 @@ static inline void Item_Explode(ItemObject *self)
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
-            Vec3_Set(&e->vel, 0.0f, 0.0f,
-                             0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->work.flags[0] = 1;
@@ -206,8 +200,7 @@ static inline void Item_Explode(ItemObject *self)
     Item_Finish(self);
 }
 
-void Item_Tick_TibikkoGusuri(ItemObject *self)
-{
+void Item_Tick_TibikkoGusuri(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -277,4 +270,3 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

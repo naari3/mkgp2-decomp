@@ -94,8 +94,7 @@ int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, 
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);
 
-int NamCam_Init(void)
-{
+int NamCam_Init(void) {
     g_namCam = (NamCam *)Alloc(sizeof(NamCam));
     g_namCam->sock.family = 2;
     g_namCam->sock.port = 0x50;
@@ -112,8 +111,7 @@ int NamCam_Init(void)
     return 1;
 }
 
-int NamCam_End(void)
-{
+int NamCam_End(void) {
     char *handle1;
     char *handle2;
     unsigned char ok;
@@ -185,8 +183,7 @@ extern "C" int NamCam_PollEnd(void)
     return 0;
 }
 
-int NamCam_PollImage(char **outData, unsigned int *outSize)
-{
+int NamCam_PollImage(char **outData, unsigned int *outSize) {
     char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";
     int n;
 
@@ -244,7 +241,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize)
             NAMCAM_CONN->sent = 0;
             NAMCAM_CONN->step++;
         case 1: {
-            NamCamTimeout tv = {0, 0};
+            NamCamTimeout tv = { 0, 0 };
             NamCamFdSet fds;
             unsigned int len;
 
@@ -298,7 +295,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize)
             NAMCAM_CONN->received = 0;
             NAMCAM_CONN->step++;
         case 1: {
-            NamCamTimeout tv = {0, 0};
+            NamCamTimeout tv = { 0, 0 };
             NamCamFdSet fds;
 
             memset(&fds, 0, sizeof(fds));
@@ -339,9 +336,8 @@ int NamCam_PollImage(char **outData, unsigned int *outSize)
                 NamCam *cam = g_namCam;
                 char *end = cam->frame + cam->sock.received;
                 if (end[-2] == -1 && end[-1] == -0x27) {
-                    for (*outData = cam->frame + 3;
-                         (*outData)[0] != '\n' || (*outData)[-1] != '\r' || (*outData)[-2] != '\n' ||
-                         (*outData)[-3] != '\r';
+                    for (*outData = cam->frame + 3; (*outData)[0] != '\n' || (*outData)[-1] != '\r' ||
+                                                    (*outData)[-2] != '\n' || (*outData)[-3] != '\r';
                          (*outData)++) {
                     }
                     (*outData)++;
@@ -379,8 +375,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize)
  *   exactly these four, in the order of a plain blocking request.
  * Nobody calls it and the linker drops it. Its body is a reconstruction; only
  * the array and the order of the four messages are evidence. */
-int NamCam_GetImageBlocking(char *buffer, int size)
-{
+int NamCam_GetImageBlocking(char *buffer, int size) {
     char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";
     int sock;
     int n;
@@ -409,10 +404,9 @@ int NamCam_GetImageBlocking(char *buffer, int size)
     return n;
 }
 
-int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
-                                  signed char type, unsigned long width, unsigned long height,
-                                  unsigned char alpha)
-{
+int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst,
+                                  unsigned char *tileU, unsigned char *tileV, signed char type,
+                                  unsigned long width, unsigned long height, unsigned char alpha) {
     THPDecHandle handle;
     unsigned char status;
     struct THPFileInfo *decodeWork; /* THPDecGetWorkSize bytes */
@@ -465,11 +459,11 @@ int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, 
 }
 
 int NamCam_LoadImage(void *imageData, void *dst, void *info) {
-    return Asset_LoadAndDecompressByType((unsigned char *)imageData, (struct THPDecDesc *)info, (unsigned char *)dst, 0, 0, 3, 0, 0, 0xFF);
+    return Asset_LoadAndDecompressByType((unsigned char *)imageData, (struct THPDecDesc *)info,
+                                         (unsigned char *)dst, 0, 0, 3, 0, 0, 0xFF);
 }
 
-void AcError_LogIfError(int sock, int result)
-{
+void AcError_LogIfError(int sock, int result) {
     switch (result) {
     case AC_MEDIACMD_ERR:
         DebugPrintf("失敗(ｴﾗｰ終了) \n");
@@ -541,7 +535,8 @@ void AcError_LogIfError(int sock, int result)
             DebugPrintf("ｿｹｯﾄが非ﾌﾞﾛｯｷﾝｸﾞﾓｰﾄﾞで、接続が完了していない \n");
             break;
         case AC_EALREADY:
-            DebugPrintf("ｿｹｯﾄが非ﾌﾞﾛｯｷﾝｸﾞﾓｰﾄﾞで動作しており、前に発行したConnect命令の動作が完了していない \n");
+            DebugPrintf(
+                "ｿｹｯﾄが非ﾌﾞﾛｯｷﾝｸﾞﾓｰﾄﾞで動作しており、前に発行したConnect命令の動作が完了していない \n");
             break;
         case AC_EACCES:
             DebugPrintf("ｿｹｯﾄがﾌﾞﾛｰﾄﾞｷｬｽﾄｱﾄﾞﾚｽに対応していないのに、相手先ｱﾄﾞﾚｽがﾌﾞﾛｰﾄﾞｷｬｽﾄｱﾄﾞﾚｽ \n");

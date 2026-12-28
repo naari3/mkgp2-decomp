@@ -21,7 +21,7 @@ short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
 
-#include "game/types/NamCamTexture.h"
+#include "game/types/GXStateSaver.h"
 
 static inline void NamCamAddCountdown(clYTaskManager<clMnTaskInterface> *list, int id, int number) {
     list->Add(new clEzNamCamCount(id, number), 0);
@@ -98,7 +98,7 @@ void NamCamImage::Draw() {
     g_namCamTexCoords[2] = u1; g_namCamTexCoords[3] = v0;
     g_namCamTexCoords[4] = u1; g_namCamTexCoords[5] = v1;
     g_namCamTexCoords[6] = u0; g_namCamTexCoords[7] = v1;
-    NamCamTexture_ctor(this->display.p);
+    ((GXStateSaver *)display.p)->Save();
     OverlayView_Setup(0);
     GXSetZCompLoc(GX_FALSE);
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
@@ -128,7 +128,7 @@ void NamCamImage::Draw() {
     NamCamPosition(xLeft, halfHeight + y); NamCamTexCoord(3);
     GXSetZCompLoc(GX_TRUE);
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
-    NamCamTexture_Restore(this->display.p);
+    ((GXStateSaver *)display.p)->Restore();
 }
 
 clEzNamCamCount::~clEzNamCamCount() {}
@@ -335,7 +335,7 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
      * the function. Forms that do not supply it: a plain, long or unsigned
      * local for the timer, an inline wrapper around the call (by value, by
      * reference, with a copy of its parameter), inline wrappers around
-     * GetInputManager or InputMgr_GetPlayer (the result goes straight on),
+     * GetInputManager or InputManager::GetPlayer (the result goes straight on),
      * a local for the manager, a second task local, the new object kept in
      * a local before Add. 12-25 (lane 1): int/long flips of the 10 names
      * the function reaches, headers included (typeclimb.py, 1024 sets): no
@@ -539,7 +539,7 @@ void clEzNamCam2::Draw() {
 }
 
 NamCamImage::NamCamImage() : ready(0),
-    display((unsigned char *)new NamCamTexture), scratch(new unsigned char) {}
+    display((unsigned char *)new GXStateSaver), scratch(new unsigned char) {}
 
 NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
     pixels = AllocArray(size);

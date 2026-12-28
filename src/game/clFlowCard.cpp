@@ -34,16 +34,15 @@
 
 #include "game/types/ResCtrl.h"
 
-/* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"
 
-/* 0x230-byte text sprite (ctor TexMgr_Init). */
 #if defined(__MWERKS__) || __cplusplus < 201103L
 typedef std::auto_ptr<Sprite> OwnedSprite;
 #else
 typedef std::unique_ptr<Sprite> OwnedSprite;
 #endif
 
+/* 0x230-byte text sprite (ctor TexMgr_Init). */
 #define TEXTMANAGER_STRINGNODE_DTOR
 #include "game/types/TextManager.h"
 #include "game/TexMgr.h"

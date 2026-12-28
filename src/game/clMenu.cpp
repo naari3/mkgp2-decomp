@@ -25,13 +25,14 @@ clMenu::clMenu(MenuEntry *menuEntries) {
     }
     this->cursor = 0;
     for (;;) {
-        if (this->entries[this->cursor].hidden == 0) break;
+        if (this->entries[this->cursor].hidden == 0) {
+            break;
+        }
         this->cursor++;
         this->cursor %= this->count;
         this->blink = 0;
     }
 }
-
 
 clMenu::~clMenu() {}
 

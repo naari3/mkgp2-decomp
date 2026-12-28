@@ -35,7 +35,6 @@
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 #include "game/SpriteHandle.h"
-extern unsigned int TextManager_Dtor[];
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

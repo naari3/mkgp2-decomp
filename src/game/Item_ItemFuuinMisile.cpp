@@ -18,9 +18,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 
-
-static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -34,8 +32,7 @@ static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub
     }
 }
 
-static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -43,13 +40,13 @@ static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
         Item_Finish(self);
     }
 }
 
-void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 
     switch (self->step) {
@@ -107,9 +104,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-
-void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int hit;
 
@@ -159,7 +154,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -183,7 +178,8 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -222,9 +218,7 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
-static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
-{
+static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
     switch (self->step) {
@@ -259,8 +253,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     Item_EaseScale(self, 0.6f);
 }
 
-void Item_Tick_ItemFuuinMisile(ItemObject *self)
-{
+void Item_Tick_ItemFuuinMisile(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -303,4 +296,3 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

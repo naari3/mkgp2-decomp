@@ -43,8 +43,7 @@ extern "C" struct clJobRunner *VSModeIntro_Ctor(void)
     return new clGameRuleSelector;
 }
 
-int clGameRuleSelector::Update()
-{
+int clGameRuleSelector::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     unsigned char pressed = pad->IsPressed(1);
 
@@ -86,12 +85,9 @@ int clGameRuleSelector::Update()
     return -2;
 }
 
-void clGameRuleSelector::Draw()
-{
-}
+void clGameRuleSelector::Draw() {}
 
-clGameRuleSelector::~clGameRuleSelector()
-{
+clGameRuleSelector::~clGameRuleSelector() {
     SetCourseParams(course, type, param3, 0);
     RaceSlot_InitSlot(7, 0, player, 1, 0);
 }

@@ -85,7 +85,6 @@ void PreviewLight_Release(void) {
         }
     }
 }
-
 }
 
 #include "game/types/operator_new.h"

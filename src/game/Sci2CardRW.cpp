@@ -45,8 +45,6 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/PlayerDataCard.h"
 #include "game/ItemAlias.h"
-struct PlayerData;
-unsigned char PlayerData_LoadFromCard(struct PlayerData *self, const void *raw, unsigned char publish);
 int Sci2Card_BuildScoreReceiptLine(int line);
 int Sci2Card_BuildTestReceiptLine(int line);
 char *Sci2Card_BuildItemGetReceiptLine(void);

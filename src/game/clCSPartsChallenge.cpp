@@ -169,7 +169,7 @@ void clCSPartsChallenge::Update() {
         }
         if ((t += 1.0f) > 300.0f || pressed) {
             if (pedal) {
-                clMnPedalSprTask_Close(pedal);
+                pedal->Close();
             }
             state++;
             t = 0.0f;
@@ -224,7 +224,7 @@ void clCSPartsChallenge::Update() {
         if ((t += 1.0f) > 600.0f || pressed) {
             clStream_fade(BGM_CHA_SYS, 5);
             if (pedal) {
-                clMnPedalSprTask_Close(pedal);
+                pedal->Close();
             }
             state++;
             t = 0.0f;

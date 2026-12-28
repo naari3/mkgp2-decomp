@@ -459,9 +459,9 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     VIWaitForRetrace(); VIWaitForRetrace();
     g_bootTimer=(BootTimer *)Alloc(4);
     while (!AmSys_IsStarted()) {
-        BootWait wait;
+        Stopwatch wait;
         wait.Start();
-        while (wait.Done() == 0) {}
+        while ((wait.ElapsedSeconds() >= SAFE) == 0) {}
         RefreshBootState();
     }
     GameBoot_Init();
@@ -546,9 +546,9 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     for (;;) {
         BootState state=*AmSys_GetInfo();
         if (state.netVer.part[0] && state.netVer.part[1]) break;
-        BootWait wait;
+        Stopwatch wait;
         wait.Start();
-        while (wait.Done() == 0) {}
+        while ((wait.ElapsedSeconds() >= SAFE) == 0) {}
         RefreshBootState();
     }
     AcSock_CloseAll(); AmSrv_LinkARequest106(); TCPConn_InitBuffers(); PCBComm_Init();
@@ -580,7 +580,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
 }
 
 /* Keep this block here: a declaration behind BootDispatcher makes the
- * compiler emit the queued destructors of BootNotice and BootWait now, which
+ * compiler emit the queued destructors of BootNotice and Stopwatch now, which
  * is where their exception tables are (docs/thread_tips.md). */
 extern "C" {
 #include "game/OSAlloc_Game.h"

@@ -34,7 +34,6 @@ struct clLiveTest : clJobRunner {
     float fraction;
 };
 
-/* --- owned .rodata 0x803993A0..0x8039979C (tools/own_data.py): the shared table --- */
 #include "game/speed_curves.h"
 
 extern "C" struct clJobRunner *clLiveTest_Create() { return new clLiveTest; }

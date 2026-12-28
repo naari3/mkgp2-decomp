@@ -5,7 +5,7 @@ struct ItemObject;
 
 /* ItemClassRow::targetPick, KartDriver::itemKind and RearTargetPicker::type:
  * which other kart the held item aims at. RearTargetPicker_Init chooses the
- * range test from it (FindRearTarget_v3 / _v2 / _v1), and a thrown item
+ * range test from it (FindMeleeTarget / FindTongueTarget / FindRangedTarget), and a thrown item
  * homes on the picked kart when the value is ITEMTARGET_RANGED (KartItem).
  * The '***' rows hold 0. */
 enum ItemTargetPick {

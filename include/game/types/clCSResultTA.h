@@ -9,6 +9,8 @@ struct clCSPartsResultStage;
 struct clCSPartsAppearGhost;
 struct SpritePairOwner;
 
+/* The time attack result board: the race time and the rank it took
+ * (clCSResultTA.cpp). */
 class clCSResultTA : public clCTaskInterface {
 public:
     /* Update's steps: the rank board, its fade out, the ghost notice, the

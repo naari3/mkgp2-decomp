@@ -21,6 +21,8 @@ struct ScreenParticle {
     float dphase;
 };
 
+/* A screen-space particle layer: three layers of 60 particles placed from
+ * screen coordinates (DemoVfx.cpp). */
 struct DemoVfx {
     clNormal3D *model;
     HSD_JObj *roots[3];

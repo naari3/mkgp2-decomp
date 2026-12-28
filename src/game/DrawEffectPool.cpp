@@ -36,27 +36,22 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
 #include "game/Cull_SphereInFrustum.h"
 
 /* Callback of an effect that only holds a model for its owner. */
-void DrawEffect_NoopUpdate(DrawEffect *self)
-{
-}
+void DrawEffect_NoopUpdate(DrawEffect *self) {}
 
-void DrawEffect_SetVariant(DrawEffect *self, unsigned char variant)
-{
+void DrawEffect_SetVariant(DrawEffect *self, unsigned char variant) {
     if (self != 0) {
         self->variant = variant;
     }
 }
 
-void DrawEffect_Free(DrawEffect *self)
-{
+void DrawEffect_Free(DrawEffect *self) {
     if (self != 0) {
         VfxSlot_Release(&self->slot);
         self->active = 0;
     }
 }
 
-DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4])
-{
+DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
     float m[4][4];
     DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
@@ -70,8 +65,7 @@ DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4])
     return e;
 }
 
-DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos)
-{
+DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
     DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
@@ -82,8 +76,7 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos)
     return e;
 }
 
-DrawEffect *DrawEffect_SpawnByType(unsigned char type)
-{
+DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
     DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
     if (e != 0) {
         e->type = type;
@@ -91,15 +84,13 @@ DrawEffect *DrawEffect_SpawnByType(unsigned char type)
     return e;
 }
 
-DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback)
-{
+DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback) {
     return DrawEffect_SpawnInline(callback);
 }
 
 /* Frustum-cull each live entry, advance its VfxSlot animation and run its
  * draw hook. */
-static inline void TickDrawEffectPool(void)
-{
+static inline void TickDrawEffectPool(void) {
     Vec view;
     int i;
 
@@ -108,7 +99,8 @@ static inline void TickDrawEffectPool(void)
             if (g_drawEffectSlots[i].slot.active & 1) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
-                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx((Vec *)&g_drawEffectSlots[i].cullCenter, &view, g_drawEffectSlots[i].cullRadius);
+                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx((Vec *)&g_drawEffectSlots[i].cullCenter,
+                                                                   &view, g_drawEffectSlots[i].cullRadius);
                 if (g_drawEffectSlots[i].inView && view.z < (-1000.0f)) {
                     g_drawEffectSlots[i].inView = 0;
                 }
@@ -126,8 +118,7 @@ static inline void TickDrawEffectPool(void)
 }
 
 /* Timed into profiler slot 26. */
-void DrawEffect_TickAndCull(void)
-{
+void DrawEffect_TickAndCull(void) {
     ScopedTimer timer(26);
     TickDrawEffectPool();
 }
@@ -152,29 +143,33 @@ extern "C" void VfxSlotMgr_Shutdown() {
 extern "C" {
 DrawEffect g_drawEffectSlots[0x200];
 }
-static inline void BuildCamera(Vec origin,const Vec &target) {
+static inline void BuildCamera(Vec origin, const Vec &target) {
     Vec rotation;
     Vec direction;
-    Vec3_Subtract_DestFirst(&direction,&target,&origin);
-    Vec3_ToYawPitch(&direction,&rotation.x,&rotation.y);
-    rotation.z=0.0f;
-    Mtx44_FromEulerXYZTrans(g_drawEffectCamera.world,origin,rotation);
-    Mtx44_Inverse_GaussJordan(g_drawEffectCamera.view,g_drawEffectCamera.world);
-    Vec3_Copy(&g_drawEffectCamera.eye,&origin);
-    Vec3_Copy(&g_drawEffectCamera.target,&target);
+    Vec3_Subtract_DestFirst(&direction, &target, &origin);
+    Vec3_ToYawPitch(&direction, &rotation.x, &rotation.y);
+    rotation.z = 0.0f;
+    Mtx44_FromEulerXYZTrans(g_drawEffectCamera.world, origin, rotation);
+    Mtx44_Inverse_GaussJordan(g_drawEffectCamera.view, g_drawEffectCamera.world);
+    Vec3_Copy(&g_drawEffectCamera.eye, &origin);
+    Vec3_Copy(&g_drawEffectCamera.target, &target);
 }
 static inline void UpdateSlots(DrawEffect *slot) {
-    int i=0;
+    int i = 0;
     do {
-        if(slot->active) {
-            if(slot->callback) slot->callback(slot);
-            Vec3_Copy(&slot->cullCenter,&slot->pos);
-            slot->cullRadius=20.0f*slot->scale;
-            if(slot->cullRadius<0.0f) slot->cullRadius=1.0f;
+        if (slot->active) {
+            if (slot->callback) {
+                slot->callback(slot);
+            }
+            Vec3_Copy(&slot->cullCenter, &slot->pos);
+            slot->cullRadius = 20.0f * slot->scale;
+            if (slot->cullRadius < 0.0f) {
+                slot->cullRadius = 1.0f;
+            }
         }
         ++i;
         ++slot;
-    } while(i<512);
+    } while (i < 512);
 }
 extern "C" void VfxSlotMgr_Update(Vec position,Vec target) {
     ScopedTimer timer(25);

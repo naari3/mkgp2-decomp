@@ -14,8 +14,7 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
 
-void KartImpactRingItem_Update(ItemObject *self)
-{
+void KartImpactRingItem_Update(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
     case ITEM_STATE_SPAWN:

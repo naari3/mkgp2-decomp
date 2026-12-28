@@ -23,9 +23,7 @@
 #include "game/ItemDispose.h"
 #include "game/types/math_fns.h"
 
-
-static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)
-{
+static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
     Item_EaseScale(self, 1.0f);
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
@@ -33,8 +31,7 @@ static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)
     }
 }
 
-static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub)
-{
+static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -48,8 +45,7 @@ static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub)
     }
 }
 
-void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
-{
+void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     float groundY;
     Vec wallN;
     Vec wallPos;
@@ -150,9 +146,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 
-
-static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub)
-{
+static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;
     DrawEffect *e;
@@ -180,8 +174,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub)
     }
 }
 
-static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub)
-{
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
     DrawEffect *e;
 
     e = DrawEffect_SpawnDirect(DebrisArray_Update);
@@ -191,8 +184,7 @@ static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub)
     Item_Finish(self);
 }
 
-void Item_Tick_BikuriHako(ItemObject *self)
-{
+void Item_Tick_BikuriHako(ItemObject *self) {
     BobItemWork *sub = (BobItemWork *)self->work;
 
     switch (self->state) {

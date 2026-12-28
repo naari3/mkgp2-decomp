@@ -39,8 +39,7 @@ extern void BombItem_TickActive(ItemObject *, BombWork *);
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their
  * constants open the unit's pool. */
-static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
-{
+static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(item, &work->anchor, &work->timers[0], 30);
@@ -55,8 +54,7 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
-{
+static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale);
@@ -65,17 +63,20 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item, &work->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item,
+                                    &work->u14.tether)) {
         Item_Finish(item);
     }
 }
 
-static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
-{
+static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        if (item->mode != 5) work->timers[0] = 10;
-        else work->timers[0] = 0;
+        if (item->mode != 5) {
+            work->timers[0] = 10;
+        } else {
+            work->timers[0] = 0;
+        }
         item->step++;
         /* fall through */
     case ITEM_STEP_RUN:
@@ -95,8 +96,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-void BombItem_TickActive(ItemObject *self, BombWork *w)
-{
+void BombItem_TickActive(ItemObject *self, BombWork *w) {
     int hit;
     int landed;
     float groundY;
@@ -147,7 +147,8 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -158,7 +159,8 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == 1) {
                 w->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                                self->position, self->velocity);
                 Item_FlyFreeFor(self, &w->timers[1], 5);
                 break;
             }
@@ -218,8 +220,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
     }
 }
 
-void BombItem_Update(ItemObject *item)
-{
+void BombItem_Update(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
     ItemObject *spawn;
     Vec joint;
@@ -272,7 +273,9 @@ void BombItem_Update(ItemObject *item)
         }
         break;
     case ITEM_STATE_DONE:
-        if (work->fx) ((ItemObject *)work->fx)->step = 1;
+        if (work->fx) {
+            ((ItemObject *)work->fx)->step = 1;
+        }
         work->fx = 0;
         Item_Dispose(item);
         return;
@@ -284,4 +287,3 @@ void BombItem_Update(ItemObject *item)
     Effect_TwoChild_Res8F_FollowItem(work->fx, joint, item->scale, item->sprite.alpha);
     ItemObject_TickTimers(work->timers);
 }
-

@@ -23,14 +23,11 @@ struct Vec;
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 
-
-static inline void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float len)
-{
+static inline void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float len) {
     Vec3_Scale((1.0f / d) * len, out, v);
 }
 
-void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
-{
+void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
     int landed;
     Vec tgt;
     Vec diff;
@@ -71,7 +68,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -155,9 +152,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         } else {
             Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
             Vec3_Set(&tgt, 0.0f, 0.0f, -3.0f);
-            {
-                Mtx44_TransformVec3(&tgt, m, tgt);
-            }
+            { Mtx44_TransformVec3(&tgt, m, tgt); }
         }
 
         Vec3_Subtract_DestFirst(&diff, &sub->items[i]->position, &tgt);
@@ -174,13 +169,12 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         }
 
         {
-            SpriteSlot_SetTransform(&sub->items[i]->sprite, sub->items[i]->position, sub->items[i]->rotation, sub->items[i]->scale);
+            SpriteSlot_SetTransform(&sub->items[i]->sprite, sub->items[i]->position, sub->items[i]->rotation,
+                                    sub->items[i]->scale);
         }
     }
 
-    if (sub->timers[1] == 0 &&
-        (sub->driver->itemBus->mask &
-         0x0000200000000000ULL) == 0) {
+    if (sub->timers[1] == 0 && (sub->driver->itemBus->mask & 0x0000200000000000ULL) == 0) {
         sub->timers[0] = 0;
     }
 
@@ -205,8 +199,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
     }
 }
 
-void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
-{
+void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
     Mtx44 m;
     int i;
 
@@ -217,7 +210,8 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             if (sub->items[i] != 0) {
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->items[i]->sprite, 1);
                 if (i != 0) {
-                    SpriteSlot_SetJointVisibilityByName(&sub->items[i]->sprite, "item_banana_head_joint", JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->items[i]->sprite, "item_banana_head_joint",
+                                                        JOBJ_HIDDEN, 1);
                 }
             }
         }
@@ -230,7 +224,8 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
         Item_HideDuringCoinJump(self, sub->driver);
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
-                JointByName_GetLocalMatrix4x3(sub->items[i]->sprite.matrix, &self->sprite, g_bananaTrainJointNames[i]);
+                JointByName_GetLocalMatrix4x3(sub->items[i]->sprite.matrix, &self->sprite,
+                                              g_bananaTrainJointNames[i]);
                 Mtx44_GetTranslation_RowMajor(&sub->items[i]->position, sub->items[i]->sprite.matrix);
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
                 sub->items[i]->sprite.animated = self->sprite.animated;
@@ -243,7 +238,8 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             for (i = 0; i < 3; i++) {
                 if (sub->items[i] != 0) {
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->items[i]->sprite, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->items[i]->sprite, "item_banana_head_joint", JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->items[i]->sprite, "item_banana_head_joint",
+                                                        JOBJ_HIDDEN, 0);
                     sub->items[i]->sprite.alpha = 1.0f;
                     Mtx_TransposeToMtx44(m, sub->items[i]->sprite.matrix);
                     sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
@@ -263,8 +259,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
     }
 }
 
-void Item_Tick_BananaTrain(ItemObject *self)
-{
+void Item_Tick_BananaTrain(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     int i;
 

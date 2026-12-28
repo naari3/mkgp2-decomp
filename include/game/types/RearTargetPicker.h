@@ -26,9 +26,9 @@ struct RearTargetPicker {
         }
         e->Reset();
     }
-    int FindRearTarget_v1(KartDriver *target, RearTarget *result);
-    int FindRearTarget_v2(KartDriver *target, RearTarget *result);
-    int FindRearTarget_v3(KartDriver *target, RearTarget *result);
+    int FindRangedTarget(KartDriver *target, RearTarget *result);
+    int FindTongueTarget(KartDriver *target, RearTarget *result);
+    int FindMeleeTarget(KartDriver *target, RearTarget *result);
 };
 
 #endif /* GAME_TYPES_REARTARGETPICKER_H */

@@ -6,11 +6,13 @@
 
 #include "game/types/ZoneVolume.h"
 
+/* The extra zone volumes of the current course (objtable/ZoneTable.cpp). */
 struct ZoneTable {
     ZoneVolume **items;
     int count;
     ZoneTable();
     ~ZoneTable();
+    /* The first zone that contains pos, or -1. */
     int FindContaining(Vec *pos);
 };
 

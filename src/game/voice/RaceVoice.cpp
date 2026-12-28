@@ -908,7 +908,7 @@ typedef struct Seg {
 #include <stdint.h>
 #endif
 
-/* RaceEntry::state: what the kart's item last did (Item.c's wall test, and
+/* RaceEntry::state: what the kart's item last did (Item.cpp's wall test, and
  * the RaceVoice_OnItem* calls the items make for each ITEMCOLL result). */
 enum RaceVoiceEvent {
     RACEVOICE_NONE = 0,
@@ -938,7 +938,6 @@ typedef struct RaceEntry {
     signed char pending; /* 0x34 */
     signed char hits; /* 0x35 */
     signed char previousRank; /* 0x36 */
-    unsigned char pad37;
     int32_t id; /* 0x38; MWCC converts its long to int in voice lookups. */
     int character; /* 0x3C */
     struct clCarObject *car; /* 0x40 */
@@ -1582,6 +1581,10 @@ int VoiceSystem_Shutdown(void) {
     return 0;
 }
 
+/* The announcer's frame (clGameSingle / clGameBattle): refreshes each kart's
+ * laps left, rank and gap to the kart ahead, runs the call for the current
+ * state (opening, laps, items, hits, goal), and plays the next queued voice
+ * when the stream is free. Returns 0 before VoiceSystem_Init, else 1. */
 int Race_PerFrameTickAndAudio(void) {
     RaceEntry *entries;
     RaceEntry *entry;

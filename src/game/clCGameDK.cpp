@@ -160,7 +160,9 @@ static inline KartDriver *NkGetRender(clCGameDK *self) {
 #include "game/JObjInline.h"
 
 static inline void NkSetCounter(IconSet *icons, int shown) {
-    if (shown > 99) shown = 99;
+    if (shown > 99) {
+        shown = 99;
+    }
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
     icons->icons[3].Clear();
@@ -174,7 +176,9 @@ static inline void NkSetCounter(IconSet *icons, int shown) {
 static inline void NkUpdateIcons(IconSet *icons) {
     int i;
     if (icons->exiting != 0) {
-        if (icons->slide >= 1.0f) return;
+        if (icons->slide >= 1.0f) {
+            return;
+        }
         icons->slide += 0.1f;
         for (i = 0; i < 8; i++) {
             icons->icons[i].Show(640.0f * icons->slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
@@ -213,7 +217,9 @@ static inline bool NkShouldHoldBrake(float accel, float brake) {
 #include "game/types/clNormal3D.h"
 
 #include "game/types/ShotVec.h"
-inline void ShotVec::Zero() { x = y = z = 0.0f; }
+inline void ShotVec::Zero() {
+    x = y = z = 0.0f;
+}
 
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
@@ -343,43 +349,41 @@ clCGameDK::clCGameDK() {
 
 #include "game/RaceGameTeardown.h"
 
-clCGameDK::~clCGameDK()
-{
-        if (g_raceSound != 0) {
-            delete g_raceSound;
-            g_raceSound = 0;
-        }
-        Frame_SetHook(0, 0);
-        delete shots;
-        delete scene;
-        delete lakitu;
-        delete goalCam;
-        delete water;
-        SetPlayerCarObject(0);
-        delete car;
-        g_raceCamera = 0;
-        if (shadow != 0) {
-            delete shadow;
-        }
-        if (lights != 0) {
-            ObjUnref(lights);
-        }
-        delete input;
-        delete icons;
-        delete hud;
-        NokoNoko_Shutdown();
-        RaceGame_ReleaseManagers();
-        SetResourceLoadingFlag(0);
-        clRom_PurgeAll();
-        delete g_drawManager;
-        g_drawManager = 0;
+clCGameDK::~clCGameDK() {
+    if (g_raceSound != 0) {
+        delete g_raceSound;
+        g_raceSound = 0;
+    }
+    Frame_SetHook(0, 0);
+    delete shots;
+    delete scene;
+    delete lakitu;
+    delete goalCam;
+    delete water;
+    SetPlayerCarObject(0);
+    delete car;
+    g_raceCamera = 0;
+    if (shadow != 0) {
+        delete shadow;
+    }
+    if (lights != 0) {
+        ObjUnref(lights);
+    }
+    delete input;
+    delete icons;
+    delete hud;
+    NokoNoko_Shutdown();
+    RaceGame_ReleaseManagers();
+    SetResourceLoadingFlag(0);
+    clRom_PurgeAll();
+    delete g_drawManager;
+    g_drawManager = 0;
 }
 
-int clCGameDK::Update()
-{
+int clCGameDK::Update() {
     clInputInterface *input;
     float accel, brake;
-    float (*mtx)[4];
+    float(*mtx)[4];
     Vec pos;
     Vec hit;
     Vec dir;
@@ -525,11 +529,13 @@ int clCGameDK::Update()
                     SetChallengeCoins(coins);
                 }
                 if (won != 0) {
-                    hud->ShowChallengeResult(1, CalcResultText(1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    hud->ShowChallengeResult(1, CalcResultText(1, 0),
+                                             Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     car->GetDriver()->ResetOnGoal();
                 } else {
-                    hud->ShowChallengeResult(0, CalcResultText(0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    hud->ShowChallengeResult(0, CalcResultText(0, 0),
+                                             Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     car->GetDriver()->ResetOnTimeout();
                 }
@@ -550,8 +556,7 @@ int clCGameDK::Update()
 
 #include "game/SceneDrawInline.h"
 
-void clCGameDK::Draw()
-{
+void clCGameDK::Draw() {
     if (active == 0) {
         return;
     }

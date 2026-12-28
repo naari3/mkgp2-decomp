@@ -23,13 +23,11 @@
 #include "game/MathInline.h"
 #include "game/ItemFinish.h"
 
-static inline void PlaySE(ItemObject *self)
-{
+static inline void PlaySE(ItemObject *self) {
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
 }
 
-static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
-{
+static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     float m2[4][4];
     Mtx_TransposeToMtx44(m2, sub->target->GetKartRootMtx());
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
@@ -37,8 +35,7 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
 
 #include "game/ItemObjectManager.h"
 
-static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -56,8 +53,7 @@ static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -71,8 +67,7 @@ static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->rotation.z = 0.785398f;
@@ -91,8 +86,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     Vec tgt = { 0.0f, 20.0f, 10.0f };
     float m[4][4];
     float l1;
@@ -120,8 +114,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
         sub->anchor.z = s * (sub->anchor.z / l1);
         yaw = Vec3_ToYaw(&sub->anchor);
         yaw2 = Vec3_ToYaw(&tgt);
-        Vec2_RotateY(&sub->anchor, &sub->anchor,
-                     (yaw2 * sub->u14.t + yaw * (1.0f - sub->u14.t)) - yaw);
+        Vec2_RotateY(&sub->anchor, &sub->anchor, (yaw2 * sub->u14.t + yaw * (1.0f - sub->u14.t)) - yaw);
         sub->anchor.y = tgt.y * sub->u14.t + sub->anchor.y * (1.0f - sub->u14.t);
         if (1.0f < sub->u14.t) {
             sub->u14.t = 1.0f;
@@ -182,8 +175,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 
-void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
 
     switch (self->subStep) {
@@ -205,7 +197,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (ItemCollision_Check(self)) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
         Item_HitOffKeepTarget(self, &sub->target);
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
@@ -221,7 +213,8 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -266,12 +259,10 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_Kamen(ItemObject *self)
-{
+void Item_Tick_Kamen(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
     Vec *cam;

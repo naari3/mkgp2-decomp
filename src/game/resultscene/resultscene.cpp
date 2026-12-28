@@ -578,12 +578,8 @@ unsigned char IsCardValid(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int)
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();
 }
-inline Sprite::Sprite(int anim, int loop, float x, float y) {
-    float scale = 1.0f;
-    Sprite_CreateWithParams(this, anim, loop, x, y, scale, scale, 0.0f, 0.0f);
-}
 inline clMessageTask::clMessageTask(int i) :
-    idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f)) {
+    idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 0.0f)) {
     message.Show(320.0f, 240.0f, 1.0f);
     if (idx % 2 == 0) {
         message.resId = 0x179f;

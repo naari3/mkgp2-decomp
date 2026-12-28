@@ -4,9 +4,6 @@
  * which the destructor clears. */
 #include "game/CupRoundTable.h"
 #include "game/types/CupRoundParams.h"
-typedef struct CupRoundTable {
-    unsigned char unused;
-} CupRoundTable;
 
 #include "game/types/mem_fns.h"
 /* C lays tentative definitions out in reverse: the pointer comes first, the
@@ -26,17 +23,17 @@ const CupRoundParams CupRoundParamTable[8][8] = {
     { { 0, 0, 0, 0 }, { 1, 0, 0, 0 }, { 0, 2, 0, 0 }, { 1, 2, 0, 1 }, { 0, 1, 1, 1 }, { 1, 1, 1, 1 }, { 0, 3, 0, 1 }, { 1, 3, 0, 1 } },
 };
 
-int CupRoundTable_GetReverse(CupRoundTable *self, int cup, int roundIndex) {
+int CupRoundTable::GetReverse(int cup, int roundIndex) {
     cup -= 1;
     return CupRoundParamTable[cup][roundIndex].reverse;
 }
 
-int CupRoundTable_GetVariant(CupRoundTable *self, int cup, int roundIndex) {
+int CupRoundTable::GetVariant(int cup, int roundIndex) {
     cup -= 1;
     return CupRoundParamTable[cup][roundIndex].variant;
 }
 
-int CupRoundTable_GetCourse(CupRoundTable *self, int cup, int roundIndex) {
+int CupRoundTable::GetCourse(int cup, int roundIndex) {
     cup -= 1;
     return CupRoundParamTable[cup][roundIndex].course;
 }
@@ -47,14 +44,14 @@ static inline void DestroyInstance(CupRoundTable *inst) {
     }
 }
 
-void CupRoundTable_Destroy(void) {
+void CupRoundTable::Destroy(void) {
     if (g_cupRoundTable != 0) {
         DestroyInstance(g_cupRoundTable);
         g_cupRoundTable = 0;
     }
 }
 
-CupRoundTable *CupRoundTable_GetInstance(void) {
+CupRoundTable *CupRoundTable::GetInstance(void) {
     if (g_cupRoundTable == 0) {
         g_cupRoundTable = &g_cupRoundTableStorage;
     }

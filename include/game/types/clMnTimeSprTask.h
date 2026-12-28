@@ -76,6 +76,8 @@ struct clMnTimeSprTask : clMnTaskInterface {
     int unused28;
     clMnTimeSprTask(int layer_, int id);
     ~clMnTimeSprTask();
+    void SetPos(float x, float y);
+    void SetTimer(int timer);
     virtual void Finish();
     virtual void Update();
     virtual void Draw();

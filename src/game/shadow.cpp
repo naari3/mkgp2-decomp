@@ -33,17 +33,14 @@ extern "C" {
 #include "sysdolphin/baselib/cobj.h"
 }
 
-
-static inline void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj)
-{
+static inline void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
     if (shadow == 0) {
         __assert("shadow.h", 0x76, "shadow");
     }
     shadow->lobj = lobj;
 }
 
-static inline void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity)
-{
+static inline void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) {
     if (shadow == 0) {
         __assert("shadow.h", 0x67, "shadow");
     }
@@ -80,9 +77,8 @@ void HSD_ShadowDeleteObject(HSD_Shadow *, void *); /* shadow.c takes an HSD_JObj
 void HSD_ShadowAddObject(HSD_Shadow *, void *); /* shadow.c takes an HSD_JObj *; clShadow::AddObject and DeleteObject hand on their void * argument (sysdolphin/baselib/shadow.h leaves these two out) */
 }
 
-clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
-    : m_shadow(0), m_lobj(lobj), m_width(width), m_height(height)
-{
+clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj) :
+    m_shadow(0), m_lobj(lobj), m_width(width), m_height(height) {
     m_shadow = HSD_ShadowAlloc();
     HSD_ShadowSetLObj(m_shadow, m_lobj);
     switch (m_lobj->flags & 3) {
@@ -112,18 +108,19 @@ clShadow::~clShadow() {
     m_shadow = 0;
 }
 
-
 void clShadow::AddObject(void *jobj) {
-    if (jobj == 0 || m_shadow == 0) return;
+    if (jobj == 0 || m_shadow == 0) {
+        return;
+    }
     HSD_ShadowAddObject(m_shadow, jobj);
 }
 
-
 void clShadow::DeleteObject(void *jobj) {
-    if (jobj == 0 || m_shadow == 0) return;
+    if (jobj == 0 || m_shadow == 0) {
+        return;
+    }
     HSD_ShadowDeleteObject(m_shadow, jobj);
 }
-
 
 void clShadow::Exec() {
     ScopedTimer timer(0x12);
@@ -135,7 +132,6 @@ void clShadow::Exec() {
     }
 }
 
-
 /* ASSUMED: "shadow" (the condition text of shadow.h's assertions) is numbered
  * between the constants of Render and the timer's 1e6 of Exec, so a function
  * that uses one of the shadow.h accessors was generated between the two and
@@ -145,7 +141,6 @@ void clShadow::SetLight(HSD_LObj *lobj) {
     m_lobj = lobj;
     HSD_ShadowSetLObj(m_shadow, lobj);
 }
-
 
 /* The body of Exec. An ordinary member defined behind it: with deferred
  * inlining it is generated first (its five constants open the file's
@@ -184,8 +179,11 @@ void clShadow::Render() {
     HSD_EndRender();
 }
 
-
 void clShadow::SetViewport(float x, float y, float z, float dx, float dy, float dz) {
-    interest.x = x; interest.y = y; interest.z = z;
-    direction.x = dx; direction.y = dy; direction.z = dz;
+    interest.x = x;
+    interest.y = y;
+    interest.z = z;
+    direction.x = dx;
+    direction.y = dy;
+    direction.z = dz;
 }

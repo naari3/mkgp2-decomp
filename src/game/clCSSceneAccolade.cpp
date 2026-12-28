@@ -226,7 +226,7 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 };
 #define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
-/* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor TextManager_Dtor). */
+/* 0x230-byte text drawer. */
 #include "game/types/TextManager.h"
 
 #include "game/types/clCSPartsPlatform.h"

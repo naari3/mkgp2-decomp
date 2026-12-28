@@ -235,7 +235,6 @@ clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 extern void ChoicePanel_Draw(ChoicePanel *p);
 
-extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 
 void ChoicePanel_Draw(ChoicePanel *o) ;
 

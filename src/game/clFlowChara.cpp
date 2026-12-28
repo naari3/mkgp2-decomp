@@ -12,7 +12,7 @@
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 
-/* Character selection constant pool, 8039AA40..8039B1F4. */
+/* .rodata 0x8039AA40..0x8039B1F4: the speed curve copy, then the tables below. */
 #include "game/speed_curves.h"
 static const int partialThresholds[13] = { 30, 1470, 1230, 150, 750, 1350, 270, 630, 990, 390, 1110, 510, 870 };
 static const int fullThresholds[13] = { 1590, 3030, 2790, 1710, 2310, 2910, 1830, 2190, 2550, 1950, 2670, 2070, 2430 };
@@ -36,7 +36,6 @@ struct HSD_JObj;
 }
 /* Declaration order below is load-bearing: it decides the register colouring of the three stat loops. */
 
-/* ------------------------------------------------------------------ */
 /* .data 0x8049AA58..0x8049ACB0 (the last 0x20 bytes are the switch table
  * the compiler generates for clFlowChara::Update). */
 struct FrameParam {
@@ -125,23 +124,13 @@ float g_charaArrowPos[13][2] = {
 
 }
 
-/* ------------------------------------------------------------------ */
-/* GetFrameIdxFromVisualIdx (0x801C3714) */
-
-/* ------------------------------------------------------------------ */
-/* SetFrameSprite (0x801C37E8): (re)create one frame sprite of clFlowChara. */
 #include "game/types/Sprite.h"
-
-/* ------------------------------------------------------------------ */
-/* HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
-
 #include "game/types/InputState.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 }
 
-/* ------------------------------------------------------------------ */
 extern "C" {
 
 #include "game/clGame.h"
@@ -151,19 +140,11 @@ extern "C" {
 }
 
 #include "game/types/clFlowProcess.h"
-
 #include "game/types/ResCtrl.h"
-
 #include "game/types/TextManager.h"
-
 #include "game/types/clCamera.h"
-
 #include "game/types/LObjList.h"
 
-/* ------------------------------------------------------------------ */
-
-/* ------------------------------------------------------------------ */
-/* clFlowChara::Update (0x801C3D48) */
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
@@ -171,11 +152,9 @@ extern "C" {
 #include "game/types/clNormal3D.h"
 #include "game/types/clCSOrgKartModel.h"
 #include "game/types/HSD_JObj.h"
-
 #include "game/clRom.h"
 extern "C" {
 #include "game/types/mtx_fns.h"
-
 #include "game/clCSOrgKartModel.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -199,15 +178,9 @@ static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
     return &joint->mtx;
 }
 
-/* ------------------------------------------------------------------ */
-/* The clFlowChara destructor (0x801C4CA4): character select flow teardown. */
-
 #include "game/types/VObj.h"
 #include "game/MenuInput.h"
-/* clFlowChara as its destructor sees it: arrowsAndStats are leftArrow,
- * rightArrow and stats[3]. */
 
-/* ------------------------------------------------------------------ */
 /* -inline deferred: the definitions below come in reverse address order. */
 extern "C" {
 extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self);
@@ -762,6 +735,7 @@ void clFlowChara::Draw() {
     }
 }
 
+/* The confirm press: picks the next flow state. */
 int clFlowChara::HandleConfirm() {
     InputState *input;
     PlayerData *pd;
@@ -812,6 +786,7 @@ int clFlowChara::HandleConfirm() {
     return this->result;
 }
 
+/* (Re)creates one frame sprite. */
 void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     if (index >= 0) {
         g_charaFrameParams[slot].index = index;

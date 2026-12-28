@@ -64,7 +64,7 @@ struct ResCtrl {
     }
     unsigned char IsOnScreen();
     void Reset();
-    void Draw(int layer); /* inline in game/ChoicePanelInline.h: SpriteHandle_DrawOnce(this, layer) */
+    void Draw(int layer); /* inline in game/ChoicePanelInline.h: DrawOnce(layer) */
     int CreateHandle(int layer);
     unsigned char DrawOnce(int layer);
     int CreateHandleEx(int type, unsigned char keep);

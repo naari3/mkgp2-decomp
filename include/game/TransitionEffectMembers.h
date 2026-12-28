@@ -27,12 +27,6 @@ template <class T> struct TransitionEmptyMember {
     ~TransitionEmptyMember() {}
 };
 
-template <class T> struct TransitionRenderState {
-    unsigned char opaque[0x4C];
-    TransitionRenderState() { NamCamTexture_ctor(this); }
-    ~TransitionRenderState() {}
-};
-
 } /* extern "C++" */
 
 #endif

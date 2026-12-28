@@ -185,7 +185,7 @@ clEFacePolyEffect::~clEFacePolyEffect() {}
 
 void clEFacePolyEffect::Start(int item) {
     Clear();
-    switch (EnemyItemTable_GetPosture(EnemyItemTable_Get(), item)) {
+    switch (EnemyItemTable::Get()->GetPosture(item)) {
     case POSTURE_NORMAL:
         type = TYPE_NONE;
         break;

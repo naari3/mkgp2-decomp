@@ -84,8 +84,7 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
 /* The Biribiri land (electric gates) mini-game. */
 #include "game/types/clCGamePC.h"
 
-static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
-{
+static inline void BiribiriDrawObstacles(BiribiriObstacles *obs) {
     unsigned int i;
 
     for (i = 0; i < 9; i++) {
@@ -156,8 +155,7 @@ Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
 }
 
-static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec *pos)
-{
+static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec *pos) {
     unsigned int i;
     Vec d;
 
@@ -197,8 +195,7 @@ struct BLGoalLine {
     }
 };
 
-static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos)
-{
+static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos) {
     Vec d;
 
     PSVECSubtract(pos, &goal->a, &d);
@@ -213,10 +210,9 @@ extern "C" {
  * its first user, clCGamePC::Update, while its two local initialisers are
  * written here, where it is parsed: ahead of the class names in .rodata. */
 
-inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
-{
-    Vec nearest = {0.0f, 0.0f, 0.0f};
-    Vec camera = {0.0f, 0.0f, 0.0f};
+inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
+    Vec nearest = { 0.0f, 0.0f, 0.0f };
+    Vec camera = { 0.0f, 0.0f, 0.0f };
     Vec d;
     float best = -1.0f;
     float dist;
@@ -284,11 +280,12 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
  * Draw, the first function generated: "clCGame", the one name short enough
  * for .sdata2, is the first object of the unit's pool (0x806D7318), ahead
  * of Draw's 0x806D7320. */
-static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_cast<clCGamePC *>(p); }
+static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
+    return dynamic_cast<clCGamePC *>(p);
+}
 #include "game/SceneDrawInline.h"
 
-void clCGamePC::Draw()
-{
+void clCGamePC::Draw() {
 
     if (this->visible == 0) {
         return;
@@ -312,8 +309,7 @@ void clCGamePC::Draw()
     ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }
-int clCGamePC::Update()
-{
+int clCGamePC::Update() {
     clInputInterface *input;
 
     if (this->visible == 0) {
@@ -348,7 +344,7 @@ int clCGamePC::Update()
     BiribiriLand_UpdateObstacles(this->obstacles);
     if (this->finished == 0) {
         Vec pos;
-        float (*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
+        float(*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
         pos.x = mtx[0][3];
         pos.y = mtx[1][3];
         pos.z = mtx[2][3];
@@ -360,7 +356,8 @@ int clCGamePC::Update()
             info.position.y = pos.y;
             info.position.z = pos.z;
             info.kind = 8;
-            this->car->HandleObstacleHit((ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
+            this->car->HandleObstacleHit(
+                (ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
         }
         if (BiribiriCheckGoal(this->goal, &pos)) {
             this->success = 1;
@@ -441,45 +438,43 @@ struct BiribiriCarVirtual {
     virtual void key();
     virtual ~BiribiriCarVirtual();
 };
-static inline int BiribiriRefDec(BiribiriLight *obj)
-{
+static inline int BiribiriRefDec(BiribiriLight *obj) {
     unsigned char unreferenced;
-    if ((unreferenced = (obj->references == (unsigned short)0xFFFF)))
+    if ((unreferenced = (obj->references == (unsigned short)0xFFFF))) {
         return unreferenced;
+    }
     return obj->references-- == 0;
 }
-static inline void BiribiriLightDelete(BiribiriLight *obj)
-{
+static inline void BiribiriLightDelete(BiribiriLight *obj) {
     if (obj) {
         obj->info->release(obj);
         obj->info->destroy(obj);
     }
 }
-static inline void BiribiriLightUnref(BiribiriLight *obj)
-{
-    if (obj && BiribiriRefDec(obj))
+static inline void BiribiriLightUnref(BiribiriLight *obj) {
+    if (obj && BiribiriRefDec(obj)) {
         BiribiriLightDelete(obj);
+    }
 }
-static inline void BiribiriCameraRelease(clShadow *camera)
-{
-    if (camera)
+static inline void BiribiriCameraRelease(clShadow *camera) {
+    if (camera) {
         delete camera;
+    }
 }
 
-static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles)
-{
+static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
     if (obstacles) {
         int i;
-        for (i = 0; i < 7; i++)
+        for (i = 0; i < 7; i++) {
             delete obstacles->model[i];
+        }
         MemoryManager_TimedFree(obstacles);
     }
 }
 
 #include "game/RaceGameTeardown.h"
 
-clCGamePC::~clCGamePC()
-{
+clCGamePC::~clCGamePC() {
     {
         if (g_raceSound) {
             delete g_raceSound;
@@ -493,13 +488,15 @@ clCGamePC::~clCGamePC()
         delete this->car;
         g_raceCamera = 0;
         BiribiriCameraRelease(this->shadow);
-        if (this->lights)
+        if (this->lights) {
             BiribiriLightUnref(this->lights);
+        }
         delete this->environment;
         delete this->hud;
         BiribiriDestroyObstacles(this->obstacles);
-        if (this->goal)
+        if (this->goal) {
             MemoryManager_TimedFree(this->goal);
+        }
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
@@ -590,8 +587,8 @@ clCGamePC::clCGamePC() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
-                          GetCourseStartYaw(), 0, 0, 1, 3, 0, 0);
+    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), 0, 0, 1, 3,
+                          0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();

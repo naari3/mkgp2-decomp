@@ -53,6 +53,7 @@ enum Sci2CardCmd {
     SCI2CMD_CLEANING = 0xB0     /* SendCmdCleaning */
 };
 
+/* The card reader link on the Triforce SCI2 port (Sci2Card.cpp). */
 typedef struct Sci2Card {
     Sci2Card();
     void AllocAndOpenSci2();

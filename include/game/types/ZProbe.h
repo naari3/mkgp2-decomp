@@ -10,6 +10,8 @@
 #include <dolphin/types.h>
 #include "game/MemoryManager_Alloc.h"
 
+/* Screen points whose depth is read back after each frame
+ * (zprobe/ZProbe.cpp). */
 typedef struct ZProbe {
     unsigned char active;
     unsigned short x;

@@ -27,9 +27,7 @@
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 
-
-static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
 
@@ -37,8 +35,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
-            Vec3_Set(&e->vel, 0.0f, 0.0f,
-                             0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
             Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e->work.flags[0] = 1;
@@ -53,8 +50,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
     Item_Finish(self);
 }
 
-static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
     switch (self->step) {
@@ -77,8 +73,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
     Item_EaseScale(self, 2.0f);
 }
 
-static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -92,8 +87,7 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     int collision;
 
     switch (self->subStep) {
@@ -116,7 +110,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -132,7 +126,8 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -167,9 +162,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
-
-void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
 
@@ -223,8 +216,7 @@ struct DrawEffect;
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 
     switch (self->step) {
@@ -246,18 +238,15 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
     Item_Explode(self, sub);
 }
 
-static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {
     Item_Explode(self, sub);
 }
 
-void Item_Tick_HigeMissile(ItemObject *self)
-{
+void Item_Tick_HigeMissile(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
     Mtx34 m34;
@@ -317,4 +306,3 @@ void Item_Tick_HigeMissile(ItemObject *self)
     }
     ItemObject_TickTimers(sub->timers);
 }
-

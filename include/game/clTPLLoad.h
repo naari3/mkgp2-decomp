@@ -7,8 +7,6 @@
 
 extern "C" {
 
-void NamCamTexture_Restore(void *);
-void NamCamTexture_ctor(void *);
 void OverlayView_Setup(unsigned int mode);
 
 }

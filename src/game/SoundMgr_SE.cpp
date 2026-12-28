@@ -3,8 +3,7 @@
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/SoundMgr_SE.h"
 
-void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
-{
+void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel) {
     if (id != 0) {
         if (id == 0xbf) {
             RaceSound_CountDuckLoopBF(0);
@@ -21,8 +20,7 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
  * 0xBF are "no sound". */
 #include "game/types/Vec.h"
 
-void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
-{
+void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel) {
     if (id != 0 && id != 0xbf) {
         if (channel > 0) {
             id |= (channel & 0xf) << 27;
@@ -46,9 +44,7 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
 
 #include "game/DrawEffectPool.h"
 
-
-void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch)
-{
+void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Vec local;
     float volume;
     float pan_x;
@@ -97,12 +93,10 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch)
     SoundMgr_SetSurround(se, pan_z);
 }
 
-
 /* Index of the first of the 8 channels on which the SE id is not playing,
  * or -1 if it plays on all of them (or id is 0). */
 
-int SoundMgr_CountActiveSEInstances(unsigned int id)
-{
+int SoundMgr_CountActiveSEInstances(unsigned int id) {
     int i;
 
     if (id == 0) {

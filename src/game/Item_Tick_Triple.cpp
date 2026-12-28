@@ -7,8 +7,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_Triple(ItemObject *self)
-{
+void Item_Tick_Triple(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
     case ITEM_STATE_SPAWN:

@@ -11,8 +11,7 @@
  * defined ahead of WanwanItem_TickActive: they are generated (and their
  * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
 
-static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work)
-{
+static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -24,37 +23,33 @@ static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self, &work->u14.tether) != 0) {
+    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &work->u14.tether) != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
 
-static void FadeAlpha(ItemObject *self)
-{
+static void FadeAlpha(ItemObject *self) {
     self->sprite.alpha = self->sprite.alpha - 0.05f;
 }
 
-static void Fall(ItemObject *self)
-{
+static void Fall(ItemObject *self) {
     float gravity = -0.2f;
 
     self->velocity.y = self->velocity.y + gravity;
 }
 
-static float TipForward(float x)
-{
+static float TipForward(float x) {
     return BuildOrientationFromYaw(x - 0.10471973f);
 }
 
-static void Slow(ItemObject *self)
-{
+static void Slow(ItemObject *self) {
     Item_EaseScale(self, 1.5f);
 }
 
-static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
-{
+static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
 
     switch (self->step) {
@@ -92,10 +87,12 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
         self->rotation.x = TipForward(self->rotation.x);
         break;
     case 9:
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+        self->rotation.x =
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
         break;
     case 5:
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+        self->rotation.x =
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
         break;
     }
     Slow(self);
@@ -122,8 +119,7 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work)
  * the run. Hitting a
  * kart, being hit, a wall, the last landing or falling off ends the run:
  * the item moves to ITEM_STATE_REACT with a mode saying which. */
-void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
-{
+void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     Vec probes[2];
     Vec hitPos;
     Vec hitNormal;
@@ -197,7 +193,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             work->timers[2] = 0;
             work->timers[3] = 0;
             work->u14.angle = Vec3_ToYaw(&self->velocity);
-            work->u18.f = 0.0f;  /* blend toward the probed heading */
+            work->u18.f = 0.0f; /* blend toward the probed heading */
             self->subStep++;
             /* fall through */
         case 1:
@@ -219,7 +215,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, 0.087266445f);
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
+        self->rotation.x =
+            AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);
         Item_EaseScale(self, 1.5f);
         if (self->sprite.anim == 1 && self->sprite.state == 1) {
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
@@ -277,7 +274,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                     work->u18.f = 1.0f;
                 }
                 Vec2_RotateY(&self->velocity, &self->velocity,
-                             work->u18.f * BuildOrientationFromYaw(work->u14.angle - Vec3_ToYaw(&self->velocity)));
+                             work->u18.f *
+                                 BuildOrientationFromYaw(work->u14.angle - Vec3_ToYaw(&self->velocity)));
             } else {
                 work->u18.f = 0.0f;
             }
@@ -285,7 +283,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             /* fall through */
         case 2:
             if (hit == 2) {
@@ -303,7 +302,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         case 3:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
             work->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             work->u14.angle = self->rotation.y;
             work->timers[1] = 30;
@@ -366,10 +366,12 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 SoundMgr_PlaySE_Positional(0xb5, self->position, 0);
                 DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                 if (self->subStep != 3) {
-                    Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle, Vec3_Magnitude_Wrapper(&self->velocity), (-0.26179934f));
+                    Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,
+                                                   Vec3_Magnitude_Wrapper(&self->velocity), (-0.26179934f));
                     return;
                 }
-                Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity), Vec3_Magnitude_Wrapper(&self->velocity), (-0.5235987f));
+                Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
+                                               Vec3_Magnitude_Wrapper(&self->velocity), (-0.5235987f));
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
                 self->state = ITEM_STATE_REACT;
@@ -390,8 +392,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
 
 #include "game/ItemTicks.h"
 
-void WanwanItem_Tick(ItemObject *self)
-{
+void WanwanItem_Tick(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
@@ -445,4 +446,3 @@ void WanwanItem_Tick(ItemObject *self)
         work->timers[3]--;
     }
 }
-

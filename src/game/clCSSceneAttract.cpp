@@ -779,7 +779,7 @@ public:
 
 #include "game/types/Sprite.h"
 
-#include "game/types/NamCamTexture.h"
+#include "game/types/GXStateSaver.h"
 
 /* The Nintendo logo page (at_sp_nintendo_j.tpl, e_at_sp_nintendo.tpl in
  * English), on white. */
@@ -811,7 +811,7 @@ public:
     char padD[3];
     TEXPalette *palette;
     GXTexObj texObj;
-    NamCamTexture tex;
+    GXStateSaver tex;
 };
 
 /* The Namco logo page (at_sp_namco.tpl, e_at_sp_namco.tpl in English). */
@@ -839,7 +839,7 @@ public:
     char padD[3];
     TEXPalette *palette;
     GXTexObj texObj;
-    NamCamTexture tex;
+    GXStateSaver tex;
 };
 
 /* The ranking page of one cup (the scene steps through the six). */
@@ -1932,7 +1932,7 @@ inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
 
-    NamCamTexture_ctor(&tex);
+    tex.Save();
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
     GXSetZMode(0, GX_ALWAYS, 1);
     GXSetZCompLoc(0);
@@ -1980,7 +1980,7 @@ inline void clCSPartsNintendo::Draw() {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    NamCamTexture_Restore(&tex);
+    tex.Restore();
 }
 inline unsigned char clCSPartsNintendo::IsDone() {
     return state == STATE_DONE;
@@ -2014,7 +2014,7 @@ inline void clCSPartsNamco::Draw() {
     float proj[4][4];
     float view[3][4];
 
-    NamCamTexture_ctor(&tex);
+    tex.Save();
     DrawColoredQuad(0xFF, 0xFF, 0xFF, 0xFF, 0.0f, 0.0f, 640.0f, 480.0f);
     GXSetZMode(0, GX_ALWAYS, 1);
     GXSetZCompLoc(0);
@@ -2062,7 +2062,7 @@ inline void clCSPartsNamco::Draw() {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    NamCamTexture_ctor(&tex);
+    tex.Save();
 }
 inline unsigned char clCSPartsNamco::IsDone() {
     return state == STATE_DONE;

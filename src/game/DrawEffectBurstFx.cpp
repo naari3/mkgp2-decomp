@@ -15,8 +15,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self);
 void DrawEffect_SmokePuff_Update(DrawEffect *self);
 void DrawEffect_SparkDescend_Update(DrawEffect *self);
 
-void DrawEffect_Splatter_Update(DrawEffect *self)
-{
+void DrawEffect_Splatter_Update(DrawEffect *self) {
     DrawEffect *e;
     float base = 0.0f;
     float yaw;
@@ -42,8 +41,7 @@ void DrawEffect_Splatter_Update(DrawEffect *self)
     DrawEffect_Free(self);
 }
 
-void DrawEffect_SparkDescend_Update(DrawEffect *self)
-{
+void DrawEffect_SparkDescend_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -75,8 +73,7 @@ void DrawEffect_SparkDescend_Update(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_SmokePuff_Update(DrawEffect *self)
-{
+void DrawEffect_SmokePuff_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -105,8 +102,7 @@ void DrawEffect_SmokePuff_Update(DrawEffect *self)
  * (spawned on the first tick) and keeps each one pushed a fixed distance
  * from the parent along the camera->parent direction. */
 
-void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
-{
+void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     float dist[2] = { 6.0f, -6.0f };
     float alpha[2] = { 0.5f, 0.1f };
@@ -140,8 +136,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     }
 }
 
-void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self)
-{
+void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self) {
     DrawEffect *e;
 
     switch (self->state) {
@@ -170,8 +165,7 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self)
  * (resource 0x12) with a random roll. It fades in over 15 frames, then
  * keeps growing and fades out once its timer runs down. */
 
-void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
-{
+void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self) {
     switch (self->state) {
     case 0:
         VfxSlot_BindResourceEx(&self->slot, 0x12, 0);
@@ -201,9 +195,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
     }
 
     self->scale = 8.0f * (2.0f * (self->work.scaled.base * self->work.scaled.grow));
-    {
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-    }
+    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
     {
         float w = 3.0f * self->scale;
         VfxSlot_SetScaleVec3(&self->slot, w, self->scale, w);
@@ -211,8 +203,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
-{
+void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -241,8 +232,7 @@ void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
  * (resource 0x87 or 0x88) with random spin rates. It bobs by |f(yaw)|,
  * lives 120 frames and then fades out. */
 
-void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
-{
+void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
@@ -272,18 +262,13 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self)
     self->rot.y = BuildOrientationFromYaw(self->rot.y + self->work.spin.y);
     self->vel.y = -0.2f * FAbs_FloatAsDouble((float)cos(self->rot.x)) + (-0.05f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-    {
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-    }
-    {
-        VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot);
-    }
+    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
+    { VfxSlot_SetRotationXYZFromVec(&self->slot, self->rot); }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimer((unsigned int *)(&self->work.timers[0]));
 }
 
-void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
-{
+void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self) {
     DrawEffect *e;
 
     switch (self->state) {
@@ -321,8 +306,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
  * small long-lived puff; other variants are large, grow slowly and fade
  * in to half opacity. */
 
-void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
-{
+void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
@@ -369,9 +353,7 @@ void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
 
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.sparkle.base * self->work.sparkle.grow;
-    {
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-    }
+    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
 }

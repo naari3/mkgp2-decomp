@@ -36,8 +36,7 @@ RawButtonMap kRawGameMap_Raw0[5] = {
 };
 
 /* Default analog calibration values. */
-void clInputJAMMA::Initialize()
-{
+void clInputJAMMA::Initialize() {
     JvsInput_ClearBuffers();
     g_steeringCenterRaw = 0x7724;
     g_steeringMaxRange = 0x5000;
@@ -52,10 +51,11 @@ void clInputJAMMA::Initialize()
 
 void clInputJAMMA::Finalize() {}
 
-void clInputJAMMA::Tick() { JvsInput_Poll(); }
+void clInputJAMMA::Tick() {
+    JvsInput_Poll();
+}
 
-clInputJAMMA::clInputJAMMA(int port)
-{
+clInputJAMMA::clInputJAMMA(int port) {
     mPort = port;
     mPressed = 0;
     mHeld = 0;
@@ -69,8 +69,7 @@ clInputJAMMA::clInputJAMMA(int port)
 
 clInputJAMMA::~clInputJAMMA() {}
 
-void clInputJAMMA::SetSteeringCalibration(int raw)
-{
+void clInputJAMMA::SetSteeringCalibration(int raw) {
     int range = 0x5000;
     g_steeringCenterRaw = raw;
     if (raw > raw + 0x5000) {
@@ -80,22 +79,19 @@ void clInputJAMMA::SetSteeringCalibration(int raw)
     DebugPrintf("clInputJAMMA::AX %d %d\n", raw, range);
 }
 
-void clInputJAMMA::SetAccelCalibration(int raw)
-{
+void clInputJAMMA::SetAccelCalibration(int raw) {
     g_accelCenterRaw = raw + 0x800;
     g_accelRange = 0x4000;
     DebugPrintf("clInputJAMMA::R %d %d\n", g_accelCenterRaw, 0x4000);
 }
 
-void clInputJAMMA::SetBrakeCalibration(int raw)
-{
+void clInputJAMMA::SetBrakeCalibration(int raw) {
     g_brakeCenterRaw = raw + 0x800;
     g_brakeRange = 0x4000;
     DebugPrintf("clInputJAMMA::L %d %d\n", g_brakeCenterRaw, 0x4000);
 }
 
-void clInputJAMMA::Read()
-{
+void clInputJAMMA::Read() {
     unsigned int bits;
     unsigned short op;
     int d;
@@ -201,10 +197,24 @@ void clInputJAMMA::Read()
     mHeld = bits;
 }
 
-float clInputJAMMA::GetSteering() { return mSteering; }
-float clInputJAMMA::GetAccelerator() { return mAccelerator; }
-float clInputJAMMA::GetBrake() { return mBrake; }
-unsigned char clInputJAMMA::IsPressed(unsigned int mask) { return (mask & mPressed) != 0; }
-unsigned char clInputJAMMA::IsHeld(unsigned int mask) { return (mask & mHeld) != 0; }
-unsigned int clInputJAMMA::GetPressed(unsigned int mask) { return mPressed & mask; }
-unsigned int clInputJAMMA::GetHeld(unsigned int mask) { return mHeld & mask; }
+float clInputJAMMA::GetSteering() {
+    return mSteering;
+}
+float clInputJAMMA::GetAccelerator() {
+    return mAccelerator;
+}
+float clInputJAMMA::GetBrake() {
+    return mBrake;
+}
+unsigned char clInputJAMMA::IsPressed(unsigned int mask) {
+    return (mask & mPressed) != 0;
+}
+unsigned char clInputJAMMA::IsHeld(unsigned int mask) {
+    return (mask & mHeld) != 0;
+}
+unsigned int clInputJAMMA::GetPressed(unsigned int mask) {
+    return mPressed & mask;
+}
+unsigned int clInputJAMMA::GetHeld(unsigned int mask) {
+    return mHeld & mask;
+}

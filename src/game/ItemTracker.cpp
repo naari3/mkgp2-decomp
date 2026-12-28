@@ -8,7 +8,6 @@
 #include "game/RaceContext.h"
 #include "game/ItemTracker.h"
 
-
 KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
     int slot;
 
@@ -82,12 +81,12 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     }
     switch (self->kind) {
     case ITEM_TERESA:
-        self->common.contactSlot = RaceContextSlot_AllocItem(
-            GetRaceContextPtr(), 0xE, self, self->common.ownerSlot, self->common.driver);
+        self->common.contactSlot = RaceContextSlot_AllocItem(GetRaceContextPtr(), 0xE, self,
+                                                             self->common.ownerSlot, self->common.driver);
         break;
     default:
-        self->common.contactSlot = RaceContextSlot_AllocItem(
-            GetRaceContextPtr(), 0xD, self, self->common.ownerSlot, self->common.driver);
+        self->common.contactSlot = RaceContextSlot_AllocItem(GetRaceContextPtr(), 0xD, self,
+                                                             self->common.ownerSlot, self->common.driver);
         break;
     }
     slot = self->common.contactSlot;
@@ -140,26 +139,20 @@ float *ItemObject_GetPositionPtr(ItemObject *item) {
     return 0;
 }
 
-
-
-void ItemObject_WritePositionTo(ItemObject *item, Vec position)
-{
+void ItemObject_WritePositionTo(ItemObject *item, Vec position) {
     if (item != 0) {
         Vec3_Copy(&item->position, &position);
     }
 }
 
-void ItemObject_SetDirection(ItemObject *item, Vec direction)
-{
+void ItemObject_SetDirection(ItemObject *item, Vec direction) {
     if (item != 0) {
         Vec3_Copy(&item->common.dir, &direction);
     }
 }
 
-
 /* Item kinds interpret this launch state as armed or pending release. */
-void ItemObject_SetLaunch(ItemObject *item, int value)
-{
+void ItemObject_SetLaunch(ItemObject *item, int value) {
     if (item == 0) {
         return;
     }

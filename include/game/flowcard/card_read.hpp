@@ -87,7 +87,7 @@ inline void CardRead::TickCleaning() {
             this->timeLeft = -1.0f;
         }
         if (press == 1) {
-            SetRumbleMode(0, 1, 1);
+            SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
     } else {
         ChoicePanel_Update(this->panel.p, 0, 0);

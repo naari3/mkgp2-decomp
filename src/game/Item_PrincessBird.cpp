@@ -23,9 +23,7 @@
 #include "game/ItemFinish.h"
 #include "game/SoundMgr_SE.h"
 
-
-static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 1);
@@ -40,8 +38,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 1);
@@ -55,8 +52,7 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
     }
 }
 
-void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
     int i;
     DrawEffect *e;
@@ -122,9 +118,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-
-void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int hit;
 
@@ -184,7 +178,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -207,7 +201,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -238,8 +233,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) &&
-            self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) && self->subStep == 2) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -250,9 +244,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
-void Item_Tick_PrincessBird(ItemObject *self)
-{
+void Item_Tick_PrincessBird(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -297,4 +289,3 @@ void Item_Tick_PrincessBird(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

@@ -18,8 +18,7 @@
 
 #include <dolphin/mtx.h>
 
-static inline void Vec3_NormalizeInline(Vec *out, Vec v)
-{
+static inline void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
     if (0.0001f < mag) {
         out->x = v.x / mag;
@@ -32,19 +31,16 @@ static inline void Vec3_NormalizeInline(Vec *out, Vec v)
     }
 }
 
-static inline void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b)
-{
+static inline void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b) {
     PSVECScale(n, out, 2.0f);
     PSVECScale(out, out, a.z * b.z + (a.x * b.x + a.y * b.y));
 }
 
-static inline float Vec3_Length(const Vec *v)
-{
+static inline float Vec3_Length(const Vec *v) {
     return PSVECMag(v);
 }
 
-static inline float Angle_Abs(float a)
-{
+static inline float Angle_Abs(float a) {
     return a < 0.0f ? -a : a;
 }
 
@@ -55,8 +51,7 @@ static inline float Angle_Abs(float a)
 
 /* The three rotation matrices. The sines and cosines go in this order. */
 
-static inline void C7_FillX(float rotation[4][4], float angle)
-{
+static inline void C7_FillX(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -67,8 +62,7 @@ static inline void C7_FillX(float rotation[4][4], float angle)
     rotation[2][2] = cosine;
 }
 
-static inline void C7_FillY(float rotation[4][4], float angle)
-{
+static inline void C7_FillY(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -79,8 +73,7 @@ static inline void C7_FillY(float rotation[4][4], float angle)
     rotation[0][0] = cosine;
 }
 
-static inline void C7_FillZ(float rotation[4][4], float angle)
-{
+static inline void C7_FillZ(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -91,9 +84,7 @@ static inline void C7_FillZ(float rotation[4][4], float angle)
     rotation[1][1] = cosine;
 }
 
-
-static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4])
-{
+static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4]) {
     PSMTX44Identity(dst);
     dst[0][0] = src[0][0];
     dst[0][1] = src[1][0];
@@ -109,8 +100,7 @@ static inline void Mtx_TransposeToMtx44_Inline(float dst[4][4], float src[3][4])
     dst[3][2] = src[2][3];
 }
 
-static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v)
-{
+static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v) {
     out->x = m[3][0] + (v.z * m[2][0] + (v.x * m[0][0] + v.y * m[1][0]));
     out->y = m[3][1] + (v.z * m[2][1] + (v.x * m[0][1] + v.y * m[1][1]));
     out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
@@ -119,8 +109,7 @@ static inline void Mtx44_Xform(Vec *out, float m[4][4], Vec v)
 /* Measure the transformed +Z vector after removing the matrix translation. */
 
 /* The source matrix is not const: GC/2.6 gives a pointer to const its own alias set and schedules the loads differently. */
-static inline void Mtx44_CopyInline(float out[4][4], float in[4][4])
-{
+static inline void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[0][0] = in[0][0];
     out[0][1] = in[0][1];
     out[0][2] = in[0][2];
@@ -139,8 +128,7 @@ static inline void Mtx44_CopyInline(float out[4][4], float in[4][4])
     out[3][3] = in[3][3];
 }
 
-static inline void GetAngles(const Vec *d, float *pitch, float *yaw)
-{
+static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
     float h = MathInline_sqrtf(d->x * d->x + d->z * d->z);
     float ny = -d->y;
     *yaw = atan2(d->x, d->z);
@@ -159,8 +147,7 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw)
         b = t;      \
     }
 
-static inline float Lerp1(float a, float b, float t)
-{
+static inline float Lerp1(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 
@@ -171,20 +158,17 @@ static inline float Lerp1(float a, float b, float t)
 
 /* Uniform random float in [0, max). */
 
-float Rand_RangeFloatMax(float max)
-{
+float Rand_RangeFloatMax(float max) {
     return max * ((float)Rand15() / 32767.0f);
 }
 
 /* Uniform random float in [min, max). */
 
-float Rand_RangeFloat(float min, float max)
-{
+float Rand_RangeFloat(float min, float max) {
     return (max - min) * ((float)Rand15() / 32767.0f) + min;
 }
 
-int Rand_RangeIntMax(int max)
-{
+int Rand_RangeIntMax(int max) {
     int value = ((max + 1) * Rand15()) / 32767;
 
     if (max < value) {
@@ -329,8 +313,7 @@ void Vec3_Normalize_SafeXZY(Vec *dst, Vec *src) {
     }
 }
 
-void Vec3_Lerp(Vec *out, Vec first, Vec second, float t)
-{
+void Vec3_Lerp(Vec *out, Vec first, Vec second, float t) {
     float x = Lerp1(first.x, second.x, t);
     float y = Lerp1(first.y, second.y, t);
     float z = Lerp1(first.z, second.z, t);
@@ -339,16 +322,16 @@ void Vec3_Lerp(Vec *out, Vec first, Vec second, float t)
     out->z = z;
 }
 
-void Matrix4_Copy(float dst[4][4], float src[4][4])
-{
+void Matrix4_Copy(float dst[4][4], float src[4][4]) {
     int i;
-    for (i = 0; i < 16; ++i) dst[0][i] = src[0][i];
+    for (i = 0; i < 16; ++i) {
+        dst[0][i] = src[0][i];
+    }
 }
 
 /* Mtx44 and Vec leaf operations. */
 
-void Matrix4_Identity(Mtx44 matrix)
-{
+void Matrix4_Identity(Mtx44 matrix) {
     matrix[0][0] = 1.0f;
     matrix[0][1] = 0.0f;
     matrix[0][2] = 0.0f;
@@ -368,18 +351,15 @@ void Matrix4_Identity(Mtx44 matrix)
 }
 
 /* Compute into a separate matrix so either input may alias the output. */
-void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right)
-{
+void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right) {
     Mtx44 result;
     int row;
     int column;
 
     for (row = 0; row < 4; ++row) {
         for (column = 0; column < 4; ++column) {
-            result[row][column] = left[row][0] * right[0][column]
-                + right[1][column] * left[row][1]
-                + right[2][column] * left[row][2]
-                + right[3][column] * left[row][3];
+            result[row][column] = left[row][0] * right[0][column] + right[1][column] * left[row][1] +
+                                  right[2][column] * left[row][2] + right[3][column] * left[row][3];
         }
     }
     /* not Matrix4_Copy: Mtx44_FromEulerXYZTrans, which inlines this four
@@ -402,32 +382,28 @@ void Matrix4_Multiply(Mtx44 out, Mtx44 left, Mtx44 right)
     out[3][3] = result[3][3];
 }
 
-void Matrix4_PreMultiplyRotX(float angle, Mtx44 destination, Mtx44 source)
-{
+void Matrix4_PreMultiplyRotX(float angle, Mtx44 destination, Mtx44 source) {
     Mtx44 rotation;
 
     C7_FillX(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyRotY(float angle, Mtx44 destination, Mtx44 source)
-{
+void Matrix4_PreMultiplyRotY(float angle, Mtx44 destination, Mtx44 source) {
     Mtx44 rotation;
 
     C7_FillY(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyRotZ(float angle, Mtx44 destination, Mtx44 source)
-{
+void Matrix4_PreMultiplyRotZ(float angle, Mtx44 destination, Mtx44 source) {
     Mtx44 rotation;
 
     C7_FillZ(rotation, angle);
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 destination, Mtx44 source)
-{
+void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 destination, Mtx44 source) {
     Mtx44 translation;
 
     Matrix4_Identity(translation);
@@ -437,8 +413,7 @@ void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 destination
     Matrix4_Multiply(destination, source, translation);
 }
 
-void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t)
-{
+void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t) {
     float tr[4][4];
 
     Matrix4_Identity(tr);
@@ -448,8 +423,7 @@ void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t)
     Matrix4_Multiply(dst, src, tr);
 }
 
-void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, float sz)
-{
+void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, float sz) {
     dst[0][0] = sx * src[0][0];
     dst[1][0] = sx * src[1][0];
     dst[2][0] = sx * src[2][0];
@@ -468,8 +442,7 @@ void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, f
     dst[3][3] = src[3][3];
 }
 
-void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4])
-{
+void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
     dst[0][0] = s * src[0][0];
     dst[1][0] = s * src[1][0];
     dst[2][0] = s * src[2][0];
@@ -488,8 +461,7 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4])
     dst[3][3] = src[3][3];
 }
 
-void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src)
-{
+void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
     int i;
     int j;
@@ -536,8 +508,7 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src)
     }
 }
 
-void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t)
-{
+void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t) {
     float s = 1.0f - t;
     int i, j;
 
@@ -548,15 +519,13 @@ void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t)
     }
 }
 
-void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4])
-{
+void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]) {
     out->x = m[3][0];
     out->y = m[3][1];
     out->z = m[3][2];
 }
 
-float Mtx44_GetPitchOfPosZ(float m[4][4])
-{
+float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     Vec pos;
     Vec dir;
 
@@ -571,8 +540,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4])
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
-float Mtx44_GetYawOfPosZ(float m[4][4])
-{
+float Mtx44_GetYawOfPosZ(float m[4][4]) {
     Vec pos;
     Vec dir;
 
@@ -587,8 +555,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4])
     return atan2(dir.x, dir.z);
 }
 
-float Mtx44_GetPitchOfNegX_Lean(float m[4][4])
-{
+float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     Vec pos;
     Vec dir;
 
@@ -603,8 +570,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4])
     return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
 
-void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw)
-{
+void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     Vec pos;
     Vec dir;
 
@@ -619,8 +585,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw)
     GetAngles(&dir, pitch, yaw);
 }
 
-float Mtx44_GetZAxisScale(float src[4][4])
-{
+float Mtx44_GetZAxisScale(float src[4][4]) {
     float m[4][4];
     Vec v;
 
@@ -641,8 +606,7 @@ void Mtx_Copy(Mtx dst, const Mtx src) {
     PSMTXCopy(src, dst);
 }
 
-void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t)
-{
+void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t) {
     float s = 1.0f - t;
     int i, j;
 
@@ -653,47 +617,41 @@ void Mtx_Lerp(float out[3][4], float a[3][4], float b[3][4], float t)
     }
 }
 
-void Mtx44_GetTranslation_RowMajor(Vec *out, float m[3][4])
-{
+void Mtx44_GetTranslation_RowMajor(Vec *out, float m[3][4]) {
     out->x = m[0][3];
     out->y = m[1][3];
     out->z = m[2][3];
 }
 
-float Mtx44_GetPitchOfPosZ_Padded(float src[3][4])
-{
+float Mtx44_GetPitchOfPosZ_Padded(float src[3][4]) {
     float m[4][4];
 
     Mtx_TransposeToMtx44_Inline(m, src);
     return Mtx44_GetPitchOfPosZ(m);
 }
 
-float Mtx44_GetYawOfPosZ_Padded(float src[3][4])
-{
+float Mtx44_GetYawOfPosZ_Padded(float src[3][4]) {
     float m[4][4];
 
     Mtx_TransposeToMtx44_Inline(m, src);
     return Mtx44_GetYawOfPosZ(m);
 }
 
-float Mtx44_GetPitchOfNegX(float src[3][4])
-{
+float Mtx44_GetPitchOfNegX(float src[3][4]) {
     float m[4][4];
 
     Mtx_TransposeToMtx44_Inline(m, src);
     return Mtx44_GetPitchOfNegX_Lean(m);
 }
 
-float FAbs_FloatAsDouble(float x)
-{
+float FAbs_FloatAsDouble(float x) {
     if (x < 0.0f) {
         return -x;
     }
     return x;
 }
 
-float BuildOrientationFromYaw(float angle)
-{
+float BuildOrientationFromYaw(float angle) {
     while (angle > 3.141592f) {
         angle -= 6.283184f;
     }
@@ -703,8 +661,7 @@ float BuildOrientationFromYaw(float angle)
     return angle;
 }
 
-void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles)
-{
+void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles) {
     Matrix4_Identity(dst);
     Matrix4_PreMultiplyRotX(angles.x, dst, dst);
     Matrix4_PreMultiplyRotY(angles.y, dst, dst);
@@ -712,8 +669,7 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles)
     Mtx44_Translate(dst, dst, translation);
 }
 
-void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v)
-{
+void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v) {
     float y = v.y;
     float x = v.x;
     float z = v.z;
@@ -722,34 +678,29 @@ void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v)
     out->z = m[3][2] + (z * m[2][2] + (x * m[0][2] + y * m[1][2]));
 }
 
-float Vec3_DistanceSqrt(const Vec *a, const Vec *b)
-{
+float Vec3_DistanceSqrt(const Vec *a, const Vec *b) {
     return MathInline_sqrtf(PSVECSquareDistance(a, b));
 }
 
-float Vec3_HorizontalDistance(const Vec *a, const Vec *b)
-{
+float Vec3_HorizontalDistance(const Vec *a, const Vec *b) {
     Vec d;
     PSVECSubtract(a, b, &d);
     return MathInline_sqrtf(d.x * d.x + d.z * d.z);
 }
 
-float Vec3_PitchTo(const Vec *from, const Vec *to)
-{
+float Vec3_PitchTo(const Vec *from, const Vec *to) {
     Vec d;
     PSVECSubtract(to, from, &d);
     return atan2(-d.y, MathInline_sqrtf(d.x * d.x + d.z * d.z));
 }
 
-float Vec3_HorizontalYawTo(const Vec *from, const Vec *to)
-{
+float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {
     Vec d;
     PSVECSubtract(to, from, &d);
     return atan2(d.x, d.z);
 }
 
-float AngleStepTowards_Shortest(float cur, float target, float step)
-{
+float AngleStepTowards_Shortest(float cur, float target, float step) {
     float diff = BuildOrientationFromYaw(target - cur);
 
     if (Angle_Abs(diff) < step) {
@@ -763,8 +714,7 @@ float AngleStepTowards_Shortest(float cur, float target, float step)
     return BuildOrientationFromYaw(cur);
 }
 
-float AngleStepForward_OrSnap(float cur, float target, float step)
-{
+float AngleStepForward_OrSnap(float cur, float target, float step) {
     float diff = BuildOrientationFromYaw(target - cur);
 
     if (Angle_Abs(diff) < step) {
@@ -778,8 +728,7 @@ float AngleStepForward_OrSnap(float cur, float target, float step)
     return BuildOrientationFromYaw(cur);
 }
 
-void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal)
-{
+void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
     float len = Vec3_Length(&dir);
     Vec r;
     Vec neg;
@@ -797,13 +746,11 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal)
 /* The two 3x4 / 4x4 transposes, the first functions in .text (were units of
  * their own, Mtx_TransposeToMtx44.c and DbgScene_CopyMatrix3x4Transpose.c). */
 
-void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4])
-{
+void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     Mtx_TransposeToMtx44_Inline(dst, src);
 }
 
-void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4])
-{
+void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]) {
     dst[0][0] = src[0][0];
     dst[1][0] = src[0][1];
     dst[2][0] = src[0][2];

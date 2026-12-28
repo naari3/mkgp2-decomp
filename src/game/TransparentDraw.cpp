@@ -51,7 +51,9 @@ int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
     self->desc.next = 0;
     self->desc.flags = desc->flags;
     self->desc.attnflags = desc->attnflags;
-    for (int k = 0; k < 4; k++) self->desc.color[k] = desc->color[k];
+    for (int k = 0; k < 4; k++) {
+        self->desc.color[k] = desc->color[k];
+    }
 
     if (desc->position != 0) {
         self->desc.position = &self->position;
@@ -200,7 +202,8 @@ int TransparentDraw_SortAndDispatch(void) {
 
     for (i = 0; i < 32; i++) {
         TDrawPos *pos;
-        if (g_transparentDrawSlots[i].owner != -1 && (pos = g_transparentDrawSlots[i].entry->handle->pos) != 0) {
+        if (g_transparentDrawSlots[i].owner != -1 &&
+            (pos = g_transparentDrawSlots[i].entry->handle->pos) != 0) {
             v.x = pos->x - cam.x;
             v.y = 0.0f;
             v.z = pos->z - cam.z;

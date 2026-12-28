@@ -6,6 +6,7 @@
 struct Sprite
 ;struct NamCamCapture;
 
+/* The NamCam photo and frame step of the game flow (clFlowNamcam.cpp). */
 class clFlowNamcam : public clFlowProcess {
 public:
     /* 0x04 */ int selection;

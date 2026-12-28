@@ -12,6 +12,8 @@
 #include "game/types/TextManager.h"
 struct SpriteAnimHandle;
 
+/* The result screen part for a conquered cup: the trophy, cup sprites and
+ * caption (clCSPartsConquer.cpp). */
 class clCSPartsConquer : public clCSPartsInerface {
 public:
     /* state: the won cup's trophy grows in, spins once, shrinks into its

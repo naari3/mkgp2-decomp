@@ -14,8 +14,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_Magnet(ItemObject *self)
-{
+void Item_Tick_Magnet(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     float m[4][4];
     Vec *cam;

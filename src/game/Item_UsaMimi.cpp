@@ -17,9 +17,7 @@
 
 #include "game/ItemObjectManager.h"
 
-
-static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -35,8 +33,7 @@ static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
 
     switch (self->step) {
@@ -86,13 +83,11 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 
-static inline void SetForward(Vec *p, float z)
-{
+static inline void SetForward(Vec *p, float z) {
     Vec3_Set(p, 0.0f, 0.0f, z);
 }
 
-void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec root;
     Vec hand;
     int i;
@@ -154,8 +149,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int collision;
 
@@ -179,7 +173,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
         Item_HitOffKeepTarget(self, &sub->target);
         if (collision == ITEMCOLL_HIT) {
             sub->u00.directHit = 1;
@@ -200,7 +194,8 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -241,9 +236,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     Item_React(self, ITEM_REACT_TIMEOUT);
 }
 
-
-void Item_Tick_UsaMimi(ItemObject *self)
-{
+void Item_Tick_UsaMimi(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -308,4 +301,3 @@ void Item_Tick_UsaMimi(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

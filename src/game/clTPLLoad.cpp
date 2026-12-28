@@ -17,6 +17,7 @@ void operator delete[](void *);
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"
 #include <dolphin/gx.h>
+#include "game/types/GXStateSaver.h"
 #include <dolphin/mtx.h>
 extern "C" {
 #include "game/texPalette.h"
@@ -77,29 +78,22 @@ clTPLLoad::~clTPLLoad() {
     }
 }
 
-extern "C" {
-#include "game/types/NamCamTexture.h"
-
-void NamCamTexture_ctor(void *self_) {
-    NamCamTexture *self = (NamCamTexture *)self_;
-    self->saved = 1;
-    GXGetCullMode(&self->gx.cullMode);
-    GXGetProjectionv(self->gx.proj);
-    GXGetViewportv(self->gx.viewport);
-    GXGetScissor(&self->gx.scissor[0], &self->gx.scissor[1], &self->gx.scissor[2], &self->gx.scissor[3]);
+void GXStateSaver::Save() {
+    saved = 1;
+    GXGetCullMode(&gx.cullMode);
+    GXGetProjectionv(gx.proj);
+    GXGetViewportv(gx.viewport);
+    GXGetScissor(&gx.scissor[0], &gx.scissor[1], &gx.scissor[2], &gx.scissor[3]);
 }
 
-/* Puts back the GX state NamCamTexture_ctor saved. */
-void NamCamTexture_Restore(void *self_) {
-    NamCamTexture *s = (NamCamTexture *)self_;
-    if (s->saved) {
-        GXSetScissor(s->gx.scissor[0], s->gx.scissor[1], s->gx.scissor[2], s->gx.scissor[3]);
-        GXSetViewport(s->gx.viewport[0], s->gx.viewport[1], s->gx.viewport[2], s->gx.viewport[3], s->gx.viewport[4],
-                      s->gx.viewport[5]);
-        GXSetProjectionv(s->gx.proj);
-        GXSetCullMode(s->gx.cullMode);
+void GXStateSaver::Restore() {
+    if (saved) {
+        GXSetScissor(gx.scissor[0], gx.scissor[1], gx.scissor[2], gx.scissor[3]);
+        GXSetViewport(gx.viewport[0], gx.viewport[1], gx.viewport[2], gx.viewport[3], gx.viewport[4],
+                      gx.viewport[5]);
+        GXSetProjectionv(gx.proj);
+        GXSetCullMode(gx.cullMode);
     }
-}
 }
 
 /* Overlay projection and camera setup (OverlayView_Setup).

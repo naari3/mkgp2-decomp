@@ -145,8 +145,7 @@ extern "C" void HSD_StateSetCullMode(GXCullMode mode);
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
  * sent direct. 0 when there is no current camera. */
-static inline unsigned char SpriteFx_SetupGX(void)
-{
+static inline unsigned char SpriteFx_SetupGX(void) {
     struct HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj == 0) {
         return 0;
@@ -174,8 +173,7 @@ static inline unsigned char SpriteFx_SetupGX(void)
     return 1;
 }
 /* A 640x480 screen position to the point in front of the course camera. */
-static inline void ScreenToWorld(Vec *out, Vec screen)
-{
+static inline void ScreenToWorld(Vec *out, Vec screen) {
     Vec v;
     v.x = 0.0021f * (screen.x - 320.0f);
     v.y = (-0.0021f) * (screen.y - 240.0f);
@@ -183,8 +181,7 @@ static inline void ScreenToWorld(Vec *out, Vec screen)
     PSMTXMultVec(g_courseScene3D->GetProjMatrix_Cached(), &v, &v);
     Vec3_Copy(out, &v);
 }
-static inline void Carrot_Billboard(float m[4][4])
-{
+static inline void Carrot_Billboard(float m[4][4]) {
     Vec eye, at;
     float yaw;
     float pitch;
@@ -218,17 +215,37 @@ typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
 #include "game/ResourceTable.h"
 extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
-static inline int Ribbon_GetKind(int id)
-{
+static inline int Ribbon_GetKind(int id) {
     switch (id) {
-    case 0xC49: case 0xC4A: case 0xC4B: case 0xC4C:
-    case 0xC51: case 0xC52: case 0xC53: case 0xC54:
-    case 0xC59: case 0xC5A: case 0xC5B: case 0xC5C:
+    case 0xC49:
+    case 0xC4A:
+    case 0xC4B:
+    case 0xC4C:
+    case 0xC51:
+    case 0xC52:
+    case 0xC53:
+    case 0xC54:
+    case 0xC59:
+    case 0xC5A:
+    case 0xC5B:
+    case 0xC5C:
     case 0xC5E:
-    case 0xC61: case 0xC62:
+    case 0xC61:
+    case 0xC62:
         return 0;
-    case 0xC32: case 0xC33: case 0xC34: case 0xC35: case 0xC36: case 0xC37: case 0xC38:
-    case 0xC39: case 0xC3A: case 0xC3B: case 0xC3C: case 0xC3D: case 0xC3E:
+    case 0xC32:
+    case 0xC33:
+    case 0xC34:
+    case 0xC35:
+    case 0xC36:
+    case 0xC37:
+    case 0xC38:
+    case 0xC39:
+    case 0xC3A:
+    case 0xC3B:
+    case 0xC3C:
+    case 0xC3D:
+    case 0xC3E:
         return 1;
     default:
         return 2;
@@ -261,8 +278,12 @@ typedef struct BurstParticle {
 void ParticleBurst_Draw(DrawEffect *self);
 /* Named apart from the sinf and cosf that dolphin/types.h declares through
  * cmath.h. */
-static inline float BurstSin(float x) { return (float)sin(x); }
-static inline float BurstCos(float x) { return (float)cos(x); }
+static inline float BurstSin(float x) {
+    return (float)sin(x);
+}
+static inline float BurstCos(float x) {
+    return (float)cos(x);
+}
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
 /* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
@@ -278,9 +299,11 @@ struct DebrisResponder;
 /* Narrow layout from target access and existing DrawForward ABI. */
 void DebrisArray_DrawForward(DrawEffect *);
 static inline clDrawManager *GetDrawManager() {
- clDrawManager *p;
- if ((p = g_drawManager) == 0) p = 0;
- return p;
+    clDrawManager *p;
+    if ((p = g_drawManager) == 0) {
+        p = 0;
+    }
+    return p;
 }
 
 #include "game/types/operator_new.h"
@@ -350,16 +373,18 @@ extern "C" void DebrisArray_Update(DrawEffect *self)
 }
 
 void DebrisArray_DrawCb(DrawEffect *self) {
- GetDrawManager()->AddSorted_DepthRange((void (*)(void *))DebrisArray_DrawForward,self,self->pos.x,self->pos.y,self->pos.z,0.0f);
+    GetDrawManager()->AddSorted_DepthRange((void (*)(void *))DebrisArray_DrawForward, self, self->pos.x,
+                                           self->pos.y, self->pos.z, 0.0f);
 }
 
 void DebrisArray_DrawForward(DrawEffect *self) {
     clItemBoxResponder_Rebind(self->work.responder);
 }
 
-void SpawnRisingTextAndBurst(DrawEffect *effect)
-{
-    Vec3_Copy(&((ItemObject *)ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position, &effect->pos);
+void SpawnRisingTextAndBurst(DrawEffect *effect) {
+    Vec3_Copy(
+        &((ItemObject *)ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
+        &effect->pos);
     DrawEffect_SpawnDirect(ParticleBurst_Update);
     DrawEffect_Free(effect);
 }
@@ -369,8 +394,7 @@ void SpawnRisingTextAndBurst(DrawEffect *effect)
  * leaves the top of the 640x480 view. Speed and growth come from the
  * tunable globals in .sdata. Screen coords are unprojected through the
  * course scene's cached projection matrix. */
-void RisingTextSprite_Update(ItemObject *self)
-{
+void RisingTextSprite_Update(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -414,8 +438,7 @@ void RisingTextSprite_Update(ItemObject *self)
     DrawEffect_TickTimers(w->timers);
 }
 
-void ParticleBurst_Update(DrawEffect *self)
-{
+void ParticleBurst_Update(DrawEffect *self) {
     float edge;
     float angle;
     int i;
@@ -470,7 +493,8 @@ void ParticleBurst_Update(DrawEffect *self)
                     self->work.particles[i].vy += 0.1f;
                     self->work.particles[i].x += self->work.particles[i].vx;
                     self->work.particles[i].y += self->work.particles[i].vy;
-                    self->work.particles[i].rot = BuildOrientationFromYaw(self->work.particles[i].rot + self->work.particles[i].vrot);
+                    self->work.particles[i].rot =
+                        BuildOrientationFromYaw(self->work.particles[i].rot + self->work.particles[i].vrot);
                     if (self->work.particles[i].x < -edge) {
                         self->work.particles[i].dead = 1;
                     }
@@ -498,7 +522,7 @@ void ParticleBurst_Update(DrawEffect *self)
 }
 
 void ParticleBurst_DrawCb(DrawEffect *self) {
-    Vec p = {0.0f, 0.0f, 1.0f};
+    Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     DrawManager_Get()->AddSorted_NoDepthBias((void (*)(void *))ParticleBurst_Draw, self, p.x, p.y, p.z, 0.0f);
 }
@@ -530,7 +554,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
             x = 0.0021f * (p->x - 320.0f);
             y = (-0.0021f) * (p->y - 240.0f);
             z = p->z - 1.0f;
-            c = ((const unsigned char (*)[3])g_particleBurstColors)[i % 6];
+            c = ((const unsigned char(*)[3])g_particleBurstColors)[i % 6];
             r = c[0];
             g = c[1];
             b = c[2];
@@ -565,8 +589,7 @@ void TripleBladeRing_DrawCb(DrawEffect *self);
  * blade effects (models 0x90 and 0x91, hidden; Draw shows them itself)
  * and installs TripleBladeRing_DrawCb; once the owner sets finished it
  * frees them and itself. */
-void TripleBladeRing_Update(DrawEffect *self)
-{
+void TripleBladeRing_Update(DrawEffect *self) {
     if (self->state == 0) {
         self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
@@ -594,14 +617,13 @@ void TripleBladeRing_Update(DrawEffect *self)
  * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
  * be worked around with `#pragma opt_common_subs off`.
  */
-void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha)
-{
+void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
     int i;
 
     if (self != 0) {
-        Mtx_TransposeToMtx44((float (*)[4])self->ring.mtx, itemMtx);
+        Mtx_TransposeToMtx44((float(*)[4])self->ring.mtx, itemMtx);
         self->slot.alpha = alpha;
-        Mtx44_GetTranslation_ColMajor(&self->pos, (float (*)[4])self->ring.mtx);
+        Mtx44_GetTranslation_ColMajor(&self->pos, (float(*)[4])self->ring.mtx);
 
         self->ring.masterPhase++;
         if (90.0f < self->ring.masterPhase) {
@@ -616,7 +638,7 @@ void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alp
         self->ring.phaseSin = (float)sin(6.283184f * self->ring.phaseSin);
 
         {
-            float stag[3] = {0.0f, 15.0f, 30.0f};
+            float stag[3] = { 0.0f, 15.0f, 30.0f };
 
             for (i = 0; i < 3; ++i) {
                 self->ring.phases[i] = self->ring.masterPhase + stag[i];
@@ -630,8 +652,7 @@ void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alp
     }
 }
 
-void TripleBladeRing_DrawCb(DrawEffect *self)
-{
+void TripleBladeRing_DrawCb(DrawEffect *self) {
     Vec pos;
     Vec tmp;
     clDrawManager *mgr;
@@ -667,8 +688,7 @@ void TripleBladeRing_DrawCb(DrawEffect *self)
  *   r30, r29, r28); m must be declared before xf for the stack layout
  *   (later decl = lower address).
  */
-void TripleBladeRing_Draw(DrawEffect *self)
-{
+void TripleBladeRing_Draw(DrawEffect *self) {
     float m[4][4];
     float xf[3][4];
     TripleBladeRingWork *fx;
@@ -688,7 +708,7 @@ void TripleBladeRing_Draw(DrawEffect *self)
             Matrix4_PreMultiplyTranslation((-3.0f), 0.0f, 0.0f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation(1.2f, 5.5f, (-0.5f), m, m);
-            Matrix4_Multiply(m, m, (float (*)[4])fx->mtx);
+            Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
             slot->Render();
@@ -698,7 +718,7 @@ void TripleBladeRing_Draw(DrawEffect *self)
             Matrix4_PreMultiplyRotZ(3.141592f, m, m);
             Mtx44_Scale_Uniform(scale, m, m);
             Matrix4_PreMultiplyTranslation((-1.2f), 5.5f, (-0.5f), m, m);
-            Matrix4_Multiply(m, m, (float (*)[4])fx->mtx);
+            Matrix4_Multiply(m, m, (float(*)[4])fx->mtx);
             Mtx_TransposeFromMtx44(xf, m);
             slot->SetMatrixSource(xf);
             slot->Render();
@@ -709,12 +729,11 @@ void TripleBladeRing_Draw(DrawEffect *self)
 /* Picks the name sprite and the voice-line sprite of a kart's driver and
  * preloads them: ids[0] the name, ids[1] the line. Shared by the carrot and
  * the shell ribbon effects, so its table is emitted once. */
-static inline void NameSprites_Select(int *ids, KartDriver *driver)
-{
+static inline void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
     {
-        int lines[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
+        int lines[4] = { 0x2B00, 0x2B01, 0x2B02, 0x2B03 };
         int slot = driver->slot;
         if (g_gameMode == GAMEMODE_GP) {
             if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamFlag &&
@@ -722,7 +741,8 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver)
                 ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 ids[1] = lines[slot];
             }
-        } else if (g_gameMode == GAMEMODE_VS && slot != 6 && PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
+        } else if (g_gameMode == GAMEMODE_VS && slot != 6 &&
+                   PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
             ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
             ids[1] = lines[slot];
         }
@@ -744,8 +764,7 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver)
  * state in arcade mode or from the PCB slot flags in mode 2. It falls back
  * to slot 6, preloads both textures and installs the draw callback. On
  * finish it releases them. */
-void KartShellRibbon_Update(DrawEffect *self)
-{
+void KartShellRibbon_Update(DrawEffect *self) {
     if (!self->state) {
         NameSprites_Select(&self->work.handle[0], self->work.driver);
         self->slot.draw = (void (*)(VfxSlot *))KartShellRibbon_DrawCb;
@@ -764,15 +783,15 @@ void KartShellRibbon_Update(DrawEffect *self)
     }
 }
 
-void KartShellRibbon_DrawCb(DrawEffect *self)
-{
+void KartShellRibbon_DrawCb(DrawEffect *self) {
     Vec at;
     Vec dir;
 
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    DrawManager_Get()->AddSorted_DepthRange((void (*)(void *))KartShellRibbonDraw, self, at.x, at.y, at.z, 0.0f);
+    DrawManager_Get()->AddSorted_DepthRange((void (*)(void *))KartShellRibbonDraw, self, at.x, at.y, at.z,
+                                            0.0f);
 }
 
 /* KartShellRibbonDraw's tables (copied into locals): panel corners (back
@@ -802,8 +821,7 @@ static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
-void KartShellRibbonDraw(DrawEffect *self)
-{
+void KartShellRibbonDraw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
         int color;
         Vec pts[8];
@@ -910,8 +928,7 @@ void KartShellRibbonDraw(DrawEffect *self)
 }
 
 /* The carrot effect's karts: the thrower and the kart it hit. */
-void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target)
-{
+void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target) {
     Carrots *c = (Carrots *)self->work;
     c->kart = kart;
     c->owner = target;
@@ -921,8 +938,7 @@ void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriv
  * carrots wander around the screen, bouncing off its edges, while the
  * horn SE loops; once the timer runs out they leave the screen and the
  * effect frees itself. Picks the character voice lines on its first frame. */
-void KartPair3ArmUpdate(ItemObject *self)
-{
+void KartPair3ArmUpdate(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
     int i;
 
@@ -937,7 +953,7 @@ void KartPair3ArmUpdate(ItemObject *self)
         c->skipDelay = 3;
         c->holdDelay = 3;
         for (i = 0; i < 3; i++) {
-            Vec yaw = {0.0f, 2.0943947f, 4.1887894f};
+            Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
             c->pos[i].x = 320.0f;
             c->pos[i].y = 240.0f;
             c->yaw[i] = (&yaw.x)[i];
@@ -993,21 +1009,27 @@ void KartPair3ArmUpdate(ItemObject *self)
                 float a = c->yaw[i];
                 if (a < -1.570796f) {
                     if (a < -2.356194f) {
-                        c->yaw[i] = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                        c->yaw[i] =
+                            BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
                     } else {
-                        c->yaw[i] = BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                        c->yaw[i] =
+                            BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
                     }
                 } else if (a < 0.0f) {
                     if (a < -0.785398f) {
-                        c->yaw[i] = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                        c->yaw[i] =
+                            BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
                     } else {
-                        c->yaw[i] = BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                        c->yaw[i] =
+                            BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
                     }
                 } else if (a < 1.570796f) {
                     if (a < 0.785398f) {
-                        c->yaw[i] = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
+                        c->yaw[i] =
+                            BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
                     } else {
-                        c->yaw[i] = BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
+                        c->yaw[i] =
+                            BuildOrientationFromYaw(c->yaw[i] - 0.017453289f * Rand_RangeFloatMax(30.0f));
                     }
                 } else if (a < 2.356194f) {
                     c->yaw[i] = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(30.0f) + c->yaw[i]);
@@ -1071,19 +1093,18 @@ void KartPair3ArmUpdate(ItemObject *self)
  * list at the camera-transformed anchor (same shape as
  * TwinSpriteOverlay_AddDraw). */
 void CarrotItemEffect_AddDraw(char *self) {
-    Vec p = {0.0f, 0.0f, 1.0f};
+    Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    DrawManager_Get()->AddSorted_NoDepthBias((void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
+    DrawManager_Get()->AddSorted_NoDepthBias((void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z,
+                                             0.0f);
 }
-
 
 /* CarrotItemEffect_Render (0x800B23CC): draws the carrot item effect. Three
  * carrot models are placed at spawn points projected through the course
  * camera and rendered, then the two trailing ribbons are drawn as quads
  * through each carrot's matrix. Its tables are initialized locals, whose
  * templates the compiler reads from the first static object of .rodata. */
-void CarrotItemEffect_Render(ItemObject *self)
-{
+void CarrotItemEffect_Render(ItemObject *self) {
     int i;
     int k;
     int j;
@@ -1093,7 +1114,7 @@ void CarrotItemEffect_Render(ItemObject *self)
     float m[3][4][4];
 
     for (i = 0; i < 3; i++) {
-        float depth[3] = {0.0f, 0.01f, 0.02f};
+        float depth[3] = { 0.0f, 0.01f, 0.02f };
         Vec pos;
         Vec3_Set(&pos, carrots->pos[i].x, carrots->pos[i].y, depth[i]);
         ScreenToWorld(&pos, pos);
@@ -1108,17 +1129,11 @@ void CarrotItemEffect_Render(ItemObject *self)
     }
 
     if (SpriteFx_SetupGX()) {
-        Vec pts[8] = {
-        {-1.61452f, 1.54501f, 0.18735999f},
-        {1.58029f, 1.54501f, 0.18735999f},
-        {1.58029f, 5.03625f, 0.18735999f},
-        {-1.61452f, 5.03625f, 0.18735999f},
-        {-1.61452f, 1.54501f, 0.087359995f},
-        {1.58029f, 1.54501f, 0.087359995f},
-        {1.58029f, 5.03625f, 0.087359995f},
-        {-1.61452f, 5.03625f, 0.087359995f}
-        };
-        int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
+        Vec pts[8] = { { -1.61452f, 1.54501f, 0.18735999f },  { 1.58029f, 1.54501f, 0.18735999f },
+                       { 1.58029f, 5.03625f, 0.18735999f },   { -1.61452f, 5.03625f, 0.18735999f },
+                       { -1.61452f, 1.54501f, 0.087359995f }, { 1.58029f, 1.54501f, 0.087359995f },
+                       { 1.58029f, 5.03625f, 0.087359995f },  { -1.61452f, 5.03625f, 0.087359995f } };
+        int uvIdx[4][2] = { { 0, 1 }, { 1, 1 }, { 1, 0 }, { 0, 0 } };
         float uv[2][2];
         if (carrots->names[1] != -1) {
             if (!FaceEffect_IsEmblemId__Fi(carrots->names[0])) {
@@ -1165,8 +1180,7 @@ void CarrotItemEffect_Render(ItemObject *self)
  * early once its bus bit is gone (or, after 3 frames, when bit 16 is set it
  * clears bit 49).  While visible the sprite follows joint 15 of the kart,
  * scaled by 2 and offset per character. */
-void CarrotItemEffect_Update(ItemObject *self)
-{
+void CarrotItemEffect_Update(ItemObject *self) {
     ItemEffectBus *bus;
     float joint[4][4];
     float m[4][4];
@@ -1207,7 +1221,8 @@ void CarrotItemEffect_Update(ItemObject *self)
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->common.target, 15));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
-        Mtx44_Translate(m, m, g_carrotEffectOffsets[KartCharacterParam_GetIdentityIndex(self->common.target)]);
+        Mtx44_Translate(m, m,
+                        g_carrotEffectOffsets[KartCharacterParam_GetIdentityIndex(self->common.target)]);
         Matrix4_Multiply(m, m, joint);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
@@ -1227,12 +1242,10 @@ void CarrotItemEffect_Update(ItemObject *self)
     }
 }
 
-
 /* KartBurstShard_SpawnSet (0x800B1FBC): one-shot DrawEffect callback that
  * spawns a KartFadeInEffect at the parent's translation plus 6 burst shards
  * fanned around Z by the angle table, then frees itself. */
-void KartBurstShard_SpawnSet(DrawEffect *self)
-{
+void KartBurstShard_SpawnSet(DrawEffect *self) {
     float m[4][4];
     Vec pos;
     DrawEffect *child;
@@ -1254,8 +1267,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
         Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
-        Vec2_RotateZ(&child->vel, &child->vel,
-                     0.017453289f * (*angle + Rand_RangeFloat(-18.0f, 18.0f)));
+        Vec2_RotateZ(&child->vel, &child->vel, 0.017453289f * (*angle + Rand_RangeFloat(-18.0f, 18.0f)));
         Vec2_RotateY(&child->vel, &child->vel, -1.570796f);
         Mtx44_TransformVec3(&child->vel, m, child->vel);
         child->work.driver = self->work.driver;
@@ -1267,8 +1279,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
 /* KartBurstShard_Update (0x800B1DB0): one shard of the kart burst (resource
  * 0x81). It spins, drifts by its velocity, starts falling after a random
  * delay and follows the kart's movement for 20 frames. */
-void KartBurstShard_Update(DrawEffect *self)
-{
+void KartBurstShard_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x81, 0);
@@ -1302,15 +1313,12 @@ void KartBurstShard_Update(DrawEffect *self)
         Vec3_Add_DestFirst(&self->pos, &self->pos, &delta);
         Vec3_Copy(&self->work.offset, &now);
     }
-    {
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-    }
+    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void KartFadeInEffect_Update(DrawEffect *self)
-{
+void KartFadeInEffect_Update(DrawEffect *self) {
     Vec root;
 
     switch (self->state) {
@@ -1411,10 +1419,9 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
 }
 
 void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
-    Vec p = {0.0f, 0.0f, 1.0f};
+    Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    DrawManager_Get()->AddSorted_NoDepthBias(TwinSpriteOverlay_Render, self, p.x, p.y, p.z,
-                                    0.0f);
+    DrawManager_Get()->AddSorted_NoDepthBias(TwinSpriteOverlay_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
 /* Screen offsets of the twin overlay sprites; Render copies the first three. */
@@ -1429,8 +1436,7 @@ const Vec g_twinSpriteOffsets[7] = {
 };
 
 static const TwinYaws twinYaws = {{0.0f, 3.141592f}};
-static inline void Camera_GetBillboardAngles(float *pitch, float *yaw)
-{
+static inline void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     Vec eye, at;
     g_courseScene3D->GetEyePosition(&eye);
     g_courseScene3D->GetInterest(&at);
@@ -1487,8 +1493,7 @@ void TwinSpriteOverlay_Render(void *arg) {
 /* KartAttachedSpin_Update (0x800B1444): spinning sprite (id 0x96) launched
  * in a random direction from the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
-void KartAttachedSpin_Update(ItemObject *self)
-{
+void KartAttachedSpin_Update(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -1527,8 +1532,7 @@ void KartAttachedSpin_Update(ItemObject *self)
     DrawEffect_TickTimers(w->timers);
 }
 
-void CourseInteractMover_Update(ItemObject *self)
-{
+void CourseInteractMover_Update(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -1571,8 +1575,7 @@ const char *g_charaPopJointNames[15] = {
  * character "pop" model (sprite 0x9A) flying off: the other joints are
  * hidden, the part keeps its offset from the model origin and is flung
  * outward with a spin for 55 frames. */
-void CharaPop12_Update(ItemObject *self)
-{
+void CharaPop12_Update(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -1627,8 +1630,7 @@ void CharaPop12_Update(ItemObject *self)
     DrawEffect_TickTimers(w->timers);
 }
 
-void CharaPop12_SpawnAll(DrawEffect *effect)
-{
+void CharaPop12_SpawnAll(DrawEffect *effect) {
     int i;
 
     for (i = 0; i < 12; i++) {
@@ -1650,40 +1652,58 @@ static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
 void CelebPop17_Update(DrawEffect *e) {
-    switch(e->state) {
+    switch (e->state) {
     case 0:
-        if(celebAnim[e->variant]==0) VfxSlot_BindResourceEx(&e->slot,0x95,0);
-        else VfxSlot_BindResourceEx(&e->slot,0x96,0);
-        e->work.timers[0]=celebDelay[e->variant]-1;
-        e->slot.alpha=1.0f;
-        e->scale=0.2f;
-        e->slot.visible=0;
-        e->pos.x+=0.1f*((float)celebX0[e->variant]-160.0f);
-        e->pos.y+=0.1f*((float)celebY0[e->variant]-120.0f);
-        e->pos.y+=10.0f;
-        e->vel.x=0.1f*((float)(celebX1[e->variant]-celebX0[e->variant])/(float)celebDuration[e->variant]);
-        e->vel.y=0.1f*((float)(celebY1[e->variant]-celebY0[e->variant])/(float)celebDuration[e->variant]);
-        e->vel.z=0.0f;
+        if (celebAnim[e->variant] == 0) {
+            VfxSlot_BindResourceEx(&e->slot, 0x95, 0);
+        } else {
+            VfxSlot_BindResourceEx(&e->slot, 0x96, 0);
+        }
+        e->work.timers[0] = celebDelay[e->variant] - 1;
+        e->slot.alpha = 1.0f;
+        e->scale = 0.2f;
+        e->slot.visible = 0;
+        e->pos.x += 0.1f * ((float)celebX0[e->variant] - 160.0f);
+        e->pos.y += 0.1f * ((float)celebY0[e->variant] - 120.0f);
+        e->pos.y += 10.0f;
+        e->vel.x =
+            0.1f * ((float)(celebX1[e->variant] - celebX0[e->variant]) / (float)celebDuration[e->variant]);
+        e->vel.y =
+            0.1f * ((float)(celebY1[e->variant] - celebY0[e->variant]) / (float)celebDuration[e->variant]);
+        e->vel.z = 0.0f;
         ++e->state;
     case 1:
-        if(e->work.timers[0]) --e->work.timers[0];
-        if(!e->work.timers[0]) { e->work.timers[0]=celebDuration[e->variant]; ++e->state; }
+        if (e->work.timers[0]) {
+            --e->work.timers[0];
+        }
+        if (!e->work.timers[0]) {
+            e->work.timers[0] = celebDuration[e->variant];
+            ++e->state;
+        }
         break;
     case 2:
-        e->slot.visible=1;
-        if((int)(celebDuration[e->variant]-e->work.timers[0])<5) {
-            e->scale+=0.2f;
-            if(1.0f<e->scale) e->scale=1.0f;
+        e->slot.visible = 1;
+        if ((int)(celebDuration[e->variant] - e->work.timers[0]) < 5) {
+            e->scale += 0.2f;
+            if (1.0f < e->scale) {
+                e->scale = 1.0f;
+            }
         } else {
-            e->scale+=0.20000005f/(float)(celebDuration[e->variant]-5);
-            e->slot.alpha-=1.0f/(float)(celebDuration[e->variant]-5);
-            if(e->slot.alpha<0.0f) e->slot.alpha=0.0f;
+            e->scale += 0.20000005f / (float)(celebDuration[e->variant] - 5);
+            e->slot.alpha -= 1.0f / (float)(celebDuration[e->variant] - 5);
+            if (e->slot.alpha < 0.0f) {
+                e->slot.alpha = 0.0f;
+            }
         }
-        Vec3_Add_DestFirst(&e->pos,&e->pos,&e->vel);
-        VfxSlot_SetPositionFromVec(&e->slot,e->pos);
-        VfxSlot_SetScaleUniform(0.3f*e->scale, &e->slot);
-        if(e->work.timers[0]) --e->work.timers[0];
-        if(!e->work.timers[0]) DrawEffect_Free(e);
+        Vec3_Add_DestFirst(&e->pos, &e->pos, &e->vel);
+        VfxSlot_SetPositionFromVec(&e->slot, e->pos);
+        VfxSlot_SetScaleUniform(0.3f * e->scale, &e->slot);
+        if (e->work.timers[0]) {
+            --e->work.timers[0];
+        }
+        if (!e->work.timers[0]) {
+            DrawEffect_Free(e);
+        }
         break;
     }
 }
@@ -1692,7 +1712,10 @@ void CelebPop17_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(CelebPop17_Update);
-        if (child) { child->variant = i; Vec3_Copy(&child->pos, &parent->pos); }
+        if (child) {
+            child->variant = i;
+            Vec3_Copy(&child->pos, &parent->pos);
+        }
     }
     DrawEffect_Free(parent);
 }
@@ -1719,35 +1742,35 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         {
-        ResCtrl banner;
+            ResCtrl banner;
 
-        banner.Clear();
-        banner.resId = g_vfxBannerFrames[0];
-        banner.flag = 1;
-        banner.x = 320.0f;
-        banner.y = 240.0f;
-        banner.z = 1.0f;
-        banner.scaleX = 2.0f;
-        banner.scaleY = 2.0f;
-        banner.blendMode = 1;
-        banner.blendSrc = 4;
-        banner.blendDst = 1;
-        self->work.handle[0] = banner.CreateHandle(6);
-        SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
+            banner.Clear();
+            banner.resId = g_vfxBannerFrames[0];
+            banner.flag = 1;
+            banner.x = 320.0f;
+            banner.y = 240.0f;
+            banner.z = 1.0f;
+            banner.scaleX = 2.0f;
+            banner.scaleY = 2.0f;
+            banner.blendMode = 1;
+            banner.blendSrc = 4;
+            banner.blendDst = 1;
+            self->work.handle[0] = banner.CreateHandle(6);
+            SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
         {
-        ResCtrl overlay;
-        overlay.Clear();
-        overlay.mode = RESCTRL_TEV_COLOR;
-        overlay.flag = 1;
-        overlay.x = 320.0f;
-        overlay.y = 240.0f;
-        overlay.z = 1.0f;
-        overlay.width = 640.0f;
-        overlay.height = 480.0f;
-        overlay.SetColor(0);
-        self->work.handle[1] = overlay.CreateHandle(0);
-        SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
+            ResCtrl overlay;
+            overlay.Clear();
+            overlay.mode = RESCTRL_TEV_COLOR;
+            overlay.flag = 1;
+            overlay.x = 320.0f;
+            overlay.y = 240.0f;
+            overlay.z = 1.0f;
+            overlay.width = 640.0f;
+            overlay.height = 480.0f;
+            overlay.SetColor(0);
+            self->work.handle[1] = overlay.CreateHandle(0);
+            SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
         }
 
         self->work.fade.level = 0.0f;
@@ -1781,7 +1804,8 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
             if (1.0f < self->work.fade.level) {
                 self->work.fade.level = 1.0f;
             }
-            SpriteHandle_SetCornerAlpha(self->work.handle[1], (unsigned char)(int)(255.0f * self->work.fade.level));
+            SpriteHandle_SetCornerAlpha(self->work.handle[1],
+                                        (unsigned char)(int)(255.0f * self->work.fade.level));
             SpriteHandle_SetActiveFlag(self->work.handle[1], 1);
             SpriteHandle_RecomputeCull(self->work.handle[1]);
         }
@@ -1798,53 +1822,81 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
 extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  switch(p->state) {
  case DRAWEFFECT_STATE_SETUP: {
-    ResCtrl r;
-    r.Clear();
-    r.mode = RESCTRL_TEV_COLOR; r.flag=1;
-    r.x=320.0f; r.y=240.0f; r.z=1.0f;
-    r.width=640.0f; r.height=480.0f;
-    r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
-    p->work.handle[0]=r.CreateHandle(0);
-    p->work.fade.level=0.0f; p->work.timers[0]=22; ++p->state;
-    break;
+     ResCtrl r;
+     r.Clear();
+     r.mode = RESCTRL_TEV_COLOR;
+     r.flag = 1;
+     r.x = 320.0f;
+     r.y = 240.0f;
+     r.z = 1.0f;
+     r.width = 640.0f;
+     r.height = 480.0f;
+     r.colors[0] = 0;
+     r.colors[1] = 0;
+     r.colors[2] = 0;
+     r.colors[3] = 0;
+     p->work.handle[0] = r.CreateHandle(0);
+     p->work.fade.level = 0.0f;
+     p->work.timers[0] = 22;
+     ++p->state;
+     break;
  }
  case DRAWEFFECT_STATE_RUN: break;
  }
  if(p->work.timers[0]) --p->work.timers[0];
- if(p->work.timers[0]==0) { SpriteHandle_Destroy(p->work.handle[0]); DrawEffect_Free(p); }
- else {
-    float step, limit, alpha;
-    alpha=p->work.fade.level; step=0.05f; limit=1.0f;
-    p->work.fade.level=alpha+step;
-    if(limit<p->work.fade.level) p->work.fade.level=limit;
-    SpriteHandle_SetCornerAlpha(p->work.handle[0],(unsigned char)(int)(255.0f*p->work.fade.level));
-    SpriteHandle_RecomputeCull(p->work.handle[0]);
+ if (p->work.timers[0] == 0) {
+     SpriteHandle_Destroy(p->work.handle[0]);
+     DrawEffect_Free(p);
+ } else {
+     float step, limit, alpha;
+     alpha = p->work.fade.level;
+     step = 0.05f;
+     limit = 1.0f;
+     p->work.fade.level = alpha + step;
+     if (limit < p->work.fade.level)
+         p->work.fade.level = limit;
+     SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
+     SpriteHandle_RecomputeCull(p->work.handle[0]);
  }
 }
 
 extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
  switch(p->state) {
  case DRAWEFFECT_STATE_SETUP: {
-    ResCtrl r;
-    r.Clear();
-    r.mode = RESCTRL_TEV_COLOR; r.flag=1;
-    r.x=320.0f; r.y=240.0f; r.z=1.0f;
-    r.width=640.0f; r.height=480.0f;
-    r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
-    p->work.handle[0]=r.CreateHandle(0);
-    p->work.fade.level=0.0f; p->work.timers[0]=22; ++p->state;
-    break;
+     ResCtrl r;
+     r.Clear();
+     r.mode = RESCTRL_TEV_COLOR;
+     r.flag = 1;
+     r.x = 320.0f;
+     r.y = 240.0f;
+     r.z = 1.0f;
+     r.width = 640.0f;
+     r.height = 480.0f;
+     r.colors[0] = 0;
+     r.colors[1] = 0;
+     r.colors[2] = 0;
+     r.colors[3] = 0;
+     p->work.handle[0] = r.CreateHandle(0);
+     p->work.fade.level = 0.0f;
+     p->work.timers[0] = 22;
+     ++p->state;
+     break;
  }
  case DRAWEFFECT_STATE_RUN: break;
  }
  if(p->work.timers[0]) --p->work.timers[0];
- if(p->work.timers[0]==0) { SpriteHandle_Destroy(p->work.handle[0]); DrawEffect_Free(p); }
- else {
-    float step, limit, alpha;
-    alpha=p->work.fade.level; step=0.05f; limit=1.0f;
-    p->work.fade.level=alpha+step;
-    if(limit<p->work.fade.level) p->work.fade.level=limit;
-    SpriteHandle_SetCornerAlpha(p->work.handle[0],(unsigned char)(int)(255.0f*p->work.fade.level));
-    SpriteHandle_RecomputeCull(p->work.handle[0]);
+ if (p->work.timers[0] == 0) {
+     SpriteHandle_Destroy(p->work.handle[0]);
+     DrawEffect_Free(p);
+ } else {
+     float step, limit, alpha;
+     alpha = p->work.fade.level;
+     step = 0.05f;
+     limit = 1.0f;
+     p->work.fade.level = alpha + step;
+     if (limit < p->work.fade.level)
+         p->work.fade.level = limit;
+     SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
+     SpriteHandle_RecomputeCull(p->work.handle[0]);
  }
 }

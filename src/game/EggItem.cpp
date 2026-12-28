@@ -44,8 +44,7 @@ extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name
 
 /* Plain static helpers of EggItem_Dispatch, inlined there: defined
  * here, their constants open the unit's pool. */
-static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     int code;
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -55,14 +54,14 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether);
+    code =
+        Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether);
     if (code != 0) {
         Item_Finish(self);
     }
 }
 
-static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
-{
+static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     switch (self->step) {
@@ -87,8 +86,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
-{
+void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -116,8 +114,7 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
     self->velocity.y += -0.2f;
     Item_AccelForClass(self, 12.0f, 17.0f);
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
-    self->rotation.y =
-        AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
+    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_EaseScale(self, 3.0f);
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, 0);
@@ -125,30 +122,26 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
     FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
     if (Item_AdvanceFallingDrop(self, 3.0f, &landed, &groundY) != 0 && landed != 0) {
         self->velocity.y *= -0.1f;
-        pitch = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
-                                             self->position.y - groundY);
+        pitch =
+            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
         if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
             if (0.0f < pitch) {
-                Vec2_RotateY(&self->velocity, &self->velocity,
-                             0.1f * -(pitch - 0.26179934f));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
             } else {
-                Vec2_RotateY(&self->velocity, &self->velocity,
-                             0.1f * -(0.26179934f + pitch));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + pitch));
             }
         }
     }
 }
 
-static inline void EggItem_StopRollSE(ItemWorkCommon *sub)
-{
+static inline void EggItem_StopRollSE(ItemWorkCommon *sub) {
     if (sub->rollSeCh >= 0) {
         SoundMgr_StopSE_OrSpecial(200, sub->rollSeCh);
         sub->rollSeCh = -1;
     }
 }
 
-void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
-{
+void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -183,8 +176,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
                 Item_Discard(self, &sub->launch);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor,
-                                          KartDriver_GetJointByIdx(sub->driver, 0xc));
+            Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xc));
             break;
         }
         break;
@@ -213,7 +205,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
@@ -230,8 +222,8 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         case ITEMCOLL_HELD:
@@ -267,7 +259,8 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
         }
         ratio = FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x)) / 0.017453289f;
         thr = 90.0f;
-        if (Item_AdvanceFallingDrop(self, (ratio < thr) ? 3.0f : 0.20000005f * ((ratio - thr) / thr) + 3.0f, &landed, &groundY) != 0) {
+        if (Item_AdvanceFallingDrop(self, (ratio < thr) ? 3.0f : 0.20000005f * ((ratio - thr) / thr) + 3.0f,
+                                    &landed, &groundY) != 0) {
             if (landed != 0) {
                 if (sub->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
@@ -278,11 +271,9 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
                                                      self->position.y - groundY);
                 if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
                     if (0.0f < pitch) {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(pitch - 0.26179934f));
+                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(pitch - 0.26179934f));
                     } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity,
-                                     0.1f * -(0.26179934f + pitch));
+                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + pitch));
                     }
                 }
                 if (sub->rollSeCh < 0) {
@@ -312,8 +303,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void EggItem_Dispatch(ItemObject *self)
-{
+void EggItem_Dispatch(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {

@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLMNCARDT02_H
 #define GAME_TYPES_CLMNCARDT02_H
 #include "game/types/clMnCardClasses.h"
+/* The card menu's renew screen (clMnCardT02.cpp). */
 struct clMnCardT02 : clMnCardT0Interface {
     /* The same steps as clMnCardRenew's (game/types/clMnCardRenew.h) with
      * popups: renew or rewrite the card in the reader, or eject it. */
@@ -40,10 +41,8 @@ struct clMnCardT02 : clMnCardT0Interface {
     void Select();
     int resumeState, mode, waitTimer, coins;
     unsigned char firstTry;
-    char pad39[3];
     int slot;
     unsigned char readyShown, creditReady;
-    char pad42[2];
     int lightTimer;
     clMnCardT02(int mode, int id);
     unsigned char CardCreditReady();

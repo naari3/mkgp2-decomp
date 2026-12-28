@@ -34,35 +34,30 @@ void HSD_ArchiveFree(void *archive);
 #include "sysdolphin/baselib/memory.h"
 void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */
 
-HSD_JObj *JObj_GetNext(HSD_JObj *self)
-{
+HSD_JObj *JObj_GetNext(HSD_JObj *self) {
     if (self == 0) {
         return 0;
     }
     return self->next;
 }
 
-HSD_JObj *JObj_GetChild(HSD_JObj *self)
-{
+HSD_JObj *JObj_GetChild(HSD_JObj *self) {
     if (self == 0) {
         return 0;
     }
     return self->child;
 }
 
-HSD_DObj *DObj_GetNext(HSD_DObj *self)
-{
+HSD_DObj *DObj_GetNext(HSD_DObj *self) {
     if (self != 0) {
         return self->next;
     }
     return 0;
 }
 
-unsigned int clRom_GetPeakCount(void)
-{
+unsigned int clRom_GetPeakCount(void) {
     return g_romActiveCountPeak;
 }
-
 }
 
 void *clRom::GetCurrent() {
@@ -72,17 +67,25 @@ void *clRom::GetCurrent() {
 clRom::~clRom() {
     --g_romActiveCount;
     if (archive != 0) {
-        if (rawBlock == 0) HSD_ArchiveFree(archive);
-        else HSD_Free(archive);
+        if (rawBlock == 0) {
+            HSD_ArchiveFree(archive);
+        } else {
+            HSD_Free(archive);
+        }
     }
-    if (previous == 0) g_romListHead = next;
-    else previous->next = next;
-    if (next == 0) g_romListTail = previous;
-    else next->previous = previous;
+    if (previous == 0) {
+        g_romListHead = next;
+    } else {
+        previous->next = next;
+    }
+    if (next == 0) {
+        g_romListTail = previous;
+    } else {
+        next->previous = previous;
+    }
 }
 
-clRom::clRom(const char *name)
-{
+clRom::clRom(const char *name) {
     int attempt;
 
     g_romActiveCount++;
@@ -124,8 +127,7 @@ extern "C" void clRom_DumpListOverlay(void)
     clRom *node = g_romListHead;
 
     while (node != 0) {
-        OverlayText(3, 1, index + 1, "No%02d : %02d : %s",
-                    index, node->references, node->path);
+        OverlayText(3, 1, index + 1, "No%02d : %02d : %s", index, node->references, node->path);
         node = node->next;
         ++index;
     }
@@ -140,7 +142,7 @@ extern "C" int clRom_PurgeAll(void)
     int count = 0;
     clRom* cursor = g_romListHead;
     while (cursor != 0) {
-        clRom* next = cursor->next;
+        clRom *next = cursor->next;
         delete cursor;
         cursor = next;
         ++count;
@@ -158,8 +160,7 @@ extern "C" void clRom_Release(clRom* self)
     }
 }
 
-static inline clRom *FileLoader_Find(const char *name)
-{
+static inline clRom *FileLoader_Find(const char *name) {
     clRom *p;
 
     for (p = g_romListHead; p != 0; p = p->next) {
@@ -202,8 +203,7 @@ extern "C" void clRom_TakeArchiveData(clRom *p)
     p->archive = data;
 }
 
-static inline clPlaneHitManager *clPlaneHitManager_Get(void)
-{
+static inline clPlaneHitManager *clPlaneHitManager_Get(void) {
     clPlaneHitManager *m = g_specialFaceMesh;
     if (m == 0) {
         return 0;

@@ -4,8 +4,8 @@
 #include "game/sprite/Sprite.h"
 
 /* The time-attack ranking panel (game/clCSPartsTARanking.cpp): 0xD0 bytes.
- * vec holds its rows, cursor the
- * highlight sprite (Cursor is defined by the .cpp). */
+ * vec holds its rows, reverseMark the
+ * mark of a reverse round. */
 #include "game/types/clCSPartsInerface.h"
 #include <vector>
 #include <memory>
@@ -13,11 +13,12 @@
 
 namespace nsMenuUtil { struct clMenuNode; }
 struct Sprite;
-struct Cursor;
+struct ReverseMark;
 extern "C" {
 extern const short g_taRankingColumnNodes[];
 }
 
+/* The time attack ranking board (clCSPartsTARanking.cpp). */
 struct clCSPartsTARanking : clCSPartsInerface {
     /* state: Start slides the rows in, Close slides them out and sets done. */
     enum State {
@@ -32,7 +33,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
     unsigned char done;
     float xs[0x26];
     std::vector<nsMenuUtil::clMenuNode *> vec;
-    std::auto_ptr<Cursor> cursor;
+    std::auto_ptr<ReverseMark> reverseMark;
     virtual ~clCSPartsTARanking();
     virtual void Start();
     virtual void Close();

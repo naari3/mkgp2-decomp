@@ -22,8 +22,7 @@ struct HSD_JObj;
 
 /* The constructor (0x80124984) loads the suika ball model and sizes it from
  * its bounding box. */
-SuikaBallObj::SuikaBallObj(const char *file)
-{
+SuikaBallObj::SuikaBallObj(const char *file) {
 
     obj = 0;
     pos.x = 0.0f;
@@ -59,8 +58,7 @@ SuikaBallObj::SuikaBallObj(const char *file)
 }
 /* The destructor (0x8012491C) frees the model. */
 /* The destructor (0x8012491C) frees the model. */
-SuikaBallObj::~SuikaBallObj()
-{
+SuikaBallObj::~SuikaBallObj() {
     if (obj != 0) {
         delete obj;
     }
@@ -81,62 +79,72 @@ void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[4], Vec
  old_y = ball->pos.y;
  old_z = ball->pos.z;
  if (kart && kart_velocity) {
-  right.x=kart[0][0];
-  right.y=kart[1][0];
-  right.z=kart[2][0];
-  forward.x=kart[0][2];
-  forward.y=kart[1][2];
-  forward.z=kart[2][2];
-  center.x=kart[0][3];
-  center.y=kart[1][3];
-  center.z=kart[2][3];
-  PSVECSubtract(&ball->pos,&center,&delta);
-  if (PSVECMag(&delta)<distance) {
-   float side_abs, side, speed;
-   ball->hit=1;
-   PSVECNormalize(&delta,&delta);
-   ball->pos.x=delta.x*distance+center.x;
-   ball->pos.y=delta.y*distance+center.y;
-   ball->pos.z=delta.z*distance+center.z;
-   PSVECNormalize(&ball->velocity,&work);
-   if (PSVECDotProduct(&delta,&work)<0.0f) {
-    PSVECScale(&delta,&work,-2.0f*PSVECDotProduct(&delta,&ball->velocity));
-    PSVECAdd(&work,&ball->velocity,&ball->velocity);
-   }
-   work.x=delta.x*radius;
-   work.y=delta.y*radius;
-   work.z=delta.z*radius;
-   {
-    float forward_dot = PSVECDotProduct(&work,&forward);
-    if (forward_dot) {
-     side=PSVECDotProduct(&work,&right);
-     if (side<0.0f) side_abs=-side; else side_abs=side;
-     speed=PSVECMag(kart_velocity);
-     if (side_abs<=ball->radius*ball->inner) {
-      ball->velocity.x+=2.0f*(kart[0][2]*speed);
-      ball->velocity.y+=2.0f*(kart[1][2]*speed)+1.0f;
-      ball->velocity.z+=2.0f*(kart[2][2]*speed);
-      ball->spin=0.0f;
-     } else if (side_abs<=ball->radius*(ball->inner+ball->outer)) {
-      float ratio=(side_abs-ball->radius*ball->inner)/(ball->radius*ball->outer);
-      if(side<0.0f) ratio*=-1.0f;
-      PSMTXRotRad(kick_rotation,'Y',0.017453292f*(45.0f*ratio));
-      PSMTXConcat(kart,kick_rotation,kick_rotation);
-      ball->velocity.x+=1.5f*(kick_rotation[0][2]*speed);
-      ball->velocity.y+=1.5f*(kick_rotation[1][2]*speed)+1.0f;
-      ball->velocity.z+=1.5f*(kick_rotation[2][2]*speed);
-      ball->spin=0.0f;
-     } else {
-      ball->spin=speed;
-      if(side>0.0f) ball->spinAxis.y=1.0f; else ball->spinAxis.y=-1.0f;
-      ball->spinAxis.x=0.0f;
-      ball->spinAxis.z=0.0f;
-      ball->velocity.x=0.0f;
-      ball->velocity.z=0.0f;
+     right.x = kart[0][0];
+     right.y = kart[1][0];
+     right.z = kart[2][0];
+     forward.x = kart[0][2];
+     forward.y = kart[1][2];
+     forward.z = kart[2][2];
+     center.x = kart[0][3];
+     center.y = kart[1][3];
+     center.z = kart[2][3];
+     PSVECSubtract(&ball->pos, &center, &delta);
+     if (PSVECMag(&delta) < distance) {
+         float side_abs, side, speed;
+         ball->hit = 1;
+         PSVECNormalize(&delta, &delta);
+         ball->pos.x = delta.x * distance + center.x;
+         ball->pos.y = delta.y * distance + center.y;
+         ball->pos.z = delta.z * distance + center.z;
+         PSVECNormalize(&ball->velocity, &work);
+         if (PSVECDotProduct(&delta, &work) < 0.0f) {
+             PSVECScale(&delta, &work, -2.0f * PSVECDotProduct(&delta, &ball->velocity));
+             PSVECAdd(&work, &ball->velocity, &ball->velocity);
+         }
+         work.x = delta.x * radius;
+         work.y = delta.y * radius;
+         work.z = delta.z * radius;
+         {
+             float forward_dot = PSVECDotProduct(&work, &forward);
+             if (forward_dot) {
+                 side = PSVECDotProduct(&work, &right);
+                 if (side < 0.0f) {
+                     side_abs = -side;
+                 } else {
+                     side_abs = side;
+                 }
+                 speed = PSVECMag(kart_velocity);
+                 if (side_abs <= ball->radius * ball->inner) {
+                     ball->velocity.x += 2.0f * (kart[0][2] * speed);
+                     ball->velocity.y += 2.0f * (kart[1][2] * speed) + 1.0f;
+                     ball->velocity.z += 2.0f * (kart[2][2] * speed);
+                     ball->spin = 0.0f;
+                 } else if (side_abs <= ball->radius * (ball->inner + ball->outer)) {
+                     float ratio = (side_abs - ball->radius * ball->inner) / (ball->radius * ball->outer);
+                     if (side < 0.0f) {
+                         ratio *= -1.0f;
+                     }
+                     PSMTXRotRad(kick_rotation, 'Y', 0.017453292f * (45.0f * ratio));
+                     PSMTXConcat(kart, kick_rotation, kick_rotation);
+                     ball->velocity.x += 1.5f * (kick_rotation[0][2] * speed);
+                     ball->velocity.y += 1.5f * (kick_rotation[1][2] * speed) + 1.0f;
+                     ball->velocity.z += 1.5f * (kick_rotation[2][2] * speed);
+                     ball->spin = 0.0f;
+                 } else {
+                     ball->spin = speed;
+                     if (side > 0.0f) {
+                         ball->spinAxis.y = 1.0f;
+                     } else {
+                         ball->spinAxis.y = -1.0f;
+                     }
+                     ball->spinAxis.x = 0.0f;
+                     ball->spinAxis.z = 0.0f;
+                     ball->velocity.x = 0.0f;
+                     ball->velocity.z = 0.0f;
+                 }
+             }
+         }
      }
-    }
-   }
-  }
  }
  {
   float speed=PSVECMag(&ball->velocity);
@@ -176,61 +184,65 @@ void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[4], Vec
  new_points.v[3].y=ball->pos.y;
  new_points.v[3].z=ball->pos.z-ball->radius;
  wall_hit=0;
- for(i=0;i<4;i++) {
-  if(Terrain_RaycastWall(&old_points.v[i],&new_points.v[i],&contact,&normal)==1) {
-   PSVECSubtract(&contact,&new_points.v[i],&delta);
-   delta.y=0.0f;
-   PSVECAdd(&ball->pos,&delta,&ball->pos);
-   for(j=i;j<4;j++) PSVECAdd(&new_points.v[j],&delta,&new_points.v[j]);
-   wall_hit=1;
-  }
+ for (i = 0; i < 4; i++) {
+     if (Terrain_RaycastWall(&old_points.v[i], &new_points.v[i], &contact, &normal) == 1) {
+         PSVECSubtract(&contact, &new_points.v[i], &delta);
+         delta.y = 0.0f;
+         PSVECAdd(&ball->pos, &delta, &ball->pos);
+         for (j = i; j < 4; j++) {
+             PSVECAdd(&new_points.v[j], &delta, &new_points.v[j]);
+         }
+         wall_hit = 1;
+     }
  }
- if(wall_hit) {
-  PSVECNormalize(&ball->velocity,&work);
-  if(PSVECDotProduct(&normal,&work)>0.0f) {
-   PSVECScale(&normal,&work,-2.0f*PSVECDotProduct(&normal,&ball->velocity));
-   PSVECAdd(&work,&ball->velocity,&ball->velocity);
-   ball->velocity.x*=ball->restitution;
-   ball->velocity.z*=ball->restitution;
-  }
+ if (wall_hit) {
+     PSVECNormalize(&ball->velocity, &work);
+     if (PSVECDotProduct(&normal, &work) > 0.0f) {
+         PSVECScale(&normal, &work, -2.0f * PSVECDotProduct(&normal, &ball->velocity));
+         PSVECAdd(&work, &ball->velocity, &ball->velocity);
+         ball->velocity.x *= ball->restitution;
+         ball->velocity.z *= ball->restitution;
+     }
  }
  on_ground=0;
- if(Terrain_GetGroundHeight(&ball->pos,&ground,0,0)) {
-  if(ball->pos.y-ball->radius<ground) {
-   ball->pos.y=ground+ball->radius;
-   ball->velocity.y*=-ball->restitution;
-  }
-  if(ball->pos.y<1.0f+(ground+ball->radius) && ball->pos.y>(ground+ball->radius)-1.0f) on_ground=1;
+ if (Terrain_GetGroundHeight(&ball->pos, &ground, 0, 0)) {
+     if (ball->pos.y - ball->radius < ground) {
+         ball->pos.y = ground + ball->radius;
+         ball->velocity.y *= -ball->restitution;
+     }
+     if (ball->pos.y < 1.0f + (ground + ball->radius) && ball->pos.y > (ground + ball->radius) - 1.0f) {
+         on_ground = 1;
+     }
  }
- if(ball->obj) {
-  if(ball->spin!=0.0f) {
-   PSMTXRotAxisRad(rolling_rotation,&ball->spinAxis,0.01f*(3.1415927f*ball->spin));
-   PSMTXConcat(rolling_rotation,ball->mtx,ball->mtx);
-  } else {
-   float speed;
-   work.x=ball->velocity.z;
-   work.y=0.0f;
-   work.z=-ball->velocity.x;
-   speed=PSVECMag(&work);
-   if(speed>0.0f) {
-    PSMTXRotAxisRad(rolling_rotation,&work,0.01f*(3.1415927f*speed));
-    PSMTXConcat(rolling_rotation,ball->mtx,ball->mtx);
-   }
-  }
-  ball->mtx[0][3]=ball->pos.x;
-  ball->mtx[1][3]=ball->pos.y;
-  ball->mtx[2][3]=ball->pos.z;
-  ball->obj->DriveAnimMatrix();
+ if (ball->obj) {
+     if (ball->spin != 0.0f) {
+         PSMTXRotAxisRad(rolling_rotation, &ball->spinAxis, 0.01f * (3.1415927f * ball->spin));
+         PSMTXConcat(rolling_rotation, ball->mtx, ball->mtx);
+     } else {
+         float speed;
+         work.x = ball->velocity.z;
+         work.y = 0.0f;
+         work.z = -ball->velocity.x;
+         speed = PSVECMag(&work);
+         if (speed > 0.0f) {
+             PSMTXRotAxisRad(rolling_rotation, &work, 0.01f * (3.1415927f * speed));
+             PSMTXConcat(rolling_rotation, ball->mtx, ball->mtx);
+         }
+     }
+     ball->mtx[0][3] = ball->pos.x;
+     ball->mtx[1][3] = ball->pos.y;
+     ball->mtx[2][3] = ball->pos.z;
+     ball->obj->DriveAnimMatrix();
  }
- if(ball->goal) {
-  ball->velocity.x*=0.9f;
-  ball->velocity.z*=0.9f;
- } else if(on_ground) {
-  ball->velocity.x*=ball->groundDrag;
-  ball->velocity.z*=ball->groundDrag;
+ if (ball->goal) {
+     ball->velocity.x *= 0.9f;
+     ball->velocity.z *= 0.9f;
+ } else if (on_ground) {
+     ball->velocity.x *= ball->groundDrag;
+     ball->velocity.z *= ball->groundDrag;
  } else {
-  ball->velocity.x*=ball->airDrag;
-  ball->velocity.z*=ball->airDrag;
+     ball->velocity.x *= ball->airDrag;
+     ball->velocity.z *= ball->airDrag;
  }
  ball->velocity.y-=ball->gravity;
  ball->spin*=0.98f;

@@ -110,9 +110,7 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
  * piece is flung outward and tumbles while dropping, rides along with the
  * owning kart's motion, and fades out after 30 frames. */
 
-
-void ShellPilePiece_Tick(ItemObject *self)
-{
+void ShellPilePiece_Tick(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     float m[4][4];
     Vec cur;
@@ -203,8 +201,7 @@ void ShellPilePiece_Tick(ItemObject *self)
 #include "game/DrawEffectHitFx.h"
 #include "game/ShellPile.h"
 
-void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
-{
+void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner) {
     float root[4][4];
     float m[4][4];
     float scale[4][4];
@@ -294,4 +291,3 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
         }
     }
 }
-

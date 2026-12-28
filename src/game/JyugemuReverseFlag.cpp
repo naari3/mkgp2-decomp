@@ -37,7 +37,9 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     RaceSound_SetReverseWarning(0);
     this->state = 0;
     this->model = new clNormal3D("jyugemu_reverse.dat", 0);
-    if (this->model == 0) return;
+    if (this->model == 0) {
+        return;
+    }
     this->model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec scale = { 0.75f, 0.75f, 0.75f };
     HSD_JObjSetScale(this->model->GetRootJObj(), &scale);
@@ -51,24 +53,34 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
 
 int JyugemuReverseFlag::Tick() {
     float bob;
-    float (*matrix)[4];
+    float(*matrix)[4];
     clCamera *camera;
     Vec target, eye, direction;
-    if (!this->model) return 0;
-    if (!this->driver) return 0;
-    if (!g_jyugemuReverseFlagEnabled) return 0;
+    if (!this->model) {
+        return 0;
+    }
+    if (!this->driver) {
+        return 0;
+    }
+    if (!g_jyugemuReverseFlagEnabled) {
+        return 0;
+    }
     if (this->state == 1) {
         if (this->phase > 0.0f) {
             float phase = this->phase - 0.018f;
             this->phase = phase;
-            if (phase < 0.0f) this->phase = 0.0f;
+            if (phase < 0.0f) {
+                this->phase = 0.0f;
+            }
         }
     } else {
         if (this->phase < 1.0f) {
             float step = 0.012f;
             float phase = this->phase + step;
             this->phase = phase;
-            if (phase > 1.0f) this->phase = 1.0f;
+            if (phase > 1.0f) {
+                this->phase = 1.0f;
+            }
         }
     }
     bob = 40.0f * (float)sin(this->phase);

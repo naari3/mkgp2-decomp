@@ -13,6 +13,7 @@ extern float g_randTable48[];
 extern float g_randTable64[64];
 }
 
+/* The confetti drawn into the result render targets (ConfettiField.cpp). */
 struct ConfettiField {
     int rand64Idx;       /* position in the 64-entry random table */
     int rand48Idx;       /* position in the 48-entry random table */

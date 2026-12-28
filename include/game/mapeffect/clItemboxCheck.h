@@ -9,12 +9,15 @@
 
 struct Vec;
 
+/* The item box positions of a course as at most 20 distinct XZ points
+ * (mapeffect/clItemboxCheck.cpp). */
 struct clItemboxCheck {
     int count;
     Vec *pts;
 
     clItemboxCheck(const SpawnRow *spawn);
     ~clItemboxCheck();
+    /* The first point within 500 units of pos on the XZ plane, or -1. */
     int FindWithinRadiusXZ(const Vec *pos);
 };
 

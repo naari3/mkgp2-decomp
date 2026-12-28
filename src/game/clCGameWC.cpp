@@ -42,10 +42,10 @@ struct RCCarVirtual {
 #include "game/types/HSD_LObj.h"
 
 #include "game/HsdRefInline.h"
-static inline void RCCameraRelease(clShadow *camera)
-{
-    if (camera)
+static inline void RCCameraRelease(clShadow *camera) {
+    if (camera) {
         delete camera;
+    }
 }
 
 /* --- extern decls --- */
@@ -98,8 +98,7 @@ extern const RCQuadPtsC g_reverseStartQuad = {
 Vec g_reverseChallengeCamEye;
 Vec g_reverseChallengeCamInterest;
 
-static inline unsigned char RC_InsideStartQuad(Vec *p, float *n)
-{
+static inline unsigned char RC_InsideStartQuad(Vec *p, float *n) {
     float dx = p->x - g_reverseStartQuad.p[1][0];
     float dz = -(p->z - g_reverseStartQuad.p[1][1]);
     if (dz * n[0] + dx * n[1] > 0.0f) {
@@ -118,7 +117,6 @@ static inline unsigned char RC_InsideStartQuad(Vec *p, float *n)
     }
     return 1;
 }
-
 }
 extern "C" {
 
@@ -157,8 +155,7 @@ struct RCDirLine {
     }
 };
 
-static inline int RC_PastGoal(Vec *p, RCDirLine *goal)
-{
+static inline int RC_PastGoal(Vec *p, RCDirLine *goal) {
     Vec v;
     PSVECSubtract(p, &goal->a, &v);
     return PSVECDotProduct(&v, &goal->normal) > 0.0f;
@@ -245,8 +242,7 @@ clCGameWC::clCGameWC() {
  * CSE'd early and lands before 1.0f in .sdata2. */
 #include "game/ChallengeInput.h"
 
-int clCGameWC::Update()
-{
+int clCGameWC::Update() {
     ItemObject info;
     Vec pos;
     Vec eye;
@@ -319,14 +315,13 @@ int clCGameWC::Update()
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.5f);
         car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(goalCam, scene,
-                                   car->GetDriver()->GetKartRootMtx());
+        ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     {
-        float (*m)[4] = (float (*)[4])car->GetDriver()->GetKartRootMtx();
+        float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
         Mtx_GetTranslation(&cur, m);
         PSVECSubtract(&cur, &prevPos, &delta);
         prevPos.x = cur.x;
@@ -339,7 +334,8 @@ int clCGameWC::Update()
             info.position.y = cur.y;
             info.position.z = cur.z;
             info.kind = ITEM_BANANA;
-            car->HandleObstacleHit((ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
+            car->HandleObstacleHit(
+                (ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
         }
     }
     if (finished == 0) {
@@ -411,8 +407,7 @@ int clCGameWC::Update()
 
 #include "game/SceneDrawInline.h"
 
-void clCGameWC::Draw()
-{
+void clCGameWC::Draw() {
     if (started) {
         if (scene->Ready() == 1) {
             DrawManager_Get()->ResetBuckets();
@@ -441,29 +436,30 @@ void clCGameWC::Draw()
 
 #include "game/RaceGameTeardown.h"
 
-clCGameWC::~clCGameWC()
-{
-        if (g_raceSound) {
-            delete g_raceSound;
-            g_raceSound = 0;
-        }
-        Frame_SetHook(0, 0);
-        delete scene;
-        delete lakitu;
-        delete goalCam;
-        SetPlayerCarObject(0);
-        delete car;
-        g_raceCamera = 0;
-        RCCameraRelease(shadow);
-        if (lights)
-            HsdRef_Unref(lights);
-        delete environment;
-        delete hud;
-        if (dirLine)
-            MemoryManager_TimedFree(dirLine);
-        RaceGame_ReleaseManagers();
-        SetResourceLoadingFlag(0);
-        clRom_PurgeAll();
-        delete g_drawManager;
-        g_drawManager = 0;
+clCGameWC::~clCGameWC() {
+    if (g_raceSound) {
+        delete g_raceSound;
+        g_raceSound = 0;
+    }
+    Frame_SetHook(0, 0);
+    delete scene;
+    delete lakitu;
+    delete goalCam;
+    SetPlayerCarObject(0);
+    delete car;
+    g_raceCamera = 0;
+    RCCameraRelease(shadow);
+    if (lights) {
+        HsdRef_Unref(lights);
+    }
+    delete environment;
+    delete hud;
+    if (dirLine) {
+        MemoryManager_TimedFree(dirLine);
+    }
+    RaceGame_ReleaseManagers();
+    SetResourceLoadingFlag(0);
+    clRom_PurgeAll();
+    delete g_drawManager;
+    g_drawManager = 0;
 }

@@ -128,8 +128,7 @@ struct SpriteSlot;
 #include "game/ItemTicks.h"
 struct KartDriver;
 
-void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
-{
+void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
     int i;
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
@@ -259,20 +258,17 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
 /* by-value call sites; the parameter is laid out like the argument copy */
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
-static inline float LerpScalar(float a, float b, float t)
-{
+static inline float LerpScalar(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 
-static inline void Vec_SetUniform(Vec *out, float value)
-{
+static inline void Vec_SetUniform(Vec *out, float value) {
     out->x = value;
     out->y = value;
     out->z = value;
 }
 
-void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub)
-{
+void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec scale;
     float t;
@@ -358,9 +354,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * the kart, faces it, and fades out once the driver's trio flag drops or
  * its 600-frame life ends. */
 
-
-void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
-{
+void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
     HandheldItemWork *w = (HandheldItemWork *)self->work;
     float root[4][4];
     Vec scaled;
@@ -437,9 +431,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
  * the three child bananas, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 
-
-void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w)
-{
+void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w) {
     float len;
     float u;
     float t;
@@ -503,7 +495,8 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         Mtx44_TransformVec3(&self->position, m, w->offset);
     }
     if (w->driver != 0) {
-        self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
+        self->rotation.y =
+            BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
     }
     Item_HideDuringCoinJump(self, w->driver);
 }
@@ -516,8 +509,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
 
-void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
-{
+void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
     float h;
@@ -576,7 +568,9 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
     }
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
-        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
+        self->rotation.y = AngleStepTowards_Shortest(
+            self->rotation.y,
+            BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
     }
     if (sub->timers[0] == 0) {
         e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
@@ -589,8 +583,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
     Item_HideDuringCoinJump(self, sub->driver);
 }
 
-static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
-{
+static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
 
     switch (self->step) {
@@ -622,8 +615,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
  * fast-dropping item kinds 0x24/0x26. Falls with decaying speed, follows the
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
 
-void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
-{
+void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work) {
     float m[4][4];
     DrawEffect *spark;
 
@@ -682,13 +674,11 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 
 #include "game/types/math_fns.h"
 
-static inline float sinf(float x)
-{
+static inline float sinf(float x) {
     return sin(x);
 }
 
-void ItemObject_Tick_Dispatch24To29(ItemObject *self)
-{
+void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
     float inv[4][4];
     float m[4][4];
     float jm[4][4];
@@ -776,7 +766,8 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         rot.x = 0.017453289f * g_handheldPosesKind24[self->variant].rot.x;
         rot.y = 0.017453289f * g_handheldPosesKind24[self->variant].rot.y;
         rot.z = 0.017453289f * g_handheldPosesKind24[self->variant].rot.z;
-        if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L || self->kind == ITEM_SPECIAL_COIN_M) {
+        if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
+            self->kind == ITEM_SPECIAL_COIN_M) {
             sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
             rot.y = BuildOrientationFromYaw(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
@@ -898,9 +889,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * offset/rotation (kind 0x21 spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-
-void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
-{
+void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec rot;
@@ -992,7 +981,8 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
         w->u14.spin = BuildOrientationFromYaw(0.087266445f + w->u14.spin);
         rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
     }
-    Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0, g_handheldPosesKind1E[self->variant].scale);
+    Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0,
+                                   g_handheldPosesKind1E[self->variant].scale);
     Item_HideDuringCoinJump(self, w->driver);
     SpriteSlot_TickAnim(&self->sprite);
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
@@ -1009,7 +999,8 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
             break;
         case ITEM_SHELL_BODY:
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(w->fx, self->position, 2.6f * self->scale, self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(w->fx, self->position, 2.6f * self->scale,
+                                                     self->sprite.alpha);
             } else {
                 Effect_SparkSprayCompound_FollowItem(w->fx, self->position, 2.6f * self->scale, 0.0f);
             }
@@ -1018,7 +1009,8 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
             Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_SparkSprayCompound_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale),
+                                                     self->sprite.alpha);
             } else {
                 Effect_SparkSprayCompound_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
             }
@@ -1046,8 +1038,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 
-void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
-{
+void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     PulseTable tbl;
     float m[4][4];
@@ -1120,7 +1111,8 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
                 SpriteSlot_InitNonLoop(&w->child->sprite, 0x1B);
                 SpriteSlot_SetTranslateDxDy(&w->child->sprite, 0.0f, -0.008333334f);
                 SpriteSlot_SetJointVisibilityByName(&w->child->sprite, "item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
-                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, "item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
+                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, "item_b_nuru_effect_joint",
+                                                    JOBJ_HIDDEN, 0);
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&w->child->sprite, 1);
             }
             break;
@@ -1157,7 +1149,8 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             } else {
                 for (j = 0; j < 8; j++) {
                     if (k->t[j] <= w->phase && w->phase < k->t[j + 1]) {
-                        *out = (w->phase - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
+                        *out = (w->phase - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
+                               k->v[j];
                     }
                 }
             }
@@ -1242,15 +1235,13 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     ItemObject_TickTimers((unsigned int *)w->timers);
 }
 
-/* ItemObject_Tick_DispatchcTo15 (0x800E2CF0): handheld item kinds
+/* ItemObject_Tick_Dispatch0cTo15 (0x800E2CF0): handheld item kinds
  * 0x0C..0x15. Each kind is held either by the character's hand or by the
  * kart's joint 12 with a per-kind offset/rotation, scaled by the driver's
  * boost bonus, and drives a child effect until the release flag is set
  * (kinds 0x14/0x15 play an SE when dropped). */
 
-
-void ItemObject_Tick_DispatchcTo15(ItemObject *self)
-{
+void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec ofs;
@@ -1370,7 +1361,8 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    self->scale = g_handheldItemPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetHeldItemScale(w->driver);
+    self->scale = g_handheldItemPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) *
+                  KartCharacterParam_GetHeldItemScale(w->driver);
     if (g_handheldItemPoses[self->variant].onKart) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
@@ -1382,7 +1374,8 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
         rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
-        Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0, g_handheldItemPoses[self->variant].scale);
+        Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
+                                       g_handheldItemPoses[self->variant].scale);
     }
     Item_HideDuringCoinJump(self, w->driver);
     SpriteSlot_TickAnim(&self->sprite);
@@ -1437,8 +1430,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 
 #include "game/DrawEffectItemFx.h"
 
-void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
-{
+void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
     Vec lp;
     Vec rot;
@@ -1507,7 +1499,8 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     }
 
     if (ItemCollision_Check(self) == 1) {
-        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                ItemAlias_HitRemapLookup(self->kind), 0);
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
             SoundMgr_PlaySE_Positional(g_shellPoses[self->variant][0].se, self->position, 0);
@@ -1578,11 +1571,13 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     } else {
         self->sprite.animated = 1;
     }
-    self->scale = g_shellPoses[self->variant][0].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetHeldItemScale(w->driver);
+    self->scale = g_shellPoses[self->variant][0].scale * KartFxParam_GetConst1p5(w->driver) *
+                  KartCharacterParam_GetHeldItemScale(w->driver);
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
-    Vec3_Lerp(&lp, g_shellPoses[self->variant][1].pos, g_shellPoses[self->variant][0].pos, sinf(3.141592f * w->grow));
+    Vec3_Lerp(&lp, g_shellPoses[self->variant][1].pos, g_shellPoses[self->variant][0].pos,
+              sinf(3.141592f * w->grow));
     if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
         Vec3_Lerp(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
     }
@@ -1617,8 +1612,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
 
 /* A placeholder item: it waits for the launch request, then frees itself. */
 
-void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)
-{
+void ItemObject_Tick_AwaitInitThenFree(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->state = ITEM_STATE_ACTIVE;

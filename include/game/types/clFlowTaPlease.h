@@ -6,15 +6,9 @@
 #include "game/singleton.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/Sprite.h"
-struct C8SpriteBox {
-    /* mode: the badge fades in, or fades out and turns off. */
-    enum Fade { FADE_IN = 0, FADE_OUT = 1 };
-    Sprite *sprite;
-    unsigned char enabled,mode; int timer;
-    C8SpriteBox();
-    ~C8SpriteBox() { delete sprite; }
-};
+#include "game/types/ReverseMark.h"
 typedef TextManager C8Text;
+/* The time attack's panel before the race (clFlowTaPlease.cpp). */
 struct clFlowTaPlease : clFlowProcess {
     int frames;         /* counts up; again from 0 once leaving */
     int selection;      /* the next FlowStep, -1 until chosen */
@@ -24,7 +18,7 @@ struct clFlowTaPlease : clFlowProcess {
     short *params[4];
     unsigned char leaving;  /* fading to the race (after 240 frames, or the pedal after 120) */
     std::auto_ptr<SpritePairOwner> prompt;
-    std::auto_ptr<C8SpriteBox> box;
+    std::auto_ptr<ReverseMark> reverseMark;
     virtual ~clFlowTaPlease();
     virtual int Update();
     virtual void Draw();

@@ -13,10 +13,21 @@ extern "C" {
 /* A packed player card (card_pack). */
 typedef unsigned char CardRow[CARD_TRACK_BYTES];
 
+/* The item CardReward_PickForCharacter chose last, -1 for none. */
 int CardReward_GetPicked(void);
+/* An item the player does not have yet for character chara: the star first,
+ * then one of the character's five, then any of the 65; -1 when all are
+ * owned or chara is out of range. */
 int CardReward_PickForCharacter(int chara);
+/* The item CardReward_Pick chose last; 0 without a card reader. */
 int CardReward_GetItem(void);
+/* The item a race at cup and round (0..7, 4.. the reverse rounds) earns:
+ * the round's own item the first time, otherwise mostly the one
+ * CardReward_RollRandomItem rolled (-1 when it found none); 0 for no reward
+ * or without a card reader. Kept for CardReward_GetItem. */
 int CardReward_Pick(int cup, int round);
+/* Rolls this race's random reward (g_cardRewardRandomItem) from the table
+ * for the class and round, and the items common to all cards. */
 void CardReward_RollRandomItem(void);
 /* The items every one of the up to four cards has; an entry of 0 is no card. */
 int CardSnapshot_ResolveCommonItems(CardRow **cards);

@@ -318,8 +318,7 @@ public:
     }
 };
 
-inline void PaletteSet::NextColor(void)
-{
+inline void PaletteSet::NextColor(void) {
     int i = g_dbgNextPaletteColor;
     color = g_dbgPaletteColors[i];
     g_dbgNextPaletteColor = i + 1;
@@ -328,23 +327,22 @@ inline void PaletteSet::NextColor(void)
     }
 }
 
-#define LOAD_PALETTE_SET(set, name)                                                           \
-    TEXLoadPalette_Retry(&set.pal, name);                                                         \
-    if (set.pal != 0) {                                                                       \
-        int i, rgbOffset, ciOffset;                                                           \
-        set.count = set.pal->numDescriptors;                                                  \
-        set.rgb = (unsigned char *)AllocArray(set.count << 5);                              \
-        set.ci = (unsigned char *)AllocArray(set.count * 0xC);                              \
-        for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count;                               \
-             ciOffset += 0xC, rgbOffset += 0x20, i++) {                                       \
-            if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                    \
-                set.NextColor();                                                              \
-                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),            \
-                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);       \
-            } else {                                                                          \
-                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);       \
-            }                                                                                 \
-        }                                                                                     \
+#define LOAD_PALETTE_SET(set, name)                                                                          \
+    TEXLoadPalette_Retry(&set.pal, name);                                                                    \
+    if (set.pal != 0) {                                                                                      \
+        int i, rgbOffset, ciOffset;                                                                          \
+        set.count = set.pal->numDescriptors;                                                                 \
+        set.rgb = (unsigned char *)AllocArray(set.count << 5);                                               \
+        set.ci = (unsigned char *)AllocArray(set.count * 0xC);                                               \
+        for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count; ciOffset += 0xC, rgbOffset += 0x20, i++) {   \
+            if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                                 \
+                set.NextColor();                                                                             \
+                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),                           \
+                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);                      \
+            } else {                                                                                         \
+                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);                      \
+            }                                                                                                \
+        }                                                                                                    \
     }
 
 class clHidaka_test03 : public clHidaka_base {
@@ -444,8 +442,7 @@ public:
     }
 };
 
-static inline void SetupRaceDefaults(void)
-{
+static inline void SetupRaceDefaults(void) {
     SetTimerModeEnabled(1);
     g_gameMode = GAMEMODE_GP;
     g_ccClass = CCCLASS_50;
@@ -534,8 +531,7 @@ public:
     virtual ~clHidaka_test99();
 };
 
-static inline void DbgScene_Setup2D(void)
-{
+static inline void DbgScene_Setup2D(void) {
     float proj[4][4];
     float view[3][4];
     Vec eye;
@@ -567,8 +563,7 @@ static inline void DbgScene_Setup2D(void)
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
 }
 
-static inline void Particle_Reset(Particle *e, void *anim)
-{
+static inline void Particle_Reset(Particle *e, void *anim) {
     e->x = 0.0f;
     e->y = 0.0f;
     e->id = -1;
@@ -577,8 +572,7 @@ static inline void Particle_Reset(Particle *e, void *anim)
     e->anim.Reset(anim);
 }
 
-static inline int Particle_Spawn(void *anim)
-{
+static inline int Particle_Spawn(void *anim) {
     Particle *e;
     int i;
 
@@ -597,23 +591,20 @@ static inline int Particle_Spawn(void *anim)
     return 0;
 }
 
-static inline void Particle_SetPos(int h, float x, float y)
-{
+static inline void Particle_SetPos(int h, float x, float y) {
     if (h != 0) {
         g_dbgParticles[h - 1].x = x;
         g_dbgParticles[h - 1].y = y;
     }
 }
 
-static inline void Particle_SetState(int h, char state)
-{
+static inline void Particle_SetState(int h, char state) {
     if (h != 0) {
         g_dbgParticleUsed[h - 1] = state;
     }
 }
 
-static inline void Particle_UpdatePool(void)
-{
+static inline void Particle_UpdatePool(void) {
     int i;
     for (i = 0; i < 500; i++) {
         char *state = &g_dbgParticleUsed[i];
@@ -636,8 +627,7 @@ static inline void Particle_UpdatePool(void)
     }
 }
 
-static inline void ResetParticlePool(void)
-{
+static inline void ResetParticlePool(void) {
     int i;
     for (i = 0; i < 500; i++) {
         Particle_Reset(&g_dbgParticles[i], 0);
@@ -646,8 +636,7 @@ static inline void ResetParticlePool(void)
     }
 }
 
-static inline void Vtx(float *p, float *t)
-{
+static inline void Vtx(float *p, float *t) {
     GXFIFO.f32 = p[0];
     GXFIFO.f32 = p[1];
     GXFIFO.u8 = 0xFF;
@@ -660,15 +649,13 @@ static inline void Vtx(float *p, float *t)
     GXFIFO.f32 = t[1];
 }
 
-static inline void OrbitOffset(Vec *v, clHidaka_test02 *self, float d)
-{
+static inline void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
     Vec3_Set(v, 0.0f, 0.0f, d);
     Vec2_RotateX(v, v, self->pitch);
     Vec2_RotateY(v, v, self->yaw);
 }
 
-static inline int TurnYawPitch(clHidaka_test02 *self)
-{
+static inline int TurnYawPitch(clHidaka_test02 *self) {
     int changed = 0;
 
     if (0.1f < self->yawP || 0.1f < self->yawN) {
@@ -684,8 +671,7 @@ static inline int TurnYawPitch(clHidaka_test02 *self)
     return changed;
 }
 
-static inline int Zoom(clHidaka_test02 *self, int changed)
-{
+static inline int Zoom(clHidaka_test02 *self, int changed) {
     if (0.1f < self->zoomP || 0.1f < self->zoomN) {
         self->dist = 3.0f * self->zoomP + self->dist;
         self->dist = self->dist - 3.0f * self->zoomN;
@@ -694,9 +680,7 @@ static inline int Zoom(clHidaka_test02 *self, int changed)
     return changed;
 }
 
-
-static inline void QuadVtx(float x, float y, float u, float v)
-{
+static inline void QuadVtx(float x, float y, float u, float v) {
     GXFIFO.f32 = x;
     GXFIFO.f32 = y;
     GXFIFO.u8 = 0xFF;
@@ -766,8 +750,7 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     }
 }
 
-Particle::Particle() : anim(0)
-{
+Particle::Particle() : anim(0) {
     Particle_Reset(this, 0);
     handle = 0;
 }
@@ -807,8 +790,7 @@ extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
     }
 }
 
-unsigned char clHidaka_test00::Update()
-{
+unsigned char clHidaka_test00::Update() {
     InputPlayer *pad = Pad0();
     int prev;
 
@@ -832,7 +814,8 @@ unsigned char clHidaka_test00::Update()
                 if (g_sprMng2TestResStops[i] <= g_dbgSprMng2TestResId) {
                     break;
                 }
-            } else if (g_sprMng2TestResStops[i] <= g_dbgSprMng2TestResId && g_dbgSprMng2TestResId < g_sprMng2TestResStops[i + 1]) {
+            } else if (g_sprMng2TestResStops[i] <= g_dbgSprMng2TestResId &&
+                       g_dbgSprMng2TestResId < g_sprMng2TestResStops[i + 1]) {
                 break;
             }
         }
@@ -864,18 +847,15 @@ unsigned char clHidaka_test00::Update()
     return 0;
 }
 
-void clHidaka_test00::Draw()
-{
+void clHidaka_test00::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-clHidaka_test00::~clHidaka_test00()
-{
+clHidaka_test00::~clHidaka_test00() {
     SpriteHandle_ResetAll();
 }
 
-unsigned char clHidaka_test01::Update()
-{
+unsigned char clHidaka_test01::Update() {
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
@@ -897,18 +877,15 @@ unsigned char clHidaka_test01::Update()
     return 0;
 }
 
-void clHidaka_test01::Draw()
-{
+void clHidaka_test01::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-clHidaka_test01::~clHidaka_test01()
-{
+clHidaka_test01::~clHidaka_test01() {
     SpriteHandle_ResetAll();
 }
 
-unsigned char clHidaka_test02::Update()
-{
+unsigned char clHidaka_test02::Update() {
     PollInput();
     switch (state) {
     case 0:
@@ -921,8 +898,7 @@ unsigned char clHidaka_test02::Update()
     return 0;
 }
 
-void clHidaka_test02::PollInput()
-{
+void clHidaka_test02::PollInput() {
     InputPlayer *pad;
     float x;
     float y;
@@ -1027,8 +1003,7 @@ void clHidaka_test02::PollInput()
     }
 }
 
-void clHidaka_test02::SelectStage()
-{
+void clHidaka_test02::SelectStage() {
     int row;
 
     if (this->next) {
@@ -1133,8 +1108,7 @@ void clHidaka_test02::SelectStage()
     }
 }
 
-void clHidaka_test02::UpdateCamera()
-{
+void clHidaka_test02::UpdateCamera() {
     int row;
 
     if (this->inited == 0) {
@@ -1278,8 +1252,7 @@ void clHidaka_test02::UpdateCamera()
     }
 }
 
-void clHidaka_test02::Draw()
-{
+void clHidaka_test02::Draw() {
     if (scene != 0 && env != 0 && scene->Ready()) {
         DrawManager_Get()->ResetBuckets();
         scene->DebugFlush();
@@ -1299,8 +1272,7 @@ void clHidaka_test02::Draw()
     }
 }
 
-clHidaka_test02::~clHidaka_test02()
-{
+clHidaka_test02::~clHidaka_test02() {
     if (env != 0) {
         delete env;
     }
@@ -1321,13 +1293,11 @@ clHidaka_test02::~clHidaka_test02()
     SpriteHandle_ResetAll();
 }
 
-unsigned char clHidaka_test03::Update()
-{
+unsigned char clHidaka_test03::Update() {
     return Pad0()->IsPressed(0x400) == 1;
 }
 
-void clHidaka_test03::Draw()
-{
+void clHidaka_test03::Draw() {
     float pos[4][2];
     float uv[4][2];
     TEXDescriptor *e0;
@@ -1347,7 +1317,9 @@ void clHidaka_test03::Draw()
         r.z = 1.0f;
         r.width = 640.0f;
         r.height = 480.0f;
-        for (int k = 0; k < 4; k++) r.colors[k] = -1;
+        for (int k = 0; k < 4; k++) {
+            r.colors[k] = -1;
+        }
         r.DrawOnce(0);
         SpriteHandle_DrawAllLayersThunk2();
     }
@@ -1409,19 +1381,14 @@ void clHidaka_test03::Draw()
     }
 }
 
-clHidaka_test03::~clHidaka_test03()
-{
+clHidaka_test03::~clHidaka_test03() {}
 
-}
-
-clHidaka_test04::clHidaka_test04()
-{
+clHidaka_test04::clHidaka_test04() {
     ResetParticlePool();
     DbgScene_PreloadResourceTree((ResNode *)g_dbgParticleResTree);
 }
 
-unsigned char clHidaka_test04::Update()
-{
+unsigned char clHidaka_test04::Update() {
     int h;
 
     if (Pad0()->IsPressed(0x400) == 1) {
@@ -1434,23 +1401,19 @@ unsigned char clHidaka_test04::Update()
     return 0;
 }
 
-void clHidaka_test04::Draw()
-{
+void clHidaka_test04::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-clHidaka_test04::~clHidaka_test04()
-{
+clHidaka_test04::~clHidaka_test04() {
     SpriteHandle_ResetAll();
 }
 
-unsigned char clHidaka_test05::Update()
-{
+unsigned char clHidaka_test05::Update() {
     return Pad0()->IsPressed(0x400) == 1;
 }
 
-void clHidaka_test05::Draw()
-{
+void clHidaka_test05::Draw() {
     DbgScene_Setup2D();
     ResCtrl r;
     r.Clear();
@@ -1461,13 +1424,9 @@ void clHidaka_test05::Draw()
     DbgScene_DrawTexturedQuad(&g_dbgJoutyuuPalette[0], &r, 0);
 }
 
-clHidaka_test05::~clHidaka_test05()
-{
+clHidaka_test05::~clHidaka_test05() {}
 
-}
-
-unsigned char clHidaka_test06::Update()
-{
+unsigned char clHidaka_test06::Update() {
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
@@ -1475,23 +1434,17 @@ unsigned char clHidaka_test06::Update()
     return 0;
 }
 
-void clHidaka_test06::Draw()
-{
+void clHidaka_test06::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-clHidaka_test06::~clHidaka_test06()
-{
+clHidaka_test06::~clHidaka_test06() {}
 
-}
-
-unsigned char clHidaka_test07::Update()
-{
+unsigned char clHidaka_test07::Update() {
     return Pad0()->IsPressed(0x400) == 1;
 }
 
-void clHidaka_test07::Draw()
-{
+void clHidaka_test07::Draw() {
     DbgScene_Setup2D();
     obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
     obj->SetJObjPositionXYZ(100.0f, 100.0f, 0.0f);
@@ -1501,20 +1454,27 @@ void clHidaka_test07::Draw()
     obj->RenderJObjTree(7);
 }
 
-clHidaka_test07::~clHidaka_test07()
-{
+clHidaka_test07::~clHidaka_test07() {}
 
-}
-
-unsigned char clHidaka_test08::Update()
-{
+unsigned char clHidaka_test08::Update() {
     InputPlayer *pad = Pad0();
 
     if (pad->IsPressed(0x400) == 1) {
         return 1;
     }
     if (!view) {
-        JointTable t = { { { "movie old", 0, 0 }, { "movie all", 1, -1 }, { "movie cut0", 1, 0 }, { "movie cut1", 1, 1 }, { "movie cut2", 1, 2 }, { "movie cut3", 1, 3 }, { "movie cut4", 1, 4 }, { "movie cut5", 1, 5 }, { "movie cut6", 1, 6 }, { "movie cut7", 1, 7 }, { "movie cut8", 1, 8 }, { "movie cut9", 1, 9 }, { "movie cut10", 1, 10 }, { "movie cut11", 1, 11 }, { "movie cut12", 1, 12 }, { "movie cut13", 1, 13 }, { "movie cut14", 1, 14 }, { "movie cut15", 1, 15 }, { "movie cut16", 1, 16 }, { "movie cut17", 1, 17 }, { "movie cut18", 1, 18 }, { "movie cut19", 1, 19 }, { "movie cut20", 1, 20 }, { "logo nintendo", 2, 0 }, { "logo bng1", 2, 1 }, { "logo namco", 2, 2 }, { "logo bng2", 2, 3 }, { "namcam old", 3, 0 }, { "namcam new", 4, 0 }, { "play 07 short", 5, 0 }, { "play 08 short", 5, 1 }, { "play 07 long", 5, 2 }, { "play 08 long", 5, 3 }, { "how to play", 6, 0 } } };
+        JointTable t = { { { "movie old", 0, 0 },     { "movie all", 1, -1 },   { "movie cut0", 1, 0 },
+                           { "movie cut1", 1, 1 },    { "movie cut2", 1, 2 },   { "movie cut3", 1, 3 },
+                           { "movie cut4", 1, 4 },    { "movie cut5", 1, 5 },   { "movie cut6", 1, 6 },
+                           { "movie cut7", 1, 7 },    { "movie cut8", 1, 8 },   { "movie cut9", 1, 9 },
+                           { "movie cut10", 1, 10 },  { "movie cut11", 1, 11 }, { "movie cut12", 1, 12 },
+                           { "movie cut13", 1, 13 },  { "movie cut14", 1, 14 }, { "movie cut15", 1, 15 },
+                           { "movie cut16", 1, 16 },  { "movie cut17", 1, 17 }, { "movie cut18", 1, 18 },
+                           { "movie cut19", 1, 19 },  { "movie cut20", 1, 20 }, { "logo nintendo", 2, 0 },
+                           { "logo bng1", 2, 1 },     { "logo namco", 2, 2 },   { "logo bng2", 2, 3 },
+                           { "namcam old", 3, 0 },    { "namcam new", 4, 0 },   { "play 07 short", 5, 0 },
+                           { "play 08 short", 5, 1 }, { "play 07 long", 5, 2 }, { "play 08 long", 5, 3 },
+                           { "how to play", 6, 0 } } };
 
         if (pad->IsPressed(2)) {
             sel++;
@@ -1537,23 +1497,20 @@ unsigned char clHidaka_test08::Update()
     return 0;
 }
 
-void clHidaka_test08::Draw()
-{
+void clHidaka_test08::Draw() {
     if (view != 0) {
         ModelView_Draw(view);
     }
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-clHidaka_test08::~clHidaka_test08()
-{
+clHidaka_test08::~clHidaka_test08() {
     if (view != 0) {
         delete view;
     }
 }
 
-unsigned char clHidaka_test09::Update()
-{
+unsigned char clHidaka_test09::Update() {
     int i;
 
     if (Pad0()->IsPressed(0x400) == 1) {
@@ -1569,13 +1526,11 @@ unsigned char clHidaka_test09::Update()
     return 0;
 }
 
-void clHidaka_test09::Draw()
-{
+void clHidaka_test09::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-clHidaka_test09::~clHidaka_test09()
-{
+clHidaka_test09::~clHidaka_test09() {
     int i;
     for (i = 0; i < 4; i++) {
         if (s[i] != 0) {
@@ -1584,22 +1539,15 @@ clHidaka_test09::~clHidaka_test09()
     }
 }
 
-unsigned char clHidaka_test10::Update()
-{
+unsigned char clHidaka_test10::Update() {
     return Pad0()->IsPressed(0x400) == 1;
 }
 
-void clHidaka_test10::Draw()
-{
-}
+void clHidaka_test10::Draw() {}
 
-clHidaka_test10::~clHidaka_test10()
-{
+clHidaka_test10::~clHidaka_test10() {}
 
-}
-
-unsigned char clHidaka_test11::Update()
-{
+unsigned char clHidaka_test11::Update() {
     InputPlayer *pad;
     int i;
 
@@ -1630,18 +1578,13 @@ unsigned char clHidaka_test11::Update()
     return 0;
 }
 
-void clHidaka_test11::Draw()
-{
+void clHidaka_test11::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-clHidaka_test11::~clHidaka_test11()
-{
+clHidaka_test11::~clHidaka_test11() {}
 
-}
-
-unsigned char clHidaka_test12::Update()
-{
+unsigned char clHidaka_test12::Update() {
     if (Pad0()->IsPressed(1) == 1) {
         return 1;
     }
@@ -1657,8 +1600,7 @@ unsigned char clHidaka_test12::Update()
     return 0;
 }
 
-void clHidaka_test12::Draw()
-{
+void clHidaka_test12::Draw() {
     if (flags & 1) {
         SpriteHandle_DrawAllLayersThunk2();
         PreviewModel_RenderLayer(7);
@@ -1668,8 +1610,7 @@ void clHidaka_test12::Draw()
     }
 }
 
-clHidaka_test12::~clHidaka_test12()
-{
+clHidaka_test12::~clHidaka_test12() {
     if (flags & 1) {
         delete model;
         PreviewModel_FreeLists();
@@ -1681,8 +1622,7 @@ clHidaka_test12::~clHidaka_test12()
     }
 }
 
-unsigned char clHidaka_test13::Update()
-{
+unsigned char clHidaka_test13::Update() {
     if (Pad0()->IsPressed(1) == 1) {
         return 1;
     }
@@ -1694,33 +1634,26 @@ unsigned char clHidaka_test13::Update()
     return 0;
 }
 
-void clHidaka_test13::Draw()
-{
+void clHidaka_test13::Draw() {
     if (obj != 0) {
         obj->Draw();
     }
 }
 
-clHidaka_test13::~clHidaka_test13()
-{
+clHidaka_test13::~clHidaka_test13() {
     if (obj != 0) {
         delete obj;
         obj = 0;
     }
 }
 
-unsigned char clHidaka_test99::Update()
-{
+unsigned char clHidaka_test99::Update() {
     return 0;
 }
 
-void clHidaka_test99::Draw()
-{
-}
+void clHidaka_test99::Draw() {}
 
-clHidaka_test99::~clHidaka_test99()
-{
-}
+clHidaka_test99::~clHidaka_test99() {}
 
 extern "C" clHidaka_base *clHidaka_test13_Create(void)
 {
@@ -1797,8 +1730,7 @@ extern "C" clJobRunner *clHidaka_Create(void)
     return new clHidaka;
 }
 
-int clHidaka::Update()
-{
+int clHidaka::Update() {
     if (scene == 0) {
         InputPlayer *pad = Pad0();
         int i;
@@ -1827,16 +1759,16 @@ int clHidaka::Update()
     return -2;
 }
 
-void clHidaka::Draw()
-{
+void clHidaka::Draw() {
     if (scene != 0) {
         scene->Draw();
     }
 }
 
-clHidaka::~clHidaka()
-{
-    if (scene != 0) delete scene;
+clHidaka::~clHidaka() {
+    if (scene != 0) {
+        delete scene;
+    }
 }
 
 /* The debug menu's scene list: constructor and label of each row (row NN

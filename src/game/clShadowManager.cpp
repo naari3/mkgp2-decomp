@@ -15,14 +15,11 @@
 
 #include "game/Debug.h"
 
-ShadowAreaEntry::ShadowAreaEntry() : valid(0)
-{
-}
+ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
 
 #include "game/MathInline.h"
 
-inline void Vec3f::Normalize()
-{
+inline void Vec3f::Normalize() {
     float len = MathInline_sqrtf(Dot(*this));
     if (len <= 0.0f) {
         z = 0.0f;
@@ -36,8 +33,7 @@ inline void Vec3f::Normalize()
     }
 }
 
-static inline void CrossInto(Vec3f *o, const Vec3f &a, const Vec3f &b)
-{
+static inline void CrossInto(Vec3f *o, const Vec3f &a, const Vec3f &b) {
     float cx, cy, cz;
     cy = a.z * b.x - a.x * b.z;
     cz = a.x * b.y - a.y * b.x;
@@ -56,11 +52,9 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaSrc *src) {
         ShadowAreaSrc *s = &src[i];
         edge = &this->edges[i];
         edge->point.Set(s->origin.x, s->origin.y, s->origin.z);
-        Vec3f a(s->a.x - s->origin.x, s->a.y - s->origin.y,
-                s->a.z - s->origin.z);
+        Vec3f a(s->a.x - s->origin.x, s->a.y - s->origin.y, s->a.z - s->origin.z);
         a.Normalize();
-        Vec3f b(s->b.x - s->origin.x, s->b.y - s->origin.y,
-                s->b.z - s->origin.z);
+        Vec3f b(s->b.x - s->origin.x, s->b.y - s->origin.y, s->b.z - s->origin.z);
         b.Normalize();
         CrossInto(&b, a, b);
         edge->normal.Set(b.x, b.y, b.z);
@@ -85,8 +79,7 @@ extern "C" int ShadowAreaMgr_Destroy(void)
     return 1;
 }
 
-inline u8 ShadowAreaEntry::Contains(const Vec3f &p) const
-{
+inline u8 ShadowAreaEntry::Contains(const Vec3f &p) const {
     if (!valid) {
         return FALSE;
     }
@@ -115,8 +108,7 @@ extern "C" unsigned char ShadowAreaMgr_QueryPoint(const clShadowManager *self, f
     return 0;
 }
 
-int clShadowManager::BuildFromArchive(void *archive)
-{
+int clShadowManager::BuildFromArchive(void *archive) {
     u8 buf[0x120];
     HSD_JObj *root;
     int count;
@@ -150,14 +142,10 @@ int clShadowManager::BuildFromArchive(void *archive)
     return count;
 }
 
-
-clShadowManager::clShadowManager(void *archive)
-{
+clShadowManager::clShadowManager(void *archive) {
     count = 0;
     count = BuildFromArchive(archive);
     DebugPrintf("all shadow area object %d\n", count);
 }
 
-clShadowManager::~clShadowManager()
-{
-}
+clShadowManager::~clShadowManager() {}

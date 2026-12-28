@@ -25,9 +25,7 @@ extern void DrawEffect_KartSpark_Update(DrawEffect *self);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectCallbacks.h"
 
-
-static inline void TransformVelocity(Vec *v, float m[4][4])
-{
+static inline void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
 }
 
@@ -66,8 +64,7 @@ extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Ve
  * also leaves a timed smoke ring. `strength` (1..3) sets the piece count
  * and the angular spread. Pieces fan out on the local ground slope. */
 
-void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength)
-{
+void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
     float m[4][4];
     Vec p;
     DrawEffect *self;
@@ -124,8 +121,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength)
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.5f;
-                Vec3_Set(&self->vel, 0.0f, 0.0f,
-                                 spread * Rand_RangeFloat(0.8f, 1.2f));
+                Vec3_Set(&self->vel, 0.0f, 0.0f, spread * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateY(&self->vel, &self->vel,
                              BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw));
                 TransformVelocity(&self->vel, m);
@@ -186,8 +182,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength)
             self = DrawEffect_SpawnDirect(DrawEffect_KartSparkTier_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
-                Vec3_Set(&self->vel, 0.0f, 0.0f,
-                                 spread2 * Rand_RangeFloat(0.8f, 1.2f));
+                Vec3_Set(&self->vel, 0.0f, 0.0f, spread2 * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateX(&self->vel, &self->vel, -0.785398f);
                 Vec2_RotateY(&self->vel, &self->vel,
                              BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw2));
@@ -224,8 +219,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength)
  * specific impact effect (debris, smoke ring or sparks) at a hit position
  * near the camera. */
 
-void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind)
-{
+void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     float m[4][4];
     Vec p;
     signed char ground;
@@ -353,8 +347,7 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, struct ItemObject *owner)
     }
 }
 
-void DrawEffect_HitFlash_Update(DrawEffect *self)
-{
+void DrawEffect_HitFlash_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -393,8 +386,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
  * its velocity; size and lifetime (5/15/35 frames) follow the tier in
  * +0x190, kind 5 is half size. */
 
-void DrawEffect_KartSparkTier_Update(DrawEffect *self)
-{
+void DrawEffect_KartSparkTier_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -455,9 +447,7 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    {
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-    }
+    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
@@ -468,8 +458,7 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
  * 0x86) that waits 3 frames, then drifts with its velocity while growing;
  * the fade length (10/20/40 frames) and size depend on the tier in +0x190. */
 
-void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
-{
+void DrawEffect_SmokeRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case 0:
         switch (self->step) {
@@ -521,9 +510,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
         self->work.scaledFade.grow += 0.1f;
         self->scale = self->work.scaledFade.base * self->work.scaledFade.grow;
         Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
-        {
-            VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-        }
+        { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         break;
     }
@@ -535,8 +522,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
  * comes from the tier in +0x190; it grows and fades once the item stops
  * homing or its 5..10-frame timer runs out. */
 
-void DrawEffect_KartDustRing_Update(DrawEffect *self)
-{
+void DrawEffect_KartDustRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->work.target == 0) {
@@ -568,7 +554,8 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 || self->work.timers[0] == 0) {
+    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 ||
+        self->work.timers[0] == 0) {
         self->work.scaled.grow += 0.1f;
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
@@ -578,9 +565,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
     }
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    {
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-    }
+    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     DrawEffect_TickTimers(self->work.timers);
 }
@@ -589,8 +574,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
  * 0x84/0x85 for tier 4) trailing a tracked item at a random offset; it
  * fades once the item stops homing or its 10..40-frame timer runs out. */
 
-void DrawEffect_KartSpark_Update(DrawEffect *self)
-{
+void DrawEffect_KartSpark_Update(DrawEffect *self) {
     int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -630,7 +614,8 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 || self->work.timers[0] == 0) {
+    if (Item_AdvanceTrackedHomingState(self->work.item, &self->work.offset, 1.0f) == 1 ||
+        self->work.timers[0] == 0) {
         self->slot.alpha -= 0.2f;
         if (self->slot.alpha < 0.0f) {
             DrawEffect_HideAndFree(self);
@@ -639,9 +624,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
     }
     Vec3_Add_DestFirst(&self->pos, &self->work.item->position, &self->work.offset);
     self->scale = self->work.scaled.base * self->work.scaled.grow;
-    {
-        VfxSlot_SetPositionFromVec(&self->slot, self->pos);
-    }
+    { VfxSlot_SetPositionFromVec(&self->slot, self->pos); }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);

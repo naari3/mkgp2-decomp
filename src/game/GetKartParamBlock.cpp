@@ -83,19 +83,9 @@ static const KartParamSet *const sKartParams_Char12[3][3] = {
 
 /* [character][cc class][kart variant] */
 static const KartParamSet *const (*const g_kartParamPtrTable[13])[3] = {
-    sKartParams_Char00,
-    sKartParams_Char01,
-    sKartParams_Char02,
-    sKartParams_Char03,
-    sKartParams_Char04,
-    sKartParams_Char05,
-    sKartParams_Char06,
-    sKartParams_Char07,
-    sKartParams_Char08,
-    sKartParams_Char09,
-    sKartParams_Char10,
-    sKartParams_Char11,
-    sKartParams_Char12,
+    sKartParams_Char00, sKartParams_Char01, sKartParams_Char02, sKartParams_Char03, sKartParams_Char04,
+    sKartParams_Char05, sKartParams_Char06, sKartParams_Char07, sKartParams_Char08, sKartParams_Char09,
+    sKartParams_Char10, sKartParams_Char11, sKartParams_Char12,
 };
 
 /* [cc variant][cc class]; rows 8..15 are not set */

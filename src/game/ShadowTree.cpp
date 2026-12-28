@@ -22,10 +22,7 @@ extern "C" {
 #include "sysdolphin/baselib/dobj.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ShadowTree_private.h"
-struct HSD_JObj;
-struct HSD_DObj;
-unsigned char DObj_GetBoundingSphere(struct HSD_JObj *, struct HSD_DObj *, Vec *, float *);
-unsigned char JObjTree_GetBounds(struct HSD_JObj *root, Vec *min, Vec *max);
+#include "game/miyazakishare/DListUtil.h"
 
 /* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
@@ -73,6 +70,11 @@ HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return dobj ? dobj->next : 0;
 }
 
+/* Copies joint src into the newly allocated dst under parent, then its
+ * children and (unless root) its siblings the same way. Each copy gets its own
+ * display objects sharing src's materials and polygons, except that a joint
+ * flagged 0x4000 or 0x20 shares src's display object and one flagged 0x1000
+ * src's children. root keeps dst's own transform. */
 void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
     ShadowJointFields *s = (ShadowJointFields *)src;
     ShadowJointFields *d = (ShadowJointFields *)dst;

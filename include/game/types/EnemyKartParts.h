@@ -9,17 +9,13 @@
  */
 
 #include "game/types/KartDriver.h"
+#include "game/types/Vec3c.h"
 #include "game/types/TornadoEffect.h"
 #include "game/types/KartAudioChannel.h"
 #include "game/types/CollisionObject.h"
 #include "game/types/SteerMgr.h"
 #include "game/types/clEnemyRunInterface.h"
 
-struct AIPosition {
-    float x, y, z;
-    AIPosition() {}
-    ~AIPosition() {}
-};
 /* The kart's waypoint behaviour (types/DriveBehavior.h, needs the MSL C++
  * headers). */
 struct DriveBehavior;

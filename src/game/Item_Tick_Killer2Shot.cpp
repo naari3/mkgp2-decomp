@@ -26,9 +26,7 @@
 #include "game/ItemHitInline.h"
 #include "game/DrawEffectItemFx.h"
 
-
-static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -36,13 +34,13 @@ static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
         Item_Finish(self);
     }
 }
 
-static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->timers[0] = 10;
@@ -58,8 +56,7 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     float speed;
     float mag;
     int collision;
@@ -91,7 +88,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -114,7 +111,8 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &sub->timers[0], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -148,8 +146,7 @@ struct SpriteSlot;
 #include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
-static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o;
 
     o = ItemObject_SpawnWithAlias(0x64, 0xFF);
@@ -161,8 +158,7 @@ static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub)
     Item_Finish(self);
 }
 
-static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 
     switch (self->step) {
@@ -185,8 +181,7 @@ static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_Tick_Killer2Shot(ItemObject *self)
-{
+void Item_Tick_Killer2Shot(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     float m[3][4];
 

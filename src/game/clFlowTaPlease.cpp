@@ -17,16 +17,6 @@ extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/Backup.h"
 #include "game/CourseUiTables.h"
 }
-inline Sprite::Sprite(int anim, int loop, float x, float y) {
-    float scale = 1.0f;
-    Sprite_CreateWithParams(this, anim, loop, x, y, scale, scale, 0.0f, 0.0f);
-}
-inline C8SpriteBox::C8SpriteBox() {
-    enabled = 0;
-    mode = FADE_IN;
-    timer = 0;
-    sprite = new Sprite(0x9E, 1, 394.0f, 394.0f);
-}
 #include "game/types/PlayerData.h"
 #include "game/clFlow.h"
 #include "game/types/SpriteAnimSample.h"
@@ -267,7 +257,7 @@ inline void C8SetDigit(Sprite *s, int value, short *digit) {
     s->SetAnimParam(*digit, (short)(value + 0x1A9A));
 }
 clFlowTaPlease::clFlowTaPlease() :
-    prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 5)), box(new C8SpriteBox) {
+    prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 5)), reverseMark(new ReverseMark) {
     SetSyncTarget(FLOW_TA_PLEASE);
     InputState *input = MenuInput_Get();
     input->enabled = 1;
@@ -312,16 +302,11 @@ clFlowTaPlease::clFlowTaPlease() :
     prompt->SetFrontPos(256.0f, 454.0f);
     prompt->SetFrontHandlePos(345.0f, 450.0f);
     if (g_reverseRoundFlag == 1) {
-        box->sprite->layer = 5;
+        reverseMark->sprite->layer = 5;
         float x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
-        box->sprite->x = x;
-        box->sprite->y = 45.0f;
-        C8SpriteBox *p = box.get();
-        if (p->enabled != 1 || p->mode != C8SpriteBox::FADE_IN) {
-            p->enabled = 1;
-            p->mode = C8SpriteBox::FADE_IN;
-            p->timer = 0;
-        }
+        reverseMark->sprite->x = x;
+        reverseMark->sprite->y = 45.0f;
+        reverseMark->FadeIn();
     }
     InitRumbleController(1);
 }
@@ -385,23 +370,7 @@ int clFlowTaPlease::Update() {
     this->texts[2]->SetPos(pos.x, pos.y);
     this->sprite->AdvanceAnim(0.0165f);
     this->prompt.get()->Tick();
-    C8SpriteBox *badge = this->box.get();
-    if (badge->enabled) {
-        if (badge->timer <= 8) {
-            float scale;
-            if (badge->mode == C8SpriteBox::FADE_IN) {
-                scale = badge->timer / 8.0f;
-            } else {
-                scale = 1.0f - badge->timer / 8.0f;
-            }
-            badge->sprite->alpha = scale;
-            if (badge->timer++ == 8 && badge->mode) {
-                badge->enabled = 0;
-                badge->mode = C8SpriteBox::FADE_IN;
-            }
-        }
-        ((Sprite *)badge->sprite)->AdvanceAnim(0.0165f);
-    }
+    this->reverseMark->Update();
     if (this->selection != -1) {
         return this->selection;
     }
@@ -421,9 +390,7 @@ void clFlowTaPlease::Draw() {
 
     this->sprite->Draw();
     this->prompt->Draw();
-    if (this->box->enabled) {
-        this->box->sprite->Draw();
-    }
+    this->reverseMark->Draw();
     mgr = TextRenderer_GetInstance();
     TextRenderer_Draw(mgr, this->text, 5);
     for (i = 0; i < 3; i++) {

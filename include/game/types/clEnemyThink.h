@@ -61,8 +61,8 @@ public:
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
     AIOwn<SteerMgr> steering;           /* 0x28 */
     AIOwn<DriveBehavior> aux;             /* 0x2C */
-    AIPosition position;                  /* 0x30 */
-    AIPosition previous;                  /* 0x3C */
+    Vec3c position;                  /* 0x30 */
+    Vec3c previous;                  /* 0x3C */
     float matrix[12];                     /* 0x48 */
     PathManager *path;                    /* 0x78 */
     int pathId, kartId, characterId;

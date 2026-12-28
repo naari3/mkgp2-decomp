@@ -16,8 +16,7 @@ float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
 int g_demoWCEventActions[6] = {0,2,0,1,2,0};
 void clCGameDemo::Draw() {}
 int clCGameDemo::Update() {}
-clCGameDemoWC::clCGameDemoWC()
-{
+clCGameDemoWC::clCGameDemoWC() {
     first = 1;
     frame = 0.0f;
     scene = 0;
@@ -42,22 +41,23 @@ clCGameDemoWC::clCGameDemoWC()
 }
 
 #include "game/JObjInline.h"
-static inline void SceneSetFrame(clACamera *scene, float frame)
-{
+static inline void SceneSetFrame(clACamera *scene, float frame) {
     if (!(scene->frame < 0.0f) && !(frame < 0.0f)) {
         scene->restart = 1;
         scene->frame = frame;
     }
 }
 
-int clCGameDemoWC::Update()
-{
+int clCGameDemoWC::Update() {
     Vec previous, current, delta, eye, target;
     float distance;
     HSD_JObj *joint;
-    if (this->first) this->first = 0;
-    else {
-        if (270.0f <= (this->frame += 1.0f)) return 15;
+    if (this->first) {
+        this->first = 0;
+    } else {
+        if (270.0f <= (this->frame += 1.0f)) {
+            return 15;
+        }
     }
     this->normal->SetAnimFrame(this->frame);
     this->normal->Exec();
@@ -79,9 +79,15 @@ int clCGameDemoWC::Update()
     if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {
-        case 0: driver->CancelAndQueueDefault(); break;
-        case 1: driver->SetAnimWallHitB(); break;
-        case 2: driver->SetAnimWallHitA(); break;
+        case 0:
+            driver->CancelAndQueueDefault();
+            break;
+        case 1:
+            driver->SetAnimWallHitB();
+            break;
+        case 2:
+            driver->SetAnimWallHitA();
+            break;
         }
         this->event++;
     }
@@ -94,15 +100,17 @@ int clCGameDemoWC::Update()
     return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 15 : -2;
 }
 
-static inline float Clamp(float v, float lo, float hi)
-{
-    if (v < lo) return lo;
-    if (v > hi) return hi;
+static inline float Clamp(float v, float lo, float hi) {
+    if (v < lo) {
+        return lo;
+    }
+    if (v > hi) {
+        return hi;
+    }
     return v;
 }
 
-void clCGameDemoWC::Draw()
-{
+void clCGameDemoWC::Draw() {
     unsigned char alpha;
     float frame;
     if (this->scene->Ready() == 1) {
@@ -113,20 +121,25 @@ void clCGameDemoWC::Draw()
         Scene_DrawItemsAndFlush();
         alpha = 0;
         frame = this->frame;
-        if (frame < 30.0f)
+        if (frame < 30.0f) {
             alpha = 255.0f - 255.0f * Clamp(frame / 30.0f, 0.0f, 1.0f);
-        if (frame > 240.0f)
+        }
+        if (frame > 240.0f) {
             alpha = 255.0f - 255.0f * Clamp((270.0f - frame) / 30.0f, 0.0f, 1.0f);
-        if (alpha) DebugDraw_ScreenFill(this->scene, 0, 0, 0, alpha, 0, 1.0f);
+        }
+        if (alpha) {
+            DebugDraw_ScreenFill(this->scene, 0, 0, 0, alpha, 0, 1.0f);
+        }
         this->scene->Render();
         HSD_StateInvalidate(0x7f);
     }
 }
 
-clCGameDemoWC::~clCGameDemoWC()
-{
+clCGameDemoWC::~clCGameDemoWC() {
     Frame_SetHook(0, 0);
-    if (drawHandle >= 0) TransparentDraw_RemoveByOwner(drawHandle);
+    if (drawHandle >= 0) {
+        TransparentDraw_RemoveByOwner(drawHandle);
+    }
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;

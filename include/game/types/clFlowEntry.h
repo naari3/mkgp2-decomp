@@ -6,6 +6,7 @@
 struct ChoicePanel;
 struct Sprite;
 
+/* The entry step of the game flow (clFlowEntry.cpp). */
 class clFlowEntry : public clFlowProcess {
 public:
     virtual ~clFlowEntry();

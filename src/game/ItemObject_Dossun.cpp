@@ -22,8 +22,7 @@
 
 /* A plain static helper of ItemObject_Tick_Kind3b_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
-static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
-{
+static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -38,8 +37,7 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
     }
 }
 
-void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
-{
+void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->mode != ITEM_REACT_FELL) {
@@ -73,7 +71,8 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
         switch (self->subStep) {
         case 0:
             if (self->mode == ITEM_REACT_ITEM_HIT) {
-                if (1.570796f < FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_ToYaw(&self->velocity) - self->rotation.y))) {
+                if (1.570796f < FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_ToYaw(&self->velocity) -
+                                                                           self->rotation.y))) {
                     w->u18.spinDir = -1.0f;
                 } else {
                     w->u18.spinDir = 1.0f;
@@ -159,16 +158,14 @@ struct Vec;
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-static inline float Dossun_ClampPitch(float p)
-{
+static inline float Dossun_ClampPitch(float p) {
     if (0.17453289f < FAbs_FloatAsDouble(p)) {
         p = 0.17453289f * (p / FAbs_FloatAsDouble(p));
     }
     return p;
 }
 
-void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
-{
+void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     Vec n;
     Vec p;
     float gy;
@@ -345,15 +342,24 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
         Item_EaseScale(self, 5.0f);
         self->rotation.y = AngleStepForward_OrSnap(self->rotation.y, w->u18.yaw, 0.17453289f);
         if (self->subStep == 1 || self->subStep == 2) {
-            self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Dossun_ClampPitch(Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 10.0f, self->position.y - w->groundY)), 0.017453289f);
-            self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, Dossun_ClampPitch(Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 10.0f, self->position.y - w->groundY)), 0.017453289f);
+            self->rotation.x = AngleStepTowards_Shortest(
+                self->rotation.x,
+                Dossun_ClampPitch(Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 10.0f,
+                                                               self->position.y - w->groundY)),
+                0.017453289f);
+            self->rotation.z = AngleStepTowards_Shortest(
+                self->rotation.z,
+                Dossun_ClampPitch(Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 10.0f,
+                                                               self->position.y - w->groundY)),
+                0.017453289f);
         } else {
             self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 0.0f, 0.017453289f);
             self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, 0.017453289f);
         }
         switch (ItemCollision_Check(self)) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             if (w->landed == 0) {
                 ItemHit_Dispatch(self, 0, &self->position, 0);
                 Item_HitOff(self);
@@ -402,9 +408,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
  * sub-state, sub-state 3 reels the item back to the kart's joint 13 before
  * it is retired. */
 
-
-void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
-{
+void ItemObject_Tick_Kind3b_Dossun(ItemObject *self) {
     DossunWork *w = (DossunWork *)(self->work);
 
     switch (self->state) {
@@ -449,11 +453,8 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
         Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-        {
-            Mtx44_Translate(m, m, self->position);
-        }
+        { Mtx44_Translate(m, m, self->position); }
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
     DrawEffect_TickTimers(w->timers);
 }
-

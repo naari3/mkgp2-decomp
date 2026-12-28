@@ -22,8 +22,7 @@ const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 #include "game/Item.h"
 #include "game/ItemTicks.h"
 
-void OnaraItem_Tick(ItemObject *self)
-{
+void OnaraItem_Tick(ItemObject *self) {
     DrawEffect *glow;
     ItemObject *cloud;
     Vec pos;
@@ -88,13 +87,11 @@ void OnaraItem_Tick(ItemObject *self)
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 
-static inline float HighBeam_Scale(ItemObject *self)
-{
+static inline float HighBeam_Scale(ItemObject *self) {
     return 1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver);
 }
 
-void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
-{
+void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];
     float m2[4][4];
@@ -181,7 +178,9 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
             if (1.0f < e->slot.alpha) {
                 e->slot.alpha = 1.0f;
             }
-            sx = 3.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.y - Vec3_ToYaw(&nrm))) / 1.570796f) + 1.0f;
+            sx = 3.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.y - Vec3_ToYaw(&nrm))) /
+                         1.570796f) +
+                 1.0f;
             Vec3_Subtract_DestFirst(&rel, &ctr, &e->pos);
             Vec2_RotateY(&rel, &rel, -e->rot.y);
             e->rot.z = atan2(rel.y, rel.x);
@@ -223,7 +222,10 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
                 if (1.0f < e->slot.alpha) {
                     e->slot.alpha = 1.0f;
                 }
-                sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) / 0.26179933547973633) + 1.0;
+                sy = 3.0 * ((0.2617993298918009 -
+                             FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) /
+                            0.26179933547973633) +
+                     1.0;
                 if (4.0f < sy) {
                     sy = 4.0f;
                 }
@@ -275,7 +277,10 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
                     if (1.0f < e->slot.alpha) {
                         e->slot.alpha = 1.0f;
                     }
-                    sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) / 0.26179933547973633) + 1.0;
+                    sy = 3.0 * ((0.2617993298918009 -
+                                 FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) /
+                                0.26179933547973633) +
+                         1.0;
                     if (4.0f < sy) {
                         sy = 4.0f;
                     }
@@ -300,8 +305,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
 
 #include "game/DrawEffectPool.h"
 
-void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
-{
+void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     BombWork *work = (BombWork *)self->work;
     int i;
 
@@ -351,9 +355,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
 
 #include "game/types/MtxTypes.h"
 
-
-void HighBeamItem_Tick(ItemObject *self)
-{
+void HighBeamItem_Tick(ItemObject *self) {
     Mtx44 m;
     Mtx44 root;
     Mtx44 local;

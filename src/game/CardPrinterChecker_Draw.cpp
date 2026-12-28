@@ -18,7 +18,7 @@ const char *const g_printerErrorLabels[6][2][2] = {
  *
  * C++ with exceptions: the TextManager local has an empty inline destructor, so the
  * normal path calls nothing and only the unwind action names it (the kept copy
- * is TextManager_Dtor in an earlier unit; this unit's weak copy is dropped at
+ * is in an earlier unit; this unit's weak copy is dropped at
  * link together with its extab entry). Plain source order gives the extab.
  */
 

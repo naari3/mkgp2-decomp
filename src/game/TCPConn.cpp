@@ -26,8 +26,7 @@ extern "C" int TCPConn_LogError(int result, unsigned int socket, const char *con
 }
 
 /* The leaves have no exception table entry in the binary. */
-const char *PcbConnStateIdToName(int state)
-{
+const char *PcbConnStateIdToName(int state) {
     if (state < 0 || state >= 11) {
         return "PROCESS_ERROR";
     }
@@ -42,8 +41,7 @@ extern "C" int TCPConn_GetChannelDest(int channel, int index)
     return g_channelAddrRanges[channel - 1][index];
 }
 
-int TCPConn_FreeTxBuffer(void *buffer)
-{
+int TCPConn_FreeTxBuffer(void *buffer) {
     int i;
     for (i = 0; i < 6; ++i) {
         if (g_mediaBuffers[i].data == buffer) {
@@ -88,8 +86,7 @@ void Timer_Decrement(void) {
     g_globalTimer = g_globalTimer - 1;
 }
 
-void FreeMediaBuffers(void)
-{
+void FreeMediaBuffers(void) {
     int i;
 
     for (i = 0; i < 6; i++) {

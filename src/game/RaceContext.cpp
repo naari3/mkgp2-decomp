@@ -3,14 +3,12 @@ extern "C" {
 #include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
 
-static inline unsigned char Slot_IsAlive(RaceContextSlot* slot)
-{
+static inline unsigned char Slot_IsAlive(RaceContextSlot *slot) {
     return slot->type != RACESLOT_FREE;
 }
 
-RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
-{
-    RaceContextSlot* slot;
+RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int index) {
+    RaceContextSlot *slot;
     if (index < 0 || index >= 128) {
         return 0;
     }
@@ -41,16 +39,14 @@ extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
 #include "game/types/mtx_fns.h"
 
-static inline float Vec_Distance(Vec *a, Vec *b)
-{
+static inline float Vec_Distance(Vec *a, Vec *b) {
     float dy = b->y - a->y;
     float dx = b->x - a->x;
     float dz = b->z - a->z;
     return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlot *other, float radius)
-{
+static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlot *other, float radius) {
     if (self->phase != RACESLOT_PHASE_LOCKED) {
         radius *= self->scale;
         if (!(radius < Vec_Distance(&self->pos, &other->pos))) {
@@ -70,8 +66,7 @@ static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlo
     }
 }
 
-void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
-{
+void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots) {
     int k;
     int i;
     int j;
@@ -120,10 +115,12 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
                 }
                 otherType = other->type;
                 type = slot->type;
-                if (type >= RACESLOT_KART_FIRST && type <= RACESLOT_KART_LAST && otherType == RACESLOT_CPU_KART) {
+                if (type >= RACESLOT_KART_FIRST && type <= RACESLOT_KART_LAST &&
+                    otherType == RACESLOT_CPU_KART) {
                     ItemObject_TryAcquireTarget(slot, 300.0f, 20.0f, i, j, other);
                 }
-                if (otherType >= RACESLOT_KART_FIRST && otherType <= RACESLOT_KART_LAST && type == RACESLOT_CPU_KART) {
+                if (otherType >= RACESLOT_KART_FIRST && otherType <= RACESLOT_KART_LAST &&
+                    type == RACESLOT_CPU_KART) {
                     ItemObject_TryAcquireTarget(slot, 260.0f, 24.0f, i, j, other);
                 }
                 if (type != RACESLOT_ITEM) {
@@ -160,8 +157,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
 
 #include "game/ItemObjectAccess.h"
 
-static inline void Slot_Clear(RaceContextSlot* slot)
-{
+static inline void Slot_Clear(RaceContextSlot *slot) {
     slot->type = RACESLOT_FREE;
     slot->id = -1;
     slot->phase = RACESLOT_PHASE_NONE;
@@ -174,9 +170,8 @@ static inline void Slot_Clear(RaceContextSlot* slot)
     slot->lockedBy = -1;
 }
 
-int RaceContextSlot_Free(RaceContextSlot* slots, int index)
-{
-    RaceContextSlot* slot;
+int RaceContextSlot_Free(RaceContextSlot *slots, int index) {
+    RaceContextSlot *slot;
     if (index < 0 || index >= 128) {
         return index;
     }
@@ -187,12 +182,10 @@ int RaceContextSlot_Free(RaceContextSlot* slots, int index)
     return -1;
 }
 
-static inline void Slot_InitItem(RaceContextSlot* slots, int index, int id,
-                                struct ItemObject* item, int ownerIndex,
-                                struct KartDriver* ownerKart)
-{
-    struct Vec* position = (struct Vec*)ItemObject_GetPositionPtr(item);
-    RaceContextSlot* slot = &slots[index];
+static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, struct ItemObject *item,
+                                 int ownerIndex, struct KartDriver *ownerKart) {
+    struct Vec *position = (struct Vec *)ItemObject_GetPositionPtr(item);
+    RaceContextSlot *slot = &slots[index];
     /* The external getter can invalidate the free-slot observation. */
     if (Slot_IsAlive(slot) != 1) {
         slot->type = RACESLOT_ITEM;
@@ -210,9 +203,8 @@ static inline void Slot_InitItem(RaceContextSlot* slots, int index, int id,
     }
 }
 
-int RaceContextSlot_AllocItem(RaceContextSlot* slots, int id, struct ItemObject* item,
-                              int ownerIndex, struct KartDriver* ownerKart)
-{
+int RaceContextSlot_AllocItem(RaceContextSlot *slots, int id, struct ItemObject *item, int ownerIndex,
+                              struct KartDriver *ownerKart) {
     int index;
     for (index = 0; index < 128; index++) {
         if (slots[index].type == RACESLOT_FREE) {
@@ -225,11 +217,9 @@ int RaceContextSlot_AllocItem(RaceContextSlot* slots, int id, struct ItemObject*
 
 /* ---- slot drivers ---- */
 
-static inline void Slot_InitDriver(RaceContextSlot* slots, int index, int type,
-                                  int id, float (*srcMtx)[3][4], struct KartDriver* ownerKart,
-                                  int driverIndex)
-{
-    RaceContextSlot* slot = &slots[index];
+static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
+                                   struct KartDriver *ownerKart, int driverIndex) {
+    RaceContextSlot *slot = &slots[index];
     if (Slot_IsAlive(slot) != 1) {
         slot->type = type;
         slot->id = id;
@@ -246,10 +236,8 @@ static inline void Slot_InitDriver(RaceContextSlot* slots, int index, int type,
     }
 }
 
-int RaceContextSlot_AllocDriver(RaceContextSlot* slots, int type, int id,
-                                float (*srcMtx)[3][4], struct KartDriver* ownerKart,
-                                int driverIndex)
-{
+int RaceContextSlot_AllocDriver(RaceContextSlot *slots, int type, int id, float (*srcMtx)[3][4],
+                                struct KartDriver *ownerKart, int driverIndex) {
     int index;
     for (index = 0; index < 128; index++) {
         if (slots[index].type == RACESLOT_FREE) {
@@ -260,9 +248,7 @@ int RaceContextSlot_AllocDriver(RaceContextSlot* slots, int type, int id,
     return -1;
 }
 
-
-void RaceContext_ClearSlots(RaceContextSlot* slots)
-{
+void RaceContext_ClearSlots(RaceContextSlot *slots) {
     int index;
     for (index = 0; index < 128; index++) {
         Slot_Clear(&slots[index]);
@@ -282,8 +268,7 @@ RaceContextArray::~RaceContextArray() {}
 
 /* The constructor resets every slot with RaceContext_ClearSlots, which the
  * compiler inlines. */
-RaceContextArray::RaceContextArray()
-{
+RaceContextArray::RaceContextArray() {
     RaceContext_ClearSlots(slots);
 }
 
@@ -291,10 +276,9 @@ extern "C" {
 
 #include "game/PathCursor.h"
 
-int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
-                                       Vec *out, float scale)
-{
-    const float (*matrix)[4] = *slot->srcMtx;
+int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target, Vec *out,
+                                        float scale) {
+    const float(*matrix)[4] = *slot->srcMtx;
     Vec dir;
 
     dir.x = matrix[0][2];
@@ -314,9 +298,8 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
 
 #include "game/types/math_fns.h"
 
-int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle,
-                                int selfIndex, int targetIndex, RaceContextSlot *target)
-{
+int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle, int selfIndex,
+                                int targetIndex, RaceContextSlot *target) {
     Vec d;
     Vec local;
     float dist;
@@ -343,7 +326,8 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     if (angle < -halfAngle || halfAngle < angle) {
         return 0;
     }
-    if (target->type >= RACESLOT_KART_FIRST && target->type <= RACESLOT_KART_LAST && target->lockedBy == selfIndex) {
+    if (target->type >= RACESLOT_KART_FIRST && target->type <= RACESLOT_KART_LAST &&
+        target->lockedBy == selfIndex) {
         self->target = targetIndex;
         self->targetDist = 0.0f;
         target->lockCount++;

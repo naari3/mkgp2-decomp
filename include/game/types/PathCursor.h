@@ -7,7 +7,7 @@ typedef struct Waypoint {
     float x, y, z;
 } Waypoint;
 
-/* Cursor over a course path's waypoint list (PathCursor_InitFromPath /
+/* Cursor over a course path's waypoint list (constructor and
  * PathCursor::ResetToPath set it up). The path manager embeds one at 0. */
 typedef struct PathCursor PathCursor;
 struct PathCursor {
@@ -15,8 +15,8 @@ struct PathCursor {
     /* 0x004 */ int cursor;       /* current waypoint, -1 before the first */
     /* 0x008 */ int progress;
     /* 0x00C */ Waypoint *points;
-    PathCursor(Waypoint *points);  /* PathCursor_InitFromPath */
-    ~PathCursor();                 /* PathCursor_Free */
+    PathCursor(Waypoint *points);
+    ~PathCursor();
     void ResetToPath(Waypoint *points);
     int HasPathLoaded();
     int AdvanceIndex(int delta);

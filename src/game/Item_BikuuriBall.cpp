@@ -22,8 +22,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -37,8 +36,7 @@ static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -46,13 +44,13 @@ static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
         Item_Finish(self);
     }
 }
 
-void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int collision;
 
@@ -95,7 +93,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -118,7 +116,8 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
             break;
@@ -156,16 +155,15 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
 /* The ball bursts: its cloud takes over the alias, place and owner, and
  * the ball is done. */
-static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub)
-{
+static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o;
 
     o = ItemObject_SpawnWithAlias(0x68, 0xFF);
     if (o) {
-        *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+        *(unsigned char *)&o->common.aliased =
+            sub->aliased; /* stored as a plain byte: the target reloads after it */
         o->common.aliasKind = sub->aliasKind;
         Vec3_Copy(&o->position, &self->position);
         o->common.owner = sub->owner;
@@ -174,8 +172,7 @@ static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub)
     Item_Finish(self);
 }
 
-void Item_Tick_BikuuriBall(ItemObject *self)
-{
+void Item_Tick_BikuuriBall(ItemObject *self) {
     int i;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 

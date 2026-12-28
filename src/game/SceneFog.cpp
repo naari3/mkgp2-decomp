@@ -10,7 +10,6 @@ extern "C" {
 typedef struct HsdFog {
     HSD_ClassInfo *methods;
     unsigned short ref_count;
-    char pad06[2];
     int type;
     void *fogAdj;
     float start;

@@ -47,19 +47,19 @@ HSD_JObj *g_itemBoxDebrisJoint;
 
 }
 
-
-void clItemBoxManager_LoadAssets(void)
-{
+void clItemBoxManager_LoadAssets(void) {
     if (g_itemBoxModel == 0) {
         g_itemBoxModel = new clNormal3D("item_box.dat", 1);
-        g_itemBoxModel->HideJObj(g_itemBoxModel->ResolveJointByName("item_box_hahen_null1_joint"), JOBJ_HIDDEN);
+        g_itemBoxModel->HideJObj(g_itemBoxModel->ResolveJointByName("item_box_hahen_null1_joint"),
+                                 JOBJ_HIDDEN);
         g_itemBoxJointB = g_itemBoxModel->ResolveJointByName("item_box_b_box_joint");
         g_itemBoxJointA = g_itemBoxModel->ResolveJointByName("item_box_a_box_joint");
         HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
     }
     if (g_itemBoxDebrisModel == 0) {
         g_itemBoxDebrisModel = new clNormal3D("item_box.dat", 0);
-        g_itemBoxDebrisModel->HideJObj(g_itemBoxDebrisModel->ResolveJointByName("item_box_item_box_null_joint"), JOBJ_HIDDEN);
+        g_itemBoxDebrisModel->HideJObj(
+            g_itemBoxDebrisModel->ResolveJointByName("item_box_item_box_null_joint"), JOBJ_HIDDEN);
         g_itemBoxDebrisJoint = g_itemBoxDebrisModel->ResolveJointByName("item_box_hahen_null1_joint");
     }
     g_itemBoxChannelB = new GXChannel(g_itemBoxJointB, HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
@@ -67,8 +67,7 @@ void clItemBoxManager_LoadAssets(void)
     g_itemBoxDebrisChannel = new GXChannel(g_itemBoxDebrisJoint, HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
 }
 
-void clItemBoxManager_TeardownAssets(void)
-{
+void clItemBoxManager_TeardownAssets(void) {
     delete g_itemBoxChannelB;
     g_itemBoxChannelB = 0;
     delete g_itemBoxChannelA;
@@ -84,8 +83,7 @@ void clItemBoxManager_TeardownAssets(void)
     g_itemBoxDebrisJoint = 0;
 }
 
-void clItemBoxManager_Bind(int index)
-{
+void clItemBoxManager_Bind(int index) {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
         clItemBoxManager_UnbindCurrent();
@@ -107,8 +105,7 @@ void clItemBoxManager_Bind(int index)
     g_itemBoxBoundChannel = index;
 }
 
-void clItemBoxManager_UnbindCurrent(void)
-{
+void clItemBoxManager_UnbindCurrent(void) {
     switch (g_itemBoxBoundChannel) {
     case 0:
         g_itemBoxChannelA->Unbind();
@@ -128,11 +125,9 @@ void clItemBoxManager_UnbindCurrent(void)
 
 #include "game/Terrain.h"
 
-clItemBox::clItemBox(float x, float z)
-    : baseHeight(0.0f), debris(0), position(x, 0.0f, z),
-      rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)), state(ITEMBOX_POP_OUT),
-      phase(0.0f), timer(0.0f), scale(0.0f)
-{
+clItemBox::clItemBox(float x, float z) :
+    baseHeight(0.0f), debris(0), position(x, 0.0f, z), rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)),
+    state(ITEMBOX_POP_OUT), phase(0.0f), timer(0.0f), scale(0.0f) {
     state = ITEMBOX_POP_OUT;
     if (!Terrain_GetGroundHeight(&position, &position.y, 0, 0)) {
         DebugPrintf("clItemBox::setup::clGroundColl::chkPoint no ground search\n");
@@ -143,11 +138,9 @@ clItemBox::clItemBox(float x, float z)
     }
 }
 
-clItemBox::clItemBox(float x, float y, float z)
-    : baseHeight(0.0f), debris(0), position(x, y, z),
-      rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)), state(ITEMBOX_POP_OUT),
-      phase(0.0f), timer(0.0f), scale(0.0f)
-{
+clItemBox::clItemBox(float x, float y, float z) :
+    baseHeight(0.0f), debris(0), position(x, y, z), rotation(0.0f), step(PMF_OF(&clItemBox::PopOut)),
+    state(ITEMBOX_POP_OUT), phase(0.0f), timer(0.0f), scale(0.0f) {
     state = ITEMBOX_POP_OUT;
     baseHeight = position.y;
     if (!debris) {
@@ -155,8 +148,7 @@ clItemBox::clItemBox(float x, float y, float z)
     }
 }
 
-clItemBox::~clItemBox()
-{
+clItemBox::~clItemBox() {
     delete debris;
     debris = 0;
 }
@@ -164,8 +156,7 @@ clItemBox::~clItemBox()
 /* Run the item box's current step function, then load the step function
  * for the state it returned. Returns 1 while the box is idle/visible. */
 
-int clItemBox::Tick()
-{
+int clItemBox::Tick() {
     state = PMF_CALL(this, step)();
     step = g_itemBoxStepTable[state];
     if (state == ITEMBOX_BOBBING || state == ITEMBOX_POP_OUT || state == ITEMBOX_GONE) {
@@ -193,8 +184,7 @@ inline void clItemBox::DrawModel() {
     }
 }
 
-void clItemBox::Draw()
-{
+void clItemBox::Draw() {
     Vec view;
 
     if (state == ITEMBOX_GONE) {
@@ -254,8 +244,7 @@ inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     }
 }
 
-void clItemBox::TransitionToDebris(float hx, float hy, float hz)
-{
+void clItemBox::TransitionToDebris(float hx, float hy, float hz) {
     state = ITEMBOX_DEBRIS;
     step = g_itemBoxStepTable[state];
     timer = 0.0f;
@@ -289,12 +278,10 @@ void clItemBox::ResetTimer() {
     this->timer = 0.0f;
 }
 
-int clItemBox::PopOut()
-{
+int clItemBox::PopOut() {
     timer += 1.0f / 60.0f;
     /* The animation converts degrees to float radians before calling sin. */
-    position.y = 3.0f * (float)sin((float)(0.017453292519943295 *
-                                          (90.0f * timer))) + baseHeight;
+    position.y = 3.0f * (float)sin((float)(0.017453292519943295 * (90.0f * timer))) + baseHeight;
     scale = timer;
     rotation += 0.0125f;
     if (timer >= 1.0f) {
@@ -304,8 +291,7 @@ int clItemBox::PopOut()
     return ITEMBOX_POP_OUT;
 }
 
-int clItemBox::Bobbing()
-{
+int clItemBox::Bobbing() {
     float wave;
 
     phase += 0.01f;
@@ -319,14 +305,12 @@ int clItemBox::Bobbing()
     return ITEMBOX_BOBBING;
 }
 
-int clItemBox::Debris()
-{
+int clItemBox::Debris() {
     int finished = DebrisBurst_Tick(debris) ? 0 : 1;
-    return ITEMBOX_DEBRIS + finished;  /* ITEMBOX_GONE once the burst ends */
+    return ITEMBOX_DEBRIS + finished; /* ITEMBOX_GONE once the burst ends */
 }
 
-int clItemBox::Idle()
-{
+int clItemBox::Idle() {
     timer += (1.0f / 180.0f);
     if (timer < 1.0f) {
         timer = 1.0f;
@@ -340,10 +324,7 @@ int clItemBox::Idle()
     return ITEMBOX_POP_OUT;
 }
 
-BoxParticle::BoxParticle() : age(0.0f)
-{
-}
-
+BoxParticle::BoxParticle() : age(0.0f) {}
 
 #include "game/types/Vec3c.h"
 inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
@@ -369,7 +350,9 @@ inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
             y = -y;
             z = -z;
         }
-        p.vx = x + bx; p.vy = y + by; p.vz = z + bz;
+        p.vx = x + bx;
+        p.vy = y + by;
+        p.vz = z + bz;
         p.acceleration = 0.75f;
         p.scale = Saturate_Double(3.0f * HSD_Randf(), 0.2f, 3.0f);
         p.rotation = 360.0f * HSD_Randf();
@@ -377,8 +360,7 @@ inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
         p.age = 0.3f;
     }
 }
-DebrisResponder::DebrisResponder(Vec position, Vec direction)
-{
+DebrisResponder::DebrisResponder(Vec position, Vec direction) {
     debris = new DebrisBurst;
     Vec3c pos(position.x, position.y, position.z);
     debris->Start(pos, direction);
@@ -431,12 +413,10 @@ extern "C" void clItemBoxResponder_Rebind(DebrisResponder *self)
     clItemBoxManager_UnbindCurrent();
 }
 
-BoxParticle::~BoxParticle()
-{
+BoxParticle::~BoxParticle() {
     age = 0.0f;
 }
 
-DebrisResponder::~DebrisResponder()
-{
+DebrisResponder::~DebrisResponder() {
     delete debris;
 }

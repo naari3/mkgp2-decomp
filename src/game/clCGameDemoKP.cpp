@@ -44,7 +44,6 @@ float g_demoKPEffectTexV;
 
 #include "game/JObjInline.h"
 
-
 clCGameDemoKP::clCGameDemoKP() {
     first = 1;
     time = 0.0f;
@@ -109,7 +108,9 @@ clCGameDemoKP::clCGameDemoKP() {
 
 clCGameDemoKP::~clCGameDemoKP() {
     Frame_SetHook(0, 0);
-    if (drawHandle >= 0) TransparentDraw_RemoveByOwner(drawHandle);
+    if (drawHandle >= 0) {
+        TransparentDraw_RemoveByOwner(drawHandle);
+    }
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;
@@ -170,7 +171,7 @@ int clCGameDemoKP::Update() {
         if (time > 80.0f) {
             HSD_JObjSetFlagsAll(effectJoints[2], JOBJ_HIDDEN);
         } else {
-            float (*m)[4] = HSD_JObjGetMtxPtr(joint);
+            float(*m)[4] = HSD_JObjGetMtxPtr(joint);
             Vec pos;
             Mtx_GetTranslation(&pos, m);
             pos.y += -265.0f;
@@ -241,8 +242,7 @@ int clCGameDemoKP::Update() {
     return -2;
 }
 
-void clCGameDemoKP::Draw()
-{
+void clCGameDemoKP::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);
         normal->RenderJObjTree(7);
@@ -255,9 +255,15 @@ void clCGameDemoKP::Draw()
         DrawManager_FlushFrame();
         unsigned char alpha = 0;
         float frame = time;
-        if (frame < 30.0f) alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));
-        if (frame > 350.0f) alpha = (255.0f - 255.0f * DemoClamp((380.0f - frame) / 30.0f, 0.0f, 1.0f));
-        if ((unsigned char)alpha) DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
+        if (frame < 30.0f) {
+            alpha = (255.0f - 255.0f * DemoClamp(frame / 30.0f, 0.0f, 1.0f));
+        }
+        if (frame > 350.0f) {
+            alpha = (255.0f - 255.0f * DemoClamp((380.0f - frame) / 30.0f, 0.0f, 1.0f));
+        }
+        if ((unsigned char)alpha) {
+            DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
+        }
         scene->Render();
         HSD_StateInvalidate(0x7f);
     }

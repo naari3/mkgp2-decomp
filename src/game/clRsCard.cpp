@@ -175,13 +175,13 @@ static inline int IsAsciiKeyboard() {
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/clMnCardT01.h"
 static inline void SetTaskTimer(clMnTaskInterface *task, int timer) {
-    clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(task), timer);
+    dynamic_cast<clMnTimeSprTask *>(task)->SetTimer(timer);
 }
 static inline void ClosePedalTask(clMnTaskInterface *task) {
-    clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>(task));
+    dynamic_cast<clMnPedalSprTask *>(task)->Close();
 }
 static inline void CloseHandleTask(clMnTaskInterface *task) {
-    clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>(task));
+    dynamic_cast<clMnHandleTask *>(task)->Close();
 }
 #include "game/clRsCard.h"
 /* The error screen's code and text, by CardRwResult - CARDRW_ERR_EJECT_JAM. */

@@ -35,8 +35,7 @@ float g_kartTireFxScaleByKind[13] = {
 };
 }
 
-static inline bool HSD_JObjMtxIsDirty(HSD_JObj *jobj)
-{
+static inline bool HSD_JObjMtxIsDirty(HSD_JObj *jobj) {
     bool result;
     if (!jobj) {
         __assert("jobj.h", 0x25d, "jobj");
@@ -48,23 +47,20 @@ static inline bool HSD_JObjMtxIsDirty(HSD_JObj *jobj)
     return result;
 }
 
-static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj)
-{
+static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
     if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetMtxDirtySub(jobj);
     }
 }
 
-static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
-{
+static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj) {
     if (!jobj || !HSD_JObjMtxIsDirty(jobj)) {
         return;
     }
     HSD_JObjSetupMatrixSub(jobj);
 }
 
-static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x)
-{
+static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
     if (!jobj) {
         __assert("jobj.h", 0x2a4, "jobj");
     }
@@ -77,8 +73,7 @@ static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x)
     }
 }
 
-static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec *scale)
-{
+static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec *scale) {
     if (!jobj) {
         __assert("jobj.h", 0x316, "jobj");
     }
@@ -91,8 +86,7 @@ static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec *scale)
     }
 }
 
-static inline float *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
-{
+static inline float *HSD_JObjGetMtxPtr(HSD_JObj *jobj) {
     if (!jobj) {
         __assert("jobj.h", 0x47c, "jobj");
     }
@@ -100,8 +94,7 @@ static inline float *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
     return jobj->mtx[0];
 }
 
-static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, Mtx mtx)
-{
+static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, Mtx mtx) {
     if (!jobj) {
         __assert("jobj.h", 0x495, "jobj");
     }
@@ -111,24 +104,20 @@ static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, Mtx mtx)
     PSMTXCopy(mtx, jobj->mtx);
 }
 
-static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, Mtx mtx)
-{
+static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, Mtx mtx) {
     HSD_JObjCopyMtx(jobj, mtx);
     jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
     HSD_JObjSetMtxDirty(jobj);
 }
 
-static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx)
-{
-    HSD_JObjSetUserMtx(jobj, (float (*)[4])mtx);
+static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx) {
+    HSD_JObjSetUserMtx(jobj, (float(*)[4])mtx);
 }
 
 #include "game/types/KartTireFX.h"
 
-
 KartTireFX::KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
-                       HSD_JObj *srcRR)
-{
+                       HSD_JObj *srcRR) {
     this->loaded = this->ResolveJoints(kind, mode);
     this->leftStage = 0;
     this->rightStage = 0;
@@ -154,8 +143,7 @@ KartTireFX::KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD
     }
 }
 
-KartTireFX::~KartTireFX()
-{
+KartTireFX::~KartTireFX() {
     if (this->loaded == 1) {
         if (this->model) {
             delete this->model;
@@ -233,7 +221,7 @@ void KartTireFX::SetVisibleAll4Wheels(int stage) {
             HSD_JObjSetScale(this->rotRR, &this->scale);
         }
     } else {
-        Vec one = {1.0f, 1.0f, 1.0f};
+        Vec one = { 1.0f, 1.0f, 1.0f };
         if (this->rotFL) {
             HSD_JObjSetScale(this->rotFL, &one);
         }
@@ -258,7 +246,7 @@ void KartTireFX::SetLeftStage(int stage) {
             HSD_JObjSetScale(this->rotRL, &this->scale);
         }
     } else {
-        Vec one = {1.0f, 1.0f, 1.0f};
+        Vec one = { 1.0f, 1.0f, 1.0f };
         if (this->rotFL) {
             HSD_JObjSetScale(this->rotFL, &one);
         }
@@ -277,7 +265,7 @@ void KartTireFX::SetRightStage(int stage) {
             HSD_JObjSetScale(this->rotRR, &this->scale);
         }
     } else {
-        Vec one = {1.0f, 1.0f, 1.0f};
+        Vec one = { 1.0f, 1.0f, 1.0f };
         if (this->rotFR) {
             HSD_JObjSetScale(this->rotFR, &one);
         }
@@ -288,9 +276,9 @@ void KartTireFX::SetRightStage(int stage) {
 }
 unsigned char KartTireFX::ResolveJoints(int kind, int mode) {
     const char *tireSets[CHARA_COUNT] = {
-        "sp_tire_set_mario.dat",   "sp_tire_set_luigi.dat",    "sp_tire_set_wario.dat",
-        "sp_tire_set_peach.dat",   "sp_tire_set_koopa.dat",    "sp_tire_set_kinopio.dat",
-        "sp_tire_set_donkey.dat",  "sp_tire_set_yoshi.dat",    "sp_tire_set_pacman.dat",
+        "sp_tire_set_mario.dat",    "sp_tire_set_luigi.dat",   "sp_tire_set_wario.dat",
+        "sp_tire_set_peach.dat",    "sp_tire_set_koopa.dat",   "sp_tire_set_kinopio.dat",
+        "sp_tire_set_donkey.dat",   "sp_tire_set_yoshi.dat",   "sp_tire_set_pacman.dat",
         "sp_tire_set_mspacman.dat", "sp_tire_set_monster.dat", "sp_tire_set_waluigi.dat",
         "sp_tire_set_mametch.dat",
     };
@@ -541,5 +529,4 @@ void KartTireFX::ShowGearStageJObjs() {
         }
     }
 }
-
 }

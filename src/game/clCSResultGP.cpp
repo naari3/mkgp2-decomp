@@ -1,8 +1,8 @@
-/* clCSResultGP: .text 0x801493B0..0x80149D90.
- * Split from RaceHud_80147470.cpp to keep this original file's distinct
- * clYTaskInterface/clCTaskInterface RTTI copies and compiler-emitted vtable.
- * Built with -inline deferred: the functions stand in the reverse of their
- * .text order.
+/* clCSResultGP (.text 0x801493B0..0x80149D90): the Grand Prix result, the
+ * karts driving onto the podium steps one after another. The unit carries
+ * its own copies of the clYTaskInterface / clCTaskInterface RTTI and the
+ * vtable. Built with -inline deferred: the functions stand in the reverse of
+ * their .text order.
  */
 #include "game/types/RaceHud_support.h"
 #include "game/GameIds.h"

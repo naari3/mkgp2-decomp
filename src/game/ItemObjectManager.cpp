@@ -15,7 +15,6 @@ extern "C" {
  * 1..3 are knocked upward and remember the kart; kind 4 stops the kart. */
 #include "game/types/ItemObject.h"
 
-
 void ItemObject::CheckKartCollision(ItemObject *item) {
     Vec kartPos;
     Vec itemPos;
@@ -82,7 +81,6 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
  * objects; on overlap the lower-priority one (or both on a tie) is pushed out
  * along the centre line and flagged as hit. */
 
-
 void ItemObject::CheckPairCollision(ItemObject *b) {
     ItemObject *obj[2];
     Vec d;
@@ -131,15 +129,13 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
 
 #include "game/Terrain.h"
 
-unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal)
-{
+unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal) {
     return Terrain_RaycastWall(&from, &to, outPos, outNormal);
 }
 
 #include "game/ItemGroundProbe.h"
 
-signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
-{
+signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal) {
     return ItemGround_QueryType(&position, height, normal);
 }
 
@@ -153,15 +149,13 @@ signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
 
 #include "game/ItemClassTable.h"
 
-static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *))
-{
+static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
 #include "game/ItemAliasInline.h"
 
-static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind)
-{
+static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
     if (id == 0x10E || (id == 0x45 && aliasKind == 0x10E)) {
@@ -172,8 +166,7 @@ static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind)
     return obj;
 }
 
-static inline ItemObject *ItemObject_CreateAliased(int id, int aliasKind)
-{
+static inline ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
     ItemObject *obj;
     signed char found;
 
@@ -193,8 +186,7 @@ static inline ItemObject *ItemObject_CreateAliased(int id, int aliasKind)
     return obj;
 }
 
-ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind)
-{
+ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind) {
     ItemObject *obj = ItemObject_CreateSpecial(id, aliasKind);
     if (obj) {
         return obj;
@@ -202,15 +194,13 @@ ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind)
     return ItemObject_CreateAliased(id, aliasKind);
 }
 
-void ItemObject_FreeToPool(ItemObject *item)
-{
+void ItemObject_FreeToPool(ItemObject *item) {
     if (item != 0) {
         ItemPool_Release(item);
     }
 }
 
-ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
-{
+ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
@@ -220,8 +210,7 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 #include "game/os_time.h"
 
 #include "game/types/ScopedTimer.h"
-static inline void DestroySlots(ItemObject *first)
-{
+static inline void DestroySlots(ItemObject *first) {
     ItemObject *slot = first;
     int i;
 
@@ -236,8 +225,7 @@ void ItemObjectManager_Render(void)
     ScopedTimer timer(0x1D);
     g_itemObjectManager.RenderImpl();
 }
-void ItemObjectManager_Reset(void)
-{
+void ItemObjectManager_Reset(void) {
     DestroySlots(g_itemObjectManager.slots);
     if (g_itemObjectManager.shadowObj != 0) {
         delete g_itemObjectManager.shadowObj;
@@ -245,8 +233,7 @@ void ItemObjectManager_Reset(void)
     g_itemObjectManager.shadowObj = 0;
     AnimStatePool_FreeAll();
 }
-void ItemObjectManager_Update(void)
-{
+void ItemObjectManager_Update(void) {
     ScopedTimer timer(0x1C);
     g_itemObjectManager.TickActiveItems();
 }
@@ -290,25 +277,22 @@ extern "C" {
 #include "game/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
 
-static inline signed char ItemGround_RenderType(Vec pos, float *height)
-{
+static inline signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemGround_QueryType(&pos, height, 0);
 }
 
 /* Ground pitch along the slot's forward and lateral axes. */
-static inline float ProbeForward(ItemObject *slot)
-{
+static inline float ProbeForward(ItemObject *slot) {
     return Item_ProbeForwardGroundPitch(slot->center, 0.0f, 5.0f, 0.0f);
 }
 
-static inline float ProbeLateral(ItemObject *slot)
-{
+static inline float ProbeLateral(ItemObject *slot) {
     return Item_ProbeLateralGroundPitch(slot->center, 0.0f, 5.0f, 0.0f);
 }
 
 /* Draw the shared shadow object under a slot, tilted to the ground. */
-static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float scale, float alpha, float fwd, float lat)
-{
+static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float scale, float alpha, float fwd,
+                              float lat) {
     float m[4][4];
     float mtx[3][4];
 
@@ -326,8 +310,7 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     mgr->shadowObj->RenderJObjTree(7);
 }
 
-void ItemObjectManager::RenderImpl()
-{
+void ItemObjectManager::RenderImpl() {
     ItemObject *slot = this->slots;
     int i;
     float fwd;
@@ -378,10 +361,7 @@ void ItemObjectManager::RenderImpl()
  * refresh its world position (optionally from a named joint) and collision
  * radius, then test every live pair once for item/item or item/kart hits. */
 
-
-
-void ItemObjectManager::TickActiveItems()
-{
+void ItemObjectManager::TickActiveItems() {
     ItemObject *a;
     ItemObject *b;
     int i;

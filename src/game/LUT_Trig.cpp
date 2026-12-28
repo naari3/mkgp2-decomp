@@ -4112,14 +4112,12 @@ const float g_cosineTable[32769] = {
 /* Angle to 16-bit table index, rounded to nearest. The rounding term has to
  * stand inside the one expression: as a local of its own the code is the
  * same but its constants come in front of `scale` in the literal pool. */
-static inline int AngleToIndex(float angle, float scale)
-{
+static inline int AngleToIndex(float angle, float scale) {
     return (int)(scale * angle + ((angle > 0.0f) ? 0.5f / 65536.0f : -0.5f / 65536.0f));
 }
 
 /* Sine of an angle in degrees: the cosine table read a quarter turn back. */
-float LUTTrig_SinDeg(float angle)
-{
+float LUTTrig_SinDeg(float angle) {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
     unsigned int mask = g_trigLutIndexMask;
     idx &= mask;
@@ -4133,8 +4131,7 @@ float LUTTrig_SinDeg(float angle)
 
 /* Cosine of an angle in degrees. The table holds half a period; the upper
  * half of the index range is mirrored. */
-float LUTTrig_CosDeg(float angle)
-{
+float LUTTrig_CosDeg(float angle) {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
     idx &= g_trigLutIndexMask;
     if ((unsigned short)idx > 0x7FFF) {
@@ -4144,8 +4141,7 @@ float LUTTrig_CosDeg(float angle)
 }
 
 /* Sine of an angle in radians. */
-float LUTTrig_SinRad(float angle)
-{
+float LUTTrig_SinRad(float angle) {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
     unsigned int mask = g_trigLutIndexMask;
     idx &= mask;
@@ -4159,8 +4155,7 @@ float LUTTrig_SinRad(float angle)
 
 /* Cosine of an angle in radians. `idx &= g_trigLutIndexMask` as a compound
  * assignment keeps the AND in the register the mask was loaded to. */
-float LUTTrig_CosRad(float angle)
-{
+float LUTTrig_CosRad(float angle) {
     unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
     idx &= g_trigLutIndexMask;
     if ((unsigned short)idx > 0x7FFF) {

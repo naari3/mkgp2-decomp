@@ -21,7 +21,7 @@ struct clResult : clJobRunner {
     clResult() {
         mode=0; scene=0;
         display=new CreditHud(0);
-        CupRoundTable_GetInstance(); CardSession_Reset();
+        CupRoundTable::GetInstance(); CardSession_Reset();
         g_playerData.SetLastCharacter(g_characterId);
         PlayerData_SetLastKart(&g_playerData,g_kartVariant);
         (RoundResult_GetInstance())->UpdateShowResult();

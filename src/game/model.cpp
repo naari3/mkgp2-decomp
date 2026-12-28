@@ -85,7 +85,8 @@ extern "C" void clModelM_Construct(AnimRow *row, struct HSD_JObj **outModel, str
 }
 
 void MObj1_ClassInit(void) {
-    hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, "my class library", "model mobj 1", 0x54, 0x24);
+    hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, "my class library", "model mobj 1", 0x54,
+                     0x24);
     g_mobj1ClassInfo.setupTev = MObj1_TEVStateInit;
 }
 
@@ -111,7 +112,9 @@ void MObj_ClassInit(void) {
 
 int MObj_InitMember(MObjView *self, void *desc) {
     int result = hsdMObj.load(self, desc);
-    if (result != 0) return result;
+    if (result != 0) {
+        return result;
+    }
     self->ext.owner = (unsigned int)g_mobjLoadOwner;
     return 0;
 }
@@ -123,8 +126,7 @@ void model_jobj_ClassInit(void) {
 
 /* MJObj member init: run the parent class init, then default the RGBA
  * colour to opaque white. */
-int MJObj_InitMember_RGBA(void *obj)
-{
+int MJObj_InitMember_RGBA(void *obj) {
     MJObj *self = (MJObj *)obj;
     int ret = hsdJObj.parent.init(self);
     int i;
@@ -138,8 +140,7 @@ int MJObj_InitMember_RGBA(void *obj)
     return 0;
 }
 
-static inline void ClampU8(unsigned char *dst, int v)
-{
+static inline void ClampU8(unsigned char *dst, int v) {
     if (v > 0xff) {
         *dst = 0xff;
     } else if (v < 0) {
@@ -150,8 +151,7 @@ static inline void ClampU8(unsigned char *dst, int v)
 }
 
 /* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
-void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
-{
+void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a) {
     if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
         __assert("model.c", 0x31, "hsdIsDerivedFrom(mjobj, &mJObj)");
     }

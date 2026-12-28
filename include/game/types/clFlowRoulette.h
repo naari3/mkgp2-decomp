@@ -11,6 +11,7 @@ struct SpriteAnimHandle;
 struct TextManager;
 struct RandomState;
 
+/* The item roulette step of the game flow (clFlowRoulette.cpp). */
 class clFlowRoulette : public clFlowProcess {
 public:
     /* stage counts the button presses (or the time-out) in Decide. The first

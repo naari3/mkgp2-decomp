@@ -4,6 +4,8 @@
 #include "game/types/MnPromptPair.h"
 
 
+/* The result screens' message window; a subclass draws the message
+ * (clCSPartsMsgWindow.cpp). */
 struct clCSPartsMsgWindow : clCSPartsInerface {
     /* The window pops open, stays until a button or 180 frames, closes. */
     enum State {

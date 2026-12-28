@@ -17,11 +17,6 @@ int SpriteSystem_Begin(void);
 int SpriteSystem_End(unsigned char force);
 int SpriteSystem_ReleaseResources(void);
 
-/* Construction and destruction (the C++ constructors and destructor of
- * struct Sprite are these functions). */
-struct Sprite *Sprite_CreateWithParams(struct Sprite *s, int id, unsigned char flag, float c0, float c1, float c2, float c3, float c4, float c5);
-void *Sprite_Destroy(struct Sprite *self, short deleteFlag);
-
 /* Playback. */
 int Sprite_SetAnimParam(struct Sprite *, short key, const short value);
 

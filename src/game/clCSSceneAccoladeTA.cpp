@@ -288,7 +288,7 @@ void clCSSceneAccoladeTA::Update() {
             state = STATE_RESULT_IN;
             SetRumbleOutput(0, 1);
             if (g_reverseRoundFlag == 1) {
-                blink.p->Open();
+                reverseMark->FadeIn();
             }
         }
         break;
@@ -297,13 +297,13 @@ void clCSSceneAccoladeTA::Update() {
         if (timer >= 40.0f) {
             timer = 0.0f;
             state = STATE_RESULT;
-            prompt.p->FadeIn();
+            prompt->FadeIn();
         }
         break;
     case STATE_RESULT:
         DrawResult(1.0f);
         if (timer >= 300.0f || pressed) {
-            prompt.p->FadeOut();
+            prompt->FadeOut();
             timer = 0.0f;
             if (showBanner == 1) {
                 state = STATE_BANNER_IN;
@@ -311,7 +311,7 @@ void clCSSceneAccoladeTA::Update() {
                 state = STATE_RESULT_OUT;
             }
             if (g_reverseRoundFlag == 1) {
-                blink.p->Close();
+                reverseMark->FadeOut();
             }
         }
         break;
@@ -423,7 +423,7 @@ void clCSSceneAccoladeTA::Update() {
         }
         break;
     case STATE_COURSE_RESET:
-        course.p->alpha = 0.0f;
+        course->alpha = 0.0f;
         timer = 0.0f;
         state = STATE_REVEAL;
         if (has_title_changed() == 1 || noRecord != 0) {
@@ -528,21 +528,10 @@ void clCSSceneAccoladeTA::Update() {
         banner->Update();
     }
     timer += 1.0f;
-    course.p->AdvanceAnim(0.0165f);
-    prompt.p->Tick();
+    course->AdvanceAnim(0.0165f);
+    prompt->Tick();
     RumbleUpdate();
-    Blink *b = blink.p;
-    if (b->active) {
-        if (b->t <= 8) {
-            float a = b->closing == 0 ? b->t / 8.0f : 1.0f - b->t / 8.0f;
-            b->spr->alpha = a;
-            if (b->t++ == 8 && b->closing) {
-                b->active = 0;
-                b->closing = 0;
-            }
-        }
-        b->spr->AdvanceAnim(0.0165f);
-    }
+    reverseMark->Update();
 }
 void clCSSceneAccoladeTA::Draw() {
     {
@@ -555,17 +544,17 @@ void clCSSceneAccoladeTA::Draw() {
         bg.DrawOnce(7);
     }
     if (done != 1) {
-        course.p->Draw();
+        course->Draw();
         {
             ResCtrl band;
-            unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course.p->alpha));
+            unsigned int c2 = Color_PackRGBA(0x3C, 0x28, 0x0A, (int)(64.0f * course->alpha));
             band.mode = RESCTRL_TEV_COLOR;
             band.SetSize(640.0f, 480.0f);
             band.Show(320.0f, 240.0f, 1.0f);
             band.SetColor(c2);
             band.DrawOnce(0);
         }
-        prompt.p->Draw();
+        prompt->Draw();
         if (banner != 0) {
             banner->Draw();
         }
@@ -581,17 +570,14 @@ void clCSSceneAccoladeTA::Draw() {
         if (state >= STATE_RECORD_IN && state <= STATE_RECORD_OUT) {
             record->Draw();
         }
-        Blink *b = blink.p;
-        if (b->active) {
-            b->spr->Draw();
-        }
+        reverseMark->Draw();
         HSD_StateInvalidate(-1);
     }
 }
 clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     : state(STATE_FADE_IN), timer(0.0f), x18(0), noRecord(0), rank(-1), showBanner(0), time(0.0f), best(-1.0f),
       fade(1.0f), credit(0), record(0), banner(0), title(0), coin(0), entry(0),
-      prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)), course(new Sprite(0x14F, 0, 0)), blink(new Blink) {
+      prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 4)), course(new Sprite(0x14F, 0, 0)), reverseMark(new ReverseMark) {
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     showBanner = RoundResult_GetInstance()->firstClear;
@@ -626,19 +612,20 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     record->Start();
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->firstClear;
-    prompt.p->Reset();
-    prompt.p->SetFrontPos(286.0f, 454.0f);
-    prompt.p->SetFrontHandlePos(345.0f, 450.0f);
+    prompt->Reset();
+    prompt->SetFrontPos(286.0f, 454.0f);
+    prompt->SetFrontHandlePos(345.0f, 450.0f);
     entry = 0;
-    course.p->layer = 0;
-    course.p->SetPos(320.0f, 240.0f);
-    SetCourseAnim(course.p, 0xA9C, 0);
-    SetCourseAnim(course.p, 0xA9D, 1);
-    course.p->Preload();
-    course.p->alpha = 1.0f;
-    blink.p->spr->layer = 5;
-    blink.p->spr->x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
-    blink.p->spr->y = 32.0f;
+    course->layer = 0;
+    course->SetPos(320.0f, 240.0f);
+    SetCourseAnim(course.get(), 0xA9C, 0);
+    SetCourseAnim(course.get(), 0xA9D, 1);
+    course->Preload();
+    course->alpha = 1.0f;
+    reverseMark->sprite->layer = 5;
+    float markX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
+    reverseMark->sprite->x = markX;
+    reverseMark->sprite->y = 32.0f;
     SetInput(1);
 }
 clCSSceneAccoladeTA::~clCSSceneAccoladeTA() {

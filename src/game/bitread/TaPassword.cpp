@@ -6,9 +6,8 @@
  * its two callers (chara, kart, cc, cup, long round, reverse, coins), which
  * agree with the fields the getters read back (5 chara, 6 class - 1,
  * 8 stage - 1, 9 type, 10 dir, 11..16 the time digits). */
-/* Joined 2026-12-03 from TaPassword_Read.c (the getters, first in .text) and
- * TaPassword_Build.c (one float pool). The data is defined above the getters,
- * so .rodata and .bss keep the order of the definitions. */
+/* The getters come first in .text. The data is defined above them, so
+ * .rodata and .bss keep the order of the definitions. */
 #include "game/TextRenderer_Draw.h"
 extern "C" {
 extern const unsigned char g_taPasswordAlphabet[32] = {

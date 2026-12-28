@@ -5,6 +5,8 @@
 
 struct clJobRunner;
 
+/* The title step of the game flow, which runs the attract loop
+ * (clFlowTitle.cpp). */
 class clFlowTitle : public clFlowProcess {
 public:
     clFlowTitle();

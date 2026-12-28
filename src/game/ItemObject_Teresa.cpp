@@ -32,8 +32,7 @@ struct SpriteSlot;
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
 
-static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
-{
+static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
     Vec jpos;
     DrawEffect *e;
     int i;
@@ -58,8 +57,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
     Item_Finish(self);
 }
 
-static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
-{
+static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -76,8 +74,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
     }
 }
 
-static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
-{
+static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -88,13 +85,13 @@ static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) != 0) {
+    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) !=
+        0) {
         Item_Finish(self);
     }
 }
 
-void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub)
-{
+void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     float root[4][4];
     Vec trans;
     Vec target;
@@ -161,7 +158,8 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub)
             Vec3_Scale(sub->u14.groundY, &diff, &diff);
             Vec3_Add_DestFirst(&self->position, &self->position, &diff);
         }
-        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_HorizontalYawTo(&self->position, &trans), 0.785398f);
+        self->rotation.y = AngleStepTowards_Shortest(
+            self->rotation.y, Vec3_HorizontalYawTo(&self->position, &trans), 0.785398f);
     }
     Item_EaseScale(self, 0.6f * KartFxParam_GetConst1p5(sub->target));
 }
@@ -179,8 +177,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
-{
+static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 4);
@@ -196,8 +193,7 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
     }
 }
 
-void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub)
-{
+void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     Vec kartPos;
     short alias;
 
@@ -259,7 +255,8 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub)
             }
             break;
         case 2:
-            Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f, (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
+                                    (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
@@ -282,7 +279,8 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -327,9 +325,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub)
  * robbed kart, burst into pieces, tether back to the owner, orbit the kart
  * or fade away. */
 
-
-void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
-{
+void ItemObject_Tick_Kind2b_Teresa(ItemObject *self) {
     TeresaWork *sub = (TeresaWork *)self->work;
 
     switch (self->state) {
@@ -376,4 +372,3 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

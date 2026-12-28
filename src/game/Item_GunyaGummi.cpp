@@ -18,10 +18,7 @@
 #include "game/clGame.h"
 #include "game/ItemFinish.h"
 
-
-
-static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
-{
+static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -35,8 +32,7 @@ static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
     }
 }
 
-void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
-{
+void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     float m[4][4];
     float groundY;
 
@@ -102,8 +98,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 #include "game/ItemHitInline.h"
 #include "game/SoundMgr_SE.h"
 
-void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
-{
+void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
     Vec kpos;
     int i;
@@ -162,8 +157,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 /* by-value call sites; the parameter is laid out like the argument copy */
 /* by-value call sites; the parameter is laid out like the argument copy */
 
-void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
-{
+void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     Vec n;
     float y;
     int hit;
@@ -208,8 +202,8 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         return;
     case ITEMCOLL_DEFLECTED:
         w->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &w->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -238,8 +232,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 
 #include "game/ItemAlias.h"
 
-void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
-{
+void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Vec wallResult;
     int collision;
 
@@ -262,7 +255,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -278,8 +271,8 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);
         break;
     case ITEMCOLL_NO_HIT:
@@ -345,8 +338,7 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
-{
+void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44 scale;
     Mtx44 m;
 
@@ -399,9 +391,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
     Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 12));
 }
 
-
-void Item_Tick_GunyaGummi(ItemObject *self)
-{
+void Item_Tick_GunyaGummi(ItemObject *self) {
     BounceItemWork *sub = (BounceItemWork *)self->work;
 
     switch (self->state) {

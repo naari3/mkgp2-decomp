@@ -201,7 +201,7 @@ void clCSPartsYNWindow::Update() {
             this->prompts->ShowHandle();
             if (this->cd == 0) {
                 this->cd = clMnTimeSprTask_Create(0, 0);
-                clMnTimeSprTask_SetPos(this->cd, 586.0f, 55.0f);
+                this->cd->SetPos(586.0f, 55.0f);
             }
             if (this->cur == 0) {
                 this->arrow->PlayTrack1();
@@ -452,7 +452,7 @@ void clCSPartsYNWindow::Draw() {
                             this->slots[1].scy, this->slots[1].red, this->slots[1].green, this->slots[1].blue,
                             this->slots[1].alpha, 0x8cb, 0);
     if (this->cd && this->cd->CanUpdate()) {
-        clMnTimeSprTask_SetTimer(this->cd, this->timer);
+        this->cd->SetTimer(this->timer);
         this->cd->Update();
     }
     this->prompts->Update();

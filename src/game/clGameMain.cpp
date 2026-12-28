@@ -147,7 +147,6 @@ clGameMain::~clGameMain() {
     PlayerData_UsePlay(&g_playerData);
 }
 
-
 /* GameMode_DispatchSceneInit (0x800A0950): builds the race game mode.
  * Cups 9..16 go to the mini-game path. Otherwise it refreshes the player
  * record, saves the backup, and creates the BtMode / TaMode / RaceScene

@@ -17,7 +17,6 @@ static inline unsigned int SecondsOfDay(void) {
     return t.hour * 3600 + t.min * 60 + t.sec;
 }
 
-
 int DailyClock_GetCurrentSeconds(void *clock) {
     return SecondsOfDay();
 }
@@ -61,7 +60,6 @@ int OperationClockState_StartTick(OperationClockState *st) {
     st->start = t.hour * 3600 + t.min * 60 + t.sec;
     return 1;
 }
-
 
 void OperationClockState_Reset(OperationClockState *st) {
     st->state = OPCLOCK_READY;

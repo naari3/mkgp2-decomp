@@ -109,7 +109,7 @@ public:
     void PlayCoinResultSE(int result);
     void PlayCoinSE();
     void PlayCoinMissSE();
-    void PlaySE09();
+    void PlayItemDecidedVoice();
     int CancelEffects();
     unsigned char ApplyBoost(int id, float amount);
     void OnFallOff();

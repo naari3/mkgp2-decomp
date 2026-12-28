@@ -186,12 +186,17 @@ extern "C" const WarpZoneSource g_dashSets_c7[4] = {{g_dashZones_c7_0, 2}, {g_da
 static const WarpZoneSource *const warpTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c4, g_warpSets_c4}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}};
 static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c4, g_dashSets_c4}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}};
 
-WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, unsigned char alternate) : enabled(0) {
+WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, unsigned char alternate) :
+    enabled(0) {
     const WarpZoneSource *table = warpTable[course][alternate != 0];
     if (table) {
         int index = 0;
-        if (!first) index = 2;
-        if (second == 1) ++index;
+        if (!first) {
+            index = 2;
+        }
+        if (second == 1) {
+            ++index;
+        }
         const WarpNode *nodes = table[index].zones;
         int count = table[index].count;
         if (nodes) {
@@ -206,8 +211,12 @@ WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, 
     table = dashTable[course][alternate != 0];
     if (table) {
         int index = 0;
-        if (!first) index = 2;
-        if (second == 1) ++index;
+        if (!first) {
+            index = 2;
+        }
+        if (second == 1) {
+            ++index;
+        }
         const WarpNode *nodes = table[index].zones;
         int count = table[index].count;
         if (nodes) {

@@ -37,9 +37,7 @@ struct SpriteSlot;
 #include "game/DrawEffectItemFx.h"
 #include "game/BananaTriple.h"
 
-
-static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state)
-{
+static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(item);
@@ -48,7 +46,8 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state)
         state->timers[0] = 30;
         item->step++;
         break;
-    case ITEM_STEP_RUN: break;
+    case ITEM_STEP_RUN:
+        break;
     }
     Item_EaseScale(item, 3.0f);
     if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
@@ -56,8 +55,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state)
-{
+static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(item);
@@ -66,20 +64,19 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state)
         state->u18.lift = item->scale;
         item->step++;
         break;
-    case ITEM_STEP_RUN: break;
+    case ITEM_STEP_RUN:
+        break;
     }
     if (Item_AdvanceTetherToJoint13(state->u18.lift, 0.087266445f, 0.087266445f, item, &state->u14.height)) {
         Item_Finish(item);
     }
 }
 
-static inline float OnchiSpeaker_Blend(float a, float b, float t)
-{
+static inline float OnchiSpeaker_Blend(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 
-void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
-{
+void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
     float m[4][4];
     Vec root;
     Vec kart;
@@ -145,7 +142,8 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
         yaw = Vec3_HorizontalYawTo(&item->position, &root);
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
         item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
-        item->rotation.y = BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
+        item->rotation.y =
+            BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
             if ((input->mask & 0x02000000ULL) == 0) {
@@ -186,8 +184,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state)
-{
+void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state) {
     Vec initialRoot;
     Vec root;
     float height;
@@ -195,9 +192,14 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state)
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(item, 0);
         ItemObject_GetGroundTypeAt(item->position, &state->u14.height, 0);
-        if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
-        else state->timers[0] = 0;
-        if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
+        if (item->mode != ITEM_REACT_TIMEOUT) {
+            state->timers[0] = 10;
+        } else {
+            state->timers[0] = 0;
+        }
+        if (item->mode == ITEM_REACT_TIMEOUT) {
+            item->velocity.y = 0.0f;
+        }
         if (state->target) {
             Mtx44_GetTranslation_RowMajor(&initialRoot, state->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&state->anchor, &item->position, &initialRoot);
@@ -232,7 +234,9 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state)
         break;
     }
     if (state->target == 0) {
-        if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
+        if (item->mode != ITEM_REACT_TIMEOUT) {
+            item->velocity.y += -0.1f;
+        }
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
             item->position.y += height - state->u14.height;
             state->u14.height = height;
@@ -253,18 +257,15 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-static inline void PlayImpactSound(ItemObject *item)
-{
+static inline void PlayImpactSound(ItemObject *item) {
     SoundMgr_PlaySE_Positional(203, item->position, 0);
 }
 
-static inline void BounceSpeaker(ItemObject *item, Vec *wall)
-{
+static inline void BounceSpeaker(ItemObject *item, Vec *wall) {
     Item_BounceOffWall(0.2f, 2.0f, item, *wall, 203, 2);
 }
 
-void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
-{
+void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
     Vec wall;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -278,8 +279,11 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             item->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
-            else item->sprite.animated = 1;
+            if (FinalLapCoinJump_CheckActiveForObject(state->driver)) {
+                item->sprite.animated = 0;
+            } else {
+                item->sprite.animated = 1;
+            }
             switch (state->launch) {
             case 1:
                 Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
@@ -309,7 +313,8 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
-        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         Item_EaseScale(item, 3.0f);
         switch (ItemCollision_Check(item)) {
         case ITEMCOLL_HIT: {
@@ -329,7 +334,8 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         case 3:
             RaceVoice_OnItemDeflected(state->driver, ItemTracker_GetTargetKart(item));
             state->counter = 0;
-            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
+            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
+                                            item->velocity);
             Item_FlyFreeFor(item, &state->timers[1], 5);
             break;
         case 4:
@@ -340,7 +346,9 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (state->timers[1] == 0) ItemTracker_SetTrackPhase(item, 1);
+        if (state->timers[1] == 0) {
+            ItemTracker_SetTrackPhase(item, 1);
+        }
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             if (item->hitSource == ITEMHIT_SRC_ITEM) {
@@ -370,8 +378,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 }
 
 struct DrawEffect;
-void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
-{
+void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = (ItemWorkCommon *)item->work;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
@@ -383,18 +390,30 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case ITEM_REACT_HIT_KART: OnchiSpeaker_HauntHitKart(item, state); break;
-        case ITEM_REACT_BLOCKED: OnchiSpeaker_State2_Flight(item, state); break;
+        case ITEM_REACT_HIT_KART:
+            OnchiSpeaker_HauntHitKart(item, state);
+            break;
+        case ITEM_REACT_BLOCKED:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
         case ITEM_REACT_TETHER:
             OnchiSpeaker_TetherToKart(item, state);
             break;
-        case ITEM_REACT_ITEM_HIT: OnchiSpeaker_State2_Flight(item, state); break;
+        case ITEM_REACT_ITEM_HIT:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
         case ITEM_REACT_PUSHED:
             OnchiSpeaker_OrbitBack(item, state);
             break;
-        case ITEM_REACT_WALL: OnchiSpeaker_State2_Flight(item, state); break;
-        case ITEM_REACT_FELL: OnchiSpeaker_State2_Flight(item, state); break;
-        case ITEM_REACT_TIMEOUT: OnchiSpeaker_State2_Flight(item, state); break;
+        case ITEM_REACT_WALL:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
+        case ITEM_REACT_FELL:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
         }
         break;
     case ITEM_STATE_DONE:
@@ -409,9 +428,16 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
     } else {
         DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, 0.0f);
     }
-    if (state->timers[0]) state->timers[0]--;
-    if (state->timers[1]) state->timers[1]--;
-    if (state->timers[2]) state->timers[2]--;
-    if (state->timers[3]) state->timers[3]--;
+    if (state->timers[0]) {
+        state->timers[0]--;
+    }
+    if (state->timers[1]) {
+        state->timers[1]--;
+    }
+    if (state->timers[2]) {
+        state->timers[2]--;
+    }
+    if (state->timers[3]) {
+        state->timers[3]--;
+    }
 }
-

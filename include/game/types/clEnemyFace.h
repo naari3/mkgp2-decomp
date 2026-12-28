@@ -1,5 +1,6 @@
 #ifndef GAME_TYPES_CLENEMYFACE_H
 #define GAME_TYPES_CLENEMYFACE_H
+#include <memory>
 #include <dolphin/gx.h>
 
 #include "game/singleton/DrawManager.h"

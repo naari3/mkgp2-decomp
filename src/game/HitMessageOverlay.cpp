@@ -99,8 +99,7 @@ extern "C" int HitMessageOverlay_Destroy(void)
     return 1;
 }
 
-static inline void Tween_Tick(clFloatCounter *t)
-{
+static inline void Tween_Tick(clFloatCounter *t) {
     short lim;
     t->frame++;
     lim = t->duration;
@@ -246,7 +245,8 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     }
     if (g_gameMode == GAMEMODE_VS) {
         if (set != 6) {
-            if (FaceEffect_GetSlotRes(&g_hitMessagePhotoRes, &nameRes, &g_hitMessageEmblemRes, set, src->chara) == 0) {
+            if (FaceEffect_GetSlotRes(&g_hitMessagePhotoRes, &nameRes, &g_hitMessageEmblemRes, set,
+                                      src->chara) == 0) {
                 nameRes = FaceEffect_GetNameRes(6, src->chara, 0);
                 g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(src->slot);
                 g_hitMessageScaleIndex = 0;

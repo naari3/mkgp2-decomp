@@ -12,8 +12,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
-static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -29,8 +28,7 @@ static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -45,8 +43,7 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     float m1[4][4];
     float inv[4][4];
     float m[4][4];
@@ -98,8 +95,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int collision;
 
@@ -146,7 +142,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -167,7 +163,8 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[0] = 5;
             break;
@@ -205,9 +202,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
-void Item_Tick_HanakusoBakudan(ItemObject *self)
-{
+void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -250,4 +245,3 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

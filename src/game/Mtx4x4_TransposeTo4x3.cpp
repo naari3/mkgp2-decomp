@@ -1,10 +1,9 @@
 #include "game/types/mtx_fns.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 
-void Mtx4x4_TransposeTo4x3(const void *matrix, void *out)
-{
-    const float (*src)[4] = (const float (*)[4])matrix;
-    float (*dst)[4] = (float (*)[4])out;
+void Mtx4x4_TransposeTo4x3(const void *matrix, void *out) {
+    const float(*src)[4] = (const float(*)[4])matrix;
+    float(*dst)[4] = (float(*)[4])out;
 
     PSMTXIdentity(dst);
     dst[0][0] = src[0][0];
