@@ -173,7 +173,7 @@ int clItemBox::Tick() {
  * as the shared box model placed, spun and faded per box, when it is on
  * screen and in front of the camera. */
 extern "C" {
-extern int DebrisBurst_Draw(DebrisBurst *self);
+extern int ItemBoxDebris_Draw(DebrisBurst *self);
 }
 
 inline void clItemBox::DrawModel() {
@@ -194,7 +194,7 @@ void clItemBox::Draw() {
         return;
     }
     if (g_itemBoxBoundChannel == 2) {
-        DebrisBurst_Draw(debris);
+        ItemBoxDebris_Draw(debris);
         return;
     }
     if (debris->active == 1) {
@@ -261,7 +261,7 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
 
 extern "C" {
-void DebrisParticle_Draw(DebrisParticle *p);
+void ItemBoxDebris_DrawParticle(DebrisParticle *p);
 }
 
 bool clItemBox::IsPickedUp() {
@@ -363,7 +363,7 @@ unsigned char DebrisResponder::TickDebris() {
     return DebrisBurst_Tick(this->debris) == 0;
 }
 
-extern "C" void DebrisParticle_Draw(DebrisParticle *particle)
+extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;
@@ -378,7 +378,7 @@ extern "C" void DebrisParticle_Draw(DebrisParticle *particle)
     g_itemBoxDebrisChannel->PushTransform(transform);
 }
 
-extern "C" int DebrisBurst_Draw(DebrisBurst *self)
+extern "C" int ItemBoxDebris_Draw(DebrisBurst *self)
 {
     unsigned int i;
 
@@ -386,7 +386,7 @@ extern "C" int DebrisBurst_Draw(DebrisBurst *self)
         return 0;
     }
     for (i = 0; i < 15; i++) {
-        DebrisParticle_Draw(&self->particles[i]);
+        ItemBoxDebris_DrawParticle(&self->particles[i]);
     }
     return 1;
 }
@@ -398,7 +398,7 @@ void DebrisResponder::Rebind() {
     }
     g_itemBoxDebrisChannel->Bind();
     g_itemBoxBoundChannel = 2;
-    DebrisBurst_Draw(this->debris);
+    ItemBoxDebris_Draw(this->debris);
     clItemBoxManager_UnbindCurrent();
 }
 
