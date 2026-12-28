@@ -2,6 +2,7 @@
  * (CUP_PC_CHALLENGE, MiniGame_CreateByCupId): a run to the finish line through
  * obstacle gates, some with electric (biribiri) poles. */
 #include "game/types/RaceSound.h"
+#include "game/GameIds.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/ClRomTable_PurgeAll.h"
@@ -262,6 +263,8 @@ static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
     return dynamic_cast<clCGamePC *>(p);
 }
 
+/* Builds the challenge: course, light and shadow, the player's kart at the
+ * start, Lakitu, camera, HUD, the timer, the gates and the goal line. */
 clCGamePC::clCGamePC() {
     Vec pos;
 
@@ -319,7 +322,6 @@ clCGamePC::clCGamePC() {
 }
 
 /* ref_DEC follows the canonical HSD object.h inline. */
-/* The car is deleted through its second virtual slot. */
 static inline int BiribiriRefDec(BiribiriLight *obj) {
     unsigned char unreferenced;
     if ((unreferenced = (obj->references == (unsigned short)0xFFFF))) {
@@ -357,6 +359,8 @@ inline void BiribiriObstacles::DestroyObstacles() {
     }
 }
 
+/* Frees all of it again (the car through its virtual destructor) and purges
+ * the ROM cache. */
 clCGamePC::~clCGamePC() {
     {
         if (g_raceSound) {
@@ -387,6 +391,8 @@ clCGamePC::~clCGamePC() {
     }
 }
 
+/* 1 when pos passes under the bar of a gate not touched yet, within 10 of
+ * its line; marks that gate touched and plays sound 0x90. */
 inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     unsigned int i;
     Vec d;
@@ -413,6 +419,10 @@ inline unsigned char BLGoalLine::CheckGoal(Vec *pos) {
     return PSVECDotProduct(&d, &normal) > 0.0f;
 }
 
+/* One frame: drives the kart (slowed to half speed after the end), counts
+ * the time down, zaps the kart as by ITEM_DENGEKI_STICK when it touches a
+ * bar, and at the goal or when time runs out pays the coins for the time
+ * taken and shows the result. */
 int clCGamePC::Update() {
     clInputInterface *input;
 
@@ -455,7 +465,7 @@ int clCGamePC::Update() {
             this->car->GetDriver()->ReactRear();
             memset(&info, 0, sizeof(info));
             info.position = pos;
-            info.kind = 8;
+            info.kind = ITEM_DENGEKI_STICK;
             this->car->HandleObstacleHit(
                 &info);
         }
@@ -522,9 +532,8 @@ int clCGamePC::Update() {
     return -2;
 }
 
-/* The mini-game base; its key function and table live in clCGame.cpp. */
-
-/* The Biribiri land (electric gates) mini-game. */
+/* Draws each gate's two poles (with their glow on the gates that have one)
+ * and, until the kart has touched it, the electric bar between them. */
 inline void BiribiriObstacles::DrawObstacles() {
     unsigned int i;
 
@@ -562,6 +571,7 @@ inline void BiribiriObstacles::DrawObstacles() {
     }
 }
 
+/* Draws the course, kart, Lakitu, gates and items, then the HUD. */
 void clCGamePC::Draw() {
     if (this->visible == 0) {
         return;
