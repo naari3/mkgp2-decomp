@@ -108,6 +108,20 @@ RearTarget *RearTargetPicker::GetTarget() {
     return &this->cur;
 }
 
+/* The kart's right and forward axes in the ground plane and the direction
+ * `delta`, all of length one. */
+static inline void GetFlatAxes(float (*matrix)[4], Vec &delta, Vec &right, Vec &forward) {
+    right.x = matrix[0][0];
+    right.y = 0.0f;
+    right.z = matrix[2][0];
+    forward.x = matrix[0][2];
+    forward.y = 0.0f;
+    forward.z = matrix[2][2];
+    PSVECNormalize(&delta, &delta);
+    PSVECNormalize(&right, &right);
+    PSVECNormalize(&forward, &forward);
+}
+
 int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];
@@ -138,15 +152,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (result->distance > 40.0f) {
         return 0;
     }
-    right.x = matrix[0][0];
-    right.y = 0.0f;
-    right.z = matrix[2][0];
-    forward.x = matrix[0][2];
-    forward.y = 0.0f;
-    forward.z = matrix[2][2];
-    PSVECNormalize(&delta, &delta);
-    PSVECNormalize(&right, &right);
-    PSVECNormalize(&forward, &forward);
+    GetFlatAxes(matrix, delta, right, forward);
     dot = PSVECDotProduct(&right, &delta);
     if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
@@ -191,15 +197,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (result->distance > 80.0f) {
         return 0;
     }
-    right.x = matrix[0][0];
-    right.y = 0.0f;
-    right.z = matrix[2][0];
-    forward.x = matrix[0][2];
-    forward.y = 0.0f;
-    forward.z = matrix[2][2];
-    PSVECNormalize(&delta, &delta);
-    PSVECNormalize(&right, &right);
-    PSVECNormalize(&forward, &forward);
+    GetFlatAxes(matrix, delta, right, forward);
     dot = PSVECDotProduct(&right, &delta);
     if (PSVECDotProduct(&forward, &delta) < 0.0f && fabsf(dot) < 0.5f) {
         return 1;
@@ -241,15 +239,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (result->distance > 820.0f) {
         return 0;
     }
-    right.x = matrix[0][0];
-    right.y = 0.0f;
-    right.z = matrix[2][0];
-    forward.x = matrix[0][2];
-    forward.y = 0.0f;
-    forward.z = matrix[2][2];
-    PSVECNormalize(&delta, &delta);
-    PSVECNormalize(&right, &right);
-    PSVECNormalize(&forward, &forward);
+    GetFlatAxes(matrix, delta, right, forward);
     dot = PSVECDotProduct(&right, &delta);
     if (PSVECDotProduct(&forward, &delta) < 0.0f) {
         return 0;
