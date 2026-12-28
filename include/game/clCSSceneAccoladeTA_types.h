@@ -36,13 +36,9 @@ extern "C++" {
 
 #include "game/types/Sprite.h"
 
-template <class T> struct Own {
-    T *p;
-    Own(T *q) : p(q) {}
-    ~Own() throw() { delete p; }
-    T *get() const throw() { return p; }
-    T *operator->() const throw() { return p; }
-};
+extern "C++" {
+#include <memory>
+}
 
 #include "game/types/TextManager.h"
 
@@ -75,17 +71,6 @@ struct SpriteBox;
 
 #include "game/types/ChoicePanel.h"
 
-
-
-/* The continue panel's owner. Not std::auto_ptr: its destructor has no
- * exception specification (0x58 bytes instead of 0x7C). */
-struct DetailHolder {
-    ChoicePanel *p;
-    DetailHolder(ChoicePanel *q) : p(q) {}
-    ~DetailHolder() { delete p; }
-    ChoicePanel *get() const { return p; }
-    ChoicePanel *operator->() const { return p; }
-};
 
 struct NameEntry;
 
@@ -127,8 +112,6 @@ clSceneInterface *clCSSceneGetTitle_Create(void);
 short Course_GetBgImage(int cup, int round, int half);
 float Course_GetRecordCursorX(int cup, int lng);
 
-
-
 #include "game/GetLangText.h"
 int GetEarnedCoins(void);
 int GetCoinMilage(PlayerData *pd);
@@ -144,10 +127,8 @@ static inline void SetCourseAnim(Sprite *s, int key, int idx) {
 
 #include "game/flowcard/menu_input.hpp"
 
-/* NameEntry's sprite owner. clFlowCard.cpp uses std::auto_ptr<Sprite>; here
- * the inlined ~NameEntry needs Own<Sprite>: with auto_ptr the destructor's
- * extab gets one more exception-spec region (+0xc) than the target. */
-typedef Own<Sprite> OwnedSprite;
+/* NameEntry's sprite owner. */
+typedef std::auto_ptr<Sprite> OwnedSprite;
 
 #include "game/types/SpriteBox.h"
 
@@ -155,7 +136,7 @@ typedef Own<Sprite> OwnedSprite;
 struct RecordBanner {
     TextManager text[3];
     TextRow rows[2];
-    Own<Sprite> flash;
+    std::auto_ptr<Sprite> flash;
     SpriteBox *glow;
     SpriteBox *label;
     SpriteBox *back;
@@ -180,7 +161,7 @@ struct RecordBanner {
     void Update();
     void Draw() {
         if (state == 0 || state == 2) {
-            flash.p->Draw();
+            flash->Draw();
         }
         rows[0].Draw();
         rows[1].Draw();
@@ -199,7 +180,7 @@ typedef nsMenuUtil::clStringNode TextNode;
 struct CoinContinue {
     int state;
     float timer;
-    DetailHolder detail;
+    std::auto_ptr<ChoicePanel> detail;
     std::auto_ptr<SpritePairOwner> prompt;
     std::vector<FadeObj *> objs;
     CoinContinue();
@@ -262,7 +243,7 @@ struct clCSSceneAccoladeTA : clSceneInterface {
     RecName name;
     NameEntry *entry;
     std::auto_ptr<SpritePairOwner> prompt;
-    Own<Sprite> course;
+    std::auto_ptr<Sprite> course;
     std::auto_ptr<ReverseMark> reverseMark;
     clCSSceneAccoladeTA();
     ~clCSSceneAccoladeTA();

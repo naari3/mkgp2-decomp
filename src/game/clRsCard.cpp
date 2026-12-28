@@ -29,20 +29,14 @@ extern const int g_cardFadeFrames = g_mnFadeFrames;
 
 #include "game/types/clRsCardT1.h"
 
-template <class T> struct PrintOwn {
-    T *p;
-    ~PrintOwn() throw() { delete p; }
-};
 #include "game/types/clTimerDisp.h"
 extern "C" {
 #include "game/clFlowItem.h"
 }
-/* The name entry screen (game/types/NameEntry.h). Its sprite owner is
- * PrintOwn<Sprite>: std::auto_ptr would give the inlined destructor one more
- * exception-spec region than the target (as in clCSSceneAccoladeTA). */
+/* The name entry screen (game/types/NameEntry.h). */
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
-typedef PrintOwn<Sprite> OwnedSprite;
+typedef std::auto_ptr<Sprite> OwnedSprite;
 #include "game/types/NameEntry.h"
 struct clRsCard : clSceneInterface {
     /* Steps of the card setup: read the card, then with no card ask
