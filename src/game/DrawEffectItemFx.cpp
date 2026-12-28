@@ -297,8 +297,8 @@ void DrawEffect_Cb_FlameTip_Init(DrawEffect *self) {
     }
 }
 
-/* Puts the flame tip on the item's matrix, grows it in, and spawns one
- * Koopa fire flame a frame along it. */
+/* Puts the flame tip on the item's matrix, grows it in, and each frame
+ * spawns a Koopa fire flame flying along it. */
 void DrawEffect_FlameTip_FollowItem(DrawEffect *self, float (*mtx)[4]) {
     Vec pos;
     DrawEffect *e;
