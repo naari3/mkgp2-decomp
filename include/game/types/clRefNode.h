@@ -3,6 +3,7 @@
 
 /* A shared object with its name and the number of its users. The members are
  * defined in cLNormal3DWrap.cpp, the only file that uses the template. */
+extern "C++" {
 template <class K, class V>
 class clRefNode {
 public:
@@ -18,5 +19,6 @@ public:
     V m_instance;
     int m_refcount;
 };
+}
 
 #endif /* GAME_TYPES_CLREFNODE_H */

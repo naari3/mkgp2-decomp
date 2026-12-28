@@ -7,6 +7,8 @@
  * (0x80038778..0x800387D8). The copies stand in the reverse order of the
  * definitions here. */
 
+extern "C++" { /* some files include ClSound.h inside extern "C" */
+
 template <class T>
 T Clamp(T v, T lo, T hi) {
     if (v > hi) return hi;
@@ -19,6 +21,8 @@ T Saturate(T v, T lo, T hi) {
     if (v > hi) return hi;
     if (v < lo) return lo;
     return v;
+}
+
 }
 
 #endif /* GAME_CLAMP_H */
