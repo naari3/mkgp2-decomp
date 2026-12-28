@@ -25,6 +25,8 @@ extern "C" {
 inline void clIntCounter::TickFade() {
     Step();
 }
+/* The item the new card earned stays up until the fader ends or a button is
+ * pressed; then the window closes. */
 inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
     clIntCounter *f = this->fader.get();
     f->TickFade();
@@ -210,6 +212,9 @@ purchase:
     }
 }
 
+/* The yes/no panel shows the choice of YES while the fader runs; then the
+ * screen goes back to resumeState with the cursor on YES. ChooseNo is the
+ * same for NO. */
 void clMnCardT01::ChooseYes() {
     ChoicePanel_Choose(detail, 0, 0);
     fader->Step();

@@ -23,6 +23,7 @@ int g_cardT02WaitStep;
 #include "game/UISeHelpers.h"
 }
 
+/* 1 when the renewal is paid for: free play, or no coins still needed. */
 inline unsigned char clMnCardT02::CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;

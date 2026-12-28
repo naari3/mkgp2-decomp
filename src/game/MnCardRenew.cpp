@@ -157,6 +157,9 @@ void clMnCardRenew::Select() {
     this->creditReady = ready;
 }
 
+/* The yes/no panel shows the choice of YES while the fader runs; then the
+ * screen goes back to resumeState with the cursor on YES. ChooseNo is the
+ * same for NO. */
 void clMnCardRenew::ChooseYes() {
     ChoicePanel_Choose(this->choice, 0, 0);
     this->fader->Step();

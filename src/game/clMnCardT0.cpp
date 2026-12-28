@@ -133,6 +133,8 @@ void clMnCardT0::Start() {
     state = STATE_FADE_IN;
 }
 
+/* Removes the timer, closes the pedal and wheel prompts and the popup, and
+ * starts closing the screen. */
 inline void clMnCardT0::Close() {
     seq->Kill(TASK_TIMER);
     clMnTaskInterface *p = seq->Find(TASK_PEDAL);
