@@ -362,16 +362,6 @@ int DrawLinkErrorOverlay(void)
     return 1;
 }
 
-static inline int PcbConn_GetPortCycle(const TCPConn *conn)
-{
-    return conn->portCycle;
-}
-
-static inline int PcbConn_GetCloseCount(const TCPConn *conn)
-{
-    return conn->closeCount;
-}
-
 /* Debug overlay: the link listener's state; per cabinet its connections,
  * role, step and queued input frames; and the disc read times. */
 void DebugOverlay_DumpPcbState(void)
@@ -405,8 +395,8 @@ void DebugOverlay_DumpPcbState(void)
         } else {
             primary = g_pcbLinkSlots[i].primary;
             if (primary != 0 && (secondary = g_pcbLinkSlots[i].secondary) != 0) {
-                closeCount = PcbConn_GetCloseCount(primary);
-                portCycle = PcbConn_GetPortCycle(primary);
+                closeCount = primary->GetCloseCount();
+                portCycle = primary->GetPortCycle();
                 secondaryName = secondary->GetStateName();
                 OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%d) %s %d:%02d (%02d) E%+04d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             g_pcbLinkSlots[i].primary->GetStateName(), portCycle, closeCount,
