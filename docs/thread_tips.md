@@ -14797,3 +14797,14 @@ Inserting an alpha byte into a colour has plain forms that give the same
 - into an existing colour: `c = ((int)(255.0f * a) & 0xFF) | (c & 0xFFFFFF00);`
   (ChoicePanel_PlaceTexts). With the two sides of the `|` swapped it is 12
   lines off.
+
+## `-inline auto` was on for the game (measured 2026-12-28)
+
+Compiled with `noauto`, 207 of 465 game files give the same object and 258 do
+not. In 60 of the 258 (46 deferred, 14 plain) a function that the image keeps
+as an ordinary (strong) symbol is also expanded inside another function of the
+file, which only automatic inlining does. So the four files that need
+`noauto` are the exceptions, not a hint that the rest was built without it.
+What auto expands there and the target calls: `clMnTaskManager::Sort` in
+Update, `Float_Abs` in clPCGrass::Update, clRsCardT1's constructor and others
+in clRsCard, the map's tree members in cLNormal3DWrap. Why is unknown.
