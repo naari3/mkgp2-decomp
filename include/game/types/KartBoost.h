@@ -30,7 +30,7 @@ struct KartBoost {
     /* 0x014 */ float elapsed;
     /* 0x018 */ int level;       /* speed class while boosted, 0 = idle */
 
-    /* 1 on the frame a drift has lasted long enough to shake */
+    /* always 0 */
     unsigned char CheckDriftShake(float driftTime);
 };
 
