@@ -603,7 +603,7 @@ extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
     int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
     if (mode == COIN_KIND_NONE) goto fail;
-    if (!IsCardValid()) mode = COIN_KIND_ITEM;
+    if (!IsCardPlayAvailable()) mode = COIN_KIND_ITEM;
     g_coinChallengeBonusPending[0] = 0;
     for (int k = 0; k < 4; k++) g_coinsCollectedBySlot[k] = 0;
     g_itemCoinModel = new clNormal3D("item_coin.dat", 1);

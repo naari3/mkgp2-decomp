@@ -345,7 +345,7 @@ void clCSResultChallenge::Update() {
             if (g_cupId == CUP_KP_CHALLENGE && this->active == 1) {
                 this->state = STATE_INTRO_WAIT;
             }
-            if (!IsCardValid()) {
+            if (!IsCardPlayAvailable()) {
                 this->state = STATE_EXIT_WAIT;
             }
         }
@@ -395,7 +395,7 @@ void clCSResultChallenge::Draw() {
     if (this->state == STATE_COUNT && this->counter->CanDraw() == 1) {
         this->counter->Draw();
     }
-    if (IsCardValid() == 1 && this->active == 1) {
+    if (IsCardPlayAvailable() == 1 && this->active == 1) {
         this->confetti->Draw();
     }
     HudResSet_Draw(this->step.p);

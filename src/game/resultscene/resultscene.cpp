@@ -568,7 +568,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
 extern "C" {
 #include "game/clGame.h"
 
-unsigned char IsCardValid(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int);
+unsigned char IsCardPlayAvailable(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int);
 /* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();
@@ -612,7 +612,7 @@ void clCSSceneEnding::Update() {
         return;
     }
     if (!task) {
-        if (!IsCardValid()) {
+        if (!IsCardPlayAvailable()) {
             switch (state) {
             case 0:
                 task = new clStaffrollTask(cup);

@@ -492,7 +492,7 @@ void clFlowKart::UpdateDisplay(int kart) {
         if (GetCoinMilage(&g_playerData) >= g_kartEnhancedSecondLevelMileage[kart]) {
             level = 2;
         }
-        if (!IsCardValid()) {
+        if (!IsCardPlayAvailable()) {
             level = 1;
         }
     }

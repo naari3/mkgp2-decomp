@@ -490,7 +490,7 @@ extern "C" int MiniGame_GetTimerValue() {
     if (cup < 0 || ura < 0 || cc < 0) {
         return 0;
     }
-    if (IsCardValid() == 0) {
+    if (IsCardPlayAvailable() == 0) {
         return g_mgTimeLimit[cup][cc][ura];
     }
     return g_mgTimeLimitCard[cup][cc][ura];
@@ -551,7 +551,7 @@ const void *MiniGame_GetCourseData() {
     if (course < 0 || half < 0 || cc < 0) {
         return 0;
     }
-    if (IsCardValid() == 0) {
+    if (IsCardPlayAvailable() == 0) {
         return g_miniGameCourseData[course][cc][half];
     } else {
         return g_miniGameCardCourseData[course][cc][half];
@@ -616,7 +616,7 @@ static inline int CupIndexAt(const void *cup) {
 }
 static inline void CheckCard(int round, int cc, int cup) {
     if (cup >= 0 && round >= 0 && cc >= 0) {
-        IsCardValid();
+        IsCardPlayAvailable();
     }
 }
 int clCGame::CalcResultText(unsigned char goal, int text) { /* CalcResultText__7clCGameFUci */
@@ -664,7 +664,7 @@ const int g_nokoNokoResultSounds[CHARA_COUNT][2] = {
 
 void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameFiUi */
     int characterId = g_characterId;
-    if (IsCardValid() == 1) {
+    if (IsCardPlayAvailable() == 1) {
         /* With a card, any coin counts as a win: coins > 0. */
         won = coins > 0 ? 1 : 0;
     }

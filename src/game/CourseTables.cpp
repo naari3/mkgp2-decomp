@@ -617,7 +617,7 @@ const char *Course_GetChallengeText(int course, int kind, int lang) {
         row = g_challengeTextRowsRegion0;
         return row[idx].lines[kind];
     }
-    if (IsCardValid() == 1) {
+    if (IsCardPlayAvailable() == 1) {
         row = g_challengeTextRowsCard;
         return row[idx].lines[kind];
     }

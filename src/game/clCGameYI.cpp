@@ -545,7 +545,7 @@ int clCGameYI::Update() {
     if (g_raceEnded != 1) {
         after = car->GetDriver()->coins;
         SetCoinIcons(icons, Clamp_Int(after, 0, targetCoins));
-        if (after != before && IsCardValid() == 1) {
+        if (after != before && IsCardPlayAvailable() == 1) {
             if (divisor - 1 == after % divisor) g_coinChallengeBonusPending[0] = 1;
             if (before / divisor != after / divisor) ++awards;
         }

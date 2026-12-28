@@ -414,7 +414,7 @@ static inline void Shell_AttachToJoint(CoinShell *self) {
 static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec &pos, float angle) {
     int idx;
 
-    if (!IsCardValid()) {
+    if (!IsCardPlayAvailable()) {
         return;
     }
     DebugPrintf("Start to KPCoin. Coin kind is %d.  %s - %d\n", kind, "CGameCoin.hpp", 0x1F2);

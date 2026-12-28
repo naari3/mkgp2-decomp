@@ -329,7 +329,7 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 
 /* Deferred code generation emits these in target address order. */
 static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, float kz, float spread) {
-    if (IsCardValid()) {
+    if (IsCardPlayAvailable()) {
         int i;
         float heading;
         float angle;
@@ -699,7 +699,7 @@ void clCGameMR::Draw() {
         }
         this->hud->DrawMasked(g_hudPartMask6);
         DrawEffect_TickAndCull();
-        if (IsCardValid()) {
+        if (IsCardPlayAvailable()) {
             DrawCardWalls();
         }
         this->coinBurst->Draw();

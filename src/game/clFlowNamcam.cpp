@@ -113,7 +113,7 @@ clFlowNamcam::clFlowNamcam() {
             }
         }
     }
-    if (!IsCardValid()) {
+    if (!IsCardPlayAvailable()) {
         for (int i = 1; i < 11; i++) {
             available[i] = 1;
         }

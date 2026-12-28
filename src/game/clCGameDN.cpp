@@ -523,7 +523,7 @@ static inline void TickSlot(GridSlot *s, float rise) {
 }
 
 void LandingGrid::Update() {
-    if (IsCardValid()) {
+    if (IsCardPlayAvailable()) {
         float rise = 0.3f;
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
@@ -826,7 +826,7 @@ void clCGameDN::Draw() {
         }
         int i;
         LandingGrid *d = grid;
-        if (IsCardValid()) {
+        if (IsCardPlayAvailable()) {
             for (i = 0; i < 15; i++) {
                 if (d->cells[i].visible) {
                     DrawDigit(d, &d->cells[i]);
@@ -1118,7 +1118,7 @@ void clCGameDN::UpdateGameplay() {
             jumpCam->state = JDCAM_FOLLOW;
             g_raceEnded = 1;
             reached = 1;
-            if (IsCardValid() == 0) {
+            if (IsCardPlayAvailable() == 0) {
                 reached = target < distance;
             }
             endDelay = 30;

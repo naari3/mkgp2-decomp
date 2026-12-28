@@ -2895,7 +2895,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     VfxSlotMgr_Init();
     switch (Backup_GetRegion()) {
     case 1:
-        if (IsCardValid() == 1) {
+        if (IsCardPlayAvailable() == 1) {
             script = g_attractScriptExport;
             scriptCount = 0x33;
         } else {
@@ -4145,7 +4145,7 @@ void clCSSceneAttract::Draw() {
             scene->Draw();
         }
         ServiceMode_UpdateScheduleGate();
-        if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
+        if (Backup_IsCardRwAvailable() && IsCardPlayAvailable() == 1) {
             if (!CardRwAvailable_Get() || CardRwOff_Get()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_PLAY, 0);
             } else if (Sci2Card_IsDispenserEmpty()) {

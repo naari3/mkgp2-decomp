@@ -270,7 +270,7 @@ clFlowChara::clFlowChara() {
         } else {
             variants[j] = 0;
         }
-        if (IsCardValid() == 0) {
+        if (IsCardPlayAvailable() == 0) {
             variants[j] = 1;
         }
     }

@@ -242,7 +242,7 @@ static inline int NkFindFreeShot(clCGameCoinBase *s) {
 }
 
 static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
-    if (IsCardValid()) {
+    if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
         if (SoundMgr_IsActive(0xab) == 1) {
             SoundMgr_Stop(0xab);

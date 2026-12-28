@@ -399,7 +399,7 @@ clFlowBtPlease::clFlowBtPlease() {
             int number = slot->info.wins;
             clRankLog *titleSource = teSingleton<clRankLog>::GetInstance();
             const char *title = titleSource->GetTitleName(slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
-            if (!IsCardValid()) {
+            if (!IsCardPlayAvailable()) {
                 title = "　";
             }
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(

@@ -444,7 +444,7 @@ clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
     InitBGM();
     SetupBgSprites(0);
     SetupBgSprites(1);
-    if (!IsCardValid()) {
+    if (!IsCardPlayAvailable()) {
         state = STATE_DONE;
     }
     InitRumbleController(1);

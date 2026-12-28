@@ -5004,3 +5004,13 @@ table set: 1 after a lost race (clResultType00, clCSSceneAccolade).
 | Address | Old | New |
 |---|---|---|
 | 0x801D1684 | `CourseBanner_Update` | `Update__12CourseBannerFv` |
+
+## 2026-12-28 07:05Z: IsCardPlayAvailable (lane 3)
+
+IsCardValid reads only the operator settings (BackupData region, card reader
+switch and presence) and the first linked cabinet's reader: whether this
+cabinet plays with cards, not whether a card is valid.
+
+| Address | Old | New |
+|---|---|---|
+| 0x8023F65C | `IsCardValid` | `IsCardPlayAvailable` |

@@ -36,7 +36,7 @@ extern int g_cardRewardRandomItem;
 }
 
 static inline bool CardOK() {
-    if (IsCardValid()) {
+    if (IsCardPlayAvailable()) {
         return true;
     }
     return false;
