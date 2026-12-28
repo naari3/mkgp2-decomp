@@ -11,13 +11,13 @@ extern "C" {
 
 struct KartDriver;
 unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
-struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
+struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance, float yaw, float cone, float radius);
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
 void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 struct ItemObject *ItemObject_AllocItemSetEffect(void);
 void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
-void Item_AccelClampVelocity(struct ItemObject *self, float accel, float maxv);
+void Item_AccelClampVelocity(struct ItemObject *self, float maxSpeed, float increment);
 int Item_AdvanceFallingDrop(struct ItemObject *self, float clearance, int *landed, float *outGroundY);
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, struct ItemObject *self, float *height);
 int Item_AdvanceTetherToJoint13(float scale, float yawStep, float pitchStep, struct ItemObject *self, float *tether);
