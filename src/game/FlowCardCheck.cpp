@@ -89,6 +89,7 @@ static inline int CardRes(PlayerData *pd, int i) {
 }
 
 #include "game/SpriteAnimTraversal_private.h"
+#include <dolphin/gx/GXEnum.h>
 
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
@@ -467,9 +468,9 @@ clFlowCCItem::clFlowCCItem() :
         }
     }
     ResCtrl rc;
-    rc.blendMode = 1;
-    rc.blendSrc = 1;
-    rc.blendDst = 1;
+    rc.blendMode = GX_BM_BLEND;
+    rc.blendSrc = GX_BL_ONE;
+    rc.blendDst = GX_BL_ONE;
     rc.resId = 0x1E3D;
     rc.Show(320.0f, 154.0f, 1.0f);
     rc.scaleX = 1.2f;
@@ -577,9 +578,9 @@ int clFlowCCItem::Update() {
                 }
             }
             rc.Clear();
-            rc.blendMode = 1;
-            rc.blendSrc = 1;
-            rc.blendDst = 1;
+            rc.blendMode = GX_BM_BLEND;
+            rc.blendSrc = GX_BL_ONE;
+            rc.blendDst = GX_BL_ONE;
             rc.resId = 0x1E3D;
             rc.Show(320.0f, 154.0f, 1.0f);
             rc.scaleX = 1.2f;

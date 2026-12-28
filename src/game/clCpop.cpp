@@ -25,6 +25,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/SpriteHandle.h"
+#include <dolphin/gx/GXEnum.h>
 }
 
 static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
@@ -167,9 +168,9 @@ void clCpopSuccess::Intro() {
     rc.Clear();
     rc.resId = PromptRes();
     rc.SetScaleXY(gs, gs);
-    rc.blendMode = 1;
-    rc.blendSrc = 1;
-    rc.blendDst = 1;
+    rc.blendMode = GX_BM_BLEND;
+    rc.blendSrc = GX_BL_ONE;
+    rc.blendDst = GX_BL_ONE;
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(PackRGBA(g, g, g, 0xFF));
     rc.DrawOnce(layer);
@@ -239,9 +240,9 @@ void clCpopSuccess::Hold() {
     rc.Clear();
     rc.resId = PromptRes();
     rc.SetScaleXY(gx, gy);
-    rc.blendMode = 1;
-    rc.blendSrc = 1;
-    rc.blendDst = 1;
+    rc.blendMode = GX_BM_BLEND;
+    rc.blendSrc = GX_BL_ONE;
+    rc.blendDst = GX_BL_ONE;
     rc.Show(sPromptPos[0] + off, sPromptPos[1], 1.0f);
     rc.SetColor(PackRGBA(g, g, g, 0xFF));
     rc.DrawOnce(layer);
