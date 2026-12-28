@@ -128,6 +128,9 @@ int NamCam_End() {
     return 1;
 }
 
+/* NamCam_End a frame at a time: 1 once the camera link is freed, after its
+ * socket has reached CLOSE and then OPEN (shutdownState 0, 1), or when the
+ * countdown (120 frames for the second wait) runs out; else 0. */
 extern "C" int NamCam_PollEnd()
 {
     char *handle;

@@ -398,6 +398,8 @@ unsigned char TCPConn::PollOpen()
     return 1;
 }
 
+/* CloseSocket, with a result: 1 once closed (or with no socket), 0 while a
+ * failed close is retried, after the 16th close or when not set up. */
 unsigned char TCPConn::PollClose()
 {
     int result;
@@ -425,6 +427,9 @@ unsigned char TCPConn::PollClose()
     return 1;
 }
 
+/* Connects the socket a poll at a time: 1 once the connection is up
+ * (ACTIVE, staying on this port), 0 while it waits or after a failure
+ * (CLOSE). */
 unsigned char TCPConn::PollConnect()
 {
     int result;
