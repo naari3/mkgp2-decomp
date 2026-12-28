@@ -1,3 +1,4 @@
+#include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
 #include "game/types/MtxTypes.h"
 #include "game/WarpZoneQuery.h"
@@ -57,7 +58,6 @@ extern "C" void DrawEffect_TrailDot_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
 void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart);
 
-typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 extern void ItemObject_NullTick(struct ItemObject *self);
@@ -1182,7 +1182,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 {
     int i;
     KartDriver *driver;
-    HitMtx44 matrix;
+    Matrix44 matrix;
     float radius;
     if (item == 0) {
         return;

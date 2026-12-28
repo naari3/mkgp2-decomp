@@ -23,14 +23,8 @@
 #include "game/Debug.h"
 #include "game/MathInline.h"
 
-static inline HSD_PObj *DObjGetPObj(HSD_DObj *p) {
-    return p ? p->pobj : 0;
-}
 #include "game/DObjNav.h"
-
-static inline HSD_PObj *PObjNext(HSD_PObj *p) {
-    return p ? p->next : 0;
-}
+#include "game/PObjNav.h"
 
 ShadowAreaEntry::ShadowAreaEntry() : valid(0) {}
 
@@ -125,11 +119,11 @@ int clShadowManager::BuildFromArchive(const char *archive) {
     while (root != 0) {
         node = HSD_JObjGetDObj(root);
         while (node != 0) {
-            it = DObjGetPObj(node);
+            it = HSD_DObjGetPObj(node);
             while (it != 0) {
                 if (DList_GetPObjWorldQuads(root, it, faces.quads) == 1) {
                     entries[count].ComputeEdgeNormals(&faces);
-                    it = PObjNext(it);
+                    it = HSD_PObjGetNext(it);
                     count++;
                     if (count >= 0x40) {
                         return count;
