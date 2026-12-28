@@ -145,6 +145,10 @@ static inline void PullToRadius(Vec *p, Vec *c, float d, float r) {
     p->z = c->z + dz;
 }
 
+/* The mouse bomb let go: it slides on for 10 frames, then scurries around
+ * in wavy circles, at most 100 from where it stopped and turning at walls,
+ * for up to 900 frames. A kart it touches is hit (or blocked); a reflector
+ * shield turns it around. */
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;
