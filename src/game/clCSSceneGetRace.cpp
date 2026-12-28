@@ -18,6 +18,9 @@ extern "C" clSceneInterface *clCSSceneGetRace_Create(void) { return new clCSScen
 
 void clCSSceneGetRace::Destroy() { delete this; }
 
+/* After a GP race that improved the rank (not after the last rounds and not
+ * when an ending follows), shows a banner (sprite 0x68) over a darkened
+ * screen; otherwise the scene is done at once. */
 clCSSceneGetRace::clCSSceneGetRace() {
     obj = 0;
     xc = 0;
@@ -62,6 +65,9 @@ clCSSceneGetRace::~clCSSceneGetRace() {
     }
 }
 
+/* Darkens the screen over 30 frames, fades the banner in, holds it 120 frames
+ * or until the button, fades it out. Note: STATE_FADE_OUT clears the dark
+ * layer at once rather than fading it. */
 void clCSSceneGetRace::Update() {
     if (done == 1) {
         return;
