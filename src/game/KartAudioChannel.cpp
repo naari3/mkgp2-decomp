@@ -42,7 +42,8 @@ const int kCharVoiceSeBase[CHARA_COUNT] = {
     0x1D5 /* CHARA_MAMETCH */
 };
 
-const int kUnvoicedItems[6] = { 0x52, 0x53, 0xA7, 0x10A, 0x2A, 0xFB };
+/* The ids past ITEM_NO_EQUIP have no names yet. */
+const int kUnvoicedItems[6] = { ITEM_HIGH_BEAM, ITEM_HIGH_BEAM_HIT, 0xA7, 0x10A, ITEM_CONGA, 0xFB };
 
 const SurfaceSE kSurfaceSeTable[13] = {
     { TERRAINF_WOODROAD, 126 }, { TERRAINF_ISIDATAMI, 119 }, { TERRAINF_WATER, 118 }, { TERRAINF_WATER_SPLASH, 118 },
@@ -50,8 +51,6 @@ const SurfaceSE kSurfaceSeTable[13] = {
     { TERRAINF_MUD, 116 }, { TERRAINF_KANAAMI2, 122 }, { TERRAINF_KANAAMI1, 121 }, { TERRAINF_GRASS, 127 },
     { 0, -1 }
 };
-
-/* The SE id on the kart's own sound channel. */
 
 /* ASSUMED: a debug print of the engine ("e") and skid ("s") sound levels.
  * Nothing calls it and the linker dropped its code; only its two format
