@@ -56,9 +56,6 @@ static inline const Vec *CyclicPoint(AirShipPathState *path, int count, int inde
     }
     return &path->points[index];
 }
-static inline void CopyPoint(Vec *dst, const Vec *src) {
-    *dst = *src;
-}
 clMRAirShip::clMRAirShip() {
     int i;
     DebugPrintf(" CreateMapEffect : clMRAirShip\n");
@@ -99,7 +96,7 @@ clMRAirShip::clMRAirShip() {
         AirShipPathState *p = &paths[i];
         for (int control = 0; control < 3; control++) {
             const Vec *v = CyclicPoint(p, p->count, p->index + control);
-            CopyPoint(&p->control[control], v);
+            p->control[control] = *v;
         }
         p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
         p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
@@ -107,7 +104,7 @@ clMRAirShip::clMRAirShip() {
         p->control[2].x = 0.5f * (p->control[1].x + p->control[2].x);
         p->control[2].y = 0.5f * (p->control[1].y + p->control[2].y);
         p->control[2].z = 0.5f * (p->control[1].z + p->control[2].z);
-        CopyPoint(&paths[i].position, &paths[i].control[0]);
+        paths[i].position = paths[i].control[0];
         paths[i].yaw = 0.0f;
     }
 }

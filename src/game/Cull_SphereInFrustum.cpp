@@ -75,10 +75,6 @@ static inline void OccVecMin(OccVec *m, Vec *p) {
     }
 }
 
-static inline void OccVecSet(Vec *dst, Vec *src) {
-    *dst = *src;
-}
-
 /* Occluder from four corner points: stores the quad and a bounding sphere
  * (center of the AABB, radius to its max corner). */
 Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
@@ -91,10 +87,10 @@ Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     center.y = 0.0f;
     center.z = 0.0f;
     radius = 0.0f;
-    OccVecSet(&shape.pts[0], a);
-    OccVecSet(&shape.pts[1], b);
-    OccVecSet(&shape.pts[2], c);
-    OccVecSet(&shape.pts[3], d);
+    shape.pts[0] = *a;
+    shape.pts[1] = *b;
+    shape.pts[2] = *c;
+    shape.pts[3] = *d;
     mx = *(const OccVec *)a;
     mn = mx;
     OccVecMax(&mx, b);

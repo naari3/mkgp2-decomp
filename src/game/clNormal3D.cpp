@@ -428,10 +428,7 @@ float clNormal3D::GetAnimFrame() {
 extern "C" inline void Object_CopyFieldsRotPosScale(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst)
 {
     dst->translate = src->translate;
-    dst->rotate.x = src->rotate.x;
-    dst->rotate.y = src->rotate.y;
-    dst->rotate.z = src->rotate.z;
-    dst->rotate.w = src->rotate.w;
+    dst->rotate = src->rotate;
     dst->scale = src->scale;
 }
 

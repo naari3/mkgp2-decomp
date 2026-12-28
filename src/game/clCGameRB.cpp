@@ -948,10 +948,6 @@ static inline int RR_Lap(KartDriver *driver) {
     return driver->lapSegment;
 }
 
-static inline void RivalRun_CopyVec(Vec *dst, Vec *src) {
-    *dst = *src;
-}
-
 /* The follower comes in untyped: the conversion makes a copy of the pointer,
  * so a caller that has already read f->lane reads it again here (as the
  * target does in RIRival::Tactics). */
@@ -991,8 +987,8 @@ void RIRival::Tactics() {
             this->fast = 0;
         }
     }
-    RivalRun_CopyVec(&this->aim, &this->follower->target);
-    RivalRun_CopyVec(&dir, &this->follower->dir);
+    this->aim = this->follower->target;
+    dir = this->follower->dir;
     side.x = dir.z;
     side.y = dir.y;
     side.z = -dir.x;

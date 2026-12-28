@@ -696,11 +696,6 @@ void clPlayCamera::SetHeightOffset(float value)
 }
 
 /* Matrix blend toward a target, 0x8006181C..0x80061918. */
-static inline void CopyPosition(Vec *dst, const Vec *src)
-{
-    *dst = *src;
-}
-
 static inline void LerpRow(clPlayCamera *camera, const float *target, float t, float scale, int row)
 {
     int j;
@@ -720,7 +715,7 @@ void clPlayCamera::LerpView(const float *target, float t)
         LerpRow(this, target, t, sShadowLerpRates[i], row);
     }
     Mtx34_Orthonormalize((float (*)[4])view.m);
-    CopyPosition((Vec *)(view.m + 12), (const Vec *)(target + 12));
+    *(Vec *)(view.m + 12) = *(const Vec *)(target + 12);
 }
 
 float SB_Radians(float degrees) {
