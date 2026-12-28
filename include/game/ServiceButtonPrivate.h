@@ -12,7 +12,7 @@
 #include "game/types/BootColor.h"
 extern "C" {
 extern unsigned char g_serviceMenuOpen,g_bootStatsOverlay,g_cardRwAvailable,g_cardRwOff;
-extern struct CardTaskManager *g_cardTaskManager;
+extern struct BootCheckManager *g_bootCheckManager;
 extern unsigned int *g_bootTimer;
 extern BootColor g_frameClearColor;
 struct Sci2Card *Sci2Card_Singleton_Get(void);

@@ -5260,3 +5260,5 @@ teSingleton<T>::ms_instance;` followed by the clearing store is
 (camera_effect, rank_log, input_state, GetInput, ...) are
 `teSingleton<T>::GetInstance()`.
 0x8008F4CC, `IsRunning__10PrintStateFv` -> `Step__10PrintStateFv`: it runs the cleaning job's current state for one frame and returns true once the job has ended (clCardPrinterChecker::ExecCleaning waits while it is false).
+
+0x80089C58..0x8008A0A0, `CardTaskManager` -> `BootCheckManager` (RenderOverlay, Tick, the destructor and the constructor), with CardTaskEntry / CardTaskFactory -> BootCheckEntry / BootCheckFactory and g_cardTaskManager / g_cardTaskFactories / g_cardTaskStateNames -> g_bootCheck*: the class runs all four power-on device checks (handle, buttons, card reader, camera), not card tasks. The unit keeps its file name.
