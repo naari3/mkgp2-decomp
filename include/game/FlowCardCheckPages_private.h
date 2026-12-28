@@ -74,6 +74,7 @@ class clFlowCCCharaItem;
 class clFlowCCItem;
 class clFlowCCDate;
 
+/* The versus page: wins and the number of races. */
 class clFlowCCBattle : public clFlowCCInterface {
 public:
     int blink;
@@ -90,6 +91,7 @@ public:
     virtual void OnHidden();
 };
 
+/* The Grand Prix page: the rank of each cup in class cc. */
 class clFlowCCGP : public clFlowCCInterface {
 public:
     int cc;
@@ -107,6 +109,7 @@ public:
     virtual void OnHidden();
 };
 
+/* A character item page: which character group's items are unlocked. */
 class clFlowCCCharaItem : public clFlowCCInterface {
 public:
     int which, unlockedCount, cursorGroup, cursorSlot;
@@ -126,6 +129,7 @@ public:
     virtual void OnHidden();
 };
 
+/* The item page: the grid of the 60 items, owned ones selectable. */
 class clFlowCCItem : public clFlowCCInterface {
 public:
     int cursorColumn, cursorRow;
@@ -150,6 +154,7 @@ public:
     virtual void OnHidden();
 };
 
+/* The basic data page: name, plays left and coins. */
 class clFlowCCDate : public clFlowCCInterface {
 public:
     bool datePage;            /* PlayerData::camera while the page is open */
