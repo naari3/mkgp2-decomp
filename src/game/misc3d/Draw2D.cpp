@@ -25,12 +25,12 @@ int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
  * definition order (0x8036A390 up to the clock digits, then the strings). */
 
 /* RGBA colour word from four channel values. */
-static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+static unsigned int PackColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     return Color_PackRGBA(r, g, b, a);
 }
 
 /* flags: 1 the sprite is added to the picture, 2 the TEV tint. */
-static inline void SetDrawFlags(ResCtrl &r, unsigned int flags) {
+static void SetDrawFlags(ResCtrl &r, unsigned int flags) {
     if (flags & 1) {
         r.blendMode = 1; /* GX_BM_BLEND */
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */
