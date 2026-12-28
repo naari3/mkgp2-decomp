@@ -1,3 +1,12 @@
+/*
+ * GabyouTriple (0x800F3B20..0x800F4C28): ITEM_TRIPLE_GABYOU, three tacks
+ * (it_c_06_gabyou.dat) held over the kart and thrown in a spread, each an
+ * ITEM_GABYOU (GabyouTripleParent_Update at the end of the text).
+ *
+ * The thrown tack (GabyouTripleChild_Update): per-frame state machines for the homing
+ * phase (TickActive), the post-hit / anchored-follow resolve (TickHitResolve)
+ * and the master dispatch (Update). The work area is GabyouTripleWork.
+ */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
@@ -17,13 +26,6 @@
 #include "game/KartItem.h"
 #include "game/types/DrawEffect.h"
 
-/*
- * ItemObject (0x800F3B20..0x800F4914) - unit claim #67.
- *
- * Triple-gabyou (pin) child item: per-frame state machines for the homing
- * phase (TickActive), the post-hit / anchored-follow resolve (TickHitResolve)
- * and the master dispatch (Update). The work area is GabyouTripleWork.
- */
 
 #include "game/types/MtxTypes.h"
 

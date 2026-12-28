@@ -1,3 +1,12 @@
+/* RearTargetPicker, .text 0x8007ADC0..0x8007B798: picks the kart an item
+ * thrown backwards goes for. One of three range tests is chosen by the item
+ * type and kept as a pointer to member function; every frame the test runs
+ * over the eight kart slots and the nearest hit becomes the current target.
+ *
+ * The three member pointers the constructor picks from
+ * (`&RearTargetPicker::FindRangedTarget`, FindTongueTarget and
+ * FindMeleeTarget) are the 12-byte records at .data 0x803FE078 (the
+ * compiler writes them in the order the function names them). */
 #include "game/ItemEffectState.h"
 #include "game/types/ItemClassRow.h"
 #include "game/KartMovement.h"
@@ -8,15 +17,6 @@
 #include "game/types/RearTarget.h"
 #include "game/types/RearTargetPicker.h"
 
-/* RearTargetPicker, .text 0x8007ADC0..0x8007B798: picks the kart an item
- * thrown backwards goes for. One of three range tests is chosen by the item
- * type and kept as a pointer to member function; every frame the test runs
- * over the eight kart slots and the nearest hit becomes the current target.
- *
- * The three member pointers the constructor picks from
- * (`&RearTargetPicker::FindRangedTarget`, FindTongueTarget and
- * FindMeleeTarget) are the 12-byte records at .data 0x803FE078 (the
- * compiler writes them in the order the function names them). */
 
 #include "game/PathCursor.h"
 #include "game/clGame.h"
