@@ -118,6 +118,7 @@ struct IconSet {
     }
     ~IconSet() { SpriteHandle_ResetAll(); }
     void UpdateIcons();
+    void SetCounter(int shown);
 };
 
 extern "C" {
@@ -145,18 +146,18 @@ inline KartDriver *clCGameDK::GetRender() {
 
 /* Shows count shown (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
-static inline void NkSetCounter(IconSet *icons, int shown) {
+inline void IconSet::SetCounter(int shown) {
     if (shown > 99) {
         shown = 99;
     }
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
-    icons->icons[3].Clear();
-    icons->icons[4].Clear();
-    icons->icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
-    icons->icons[4].resId = ones + RES_COIN_DIGIT_0;
-    icons->icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
-    icons->icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
+    icons[3].Clear();
+    icons[4].Clear();
+    icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
+    icons[4].resId = ones + RES_COIN_DIGIT_0;
+    icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
+    icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
 }
 
 /* Slides the counter off to the right once it is leaving, and draws it. */
@@ -432,7 +433,7 @@ int clCGameDK::Update() {
     NokoNoko_UpdateAll();
     if (g_raceEnded != 1) {
         defeated = NokoNoko_CountDefeated();
-        NkSetCounter(icons, Clamp<int>(defeated, 0, count));
+        icons->SetCounter(Clamp<int>(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
             won = 1;
