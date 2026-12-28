@@ -77,11 +77,6 @@
 struct RaceSound; extern RaceSound *g_raceSound;
 
 
-static inline void RCCameraRelease(clShadow *camera) {
-    if (camera) {
-        delete camera;
-    }
-}
 
 extern "C" {
 
@@ -95,7 +90,7 @@ Vec g_reverseChallengeCamInterest;
 
 /* Whether p is inside g_reverseStartQuad seen from above (n: the four
  * edge normals). */
-static inline unsigned char RC_InsideStartQuad(Vec *p, float *n) {
+static unsigned char RC_InsideStartQuad(Vec *p, float *n) {
     float dx = p->x - g_reverseStartQuad.p[1][0];
     float dz = -(p->z - g_reverseStartQuad.p[1][1]);
     if (dz * n[0] + dx * n[1] > 0.0f) {
@@ -137,7 +132,7 @@ struct RCDirLine {
     }
 };
 
-static inline int RC_PastGoal(Vec *p, RCDirLine *goal) {
+static int RC_PastGoal(Vec *p, RCDirLine *goal) {
     Vec v;
     PSVECSubtract(p, &goal->a, &v);
     return PSVECDotProduct(&v, &goal->normal) > 0.0f;
@@ -418,7 +413,9 @@ clCGameWC::~clCGameWC() {
     SetPlayerCarObject(0);
     delete car;
     g_raceCamera = 0;
-    RCCameraRelease(shadow);
+    if (shadow) {
+        delete shadow;
+    }
     if (lights) {
         HsdRef_Unref(lights);
     }

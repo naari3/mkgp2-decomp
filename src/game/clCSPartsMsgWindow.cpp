@@ -28,7 +28,7 @@ struct clCSPartsMsgWindow;
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/SpriteHandle.h"
 
-static inline float Lerp(float a, float b, float t) {
+static float Lerp(float a, float b, float t) {
     float d = b - a;
     return a + d * t;
 }

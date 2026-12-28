@@ -47,7 +47,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state);
 /* The tub's end: it falls and tips over (unless it timed out, then it
  * stays put), following the ground's height, its scale easing to 3,
  * and after 10 frames fades out. */
-static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
+static void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -261,7 +261,7 @@ enum TaraiDropSubStep {
 };
 
 /* Enter the retreat phase with the requested number of remaining drops. */
-static inline void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
+static void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
 {
     Item_SetStep(item, TARAI_RETREAT);
     state->u00.count = count;

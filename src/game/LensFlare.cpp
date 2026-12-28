@@ -47,18 +47,17 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/JObjInline.h"
 }
 
-static inline void *HSD_DObjGetMObj(HSD_DObj *dobj) {
+static HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
     return dobj ? dobj->mobj : 0;
 }
 
-static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
+static HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     if (dobj != 0) {
         return dobj->next;
     }
     return 0;
 }
 
-static void SetScreenSize(clLensFlare *self);
 
 clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale, float spread) {
     HSD_DObj *dobj;
@@ -85,7 +84,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     pos.z = z;
     this->scale = scale;
     this->spread = spread;
-    SetScreenSize(this);
+    SetScreenSize();
     MObjDefaultClass_Override();
     model = new clNormal3D(res, 0);
     MObjDefaultClass_Restore();
@@ -93,7 +92,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
         model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
         for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
-                MObj_SetRenderModeFlags((HSD_MObj *)HSD_DObjGetMObj(dobj), 0x28000000);
+                MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                 dobjs[dobjCount] = dobj;
                 dobjCount++;
             } else {
@@ -127,7 +126,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
     this->spread = spread;
     if (at) {
         HSD_JObjGetTranslation(at, &pos);
-        SetScreenSize(this);
+        SetScreenSize();
         MObjDefaultClass_Override();
         model = new clNormal3D(res, 0);
         MObjDefaultClass_Restore();
@@ -135,7 +134,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
             model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
             for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 if (dobjCount < 10) {
-                    MObj_SetRenderModeFlags((HSD_MObj *)HSD_DObjGetMObj(dobj), 0x28000000);
+                    MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                     dobjs[dobjCount] = dobj;
                     dobjCount++;
                 } else {
@@ -151,9 +150,9 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
  * stand-alone copy is generated between the destructor and the second
  * constructor (and dropped by the linker): that pools the unsigned
  * int-to-float double ahead of the "jobj.h" assertion strings. */
-static void SetScreenSize(clLensFlare *self) {
-    self->screenW = HSD_VIData.fbWidth;
-    self->screenH = HSD_VIData.xfbHeight;
+void clLensFlare::SetScreenSize() {
+    screenW = HSD_VIData.fbWidth;
+    screenH = HSD_VIData.xfbHeight;
 }
 
 clLensFlare::~clLensFlare() {
@@ -253,7 +252,7 @@ void clLensFlare::Draw() {
                         HSD_DObjSetFlags(dobjs[j], 1);
                     }
                 }
-                MObj_SetAdjustColorAlpha((HSD_MObj *)(HSD_DObjGetMObj(dobjs[i])), frame);
+                MObj_SetAdjustColorAlpha(HSD_DObjGetMObj(dobjs[i]), frame);
                 if (i < 2) {
                     t = 0.0f;
                 } else {

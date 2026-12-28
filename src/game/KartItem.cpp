@@ -1354,7 +1354,7 @@ int KartDriver::AddRearTireSpin(float value) {
     return 1;
 }
 
-static inline void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
+static void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
     Vec scale;
     scale.x = s;
     scale.y = s;
@@ -1459,7 +1459,7 @@ float (*KartDriver::GetKartRootMtx())[4] {
     return model->GetJObjLocalMatrix();
 }
 
-static inline float (*JointMatrix(HSD_JObj *jobj))[4] {
+static float (*JointMatrix(HSD_JObj *jobj))[4] {
     return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
@@ -1678,7 +1678,7 @@ int KartDriver::Cheer(int) {
 
 /* Lets go of the kart's current item: its item slot stops, no item or
  * target, and the accessory, homing marker and item displays are hidden. */
-static inline void ClearCurrentItem(KartDriver *kart)
+static void ClearCurrentItem(KartDriver *kart)
 {
     if (kart->iseActive == 1) {
         kart->seSlots[kart->currentISESlot]->Deactivate();
@@ -1752,7 +1752,7 @@ int KartDriver::GetCurrentItemId() {
 /*
  * Cancel the held item and queue the default animation, 0x8003F668..0x8003F77C.
  */
-static inline void CancelCurrentItem(KartDriver *kart) {
+static void CancelCurrentItem(KartDriver *kart) {
     if (kart->currentISESlot != -1) {
         ClearCurrentItem(kart);
     }
@@ -1777,7 +1777,7 @@ int KartDriver::CancelHeldItem() {
     return item;
 }
 
-static inline int GetItemCategory(int id) {
+static int GetItemCategory(int id) {
     return ItemClass_LookupBounded(id)->category;
 }
 

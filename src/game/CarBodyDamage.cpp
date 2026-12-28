@@ -347,7 +347,7 @@ void nsCarBodyDamage::clDamage::Init() {
     count = 0;
 }
 
-static inline void CopyVector(Vec *out, const Vec *v) {
+static void CopyVector(Vec *out, const Vec *v) {
     float z = v->z;
     float y = v->y;
     float x = v->x;
@@ -357,7 +357,7 @@ static inline void CopyVector(Vec *out, const Vec *v) {
 }
 
 /* out = a x b; out may be a or b. */
-static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
+static void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     float x, y, z;
     x = a->y * b->z - a->z * b->y;
     y = a->z * b->x - a->x * b->z;
@@ -370,7 +370,7 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
 // Axis normalization uses zero consistently for the degenerate-vector checks.
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
-static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
+static void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
     float az, ax, ay;
     az = axis->z;
     ay = axis->y;
@@ -387,7 +387,7 @@ static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
  * into the 3x3 part of m. */
 // The cosine is a local of the same inline as the products, declared after yy and xx, so that it
 // is coloured before them (w f29, xx f30, yy f31).
-static inline void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {
+static void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {
     float yy, xx, w, zz, xy, xz, yz, wx, wy, wz;
     float half = 0.1256637f;
     w = (float)cos(half);

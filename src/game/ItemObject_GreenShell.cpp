@@ -141,7 +141,7 @@ inline void GreenShellWork::StopRollSE() {
     }
 }
 
-static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
+static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = Angle_Wrap(self->rotation.y + w->spin);
     w->phase = Angle_Wrap(0.5235987f + w->phase);
     self->rotation.x = 0.785398f * sinf(w->phase);
@@ -377,7 +377,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
 /* Ends the shell: the green and gold ones burst into 15 shards, the black
  * one sets off a bomb explosion (owned by its thrower; copyTimer passes its
  * alias kind on). */
-static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
+static void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
     DrawEffect *e;
     ItemObject *o;
     int i;

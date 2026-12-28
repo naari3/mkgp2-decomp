@@ -144,7 +144,7 @@ inline void SpriteAnimHandle::SetSpecialCharaCards(int res) {
 
 /* The icon of character id's item j + 1, or the unknown tile while the card
  * has not unlocked it. */
-static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
+static void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = RES_ITEM_TILE_UNKNOWN;
     int unlocked = ItemUnlock_Get(id, j + 1);
     if (pd->unlockFlags[unlocked] == 1) {
@@ -152,7 +152,7 @@ static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, in
     }
 }
 
-static inline void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, const int &which, int index,
+static void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, const int &which, int index,
                                           PlayerData *pd) {
     int id = kCharaGroups[which][index];
     SpriteAnimHandle *group = groups[slot];
@@ -173,7 +173,7 @@ static inline void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, c
     group->SetCharaGroupFrame(which, index);
 }
 
-static inline void SetCharaGroup(SpriteAnimHandle **groups, int slot, const int &which, int index) {
+static void SetCharaGroup(SpriteAnimHandle **groups, int slot, const int &which, int index) {
     PlayerData *pd = &g_playerData;
     SetCharaGroupForPlayer(groups, slot, which, index, pd);
 }
@@ -199,7 +199,7 @@ inline void clFlowCCCharaItem::SetPageCharaGroup(int index) {
     group->SetCharaGroupFrame(which, index);
 }
 
-static inline int CharaCardCount(int which) {
+static int CharaCardCount(int which) {
     int max = 30;
     if (kCharaGroups[which][5] == -1) {
         max = 26;
@@ -1446,15 +1446,6 @@ clFlowCardCheck::~clFlowCardCheck() {
     }
 }
 
-/* Lowest addresses of the file: deferred generation reverses the order. */
-static inline void ClearPage(clFlowCCInterface **pages, const int &index) {
-    clFlowCCInterface *page = pages[index];
-    if (page != 0) {
-        delete page;
-        pages[index] = 0;
-    }
-}
-
 /* Returns -1 while the screen runs, then FLOW_CLASS. The page button
  * (held == 3) closes the page and opens the next of the eight in turn
  * (date, items, the two character item pages, GP 50/100/150cc, battle),
@@ -1524,7 +1515,11 @@ int clFlowCardCheck::Update() {
             clFlowCCInterface *p = pages[prevPage];
             if (p != 0) {
                 if (p->active == 0) {
-                    ClearPage(pages, prevPage);
+                    clFlowCCInterface *page = pages[prevPage];
+                    if (page != 0) {
+                        delete page;
+                        pages[prevPage] = 0;
+                    }
                     prevPage = -1;
                 }
             } else {

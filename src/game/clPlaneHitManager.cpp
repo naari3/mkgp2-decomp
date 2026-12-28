@@ -71,7 +71,7 @@ unsigned char clPlaneHitManager::RaycastFaces(const Vec *from, const Vec *to, Ve
 
 FaceRaySegment::~FaceRaySegment() {}
 
-static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge, float dx, float dy, float dz) {
+static void CrossRayEdge(Vec3c &cross, const Vec3c &edge, float dx, float dy, float dz) {
     float edgeZ = edge.z, edgeY = edge.y;
     cross.Set(edge.x, edgeY, edgeZ);
     float x = dy * cross.z - dz * cross.y;
@@ -187,14 +187,8 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     return 1;
 }
 
-static inline void SubtractFrom(Vec *v, Vec *other) {
-    v->x -= other->x;
-    v->y -= other->y;
-    v->z -= other->z;
-}
-
 /* `high` holds the other end on entry. */
-static inline void SortBounds(float first, float &low, float &high) {
+static void SortBounds(float first, float &low, float &high) {
     if (first < high) {
         low = first;
     } else {
@@ -221,7 +215,9 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     ray.endpoints[0].Set(startX, startY, startZ);
     ray.endpoints[1].Set(endX, endY, endZ);
     /* The helper reads `from` again: its parameter is not const. */
-    SubtractFrom(&ray.delta, (Vec *)from);
+    ray.delta.x -= ((Vec *)from)->x;
+    ray.delta.y -= ((Vec *)from)->y;
+    ray.delta.z -= ((Vec *)from)->z;
 
     float minX, minZ, firstX, maxZ, maxX;
     maxZ = endZ;
@@ -246,7 +242,7 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     return 0;
 }
 
-static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
+static void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;

@@ -173,7 +173,8 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     }
 }
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
 
@@ -191,7 +192,7 @@ extern "C" {
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
-static inline void ResetDesc(ResCtrl *rc) {
+static void ResetDesc(ResCtrl *rc) {
     if (rc) {
         rc->Clear();
     }
@@ -358,7 +359,7 @@ clCGameDN::~clCGameDN() {
         delete shadow;
     }
     if (lights != 0) {
-        ObjUnref(lights);
+        HsdRef_Unref(lights);
     }
     delete env;
     delete gauge;
@@ -382,7 +383,7 @@ clCGameDN::~clCGameDN() {
 
 #include "game/types/Vec3c.h"
 #include "game/types/mem_fns.h"
-static inline float MultiplySpeed(float factor, float speed) { return factor * speed; }
+static float MultiplySpeed(float factor, float speed) { return factor * speed; }
 
 /* The slow motion of a small hop: the kart's physics runs once every div
  * frames and its matrix, tyre spin and sway are interpolated in between
@@ -484,11 +485,11 @@ extern "C" {
 #include "game/SpriteGroupCreate.h"
 }
 
-static inline void TickSlot(GridSlot *s, float rise) {
-    if (s->age >= 0) {
-        s->y += rise;
-        if (++s->age >= 10) {
-            s->age = -1;
+inline void GridSlot::Tick(float rise) {
+    if (age >= 0) {
+        y += rise;
+        if (++age >= 10) {
+            age = -1;
         }
     }
 }
@@ -500,7 +501,7 @@ void LandingGrid::Update() {
     if (IsCardPlayAvailable()) {
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
-                TickSlot(&cells[i].slots[j], 0.3f);
+                cells[i].slots[j].Tick(0.3f);
             }
             if (cells[i].visible > 0) {
                 cells[i].y -= 0.5f * LUTTrig_SinDeg(2.25f * cells[i].frame);
@@ -573,7 +574,7 @@ class clScreenEffect;
 inline float JDCamera::Wave() const { return LUTTrig_CosRad(0.017453292f * t); }
 
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
-static inline float Square(const float &a) { return a * a; }
+static float Square(const float &a) { return a * a; }
 
 /* HOP: the eye swings out to the side of the kart; FLIGHT: it waits at the
  * point PredictLanding chose; LANDED: it drifts on for 30 frames (easing out)
@@ -830,7 +831,7 @@ struct InputManager;
 #include "game/MtxTranslationInline.h"
 }
 
-static inline float WrapAngle(float a) {
+static float WrapAngle(float a) {
     while (a >= 360.0f) {
         a -= 360.0f;
     }
@@ -841,14 +842,14 @@ static inline float WrapAngle(float a) {
 }
 
 /* Whether the kart is on the far side of the goal line (along its normal). */
-static inline unsigned char IsInFront(GoalLine *goal, float (*mtx)[4]) {
+inline unsigned char GoalLine::IsInFront(float (*mtx)[4]) {
     Vec pos = {0.0f, 0.0f, 0.0f};
     Vec d;
 
     pos.x = mtx[0][3];
     pos.z = mtx[2][3];
-    PSVECSubtract(&pos, goal->pts, &d);
-    return PSVECDotProduct(&d, &goal->normal) > 0.0f ? 1 : 0;
+    PSVECSubtract(&pos, pts, &d);
+    return PSVECDotProduct(&d, &normal) > 0.0f ? 1 : 0;
 }
 
 inline unsigned char Rect::InRect(const XZ &p) const {
@@ -867,7 +868,7 @@ inline unsigned char Rect::InRect(const XZ &p) const {
     return 1;
 }
 
-static inline unsigned char InStartZone(float (*mtx)[4]) {
+static unsigned char InStartZone(float (*mtx)[4]) {
     XZ p = {0.0f, 0.0f};
 
     p.x = mtx[0][3];
@@ -957,7 +958,7 @@ void clCGameDN::HandlePhysics() {
         goalSteer = 0.0f;
         ro = car->GetDriver();
         goal = lines[2];
-        if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+        if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
             if (g_reverseRoundFlag == 0) {
                 goalSteer = 0.0f;
                 if (car->GetDriver()->GetVelocityPtr()->z > 0.0f) {
@@ -1004,7 +1005,6 @@ inline unsigned char clCGameDN::IsLeaving() {
                : (PSVECDotProduct(ro->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
 }
 
-static unsigned char AddDistance(clCGameDN *self);
 
 /* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
  * crossing the first goal line from the start zone starts the flight.
@@ -1047,7 +1047,7 @@ void clCGameDN::UpdateGameplay() {
                 if (pastGoal == 0) {
                     ro = car->GetDriver();
                     goal = lines[0];
-                    if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+                    if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
                         if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
                             speed = car->GetDriver()->GetVelocityMagnitude();
                             PredictLanding();
@@ -1060,7 +1060,7 @@ void clCGameDN::UpdateGameplay() {
         }
         break;
     case STATE_HOP:
-        AddDistance(this);
+        AddDistance();
         launchTimer += 0.016666668f;
         if (gauge->running == 0) {
             jumpCam->state = JDCAM_FOLLOW;
@@ -1074,7 +1074,7 @@ void clCGameDN::UpdateGameplay() {
             if (pastGoal == 0) {
                 ro = car->GetDriver();
                 goal = lines[0];
-                if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+                if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
                     if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
                         speed = car->GetDriver()->GetVelocityMagnitude();
                         PredictLanding();
@@ -1091,13 +1091,13 @@ void clCGameDN::UpdateGameplay() {
             jumpCam->state = JDCAM_LANDED;
             break;
         }
-        AddDistance(this);
+        AddDistance();
         break;
     case STATE_LANDED: {
         KartDriver *ro = car->GetDriver();
         GoalLine *goal = lines[1];
 
-        if (IsInFront(goal, ro->GetKartRootMtx()) == 1) {
+        if (goal->IsInFront(ro->GetKartRootMtx()) == 1) {
             state = STATE_STOPPING;
         }
         break;
@@ -1119,7 +1119,7 @@ void clCGameDN::UpdateGameplay() {
     }
 }
 
-static inline float DistXZ(const Vec *a, const Vec *b) {
+static float DistXZ(const Vec *a, const Vec *b) {
     return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
@@ -1128,8 +1128,8 @@ static inline float DistXZ(const Vec *a, const Vec *b) {
  * in the float pool before the caller's 6.0f) and dropped by the linker.
  * Adds this frame's ground distance (3.6 / 100 per unit) and pays the next
  * coin step of the table once it is reached; 1 when it did. */
-static unsigned char AddDistance(clCGameDN *self) {
-    float (*mtx)[4] = self->car->GetDriver()->GetKartRootMtx();
+unsigned char clCGameDN::AddDistance() {
+    float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos;
     float len;
     int shown;
@@ -1137,20 +1137,20 @@ static unsigned char AddDistance(clCGameDN *self) {
     CoinTable *tbl;
 
     Mtx_GetTranslation(&pos, mtx);
-    len = DistXZ(&pos, &self->last);
-    self->distance += 3.6f * len / 100.0f;
-    self->last = pos;
-    display = self->timer;
-    shown = (int)self->distance;
+    len = DistXZ(&pos, &last);
+    distance += 3.6f * len / 100.0f;
+    last = pos;
+    display = timer;
+    shown = (int)distance;
     if (display->value != shown) {
         SoundMgr_PlaySE(0x1B);
     }
     display->value = shown;
     tbl = NokoNokoChallenge_GetCoinDivisor();
-    if ((int)self->distance >= tbl->steps[self->coinIdx].threshold && tbl->steps[self->coinIdx].coins > 0) {
-        self->coinCount = tbl->steps[self->coinIdx].coins;
-        self->grid->pending = self->coinCount - self->grid->next;
-        self->coinIdx++;
+    if ((int)distance >= tbl->steps[coinIdx].threshold && tbl->steps[coinIdx].coins > 0) {
+        coinCount = tbl->steps[coinIdx].coins;
+        grid->pending = coinCount - grid->next;
+        coinIdx++;
         return 1;
     }
     return 0;

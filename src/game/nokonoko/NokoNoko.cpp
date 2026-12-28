@@ -125,7 +125,7 @@ extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
 
 /* ---- NokoNoko_Init ---- */
 
-static inline void DestroyNormals() {
+static void DestroyNormals() {
     clNormal3D **cursor = g_nokonokoModels;
     int i = 0;
     for (; i < 4; ++i, ++cursor) {

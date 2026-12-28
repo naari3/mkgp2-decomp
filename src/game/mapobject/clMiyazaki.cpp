@@ -103,12 +103,12 @@ extern const char *g_miyazakiVoiceMenuItems[21];
 extern const char *g_miyazakiFileFilters[37];
 
 /* The menu callbacks. */
-int clMiyazaki_MenuCallback(int msg, void *user, int cursor, int arg3, unsigned int sub);
-int MiyazakiConsole_OnNumberMenu(int msg, void *user, int cursor, int arg3, unsigned int sub);
-int MiyazakiConsole_FxPlayerMenu(int msg, void *user, int cursor, int arg3, unsigned int sub);
-int MiyazakiConsole_VoicePlayerMenu(int msg, void *user, int cursor, int arg3, unsigned int sub);
-int MiyazakiConsole_OnCharacterMenu(int msg, void *user, int cursor, int arg3, unsigned int sub);
-int MapDebug_OnFileMenu(int msg, void *user, int cursor, int arg3, unsigned int sub);
+int clMiyazaki_MenuCallback(int msg, void *user, int cursor, int onTop, unsigned int value);
+int MiyazakiConsole_OnNumberMenu(int msg, void *user, int cursor, int onTop, unsigned int value);
+int MiyazakiConsole_FxPlayerMenu(int msg, void *user, int cursor, int onTop, unsigned int value);
+int MiyazakiConsole_VoicePlayerMenu(int msg, void *user, int cursor, int onTop, unsigned int value);
+int MiyazakiConsole_OnCharacterMenu(int msg, void *user, int cursor, int onTop, unsigned int value);
+int MapDebug_OnFileMenu(int msg, void *user, int cursor, int onTop, unsigned int value);
 
 void MiyazakiConsole_OpenVoicePlayer(unsigned int kind);
 void MiyazakiConsole_LoadCamera(const char *name);
@@ -210,12 +210,12 @@ void clMiyazaki::Draw() {
 /* Plain static helpers defined further down, each next to the handler it
  * installs: the deferred compile generates them there (their strings land
  * in the pool at that point) and still inlines them here. */
-static void OpenCharacterConsole(unsigned int sub,Menu *&m);
+static void OpenCharacterConsole(unsigned int character,Menu *&m);
 /* The three sub-menu builders are inline helpers with their own Menu*
  * locals: as caller locals (one shared `menu`) the allocator numbered them
  * below the loop temps and swapped r29/r30/r31 (regfix diag, 11-09). */
 static void CreateNumberMenu();
-static void OpenFxPlayer(unsigned int sub);
+static void OpenFxPlayer(unsigned int bank);
 static inline void CreateBankMenu(const char *name) {
     Menu *m=DbgMenu_OpenPopup(name,1);
     if (m!=0) {
@@ -289,11 +289,11 @@ static const FxIdRange fxBankIdRanges[9] = {
     { 0, 0 }, { 1, 24 }, { 28, 33 }, { 36, 58 }, { 69, 79 },
     { 80, 107 }, { 115, 126 }, { 128, 203 }, { 213, 214 },
 };
-int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int sub) {
+int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int value) {
     Menu *menu;
     switch(msg) {
     case DBGMENU_MSG_KEY:
-        switch(sub) {
+        switch(value) {
         case DBGMENU_KEY_DECIDE:
             switch(cursor) {
             case 0: {
@@ -331,15 +331,15 @@ int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int sub) 
     case DBGMENU_MSG_POPUP:
         switch(cursor) {
         case 0:
-            if (sub<9) {
-                OpenFxPlayer(sub);
+            if (value<9) {
+                OpenFxPlayer(value);
             }
             break;
         case 1:
-            MiyazakiConsole_OpenVoicePlayer(sub);
+            MiyazakiConsole_OpenVoicePlayer(value);
             break;
         case 3:
-            g_miyazakiViewerMode=sub;
+            g_miyazakiViewerMode=value;
             g_miyazakiViewerFrame=1.0f;
             g_miyazakiViewerDrawNormals=1;
             g_miyazakiViewerTool=0;
@@ -353,7 +353,7 @@ int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int sub) 
             }
             break;
         case 4:
-            OpenCharacterConsole(sub,menu);
+            OpenCharacterConsole(value,menu);
             break;
         }
         return 0;
@@ -474,13 +474,13 @@ inline void Menu::AddFxIdItem(char *title,unsigned int id) {
 /* Opens the effect list of one bank. Its title format sits in the pool
  * between the voice player's strings and the menu callback's, so the code
  * is a function of its own here (ASSUMED name), inlined into the callback. */
-static void OpenFxPlayer(unsigned int sub) {
+static void OpenFxPlayer(unsigned int bank) {
     unsigned int id;
     Menu *menu;
     char title[48];
-    g_miyazakiFxBank=sub;
+    g_miyazakiFxBank=bank;
     g_miyazakiFxCount=0;
-    sprintf(title,"FX player : %s",g_miyazakiSoundBankNames[sub]);
+    sprintf(title,"FX player : %s",g_miyazakiSoundBankNames[bank]);
     menu=DbgMenu_Push(title);
     menu->SetCallback(MiyazakiConsole_FxPlayerMenu);
     if (menu!=0) {
@@ -493,20 +493,20 @@ static void OpenFxPlayer(unsigned int sub) {
     g_miyazakiSoundPitch=0x2000;
     g_miyazakiSoundParamLine=0;
 }
-int MiyazakiConsole_FxPlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
-    arg += fxBankIdRanges[g_miyazakiFxBank].first;
+int MiyazakiConsole_FxPlayerMenu(int msg, void *, int id, int, unsigned int value) {
+    id += fxBankIdRanges[g_miyazakiFxBank].first;
     switch (msg) {
     case DBGMENU_MSG_KEY:
-        switch (sub) {
+        switch (value) {
         case DBGMENU_KEY_ACCEL:
             if (g_miyazakiFxHandle != 0xffffffff) {
                 ClSound_Stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle=-1;
             }
-            SoundMgr_Play(arg);
-            ClSound_SetVolume(arg,g_miyazakiSoundVolume);
-            ClSound_SetPitch(arg,g_miyazakiSoundPitch);
-            g_miyazakiFxHandle=arg;
+            SoundMgr_Play(id);
+            ClSound_SetVolume(id,g_miyazakiSoundVolume);
+            ClSound_SetPitch(id,g_miyazakiSoundPitch);
+            g_miyazakiFxHandle=id;
             break;
         case DBGMENU_KEY_DECIDE:
             if (++g_miyazakiSoundParamLine > 1) g_miyazakiSoundParamLine=0;
@@ -577,19 +577,19 @@ void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     g_miyazakiSoundParamLine = 0;
 }
 
-int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
+int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int value) {
     switch (msg) {
     case DBGMENU_MSG_KEY:
-        switch (sub) {
+        switch (value) {
         case DBGMENU_KEY_ACCEL:
             if (g_miyazakiFxHandle != 0xffffffff) {
                 ClSound_Stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle=-1;
             }
-            arg += consoleData_57C[g_miyazakiVoiceCharacter];
-            SoundMgr_Play(arg);
-            g_miyazakiFxHandle=arg;
-            ClSound_SetVolume(arg,g_miyazakiSoundVolume);
+            id += consoleData_57C[g_miyazakiVoiceCharacter];
+            SoundMgr_Play(id);
+            g_miyazakiFxHandle=id;
+            ClSound_SetVolume(id,g_miyazakiSoundVolume);
             ClSound_SetPitch(g_miyazakiFxHandle,g_miyazakiSoundPitch);
             break;
         case DBGMENU_KEY_DECIDE:
@@ -616,7 +616,7 @@ int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int arg, int, unsigned int 
                 ClSound_Stop(g_miyazakiFxHandle);
                 g_miyazakiFxHandle=-1;
             }
-            g_miyazakiSoundVolume=(ClSound_GetDefaultVolume(arg+consoleData_57C[g_miyazakiVoiceCharacter])>>1)&0x7f;
+            g_miyazakiSoundVolume=(ClSound_GetDefaultVolume(id+consoleData_57C[g_miyazakiVoiceCharacter])>>1)&0x7f;
             g_miyazakiSoundPitch=0x2000;
             break;
         }
@@ -647,22 +647,22 @@ static void CreateNumberMenu() {
     }
 }
 
-int MiyazakiConsole_OnNumberMenu(int msg, void *, int arg, int, unsigned int sub) {
+int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int value) {
     int ofs;
     Menu *menu;
     int x;
     int y;
     switch (msg) {
     case DBGMENU_MSG_KEY:
-        switch (sub) {
+        switch (value) {
         case DBGMENU_KEY_ACCEL:
             if (g_miyazakiStreamHandle != 0xFFFFFFFF) {
                 clStream_stop(g_miyazakiStreamHandle);
                 g_miyazakiStreamHandle = -1;
             }
-            ClSound_PlayBgmStream(arg, 0);
-            clStream_setVolume(arg, g_miyazakiSoundVolume);
-            g_miyazakiStreamHandle = arg;
+            ClSound_PlayBgmStream(id, 0);
+            clStream_setVolume(id, g_miyazakiSoundVolume);
+            g_miyazakiStreamHandle = id;
             break;
         case DBGMENU_KEY_BRAKE:
             break;
@@ -1255,8 +1255,8 @@ static inline int SelectSubmenu(int item, int selection) {
 
 /* Defined here, after the file menu handler: its strings sit in the pool
  * between MiyazakiConsole_OnCharacterMenu's and MapDebug_OnFileMenu's. */
-static void OpenCharacterConsole(unsigned int sub,Menu *&m) {
-    g_characterId = (CharacterId)sub;
+static void OpenCharacterConsole(unsigned int character,Menu *&m) {
+    g_characterId = (CharacterId)character;
     m=DbgMenu_Push("Console");
     m->SetCallback(MiyazakiConsole_OnCharacterMenu);
     m->AddItem("Accolade");

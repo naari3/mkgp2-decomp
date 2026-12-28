@@ -919,8 +919,8 @@ int GetCoinMilage(PlayerData *p) {
 /* Several of the tables and strings below are read by nothing. */
 
 /* .data 0x8049B608..0x8049BB30: the default player names and the card field
- * layout PlayerDataCard.cpp reads. The tags of 8 bytes or less live in .sdata2
- * just before PlayerDataCard's pool (autodata/sdata2_806DA080.c); the tables
+ * layout PlayerDataCard.cpp reads. The name strings and the tags of 8 bytes or
+ * less are PlayerDataCard.cpp's .sdata2 (defined there); the tables
  * may belong to one unit with PlayerDataCard.cpp, but PlayerData_IsUraUnlocked
  * between them is built with another compiler. */
 #include "game/CardFieldTags.h"

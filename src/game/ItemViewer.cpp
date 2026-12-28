@@ -72,7 +72,7 @@ public:
 };
 
 /* Wraps an angle into [0, 360). */
-static inline float WrapAngle(float v) {
+static float WrapAngle(float v) {
     if (v >= 360.0f) {
         v -= 360.0f;
     }
@@ -83,7 +83,7 @@ static inline float WrapAngle(float v) {
 }
 
 /* Wraps a color channel into [0, 1). */
-static inline float WrapUnit(float v) {
+static float WrapUnit(float v) {
     if (v >= 1.0f) {
         v -= 1.0f;
     }

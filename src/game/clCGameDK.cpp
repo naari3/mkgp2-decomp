@@ -26,7 +26,8 @@
 
 
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 
 #include "game/types/clJobRunner.h"
 struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
@@ -118,6 +119,7 @@ struct IconSet {
     }
     ~IconSet() { SpriteHandle_ResetAll(); }
     void UpdateIcons();
+    void SetCounter(int shown);
 };
 
 extern "C" {
@@ -145,18 +147,18 @@ inline KartDriver *clCGameDK::GetRender() {
 
 /* Shows count shown (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
-static inline void NkSetCounter(IconSet *icons, int shown) {
+inline void IconSet::SetCounter(int shown) {
     if (shown > 99) {
         shown = 99;
     }
     int ones = shown % 10;
     int tens = (shown - ones) / 10;
-    icons->icons[3].Clear();
-    icons->icons[4].Clear();
-    icons->icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
-    icons->icons[4].resId = ones + RES_COIN_DIGIT_0;
-    icons->icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
-    icons->icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
+    icons[3].Clear();
+    icons[4].Clear();
+    icons[3].resId = tens != 0 ? tens + RES_COIN_DIGIT_0 : RES_BLANK;
+    icons[4].resId = ones + RES_COIN_DIGIT_0;
+    icons[3].Show(s_iconPos[3].x, s_iconPos[3].y, 1.0f);
+    icons[4].Show(s_iconPos[4].x, s_iconPos[4].y, 1.0f);
 }
 
 /* Slides the counter off to the right once it is leaving, and draws it. */
@@ -176,7 +178,7 @@ inline void IconSet::UpdateIcons() {
     }
 }
 
-static inline bool NkShouldHoldBrake(float accel, float brake) {
+static bool NkShouldHoldBrake(float accel, float brake) {
     bool holding = false;
     if (accel < 0.1f && brake < 0.1f && IsRaceStarted()) {
         holding = true;
@@ -226,24 +228,24 @@ inline int clCGameCoinBase::FindFreeShot() {
 }
 
 /* Throws a coin from pos with velocity dir, when card play is on. */
-static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
+inline void clCGameCoinBase::FireShot(Vec *pos, Vec *dir) {
     if (IsCardPlayAvailable()) {
         DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
         if (SoundMgr_IsActive(0xab) == 1) {
             SoundMgr_Stop(0xab);
         }
         SoundMgr_PlaySE(0xab);
-        int i = s->FindFreeShot();
-        s->shots[i].active = 1;
-        s->shots[i].timer = 0;
-        s->shots[i].alpha = 0.0f;
-        s->shots[i].rot = 0.0f;
-        s->shots[i].pos.x = pos->x;
-        s->shots[i].pos.y = pos->y;
-        s->shots[i].pos.z = pos->z;
-        s->shots[i].vel.x = dir->x;
-        s->shots[i].vel.z = dir->z;
-        s->shots[i].vel.y = dir->y;
+        int i = FindFreeShot();
+        shots[i].active = 1;
+        shots[i].timer = 0;
+        shots[i].alpha = 0.0f;
+        shots[i].rot = 0.0f;
+        shots[i].pos.x = pos->x;
+        shots[i].pos.y = pos->y;
+        shots[i].pos.z = pos->z;
+        shots[i].vel.x = dir->x;
+        shots[i].vel.z = dir->z;
+        shots[i].vel.y = dir->y;
     }
 }
 
@@ -260,7 +262,7 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
         dir.z = 0.42f * (0.4f * vel.z + dir.z);
         dir.y = 2.0f;
         clCGameCoinBase *shots = this->shots;
-        NkFireShot(shots, &hit, &dir);
+        shots->FireShot(&hit, &dir);
     }
 }
 
@@ -347,7 +349,7 @@ clCGameDK::~clCGameDK() {
         delete shadow;
     }
     if (lights != 0) {
-        ObjUnref(lights);
+        HsdRef_Unref(lights);
     }
     delete environment;
     delete icons;
@@ -432,7 +434,7 @@ int clCGameDK::Update() {
     NokoNoko_UpdateAll();
     if (g_raceEnded != 1) {
         defeated = NokoNoko_CountDefeated();
-        NkSetCounter(icons, Clamp<int>(defeated, 0, count));
+        icons->SetCounter(Clamp<int>(defeated, 0, count));
         if (defeated >= count) {
             NokoNoko_StopAllAlive();
             won = 1;

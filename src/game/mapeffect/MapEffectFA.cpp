@@ -79,7 +79,7 @@ const MapEffectDef g_magicEffectDefs[6] = {
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteFadeKeys }
 };
 }
-static inline void InitModels() {
+static void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);
         HSD_JObjSetFlagsAll(g_mapEffectFAModels[i]->GetRootJObj(), JOBJ_BILLBOARD);
@@ -124,7 +124,7 @@ extern "C" {
 #include "game/types/operator_new.h"
 }
 
-static inline void Release(void) {
+static void Release(void) {
     int i;
     if (g_mapEffectFASharedModel != 0) {
         delete g_mapEffectFASharedModel;

@@ -62,7 +62,6 @@ static const float kValueX[2] = { 384.0f, 432.0f };
 TaRun g_taRaceRecord; /* the time attack run just finished */
 
 #include "game/RaceSelection.h"
-static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
 /* The digit loop is an inline in the original: only then is the strength-
  * reduced offset counter initialised with `mr` from `i` (regalloc_patterns 94).
  * `res` is the caller's local (reference parameter), so it is coloured after
@@ -76,7 +75,7 @@ inline void clCSSceneAccoladeTA::MakeDigits(int &res) {
     }
 }
 
-static inline void StripNameSpaces(unsigned short *buf) {
+static void StripNameSpaces(unsigned short *buf) {
     for (int i = 0; i < 5; buf++, i++) {
         if (*buf == 0x8162) {
             *buf = 0;
@@ -86,7 +85,7 @@ static inline void StripNameSpaces(unsigned short *buf) {
 
 
 /* The run just finished goes on the card. */
-static inline void StoreTaRun(PlayerData &card, const TaRun &run) {
+static void StoreTaRun(PlayerData &card, const TaRun &run) {
     card.raceTime = run.time;
     card.cup = run.cup;
     card.longRound = run.longRound;
@@ -590,7 +589,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         name.c[k] = 0;
     }
     best = time;
-    g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, TA_isReverse(), g_longRoundFlag, g_cupId,
+    g_taRaceRecord.Set(g_kartVariant, g_characterId, g_ccClass, g_reverseRoundFlag == 1 ? 1 : 0, g_longRoundFlag, g_cupId,
                        1000.0f * g_totalRaceTime);
     if (TaPassword_GetText() != 0) {
         DebugPrintf("%s\n", TaPassword_GetText());

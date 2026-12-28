@@ -55,7 +55,6 @@ struct InputManager;
 #include "game/LObjList.h"
 #include "game/types/operator_new.h"
 }
-static inline void copy_position(Vec *destination, const Vec *source) { *destination = *source; }
 inline void clFlowKart::ApplyInput(clMenuInput *state) { selection += state->dir; }
 struct FKParams { int v[5]; };
 
@@ -413,7 +412,7 @@ void clFlowKart::SetupDrivers(int character) {
     float scaling[3][4], rotation[3][4], translation[3][4];
 
     PSMTXScale(scaling, 0.85f, 0.85f, 0.85f);
-    copy_position(&this->position, &s_position);
+    *&this->position = *&s_position;
     PSMTXTrans(translation, this->position.x, this->position.y, this->position.z);
     PSMTXIdentity(this->matrix);
     PSMTXConcat(scaling, this->matrix, this->matrix);

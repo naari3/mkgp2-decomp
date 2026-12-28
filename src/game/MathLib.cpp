@@ -23,7 +23,7 @@
 #include "game/LUT_Trig.h"
 #include "game/Rand.h"
 
-static inline void Vec3_NormalizeInline(Vec *out, Vec v) {
+static void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
     if (0.0001f < mag) {
         out->x = v.x / mag;
@@ -34,22 +34,22 @@ static inline void Vec3_NormalizeInline(Vec *out, Vec v) {
     }
 }
 
-static inline void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b) {
+static void Vec3_ScaleByDot(Vec *out, const Vec *n, Vec a, Vec b) {
     Vec3_Scale(2.0f, out, n);
     PSVECScale(out, out, a.z * b.z + (a.x * b.x + a.y * b.y));
 }
 
-static inline float Vec3_Length(const Vec *v) {
+static float Vec3_Length(const Vec *v) {
     return PSVECMag(v);
 }
 
-static inline float Angle_Abs(float a) {
+static float Angle_Abs(float a) {
     return a < 0.0f ? -a : a;
 }
 
 /* The three rotation matrices. The sines and cosines go in this order. */
 
-static inline void MathLib_FillX(float rotation[4][4], float angle) {
+static void MathLib_FillX(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -60,7 +60,7 @@ static inline void MathLib_FillX(float rotation[4][4], float angle) {
     rotation[2][2] = cosine;
 }
 
-static inline void MathLib_FillY(float rotation[4][4], float angle) {
+static void MathLib_FillY(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -71,7 +71,7 @@ static inline void MathLib_FillY(float rotation[4][4], float angle) {
     rotation[0][0] = cosine;
 }
 
-static inline void MathLib_FillZ(float rotation[4][4], float angle) {
+static void MathLib_FillZ(float rotation[4][4], float angle) {
     float cosine, sine;
     Matrix4_Identity(rotation);
     cosine = LUTTrig_CosRad(angle);
@@ -83,7 +83,7 @@ static inline void MathLib_FillZ(float rotation[4][4], float angle) {
 }
 
 /* The source matrix is not const: GC/2.6 gives a pointer to const its own alias set and schedules the loads differently. */
-static inline void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
+static void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[0][0] = in[0][0];
     out[0][1] = in[0][1];
     out[0][2] = in[0][2];
@@ -102,13 +102,13 @@ static inline void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[3][3] = in[3][3];
 }
 
-static inline void Swap(float &a, float &b) {
+static void Swap(float &a, float &b) {
     float t = a;
     a = b;
     b = t;
 }
 
-static inline float Lerp1(float a, float b, float t) {
+static float Lerp1(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 

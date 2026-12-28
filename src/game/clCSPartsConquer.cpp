@@ -72,7 +72,7 @@ int sResultSceneMarkerId = 118;
 #include "game/SpriteAnimHandle_private.h"
 #include "game/SpriteGroupCreate.h"
 
-static inline float Lerp(float a, float b, float r) {
+static float Lerp(float a, float b, float r) {
     float d = b - a;
     return d * r + a;
 }

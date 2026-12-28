@@ -353,7 +353,7 @@ static const float kNoGround = -1e+05f;
  * K, x, store, z sequence.
  * 12-25: 192 forms with pointers advanced by hand and self-assigned locals:
  * none is closer. */
-static inline float Terrain_InitHeight(const float *pos, float *height) {
+static float Terrain_InitHeight(const float *pos, float *height) {
     const volatile float &sentinel = kNoGround;
     float initial = sentinel;
     float x = pos[0];
@@ -361,7 +361,7 @@ static inline float Terrain_InitHeight(const float *pos, float *height) {
     return x;
 }
 
-static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z) {
+static TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z) {
     TerrainGrid *volatile &grid = g_collisionData.grid;
     z = pos[2];
     return grid;

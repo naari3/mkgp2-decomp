@@ -1192,7 +1192,7 @@ int VoiceClip_WrapId(int id);
 int RaceVoice_OnSuperStarUse(int kart);
 
 /* Empties the voice queue. */
-static inline void ResetVoiceQueue(void) {
+static void ResetVoiceQueue(void) {
     int i;
     for (i = 0; i < 64; i++) {
         g_voiceQueue[i].id = 0;
@@ -1205,7 +1205,7 @@ static inline void ResetVoiceQueue(void) {
 }
 /* The priority test of VoiceQueue_Push against the last line queued (see
  * there); with flush, a last line that loses empties the queue. */
-static inline unsigned char VoiceQueue_CanPush(short priority, unsigned char flush) {
+static unsigned char VoiceQueue_CanPush(short priority, unsigned char flush) {
     VoiceQueueEntry *last;
     if (priority > 0 && g_voiceQueueHead != 0) {
         last = &g_voiceQueue[g_voiceQueueHead - 1];
@@ -1225,7 +1225,7 @@ static inline unsigned char VoiceQueue_CanPush(short priority, unsigned char flu
     return 1;
 }
 /* 1 when a line of this priority waits in the queue. */
-static inline unsigned char RaceVoice_Queued(short priority) {
+static unsigned char RaceVoice_Queued(short priority) {
     int i;
     for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
         if (g_voiceQueue[i].priority == priority) {
@@ -1236,7 +1236,7 @@ static inline unsigned char RaceVoice_Queued(short priority) {
 }
 /* The clip that names finishing place rank (0-5 from 0x113); other ranks get
  * the first place one. */
-static inline short RankVoice(int rank) {
+static short RankVoice(int rank) {
     if (rank >= 0 && rank <= 5) {
         return rank + 0x113;
     }
@@ -1244,7 +1244,7 @@ static inline short RankVoice(int rank) {
 }
 /* The announcer's line naming a character (g_characterVoices), clip 0x43 for
  * none. */
-static inline short SelectCharacter(int character) {
+static short SelectCharacter(int character) {
     short *table = g_characterVoices;
     short voice = 0x43;
     if (character > -1 && character < CHARA_COUNT) {
@@ -1256,11 +1256,11 @@ static inline short SelectCharacter(int character) {
     }
     return voice;
 }
-static inline float *GetGoalLine(void) {
+static float *GetGoalLine(void) {
     return &g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4];
 }
 /* 1 when clip id waits in the queue. */
-static inline unsigned char RaceEvent_Queued(short id) {
+static unsigned char RaceEvent_Queued(short id) {
     int i;
     for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
         if (g_voiceQueue[i].id == id) {
@@ -1270,12 +1270,12 @@ static inline unsigned char RaceEvent_Queued(short id) {
     return 0;
 }
 
-static inline int CourseVoiceId(int base, int round) {
+static int CourseVoiceId(int base, int round) {
     return base + round;
 }
 /* The voice clip an item is announced with (g_voiceItemMap, ended by item
  * -1): the response clip or the attack clip; -1 when the item has none. */
-static inline short ItemVoice(int item, int response) {
+static short ItemVoice(int item, int response) {
     int i;
     for (i = 0; g_voiceItemMap[i].item != -1; i++) {
         if (item == g_voiceItemMap[i].item) {
@@ -1291,7 +1291,7 @@ static inline short ItemVoice(int item, int response) {
  * the entry found (the callers test with ItemVoice first and then queue
  * the clip through this one; with ItemVoice in both places the object
  * differs). */
-static inline short ItemVoiceWalk(VoiceItemMap *&map, int item, int response) {
+static short ItemVoiceWalk(VoiceItemMap *&map, int item, int response) {
     int i;
     for (i = 0; map->item != -1; map++, i++) {
         if (item == map->item) {
@@ -1305,7 +1305,7 @@ static inline short ItemVoiceWalk(VoiceItemMap *&map, int item, int response) {
 }
 
 /* Stops the clip that plays; StopVoice also forgets which one it was. */
-static inline void StopCurrentVoice(void) {
+static void StopCurrentVoice(void) {
     if (g_currentVoiceStreamHandle != -1) {
         ClStream_Stop(g_currentVoiceStreamHandle);
     }
@@ -1314,17 +1314,17 @@ static inline void StopCurrentVoice(void) {
     g_voiceStreamLastPollTime = 0;
 }
 
-static inline short ItemVoiceCharacterForEntry(const RaceEntry *entry) {
+static short ItemVoiceCharacterForEntry(const RaceEntry *entry) {
     return Voice_LookupCharacterLine(entry->character, entry->id, 1);
 }
 /* Records that kart used item and returns its entry. */
-static inline RaceEntry *MarkItemEntry(int kart, int item) {
+static RaceEntry *MarkItemEntry(int kart, int item) {
     RaceEntry *active;
     (active = &g_raceEntryArray[kart])->present = 1;
     active->lastItem = item;
     return active;
 }
-static inline void StopVoice(void) {
+static void StopVoice(void) {
     if (g_currentVoiceStreamHandle != -1) {
         ClStream_Stop(g_currentVoiceStreamHandle);
     }
@@ -1334,7 +1334,7 @@ static inline void StopVoice(void) {
     g_voiceStreamLastPollTime = 0;
 }
 /* The clip at the front of the queue, -1 when it is empty. */
-static inline short TickPeek(void) {
+static short TickPeek(void) {
     if (g_voiceQueueTail >= g_voiceQueueHead) {
         return -1;
     }
@@ -1342,7 +1342,7 @@ static inline short TickPeek(void) {
 }
 /* Drops the clip at the front; an emptied queue starts over at 0 and notes
  * the time. */
-static inline void TickPop(void) {
+static void TickPop(void) {
     if (g_voiceQueueTail < g_voiceQueueHead) {
         g_voiceQueueTail++;
     }
@@ -1352,12 +1352,12 @@ static inline void TickPop(void) {
         g_voiceLastTime = OSGetTime();
     }
 }
-static inline signed char TickRankOf(const RaceEntry *entry) {
+static signed char TickRankOf(const RaceEntry *entry) {
     return entry->rank;
 }
 /* RaceVoice_FindEntryByPlayer(0) with the caller's table pointer; the call
  * itself reads the array through another register. */
-static inline RaceEntry *TickFindLeader(RaceEntry *entries) {
+static RaceEntry *TickFindLeader(RaceEntry *entries) {
     int i;
     for (i = 0; i < 8; i++) {
         if (entries[i].id != -1 && entries[i].rank == 0) {
@@ -1369,7 +1369,7 @@ static inline RaceEntry *TickFindLeader(RaceEntry *entries) {
 /* Starts the goal fanfare (mutes the queue) when the fanfare player
  * finishes (variant 0) or, in versus, when the leader finishes while that
  * player is not first (variant 1). Returns 1 once muted, else 0. */
-static inline unsigned char TickFanfare(RaceEntry *entries) {
+static unsigned char TickFanfare(RaceEntry *entries) {
     if (g_voiceQueueMuted) {
         return 1;
     }
@@ -1396,7 +1396,7 @@ static inline unsigned char TickFanfare(RaceEntry *entries) {
 /* 1 once the leader, on the last lap, crosses the course's goal fanfare line
  * (by class, cup, long or short and reverse course); the first time it ends
  * any call under way. */
-static inline unsigned char TickGoalCheck(void) {
+static unsigned char TickGoalCheck(void) {
     if (g_goalFanfareTriggered) {
         return 1;
     }

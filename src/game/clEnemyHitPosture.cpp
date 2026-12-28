@@ -129,18 +129,18 @@ class clEnemyHitTornado : public clEnemyHitPostureInterface {
 
 ENEMY_HIT_POSTURE(clEnemyHitJump)
 
-static inline float Mul2(float a, float b) { return a * b; }
+static float Mul2(float a, float b) { return a * b; }
 
 /* Scales its own by-value parameter. Unlike Mul2, the parameter is a named
  * copy of the argument: the copy coalesces during register allocation, so
  * the block is scheduled again afterwards (regalloc_patterns, rule
  * coalesced-copy-reschedules-block). */
-static inline float Scaled(float v, float k) {
+static float Scaled(float v, float k) {
     v *= k;
     return v;
 }
 
-static inline float Lerp(float a, float b, float t) {
+static float Lerp(float a, float b, float t) {
     t *= b - a;
     t += a;
     return t;
@@ -623,8 +623,8 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
     if (tbl->HasPushBack(this->item) && other) {
         Vec v;
         Vec3_Copy(&v, &other->velocity);
-        Vec tmp = v;
-        Vec3_Normalize_SafeXZY(&v, &tmp);
+        Vec raw = v;
+        Vec3_Normalize_SafeXZY(&v, &raw);
         Vec3_Scale(6.0f, &v, &v);
         push[0] = -v.x;
         push[1] = -v.y;
@@ -777,8 +777,6 @@ void DriveBehavior::QueueItemReaction(int id) {
     }
 }
 
-static inline float DriveWave(float phase) { return sinf(3.1415927f * phase); }
-
 /* The next yaw of a weave between -limit and limit. */
 inline float DriveBehavior::Weave(float limit, float step) {
     float current = yawBias;
@@ -837,7 +835,7 @@ void DriveBehavior::ApplyDriveType(int item) {
         if (phase > 1.0f) {
             phase -= 1.0f;
         }
-        wave = DriveWave(phase);
+        wave = sinf(3.1415927f * phase);
         first = 1.1f * wave + 0.1f;
         wave = 1.0f - wave;
         wave = 1.1f * wave + 0.1f;

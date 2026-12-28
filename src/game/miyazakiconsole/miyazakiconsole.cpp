@@ -66,7 +66,7 @@ void DbgConsole_Flush(void) {
 
 /* Writes n characters at column x of row, clipped to the grid. It never moves
  * on in s, so the row gets n copies of the first character. */
-static inline void Console_PutRow(char *row, int x, const char *s, int n) {
+static void Console_PutRow(char *row, int x, const char *s, int n) {
     int i;
     const char *p = s;
     for (i = 0; i < n; i++) {

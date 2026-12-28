@@ -947,11 +947,6 @@ int Glyph_GetNormalResource(unsigned short c) {
     return RES_BLANK;
 }
 
-static inline void ReleaseNormalGlyph(unsigned short id) {
-    CharEntry *glyph = &sGlyphTable[id];
-    ReleaseResource(glyph->normalResource);
-}
-
 /* Releases the normal-font picture of every glyph the text holds and empties it. */
 extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
     TextManager *self = (TextManager *)text;
@@ -960,18 +955,12 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
         if (id == 0xFFFF) {
             break;
         }
-        ReleaseNormalGlyph(id);
+        ReleaseResource(sGlyphTable[id].normalResource);
     }
     self->glyphs[0] = 0xFFFF;
 }
 
-/* Release the large or the normal resource of every glyph the text
- * manager holds (the list ends at 0xFFFF), then empty the list. */
-static inline void ReleaseLargeGlyph(unsigned short id) {
-    CharEntry *glyph = &sGlyphTable[id];
-    ReleaseResource(glyph->largeResource);
-}
-
+/* The same for the large font. */
 extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
     TextManager *self = (TextManager *)text;
     for (int i = 0; i < 256; ++i) {
@@ -979,7 +968,7 @@ extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
         if (id == 0xFFFF) {
             break;
         }
-        ReleaseLargeGlyph(id);
+        ReleaseResource(sGlyphTable[id].largeResource);
     }
     self->glyphs[0] = 0xFFFF;
 }
@@ -1034,7 +1023,7 @@ void TextManager::SetScale(float sx, float sy) {
 
 void TextManager::SetAngle(float angle) { this->angle = angle; }
 
-static inline unsigned short LookupWide(const char *cursor) {
+static unsigned short LookupWide(const char *cursor) {
     int glyph = 0;
     int i;
     for (i = 0; i < 654; ++i) {
@@ -1046,7 +1035,7 @@ static inline unsigned short LookupWide(const char *cursor) {
     return glyph;
 }
 
-static inline unsigned short LookupNarrow(const char *cursor) {
+static unsigned short LookupNarrow(const char *cursor) {
     int glyph = 654;
     int i;
     for (i = 654; i < 739; ++i) {

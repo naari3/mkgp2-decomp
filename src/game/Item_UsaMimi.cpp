@@ -198,7 +198,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_React(self, ITEM_REACT_TIMEOUT);
 }
 
-static inline void SetForward(Vec *p, float z) {
+static void SetForward(Vec *p, float z) {
     Vec3_Set(p, 0.0f, 0.0f, z);
 }
 

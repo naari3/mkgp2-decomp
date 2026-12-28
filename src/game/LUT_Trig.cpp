@@ -4112,7 +4112,7 @@ const float g_cosineTable[32769] = {
 /* Angle to 16-bit table index, rounded to nearest. The rounding term has to
  * stand inside the one expression: as a local of its own the code is the
  * same but its constants come in front of `scale` in the literal pool. */
-static inline int AngleToIndex(float angle, float scale) {
+static int AngleToIndex(float angle, float scale) {
     return (int)(scale * angle + ((angle > 0.0f) ? 0.5f / 65536.0f : -0.5f / 65536.0f));
 }
 

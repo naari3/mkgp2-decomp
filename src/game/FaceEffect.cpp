@@ -69,8 +69,9 @@ static const int kEmblemRes[4] = {0xC24, 0xC25, 0xC26, 0xC27};
 static const int kModeRes[10] = {
     RES_FACEFX_PEN, RES_FACEFX_PEN, RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_WARIO, RES_FACEFX_WALUIGI, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2
 };
-/* element type read off the values (all floats), not from code */
-const float lbl_803DB4B8[56] = {
+/* Nothing reads this table. Element type read off the values (all floats):
+ * pairs; pairs 19-27 are pairs 10-18 with x negated. */
+const float FaceEffect_rodata_803DB4B8[56] = {
     1.0f, 4.0f, 0.5f, 6.5f, 0.0f, 0.0f, 0.0f, 0.0f,
     12.5f, 8.5f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 10.0f, 4.0f, 24.0f, 2.0f,
@@ -221,7 +222,7 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/types/clCamera.h"
 
 /* Whether cabinet slot 0-3 is linked and confirmed. */
-static inline unsigned char IsSlotActive(int slot) {
+static unsigned char IsSlotActive(int slot) {
     unsigned char r;
     if (slot < 0 || slot > 3) {
         r = 0;
@@ -233,7 +234,7 @@ static inline unsigned char IsSlotActive(int slot) {
     return r;
 }
 
-static inline int ClampSlot(int slot) {
+static int ClampSlot(int slot) {
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
         slot = 0;
     }
@@ -244,7 +245,7 @@ static inline int ClampSlot(int slot) {
  * emblem of its win streak once it has a tier (the slot's own wins, or this
  * cabinet's); for a computer kart its CPU name, with the special names 13 and
  * 14 in the Rainbow challenge. */
-static inline int NameResOf(int chara, int slot, unsigned char useSlotWins) {
+static int NameResOf(int chara, int slot, unsigned char useSlotWins) {
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
         slot = 0;
     }

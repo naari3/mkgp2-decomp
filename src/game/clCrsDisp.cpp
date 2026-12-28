@@ -132,7 +132,7 @@ clCrsDisp::~clCrsDisp() {
 
 extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) { return new clCrsDisp(unused, layer); }
 
-static inline bool IsDisplayPlayer(int playerId) { return playerId == GetDisplayBufferIndex(); }
+static bool IsDisplayPlayer(int playerId) { return playerId == GetDisplayBufferIndex(); }
 
 /* Collects the karts the course map shows (up to 8, playable characters
  * only) and remembers the one on this screen. */
@@ -164,7 +164,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
     }
 }
 
-static inline void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
+static void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
     if (0.0f != angle) {
         float s = sinf(angle);
         float c = cosf(angle);
@@ -207,7 +207,7 @@ inline void clCrsDisp::WorldToMap(float *ppx, float *ppz) {
     pz = y + rz;
 }
 
-static inline void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
+static void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
     unsigned char visible = 0;
     if (showAll || sameSegment) {
         visible = 1;

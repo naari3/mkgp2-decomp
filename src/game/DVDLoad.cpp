@@ -88,7 +88,7 @@ extern "C" int DVDClose(DVDFileInfo *info);
 #include "game/types/str_fns.h"
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 
-static inline unsigned int RoundUp32(unsigned int x) {
+static unsigned int RoundUp32(unsigned int x) {
     return (x + 0x1F) & ~0x1F;
 }
 

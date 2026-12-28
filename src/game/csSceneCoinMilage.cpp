@@ -118,7 +118,7 @@ enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
 
 
 
-static inline unsigned int PackColor(int r, int g, int b, unsigned char a) {
+static unsigned int PackColor(int r, int g, int b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
 }
 
@@ -478,10 +478,6 @@ inline void ItemWnd::SetTicketText(const char *name) {
     texts[0].SetTexture(GetLangText(LANG_GOT_FRAME, -1), name);
 }
 
-static inline void FormatItemNames(char *buf, int first, int second) {
-    sprintf(buf, "%s＆%s", Chara_GetName(first, -1), Chara_GetName(second, -1));
-}
-
 inline void ItemWnd::SetItemLabels(unsigned int color) {
     label.SetColor(color);
     SetTextAlpha(color);
@@ -829,12 +825,12 @@ inline void ItemWnd::SetGotItemText() {
         break;
     case 0:
     case 1: {
-        FormatItemNames(buf, 0, 1);
+        sprintf(buf, "%s＆%s", Chara_GetName(0, -1), Chara_GetName(1, -1));
         break;
     }
     case 8:
     case 9: {
-        FormatItemNames(buf, 8, 9);
+        sprintf(buf, "%s＆%s", Chara_GetName(8, -1), Chara_GetName(9, -1));
         texts[1].advance = -4.0f;
         break;
     }
@@ -927,7 +923,7 @@ void ItemWnd::Open() {
     }
 }
 /* The colour with its alpha byte replaced. */
-static inline unsigned int WithAlpha(unsigned int color, int alpha) {
+static unsigned int WithAlpha(unsigned int color, int alpha) {
     return (color & 0xFFFFFF00u) | (alpha & 0xFF);
 }
 void ItemWnd::ShowItem() {

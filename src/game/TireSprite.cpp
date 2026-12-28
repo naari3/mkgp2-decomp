@@ -132,7 +132,7 @@ static inline void LoadTireSpriteResources() {
     DebugPrintf("End LoadEffect - tire sprite\012");
 }
 
-static inline void TirePosition(float x, float y, float z) {
+static void TirePosition(float x, float y, float z) {
     GXFIFO.f32 = x;
     GXFIFO.f32 = y;
     GXFIFO.f32 = z;

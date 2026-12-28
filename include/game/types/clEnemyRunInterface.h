@@ -110,6 +110,8 @@ public:
     Matrix44 *GetOrientMatrixPtr();
     unsigned char FindRival(RivalAvoidanceCandidate &candidate);
     void ApplyPush(Vec *const push);
+
+    void TravelForward();
 };
 
 class clEnemyRunType1 : public clEnemyRunInterface {

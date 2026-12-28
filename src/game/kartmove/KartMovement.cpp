@@ -97,7 +97,7 @@ extern "C" {
 } /* extern "C" */
 
 
-static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
+static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
@@ -157,9 +157,9 @@ inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clam
 
 
 
-static inline void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
+static void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
 
-static inline int IsSpecialMovementMode() { return g_gameMode == GAMEMODE_VS ? 1 : 0; }
+static int IsSpecialMovementMode() { return g_gameMode == GAMEMODE_VS ? 1 : 0; }
 
 KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChannel *audio, float x, float z, float angle)
     : kartSlot(slot), config(params),
@@ -215,11 +215,11 @@ KartMovement::~KartMovement() {}
 
 /* ---- KartMovement::PhysicsStep ---- */
 
-static inline float ScaleOffset(float value, float scale, float offset) {
+static float ScaleOffset(float value, float scale, float offset) {
     return value * scale + offset;
 }
 
-static inline float YawScale(float gain, float offset, float turnMagnitude) {
+static float YawScale(float gain, float offset, float turnMagnitude) {
     return gain * (offset + turnMagnitude);
 }
 
@@ -227,37 +227,37 @@ inline float KartMovement::MinimumResponse() {
     return config->minResponse * mueScale;
 }
 
-static inline void Add(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
+static void Add(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
 
-static inline void Sub(Vec &v, const Vec &b) { v.x -= b.x; v.y -= b.y; v.z -= b.z; }
+static void Sub(Vec &v, const Vec &b) { v.x -= b.x; v.y -= b.y; v.z -= b.z; }
 
-static inline float Dot(const Vec &a, const Vec &b) {
+static float Dot(const Vec &a, const Vec &b) {
     float x = a.x*b.x;
     float y = a.y*b.y;
     float z = a.z*b.z;
     return z + (x+y);
 }
 
-static inline void Clear(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+static void Clear(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 
-static inline float SteeringMagnitude(float value) {
+static float SteeringMagnitude(float value) {
     double magnitude = __fabs(value);
     return (float)magnitude;
 }
 
-static inline int QuantizeSteering(float value) {
+static int QuantizeSteering(float value) {
     return (int)(32.0f * value);
 }
 
-static inline void ProjectScale(Vec &v, float scale) {
+static void ProjectScale(Vec &v, float scale) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] *= scale;
 }
 
-static inline void ProjectAdd(Vec &v, const Vec &b) {
+static void ProjectAdd(Vec &v, const Vec &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
 
-static inline float Dot(const Vec *const a, const Vec *const b) {
+static float Dot(const Vec *const a, const Vec *const b) {
     float x = a->x * b->x;
     float y = a->y * b->y;
     float z = a->z * b->z;
@@ -581,15 +581,15 @@ void KartMovement::SyncPrevMatrices() {
 
 /* ---- KartMovement::ApplyYaw ---- */
 
-static inline double QuatX(const Quatc *q) { return q->x; }
+static double QuatX(const Quatc *q) { return q->x; }
 
-static inline double QuatY(const Quatc *q) { return q->y; }
+static double QuatY(const Quatc *q) { return q->y; }
 
-static inline double QuatZ(const Quatc *q) { return q->z; }
+static double QuatZ(const Quatc *q) { return q->z; }
 
-static inline double QuatW(const Quatc *q) { return q->w; }
+static double QuatW(const Quatc *q) { return q->w; }
 
-static inline void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
+static void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
 
 /* The rotation is written out here: as an inline function it is over the
  * default size limit (inline_max_size 512). `z = qz = ...` keeps the three
@@ -647,7 +647,7 @@ void KartMovement::ApplyYaw() {
 
 /* ---- KartMovement::UpdateGroundContact ---- */
 
-static inline void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
+static void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
     float z, y, x;
     x = v->x; y = v->y; z = v->z;
     dst->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
@@ -813,24 +813,18 @@ void KartMovement::OrientFromCorners() {
 }
 
 /* ---- KartMovement::CollisionUpdate ---- */
-static inline float LengthSquared(const Vec3c& v) {
+static float LengthSquared(const Vec3c& v) {
     return v.z*v.z + (v.x*v.x + v.y*v.y);
 }
 
-static inline void SetVector(Vec &n, float x, float y, float z) {
+static void SetVector(Vec &n, float x, float y, float z) {
     n.x = x;
     n.y = y;
     n.z = z;
 }
 
-static inline float PlainDot(const Vec3c& a, const Vec3c& b) {
-    float x = a.x*b.x;
-    float y = a.y*b.y;
-    float z = a.z*b.z;
-    return z + (x + y);
-}
 
-static inline void RemoveNormal(Vec& v, const Vec& n) {
+static void RemoveNormal(Vec& v, const Vec& n) {
     float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
 }
@@ -872,7 +866,7 @@ void KartMovement::CollisionUpdate() {
             this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
             this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
             if (corner < 2) {
-                Saturate<float>(PlainDot(forward, hitNormal), 0.5f, 1.0f);
+                Saturate<float>(Dot(forward, hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * this->steerTurn;
                 double angle = 0.017453292519943295 * yawChange;
                 this->yaw += yawChange;
@@ -950,11 +944,11 @@ void KartMovement::CollisionUpdate() {
     } while (collided && retries < 16);
 }
 
-static inline float ForceLength(const Vec &v) {
+static float ForceLength(const Vec &v) {
     return sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
 }
 
-static inline void ForceNormalize(Vec &v) {
+static void ForceNormalize(Vec &v) {
     float len = ForceLength(v);
     if (len <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
@@ -965,7 +959,7 @@ static inline void ForceNormalize(Vec &v) {
 
 /* Adds a thousandth of the component along `n`, horizontally. `n` is itself
  * const: a plain pointer or a reference gives other registers. */
-static inline void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
+static void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
     v.x += 0.001f * (n->x * dot);
     v.z += 0.001f * (n->z * dot);
 }
@@ -1008,7 +1002,7 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     this->orientation.m[3][2] = position.z;
 }
 
-static inline void RemoveComponent(Vec *v, Vec *n) {
+static void RemoveComponent(Vec *v, Vec *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
     v->x -= n->x * d;
     v->y -= n->y * d;
@@ -1123,14 +1117,14 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
 
 /* ---- KartMovement::RotateByYaw ---- */
 
-static inline void TransformVector(Vec3c *v, const Matrix44 *m) {
+static void TransformVector(Vec3c *v, const Matrix44 *m) {
     float x = v->x, y = v->y, z = v->z;
     v->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
     v->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
     v->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
 }
 
-static inline void RotateYaw(Matrix44 *transform, float angle) {
+static void RotateYaw(Matrix44 *transform, float angle) {
     Matrix44 rotation;
     rotation.Identity();
     float c, s;

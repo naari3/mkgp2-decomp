@@ -103,11 +103,11 @@ void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
 }
 
 /* Held/launch/homing state for the Onchi Speaker item. */
-static inline void PlayImpactSound(ItemObject *item) {
+static void PlayImpactSound(ItemObject *item) {
     SoundMgr_PlaySE_Positional(203, item->position, 0);
 }
 
-static inline void BounceSpeaker(ItemObject *item, Vec *wall) {
+static void BounceSpeaker(ItemObject *item, Vec *wall) {
     Item_BounceOffWall(0.2f, 2.0f, item, *wall, 203, 2);
 }
 
@@ -284,7 +284,7 @@ void OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
-static inline float OnchiSpeaker_Blend(float a, float b, float t) {
+static float OnchiSpeaker_Blend(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 

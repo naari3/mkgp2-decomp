@@ -44,7 +44,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub);
 
 /* Leaves a small explosion where the item is. */
-static inline void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
+static void SpawnSmallExplosion(ItemObject *self, OrbitItemWork *sub) {
     ItemObject *o = ItemObject_SpawnWithAlias(ITEM_SMALL_EXPLOSION, 0xFF);
     if (o) {
         Vec3_Copy(&o->position, &self->position);
@@ -136,7 +136,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-static inline void PullToRadius(Vec *p, Vec *c, float d, float r) {
+static void PullToRadius(Vec *p, Vec *c, float d, float r) {
     float dx = p->x - c->x;
     float dz = p->z - c->z;
     dx = r * (dx / d);

@@ -50,6 +50,7 @@ struct ItemGridState {
     ~ItemGridState();
     void Update();
     void InitSprites();
+    void InitializeItem(PlayerData *player, int *ids, int i);
     void PresentationParams();
     void SetTextAlpha(int alpha);
     void DrawGrid();
@@ -152,7 +153,7 @@ inline ItemGridState::~ItemGridState() {
     ReleaseResource(RES_ITEMSEL_USE_LAST);
 }
 
-static inline int GridItem(const int (*items)[10], int column, int row) {
+static int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= CHARA_COUNT) character = 0;
@@ -200,7 +201,7 @@ inline int ItemSelectState::RecordRefill(PlayerData *playerData,
 
 /* The character's index in the order this screen's character sprites use
  * (sprite 0x1D23 + index). */
-static inline int CharacterOrder(int id) {
+static int CharacterOrder(int id) {
     if (id == CHARA_MARIO) return 0;
     if (id == CHARA_LUIGI) return 1;
     if (id == CHARA_PACMAN) return 2;
@@ -216,11 +217,11 @@ static inline int CharacterOrder(int id) {
     if (id == CHARA_BOWSER) return 12;
     return 0;
 }
-static inline float SlideX(int offset, float x) {
+static float SlideX(int offset, float x) {
     float slide = 640.0f * (offset / 8.0f);
     return slide + x;
 }
-static inline void SetSpriteAlpha(int sprite, unsigned char alpha) {
+static void SetSpriteAlpha(int sprite, unsigned char alpha) {
     SpriteHandle_SetCornerAlpha(sprite, alpha);
 }
 inline void ItemSelectState::ApplyFade(float fade) {
@@ -233,7 +234,7 @@ inline void ItemSelectState::ApplyFade(float fade) {
     color = (color & ~0xffU) | (alpha & 0xff);
     prompt->color = color;
 }
-static inline unsigned int MakeCell(unsigned int resource,const float *y) {
+static unsigned int MakeCell(unsigned int resource,const float *y) {
  ResCtrl cell;
  cell.resId=resource;cell.flag=1;cell.x=-640.0f;cell.y=*y;cell.z=1.0f;
  cell.colors[0]=0xc3cdf0ff;cell.colors[1]=0xc3cdf0ff;cell.colors[2]=0xc3cdf0ff;cell.colors[3]=0xc3cdf0ff;
@@ -259,7 +260,7 @@ inline void ItemGridState::SetTextAlpha(int alpha) {
         texts[i][3]->color = color;
     }
 }
-static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, int *ids, int i) {
+inline void ItemGridState::InitializeItem(PlayerData *player, int *ids, int i) {
     int id;
     unsigned char found;
     if(ItemUnlock_Contains(player->selected[i])==1) {
@@ -280,8 +281,8 @@ static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, i
         }
     } else id=player->selected[i];
     ids[i]=id;
-    self->itemIndices[i]=id;
-    self->resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
+    itemIndices[i]=id;
+    resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
 }
 inline unsigned char RefillChoice::ChoiceOccupied() {
     unsigned char occupied = 0;
@@ -296,11 +297,11 @@ inline unsigned char RefillChoice::ChoiceOccupied() {
 
 /* Taken through this inline, not &g_playerData in place: in RefillChoice::Update
  * the plain address changes the code. */
-static inline PlayerData *ChoicePlayerData() {
+static PlayerData *ChoicePlayerData() {
     PlayerData *player = &g_playerData;
     return player;
 }
-static inline int ChoiceAdvanceRow(RefillChoice *self) {
+static int ChoiceAdvanceRow(RefillChoice *self) {
     int resource;
     do {
         ++self->row;
@@ -389,7 +390,7 @@ inline void ItemSelectState::DrawItems() {
  * pointer: a plain local `sel` gets its own web colored r24, while the
  * inlined parameter shares r31 with the &g_playerData cursor as in the
  * target. */
-static inline void ItemSel_Begin(ItemSelectState *sel) {
+static void ItemSel_Begin(ItemSelectState *sel) {
     SpriteGroup_CreateOrInit(&sel->groups[0], &sFlowItemSelGroup0Id, 0, 322.0f, 290.0f);
     sel->groups[0]->sprite->layer = 5;
     sel->phaseFrames = 0;
@@ -407,7 +408,7 @@ inline void ItemSelectState::ItemSel_Ready() {
 /* RefillChoice's constructor, the file's last function in the binary
  * (0x8023B1A8) and so its first definition: besides the fields it loads
  * the two texts of every item the player has unlocked. */
-static inline int ChoiceCharacter() {
+static int ChoiceCharacter() {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= CHARA_COUNT) character = 0;
@@ -607,7 +608,7 @@ ItemGridState::ItemGridState() {
     PlayerData *player=&g_playerData;
     ids[0]=player->selected[0]; ids[1]=player->selected[1]; ids[2]=player->selected[2];
     for(i=0;i<3;++i) {
-        InitializeGridItem(this,player,ids,i);
+        InitializeItem(player,ids,i);
     }
 }
 
@@ -808,7 +809,7 @@ ItemSelectState::ItemSelectState() {
 
 /* The slots are read through the pointer, so the first item is loaded again
  * for the first ResolveUnlockedIdByIndex call, as in the target. */
-static inline void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s) {
+static void StoreSelection(PlayerData *p, const ItemSelectState::Slot *s) {
     for (int i = 0; i < 3; i++) p->selected[i] = s[i].item;
 }
 

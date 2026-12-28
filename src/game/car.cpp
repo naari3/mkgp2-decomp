@@ -311,7 +311,7 @@ struct ProjFxEntry {
 
 struct KartDriver;
 
-static inline unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
+static unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
     unsigned char result;
 
     if ((flags & mask) == 0) {
@@ -601,7 +601,7 @@ inline void ItemSecondaryLane::Clear() {
 }
 
 /* Take coins from a kart without the coin system's effects. */
-static inline void KartDriver_TakeCoins(KartDriver *driver, int count) {
+static void KartDriver_TakeCoins(KartDriver *driver, int count) {
     int left = driver->coins - count;
 
     if (left < 0) {
@@ -613,7 +613,7 @@ static inline void KartDriver_TakeCoins(KartDriver *driver, int count) {
 /* The item effects and the state block: inline functions in files of their
  * own. They are too large to be expanded, so each is generated behind its
  * first user (docs/thread_tips.md, "car.cpp: tables in the original order"). */
-static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
+static void Car_ScaleSpeed(KartMovement *mv, float s) {
     float limit;
     float progress;
 
@@ -718,11 +718,11 @@ inline float clCarObject::TickEngineVolume() {
 /* The source is a const pointer parameter: as a plain pointer (or with the
  * members read directly) the three loads are forwarded from v_vb's stores
  * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
-static inline void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
+static void PfsVecCopy(Vec3c *d, const Vec3c *const s) {
     d->Set(s->x, s->y, s->z);
 }
 
-static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
+static void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
@@ -1553,34 +1553,34 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     if (this->drifting == 1) {
         unsigned char flag;
-        Vec3c v_vb; /* sp+0x3c */
+        Vec3c forward; /* sp+0x3c */
         flag = 0;
         this->driftTime += 0.016666668f;
         {
             KartMovement *mv2 = this->movement.get();
-            v_vb.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
+            forward.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
             if (mv2->response >= 0.2f) {
                 flag = 1;
             } else {
-                Vec3c v_na; /* sp+0x30 */
-                Vec3c v_nb; /* sp+0x24 */
-                v_na.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
-                v_na.y = 0.0f;
-                v_na.Normalize();
-                PfsVecCopy(&v_nb, &v_vb);
-                v_nb.y = 0.0f;
-                v_nb.Normalize();
-                PfsVecCross(&v_na, &v_nb, &v_na);
-                if (fabsf(v_na.z + (v_na.x + v_na.y)) < 0.17453292f) {
+                Vec3c velDir; /* sp+0x30 */
+                Vec3c forwardDir; /* sp+0x24 */
+                velDir.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
+                velDir.y = 0.0f;
+                velDir.Normalize();
+                PfsVecCopy(&forwardDir, &forward);
+                forwardDir.y = 0.0f;
+                forwardDir.Normalize();
+                PfsVecCross(&velDir, &forwardDir, &velDir);
+                if (fabsf(velDir.z + (velDir.x + velDir.y)) < 0.17453292f) {
                     flag = 1;
                 }
             }
         }
         if (flag == 1) {
             if (this->boost->CheckDriftShake(this->driftTime) == 1) {
-                int t2 = (int)(12.0f * this->driftTime + 8.0f);
+                int shakeFrames = (int)(12.0f * this->driftTime + 8.0f);
                 if (this->isPlayer != 0) {
-                    StrPcb_GetInstance()->StartShake(t2, 3, -1.0f);
+                    StrPcb_GetInstance()->StartShake(shakeFrames, 3, -1.0f);
                 }
             }
             this->EndDrift();

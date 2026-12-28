@@ -71,7 +71,7 @@ int ItemAliasTable_LookupSlotIndex(int id) {
     return 0;
 }
 
-static inline int ItemAlias_SourceAtIndex(int i) {
+static int ItemAlias_SourceAtIndex(int i) {
     if (i >= 0x9b) {
         return 0;
     }

@@ -29,7 +29,7 @@ extern "C" char *strcat(char *dst, const char *src); /* no game header declares 
 
 /* ---- traction and slip ---- */
 
-static inline void Terrain_PatchHiInPlace(unsigned int *flags) {
+static void Terrain_PatchHiInPlace(unsigned int *flags) {
     unsigned int keep = 0;
     unsigned int set = 0;
     if (*flags & TERRAINF_SLIP2) {
@@ -113,7 +113,7 @@ char *Terrain_FlagsToDebugString(unsigned int flags) {
  * Terrain traction and slip factors for a face's flags, 0x800A5284..0x800A5384.
  * One unit: the two functions share their float literals.
  */
-static inline unsigned int Terrain_PatchHi(unsigned int flags) {
+static unsigned int Terrain_PatchHi(unsigned int flags) {
     unsigned int mask = 0;
     unsigned int add = 0;
     if (flags & TERRAINF_SLIP2) {
@@ -127,7 +127,7 @@ static inline unsigned int Terrain_PatchHi(unsigned int flags) {
 
 /* The grip factor of the slip flags: 0.63 and 0.56 multiplied in, from
  * 0.9 on DK's second course and 1 elsewhere. */
-static inline float Terrain_SlipForFlags(unsigned int flags, int cup) {
+static float Terrain_SlipForFlags(unsigned int flags, int cup) {
     unsigned int f = flags & (TERRAINF_SLIP | TERRAINF_SLIP2);
     float v = 1.0f;
     if (cup == CUP_DK && g_courseVariantIdx == 1) {
@@ -158,7 +158,7 @@ float Terrain_GetSlipFactor(unsigned int flags) {
     return Terrain_SlipForFlags(f, cup);
 }
 
-static inline float Terrain_TractionForFlags(unsigned int flags) {
+static float Terrain_TractionForFlags(unsigned int flags) {
     unsigned int f = flags & (TERRAINF_SLOWDOWN | TERRAINF_SLOWDOWN2);
     if (f & TERRAINF_SLOWDOWN) {
         return 0.56f;
@@ -190,7 +190,7 @@ unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags) {
     return r;
 }
 
-static inline unsigned int Terrain_TestMask(unsigned int mask, unsigned int flags) {
+static unsigned int Terrain_TestMask(unsigned int mask, unsigned int flags) {
     return (mask & flags) != 0;
 }
 

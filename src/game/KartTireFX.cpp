@@ -40,11 +40,6 @@ float g_kartTireScaleByCharacter[CHARA_COUNT] = {
 
 #include "game/JObjInline.h"
 
-static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, Mtx mtx) {
-    HSD_JObjCopyMtx(jobj, mtx);
-    jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
-    HSD_JObjSetMtxDirty(jobj);
-}
 
 KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {

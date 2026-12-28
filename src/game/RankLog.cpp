@@ -574,14 +574,14 @@ extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's 
 int DateTitle_GetHourSlot(void); /* defined below */
 
 /* not called, but removing it changes the build (tried 12-27) */
-static inline void SetTitle(int id, int param) {
+static void SetTitle(int id, int param) {
     g_stagingTitleId = id;
     g_titleParam = param;
 }
 
 /* Whether slot is this cabinet's player. The range test uses && where ||
  * was meant, so it is never true. */
-static inline unsigned char IsLocalSlot(int slot) {
+static unsigned char IsLocalSlot(int slot) {
     if (slot < 0 && slot > 3) {
         return 0;
     }
@@ -594,7 +594,7 @@ static inline unsigned char IsLocalSlot(int slot) {
     return 0;
 }
 
-static inline char *NameStr(int name) {
+static char *NameStr(int name) {
     if (name < 0 || name >= 0x26) {
         return g_rankLogEmptyText;
     }
@@ -604,7 +604,7 @@ static inline char *NameStr(int name) {
     return g_titleNames[name].en;
 }
 
-static inline const char *TitleStr(int title) {
+static const char *TitleStr(int title) {
     if (title < 0 || title >= 0xBB) {
         return g_rankLogEmptyText;
     }
@@ -616,7 +616,7 @@ static inline const char *TitleStr(int title) {
 
 /* Counts the rounds reached (1 each) and the 150cc cups cleared (4 each)
  * but, as written, returns 12 whatever the count. */
-static inline int CurrentNameScore(void) {
+static int CurrentNameScore(void) {
     int j;
     int k;
     int score;
@@ -647,12 +647,12 @@ static inline int CurrentNameScore(void) {
     return score;
 }
 
-static inline int CurrentPlayerNameId(int chara) {
+static int CurrentPlayerNameId(int chara) {
     return DetermineNameId(CurrentNameScore(), chara);
 }
 
 /* not called, but removing it changes the build (tried 12-27) */
-static inline int CupSlot(int cup) {
+static int CupSlot(int cup) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -668,21 +668,17 @@ static inline int CupSlot(int cup) {
 
 #include "game/types/Int4.h"
 
-static inline signed char LookupTarget(TargetCup *m) {
-    return m[g_cupId][g_ccClass][g_longRoundFlag].score;
-}
-
 /* not called, but removing it changes the build (tried 12-27) */
-static inline int TargetScore(void) {
+static int TargetScore(void) {
     int t;
     int n;
 
     if (g_gameMode == GAMEMODE_GP) {
-        t = LookupTarget(g_targetCups);
+        t = g_targetCups[g_cupId][g_ccClass][g_longRoundFlag].score;
     } else if (g_gameMode == GAMEMODE_TA) {
-        t = LookupTarget(sBattleTargets);
+        t = sBattleTargets[g_cupId][g_ccClass][g_longRoundFlag].score;
     } else if (g_gameMode == GAMEMODE_VS) {
-        t = LookupTarget(sTimeAttackTargets);
+        t = sTimeAttackTargets[g_cupId][g_ccClass][g_longRoundFlag].score;
     } else {
         t = 0;
     }

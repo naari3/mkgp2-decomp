@@ -368,7 +368,7 @@ inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
 }
 
 
-static inline float WarpVec_Dot(const Vec3c &a, const Vec &b) {
+static float WarpVec_Dot(const Vec3c &a, const Vec &b) {
     float x = a.x * b.x;
     float y = a.y * b.y;
     float z = a.z * b.z;

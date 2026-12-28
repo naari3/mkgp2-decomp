@@ -276,14 +276,14 @@ unsigned char TCPConn::ConsumeRxMessage() {
     return 1;
 }
 
-static inline unsigned int TCPConn_SelectMask(unsigned int bit)
+static unsigned int TCPConn_SelectMask(unsigned int bit)
 {
     return ((bit << 24) & 0xFF000000U) | ((bit << 8) & 0x00FF0000U)
          | ((bit >> 8) & 0x0000FF00U) | ((bit >> 24) & 0x000000FFU);
 }
 
 /* FD_SET: marks a socket in a select set. */
-static inline void TCPConn_FdSet(unsigned int *set, int socket)
+static void TCPConn_FdSet(unsigned int *set, int socket)
 {
     unsigned int index = (unsigned int)socket >> 5;
     unsigned int mask = TCPConn_SelectMask(1U << (socket & 31));
@@ -292,7 +292,7 @@ static inline void TCPConn_FdSet(unsigned int *set, int socket)
 
 /* select() on one socket with a zero timeout; the receive and send paths
  * share it (one zero initialiser in .sbss2). */
-static inline unsigned char TCPConn_SelectReady(int socket, int write)
+static unsigned char TCPConn_SelectReady(int socket, int write)
 {
     unsigned int set[8];
     RecvTimeout timeout = {0, 0};
@@ -312,8 +312,6 @@ static inline unsigned char TCPConn_SelectReady(int socket, int write)
     }
     return ready;
 }
-
-static inline unsigned char TCPConn_Writable(int socket) { return TCPConn_SelectReady(socket, 1); }
 
 /* Sends the buffered messages when the socket is writable and the last
  * send is done; a frame with no message sends an empty one (type 0xFFFF).
@@ -336,7 +334,7 @@ int TCPConn::PollSend()
         headerActive = 1;
     }
     headerActive = 0;
-    if (TCPConn_Writable(socket) == 0) return 0;
+    if (TCPConn_SelectReady(socket, 1) == 0) return 0;
     AcSock_WriteTxBuf(buffer, (unsigned int)ioBuffer, sendWritePosition);
     acSend(socket, (unsigned int)ioBuffer, sendWritePosition, 0);
     sendWritePosition = 0;
@@ -463,8 +461,6 @@ unsigned char TCPConn::PollConnect()
 
 /* ---- receive ---- */
 
-static inline unsigned char TCPConn_Readable(int socket) { return TCPConn_SelectReady(socket, 0); }
-
 /* Moves the unread bytes to the front of the buffer and starts a receive
  * into the rest when the socket has data (180 frames without any cut the
  * connection). */
@@ -480,7 +476,7 @@ int TCPConn::PollRecv()
            recvWritePosition - readPosition);
     recvWritePosition -= readPosition;
     readPosition = 0;
-    if (TCPConn_Readable(socket) == 0) {
+    if (TCPConn_SelectReady(socket, 0) == 0) {
         if (++recvRetries >= 180) state = PCBCONN_CUTTING;
         return 0;
     }

@@ -1,7 +1,8 @@
 #ifndef GAME_TYPES_CLCSPLAYDEMODELETEVIEW_H
 #define GAME_TYPES_CLCSPLAYDEMODELETEVIEW_H
 
-#include "game/types/SceneRefObject.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 #include "game/types/clLineManager.h"
 #include "game/RaceContext.h"
 

@@ -142,17 +142,8 @@ static inline int RankingNameOffset(void) {
 
 
 inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from, to, speed, 0.0f, from); }
-static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
-    p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
-}
 inline float RankingPlacement::RankingPlacementY() const { return y; }
 inline float RankingPlacement::RankingPlacementZ() const { return z; }
-
-static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
-    for (; node != end; ++node) {
-        (*node)->Tick();
-    }
-}
 
 static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     Mtx scale, rotate, translate;
@@ -334,7 +325,6 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     UpdateRankingTransform(this);
 }
 
-static int WaitSync(clFlowBtPlease *self);
 
 /* The versus "please wait" screen: course backdrop and title, mirror mark for
  * reverse rounds, and a name plate with the driver for every linked cabinet
@@ -442,14 +432,16 @@ int clFlowBtPlease::Update() {
         }
     }
     RankingFlowIter it = list.begin();
-    TickNodes(it, list.end());
+    for (; it != list.end(); ++it) {
+        (*it)->Tick();
+    }
     if (phase == PHASE_WAIT_SYNC) {
         if (delay-- > 0) {
             return -1;
         }
-        return WaitSync(this);
+        return WaitSync();
     } else {
-        return WaitSync(this);
+        return WaitSync();
     }
 }
 
@@ -459,18 +451,18 @@ int clFlowBtPlease::Update() {
  * it was an ordinary function behind Update: -inline deferred compiles the
  * file from the bottom up, automatic inlining expands it twice and the
  * linker drops its own copy. The name is ours. */
-static int WaitSync(clFlowBtPlease *self) {
+int clFlowBtPlease::WaitSync() {
     SetSyncTarget(FLOW_BT_PLEASE + 1); /* the wait after this step's own one */
-    ++self->timer;
-    if (IsSyncReached() && self->phase == clFlowBtPlease::PHASE_WAIT_SYNC) {
-        self->phase = clFlowBtPlease::PHASE_FADE_OUT;
-        self->timer = 0;
+    ++timer;
+    if (IsSyncReached() && phase == clFlowBtPlease::PHASE_WAIT_SYNC) {
+        phase = clFlowBtPlease::PHASE_FADE_OUT;
+        timer = 0;
         nsMenuUtil::clMenuNode *fade = new nsMenuUtil::clFilterNode;
-        RankingStartFade(fade);
-        self->list.push_back(fade);
+        fade->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
+        list.push_back(fade);
     }
-    if (self->phase == clFlowBtPlease::PHASE_FADE_OUT) {
-        if ((float)self->timer > 30.0f) {
+    if (phase == clFlowBtPlease::PHASE_FADE_OUT) {
+        if ((float)timer > 30.0f) {
             FlowCoinDisplay_Show(-1);
             SetTimerModeEnabled(1);
             SyncSlot_ApplyCourseChoice();
@@ -478,15 +470,14 @@ static int WaitSync(clFlowBtPlease *self) {
             g_autoAccelerate = 0;
             g_raceTimerOn = 1;
             g_playerData.lastCharacter = g_characterId;
-            self->state = FLOW_FINISHED;
+            state = FLOW_FINISHED;
         }
     }
-    return self->state;
+    return state;
 }
 
-static inline void DrawNodes(RankingFlowIter it, RankingFlowIter end) {
-    for (; it != end; ++it) {
+void clFlowBtPlease::Draw() {
+    for (RankingFlowIter it = list.begin(); it != list.end(); ++it) {
         (*it)->Render();
     }
 }
-void clFlowBtPlease::Draw() { DrawNodes(list.begin(), list.end()); }

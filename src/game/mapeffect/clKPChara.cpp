@@ -110,7 +110,7 @@ public:
  * the base's name after MKoopa's; declared non-inline, the base table comes
  * before MKoopa's (docs/notes/rtti_classes.md, clKPChara). */
 
-static inline const CoursePropData **SelectCourseProps() {
+static const CoursePropData **SelectCourseProps() {
     if (!g_longRoundFlag) {
         if (!g_reverseRoundFlag) {
             return sNormalProps;

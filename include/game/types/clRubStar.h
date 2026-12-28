@@ -27,6 +27,8 @@ struct clRubStar {
     void OnItem(int id, KartDriver *k);
     void Update();
     void Refresh();
+
+    void Restart();
 };
 
 #endif /* GAME_TYPES_CLRUBSTAR_H */

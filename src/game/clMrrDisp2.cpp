@@ -46,7 +46,7 @@ inline void MrrTweenTick(clCounterInterface *t) {
         t->frame = limit;
     }
 }
-static inline unsigned int MaskColor(int value) {
+static unsigned int MaskColor(int value) {
     int mask = -256;
     return value | mask;
 }
@@ -531,17 +531,17 @@ void clMrrDisp2::SetPath(PathManager *path) {
     }
 }
 
-static inline void SetPosition(clMrrFace *p, float x, float y) {
+static void SetPosition(clMrrFace *p, float x, float y) {
     p->x = x;
     p->y = y;
 }
 
-static inline float Complement(float value) {
+static float Complement(float value) {
     value = 1.0f - value;
     return value;
 }
 
-static inline float ScaleFromOffset(float offset, float range, float factor, float bias) {
+static float ScaleFromOffset(float offset, float range, float factor, float bias) {
     range = offset / range;
     range = Complement(range);
     range = factor * range;
@@ -635,7 +635,7 @@ struct RivalVector {
     float Length() const { float xx=x*x; float yy=y*y; float zz=z*z; float xy=xx+yy; return sqrtf(zz+xy); }
     float Dot(const RivalVector &v) const { float xx=x*v.x; float yy=y*v.y; float zz=z*v.z; float xy=xx+yy; return zz+xy; }
 };
-static inline void CopyVector(RivalVector *out, const RivalVector *v) {
+static void CopyVector(RivalVector *out, const RivalVector *v) {
     float z = v->z;
     float y = v->y;
     float x = v->x;
@@ -644,26 +644,22 @@ static inline void CopyVector(RivalVector *out, const RivalVector *v) {
     out->z = z;
 }
 /* out -= direction * amount */
-static inline void SubtractScaled(RivalVector *out, RivalVector *direction, float amount) {
+static void SubtractScaled(RivalVector *out, RivalVector *direction, float amount) {
     RivalVector scaled;
     CopyVector(&scaled, direction);
     scaled.Scale(amount);
     out->Sub(scaled);
 }
-static inline float RotatedAngle(float ax, float az, float bx, float bz, double angle) {
+static float RotatedAngle(float ax, float az, float bx, float bz, double angle) {
     float x = ax - bx;
     float z = az - bz;
     float s = sinf(angle);
     float c = cosf(angle);
     return atan2f(x * c - z * s, x * s + z * c);
 }
-/* The waypoint behind `index`; the path is a ring. */
-static inline int NextWaypointIndex(PathManager *path, int index) {
-    return (index + 1) % path->cursor.GetTotalCount();
-}
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     PathManager *path = this->GetPath();
-    int next = NextWaypointIndex(path, index);
+    int next = (index + 1) % path->cursor.GetTotalCount();
     Waypoint *a = path->cursor.GetWaypointPtr(index);
     Waypoint *b = path->cursor.GetWaypointPtr(next);
     if (!a || !b) {
@@ -687,7 +683,7 @@ float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     return distance;
 }
 
-static inline void LoadRivalResources() {
+static void LoadRivalResources() {
     ReleaseResource(RES_CP_MARK_DOWN);
     ReleaseResource(0xc2d);
     ReleaseResource(RES_NAM_EXPLOSION);

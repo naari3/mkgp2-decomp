@@ -68,14 +68,14 @@ int g_podiumPropRefs;
 
 #include "game/JObjInline.h"
 
-static inline void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
+static void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
     HSD_JObjCopyMtx(jobj, mtx);
     jobj->flags |= 0x03800000;
     HSD_JObjSetMtxDirty(jobj);
 }
 
 /* Inverse of the accumulated joint scale, so a prop keeps its own size. */
-static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
+static void InvWorldScale(HSD_JObj *jobj, Mtx m) {
     if (jobj) {
         float sx, sy, sz;
         sx = sy = sz = 1.0f;
@@ -135,7 +135,7 @@ extern const int g_podiumCamPhaseFrames[5] = {40, 140, 0, 40, 10};
 }
 
 /* The trophy and flower props are shared by every posed character. */
-static inline void PodiumProps_Acquire(void) {
+static void PodiumProps_Acquire(void) {
     if (g_podiumPropRefs == 0) {
         g_podiumPropA = 0;
         g_podiumPropB = 0;
@@ -153,7 +153,7 @@ static inline void PodiumProps_Acquire(void) {
     ++g_podiumPropRefs;
 }
 
-static inline void PodiumProps_Release(void) {
+static void PodiumProps_Release(void) {
     if (g_podiumPropRefs > 0) {
         if (--g_podiumPropRefs == 0) {
             if (g_podiumPropA) {

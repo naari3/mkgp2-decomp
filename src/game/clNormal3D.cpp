@@ -133,7 +133,7 @@ clNormal3D::~clNormal3D() {
     delete[] table;
 }
 
-static inline void* FirstAnimation(void** list)
+static void* FirstAnimation(void** list)
 {
     if (list == 0) return 0;
     return list[0];
@@ -177,12 +177,6 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     return 1;
 }
 
-static inline void jobj_copy_mtx(HSD_JObj *jobj, float (*mtx)[4])
-{
-    HSD_JObjCopyMtx(jobj, mtx);
-    jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
-    HSD_JObjSetMtxDirty(jobj);
-}
 
 int clNormal3D::DriveAnimMatrix()
 {
@@ -192,9 +186,9 @@ int clNormal3D::DriveAnimMatrix()
         return 0;
     }
     if (this->mtx != 0) {
-        jobj_copy_mtx(this->boundJoint, this->mtx);
+        HSD_JObjSetUserMtx(this->boundJoint, this->mtx);
     } else if (this->animMtx != 0) {
-        jobj_copy_mtx(this->boundJoint, this->animMtx);
+        HSD_JObjSetUserMtx(this->boundJoint, this->animMtx);
     } else if (!this->animated) {
         HSD_JObjCheckDependAll(this->root);
     }
@@ -249,7 +243,7 @@ int clNormal3D::SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj)
 
 /* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
  * source binding, JObj display, and the per-frame matrix drive (timed). */
-static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
+static void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 {
     if (jobj == 0) {
         __assert("jobj.h", 0x4AF, "jobj");
@@ -306,41 +300,39 @@ HSD_JObj *clNormal3D::ResolveJointByName(const char *name)
     return result;
 }
 
-static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }
-
 inline void clNormal3D::Attach(AnimRow *row) {
-    void *joint = First(row->joint);
-    void *material = First(row->material);
-    void *shape = First(row->shape);
+    void *joint = FirstAnimation(row->joint);
+    void *material = FirstAnimation(row->material);
+    void *shape = FirstAnimation(row->shape);
     HSD_JObjAddAnimAll(root, (struct HSD_AnimJoint *)joint, (struct HSD_MatAnimJoint *)material,
                        (struct HSD_ShapeAnimJoint *)shape);
 }
 
-static inline void RequestJoints(HSD_JObj **table, int count, float frame) {
+static void RequestJoints(HSD_JObj **table, int count, float frame) {
     for (int index = 0; index < count; ++index) {
         HSD_JObjReqAnimByFlags(table[index], 0x7FF, frame);
     }
 }
 
-static inline void RequestJoints(clNormal3D *self, float frame) {
+static void RequestJoints(clNormal3D *self, float frame) {
     HSD_JObj **table = self->table;
     int count = self->count;
     if (table) RequestJoints(table, count, frame);
 }
 
-static inline int HasDObjList(HSD_JObj *joint) {
+static int HasDObjList(HSD_JObj *joint) {
     if (joint->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0;
     return 1;
 }
 
-static inline void AnimateJoint(HSD_JObj *joint) {
+static void AnimateJoint(HSD_JObj *joint) {
     if (joint != 0) {
         HSD_AObjInterpretAnim(joint->aobj, joint, joint->class_info->animate);
         if (HasDObjList(joint)) HSD_DObjAnimAll(joint->dobj);
     }
 }
 
-static inline void AnimateJoints(HSD_JObj **table, int count) {
+static void AnimateJoints(HSD_JObj **table, int count) {
     if (table != 0) {
         for (int index = 0; index < count; ++index) {
             AnimateJoint(table[index]);
@@ -349,7 +341,7 @@ static inline void AnimateJoints(HSD_JObj **table, int count) {
     }
 }
 
-static inline void AnimateJoints(clNormal3D *self) {
+static void AnimateJoints(clNormal3D *self) {
     int count;
     HSD_JObj **table;
     table = self->table;
@@ -372,7 +364,7 @@ int clNormal3D::SetAnimLoop(float frame,
     unsigned char updated = 0;
     if (source == 0) {
         if (frame >= 0.0f) this->frame = frame;
-        if (First(this->row->joint) || First(this->row->material) || First(this->row->shape)) {
+        if (FirstAnimation(this->row->joint) || FirstAnimation(this->row->material) || FirstAnimation(this->row->shape)) {
             {
                 ScopedTimer timer(METRIC_YAMANA);
                 Attach(this->row);
@@ -386,7 +378,7 @@ int clNormal3D::SetAnimLoop(float frame,
         }
     } else {
         if (frame >= 0.0f) source->frame = frame;
-        if (First(source->row->joint) || First(source->row->material) || First(source->row->shape)) {
+        if (FirstAnimation(source->row->joint) || FirstAnimation(source->row->material) || FirstAnimation(source->row->shape)) {
             {
                 ScopedTimer timer(METRIC_YAMANA);
                 Attach(source->row);
@@ -424,7 +416,7 @@ inline void clNormal3D::RestoreRotations() {
     }
 }
 
-static inline void ConvertRotation(HSD_JObj *joint) {
+static void ConvertRotation(HSD_JObj *joint) {
     if (joint) {
         Vec angles;
         Quat rotation;
@@ -506,7 +498,7 @@ int clNormal3D::Exec()
         if (0.0f < this->endFrame && this->endFrame < this->frame) this->frame=this->loopFrame;
     }
     AnimRow *row=this->row;
-    if (!First(row->joint) && !First(row->material) && !First(row->shape)) return 1;
+    if (!FirstAnimation(row->joint) && !FirstAnimation(row->material) && !FirstAnimation(row->shape)) return 1;
     if (!this->quatRotations) {
         { ScopedTimer timer(METRIC_MIYAZAKI); RequestJoints(this, this->frame); }
         { ScopedTimer timer(METRIC_MIYOSHI); AnimateJoints(this); }

@@ -33,6 +33,31 @@ class clRankLog;
 #include "game/CardFieldTags.h"
 }
 
+/* .sdata2 0x806DA080..0x806DA120: the default player names that card2.cpp's
+ * g_defaultPlayerNames points at, the card field tags (CardFieldTags.h, read here
+ * and in card2.cpp) and the app code. */
+extern const char g_defaultNameMario[8] = "まりお";
+extern const char g_defaultNameLuigi[8] = "るいじ";
+extern const char g_defaultNameWario[8] = "わりお";
+extern const char g_defaultNamePeach[8] = "ぴーち";
+extern const char g_defaultNameKoopa[8] = "くっぱ";
+extern const char g_defaultNameDk[8] = "ｄｋ";
+extern const char g_defaultNamePac[8] = "ｐａｃ";
+extern const char g_defaultNameRed[8] = "ｒｅｄ";
+extern const char g_cardTagVersion[] = "VERSION";
+extern const char g_cardTagCountry[] = "COUNTRY";
+extern const char g_cardTagRemain[] = "REMAIN";
+extern const char g_cardTagUpdate[] = "UPDATE";
+extern const char g_cardTagName[] = "NAME";
+extern const char g_cardTagTitle[] = "TITLE";
+extern const char g_cardTagVolume[] = "VOLUME";
+extern const char g_cardTagWins[] = "WINS";
+extern const char g_cardTagLose[] = "LOSE";
+extern const char g_cardTagMissGp[] = "MISS-GP";
+extern const signed char g_cardAppCode[] = "MKA";
+extern const char g_cardAppCodeCharFormat[3] = "%c";
+extern const char g_cardAppCodeEnd[2] = "\n";
+
 inline unsigned char PlayerData::AllCupsCleared(int cc) {
     unsigned char ok = 1;
     for (int cup = CUP_MR; cup <= CUP_DN; cup++) {

@@ -75,12 +75,6 @@ RainScreen::~RainScreen() {
     }
 }
 
-static inline void *GetMObj(HSD_DObj *h) {
-    if (h != 0) {
-        return h->mobj;
-    }
-    return 0;
-}
 
 /* Update: puts the overlay on the camera's view axis at the
  * distance of the first rain layer, sizes it to the view and scrolls the drops. */
@@ -100,7 +94,7 @@ void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     this->pos.z = layer->depth;
     PSMTXMultVec(inv, &this->pos, &this->pos);
     this->scale = frustum->left.z * -layer->depth / frustum->left.x / 5.0f;
-    TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)GetMObj(this->dobjs[0])), layer->u, layer->v);
+    TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)HSD_DObjGetMObj(this->dobjs[0])), layer->u, layer->v);
 }
 
 /* Draw: draws the rain overlay at its place and size, one pass per drop

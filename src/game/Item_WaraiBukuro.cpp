@@ -329,7 +329,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
 }
 
-static inline float LerpF(float a, float b, float t) {
+static float LerpF(float a, float b, float t) {
     b = t * b;
     t = 1.0f - t;
     t = a * t + b;
@@ -361,7 +361,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     int mode;
     float y0;
     float t;
-    float m0;
+    float startMag;
     float mag;
 
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
@@ -409,11 +409,11 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         case WARAI_SLIDE_HOME:
             t = w->t;
             w->offset.y = w->offset.y * (1.0f - t) + home.y * t;
-            m0 = Vec3_HorizontalMagnitude(&w->offset);
+            startMag = Vec3_HorizontalMagnitude(&w->offset);
             t = w->t;
-            mag = m0 * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
-            if (m0) {
-                Vec3_ScaleXZ(&w->offset, &w->offset, (1.0f / m0) * mag);
+            mag = startMag * (1.0f - t) + t * Vec3_HorizontalMagnitude(&home);
+            if (startMag) {
+                Vec3_ScaleXZ(&w->offset, &w->offset, (1.0f / startMag) * mag);
             } else {
                 Vec3_Set(&w->offset, 0.0f, w->offset.y, mag);
             }

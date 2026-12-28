@@ -132,7 +132,7 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds) {
     }
 }
 
-static inline void PlayStats_Count(unsigned int *counter) {
+static void PlayStats_Count(unsigned int *counter) {
     if (++*counter > PLAYSTATS_MAX) {
         *counter = PLAYSTATS_MAX;
     }
@@ -304,7 +304,7 @@ void PlayStats_IncVsPeerCount() {
     }
 }
 
-static inline void PlayStats_Count6(unsigned int *counter) {
+static void PlayStats_Count6(unsigned int *counter) {
     if (++*counter > PLAYSTATS_MAX6) {
         *counter = PLAYSTATS_MAX6;
     }

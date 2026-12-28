@@ -19,10 +19,6 @@ typedef struct BiribiriObstacles {
 
     void Update();
 } BiribiriObstacles;
-#include "game/types/HSD_ClassInfo.h"
-/* The course light (HSD_LObj), seen as its class pointer and reference count. */
-typedef struct HSD_LObj {
-    HSD_ClassInfo *info;
-    unsigned short references;
-} BiribiriLight;
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 #endif

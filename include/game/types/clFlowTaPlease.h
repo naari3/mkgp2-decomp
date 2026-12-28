@@ -25,5 +25,7 @@ struct clFlowTaPlease : clFlowProcess {
     clFlowTaPlease();
     void SetTrackLabels(unsigned int round, int cup);
     void UpdateFade();
+
+    float FadeRatio();
 };
 #endif

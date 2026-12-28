@@ -113,7 +113,7 @@ static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
     Item_Pooka_Burst(self, sub);
 }
 
-static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
+static void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
     sub->u14.size += 0.3f;
     if (5.0f < sub->u14.size) {
         sub->u14.size = 5.0f;
@@ -122,7 +122,7 @@ static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *
     self->scale = *k * sub->u14.size;
 }
 
-static inline void Item_CheckOpenAnim(ItemObject *self) {
+static void Item_CheckOpenAnim(ItemObject *self) {
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 2);
     }

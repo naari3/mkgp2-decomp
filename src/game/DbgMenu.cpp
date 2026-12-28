@@ -299,7 +299,7 @@ inline void PaletteSet::NextColor() {
     }
 }
 
-static inline void LoadPaletteSet(PaletteSet &set, const char *name) {
+static void LoadPaletteSet(PaletteSet &set, const char *name) {
     TEXLoadPalette_Retry(&set.pal, name);
     if (set.pal != 0) {
         int i, rgbOffset, ciOffset;
@@ -411,7 +411,7 @@ public:
     }
 };
 
-static inline void SetupRaceDefaults() {
+static void SetupRaceDefaults() {
     SetTimerModeEnabled(1);
     g_gameMode = GAMEMODE_GP;
     g_ccClass = CCCLASS_50;
@@ -502,7 +502,7 @@ public:
 
 /* The 2D state of SpriteHandle_Begin2D (640x480 orthographic, no depth
  * test) for the scenes that draw quads by hand. */
-static inline void DbgScene_Setup2D() {
+static void DbgScene_Setup2D() {
     float proj[4][4];
     float view[3][4];
     Vec eye;
@@ -545,7 +545,7 @@ inline void Particle::ResetParticle(AnimEntry *anim) {
 
 /* Takes a free g_dbgParticles entry playing anim; returns its handle
  * (index + 1) or 0. */
-static inline int Particle_Spawn(AnimEntry *anim) {
+static int Particle_Spawn(AnimEntry *anim) {
     Particle *e;
     int i;
 
@@ -564,14 +564,14 @@ static inline int Particle_Spawn(AnimEntry *anim) {
     return 0;
 }
 
-static inline void Particle_SetPos(int h, float x, float y) {
+static void Particle_SetPos(int h, float x, float y) {
     if (h != 0) {
         g_dbgParticles[h - 1].x = x;
         g_dbgParticles[h - 1].y = y;
     }
 }
 
-static inline void Particle_SetState(int h, char state) {
+static void Particle_SetState(int h, char state) {
     if (h != 0) {
         g_dbgParticleUsed[h - 1] = state;
     }
@@ -579,7 +579,7 @@ static inline void Particle_SetState(int h, char state) {
 
 /* Steps every particle's animation, makes its sprite handle once it has a
  * resource id and frees the ones in state 2 whose animation ended. */
-static inline void Particle_UpdatePool() {
+static void Particle_UpdatePool() {
     int i;
     for (i = 0; i < 500; i++) {
         char *state = &g_dbgParticleUsed[i];
@@ -602,7 +602,7 @@ static inline void Particle_UpdatePool() {
     }
 }
 
-static inline void ResetParticlePool() {
+static void ResetParticlePool() {
     int i;
     for (i = 0; i < 500; i++) {
         g_dbgParticles[i].ResetParticle(0);
@@ -611,7 +611,7 @@ static inline void ResetParticlePool() {
     }
 }
 
-static inline void Vtx(float *p, float *t) {
+static void Vtx(float *p, float *t) {
     GXFIFO.f32 = p[0];
     GXFIFO.f32 = p[1];
     GXFIFO.u8 = 0xFF;
@@ -624,7 +624,7 @@ static inline void Vtx(float *p, float *t) {
     GXFIFO.f32 = t[1];
 }
 
-static inline void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
+static void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
     Vec3_Set(v, 0.0f, 0.0f, d);
     Vec2_RotateX(v, v, self->pitch);
     Vec2_RotateY(v, v, self->yaw);
@@ -657,7 +657,7 @@ inline int clHidaka_test02::Zoom(int changed) {
     return changed;
 }
 
-static inline void QuadVtx(float x, float y, float u, float v) {
+static void QuadVtx(float x, float y, float u, float v) {
     GXFIFO.f32 = x;
     GXFIFO.f32 = y;
     GXFIFO.u8 = 0xFF;

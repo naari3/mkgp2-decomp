@@ -480,7 +480,7 @@ inline unsigned char BlackShell::IsFlying() {
     return 0;
 }
 
-static inline int CoinHitIsNear(int hit) {
+static int CoinHitIsNear(int hit) {
     unsigned char near = 1;
     if (!(hit == 0 || hit == 1)) {
         near = 0;
@@ -645,7 +645,8 @@ inline void BlackShell::UpdateRolling() {
     }
 }
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 
 inline BossKoopa::~BossKoopa() {
     int i;
@@ -728,7 +729,7 @@ inline BlackShell::~BlackShell() {
  * headers and get .text sections of their own behind this file's.
  *
  * The coins' Draw comes in front of clCGameKP::DrawRace in the tables: see
- * clCGameKP_DrawDefeat at the end of the file (ASSUMED, dropped by the
+ * clCGameKP::DrawDefeat at the end of the file (ASSUMED, dropped by the
  * linker). No order file is needed. */
 void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     this->cmd = 0;
@@ -939,7 +940,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         delete coinVObj;
     }
     if (lights != 0) {
-        ObjUnref(lights);
+        HsdRef_Unref(lights);
     }
     delete env;
     delete hud;
@@ -1240,7 +1241,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     Vec at;
     Vec shellPos;
     Vec coinPos;
-    float tmp[3][4];
+    float stepMtx[3][4];
     float spawnMtx[3][4];
     float steer;
     float accel;
@@ -1249,7 +1250,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     unsigned char busy;
     unsigned char hitFlame;
     int hit;
-    int n;
+    int debrisCount;
     int coins;
     CoinTable *divisor;
     int dir;
@@ -1430,10 +1431,10 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         }
 
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
-        PSMTXRotRad(tmp, 'Y', 0.017453292f * (180.0f + yaw));
-        PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
-        PSMTXTrans(tmp, pos.x, pos.y, pos.z);
-        PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
+        PSMTXRotRad(stepMtx, 'Y', 0.017453292f * (180.0f + yaw));
+        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
+        PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
+        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
 
         koopa->UpdateAnim();
         fb = koopa->fireball;
@@ -1493,10 +1494,10 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         scene->SetInterest(&at);
     } else if (defeated == 0) {
         PSMTXScale(me->kartMtx, 1.0f, 1.0f, 1.0f);
-        PSMTXRotRad(tmp, 'Y', 3.1415927f);
-        PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
-        PSMTXTrans(tmp, pos.x, pos.y, pos.z);
-        PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
+        PSMTXRotRad(stepMtx, 'Y', 3.1415927f);
+        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
+        PSMTXTrans(stepMtx, pos.x, pos.y, pos.z);
+        PSMTXConcat(stepMtx, me->kartMtx, me->kartMtx);
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         visual->Tick(GetDisplayBufferIndex());
         playerKart->Update(0.0f);
@@ -1546,11 +1547,11 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     if (demoMode != 0) {
         if (demoFrame == 0) {
             coins = 0;
-            n = debris->CountActive();
+            debrisCount = debris->CountActive();
             divisor = NokoNokoChallenge_GetCoinDivisor();
             if (divisor != 0) {
-                if (n > 0 && n <= 4) {
-                    coins = divisor->byCount[n - 1];
+                if (debrisCount > 0 && debrisCount <= 4) {
+                    coins = divisor->byCount[debrisCount - 1];
                 } else {
                     coins = 0;
                 }
@@ -1684,15 +1685,15 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
  * of this file was generated first and named the coins' Draw, and it is not
  * in the image. Only that much is known; the body is the defeat scene's draw
  * as Draw() has it. */
-extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
-    if (self->defeatDemo->scene->Ready() == 1) {
+void clCGameKP::DrawDefeat() {
+    if (defeatDemo->scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         SceneLights_SelectNearest();
-        self->defeatDemo->scene->DebugFlush();
+        defeatDemo->scene->DebugFlush();
         SceneFog_Apply();
-        self->demoVfx->Draw();
-        self->particles->Draw();
+        demoVfx->Draw();
+        particles->Draw();
         DrawManager_FlushFrame();
-        self->defeatDemo->scene->Render();
+        defeatDemo->scene->Render();
     }
 }

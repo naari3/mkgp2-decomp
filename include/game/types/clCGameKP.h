@@ -52,5 +52,7 @@ struct clCGameKP : clCGame {
     float skycloudAngle;        /* 0xBC */
     clCGameKPCoin *particles;   /* 0xC0 */
     clCGameKP();
+
+    void DrawDefeat();
 };
 #endif /* GAME_TYPES_CLCGAMEKP_H */

@@ -90,7 +90,7 @@ void ItemObject_Tick_Dossun(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-static inline float Dossun_ClampPitch(float p) {
+static float Dossun_ClampPitch(float p) {
     if (0.17453289f < FAbs_FloatAsDouble(p)) {
         p = 0.17453289f * (p / FAbs_FloatAsDouble(p));
     }

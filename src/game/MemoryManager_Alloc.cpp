@@ -34,7 +34,7 @@ int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs 
 
 }
 
-static inline void MemoryManager_CheckReady(void) {
+static void MemoryManager_CheckReady(void) {
     char buf[0x200];
     if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, "memory manager no init\n");

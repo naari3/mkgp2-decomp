@@ -35,7 +35,7 @@ inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
         this->subState = clMnCardT01::SAVE_WAIT_POPUP;
     }
 }
-static inline void UpdateKart(FlowPanel *kart) {
+static void UpdateKart(FlowPanel *kart) {
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     kart->Update(input->dir != 0);
 }
@@ -46,7 +46,7 @@ extern "C" {
 #include "game/CreditReady.h"
 }
 /* 1 when the card can be bought now: free play, or enough coins are in. */
-static inline unsigned char CardCreditReady() {
+static unsigned char CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {
         return 1;
     }

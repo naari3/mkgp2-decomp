@@ -337,7 +337,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     float dist;
     float yaw;
     float d;
-    float p0;
+    float groundPitch;
     ItemEffectBus *bus;
 
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
@@ -418,8 +418,8 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                     }
                     Vec3_Copy(&tmpv, &probe);
                     tmpv.y = gy;
-                    p0 = Vec3_PitchTo(&self->position, &tmpv);
-                    self->rotation.x += Vec3_PitchTo(&self->position, &probe) - p0;
+                    groundPitch = Vec3_PitchTo(&self->position, &tmpv);
+                    self->rotation.x += Vec3_PitchTo(&self->position, &probe) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
                         DrawEffect_ItemHitOriented_Spawn(tmpv, self->velocity, 2);
                         w->timers[1] = 3;
@@ -523,7 +523,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float dist;
     float yaw;
     float d;
-    float p0;
+    float groundPitch;
     int i;
 
     Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
@@ -611,8 +611,8 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                     }
                     Vec3_Copy(&tmpv, &pts[1]);
                     tmpv.y = gy;
-                    p0 = Vec3_PitchTo(&self->position, &tmpv);
-                    self->rotation.x += Vec3_PitchTo(&self->position, &pts[1]) - p0;
+                    groundPitch = Vec3_PitchTo(&self->position, &tmpv);
+                    self->rotation.x += Vec3_PitchTo(&self->position, &pts[1]) - groundPitch;
                     if (0.1f < dist && w->timers[1] == 0) {
                         Vec3_Subtract_DestFirst(&diff, &w->anchor, &self->position);
                         DrawEffect_ItemHitOriented_Spawn(pts[w->sparkPoint], diff, 1);

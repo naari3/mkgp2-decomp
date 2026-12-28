@@ -130,7 +130,7 @@ extern "C" signed char ItemObject_GetGroundTypeAt(Vec position, float *height, V
 
 
 /* Item object manager: draw every active item slot and its ground shadow. */
-static inline signed char ItemGround_RenderType(Vec pos, float *height) {
+static signed char ItemGround_RenderType(Vec pos, float *height) {
     return ItemObject_GetGroundTypeAt(pos, height, 0);
 }
 
@@ -213,7 +213,7 @@ void ItemObjectManager::RenderImpl() {
 }
 
 /* Each slot is reset independently before the shared model is created. */
-static inline void ResetSlots(ItemObject *slot) {
+static void ResetSlots(ItemObject *slot) {
     int i = 0;
     do {
         memset(slot, 0, sizeof(*slot));
@@ -269,11 +269,11 @@ extern "C" void ItemObject_FreeToPool(ItemObject *item) {
     }
 }
 
-static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
+static ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
 }
 
-static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
+static ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
     if (id == 0x10E || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == 0x10E)) {
@@ -286,7 +286,7 @@ static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
 
 /* Creates an item of id (an alias id becomes its source item, the item
  * marked as aliased), keeping aliasKind. */
-static inline ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
+static ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
     ItemObject *obj;
     signed char found;
 

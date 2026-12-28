@@ -142,7 +142,7 @@ extern "C" {
 #include "game/types/RaceHud_support.h"
 #include "game/RoundResult.h"
 
-static inline int TimeRank(float d) {
+static int TimeRank(float d) {
     if (d < 0.0f) {
         return 0;
     }
@@ -155,9 +155,7 @@ static inline int TimeRank(float d) {
     return 3;
 }
 
-static inline int CourseClearIndex(int course, int reverse, int isLong) { return isLong + course * 4 + reverse * 2; }
-
-static inline unsigned char IsCourseCleared(int index) { return (&g_playerData.completed[1][0][0])[index]; }
+static int CourseClearIndex(int course, int reverse, int isLong) { return isLong + course * 4 + reverse * 2; }
 
 } /* extern "C" */
 
@@ -268,7 +266,7 @@ int CalcEarnedCoins(void) {
         }
         g_taTimeBonus = kTaTimeBonus150cc[k];
         if (!RoundResult_GetInstance()->firstClear) {
-            if (IsCourseCleared(CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)) == 1) {
+            if ((&g_playerData.completed[1][0][0])[CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)] == 1) {
                 g_taExtraBonus = RankSlot_GetByIndex(0)->localPlayer ? kPerfectBonus[cc] : 0;
             }
         }

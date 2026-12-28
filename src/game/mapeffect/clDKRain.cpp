@@ -29,7 +29,7 @@ extern "C" {
 
 }
 
-static inline DObj16A *NextDObj(DObj16A *d) {
+static DObj16A *NextDObj(DObj16A *d) {
     return d ? d->next : 0;
 }
 clDKRain::clDKRain() {

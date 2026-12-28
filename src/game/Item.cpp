@@ -77,7 +77,7 @@ extern "C" {
 
 #include "game/types/VfxSlot.h"
 
-static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
+static float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {
     Vec targetPosition;
     Mtx44_GetTranslation_RowMajor(&targetPosition,
@@ -87,7 +87,7 @@ static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver
 
 /* The kart (not owner) nearest in angle to currentYaw within 45 degrees
  * and 300 units of scanOrigin, or 0. */
-static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
+static KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
     KartDriver *bestDriver;
     int index;
@@ -169,7 +169,7 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
 }
 
 /* The kart the item touched (its hit-registry slot), or 0. */
-static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
+static KartDriver *ItemHit_GetContactKart(ItemObject *self)
 {
     ItemWorkCommon *w;
     int slot;
@@ -189,7 +189,7 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 }
 
 /* ---- ItemCollision_Check ---- */
-static inline int ItemCollision_IsContactActive(ItemObject *self)
+static int ItemCollision_IsContactActive(ItemObject *self)
 {
     ItemWorkCommon *w;
     int slot;
@@ -256,7 +256,7 @@ inline void ItemObject::LogDefeat(int team) {
 
 /* Kart slot 0 to 3: a kart there that has reached the goal is no longer
  * hit (ItemCollision_Check). */
-static inline int ItemCollision_IsRacer(KartDriver *kart)
+static int ItemCollision_IsRacer(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
@@ -408,7 +408,7 @@ int KartDriver::GetItemCollision()
     return ITEMCOLL_HIT;
 }
 
-static inline int Kart_EffectsEnabled(KartDriver *kart)
+static int Kart_EffectsEnabled(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
@@ -419,7 +419,7 @@ static inline int Kart_EffectsEnabled(KartDriver *kart)
     return 0;
 }
 
-static inline unsigned char Kart_InFirstPersonView(KartDriver *kart)
+static unsigned char Kart_InFirstPersonView(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
@@ -623,7 +623,7 @@ int KartDriver::GetCharaIndex() const
 /* ==== flying items drawn from the kart (0x800da63c) ==== */
 /* How much a held item is scaled for each character, and how high above
  * the hand it sits. */
-static inline float Item_HeldScaleForChara(int chara)
+static float Item_HeldScaleForChara(int chara)
 {
     switch (chara) {
     case CHARA_MARIO: return 1.0f;
@@ -649,7 +649,7 @@ float KartDriver::GetHeldItemScale() const
 }
 
 /* How far above the hand joint a held item sits, by character (0.2 to 0.5). */
-static inline float Item_HeldHeightForChara(int chara)
+static float Item_HeldHeightForChara(int chara)
 {
     switch (chara) {
     case CHARA_MARIO: return 0.5f;
@@ -908,7 +908,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
 }
 
 /* Tilts vel by pitch about its own heading (returned in *yaw). */
-static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
+static void BendInYawFrame(Vec *vel, float pitch, float *yaw)
 {
     *yaw = Vec3_ToYaw(vel);
     Vec2_RotateY(vel, vel, -*yaw);
@@ -1172,7 +1172,7 @@ enum HitDriverClass {
     HITDRV_REFLECT = 3,  /* ITEMFX_HANSYA_SHIELD (the callers below do nothing) */
     HITDRV_REIKONKA = 5  /* ITEMFX_REIKONKA (the same) */
 };
-static inline int HitDriver_Classify(const KartDriver *kart)
+static int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
     if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
@@ -1433,7 +1433,7 @@ int mode, float height, float yaw, float scale)
 }
 
 /* ==== launch from the kart (0x800da1e4) ==== */
-static inline void BendLaunchVelocity(Vec *velocity, Vec position,
+static void BendLaunchVelocity(Vec *velocity, Vec position,
 float yaw, float length, float bend)
 {
     Vec probe;

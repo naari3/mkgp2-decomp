@@ -39,7 +39,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 /* The ball bursts: its cloud takes over the alias, place and owner, and
  * the ball is done. */
-static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
+static void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *o;
 
     o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);

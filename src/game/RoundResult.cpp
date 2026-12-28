@@ -47,7 +47,7 @@ extern "C" void RoundResult_Destroy(void) {
 /* Whether the round result screen follows: in GP after winning one of the
  * first three rounds of a cup, or for a challenge cup not yet completed once
  * its race is over; in versus after winning. */
-static inline bool ShouldShowResult() {
+static bool ShouldShowResult() {
     PlayerData *pd = &g_playerData;
     int mode = g_gameMode;
     int cup = g_cupId;

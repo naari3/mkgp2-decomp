@@ -154,7 +154,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
     }
 }
 
-static inline void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float len) {
+static void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float len) {
     Vec3_Scale((1.0f / d) * len, out, v);
 }
 

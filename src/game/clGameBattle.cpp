@@ -502,7 +502,7 @@ clGameBattle::~clGameBattle() {
         delete this->environment;
         ProcessSystemTick("car shadow free!");
         if (g_vsShadowLight) {
-            Release((RefObject162 *)g_vsShadowLight);
+            HsdRef_Unref(g_vsShadowLight);
             g_vsShadowLight = 0;
         }
         ItemObjectManager_Reset();
@@ -577,7 +577,7 @@ class clItemBoxManager;
 }
 
 /* both sides seed their random streams from the byte the host sent */
-static inline void VsSeedRandom(void)
+static void VsSeedRandom(void)
 {
     memset(g_vsRandSeed, 0, 4);
     HSD_RandSeedPtr = (unsigned long *)g_vsRandSeed;

@@ -55,7 +55,7 @@ clDNStartCamera::~clDNStartCamera() {
 
 /* One camera flash: fires at its joint after a random wait (under 60
  * frames); while the press area is hidden it waits a full second instead. */
-static inline void UpdateFlash(clDNStartCamera *self, int i) {
+static void UpdateFlash(clDNStartCamera *self, int i) {
     FlashPart *fp = &self->flashes[i].fp;
     if (!fp->active) {
         if (--self->flashes[i].timer > 0) {

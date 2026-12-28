@@ -135,11 +135,11 @@ G2DCachedDraw g_g2dCachedDraw;
  * with the dolphin/gx inlines clSprite::Draw takes its float registers in
  * another order (tried 2026-12-27). Colours and texture coordinates use the
  * GX inlines. */
-static inline void FifoPosition2(float x, float y) {
+static void FifoPosition2(float x, float y) {
     *(volatile float *)0xCC008000 = x;
     *(volatile float *)0xCC008000 = y;
 }
-static inline void FifoPosition3(float x, float y, float z) {
+static void FifoPosition3(float x, float y, float z) {
     FifoPosition2(x, y);
     *(volatile float *)0xCC008000 = z;
 }
@@ -216,7 +216,7 @@ struct RotatedQuad {
     ~RotatedQuad() {}
 };
 
-static inline void FifoPositionAtDepth(float x, float y, const G2DDrawDesc *description) {
+static void FifoPositionAtDepth(float x, float y, const G2DDrawDesc *description) {
     float z = description->z;
     FifoPosition3(x, y, z);
 }

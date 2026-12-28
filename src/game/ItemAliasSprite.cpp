@@ -210,7 +210,7 @@ int Item_GetCategory(int idx) {
 
 /* The icon sprite of item, through its alias source; alias gets the alias
  * flag (0 for item 0). Ids outside 0-0x146 give the last descriptor's icon. */
-static inline int ResolveItem(int item, signed char *alias) {
+static int ResolveItem(int item, signed char *alias) {
     if (alias) {
         *alias = 0;
     }

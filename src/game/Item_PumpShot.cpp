@@ -166,8 +166,8 @@ void Item_Tick_Pump(ItemObject *self) {
 /* The pump in the driver's hand: shows it when the driver uses it
  * (launch 1) and goes on to mounting, or drops it (launch 2). */
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
-    float m0[4][4];
-    float m1[4][4];
+    float rotMtx[4][4];
+    float spriteMtx[4][4];
     ItemObject *o;
 
     switch (self->subStep) {
@@ -195,11 +195,11 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     } else {
         self->sprite.animated = 1;
     }
-    Matrix4_Identity(m0);
-    Matrix4_PreMultiplyRotY(1.570796f, m0, m0);
-    Mtx_TransposeToMtx44(m1, self->sprite.matrix);
-    Matrix4_Multiply(m1, m0, m1);
-    Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
+    Matrix4_Identity(rotMtx);
+    Matrix4_PreMultiplyRotY(1.570796f, rotMtx, rotMtx);
+    Mtx_TransposeToMtx44(spriteMtx, self->sprite.matrix);
+    Matrix4_Multiply(spriteMtx, rotMtx, spriteMtx);
+    Mtx_TransposeFromMtx44(self->sprite.matrix, spriteMtx);
     self->sprite.TickAnim();
     if (sub->child) {
         Mtx_Copy(sub->child->sprite.matrix, self->sprite.matrix);
@@ -224,7 +224,7 @@ inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
 }
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
-static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
+static void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *b) {
     a->SetSpeed(0.0f);
     b->SetSpeed(0.0f);
     a->SetEnabledTimers(self->sprite.frame);

@@ -177,7 +177,7 @@ extern "C" int HeapStats_DumpForTag(const char *tag, int previous)
     return 0;
 }
 
-static inline unsigned char BootState_IsDue(void)
+static unsigned char BootState_IsDue(void)
 {
     BootTimer *timer = g_bootTimer;
     if ((float)OSTicksToMicroseconds(OSGetTick() - timer->lastTick) / 1000000.0f >= SAFE) {

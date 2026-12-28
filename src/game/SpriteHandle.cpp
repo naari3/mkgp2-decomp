@@ -357,7 +357,7 @@ void ResCtrl::Clear() {
     Reset();
 }
 
-static inline void SortPair(float &a, float &b) {
+static void SortPair(float &a, float &b) {
     if (a > b) {
         float t = a;
         a = b;
@@ -607,7 +607,7 @@ extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
     }
 }
 
-static inline ResourceSlot *FindSlot(int group)
+static ResourceSlot *FindSlot(int group)
 {
     int i;
     for (i = 0; i < 600; i++) {
@@ -629,10 +629,6 @@ inline SpriteNode *SpriteList::Alloc() {
     live.Append(n);
     count++;
     return n;
-}
-
-static inline int MakeHandleId(int type, int idx) {
-    return type * 500 + idx + 1;
 }
 
 /* Makes a sprite handle on layer type from this description, loading the
@@ -821,7 +817,7 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         h->UpdateCull();
     }
     h->dirty = 0;
-    return MakeHandleId(type, index);
+    return type * 500 + index + 1;
 }
 
 unsigned char ResCtrl::DrawOnce(int layer) {
@@ -843,7 +839,7 @@ extern "C" void SpriteHandle_DrawAllLayersThunk1(void) {
 }
 
 /* Puts back the GX state the 2D pass changed and the one saved before it. */
-static inline void SpriteHandle_End2D(void) {
+static void SpriteHandle_End2D(void) {
     GXSetChanCtrl(GX_COLOR0A0, GX_TRUE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(GX_TRUE);
@@ -885,7 +881,7 @@ extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
 extern "C" void SpriteHandle_TeardownHook(void) {
 }
 
-static inline SpriteHandle *GetHandle(int h) {
+static SpriteHandle *GetHandle(int h) {
     return &g_SpriteHandlePool[(h - 1) % 500];
 }
 

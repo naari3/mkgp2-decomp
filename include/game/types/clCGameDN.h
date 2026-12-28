@@ -56,6 +56,7 @@ struct GoalLine {
     Vec normal;
     Vec dir;
     GoalLine(const GoalLinePair *pair);
+    unsigned char IsInFront(float (*mtx)[4]);
 };
 
 /* Slow motion while the kart is in the air: running is set for the jump,
@@ -75,7 +76,12 @@ struct JumpGauge {
     void Update(clCarObject *car);
 };
 
-struct GridSlot { int age; float x,y; int pad; };
+struct GridSlot {
+    int age;
+    float x, y;
+    int pad;
+    void Tick(float rise);
+};
 
 struct GridCell {
     float x,y,rot,alpha;
@@ -145,6 +151,8 @@ struct clCGameDN : clCGame {
     void UpdateGameplay();
     void PredictLanding();
     unsigned char IsLeaving();
+
+    unsigned char AddDistance();
 };
 
 #endif /* GAME_TYPES_CLCGAMEDN_H */

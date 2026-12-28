@@ -114,7 +114,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-static inline void SpawnDebris(ItemObject *self) {
+static void SpawnDebris(ItemObject *self) {
     DrawEffect *e = DrawEffect_SpawnDirect(DebrisArray_Update);
     Vec3_Copy(&e->pos, &self->position);
     Vec3_Copy(&e->vel, &self->velocity);

@@ -260,6 +260,9 @@ void clRsContinueTaskBT::Select() {
     creditReady = ready;
     return;
 
+/* Paid and confirmed: two places jump here, and the block comes once,
+ * after the return, as in RsContinue00 (where writing it in place of the
+ * goto was tried and moves the block). */
 confirmed_:
     cursor = 0;
     detail->Choose(0, 1);

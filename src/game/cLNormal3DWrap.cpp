@@ -204,7 +204,7 @@ cLNormal3DWrap_Slot::~cLNormal3DWrap_Slot() {
     Deactivate();
 }
 
-static inline const char *EffectArchiveForHandle(int index) {
+static const char *EffectArchiveForHandle(int index) {
 #ifndef __MWERKS__
     /* The final unused handle reads the zero following the 152 archive rows
      * in the GameCube image (g_dbgPaletteColors[0]). */

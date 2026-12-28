@@ -74,7 +74,7 @@ inline void MediaRequest::CopyFrom(const MediaRequest *src) {
 }
 
 /* Takes the next media request from the queue and runs it. */
-static inline void AcLib_RunMediaRequest(void) {
+static void AcLib_RunMediaRequest(void) {
     if (g_mediaRequestSlot.req.state == 0) {
         MediaRequest *req = AmCoin_PopEvent();
         if (req == 0) {
@@ -130,7 +130,7 @@ extern "C" int AcLib_Update(void) {
 }
 
 /* acLib JVS coin and service input polling. */
-static inline void ReadCoinPulse(unsigned int service, unsigned int *counts, int channel, unsigned int &pressed) {
+static void ReadCoinPulse(unsigned int service, unsigned int *counts, int channel, unsigned int &pressed) {
     unsigned int mask = 1u << channel;
     if (!(service & mask)) {
         if (counts[channel] != 0) {

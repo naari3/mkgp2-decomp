@@ -75,10 +75,6 @@ static const int optionThresholds[17] = {
     100,
 };
 
-static inline InputPlayer *player0(void) {
-    return GetInputManager()->GetPlayer(0);
-}
-
 inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y, float alpha) {
     switch (page) {
     case clCSSceneCardBrowse::PAGE_BASIC:
@@ -99,22 +95,18 @@ inline void clCSSceneCardBrowse::DrawPage(int page, int layer, float x, float y,
     }
 }
 
-static inline void DrawSpriteScaled(int layer, int id, float x, float y, float scale, float alpha) {
-    Draw2D_SpriteScaledAlpha(layer, x, y, scale, scale, alpha, id, 0);
-}
-
-static inline void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
+static void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
     int i;
     for (i = 0; i < 3; i++) {
         Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + RES_GFONT64_DIGIT_0, 0);
     }
 }
 
-static inline int Item_IsSpecial(int id) {
+static int Item_IsSpecial(int id) {
     return id >= 0x9f;
 }
 
-static inline unsigned int Item_NameSprite(int n) {
+static unsigned int Item_NameSprite(int n) {
     int r;
     if (n < 0) {
         r = -1;
@@ -136,7 +128,7 @@ clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 }
 
 /* A count's hundreds, tens and ones. */
-static inline void SplitDigits3(signed char *digits, const unsigned short &count) {
+static void SplitDigits3(signed char *digits, const unsigned short &count) {
     digits[0] = (int)count / 100;
     digits[1] = ((int)count - digits[0] * 100) / 10;
     digits[2] = (int)count - digits[0] * 100 - digits[1] * 10;
@@ -759,13 +751,13 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
     for (i = 0; i < 4; i++) {
         px = 60.0f + (120.0f * (float)i + (80.0f + x));
         by = 238.0f + y;
-        DrawSpriteScaled(layer, 0x7db, px, by, 0.85f, alpha);
+        Draw2D_SpriteScaledAlpha(layer, px, by, 0.85f, 0.85f, alpha, 0x7db, 0);
         if (this->time[i] > 0.0f) {
             Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
             Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
-            DrawSpriteScaled(layer, this->course[i] + 0x76c, px - 1.0f, by - 15.0f, 0.5f, alpha);
+            Draw2D_SpriteScaledAlpha(layer, px - 1.0f, by - 15.0f, 0.5f, 0.5f, alpha, this->course[i] + 0x76c, 0);
             if (this->kind[i] == 2) {
-                DrawSpriteScaled(layer, 0x7b0, 30.0f + px, by - 5.0f, 0.4f, alpha);
+                Draw2D_SpriteScaledAlpha(layer, 30.0f + px, by - 5.0f, 0.4f, 0.4f, alpha, 0x7b0, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha,
                                0x7e4 + this->course[i] * 2 + this->mode[i], 0);
@@ -893,7 +885,7 @@ void clCSSceneCardBrowse::Update() {
     if (timeout != 0) {
         timeout--;
     }
-    if (player0()->GetBrake() > 0.7f) {
+    if (GetInputManager()->GetPlayer(0)->GetBrake() > 0.7f) {
         if (brakeHeld == 0) {
             brakeHeld = 1;
             brakePressed = 1;
@@ -905,12 +897,12 @@ void clCSSceneCardBrowse::Update() {
         brakePressed = 0;
     }
     if (state == STATE_BROWSE) {
-        if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(INPUT_ITEM)) {
+        if (timeout == 0 || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
             SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = STATE_LEAVE;
-        } else if (player0()->IsPressed(INPUT_CANCEL)) {
+        } else if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
             UiSE_SelectChange();
             nextPage = page + 1;
             if (nextPage >= PAGE_COUNT) {

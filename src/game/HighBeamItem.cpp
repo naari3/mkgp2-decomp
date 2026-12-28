@@ -196,7 +196,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     }
 }
 
-static inline float HighBeam_Scale(ItemObject *self) {
+static float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
@@ -209,34 +209,34 @@ static inline float HighBeam_Scale(ItemObject *self) {
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];
-    float m2[4][4];
-    float m3[4][4];
-    float m4[4][4];
-    Vec ctr;
+    float splashMtx[4][4];
+    float ringMtx[4][4];
+    float ring2Mtx[4][4];
+    Vec center;
     Vec hit;
     Vec nrm;
-    Vec d;
+    Vec step;
     Vec rel;
     Vec p;
-    Vec dd;
+    Vec ring2Offset;
     DrawEffect *e;
     int blocked;
     float dist;
     float reach;
-    float sx;
-    float t;
-    float lim;
-    float h;
-    float r;
-    float sy;
-    float gy;
-    float gy2;
+    float stretchX;
+    float reachRatio;
+    float heightLimit;
+    float height;
+    float ring2Reach;
+    float stretchZ;
+    float groundY;
+    float ring2GroundY;
 
     if (self == 0) {
         return;
     }
     Mtx_TransposeToMtx44(m, mtx);
-    Mtx44_GetTranslation_ColMajor(&ctr, m);
+    Mtx44_GetTranslation_ColMajor(&center, m);
     self->rotation.y = Mtx44_GetYawOfPosZ(m);
     self->rotation.x = Mtx44_GetPitchOfPosZ(m);
     Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
@@ -258,18 +258,18 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         e->slot.TickAnim(1);
     }
 
-    dist = Vec3_HorizontalDistance(&ctr, &self->position);
+    dist = Vec3_HorizontalDistance(&center, &self->position);
     reach = dist;
     Vec3_Copy(&hit, &self->position);
-    blocked = ItemObject_RaycastWall(ctr, self->position, &hit, &nrm);
+    blocked = ItemObject_RaycastWall(center, self->position, &hit, &nrm);
     if (blocked) {
-        Vec3_Subtract_DestFirst(&d, &self->position, &ctr);
-        Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&ctr, &hit), &d, &d);
-        Vec3_Add_DestFirst(&hit, &ctr, &d);
-        Vec3_Set(&d, 0.0f, 0.0f, -1.0f);
-        Vec2_RotateY(&d, &d, Vec3_ToYaw(&nrm));
-        Vec3_Add_DestFirst(&hit, &hit, &d);
-        reach = Vec3_HorizontalDistance(&ctr, &hit);
+        Vec3_Subtract_DestFirst(&step, &self->position, &center);
+        Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&center, &hit), &step, &step);
+        Vec3_Add_DestFirst(&hit, &center, &step);
+        Vec3_Set(&step, 0.0f, 0.0f, -1.0f);
+        Vec2_RotateY(&step, &step, Vec3_ToYaw(&nrm));
+        Vec3_Add_DestFirst(&hit, &hit, &step);
+        reach = Vec3_HorizontalDistance(&center, &hit);
     }
 
     e = w->fx[1];
@@ -289,18 +289,18 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
             if (1.0f < e->slot.alpha) {
                 e->slot.alpha = 1.0f;
             }
-            sx = 3.0f * (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
+            stretchX = 3.0f * (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.y - Vec3_ToYaw(&nrm))) /
                          1.570796f) +
                  1.0f;
-            Vec3_Subtract_DestFirst(&rel, &ctr, &e->pos);
+            Vec3_Subtract_DestFirst(&rel, &center, &e->pos);
             Vec2_RotateY(&rel, &rel, -e->rot.y);
             e->rot.z = atan2f(rel.y, rel.x);
-            Matrix4_Identity(m2);
-            Mtx44_Scale_PerAxis(m2, m2, e->scale * sx, e->scale, e->scale);
-            Matrix4_PreMultiplyRotZ(e->rot.z, m2, m2);
-            Matrix4_PreMultiplyRotY(e->rot.y, m2, m2);
-            Mtx44_Translate(m2, m2, e->pos);
-            Mtx_TransposeFromMtx44(e->slot.mtx, m2);
+            Matrix4_Identity(splashMtx);
+            Mtx44_Scale_PerAxis(splashMtx, splashMtx, e->scale * stretchX, e->scale, e->scale);
+            Matrix4_PreMultiplyRotZ(e->rot.z, splashMtx, splashMtx);
+            Matrix4_PreMultiplyRotY(e->rot.y, splashMtx, splashMtx);
+            Mtx44_Translate(splashMtx, splashMtx, e->pos);
+            Mtx_TransposeFromMtx44(e->slot.mtx, splashMtx);
             e->slot.TickAnim(1);
             e->slot.visible = 1;
         } else {
@@ -310,18 +310,18 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
     e = w->fx[2];
     if (e != 0) {
-        if (ItemObject_GetGroundTypeAt(hit, &gy, 0)) {
-            t = reach / dist;
-            lim = 5.0f * t;
-            h = hit.y - gy;
-            if (h < lim) {
+        if (ItemObject_GetGroundTypeAt(hit, &groundY, 0)) {
+            reachRatio = reach / dist;
+            heightLimit = 5.0f * reachRatio;
+            height = hit.y - groundY;
+            if (height < heightLimit) {
                 Vec3_Copy(&e->pos, &hit);
-                e->pos.y = gy;
+                e->pos.y = groundY;
                 e->rot.y = self->rotation.y;
                 e->rot.x = Item_ProbeForwardGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
                 e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
                 e->pos.y += 2.0f;
-                e->scale = t * (lim - h) / lim;
+                e->scale = reachRatio * (heightLimit - height) / heightLimit;
                 if (e->scale < 0.2f) {
                     e->scale = 0.2f;
                 }
@@ -333,21 +333,21 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                 if (1.0f < e->slot.alpha) {
                     e->slot.alpha = 1.0f;
                 }
-                sy = 3.0 * ((0.2617993298918009 -
+                stretchZ = 3.0 * ((0.2617993298918009 -
                              FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
                             0.26179933547973633) +
                      1.0;
-                if (4.0f < sy) {
-                    sy = 4.0f;
+                if (4.0f < stretchZ) {
+                    stretchZ = 4.0f;
                 }
-                Matrix4_Identity(m3);
-                Matrix4_PreMultiplyRotX(-1.570796f, m3, m3);
-                Mtx44_Scale_PerAxis(m3, m3, e->scale, e->scale, e->scale * sy);
-                Matrix4_PreMultiplyRotZ(e->rot.z, m3, m3);
-                Matrix4_PreMultiplyRotX(e->rot.x, m3, m3);
-                Matrix4_PreMultiplyRotY(e->rot.y, m3, m3);
-                Mtx44_Translate(m3, m3, e->pos);
-                Mtx_TransposeFromMtx44(e->slot.mtx, m3);
+                Matrix4_Identity(ringMtx);
+                Matrix4_PreMultiplyRotX(-1.570796f, ringMtx, ringMtx);
+                Mtx44_Scale_PerAxis(ringMtx, ringMtx, e->scale, e->scale, e->scale * stretchZ);
+                Matrix4_PreMultiplyRotZ(e->rot.z, ringMtx, ringMtx);
+                Matrix4_PreMultiplyRotX(e->rot.x, ringMtx, ringMtx);
+                Matrix4_PreMultiplyRotY(e->rot.y, ringMtx, ringMtx);
+                Mtx44_Translate(ringMtx, ringMtx, e->pos);
+                Mtx_TransposeFromMtx44(e->slot.mtx, ringMtx);
                 e->slot.visible = 1;
             } else {
                 e->slot.visible = 0;
@@ -359,50 +359,50 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
     e = w->fx[3];
     if (e != 0) {
-        r = reach - 5.0f;
-        if (0.0f < r) {
-            Vec3_Subtract_DestFirst(&dd, &hit, &ctr);
-            Vec3_ScaleXZ(&dd, &dd, (1.0f / reach) * r);
-            Vec3_Add_DestFirst(&p, &ctr, &dd);
-            if (ItemObject_GetGroundTypeAt(p, &gy2, 0)) {
-                float lim;
-                float h;
-                float t;
-                float sy;
-                t = r / dist;
-                lim = 5.0f * t;
-                h = p.y - gy2;
-                if (h < lim) {
+        ring2Reach = reach - 5.0f;
+        if (0.0f < ring2Reach) {
+            Vec3_Subtract_DestFirst(&ring2Offset, &hit, &center);
+            Vec3_ScaleXZ(&ring2Offset, &ring2Offset, (1.0f / reach) * ring2Reach);
+            Vec3_Add_DestFirst(&p, &center, &ring2Offset);
+            if (ItemObject_GetGroundTypeAt(p, &ring2GroundY, 0)) {
+                float heightLimit;
+                float height;
+                float reachRatio;
+                float stretchZ;
+                reachRatio = ring2Reach / dist;
+                heightLimit = 5.0f * reachRatio;
+                height = p.y - ring2GroundY;
+                if (height < heightLimit) {
                     Vec3_Copy(&e->pos, &p);
-                    e->pos.y = gy2;
+                    e->pos.y = ring2GroundY;
                     e->rot.y = self->rotation.y;
                     e->rot.x = Item_ProbeForwardGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
                     e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
                     e->pos.y += 2.0f;
-                    e->scale = t;
+                    e->scale = reachRatio;
                     if (e->scale < 0.2f) {
                         e->scale = 0.2f;
                     }
                     e->scale *= 0.1f * self->scale;
-                    e->slot.alpha = (lim - h) / lim;
+                    e->slot.alpha = (heightLimit - height) / heightLimit;
                     if (1.0f < e->slot.alpha) {
                         e->slot.alpha = 1.0f;
                     }
-                    sy = 3.0 * ((0.2617993298918009 -
+                    stretchZ = 3.0 * ((0.2617993298918009 -
                                  FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - e->rot.x))) /
                                 0.26179933547973633) +
                          1.0;
-                    if (4.0f < sy) {
-                        sy = 4.0f;
+                    if (4.0f < stretchZ) {
+                        stretchZ = 4.0f;
                     }
-                    Matrix4_Identity(m4);
-                    Matrix4_PreMultiplyRotX(-1.570796f, m4, m4);
-                    Mtx44_Scale_PerAxis(m4, m4, e->scale, e->scale, e->scale * sy);
-                    Matrix4_PreMultiplyRotZ(e->rot.z, m4, m4);
-                    Matrix4_PreMultiplyRotX(e->rot.x, m4, m4);
-                    Matrix4_PreMultiplyRotY(e->rot.y, m4, m4);
-                    Mtx44_Translate(m4, m4, e->pos);
-                    Mtx_TransposeFromMtx44(e->slot.mtx, m4);
+                    Matrix4_Identity(ring2Mtx);
+                    Matrix4_PreMultiplyRotX(-1.570796f, ring2Mtx, ring2Mtx);
+                    Mtx44_Scale_PerAxis(ring2Mtx, ring2Mtx, e->scale, e->scale, e->scale * stretchZ);
+                    Matrix4_PreMultiplyRotZ(e->rot.z, ring2Mtx, ring2Mtx);
+                    Matrix4_PreMultiplyRotX(e->rot.x, ring2Mtx, ring2Mtx);
+                    Matrix4_PreMultiplyRotY(e->rot.y, ring2Mtx, ring2Mtx);
+                    Mtx44_Translate(ring2Mtx, ring2Mtx, e->pos);
+                    Mtx_TransposeFromMtx44(e->slot.mtx, ring2Mtx);
                     e->slot.visible = 1;
                 } else {
                     e->slot.visible = 0;

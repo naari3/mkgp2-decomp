@@ -66,6 +66,10 @@ private:
     void ResetTransfer();
     unsigned short *PeekHeader();
     void CloseSocket();
+
+public:
+    int GetPortCycle() const { return portCycle; }
+    int GetCloseCount() const { return closeCount; }
 };
 
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot

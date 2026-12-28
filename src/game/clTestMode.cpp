@@ -970,7 +970,7 @@ extern "C"{
 #include "game/Sci2Card_Status.h"
 }
 /* the error code of the card unit, for the card test and renew pages */
-static inline int CardRW_CheckError()
+static int CardRW_CheckError()
 {
     int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
@@ -1094,7 +1094,7 @@ Sprite *g_testModeSprite;
 NamCamCapture *g_cameraTestImage;
 int g_printFontSent;
 }
-static inline void DestroyImage(void)
+static void DestroyImage(void)
 {
     NamCamCapture *p = g_cameraTestImage;
     if (p != 0) {
@@ -1114,7 +1114,7 @@ extern "C"{
 
 extern int g_bootCountdownFrames;
 }
-static inline unsigned char CameraCheck_IsReady(void)
+static unsigned char CameraCheck_IsReady(void)
 {
     if (g_bootCountdownFrames == 0) {
         return 1;
@@ -1126,10 +1126,6 @@ static inline unsigned char CameraCheck_IsReady(void)
 extern "C"{
 
 #include "game/PCBCheck.h"
-}
-static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
-{
-    return pl->IsPressed(mask);
 }
 typedef struct TestPage TestPage;
 
@@ -1340,7 +1336,7 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
 }
 
 /* The next of the item button colours: both, blue alone, red alone. */
-static inline void NextItemButtonColor(TestPage *self) {
+static void NextItemButtonColor(TestPage *self) {
     BackupData *cs = self->data;
     if (cs->panel.itemButtonBlue != 0) {
         if (cs->panel.itemButtonRed != 0)
@@ -1364,7 +1360,7 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) self->cursor = 7;
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
-        if (GameSetting_Pressed(pl, INPUT_SERVICE)) {
+        if (pl->IsPressed(INPUT_SERVICE)) {
             self->blink = 0x1F;
             if (++self->cursor > 7) self->cursor = 0;
             if (self->data->options.cabinet != 1 && self->cursor == 5) ++self->cursor;
@@ -1373,7 +1369,7 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
             self->data->options.cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
             self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
-        if (GameSetting_Pressed(pl, INPUT_TEST)) {
+        if (pl->IsPressed(INPUT_TEST)) {
             if (self->cursor == 0) {
                 cs = self->data;
                 if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
@@ -1512,7 +1508,7 @@ int GameSetting_Page_EngA(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) self->cursor = 8;
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
-        if (GameSetting_Pressed(pl, INPUT_SERVICE)) {
+        if (pl->IsPressed(INPUT_SERVICE)) {
             self->blink = 0x1F;
             if (++self->cursor > 8) self->cursor = 0;
             if (self->data->options.cabinet != 1 && self->cursor == 1) ++self->cursor;
@@ -1523,7 +1519,7 @@ int GameSetting_Page_EngA(TestPage *self, int phase, int startCursor)
             self->data->options.cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
             self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
-        if (GameSetting_Pressed(pl, INPUT_TEST)) {
+        if (pl->IsPressed(INPUT_TEST)) {
             if (self->cursor == 0) {
                 cs = self->data;
                 if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
@@ -1684,7 +1680,7 @@ int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) self->cursor = 6;
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
-        if (GameSetting_Pressed(pl, INPUT_SERVICE)) {
+        if (pl->IsPressed(INPUT_SERVICE)) {
             self->blink = 0x1F;
             if (++self->cursor > 6) self->cursor = 0;
             if (self->data->options.cabinet != 1 && self->cursor == 4) ++self->cursor;
@@ -1692,7 +1688,7 @@ int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
         if (self->data->options.cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
             self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
-        if (GameSetting_Pressed(pl, INPUT_TEST)) {
+        if (pl->IsPressed(INPUT_TEST)) {
             if (self->cursor == 0) {
                 cs = self->data;
                 if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
@@ -2474,7 +2470,7 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 /* The service button moves the cursor down, from `last` back to the top. */
-static inline void StepCursor(TestPage *self, InputPlayer *input, int last) {
+static void StepCursor(TestPage *self, InputPlayer *input, int last) {
     if (input->IsPressed(INPUT_SERVICE)) {
         self->blink = 31;
         if (++self->cursor > last) self->cursor = 0;
@@ -2580,14 +2576,14 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 
 /* Entering a card test page: the cursor on the second line, no test running. */
 /* The service button moves the cursor between the two menu lines. */
-static inline void StepCardTestMenu(TestPage *self, InputPlayer *input) {
+static void StepCardTestMenu(TestPage *self, InputPlayer *input) {
     if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
         self->blink = 31;
         if (++self->sub > 1) self->sub = 0;
     }
 }
 
-static inline void ShowCardRwStatus(TestPage *self) {
+static void ShowCardRwStatus(TestPage *self) {
     if (self->text != 0) {
         unsigned char status1, status2, status3;
         Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
@@ -2596,14 +2592,14 @@ static inline void ShowCardRwStatus(TestPage *self) {
 }
 
 /* Shows the error of the card reader and goes back to the menu. */
-static inline void FailCardTest(TestPage *self) {
+static void FailCardTest(TestPage *self) {
     self->failed = 1;
     self->blink = 31;
     self->step = 0;
 }
 
 /* The cursor goes off the menu and the test takes its first step. */
-static inline void StartCardTest(TestPage *self, CardFlowStep *steps) {
+static void StartCardTest(TestPage *self, CardFlowStep *steps) {
     self->sub = 100;
     self->step = 1;
     self->blink = 0;
@@ -2611,7 +2607,7 @@ static inline void StartCardTest(TestPage *self, CardFlowStep *steps) {
     self->error = CARDRW_OK;
 }
 
-static inline void ResetCardTest(TestPage *self) {
+static void ResetCardTest(TestPage *self) {
     self->sub = 1;
     self->step = 0;
     self->tick = 0;

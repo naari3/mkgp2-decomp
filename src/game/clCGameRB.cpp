@@ -33,6 +33,7 @@
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameRB.h"
+#include "game/HsdRefInline.h"
 #include "game/types/HSD_LObj.h"
 #include "game/singleton.h"
 #include "game/CourseEnvironment.h"
@@ -773,35 +774,7 @@ clCGameRB::clCGameRB() {
     SetResourceLoadingFlag(1);
 }
 
-/* ref_DEC follows the canonical HSD object.h inline. */
-static inline int RRLightRefDec(HsdRefObj *obj) {
-    unsigned char unreferenced;
-    if ((unreferenced = (obj->ref == (unsigned short)0xFFFF))) {
-        return unreferenced;
-    }
-    return obj->ref-- == 0;
-}
-
-static inline void RRLightDelete(HsdRefObj *obj) {
-    if (obj) {
-        obj->klass->release(obj);
-        obj->klass->destroy(obj);
-    }
-}
-
-static inline void RRLightUnref(HsdRefObj *obj) {
-    if (obj && RRLightRefDec(obj)) {
-        RRLightDelete(obj);
-    }
-}
-
-static inline void RRCameraRelease(clShadow *camera) {
-    if (camera) {
-        delete camera;
-    }
-}
-
-static inline void RRDestroyRival(RIRival *rival) {
+static void RRDestroyRival(RIRival *rival) {
     if (rival) {
         if (rival->path && rival->pathSlot >= 0) {
             rival->path->ResetCursorForKart(rival->pathSlot);
@@ -831,9 +804,11 @@ clCGameRB::~clCGameRB() {
         delete car;
         RRDestroyRival(rival);
         g_raceCamera = 0;
-        RRCameraRelease(shadow);
+        if (shadow) {
+            delete shadow;
+        }
         if (lights) {
-            RRLightUnref(lights);
+            HsdRef_Unref(lights);
         }
         delete environment;
         delete hud;
@@ -846,21 +821,8 @@ clCGameRB::~clCGameRB() {
     }
 }
 
-/* The routes of a lane (g_rivalRoutes, two per lane; a warp zone moves the
- * rival on to the next).
- *
- * RRPathFollower::Update's helpers below (RR_FindNearest, RR_Direction,
- * Follow; 0x80135EFC size:0x24C with them) are inlines in the original too: the search keeps
- * `li r28,0 ... mr r29,r28` for `best = 0` / `i = 0`, and value numbering
- * only merges two `li` when the destinations are compiler temporaries, which
- * is what the locals of an inlined function are (regalloc_patterns).
- */
-static inline const RRPathRoute *RR_Routes(int lane) {
-    return g_rivalRoutes[lane];
-}
-
 /* The index of the route point nearest pos. */
-static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
+static int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     int best = 0;
     float bestDist = 0.0f;
     for (int i = 0; i < count; i++) {
@@ -879,7 +841,7 @@ static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
 
 /* The direction the route runs in at point i (level, unit length): towards the
  * next point, or from the one before at the last. */
-static inline void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
+static void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
     if (i == last) {
         dir->x = pts[i].x - pts[i - 1].x;
         dir->y = 0.0f;
@@ -895,8 +857,8 @@ static inline void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
 /* The distance from to to from along the current route: positive when
  * from is ahead. */
 float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
-    const Vec *pts = RR_Routes(this->lane)[this->route].pts;
-    int count = RR_Routes(this->lane)[this->route].count;
+    const Vec *pts = g_rivalRoutes[this->lane][this->route].pts;
+    int count = g_rivalRoutes[this->lane][this->route].count;
     Vec rel;
     Vec dir;
     float dist;
@@ -938,7 +900,7 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
 /* The follower comes in untyped: the conversion makes a copy of the pointer,
  * so a caller that has already read f->lane reads it again here (as the
  * target does in RIRival::Tactics). */
-static inline void RivalRun_SetLane(void *follower, int lane) {
+static void RivalRun_SetLane(void *follower, int lane) {
     RRPathFollower *f = (RRPathFollower *)follower;
     if (lane >= 0 && lane < 3 && f->lane != lane) {
         f->lane = lane;
@@ -946,7 +908,7 @@ static inline void RivalRun_SetLane(void *follower, int lane) {
     }
 }
 
-static inline float RivalRun_RandF() {
+static float RivalRun_RandF() {
     return g_randTable64[OSTicksToMilliseconds(OSGetTick()) % 64];
 }
 
@@ -1149,8 +1111,8 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
 }
 
 void RRPathFollower::Update(const Vec *pos) {
-    const Vec *pts = RR_Routes(this->lane)[this->route].pts;
-    int count = RR_Routes(this->lane)[this->route].count;
+    const Vec *pts = g_rivalRoutes[this->lane][this->route].pts;
+    int count = g_rivalRoutes[this->lane][this->route].count;
     Vec rel;
 
     if (this->needsSearch) {

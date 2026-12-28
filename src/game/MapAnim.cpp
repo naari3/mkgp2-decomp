@@ -606,7 +606,7 @@ void clMapAnim::Draw() {
     }
 }
 
-static inline int TrackLength(const TrackKey *keys) {
+static int TrackLength(const TrackKey *keys) {
     const TrackKey *cursor = keys;
     int count = 0;
     int length;
@@ -622,7 +622,7 @@ static inline int TrackLength(const TrackKey *keys) {
 }
 
 /* Moves a track to frame (taken modulo its length). */
-static inline void SeekTrack(const TrackKey *keys, TrackState *state, int frame) {
+static void SeekTrack(const TrackKey *keys, TrackState *state, int frame) {
     if (keys) {
         int i;
         int key = 0;
@@ -643,7 +643,7 @@ static inline void SeekTrack(const TrackKey *keys, TrackState *state, int frame)
     }
 }
 
-static inline const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tracks->channels[channel]; }
+static const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tracks->channels[channel]; }
 
 void clMapAnim::Seek(int frame) {
     SeekTrack(GetTrack(tracks, 0), &state[0], frame);
@@ -690,8 +690,6 @@ int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *mode
     return LoadGroup(name, group, model, groups);
 }
 
-static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, clNormal3D *model);
-static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model);
 
 /* Adds the key-track, HSD-animated and instanced joints of the named entry to
  * bucket group; 0 if the name is not in groups. */
@@ -711,8 +709,8 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
         if (strcmp(cursor->name, name) == 0) {
             DebugPrintf("[ clMapAnimManager ] - imamura/MapAnim.cpp %d\n", 0x164);
             DebugPrintf("  %d : %s\n", group, name);
-            AddTracks(this, &groups[index], group, model);
-            AddAnimated(this, groups[index].animated, group, model);
+            AddTracks(&groups[index], group, model);
+            AddAnimated(groups[index].animated, group, model);
             AddInstances(groups[index].children, group, model);
             return 1;
         }
@@ -720,7 +718,7 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
     return 0;
 }
 
-static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, clNormal3D *model) {
+void clMapAnimManager::AddTracks(const TrackGroup *entry, int group, clNormal3D *model) {
     const TrackBinding *cursor;
     const TrackBinding *first;
     first = entry->tracks;
@@ -736,7 +734,7 @@ static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, cursor->tracks);
-        self->buckets[group].push_back(task);
+        buckets[group].push_back(task);
     }
 }
 
@@ -770,7 +768,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
     }
 }
 
-static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model) {
+void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNormal3D *model) {
     const char *const *cursor;
     if (!animated) {
         return;
@@ -783,7 +781,7 @@ static void AddAnimated(clMapAnimManager *self, const char *const *animated, int
             continue;
         }
         clMapAnimHSD *task = new clMapAnimHSD(joint);
-        TaskBucket *bucket = &self->buckets[group];
+        TaskBucket *bucket = &buckets[group];
         bucket->push_back(task);
     }
 }

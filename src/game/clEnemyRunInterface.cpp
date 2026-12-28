@@ -62,9 +62,9 @@ extern "C" {
 extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
-static inline float Tuned(float v) { return v; }
+static float Tuned(float v) { return v; }
 #include "game/DegToRad.h"
-static inline void set_vector(Vec &dest, float x, float y, float z) {
+static void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
     dest.y = y;
     dest.z = z;
@@ -166,7 +166,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 /* 0x801EFFA4..0x801F05A8 */
 /* Native reconstruction. */
 
-static void TravelForward(clEnemyRunInterface *self);
 /* A computer kart's frame of movement after the start: drive along the path
  * (or fly on while airborne), apply the knock-back, resolve walls and karts,
  * stand on the ground, and move the speed range toward its target by at most
@@ -184,7 +183,7 @@ void clEnemyRunInterface::UpdateSmoothing() {
         GroundedMovement();
         ApplyMovementForce();
     } else {
-        TravelForward(this);
+        TravelForward();
     }
     ApplyCollisionForce();
     world.Identity();
@@ -228,13 +227,13 @@ extern "C" {
 #include "game/EnemyParamAux.h"
 }
 
-static inline void groundedAngle(float &a) {
+static void groundedAngle(float &a) {
     while (3.1415927f <= a) a-=6.2831855f;
     while (a < -3.1415927f) a+=6.2831855f;
 }
 /* The same for a value built in place. */
-static inline float groundedAngleOf(float a) { groundedAngle(a); return a; }
-static inline float groundedTargetSpeed(float angle, float maximum, float minimum) {
+static float groundedAngleOf(float a) { groundedAngle(a); return a; }
+static float groundedTargetSpeed(float angle, float maximum, float minimum) {
     float range=(maximum-minimum)/45.0f;
     return range*(45.0f-angle)+minimum;
 }
@@ -549,7 +548,7 @@ void clEnemyRunInterface::GroundedMovement() {
     if (roll<-30.0f) roll=-30.0f;
     float slipYaw=0.017453292f*roll;
     matrixYaw=this->yaw+slipYaw;
-    TravelForward(this);
+    TravelForward();
 }
 
 #undef Vec3_Lerp
@@ -580,15 +579,15 @@ inline float Waypoint::SegmentYaw(const Waypoint *b) const {
     float angle=atan2f(b->x-x, b->z-z);
     return angle;
 }
-static inline float reduceRivalAngle(float angle, float bound, float turn) {
+static float reduceRivalAngle(float angle, float bound, float turn) {
     while(bound<=angle) angle-=turn;
     return angle;
 }
-static inline float raiseRivalAngle(float angle, float bound, float turn) {
+static float raiseRivalAngle(float angle, float bound, float turn) {
     while(angle<bound) angle+=turn;
     return angle;
 }
-static inline float normalizeRivalAngle(float angle) {
+static float normalizeRivalAngle(float angle) {
     angle=reduceRivalAngle(angle,3.1415927f,6.2831855f);
     return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
 }
@@ -697,7 +696,7 @@ template <class V> static inline float MovementLength(const V &v)
     return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
-static inline float MovementInverseLength(const Vec3c &v)
+static float MovementInverseLength(const Vec3c &v)
 {
     return 1.0f / MovementLength(v);
 }
@@ -762,12 +761,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
 
 /* 0x801EDFEC..0x801EE36C */
 
-static inline void set_scaled(Vec &dest, float ax, float ay, float az, float factor) {
-    dest.x = ax * factor;
-    dest.y = ay * factor;
-    dest.z = az * factor;
-}
-
 /* Moves the kart by the push, damped to 0.6 and, while collisionTimer runs, eased in. */
 inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
     float dx;
@@ -788,7 +781,9 @@ inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
         timer = collisionTimer;
         if (timer > 0) {
             scale = (float)(20 - timer) / 20.0f;
-            set_scaled(*push, dx, dy, dz, scale);
+            push->x = dx * scale;
+            push->y = dy * scale;
+            push->z = dz * scale;
         }
     }
 
@@ -941,12 +936,12 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
 
 /* `v` is const itself, not only what it points at: the compiler then keeps the
  * loads in the order written here. */
-static inline void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
+static void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
     out.Set(v->x, v->y, v->z);
     out.Scale(scale);
 }
 
-static inline Vec3c *WallEndpoint(Vec3c &value) {
+static Vec3c *WallEndpoint(Vec3c &value) {
     Vec3c *result = &value;
     return result;
 }
@@ -1000,13 +995,13 @@ void clEnemyRunInterface::WallCollisionCheck() {
 
 /* 0x801ECB88..0x801ED0E8 */
 
-static inline void WrapHitDegrees(float &yaw)
+static void WrapHitDegrees(float &yaw)
 {
     while (yaw >= 360.0f) yaw -= 360.0f;
     while (yaw < 0.0f) yaw += 360.0f;
 }
 
-static inline float RelativeHitYaw(float yaw, float heading)
+static float RelativeHitYaw(float yaw, float heading)
 {
     yaw -= heading;
     groundedAngle(yaw);
@@ -1015,7 +1010,7 @@ static inline float RelativeHitYaw(float yaw, float heading)
     return yaw;
 }
 
-static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
+static void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
     movement = position;
     movement.Sub(previous);
@@ -1173,17 +1168,17 @@ void clEnemyRunInterface::RenewLine() {
  * deferred inliner expands it into both, but it is compiled here, between
  * clEnemyRunInterface::RenewLine and PickStartDash, which is where the target's
  * float pool has its 1.0f, 0.5 and 3.0. */
-static void TravelForward(clEnemyRunInterface *self) {
-    float speed=self->speed/60.0f/60.0f/60.0f;
+void clEnemyRunInterface::TravelForward() {
+    float speed=this->speed/60.0f/60.0f/60.0f;
     if (speed<1.0f) speed=1.0f;
-    float length=sqrtf(speed*speed+self->velocity.y*self->velocity.y);
+    float length=sqrtf(speed*speed+velocity.y*velocity.y);
     float delta=length-speed;
     if (0.0f<speed) {
         speed-=delta;
         if (speed<0.0f) speed=0.0f;
     }
-    self->position.x+=speed*LUTTrig_SinRad(self->yaw);
-    self->position.z+=speed*LUTTrig_CosRad(self->yaw);
+    position.x+=speed*LUTTrig_SinRad(yaw);
+    position.z+=speed*LUTTrig_CosRad(yaw);
 }
 
 /* 0x801EC9AC..0x801ECA14 */

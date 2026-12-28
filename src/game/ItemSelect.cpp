@@ -40,7 +40,7 @@ int g_multiItemByCount[13][3] = {
 
 } /* extern "C" */
 
-static inline void ClearLights() {
+static void ClearLights() {
     if (g_backupData.panel.itemButtonBlue == 1) {
         StrPcb_GetInstance()->ClearStatusBits(STRPCB_LAMP_BLUE);
     }
@@ -130,17 +130,8 @@ inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
 
 /* Queued pickups, selection, HUD feedback and item use.
  * The two switches intentionally retain the per-item presentation mapping. */
-static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
-    if (car->GetDriver()->GetCurrentItemId() != -1) {
-        return 1;
-    }
-    if (self->timer != 0) {
-        return 1;
-    }
-    return 0;
-}
 
-static inline void SetLights() {
+static void SetLights() {
     if (g_backupData.panel.itemButtonBlue == 1) {
         StrPcb_GetInstance()->SetStatusBits(STRPCB_LAMP_BLUE, 0);
     }
@@ -151,7 +142,7 @@ static inline void SetLights() {
 
 /* The item whose picture shows count uses of a triple item; any other item is
  * its own picture. */
-static inline int MultiItemIcon(int item, int count) {
+static int MultiItemIcon(int item, int count) {
     switch (item) {
     case ITEM_TRIPLE_SHELL:
         item = g_multiItemByCount[0][count - 1];
@@ -197,7 +188,7 @@ static inline int MultiItemIcon(int item, int count) {
 }
 
 /* The uses an item from the roulette comes with. */
-static inline int UsesOf(int item) {
+static int UsesOf(int item) {
     switch (item) {
     case ITEM_TRIPLE_SHELL:
     case ITEM_TRIPLE_BANANA:
@@ -248,11 +239,11 @@ inline void ItemSelect::PutGivenItem(int item) {
 
 /* Puts item in the given-item slot (3) unless the kart is busy: one use, or
  * three for a triple item. */
-static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
-    if (IsBusy(self, car) == 1) {
+inline void ItemSelect::GiveItem(clCarObject *car, int item) {
+    if (IsBusy(car->GetDriver()) == 1) {
         return;
     }
-    self->PutGivenItem(item);
+    PutGivenItem(item);
 }
 
 inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value) {
@@ -270,8 +261,8 @@ inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value
 void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int buttons, unsigned char active,
                                float value) {
     KartDriver *kart = car->GetDriver();
-    if (this->queuedItem >= 0 && !::IsBusy(this, car)) {
-        GiveItem(this, car, this->queuedItem);
+    if (this->queuedItem >= 0 && !IsBusy(car->GetDriver())) {
+        GiveItem(car, this->queuedItem);
         this->queuedItem = -1;
     }
     if (this->cooldown > 0) {

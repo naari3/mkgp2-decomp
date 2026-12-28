@@ -72,10 +72,10 @@ inline ResTrio::~ResTrio() {}
 
 #include "game/types/clCpop.h"
 
-static inline clCTaskInterface *CreateCpopSuccess(int layer) {
+static clCTaskInterface *CreateCpopSuccess(int layer) {
     return new clCpopSuccess(layer, 0);
 }
-static inline clCTaskInterface *CreateCpopFail(int layer) {
+static clCTaskInterface *CreateCpopFail(int layer) {
     return new clCpopFail(layer, 0);
 }
 
@@ -111,10 +111,10 @@ static const short sRecordDigitTex[10] = {
  * TextManager's constructor, the destructors of the std::auto_ptr members) get .text sections of their own behind the main file's, in the
  * order their bodies are first read. */
 
-static inline unsigned int HudColor_SetAlpha(unsigned int c, int a) {
+static unsigned int HudColor_SetAlpha(unsigned int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
-static inline int HudColor_SetAlpha(int c, int a) {
+static int HudColor_SetAlpha(int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
 
@@ -143,17 +143,13 @@ inline void HudResSet::Draw() {
 }
 
 /* ASSUMED function boundaries: the steps of Update. The float pool starts
- * with 90 and the int-to-float constant (Record_SpawnSpark), then 180, 0
- * (Record_WaitExit) and 160 (Record_WaitIntro), in front of the HudManager
+ * with 90 and the int-to-float constant (clCSResultChallenge::SpawnRecordSpark), then 180, 0
+ * (clCSResultChallenge::WaitRecordExit) and 160 (clCSResultChallenge::WaitRecordIntro), in front of the HudManager
  * functions' literals; the rise's 60 200 550 30 70 108 0.75 138 stand
  * between HudResSet::AnimExtra's and Draw's. -inline deferred
  * compiles the file from the bottom up, so these were ordinary functions at
  * those places, expanded into Update by automatic inlining and dropped by
  * the linker. The names are ours. */
-static void Record_SpawnSpark(clCSResultChallenge *self);
-static void Record_Rise(clCSResultChallenge *self);
-static void Record_WaitIntro(clCSResultChallenge *self);
-static void Record_WaitExit(clCSResultChallenge *self);
 
 inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     int idx;
@@ -334,16 +330,16 @@ void clCSResultChallenge::Update() {
         }
         break;
     case STATE_INTRO_WAIT:
-        Record_WaitIntro(this);
+        WaitRecordIntro();
         break;
     case STATE_RECORD:
-        Record_Rise(this);
+        RiseRecord();
         break;
     case STATE_HUD:
         TickHud();
         break;
     case STATE_EXIT_WAIT:
-        Record_WaitExit(this);
+        WaitRecordExit();
         break;
     case STATE_DONE:
         this->finishState = 1;
@@ -401,26 +397,26 @@ void clCSResultChallenge::Draw() {
 /* The coin rises from below the screen over 60 frames, spinning and
  * throwing sparks, slows its spin, then glows; after 138 frames the record
  * panel opens. */
-static void Record_Rise(clCSResultChallenge *self) {
-    float t = self->t;
+void clCSResultChallenge::RiseRecord() {
+    float t = this->t;
     int frame = (int)t;
     if (t < 60.0f) {
-        self->cy = 550.0f * LUTTrig_CosDeg(90.0f * (t / 60.0f)) + 200.0f;
-        self->rotSpeed = 30.0f;
+        cy = 550.0f * LUTTrig_CosDeg(90.0f * (t / 60.0f)) + 200.0f;
+        rotSpeed = 30.0f;
         if ((frame & 3) == 0) {
-            Record_SpawnSpark(self);
+            SpawnRecordSpark();
         }
     } else if (t < 70.0f) {
         if ((frame & 3) == 0) {
-            Record_SpawnSpark(self);
+            SpawnRecordSpark();
         }
     } else if (t < 108.0f) {
-        self->rotSpeed -= 0.75f;
+        rotSpeed -= 0.75f;
     } else if (t < 138.0f) {
-        self->glow += 3;
+        glow += 3;
     } else {
-        self->t = 0.0f;
-        self->state = clCSResultChallenge::STATE_HUD;
+        this->t = 0.0f;
+        state = clCSResultChallenge::STATE_HUD;
     }
 }
 
@@ -577,30 +573,30 @@ extern "C" void clCSResultChallenge_Load(void) {
     }
 }
 
-static void Record_WaitIntro(clCSResultChallenge *self) {
-    if (self->t >= 160.0f) {
-        self->state = clCSResultChallenge::STATE_RECORD;
-        self->t = 0.0f;
+void clCSResultChallenge::WaitRecordIntro() {
+    if (t >= 160.0f) {
+        state = clCSResultChallenge::STATE_RECORD;
+        t = 0.0f;
     }
 }
 
-static void Record_WaitExit(clCSResultChallenge *self) {
-    if (self->t >= 180.0f) {
-        self->t = 0.0f;
-        self->state = clCSResultChallenge::STATE_DONE;
+void clCSResultChallenge::WaitRecordExit() {
+    if (t >= 180.0f) {
+        t = 0.0f;
+        state = clCSResultChallenge::STATE_DONE;
     }
 }
 
 /* Starts a spark at a random point 90 from the coin, in the first free of the
  * five. */
-static void Record_SpawnSpark(clCSResultChallenge *self) {
+void clCSResultChallenge::SpawnRecordSpark() {
     int i;
     for (i = 0; i < 5; i++) {
-        if (self->sparks[i].life < 0) {
+        if (sparks[i].life < 0) {
             float ang = rand() % 360;
-            self->sparks[i].x = 90.0f * LUTTrig_SinDeg(ang) + self->cx;
-            self->sparks[i].y = 90.0f * LUTTrig_CosDeg(ang) + self->cy;
-            self->sparks[i].life = 0;
+            sparks[i].x = 90.0f * LUTTrig_SinDeg(ang) + cx;
+            sparks[i].y = 90.0f * LUTTrig_CosDeg(ang) + cy;
+            sparks[i].life = 0;
             return;
         }
     }

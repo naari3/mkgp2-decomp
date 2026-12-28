@@ -45,7 +45,7 @@ extern "C" {
 GXTexObj *BackupBuffer_InitAsTexture(); /* BootDispatcher.cpp; its header stays free of the GX types */
 }
 
-static inline void ScreenProjection(Mtx44 projection) {
+static void ScreenProjection(Mtx44 projection) {
     C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
     GXSetProjection(projection, GX_ORTHOGRAPHIC);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
@@ -56,7 +56,7 @@ static inline void ScreenProjection(Mtx44 projection) {
  * it reads the function, so the eighteen vectors at .rodata 0x80311CA0 stand
  * in the order of these definitions, not in the order of the calls, and
  * the flash and the quad pass share the three of FlashCamera. */
-static inline void IrisCamera(Mtx view, double angle) {
+static void IrisCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
     up.x = cosf(angle);
@@ -65,7 +65,7 @@ static inline void IrisCamera(Mtx view, double angle) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
-static inline void FadeCamera(Mtx view) {
+static void FadeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
@@ -75,7 +75,7 @@ static inline void FadeCamera(Mtx view) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
-static inline void ShakeCamera(Mtx view) {
+static void ShakeCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
@@ -85,7 +85,7 @@ static inline void ShakeCamera(Mtx view) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
-static inline void FlashCamera(Mtx view, double angle) {
+static void FlashCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
     up.x = cosf(angle);
@@ -94,7 +94,7 @@ static inline void FlashCamera(Mtx view, double angle) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
-static inline void RouletteQuadCamera(Mtx view, double angle) {
+static void RouletteQuadCamera(Mtx view, double angle) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     Vec up = { 0.0f, 0.0f, 0.0f };
     up.x = cosf(angle);
@@ -103,7 +103,7 @@ static inline void RouletteQuadCamera(Mtx view, double angle) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
-static inline void RouletteOverlayCamera(Mtx view) {
+static void RouletteOverlayCamera(Mtx view) {
     Vec eye = { 0.0f, 0.0f, -300.0f };
     static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
@@ -113,7 +113,7 @@ static inline void RouletteOverlayCamera(Mtx view) {
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, GX_PNMTX0);
 }
-static inline void ScreenVertexFormat(bool textured) {
+static void ScreenVertexFormat(bool textured) {
     GXClearVtxDesc();
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
     GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
@@ -124,12 +124,12 @@ static inline void ScreenVertexFormat(bool textured) {
         GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
     }
 }
-static inline void RestoreScreenChannel() {
+static void RestoreScreenChannel() {
     GXSetChanCtrl(GX_COLOR0A0, GX_ENABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
 }
 
 
-static inline void ScreenFlatMaterial(GXBlendFactor dst) {
+static void ScreenFlatMaterial(GXBlendFactor dst) {
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
@@ -140,7 +140,7 @@ static inline void ScreenFlatMaterial(GXBlendFactor dst) {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
 }
-static inline void ScreenTexturedMaterial() {
+static void ScreenTexturedMaterial() {
     GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
@@ -150,7 +150,7 @@ static inline void ScreenTexturedMaterial() {
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
 }
 /* One 640x480 quad of colour (r, g, b, a) over the screen. */
-static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+static void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float y1, x1, y0, x0;
     x0 = -320.0f;
@@ -168,7 +168,7 @@ static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned cha
 }
 /* Four textured quads that frame a 140x60 hole in the middle of the screen
  * (bright at the edges, faint at the hole), shifted by (ox, oy). */
-static inline void ScreenTableQuad(float ox, float oy) {
+static void ScreenTableQuad(float ox, float oy) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
     static TransitionTextureVertex verts[16] = {
         { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },       { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
@@ -188,7 +188,7 @@ static inline void ScreenTableQuad(float ox, float oy) {
         ++v;
     }
 }
-static inline void ScreenFlashSetup() {
+static void ScreenFlashSetup() {
     Mtx44 projection3;
     Mtx view3;
     ScreenProjection(projection3);

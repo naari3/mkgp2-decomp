@@ -59,7 +59,7 @@ static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void GabyouTripleChild_Update(ItemObject *self);
 void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 
-static inline ItemWorkCommon *Work(ItemObject *o) {
+static ItemWorkCommon *Work(ItemObject *o) {
     return (ItemWorkCommon *)o->work;
 }
 struct Vec;

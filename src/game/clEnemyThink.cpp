@@ -40,7 +40,7 @@ extern "C" {
 
 /* The item object of a computer kart is always a clEnemyItemDegu; the
  * interface does not have its non-virtual helpers. */
-static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.get(); }
+static clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.get(); }
 
 /* Clears every item effect timer; effectItem becomes the given item. */
 inline void clEnemyThink::ResetEffects(int effectItem) {
@@ -91,7 +91,7 @@ extern "C" {
  * the TU (0x801E8C7C) back to its start (0x801E5A84). */
 
 /* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
-static inline float Tuned(float v) { return v; }
+static float Tuned(float v) { return v; }
 extern "C" {
 float clEnemyThink_bss_806D1910 = Tuned(1000000.0f);
 float clEnemyThink_bss_806D1914 = DegToRad(6.5f);
@@ -186,22 +186,20 @@ static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 }
 
-static inline void TransformOffset(const Matrix44 *matrix, Vec *offset) {
+static void TransformOffset(const Matrix44 *matrix, Vec *offset) {
     float mtx[3][4];
     Mtx4x4_TransposeTo4x3(matrix, mtx);
     PSMTXMultVec(mtx, offset, offset);
 }
 /* The point (x, y, z) times the row-vector matrix, written out through a
  * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
-static inline void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
+static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
     float *dst = &out.x;
     *dst++ = mat.m[3][0] + (z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]));
     *dst++ = mat.m[3][1] + (z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]));
     *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat);
-static void HalfStep(clEnemyThink *self, Vec &velocity);
 /* A computer kart's frame: the posture and drive step set the speed range,
  * yaw bias and whether it may turn; warp zones are taken (on Yoshi Island
  * any, elsewhere only the one of the kart's lap segment); then movement,
@@ -282,7 +280,7 @@ void clEnemyThink::Update() {
     scaled *= mat;
     mat = scaled;
     Vec rotation, bounds, center, velocity;
-    HalfStep(this, velocity);
+    HalfStep(velocity);
     PSMTXMultVec((const float(*)[4])this->driver->GetKartRootMtx(), &sKartCentreOffset, &center);
     PSVECAdd(&center, &velocity, &center);
     bounds = sKartBounds;
@@ -299,7 +297,7 @@ void clEnemyThink::Update() {
     float angular = this->run->GetAngularVelocity();
     this->driver->ItemStateMachine_Timed(0, angular, speed);
     Vec offset;
-    KartVisual *visual = UpdateTerrainColors(this, mat);
+    KartVisual *visual = UpdateTerrainColors(mat);
     const Vec *offsetData = &sKartAttachOffset;
     offset = *offsetData;
     TransformOffset(&mat, &offset);
@@ -746,11 +744,11 @@ void clEnemyThink::UpdateItemEffects() {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) {
+KartVisual *clEnemyThink::UpdateTerrainColors(const Matrix44 &mat) {
     Vec left, right, normal;
     unsigned int color;
     float ground;
-    KartVisual *visual = self->visual.get();
+    KartVisual *visual = this->visual.get();
     visual->SetTireStrengthAndRate(0.0f, 1.0f);
     int leftColor = 0;
     int rightColor = 0;
@@ -767,10 +765,10 @@ static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) 
 }
 
 /* Half of this frame's motion, which the collision box is moved ahead by. */
-static void HalfStep(clEnemyThink *self, Vec &velocity) {
-    velocity.x = (self->position.x - self->previous.x) / 2.0f;
-    velocity.y = (self->position.y - self->previous.y) / 2.0f;
-    velocity.z = (self->position.z - self->previous.z) / 2.0f;
+void clEnemyThink::HalfStep(Vec &velocity) {
+    velocity.x = (position.x - previous.x) / 2.0f;
+    velocity.y = (position.y - previous.y) / 2.0f;
+    velocity.z = (position.z - previous.z) / 2.0f;
 }
 
 /* An item box asks whether the kart takes it: no after the goal, while its

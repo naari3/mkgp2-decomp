@@ -202,7 +202,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
     }
 }
 
-static inline void EmitTextVertex(short x, short y, unsigned char color, short s, short t)
+static void EmitTextVertex(short x, short y, unsigned char color, short s, short t)
 {
     GXPosition2s16(x, y);
     GXColor1x8(color);

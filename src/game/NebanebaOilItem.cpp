@@ -102,7 +102,7 @@ void NebanebaOilItem_Update(ItemObject *self) {
 
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
-static inline void NebanebaOilItem_Fall(float *v, float g) {
+static void NebanebaOilItem_Fall(float *v, float g) {
     *v += g;
 }
 

@@ -44,7 +44,7 @@ extern "C" {
 
 }
 
-static inline const char *CollisionTypeName(const CollisionTypeEntry *types, int index) {
+static const char *CollisionTypeName(const CollisionTypeEntry *types, int index) {
     return types[index].name;
 }
 

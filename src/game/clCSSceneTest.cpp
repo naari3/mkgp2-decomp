@@ -68,7 +68,7 @@ struct clCSModel;
 /* Sprite/sound id viewer (scene 3). */
 /* Auto-repeat count of the test pages: counts up while the accelerator is
  * held and down while the brake is, wrapping between 18 and 20. */
-static inline void TickPedalRepeat(int *repeat) {
+static void TickPedalRepeat(int *repeat) {
     if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
         if (*repeat < 0) {
             *repeat = 0;

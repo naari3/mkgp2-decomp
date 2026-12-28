@@ -47,7 +47,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
 /* The egg cracks open. On a direct kart hit it hits the kart, and by
  * u00.directHit holds nothing (0), lets out a Boo (1, ITEM_TERESA) or
  * blows up (2, ITEM_BOMB_EXPLOSION). */
-static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
+static void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *e;
 
     if (self->mode == ITEM_REACT_HIT_KART && sub->directHit != 0) {

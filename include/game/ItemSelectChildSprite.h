@@ -21,6 +21,8 @@ struct ItemSelectChildOverlay {
     std::auto_ptr<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
     ~ItemSelectChildOverlay();
+
+    void SetEnabled(unsigned char enabled);
 };
 struct ItemSelectChildSprite {
     /* state: the race HUD panel's steps, as in clRecDisp; this one slides

@@ -215,7 +215,7 @@ inline bool PlayerData::HasAllItems() {
 }
 
 /* How many of the loaded cards own item. */
-static inline int CountOwners(PlayerData **snaps, int item) {
+static int CountOwners(PlayerData **snaps, int item) {
     int count = 0;
     for (int j = 0; j < 4; j++) {
         if (snaps[j] && PlayerData_HasItem(snaps[j], item, 1) == 1) {
@@ -292,7 +292,7 @@ int CardSnapshot_ResolveCommonItems(CardRow **cards) {
 
 /* A new array with table's count items in random order; the caller deletes
  * it. */
-static inline int *MakeShuffledItems(int *table, int count) {
+static int *MakeShuffledItems(int *table, int count) {
     int *items = new int[count];
     bool *used = new bool[count];
     for (int i = 0; i < count; i++) {

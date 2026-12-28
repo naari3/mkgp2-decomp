@@ -31,14 +31,14 @@ struct HSD_Shadow {
 #include "sysdolphin/baselib/shadow.h"
 #include "sysdolphin/baselib/cobj.h"
 
-static inline void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
+static void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj) {
     if (shadow == 0) {
         __assert("shadow.h", 0x76, "shadow");
     }
     shadow->lobj = lobj;
 }
 
-static inline void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) {
+static void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char intensity) {
     if (shadow == 0) {
         __assert("shadow.h", 0x67, "shadow");
     }

@@ -30,7 +30,7 @@ CupRoundTable *CupRoundTable::GetInstance(void) {
     return g_cupRoundTable;
 }
 
-static inline void DestroyInstance(CupRoundTable *inst) {
+static void DestroyInstance(CupRoundTable *inst) {
     if (inst != 0) {
         memset(&g_cupRoundTableStorage, 0, sizeof(CupRoundTable));
     }

@@ -130,6 +130,10 @@ public:
     void Update();
     void Start(int item);
     void FadeInAndHold();
+
+    void FadeOutSlow();
+
+    void FadeOutFast();
 };
 
 struct clEFace3D;

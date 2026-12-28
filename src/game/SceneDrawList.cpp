@@ -62,7 +62,7 @@ extern "C" void SceneLights_Reset() {
     }
 }
 
-static inline SceneLightSlot *FindSlot() {
+static SceneLightSlot *FindSlot() {
     for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {
         if (g_sceneLightSlots[i].owner == -1 && g_sceneLightSlots[i].entry) {
             return &g_sceneLightSlots[i];

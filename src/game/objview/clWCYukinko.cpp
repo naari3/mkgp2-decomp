@@ -130,25 +130,25 @@ clWCYukinko::~clWCYukinko() {
     DebugPrintf(" DeleteMapEffect : clWCYukinko\n");
 }
 
-static inline float NextScale(Owner *o) {
+static float NextScale(Owner *o) {
     if (o->scaleIndex >= 48) {
         o->scaleIndex = 0;
     }
     return g_randTable48[o->scaleIndex++];
 }
-static inline float NextVelocity(Owner *o) {
+static float NextVelocity(Owner *o) {
     if (o->velocityIndex >= 64) {
         o->velocityIndex = 0;
     }
     return g_randTable64[o->velocityIndex++];
 }
-static inline float NextDelay(Owner *o) {
+static float NextDelay(Owner *o) {
     if (o->delayIndex >= 64) {
         o->delayIndex = 0;
     }
     return g_randTable64[o->delayIndex++];
 }
-static inline YukinkoParticle *FindFree(Owner *o) {
+static YukinkoParticle *FindFree(Owner *o) {
     int i;
     for (i = 0; i < YUKINKO_PARTICLES; i++) {
         if (-1.0f == o->particles[i].alpha) {
@@ -163,7 +163,7 @@ static inline YukinkoParticle *FindFree(Owner *o) {
 /* A particle at joint j's position, moving in j's frame (z forward at 10
  * a frame at first, random x and y drift), at a random size that keeps
  * growing. */
-static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
+static void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     HSD_JObjGetMtxPtr(j);
     Mtx_GetTranslation(&p->pos, j->mtx);
     Mtx_GetAxisX(&p->xAxis, j->mtx);
@@ -247,7 +247,7 @@ void clWCYukinko::Update() {
 
 /* Draws the live particles in view as camera-facing models of their size and
  * alpha. */
-static inline void DrawParticles(Owner *o, float (*view)[4], int &i) {
+static void DrawParticles(Owner *o, float (*view)[4], int &i) {
     YukinkoParticle *p;
     GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);
     Mtx m;

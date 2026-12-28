@@ -98,7 +98,7 @@ extern "C" void DestroyRumbleController(void) {
  * frames, flicker every frame, or steady at its base); a pattern with a
  * duration returns to steady when it runs out (a negative duration never
  * does). */
-static inline void Rumble_Tick(RumbleState *r) {
+static void Rumble_Tick(RumbleState *r) {
     int ch;
     for (ch = 0; ch < 2; ++ch) {
         switch (r->mode[ch]) {

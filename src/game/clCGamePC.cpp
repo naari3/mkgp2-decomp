@@ -258,7 +258,7 @@ struct BLObstacles {
  * Draw, the first function generated: "clCGame", the one name short enough
  * for .sdata2, is the first object of the unit's pool (0x806D7318), ahead
  * of Draw's 0x806D7320. */
-static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
+static clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
     return dynamic_cast<clCGamePC *>(p);
 }
 
@@ -320,35 +320,7 @@ clCGamePC::clCGamePC() {
     SetResourceLoadingFlag(1);
 }
 
-/* ref_DEC follows the canonical HSD object.h inline. */
-static inline int BiribiriRefDec(BiribiriLight *obj) {
-    unsigned char unreferenced;
-    if ((unreferenced = (obj->references == (unsigned short)0xFFFF))) {
-        return unreferenced;
-    }
-    return obj->references-- == 0;
-}
-
-static inline void BiribiriLightDelete(BiribiriLight *obj) {
-    if (obj) {
-        obj->info->release(obj);
-        obj->info->destroy(obj);
-    }
-}
-
-static inline void BiribiriLightUnref(BiribiriLight *obj) {
-    if (obj && BiribiriRefDec(obj)) {
-        BiribiriLightDelete(obj);
-    }
-}
-
-static inline void BiribiriCameraRelease(clShadow *camera) {
-    if (camera) {
-        delete camera;
-    }
-}
-
-static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
+static void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
     if (obstacles) {
         int i;
         for (i = 0; i < 7; i++) {
@@ -373,9 +345,11 @@ clCGamePC::~clCGamePC() {
         SetPlayerCarObject(0);
         delete this->car;
         g_raceCamera = 0;
-        BiribiriCameraRelease(this->shadow);
+        if (this->shadow) {
+            delete this->shadow;
+        }
         if (this->lights) {
-            BiribiriLightUnref(this->lights);
+            HsdRef_Unref(this->lights);
         }
         delete this->environment;
         delete this->hud;

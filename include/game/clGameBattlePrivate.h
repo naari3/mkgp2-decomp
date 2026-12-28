@@ -7,7 +7,8 @@
 #include "game/CoinSystem.h"
 #include "game/SpriteHandle.h"
 
-#include "game/types/SceneRefObject.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 #include "game/types/clLineManager.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/LapBanner.h"

@@ -497,7 +497,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
 }
 
 /* HoldTick addresses the five joint names relative to the start of this pool. */
-static inline void Tornado_SetBusPosition(float *v, float x, float y, float z) {
+static void Tornado_SetBusPosition(float *v, float x, float y, float z) {
     v[0] = x;
     v[1] = y;
     v[2] = z;
