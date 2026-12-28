@@ -1149,6 +1149,7 @@ class clCSPartsKart : public clItemBoxResponder {
 public:
     virtual ~clCSPartsKart();
     virtual int Respond(float *x, float *y, float *z);
+    void SetMatrix(const float (*m)[4]);
     KartDriver *robj;
     KartVisual *effect;
     float mtx[3][4];
@@ -1548,11 +1549,11 @@ inline void clCSPartsSales::UpdateJoints() {
     }
 }
 
-static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
-    PSMTXCopy(m, o->mtx);
-    o->pos[0] = o->mtx[0][3];
-    o->pos[1] = o->mtx[1][3];
-    o->pos[2] = o->mtx[2][3];
+inline void clCSPartsKart::SetMatrix(const float (*m)[4]) {
+    PSMTXCopy(m, mtx);
+    pos[0] = mtx[0][3];
+    pos[1] = mtx[1][3];
+    pos[2] = mtx[2][3];
 }
 
 
@@ -1756,7 +1757,7 @@ inline void clCSPartsExplain::Update() {
         jobj = this->jobjs[i];
         if (jobj != 0) {
             HSD_JObjSetupMatrix(jobj);
-            VObjD_SetMtx(this->objs[i], jobj->mtx);
+            this->objs[i]->SetMatrix(jobj->mtx);
             if (this->hidden[i]) {
                 this->objs[i]->effect->ResumeTireEffect(0.0f);
                 this->objs[i]->effect->ResetTireStrength(0.0f, 1.0f);
@@ -1765,7 +1766,7 @@ inline void clCSPartsExplain::Update() {
         } else if (!this->hidden[i]) {
             float m[3][4];
             PSMTXTrans(m, 0.0f, -800.0f, 0.0f);
-            VObjD_SetMtx(this->objs[i], m);
+            this->objs[i]->SetMatrix(m);
             this->objs[i]->effect->SuppressTireEffect();
             this->hidden[i] = 1;
         }
