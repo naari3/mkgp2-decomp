@@ -509,7 +509,6 @@ void nsCarBodyDamage::clTornadoDamage::Init() {
  * in registers across both matrix copies as in the target. */
 int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     nsCarBodyDamage::clTornadoDamage *st;
-    int i;
 
     if (this->active != 0) {
         return 0;
@@ -519,12 +518,8 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     st->Init();
     st->count = 0;
     st->axis.Set(0.0f, 10.0f, 0.0f);
-    for (i = 0; i < 16; i++) {
-        st->start.v[i] = pose->v[i];
-    }
-    for (i = 0; i < 16; i++) {
-        st->mtx.v[i] = pose->v[i];
-    }
+    st->start.Set(*pose);
+    st->mtx.Set(*pose);
     st->timer = 0x3C;
     float x, y, z;
     z = st->start.v[14];
@@ -647,12 +642,8 @@ int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int
     spin->Init();
     spin->count = 0;
     spin->t = 0.0f;
-    for (int i = 0; i < 16; i++) {
-        spin->start.v[i] = pose->v[i];
-    }
-    for (int i = 0; i < 16; i++) {
-        spin->mtx.v[i] = pose->v[i];
-    }
+    spin->start.Set(*pose);
+    spin->mtx.Set(*pose);
     spin->timer = duration;
     float x, y, z;
     z = spin->start.v[14];

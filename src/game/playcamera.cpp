@@ -305,15 +305,12 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
     }
 
     if (worldObj != 0) {
-        float m[16];
+        Matrix44 m;
         float out[3][4];
-        int i;
         src = this->src;
-        for (i = 0; i < 16; i++) {
-            m[i] = src->matrixD8.v[i];
-        }
-        m[13] += 8.0f;
-        Mtx4x4_TransposeTo4x3(m, out);
+        m.Set(src->matrixD8);
+        m.m[3][1] += 8.0f;
+        Mtx4x4_TransposeTo4x3(&m, out);
         PSMTXInverse(out, out);
         worldObj->SetViewMatrix(out);
     }
@@ -536,15 +533,12 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
     }
 
     if (worldObj != 0) {
-        float m[16];
+        Matrix44 m;
         float out[3][4];
-        int i;
         KartMovement *src = this->src;
-        for (i = 0; i < 16; i++) {
-            m[i] = src->matrixD8.v[i];
-        }
-        m[13] += 4.0f;
-        Mtx4x4_TransposeTo4x3(m, out);
+        m.Set(src->matrixD8);
+        m.m[3][1] += 4.0f;
+        Mtx4x4_TransposeTo4x3(&m, out);
         PSMTXInverse(out, out);
         worldObj->SetViewMatrix(out);
     }
