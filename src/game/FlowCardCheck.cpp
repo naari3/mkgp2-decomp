@@ -1047,7 +1047,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
                 m = 3;
             }
             for (j = m; j >= 0; j--) {
-                grp[idx]->SetAnimParamCached(kGPRankParams[j][1], 0x15EB);
+                grp[idx]->SetAnimParamCached(kGPRankParams[j][1], RES_CARDINFO_CLEAR);
             }
             if (rank >= 4) {
                 grp[idx]->SetAnimParamCached(RES_CARDINFO_ROUND_STARS, RES_CARDINFO_ROUND_STARS_ON);
@@ -1113,8 +1113,8 @@ clFlowCCGP::~clFlowCCGP() {
         }
     }
     ReleaseResource(RES_CARDINFO_ROUND_STARS_ON);
-    ReleaseResource(0x15D7);
-    ReleaseResource(0x15DB);
+    ReleaseResource(RES_CARDINFO_STAR_1);
+    ReleaseResource(RES_CARDINFO_CHALLENGE);
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
             delete grp[i];
@@ -1205,21 +1205,21 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     SpriteGroup_CreateOrInit(&grp[1], kBattleGrp1, 0, kBattleGrpPos[1].x, kBattleGrpPos[1].y);
     SpriteGroup_CreateOrInit(&grp[2], kBattleGrp2, 0, kBattleGrpPos[2].x, kBattleGrpPos[2].y);
     /* The win count: the animation's three digit slots (keyed by digit
-     * images 0..2) are first moved to keys of their own, 0x1ECF/0x1ED1/0x1ED3,
+     * images 0..2) are first moved to keys of their own, the system font's digits 0..2,
      * so that setting one digit cannot hit another slot by its key. */
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, 0x1ED3);
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, 0x1ED1);
-    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0, 0x1ECF);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 2, RES_SYSFONT_DIGIT_2);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0 + 1, RES_SYSFONT_DIGIT_1);
+    grp[1]->SetAnimParamCached(RES_WINS_DIGIT_0, RES_SYSFONT_DIGIT_0);
     short d;
     d = pd->wins < 100 ? RES_BLANK : pd->wins / 100 % 10 + RES_WINS_DIGIT_0;
-    grp[1]->SetAnimParamCached(0x1ED3, d);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_2, d);
     d = pd->wins < 10 ? RES_BLANK : pd->wins / 10 % 10 + RES_WINS_DIGIT_0;
-    grp[1]->SetAnimParamCached(0x1ED1, d);
-    grp[1]->SetAnimParamCached(0x1ECF, pd->wins % 10 + RES_WINS_DIGIT_0);
-    grp[1]->SetAnimParamCached(0x15B0, RES_BLANK);
-    grp[1]->SetAnimParamCached(0x15A8, RES_BLANK);
-    grp[1]->SetAnimParamCached(0x15A7, RES_BLANK);
-    grp[1]->SetAnimParamCached(0x15A6, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_1, d);
+    grp[1]->SetAnimParamCached(RES_SYSFONT_DIGIT_0, pd->wins % 10 + RES_WINS_DIGIT_0);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_LOSSES, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_DIGIT_0 + 2, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_DIGIT_0 + 1, RES_BLANK);
+    grp[1]->SetAnimParamCached(RES_CARDINFO_DIGIT_0, RES_BLANK);
     for (int i = 0; i < 7; i++) {
         text[i] = new TextManager();
     }

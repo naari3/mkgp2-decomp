@@ -74,11 +74,11 @@ clTitleDisp2::clTitleDisp2(int layer_)
     }
     {
         ResCtrl rc;
-        rc.resId = 0xBC7;
+        rc.resId = RES_CP_TITLE_BAR;
         if (g_gameMode == GAMEMODE_VS) {
             int buf = GetDisplayBufferIndex();
             if (buf >= 0 && buf <= 3) {
-                rc.resId = buf + 0xBC7;
+                rc.resId = buf + RES_CP_TITLE_BAR;
             }
         }
         sprites[0] = rc.CreateHandle(layer);

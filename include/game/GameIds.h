@@ -264,6 +264,9 @@ enum GameSprite {
     RES_CP_ITEM_FRAME = 0xB4E,     /* the frame of the held item (ItemSelectChildSprite) */
     RES_CP_ITEM_SHINE_1 = 0xB4F,   /* the two light bars over it */
     RES_CP_ITEM_SHINE_2 = 0xB50,
+    RES_CP_TITLE_BAR = 0xBC7,      /* tpl2_cp_002.tpl: red-edged bar (clTitleDisp2) */
+    RES_CP_LIVE_WINDOW = 0x14AB,   /* "スペシャル 実況中!" */
+    RES_CP_LIVE_SLOT_1 = 0x14AC,   /* the cabinet number 1 (2 follows) */
     RES_CP_COIN_DIGIT_0 = 0xB69,   /* the yellow coin count digits 0..9 */
     RES_CP_COIN_PANEL = 0xBD4,     /* tpl2_cp_002.tpl: the versus coin panel */
     RES_CP_COIN_PANEL_END = 0xBD5,
@@ -455,6 +458,14 @@ enum FlowSprite {
     RES_CARDINFO_NASHI = 0x15F7,       /* "なし" */
     RES_CARDINFO_ARI_ON = 0x15F8,      /* "あり" in red: the one chosen */
     RES_CARDINFO_NASHI_ON = 0x15F9,
+    RES_CARDINFO_CLEAR = 0x15EB,       /* "CLEAR" */
+    RES_CARDINFO_STAR_1 = 0x15D7,      /* a star with a "1" */
+    RES_CARDINFO_CHALLENGE = 0x15DB,   /* "チャレンジ" */
+    RES_CARDINFO_DIGIT_0 = 0x15A6,     /* the large digits 0, 1, 2 .. */
+    RES_CARDINFO_LOSSES = 0x15B0,      /* "敗" */
+    RES_SYSFONT_DIGIT_0 = 0x1ECF,      /* the system font's "0"; "1" and "2" follow two apart */
+    RES_SYSFONT_DIGIT_1 = 0x1ED1,
+    RES_SYSFONT_DIGIT_2 = 0x1ED3,
     RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
     RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
     RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */
