@@ -19,6 +19,12 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
+/* The hanakuso bakudan (ITEM_HANAKUSO_BAKUDAN, it_o_01_hanakuso_bom.dat).
+ * Held at the kart's joint 12 until used, then thrown ahead (speed 10) and
+ * falling (Item_HanakusoBakudan_HeldAndThrown). On a kart it hits or on an
+ * item, a wall or the ground it sticks and fades out after 10 frames
+ * (Item_HanakusoBakudan_StickAndFade); a kart that holds it off sends it
+ * back to its owner, and pushed it circles the pusher. */
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -95,7 +101,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 1.0f);
 }
 
-void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub) {
+void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int collision;
 
@@ -210,7 +216,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
         self->sprite.InitNonLoop(0x70); /* it_o_01_hanakuso_bom.dat */
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
-        Item_HanakusoBakudan_Dropped(self, sub);
+        Item_HanakusoBakudan_HeldAndThrown(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
