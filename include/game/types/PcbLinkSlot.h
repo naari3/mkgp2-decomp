@@ -67,7 +67,6 @@ private:
     unsigned char PollOpen();
     void ResetTransfer();
     unsigned short *PeekHeader();
-    void CloseSocket();
 
 public:
     int GetPortCycle() const { return portCycle; }
