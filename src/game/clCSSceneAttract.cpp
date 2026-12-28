@@ -272,7 +272,6 @@ class clCSPartsSales2;
 void clCSSceneAttract_DebugPrint(void);
 struct clSceneInterface;
 struct clSceneInterface *clCSSceneAttract_Create(void);
-extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 }
@@ -1510,6 +1509,8 @@ public:
     int scriptCount;
 
     void ApplyScriptPart(int part, int arg);
+
+    void LoadModeModel(int mode);
 };
 
 static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
@@ -2986,7 +2987,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         lists[i] = 0;
         models[i] = 0;
     }
-    clCSPartsSales2_LoadModeModel(this, this->mode);
+    LoadModeModel(this->mode);
     enum { ToonSmoke = 149, ToonSmokeS = 150 };
     FileLoader_Open(g_effectModelTable[ToonSmoke].archive);
     FileLoader_Open(g_effectModelTable[ToonSmokeS].archive);
@@ -3064,7 +3065,7 @@ void clCSPartsSales2::Update() {
     {
         int next = this->mode + 1;
         if (next < 21 && g_salesPages[this->mode].time - 15 <= this->timer) {
-            clCSPartsSales2_LoadModeModel(this, next);
+            LoadModeModel(next);
         }
     }
     if (g_salesPages[this->mode].id != -1) {
@@ -3535,38 +3536,38 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
         break;
     }
 }
-extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode) {
+void clCSPartsSales2::LoadModeModel(int mode) {
     const char *path;
 
     if (g_salesPages[mode].id == -1) {
         return;
     }
     path = g_attractModelFiles[g_salesPages[mode].id];
-    LoadCam_(self, mode, path);
-    if (self->lists[mode] == 0) {
-        self->lists[mode] = new LObjList(path, 1);
+    LoadCam_(this, mode, path);
+    if (lists[mode] == 0) {
+        lists[mode] = new LObjList(path, 1);
     }
-    if (self->models[mode] == 0) {
-        self->models[mode] = new clNormal3D(path, 0);
-        if (self->models[mode] != 0) {
-            self->models[mode]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    if (models[mode] == 0) {
+        models[mode] = new clNormal3D(path, 0);
+        if (models[mode] != 0) {
+            models[mode]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if (self->models[mode] != 0) {
-            self->models[mode]->Exec();
+        if (models[mode] != 0) {
+            models[mode]->Exec();
         }
         if (g_salesPages[mode].id == 0x15) {
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_01_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_02_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_03_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_04_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_05_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_06_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_07_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_08_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_09_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_10_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_11_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_12_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_01_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_02_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_03_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_04_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_05_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_06_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_07_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_08_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_09_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_10_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_11_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_12_joint"), 0x10);
         }
     }
 }
