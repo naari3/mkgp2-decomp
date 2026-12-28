@@ -45,17 +45,17 @@ struct Proxy {
             orig = this->jobj->child;
             origFlags = this->jobj->flags;
             HSD_JObjClearFlags(this->jobj, JOBJ_INSTANCE);
-            if (this->jobj->flags & 0x40000) {
-                this->jobj->flags |= 0x10000000;
-                this->jobj->flags &= ~0x40000;
+            if (this->jobj->flags & JOBJ_OPA) {
+                this->jobj->flags |= JOBJ_ROOT_OPA;
+                this->jobj->flags &= ~JOBJ_OPA;
             }
-            if (this->jobj->flags & 0x80000) {
-                this->jobj->flags |= 0x20000000;
-                this->jobj->flags &= ~0x80000;
+            if (this->jobj->flags & JOBJ_XLU) {
+                this->jobj->flags |= JOBJ_ROOT_XLU;
+                this->jobj->flags &= ~JOBJ_XLU;
             }
-            if (this->jobj->flags & 0x100000) {
-                this->jobj->flags |= 0x40000000;
-                this->jobj->flags &= ~0x100000;
+            if (this->jobj->flags & JOBJ_TEXEDGE) {
+                this->jobj->flags |= JOBJ_ROOT_TEXEDGE;
+                this->jobj->flags &= ~JOBJ_TEXEDGE;
             }
             this->jobj->child = HSD_JObjAlloc();
             g_shadowJObjCount++;
@@ -112,13 +112,13 @@ void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsig
             prev = copy;
             p = HSD_DObjGetNext(p);
         }
-    } else if (src->flags & 0x4000) {
+    } else if (src->flags & JOBJ_SPLINE) {
         dst->dobj = src->dobj;
-    } else if (src->flags & 0x20) {
+    } else if (src->flags & JOBJ_PTCL) {
         dst->dobj = src->dobj;
     }
     ShadowSetupMatrix(dst);
-    if (src->flags & 0x1000) {
+    if (src->flags & JOBJ_INSTANCE) {
         dst->child = src->child;
     } else if (src->child) {
         dst->child = HSD_JObjAlloc();
@@ -136,9 +136,13 @@ void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsig
     }
 }
 
+/* Frees a cloned joint tree: each joint's display objects (a spline or
+ * particle joint's dobj field holds something else and is only cleared),
+ * its children (not below an instance joint, whose child is shared) and
+ * its siblings, then the joint itself unless keep. */
 void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
     if (j) {
-        if ((j->flags & 0x4020) ? 0 : 1) {
+        if ((j->flags & (JOBJ_SPLINE | JOBJ_PTCL)) ? 0 : 1) {
             HSD_DObj *d = HSD_JObjGetDObj(j);
             while (d) {
                 HSD_DObj *next = HSD_DObjGetNext(d);
@@ -150,12 +154,12 @@ void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
                 d = next;
             }
             j->dobj = 0;
-        } else if (j->flags & 0x4000) {
+        } else if (j->flags & JOBJ_SPLINE) {
             j->dobj = 0;
-        } else if (j->flags & 0x20) {
+        } else if (j->flags & JOBJ_PTCL) {
             j->dobj = 0;
         }
-        if (!(j->flags & 0x1000)) {
+        if (!(j->flags & JOBJ_INSTANCE)) {
             ShadowTree_Free(j->child, 0);
         }
         j->child = 0;
@@ -227,8 +231,8 @@ void Caster::CollectProxies() {
             if (depth < 0) {
                 break;
             }
-            if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
-                if (HSD_JObjGetFlags(jobj) & 0x1000) {
+            if (!(HSD_JObjGetFlags(jobj) & JOBJ_HIDDEN)) {
+                if (HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) {
                     Proxy *proxy = new Proxy(jobj);
                     Proxy *p = this->proxies;
 
@@ -241,7 +245,7 @@ void Caster::CollectProxies() {
                         p->next = proxy;
                     }
                 }
-                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
+                if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && (next = HSD_JObjGetChild(jobj))) {
                     depth++;
                     continue;
                 }
@@ -288,7 +292,7 @@ void Caster::InsertDObjs() {
         HSD_JObj *next;
 
         for (jobj = this->root; jobj; jobj = next) {
-            if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
+            if (!(HSD_JObjGetFlags(jobj) & JOBJ_HIDDEN)) {
                 if (HSD_JObjGetDObj(jobj)) {
                     dobj = HSD_JObjGetDObj(jobj);
                     while (dobj) {
@@ -305,7 +309,7 @@ void Caster::InsertDObjs() {
                         }
                     }
                 }
-                if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = HSD_JObjGetChild(jobj))) {
+                if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && (next = HSD_JObjGetChild(jobj))) {
                     depth++;
                     continue;
                 }
