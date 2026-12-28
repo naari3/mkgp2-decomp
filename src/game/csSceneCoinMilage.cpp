@@ -403,6 +403,22 @@ struct clCSSceneCoinMilage : clSceneInterface {
         STATE_FADE_OUT = 7,
         STATE_DONE = 8
     };
+    /* sub in StateLines: one line each (140 frames), then a wait */
+    enum LinesSub {
+        LINES_EARNED = 0,   /* the coins received */
+        LINES_PERFECT = 1,  /* the perfect bonus, when there is one */
+        LINES_BONUS1 = 2,   /* the rank or time bonus */
+        LINES_BONUS2 = 3,   /* the challenge or ghost bonus */
+        LINES_TOTAL = 4,
+        LINES_WAIT = 5      /* 60 frames or the pedal, then STATE_SUM */
+    };
+    /* sub in StateSum */
+    enum SumSub {
+        SUM_SETUP = 0,
+        SUM_SHOW = 1,       /* 120 frames or the pedal */
+        SUM_COUNT = 2,      /* the mileage counts up (the pedal finishes it) */
+        SUM_FLASH = 3       /* until the total's flash is done, then STATE_ITEMS */
+    };
     MilageCoin coins[30];
     int numCoins;
     clCSModel *model;
@@ -1634,7 +1650,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
 void clCSSceneCoinMilage::StateLines() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0:
+    case LINES_EARNED:
         if (timer == 10) {
             lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED, -1), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);
@@ -1644,7 +1660,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub = hasPerfect == 1 ? 1 : 2;
         }
         break;
-    case 1:
+    case LINES_PERFECT:
         if (timer == 1) {
             perfect = new clCoinPerfect(perfectCoins);
             nodes.push_back((FadeObj *&)perfect);
@@ -1658,7 +1674,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub++;
         }
         break;
-    case 2:
+    case LINES_BONUS1:
         if (timer == 1) {
             if (hasBonus1 == 0) {
                 timer = 0;
@@ -1675,7 +1691,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub = hasBonus2 == 1 ? 3 : 4;
         }
         break;
-    case 3:
+    case LINES_BONUS2:
         if (timer == 1) {
             const char *tex = g_gameMode == GAMEMODE_TA ? GetLangText(LANG_GHOST_BONUS, -1) : GetLangText(LANG_CHALLENGE_BONUS, -1);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
@@ -1687,7 +1703,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub++;
         }
         break;
-    case 4:
+    case LINES_TOTAL:
         if (timer == 1) {
             int n = Total();
             lines[3] = new clGetSumLine(n, hasPerfect, kLineY[hasBonus2 == 1 ? 3 : 4]);
@@ -1698,7 +1714,7 @@ void clCSSceneCoinMilage::StateLines() {
             sub++;
         }
         break;
-    case 5:
+    case LINES_WAIT:
         if (timer >= 60 || pressed == 1) {
             timer = 0;
             wait = 0;
@@ -1779,13 +1795,13 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
 void clCSSceneCoinMilage::StateSum() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0:
+    case SUM_SETUP:
         sum = new clGetCoinSum;
         nodes.push_back((FadeObj *&)sum);
         timer = 0;
         sub++;
         break;
-    case 1:
+    case SUM_SHOW:
         if (timer >= 120 || pressed == 1) {
             sub++;
             timer = 0;
@@ -1793,7 +1809,7 @@ void clCSSceneCoinMilage::StateSum() {
             tick = 0;
         }
         break;
-    case 2:
+    case SUM_COUNT:
         if (pressed) {
             timer = 0;
             counter = milage;
@@ -1816,7 +1832,7 @@ void clCSSceneCoinMilage::StateSum() {
             }
         }
         break;
-    case 3:
+    case SUM_FLASH:
         if (sum->done == 1) {
             timer = 0;
             sub = 0;
