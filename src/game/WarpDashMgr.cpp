@@ -23,7 +23,6 @@
 #include "game/types/WarpAutoRun.h"
 #include "game/types/WarpZone.h"
 #include "game/WarpDashMgr.h"
-#include "game/WarpZoneQuery.h"
 extern "C" {
 
 /* Course-side warp node: four ground corners plus entry/exit points. */
@@ -187,7 +186,6 @@ extern "C" {
 void WarpDashMgr_Cleanup();
 
 } /* extern "C" */
-extern "C" void WarpZone_GetOBBYaw(WarpDashMgr *mgr, int zone, float *yaw);
 
 /* Precompute the zone's edge vectors, `normal` (the first edge as a unit
  * vector, the axis PlaneDistance measures along) and the unit exit
@@ -219,7 +217,7 @@ unsigned char clWarpAutoRun::CheckEntry(float x, float y, float z) {
     if (mgr == 0) {
         return 0;
     }
-    int found = WarpZone_FindContainingOBB(mgr, x, y, z);
+    int found = mgr->FindDashZone(x, y, z);
     zone = found;
     return found != -1;
 }
@@ -279,7 +277,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
         return this->state;
     }
     this->timer -= 0.016666668f;
-    WarpZone_GetOBBYaw(mgr, this->zone, &this->yaw);
+    mgr->GetDashYaw(this->zone, &this->yaw);
     this->yawTarget = this->yaw;
     angle = yaw;
     if (angle > 0.0f) {
@@ -381,16 +379,16 @@ inline float WarpZone::PlaneDistance(float x, float y, float z) const {
 
 
 /* The warp zone containing (x, z), or -1 (also when disabled). */
-extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z) {
-    if (!mgr->enabled) {
+int WarpDashMgr::FindWarpZone(float x, float y, float z) {
+    if (!enabled) {
         return -1;
     }
-    if ((int)mgr->zones.size() <= 0) {
+    if ((int)zones.size() <= 0) {
         return -1;
     }
     Vec3c p(x, y, z);
-    for (int i = 0; i < (int)mgr->zones.size(); i++) {
-        if (mgr->zones[i].WarpZone_Contains(p) == true) {
+    for (int i = 0; i < (int)zones.size(); i++) {
+        if (zones[i].WarpZone_Contains(p) == true) {
             return i;
         }
     }
@@ -400,12 +398,12 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
 /* Where a kart at (x, y, z) in warp zone `zone` comes out: the zone's exit
  * point moved along its direction by the kart's distance from the zone's
  * plane, and the exit yaw. */
-extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z) {
-    if (mgr->enabled) {
+void WarpDashMgr::CalcExitPosition(int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z) {
+    if (enabled) {
         if (zone == -1) {
             DebugPrintf("no warp id\n");
         } else {
-            const WarpZone *wz = &mgr->zones[zone];
+            const WarpZone *wz = &zones[zone];
             float t = wz->PlaneDistance(x, y, z);
             Vec3c d(wz->dir.x, wz->dir.y, wz->dir.z);
             d.Scale(t);
@@ -418,16 +416,16 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
 }
 
 /* The dash zone containing (x, z), or -1 (also when disabled). */
-extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z) {
-    if (!mgr->enabled) {
+int WarpDashMgr::FindDashZone(float x, float y, float z) {
+    if (!enabled) {
         return -1;
     }
-    if ((int)mgr->obbs.size() <= 0) {
+    if ((int)dashZones.size() <= 0) {
         return -1;
     }
     Vec3c p(x, y, z);
-    for (int i = 0; i < (int)mgr->obbs.size(); i++) {
-        if (mgr->obbs[i].WarpZone_Contains(p) == true) {
+    for (int i = 0; i < (int)dashZones.size(); i++) {
+        if (dashZones[i].WarpZone_Contains(p) == true) {
             return i;
         }
     }
@@ -437,12 +435,12 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
 /* Only ProcessAutoRun calls this and expands it there, so the linker drops
  * this copy; it is generated first of the four, which is why "no dash id"
  * precedes "no warp id" in .rodata. */
-extern "C" void WarpZone_GetOBBYaw(WarpDashMgr *mgr, int zone, float *yaw) {
-    if (mgr->enabled) {
+void WarpDashMgr::GetDashYaw(int zone, float *yaw) {
+    if (enabled) {
         if (zone == -1) {
             DebugPrintf("no dash id\n");
         } else {
-            *yaw = mgr->obbs[zone].node->exitYaw;
+            *yaw = dashZones[zone].node->exitYaw;
         }
     }
 }
@@ -482,10 +480,10 @@ WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, 
         int count = table[index].count;
         if (nodes) {
             DebugPrintf("create dash offset %d member %d\n", index, count);
-            obbs.reserve(count);
+            dashZones.reserve(count);
             for (int i = 0; i < count; ++i) {
                 WarpZone value(&nodes[i]);
-                obbs.push_back(value);
+                dashZones.push_back(value);
             }
         }
     }

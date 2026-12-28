@@ -5345,3 +5345,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `ItemEffect_Dispatch` -> `ItemEffectLane::Start` (car.cpp, 0x80050410): it only copied its lane parameter to a local, which is `this`.
 
 - 2026-12-28 fakematch thread: the ten `ChoicePanel_X(ChoicePanel *o, ...)` functions (Draw, Update, PlaceTexts, UpdateCredits, RefreshLayout, TickHide, TickConfirm, StartConfirm, Close, Choose; 0x8016039C-0x80161914) -> members `ChoicePanel::X(...)`, declared in game/types/ChoicePanel.h and defined inline in game/ChoicePanelInline.h.
+
+- 2026-12-28 fakematch thread: `WarpZone_FindContaining` / `WarpZone_FindContainingOBB` / `WarpZone_CalcExitPosition` / `WarpZone_GetOBBYaw` (WarpDashMgr.cpp, 0x800A8F4C-0x800A919C; first parameter the manager) -> members `WarpDashMgr::FindWarpZone` / `FindDashZone` / `CalcExitPosition` / `GetDashYaw`; its list `obbs` is `dashZones`; game/WarpZoneQuery.h is gone (include game/WarpDashMgr.h).

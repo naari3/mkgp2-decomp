@@ -252,11 +252,11 @@ void clEnemyThink::Update() {
     this->run->SetGrounded(grounded);
     this->run->SetWarped(0);
     WarpDashMgr *warp = WarpDashMgr_GetInstance(0);
-    int zone = WarpZone_FindContaining(warp, this->position.x, this->position.y, this->position.z);
+    int zone = warp->FindWarpZone(this->position.x, this->position.y, this->position.z);
     if ((zone != -1 && g_cupId == CUP_YI) || zone == this->driver->lapSegment) {
         Vec3c exit;
         float angle;
-        WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, this->position.x, this->position.y,
+        warp->CalcExitPosition(zone, &exit.x, &exit.y, &exit.z, &angle, this->position.x, this->position.y,
                                   this->position.z);
         this->run->SetPosition(&exit.x);
         this->run->AddYaw(angle);

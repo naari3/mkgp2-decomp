@@ -18,11 +18,19 @@ typedef std::vector<WarpZone> WarpZoneSet;
 struct WarpZoneSource { const WarpNode *zones; int count; };
 
 struct WarpDashMgr {
-    WarpZoneSet zones;       /* 0x00 */
-    WarpZoneSet obbs;        /* 0x0C */
+    WarpZoneSet zones;       /* 0x00 the warp zones */
+    WarpZoneSet dashZones;   /* 0x0C */
     unsigned char enabled;   /* 0x18 */
     WarpDashMgr(int cup, unsigned char course, unsigned char reverse, unsigned char id);
     ~WarpDashMgr();
+
+    /* The warp zone / dash zone containing the point, or -1. */
+    int FindWarpZone(float x, float y, float z);
+    int FindDashZone(float x, float y, float z);
+    /* Where a kart at (x, y, z) in a warp zone comes out, and its heading. */
+    void CalcExitPosition(int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
+    /* The heading a dash zone turns the kart to. */
+    void GetDashYaw(int zone, float *yaw);
 };
 
 /* Declarations of this unit's functions that other units call (written
@@ -33,8 +41,6 @@ extern "C" {
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
 WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
-void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
-int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z);
 
 }
 

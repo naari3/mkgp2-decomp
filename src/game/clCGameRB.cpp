@@ -6,7 +6,7 @@
 #include "game/types/RaceSound.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/clItemBoxManager.h"
-#include "game/WarpZoneQuery.h"
+#include "game/WarpDashMgr.h"
 #include "game/RaceContext.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"
@@ -1244,7 +1244,7 @@ void RIRival::Update() {
     this->car->FrameUpdate(0);
     (this->car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
     Mtx_GetTranslation(&this->pos, mtx);
-    if (WarpZone_FindContaining(WarpDashMgr_GetInstance(0), this->pos.x, this->pos.y, this->pos.z) != -1) {
+    if (WarpDashMgr_GetInstance(0)->FindWarpZone(this->pos.x, this->pos.y, this->pos.z) != -1) {
         RRPathFollower *follower = this->follower;
         if (++follower->route >= 2) {
             follower->route = 0;
