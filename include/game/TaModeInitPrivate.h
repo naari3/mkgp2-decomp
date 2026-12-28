@@ -1,6 +1,21 @@
 #ifndef GAME_TA_MODE_INIT_PRIVATE_H
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
+#include "game/Debug.h"
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
+#include "game/SpriteHandle.h"
+#include "game/CalcSoundDirection.h"
+#include "game/CoinSystem.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemTables.h"
+#include "game/OSAlloc_Game.h"
+#include "game/PlayStats.h"
+#include "game/SceneDrawList.h"
+#include "game/clLineManager.h"
+#include "game/clRom.h"
+
 #include "game/voice/RaceVoice.h"
 #include "game/clGameMain.h"
 #include "game/clEnemyParam.h"
@@ -58,10 +73,6 @@ void operator delete(void *);
 #include "game/types/clGameTimeAttack.h"
 
 extern "C" {
-extern const float lbl_806D47DC;
-extern const float lbl_806D47E0;
-extern const float lbl_806D47EC;
-extern const float lbl_806D47F4;
 
 #include "sysdolphin/baselib/random.h"
 extern int g_raceRandSeed;
@@ -86,36 +97,17 @@ extern unsigned int g_prevFrameTimestampLo;
 extern unsigned int g_prevFrameTimestampHi;
 extern PathManager *g_raceRankingPathObject;
 
-void SetSyncTarget(int target);
 #include "game/clGame.h"
-void RaceScene_ClearPlayerSlotPointers(void);
-void SetResourceLoadingFlag(unsigned char flag);
-void SceneDrawList_Init(void);
 #include "game/TransitionEffect.h"
 void ClRomTable_ClearPaths(void);
-void ItemObjectManager_Init(void);
-void VfxSlotMgr_Init(void);
-void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 #include "sysdolphin/baselib/lobj.h"
 struct SpawnRow;
-int CoinSystem_Init(struct SpawnRow *table, int mode);
-int GetKartStartSlot(int displayIdx);
 struct KartDriver;
-void *CourseData_GetDefaultPathKey_Safe(void);
-struct KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 
-void AutoDrivePath_Load(void);
-void PreloadEffectResources(int set);
 
-void PreloadItemResources(int item);
-int Item_GetResourceId(int itemDestId);
-unsigned char PreloadResource(int id);
-void PlayStats_OnRaceSceneInit_Stub(void);
-void DebugPrintf(const char *fmt, ...);
 #include "game/Tachometer.h"
 #include "game/HitMessageOverlay.h"
 long long OSGetTime(void);
-unsigned int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"
 }
 
@@ -133,10 +125,6 @@ extern unsigned long g_taGhostFrameCount;
 extern ItemSelectChildSprite *g_taSound;
 extern float g_taFinishTime;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
-void RaceSlot_ResetAll();
-unsigned char CameraAvailable_Get();
-void *DVDFile_LoadSync(const char *);
-int IsTimerModeEnabled();
 void PlayStats_IncTaPlay();
 }
 #endif

@@ -1,12 +1,9 @@
 #ifndef GAME_TYPES_CLPLAYCAMERA_H
 #define GAME_TYPES_CLPLAYCAMERA_H
 
-/* A kart's race camera (playcamera.cpp, ShadowBillboard.c); clCarObject
- * owns one. The
+/* A kart's race camera (playcamera.cpp); clCarObject owns one. The
  * constructor takes the character, the kart type and the start slot as
- * owner, viewIndex and scene, and the kart's movement as src.
- * RotateByYaw and the destructor are
- * defined in ShadowBillboard.c, before the constructor. */
+ * owner, viewIndex and scene, and the kart's movement as src. */
 #include "game/types/Vec.h"
 #include "game/types/PCMtxBuf.h"
 
@@ -14,10 +11,11 @@ struct KartMovement;
 
 struct PCSpin {
     unsigned char on;
-    float b0;
-    float b4;
-    PCSpin() : on(0), b0(0.0f), b4(0.0f) {}
+    float step;
+    float angle; /* 0..1 and back */
+    PCSpin() : on(0), step(0.0f), angle(0.0f) {}
     ~PCSpin();
+    void Start();
 };
 
 struct PCShake {
@@ -30,6 +28,10 @@ struct PCShake {
         offset.z = 0.0f;
     }
     ~PCShake();
+    unsigned char IsActive() const;
+    void SetFromView(float dir);
+    void Step();
+    Vec GetOffset() const;
 };
 
 #include "game/types/Vec3c.h"
@@ -77,6 +79,18 @@ struct clPlayCamera {
     clPlayCamera(int owner, int viewIndex, int scene, struct KartMovement *src, unsigned char active,
                  unsigned char isPlayer, unsigned char coinJumpEnabled, float yaw);
     ~clPlayCamera();
+    void SetCoinJumpEnabled(int enabled);
+    void LerpView(const float *target, float t);
+    void SetHeightOffset(float value);
+    unsigned char IsRenderReady();
+    void SetFixedPosition(const Vec *v);
+    void SetHoldMode(int value); /* PlayCamHold */
+    void Tick(struct clCamera *lineCam, struct clCamera *worldObj);
+    void StepSimple(struct clCamera *lineCam, struct clCamera *worldObj);
+    void SetTargetSaturation(float value);
+    int TriggerSpinFlash();
+    void BeginFadeCleanup();
+    void BeginBoostScale();
     void RotateByYaw(float yaw);
 };
 

@@ -35,9 +35,9 @@ ItemShowcase::~ItemShowcase() {
     }
     PreviewModel_FreeLists();
     if (loaded) {
-        ReleaseResource(0xBFF);
+        ReleaseResource(RES_CP_DEMO_PRIZE);
     }
-    ReleaseResource(0x96A);
+    ReleaseResource(RES_RESULT_SPARKLE);
     if (anim != 0) {
         delete anim;
     }
@@ -93,7 +93,7 @@ bool ItemShowcase::Update() {
         }
     }
     if (loaded) {
-        Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, 0xBFF, 0);
+        Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, RES_CP_DEMO_PRIZE, 0);
     }
     if (model != 0) {
         model->SetAlpha(alpha);
@@ -212,9 +212,9 @@ ItemShowcase::ItemShowcase(int t) {
             model->SetAlpha(alpha);
         }
     }
-    PreloadResource(0xBFF);
+    PreloadResource(RES_CP_DEMO_PRIZE);
     loaded = true;
-    PreloadResource(0x96A);
+    PreloadResource(RES_RESULT_SPARKLE);
     anim = new clCSAnim(0x96A, 0, 1, sparkleA, 0);
     anim->Append(new clCSAnim(0x96A, 0, 1, sparkleB, 0));
     anim->Append(new clCSAnim(0x96A, 0, 1, sparkleC, 0));

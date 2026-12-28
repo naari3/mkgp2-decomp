@@ -130,18 +130,16 @@ CardTaskFactory g_cardTaskFactories[BOOTCHECK_COUNT] = {
     { CameraChecker_Alloc, "CAMERA" },
 };
 }
-static inline void AddTask(CardTaskManager *self, clInterface *task, int kind)
-{
-    self->entries[self->count].task = task;
-    self->entries[self->count].kind = kind;
-    self->count++;
+inline void CardTaskManager::AddTask(clInterface *task, int kind) {
+    this->entries[this->count].task = task;
+    this->entries[this->count].kind = kind;
+    this->count++;
 }
-static inline void Initialize(CardTaskManager *self)
-{
-    self->count = 0;
-    self->entries = (CardTaskEntry *)AllocArray(32);
+inline void CardTaskManager::Initialize() {
+    this->count = 0;
+    this->entries = (CardTaskEntry *)AllocArray(32);
     for (int i = 0; i < 4; i++) {
-        self->entries[i].task = 0;
+        this->entries[i].task = 0;
     }
 }
 CardTaskManager::CardTaskManager(unsigned char handle, unsigned char card, unsigned char camera)
@@ -151,11 +149,11 @@ CardTaskManager::CardTaskManager(unsigned char handle, unsigned char card, unsig
     current = 0;
     frame = 0;
     linger = 60;
-    Initialize(this);
-    if (handle == 1) AddTask(this, g_cardTaskFactories[BOOTCHECK_HANDLE].create(), BOOTCHECK_HANDLE);
-    AddTask(this, g_cardTaskFactories[BOOTCHECK_BUTTON].create(), BOOTCHECK_BUTTON);
-    if (card == 1) AddTask(this, g_cardTaskFactories[BOOTCHECK_CARD].create(), BOOTCHECK_CARD);
-    if (camera == 1) AddTask(this, g_cardTaskFactories[BOOTCHECK_CAMERA].create(), BOOTCHECK_CAMERA);
+    Initialize();
+    if (handle == 1) AddTask(g_cardTaskFactories[BOOTCHECK_HANDLE].create(), BOOTCHECK_HANDLE);
+    AddTask(g_cardTaskFactories[BOOTCHECK_BUTTON].create(), BOOTCHECK_BUTTON);
+    if (card == 1) AddTask(g_cardTaskFactories[BOOTCHECK_CARD].create(), BOOTCHECK_CARD);
+    if (camera == 1) AddTask(g_cardTaskFactories[BOOTCHECK_CAMERA].create(), BOOTCHECK_CAMERA);
     entries[current].task->Init();
 }
 inline nsWakeup::clInterface::~clInterface() {}

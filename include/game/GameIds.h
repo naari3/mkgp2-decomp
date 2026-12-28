@@ -131,6 +131,128 @@ enum CommonResource {
     RES_COIN_DIGIT_0 = 0x14BA
 };
 
+/* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the
+ * select screens: the steering wheel and pedal animations, the time-limit
+ * counter, the button captions and the arrows. Names describe what the
+ * picture shows (checked against the atlas). */
+enum SelKihonSprite {
+    RES_SEL_BAR_ORANGE = 0x865,
+    RES_SEL_BAR_GREY = 0x866,
+    RES_SEL_MARIO_KART_GLOW = 0x867,
+    RES_SEL_SPARKLE = 0x868,
+    /* The time-limit counter: a ring of 15 lights around two digits. */
+    RES_SEL_TIMER_RING = 0x869,
+    RES_SEL_TIMER_DIGIT_0 = 0x86A, /* .. 9 = 0x873 */
+    RES_SEL_TIMER_LIGHT_0 = 0x874, /* .. 14 = 0x882 */
+    /* Both pedals, frames of the press animation; it rests on frame 0. */
+    RES_SEL_PEDALS_0 = 0x883, /* .. 6 = 0x889 */
+    RES_SEL_PEDALS_BRAKE_LIT = 0x88A,
+    RES_SEL_PEDALS_ACCEL_LIT = 0x88B,
+    RES_SEL_CAPTION_CANCEL = 0x88C, /* "キャンセル" */
+    RES_SEL_CAPTION_OK = 0x88D, /* "決定" */
+    RES_SEL_CAPTION_SKIP = 0x88E, /* "スキップ" */
+    RES_SEL_CAPTION_DONE = 0x88F, /* "確認終了" */
+    RES_SEL_CAPTION_BACK = 0x890, /* "1つ戻る" */
+    RES_SEL_BLUE_DISC_0 = 0x891, /* .. 4 = 0x895 */
+    RES_SEL_RED_BUTTON_0 = 0x896, /* .. 3 = 0x899, brighter each frame */
+    RES_SEL_ARROW_LEFT_SMALL = 0x89A,
+    /* The steering wheel, frames of the turn animation; it rests on frame 2. */
+    RES_SEL_WHEEL_0 = 0x89B, /* .. 6 = 0x8A1 */
+    RES_SEL_CAPTION_SELECT = 0x8A2, /* "選択" */
+    RES_SEL_ARROW_RIGHT_ORANGE = 0x8A3,
+    RES_SEL_ARROW_RIGHT_PINK = 0x8A4,
+    RES_SEL_DOWN = 0x8A5,
+    RES_SEL_TOP = 0x8A6,
+    RES_SEL_CAPTION_ERASE = 0x8A7, /* "←消す" */
+    RES_SEL_CAPTION_PAGE = 0x8A8 /* "ページ切替え" */
+};
+
+/* Sprites of other atlases, named after what the rectangle shows (checked
+ * against the images; tools/res_rects.py prints the atlas of an id). Plain
+ * bars and panels whose use the picture does not tell keep raw ids. */
+enum GameSprite {
+    /* tpl2_count.tpl: the race start countdown, 1 .. 5. */
+    RES_COUNT_1 = 0xB1E, /* .. 4 = 0xB22 */
+    /* tpl2_challenge_pop.tpl, tpl2_*cp_pop.tpl, tpl2_*sprite_itD_pop.tpl:
+     * challenge race pop-ups. */
+    RES_POP_FINISH = 0xB1A,
+    RES_POP_TIME_UP = 0xB1B,
+    RES_POP_MISS = 0x14B6,
+    RES_POP_SUCCESS_E = 0xCD7,
+    RES_POP_FAILURE_E = 0xCD8,
+    RES_POP_HIT_THE_RIVAL = 0x1557, /* "ライバルにぶつかってなすりつけろ!" */
+    RES_POP_HIT_THE_RIVAL_E = 0xD77,
+    /* tpl2_cp_001.tpl: race HUD. */
+    RES_CP_LAP = 0xB3B,
+    RES_CP_LAP_1 = 0xB3C,
+    RES_CP_COINS = 0xB73,
+    RES_CP_COIN_ICON = 0xB74,
+    RES_CP_DEMO_PRIZE = 0xBFF,
+    /* tpl2_cp_namCAM01.tpl: frames and marks around the players' faces. */
+    RES_CP_FACE_FRAME_RED = 0xC24,
+    RES_CP_FACE_FRAME_YELLOW = 0xC25,
+    RES_CP_FACE_FRAME_GREEN = 0xC26,
+    RES_CP_FACE_FRAME_BLUE = 0xC27,
+    RES_CP_CROWN = 0xC28,
+    RES_CP_RANK_BADGE_1 = 0xC29, /* .. 3 = 0xC2C */
+    RES_CP_MARK_DOWN = 0xC2E,
+    RES_CP_SWIRL = 0xC2F,
+    RES_CP_SPLASH = 0xC30,
+    RES_CP_DROP = 0xC31,
+    /* tpl2_cp_namCAM_CPU.tpl */
+    RES_CP_FACE_MARIO = 0xC49,
+    /* tpl2_JP_res_TA.tpl: time attack result. */
+    RES_TA_BAND = 0x152F,
+    RES_TA_TIME = 0x1530,
+    RES_TA_DIGIT_0 = 0x1531, /* .. 9 = 0x153A */
+    RES_TA_MARK_MINUTE = 0x153B,
+    RES_TA_MARK_SECOND = 0x153C,
+    RES_TA_BANNER = 0x153D,
+    RES_TA_BANNER_TIP = 0x153E,
+    RES_TA_NEW_COURSE_RECORD = 0x153F, /* "コースレコードを更新しました！" */
+    RES_TA_LINE = 0x1540,
+    /* Name camera and card prompts. */
+    RES_NAMCAM_CAMERA_UNAVAILABLE = 0x50D, /* "ただいまカメラは使えません" */
+    RES_NAMCAM_CAMERA_UNAVAILABLE_E = 0x1A7,
+    RES_SEL_CARD_MARIO = 0x734, /* Mario holding up a card */
+    RES_SEL_HAVE_IT = 0x74C, /* "持っている" */
+    RES_SEL_NEXT_ROUND_QUESTION = 0x8A9, /* "次のラウンドに挑戦しますか？" */
+    RES_SEL_150CC_BAND = 0x8C5,
+    RES_RESULT_SPARKLE = 0x96A,
+    /* Versus entry. */
+    RES_VS_ENTRY_OPEN = 0x1B4C, /* "対戦エントリー受付中！" */
+    RES_VS_STATE_READY = 0x1579, /* "対戦OK" */
+    RES_VS_STATE_PREPARING = 0x157A, /* "準備中" */
+    RES_VS_STATE_OUT = 0x157B, /* "不参加" */
+    RES_VS_SPINNER = 0x156C,
+    /* Kart and item selection. */
+    /* The character name plate; the first frame of an animation with one
+     * frame per character (Mario). */
+    RES_CHARA_NAME = 0x167F,
+    RES_ITEMSEL_PANEL = 0x17BB,
+    RES_ITEMSEL_OWN_ITEMS = 0x17ED, /* "専用アイテム" */
+    RES_ITEMSEL_USE_LAST = 0x192C, /* "前回のアイテムをつかう" */
+    RES_CHALLENGE_COIN = 0x14C6,
+    /* tpl2_sp_CHARAicon_mini.tpl: small character heads (30x30). */
+    RES_HEAD_MARIO = 0x1D23,
+    RES_HEAD_LUIGI = 0x1D24,
+    RES_HEAD_PACMAN = 0x1D25,
+    RES_HEAD_WALUIGI = 0x1D26,
+    RES_HEAD_PEACH = 0x1D27,
+    RES_HEAD_YOSHI = 0x1D28,
+    RES_HEAD_BLINKY = 0x1D29,
+    RES_HEAD_MAMETCH = 0x1D2A,
+    RES_HEAD_MSPACMAN = 0x1D2B,
+    RES_HEAD_TOAD = 0x1D2C,
+    RES_HEAD_WARIO = 0x1D2D,
+    RES_HEAD_DK = 0x1D2E,
+    RES_HEAD_BOWSER = 0x1D2F,
+    /* Item effects and course maps. */
+    RES_NAM_EXPLOSION = 0x1CD3,
+    RES_CP_MAP_PL02_2 = 0xC14,
+    RES_CP_MAP_RR00 = 0xC16
+};
+
 /* Sync targets outside the flow and the race: the service (test) menu is
  * open (ServiceButton_Handler does nothing then), the boot PCB check is
  * shown, and the boot notice after it (skipped with *DEBUG DISPLAY). */

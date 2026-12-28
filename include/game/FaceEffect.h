@@ -30,7 +30,6 @@ unsigned char FaceEffect_IsEmblemId__Fi(int id);
 extern "C" {
 #endif
 
-int FaceEffect_EmblemIndex__Fi(int id);
 short FaceEffect_GetEmblemId(int);
 unsigned char FaceEffect_IsSlotActive(int);
 

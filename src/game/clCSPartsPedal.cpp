@@ -16,6 +16,7 @@
  * section, after this file's functions, while their exception-table entries
  * stay in generation order.
  */
+#include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
 
@@ -100,7 +101,7 @@ void clCSPartsPageChange::Draw() {
         opacity = sx;
         dy = -4.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, 0x8A8, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, RES_SEL_CAPTION_PAGE, 0);
 }
 
 clCSPartsHandle::clCSPartsHandle(int mode) {
@@ -215,7 +216,7 @@ void clCSPartsHandle::Draw() {
             dy = 0.0f;
         }
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, 0x8A2, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, RES_SEL_CAPTION_SELECT, 0);
 }
 
 clCSPartsPedal::clCSPartsPedal() {
@@ -305,7 +306,7 @@ void clCSPartsPedal::Draw() {
         dx = -54.0f;
         dy = -2.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, 0x8A2, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, RES_SEL_CAPTION_SELECT, 0);
 }
 
 clCSPartsPedal::~clCSPartsPedal() {}

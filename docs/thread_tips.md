@@ -2359,7 +2359,7 @@ for "inline member of a class from a later header".
 
 Joined later the same day: PlayCamera_ShakeSpinDtors.c and
 FinalLapCoinJump_SetEnable.c are the first functions of the play camera file
-(ShadowBillboard.c, playcamera.cpp in the original). The setter's object is
+(playcamera.cpp). The setter's object is
 CarObject +0x38, the camera (CarObject_ToggleCoinJump passes it), and it writes
 the camera's flag18/flag19. The two destructors are real out-of-line C++
 destructors now (`PCShake::~PCShake() {}`), with the member classes defined
@@ -3294,7 +3294,7 @@ sits in front of the first function's own constants is a dropped function.
 - Left in autodata sdata2_806D3578.c: Sci2Card_BuildRetryReceiptLine.c's
   part (0x806D3578..0x806D3600, lane 2).
 
-## Constants in an order no function explains: look for functions the linker dropped (ShadowBillboard.c)
+## Constants in an order no function explains: look for functions the linker dropped (playcamera.cpp)
 
 The constants of playcamera.cpp (.sdata2 0x806D2B68..0x806D2C18) start with
 0.5, 1.0, -1.0, 0.0, 0.1 and the degree-to-radian double, although the first
@@ -14231,3 +14231,38 @@ of the body had stayed written out as "does not match" (Terrain, car,
 Vec3c.h, clEnemyThink, clEnemyRunInterface, KartMovement). When a statement
 stood between the sum and the root, it goes before both. clObjCollChecker's
 Col_Normalize is the one copy left (spill slots of TestPair).
+
+## A C region turned into C++: zero vectors and const Vec copies (2026-12-28)
+
+playcamera.cpp (ShadowBillboard.c) was kept a `.c` with C regions because two
+functions got an extra stack temporary as C++. The temporary did not come from
+the function that returns a Vec, where it was looked for, but from two other
+places in the same functions:
+
+- `Vec zero = {0, 0, 0}; *out = zero;` in a helper taking `Vec *` is six
+  instructions longer as C++. As `inline Vec ZeroVec() { Vec zero = {...};
+  return zero; }` with `Vec at = ZeroVec();` it is the target's word copy.
+- `Vec p; p = kConst;` (assignment) copies through a temporary or floats;
+  `Vec p = kConst;` (initialisation) copies the words.
+
+So when a frame is 0x10 too big, change every Vec assignment of the function
+into an initialisation first. The order of the constants tells the rest: as
+C++ a header's inline functions put their constants in .sdata2 where the
+header is included (here types/Mtx34Orthonormalize.h, after LerpView).
+
+## From .c to .cpp (2026-12-28)
+
+The game was C++; the `.c` files under src/game are a leftover of matching
+function by function. 83 of 136 matched as C++ with nothing changed but the
+file name. What to look at when converting one:
+
+- Functions other units call need `extern "C"`: include the header that
+  declares them before their definition, with the same parameter types.
+- Local functions get mangled names: rename the symbol in symbols.txt.
+- Zero data (.bss, .sbss) is laid out in the order of the definitions in C++,
+  in reverse in C: turn the block around.
+- A file-scope `const` is internal in C++: write `extern const` in the
+  definition when another unit uses it.
+- When a function changes, look for Vec assignments (next to this section,
+  "zero vectors and const Vec copies") and hand-written reference counting
+  (game/HsdRefInline.h matches as C++).

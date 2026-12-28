@@ -10,16 +10,6 @@ struct clCamera;
 extern "C" {
 #endif
 
-int CObj_SetFarClip(struct clCamera *self, float farPlane);
-void CObj_ProjectPoint(struct clCamera *self, float *outX, float *outY,
-                       float *outZ, float *outDepth, float x, float y, float z);
-void CObj_UnprojectPoint(struct clCamera *self, float x, float y, float z,
-                         float *outX, float *outY, float *outZ);
-void Scene3D_GetPerspective(struct clCamera *scene3d, float *fov, float *aspect);
-int Scene3D_SetPerspective(struct clCamera *scene, float fov, float aspectIn);
-int CObj_SetInterest(struct clCamera *self, const void *value);
-int CObj_SetEyePosition(struct clCamera *self, const void *value);
-int CObj_SetViewMatrix(struct clCamera *self, const void *matrix);
 int CObj_GetInterest(struct clCamera *self, void *output);
 int CObj_GetEyePosition(struct clCamera *self, void *output);
 /* Both return the camera object's matrix (an Mtx), or 0 before load. */

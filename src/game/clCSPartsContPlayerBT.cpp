@@ -14,6 +14,7 @@
 
 #include "game/SpriteAnimHandle_private.h"
 #include "game/PCBCheck.h"
+#include "game/GameIds.h"
 
 /* Images of the icon animation, one of each per slot (+ slot 0..3). The
  * animation keys its two parts by slot 0's images. State 0 is a slot that
@@ -137,10 +138,10 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     for (int i = 0; i < 4; i++) {
         slotState[i] = 0;
     }
-    PreloadResource(0x157B);
-    PreloadResource(0x1579);
-    PreloadResource(0x157A);
-    PreloadResource(0x156C);
+    PreloadResource(RES_VS_STATE_OUT);
+    PreloadResource(RES_VS_STATE_READY);
+    PreloadResource(RES_VS_STATE_PREPARING);
+    PreloadResource(RES_VS_SPINNER);
     PreloadResource(RES_SLOT_LABEL_ABSENT);
     PreloadResource(RES_SLOT_LABEL_0);
     PreloadResource(RES_SLOT_FRAME_0);
@@ -160,10 +161,10 @@ clCSPartsContPlayerBT::~clCSPartsContPlayerBT() {
             icons[i] = 0;
         }
     }
-    ReleaseResource(0x157B);
-    ReleaseResource(0x1579);
-    ReleaseResource(0x157A);
-    ReleaseResource(0x156C);
+    ReleaseResource(RES_VS_STATE_OUT);
+    ReleaseResource(RES_VS_STATE_READY);
+    ReleaseResource(RES_VS_STATE_PREPARING);
+    ReleaseResource(RES_VS_SPINNER);
     ReleaseResource(RES_SLOT_LABEL_ABSENT);
     ReleaseResource(RES_SLOT_LABEL_0);
     ReleaseResource(RES_SLOT_FRAME_0);

@@ -2,6 +2,7 @@
 #define GAME_TYPES_CLMNYESNO_H
 
 #include "game/types/clMnYesNoSupport.h"
+#include "game/GameIds.h"
 
 /*
  * Two-choice selector (0x80204474..0x80207324): clMnYesNoWindow owns a task list
@@ -209,7 +210,7 @@ struct clMnCdAllow : clMnTaskInterface {
     clMnCdAllow(int layer_)
         : clMnTaskInterface(0xA), list(new clMnTaskManager), timer(new clIntCounter), layer(layer_),
           x(g_yesNoArrowStartPos.x), y(g_yesNoArrowStartPos.y), visible(1) {
-        PreloadResource(0x8A3);
+        PreloadResource(RES_SEL_ARROW_RIGHT_ORANGE);
         timer->Set(0, 0x3C, 0x3C);
     }
     ~clMnCdAllow();

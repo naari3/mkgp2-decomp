@@ -163,11 +163,11 @@ finish:
                 LABEL(this, 0, "　　　　　　to start", 76.0f);
             }
         } else {
-            TEXTURE(this, 0, (const char *)GetLangText(0x4f, -1), -45.0f);
+            TEXTURE(this, 0, (const char *)GetLangText(LANG_CHALLENGE_YES, -1), -45.0f);
         }
     }
     DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    TEXTURE(this, 1, (const char *)GetLangText(0x50, -1), -57.0f);
+    TEXTURE(this, 1, (const char *)GetLangText(LANG_CHALLENGE_NO, -1), -57.0f);
 }
 };
 
@@ -255,7 +255,7 @@ static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
         ItemClassColor *color = ItemClass_GetColor(descriptor);
         Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item, 0), 0);
         if (special) Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
-        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, (const char *)GetLangText(0x4c, -1));
+        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, (const char *)GetLangText(LANG_WINNERS_PRIZE, -1));
         if (color) {
             Draw2D_TextF0RGBA(0, 332.0f, 141.0f, color->r, color->g, color->b, color->a * alpha, Item_GetLocalizedName(s->item));
         } else {
@@ -270,7 +270,7 @@ void clCSSceneNextRace::Update() {
     if (phase == PHASE_DONE) { done = 1; return; }
     switch (phase) {
     case PHASE_TITLE_IN:
-        Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (timer >= 30.0f) { phase = PHASE_INFO_IN; timer = 0.0f; }
         break;
     case PHASE_INFO_IN:
@@ -278,7 +278,7 @@ void clCSSceneNextRace::Update() {
             t = timer / 30.0f;
             DrawNextRaceInfo(this, t);
         }
-        Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (timer >= 30.0f) {
             phase = PHASE_ASK;
             timer = 0.0f;
@@ -292,7 +292,7 @@ void clCSSceneNextRace::Update() {
         {
             DrawNextRaceInfo(this, 1.0f);
         }
-        Draw2D_Sprite(0, 284.0f, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (panel) {
             panel->Update();
             if (panel->finished) { phase = PHASE_LEAVE; timer = 0.0f; }
@@ -301,7 +301,7 @@ void clCSSceneNextRace::Update() {
     case PHASE_LEAVE: {
         t = timer / 30.0f;
         DrawNextRaceInfo(this, 1.0f - t);
-        Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, 0x8a9, 0);
+        Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (timer >= 30.0f) { phase = PHASE_DONE; timer = 0.0f; }
         break;
     }

@@ -13,6 +13,7 @@ const YesNoPos g_yesNoArrowStartPos = { 314.0f, 242.0f };
 const float g_yesNoButtonSpriteX[2] = { 10.0f, 0.0f };
 const float g_yesNoButtonSpriteY[2] = { 10.0f, 0.0f };
 #include "game/shared_param_table.h"
+#include "game/GameIds.h"
 static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) { return dynamic_cast<clMnYesNoWindow *>(task); }
 extern "C" {
 extern const float kYesLabelOffsetX[3] = {
@@ -187,7 +188,7 @@ void clMnYesNoManager_Load(int layer) {
     }
     g_yesNoLayer = layer;
     PreloadResource(0x72E);
-    PreloadResource(0x74C);
+    PreloadResource(RES_SEL_HAVE_IT);
 }
 
 void clMnYesNoManager_Free(void) {
@@ -197,7 +198,7 @@ void clMnYesNoManager_Free(void) {
     }
     g_yesNoLayer = 0;
     ReleaseResource(0x72E);
-    ReleaseResource(0x74C);
+    ReleaseResource(RES_SEL_HAVE_IT);
     DebugPrintf("clMnYesNoManager::free()\n");
 }
 
@@ -465,7 +466,7 @@ void clMnSelYes::DrawLabel() {
         px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
         py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         if (kind == 0) {
-            res = 0x74C;
+            res = RES_SEL_HAVE_IT;
             px += 14.0f * scaleX;
         } else if (kind == 1) {
             res = 0x74E;
@@ -682,7 +683,7 @@ void clMnCdAllowDraw::Update() {
     } else {
         px = x - off;
     }
-    c.resId = 0x8A3;
+    c.resId = RES_SEL_ARROW_RIGHT_ORANGE;
     c.Show(px, y, 1.0f);
     c.SetColor(col);
     c.SetScale(s);
@@ -705,7 +706,7 @@ void clMnCdAllowDraw::Draw() {}
 
 clMnCdAllow::~clMnCdAllow() {
     list->KillAll();
-    ReleaseResource(0x8A3);
+    ReleaseResource(RES_SEL_ARROW_RIGHT_ORANGE);
 }
 
 void clMnCdAllow::Finish() { delete this; }

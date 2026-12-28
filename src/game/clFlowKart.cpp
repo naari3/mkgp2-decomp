@@ -172,7 +172,7 @@ clFlowKart::clFlowKart() {
     float z, initialScale;
     int character;
     SetSyncTarget(FLOW_KART);
-    PreloadResource(0x167f);
+    PreloadResource(RES_CHARA_NAME);
     selection = 1;
     result = -1;
     state = STATE_OPEN;
@@ -207,7 +207,7 @@ clFlowKart::clFlowKart() {
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
     classText = new TextManager;
-    classText->SetTexture(GetLangText(g_characterWeightClass[g_characterId] + 0x95, -1));
+    classText->SetTexture(GetLangText(g_characterWeightClass[g_characterId] + LANG_KART_CLASS, -1));
     classText->SetPos(80.0f, 347.0f);
     classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
     enhancedMark.resId = 0x1d5c;
@@ -243,7 +243,7 @@ clFlowKart::~clFlowKart() {
     if (classText != 0) {
         MemoryManager_TimedFree(classText);
     }
-    ReleaseResource(0x167F);
+    ReleaseResource(RES_CHARA_NAME);
 }
 
 int clFlowKart::Update() {

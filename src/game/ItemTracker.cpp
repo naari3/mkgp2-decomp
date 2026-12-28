@@ -1,0 +1,172 @@
+/* Acquire, phase and release an item's slot in the race contact registry. */
+#include "game/types/ItemObject.h"
+#include "game/MathLib.h"
+#include "game/GameIds.h"
+#include "game/types/RaceContextSlot.h"
+
+#include "game/clGame.h"
+#include "game/RaceContext.h"
+#include "game/ItemTracker.h"
+
+
+KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
+    int slot;
+
+    if (self == 0) {
+        return 0;
+    }
+    if (self->common.contactState == 0) {
+        return 0;
+    }
+    slot = self->common.contactSlot;
+    if (slot == -1) {
+        return 0;
+    }
+    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
+}
+
+void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
+    int slot;
+    int phase;
+
+    if (self == 0) {
+        return;
+    }
+    if (self->common.contactState == 0) {
+        return;
+    }
+    slot = self->common.contactSlot;
+    if (slot == -1) {
+        return;
+    }
+    if (enable != 0) {
+        phase = 0;
+        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->phase = phase;
+    } else {
+        phase = 3;
+        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->phase = phase;
+    }
+    if (enable != 0) {
+        self->common.contactState = 1;
+    } else {
+        self->common.contactState = -1;
+    }
+    if (enable != 0) {
+        self->common.hitCooldown = 300;
+    }
+}
+
+void ItemTracker_ReleaseLock(ItemObject *self) {
+    int slot;
+
+    if (self == 0) {
+        return;
+    }
+    if (self->common.contactState == 0) {
+        return;
+    }
+    slot = self->common.contactSlot;
+    if (slot != -1) {
+        RaceContextSlot_Free(GetRaceContextPtr(), slot);
+    }
+    self->common.contactSlot = -1;
+    self->common.contactState = 0;
+}
+
+void ItemTracker_AcquireLock(ItemObject *self) {
+    int slot;
+    int phase;
+
+    if (self == 0) {
+        return;
+    }
+    switch (self->kind) {
+    case ITEM_TERESA:
+        self->common.contactSlot = RaceContextSlot_AllocItem(
+            GetRaceContextPtr(), 0xE, self, self->common.ownerSlot, self->common.driver);
+        break;
+    default:
+        self->common.contactSlot = RaceContextSlot_AllocItem(
+            GetRaceContextPtr(), 0xD, self, self->common.ownerSlot, self->common.driver);
+        break;
+    }
+    slot = self->common.contactSlot;
+    if (slot != -1) {
+        phase = 0;
+        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->phase = phase;
+    }
+    self->common.contactState = 1;
+}
+
+#include "game/ItemObjectAccess.h"
+#include "game/types/ItemObject.h"
+
+unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
+    if (item == 0) {
+        return 0;
+    }
+    if (index < 0 || index > 3) {
+        return 0;
+    }
+    return item->work[index];
+}
+
+void ItemObject_SetWorkByte(ItemObject *item, int index, unsigned char value) {
+    if (item == 0) {
+        return;
+    }
+    if (index < 0 || index > 3) {
+        return;
+    }
+    item->work[index] = value;
+}
+
+void ItemObject_SetHomingTarget(ItemObject *item, KartDriver *target) {
+    if (item != 0) {
+        item->common.homing = target;
+    }
+}
+
+void ItemObject_SetOwner(ItemObject *item, int ownerSlot, KartDriver *owner) {
+    if (item != 0) {
+        item->common.ownerSlot = ownerSlot;
+        item->common.driver = owner;
+    }
+}
+
+float *ItemObject_GetPositionPtr(ItemObject *item) {
+    if (item != 0) {
+        return &item->position.x;
+    }
+    return 0;
+}
+
+#include "game/ItemObjectAccess.h"
+#include "game/types/ItemObject.h"
+
+
+void ItemObject_WritePositionTo(ItemObject *item, Vec position)
+{
+    if (item != 0) {
+        Vec3_Copy(&item->position, &position);
+    }
+}
+
+void ItemObject_SetDirection(ItemObject *item, Vec direction)
+{
+    if (item != 0) {
+        Vec3_Copy(&item->common.dir, &direction);
+    }
+}
+
+#include "game/ItemObjectAccess.h"
+#include "game/types/ItemObject.h"
+
+/* Item kinds interpret this launch state as armed or pending release. */
+void ItemObject_SetLaunch(ItemObject *item, int value)
+{
+    if (item == 0) {
+        return;
+    }
+    item->common.launch = value;
+}

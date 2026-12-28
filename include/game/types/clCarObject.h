@@ -2,8 +2,7 @@
 #define GAME_TYPES_CLCAROBJECT_H
 
 /* A race kart (car.cpp). The scenes create it with `new clCarObject`
- * (the constructor keeps its name CarObject_Init through the scenes' rename
- * keys) and hold it as clCarObject * (g_carObjects, GetPlayerCarObject).
+ * and hold it as clCarObject * (g_carObjects, GetPlayerCarObject).
  * The DK, DN and MR challenge scenes do the same; clCGamePC and
  * clCGameWC build it through BLPlayerCar / RCPlayerCar helpers derived
  * from the view below (their targets read g_characterId before
@@ -124,7 +123,7 @@ public:
     int CancelEffects();
     unsigned char ApplyBoost(int id, float amount);
     void OnFallOff();
-    void UpdateCamera(void *lineCam, int worldObj); /* worldObj: a second camera that gets the kart root matrix view; every caller passes 0 */
+    void UpdateCamera(struct clCamera *lineCam, struct clCamera *worldObj); /* worldObj: a second camera that gets the kart root matrix view; every caller passes 0 */
     void ApplyInputAI(unsigned char active, float steer, float shownSteer, float accel, float brake);
     void ApplyInput(float steer, float accel, float brake, unsigned char active);
     void Render(int);

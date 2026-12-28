@@ -71,7 +71,6 @@ struct MenuWidget;
 extern "C" {
 #endif
 
-void __dt__21ItemSelectChildSpriteFv(struct MenuWidget *, int);
 
 #ifdef __cplusplus
 }

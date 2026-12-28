@@ -48,7 +48,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     int layer = this->layer;
     float scale = this->scale * fade->Value();
     c.Clear();
-    c.resId = 0x1CD3;
+    c.resId = RES_NAM_EXPLOSION;
     float x = this->x;
     float y = this->y;
     /* Written out, not c.Show(x,y,1.0f): the function then has 33 statements
@@ -414,7 +414,7 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     ResCtrl rc;
     int layer = self->layer;
     rc.Clear();
-    rc.resId = 0xC2E;
+    rc.resId = RES_CP_MARK_DOWN;
     rc.Show(g_itemPanelFacePartOffsets[0] * scale + x, g_itemPanelFacePartOffsets[1] * scale + y, 1.0f);
     rc.SetScale(scale);
     if (visible) {
@@ -489,10 +489,10 @@ extern "C" void clMrrDisp2_Load(void) {
     int round, cup, mode;
     int *items;
     int i;
-    PreloadResource(0xC49);
-    PreloadResource(0xC2E);
+    PreloadResource(RES_CP_FACE_MARIO);
+    PreloadResource(RES_CP_MARK_DOWN);
     PreloadResource(0xC2D);
-    PreloadResource(0x1CD3);
+    PreloadResource(RES_NAM_EXPLOSION);
     PreloadResource(0x1CD4);
     PreloadResource(0x1CD6);
     if (g_gameMode != GAMEMODE_TA) {
@@ -696,9 +696,9 @@ float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
 }
 
 static inline void LoadRivalResources() {
-    ReleaseResource(0xc2e);
+    ReleaseResource(RES_CP_MARK_DOWN);
     ReleaseResource(0xc2d);
-    ReleaseResource(0x1cd3);
+    ReleaseResource(RES_NAM_EXPLOSION);
     ReleaseResource(0x1cd4);
     ReleaseResource(0x1cd6);
     if (g_gameMode != GAMEMODE_TA) {

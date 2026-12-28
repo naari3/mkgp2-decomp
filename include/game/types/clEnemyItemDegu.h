@@ -18,6 +18,7 @@ public:
     void SetItem(int, unsigned char);
     unsigned char IsIdle();
     void Tick();
-    inline void Equip(int);
+    /* slot: the link slot of this kart */
+    inline void Equip(struct RaceContextSlot *slot, int item);
 };
 #endif

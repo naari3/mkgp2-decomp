@@ -38,8 +38,8 @@ static const CountPos countPos[2][6] = {
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter), zoom(new clFloatCounter) {
-    PreloadResource(0xB74);
-    PreloadResource(0xB73);
+    PreloadResource(RES_CP_COIN_ICON);
+    PreloadResource(RES_CP_COINS);
     PreloadResource(0xBD4);
     slide->Set(-220.0f, 0.0f, 7);
     zoom->Set(1.0f, 1.0f, 1);
@@ -61,12 +61,12 @@ clCoinDisp::clCoinDisp(int layer_)
     }
     {
         ResCtrl c;
-        c.resId = 0xB73;
+        c.resId = RES_CP_COINS;
         sprites[0] = c.CreateHandle(layer);
     }
     {
         ResCtrl d;
-        d.resId = 0xB74;
+        d.resId = RES_CP_COIN_ICON;
         sprites[1] = d.CreateHandle(layer);
     }
     {
@@ -90,8 +90,8 @@ clCoinDisp::~clCoinDisp() {
 extern "C" clCoinDisp *clCoinDisp_Create(int layer) { return new clCoinDisp(layer); }
 
 extern "C" void clCoinDisp_Load(void) {
-    PreloadResource(0xB74);
-    PreloadResource(0xB73);
+    PreloadResource(RES_CP_COIN_ICON);
+    PreloadResource(RES_CP_COINS);
     PreloadResource(0xBD4);
 }
 
@@ -134,8 +134,8 @@ void clCoinDisp::Update() {
         slide->Step();
         if (slide->Done()) {
             state = STATE_HIDDEN;
-            ReleaseResource(0xB74);
-            ReleaseResource(0xB73);
+            ReleaseResource(RES_CP_COIN_ICON);
+            ReleaseResource(RES_CP_COINS);
             ReleaseResource(0xBD4);
             for (int i = 0; i < 6; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);

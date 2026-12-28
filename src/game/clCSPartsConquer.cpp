@@ -154,7 +154,7 @@ clCSPartsConquer::clCSPartsConquer() {
     tm.advance = -3.0f;
     tm.color = 0xE0E02000;
     tm.SetPos(320.0f, 326.0f);
-    tm.SetTexture(GetLangText(0x5C, -1), Cup_GetName(g_cupId, -1));
+    tm.SetTexture(GetLangText(LANG_CONQUERED, -1), Cup_GetName(g_cupId, -1));
     tm.ApplyAlign();
     bgmStarted = 0;
 }

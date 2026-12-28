@@ -11,7 +11,6 @@ extern "C" {
 
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
-void Jyugemu_Flag_Tick(void *flag);
 
 #ifdef __cplusplus
 }

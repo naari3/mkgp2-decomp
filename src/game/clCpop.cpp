@@ -75,11 +75,11 @@ void clCpopFail1::Finish() { delete this; }
 void clCpopFail1::Update() {
     ResCtrl rc;
     if (g_cupId == CUP_RB_CHALLENGE) {
-        rc.resId = 0x14B6;
+        rc.resId = RES_POP_MISS;
     } else if (IsCardValid() == 1) {
-        rc.resId = 0xB1B;
+        rc.resId = RES_POP_TIME_UP;
     } else {
-        rc.resId = 0xCD8;
+        rc.resId = RES_POP_FAILURE_E;
     }
     rc.Show(320.0f, yAnim->tween->Value(), 1.0f);
     rc.SetScaleXY(scaleXAnim->tween->Value(), scaleYAnim->tween->Value());
@@ -103,11 +103,11 @@ clCpopFail::~clCpopFail() {}
 
 extern "C" void clCpopFail_Preload(void) {
     if (g_cupId == CUP_RB_CHALLENGE) {
-        PreloadResource(0x14B6);
+        PreloadResource(RES_POP_MISS);
     } else if (IsCardValid() == 1) {
-        PreloadResource(0xB1B);
+        PreloadResource(RES_POP_TIME_UP);
     } else {
-        PreloadResource(0xCD8);
+        PreloadResource(RES_POP_FAILURE_E);
     }
 }
 
@@ -142,9 +142,9 @@ clCpopSuccess::~clCpopSuccess() {
 
 extern "C" void clCpopSuccess_Preload(void) {
     if (IsCardValid() == 1) {
-        PreloadResource(0xB1A);
+        PreloadResource(RES_POP_FINISH);
     } else {
-        PreloadResource(0xCD7);
+        PreloadResource(RES_POP_SUCCESS_E);
     }
 }
 

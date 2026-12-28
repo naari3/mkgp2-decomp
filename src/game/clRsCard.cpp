@@ -143,7 +143,7 @@ extern "C" {
 inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel), phase(PHASE_WAIT_START) {
     PreloadResource(RES_BLANK);
     PreloadResource(0x72F);
-    PreloadResource(0x734);
+    PreloadResource(RES_SEL_CARD_MARIO);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     message->showBg = 1;
     message->autoClose = 0;
@@ -273,7 +273,7 @@ void clRsCardT1::DrawError() {
     text.advance = -2.0f;
     text.color = ~0U;
     text.SetPos(320.0f, 240.0f);
-    text.SetTexture(GetLangText(153, -1));
+    text.SetTexture(GetLangText(LANG_CALL_ATTENDANT, -1));
     text.ApplyAlign();
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, 7);
     text.SetPos(320.0f, 270.0f);

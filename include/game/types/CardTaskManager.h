@@ -2,6 +2,9 @@
 #define GAME_TYPES_CARDTASKMANAGER_H
 
 struct CardTaskEntry;
+#ifdef __cplusplus
+namespace nsWakeup { struct clInterface; }
+#endif
 
 /* g_cardTaskFactories: the boot checks, run in this order. */
 enum BootCheckKind {
@@ -33,6 +36,8 @@ struct CardTaskManager {
     ~CardTaskManager();
     int Tick();
     void RenderOverlay();
+    void Initialize();
+    void AddTask(nsWakeup::clInterface *task, int kind);
 #endif
 };
 

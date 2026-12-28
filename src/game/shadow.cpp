@@ -11,15 +11,19 @@ struct HSD_CObj;
 #include "game/types/HSD_LObj.h"
 #include "game/types/HSD_JObj.h"
 
-/* sysdolphin's shadow (libs/melee/src/sysdolphin/baselib/shadow.h): the
- * members this file uses. intensity is the shadow's grey level; the game
- * keeps its light in user_data. */
+/* sysdolphin's shadow, as libs/melee/src/sysdolphin/baselib/shadow.h has it
+ * (the game's sysdolphin/baselib/shadow.h only declares the functions).
+ * intensity is the shadow's grey level; the game keeps its light in
+ * user_data, here lobj. */
 struct HSD_Shadow {
     SRSList *objects;
-    HSD_CObj *cobj; /* 0x04 */
-    unsigned char pad08[0x18];
-    unsigned char intensity; /* 0x20 */
-    HSD_LObj *lobj; /* 0x24, user_data */
+    HSD_CObj *camera;          /* 0x04 */
+    struct HSD_TObj *texture;  /* 0x08 */
+    float scaleS, scaleT;      /* 0x0C */
+    float transS, transT;      /* 0x14 */
+    int active;                /* 0x1C */
+    unsigned char intensity;   /* 0x20 */
+    HSD_LObj *lobj;            /* 0x24, user_data */
 };
 
 extern "C" {
@@ -83,12 +87,12 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     HSD_ShadowSetLObj(m_shadow, m_lobj);
     switch (m_lobj->flags & 3) {
     case 1:
-        HSD_CObjSetProjectionType(m_shadow->cobj, PROJ_ORTHO);
+        HSD_CObjSetProjectionType(m_shadow->camera, PROJ_ORTHO);
         DebugPrintf("LOBJ_INFINITE\n");
         break;
     case 2:
     case 3:
-        HSD_CObjSetProjectionType(m_shadow->cobj, PROJ_FRUSTUM);
+        HSD_CObjSetProjectionType(m_shadow->camera, PROJ_FRUSTUM);
         DebugPrintf("LOBJ_POINT or SPOT\n");
         break;
     default:
@@ -96,8 +100,8 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
         break;
     }
     HSD_ShadowSetSize(m_shadow, m_width, m_height);
-    HSD_CObjSetNear(m_shadow->cobj, near);
-    HSD_CObjSetFar(m_shadow->cobj, far);
+    HSD_CObjSetNear(m_shadow->camera, near);
+    HSD_CObjSetFar(m_shadow->camera, far);
     HSD_ShadowSetActive(m_shadow, 1);
     HSD_ShadowSetIntensity(m_shadow, 0x80);
     interest.x = interest.y = interest.z = 0.0f;
@@ -153,10 +157,10 @@ void clShadow::Render() {
     Vec up;
     SRSList *node;
 
-    HSD_CObjSetInterest(m_shadow->cobj, &interest);
+    HSD_CObjSetInterest(m_shadow->camera, &interest);
     HSD_ShadowSetEyeFromLight(m_shadow, m_lobj, 100.0f);
-    HSD_CObjGetEyePosition(m_shadow->cobj, &pos);
-    HSD_CObjGetUpVector(m_shadow->cobj, &up);
+    HSD_CObjGetEyePosition(m_shadow->camera, &pos);
+    HSD_CObjGetUpVector(m_shadow->camera, &up);
     HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);
     for (node = m_shadow->objects; node != 0; node = node->next) {
         float dx, dy, dz;

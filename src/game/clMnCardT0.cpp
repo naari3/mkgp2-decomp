@@ -58,7 +58,7 @@ struct clMnCardT0 : clMnTaskInterface {
     clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(STATE_OPEN), result(0) {
         PreloadResource(RES_BLANK);
         PreloadResource(0x72F);
-        PreloadResource(0x734);
+        PreloadResource(RES_SEL_CARD_MARIO);
         PreloadResource(0x730);
         fade->Set(0, 0, 1);
     }
@@ -81,7 +81,7 @@ void clMnCardT0::Finish() { delete this; }
 clMnCardT0::~clMnCardT0() {
     seq->KillAll();
     ReleaseResource(0x72F);
-    ReleaseResource(0x734);
+    ReleaseResource(RES_SEL_CARD_MARIO);
     ReleaseResource(0x730);
 }
 /* Start reads the members through `self`: with `this->` the function

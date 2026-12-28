@@ -126,18 +126,7 @@ static unsigned char sLoaded;
 /* The rotation part of a face matrix from three angles. */
 #include "game/FaceRotMtx.h"
 
-static inline void MakeMtx(Mtx out, float s, const Vec &p, const Vec &r) {
-    Mtx tr, sc, rot;
-    PSMTXIdentity(rot);
-    PSMTXScale(sc, s, s, s);
-    PSMTXTrans(tr, p.x, p.y, p.z);
-    FaceEffect_RotMtx(rot, r.x, r.y, r.z);
-    PSMTXConcat(rot, sc, out);
-    PSMTXConcat(tr, out, out);
-}
-
-/* MakeMtx again for Vec3c arguments; calling MakeMtx does not match. */
-static inline void MakeMtxVec(Mtx out, float s, const Vec3c &p, Vec3c &r) {
+template <class V> static inline void MakeMtx(Mtx out, float s, const V &p, V &r) {
     Mtx tr, sc, rot;
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
@@ -708,13 +697,13 @@ void clEFacePolyEffect::UpdBanana() {
         Vec3c p(pos);
         p.y = -(38.0f * (r.x / 65.0f) - p.y);
         r.x *= 0.9f;
-        MakeMtxVec(mtx[1], scale, p, r);
+        MakeMtx(mtx[1], scale, p, r);
         r.x = 1.1f * -rot.x;
-        MakeMtxVec(mtx[0], scale, p, r);
+        MakeMtx(mtx[0], scale, p, r);
         return;
     }
-    MakeMtxVec(mtx[0], scale, pos, rot);
-    MakeMtxVec(mtx[1], scale, pos, rot);
+    MakeMtx(mtx[0], scale, pos, rot);
+    MakeMtx(mtx[1], scale, pos, rot);
 }
 
 void clEFacePolyEffect::UpdWobble() {
@@ -854,8 +843,8 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     pos.x = pos.y = pos.z = 0.0f;
     models[0] = new clNormal3D("it_j_00_rakugaki_pen.dat", 0);
     models[1] = new clNormal3D("it_v_02_pencil.dat", 0);
-    PreloadResource(0xC28);
-    PreloadResource(0xC49);
+    PreloadResource(RES_CP_CROWN);
+    PreloadResource(RES_CP_FACE_MARIO);
     PreloadResource(0xC32);
     PreloadResource(nameRes);
     PreloadResource(photoRes);

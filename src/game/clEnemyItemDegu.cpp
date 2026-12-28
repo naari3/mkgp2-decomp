@@ -78,31 +78,20 @@ unsigned char clEnemyItemDegu::IsIdle() { return state == STATE_EMPTY; }
 
 void clEnemyItemDegu::SetItem(int item, unsigned char arg) {
     if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
-        /* Equip's body written out: the slot is fetched before pendingItem is
-         * stored, and calling Equip after the store does not match. */
         RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
         pendingItem = item;
-        slot->target = 0;
-        if (kart->EquipItem(item)) {
-            state = STATE_HELD;
-            g_deguItemIndex++;
-            g_deguItemIndex %= 10;
-            cooldown = g_deguItemCooldownSecs[g_deguItemIndex] * 60 + 120;
-            cooldown = 60;
-        }
-        slot->target = -1;
+        Equip(slot, item);
         return;
     }
     if (state == STATE_EMPTY) {
         pendingItem = item;
         if (kart->CanReceiveItem(arg) && item > 0 && item < 0x115) {
-            Equip(item);
+            Equip(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId), item);
         }
     }
 }
 
-inline void clEnemyItemDegu::Equip(int item) {
-    RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
+inline void clEnemyItemDegu::Equip(RaceContextSlot *slot, int item) {
     slot->target = 0;
     if (kart->EquipItem(item)) {
         state = STATE_HELD;

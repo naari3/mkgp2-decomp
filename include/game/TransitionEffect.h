@@ -40,8 +40,6 @@ extern "C" {
  * keep: the C units call these. */
 int TransitionEffect_Start(struct clScreenEffect *self, float duration, int mode);
 int TransitionEffect_SetQuadColor(struct clScreenEffect *self, int mode, float r, float g, float b, float alpha);
-void TransitionEffect_RenderPass(struct clScreenEffect *self, int pass);
-void TransitionEffect_Tick(struct clScreenEffect *self);
 #ifdef __cplusplus
 }
 #endif

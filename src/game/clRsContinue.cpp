@@ -21,12 +21,13 @@ struct clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no 
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/clMnPopup.h"
+#include "game/GameIds.h"
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(ROUTE_CONTINUE), list(new clMnTaskManager), fader(new clIntCounter) {
     PreloadResource(RES_BLANK);
     PreloadResource(0x72F);
-    PreloadResource(0x734);
+    PreloadResource(RES_SEL_CARD_MARIO);
     PreloadResource(0x730);
     /* the `== 1` on the comparison is in the code (a cror and a test) */
     if ((0.0f == g_flashFx->alpha) == 1) {
@@ -63,7 +64,7 @@ clRsContinue::~clRsContinue() {
     list->KillAll();
     ItemDisplay_GetOrCreate()->Hide();
     ReleaseResource(0x72F);
-    ReleaseResource(0x734);
+    ReleaseResource(RES_SEL_CARD_MARIO);
     ReleaseResource(0x730);
 }
 

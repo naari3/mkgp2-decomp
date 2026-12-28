@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_MTX34ORTHONORMALIZE_H
 #define GAME_TYPES_MTX34ORTHONORMALIZE_H
 /* Mtx34_Orthonormalize (0x80064920), defined in a header in the original:
- * ShadowBillboard.c (-sym on) generates it first but places it last. */
+ * playcamera.cpp (-sym on) generates it first but places it last. */
 #pragma cplusplus on
 #pragma exceptions on
 

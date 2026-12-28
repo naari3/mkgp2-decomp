@@ -20,7 +20,7 @@ public:
     FinalLapBanner *lapBanner;       /* 0x10 */
     CourseEnvironment *environment;  /* 0x14 */
     clCamera *scene;                 /* 0x18 course scene */
-    int shadowMode;                  /* 0x1C */
+    struct clCamera *secondCamera;   /* 0x1C: always 0 (clCarObject::UpdateCamera) */
     clShadow *camera;                /* 0x20 */
     HudManager *hud;                    /* 0x24 */
     void *unused28;                  /* 0x28 never read or written */

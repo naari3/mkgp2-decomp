@@ -215,7 +215,7 @@ clFlowChara::clFlowChara() {
     SpriteSystem_EnsureInit();
     SetSyncTarget(FLOW_CHARA);
     SetCourseParams(7, 0, 0, 0);
-    PreloadResource(0x167f);
+    PreloadResource(RES_CHARA_NAME);
     PreloadResource(0x169b);
     PreloadResource(0x16ac);
     PreloadResource(0x16ae);
@@ -305,7 +305,7 @@ clFlowChara::clFlowChara() {
     TextManager tm;
 
     tm.SetTexture(GetLangText(
-                               textureIds[GetFrameIdxFromVisualIdx(selection)] + 0x95, -1));
+                               textureIds[GetFrameIdxFromVisualIdx(selection)] + LANG_KART_CLASS, -1));
     TexMgr_Apply(&tm);
     resCtrl.resId = 0x1d5c;
     resCtrl.scaleX = 0.5f;
@@ -783,7 +783,7 @@ void clFlowChara::SetupCharacterDisplay(int character) {
     k = 0;
     stat3 = stat + 2;
     while (k < 5 - *stat3) { this->stats[2]->SetAnimParam((short)*anims, -1); ++anims; ++k; }
-    this->texMgr->SetTexture(GetLangText(textureIds[character] + 0x95, -1));
+    this->texMgr->SetTexture(GetLangText(textureIds[character] + LANG_KART_CLASS, -1));
     this->texMgr->SetPos(100.0f, 389.0f);
     float spacing = isEnglishVersion() == 0 ? -2.0f : -2.5f;
     this->texMgr->advance = spacing;

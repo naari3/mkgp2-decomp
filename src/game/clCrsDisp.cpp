@@ -35,17 +35,17 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     case CUP_PC:
         resId = longRound == 0 ? 0xC10 : 0xC12;
         if (resId == 0xC12) {
-            PreloadResource(0xC14);
+            PreloadResource(RES_CP_MAP_PL02_2);
         }
         break;
     case CUP_KP:
         resId = longRound == 0 ? 0xC08 : 0xC0A;
         break;
     case CUP_RB:
-        PreloadResource(0xC16);
+        PreloadResource(RES_CP_MAP_RR00);
         resId = longRound == 0 ? 0xC18 : 0xC1A;
         PreloadResource(resId);
-        resId = 0xC16;
+        resId = RES_CP_MAP_RR00;
         break;
     case CUP_YI:
         resId = longRound == 0 ? 0xC20 : 0xC22;
@@ -114,10 +114,10 @@ clCrsDisp::~clCrsDisp() {
     ReleaseResource(resId);
     switch (CupIndex()) {
     case CUP_PC:
-        ReleaseResource(0xC14);
+        ReleaseResource(RES_CP_MAP_PL02_2);
         break;
     case CUP_RB:
-        ReleaseResource(0xC16);
+        ReleaseResource(RES_CP_MAP_RR00);
         break;
     }
     ReleaseResource(RES_MARKER_SELF);
@@ -314,10 +314,10 @@ void clCrsDisp::Update() {
         ReleaseResource(resId);
         switch (CupIndex()) {
         case CUP_PC:
-            ReleaseResource(0xC14);
+            ReleaseResource(RES_CP_MAP_PL02_2);
             break;
         case CUP_RB:
-            ReleaseResource(0xC16);
+            ReleaseResource(RES_CP_MAP_RR00);
             break;
         }
         return;
@@ -342,13 +342,13 @@ void clCrsDisp::Update() {
                     resId = 0xC12;
                 } else {
                     variant = 2;
-                    resId = 0xC14;
+                    resId = RES_CP_MAP_PL02_2;
                 }
             }
         } else if (cup == CUP_RB) {
             if (self->lapSegment == 0) {
                 variant = 0;
-                resId = 0xC16;
+                resId = RES_CP_MAP_RR00;
             } else if (longRound == 0) {
                 variant = 1;
                 resId = 0xC18;

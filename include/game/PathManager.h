@@ -12,11 +12,8 @@ struct Waypoint;
 extern "C" {
 #endif
 
-void PathManager_RefreshFinishPositions(struct PathManager *path);
 int PathManager_UpdateAll(struct PathManager *path);
 struct Waypoint *Path_LookupCheckpointOffset(struct PathManager *path, int kartIndex, int offsetDelta);
-void Path_ResetCursorForKart(struct PathManager *path, int kart);
-int Race_CompareKartProgress(struct PathManager *path, int a, int b);
 
 #ifdef __cplusplus
 }

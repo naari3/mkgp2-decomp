@@ -23,12 +23,6 @@ BuiltinCObjDesc g_orthoCamDesc = {
 #include "game/types/HsdRefObj.h"
 #include "game/OrthoCam.h"
 
-typedef struct CamHolder {
-    int pad0;
-    HsdRefObj *obj;
-    void Free();
-} CamHolder;
-
 /* C++ lays .sbss out in reverse definition order. */
 unsigned int g_orthoCamRefCount;
 CamView *g_orthoCamView;
@@ -99,10 +93,10 @@ CamView *OrthoCam_GetView(void) {
 
 
 
-inline void CamHolder::Free() {
+inline void CamView::Free() {
     if (this) {
-        if (this->obj) {
-            HsdRef_Unref(this->obj);
+        if (this->cobj) {
+            HsdRef_Unref((HsdRefObj *)this->cobj);
         }
         MemoryManager_TimedFree(this);
     }
@@ -111,7 +105,7 @@ inline void CamHolder::Free() {
 void OrthoCam_Release(void) {
     if (g_orthoCamRefCount != 0) {
         if (--g_orthoCamRefCount == 0) {
-            ((CamHolder *)g_orthoCamView)->Free();
+            g_orthoCamView->Free();
             g_orthoCamView = 0;
         }
     }
@@ -121,37 +115,28 @@ void OrthoCam_Release(void) {
 
 #include "game/types/operator_new.h"
 
-struct OrthoCamObj {
-    unsigned char active;
-    struct HSD_CObj *cobj;
-    float left;
-    float right;
-    float top;
-    float bottom;
-
-    OrthoCamObj() {
-        float halfTan; /* first the fovy in degrees, then tan(fovy / 2) */
-        float aspect;
-        float nearZ;
-        active = 0;
-        cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)&g_orthoCamDesc);
-        if (cobj) {
-            HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
-            nearZ = HSD_CObjGetNear(cobj);
-            halfTan = tan(0.5f * (0.017453292f * halfTan));
-            right = nearZ * (halfTan * aspect);
-            top = nearZ * halfTan;
-            left = -right;
-            bottom = -top;
-            HSD_CObjSetFrustum(cobj, top, bottom, left, right);
-        }
+inline CamView::CamView() {
+    float halfTan; /* first the fovy in degrees, then tan(fovy / 2) */
+    float aspect;
+    float nearZ;
+    active = 0;
+    cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)&g_orthoCamDesc);
+    if (cobj) {
+        HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
+        nearZ = HSD_CObjGetNear(cobj);
+        halfTan = tan(0.5f * (0.017453292f * halfTan));
+        right = nearZ * (halfTan * aspect);
+        top = nearZ * halfTan;
+        left = -right;
+        bottom = -top;
+        HSD_CObjSetFrustum(cobj, top, bottom, left, right);
     }
-};
+}
 
 extern "C" int OrthoCam_Acquire(void) {
     if (g_orthoCamRefCount == 0) {
-        OrthoCamObj *v = new OrthoCamObj;
-        g_orthoCamView = (CamView *)v;
+        CamView *v = new CamView;
+        g_orthoCamView = v;
         if (v == 0) {
             return 0;
         }

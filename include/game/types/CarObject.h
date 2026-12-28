@@ -3,17 +3,18 @@
 
 #include "game/types/Vec.h"
 
-/* A race kart: CarObject_Init (0x8004E618, car.cpp) is its
- * constructor. The C view of clCarObject (types/clCarObject.h): same member
- * names and offsets, without the bases and owning pointers, for C code and
- * for the BLPlayerCar / RCPlayerCar helpers. Names ending in an offset are not understood
- * yet. */
+/* A race kart, as C code and the BLPlayerCar / RCPlayerCar helpers see
+ * clCarObject (types/clCarObject.h): the same member names and offsets,
+ * without the bases and owning pointers. clCarObject's constructor
+ * (0x8004E618, car.cpp) builds it; the helpers' calls reach it through
+ * their units' keys in tools/extab_user_renames.json. Names ending in an
+ * offset are not understood yet. */
 struct KartDriver;
 struct KartMovement;
 struct TornadoEffect;
 struct KartAudioChannel;
 struct InputCmd;
-struct PlayCamera;
+struct clPlayCamera;
 struct KartEffectFadeTransit;
 struct EffectSteering;
 struct SpeedInitOwner;
@@ -37,7 +38,7 @@ struct CarObject {
     /* 0x02C */ struct KartDriver *driver;  /* GetDriver__11clCarObjectFv */
     /* 0x030 */ struct InputCmd *input;
     /* 0x034 */ struct TornadoEffect *tornado;  /* wheel, tire and tornado visuals */
-    /* 0x038 */ struct PlayCamera *camera;  /* the ShadowBillboard_* functions take it */
+    /* 0x038 */ struct clPlayCamera *camera;
     /* 0x03C */ struct KartEffectFadeTransit *fade;
     /* 0x040 */ struct ItemStateBlock *stateBlock;
     /* 0x044 */ struct EffectSteering *steering;
@@ -94,7 +95,7 @@ struct CarObject {
     /* 0x114 */ float postFxV;
 #ifdef __cplusplus
     CarObject(int disp, int chara, float x, float z, float yaw, int cc, int a,
-              unsigned char isPlayer, int pathId, int camArg, unsigned char flag);
+              unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char flag);
 #endif
 };
 

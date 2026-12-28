@@ -30,7 +30,7 @@ extern "C" int AttractJoin_Poll(clFlowFigure *self);
 clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
     SetLocalPcbRole(0);
-    PreloadResource(0x1B4C);
+    PreloadResource(RES_VS_ENTRY_OPEN);
     PreloadResource(0x1E86);
     sprites[0] = new Sprite(0x1E2, 1, 0);
     sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -59,7 +59,7 @@ clFlowFigure::~clFlowFigure() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    ReleaseResource(0x1B4C);
+    ReleaseResource(RES_VS_ENTRY_OPEN);
     ReleaseResource(0x1E86);
     sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], 6936);
     delete sprites[0];

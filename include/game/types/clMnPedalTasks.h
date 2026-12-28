@@ -5,6 +5,7 @@
 
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
+#include "game/GameIds.h"
 
 struct LObjList;
 
@@ -48,9 +49,9 @@ struct clMnPedalFontRight {
         } else {
             type = type_;
         }
-        PreloadResource(0x88D);
-        PreloadResource(0x88E);
-        PreloadResource(0x88F);
+        PreloadResource(RES_SEL_CAPTION_OK);
+        PreloadResource(RES_SEL_CAPTION_SKIP);
+        PreloadResource(RES_SEL_CAPTION_DONE);
         scale.get()->Set(0.8f, 0.7f, 0xA);
         fade->Set(0xCC, 0xCC, 0xA);
     }
@@ -81,9 +82,9 @@ struct clMnPedalFontLeft {
         } else {
             type = type_;
         }
-        PreloadResource(0x88C);
-        PreloadResource(0x890);
-        PreloadResource(0x8A7);
+        PreloadResource(RES_SEL_CAPTION_CANCEL);
+        PreloadResource(RES_SEL_CAPTION_BACK);
+        PreloadResource(RES_SEL_CAPTION_ERASE);
         scale.get()->Set(0.8f, 0.8f, 0x46);
         fade->Set(0xCC, 0xCC, 0x46);
     }

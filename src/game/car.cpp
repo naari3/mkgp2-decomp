@@ -116,23 +116,9 @@ extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* Kart
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
-extern unsigned char PlayCamera_IsRenderReady(clPlayCamera *billboard); /* the clPlayCamera view of ShadowBillboard.c, as above; defined returning int */
-/* ShadowBillboard.c, seen as this unit's clPlayCamera: game/ShadowBillboard.h takes a ShadowBillboard * (and Tick a LineCam *), which this unit does not build with */
-extern void PlayCamera_SetHoldMode(clPlayCamera *bb, int mode);
-extern void PlayCamera_SetHeightOffset(clPlayCamera *bb, float v);
-extern void PlayCamera_SetTargetSaturation(clPlayCamera *, float);
-extern void PlayCamera_SetFixedPosition(clPlayCamera *bb, Vec3c *vec);
-extern void PlayCamera_StepSimple(clPlayCamera *, void *, int);
-extern void PlayCamera_Tick(clPlayCamera *, void *, int);
-extern void PlayCamera_TriggerSpinFlash(clPlayCamera *);
 #include "game/Tachometer.h"
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
 extern void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
-/* the runtime's __unexpected (no game header) and CollisionObject's
- * constructor and destructor by their link names */
-extern void __unexpected();
-extern void __dt__15CollisionObjectFv(void *, int);
-extern void __ct__15CollisionObjectFii(void *, int, int);
 #include "libc/string.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
@@ -336,18 +322,6 @@ typedef struct ProjFxEntry {
     int activeFlag;       /* 0x10 */
 } ProjFxEntry;
 
-/* 0x1EC-byte hit event record built on the stack and dispatched virtually:
- * an ItemObject too (kind 0x08, position 0xA0); see ObstacleHitEvent. */
-typedef struct OnHitEvent {
-    char pad_0x0[0x8];
-    int kind;               /* 0x8 */
-    char pad_0xc[0x94];
-    float posX;             /* 0xa0: impact midpoint */
-    float posY;             /* 0xa4 */
-    float posZ;             /* 0xa8 */
-    char pad_0xac[0x140];   /* total 0x1ec */
-} OnHitEvent;
-
 struct KartDriver;
 
 static inline unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
@@ -531,7 +505,6 @@ static const unsigned int sNoReflectItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_UNIBO, ITEM_PUMP, ITEM_MAGNET,
 };
 
-void *Quat_Dtor(void *self, short flag); /* CmuQuat's out-of-line destructor (game/types/CmuQuat.h) by its link name */
 }
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
@@ -608,7 +581,7 @@ inline void ItemEffectLane::Clear(clCarObject *owner, struct EffectSteering *ste
         ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, id);
         EffectState_ReleaseAndClear(steering);
         EffectSpeed_Stop(speed);
-        PlayCamera_SetHeightOffset(owner->camera.p, 0.0f);
+        owner->camera.p->SetHeightOffset(0.0f);
         itemId = -1;
         timer = -1;
         desc = 0;
@@ -962,7 +935,7 @@ inline int ItemStateBlock::UpdateCurItem() {
         return CAR_EFFECT_NONE;
     }
     if (guard->PruneIfDeadAndReport() == 0) {
-        PlayCamera_SetHoldMode(owner->camera.p, CAMHOLD_FOLLOW);
+        owner->camera.p->SetHoldMode(CAMHOLD_FOLLOW);
         CancelCurItem();
         return CAR_EFFECT_ENDED;
     }
@@ -1019,10 +992,9 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
  * their destructor directly, since MWCC destructors test `this` themselves.
  * The owned classes' deleting destructors are renamed in
  * tools/extab_user_renames.json (__dt__13clWarpAutoRunFv, ...). */
-/* CarObject_Init: native C++ constructor (exceptions on). Members are
- * owned-pointer holders built from tagged new-expressions; the compiler
- * extab destroys the built members/bases when a later ctor throws.
- * Mangled names are bridged in tools/extab_user_renames.json. */
+/* The constructor (exceptions on). Members are owned-pointer holders built
+ * from tagged new-expressions; the compiler's extab destroys the built
+ * members and bases when a later constructor throws. */
 /* g_carObjectList is teSingleton<clCollPlayer>::ms_instance; every read
  * maps a null instance to 0 (the singleton's accessor, written out). */
 
@@ -1272,7 +1244,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 GetSpeedRatio__11cl
 int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 GetBoostLevel__11clCarObjectCFv */
     return fade.get()->GetLevel();
 }
-void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size:0x204  UpdateCamera__11clCarObjectFPvi */
+void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
     KartMovement *mv;
     ItemEffectBus *bus;
     clPlayCamera *bb;
@@ -1282,7 +1254,7 @@ void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size
     unsigned char b;
 
     if (this->stateBlock->guard.get()->IsActive() == 1) {
-        PlayCamera_StepSimple(this->camera.get(), lineCam, worldObj);
+        this->camera.get()->StepSimple(lineCam, worldObj);
     } else {
         mv = this->movement.get();
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
@@ -1298,8 +1270,8 @@ void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size
             sel = 1.5f;
         }
         bb = this->camera.get();
-        PlayCamera_SetTargetSaturation(bb, Saturate_Double(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
-        PlayCamera_Tick(this->camera.get(), lineCam, worldObj);
+        bb->SetTargetSaturation(Saturate_Double(sel + (float)this->coinCount / 15.0f, 0.0f, ratio + sel));
+        this->camera.get()->Tick(lineCam, worldObj);
         g_raceCamera->SetViewport(
             this->movement->orientation.m[3][0], this->movement->orientation.m[3][1], this->movement->orientation.m[3][2],
             this->movement->orientation.m[2][0], this->movement->orientation.m[2][1], this->movement->orientation.m[2][2]);
@@ -2065,7 +2037,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi */
     if (this->coinJumpEnabled == 0 || this->isPlayer == 0 ||
-        PlayCamera_IsRenderReady(this->camera.get()) == 1) {
+        this->camera.get()->IsRenderReady() == 1) {
         if (this->kartSlot == 4) {
             TornadoEffect_SetSecondaryVisualState(this->tornado.get(), 10, 0);
         }
@@ -2112,16 +2084,16 @@ void clCarObject::EndDrift() {
     sl = this->secondary.p;
     if (sl->itemId >= 0) {
         switch (sl->itemId) {
-        case 0x22:
+        case ITEM_SHIELD:
             TornadoEffect_SetPrimaryItemVisual(sl->owner->tornado.p, sl->itemId, 1);
             KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.p, sl->itemId);
             ItemEffectBus_ApplyItemConfirm(sl->owner->driver.p->itemBus, sl->itemId);
             break;
-        case 0xc: case 0xd: case 0xe: case 0xf: case 0x10: case 0x11:
-        case 0x13: case 0x14: case 0x15: case 0x16:
-        case 0x18:
-        case 0x1e: case 0x1f: case 0x20:
-        case 0x24: case 0x25: case 0x26: case 0x27: case 0x28:
+        case ITEM_CAKE: case ITEM_NINNIKU: case ITEM_POWER_ESA: case ITEM_MONSTER_ESA: case ITEM_STAR_BANANA: case ITEM_MELON:
+        case ITEM_OISII_BANANA: case ITEM_NIKU: case ITEM_PRINCESS_DRINK: case ITEM_MIRACLE_KINOKO:
+        case ITEM_GENKI_KINOKO:
+        case ITEM_WARIO_CAR: case ITEM_SHELL_BODY: case ITEM_TAMAGO_BODY:
+        case ITEM_STAR: case ITEM_SPECIAL_COIN_L: case ITEM_SPECIAL_COIN_M: case ITEM_FAIRY: case ITEM_MONSTER_SHIELD:
         case 0xd5: case 0xd6:
         case 0xdc:
         case 0xe2:
@@ -2330,7 +2302,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     copy = *evt;
     if (evt->head.kind == ITEM_BANANA) {
         id = ITEM_BANANA;
-    } else if (evt->head.kind == 8) {
+    } else if (evt->head.kind == ITEM_DENGEKI_STICK) {
         id = 0x11c;
     } else {
         return 0;
@@ -2472,7 +2444,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     float mB[16];               /* sp+0x14 */
     float *pA = mA;
     float *pB = mB;
-    OnHitEvent ev;              /* sp+0x94 */
+    ItemObject ev;              /* sp+0x94: the hit, as an item */
     ItemEffectBus *bus;          /* r25 */
     unsigned char fresh;        /* r26 */
     float (*rm)[4];             /* r29: the victim's root matrix, translation in column 3 */
@@ -2569,7 +2541,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         b27 = Flags_Test(vf, 0x20000000ULL);
         b26 = Flags_Test(this->driver->itemBus->mask, 0x10000000ULL);
         b25 = Flags_Test(vf, 0x10000000ULL);
-        memset(&ev, 0, 0x1ec);
+        memset(&ev, 0, sizeof(ev));
         {
             float *t2;
             int j;
@@ -2581,32 +2553,32 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             mx = 0.5f * (rm[0][3] + pB[12]);
             my = 0.5f * (rm[1][3] + pB[13]);
             mz = 0.5f * (rm[2][3] + pB[14]);
-            ev.posX = mx;
-            ev.posY = my;
-            ev.posZ = mz;
+            ev.position.x = mx;
+            ev.position.y = my;
+            ev.position.z = mz;
         }
         if (b28 == 1 && b27 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x122);
+                victim->hitReaction->ApplyIncomingItem(&ev, 0x122);
             } else {
                 ev.kind = ITEM_MIDORI_KOURA;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
+                victim->hitReaction->ApplyIncomingItem(&ev, -1);
             }
         } else if (b28 == 0 && b27 == 1) {
             ev.kind = ITEM_HAMMER_M;
-            this->ApplyIncomingItem((ItemObject *)&ev, -1);
+            this->ApplyIncomingItem(&ev, -1);
         } else if (b26 == 1 && b25 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = ITEM_HAMMER_M;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x123);
+                victim->hitReaction->ApplyIncomingItem(&ev, 0x123);
             } else {
                 ev.kind = ITEM_MIDORI_KOURA;
-                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
+                victim->hitReaction->ApplyIncomingItem(&ev, -1);
             }
         } else if (b26 == 0 && b25 == 1) {
             ev.kind = ITEM_HAMMER_M;
-            this->ApplyIncomingItem((ItemObject *)&ev, 0x123);
+            this->ApplyIncomingItem(&ev, 0x123);
         }
         return 1;
     }
@@ -2627,8 +2599,8 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (this->stateBlock->guard.get()->IsActive() == 1) {
         return 0;
     }
-    if (item == 0x7D) {
-        item = 0x17;
+    if (item == ITEM_TRIPLE_KINOKO) {
+        item = ITEM_DASH_KINOKO;
     }
     if (!this->driver.get()->CanReceiveItem(1)) {
         return 0;

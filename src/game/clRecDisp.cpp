@@ -96,7 +96,7 @@ DigitPanel::DigitPanel(int layer_)
     number = 0.0f;
     position.x = 0.0f;
     position.y = 0.0f;
-    PreloadResource(0xB3B);
+    PreloadResource(RES_CP_LAP);
     tweens = new clFloatCounter[10];
     if (!IsRaceStarted()) {
         slide->Set(220.0f, 0.0f, 7);

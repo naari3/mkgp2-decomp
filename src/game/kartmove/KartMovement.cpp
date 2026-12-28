@@ -677,7 +677,7 @@ void KartMovement::CollisionUpdate() {
 
 extern "C" {
 /* QuadFrame.cpp takes float *, and Mtx34_Orthonormalize is a header inline
- * (types/Mtx34Orthonormalize.h) that ShadowBillboard emits; this unit calls
+ * (types/Mtx34Orthonormalize.h) that playcamera.cpp emits; this unit calls
  * both out of line with its own Vec3c and float * views. */
 extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
 extern void Mtx34_Orthonormalize(float (*m)[4]);

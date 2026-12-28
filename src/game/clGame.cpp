@@ -24,7 +24,7 @@ extern "C" {
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
 /* GetCourseFarPlane (0x8009B9D0): per-cup far-plane table
- * lookup; the callers pass the value to CObj_SetFarClip, which stores it
+ * lookup; the callers pass the value to clCamera::SetFarClip, which stores it
  * as the culling frustum's far plane (not a fovy). The original TU owned the race/course data .data block
  * (0x80401118..0x8040DE94); the function touches five of its per-cup tables,
  * so the compiler addresses them off the pooled section base. The data below

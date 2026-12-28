@@ -53,14 +53,14 @@ inline CardEntry::CardEntry(unsigned char items)
     const float *pSp = &g_cardEntryCaptionSpacing[isEnglishVersion()];
     TextNode *n;
 
-    n = new TextNode(*pX, 100.0f, (const unsigned short *)GetLangText(0x87, -1));
+    n = new TextNode(*pX, 100.0f, (const unsigned short *)GetLangText(LANG_OLD_CARD, -1));
     n->layer = 4;
     n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     n->SetSpacing((int)*pSp);
     n->scale = *pScale;
     nodes.push_back(n);
 
-    n = new TextNode(*pX, 126.0f, (const unsigned short *)GetLangText(0x88, -1));
+    n = new TextNode(*pX, 126.0f, (const unsigned short *)GetLangText(LANG_OLD_CARD_REWRITE, -1));
     n->layer = 4;
     n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     n->SetSpacing((int)*pSp);
@@ -77,7 +77,7 @@ inline CardEntry::CardEntry(unsigned char items)
         list->push_back(n);
     }
 
-    n = new TextNode(*pX, 152.0f, (const unsigned short *)GetLangText(0x89, -1));
+    n = new TextNode(*pX, 152.0f, (const unsigned short *)GetLangText(LANG_OLD_CARD_WARNING, -1));
     n->layer = 4;
     n->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     n->SetSpacing((int)*pSp);

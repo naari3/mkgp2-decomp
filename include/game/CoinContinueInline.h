@@ -22,7 +22,7 @@ inline CoinContinue::CoinContinue()
     prompt.p->SetBackHandlePos(244.0f, 450.0f);
     prompt.p->Reset();
     prompt.p->FadeIn();
-    FadeObj *o = new TextNode(320.0f, 92.0f, (const unsigned short *)GetLangText(0x75, -1), 20);
+    FadeObj *o = new TextNode(320.0f, 92.0f, (const unsigned short *)GetLangText(LANG_SAVE_PASSWORD, -1), 20);
     o->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     ((TextNode *)o)->layer = 5;
     ((TextNode *)o)->scale = 0.9f;
@@ -36,7 +36,7 @@ inline CoinContinue::CoinContinue()
     objs.push_back(o);
     TextManager tmp;
     tmp.font = 1;
-    tmp.SetTexture((const char *)GetLangText(0x75, -1));
+    tmp.SetTexture((const char *)GetLangText(LANG_SAVE_PASSWORD, -1));
     TexMgr_Apply(&tmp);
     tmp.SetTexture((const char *)TaPassword_GetText());
     TexMgr_Apply(&tmp);

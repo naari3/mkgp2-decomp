@@ -1,0 +1,470 @@
+/* ---- OnaraItem_Tick ---- */
+/* OnaraItem_Tick (0x800FBBD4): the onara (item 0x51; this unit was
+ * BombItem.c). State 0 waits for the use flag, then lights the kart wave
+ * glow, plays its sound at the kart and starts a 10-frame countdown. State 1
+ * spawns the cloud item (0x67, Item_Tick_SwarmCloud) by the kart once it runs
+ * out and frees the item.  All four item timers tick down every frame. */
+#include "game/types/Vec.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectFreeInline.h"
+#include "game/MathLib.h"
+
+#include "game/types/DrawEffect.h"
+
+#include "game/types/ItemObject.h"
+#include "game/DrawEffectAccess.h"
+
+#include "game/DrawEffectSmokeFx.h"
+const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
+
+#include "game/SoundMgr_SE.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemDispose.h"
+#include "game/Item.h"
+#include "game/ItemTicks.h"
+
+void OnaraItem_Tick(ItemObject *self)
+{
+    DrawEffect *glow;
+    ItemObject *cloud;
+    Vec pos;
+    float m[4][4];
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        if (self->common.launch) {
+            glow = DrawEffect_SpawnDirect(Effect_KartWaveGlow_Update);
+            if (glow != 0) {
+                glow->work.driver = self->common.driver;
+            }
+            Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(self->common.driver));
+            SoundMgr_PlaySE_Positional(0xB7, pos, 0);
+            self->common.timers[0] = 10;
+            self->state++;
+        }
+        break;
+    case ITEM_STATE_ACTIVE:
+        if (self->common.timers[0] == 0) {
+            cloud = ItemObject_SpawnWithAlias(0x67, 0xFF);
+            if (cloud != 0) {
+                cloud->common.aliased = self->common.aliased;
+                cloud->common.aliasKind = self->common.aliasKind;
+                Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->common.driver));
+                Mtx44_TransformVec3(&cloud->position, m, g_onaraCloudOffset);
+                cloud->common.owner = self->common.owner;
+                cloud->common.driver = self->common.driver;
+            }
+            Item_Dispose(self);
+            return;
+        }
+        break;
+    }
+    if (self->common.timers[0] != 0) {
+        self->common.timers[0]--;
+    }
+    if (self->common.timers[1] != 0) {
+        self->common.timers[1]--;
+    }
+    if (self->common.timers[2] != 0) {
+        self->common.timers[2]--;
+    }
+    if (self->common.timers[3] != 0) {
+        self->common.timers[3]--;
+    }
+}
+
+/* ---- HighBeamItem ---- */
+#include "game/types/BombWork.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/ItemObject.h"
+#include "game/types/Vec.h"
+#include "game/DrawEffectAccess.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/VfxSlot.h"
+#include "game/SpriteSlot.h"
+
+/* HighBeamItem_UpdateBeam (0x800FBD88): places the high beam's light
+ * (item 0x53). It hits drivers in two growing radii around the beam matrix,
+ * then four effects are laid out along the beam's reach: the flash at the
+ * centre, a wall splash where a wall cuts the reach short, and two ground
+ * shockwave rings, each tilted to the ground and faded with the distance. */
+
+#include "game/types/math_fns.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+
+static inline float HighBeam_Scale(ItemObject *self)
+{
+    return 1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver);
+}
+
+void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
+{
+    BombWork *w = (BombWork *)self->work;
+    float m[4][4];
+    float m2[4][4];
+    float m3[4][4];
+    float m4[4][4];
+    Vec ctr;
+    Vec hit;
+    Vec nrm;
+    Vec d;
+    Vec rel;
+    Vec p;
+    Vec dd;
+    DrawEffect *e;
+    int blocked;
+    float dist;
+    float reach;
+    float sx;
+    float t;
+    float lim;
+    float h;
+    float r;
+    float sy;
+    float gy;
+    float gy2;
+
+    if (self == 0) {
+        return;
+    }
+    Mtx_TransposeToMtx44(m, mtx);
+    Mtx44_GetTranslation_ColMajor(&ctr, m);
+    self->rotation.y = Mtx44_GetYawOfPosZ(m);
+    self->rotation.x = Mtx44_GetPitchOfPosZ(m);
+    Vec3_Set(&self->position, 0.0f, 0.0f, 25.0f);
+    Mtx44_TransformVec3(&self->position, m, self->position);
+    self->scale = 10.0f * (1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver));
+    Item_PropagateHitToDriversInRadius(self, w->driver);
+    Vec3_Set(&self->position, 0.0f, 0.0f, 50.0f);
+    Mtx44_TransformVec3(&self->position, m, self->position);
+    self->scale = 15.0f * HighBeam_Scale(self);
+    Item_PropagateHitToDriversInRadius(self, w->driver);
+
+    e = w->fx[0];
+    if (e != 0) {
+        Mtx_Copy(e->slot.mtx, mtx);
+        Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
+        e->scale = HighBeam_Scale(self);
+        e->slot.visible = 1;
+        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+            e->slot.visible = 0;
+        } else {
+            e->slot.visible = 1;
+        }
+        VfxSlot_TickAnim(&e->slot, 1);
+    }
+
+    dist = Vec3_HorizontalDistance(&ctr, &self->position);
+    reach = dist;
+    Vec3_Copy(&hit, &self->position);
+    blocked = ItemObject_RaycastWallStub(ctr, self->position, &hit, &nrm);
+    if (blocked) {
+        Vec3_Subtract_DestFirst(&d, &self->position, &ctr);
+        Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&ctr, &hit), &d, &d);
+        Vec3_Add_DestFirst(&hit, &ctr, &d);
+        Vec3_Set(&d, 0.0f, 0.0f, -1.0f);
+        Vec2_RotateY(&d, &d, Vec3_ToYaw(&nrm));
+        Vec3_Add_DestFirst(&hit, &hit, &d);
+        reach = Vec3_HorizontalDistance(&ctr, &hit);
+    }
+
+    e = w->fx[1];
+    if (e != 0) {
+        if (blocked) {
+            Vec3_Copy(&e->pos, &hit);
+            e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&nrm));
+            e->scale = reach / dist;
+            if (e->scale < 0.2f) {
+                e->scale = 0.2f;
+            }
+            if (1.0f < e->scale) {
+                e->scale = 1.0f;
+            }
+            e->scale *= 0.2f * self->scale;
+            e->slot.alpha = (dist - reach) / dist;
+            if (1.0f < e->slot.alpha) {
+                e->slot.alpha = 1.0f;
+            }
+            sx = 3.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.y - Vec3_ToYaw(&nrm))) / 1.570796f) + 1.0f;
+            Vec3_Subtract_DestFirst(&rel, &ctr, &e->pos);
+            Vec2_RotateY(&rel, &rel, -e->rot.y);
+            e->rot.z = atan2(rel.y, rel.x);
+            Matrix4_Identity(m2);
+            Mtx44_Scale_PerAxis(m2, m2, e->scale * sx, e->scale, e->scale);
+            Matrix4_PreMultiplyRotZ(e->rot.z, m2, m2);
+            Matrix4_PreMultiplyRotY(e->rot.y, m2, m2);
+            Mtx44_Translate(m2, m2, e->pos);
+            Mtx_TransposeFromMtx44(e->slot.mtx, m2);
+            VfxSlot_TickAnim(&e->slot, 1);
+            e->slot.visible = 1;
+        } else {
+            e->slot.visible = 0;
+        }
+    }
+
+    e = w->fx[2];
+    if (e != 0) {
+        if (ItemObject_GetGroundTypeAt(hit, &gy, 0)) {
+            t = reach / dist;
+            lim = 5.0f * t;
+            h = hit.y - gy;
+            if (h < lim) {
+                Vec3_Copy(&e->pos, &hit);
+                e->pos.y = gy;
+                e->rot.y = self->rotation.y;
+                e->rot.x = Item_ProbeForwardGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                e->pos.y += 2.0f;
+                e->scale = t * (lim - h) / lim;
+                if (e->scale < 0.2f) {
+                    e->scale = 0.2f;
+                }
+                if (1.0f < e->scale) {
+                    e->scale = 1.0f;
+                }
+                e->scale *= 0.2f * self->scale;
+                e->slot.alpha = (dist - reach) / dist;
+                if (1.0f < e->slot.alpha) {
+                    e->slot.alpha = 1.0f;
+                }
+                sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) / 0.26179933547973633) + 1.0;
+                if (4.0f < sy) {
+                    sy = 4.0f;
+                }
+                Matrix4_Identity(m3);
+                Matrix4_PreMultiplyRotX(-1.570796f, m3, m3);
+                Mtx44_Scale_PerAxis(m3, m3, e->scale, e->scale, e->scale * sy);
+                Matrix4_PreMultiplyRotZ(e->rot.z, m3, m3);
+                Matrix4_PreMultiplyRotX(e->rot.x, m3, m3);
+                Matrix4_PreMultiplyRotY(e->rot.y, m3, m3);
+                Mtx44_Translate(m3, m3, e->pos);
+                Mtx_TransposeFromMtx44(e->slot.mtx, m3);
+                e->slot.visible = 1;
+            } else {
+                e->slot.visible = 0;
+            }
+        } else {
+            e->slot.visible = 0;
+        }
+    }
+
+    e = w->fx[3];
+    if (e != 0) {
+        r = reach - 5.0f;
+        if (0.0f < r) {
+            Vec3_Subtract_DestFirst(&dd, &hit, &ctr);
+            Vec3_ScaleXZ(&dd, &dd, (1.0f / reach) * r);
+            Vec3_Add_DestFirst(&p, &ctr, &dd);
+            if (ItemObject_GetGroundTypeAt(p, &gy2, 0)) {
+                float lim;
+                float h;
+                float t;
+                float sy;
+                t = r / dist;
+                lim = 5.0f * t;
+                h = p.y - gy2;
+                if (h < lim) {
+                    Vec3_Copy(&e->pos, &p);
+                    e->pos.y = gy2;
+                    e->rot.y = self->rotation.y;
+                    e->rot.x = Item_ProbeForwardGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                    e->rot.z = Item_ProbeLateralGroundPitch(e->pos, e->rot.y, 5.0f, 0.0f);
+                    e->pos.y += 2.0f;
+                    e->scale = t;
+                    if (e->scale < 0.2f) {
+                        e->scale = 0.2f;
+                    }
+                    e->scale *= 0.1f * self->scale;
+                    e->slot.alpha = (lim - h) / lim;
+                    if (1.0f < e->slot.alpha) {
+                        e->slot.alpha = 1.0f;
+                    }
+                    sy = 3.0 * ((0.2617993298918009 - FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - e->rot.x))) / 0.26179933547973633) + 1.0;
+                    if (4.0f < sy) {
+                        sy = 4.0f;
+                    }
+                    Matrix4_Identity(m4);
+                    Matrix4_PreMultiplyRotX(-1.570796f, m4, m4);
+                    Mtx44_Scale_PerAxis(m4, m4, e->scale, e->scale, e->scale * sy);
+                    Matrix4_PreMultiplyRotZ(e->rot.z, m4, m4);
+                    Matrix4_PreMultiplyRotX(e->rot.x, m4, m4);
+                    Matrix4_PreMultiplyRotY(e->rot.y, m4, m4);
+                    Mtx44_Translate(m4, m4, e->pos);
+                    Mtx_TransposeFromMtx44(e->slot.mtx, m4);
+                    e->slot.visible = 1;
+                } else {
+                    e->slot.visible = 0;
+                }
+            } else {
+                e->slot.visible = 0;
+            }
+        }
+    }
+}
+
+#include "game/DrawEffectPool.h"
+
+void HighBeamItem_InitOrDestroyBeam(ItemObject *self)
+{
+    BombWork *work = (BombWork *)self->work;
+    int i;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->released = 0;
+        self->kind = 0x53;
+        self->sprite.cls = 0x9B;
+        work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        if (work->fx[0] != 0) {
+            VfxSlot_BindResource(&work->fx[0]->slot, 0x4F);
+            VfxSlot_SetMatrixSourceEnabled(&work->fx[0]->slot, 1);
+            work->fx[0]->slot.active = 4;
+            VfxSlot_SetAnimSpeed(&work->fx[0]->slot, 0.3f);
+            work->fx[0]->slot.visible = 0;
+        }
+        for (i = 1; i < 4; i++) {
+            work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            if (work->fx[i] != 0) {
+                VfxSlot_BindResource(&work->fx[i]->slot, 0x8A);
+                VfxSlot_SetMatrixSourceEnabled(&work->fx[i]->slot, 1);
+                work->fx[i]->slot.active = 4;
+                work->fx[i]->slot.visible = 0;
+            }
+        }
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        if (work->launch) {
+            DrawEffect_FreeAndClear(&work->fx[0]);
+            for (i = 1; i < 4; i++) {
+                DrawEffect_FreeAndClear(&work->fx[i]);
+            }
+            ItemObject_FreeToPool(self);
+        }
+        break;
+    }
+}
+
+/* HighBeamItem_Tick (0x800FC854): the high beam (item 0x52,
+ * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
+ * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
+ * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
+ * spawns the beam (HighBeamItem_InitOrDestroyBeam), phase 2 ends it when
+ * the timer runs out or the kart loses the item flag, and phase 3 fades it
+ * out. While thrown it rides in front of the
+ * kart, lerped from the hand matrix. State 3 frees the item. */
+
+#include "game/types/MtxTypes.h"
+
+
+void HighBeamItem_Tick(ItemObject *self)
+{
+    Mtx44 m;
+    Mtx44 root;
+    Mtx44 local;
+    Mtx m34;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x52);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            self->sprite.alpha = 0.0f;
+            self->step++;
+        case ITEM_STEP_RUN:
+            Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
+            Item_HideDuringCoinJump(self, self->common.driver);
+            switch (self->common.launch) {
+            case 1:
+                self->sprite.animated = 1;
+                self->common.launch = 0;
+                self->sprite.alpha = 1.0f;
+                Item_NextStep(self);
+                break;
+            case 2:
+                self->common.launch = 0;
+                Item_Finish(self);
+                break;
+            }
+            break;
+        case 2:
+            switch (self->subStep) {
+            case ITEM_STEP_SETUP:
+                self->common.u14.tether = 0.0f;
+                if (self->common.aliased) {
+                    self->common.timers[0] = 900;
+                } else {
+                    self->common.timers[0] = 600;
+                }
+                SoundMgr_PlaySE_Positional(0x83, self->position, 0);
+                self->subStep++;
+            case ITEM_STEP_RUN:
+                self->common.u14.tether += 0.1f;
+                if (1.0f < self->common.u14.tether) {
+                    self->common.u14.tether = 1.0f;
+                    self->common.child = ItemObject_AllocFromPool(HighBeamItem_InitOrDestroyBeam);
+                    if (self->common.child != 0) {
+                        self->common.child->common.aliased = self->common.aliased;
+                        self->common.child->common.driver = self->common.driver;
+                        self->common.child->common.owner = self->common.owner;
+                    }
+                    self->subStep++;
+                }
+                break;
+            case 2:
+                if ((self->common.driver->itemBus->mask & 0x4000000) == 0) {
+                    self->common.timers[0] = 0;
+                }
+                if (self->common.timers[0] == 0) {
+                    if (self->common.child != 0) {
+                        self->common.child->common.launch = 1;
+                        HighBeamItem_InitOrDestroyBeam(self->common.child);
+                        self->common.child = 0;
+                    }
+                    self->subStep++;
+                }
+                break;
+            case 3:
+                Item_FadeOut(self, 0.1f);
+                break;
+            }
+            Item_HideDuringCoinJump(self, self->common.driver);
+            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->common.driver));
+            Matrix4_Identity(local);
+            Matrix4_PreMultiplyRotX(0.087266445f, local, local);
+            Matrix4_PreMultiplyTranslation(0.0f, 3.0f, 10.0f, local, local);
+            Matrix4_Multiply(m, local, root);
+            Matrix4_Identity(local);
+            Mtx44_Scale_Uniform(1.5f, local, local);
+            Matrix4_Multiply(m, local, m);
+            Mtx_TransposeFromMtx44(m34, m);
+            Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
+            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+            self->scale = 1.5f * KartFxParam_GetConst1p5(self->common.driver);
+            HighBeamItem_UpdateBeam(self->common.child, self->sprite.matrix);
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    if (self->common.timers[0] != 0) {
+        self->common.timers[0]--;
+    }
+    if (self->common.timers[1] != 0) {
+        self->common.timers[1]--;
+    }
+    if (self->common.timers[2] != 0) {
+        self->common.timers[2]--;
+    }
+    if (self->common.timers[3] != 0) {
+        self->common.timers[3]--;
+    }
+}

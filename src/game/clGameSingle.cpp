@@ -56,7 +56,6 @@
 #include "game/types/Vec.h"
 #include "game/singleton.h"
 #include "game/types/clLineManager.h"
-struct CarDeletable { virtual void v0(); virtual void Destroy(int); };
 #include "game/types/HSD_LObj.h"
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -502,9 +501,7 @@ clGameSingle::~clGameSingle()
         delete this->lapBanner;
         delete g_pathManager;
         ProcessSystemTick("car shadow free!");
-        if (g_carObjects[0] != 0) {
-            ((CarDeletable *)g_carObjects[0])->Destroy(1);
-        }
+        delete g_carObjects[0];
         if (this->camera != 0) {
             delete this->camera;
         }

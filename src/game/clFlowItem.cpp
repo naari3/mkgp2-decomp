@@ -145,7 +145,7 @@ inline ItemGridState::~ItemGridState() {
     }
     SpriteHandle_Destroy(this->handle);
     ReleaseResource(0x192A);
-    ReleaseResource(0x192C);
+    ReleaseResource(RES_ITEMSEL_USE_LAST);
 }
 
 static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
@@ -601,7 +601,7 @@ ItemGridState::ItemGridState() {
     this->automatic=0;
     this->groups[0]=0; this->groups[1]=0; this->groups[2]=0;
     this->groups[3]=0; this->groups[4]=0; this->groups[5]=0; this->groups[6]=0;
-    PreloadResource(0x192a); PreloadResource(0x192c);
+    PreloadResource(0x192a); PreloadResource(RES_ITEMSEL_USE_LAST);
     ResCtrl resource;
     resource.resId=0x192a;
     resource.flag=1;
@@ -775,7 +775,7 @@ ItemSelectState::ItemSelectState() {
  for(int i=0;i<66;i++)itemSprites[i]=-1;
  for(int i=0;i<5;i++)sprites[i]=-1;
  slots[0].item=-1;slots[1].item=-1;slots[2].item=-1;
- PreloadResource(0x17bb);PreloadResource(0x1d23);PreloadResource(0x17ed);PreloadResource(0x1e3d);
+ PreloadResource(RES_ITEMSEL_PANEL);PreloadResource(RES_HEAD_MARIO);PreloadResource(RES_ITEMSEL_OWN_ITEMS);PreloadResource(0x1e3d);
  ResCtrl res;
  res.resId=0x17bb;res.flag=1;res.x=322.0f;res.y=290.0f;res.z=1.0f;
  sprites[0]=res.CreateHandle(5);
@@ -842,7 +842,7 @@ ItemSelectState::~ItemSelectState() {
         ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,GridItem(g_itemGridIds,i%11,i/11)),0));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
-    ReleaseResource(0x17bb);ReleaseResource(0x1d23);ReleaseResource(0x17ed);ReleaseResource(0x1e3d);
+    ReleaseResource(RES_ITEMSEL_PANEL);ReleaseResource(RES_HEAD_MARIO);ReleaseResource(RES_ITEMSEL_OWN_ITEMS);ReleaseResource(0x1e3d);
 }
 
 extern "C" void ItemSelect_Update(ItemSelectState *self) {

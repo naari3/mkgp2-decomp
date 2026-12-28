@@ -6,7 +6,6 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char __vt__11clGameWorld[];
 extern unsigned char g_vsFirstFrameDone;
 extern int g_vsMyPcb;
 extern int g_vsSeedDelay;

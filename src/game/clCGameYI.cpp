@@ -378,13 +378,13 @@ extern "C" const float g_coinChallengeHudPos[18] = {
 CoinIcons::CoinIcons(int n) {
     PreloadResource(0x14B9);
     PreloadResource(0x14C4);
-    PreloadResource(0x14C6);
+    PreloadResource(RES_CHALLENGE_COIN);
     ResCtrl rc;
     rc.resId = 0x14B9;
     rc.Show(g_coinChallengeHudPos[0], g_coinChallengeHudPos[1], 1.0f);
     icons[0] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = 0x14C6;
+    rc.resId = RES_CHALLENGE_COIN;
     rc.Show(g_coinChallengeHudPos[2], g_coinChallengeHudPos[3], 1.0f);
     icons[1] = rc.CreateHandle(0);
     rc.Clear();
@@ -456,8 +456,8 @@ clCGameYI::clCGameYI() {
     PreloadEffectResources(9); PreloadEffectResources(10);
     targetCoins=(int)*MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
     CoinIcons* display=icons;
-    SpriteLayer_SetResource(display->icons[5],RES_COIN_DIGIT_0);
-    SpriteLayer_SetResource(display->icons[4],RES_BLANK);
+    SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);
+    SpriteLayer_SetResource(display->icons[4], RES_BLANK);
     awards=0; divisor=NokoNokoChallenge_GetCoinDivisor()->divisor;
     int highRound=(g_roundIndex>=4) ? 1 : 0;
     CoinSystem_Init(g_coinChallengeCoinSets[g_ccClass][highRound],1);

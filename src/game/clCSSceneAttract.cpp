@@ -1198,7 +1198,7 @@ inline void clCSPartsNamcam::Update() {
     }
     Draw2D_SpriteScaled(1, 320.0f, 144.0f, 0.75f, 0.75f, 0x55C, 0);
     if (noCam) {
-        Draw2D_Sprite(1, 320.0f, 160.0f, 0x50D, 0);
+        Draw2D_Sprite(1, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE, 0);
     }
     cam = this->cam;
     if (cam != 0 && CameraAvailable_Get() && cam->active) {
@@ -2167,7 +2167,7 @@ inline void clCSPartsRanking::Update() {
     }
     Draw2D_Sprite(0, 256.0f, 240.0f, idL, 0);
     Draw2D_Sprite(0, 576.0f, 240.0f, idR, 0);
-    Draw2D_Sprite(0, 320.0f, 45.0f, 0x865, 0);
+    Draw2D_Sprite(0, 320.0f, 45.0f, RES_SEL_BAR_ORANGE, 0);
     Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + 0x76C, 0);
     if (isEnglishVersion() == 1) {
         Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK　RANKING");
@@ -3165,7 +3165,7 @@ void clCSPartsNamcam2::Update() {
     Draw2D_Sprite(5, 97.0f, 284.0f, 0x149B, 0);
     Draw2D_Sprite(5, 544.0f, 284.0f, 0x149C, 0);
     if (logo) {
-        Draw2D_Sprite(6, 320.0f, 160.0f, 0x50D, 0);
+        Draw2D_Sprite(6, 320.0f, 160.0f, RES_NAMCAM_CAMERA_UNAVAILABLE, 0);
     }
     SprSlot_ClearAll();
     if (banner != 0) {

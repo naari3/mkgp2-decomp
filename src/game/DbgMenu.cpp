@@ -31,11 +31,6 @@ typedef clInputInterface InputPlayer;
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
  * with -sym on its members go to that file's .text after this one's). */
 
-class DbgModel {
-public:
-    virtual ~DbgModel();
-};
-
 #include "game/types/DbgMenuEntry.h"
 
 #include "game/types/clJobRunner.h"
@@ -145,12 +140,6 @@ signed char g_scrollListInit;
 
 #include "game/types/JointTable.h"
 
-typedef struct SceneJoint {
-    void *vt;
-    DbgModel *view;
-    int sel;
-} SceneJoint;
-
 #include "game/types/Vec.h"
 
 #include "game/types/DbgParticle.h"
@@ -194,16 +183,6 @@ extern void GXLoadTlut(void *obj, int id); /* PaletteSet keeps its texture and T
 }
 
 #include "game/types/clCamera.h"
-
-class InputAxes {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual float StickX();
-    virtual void v14();
-    virtual float StickZ();
-    virtual float StickY();
-};
 
 class clHidaka_test02;
 
@@ -716,12 +695,6 @@ static inline int Zoom(clHidaka_test02 *self, int changed)
     return changed;
 }
 
-/* Resource scripts are arrays of fixed-size tagged records. Keep the current
- * record separate from its byte offset while following nested scripts.
- * The alternate ID view preserves the independent -2 sentinel read.
- * NonMatching: mwcc still strength-reduces the byte offset to a pointer IV,
- * and omits the target's third induction value in each sentinel loop. */
-struct ResIdAlt { int id; };
 
 static inline void QuadVtx(float x, float y, float u, float v)
 {
@@ -800,6 +773,9 @@ Particle::Particle() : anim(0)
     handle = 0;
 }
 
+/* Preload what a resource script names. A script is an array of tagged
+ * records ending with type 0xD: type 0 counts the ids of a list ending with
+ * -1 or -2, type 1 preloads that many ids, type 0xC runs a nested script. */
 extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
 {
     int j;
@@ -814,7 +790,7 @@ extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
         switch (node->type) {
         case 0: {
             count = 0;
-            while (((int *)node->data)[count] != -1 && ((ResIdAlt *)node->data)[count].id != -2) {
+            while (((int *)node->data)[count] != -1 && ((int *)node->data)[count] != -2) {
                 count++;
             }
             break;
@@ -977,9 +953,9 @@ void clHidaka_test02::PollInput()
     this->zoomP = 0.0f;
     this->zoomN = 0.0f;
     pad = Pad0();
-    x = ((InputAxes *)pad)->StickX();
-    y = ((InputAxes *)pad)->StickY();
-    z = ((InputAxes *)pad)->StickZ();
+    x = pad->GetSteering();
+    y = pad->GetBrake();
+    z = pad->GetAccelerator();
     neg = 0.0f;
     if (x < neg) {
         neg = FAbs_FloatAsDouble(x);

@@ -1,0 +1,56 @@
+#include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/types/Vec.h"
+
+#include "game/DrawEffectSpawn.h"
+#include "game/DrawEffectSpriteFx.h"
+#include "game/MathLib.h"
+#include "game/types/CameraView.h"
+#include "game/Item.h"
+#include "game/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectPool.h"
+#include "game/ItemTicks.h"
+
+void Item_Tick_Magnet(ItemObject *self)
+{
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    float m[4][4];
+    Vec *cam;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x94);
+        Item_ShowFadingIn(self);
+        w->fx = DrawEffect_SpawnDirect((DrawEffectCallback)TripleBladeRing_Update);
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);
+        cam = &g_drawEffectCamera.eye;
+        self->rotation.x = Vec3_PitchTo(cam, &self->position);
+        self->rotation.y = Vec3_HorizontalYawTo(cam, &self->position);
+        Matrix4_Identity(m);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Mtx44_Translate(m, m, self->position);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        Item_HideDuringCoinJump(self, w->driver);
+        if (w->fx) {
+            if (self->sprite.animated) {
+                TripleBladeRing_SetWorldYaw((struct TripleBladeRing *)w->fx, self->sprite.matrix, self->sprite.alpha);
+            } else {
+                TripleBladeRing_SetWorldYaw((struct TripleBladeRing *)w->fx, self->sprite.matrix, 0.0f);
+            }
+        }
+        if (w->launch) {
+            if (w->fx) {
+                w->fx->finished = 1;
+            }
+            ItemObject_FreeToPool(self);
+        }
+        break;
+    }
+}

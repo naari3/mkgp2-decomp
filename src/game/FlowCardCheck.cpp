@@ -116,7 +116,10 @@ static const float kItemX[12] = {86.0f, 128.0f, 170.0f, 212.0f, 254.0f, 296.0f, 
 static const float kItemY[5] = {154.0f, 185.0f, 216.0f, 247.0f, 278.0f};
 static const Vec2 kCharaGrpPos[11] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {173.0f, 146.0f}, {471.0f, 146.0f}, {173.0f, 208.0f}, {471.0f, 208.0f}, {173.0f, 271.0f}, {471.0f, 271.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}};
 static const Vec2 kCharaTextPos[8] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {455.0f, 104.0f}, {296.0f, 103.0f}, {125.0f, 328.0f}, {325.0f, 332.0f}, {325.0f, 354.0f}, {325.0f, 376.0f}};
-static const int kCharaFrames[2][6][2] = {{{0x1D23, 0x1D24}, {0x1D27, RES_BLANK}, {0x1D2F, RES_BLANK}, {0x1D2C, RES_BLANK}, {0x1D2D, RES_BLANK}, {0x1D26, RES_BLANK}}, {{0x1D2E, RES_BLANK}, {0x1D28, RES_BLANK}, {0x1D25, 0x1D2B}, {0x1D29, RES_BLANK}, {0x1D2A, RES_BLANK}, {RES_BLANK, RES_BLANK}}};
+static const int kCharaFrames[2][6][2] = {
+    {{RES_HEAD_MARIO, RES_HEAD_LUIGI}, {RES_HEAD_PEACH, RES_BLANK}, {RES_HEAD_BOWSER, RES_BLANK}, {RES_HEAD_TOAD, RES_BLANK}, {RES_HEAD_WARIO, RES_BLANK}, {RES_HEAD_WALUIGI, RES_BLANK}},
+    {{RES_HEAD_DK, RES_BLANK}, {RES_HEAD_YOSHI, RES_BLANK}, {RES_HEAD_PACMAN, RES_HEAD_MSPACMAN}, {RES_HEAD_BLINKY, RES_BLANK}, {RES_HEAD_MAMETCH, RES_BLANK}, {RES_BLANK, RES_BLANK}}
+};
 static const int kCharaGroups[2][6] = { { 0, 3, 4, 5, 2, 11 }, { 6, 7, 8, 10, 12, -1 } };
 static const float kCharaY[3] = {146.0f, 208.0f, 271.0f};
 static const int kCharaParams[5] = {0x13B9, 0x13BA, 0x13BB, 0x13BC, 0x13BD};
@@ -152,8 +155,8 @@ static inline void ProcessItemInput(clFlowCCItem *page) {
 }
 
 static inline void SetCharaGroupFrame(SpriteAnimHandle *group, const int &which, int index) {
-    group->SetAnimParamCached(0x1D23, kCharaFrames[which][index][0]);
-    group->SetAnimParamCached(0x1D24, kCharaFrames[which][index][1]);
+    group->SetAnimParamCached(RES_HEAD_MARIO, kCharaFrames[which][index][0]);
+    group->SetAnimParamCached(RES_HEAD_LUIGI, kCharaFrames[which][index][1]);
 }
 
 static inline void SetSpecialCharaCards(SpriteAnimHandle *group, int res) {
@@ -258,17 +261,17 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     for (int k = 0; k < 6; k++) text[k]->font = 1;
     for (int k = 6; k < 12; k++) text[k]->font = 0;
     text[0]->SetTexture("1/8");
-    text[1]->SetTexture(GetLangText(0x76, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_BASIC_DATA, -1));
     text[2]->SetTextureW(pd->name);
-    text[3]->SetTexture(GetLangText(0x77, -1), pd->playsLeft);
-    text[4]->SetTexture(GetLangText(0x78, -1), GetCoinMilage(pd));
+    text[3]->SetTexture(GetLangText(LANG_CHECK_PLAYS, -1), pd->playsLeft);
+    text[4]->SetTexture(GetLangText(LANG_CHECK_COIN_COUNT, -1), GetCoinMilage(pd));
     text[5]->SetTexture(SINGLETON_INSTANCE(g_rankLog)->GetTitleNameGlobal());
-    text[6]->SetTexture(GetLangText(0x79, -1));
-    text[7]->SetTexture(GetLangText(0x7A, -1));
-    text[8]->SetTexture(GetLangText(0x7B, -1));
-    text[9]->SetTexture(GetLangText(0x7C, -1));
-    text[10]->SetTexture(GetLangText(0x7D, -1));
-    text[11]->SetTexture(GetLangText(0x4B, -1));
+    text[6]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
+    text[7]->SetTexture(GetLangText(LANG_CHECK_NAME, -1));
+    text[8]->SetTexture(GetLangText(LANG_CHECK_CARD_LIFE, -1));
+    text[9]->SetTexture(GetLangText(LANG_CHECK_COINS, -1));
+    text[10]->SetTexture(GetLangText(LANG_CHECK_TITLE, -1));
+    text[11]->SetTexture(GetLangText(LANG_SETTING_CHANGED, -1));
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[11]->advance = !isEnglishVersion() ? -1.0f : -3.0f;
@@ -452,13 +455,13 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     text[1]->font = 1;
     for (int k = 2; k < 8; k++) text[k]->font = 0;
     text[0]->SetTexture("2/8");
-    text[1]->SetTexture(GetLangText(0x7E, -1));
-    text[2]->SetTexture(GetLangText(0x79, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_ITEMS, -1));
+    text[2]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     int count = 0;
     for (int row = 0; row < 5; row++) {
         for (int col = 0; col < 12; col++) if (pd->unlockFlags[kCards[row][col]] == 1) ++count;
     }
-    text[3]->SetTexture(GetLangText(0x7F, -1), count, 60);
+    text[3]->SetTexture(GetLangText(LANG_CHECK_ITEMS_OF, -1), count, 60);
     /* fakematch (unrolled): a loop over texts 4..7 changes the code.
      * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
@@ -667,15 +670,15 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     text[1]->font = 1;
     for (int k = 2; k < 8; k++) text[k]->font = 0;
     text[0]->SetTexture("%d/8", this->which == 0 ? 3 : 4);
-    text[1]->SetTexture(GetLangText(0x80, -1));
-    text[2]->SetTexture(GetLangText(0x79, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_SPECIAL_ITEMS, -1));
+    text[2]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     for (int group = 0; group < 13; group++) {
         if (group != 1 && group != 9) {
             for (int j = 0; j < 5; j++) if (pd->unlockFlags[ItemUnlock_Get(group, j + 1)] == 1) ++unlockedCount;
         }
     }
     if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) ++unlockedCount;
-    text[3]->SetTexture(GetLangText(0x7F, -1), unlockedCount, 56);
+    text[3]->SetTexture(GetLangText(LANG_CHECK_ITEMS_OF, -1), unlockedCount, 56);
     /* fakematch (unrolled): a loop over texts 4..7 changes the code.
      * natural: `for (i = 4; i < 8; i++) text[i]->SetTexture(" ");` */
     text[4]->SetTexture(" ");
@@ -918,9 +921,9 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     text[2]->font = 1;
     text[3]->font = 0;
     text[0]->SetTexture("%d/8", this->cc + 5);
-    text[1]->SetTexture(GetLangText(0x81, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_GP_MODE, -1));
     text[2]->SetTexture(g_cardCheckCcNames[this->cc]);
-    text[3]->SetTexture(GetLangText(0x79, -1));
+    text[3]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     text[0]->advance = -6.0f;
     text[3]->advance = -1.0f;
     text[1]->advance = -2.0f;
@@ -1073,12 +1076,12 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     for (int k = 0; k < 6; k++) text[k]->font = 1;
     text[6]->font = 0;
     text[0]->SetTexture("8/8");
-    text[1]->SetTexture(GetLangText(0x82, -1));
-    text[2]->SetTexture(GetLangText(0x83, -1));
-    text[3]->SetTexture(GetLangText(0x84, -1), pd->wins + pd->losses);
-    text[4]->SetTexture(GetLangText(0x85, -1));
-    text[5]->SetTexture(GetLangText(0x86, -1), pd->wins);
-    text[6]->SetTexture(GetLangText(0x79, -1));
+    text[1]->SetTexture(GetLangText(LANG_CHECK_VS_RESULTS, -1));
+    text[2]->SetTexture(GetLangText(LANG_CHECK_VS_RACES, -1));
+    text[3]->SetTexture(GetLangText(LANG_CHECK_RACE_COUNT, -1), pd->wins + pd->losses);
+    text[4]->SetTexture(GetLangText(LANG_CHECK_WINS, -1));
+    text[5]->SetTexture(GetLangText(LANG_CHECK_WIN_COUNT, -1), pd->wins);
+    text[6]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[1]->advance = -2.0f;
