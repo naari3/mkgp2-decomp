@@ -476,7 +476,7 @@ int clGameTimeAttack::Update()
                         --g_taBoostItemsLeft;
                         if (g_taSound) {
                             if (g_taBoostItemsLeft == 2) g_taSound->SetItem(0x116, 0);
-                            if (g_taBoostItemsLeft == 1) g_taSound->SetItem(0x17, 0);
+                            if (g_taBoostItemsLeft == 1) g_taSound->SetItem(ITEM_DASH_KINOKO, 0);
                             if (g_taBoostItemsLeft == 0) g_taSound->SetItem(-1, 0);
                         }
                         g_taItemUseCooldown = 30;
@@ -491,7 +491,7 @@ int clGameTimeAttack::Update()
     }
     (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
-    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000)
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000)
         g_carObjects[0]->ToggleFirstPersonView();
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
@@ -659,7 +659,7 @@ int clGameTimeAttack::Update()
     hud->FrameUpdate();
     teSingleton<clItemBoxManager>::GetInstance()->Update();
     if (g_raceSound) g_raceSound->Update();
-    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) return 2;
     return -2;
 }
 

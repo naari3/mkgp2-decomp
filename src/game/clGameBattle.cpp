@@ -642,7 +642,7 @@ int clGameBattle::Update()
     }
 
     pad = GetInputManager()->GetPlayer(0);
-    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
         GetPlayerCarObject()->ToggleFirstPersonView();
     }
 
@@ -1111,7 +1111,7 @@ int clGameBattle::Update()
             }
         }
     }
-    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
         return 4;
     }
     return -2;

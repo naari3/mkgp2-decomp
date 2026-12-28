@@ -620,7 +620,7 @@ int clGameSingle::Update() {
     g_carObjects[0]->ApplyInput(steer, accel, brake, started);
     g_carObjects[0]->FrameUpdate(held);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, accel);
-    if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
+    if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
         g_carObjects[0]->ToggleFirstPersonView();
     }
     this->ai->Update();
@@ -770,7 +770,7 @@ int clGameSingle::Update() {
     if (g_raceSound != 0) {
         g_raceSound->Update();
     }
-    if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
+    if (!g_ezTopUseMenuSystem && pad->IsPressed(INPUT_CANCEL) == 1) {
         return 2;
     }
     return -2;

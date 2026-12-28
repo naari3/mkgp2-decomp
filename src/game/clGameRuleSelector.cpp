@@ -73,7 +73,7 @@ int clGameRuleSelector::Update() {
     }
     cursor = WrapInRange(cursor, 0, 2);
 
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return -1;
     }
     OverlayText(2, 2, 4, "Select stage %d max %d", cup, 0x11);

@@ -826,7 +826,7 @@ unsigned char BootPCBCheck_Poll(void)
     if (n == LINK_PCBS) {
         g_bootPcbCheckFrames = 0;
     }
-    if (input->IsHeld(0x2000) && input->IsHeld(0x400)) {
+    if (input->IsHeld(INPUT_ITEM) && input->IsHeld(INPUT_CANCEL)) {
         g_bootPcbCheckFrames = 0;
     }
     return 1;

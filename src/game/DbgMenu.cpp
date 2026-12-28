@@ -774,7 +774,7 @@ unsigned char clHidaka_test00::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
     int prev;
 
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     prev = g_dbgSprMng2TestResId;
@@ -834,7 +834,7 @@ clHidaka_test00::~clHidaka_test00() {
 
 /* "01:SprMng2 Test": shows the prize and laurel sprites side by side. */
 unsigned char clHidaka_test01::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     ResCtrl r;
@@ -966,14 +966,14 @@ void clHidaka_test02::PollInput() {
         this->yawP = vn;
         this->yawN = vp;
     }
-    if (pad->IsPressed(0x2000) == 1) {
+    if (pad->IsPressed(INPUT_ITEM) == 1) {
         if (pad->IsHeld(INPUT_ACCEL) == 1 && pad->IsHeld(INPUT_BRAKE) == 1) {
             this->save = 1;
         } else {
             this->next = 1;
         }
     }
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         this->quit = 1;
     }
 }
@@ -1276,7 +1276,7 @@ clHidaka_test02::~clHidaka_test02() {
 }
 
 unsigned char clHidaka_test03::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 /* "03:TPL Test": a white screen and textured quads drawn straight
@@ -1374,7 +1374,7 @@ clHidaka_test04::clHidaka_test04() {
 unsigned char clHidaka_test04::Update() {
     int h;
 
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     h = Particle_Spawn(g_dbgParticleResTree);
@@ -1393,7 +1393,7 @@ clHidaka_test04::~clHidaka_test04() {
 }
 
 unsigned char clHidaka_test05::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 void clHidaka_test05::Draw() {
@@ -1407,7 +1407,7 @@ void clHidaka_test05::Draw() {
 clHidaka_test05::~clHidaka_test05() {}
 
 unsigned char clHidaka_test06::Update() {
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     OverlayText(1, 0, 1, "fwp:%d", 0xF8);
@@ -1421,7 +1421,7 @@ void clHidaka_test06::Draw() {
 clHidaka_test06::~clHidaka_test06() {}
 
 unsigned char clHidaka_test07::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 void clHidaka_test07::Draw() {
@@ -1442,7 +1442,7 @@ clHidaka_test07::~clHidaka_test07() {}
 unsigned char clHidaka_test08::Update() {
     InputPlayer *pad = GetInputManager()->GetPlayer(0);
 
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     if (!view) {
@@ -1497,7 +1497,7 @@ clHidaka_test08::~clHidaka_test08() {
 unsigned char clHidaka_test09::Update() {
     int i;
 
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     SprSlot_ClearAll();
@@ -1524,7 +1524,7 @@ clHidaka_test09::~clHidaka_test09() {
 }
 
 unsigned char clHidaka_test10::Update() {
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) == 1;
 }
 
 void clHidaka_test10::Draw() {}
@@ -1542,7 +1542,7 @@ unsigned char clHidaka_test11::Update() {
         g_scrollListY = -0.2f;
     }
     pad = GetInputManager()->GetPlayer(0);
-    if (pad->IsPressed(0x400) == 1) {
+    if (pad->IsPressed(INPUT_CANCEL) == 1) {
         return 1;
     }
     if (pad->IsHeld(1) == 1) {
@@ -1723,7 +1723,7 @@ int clHidaka::Update() {
         InputPlayer *pad = GetInputManager()->GetPlayer(0);
         int i;
 
-        if (pad->IsPressed(0x400) == 1) {
+        if (pad->IsPressed(INPUT_CANCEL) == 1) {
             return -4;
         }
         if (pad->IsPressed(0x40) == 1) {
