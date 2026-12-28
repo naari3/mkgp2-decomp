@@ -60,7 +60,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->kind = 0x62;
+        self->kind = ITEM_RARRY_X_HIT;
         self->sprite.InitLoop(0x61);
         w->active = 1;
         Item_StartActiveWithPriority(self, 1);

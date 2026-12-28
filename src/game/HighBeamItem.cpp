@@ -310,7 +310,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->released = 0;
-        self->kind = 0x53;
+        self->kind = ITEM_HIGH_BEAM_HIT;
         self->sprite.cls = 0x9B;
         work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         if (work->fx[0] != 0) {

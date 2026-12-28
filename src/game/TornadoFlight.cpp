@@ -280,7 +280,7 @@ void Tornado_FlightTick(ItemObject *self) {
     sub = TORNADO_WORK(self);
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->kind = 0x4f;
+        self->kind = ITEM_TATUMAKI_HIT;
         self->sprite.InitNonLoop(0x50);
         self->sprite.animated = 0;
         self->hitPriority = 5;

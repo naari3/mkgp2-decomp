@@ -153,7 +153,8 @@ signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal)
 
 /* ItemObject_SpawnWithAlias (0x800D7D08): allocates an item object for an
  * item id, resolving alias ids to their source item first. Id 0x10E (or
- * 0x45 spawned with arg 0x10E) is forced to the plain 0x45 item. */
+ * ITEM_HONOO_NO_MOTO_HIT spawned with arg 0x10E) is forced to a plain
+ * ITEM_HONOO_NO_MOTO_HIT item. */
 
 static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
     return ItemPool_SetTick(ItemPool_Alloc(), tick);
@@ -163,8 +164,8 @@ static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
     if (id == 0x10E || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == 0x10E)) {
-        obj = ItemObject_Create(g_itemClassTable[0x45].tick);
-        obj->kind = 0x45;
+        obj = ItemObject_Create(g_itemClassTable[ITEM_HONOO_NO_MOTO_HIT].tick);
+        obj->kind = ITEM_HONOO_NO_MOTO_HIT;
         obj->common.aliased = 1;
     }
     return obj;

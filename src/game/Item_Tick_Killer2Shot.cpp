@@ -186,7 +186,7 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->kind = 0x70;
+        self->kind = ITEM_KILLER_2_HIT;
         self->sprite.InitNonLoop(0x6B);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 4);

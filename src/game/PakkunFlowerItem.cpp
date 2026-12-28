@@ -444,7 +444,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
         if (w->hand != 0) {
             w->hand->pakkunFlower.aliased = w->aliased;
             w->hand->common.active = 1;
-            w->hand->kind = 0x57;
+            w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
             w->hand->parent = self;
             w->hand->sprite.InitNonLoop(0x56);
             w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
