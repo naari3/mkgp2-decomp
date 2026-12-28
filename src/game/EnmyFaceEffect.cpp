@@ -1091,9 +1091,6 @@ static inline void DrawFaceQuad(FaceDrawVec *p, float *uv, FaceDrawVec *offset, 
         FIFO.f32 = f;
     }
 }
-static inline void DrawFaceQuadCached(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
-    DrawFaceQuad(p, uv, offset, color);
-}
 static inline void DrawFaceQuadPlain(FaceDrawVec *p, float *uv, FaceDrawVec *offset, unsigned int color) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float f;
@@ -1121,7 +1118,7 @@ static inline void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *o
 }
 static inline void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
     for (i = 0; i < 2; ++i) {
-        DrawFaceQuadCached(draw, tex, offset, 0xffffffff);
+        DrawFaceQuad(draw, tex, offset, 0xffffffff);
         tex += 8;
         draw += 4;
     }
@@ -1164,7 +1161,7 @@ static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase,
 }
 static inline void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
     for (int i = 0; i < 2; ++i) {
-        DrawFaceQuadCached(vertexBase, uvBase, offset, color);
+        DrawFaceQuad(vertexBase, uvBase, offset, color);
         uvBase += 8;
         vertexBase += 4;
     }
@@ -1295,7 +1292,7 @@ void clEFacePoly::DrawPoly() {
         FaceDrawVec *draw = vertexBase;
         float *tex = uvBase;
         for (int i = 0; i < 2; ++i) {
-            DrawFaceQuadCached(draw, tex, &offset, 0xffffffff);
+            DrawFaceQuad(draw, tex, &offset, 0xffffffff);
             tex += 8;
             draw += 4;
         }
@@ -1312,7 +1309,7 @@ void clEFacePoly::DrawPoly() {
         FillTopFaceUV(uvBase, rect);
         offset.x += offset.x;
         offset.z += offset.z;
-        DrawFaceQuadCached(vertexBase, uvBase, &offset, 0xffffffff);
+        DrawFaceQuad(vertexBase, uvBase, &offset, 0xffffffff);
     }
     int kind = effect->anim;
     if (kind != -1) {
