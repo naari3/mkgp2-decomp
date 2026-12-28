@@ -64,6 +64,8 @@ inline clTimeupDisp::clTimeupDisp(int layer_, int id_)
  * still expands it in ~clTimeupTime. */
 clTimeupInterface::~clTimeupInterface() {}
 
+/* "TIME UP": drops in from y = -5 to 310 with a bounce at 280, squashing and
+ * stretching as it lands, then holds 90 frames. */
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
     key1.reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
     key1->Append(8, 280.0f);
