@@ -73,10 +73,10 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     self->velocity.y += -0.1f;
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
         break;
     }
 }
@@ -471,7 +471,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
         }
         w->u34.vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
-        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);

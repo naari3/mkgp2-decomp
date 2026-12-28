@@ -46,7 +46,7 @@ extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Ve
             e = DrawEffect_SpawnDirect(DrawEffect_ShellHit_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, &pos);
-                e->rot.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&dir));
+                e->rot.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&dir));
                 e->work.flags[0] = kind;
             }
         }
@@ -123,7 +123,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
                 self->pos.y += 1.5f;
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateY(&self->vel, &self->vel,
-                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw));
+                             Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw));
                 TransformVelocity(&self->vel, m);
                 switch (strength) {
                 case 1:
@@ -151,13 +151,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
             switch (strength) {
             case 1:
-                yaw = BuildOrientationFromYaw(3.141592f + yaw);
+                yaw = Angle_Wrap(3.141592f + yaw);
                 break;
             case 2:
-                yaw = BuildOrientationFromYaw(1.570796f + yaw);
+                yaw = Angle_Wrap(1.570796f + yaw);
                 break;
             case 3:
-                yaw = BuildOrientationFromYaw(0.785398f + yaw);
+                yaw = Angle_Wrap(0.785398f + yaw);
                 break;
             }
         }
@@ -185,20 +185,20 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
                 Vec3_Set(&self->vel, 0.0f, 0.0f, spread2 * Rand_RangeFloat(0.8f, 1.2f));
                 Vec2_RotateX(&self->vel, &self->vel, -0.785398f);
                 Vec2_RotateY(&self->vel, &self->vel,
-                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw2));
+                             Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw2));
                 TransformVelocity(&self->vel, m);
                 self->work.flags[0] = strength;
                 self->work.flags[1] = ground;
             }
             switch (strength) {
             case 1:
-                yaw2 = BuildOrientationFromYaw(1.570796f + yaw2);
+                yaw2 = Angle_Wrap(1.570796f + yaw2);
                 break;
             case 2:
-                yaw2 = BuildOrientationFromYaw(0.785398f + yaw2);
+                yaw2 = Angle_Wrap(0.785398f + yaw2);
                 break;
             case 3:
-                yaw2 = BuildOrientationFromYaw(0.785398f + yaw2);
+                yaw2 = Angle_Wrap(0.785398f + yaw2);
                 break;
             }
         }

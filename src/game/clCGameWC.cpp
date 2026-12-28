@@ -173,7 +173,7 @@ clCGameWC::clCGameWC() {
     RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
     car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
-                          BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0);
+                          Angle_Wrap(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();

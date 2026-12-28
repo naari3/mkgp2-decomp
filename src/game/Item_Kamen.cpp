@@ -230,7 +230,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_Finish(self);
         return;
     }
-    sub->u18.angle = BuildOrientationFromYaw(0.26179934f + sub->u18.angle);
+    sub->u18.angle = Angle_Wrap(0.26179934f + sub->u18.angle);
     self->position.y = 1.5f * sinf(sub->u18.angle) + self->position.y;
     if (sub->timers[0] != 0) {
         return;

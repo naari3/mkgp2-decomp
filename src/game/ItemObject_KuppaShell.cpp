@@ -143,7 +143,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
         Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                 g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
-        self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
+        self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
         Item_EaseScale(self, 8.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
@@ -261,7 +261,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     self->velocity.y += -0.2f;
     Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(0.26179934f + self->rotation.y);
     Item_EaseScale(self, 8.0f);
     if (Item_CheckWallCollision(self, &n, 0)) {
         Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);

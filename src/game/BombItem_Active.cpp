@@ -249,7 +249,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     Item_EaseScale(item, 2.0f);
     if (item->mode == ITEM_REACT_FELL) {
         item->velocity.y += -0.1f;
-        item->rotation.x = BuildOrientationFromYaw(0.087266445f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(0.087266445f + item->rotation.x);
     }
 }
 

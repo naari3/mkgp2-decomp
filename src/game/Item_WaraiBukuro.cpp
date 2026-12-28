@@ -307,16 +307,16 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.17453289f + self->rotation.x);
         break;
     }
 }
@@ -432,12 +432,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         switch (self->sprite.anim) {
         case 4:
             if (0.785398f < w->u18.amplitude) {
-                w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
+                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - 0.017453289f);
             }
             break;
         case 2:
             if (0.785398f < w->u18.amplitude) {
-                w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
+                w->u18.amplitude = Angle_Wrap(w->u18.amplitude - 0.017453289f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4, 0.0f);
@@ -445,7 +445,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             break;
         case 3:
             if (w->u18.amplitude < 1.3089967f) {
-                w->u18.amplitude = BuildOrientationFromYaw(0.034906577f + w->u18.amplitude);
+                w->u18.amplitude = Angle_Wrap(0.034906577f + w->u18.amplitude);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
                 self->sprite.SetAnim(4, 0.0f);
@@ -454,13 +454,13 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         }
         switch (self->sprite.anim) {
         case 0:
-            w->u14.angle = BuildOrientationFromYaw(0.034906577f + w->u14.angle);
+            w->u14.angle = Angle_Wrap(0.034906577f + w->u14.angle);
             break;
         case 2:
-            w->u14.angle = BuildOrientationFromYaw(0.034906577f + w->u14.angle);
+            w->u14.angle = Angle_Wrap(0.034906577f + w->u14.angle);
             break;
         case 3:
-            w->u14.angle = BuildOrientationFromYaw(0.078539796f + w->u14.angle);
+            w->u14.angle = Angle_Wrap(0.078539796f + w->u14.angle);
             break;
         }
         Vec2_RotateY(&rot, &w->offset, w->u18.amplitude * sinf(w->u14.angle));
@@ -498,7 +498,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         w->vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
         Vec3_Add_DestFirst(&self->position, &root, &w->offset);
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.17453289f);
         break;
     }
     Item_EaseScale(self, 0.8f * w->target->GetItemSizeFactor());

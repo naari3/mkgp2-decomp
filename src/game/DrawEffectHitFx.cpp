@@ -288,7 +288,7 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         ++effect->state;
         effect->step = 0;
     case 1:
-        effect->rot.z = BuildOrientationFromYaw(0.034906577f + effect->rot.z);
+        effect->rot.z = Angle_Wrap(0.034906577f + effect->rot.z);
         effect->scale =
             effect->work.pulse.size *
             (1.0f - FAbs_FloatAsDouble(sinf(0.017453289f * (180.0f * effect->work.pulse.t + 90.0f))));
@@ -329,7 +329,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
         ++effect->state;
     case 1:
         effect->work.twinkle.yOffset -= 0.1f;
-        effect->work.twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->work.twinkle.phase);
+        effect->work.twinkle.phase = Angle_Wrap(0.5235987f + effect->work.twinkle.phase);
         {
             float oscillation = sinf(effect->work.twinkle.phase);
             effect->scale = effect->work.twinkle.size * (((1.0f + oscillation) / 2.0f) / 2.0f + 0.5f);
@@ -368,7 +368,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     case DRAWEFFECT_STATE_RUN: {
         float wave, pulse;
         effect->work.offset.y -= 0.1f;
-        effect->work.twinkle.phase = BuildOrientationFromYaw(0.5235987f + effect->work.twinkle.phase);
+        effect->work.twinkle.phase = Angle_Wrap(0.5235987f + effect->work.twinkle.phase);
         wave = sinf(effect->work.twinkle.phase);
         pulse = ((1.0f + wave) / 2.0f) / 2.0f + 0.5f;
         effect->scale = effect->work.twinkle.size * pulse;
@@ -492,7 +492,7 @@ void Effect_SmokePiece_Update(DrawEffect *effect) {
         Vec3_Copy(&effect->work.offset, &translation);
         Vec3_Copy(&effect->work.origin, &delta);
     }
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->work.piece.spin);
+    effect->rot.z = Angle_Wrap(effect->rot.z + effect->work.piece.spin);
     switch (effect->work.flags[2]) {
     case 0:
         effect->scale = 3.0f * (effect->work.piece.grow * effect->work.piece.size);
@@ -595,7 +595,7 @@ void Effect_HitSplash_Update(DrawEffect *effect) {
     effect->vel.y += -0.05f;
     effect->vel.x *= 0.99f;
     effect->vel.z *= 0.99f;
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z + effect->work.hitBurst.spin);
+    effect->rot.z = Angle_Wrap(effect->rot.z + effect->work.hitBurst.spin);
     if (FAbs_FloatAsDouble(effect->work.hitBurst.stretch) < 0.01f) {
         effect->work.hitBurst.stretch = 0.0f;
     } else if (effect->work.hitBurst.stretch < 0.0f) {

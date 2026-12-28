@@ -249,7 +249,7 @@ static inline bool DecayLifetime(ItemObject *item, float decay)
 
 static inline void ApplyGravityAndTurn(ItemObject *item, float turn) {
     item->velocity.y += -0.1f;
-    item->rotation.x = BuildOrientationFromYaw(turn + item->rotation.x);
+    item->rotation.x = Angle_Wrap(turn + item->rotation.x);
 }
 
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode) {

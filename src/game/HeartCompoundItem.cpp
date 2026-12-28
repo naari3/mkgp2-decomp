@@ -116,7 +116,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
-        sub->u14.angle = BuildOrientationFromYaw(sub->u14.angle + g_heartCarryPhaseStep);
+        sub->u14.angle = Angle_Wrap(sub->u14.angle + g_heartCarryPhaseStep);
         rot.x = g_heartCarryRot.x;
         rot.y = g_heartCarryRot.y;
         rot.z = g_heartCarryRollAmp * sinf(sub->u14.angle) + g_heartCarryRot.z;
@@ -219,6 +219,6 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
         self->position.y += sub->u14.height;
-        self->rotation.y = BuildOrientationFromYaw(sub->u18.angle + Mtx44_GetYawOfPosZ(m));
+        self->rotation.y = Angle_Wrap(sub->u18.angle + Mtx44_GetYawOfPosZ(m));
     }
 }

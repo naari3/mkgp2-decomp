@@ -255,16 +255,16 @@ void OnchiSpeaker_StickAndFade(ItemObject *item, ItemWorkCommon *state) {
     Item_EaseScale(item, 3.0f);
     switch (item->mode) {
     case ITEM_REACT_BLOCKED:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_WALL:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case ITEM_REACT_FELL:
-        item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x);
         break;
     }
     if (state->target == 0) {
@@ -343,7 +343,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         if (1.0f < state->u14.t) {
             state->u14.t = 1.0f;
         }
-        state->u18.angle = BuildOrientationFromYaw(0.034906577f + state->u18.angle);
+        state->u18.angle = Angle_Wrap(0.034906577f + state->u18.angle);
         Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&root, m);
         Vec local = { 0.0f, 20.0f, 15.0f };
@@ -351,9 +351,9 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Mtx44_TransformVec3(&local, m, local);
         yaw = Vec3_HorizontalYawTo(&item->position, &root);
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
-        item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
+        item->rotation.x = Angle_Wrap(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
         item->rotation.y =
-            BuildOrientationFromYaw(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
+            Angle_Wrap(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
             if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {
@@ -383,7 +383,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             Item_Finish(item);
             break;
         }
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
         state->vel.y += -0.1f;
         Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);

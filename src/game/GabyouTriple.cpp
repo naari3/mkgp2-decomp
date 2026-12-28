@@ -311,7 +311,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
             switch (self->subStep) {
             case 1:
-                self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+                self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
                 if (sum.y < groundY) {
                     self->position.y = groundY;
                     self->velocity.y = 0.0f;
@@ -327,7 +327,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 slope = 1.6666666f;
                 slope = sinf(atanf(slope));
                 peak = 3.0f * slope;
-                angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
+                angle = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
                 if (angle < 1.570796f) {
                     rise = 3.0f * angle / 1.570796f;
                 } else if (angle < 2.356194f) {
@@ -339,7 +339,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 self->position.y = groundY + rise;
                 pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
-                if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
+                if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     Item_Stop(self);
                     sub->fx = DrawEffect_SpawnDirect(Effect_Kira2_Tick);
                     self->subStep = self->subStep + 1;
@@ -400,15 +400,15 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 1.5f);
     switch (self->mode) {
     case ITEM_REACT_HIT_KART:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.087266445f);
         break;
     case ITEM_REACT_TIMEOUT:
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
         break;
     }
     if ((unsigned char)Kart_IsFirstPersonViewer(sub->target) != 0) {

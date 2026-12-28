@@ -285,7 +285,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
         float s = sinf(w->u14.groundY);
         self->scale = self->scale / (0.2f * s + 1.0f);
     }
-    w->u14.groundY = BuildOrientationFromYaw(0.34906578f + w->u14.groundY);
+    w->u14.groundY = Angle_Wrap(0.34906578f + w->u14.groundY);
     {
         float s = sinf(w->u14.groundY);
         self->scale = self->scale * (0.1f * s + 1.0f);

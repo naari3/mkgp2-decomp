@@ -290,16 +290,16 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w) {
     }
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
         break;
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
+        self->rotation.x = Angle_Wrap(self->rotation.x - 0.052359864f);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
@@ -387,12 +387,12 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
                 Vec3_Copy(&w->motion, &fwd);
             }
             yaw = Mtx44_GetYawOfPosZ(m);
-            d = BuildOrientationFromYaw(yaw - self->rotation.y);
+            d = Angle_Wrap(yaw - self->rotation.y);
             if (1.0471973f < FAbs_FloatAsDouble(d)) {
                 if (0.0f < d) {
-                    self->rotation.y = BuildOrientationFromYaw(yaw - 1.0471973f);
+                    self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
                 } else {
-                    self->rotation.y = BuildOrientationFromYaw(1.0471973f + yaw);
+                    self->rotation.y = Angle_Wrap(1.0471973f + yaw);
                 }
             }
             if (ItemObject_GetGroundTypeAt(probe, &gy, 0)) {
@@ -421,7 +421,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             if (0.087266445f < w->u14.pitchVel) {
                 w->u14.pitchVel = 0.087266445f;
             }
-            self->rotation.x = BuildOrientationFromYaw(self->rotation.x + w->u14.pitchVel);
+            self->rotation.x = Angle_Wrap(self->rotation.x + w->u14.pitchVel);
             if (1.0471973f < self->rotation.x) {
                 self->rotation.x = 1.0471973f;
                 w->u14.pitchVel = 0.0f;
@@ -476,7 +476,7 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            self->rotation.x = BuildOrientationFromYaw(-0.087266445f + self->rotation.x);
+            self->rotation.x = Angle_Wrap(-0.087266445f + self->rotation.x);
             if (w->timers[0] == 0) {
                 if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);
@@ -577,12 +577,12 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
                 Vec3_Copy(&w->motion, &fwd);
             }
             yaw = Mtx44_GetYawOfPosZ(m);
-            d = BuildOrientationFromYaw(yaw - self->rotation.y);
+            d = Angle_Wrap(yaw - self->rotation.y);
             if (1.0471973f < FAbs_FloatAsDouble(d)) {
                 if (0.0f < d) {
-                    self->rotation.y = BuildOrientationFromYaw(yaw - 1.0471973f);
+                    self->rotation.y = Angle_Wrap(yaw - 1.0471973f);
                 } else {
-                    self->rotation.y = BuildOrientationFromYaw(1.0471973f + yaw);
+                    self->rotation.y = Angle_Wrap(1.0471973f + yaw);
                 }
             }
             if (ItemObject_GetGroundTypeAt(pts[1], &gy, 0)) {
@@ -613,7 +613,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             if (0.087266445f < w->u14.pitchVel) {
                 w->u14.pitchVel = 0.087266445f;
             }
-            self->rotation.x = BuildOrientationFromYaw(self->rotation.x + w->u14.pitchVel);
+            self->rotation.x = Angle_Wrap(self->rotation.x + w->u14.pitchVel);
             if (1.0471973f < self->rotation.x) {
                 self->rotation.x = 1.0471973f;
                 w->u14.pitchVel = 0.0f;
@@ -652,7 +652,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             if (0.087266445f < w->u18.rollVel) {
                 w->u18.rollVel = 0.087266445f;
             }
-            self->rotation.z = BuildOrientationFromYaw(self->rotation.z + w->u18.rollVel);
+            self->rotation.z = Angle_Wrap(self->rotation.z + w->u18.rollVel);
             if (0.785398f < FAbs_FloatAsDouble(self->rotation.z)) {
                 if (0.0f < self->rotation.z) {
                     self->rotation.z = 0.785398f;
@@ -714,7 +714,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
             w->motion.y += -0.2f;
             Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
             Vec3_Add_DestFirst(&self->position, &rootPos, &w->anchor);
-            self->rotation.x = BuildOrientationFromYaw(-0.087266445f + self->rotation.x);
+            self->rotation.x = Angle_Wrap(-0.087266445f + self->rotation.x);
             if (w->timers[0] == 0) {
                 if (Item_FadeStep(self, 0.05f)) {
                     Item_Finish(self);

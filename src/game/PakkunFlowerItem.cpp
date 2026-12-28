@@ -188,7 +188,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
             self->rotation.y =
-                BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
+                Angle_Wrap(2.8797927f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }
@@ -460,7 +460,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
                     Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
                     Mtx44_GetTranslation_ColMajor(&pos, m);
                     yaw = Mtx44_GetYawOfPosZ(m);
-                    BuildOrientationFromYaw(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
+                    Angle_Wrap(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
                     dist = Vec3_HorizontalDistance(&hand->position, &pos);
                     if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
                         hand->common.target = kart;

@@ -141,15 +141,15 @@ void TornadoItem_HoldTick(ItemObject *self) {
         }
         switch (i) {
         case 0:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
                 (-0.069813155f) + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         case 1:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
                 0.13962631f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         case 2:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
                 0.20943946f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         }
@@ -277,15 +277,15 @@ void Tornado_FlightTick(ItemObject *self) {
         switch (j) {
         case 0:
             sub->tornado.children[j]->rotation.y =
-                BuildOrientationFromYaw(-12.566368f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(-12.566368f * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 1:
             sub->tornado.children[j]->rotation.y =
-                BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(25.132736f * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 2:
             sub->tornado.children[j]->rotation.y =
-                BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+                Angle_Wrap(25.132736f * phase + sub->tornado.children[j]->rotation.y);
             break;
         }
         sub->tornado.children[j]->sprite.SetRotationQuatFromVec(sub->tornado.children[j]->rotation);

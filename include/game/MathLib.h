@@ -10,7 +10,7 @@ extern "C" {
 
 float AngleStepForward_OrSnap(float current, float target, float step);
 float AngleStepTowards_Shortest(float cur, float target, float step);
-float BuildOrientationFromYaw(float yaw);
+float Angle_Wrap(float angle);
 float FAbs_FloatAsDouble(float x);
 void Vec3_Set(Vec *out, float x, float y, float z);
 void Matrix4_Copy(float dst[4][4], float src[4][4]);

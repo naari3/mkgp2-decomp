@@ -74,7 +74,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
         self->position.y = self->position.y + (gy - sub->u14.groundY);
         sub->u14.groundY = gy;
     }
-    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
     Item_EaseScale(self, 5.0f);
 }
 
@@ -184,7 +184,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         Item_AccelForClass(self, 17.0f, 22.0f);
-        self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+        self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
         Item_EaseScale(self, 5.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
@@ -292,7 +292,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     }
     Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
     Item_EaseScale(self, 5.0f);
     Item_HideInFirstPerson(self, sub->target);
 }

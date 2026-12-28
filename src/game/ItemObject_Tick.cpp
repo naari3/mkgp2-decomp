@@ -716,7 +716,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         }
         break;
     case ITEM_TOUMEI_KINOKO:
-        w->phase = BuildOrientationFromYaw(0.034906577f + w->phase);
+        w->phase = Angle_Wrap(0.034906577f + w->phase);
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
@@ -816,8 +816,8 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
     rot.y = 0.017453289f * g_kartGearPoses[self->variant].rot.y;
     rot.z = 0.017453289f * g_kartGearPoses[self->variant].rot.z;
     if (self->kind == ITEM_REIKONKA) {
-        w->u14.spin = BuildOrientationFromYaw(0.087266445f + w->u14.spin);
-        rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
+        w->u14.spin = Angle_Wrap(0.087266445f + w->u14.spin);
+        rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
     Item_RenderHandheldByCharacter(self, g_kartGearPoses[self->variant].ofs, rot, 0,
                                    g_kartGearPoses[self->variant].scale);
@@ -959,8 +959,8 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
         rot.z = 0.017453289f * g_powerupPoses[self->variant].rot.z;
         if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L ||
             self->kind == ITEM_SPECIAL_COIN_M) {
-            sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
-            rot.y = BuildOrientationFromYaw(rot.y + sub->u14.angle);
+            sub->u14.angle = Angle_Wrap(0.087266445f + sub->u14.angle);
+            rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
         Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
@@ -1106,7 +1106,7 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
         work->u14.speed = 0.0f;
     }
     work->offset.y += work->u14.speed;
-    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
 
     if (work->driver != 0) {
         Mtx_TransposeToMtx44(m, work->driver->GetKartRootMtx());
@@ -1148,7 +1148,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
         }
     }
     sub->offset.y += sub->u14.angle;
-    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
@@ -1209,9 +1209,9 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
         if (self->step != 3) {
-            v.y = -10.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
+            v.y = -10.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f) + v.y;
         } else {
-            v.y = 5.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
+            v.y = 5.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f) + v.y;
         }
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);
@@ -1220,7 +1220,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         self->rotation.y = AngleStepTowards_Shortest(
             self->rotation.y,
-            BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
+            Angle_Wrap(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
     }
     if (sub->timers[0] == 0) {
         e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
@@ -1302,7 +1302,7 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     }
     if (w->driver != 0) {
         self->rotation.y =
-            BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
+            Angle_Wrap(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
     }
     Item_HideInFirstPerson(self, w->driver);
 }

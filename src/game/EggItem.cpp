@@ -154,7 +154,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.2f;
         Item_AccelForClass(self, 12.0f, 17.0f);
         RaceVoice_OnItemMove(&self->position.x);
-        self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
         self->rotation.y =
             AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
         Item_EaseScale(self, 3.0f);
@@ -214,7 +214,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        ratio = FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x)) / 0.017453289f;
+        ratio = FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x)) / 0.017453289f;
         thr = 90.0f;
         if (Item_AdvanceFallingDrop(self, (ratio < thr) ? 3.0f : 0.20000005f * ((ratio - thr) / thr) + 3.0f,
                                     &landed, &groundY) != 0) {
@@ -289,13 +289,13 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     }
     self->velocity.y += -0.2f;
     Item_AccelForClass(self, 12.0f, 17.0f);
-    self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_EaseScale(self, 3.0f);
     if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0, 0);
     }
-    FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
+    FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x));
     if (Item_AdvanceFallingDrop(self, 3.0f, &landed, &groundY) != 0 && landed != 0) {
         self->velocity.y *= -0.1f;
         pitch =
@@ -333,7 +333,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
         Item_EaseScale(self, 3.0f);
-        self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.26179934f + self->rotation.x);
     }
 }
 

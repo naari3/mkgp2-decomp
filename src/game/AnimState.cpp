@@ -192,13 +192,13 @@ inline void AnimState::Apply(AnimEntry *e, char type, signed char key, float t,
         pos[posCount[2]++].z = v;
         break;
     case ANIMTRACK_ROT_X:
-        rot[rotCount[0]++].x = BuildOrientationFromYaw(v);
+        rot[rotCount[0]++].x = Angle_Wrap(v);
         break;
     case ANIMTRACK_ROT_Y:
-        rot[rotCount[1]++].y = BuildOrientationFromYaw(v);
+        rot[rotCount[1]++].y = Angle_Wrap(v);
         break;
     case ANIMTRACK_ROT_Z:
-        rot[rotCount[2]++].z = BuildOrientationFromYaw(v);
+        rot[rotCount[2]++].z = Angle_Wrap(v);
         break;
     case ANIMTRACK_SCALE_X:
         scale[scaleCount[0]++].x = v;

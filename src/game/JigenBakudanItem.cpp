@@ -436,8 +436,8 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 switch (item->kind) {
                 case ITEM_JIGEN_BAKUDAN_SMALL: targetValue = Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx()); break;
                 case ITEM_JIGEN_BAKUDAN_BIG: targetValue = Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx()); break;
-                case ITEM_HANDLE_KIN: targetValue = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx())); break;
-                case ITEM_MEMAI_KIN: targetValue = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx())); break;
+                case ITEM_HANDLE_KIN: targetValue = Angle_Wrap(3.141592f + Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx())); break;
+                case ITEM_MEMAI_KIN: targetValue = Angle_Wrap(3.141592f + Mtx44_GetYawOfPosZ_Padded(context->target->GetKartRootMtx())); break;
                 }
                 item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, targetValue, 0.087266445f);
             } else {
@@ -445,7 +445,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 yaw = progress * yaw;
                 progress = 1.0f - progress;
                 progress = progress * item->rotation.y + yaw;
-                item->rotation.y = BuildOrientationFromYaw(progress);
+                item->rotation.y = Angle_Wrap(progress);
             }
             if (1.0f == context->u14.t) {
                 if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
@@ -513,7 +513,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                     newPosition.y = nextScale * targetValue + newPosition.y;
                     Vec3_Subtract_DestFirst(&context->anchor, &item->position, &newPosition);
                     Mtx44_GetTranslation_RowMajor(&newPosition, context->target->GetKartRootMtx());
-                    float difference = BuildOrientationFromYaw(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
+                    float difference = Angle_Wrap(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
                     if (0.0f < difference) {
                         Item_StartSpriteAnim(item, 3);
                     } else {
@@ -592,10 +592,10 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
         Mtx44_GetTranslation_RowMajor(&currentTranslation, context->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
     }
-    item->rotation.x = BuildOrientationFromYaw(-0.052359864f + item->rotation.x);
+    item->rotation.x = Angle_Wrap(-0.052359864f + item->rotation.x);
     switch ((signed char)item->mode) {
-    case ITEM_REACT_FELL: item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x); break;
-    case ITEM_REACT_HIT_KART: item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.052359864f); break;
+    case ITEM_REACT_FELL: item->rotation.x = Angle_Wrap(0.052359864f + item->rotation.x); break;
+    case ITEM_REACT_HIT_KART: item->rotation.x = Angle_Wrap(item->rotation.x - 0.052359864f); break;
     case ITEM_REACT_TIMEOUT: default: break;
     }
     EaseToKindScale(item);

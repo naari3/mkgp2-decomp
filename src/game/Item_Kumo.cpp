@@ -485,9 +485,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     Vec3_Lerp(&self->position, target, self->position, sub->u14.grow);
     yaw = Vec3_HorizontalYawTo(camera, &target);
     self->rotation.x =
-        BuildOrientationFromYaw(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
+        Angle_Wrap(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
     self->rotation.y =
-        BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
+        Angle_Wrap(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
     Item_EaseScale(self, 1.2f * sub->target->GetItemSizeFactor());
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);

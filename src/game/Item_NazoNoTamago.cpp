@@ -293,7 +293,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
     }
     if (self->mode == ITEM_REACT_FELL) {
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.087266445f + self->rotation.x);
     }
     Item_EaseScale(self, 3.0f);
 }

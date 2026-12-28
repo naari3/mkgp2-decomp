@@ -265,7 +265,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                     DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
                     context->timers[1]=3;
                 }
-                groundPitch=BuildOrientationFromYaw(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
+                groundPitch=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
                 item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,0.17453289f);
                 if(item->rotation.x==groundPitch) {
                     PARTICLES(3,0.0f)
@@ -282,7 +282,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                     DrawEffect_ItemHitOriented_Spawn(item->position,item->velocity,2);
                     context->timers[1]=3;
                 }
-                item->rotation.x=BuildOrientationFromYaw(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
+                item->rotation.x=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
                 Vec3_Scale(0.85f, &item->velocity, &item->velocity);
                 item->velocity.y=0.0f;
                 if(Vec3_Magnitude(&item->velocity)<0.3f) {
@@ -346,13 +346,13 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     }
     switch ((signed char)item->mode) {
     case 1:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case 4:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        item->rotation.x = Angle_Wrap(item->rotation.x - 0.17453289f);
         break;
     case 9:
-        item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
+        item->rotation.x = Angle_Wrap(0.17453289f + item->rotation.x);
         break;
     case 8:
     default:
@@ -410,7 +410,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
-        BuildOrientationFromYaw(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
+        Angle_Wrap(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
     if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
 }
@@ -480,10 +480,10 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
         Vec3_Set(&velocity,0.0f,0.0f,0.0f);
     } else if(kind==2) {
         Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
-        Vec2_RotateY(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(90.0f,270.0f)+angle));
+        Vec2_RotateY(&velocity,&velocity,Angle_Wrap(0.017453289f*Rand_RangeFloat(90.0f,270.0f)+angle));
     } else {
         Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
-        Vec2_RotateX(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(30.0f,90.0f)+item->rotation.x));
+        Vec2_RotateX(&velocity,&velocity,Angle_Wrap(0.017453289f*Rand_RangeFloat(30.0f,90.0f)+item->rotation.x));
         Vec2_RotateY(&velocity,&velocity,item->rotation.y);
     }
     Vec3_Copy(&effect->vel,&velocity);

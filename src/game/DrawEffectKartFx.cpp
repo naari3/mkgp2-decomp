@@ -783,8 +783,8 @@ void KartFx_TubuTick(DrawEffect *self)
             Vec *eye = &g_drawEffectCamera.eye;
             float yaw = Vec3_HorizontalYawTo(&self->pos, eye);
             float pitch = Vec3_PitchTo(&self->pos, eye);
-            yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
-            pitch = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + pitch);
+            yaw = Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
+            pitch = Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + pitch);
             Vec3_Set(&self->vel, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 3.0f));
             Vec2_RotateX(&self->vel, &self->vel, pitch);
             Vec2_RotateY(&self->vel, &self->vel, yaw);
@@ -955,14 +955,14 @@ void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectB
     case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
         if (enabled) {
             float angles[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-            angles[0] = BuildOrientationFromYaw(1.2217302f);
-            angles[1] = BuildOrientationFromYaw(-1.2217302f);
-            angles[2] = BuildOrientationFromYaw(2.356194f);
-            angles[3] = BuildOrientationFromYaw(1.9198618f);
-            angles[4] = BuildOrientationFromYaw(2.7052598f);
-            angles[5] = BuildOrientationFromYaw(3.92699f);
-            angles[6] = BuildOrientationFromYaw(3.5779243f);
-            angles[7] = BuildOrientationFromYaw(4.3633223f);
+            angles[0] = Angle_Wrap(1.2217302f);
+            angles[1] = Angle_Wrap(-1.2217302f);
+            angles[2] = Angle_Wrap(2.356194f);
+            angles[3] = Angle_Wrap(1.9198618f);
+            angles[4] = Angle_Wrap(2.7052598f);
+            angles[5] = Angle_Wrap(3.92699f);
+            angles[6] = Angle_Wrap(3.5779243f);
+            angles[7] = Angle_Wrap(4.3633223f);
             {
             RingColor color = { 0.5f, 1.0f, 1.6f };
             RingOrder order = { 1, 1 };
@@ -997,7 +997,7 @@ void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectB
                     effect->work.driver = payload->kart;
                     effect->work.turn.yaw = angle;
                 }
-                angle = BuildOrientationFromYaw(0.26179934f + angle);
+                angle = Angle_Wrap(0.26179934f + angle);
             } }
         }
         if (g_cupId != CUP_DN && enabled) {
@@ -1043,7 +1043,7 @@ void KartFx_LandSmokeTick(DrawEffect *self)
             Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
-        yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->work.driftRing.yaw);
+        yaw = Angle_Wrap(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->work.driftRing.yaw);
         Vec3_Set(&dir, 0.0f, 0.0f, 1.0f);
         Vec2_RotateY(&dir, &dir, yaw);
         Mtx44_TransformVec3(&dir, root, dir);
@@ -1056,11 +1056,11 @@ void KartFx_LandSmokeTick(DrawEffect *self)
         Vec3_Add_DestFirst(&b, &self->pos, &self->vel);
         Mtx44_TransformVec3(&b, view, b);
         Vec3_Subtract_DestFirst(&d, &b, &a);
-        self->rot.z = BuildOrientationFromYaw(atan2(d.x, d.y));
+        self->rot.z = Angle_Wrap(atan2(d.x, d.y));
         if (0.0f < self->rot.z) {
-            self->rot.z = BuildOrientationFromYaw(self->rot.z - 1.570796f);
+            self->rot.z = Angle_Wrap(self->rot.z - 1.570796f);
         } else {
-            self->rot.z = BuildOrientationFromYaw(1.570796f + self->rot.z);
+            self->rot.z = Angle_Wrap(1.570796f + self->rot.z);
         }
         self->scale = (float)(unsigned char)!self->work.flags[0] * (self->work.driftRing.size * Rand_RangeFloat(0.7f, 0.9f))
                       ? 0.4f
@@ -1095,7 +1095,7 @@ void KartFx_LandSmokeTick(DrawEffect *self)
             self->vel.y *= 2.0f;
         }
         self->scale += 0.1f;
-        self->rot.z = BuildOrientationFromYaw(self->rot.z + self->work.driftRing.spin);
+        self->rot.z = Angle_Wrap(self->rot.z + self->work.driftRing.spin);
         self->vel.x *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.z *= 0.9f * (1.0f + self->work.driftRing.squash);
         self->vel.y *= 0.9f * (1.0f - self->work.driftRing.squash);
@@ -1131,7 +1131,7 @@ void KartFx_WaterTipTick(DrawEffect *self)
         } else {
             self->slot.BindResourceEx(FXMODEL_TIP_WATER2, 0);
         }
-        yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->work.turn.yaw);
+        yaw = Angle_Wrap(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->work.turn.yaw);
         Vec3_Set(&self->work.offset, 0.0f, 2.0f, Rand_RangeFloat(7.0f, 9.0f));
         Vec2_RotateY(&self->work.offset, &self->work.offset, yaw);
         Mtx44_TransformVec3(&self->work.offset, kart, self->work.offset);
@@ -1873,7 +1873,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
                 Vec2_RotateY(&dir, &dir, 0.017453289f * (180.0f + Rand_RangeFloat(-20.0f, 20.0f)));
             }
         } else {
-            float rel = BuildOrientationFromYaw(Vec3_ToYaw(&self->vel) - yaw);
+            float rel = Angle_Wrap(Vec3_ToYaw(&self->vel) - yaw);
             Vec3_Set(&dir, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
             Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-50.0f, -45.0f));
             Vec2_RotateY(&dir, &dir, rel);
@@ -1915,7 +1915,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
 
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     Vec3_Add_DestFirst(&self->pos, &joint, &self->work.offset);
-    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->work.spark.spin);
+    self->rot.z = Angle_Wrap(self->rot.z + self->work.spark.spin);
     self->scale = self->work.spark.size * self->work.spark.life;
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
@@ -1969,7 +1969,7 @@ void KartFx_MudTick(DrawEffect *self)
         }
     }
 
-    self->work.orbit.angle = BuildOrientationFromYaw(0.13962631f + self->work.orbit.angle);
+    self->work.orbit.angle = Angle_Wrap(0.13962631f + self->work.orbit.angle);
     Vec3_Set(&self->pos, 0.0f, -2.5f, 0.0f);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->work.offset);
     Vec3_Scale(self->work.driver->GetBoostFxSizeFactor(), &self->pos, &self->pos);
@@ -1984,7 +1984,7 @@ void KartFx_MudTick(DrawEffect *self)
     }
     Vec3_Add_DestFirst(&self->pos, &joint, &self->pos);
     self->pos.y += 0.5f;
-    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->work.orbit.spin);
+    self->rot.z = Angle_Wrap(self->rot.z + self->work.orbit.spin);
     self->scale = 0.4f * self->work.orbit.size;
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
@@ -2442,10 +2442,10 @@ void KartFx_ShieldTick(DrawEffect *e) {
             float f=3.0f*e->work.charge.t-1.0f;
             if(f<0.0f) f=0.0f;
             if(1.0f<f) f=1.0f;
-            e->rot.z=BuildOrientationFromYaw(6.283184f * -f);
+            e->rot.z=Angle_Wrap(6.283184f * -f);
         }
-        if(e->work.children[1]) e->work.children[1]->rot.z=BuildOrientationFromYaw(6.283184f*e->work.charge.t+-0.785398f);
-        if(e->work.children[3]) e->work.children[3]->rot.z=BuildOrientationFromYaw(6.283184f*e->work.charge.t+-0.785398f);
+        if(e->work.children[1]) e->work.children[1]->rot.z=Angle_Wrap(6.283184f*e->work.charge.t+-0.785398f);
+        if(e->work.children[3]) e->work.children[3]->rot.z=Angle_Wrap(6.283184f*e->work.charge.t+-0.785398f);
         e->work.charge.t+=0.033333335f;
         if(1.0f<e->work.charge.t) { e->state=2; e->step=0; }
         else if(e->work.flags[0] && ending) { e->state=3; e->step=0; }
@@ -2480,7 +2480,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
             if(e->slot.alpha<0.0f) e->slot.alpha=0.0f;
             e->work.flags[0]=0;
         }
-        e->work.charge.t=BuildOrientationFromYaw(0.087266445f+e->work.charge.t);
+        e->work.charge.t=Angle_Wrap(0.087266445f+e->work.charge.t);
         if(e->variant==0) e->work.charge.scale=0.02f*sinf(e->work.charge.t)+1.0f;
         if(e->variant==0) {
             if(0.5f<=owner->tireStrength) {
@@ -2527,7 +2527,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
         case DRAWEFFECT_STATE_RUN: break;
         }
         if(e->variant==0) e->work.charge.scale=0.2f*FAbs_FloatAsDouble(sinf(4.712388f*e->work.charge.t))+1.0f;
-        if(e->work.children[3]) e->work.children[3]->rot.z=BuildOrientationFromYaw(6.283184f*e->work.charge.t+-0.785398f);
+        if(e->work.children[3]) e->work.children[3]->rot.z=Angle_Wrap(6.283184f*e->work.charge.t+-0.785398f);
         e->work.charge.t+=0.125f;
         if(1.0f<e->work.charge.t) { e->state=1; e->step=0; }
         else if(e->work.flags[0] && ending) { e->state=3; e->step=0; }
@@ -2946,7 +2946,7 @@ void KartFx_SpinTick(DrawEffect *effect) {
                 }
             }
         }
-        effect->rot.y = BuildOrientationFromYaw(effect->rot.y + effect->work.steer.spin);
+        effect->rot.y = Angle_Wrap(effect->rot.y + effect->work.steer.spin);
     }
     Mtx_TransposeToMtx44(base, effect->work.driver->GetKartRootMtx());
     Matrix4_Identity(rotation);
@@ -3005,7 +3005,7 @@ void KartFx_ElecAuraTick(DrawEffect *effect) {
     Matrix4_Identity(transform);
     Mtx44_Scale_Uniform(1.6f, transform, transform);
     Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 12.0f, transform, transform);
-    Matrix4_PreMultiplyRotY(BuildOrientationFromYaw(atan2f(camera.x, camera.z)), transform, transform);
+    Matrix4_PreMultiplyRotY(Angle_Wrap(atan2f(camera.x, camera.z)), transform, transform);
     Matrix4_Multiply(base, transform, base);
     }
     Mtx_TransposeFromMtx44(effect->slot.mtx, base);
@@ -3257,7 +3257,7 @@ void KartFx_StarTick(DrawEffect *effect) {
     } else effect->slot.visible = 0;
     effect->scale = payload->driver->GetBoostFxSizeFactor();
     effect->rot.y = Mtx44_GetYawOfPosZ_Padded(payload->driver->GetKartRootMtx());
-    payload->turn.yaw = BuildOrientationFromYaw(0.13962631f + payload->turn.yaw);
+    payload->turn.yaw = Angle_Wrap(0.13962631f + payload->turn.yaw);
     for (i = 0; i < 3; ++i) {
         Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
         Vec pitch = { -0.17453289f, 0.0f, 0.17453289f };
@@ -3281,7 +3281,7 @@ void KartFx_StarTick(DrawEffect *effect) {
         Vec3_Set(&position, 0.0f, 0.0f, offset.z);
         Vec3_Scale(effect->scale, &position, &position);
         Vec2_RotateY(&position, &position,
-            BuildOrientationFromYaw(payload->turn.yaw + effect->rot.y + (&yaw.x)[i]));
+            Angle_Wrap(payload->turn.yaw + effect->rot.y + (&yaw.x)[i]));
         Vec2_RotateX(&position, &position, (&pitch.x)[i]);
         position.y += offset.y;
         Mtx_TransposeToMtx44(matrix, KartDriver_GetJointByIdx(payload->driver, 15));
@@ -3320,9 +3320,9 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
                 DrawEffect *spark = DrawEffect_SpawnDirect(KartFx_KlaxonWaveNoteTick);
                 if (spark) {
                     spark->work.driver = effect->work.driver;
-                    spark->rot.y = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
+                    spark->rot.y = Angle_Wrap(0.017453289f * Rand_RangeFloat(-15.0f, 15.0f) + yaw);
                 }
-                yaw = BuildOrientationFromYaw(1.570796f + yaw);
+                yaw = Angle_Wrap(1.570796f + yaw);
             } }
         }
         ray = DrawEffect_SpawnDirect(KartFx_KlaxonWaveSparkTick);
@@ -3787,7 +3787,7 @@ void KartFx_CurseTick(DrawEffect *effect) {
         else effect->slot.alpha += 0.05f;
         if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
     }
-    effect->rot.z = BuildOrientationFromYaw(effect->rot.z - 0.087266445f);
+    effect->rot.z = Angle_Wrap(effect->rot.z - 0.087266445f);
     effect->work.scaled.grow += 0.05f;
     if (1.0f < effect->work.scaled.grow) effect->work.scaled.grow = 1.0f;
     Vec3_Scale(0.95f, &effect->vel, &effect->vel);
@@ -3865,7 +3865,7 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
         d->kakukaku.speed = 0.017453289f * Rand_RangeFloat(1.0f, 6.0f);
         d->timers[0] = Rand_RangeInt(30, 60);
     }
-    d->kakukaku.angle = BuildOrientationFromYaw(d->kakukaku.angle + d->kakukaku.speed);
+    d->kakukaku.angle = Angle_Wrap(d->kakukaku.angle + d->kakukaku.speed);
     DrawEffect_HideInFirstPerson(self, d->driver);
     for (i = 0; i < 2; i++) {
         if (d->children[i] != 0) {
@@ -3878,7 +3878,7 @@ void DrawEffect_Cb_Kakukaku_Spawner(DrawEffect *self)
                 Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, 3));
             }
             offs = g_wheelSpawnPhases;
-            k = 0.8f * ((1.0f + sinf(BuildOrientationFromYaw(d->kakukaku.angle + offs.v[i]))) / 2.0f) + 0.2f;
+            k = 0.8f * ((1.0f + sinf(Angle_Wrap(d->kakukaku.angle + offs.v[i]))) / 2.0f) + 0.2f;
             if (self->slot.visible) {
                 DrawEffect_Kakukaku_Update(d->children[i], wheel, 0.9f, self->slot.alpha * k);
             } else {
@@ -3977,7 +3977,7 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
     Vec3_Add_DestFirst(&self->work.offset, &self->work.offset, &self->vel);
     Mtx_TransposeToMtx44(m, self->work.driver->GetKartRootMtx());
     Mtx44_TransformVec3(&self->pos, m, self->work.offset);
-    self->rot.z = BuildOrientationFromYaw(self->rot.z + self->work.piece.spin);
+    self->rot.z = Angle_Wrap(self->rot.z + self->work.piece.spin);
     self->scale = 3.0f * (self->work.piece.grow * self->work.piece.size);
     self->slot.alpha = self->work.piece.alpha;
     self->slot.SetPositionFromVec(self->pos);
@@ -4503,7 +4503,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
     Vec3_ScaleXZ(&r, &r, 0.5f * s + 0.5f);
     r.y = 10.0f * self->work.flash.t + r.y;
     Mtx44_TransformVec3(&self->pos, root, r);
-    self->rot.z = BuildOrientationFromYaw(0.034906577f + self->rot.z);
+    self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
     t = self->work.flash.t;
     if (t < 0.2f) {
         s = t / 0.2f;
@@ -4573,7 +4573,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     Vec3_Copy(&self->work.origin, &follow);
     self->work.starTrail.reach += 2.0f;
     Vec3_Add_DestFirst(&self->pos, &follow, &self->work.offset);
-    self->rot.z = BuildOrientationFromYaw(0.034906577f + self->rot.z);
+    self->rot.z = Angle_Wrap(0.034906577f + self->rot.z);
     t = self->work.starTrail.t;
     if (t < 0.2f) {
         s = 0.8f * (t / 0.2f);
@@ -4712,7 +4712,7 @@ void DrawEffect_Cb_RefreshBand(DrawEffect *self)
     s = self->scale * (0.5f * self->work.ramp.t + 1.0f);
     self->slot.SetScaleVec3(s, self->scale, s);
 
-    self->rot.y = BuildOrientationFromYaw(
+    self->rot.y = Angle_Wrap(
         16.755157f * self->work.ramp.t + Mtx44_GetYawOfPosZ_Padded(self->work.driver->GetKartRootMtx()));
     {
         self->slot.SetRotationXYZFromVec(self->rot);

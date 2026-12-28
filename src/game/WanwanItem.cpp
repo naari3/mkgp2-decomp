@@ -230,9 +230,9 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             if (work->timers[1] == 0) {
                 for (i = 0, p = probes; i < 2; i++, p++) {
                     if (i != 0) {
-                        ang = BuildOrientationFromYaw((-0.785398f) + work->u14.angle);
+                        ang = Angle_Wrap((-0.785398f) + work->u14.angle);
                     } else {
-                        ang = BuildOrientationFromYaw(0.785398f + work->u14.angle);
+                        ang = Angle_Wrap(0.785398f + work->u14.angle);
                     }
                     Vec3_Set(p, 0.0f, 0.0f, 100.0f);
                     Vec2_RotateY(p, p, ang);
@@ -250,9 +250,9 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 if (ItemObject_RaycastWall(self->position, ahead, &hit2, &hit2) != 0) {
                     for (i = 0; i < 2; i++) {
                         if (i != 0) {
-                            ang = BuildOrientationFromYaw((-1.570796f) + work->u14.angle);
+                            ang = Angle_Wrap((-1.570796f) + work->u14.angle);
                         } else {
-                            ang = BuildOrientationFromYaw(1.570796f + work->u14.angle);
+                            ang = Angle_Wrap(1.570796f + work->u14.angle);
                         }
                         Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
                         Vec2_RotateY(&side, &side, ang);
@@ -272,7 +272,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 }
                 Vec2_RotateY(&self->velocity, &self->velocity,
                              work->u18.f *
-                                 BuildOrientationFromYaw(work->u14.angle - Vec3_ToYaw(&self->velocity)));
+                                 Angle_Wrap(work->u14.angle - Vec3_ToYaw(&self->velocity)));
             } else {
                 work->u18.f = 0.0f;
             }
@@ -332,7 +332,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 self->velocity.x = self->velocity.x * damp;
                 self->velocity.z = self->velocity.z * damp;
             }
-            self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
+            self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
             self->mode = ITEM_REACT_ITEM_HIT;
@@ -347,7 +347,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 return;
             }
             self->velocity.y = 2.0f;
-            self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
+            self->rotation.y = Angle_Wrap(3.141592f + Vec3_ToYaw(&self->velocity));
             Item_HitOff(self);
             self->state = ITEM_STATE_REACT;
             self->step = ITEM_STEP_SETUP;
@@ -387,7 +387,7 @@ static void Slow(ItemObject *self) {
 }
 
 static float TipForward(float x) {
-    return BuildOrientationFromYaw(x - 0.10471973f);
+    return Angle_Wrap(x - 0.10471973f);
 }
 
 static void Fall(ItemObject *self) {

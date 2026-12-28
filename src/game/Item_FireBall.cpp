@@ -152,7 +152,7 @@ void Item_Tick_FireBall(ItemObject *self) {
         return;
     }
     Item_Move(self);
-    w->frame = BuildOrientationFromYaw(0.10471973f + w->frame);
+    w->frame = Angle_Wrap(0.10471973f + w->frame);
     s = 0.15f * sinf(w->frame) + 1.0f;
     if (w->applyTransform == 0) {
         self->sprite.SetPositionFromVec(self->position);
@@ -461,7 +461,7 @@ void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed 
             case 5:
                 Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&dir, &dir,
-                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
+                             Angle_Wrap(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
                 break;
             case 6:
                 Vec3_Set(&dir, 0.0f, 0.0f, 0.0f);

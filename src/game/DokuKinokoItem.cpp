@@ -166,7 +166,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         case ITEM_STEP_RUN:
             break;
         }
-        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
             Item_AccelForClass(self, 17.0f, 22.0f);
@@ -305,16 +305,16 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
     switch (self->mode) {
     case ITEM_REACT_ITEM_HIT:
-        self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(-0.052359864f + self->rotation.x);
         break;
     case ITEM_REACT_WALL:
-        self->rotation.x = BuildOrientationFromYaw(-0.052359864f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(-0.052359864f + self->rotation.x);
         break;
     case ITEM_REACT_FELL:
-        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
         break;
     case ITEM_REACT_TIMEOUT:
-        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+        self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
         break;
     }
     Item_EaseScale(self, 2.0f);
@@ -364,7 +364,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
-    self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+    self->rotation.x = Angle_Wrap(0.052359864f + self->rotation.x);
     Item_EaseScale(self, 2.0f);
     Item_HideInFirstPerson(self, sub->target);
 }

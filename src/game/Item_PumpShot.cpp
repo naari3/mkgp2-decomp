@@ -286,7 +286,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         }
         if (sub->timers[1] == 0) {
             yaw = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
-            yaw = BuildOrientationFromYaw(yaw + sub->swing);
+            yaw = Angle_Wrap(yaw + sub->swing);
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
                                                                g_pumpAimRadius);
@@ -374,7 +374,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         if (it != 0) {
             JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx44_GetYawOfPosZ_Padded(sub->driver->GetKartRootMtx());
-            it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
+            it->rotation.y = Angle_Wrap(it->rotation.y + sub->swing);
             it->common.owner = sub->owner;
             it->common.driver = sub->driver;
             it->common.homing = sub->target;
@@ -586,7 +586,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
             Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
             Vec2_RotateY(
                 &e->vel, &e->vel,
-                BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + self->rotation.y));
+                Angle_Wrap(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + self->rotation.y));
         }
     }
     e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Tick);

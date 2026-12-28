@@ -107,7 +107,7 @@ static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owne
                 float distance;
                 Mtx44_GetTranslation_RowMajor(&candidatePosition,
                     driver->GetKartRootMtx());
-                angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(
+                angle = FAbs_FloatAsDouble(Angle_Wrap(
                     Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
                 distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
                 if (angle < 0.785398f && distance < 300.0f &&
@@ -136,7 +136,7 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
         Vec3_Add_DestFirst(&directProbe, origin, &directProbe);
         if (ItemObject_RaycastWall(*origin, directProbe,
             &directHit, &directNormal) == 0) {
-            return BuildOrientationFromYaw(targetYaw - currentYaw);
+            return Angle_Wrap(targetYaw - currentYaw);
         }
     } else if (scanEnabled != 0) {
         common.homing = ItemHoming_FindTarget(*origin, common.driver, currentYaw);
@@ -152,18 +152,18 @@ inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, i
             Float3 turnFactors = { { 0.0f, 1.0f, -1.0f } };
             Vec3_Set(&avoidProbe, 0.0f, 0.0f,
                 probeDistances.value[index]);
-            Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
+            Vec2_RotateY(&avoidProbe, &avoidProbe, Angle_Wrap(
                 0.017453289f * (45.0f * turnFactors.value[index]) + currentYaw));
             Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
             if (ItemObject_RaycastWall(*origin, avoidProbe,
                 &avoidHit, &avoidNormal) != 0) {
                 float relativeYaw;
                 currentYaw -= Vec3_ToYaw(&avoidNormal);
-                relativeYaw = BuildOrientationFromYaw(currentYaw);
-                if (0.0f < BuildOrientationFromYaw(currentYaw)) {
-                    return BuildOrientationFromYaw(1.570796f - relativeYaw);
+                relativeYaw = Angle_Wrap(currentYaw);
+                if (0.0f < Angle_Wrap(currentYaw)) {
+                    return Angle_Wrap(1.570796f - relativeYaw);
                 }
-                return BuildOrientationFromYaw(-1.570796f - relativeYaw);
+                return Angle_Wrap(-1.570796f - relativeYaw);
             }
         }
     }
@@ -775,7 +775,7 @@ float yaw, float cone, float radius)
                 continue;
             }
             Mtx44_GetTranslation_RowMajor(&p, driver->GetKartRootMtx());
-            angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&pos, &p) - yaw));
+            angle = FAbs_FloatAsDouble(Angle_Wrap(Vec3_HorizontalYawTo(&pos, &p) - yaw));
             dist = Vec3_HorizontalDistance(&pos, &p);
             if (angle < cone && dist < radius) {
                 if (best == 0 || (byDistance == 0 && angle < bestAngle) ||
@@ -1030,7 +1030,7 @@ Vec position, Vec direction)
     yaw = Vec3_ToYaw(&approach);
     Mtx44_GetTranslation_RowMajor(&kartPosition, kart->GetKartRootMtx());
     Vec3_Subtract_DestFirst(&relativePosition, &position, &direction);
-    Vec2_RotateY(&approach, &approach, BuildOrientationFromYaw(
+    Vec2_RotateY(&approach, &approach, Angle_Wrap(
         -yaw + Vec3_HorizontalYawTo(&kartPosition, &relativePosition)));
     Vec3_Scale(0.5f, &approach, &approach);
     Vec3_Copy(out, &approach);
@@ -1570,13 +1570,13 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     item->velocity.y = verticalVelocity;
     item->velocity.x *= horizontalScale;
     item->velocity.z *= horizontalScale;
-    wallYaw = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&normal));
-    yawDifference = BuildOrientationFromYaw(Vec3_ToYaw(&item->velocity) - wallYaw);
+    wallYaw = Angle_Wrap(3.141592f + Vec3_ToYaw(&normal));
+    yawDifference = Angle_Wrap(Vec3_ToYaw(&item->velocity) - wallYaw);
     if (1.0471973f < FAbs_FloatAsDouble(yawDifference)) {
         if (0.0f < yawDifference) {
-            yawDifference = BuildOrientationFromYaw(yawDifference - 1.0471973f);
+            yawDifference = Angle_Wrap(yawDifference - 1.0471973f);
         } else {
-            yawDifference = BuildOrientationFromYaw(1.0471973f + yawDifference);
+            yawDifference = Angle_Wrap(1.0471973f + yawDifference);
         }
         Vec2_RotateY(&item->velocity, &item->velocity, -yawDifference);
     }
@@ -1738,8 +1738,8 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dY
         }
     }
     Vec3_Add_DestFirst(&self->position, &self->hitBy->position, off);
-    self->rotation.x = BuildOrientationFromYaw(self->rotation.x + dYaw);
-    self->rotation.y = BuildOrientationFromYaw(self->rotation.y + dPitch);
+    self->rotation.x = Angle_Wrap(self->rotation.x + dYaw);
+    self->rotation.y = Angle_Wrap(self->rotation.y + dPitch);
     return 0;
 }
 
@@ -1764,8 +1764,8 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);
-    item->rotation.x = BuildOrientationFromYaw(item->rotation.x + yawStep);
-    item->rotation.y = BuildOrientationFromYaw(item->rotation.y + pitchStep);
+    item->rotation.x = Angle_Wrap(item->rotation.x + yawStep);
+    item->rotation.y = Angle_Wrap(item->rotation.y + pitchStep);
     return 0;
 }
 

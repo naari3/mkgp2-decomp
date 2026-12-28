@@ -636,13 +636,13 @@ inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
     if (0.1f < yawP || 0.1f < yawN) {
-        yaw = BuildOrientationFromYaw(0.017453289f * yawP + yaw);
-        yaw = BuildOrientationFromYaw(yaw - 0.017453289f * yawN);
+        yaw = Angle_Wrap(0.017453289f * yawP + yaw);
+        yaw = Angle_Wrap(yaw - 0.017453289f * yawN);
         changed = 1;
     }
     if (0.1f < pitchP || 0.1f < pitchN) {
-        pitch = BuildOrientationFromYaw(0.017453289f * pitchP + pitch);
-        pitch = BuildOrientationFromYaw(pitch - 0.017453289f * pitchN);
+        pitch = Angle_Wrap(0.017453289f * pitchP + pitch);
+        pitch = Angle_Wrap(pitch - 0.017453289f * pitchN);
         changed = 1;
     }
     return changed;
