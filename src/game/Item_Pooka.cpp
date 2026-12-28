@@ -195,8 +195,8 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            self->sprite.SetScale(2.0f);
+            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.groundY, 0);
             sub->u18.groundY = self->position.y - sub->u18.groundY;
             sub->u1C.scaleRatio = self->scale / sub->u14.size;

@@ -119,7 +119,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
         case ITEM_STEP_SETUP:
             w->buildMtx = 0;
             Item_BeginFadeIn(self);
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetAnim(0, 0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-1.0f, 2.8797927f, 1.0f, self, 1);
@@ -212,7 +212,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                 w->landed = 0;
                 w->hitKart = 0;
                 w->stopped = 0;
-                self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+                self->sprite.SetAnim(1, 0.0f);
                 self->mode = 1;
             case 1:
                 break;
@@ -268,7 +268,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
         case 3:
             switch (self->mode) {
             case 0:
-                self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+                self->sprite.SetAnim(2, 0.0f);
                 self->mode = 1;
             case 1:
                 break;

@@ -40,8 +40,8 @@ struct SpriteSlot {
     /* 0x030 */ float translate_dy;
     /* 0x034 */ float matrix[3][4];  /* SpriteSlot::SetMatrixSourceEnabled */
 
-    void SetScale(float scale);
-    void SetAnimFrameAndApplyScale(signed char anim, float frame);
+    void SetSpeed(float speed);
+    void SetAnim(signed char anim, float frame);
     void ClearAnimSpeed();
     void SetMatrixSourceEnabled(signed char enabled);
     void SetTranslateDxDy(float dx, float dy);

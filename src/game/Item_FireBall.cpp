@@ -97,8 +97,8 @@ void Item_Tick_FireBall(ItemObject *self) {
             self->sprite.InitBillboard(0x5F); /* fireball_luigi.dat */
         }
         w->applyTransform = 0;
-        self->sprite.SetAnimFrameAndApplyScale(6, 0.0f);
-        self->sprite.SetScale(0.5f);
+        self->sprite.SetAnim(6, 0.0f);
+        self->sprite.SetSpeed(0.5f);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
@@ -218,7 +218,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[2] = 30;
             w->timers[3] = 0;
             Vec3_Copy(&w->anchor, &self->velocity);
-            self->sprite.SetScale(1.0f);
+            self->sprite.SetSpeed(1.0f);
             Item_FireBall_SpawnHitSplash(self, w, 0, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->fx != 0) {

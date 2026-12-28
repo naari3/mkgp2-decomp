@@ -110,7 +110,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
                 w->tether = 0.0f;
                 w->tetherScale = self->scale;
                 if (w->hand != 0) {
-                    w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                    w->hand->sprite.SetAnim(0, 0.0f);
                 }
                 w->pace = 1.0f;
                 self->step++;
@@ -186,7 +186,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         case ITEM_STEP_SETUP:
             w->thrown = 0;
             if (w->hand != 0) {
-                w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                w->hand->sprite.SetAnim(0, 0.0f);
             }
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -282,7 +282,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             }
             w->timers[0] = 120;
             if (w->hand != 0) {
-                w->hand->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+                w->hand->sprite.SetAnim(3, 0.0f);
             }
             self->subStep++;
             self->mode = 0;
@@ -299,7 +299,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
                 w->timers[0] = 900;
                 w->pace = 1.0f;
                 if (w->hand != 0) {
-                    w->hand->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+                    w->hand->sprite.SetAnim(1, 0.0f);
                 }
                 w->hits = 0;
                 self->subStep++;
@@ -413,7 +413,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
             w->timers[0] = 0;
         }
         if (w->hand != 0) {
-            w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            w->hand->sprite.SetAnim(0, 0.0f);
         }
         w->pace = 1.0f;
         self->step++;
@@ -441,7 +441,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
     }
     switch (hand->flowerReturn.state) {
     case 0:
-        hand->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        hand->sprite.SetAnim(1, 0.0f);
         hand->flowerReturn.state++;
         hand->flowerReturn.step = 0;
     case 1: {
@@ -496,7 +496,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
         case 1:
             hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
             if (dist < 100.0f) {
-                hand->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+                hand->sprite.SetAnim(2, 0.0f);
                 ItemTracker_SetTrackPhase(hand, 1);
                 SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
                 hand->flowerReturn.step++;

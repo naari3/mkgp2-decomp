@@ -55,7 +55,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                self->sprite.SetAnim(0, 0.0f);
                 Item_ShowFadingIn(self);
                 self->subStep++;
             case ITEM_STEP_RUN:
@@ -114,7 +114,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.SetAnim(1, 0.0f);
         Item_HitOnWithShadow(self);
         ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
         sub->u14.groundY = self->position.y - sub->u14.groundY;

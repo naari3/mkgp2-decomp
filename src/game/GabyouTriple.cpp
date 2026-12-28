@@ -79,7 +79,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
                 sub->items[i]->sprite.Init(0x49); /* it_c_06_gabyou.dat */
                 sub->items[i]->sprite.flags = 4;
                 sub->items[i]->sprite.SetMatrixSourceEnabled(1);
-                sub->items[i]->sprite.SetScale(0.0f);
+                sub->items[i]->sprite.SetSpeed(0.0f);
                 sub->items[i]->scale = self->scale;
             }
         }
@@ -100,7 +100,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
                 Mtx_Copy(sub->items[i]->sprite.matrix, self->sprite.matrix);
                 Vec3_Copy(&sub->items[i]->position, &self->position);
-                sub->items[i]->sprite.SetAnimFrameAndApplyScale(i + 1, self->sprite.frame);
+                sub->items[i]->sprite.SetAnim(i + 1, self->sprite.frame);
                 sub->items[i]->sprite.TickAnim();
             }
         }

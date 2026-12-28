@@ -245,8 +245,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            self->sprite.SetScale(2.0f);
+            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetSpeed(2.0f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u18.height, 0);
             sub->u18.height = self->position.y - sub->u18.height;
             sub->timers[0] = 300;
@@ -282,8 +282,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         case 2:
             switch (self->mode) {
             case 0:
-                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
-                self->sprite.SetScale(2.0f);
+                self->sprite.SetAnim(4, 0.0f);
+                self->sprite.SetSpeed(2.0f);
                 sub->phase = 2;
                 self->mode++;
             case 1:

@@ -77,8 +77,8 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetJointVisibilityByName("kansaku_motion_80f_purple_joint", JOBJ_HIDDEN, 1);
         Item_BeginFadeIn(self);
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-        self->sprite.SetScale(0.0f);
+        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetSpeed(0.0f);
         w->child = ItemObject_AllocItemSetEffect();
         if (w->child) {
             w->child->variant = 1;
@@ -87,7 +87,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         Item_RenderFlyingFromKart(self, w->child, 1, -0.5f, 0.0f, 0.8f);
         if (w->child) {
-            self->sprite.SetAnimFrameAndApplyScale(1, w->child->sprite.frame);
+            self->sprite.SetAnim(1, w->child->sprite.frame);
         }
         Item_HideInFirstPerson(self, w->driver);
         if (w->launch) {

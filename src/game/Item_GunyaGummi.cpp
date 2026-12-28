@@ -128,7 +128,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+        self->sprite.SetAnim(0, 0.0f);
         self->sprite.SetMatrixSourceEnabled(1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         w->anim->SetGlobalScale(1.5f);
@@ -261,7 +261,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.SetAnim(1, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->sprite.castShadow = 1;

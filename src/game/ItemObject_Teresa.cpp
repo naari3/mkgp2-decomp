@@ -146,8 +146,8 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            self->sprite.SetScale(1.5f);
+            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetSpeed(1.5f);
             ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;

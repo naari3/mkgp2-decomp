@@ -165,7 +165,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+        self->sprite.SetAnim(2, 0.0f);
         self->sprite.alpha = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
@@ -258,7 +258,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         break;
     case 2:
         sub->timers[1] = 10;
-        self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+        self->sprite.SetAnim(0, 0.0f);
         self->subStep++;
     case 3:
         if (sub->swingRight) {
@@ -284,7 +284,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
                 sub->target = 0;
             }
             sub->fire = 1;
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            self->sprite.SetAnim(1, 0.0f);
             self->subStep++;
         } else if (sub->timers[0] == 0) {
             self->subStep = 5;

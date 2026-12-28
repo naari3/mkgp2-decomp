@@ -414,12 +414,12 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             switch (mode) {
             case 1:
                 if (self->sprite.anim != 3) {
-                    self->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+                    self->sprite.SetAnim(2, 0.0f);
                     SoundMgr_PlaySE_Positional(0xA5, self->position, 0);
                 }
                 break;
             case 2:
-                self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+                self->sprite.SetAnim(3, 0.0f);
                 SoundMgr_PlaySE_Positional(0xA6, self->position, 0);
                 break;
             }
@@ -444,7 +444,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = BuildOrientationFromYaw(w->u18.amplitude - 0.017453289f);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
+                self->sprite.SetAnim(4, 0.0f);
             }
             break;
         case 3:
@@ -452,7 +452,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->u18.amplitude = BuildOrientationFromYaw(0.034906577f + w->u18.amplitude);
             }
             if (self->sprite.state == SPRITE_ANIM_WRAP) {
-                self->sprite.SetAnimFrameAndApplyScale(4, 0.0f);
+                self->sprite.SetAnim(4, 0.0f);
             }
             break;
         }
@@ -485,8 +485,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             w->timers[0] = 10;
             Vec3_Set(&w->vel, 0.0f, 2.0f, -1.0f);
             Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-            self->sprite.SetScale(0.0f);
+            self->sprite.SetAnim(0, 0.0f);
+            self->sprite.SetSpeed(0.0f);
             self->subStep++;
         case ITEM_STEP_RUN:
             break;

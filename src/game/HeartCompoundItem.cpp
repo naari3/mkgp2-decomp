@@ -82,7 +82,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     if (sub->fx != 0) {
-        JointByName_GetLocalMatrix4x3(jm, &self->sprite, "heart_k_center_joint");
+        JointByName_GetMatrix(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
             Effect_HeartCompound_PlaceChildren(sub->fx, jm, self->rotation.y, self->scale, self->sprite.alpha);
         } else {

@@ -372,7 +372,7 @@ void RisingTextSprite_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitBillboard(0x91); /* it_w_04_effect.dat */
         self->sprite.flags = 1;
-        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+        self->sprite.SetAnim(3, 0.0f);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
         self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
@@ -1162,7 +1162,7 @@ void UsaMimiEars_Update(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(0x8E); /* it_w_02_rabbit_jump.dat */
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        self->sprite.SetAnim(1, 0.0f);
         self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled(1);
         self->common.timers[0] = 600;

@@ -384,7 +384,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
                 dist = 2.0f;
             }
             Vec3_Copy(&w->anchor, &self->position);
-            self->sprite.SetScale(dist / 2.0f);
+            self->sprite.SetSpeed(dist / 2.0f);
             if (0.1f < dist) {
                 self->rotation.y = AngleStepTowards_Shortest(
                     self->rotation.y, Vec3_HorizontalYawTo(&w->motion, &self->position), 0.017453289f);

@@ -46,7 +46,7 @@ void SpriteSlot::Init(unsigned char modelIndex) {
     this->animated = 1;
     this->alpha = 1.0f;
     Vec3_Set((Vec *)&this->r, 1.0f, 1.0f, 1.0f);
-    SetAnimFrameAndApplyScale(0, 0.0f);
+    SetAnim(0, 0.0f);
 }
 
 /* Init, with every joint of the model a billboard (JOBJ_RBILLBOARD):
@@ -62,7 +62,7 @@ void SpriteSlot::InitBillboard(unsigned char modelIndex) {
     this->animated = 1;
     this->alpha = 1.0f;
     Vec3_Set((Vec *)&this->r, 1.0f, 1.0f, 1.0f);
-    SetAnimFrameAndApplyScale(0, 0.0f);
+    SetAnim(0, 0.0f);
 }
 
 /* Advance the frame through the animation row and show it. ASSUMED as a
@@ -96,7 +96,7 @@ void SpriteSlot::AdvanceFrame() {
         }
         break;
     case SPRITE_ANIM_WRAP:
-        SetAnimFrameAndApplyScale(this->anim, 0.0f);
+        SetAnim(this->anim, 0.0f);
         break;
     }
     if (this->animated) {
@@ -235,7 +235,7 @@ void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     } else {
         this->object->ClearAnimBinding();
     }
-    SetAnimFrameAndApplyScale(this->anim, this->frame);
+    SetAnim(this->anim, this->frame);
 }
 
 /* SpriteSlot::BuildJoint12EulerTransform (0x800D68D4): build the world matrix
@@ -306,7 +306,7 @@ void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, con
 /*
  * JointByName matrix getters
  *
- * JointByName_GetLocalMatrix4x3      @ 0x800D6670 (size 0xB8)
+ * JointByName_GetMatrix              @ 0x800D6670 (size 0xB8)
  * JointByName_GetMatrix4x4Transposed @ 0x800D6728 (size 0xB8)
  * JointByName_GetWorldPosition       @ 0x800D67E0 (size 0xF4)
  *
@@ -316,7 +316,7 @@ void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, con
  * shared with the sysdolphin jobj.h helpers), then reads the joint's
  * 3x4 world matrix at +0x44.
  */
-void JointByName_GetLocalMatrix4x3(Mtx dst, SpriteSlot *holder, const char *name) {
+void JointByName_GetMatrix(Mtx dst, SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
     float(*mtx)[4];
 
@@ -331,10 +331,10 @@ void JointByName_GetLocalMatrix4x3(Mtx dst, SpriteSlot *holder, const char *name
     }
 }
 
-/* SpriteSlot::SetAnimFrameAndApplyScale (0x800D657C): select an animation of
+/* SpriteSlot::SetAnim (0x800D657C): select an animation of
  * a sprite slot, clamp the requested frame to the animation's end, and push
  * the resulting frame to the model. */
-void SpriteSlot::SetAnimFrameAndApplyScale(signed char anim, float frame) {
+void SpriteSlot::SetAnim(signed char anim, float frame) {
     float t;
 
     if (this->object == 0) {
@@ -351,11 +351,13 @@ void SpriteSlot::SetAnimFrameAndApplyScale(signed char anim, float frame) {
     ClearAnimSpeed();
 }
 
-void SpriteSlot::SetScale(float scale) {
+/* Frames the animation advances per tick (1 after Init; negative plays it
+ * backwards). */
+void SpriteSlot::SetSpeed(float speed) {
     if (this->object == 0) {
         return;
     }
-    this->speed = scale;
+    this->speed = speed;
 }
 
 /* ASSUMED: every caller has it inline, so the linker dropped the function

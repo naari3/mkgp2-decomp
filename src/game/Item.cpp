@@ -810,11 +810,11 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
         e->sprite.flags = 4;
         e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {
-            e->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+            e->sprite.SetAnim(1, 0.0f);
         } else {
-            e->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            e->sprite.SetAnim(0, 0.0f);
         }
-        e->sprite.SetScale(1.3000001f);
+        e->sprite.SetSpeed(1.3000001f);
         e->sprite.animated = 0;
         e->common.u14.f = 0.0f;
         e->state = 1;
@@ -886,14 +886,14 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         }
         if (FAbs_FloatAsDouble(10.0f - t) < 1.3000001f) {
             if (FAbs_FloatAsDouble(b - (1.3000001f + t)) < 1.3000001f) {
-                item->sprite.SetAnimFrameAndApplyScale(item->sprite.anim, a);
-                item->sprite.SetScale(0.0f);
+                item->sprite.SetAnim(item->sprite.anim, a);
+                item->sprite.SetSpeed(0.0f);
             } else {
-                item->sprite.SetAnimFrameAndApplyScale(item->sprite.anim, 10.0f);
-                item->sprite.SetScale(0.0f);
+                item->sprite.SetAnim(item->sprite.anim, 10.0f);
+                item->sprite.SetSpeed(0.0f);
             }
         } else {
-            item->sprite.SetScale(1.3000001f);
+            item->sprite.SetSpeed(1.3000001f);
         }
         item->common.u14.f = frame;
     }

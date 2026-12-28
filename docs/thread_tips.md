@@ -997,7 +997,7 @@ trees take about 10 GB with `--keep`.
 - `0.0f + x` written with a literal is folded away, while the target keeps the `fadds`. The addition comes from an inline function called with 0.0f (`SpriteSlot_SelectRow(self, 0, 0.0f)`): an inlined parameter is not folded. A piece that used an `extern` float for a pooled zero in an addition is a hint for such an inline.
 - A `static` helper that every caller inlines still gets an out-of-line copy unless it is `static inline`. The function-by-function comparison does not notice an extra function, only the dol comparison does.
 - The source uses plain literals (0.0f, 1.0f, "jobj.h", "jobj" with `-rostr`, which puts strings of up to 8 bytes in .sdata2), but the TU does not own its .sdata2 0x806D5960..0x806D5978 yet: the compiler pools 1.0f before 0.0f, the game has 0.0f first. tools/postprocess_sdata2.py turns the literals into references to the autodata objects, so the build still matches.
-- What was learned about pool order (all of GC/1.3.2..2.7 agree): entries are numbered in the order functions are emitted and, inside a function, in source order of the expression, not in the order of the final loads (`g(o, x, 0, 1.0f, 0.0f, 0.0f)` loads f3 before f2 and still pools 1.0f first). Literals of inline functions count where they are expanded; an unused inline, a dead initialiser, default arguments and locals holding the constant change nothing; `static const float` objects are folded to literals, non-static ones are emitted and folded as well. With `-inline deferred` the order follows emission (reverse source) too. So the first emitted function that uses a float decides, and here that is SpriteSlot_SetAnimFrameAndApplyScale with 1.0f first. The likely explanation is a function emitted before it and stripped by the linker; that cannot be restored without inventing one, so the pool stays in autodata.
+- What was learned about pool order (all of GC/1.3.2..2.7 agree): entries are numbered in the order functions are emitted and, inside a function, in source order of the expression, not in the order of the final loads (`g(o, x, 0, 1.0f, 0.0f, 0.0f)` loads f3 before f2 and still pools 1.0f first). Literals of inline functions count where they are expanded; an unused inline, a dead initialiser, default arguments and locals holding the constant change nothing; `static const float` objects are folded to literals, non-static ones are emitted and folded as well. With `-inline deferred` the order follows emission (reverse source) too. So the first emitted function that uses a float decides, and here that is SpriteSlot_SetAnim with 1.0f first. The likely explanation is a function emitted before it and stripped by the linker; that cannot be restored without inventing one, so the pool stays in autodata.
 - Trap while testing: `ninja -t commands` keeps the old flags until configure runs again (b.sh), so a flag edited in configure.py is not in the command line yet.
 
 ## 2D draw TU: game/misc3d/Draw2D.cpp, 0x80167744..0x80169978 (2026-12-03)
@@ -10390,7 +10390,7 @@ Lane 1 pools (12-22): SpriteSlot, KartPreview and DbgMenu own their .sdata2.
   (SpriteSlotAnim.h), so its 0.0f is pooled first (see "Static helpers place
   their literals where they are defined").
   12-28: better. The file is reversed; InitBillboard (was InitLoop), TickAnim and the reseed call
-  the member SetAnimFrameAndApplyScale itself, SetTransform calls the three
+  the member SetAnim itself, SetTransform calls the three
   setters above it, and the 0.0f comes from a small member at the end of the
   file (ClearAnimSpeed) that is inline everywhere and that the linker dropped.
 - `x = x + 1.0f` loads the constant first; the target's `lfs x; lfs c` order is
@@ -14526,7 +14526,7 @@ for a header switch that hides the inline destructor from some units.
 - C functions with a `self` argument (12-28): with src/game all C++, the old
   reasons to keep them ("a caller is C", "the callers' prototype differs") are
   gone, and about 160 became members with the same code. Where a caller then
-  differs, the C prototype was wrong somewhere: SpriteSlot::SetAnimFrameAndApplyScale
+  differs, the C prototype was wrong somewhere: SpriteSlot::SetAnim
   takes `signed char`, and three `(unsigned char)` casts had hidden that.
   An `inline` step function numbers its strings where it is expanded, an
   ordinary member where it is defined (PcbListener::Poll).

@@ -193,7 +193,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if ((unsigned int)context->children[i]->sprite.anim != digit) {
-                    context->children[i]->sprite.SetAnimFrameAndApplyScale(digit, 0.0f);
+                    context->children[i]->sprite.SetAnim(digit, 0.0f);
                     if (i == 0) SoundMgr_PlaySE_Positional(0x97, item->position, 0);
                 }
                 Vec3_Copy(&context->children[i]->position, &item->position);
@@ -213,7 +213,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
     }
     case ITEM_HANDLE_KIN:
         if (context->children[0]) {
-            JointByName_GetLocalMatrix4x3(context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
+            JointByName_GetMatrix(context->children[0]->sprite.matrix, &item->sprite, "item_handle_joint");
             Vec3_Copy(&context->children[0]->position, &item->position);
             context->children[0]->scale = item->scale;
             context->children[0]->sprite.alpha = item->sprite.alpha;

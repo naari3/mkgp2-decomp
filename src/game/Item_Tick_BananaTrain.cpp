@@ -43,7 +43,7 @@ void Item_Tick_BananaTrain(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(0x95); /* it_k_03_triple_banana.dat */
         self->sprite.SetMatrixSourceEnabled(1);
-        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+        self->sprite.SetAnim(3, 0.0f);
         self->sprite.flags = 4;
         self->sprite.animated = 0;
         for (i = 0; i < 3; i++) {
@@ -115,7 +115,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         Item_HideInFirstPerson(self, sub->driver);
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
-                JointByName_GetLocalMatrix4x3(sub->items[i]->sprite.matrix, &self->sprite,
+                JointByName_GetMatrix(sub->items[i]->sprite.matrix, &self->sprite,
                                               g_bananaTrainJointNames[i]);
                 Mtx44_GetTranslation_RowMajor(&sub->items[i]->position, sub->items[i]->sprite.matrix);
                 sub->items[i]->sprite.alpha = self->sprite.alpha;

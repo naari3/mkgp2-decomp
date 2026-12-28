@@ -187,8 +187,8 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         switch (self->subStep) {
         case 0:
             Item_HitOnWithShadow(self);
-            self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            self->sprite.SetScale(0.5f);
+            self->sprite.SetAnim(1, 0.0f);
+            self->sprite.SetSpeed(0.5f);
             work->timers[0] = 600;
             work->timers[1] = 30;
             work->timers[2] = 0;

@@ -226,11 +226,11 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
             if (self->kind != ITEM_JUMBO_BANANA) {
-                self->sprite.SetAnimFrameAndApplyScale(5, 0.0f);
-                self->sprite.SetScale(0.0f);
+                self->sprite.SetAnim(5, 0.0f);
+                self->sprite.SetSpeed(0.0f);
             } else {
-                self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-                self->sprite.SetScale(0.0f);
+                self->sprite.SetAnim(0, 0.0f);
+                self->sprite.SetSpeed(0.0f);
             }
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -444,8 +444,8 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
             state->timers[0] = 0;
         }
         if (item->mode == ITEM_REACT_ITEM_HIT) {
-            item->sprite.SetAnimFrameAndApplyScale(6, 0.0f);
-            item->sprite.SetScale(1.0f);
+            item->sprite.SetAnim(6, 0.0f);
+            item->sprite.SetSpeed(1.0f);
         }
         item->step++;
         break;

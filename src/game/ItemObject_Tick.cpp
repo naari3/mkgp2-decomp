@@ -329,8 +329,8 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
     self->sprite.BuildJoint12EulerTransform(w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == ITEM_BIYOYON_PUNCH) {
-        self->sprite.SetAnimFrameAndApplyScale(1, 20.0f * w->grow);
-        self->sprite.SetScale(0.0f);
+        self->sprite.SetAnim(1, 20.0f * w->grow);
+        self->sprite.SetSpeed(0.0f);
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
@@ -600,7 +600,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         case ITEM_DASH_KINOKO:
             break;
         case ITEM_GENKI_KINOKO:
-            self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+            self->sprite.SetAnim(3, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_KYODAIKA_KINOKO:
@@ -945,7 +945,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_FAIRY:
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetAnim(0, 0.0f);
             sub->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
             break;
         case ITEM_MONSTER_SHIELD:
@@ -955,7 +955,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
-            self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            self->sprite.SetAnim(0, 0.0f);
             break;
         }
         self->sprite.SetMatrixSourceEnabled(1);
@@ -1425,8 +1425,8 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->u14.angle = 0.0f;
-        self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-        self->sprite.SetScale(2.0f);
+        self->sprite.SetAnim(1, 0.0f);
+        self->sprite.SetSpeed(2.0f);
         sub->applyTransform = 0;
         Item_PropagateHitToAllDrivers(self, sub->driver);
         self->step++;
