@@ -1559,12 +1559,12 @@ unsigned char clHidaka_test12::Update() {
         return 1;
     }
     if (flags & 1) {
-        Draw2D_SpriteAlpha(0, 113.0f, 374.0f, 1.0f, 0x14E2, 0);
+        Draw2D_SpriteAlpha(0, 113.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH, 0);
         model->SetAlpha(1.0f);
         PreviewModel_Queue(model, 7);
     }
     if (flags & 2) {
-        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, 0x14E2, 0);
+        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, RES_AWARD_PRIZE_WREATH, 0);
         Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, Item_GetIconSprite(item, 0), 0);
     }
     return 0;

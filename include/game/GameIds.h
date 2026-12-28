@@ -150,15 +150,6 @@ enum ChallengeCounterSprite {
     RES_CH_COUNTER_NOKONOKO = 0x14C7 /* a Koopa Troopa */
 };
 
-/* The challenge invitation after a cup (clCSPartsChallenge.cpp) and the
- * accolade screens (clCSSceneAccolade.cpp); each with its alpha image. */
-enum ChallengeInviteSprite {
-    RES_AWARD_BANNER = 0x14E5,       /* the blue chequered banner (tpl2_JP_res_award01.tpl) */
-    RES_AWARD_BANNER_ALPHA = 0x14F5,
-    RES_INVITE_LETTER = 0x1CDA,      /* the sealed letter (tpl2_res_msg_toCH.tpl) */
-    RES_INVITE_LETTER_ALPHA = 0x1CDD
-};
-
 /* The golden laurel wreath of the race result's rank display
  * (tpl2_sp_res_no_1_2.tpl; CSPartsResultRank.cpp). */
 enum ResultRankSprite {
@@ -421,6 +412,11 @@ enum AttractSprite {
     RES_AWARD_PRIZE_WREATH = 0x14E2,
     RES_AWARD_PRIZE_ITEM_BAR = 0x14E3, /* "賞品アイテム" */
     RES_AWARD_WREATH_SMALL = 0x14E4,
+    RES_AWARD_BANNER = 0x14E5, /* the blue chequered banner */
+    RES_AWARD_BANNER_ALPHA = 0x14F5, /* tpl2_JP_res_award01_a.tpl */
+    /* tpl2_res_msg_toCH.tpl: the challenge invitation after a cup. */
+    RES_INVITE_LETTER = 0x1CDA, /* the sealed letter */
+    RES_INVITE_LETTER_ALPHA = 0x1CDD,
     /* The ending (sp_ed1.tpl, *_sp_ed_bngcredit.tpl). */
     RES_ED_PLAY = 0x8D7, /* "PLAY!" */
     RES_ED_PRODUCED_BY = 0x8D8, /* "produced by" */
