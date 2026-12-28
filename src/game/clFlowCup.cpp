@@ -89,7 +89,7 @@ CupName g_cupNames[9] = {
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/types/clMenuInput.h"
-#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/PlayerData_IsUraUnlocked.h"
 
 const CupSide g_cupArrowPositions[8] = {
     { 52.0f, 192.0f, -130.0f, 132.0f, 192.0f, -50.0f },
@@ -157,7 +157,7 @@ inline void clFlowCup::UpdateSides() {
         if (this->round != 7) {
             this->showArrowRight = 1;
         }
-        if (this->mode == clFlowCup::PAGE_FIRST && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
+        if (this->mode == clFlowCup::PAGE_FIRST && PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
             this->showArrowRight = 1;
         }
         if (this->mode == clFlowCup::PAGE_FIRST && this->round == 6 && this->lastCupOpen == 0) {
@@ -227,7 +227,7 @@ clFlowCup::clFlowCup() {
     showPageBack = 0;
     pairAlpha = 0.0f;
     timeLeft = 20.0f;
-    mode = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
+    mode = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
     pageTitle = 0;
     pageCaption = 0;
     arrowLeft = 0;
@@ -423,7 +423,7 @@ int clFlowCup::Update() {
             if (this->round > 7) {
                 this->round = 7;
                 if (this->mode == clFlowCup::PAGE_FIRST &&
-                    PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
+                    PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
                     this->switchBack->SetupAnim(0x18F, 1, 0);
                     this->switchTitle->SetupAnim(0x18E, 1, 0);
                     this->switchCaption->SetupAnim(0x1C7, 1, 0);

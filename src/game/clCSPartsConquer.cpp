@@ -28,7 +28,7 @@ extern "C" {
 
 extern "C" {
 
-#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/PlayerData_IsUraUnlocked.h"
 }
 
 #include "game/unused_zero.h"
@@ -92,7 +92,7 @@ clCSPartsConquer::clCSPartsConquer() {
     slot = -1;
     cc = g_ccClass;
     cup = g_cupId;
-    special = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 1 : 0;
+    special = PlayerData_IsUraUnlocked(&g_playerData, cc) == 1 ? 1 : 0;
     if (g_roundIndex <= 3) {
         special = 0;
     }

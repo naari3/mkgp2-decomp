@@ -30,7 +30,7 @@ class clRankLog;
 /* Backup.cpp takes the four entries as unsigned char; with that prototype
  * this call would truncate g_characterId, which the target does not. */
 int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time);
-#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/PlayerData_IsUraUnlocked.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/ItemTables.h"
@@ -483,7 +483,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         if (!value) {
             panel = new clCSResultChallenge(0, 0, 1, 0);
         } else {
-            int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? (int)CUPRANK_URA_CLEARED
+            int count = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1 ? (int)CUPRANK_URA_CLEARED
                                                                                     : (int)CUPRANK_CLEARED;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 8; j++) {

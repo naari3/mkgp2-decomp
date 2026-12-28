@@ -3,7 +3,7 @@
  * version check and PlayerData_LoadFromCard, card_pack, and the cup rank
  * and streak accessors. They print from card2.cpp's constant pool
  * (cardPool), so this file and card2.cpp are
- * probably one file in the original; PlayerData_AllCupsCleared3rd
+ * probably one file in the original; PlayerData_IsUraUnlocked
  * (GC/1.2.5n) sits between them.
  */
 

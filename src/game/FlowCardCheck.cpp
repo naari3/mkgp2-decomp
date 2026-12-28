@@ -1026,7 +1026,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     /* The stars count rounds: from the start, or past CUPRANK_CLEARED once
      * every cup is cleared and the page shows the reverse (URA) rounds. */
     int sub = 1;
-    if (PlayerData_AllCupsCleared3rd(pd, this->cc) == 1) {
+    if (PlayerData_IsUraUnlocked(pd, this->cc) == 1) {
         sub = CUPRANK_CLEARED + 1;
     }
     int i;
@@ -1080,7 +1080,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     for (int positionIndex = 0; positionIndex < 4; positionIndex++) {
         text[positionIndex]->SetPos(kGPTextPos[positionIndex].x, kGPTextPos[positionIndex].y);
     }
-    if (PlayerData_AllCupsCleared3rd(pd, this->cc) == 1) {
+    if (PlayerData_IsUraUnlocked(pd, this->cc) == 1) {
         text[1]->SetPos(79.0f, 99.0f);
         text[2]->SetPos(274.0f, 99.0f);
     }
@@ -1107,8 +1107,8 @@ clFlowCCGP::~clFlowCCGP() {
             }
         }
         PlayerData *pd = &g_playerData;
-        if (PlayerData_AllCupsCleared3rd(pd, 0) == 1 || PlayerData_AllCupsCleared3rd(pd, 1) == 1 ||
-            PlayerData_AllCupsCleared3rd(pd, 2) == 1) {
+        if (PlayerData_IsUraUnlocked(pd, 0) == 1 || PlayerData_IsUraUnlocked(pd, 1) == 1 ||
+            PlayerData_IsUraUnlocked(pd, 2) == 1) {
             ReleaseResource(RES_CARDINFO_URA_STAR);
         }
     }
@@ -1152,7 +1152,7 @@ int clFlowCCGP::Update() {
             const Vec2 &p = kGPHandlePos[i];
             SpriteHandle_SetPos(handles[i], p.x + slide, p.y);
         }
-        if (PlayerData_AllCupsCleared3rd(pd, cc) == 1) {
+        if (PlayerData_IsUraUnlocked(pd, cc) == 1) {
             text[1]->SetPos(79.0f + slide, 99.0f);
             text[2]->SetPos(274.0f + slide, 99.0f);
         }
@@ -1182,7 +1182,7 @@ void clFlowCCGP::Draw() {
         TextRenderer_Draw(list, text[i], 4);
     }
     ResCtrl rc;
-    rc.resId = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? RES_CARDINFO_URA_STAR : RES_BLANK;
+    rc.resId = PlayerData_IsUraUnlocked(&g_playerData, cc) == 1 ? RES_CARDINFO_URA_STAR : RES_BLANK;
     rc.Show(kGPHandlePos[1].x + slide, kGPHandlePos[1].y, 1.0f);
     rc.DrawOnce(4);
 }

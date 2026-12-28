@@ -51,7 +51,7 @@ extern const char *g_accoladeWinnerText[4];
 #include "game/types/PcbLinkSlot.h"
 #include "game/resultscene/resultscene_nm1.h"
 
-#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/PlayerData_IsUraUnlocked.h"
 #include "game/PlayerData.h"
 #include "game/CardReward.h"
 #include "game/clFlow.h"
@@ -495,7 +495,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     int cup = g_cupId;
     int cc = g_ccClass;
     int round = g_roundIndex;
-    PlayerData_AllCupsCleared3rd(&g_playerData, cc);
+    PlayerData_IsUraUnlocked(&g_playerData, cc);
     unsigned char sync = 0;
     if (slot->finished) {
         switch (g_gameMode) {

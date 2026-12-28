@@ -25,7 +25,7 @@ extern "C" {
 #include "game/clGame.h"
 extern int g_cardMode;
 void card_force_backup_now(void);
-bool PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
+bool PlayerData_IsUraUnlocked(PlayerData *pd, int ccClass);
 clMnTaskInterface *clMnBackTask_Create(int id);
 #include "game/clMnSetting.h"
 struct clSceneInterface;
@@ -104,7 +104,7 @@ struct clMnSystem01Single : clSceneInterface {
             }
             break;
         case 11:
-            if (PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
+            if (PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
                 SetCC(true);
             } else {
                 SetCC(false);

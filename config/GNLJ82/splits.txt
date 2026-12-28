@@ -2790,7 +2790,7 @@ game/PlayerDataCard.cpp:
 	extabindex  start:0x800280A0 end:0x800280D0
 	.text       start:0x801D43C4 end:0x801D5C88
 
-game/PlayerData_AllCupsCleared3rd.cpp:
+game/PlayerData_IsUraUnlocked.cpp:
 	.text       start:0x801D5C88 end:0x801D5D68
 
 game/card2.cpp:

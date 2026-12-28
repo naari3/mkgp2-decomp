@@ -35,7 +35,7 @@
 #include "game/InputMgr.h"
 #include "game/BootDispatcher.h"
 #include "game/QuantizeInput.h"
-#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/PlayerData_IsUraUnlocked.h"
 #include "game/types/PcbListener.h"
 #include "game/types/PcbListener.h"
 #include "game/types/mem_fns.h"
@@ -1437,7 +1437,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->info.round.reverse = (unsigned char)g_reverseRoundFlag;
     slot->info.classes.bytes.mode = g_pcbSlotMode;
     slot->info.classes.bytes.cc = g_ccClass;
-    slot->info.classes.bytes.allCleared = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
+    slot->info.classes.bytes.allCleared = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
     slot->info.classes.bytes.kart = g_kartVariant;
     PCB_CLASS_SET_WINS(slot->info.classes, g_consecutiveWinsTier);
     slot->info.value = g_pcbSendInfoValue;

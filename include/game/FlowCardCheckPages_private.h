@@ -43,7 +43,7 @@ struct InputManager *GetInputManager(void);
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
-#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/PlayerData_IsUraUnlocked.h"
 #include "game/SpriteGroupCreate.h"
 void SetSyncTarget(int target); /* clGame.cpp's */
 #include "game/BootDispatcher.h"

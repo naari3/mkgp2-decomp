@@ -7,7 +7,7 @@
  * 0x8039C718), the default player names, PlayerData::Construct's {0,0,0}
  * template, then the card field tables. The free functions keep C linkage.
  * PlayerDataCard.cpp before it reads the same pools, but the GC/1.2.5n unit
- * PlayerData_AllCupsCleared3rd sits between the two.
+ * PlayerData_IsUraUnlocked sits between the two.
  */
 #include "game/clsound/ClSound.h"
 #include "game/GameIds.h"
@@ -934,7 +934,7 @@ int GetCoinMilage(PlayerData *p) {
 /* .data 0x8049B608..0x8049BB30: the default player names and the card field
  * layout PlayerDataCard.cpp reads. The tags of 8 bytes or less live in .sdata2
  * just before PlayerDataCard's pool (autodata/sdata2_806DA080.c); the tables
- * may belong to one unit with PlayerDataCard.cpp, but PlayerData_AllCupsCleared3rd
+ * may belong to one unit with PlayerDataCard.cpp, but PlayerData_IsUraUnlocked
  * between them is built with another compiler. */
 #include "game/CardFieldTags.h"
 #include "game/types/BitpackEntry.h"
