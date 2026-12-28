@@ -958,25 +958,6 @@ static inline float LengthSquared(const Vec3c& v) {
     return v.z*v.z + (v.x*v.x + v.y*v.y);
 }
 
-static inline void Normalize(Vec3c& v) {
-    float len = LengthSquared(v);
-    len = sqrtf(len);
-    if (len <= 0.0f) {
-        v.z = 0.0f; v.y = 0.0f; v.x = 0.0f;
-    } else {
-        float scale = 1.0f / len;
-        float x = v.x, y = v.y, z = v.z;
-        x *= scale; y *= scale; z *= scale;
-        v.x = x; v.y = y; v.z = z;
-    }
-}
-
-static inline void ScaleCollisionVector(Vec3c &v, float scale) {
-    v.x *= scale;
-    v.y *= scale;
-    v.z *= scale;
-}
-
 static inline void SetVector(Vec &n, float x, float y, float z) {
     n.x = x;
     n.y = y;
@@ -1005,11 +986,11 @@ void KartMovement::CollisionUpdate() {
         this->posXYZ.z = point.z;
     }
     Vec3c forward(this->orientation.v[8], this->orientation.v[9], this->orientation.v[10]);
-    Normalize(forward);
+    forward.Normalize();
     Vec3c up(this->orientation.v[4], this->orientation.v[5], this->orientation.v[6]);
-    Normalize(up);
+    up.Normalize();
     float len = sqrtf(LengthSquared(up));
-    ScaleCollisionVector(up, 15.0f * (1.0f - len));
+    up.Scale(15.0f * (1.0f - len));
     unsigned char collided;
     Vec3c hitPoint, hitNormal, contact;
     cp = &contact;
@@ -1091,10 +1072,10 @@ void KartMovement::CollisionUpdate() {
                 Vec3c n(hit->x, hit->y, hit->z);
                 if (this->hitTimer == 0) {
                     float damping=this->wallDamping;
-                    ScaleCollisionVector(this->velocity, damping);
+                    this->velocity.Scale(damping);
                     this->velocity.x += hitNormal.x; this->velocity.y += hitNormal.y; this->velocity.z += hitNormal.z;
                 }
-                ScaleCollisionVector(n, 0.35f);
+                n.Scale(0.35f);
                 RemoveNormal(this->velocity, n);
                 this->hitTimer = 15;
                 if (this->speedCurve.progress > 2000.0f) {
