@@ -754,9 +754,6 @@ static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p,
     }
     return 0;
 }
-static inline DListQuad *QuadAtOffset__DList_WorldQuads(DListQuad *out, int offset) {
-    return (DListQuad *)((unsigned char *)out + offset);
-}
 /* Drops the oldest of the strip's last three corners. */
 static inline void ShiftWindow__DList_WorldQuads(Vec *pos) {
     int i;
@@ -1196,20 +1193,13 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
     }
 }
 
-/* fakematch (cast): the output quads are stepped by a byte offset
- * (QuadAtOffset__DList_WorldQuads, offset += sizeof(DListQuad)).
- * natural: &out[count] (count already numbers the quads). 12-27, lane 2:
- * that, a separate quad index, and `DListQuad *q = &out[count];` taken in
- * the loop all change this function by 28 lines. */
 unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuad *out) {
     int i;
     Vec pos[4];
-    DListQuad *dest;
     int j;
     int n;
     unsigned char *p;
     int count;
-    int offset;
     MtxPtr matrix;
     unsigned char *end;
     unsigned int size;
@@ -1222,12 +1212,10 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
     if (!out) {
         return 0;
     }
-    DListGetMatrix(jobj);
-    matrix = jobj->mtx;
+    matrix = DListGetMatrix(jobj);
     p = (unsigned char *)pobj->display;
     end = (unsigned char *)pobj->display + pobj->n_display * 32;
     count = 0;
-    offset = 0;
     DList_SetupVtxLayout(pobj->verts);
     if (!g_dlistVtxSize) {
         return 0;
@@ -1256,19 +1244,14 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
                 }
                 if (i >= 2) {
                     if (!half) {
-                        PSMTXMultVec(matrix, &pos[0],
-                                     &QuadAtOffset__DList_WorldQuads(out, offset)->vertex[0]);
-                        PSMTXMultVec(matrix, &pos[1],
-                                     &QuadAtOffset__DList_WorldQuads(out, offset)->vertex[1]);
-                        PSMTXMultVec(matrix, &pos[2],
-                                     &QuadAtOffset__DList_WorldQuads(out, offset)->vertex[3]);
+                        PSMTXMultVec(matrix, &pos[0], &out[count].vertex[0]);
+                        PSMTXMultVec(matrix, &pos[1], &out[count].vertex[1]);
+                        PSMTXMultVec(matrix, &pos[2], &out[count].vertex[3]);
                         half = 1;
                     } else {
-                        PSMTXMultVec(matrix, &pos[2],
-                                     &QuadAtOffset__DList_WorldQuads(out, offset)->vertex[2]);
+                        PSMTXMultVec(matrix, &pos[2], &out[count].vertex[2]);
                         ++count;
                         half = 0;
-                        offset += sizeof(DListQuad);
                         if (count >= 6) {
                             return 1;
                         }
@@ -1277,7 +1260,6 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
                 p += g_dlistVtxSize;
             }
         } else {
-            dest = QuadAtOffset__DList_WorldQuads(out, offset);
             for (j = 0; j < n; ++j) {
                 half = j & 3;
                 ReadQuadPosition__DList_WorldQuads(p, &pos[half], g_dlistVtxAttrs);
@@ -1285,13 +1267,11 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
                     /* fakematch (unrolled): the four corners one by one.
                      * natural: a loop over the corners (12-27, lane 2:
                      * the function changes). */
-                    PSMTXMultVec(matrix, &pos[0], &dest->vertex[0]);
-                    PSMTXMultVec(matrix, &pos[1], &dest->vertex[1]);
-                    PSMTXMultVec(matrix, &pos[2], &dest->vertex[2]);
-                    PSMTXMultVec(matrix, &pos[3], &dest->vertex[3]);
+                    PSMTXMultVec(matrix, &pos[0], &out[count].vertex[0]);
+                    PSMTXMultVec(matrix, &pos[1], &out[count].vertex[1]);
+                    PSMTXMultVec(matrix, &pos[2], &out[count].vertex[2]);
+                    PSMTXMultVec(matrix, &pos[3], &out[count].vertex[3]);
                     ++count;
-                    dest++;
-                    offset += sizeof(DListQuad);
                     if (count >= 6) {
                         return 1;
                     }
