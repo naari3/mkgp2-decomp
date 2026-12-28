@@ -138,6 +138,13 @@ clKPBubble::~clKPBubble() {
     DebugPrintf(" DeleteMapEffect : clKPBubble\n");
 }
 
+/* Moves each fireball from points[1] to points[2] in 120 frames, rising
+ * on a sine arc to the height of points[0] and pitching over as it goes,
+ * with a lava splash at both ends; then it rests 60 frames (the start is
+ * staggered by 0, 60 or 120 frames by index). While flying it drops a trail
+ * billboard every third frame at a random offset of up to 10 units; the
+ * drops shrink by 0.1 a frame. Last, the bubble animation steps to its
+ * next frame of 15. */
 void clKPBubble::Update() {
     FireballSlot *it;
     int i;
