@@ -96,6 +96,7 @@ FlowPanel::~FlowPanel() {
     }
 }
 
+/* Starts the closing animation (the same as Close). */
 inline void FlowPanel::ClosePanel() {
     if (state != FlowPanel::STATE_CLOSED && state != FlowPanel::STATE_CLOSING) {
         state = FlowPanel::STATE_CLOSING;
@@ -122,6 +123,9 @@ inline void FlowPanel::ClosePanel() {
         UiSE_PanelClose();
     }
 }
+/* OPENING: the backdrop and texts fade in while the frame opens. OPEN: an
+ * autoClose panel closes after 180 frames or a press. CLOSING: fades out,
+ * then opens the queued message if there is one. */
 void FlowPanel::Update(bool pressed) {
     switch (state) {
     case STATE_CLOSED:
@@ -323,6 +327,8 @@ extern "C" const FlowPanelOffset g_flowPanelOffsets[10] = {
 extern "C" FlowPanelEntry *g_flowPanelTexts[2] = {
     (FlowPanelEntry *)sPanelTextsJP, (FlowPanelEntry *)sPanelTextsEN
 };
+/* Opens message kind (FLOWMSG_*) in the cabinet's language; the English
+ * renewal notice is set smaller. */
 void FlowPanel::SetLayout(int kind) {
     if (Open(&g_flowPanelTexts[isEnglishVersion()][kind]) == 1) {
         layout = kind;
@@ -343,6 +349,9 @@ void FlowPanel::SetLayout(int kind) {
     }
 }
 
+/* Opens the panel with an entry's texts and pictures; 0 if the panel is busy.
+ * Bug: a busy panel copies the entry to pending but leaves queued at 0, and
+ * nothing sets it to 1, so the queued message is never shown. */
 unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     int i;
     FlowPanelOffset p;
@@ -472,6 +481,7 @@ void FlowPanel::SetLayer(int v) {
     }
 }
 
+/* Moves the frame, texts and pictures together. */
 void FlowPanel::SetPos(float x, float y) {
     FlowPanelOffset p;
     if (frame) {
