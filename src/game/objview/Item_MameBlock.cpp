@@ -106,7 +106,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     int result;
     short alias;
     DrawEffect *effect;
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
+    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     switch (self->step) {
     case 0:
         Item_Stop(self);

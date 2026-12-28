@@ -1,6 +1,8 @@
 #ifndef GAME_CLROM_H
 #define GAME_CLROM_H
 
+#include "game/types/clRom.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -11,7 +13,6 @@ extern "C" {
 #endif
 
 struct clRom;
-void* Archive_GetCurrent(struct clRom *);
 void *DVDFile_LoadSync(const char *path);
 struct clRom *FileLoader_Open(const char *path);
 void SetResourceLoadingFlag(unsigned char flag);

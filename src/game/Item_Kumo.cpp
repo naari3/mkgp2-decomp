@@ -306,7 +306,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     }
 
     Vec kartPos;
-    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     Vec offset = sFollowOffset;
     camera = &g_drawEffectCamera.eye;
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));

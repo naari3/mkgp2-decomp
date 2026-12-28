@@ -157,7 +157,7 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub)
     Mtx44 inv;
     DrawEffect *e;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
+    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Mtx44_Inverse_GaussJordan(inv, m);

@@ -218,7 +218,7 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
                 break;
             }
             self->scale = 1.5f * KartCharacterParam_GetHeldItemScale(w->driver);
-            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
+            Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotY(3.141592f, m, m);
             Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);
@@ -326,7 +326,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
     t = sub->u14.angle;
     self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     if (sub->applyTransform == 0) {
@@ -400,12 +400,12 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
         self->scale = 2.0f * KartFxParam_GetConst1p5(w->driver);
         Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
         if (w->driver != 0) {
-            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
+            Mtx_TransposeToMtx44(root, w->driver->GetKartRootMtx());
             Vec3_Scale(KartFxParam_GetConst1p5(w->driver), &scaled, &w->offset);
             Mtx44_TransformVec3(&self->position, root, scaled);
         }
         if (w->driver != 0) {
-            Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(w->driver));
+            Mtx44_GetTranslation_RowMajor(&kart, w->driver->GetKartRootMtx());
             self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
         if (!(w->driver->itemBus->mask & 0x20000000ULL)) {
@@ -499,11 +499,11 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     }
     if (w->driver != 0) {
         float m[4][4];
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
+        Mtx_TransposeToMtx44(m, w->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, w->offset);
     }
     if (w->driver != 0) {
-        self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
+        self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
     }
     Item_HideDuringCoinJump(self, w->driver);
 }
@@ -571,11 +571,11 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
         } else {
             v.y = 5.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
         }
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, v);
     }
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
     }
     if (sub->timers[0] == 0) {
@@ -612,7 +612,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
     sub->offset.y += sub->u14.angle;
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
     Item_HideDuringCoinJump(self, sub->driver);
@@ -654,7 +654,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
 
     if (work->driver != 0) {
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(work->driver));
+        Mtx_TransposeToMtx44(m, work->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
@@ -793,7 +793,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             sub->fx = 0;
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(sub->driver));
+                Mtx_TransposeToMtx44(inv, sub->driver->GetKartRootMtx());
                 Mtx44_Inverse_GaussJordan(inv, inv);
                 Mtx44_TransformVec3(&sub->offset, inv, self->position);
             }

@@ -24,13 +24,6 @@ extern "C" {
 #endif
 /* Methods of AnimState (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-float AnimState_GetTotalWeight(struct AnimState *self);
-float AnimState_GetTotalScaleX(struct AnimState *self);
-float AnimState_GetTotalScaleY(struct AnimState *self);
-float AnimState_GetTotalScaleZ(struct AnimState *self);
-void AnimState_SetGlobalScale(struct AnimState *self, float scale);
-void AnimState_SetEnabledTimers(struct AnimState *self, float t);
-int AnimState_Step(struct AnimState *s);
 #ifdef __cplusplus
 }
 #endif

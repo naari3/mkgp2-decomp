@@ -39,17 +39,12 @@ enum ItemVisualChange { ITEM_VISUAL_CHANGED, ITEM_VISUAL_SAME };
 /* Callers stand in front of their callees in this file. */
 void TornadoEffect_RenderCallback(void *e);
 
-/* clDrawManager::AddSorted and clNormal3D::GetJObjRotationY under their C
- * names: this part of the file is C and cannot call the members. */
-extern "C" void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
-                                float x, float y, float z, float bias);
 /* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
 extern unsigned int g_tornadoSecondaryVisualCount;
-extern struct clDrawManager *g_drawManager;
+#include "game/types/clDrawManager.h"
+extern clDrawManager *g_drawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
 #include "game/KartItem.h"
-/* clNormal3D::GetJObjRotationY by its C name, as AddSorted above */
-extern "C" float Object_GetJObjRotationY(struct clNormal3D *obj);
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
 {
@@ -374,11 +369,11 @@ void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
             }
             break;
         case 0x4F:
-            Object_SetJObjPositionXYZ(e->model, e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
+            e->model->SetJObjPositionXYZ(e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
             if (e->tireEffectsEnabled == 1) {
-                Object_SetColorAlphaOnly(e->model, 0.3f, 0);
+                e->model->SetColorAlphaOnly(0.3f, 0);
             } else {
-                Object_SetColorAlphaOnly(e->model, 0.7f, 0);
+                e->model->SetColorAlphaOnly(0.7f, 0);
             }
             e->renderFrames = 0x3C;
             break;
@@ -748,9 +743,9 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
         e->shadowAreaFrames--;
     }
     if (TE_StateHasFlag(st, 0x0800000000000000ULL) == 1) {
-        KartItem_BroadcastParamToCarAndISE(e->driver, st->heldItemType);
+        e->driver->BroadcastParamToCarAndISE(st->heldItemType);
     } else {
-        KartItem_BroadcastParamToCarAndISE(e->driver, -1);
+        e->driver->BroadcastParamToCarAndISE(-1);
     }
     if (e->itemCooldown > 0) {
         e->itemCooldown--;
@@ -763,8 +758,8 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
     }
     if (e->renderFrames > 0) {
         e->renderFrames--;
-        Object_SetJObjRotationY(e->model, Object_GetJObjRotationY(e->model) - 3.0f);
-        Object_SetColorAlphaOnly(e->model, Saturate_Double(2.0f * ((float)e->renderFrames / 60.0f), 0.0f,
+        e->model->SetJObjRotationY(e->model->GetJObjRotationY() - 3.0f);
+        e->model->SetColorAlphaOnly(Saturate_Double(2.0f * ((float)e->renderFrames / 60.0f), 0.0f,
                                                  e->tireEffectsEnabled == 1 ? 0.3f : 0.7f), 0);
     }
 
@@ -820,7 +815,7 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
         e->scaleChange = 0;
         e->wheelScaleChange = 0;
     }
-    KartDriver_SetUniformScale_4Wheels(e->driver, e->wheelScale);
+    e->driver->SetUniformScale_4Wheels(e->wheelScale);
 
     {
         float inc;
@@ -981,16 +976,15 @@ void TornadoEffect_SubmitRender(TornadoEffect *self) {
 
     if (FinalLapCoinJump_CheckActiveForObject(self->driver) == 0 &&
         self->renderFrames > 0) {
-        Object_GetJObjPositionVec(self->model, &pos);
-        clDrawMan_AddSorted(g_drawManager == 0 ? 0 : g_drawManager,
-                            (void (*)())TornadoEffect_RenderCallback, self->model,
-                            pos.x, pos.y, pos.z, 30.0f);
+        self->model->GetJObjPositionVec(&pos);
+        (g_drawManager == 0 ? 0 : g_drawManager)->AddSorted(TornadoEffect_RenderCallback, self->model,
+                                                            pos.x, pos.y, pos.z, 30.0f);
     }
 }
 
 /* 0x80056F1C size:0x24 */
 void TornadoEffect_RenderCallback(void *e) {
-    Object_RenderJObjTree((struct clNormal3D *)e, 7);
+    ((struct clNormal3D *)e)->RenderJObjTree(7);
 }
 
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, float x, float y, float z);
@@ -1072,14 +1066,14 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, 
     self->secondaryItem = -1;
     self->model = new clNormal3D("tornado.dat", 1);
     if (self->tireEffectsEnabled == 1) {
-        Object_SetColorAlphaOnly(self->model, 0.3f, 0);
+        self->model->SetColorAlphaOnly(0.3f, 0);
     } else {
-        Object_SetColorAlphaOnly(self->model, 0.7f, 0);
+        self->model->SetColorAlphaOnly(0.7f, 0);
     }
-    Object_SetJObjScaleXYZ(self->model, 1.0f, 3.0f, 1.0f);
+    self->model->SetJObjScaleXYZ(1.0f, 3.0f, 1.0f);
 }
 
 /* .sbss 0x806D10A8..0x806D10B0, last definition first (C unit). The draw
  * manager pointer stands in this file's data, 4 bytes behind the counter. */
 unsigned int g_tornadoSecondaryVisualCount;
-struct clDrawManager *g_drawManager;
+clDrawManager *g_drawManager;

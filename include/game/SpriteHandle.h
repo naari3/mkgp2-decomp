@@ -56,8 +56,6 @@ extern "C" {
 #endif
 /* Methods of ResCtrl (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-void ResCtrl_Clear(struct ResCtrl *);
-int SpriteHandle_CreateDefault(struct ResCtrl *ctrl, int layer);
 unsigned char SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 #ifdef __cplusplus
 }

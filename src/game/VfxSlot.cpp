@@ -7,12 +7,13 @@
 #include "game/singleton/DrawManager.h"
 
 struct cLNormal3DWrap_Slot;
-extern "C" void cLNormal3DWrap_Slot_ResolveJoint(struct cLNormal3DWrap_Slot *slot, const char *joint); /* no header declares it */
+#include "game/types/cLNormal3DWrap_Slot.h"
+#include "game/types/clDrawManager.h"
 
 void VfxSlot_ResolveJoint(VfxSlot *vfx, const char *joint)
 {
     if (vfx->slot != 0) {
-        cLNormal3DWrap_Slot_ResolveJoint(vfx->slot, joint);
+        vfx->slot->ResolveJoint(joint);
     }
 }
 
@@ -32,9 +33,9 @@ void VfxSlot_SetMatrixSourceEnabled(VfxSlot *self, signed char enable)
 
     if (model != 0) {
         if (enable) {
-            cLNormal3DWrap_Slot_SetMatrixSource(model, self->mtx);
+            model->SetMatrixSource(self->mtx);
         } else {
-            cLNormal3DWrap_Slot_ClearMatrixSource(model);
+            model->ClearMatrixSource();
         }
     }
 }
@@ -43,7 +44,7 @@ void VfxSlot_SetMatrixSourceEnabled(VfxSlot *self, signed char enable)
 void VfxSlot_SetScaleVec3(VfxSlot* vfx, float x, float y, float z)
 {
     if (vfx->slot != 0) {
-        cLNormal3DWrap_Slot_SetScaleVec3(vfx->slot, x, y, z);
+        vfx->slot->SetScale(x, y, z);
     }
 }
 
@@ -54,7 +55,7 @@ void VfxSlot_SetScaleUniform(float scale, VfxSlot *self)
     cLNormal3DWrap_Slot *model = self->slot;
 
     if (model != 0) {
-        cLNormal3DWrap_Slot_SetScaleVec3(model, scale, scale, scale);
+        model->SetScale(scale, scale, scale);
     }
 }
 
@@ -62,7 +63,7 @@ void VfxSlot_SetScaleUniform(float scale, VfxSlot *self)
 void VfxSlot_SetRotationZ(float rotation, VfxSlot* vfx)
 {
     if (vfx->slot != 0) {
-        cLNormal3DWrap_Slot_SetRotationZ(vfx->slot, rotation);
+        vfx->slot->SetRotationZ(rotation);
     }
 }
 
@@ -74,7 +75,7 @@ void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, Vec rot)
     cLNormal3DWrap_Slot *model = self->slot;
 
     if (model != 0) {
-        cLNormal3DWrap_Slot_SetRotationXYZ(model, rot.x, rot.y, rot.z);
+        model->SetRotation(rot.x, rot.y, rot.z);
     }
 }
 
@@ -82,7 +83,7 @@ void VfxSlot_SetRotationXYZFromVec(VfxSlot *self, Vec rot)
 void VfxSlot_SetRotationXYZ(VfxSlot* vfx, float x, float y, float z)
 {
     if (vfx->slot != 0) {
-        cLNormal3DWrap_Slot_SetRotationXYZ(vfx->slot, x, y, z);
+        vfx->slot->SetRotation(x, y, z);
     }
 }
 
@@ -94,7 +95,7 @@ void VfxSlot_SetPositionFromVec(VfxSlot *self, Vec pos)
     cLNormal3DWrap_Slot *model = self->slot;
 
     if (model != 0) {
-        cLNormal3DWrap_Slot_SetPositionXYZ(model, pos.x, pos.y, pos.z);
+        model->SetPosition(pos.x, pos.y, pos.z);
     }
 }
 
@@ -148,14 +149,14 @@ void VfxSlot_RegisterDraw(VfxSlot *self)
         return;
     }
     if (!(flags & 8)) {
-        cLNormal3DWrap_Slot_GetPosition(self->slot, &pos);
+        self->slot->GetPosition(&pos.x);
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }
     if (!(*(signed char *)&self->active & 1)) {  /* the flags byte is read signed here */
-        clDrawMan_AddSorted_DepthRange(DrawManager_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
+        DrawManager_Get()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
     } else {
-        clDrawMan_AddSorted_NoDepthBias(DrawManager_Get(), (void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
+        DrawManager_Get()->AddSorted_NoDepthBias((void (*)(void *))VfxSlot_Render, self, pos.x, pos.y, pos.z, 0.0f);
     }
 }
 
@@ -165,10 +166,10 @@ void VfxSlot_Render(VfxSlot *self)
 {
     cLNormal3DWrap_Slot *model = self->slot;
 
-    cLNormal3DWrap_Slot_SetColorRGBA(model, self->color.x, self->color.y, self->color.z,
+    model->SetColor(self->color.x, self->color.y, self->color.z,
                                         self->alpha);
-    cLNormal3DWrap_Slot_AdvanceUVScrollWrapped(model, self->uvScroll[0], self->uvScroll[1]);
-    cLNormal3DWrap_Slot_Render(model);
+    model->AdvanceUVScrollWrapped(self->uvScroll[0], self->uvScroll[1]);
+    model->Render();
 }
 
 
@@ -179,7 +180,7 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
         switch (g_effectModelTable[(unsigned char)self->resource].mode) {
         case 0:
             if (update && self->visible)
-                cLNormal3DWrap_Slot_AdvanceAnimFrame(self->slot);
+                self->slot->AdvanceAnimFrame();
             break;
         case 1:
             switch ((signed char)self->animDone) {
@@ -202,9 +203,9 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
             }
             if (update && self->visible) {
                 cLNormal3DWrap_Slot *effect = self->slot;
-                cLNormal3DWrap_Slot_SetAnimFrame(effect, self->animFrame);
-                cLNormal3DWrap_Slot_SetAnimSpeed(effect, 0.0f);
-                cLNormal3DWrap_Slot_AdvanceAnimFrame(effect);
+                effect->SetAnimFrame(self->animFrame);
+                effect->SetAnimSpeed(0.0f);
+                effect->AdvanceAnimFrame();
             }
             break;
         }
@@ -222,7 +223,7 @@ void VfxSlot_BindResource(VfxSlot *self, int resource)
     self->kind = 0x11;
     self->resource = resource;
     self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
-    cLNormal3DWrap_Slot_SetAnimSpeed(self->slot, 0.0f);
+    self->slot->SetAnimSpeed(0.0f);
     self->scale = 1.0f;
     self->visible = 1;
     self->alpha = 1.0f;
@@ -252,9 +253,9 @@ void VfxSlot_BindResourceEx(VfxSlot *self, unsigned int resource, int lit)
     self->slot = cLNormal3DWrap_Mgr_AcquireSlot(g_normal3DWrapMgr, resource & 0xFF, 1);
     slot = self->slot;
     if (lit == 0) {
-        cLNormal3DWrap_Slot_SetRenderFlags(slot, 0x800);
+        slot->SetRenderFlags(0x800);
     }
-    cLNormal3DWrap_Slot_SetAnimSpeed(slot, 0.0f);
+    slot->SetAnimSpeed(0.0f);
     self->scale = 1.0f;
     self->visible = 1;
     self->alpha = 1.0f;

@@ -760,7 +760,7 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     g_miyazakiViewerFrameRate = 1.0f;
     g_miyazakiViewerDrawNormals = 1;
     if (g_miyazakiViewerModel->archive != 0) {
-        void *arc = Archive_GetCurrent(g_miyazakiViewerModel->archive);
+        void *arc = g_miyazakiViewerModel->archive->GetCurrent();
         DebugPrintf("%s SymbolList\n", name);
         for (int i = 0;; i++) {
             const char *s = HSD_ArchiveGetPublicName(arc, i);
@@ -1012,7 +1012,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
         case 11: DbgMenu_Pop(); break;
         case 3:
             if (g_miyazakiViewerModel && g_miyazakiViewerModel->archive) {
-                void *archive = Archive_GetCurrent(g_miyazakiViewerModel->archive);
+                void *archive = g_miyazakiViewerModel->archive->GetCurrent();
                 Menu *menu = DbgMenu_OpenPopup("Symbol Select", 0);
                 if (menu) {
                     g_miyazakiViewerPopupKind = 1;
@@ -1041,7 +1041,7 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
         switch (g_miyazakiViewerPopupKind) {
         case 1:
             if (g_miyazakiViewerModel && g_miyazakiViewerModel->archive) {
-                void *archive = Archive_GetCurrent(g_miyazakiViewerModel->archive);
+                void *archive = g_miyazakiViewerModel->archive->GetCurrent();
                 if (selection == 0) {
                     for (int i = 1; ; i++) {
                         const char *name = HSD_ArchiveGetPublicName(archive, i - 1);

@@ -71,7 +71,7 @@ clCamera::clCamera(const char *name) {
     farClip = 0.0f;
     archive = FileLoader_Open(name);
     if (archive) {
-        desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), "scene_data");
+        desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
         if (desc->camera) {
             cobj = HSD_CObjLoadDesc((struct HSD_CObjDesc *)desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);

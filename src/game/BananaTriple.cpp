@@ -90,7 +90,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state)
 void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state)
 {
     Vec root;
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
+    Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     switch (item->step) {
     case ITEM_STEP_SETUP:
         if (state->rebound) {

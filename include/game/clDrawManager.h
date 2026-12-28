@@ -24,8 +24,6 @@ extern "C" {
 #endif
 /* Methods of clDrawManager (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-int clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
-int clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
 #ifdef __cplusplus
 }
 #endif

@@ -110,7 +110,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
     int i;
     DrawEffect *e;
 
-    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->offset, &sub->anchor, &sub->timers[0]);
@@ -120,7 +120,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
             if (sub->directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
             }
-            Mtx44_GetTranslation_RowMajor(&kpos, KartDriver_GetKartRootMtx(sub->target));
+            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
             for (i = 0; i < 3; i++) {
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e) {
@@ -356,20 +356,20 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
-        AnimState_SetGlobalScale(w->anim, 1.5f);
+        w->anim->SetGlobalScale(1.5f);
         Item_BeginFadeIn(self);
         self->subStep++;
     case ITEM_STEP_RUN:
         Item_BuildLocalTransformFromHandJoint(0.0f, 2.7925262f, 1.5f, self, 1);
         if (w->anim) {
-            struct AnimState *anim;
             float y;
             float z;
-            AnimState_Step(anim = w->anim);
+            AnimState *const anim = w->anim;
+            anim->Step();
             Matrix4_Identity(scale);
-            z = AnimState_GetTotalScaleZ(anim);
-            y = AnimState_GetTotalScaleY(anim);
-            Mtx44_Scale_PerAxis(scale, scale, AnimState_GetTotalScaleX(anim), y, z);
+            z = anim->GetTotalScaleZ();
+            y = anim->GetTotalScaleY();
+            Mtx44_Scale_PerAxis(scale, scale, anim->GetTotalScaleX(), y, z);
             Mtx_TransposeToMtx44(m, self->sprite.matrix);
             Matrix4_Multiply(m, scale, m);
             Mtx_TransposeFromMtx44(self->sprite.matrix, m);

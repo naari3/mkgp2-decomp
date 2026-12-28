@@ -472,13 +472,13 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 if (courseCamWeight < 0.0f) {
                     courseCamWeight = 0.0f;
                 }
-                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             } else if (100.0f < (float)rem) {
                 courseCamWeight += 0.05f;
                 if (1.0f < courseCamWeight) {
                     courseCamWeight = 1.0f;
                 }
-                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
+                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             }
         } else if (coinJumpEnabled == 0) {
             float x;
@@ -487,7 +487,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float hi;
             float v;
             if (courseCamWeight) {
-                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
             {
@@ -561,7 +561,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             float hi;
             float v;
             if (courseCamWeight) {
-                TransitionEffect_SetQuadColor(CamFx_Get(), SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
+                CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
             }
             {
@@ -753,7 +753,7 @@ int clPlayCamera::TriggerSpinFlash() {
     }
     spin.Start();
     if (active == 1) {
-        TransitionEffect_Start(g_screenEffect == 0 ? 0 : g_screenEffect, 0.15f, SCREENFX_IRIS);
+        (g_screenEffect == 0 ? 0 : g_screenEffect)->Start(0.15f, SCREENFX_IRIS);
     }
     return 1;
 }

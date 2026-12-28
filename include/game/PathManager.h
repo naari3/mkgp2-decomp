@@ -1,6 +1,8 @@
 #ifndef GAME_PATHMANAGER_H
 #define GAME_PATHMANAGER_H
 
+#include "game/types/PathManager.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -25,7 +27,6 @@ struct PathEntry;
 extern "C" {
 #endif
 
-struct PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int index);
 
 #ifdef __cplusplus
 }
@@ -47,7 +48,6 @@ extern unsigned char g_playDemoActive;
 extern "C" {
 #endif
 
-Waypoint *Path_LookupMaxProgressOffset(struct PathManager *path, int index, int depth);
 
 #ifdef __cplusplus
 }

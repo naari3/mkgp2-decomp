@@ -1,6 +1,8 @@
 #ifndef GAME_CLNORMAL3DWRAP_H
 #define GAME_CLNORMAL3DWRAP_H
 
+#include "game/types/cLNormal3DWrap_Slot.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -12,23 +14,9 @@ extern "C" {
 #endif
 
 struct cLNormal3DWrap_Slot;
-void cLNormal3DWrap_Slot_GetPosition(struct cLNormal3DWrap_Slot *slot, struct Vec *out);
-void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *model);
-void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, void *src);
-void cLNormal3DWrap_Slot_SetColorRGBA(struct cLNormal3DWrap_Slot *model, float x, float y, float z, float w);
 
 int cLNormal3DWrap_Mgr_GetPeakActiveCount(void);
 void cLNormal3DWrap_Mgr_ReleaseSlot(struct clNormal3DNodeManager *mgr, struct cLNormal3DWrap_Slot *slot);
-void cLNormal3DWrap_Slot_AdvanceAnimFrame(struct cLNormal3DWrap_Slot *slot);
-void cLNormal3DWrap_Slot_AdvanceUVScrollWrapped(struct cLNormal3DWrap_Slot *slot, float du, float dv);
-void cLNormal3DWrap_Slot_ClearMatrixSource(struct cLNormal3DWrap_Slot *slot);
-void cLNormal3DWrap_Slot_SetAnimFrame(struct cLNormal3DWrap_Slot *slot, float frame);
-void cLNormal3DWrap_Slot_SetAnimSpeed(struct cLNormal3DWrap_Slot *slot, float speed);
-void cLNormal3DWrap_Slot_SetPositionXYZ(struct cLNormal3DWrap_Slot *slot, float x, float y, float z);
-void cLNormal3DWrap_Slot_SetRenderFlags(struct cLNormal3DWrap_Slot *slot, int flags);
-void cLNormal3DWrap_Slot_SetRotationXYZ(struct cLNormal3DWrap_Slot *slot, float x, float y, float z);
-void cLNormal3DWrap_Slot_SetRotationZ(struct cLNormal3DWrap_Slot *slot, float z);
-void cLNormal3DWrap_Slot_SetScaleVec3(struct cLNormal3DWrap_Slot *slot, float x, float y, float z);
 
 struct clNormal3DNodeManager;
 struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(struct clNormal3DNodeManager *mgr, int index, unsigned char flags);

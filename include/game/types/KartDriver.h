@@ -217,7 +217,7 @@ struct KartDriver {
     int GetCurrentItemId();
     void ResetOnTimeout();
     void ResetOnGoal();
-    int KnockDown();
+    int KnockDown(int hitSlot); /* the slot of the kart that hit; unused */
     int SetAnimWallHitA();
     int SetAnimWallHitB();
     int SetAnimSpin();

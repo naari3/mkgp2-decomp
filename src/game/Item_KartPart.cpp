@@ -162,7 +162,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w)
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(w->target));
+    Mtx44_GetTranslation_RowMajor(&p, w->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &p, &w->offset);
     Item_EaseScale(self, 2.0f);
 }

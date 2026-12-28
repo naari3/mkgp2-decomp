@@ -65,7 +65,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
             slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
             if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
                 kart = slot->ownerKart;
-                if (sub->driver != kart && KartMovement_GetCurrentItemId(kart) != -1) {
+                if (sub->driver != kart && kart->GetCurrentItemId() != -1) {
                     int j;
 
                     for (j = 0; j < 6; j++) {
@@ -85,7 +85,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
                 if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
                     KartDriver *other = slot->ownerKart;
 
-                    if (sub->driver != other && KartMovement_GetCurrentItemId(other) != -1) {
+                    if (sub->driver != other && other->GetCurrentItemId() != -1) {
                         KartDriver_CancelItem(other);
                     }
                 }
@@ -112,7 +112,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_EaseScale(self, 0.8f);
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
         self->position.y += sub->u14.height;
         self->rotation.y = BuildOrientationFromYaw(sub->u18.angle + Mtx44_GetYawOfPosZ(m));
@@ -150,7 +150,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+                Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
                 Mtx44_Inverse_GaussJordan(m, m);
                 Mtx44_TransformVec3(&sub->anchor, m, self->position);
             }

@@ -58,7 +58,7 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
 {
     Vec base;
-    Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->target));
+    Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(item, &state->vel, &state->anchor, &state->timers[0]);

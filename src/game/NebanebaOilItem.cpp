@@ -148,7 +148,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         }
         if (sub->target != 0) {
             Mtx44_GetTranslation_RowMajor(&kartTrans,
-                                          KartDriver_GetKartRootMtx(sub->target));
+                                          sub->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
             Vec3_Copy(&sub->vel, &self->velocity);
             Item_Stop(self);
@@ -191,7 +191,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         Mtx44_GetTranslation_RowMajor(&anchorTrans,
-                                      KartDriver_GetKartRootMtx(sub->target));
+                                      sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
     }
     Item_HideDuringCoinJump(self, sub->target);

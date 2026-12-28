@@ -46,18 +46,18 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     if (kart == 0) {
         return 0.0f;
     }
-    entry = PathManager_GetEntrySubStruct(path, index);
+    entry = path->GetEntry(index);
     segment = entry->maxNode;
     if (g_autoDriveLastSegment != -1 && segment != g_autoDriveLastSegment && g_autoDriveLookahead > 3) {
         g_autoDriveLookahead--;
     }
     g_autoDriveLastSegment = segment;
-    point = Path_LookupMaxProgressOffset(path, index, g_autoDriveLookahead);
+    point = path->LookupMaxProgressOffset(index, g_autoDriveLookahead);
     g_autoDriveTarget = point;
     vec.x = point->x;
     vec.y = 0.0f;
     vec.z = point->z;
-    PSMTXCopy((float (*)[4])KartDriver_GetKartRootMtx(kart), mtx);
+    PSMTXCopy((float (*)[4])kart->GetKartRootMtx(), mtx);
     vec.x = -(vec.x - mtx[0][3]);
     vec.z = vec.z - mtx[2][3];
     mtx[0][3] = 0.0f;

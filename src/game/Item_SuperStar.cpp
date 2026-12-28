@@ -68,7 +68,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->u14.height;
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, m, v);
         self->rotation.y = BuildOrientationFromYaw(sub->u18.f + (3.141592f + Mtx44_GetYawOfPosZ(m)));
     }
@@ -99,7 +99,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[4][4];
-            Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+            Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }

@@ -440,8 +440,8 @@ void CoinSystem_UpdateAll(void)
             c->cur.y = c->owner->GetKartRootMtx()[1][3];
             c->cur.z = c->owner->GetKartRootMtx()[2][3];
             if (GetCourseScene3D() != 0) {
-                CObj_GetEyePosition(GetCourseScene3D(), &eye);
-                CObj_GetInterest(GetCourseScene3D(), &at);
+                GetCourseScene3D()->GetEyePosition(&eye);
+                GetCourseScene3D()->GetInterest(&at);
                 PSVECSubtract(&eye, &at, &dir);
                 PSVECNormalize(&dir, &dir);
             } else {
@@ -692,7 +692,7 @@ extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
     if (g_coinRowCount == 0) goto fail;
     {
         struct clRankLog *log = RankLog_Get();
-        if (log) RankLog_UpdateTechnicalFlag(log, g_coinRowCount);
+        if (log) log->UpdateTechnicalFlag(g_coinRowCount);
     }
     g_coinRows = (Coin *)AllocArray(g_coinRowCount * sizeof(Coin));
     if (!g_coinRows) goto fail;

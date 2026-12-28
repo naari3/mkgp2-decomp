@@ -1078,7 +1078,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
         tracker = 0;
     }
     if (tracker) {
-        TitleStats_IncTotalRaces(tracker, kartSlot);
+        tracker->IncTotalRaces(kartSlot);
     }
     KartAudioChannel_PlaySE(audio.get(), 0x56);
     if (spin == 1) {
@@ -1540,7 +1540,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                 if (this->movement.p->TryJump(1.0f) != 0) {
                     clRankLog *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
-                        TitleStats_IncTotalRaces(t, this->kartSlot);
+                        t->IncTotalRaces(this->kartSlot);
                     }
                     KartAudioChannel_PlaySE(this->audio.p, 0x56);
                     this->driver.p->SetAnimSpin();
@@ -1572,7 +1572,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
                             this->movement->yaw, this->movement->velocity.x, this->movement->velocity.y,
                             this->movement->velocity.z);
         if (this->isPlayer == 1) {
-            TransitionEffect_Start(SINGLETON_INSTANCE(g_screenEffect), 1.2f, SCREENFX_ROULETTE);
+            SINGLETON_INSTANCE(g_screenEffect)->Start(1.2f, SCREENFX_ROULETTE);
         }
         if (this->inWarpZone == 0 && this->isPlayer == 1) {
             KartAudioChannel_PlayVoice(this->audio.get(), 0x12);
@@ -1775,7 +1775,7 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
                     t = 0;
                 }
                 if (t != 0) {
-                    RankLog_OnPlayerDefeated(t, this->kartSlot);
+                    t->OnPlayerDefeated(this->kartSlot);
                 }
                 ItemEffectBus_RegisterBonkPosition(this->driver.p->itemBus, v_pos.x, v_pos.y, v_pos.z);
             }
@@ -2059,7 +2059,7 @@ void clCarObject::EndDrift() {
                 t = 0;
             }
             if (t != 0) {
-                TitleStats_MarkAllCoursesClearedIfDistance(t, this->kartSlot, this->driftTime);
+                t->MarkAllCoursesClearedIfDistance(this->kartSlot, this->driftTime);
             }
         }
     }
@@ -2253,7 +2253,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         stats = 0;
     }
     if (stats != 0) {
-        TitleStats_OnItemBoxHit(stats, kartSlot);
+        stats->OnItemBoxHit(kartSlot);
     }
     if (driver.get()->GetCurrentItemId() >= 0) {
         return 1;
@@ -2263,7 +2263,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
             stats = 0;
         }
         if (stats != 0) {
-            TitleStats_IncCurrentRaceScore(stats, kartSlot, 0);
+            stats->IncCurrentRaceScore(kartSlot, 0);
         }
     }
     RaceVoice_SilenceEntry(GetKartStartSlot(kartSlot));
@@ -2360,7 +2360,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
             if (ItemEffectBus_HasFlag(bus, 0x40ULL) == 1) {
                 stats = rank_log();
                 if (stats != 0 && id < 0x115) {
-                    TitleStats_IncPerfectCount(stats, this->kartSlot, (signed char)ItemClass_GetCategory(id));
+                    stats->IncPerfectCount(this->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
         }
@@ -2368,7 +2368,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
     stats = rank_log();
     if (stats) {
-        RankLog_OnHit(stats, this->kartSlot);
+        stats->OnHit(this->kartSlot);
     }
     switch (this->stateBlock->TryStart(id, itemObj)) {
     case 2:
@@ -2496,7 +2496,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     fresh = 1;
                     rank = SINGLETON_INSTANCE(g_rankLog);
                     if (rank != 0) {
-                        RankLog_OnMatchEnd(rank, this->kartSlot, this->driver.p, victim);
+                        rank->OnMatchEnd(this->kartSlot, this->driver.p, victim);
                     }
                 }
             }
@@ -2612,7 +2612,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        RankLog_OnPlayerVictory(log, this->kartSlot, (signed char)ItemClass_GetCategory(item));
+        log->OnPlayerVictory(this->kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
 }

@@ -1310,14 +1310,14 @@ unsigned char ClSound_GetBgmVolume(void) {
 #include "game/clGame.h"
 void ClSound_UpdateListenerFromCourseCamera(void) {
     if (GetCourseScene3D()) {
-        float *m = CObj_GetViewMatrix_Cached(GetCourseScene3D())[0];
+        float *m = GetCourseScene3D()->GetViewMatrix_Cached()[0];
         s_listenerRight.x = m[0];
         s_listenerRight.y = m[4];
         s_listenerRight.z = m[8];
         s_listenerForward.x = m[2];
         s_listenerForward.y = m[6];
         s_listenerForward.z = m[10];
-        CObj_GetEyePosition(GetCourseScene3D(), &s_listenerPos.pos);
+        GetCourseScene3D()->GetEyePosition(&s_listenerPos.pos);
         s_listenerPos.pos.x += 50.0f * s_listenerForward.x;
         s_listenerPos.pos.y += 50.0f * s_listenerForward.y;
         s_listenerPos.pos.z += 50.0f * s_listenerForward.z;

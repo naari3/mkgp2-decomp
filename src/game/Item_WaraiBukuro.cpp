@@ -116,7 +116,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
     float m0;
     float mag;
 
-    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->target));
+    Mtx_TransposeToMtx44(m, w->target->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&root, m);
     boost = 0;
     bus = w->target->itemBus;
@@ -304,7 +304,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
         }
         if (w->target != 0) {
             Vec kartPos;
-            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+            Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             Vec3_Copy(&w->vel, &self->velocity);
             Item_Stop(self);
@@ -335,7 +335,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
         Vec kartPos;
         w->vel.y += -0.1f;
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
+        Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     }
     switch (self->mode) {

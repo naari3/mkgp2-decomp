@@ -1,5 +1,7 @@
 #ifndef CONTINUE_SCENE_PRIVATE_H
 #define CONTINUE_SCENE_PRIVATE_H
+
+#include "game/types/clRankLog.h"
 #include "game/ItemDisplay.h"
 
 #include "game/ChoicePanel.h"
@@ -50,7 +52,6 @@ extern BackupData g_backupData;
 
 
 void UiSE_CountdownTick(int t);
-void TitleStats_ResetRaceStagingState(clRankLog *log);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
 bool PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);

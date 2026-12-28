@@ -89,7 +89,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
 
-    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, (unsigned int *)&sub->timers[0]);
@@ -269,7 +269,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             if (sub->homing != 0) {
                 Vec kartPos;
                 Mtx44_GetTranslation_RowMajor(&kartPos,
-                                              KartDriver_GetKartRootMtx(sub->homing));
+                                              sub->homing->GetKartRootMtx());
                 Vec relPos = sZeroVec;
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;

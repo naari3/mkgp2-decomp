@@ -924,7 +924,7 @@ extern "C++" void clRankLog::OnItemBoxHit(int slot)
     }
 }
 
-extern "C++" void clRankLog::IncCurrentRaceScore(int slot)
+extern "C++" void clRankLog::IncCurrentRaceScore(int slot, int)
 {
     if (IsLocalSlot(slot) == 1) {
         g_currentRaceScore++;
@@ -955,7 +955,7 @@ extern "C++" void clRankLog::OnOpponentDefeated(int slot, int kind)
     }
 }
 
-extern "C++" void clRankLog::IncPerfectCount(int slot)
+extern "C++" void clRankLog::IncPerfectCount(int slot, int)
 {
     if (IsLocalSlot(slot) == 1) {
         g_perfectCount++;

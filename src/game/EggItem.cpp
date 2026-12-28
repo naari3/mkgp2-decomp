@@ -64,7 +64,7 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
-    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);

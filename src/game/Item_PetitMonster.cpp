@@ -91,7 +91,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     }
-    Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
     Item_EaseScale(self, 5.0f);

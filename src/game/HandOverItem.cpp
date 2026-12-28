@@ -60,7 +60,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
         }
         break;
     case 2: {
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&pos, m);
         switch (self->subStep) {
         case ITEM_STEP_SETUP:

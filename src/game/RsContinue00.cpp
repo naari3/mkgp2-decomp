@@ -190,7 +190,7 @@ void clRsContinueTask::Select() {
             {
                 clRankLog *log = RankLog_Get();
                 if (log) {
-                    TitleStats_ResetRaceStagingState(log);
+                    log->ResetRaceStagingState();
                 }
             }
         }
@@ -207,7 +207,7 @@ void clRsContinueTask::Select() {
         {
             clRankLog *log = RankLog_Get();
             if (log) {
-                TitleStats_ResetRaceStagingState(log);
+                log->ResetRaceStagingState();
             }
         }
     }
@@ -248,7 +248,7 @@ confirmed:
         clRankLog *log = RankLog_Get();
         if (log) {
             log->OnRoundComplete();
-            TitleStats_ResetRaceStagingState(log);
+            log->ResetRaceStagingState();
         }
     }
     ItemDisplay_GetOrCreate()->Hide();
@@ -419,7 +419,7 @@ void clRsContinue00::Update() {
             clRankLog *log = RankLog_Get();
             if (log) {
                 if (g_continueChosen == 1) {
-                    TitleStats_ResetRaceStagingState(log);
+                    log->ResetRaceStagingState();
                 } else {
                     log->Reset();
                 }
