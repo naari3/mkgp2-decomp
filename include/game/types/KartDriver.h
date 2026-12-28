@@ -246,6 +246,13 @@ struct KartDriver {
     int QueryEffectStateFromIse();
     int GetHitFaceVariant();
     void RecordItemHit(int resource, int value);
+    void TickStage(float hit, float rearm);
+    void BodyPosition(struct Vec *pos);
+    void FindSpecialJoints(int characterId, int mode);
+    void FindModelJoints(int characterId);
+    void BlendRoots(struct HSD_JObj *to);
+    void StepLoop();
+    void StepTransition();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */
