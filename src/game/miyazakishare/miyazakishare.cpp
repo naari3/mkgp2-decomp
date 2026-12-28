@@ -604,8 +604,6 @@ typedef struct HSD_TExp HSD_TExp;
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
 #include "game/DObjNav.h"
-extern "C" void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
-
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 extern "C" {
 

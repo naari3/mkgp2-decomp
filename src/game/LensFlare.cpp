@@ -35,8 +35,6 @@ void __assert(char *, int, char *);
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-/* miyazakishare.cpp's */
-void MObj_SetRenderModeFlags(struct HSD_MObj *mobj, unsigned int flags);
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);

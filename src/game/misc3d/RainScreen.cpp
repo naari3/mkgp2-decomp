@@ -31,8 +31,6 @@ RainLayer g_rainScreenParams[2] = {
 
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
-/* miyazakishare.cpp's; it takes its own FlagObj view of the material object */
-void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 }
 
 #include "game/DObjNav.h"
