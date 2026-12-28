@@ -126,6 +126,11 @@ DigitPanel::DigitPanel(int layer_)
     SpriteHandle_SetActiveFlag(sprites[0], 0);
 }
 
+/* A time readout (m'ss"mmm): the digits slide in one after another during the
+ * countdown, pop at "GO" and slide out the same way. Sprite 0 (the tens of
+ * minutes) is never shown; in time attack's variant 1 the thousandths side
+ * is drawn at 0.7. Bug: the slide-out hides only sprites 0-3 and leaves the
+ * other six active where the slide left them. */
 void DigitPanel::Update() {
     switch (state) {
     case STATE_WAIT:
