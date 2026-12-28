@@ -145,12 +145,6 @@ inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from
 inline float RankingPlacement::RankingPlacementY() const { return y; }
 inline float RankingPlacement::RankingPlacementZ() const { return z; }
 
-static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
-    for (; node != end; ++node) {
-        (*node)->Tick();
-    }
-}
-
 static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
     Mtx scale, rotate, translate;
     self->value = self->from * (1.0f - self->time) + self->to * self->time;
@@ -438,7 +432,9 @@ int clFlowBtPlease::Update() {
         }
     }
     RankingFlowIter it = list.begin();
-    TickNodes(it, list.end());
+    for (; it != list.end(); ++it) {
+        (*it)->Tick();
+    }
     if (phase == PHASE_WAIT_SYNC) {
         if (delay-- > 0) {
             return -1;
