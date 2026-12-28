@@ -24,7 +24,7 @@ void Item_Tick_Magnet(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x94);
         Item_ShowFadingIn(self);
-        w->fx = DrawEffect_SpawnDirect((DrawEffectCallback)TripleBladeRing_Update);
+        w->fx = DrawEffect_SpawnDirect(TripleBladeRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);
@@ -40,9 +40,9 @@ void Item_Tick_Magnet(ItemObject *self)
         Item_HideDuringCoinJump(self, w->driver);
         if (w->fx) {
             if (self->sprite.animated) {
-                TripleBladeRing_SetWorldYaw((struct TripleBladeRing *)w->fx, self->sprite.matrix, self->sprite.alpha);
+                TripleBladeRing_FollowItem(w->fx, self->sprite.matrix, self->sprite.alpha);
             } else {
-                TripleBladeRing_SetWorldYaw((struct TripleBladeRing *)w->fx, self->sprite.matrix, 0.0f);
+                TripleBladeRing_FollowItem(w->fx, self->sprite.matrix, 0.0f);
             }
         }
         if (w->launch) {

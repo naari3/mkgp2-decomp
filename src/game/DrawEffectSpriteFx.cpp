@@ -29,7 +29,6 @@
 #include "game/types/Vec2.h"
 #include "game/types/Int4.h"
 #include "game/DrawEffectSpriteFx.h"
-#include "game/TripleBladeRing.h"
 #include "game/MathLib.h"
 #include "game/SpriteHandle.h"
 #include <dolphin/gx.h>
@@ -575,91 +574,82 @@ void ParticleBurst_Draw(DrawEffect *self) {
     }
 }
 
-/*
- * TripleBladeRing_Update (0x800B4094 size:0xD0) - matched 100%
- *
- * Per-frame update. First-frame init: spawns the two child draw-effect
- * actors from factory DrawEffect_NoopUpdate, binds sub-effect resources 0x90/0x91,
- * clears their +0x28 flags, seeds masterPhase and installs
- * TripleBladeRing_DrawCb as the draw callback. On termination flag:
- * frees both children then self.
- *
- * Notes:
- * - initFlag/termFlag are signed char (lbz + extsb. tests).
- * - 0.0f must stay `extern const float`: the scheduler hoists
- *   the lfs above the two u8 stores only when the load is const
- *   (type-based aliasing blocks the motion otherwise).
- */
-void TripleBladeRing_Update(TripleBladeRing *self)
+/* The rotating six-blade ring that follows the magnet item
+ * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
+ * work area is a TripleBladeRingWork (DrawEffect::ring). */
+void TripleBladeRing_Draw(DrawEffect *self);
+void TripleBladeRing_DrawCb(DrawEffect *self);
+
+/* The ring's per-frame callback. On the first frame it spawns the two
+ * blade effects (models 0x90 and 0x91, hidden; Draw shows them itself)
+ * and installs TripleBladeRing_DrawCb; once the owner sets finished it
+ * frees them and itself. */
+void TripleBladeRing_Update(DrawEffect *self)
 {
-    if (self->initFlag == 0) {
-        self->fx.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->fx.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        VfxSlot_BindResource(&self->fx.slotA->slot, 0x90);
-        VfxSlot_BindResource(&self->fx.slotB->slot, 0x91);
-        self->fx.slotA->slot.visible = 0;
-        self->fx.slotB->slot.visible = 0;
-        self->fx.masterPhase = 0.0f;
-        self->drawFn = TripleBladeRing_DrawCb;
-        self->drawArg = self;
-        self->initFlag = self->initFlag + 1;
+    if (self->state == 0) {
+        self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        VfxSlot_BindResource(&self->ring.slotA->slot, 0x90);
+        VfxSlot_BindResource(&self->ring.slotB->slot, 0x91);
+        self->ring.slotA->slot.visible = 0;
+        self->ring.slotB->slot.visible = 0;
+        self->ring.masterPhase = 0.0f;
+        self->slot.draw = (void (*)(VfxSlot *))TripleBladeRing_DrawCb;
+        self->slot.drawArg = self;
+        self->state = self->state + 1;
     }
-    if (self->termFlag != 0) {
-        DrawEffect_Free(self->fx.slotA);
-        DrawEffect_Free(self->fx.slotB);
-        DrawEffect_Free((DrawEffect *)self);  /* the ring is a DrawEffect entry; its members from 0xD4 are its own */
+    if (self->finished != 0) {
+        DrawEffect_Free(self->ring.slotA);
+        DrawEffect_Free(self->ring.slotB);
+        DrawEffect_Free(self);
     }
 }
 
-/*
- * TripleBladeRing_SetWorldYaw (0x800B3ED4 size:0x1C0)
- *
- * Per-frame pose setter: copies the kart world matrix into self->fx.mtx,
- * stores the yaw, derives the world position, and advances the master
- * phase + sin phase + 3 staggered per-arm blade phases (wrap-normalize
- * against sdata2 limits, staggers from rodata (g_tripleBladeRingStagger)).
+/* Called by the magnet item each frame: copies the item's matrix, takes
+ * the item's alpha for the blades, puts the ring at the item and advances
+ * the master phase, the sin phase and the three staggered arm phases.
  *
  * The master phase is advanced with `++`: written `+= 1.0f` the 1.0 and
  * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
  * be worked around with `#pragma opt_common_subs off`.
  */
-void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, float worldMtx[3][4], float yaw)
+void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha)
 {
     int i;
 
     if (self != 0) {
-        Mtx_TransposeToMtx44((float (*)[4])self->fx.mtx, worldMtx);
-        self->angle = yaw;
-        Mtx44_GetTranslation_ColMajor(&self->pos, (float (*)[4])self->fx.mtx);
+        Mtx_TransposeToMtx44((float (*)[4])self->ring.mtx, itemMtx);
+        self->slot.alpha = alpha;
+        Mtx44_GetTranslation_ColMajor(&self->pos, (float (*)[4])self->ring.mtx);
 
-        self->fx.masterPhase++;
-        if (90.0f < self->fx.masterPhase) {
-            self->fx.masterPhase -= 90.0f;
+        self->ring.masterPhase++;
+        if (90.0f < self->ring.masterPhase) {
+            self->ring.masterPhase -= 90.0f;
         }
 
-        self->fx.phaseSin = self->fx.masterPhase;
-        while (30.0f < self->fx.phaseSin) {
-            self->fx.phaseSin -= 30.0f;
+        self->ring.phaseSin = self->ring.masterPhase;
+        while (30.0f < self->ring.phaseSin) {
+            self->ring.phaseSin -= 30.0f;
         }
-        self->fx.phaseSin = self->fx.phaseSin / 30.0f;
-        self->fx.phaseSin = (float)sin(6.283184f * self->fx.phaseSin);
+        self->ring.phaseSin = self->ring.phaseSin / 30.0f;
+        self->ring.phaseSin = (float)sin(6.283184f * self->ring.phaseSin);
 
         {
             float stag[3] = {0.0f, 15.0f, 30.0f};
 
             for (i = 0; i < 3; ++i) {
-                self->fx.phases[i] = self->fx.masterPhase + stag[i];
-                while (45.0f < self->fx.phases[i]) {
-                    self->fx.phases[i] -= 45.0f;
+                self->ring.phases[i] = self->ring.masterPhase + stag[i];
+                while (45.0f < self->ring.phases[i]) {
+                    self->ring.phases[i] -= 45.0f;
                 }
-                self->fx.phases[i] = self->fx.phases[i] / 45.0f;
-                self->fx.phases[i] = 1.5f * (1.0f - self->fx.phases[i]);
+                self->ring.phases[i] = self->ring.phases[i] / 45.0f;
+                self->ring.phases[i] = 1.5f * (1.0f - self->ring.phases[i]);
             }
         }
     }
 }
 
-void TripleBladeRing_DrawCb(TripleBladeRing *self)
+void TripleBladeRing_DrawCb(DrawEffect *self)
 {
     Vec pos;
     Vec tmp;
@@ -696,21 +686,21 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
  *   r30, r29, r28); m must be declared before xf for the stack layout
  *   (later decl = lower address).
  */
-void TripleBladeRing_Draw(TripleBladeRing *self)
+void TripleBladeRing_Draw(DrawEffect *self)
 {
     float m[4][4];
     float xf[3][4];
-    TripleBladeRingFx *fx;
+    TripleBladeRingWork *fx;
     int i;
     struct cLNormal3DWrap_Slot *slot;
     float scale;
     DrawEffect *actor;
 
-    actor = self->fx.slotB;
-    fx = &self->fx;
+    actor = self->ring.slotB;
+    fx = &self->ring;
     if (actor != 0) {
         slot = actor->slot.slot;
-        slot->SetColor(1.0f, 1.0f, 1.0f, self->angle);
+        slot->SetColor(1.0f, 1.0f, 1.0f, self->slot.alpha);
         for (i = 0; i < 3; i++) {
             scale = 0.4f * fx->phases[i];
             Matrix4_Identity(m);
