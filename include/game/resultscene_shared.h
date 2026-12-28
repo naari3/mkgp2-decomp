@@ -680,7 +680,7 @@ static inline void Fade_Next(ResultFade *f) {
     f->a.colors[2] = -0x100;
     f->a.colors[3] = -0x100;
     if (f->step >= 13) {
-        f->a.resId = 0x1ecd;
+        f->a.resId = RES_BLANK;
     } else {
         f->a.resId = f->step++ + g_resultFrameAnimBase[f->half];
     }

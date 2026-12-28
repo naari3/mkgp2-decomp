@@ -36,7 +36,7 @@ struct clCardPrinterChecker : clInterface {
     clCardPrinterChecker() : step(__ptmf_null), result(0), selected(0), frames(0), leftX(0.0f), rightX(32.0f), y(32.0f), choice(-1), job(new PrintState) { leftX=176.0f; rightX=464.0f; y=224.0f; }
     void DrawLeftChoice() {
         ResCtrl rc;
-        rc.resId = 0x891 + (frames >> 4) % 5;
+        rc.resId = RES_SEL_BLUE_DISC_0 + (frames >> 4) % 5;
         rc.Show(leftX, y, 1.0f);
         rc.DrawOnce(0);
     }
@@ -218,7 +218,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         }
         DrawLeftChoice();
         { ResCtrl right;
-        right.resId=0x896+(frames>>4)%4;
+        right.resId=RES_SEL_RED_BUTTON_0+(frames>>4)%4;
         right.Show(rightX,y,1.0f);
         right.DrawOnce(0); }
         break;
