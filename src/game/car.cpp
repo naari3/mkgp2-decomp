@@ -201,7 +201,7 @@ struct ItemEffectTable {
     float intensity10;                 /* 0x10 */
     int hitGuardFrames;                /* 0x14: counts down; no item hits the kart while it is above 0 */
     int effectItemId;                  /* 0x18: the item whose effect runs, -1 once both lanes end */
-    int wheelWobbleFrames;             /* 0x1c: item bus flag 0x8: every 21 frames the wheels grow or shrink at random */
+    int wheelWobbleFrames;             /* 0x1c: ITEMFX_DEKATIBI_TIYA: every 21 frames the wheels grow or shrink at random */
     float squashPhase;                 /* 0x20: flag 1<<44: 0..1 over 120 frames, squashes the kart model */
     float landingSeTimer;              /* 0x24: flag 1<<49: seconds since the last landing boost SE */
     ItemEffectLane lanes[2];           /* 0x28 */
