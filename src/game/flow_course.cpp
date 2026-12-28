@@ -860,7 +860,7 @@ int clFlowCourse::Update() {
         float pageX;
         UpdateRemoteIcons(this, pageX);
         if (this->banner) {
-            CourseBanner_Update(this->banner);
+            this->banner->Update();
         }
     }
     return -1;

@@ -4998,3 +4998,9 @@ table set: 1 after a lost race (clResultType00, clCSSceneAccolade).
 |---|---|---|
 | 0x801DC868 | `GetTableVariant` | `AI_GetLapBonusSet` |
 | 0x801DC870 | `SetTableVariant` | `AI_SetLapBonusSet` |
+
+## 2026-12-28 07:00Z: CourseBanner::Update (lane 3)
+
+| Address | Old | New |
+|---|---|---|
+| 0x801D1684 | `CourseBanner_Update` | `Update__12CourseBannerFv` |

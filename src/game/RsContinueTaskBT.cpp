@@ -407,7 +407,7 @@ void clRsContinueTaskBT::Update() {
         }
     }
     counter->Update();
-    CourseBanner_Update(panel.get());
+    panel->Update();
 }
 
 void clRsContinueTaskBT::Draw() {
