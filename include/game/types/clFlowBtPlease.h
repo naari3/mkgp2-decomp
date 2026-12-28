@@ -26,6 +26,10 @@ public:
     clCamera *world;
     LObjList *lights;
     int count, delay, timer;
+    enum Phase {
+        PHASE_WAIT_SYNC = 0,  /* until every linked cabinet reaches this step */
+        PHASE_FADE_OUT = 1    /* the fade, then FLOW_FINISHED after 30 frames */
+    };
     unsigned char phase;
 };
 
