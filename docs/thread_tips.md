@@ -15041,18 +15041,24 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
   QuadFrame's QuadVector (its function has no ~Vec3c in the exception
   table), OrthoVec, clMrrDisp2's RivalVector (its copies go through more
   float registers, 32 forms tried).
-- `Matrix44` (types/Matrix44.h): Identity (nested loops), Init (one loop over
-  16), Set, Scale, SetTranslation, SetRotationX/Y, RotateX/Y, operator*=,
-  Transform. Three details carry the match: operator*= declares `row` and
-  `column` before its output pointer and calls RowTimesColumn; SetRotationY
-  takes `cos` where SetRotationX takes `cosf`; Transform reads x, y, z first.
-  Gone: EnemyRunMatrix, WallCollisionMatrix, PhysicsGroundMatrix, Mtx44f,
-  DriveMtx, CollisionMatrix, Mtx44S, HitMtx44, PieReturnMatrix, CmuMtx, most of Matrix44Inline.h.
-- Still separate: two products in clEnemyThink::Update (KCMatrix::multiply;
-  the class is otherwise a Matrix44), KartMovement's MultiplyOrientation (the
-  row pointer starts at the kart, not at the member), Mtx44Concat in
-  CarBodyDamage. playcamera's rotations use Init, not Identity, in front of
-  the same steps as SetRotationX/Y and keep them written out.
+- `Matrix44` (types/Matrix44.h): Identity, Set, SetScale, Scale, Translate,
+  SetTranslation, SetRotationX/Y/Z, RotateX/Y/Z, Rotate, SetRotation (from a
+  Quatc), SetTransposed, operator*=, Transform, TransformPoint. One form of
+  each serves every user (14:15Z; earlier versions of this note listed a
+  second product, a second Identity called Init and hand-written rotations):
+  operator*= is the plain index form, `value += a[i][k] * b[k][j]`, with no
+  row pointer; the rotations take cosf. Matrix44Inline.h, KartMatrix.h,
+  Quatc.h and Mtx44S.h are gone, and so are EnemyRunMatrix,
+  WallCollisionMatrix, PhysicsGroundMatrix, Mtx44f, DriveMtx, CollisionMatrix,
+  Mtx44S, HitMtx44, PieReturnMatrix, CmuMtx, KCMatrix.
+- A pointer that comes from an inline getter is coloured differently from the
+  same pointer read as a member, because its local gets a later number. Two
+  registers swapped in a long function: try the getter. That is how
+  KartDriver::GetItemBus() was found (KartVisual, car, CoinSystem,
+  clEnemyThink all want it).
+- Still written out: the quaternion to matrix steps in KartMovement::ApplyYaw
+  (62 lines differ at best with SetRotation) and in CarBodyDamage's
+  ItemEffectImpact_TryArmInit (f29/f30/f31 rotate).
 - The out-of-line functions behind KartMovement.cpp are these members:
   0x8019E9C0 Vec3c::Cross, 0x8019EA08 Length, 0x8019EA8C Normalize,
   0x8019EB9C Matrix44::TransformPoint, 0x8019EC18 RotateY. PhysicsStep calls
