@@ -15135,3 +15135,13 @@ one inline function and build. What decided whether it matched:
 - Not matched in any form tried: Draw2D's clock digits, the card reader status
   of clTestMode, the end of the demo scenes' Update, the child slots of
   DrawEffectFollowFx, KartDriver's steering wheel blocks.
+## Naming numbered steps with enums (12-28 15:55Z, lane 2)
+
+- A `case N:` label, `state = N;` and `state == N` take an enum constant
+  without any change to the code. A conditional expression whose two
+  operands are enum constants does not: in csSceneCoinMilage's StateLines,
+  `sub = hasPerfect == 1 ? LINES_PERFECT : LINES_BONUS1;` changed the
+  function (97.7 %), so those two choices keep their numbers.
+- Name only the steps whose code says what they do (a sub scene it creates,
+  the text it draws, a fade in or out). The rest keep their numbers. For
+  example, MenuFactoryId names the menuFactory steps that make a sub scene.
