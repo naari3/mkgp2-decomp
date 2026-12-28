@@ -103,6 +103,9 @@ void clCoinDisp::SetCoins(int v) {
     coins = v;
 }
 
+/* The coin counter: slides in during the countdown, pops at "GO", slides
+ * out when hideTimer runs out (and frees its pictures). The speedometer
+ * follows its slide and zoom. */
 void clCoinDisp::Update() {
     switch (state) {
     case STATE_WAIT:

@@ -297,6 +297,9 @@ void AddChallengeCoins(void) {
 
 void CheckEarnedCoinMilestones(PlayerData *playerData) { CheckCoinMilestones(playerData, g_earnedCoins); }
 
+/* Walks the coin mileage from the card's value up to value + add and, for
+ * each item milestone passed, gives the card an item for the character.
+ * The items given are listed in g_coinMilestoneRewards, ended by -1. */
 void CheckCoinMilestones(PlayerData *playerData, int add) {
     int i;
     int count;
