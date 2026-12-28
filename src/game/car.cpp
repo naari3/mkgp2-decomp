@@ -1553,34 +1553,34 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     if (this->drifting == 1) {
         unsigned char flag;
-        Vec3c v_vb; /* sp+0x3c */
+        Vec3c forward; /* sp+0x3c */
         flag = 0;
         this->driftTime += 0.016666668f;
         {
             KartMovement *mv2 = this->movement.get();
-            v_vb.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
+            forward.Set(mv2->orientation.m[2][0], mv2->orientation.m[2][1], mv2->orientation.m[2][2]);
             if (mv2->response >= 0.2f) {
                 flag = 1;
             } else {
-                Vec3c v_na; /* sp+0x30 */
-                Vec3c v_nb; /* sp+0x24 */
-                v_na.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
-                v_na.y = 0.0f;
-                v_na.Normalize();
-                PfsVecCopy(&v_nb, &v_vb);
-                v_nb.y = 0.0f;
-                v_nb.Normalize();
-                PfsVecCross(&v_na, &v_nb, &v_na);
-                if (fabsf(v_na.z + (v_na.x + v_na.y)) < 0.17453292f) {
+                Vec3c velDir; /* sp+0x30 */
+                Vec3c forwardDir; /* sp+0x24 */
+                velDir.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
+                velDir.y = 0.0f;
+                velDir.Normalize();
+                PfsVecCopy(&forwardDir, &forward);
+                forwardDir.y = 0.0f;
+                forwardDir.Normalize();
+                PfsVecCross(&velDir, &forwardDir, &velDir);
+                if (fabsf(velDir.z + (velDir.x + velDir.y)) < 0.17453292f) {
                     flag = 1;
                 }
             }
         }
         if (flag == 1) {
             if (this->boost->CheckDriftShake(this->driftTime) == 1) {
-                int t2 = (int)(12.0f * this->driftTime + 8.0f);
+                int shakeFrames = (int)(12.0f * this->driftTime + 8.0f);
                 if (this->isPlayer != 0) {
-                    StrPcb_GetInstance()->StartShake(t2, 3, -1.0f);
+                    StrPcb_GetInstance()->StartShake(shakeFrames, 3, -1.0f);
                 }
             }
             this->EndDrift();
