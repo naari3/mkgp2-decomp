@@ -1,6 +1,6 @@
 /*
- * 0x801D7920..0x801D878C: clFlowKart, the character select step of the
- * menu flow: the 3D kart of the selected character, its stats by
+ * 0x801D7920..0x801D878C: clFlowKart, the kart select step of the menu
+ * flow: the chosen character's normal or original kart in 3D, its stats by
  * enhancement level (g_kartSelectStatTable), its weight class and the
  * coin mileage of its enhancements.
  * The class's methods, tables and compiler-made RTTI are all here; the
@@ -126,7 +126,7 @@ clFlowKart::clFlowKart() {
     drivers[0] = 0;
     drivers[1] = 0;
     scene = new clCamera("cone.dat");
-    model = new LObjList("cone.dat", 0);
+    lights = new LObjList("cone.dat", 0);
     initialScale = 20.0f;
     z = 50.0f;
     sprites[0] = 0;
@@ -182,7 +182,7 @@ clFlowKart::~clFlowKart() {
     delete drivers[0];
     delete drivers[1];
     delete scene;
-    delete model;
+    delete lights;
     delete sprites[3];
     delete sprites[4];
     delete sprites[5];
@@ -307,7 +307,7 @@ void clFlowKart::Draw() {
     if (scene != 0) {
         SetCourseScene3D(scene);
         if (scene->Ready()) {
-            model->ApplyForCObj();
+            lights->ApplyForCObj();
             scene->DebugFlush();
             if (drivers[selection] != 0) {
                 drivers[selection]->RenderTimed(KART_RENDER_ALL, 1);
@@ -418,8 +418,8 @@ void clFlowKart::SetupDrivers(int character) {
     PSMTXRotRad(rotation, 'y', 5.5850534f);
     PSMTXConcat(rotation, this->matrix, this->matrix);
     PSMTXConcat(translation, this->matrix, this->matrix);
-    this->drivers[0] = new KartDriver(6, character, this->matrix, 0, 0, 0);
-    this->drivers[1] = new KartDriver(6, character, this->matrix, 0, 0, 2);
+    this->drivers[0] = new KartDriver(6, character, this->matrix, 0, 0, KART_NORMAL);
+    this->drivers[1] = new KartDriver(6, character, this->matrix, 0, 0, KART_ORIGINAL);
     if (this->drivers[0]) {
         this->drivers[0]->ItemStateMachine_Timed(0, 0.0f, 0.0f);
     }
