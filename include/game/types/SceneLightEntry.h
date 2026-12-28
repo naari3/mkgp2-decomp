@@ -45,6 +45,8 @@ typedef struct SceneLightEntry {
     unsigned char pad_6C[0x18];
     SceneLightEntry(); /* TransparentDraw.cpp */
     ~SceneLightEntry();
+
+    int Init(BuiltinLightDesc *desc);
 } SceneLightEntry;
 
 #endif /* GAME_TYPES_SCENELIGHTENTRY_H */

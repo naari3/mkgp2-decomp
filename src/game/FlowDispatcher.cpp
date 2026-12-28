@@ -41,8 +41,6 @@ extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/clJobRunner.h"
 #include "dolphin/gx/GXManage.h"
-void Flow_TransitionTo(FlowDispatcher *, int);
-void DebugOverlay_Dispatch(FlowDispatcher *);
 unsigned char ServiceButton_Handler(void);
 struct InputManager;
 #include "game/WrapInRange.h"
@@ -103,7 +101,7 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
 }
 
 /* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
- * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
+ * FlowDispatcher::MainLoop); FlowDispatcher::MainLoop's cleanup actions reference it, so its one
  * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
 extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
@@ -119,11 +117,10 @@ extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int sta
  * overlays. It leaves for test mode on the service button; on a link or
  * steering board error it shows the error until TEST is pressed. Then
  * Game_Shutdown. */
-extern "C" void MainGameLoop(FlowDispatcher *self)
-{
+void FlowDispatcher::MainLoop() {
     unsigned char error = 0;
     while (!error) {
-        DebugOverlay_Dispatch(self);
+        DrawDebugOverlay();
         MetricsTable_ResetAll();
         CardPrint_TickResults();
         {
@@ -131,22 +128,22 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             Frame_Begin();
             {
                 ScopedTimer draw(METRIC_DRAW);
-                Scene_Draw(self->current);
+                Scene_Draw(current);
                 SpriteHandlePool_GC();
-                if (!self) DebugPrintf("draw after 0\n");
+                if (!this) DebugPrintf("draw after 0\n");
             }
             Frame_PostDraw_BackupBuffer();
             {
                 ScopedTimer update(METRIC_NOWJOB);
-                int next = Scene_Update(self->current);
-                if (!self) DebugPrintf("run after 0\n");
+                int next = Scene_Update(current);
+                if (!this) DebugPrintf("run after 0\n");
                 if (next != FLOWJUMP_STAY) {
                     if (next == FLOWJUMP_END) {
                         DebugPrintf("end of application\n");
                         break;
                     }
                     GXDrawDone();
-                    Flow_TransitionTo(self, next);
+                    TransitionTo(next);
                 }
             }
             Timer_Decrement();
@@ -170,7 +167,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 int change = 0;
                 if (input->IsPressed(0x40) == 1) change = -1;
                 else if (input->IsPressed(0x80) == 1) change = 1;
-                self->overlay = WrapInRange(self->overlay + change, 0, 13);
+                overlay = WrapInRange(overlay + change, 0, 13);
             }
         }
         StrPcb *pcb = StrPcb_GetInstance();
@@ -223,36 +220,35 @@ FlowDispatcher::~FlowDispatcher()
  * timers), 7 heap use, 9 the main bars with their sum, 10 sound events,
  * 11 the PCB link, 12 the local kart's physics, 13 the build stamp and the
  * card's plays left. */
-extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
-{
+void FlowDispatcher::DrawDebugOverlay() {
     float frame;
     float update;
     float draw;
     float other;
     long total, used, count;
-    switch (self->overlay) {
+    switch (overlay) {
     case 1:
         frame = MetricsTable_Get(METRIC_SYSTEM);
         update = MetricsTable_Get(METRIC_NOWJOB);
         draw = MetricsTable_Get(METRIC_DRAW);
         other = MetricsTable_Get(METRIC_BACKUPBUFFER);
-        ++self->frames;
-        self->total[0] += update;
-        self->total[1] += draw;
-        self->total[2] += frame - (update + draw);
-        OverlayText(1, 0, 2, "JOB    ave  %f", self->average[0]);
-        OverlayText(1, 0, 3, "DRAW   ave  %f", self->average[1]);
-        OverlayText(1, 0, 4, "RENDER ave  %f", self->average[2]);
+        ++frames;
+        this->total[0] += update;
+        this->total[1] += draw;
+        this->total[2] += frame - (update + draw);
+        OverlayText(1, 0, 2, "JOB    ave  %f", average[0]);
+        OverlayText(1, 0, 3, "DRAW   ave  %f", average[1]);
+        OverlayText(1, 0, 4, "RENDER ave  %f", average[2]);
         OverlayText(1, 0, 5, "SYNC        %f", other);
         OverlayText(1, 0, 6, "ALL         %f", frame);
-        if (self->frames >= 60) {
-            self->average[0] = self->total[0] / self->frames;
-            self->average[1] = self->total[1] / self->frames;
-            self->average[2] = self->total[2] / self->frames;
-            self->frames = 0;
-            self->total[0] = 0.0f;
-            self->total[1] = 0.0f;
-            self->total[2] = 0.0f;
+        if (frames >= 60) {
+            average[0] = this->total[0] / frames;
+            average[1] = this->total[1] / frames;
+            average[2] = this->total[2] / frames;
+            frames = 0;
+            this->total[0] = 0.0f;
+            this->total[1] = 0.0f;
+            this->total[2] = 0.0f;
         }
         break;
     case 2:
@@ -352,43 +348,42 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 /* Leaves the current scene (freeing its sprites and cleanup list) and
  * starts flow entry index, the next entry with a scene, or the debug menu
  * (enum FlowJump), printing the heap use around its construction. */
-extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
-{
-    if (self->currentIndex != FLOWJUMP_MENU) {
-        if (self->current) {
-            delete self->current;
+void FlowDispatcher::TransitionTo(int index) {
+    if (currentIndex != FLOWJUMP_MENU) {
+        if (current) {
+            delete current;
         }
     }
     SpriteHandlePool_GC();
     SpriteHandle_ResetAll();
     SceneFlow_DefaultGetZero(-2);
     SceneFlow_InitCleanupList();
-    ++self->cleanupTag;
-    SceneFlow_SetCleanupTag(self->cleanupTag);
+    ++cleanupTag;
+    SceneFlow_SetCleanupTag(cleanupTag);
     if (index == FLOWJUMP_MENU) {
         DebugPrintf("return main menu\n");
-        self->currentIndex = FLOWJUMP_MENU;
-        self->current = self->menu;
+        currentIndex = FLOWJUMP_MENU;
+        current = this->menu;
     } else {
         if (index == FLOWJUMP_NEXT) {
-            int next = self->currentIndex + 1;
-            int count = self->count;
-            const FlowEntry *entries = self->entries;
+            int next = currentIndex + 1;
+            int count = this->count;
+            const FlowEntry *entries = this->entries;
             for (;;) {
                 next %= count;
                 if (entries[next].create) {
-                    self->currentIndex = next;
+                    currentIndex = next;
                     break;
                 }
                 ++next;
             }
         } else {
-            self->currentIndex = index;
+            currentIndex = index;
         }
         DebugPrintf("--- construct before ---\n");
         int size = HeapStats_DumpForTag(g_emptyLabel, 0);
-        DebugPrintf(self->entries[self->currentIndex].name);
-        self->current = self->entries[self->currentIndex].create();
+        DebugPrintf(this->entries[currentIndex].name);
+        current = this->entries[currentIndex].create();
         DebugPrintf("--- construct after ---\n");
         HeapStats_DumpForTag(g_emptyLabel, size);
     }

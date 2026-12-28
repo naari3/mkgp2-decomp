@@ -4,8 +4,8 @@
 /* The item button lamps in StrPcb::status (SetStatusBits lights one only
  * where the backup's panel settings have that button). */
 enum StrPcbLamp {
-    STRPCB_LAMP_BLUE = 0x04, /* g_backupData.panel.itemButtonBlue */
-    STRPCB_LAMP_RED = 0x08   /* g_backupData.panel.itemButtonRed */
+    STRPCB_LAMP_BLUE = 0x04, /* the ITEM button (g_backupData.panel.itemButtonBlue) */
+    STRPCB_LAMP_RED = 0x08   /* the CANCEL button (g_backupData.panel.itemButtonRed) */
 };
 
 /* StrPcb: the steering wheel board (force feedback), driven over the serial

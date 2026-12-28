@@ -16,6 +16,8 @@ typedef struct BiribiriObstacles {
     BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     unsigned char CheckHit(Vec *pos);
     void DrawObstacles();
+
+    void Update();
 } BiribiriObstacles;
 #include "game/types/HSD_ClassInfo.h"
 /* The course light (HSD_LObj), seen as its class pointer and reference count. */

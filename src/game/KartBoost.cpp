@@ -57,8 +57,7 @@ void KartBoost::Apply(int level, float duration) {
     }
 }
 
-unsigned char KartBoost_CheckDriftShake(KartBoost *boost, float driftTime)
-{
+unsigned char KartBoost::CheckDriftShake(float driftTime) {
     return 0;
 }
 

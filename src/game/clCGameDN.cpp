@@ -979,7 +979,7 @@ void clCGameDN::HandlePhysics() {
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
+        goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     mtx = car->GetDriver()->GetKartRootMtx();
     {

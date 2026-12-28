@@ -6,7 +6,7 @@
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
 #include "game/types/MtxTypes.h"
-#include "game/WarpZoneQuery.h"
+#include "game/WarpDashMgr.h"
 #include "game/GameIds.h"
 #include "game/MathLib.h"
 #include "game/voice/RaceVoice.h"
@@ -1636,11 +1636,11 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
         return 0;
     }
     manager = WarpDashMgr_GetInstance(0);
-    if (WarpZone_FindContaining(manager, item->position.x, item->position.y,
+    if (manager->FindWarpZone(item->position.x, item->position.y,
         item->position.z) != -1) {
         return 0;
     }
-    if (WarpZone_FindContainingOBB(manager, item->position.x, item->position.y,
+    if (manager->FindDashZone(item->position.x, item->position.y,
         item->position.z) != -1) {
         return 0;
     }
@@ -1678,11 +1678,11 @@ int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, floa
     float minimumY;
     if (item != 0) {
         manager = WarpDashMgr_GetInstance(0);
-        if (WarpZone_FindContaining(manager, item->position.x, item->position.y,
+        if (manager->FindWarpZone(item->position.x, item->position.y,
             item->position.z) != -1) {
             return 0;
         }
-        if (WarpZone_FindContainingOBB(manager, item->position.x, item->position.y,
+        if (manager->FindDashZone(item->position.x, item->position.y,
             item->position.z) != -1) {
             return 0;
         }
@@ -1723,11 +1723,11 @@ float gravity)
     float inverseLength;
     if (item != 0) {
         manager = WarpDashMgr_GetInstance(0);
-        if (WarpZone_FindContaining(manager, item->position.x, item->position.y,
+        if (manager->FindWarpZone(item->position.x, item->position.y,
             item->position.z) != -1) {
             return 0;
         }
-        if (WarpZone_FindContainingOBB(manager, item->position.x, item->position.y,
+        if (manager->FindDashZone(item->position.x, item->position.y,
             item->position.z) != -1) {
             return 0;
         }

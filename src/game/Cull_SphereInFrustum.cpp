@@ -21,6 +21,8 @@ struct OccluderShape {
     Vec pts[4];
     float zmax;
     FrustumPlane planes[5];
+
+    unsigned char ProjectToView();
 };
 struct Occluder {
     Occluder *next;
@@ -43,7 +45,6 @@ Vec g_cullViewCenter;
 struct HSD_JObj;
 struct HSD_PObj;
 unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
-unsigned char Occluder_ProjectToView(OccluderShape *s);
 
 }
 
@@ -132,47 +133,46 @@ inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
 
 /* The view-space frustum of a camera with vertical field of view fovy
  * (radians): the clip distances and the four side planes through the eye. */
-extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, float znear, float zfar)
-{
+void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
     Vec origin;
     Vec b;
     Vec c;
-    if (frustum != 0) {
-        frustum->nearZ = -znear;
-        frustum->farZ = -zfar;
+    if (this != 0) {
+        nearZ = -znear;
+        farZ = -zfar;
         float t = tanf(0.5f * fovy);
         float w = t * aspect;
         origin.x = 0.0f;
         origin.y = 0.0f;
         origin.z = 0.0f;
-        b.x = frustum->farZ * w;
-        b.y = -frustum->farZ * t;
-        b.z = frustum->farZ;
+        b.x = farZ * w;
+        b.y = -farZ * t;
+        b.z = farZ;
         c.x = b.x;
         c.y = -b.y;
         c.z = b.z;
-        frustum->right.MakePlane(&origin, &b, &c);
-        b.x = -frustum->farZ * w;
-        b.y = frustum->farZ * t;
-        b.z = frustum->farZ;
+        right.MakePlane(&origin, &b, &c);
+        b.x = -farZ * w;
+        b.y = farZ * t;
+        b.z = farZ;
         c.x = b.x;
         c.y = -b.y;
         c.z = b.z;
-        frustum->left.MakePlane(&origin, &b, &c);
-        b.x = -frustum->farZ * w;
-        b.y = -frustum->farZ * t;
-        b.z = frustum->farZ;
+        left.MakePlane(&origin, &b, &c);
+        b.x = -farZ * w;
+        b.y = -farZ * t;
+        b.z = farZ;
         c.x = -b.x;
         c.y = b.y;
         c.z = b.z;
-        frustum->bottom.MakePlane(&origin, &b, &c);
-        b.x = frustum->farZ * w;
-        b.y = frustum->farZ * t;
-        b.z = frustum->farZ;
+        bottom.MakePlane(&origin, &b, &c);
+        b.x = farZ * w;
+        b.y = farZ * t;
+        b.z = farZ;
         c.x = -b.x;
         c.y = b.y;
         c.z = b.z;
-        frustum->top.MakePlane(&origin, &b, &c);
+        top.MakePlane(&origin, &b, &c);
     }
 }
 
@@ -247,46 +247,45 @@ extern "C" void Occluder_FreeAll()
  * oriented by the sign of its own plane's d. 1 when the corners had to be
  * taken in reverse order for that, else 0; Cull_BeginFrame uses only the
  * occluders that give 1. */
-extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
-{
+unsigned char OccluderShape::ProjectToView() {
     Vec v0;
     Vec v1;
     Vec v2;
     Vec v3;
-    if (g_cullViewMtx == 0 || s == 0) {
+    if (g_cullViewMtx == 0 || this == 0) {
         return 0;
     }
-    PSMTXMultVec(g_cullViewMtx, &s->pts[0], &v0);
-    PSMTXMultVec(g_cullViewMtx, &s->pts[1], &v1);
-    PSMTXMultVec(g_cullViewMtx, &s->pts[2], &v2);
-    PSMTXMultVec(g_cullViewMtx, &s->pts[3], &v3);
-    s->zmax = v0.z;
-    if (v1.z > s->zmax) {
-        s->zmax = v1.z;
+    PSMTXMultVec(g_cullViewMtx, &pts[0], &v0);
+    PSMTXMultVec(g_cullViewMtx, &pts[1], &v1);
+    PSMTXMultVec(g_cullViewMtx, &pts[2], &v2);
+    PSMTXMultVec(g_cullViewMtx, &pts[3], &v3);
+    zmax = v0.z;
+    if (v1.z > zmax) {
+        zmax = v1.z;
     }
-    if (v2.z > s->zmax) {
-        s->zmax = v2.z;
+    if (v2.z > zmax) {
+        zmax = v2.z;
     }
-    if (v3.z > s->zmax) {
-        s->zmax = v3.z;
+    if (v3.z > zmax) {
+        zmax = v3.z;
     }
     Vec origin;
     origin.x = 0.0f;
     origin.y = 0.0f;
     origin.z = 0.0f;
-    s->planes[0].MakePlane(&v0, &v1, &v2);
-    if (s->planes[0].d > 0.0f) {
-        s->planes[1].MakePlane(&origin, &v0, &v1);
-        s->planes[2].MakePlane(&origin, &v1, &v2);
-        s->planes[3].MakePlane(&origin, &v2, &v3);
-        s->planes[4].MakePlane(&origin, &v3, &v0);
+    planes[0].MakePlane(&v0, &v1, &v2);
+    if (planes[0].d > 0.0f) {
+        planes[1].MakePlane(&origin, &v0, &v1);
+        planes[2].MakePlane(&origin, &v1, &v2);
+        planes[3].MakePlane(&origin, &v2, &v3);
+        planes[4].MakePlane(&origin, &v3, &v0);
         return 0;
     }
-    s->planes[0].MakePlane(&v2, &v1, &v0);
-    s->planes[1].MakePlane(&origin, &v1, &v0);
-    s->planes[2].MakePlane(&origin, &v2, &v1);
-    s->planes[3].MakePlane(&origin, &v3, &v2);
-    s->planes[4].MakePlane(&origin, &v0, &v3);
+    planes[0].MakePlane(&v2, &v1, &v0);
+    planes[1].MakePlane(&origin, &v1, &v0);
+    planes[2].MakePlane(&origin, &v2, &v1);
+    planes[3].MakePlane(&origin, &v3, &v2);
+    planes[4].MakePlane(&origin, &v0, &v3);
     return 1;
 }
 
@@ -333,7 +332,7 @@ extern "C" void Cull_BeginFrame(float (*m)[4], CameraFrustum *frustum)
     tail = 0;
     for (o = g_occluders; o != 0; o = o->next) {
         Vec v;
-        if (SphereInViewFrustum(&o->center, &v, o->radius) && Occluder_ProjectToView(&o->shape)) {
+        if (SphereInViewFrustum(&o->center, &v, o->radius) && o->shape.ProjectToView()) {
             if (tail == 0) {
                 g_activeOccluders = o;
                 tail = o;

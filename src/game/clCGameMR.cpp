@@ -79,7 +79,6 @@ struct InputManager;
 #include "game/MiniGame.h"
 #include "game/CoinMilage.h"
 struct SuikaBallObj;
-extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius); /* SuikaBallObj.cpp has no header for it */
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
@@ -550,7 +549,7 @@ int clCGameMR::Update() {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->SetSpeedScale(0.5f);
         this->car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(this->goalCamera, this->scene, this->car->GetDriver()->GetKartRootMtx());
+        this->goalCamera->Update(this->scene, this->car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     this->lakitu->UpdateCountdown();
@@ -560,7 +559,7 @@ int clCGameMR::Update() {
     Mtx_GetTranslation(&pos, mtx);
     PSVECSubtract(&pos, &this->prevPos, &delta);
     this->prevPos = pos;
-    SuikaBallObj_UpdatePhysics(this->suikaBall, mtx, &delta, 12.0f);
+    this->suikaBall->UpdatePhysics(mtx, &delta, 12.0f);
     if (this->suikaBall->hit) {
         this->car->GetDriver()->ReactRear();
         SoundMgr_PlaySE(0x5d);

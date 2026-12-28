@@ -105,7 +105,7 @@ extern "C" int SceneLights_RegisterArchive(struct clRom *archive, int mode) {
                     }
                     return -1;
                 }
-                SceneLightEntry_Init(slot->entry, node);
+                slot->entry->Init(node);
                 slot->owner = g_sceneLightsNextId;
                 slot->state = selected;
                 count++;

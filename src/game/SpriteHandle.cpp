@@ -7,7 +7,7 @@
 extern "C" {
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
- * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot::Load,
+ * (Resource_LoadTexUV, ResourceSlot::Release, ResourceSlot::Load,
  * ResourceSlot::ResourceSlot), the handle pool's draw functions and the handle API.
  * One float pool (0x806D6D88..) proves the four former units are one file.
  * Most of the file is C; the parts that need classes are C++ regions.
@@ -25,7 +25,7 @@ int g_tlutNameIds[16] = {
 
 #include "game/types/ResourceSlot.h"
 
-extern unsigned char IsValidResourceId(int id);
+extern unsigned char IsValidResourceId(int id); /* ResourceTable.cpp; not in game/ResourceTable.h */
 extern int ResourceTable_GetSlotIndex(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
 #include "game/ResourceTable.h"
 extern int ResourceTable_GetGroupKey(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
@@ -196,10 +196,10 @@ struct SpriteUVTable {
 #include "game/types/SavedGXState.h"
 
 extern "C" {
+/* Defined below. */
 void SpriteHandle_Begin2D(unsigned char posMode);
 #include "sysdolphin/baselib/state.h"
 extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
-void SpriteHandle_DrawDefault(SpriteHandle *h);
 }
 
 #include "game/types/size_t.h"
@@ -248,10 +248,8 @@ ResourceSlot g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
+/* Defined below; not in game/SpriteHandle.h. */
 void SpriteHandle_DrawAllLayers(void);
-void SpriteHandle_DrawLayerMask(unsigned int mask);
-void ResEntry_ReleaseAll(void);
-void SpriteHandle_InitSystem(void);
 extern "C" int SpriteResId_Resolve(int x);
 
 
@@ -260,7 +258,6 @@ extern "C" int SpriteResId_Resolve(int x);
 #include "game/types/ScopedTimer.h"
 
 
-extern "C" void ResEntry_Release(ResourceSlot *slot);
 static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id);
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut, unsigned int id);
 
@@ -565,7 +562,7 @@ extern "C" unsigned char PreloadResource(int id) {
 /*
  * ReleaseResource is a self-recursive inline: MWCC expands it into itself three
  * levels deep and only calls itself at the fourth. SpriteResId_Resolve (an
- * identity) and ResEntry_Release (the slot release, defined above) hit the
+ * identity) and ResourceSlot::Release (the slot release, defined above) hit the
  * depth limit in the inner levels and are called there.
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
  * functions that -inline auto expands into themselves.
@@ -582,7 +579,7 @@ extern "C" int ReleaseResource(int id) {
         if (key == e->group) {
             g_spriteResRefCounts[i]--;
             if (g_spriteResRefCounts[i] == 0) {
-                ResEntry_Release(&g_spriteResSlots[i]);
+                g_spriteResSlots[i].Release();
             }
             return 1;
         }
@@ -594,7 +591,7 @@ extern "C" void ResEntry_ReleaseAll(void) {
     int i;
     for (i = 0; i < 600; i++) {
         ResourceSlot *e = &g_spriteResSlots[i];
-        ResEntry_Release(e);
+        e->Release();
         g_spriteResRefCounts[i] = 0;
     }
 }
@@ -1212,7 +1209,7 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
 /* Draws handle h as a textured (or plain colour, tevMode 2) quad with its
  * corner colours, flip and blend mode, setting only the GX state that
  * changed since the last one. */
-extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
+void SpriteHandle::DrawDefault() {
     int is3D = 0;
     int useColor = 0;
     int useTex = 0;
@@ -1224,24 +1221,24 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     GXTexCoordID coord;
     GXTexMapID map;
 
-    if (g_spriteCachedPosMode != h->posMode) {
+    if (g_spriteCachedPosMode != posMode) {
         modeChanged = 1;
     }
-    g_spriteCachedPosMode = h->posMode;
-    if (h->tevMode != (signed char)g_spriteCachedTevMode) {
+    g_spriteCachedPosMode = posMode;
+    if (tevMode != (signed char)g_spriteCachedTevMode) {
         tevChanged = 1;
     }
-    g_spriteCachedTevMode = h->tevMode;
-    if (h->posMode == 1) {
+    g_spriteCachedTevMode = tevMode;
+    if (posMode == 1) {
         is3D = 1;
     }
-    if (h->tevMode != 1) {
+    if (tevMode != 1) {
         useColor = 1;
     }
-    if (h->tevMode != 2) {
+    if (tevMode != 2) {
         useTex = 1;
     }
-    if (h->hasTex2 != 0) {
+    if (hasTex2 != 0) {
         useTex2 = 1;
     }
     if (useTex2 != (signed char)g_spriteCachedUseTex2) {
@@ -1251,10 +1248,10 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
 
     if (modeChanged) {
         SpriteHandle_End2D();
-        SpriteHandle_Begin2D(h->posMode);
+        SpriteHandle_Begin2D(posMode);
     }
-    GXSetBlendMode((GXBlendMode)h->blendType, (GXBlendFactor)h->blendSrc, (GXBlendFactor)h->blendDst,
-                   (GXLogicOp)h->blendOp);
+    GXSetBlendMode((GXBlendMode)blendType, (GXBlendFactor)blendSrc, (GXBlendFactor)blendDst,
+                   (GXLogicOp)blendOp);
 
     if (tevChanged) {
         if (useTex2) {
@@ -1292,7 +1289,7 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
         if (useTex2) {
             GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
         }
-        switch (h->tevMode) {
+        switch (tevMode) {
         case 1:
             GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
             break;
@@ -1333,12 +1330,12 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
         }
     }
     if (useTex) {
-        if (h->texObj != (void *)g_spriteCachedTexObj) {
-            if (h->tlut != 0) {
-                GXLoadTlut((GXTlutObj *)h->tlut, GX_TLUT0);
+        if (texObj != (void *)g_spriteCachedTexObj) {
+            if (tlut != 0) {
+                GXLoadTlut((GXTlutObj *)tlut, GX_TLUT0);
             }
-            GXLoadTexObj((GXTexObj *)h->texObj, GX_TEXMAP0);
-            g_spriteCachedTexObj = (unsigned int)h->texObj;
+            GXLoadTexObj((GXTexObj *)texObj, GX_TEXMAP0);
+            g_spriteCachedTexObj = (unsigned int)texObj;
         }
         if (tevChanged || modeChanged) {
             GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
@@ -1346,11 +1343,11 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
         }
     }
     if (useTex2) {
-        if (h->tlut2 != 0) {
-            GXLoadTlut((GXTlutObj *)h->tlut2, GX_TLUT1);
+        if (tlut2 != 0) {
+            GXLoadTlut((GXTlutObj *)tlut2, GX_TLUT1);
         }
-        GXLoadTexObj((GXTexObj *)h->texObj2, GX_TEXMAP1);
-        g_spriteCachedTexObj2 = (unsigned int)h->texObj2;
+        GXLoadTexObj((GXTexObj *)texObj2, GX_TEXMAP1);
+        g_spriteCachedTexObj2 = (unsigned int)texObj2;
         GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
         GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
     }
@@ -1358,23 +1355,23 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     for (i = 0; i < 4; i++) {
         if (!is3D) {
-            GXPosition2f32(h->corner[i][0], h->corner[i][1]);
+            GXPosition2f32(corner[i][0], corner[i][1]);
         } else {
-            GXPosition3f32(h->corner[i][0], h->corner[i][1], h->z);
+            GXPosition3f32(corner[i][0], corner[i][1], z);
         }
         if (useColor) {
-            GXColor1u32(h->color[i]);
+            GXColor1u32(color[i]);
         }
         if (useTex) {
-            GXTexCoord2f32(h->texUV[tbl.idx[h->uvFlip][i][0]][0], h->texUV[tbl.idx[h->uvFlip][i][1]][1]);
+            GXTexCoord2f32(texUV[tbl.idx[uvFlip][i][0]][0], texUV[tbl.idx[uvFlip][i][1]][1]);
         }
         if (useTex2) {
-            GXTexCoord2f32(h->uv2[tbl.idx[h->uvFlip][i][0]][0], h->uv2[tbl.idx[h->uvFlip][i][1]][1]);
+            GXTexCoord2f32(uv2[tbl.idx[uvFlip][i][0]][0], uv2[tbl.idx[uvFlip][i][1]][1]);
         }
     }
 }
 
-/* Draws the handle once per frame (its callback or SpriteHandle_DrawDefault)
+/* Draws the handle once per frame (its callback or SpriteHandle::DrawDefault)
  * while it is on screen, then the handles chained after it. */
 void SpriteHandle::Draw() {
     if (this && this->active && !this->released) {
@@ -1382,7 +1379,7 @@ void SpriteHandle::Draw() {
             if (this->callback) {
                 this->callback(this->callbackArg);
             } else {
-                SpriteHandle_DrawDefault(this);
+                DrawDefault();
             }
         }
         this->released = 1;
@@ -1486,20 +1483,20 @@ static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned in
 
 /* Releases the slot's palette (not a display buffer's) and its texture
  * objects and empties it. */
-void ResEntry_Release(ResourceSlot *slot) {
-    if (slot->palette && SpriteResId_Resolve(slot->id) < 0x2B00) {
-        TEXReleasePalette(&slot->palette);
+void ResourceSlot::Release() {
+    if (palette && SpriteResId_Resolve(id) < 0x2B00) {
+        TEXReleasePalette(&palette);
     }
-    delete[] slot->texObjs;
-    delete[] slot->tlutObjs;
-    delete[] slot->tlutNames;
-    slot->id = 0;
-    slot->group = -1;
-    slot->palette = 0;
-    slot->count = 0;
-    slot->texObjs = 0;
-    slot->tlutObjs = 0;
-    slot->tlutNames = 0;
+    delete[] texObjs;
+    delete[] tlutObjs;
+    delete[] tlutNames;
+    id = 0;
+    group = -1;
+    palette = 0;
+    count = 0;
+    texObjs = 0;
+    tlutObjs = 0;
+    tlutNames = 0;
 }
 
 /* Loads sprite resource id's texture (and palette) into GX_TEXMAP0 and

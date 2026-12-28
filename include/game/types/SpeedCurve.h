@@ -18,6 +18,12 @@ struct SpeedCurve {
     /* 0x1C */ const SpeedTable *speedTable;
     /* 0x20 */ int numSpeedCurves;
     SpeedCurve(const SpeedTable *table, int curveCount, bool clampSpeed); /* inline, KartMovement.cpp */
+
+    float LookupFromProgress(float t);
+
+    float LookupFromSpeed(float t);
+
+    void UpdateSpeedCap(float v);
 };
 
 #endif /* GAME_TYPES_SPEEDCURVE_H */

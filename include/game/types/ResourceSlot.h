@@ -17,6 +17,8 @@ struct ResourceSlot {
     /* 0x018 */ unsigned char *tlutNames;
     ResourceSlot();
     unsigned char Load(int id);
+
+    void Release();
 };
 
 #endif /* GAME_TYPES_RESOURCESLOT_H */

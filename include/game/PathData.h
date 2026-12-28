@@ -3,11 +3,13 @@
 
 /* The course path data singleton (PathData.cpp): an empty object, an
  * Alloc(1) handle, whose GetByContext picks the path of the current round. */
+struct Waypoint;
+
 class PathData {
 public:
     ~PathData() {}
     void Render(int arg);  /* empty in this build (a path debug draw) */
-    void *GetByContext(int variant);
+    Waypoint *GetByContext(int variant);
     static void Release(void);
     static PathData *Get(void);
 };

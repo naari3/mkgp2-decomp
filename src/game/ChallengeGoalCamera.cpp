@@ -29,34 +29,34 @@ ChallengeGoalCamera::~ChallengeGoalCamera() {
     }
 }
 
-/* ChallengeGoalCamera_Update (0x80124AE8): advances the challenge goal
+/* ChallengeGoalCamera::Update (0x80124AE8): advances the challenge goal
  * camera animation and loads its projection into GX. */
-void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4]) {
+void ChallengeGoalCamera::Update(clCamera *cam, float (*mtx)[4]) {
     Vec scissor;
     Vec proj;
     float m[3][4];
     struct clACamera *a;
 
-    if (self->scene == 0 || cam == 0 || mtx == 0) {
+    if (scene == 0 || cam == 0 || mtx == 0) {
         return;
     }
     PSMTXCopy((const float(*)[4])mtx, m);
     PSVECNormalize((Vec *)m[0], (Vec *)m[0]);
     PSVECNormalize((Vec *)m[1], (Vec *)m[1]);
     PSVECNormalize((Vec *)m[2], (Vec *)m[2]);
-    a = self->scene;
+    a = scene;
     {
         float f = a->frame;
-        float t = self->t;
+        float t = this->t;
         if (!(f < 0.0f) && !(t < 0.0f)) {
             a->restart = 1;
             a->frame = t;
         }
     }
-    a = self->scene;
+    a = scene;
     a->Tick(-1.0f);
-    self->scene->GetEyePosition(&proj);
-    self->scene->GetInterest(&scissor);
+    scene->GetEyePosition(&proj);
+    scene->GetInterest(&scissor);
     PSMTXMultVec(m, &proj, &proj);
     PSMTXMultVec(m, &scissor, &scissor);
     cam->SetEyePosition(&proj);
@@ -64,7 +64,7 @@ void ChallengeGoalCamera_Update(ChallengeGoalCamera *self, clCamera *cam, float 
     if (g_raceCamera != 0) {
         g_raceCamera->SetViewport(m[0][3], m[1][3], m[2][3], m[0][1], m[1][1], m[2][1]);
     }
-    if ((self->t += 1.0f) > 298.0f) {
-        self->t = 298.0f;
+    if ((this->t += 1.0f) > 298.0f) {
+        this->t = 298.0f;
     }
 }

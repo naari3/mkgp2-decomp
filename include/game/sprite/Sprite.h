@@ -3,8 +3,8 @@
 
 /* The animated 2D sprite functions (src/game/sprite/Sprite.cpp and
  * src/game/sprite/SpriteAnimData.cpp). The
- * object is struct Sprite (game/types/Sprite.h). Only the functions other files call are declared here. clFlowGpPlease.cpp
- * (int key and value for Sprite_SetAnimParam) keeps its own prototype. */
+ * object is struct Sprite (game/types/Sprite.h). Only the functions other
+ * files call are declared here. */
 
 #include "game/types/Sprite.h"
 
@@ -21,11 +21,6 @@ struct SpriteAnimData;
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params);
 int SpriteAnimData_Preload(SpriteAnimData *d);
 int SpriteAnimData_Free(SpriteAnimData *d);
-
-/* Playback. Sprite_SetAnimParam replaces the first parameter of the
- * sprite's file equal to key with value: 1 if one was found, 0 if not or
- * without a file. */
-int Sprite_SetAnimParam(struct Sprite *s, short key, const short value);
 
 /* The immediate sprite slot (SprSlot_Create, then the setters, then
  * SprSlot_Commit). */

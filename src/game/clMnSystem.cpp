@@ -91,7 +91,7 @@ void clMnSystem::Destroy() { delete this; }
 void clMnSystem::Update() {
     if (teSingleton<clMenuInput>::GetInstance()) {
         clMenuInput *in = teSingleton<clMenuInput>::ms_instance;
-        CGameCoin_ProcessInput(SINGLETON_INSTANCE(in));
+        SINGLETON_INSTANCE(in)->ProcessInput();
     }
     if (task == 0) {
         int st = state;

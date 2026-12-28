@@ -93,20 +93,20 @@ void clItemBoxManager_TeardownAssets() {
     g_itemBoxDebrisJoint = 0;
 }
 
-/* Binds channel 0 (box A), 1 (box B) or 2 (debris) for drawing. */
+/* Binds a channel (enum ItemBoxChannel) for drawing. */
 void clItemBoxManager_Bind(int index) {
     if (g_itemBoxBoundChannel != -1) {
         DebugPrintf("before bind is no unbind\n");
         clItemBoxManager_UnbindCurrent();
     }
     switch (index) {
-    case 0:
+    case ITEMBOX_CHANNEL_A:
         g_itemBoxChannelA->Bind();
         break;
-    case 1:
+    case ITEMBOX_CHANNEL_B:
         g_itemBoxChannelB->Bind();
         break;
-    case 2:
+    case ITEMBOX_CHANNEL_DEBRIS:
         g_itemBoxDebrisChannel->Bind();
         break;
     default:
@@ -119,13 +119,13 @@ void clItemBoxManager_Bind(int index) {
 /* Unbind the channel clItemBoxManager_Bind bound. */
 void clItemBoxManager_UnbindCurrent() {
     switch (g_itemBoxBoundChannel) {
-    case 0:
+    case ITEMBOX_CHANNEL_A:
         g_itemBoxChannelA->Unbind();
         break;
-    case 1:
+    case ITEMBOX_CHANNEL_B:
         g_itemBoxChannelB->Unbind();
         break;
-    case 2:
+    case ITEMBOX_CHANNEL_DEBRIS:
         g_itemBoxDebrisChannel->Unbind();
         break;
     default:
@@ -179,7 +179,6 @@ int clItemBox::Tick() {
  * as the shared box model placed, spun and faded per box, when it is on
  * screen and in front of the camera. */
 extern "C" {
-extern int ItemBoxDebris_Draw(DebrisBurst *self);
 }
 
 inline void clItemBox::DrawModel() {
@@ -203,7 +202,7 @@ void clItemBox::Draw() {
         return;
     }
     if (g_itemBoxBoundChannel == 2) {
-        ItemBoxDebris_Draw(debris);
+        debris->Draw();
         return;
     }
     if (debris->active == 1) {
@@ -394,15 +393,14 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
     g_itemBoxDebrisChannel->PushTransform(transform);
 }
 
-extern "C" int ItemBoxDebris_Draw(DebrisBurst *self)
-{
+int DebrisBurst::Draw() {
     unsigned int i;
 
-    if (self->active == 0) {
+    if (active == 0) {
         return 0;
     }
     for (i = 0; i < DEBRIS_PIECES; i++) {
-        ItemBoxDebris_DrawParticle(&self->particles[i]);
+        ItemBoxDebris_DrawParticle(&particles[i]);
     }
     return 1;
 }
@@ -414,7 +412,7 @@ void DebrisResponder::Rebind() {
     }
     g_itemBoxDebrisChannel->Bind();
     g_itemBoxBoundChannel = 2;
-    ItemBoxDebris_Draw(this->debris);
+    this->debris->Draw();
     clItemBoxManager_UnbindCurrent();
 }
 

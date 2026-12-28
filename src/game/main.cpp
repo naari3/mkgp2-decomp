@@ -98,7 +98,7 @@ main(void)
         mode = 12;
     }
     dispatcher = FlowDispatcher_Create(g_sceneDefs, mode);
-    MainGameLoop(dispatcher);
+    dispatcher->MainLoop();
     delete dispatcher;
     Game_Shutdown();
 }

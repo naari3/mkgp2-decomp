@@ -11,7 +11,6 @@ struct CameraFrustum;
 extern "C" {
 
 void Cull_BeginFrame(float (*m)[4], CameraFrustum *frustum);
-void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, float znear, float zfar);
 unsigned char Cull_SphereInFrustum(Vec *p, float r);
 unsigned char Cull_SphereVisible(Vec *p, float r);
 unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r);

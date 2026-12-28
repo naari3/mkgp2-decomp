@@ -18,8 +18,6 @@
 #include "game/types/math_fns.h"
 #include "game/types/Vec3c.h"
 extern "C" {
-extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
-                                       int selfIndex, int otherIndex, RaceContextSlot *other);
 
 } /* extern "C" */
 
@@ -43,22 +41,21 @@ RaceContextSlot::~RaceContextSlot() {}
 
 /* ---- the slot array ---- */
 
-/* ItemObject_TryAcquireTarget (0x800A4F64): homing lock-on test. The target
+/* RaceContextSlot::TryAcquireTarget (0x800A4F64): homing lock-on test. The target
  * must be free, within maxDist and inside +-halfAngle degrees of the item's
  * heading. Karts (RACESLOT_KART_*) that designate this seeker take priority.
  * Other candidates compete on distance. */
-int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float halfAngle, int selfIndex,
-                                int targetIndex, RaceContextSlot *target) {
+int RaceContextSlot::TryAcquireTarget(float maxDist, float halfAngle, int selfIndex, int targetIndex, RaceContextSlot *target) {
     Vec d;
     Vec local;
     float dist;
     float angle;
 
-    d.x = target->pos.x - self->pos.x;
-    d.y = target->pos.y - self->pos.y;
-    d.z = target->pos.z - self->pos.z;
+    d.x = target->pos.x - pos.x;
+    d.y = target->pos.y - pos.y;
+    d.z = target->pos.z - pos.z;
     dist = Car_Vec3Length(&d);
-    PSMTXMultVec(self->mtx, &d, &local);
+    PSMTXMultVec(mtx, &d, &local);
     angle = 180.0f * atan2f(local.z, local.x) / 3.1415f;
     if (angle < (-90.0f)) {
         angle *= -1.0f;
@@ -77,25 +74,24 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     }
     if (target->type >= RACESLOT_KART_FIRST && target->type <= RACESLOT_KART_LAST &&
         target->lockedBy == selfIndex) {
-        self->target = targetIndex;
-        self->targetDist = 0.0f;
+        this->target = targetIndex;
+        targetDist = 0.0f;
         target->lockCount++;
     } else {
-        if (self->targetDist < dist) {
+        if (targetDist < dist) {
             return 0;
         }
-        self->target = targetIndex;
-        self->targetDist = dist;
+        this->target = targetIndex;
+        targetDist = dist;
         target->lockCount++;
     }
-    self->targetSlot = target;
-    self->targetKart = target->ownerKart;
+    targetSlot = target;
+    targetKart = target->ownerKart;
     return 1;
 }
 
-int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target, Vec *out,
-                                        float scale) {
-    const float(*matrix)[4] = *slot->srcMtx;
+int RaceContextSlot::ScaleColumnDirectionByMagnitude(RaceContextSlot *target, Vec *out, float scale) {
+    const float(*matrix)[4] = *srcMtx;
     Vec dir;
 
     dir.x = matrix[0][2];
@@ -310,11 +306,11 @@ void RaceContextArray::PerFrameUpdate() {
                 type = slot->type;
                 if (type >= RACESLOT_KART_FIRST && type <= RACESLOT_KART_LAST &&
                     otherType == RACESLOT_CPU_KART) {
-                    ItemObject_TryAcquireTarget(slot, 300.0f, 20.0f, i, j, other);
+                    slot->TryAcquireTarget(300.0f, 20.0f, i, j, other);
                 }
                 if (otherType >= RACESLOT_KART_FIRST && otherType <= RACESLOT_KART_LAST &&
                     type == RACESLOT_CPU_KART) {
-                    ItemObject_TryAcquireTarget(slot, 260.0f, 24.0f, i, j, other);
+                    slot->TryAcquireTarget(260.0f, 24.0f, i, j, other);
                 }
                 if (type != RACESLOT_ITEM) {
                     continue;

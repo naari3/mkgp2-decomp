@@ -272,7 +272,6 @@ class clCSPartsSales2;
 void clCSSceneAttract_DebugPrint(void);
 struct clSceneInterface;
 struct clSceneInterface *clCSSceneAttract_Create(void);
-extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 
 }
@@ -1508,6 +1507,10 @@ public:
     clCSModel *coin;
     AttractScriptEntry *script;
     int scriptCount;
+
+    void ApplyScriptPart(int part, int arg);
+
+    void LoadModeModel(int mode);
 };
 
 static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
@@ -1572,7 +1575,6 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, const float (*m)[4]) {
 
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsExplain_Create(void);
 extern "C" inline clCSSceneAttract::clTaskInterface *clCSPartsSales_Create(int noBgm);
-extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part, int arg);
 
 inline SprInst::~SprInst() {}
 
@@ -2985,7 +2987,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         lists[i] = 0;
         models[i] = 0;
     }
-    clCSPartsSales2_LoadModeModel(this, this->mode);
+    LoadModeModel(this->mode);
     enum { ToonSmoke = 149, ToonSmokeS = 150 };
     FileLoader_Open(g_effectModelTable[ToonSmoke].archive);
     FileLoader_Open(g_effectModelTable[ToonSmokeS].archive);
@@ -2994,7 +2996,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         int type = e->type;
         if (type == 4 || (unsigned int)(type - 5) <= 2 || type == 8) {
             if (e->scene < this->mode) {
-                clCSPartsSales2_ApplyScriptPart(this, type, e->arg);
+                ApplyScriptPart(type, e->arg);
             }
         }
     }
@@ -3063,7 +3065,7 @@ void clCSPartsSales2::Update() {
     {
         int next = this->mode + 1;
         if (next < 21 && g_salesPages[this->mode].time - 15 <= this->timer) {
-            clCSPartsSales2_LoadModeModel(this, next);
+            LoadModeModel(next);
         }
     }
     if (g_salesPages[this->mode].id != -1) {
@@ -3165,7 +3167,7 @@ void clCSPartsSales2::Update() {
         case 6:
         case 7:
         case 8:
-            clCSPartsSales2_ApplyScriptPart(this, this->script[this->scriptIdx].type, this->script[this->scriptIdx].arg);
+            ApplyScriptPart(this->script[this->scriptIdx].type, this->script[this->scriptIdx].arg);
             break;
         }
         this->scriptIdx++;
@@ -3467,22 +3469,22 @@ unsigned char clCSPartsSales2::IsDone() {
 /* Loads or frees what a script entry of type 4..8 names: 4 frees the karts,
  * 5 builds the karts of character arg, 6 frees the environment, camera and
  * lights, 7 loads the coin model, 8 loads sales sprite arg. */
-extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part, int arg) {
+void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
     int i;
 
     switch (part) {
     case 4:
         for (i = 0; i < 11; i++) {
-            if (self->drivers[i] != 0) {
-                delete self->drivers[i];
+            if (drivers[i] != 0) {
+                delete drivers[i];
             }
-            if (self->effects[i] != 0) {
-                delete self->effects[i];
+            if (effects[i] != 0) {
+                delete effects[i];
             }
-            self->drivers[i] = 0;
-            self->effects[i] = 0;
-            self->active[i] = 0;
-            PSMTXIdentity(self->mtx[i]);
+            drivers[i] = 0;
+            effects[i] = 0;
+            active[i] = 0;
+            PSMTXIdentity(mtx[i]);
             g_playerRenderObj = 0;
         }
         break;
@@ -3490,82 +3492,82 @@ extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part,
         const RaceKartDescR *k = g_salesKarts;
         for (i = 0; i < 11; i++) {
             if (arg == (int)k[i].character) {
-                self->drivers[i] = new KartDriver;
-                if (self->drivers[i] != 0) {
-                    self->drivers[i]->InitModels(0, k[i].character, self->mtx[i], i, 0, 2);
+                drivers[i] = new KartDriver;
+                if (drivers[i] != 0) {
+                    drivers[i]->InitModels(0, k[i].character, mtx[i], i, 0, 2);
                 }
-                self->effects[i] = new KartVisual(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
-                self->effects[i]->ResetTireStrength(0.0f, 1.0f);
+                effects[i] = new KartVisual(0, drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
+                effects[i]->ResetTireStrength(0.0f, 1.0f);
                 if (i == 0) {
-                    g_playerRenderObj = self->drivers[i];
+                    g_playerRenderObj = drivers[i];
                 }
             }
         }
         break;
     }
     case 6:
-        if (self->env != 0) {
-            delete self->env;
+        if (env != 0) {
+            delete env;
         }
-        self->env = 0;
+        env = 0;
         g_raceCamera = 0;
         Frame_SetHook(0, 0);
-        if (self->camera != 0) {
-            delete self->camera;
+        if (camera != 0) {
+            delete camera;
         }
-        if (self->lights != 0) {
-            ObjUnref(self->lights);
+        if (lights != 0) {
+            ObjUnref(lights);
         }
-        self->camera = 0;
-        self->lights = 0;
+        camera = 0;
+        lights = 0;
         break;
     case 7:
-        self->coin = new clCSModel("mario_coin.dat", 0);
-        self->coin->SetScreenScale(0.0f, 1.0f);
-        self->coin->SetAlpha(0.0f);
+        coin = new clCSModel("mario_coin.dat", 0);
+        coin->SetScreenScale(0.0f, 1.0f);
+        coin->SetAlpha(0.0f);
         break;
     case 8:
-        if (self->sprites[arg] == 0) {
+        if (sprites[arg] == 0) {
             if (g_salesSpriteIds[arg] != -1) {
-                self->sprites[arg] = new Sprite(g_salesSpriteIds[arg], 1, 0);
-                self->spriteOn[arg] = 1;
+                sprites[arg] = new Sprite(g_salesSpriteIds[arg], 1, 0);
+                spriteOn[arg] = 1;
             }
         }
         break;
     }
 }
-extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode) {
+void clCSPartsSales2::LoadModeModel(int mode) {
     const char *path;
 
     if (g_salesPages[mode].id == -1) {
         return;
     }
     path = g_attractModelFiles[g_salesPages[mode].id];
-    LoadCam_(self, mode, path);
-    if (self->lists[mode] == 0) {
-        self->lists[mode] = new LObjList(path, 1);
+    LoadCam_(this, mode, path);
+    if (lists[mode] == 0) {
+        lists[mode] = new LObjList(path, 1);
     }
-    if (self->models[mode] == 0) {
-        self->models[mode] = new clNormal3D(path, 0);
-        if (self->models[mode] != 0) {
-            self->models[mode]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    if (models[mode] == 0) {
+        models[mode] = new clNormal3D(path, 0);
+        if (models[mode] != 0) {
+            models[mode]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
-        if (self->models[mode] != 0) {
-            self->models[mode]->Exec();
+        if (models[mode] != 0) {
+            models[mode]->Exec();
         }
         if (g_salesPages[mode].id == 0x15) {
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_01_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_02_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_03_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_04_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_05_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_06_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_07_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_08_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_09_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_10_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_11_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_12_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_01_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_02_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_03_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_04_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_05_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_06_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_07_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_08_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_09_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_10_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_11_joint"), 0x10);
+            models[mode]->HideJObj(models[mode]->ResolveJointByName("chara_pop_12_joint"), 0x10);
         }
     }
 }

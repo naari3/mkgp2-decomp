@@ -94,17 +94,17 @@ void clItemBoxManager::Draw_Inner() {
         return;
     }
     std::list<clItemBox *>::iterator end = this->boxes.end();
-    clItemBoxManager_Bind(0);
+    clItemBoxManager_Bind(ITEMBOX_CHANNEL_A);
     for (std::list<clItemBox *>::iterator it = this->boxes.begin(); it != end; ++it) {
         (*it)->Draw();
     }
     clItemBoxManager_UnbindCurrent();
-    clItemBoxManager_Bind(1);
+    clItemBoxManager_Bind(ITEMBOX_CHANNEL_B);
     for (std::list<clItemBox *>::iterator it = this->boxes.begin(); it != end; ++it) {
         (*it)->Draw();
     }
     clItemBoxManager_UnbindCurrent();
-    clItemBoxManager_Bind(2);
+    clItemBoxManager_Bind(ITEMBOX_CHANNEL_DEBRIS);
     for (std::list<clItemBox *>::iterator it = this->boxes.begin(); it != end; ++it) {
         (*it)->Draw();
     }

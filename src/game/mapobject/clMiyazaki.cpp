@@ -163,7 +163,7 @@ clMiyazaki::~clMiyazaki() {
 int clMiyazaki::Update() {
 
     DbgConsole_Clear();
-    if (teSingleton<clMenuInput>::GetInstance() != 0) CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());
+    if (teSingleton<clMenuInput>::GetInstance() != 0) teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     if (g_miyazakiScene != 0) {
         unsigned char close = 0;
         if (GetInputManager()->GetPlayer(0)->IsHeld(0x400)) {

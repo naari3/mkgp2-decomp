@@ -12,11 +12,10 @@
 #include "game/types/operator_new.h"
 #include "game/PathData.h"
 /* The path given for a round outside the course table: one point. */
-int kDummyOnePointPath[8] = {
-    1, 0, 0, 0, -1, 0, 0, 0
+Waypoint kDummyOnePointPath[2] = {
+    { 1, 0.0f, 0.0f, 0.0f },
+    { -1, 0.0f, 0.0f, 0.0f } /* the end */
 };
-/* clLineManager::GetPath (clLineManager.cpp) takes two arguments; this caller
- * passes the reverse flag as a third one, so it keeps its own prototype. */
 PathData *g_pathData;
 
 PathData *PathData::Get(void) {
@@ -36,7 +35,7 @@ void PathData::Release(void) {
 /* The racing line variant (0-5, clamped) of the current course, or a
  * one-point dummy path outside the 8 race cups. The cup and round flags are
  * only checked, not used: the line manager already holds this course's set. */
-void *PathData::GetByContext(int variant) {
+Waypoint *PathData::GetByContext(int variant) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;

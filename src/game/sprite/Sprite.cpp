@@ -307,9 +307,9 @@ void Sprite::SetupAnim(int id, unsigned char preload, short *params) {
 
 /* Changes the animation's parameter key (a resource the animation draws) to
  * val. Returns 0 when it has no such key. */
-int Sprite_SetAnimParam(struct Sprite *s, short key, const short val) {
+int Sprite::SetAnimParam(short key, const short val) {
     int i;
-    SpriteAnimData *d = s->data;
+    SpriteAnimData *d = data;
     if (d == 0) {
         return 0;
     }

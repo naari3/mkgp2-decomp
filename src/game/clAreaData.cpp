@@ -103,11 +103,10 @@ struct clAreaDataExact : clAreaData {
     clAreaDataExact(const ZoneSrc *src);
 };
 
-extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count);
 
 ZoneVolume::ZoneVolume(const ZoneSrc *src, int count) {
     head = 0;
-    ZoneList_Build(this, src, count);
+    Build(src, count);
 }
 
 ZoneVolume::~ZoneVolume() {
@@ -214,7 +213,7 @@ void clAreaData::Append(clAreaData *add) {
 
 /* Makes a zone for each of the count sources (a quad zone with flag 4,
  * else a box) and chains them onto the list. */
-extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count) {
+void ZoneVolume::Build(const ZoneSrc *src, int count) {
     int i;
     for (i = 0; i < count; i++) {
         clAreaData *z;
@@ -223,10 +222,10 @@ extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count) {
         } else {
             z = new clAreaDataSimple(&src[i]);
         }
-        if (l->head == 0) {
-            l->head = z;
+        if (head == 0) {
+            head = z;
         } else {
-            l->head->Append(z);
+            head->Append(z);
         }
     }
 }

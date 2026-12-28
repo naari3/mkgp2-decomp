@@ -4,7 +4,7 @@
  * vector of pointers) and casts rays against them.
  *
  * One TU (was SpecialFaceMesh_Dtor.cpp, SpecialFaceMesh_Ctor.cpp,
- * SpecialFace_Init.cpp, SpecialFace_BuildPlaneAndEdges.cpp,
+ * SpecialFace_Init.cpp, SpecialFaceNative::BuildPlaneAndEdges.cpp,
  * SpecialFaceMesh_Raycast.cpp and the autodata they read), compiled with
  * -inline deferred: the definitions are in reverse address order. It owns
  * .rodata 0x80311BA8..0x80311C50, .data 0x803FE0A0..0x803FE0C8 and .sdata
@@ -35,8 +35,9 @@ struct SpecialFaceNative {
     float minX, maxX, minZ, maxZ;
     SpecialFaceNative(const SpecialFaceSource *);
     unsigned char RaycastSegment(const FaceRayBounds *, const FaceRaySegment *, Vec *, Vec *);
+
+    void BuildPlaneAndEdges(const SpecialFaceSource *src);
 };
-extern "C" void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *, const SpecialFaceSource *);
 #include <vector>
 
 /* The instance pointer (teSingleton<clPlaneHitManager>::ms_instance) is in this unit's .sbss. */
@@ -255,25 +256,25 @@ static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
 }
 /* The face's plane (normal from its first three corners, and distance) and
  * its edge vectors corner to next corner. */
-extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, const SpecialFaceSource *src) {
+inline void SpecialFaceNative::BuildPlaneAndEdges(const SpecialFaceSource *src) {
     Vec3c a, b;
     a.Set(src->vertices[1].x - src->vertices[0].x, src->vertices[1].y - src->vertices[0].y, src->vertices[1].z - src->vertices[0].z);
     a.Normalize();
     b.Set(src->vertices[2].x - src->vertices[0].x, src->vertices[2].y - src->vertices[0].y, src->vertices[2].z - src->vertices[0].z);
     b.Normalize();
     CrossVector(&b, &a, &b);
-    self->normal = b;
-    self->distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
+    normal = b;
+    distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
     for (int i = 0; i < src->count; i++) {
         int next = (i + 1) % src->count;
-        self->edges[i].Set(src->vertices[next].x - src->vertices[i].x, src->vertices[next].y - src->vertices[i].y, src->vertices[next].z - src->vertices[i].z);
+        edges[i].Set(src->vertices[next].x - src->vertices[i].x, src->vertices[next].y - src->vertices[i].y, src->vertices[next].z - src->vertices[i].z);
     }
 }
 
 /* Copies the face, builds its plane and edges and its x/z bounds. */
 inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
     source = *src;
-    SpecialFace_BuildPlaneAndEdges(this, &source);
+    BuildPlaneAndEdges(&source);
     minX = source.vertices[0].x;
     for (int i = 1; i < source.count; i++) {
         if (minX > source.vertices[i].x) {

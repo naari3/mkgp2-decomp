@@ -23,6 +23,8 @@ struct DebrisBurst {
     }
     void Burst(const struct Vec *pos, float dx, float dy, float dz);
     void Start(const Vec3c &pos, const struct Vec &direction);
+
+    int Draw();
 };
 
 #endif /* GAME_TYPES_DEBRISBURST_H */

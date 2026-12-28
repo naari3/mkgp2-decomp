@@ -123,7 +123,6 @@ extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
 extern "C" {
 /* SDK and C library prototypes; see the note above */
-void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);
 }
 
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
@@ -519,7 +518,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         forward.Normalize();
         float speed = this->velocity.Length();
         float factor = Saturate<float>(ScaleOffset(1.0f + Dot(velocity, forward), 0.5f, 0.3f), 0.5f, 1.0f);
-        SpeedCurve_UpdateSpeedCap(&this->speedCurve, (float)(3.6*(speed*factor)));
+        this->speedCurve.UpdateSpeedCap((float)(3.6*(speed*factor)));
     }
     }
     this->currentSpeed = CalcSpeedWithCoinBonus(0);

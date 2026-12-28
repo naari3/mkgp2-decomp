@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CAMERAFRUSTUM_H
 #define GAME_TYPES_CAMERAFRUSTUM_H
 
-/* The view frustum Frustum_Build (Cull_SphereInFrustum.cpp) writes into a
+/* The view frustum CameraFrustum::Build (Cull_SphereInFrustum.cpp) writes into a
  * clCamera at 0x3034 (clCamera::frustum), returned by
  * clCamera::GetFrustum. The planes pass through the eye; their normals
  * point out of the frustum, so the culling tests compare dot products of
@@ -20,6 +20,8 @@ struct CameraFrustum {
     struct FrustumPlane top;    /* 0x30 */
     float nearZ;                /* 0x40 */
     float farZ;                 /* 0x44 */
+
+    void Build(float fovy, float aspect, float znear, float zfar);
 };
 
 #endif /* GAME_TYPES_CAMERAFRUSTUM_H */

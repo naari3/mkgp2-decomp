@@ -6,16 +6,16 @@
  * time, with the sequence menu as the fallback scene.
  *
  *   FlowDispatcher_Create   the constructor is inline there
- *   MainGameLoop            each frame: the debug overlay, Draw and Update
+ *   FlowDispatcher::MainLoop            each frame: the debug overlay, Draw and Update
  *                           of the current runner, the PCB link and the
  *                           service button; it ends on Update's -3, the
  *                           service button (test mode) or a link or
  *                           steering board error (an error screen until
  *                           cabinet button 0x1000)
- *   Flow_TransitionTo       deletes the current runner and builds the next:
+ *   FlowDispatcher::TransitionTo       deletes the current runner and builds the next:
  *                           -4 the sequence menu, -1 the next row of the
  *                           table, otherwise that row
- *   DebugOverlay_Dispatch   draws debug overlay page `overlay` (1-13:
+ *   FlowDispatcher::DrawDebugOverlay   draws debug overlay page `overlay` (1-13:
  *                           frame times, profiler bars, memory, sound,
  *                           PCB, kart physics, build stamp)
  *
@@ -39,11 +39,16 @@ struct FlowDispatcher {
     int cleanupTag;         /* 0x34 raised by each transition (SceneFlow_SetCleanupTag) */
     inline FlowDispatcher(const FlowEntry *table, int start);
     ~FlowDispatcher();
+
+    void TransitionTo(int index);
+
+    void DrawDebugOverlay();
+
+    void MainLoop();
 };
 
 extern "C" {
 FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start);
-void MainGameLoop(FlowDispatcher *self);
 }
 
 #endif /* GAME_TYPES_FLOWDISPATCHER_H */

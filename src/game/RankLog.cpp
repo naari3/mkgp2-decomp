@@ -99,7 +99,7 @@ extern int g_longestLeadStandstill;
 PlayerData g_playerDataAtRaceStart;
 
 #include "game/Debug.h"
-void DetermineTitle(unsigned char mode);
+void DetermineTitle(unsigned char mode); /* defined below */
 extern char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
 #include "game/BootDispatcher.h"
@@ -570,7 +570,7 @@ unsigned char TaTitle_CheckAllCoursesRecorded(void);
 #include "game/Backup.h"
 extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 
-int DateTitle_GetHourSlot(void);
+int DateTitle_GetHourSlot(void); /* defined below */
 
 /* not called, but removing it changes the build (tried 12-27) */
 static inline void SetTitle(int id, int param) {

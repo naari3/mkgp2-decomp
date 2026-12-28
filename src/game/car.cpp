@@ -10,7 +10,7 @@
 #include "game/types/clCamera.h"
 #include <list>
 #include <vector>
-#include "game/WarpZoneQuery.h"
+#include "game/WarpDashMgr.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
 
@@ -1392,12 +1392,12 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         this->visual.get()->SetDashFx(0);
     }
     mgr = WarpDashMgr_GetInstance(this->autoDrive);
-    zone = WarpZone_FindContaining(mgr, mv->orientation.m[3][0], mv->orientation.m[3][1],
+    zone = mgr->FindWarpZone(mv->orientation.m[3][0], mv->orientation.m[3][1],
                                    mv->orientation.m[3][2]);
     if (zone != -1) {
         Vec3c pos;
         float yaw;
-        WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation.m[3][0],
+        mgr->CalcExitPosition(zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation.m[3][0],
                                   mv->orientation.m[3][1], mv->orientation.m[3][2]);
         this->movement.get()->SetPosition(&pos, 1);
         this->movement->RotateByYaw(yaw);
@@ -1587,7 +1587,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             }
         }
         if (flag == 1) {
-            if (KartBoost_CheckDriftShake(this->boost.p, this->driftTime) == 1) {
+            if (this->boost.p->CheckDriftShake(this->driftTime) == 1) {
                 int t2 = (int)(12.0f * this->driftTime + 8.0f);
                 if (this->isPlayer != 0) {
                     StrPcb_GetInstance()->StartShake(t2, 3, -1.0f);

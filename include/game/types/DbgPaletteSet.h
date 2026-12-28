@@ -12,6 +12,8 @@ typedef struct PaletteSet {
     unsigned char *ci;
     int color;
     void NextColor();
+
+    void DrawTexturedQuad(ResCtrl *r, int idx);
 } PaletteSet;
 
 #endif /* GAME_TYPES_DBGPALETTESET_H */

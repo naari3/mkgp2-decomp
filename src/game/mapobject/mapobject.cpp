@@ -1357,7 +1357,6 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
     { 0, 0 }
 };
 
-extern "C" void clModel_ListAppend(clModel *, clModel *);
 
 clModelM::clModelM(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
     path = (const ModelPath *)d->param;
@@ -1369,11 +1368,11 @@ clModelM::clModelM(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
     heading = 0.0f;
 }
 
-extern "C" void clModel_ListAppend(clModel *list, clModel *n) {
-    if (list->next != 0) {
-        clModel_ListAppend(list->next, n);
+void clModel::Append(clModel *m) {
+    if (next != 0) {
+        next->Append(m);
     } else {
-        list->next = n;
+        next = m;
     }
 }
 
@@ -1405,7 +1404,7 @@ clModelGroup::clModelGroup(ModelEntry *entry) {
             break;
         }
         if (models) {
-            clModel_ListAppend(models, m);
+            models->Append(m);
         } else {
             models = m;
         }

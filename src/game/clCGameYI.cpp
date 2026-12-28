@@ -535,7 +535,7 @@ int clCGameYI::Update() {
         car->SetSpeedScale(0.2f);
         car->FrameUpdate(0);
         if (endDelay > 0) car->UpdateCamera(scene, 0);
-        else ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
+        else goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();

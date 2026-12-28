@@ -41,10 +41,7 @@ void SetSyncTarget(int id);
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
 #include "game/CourseTables.h"
-/* KartPreview.h queues a clCSModel *; the browser passes void *, so it keeps
- * its own view of the PreviewModel list calls (below too). */
-void PreviewModel_Queue(class clCSModel *m, int layer);
-void PreviewModel_RenderLayer(int layer);
+#include "game/PreviewModel.h"
 class clRankLog;
 #include "game/RankLog.h"
 
@@ -130,13 +127,10 @@ static inline unsigned int Item_NameSprite(int n) {
 struct OptionDrawPoint { float x, y; };
 
 extern "C" {
-/* clCSModel.cpp's; see the PreviewModel_Queue note above */
 
 }
 
 extern "C" {
-/* clCSModel.cpp's (it returns int); see the PreviewModel_Queue note above */
-int PreviewModel_InitLists(void);
 clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 
 }
@@ -349,7 +343,7 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     this->driver->SetScale(0.018f, 0.018f, 0.018f);
     this->driver->SetAlpha(alpha);
     this->driver->Animate();
-    PreviewModel_Queue((clCSModel *)this->driver, layer);
+    PreviewModel_Queue(this->driver, layer);
     texture = GetLangText(LANG_BROWSE_NAME, -1);
     imageX = 268.0f + x;
     Draw2D_TextF0Alpha(layer, imageX, tp.y, alpha, texture);

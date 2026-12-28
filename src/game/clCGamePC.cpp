@@ -108,12 +108,12 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
 
 extern "C" {
 
-/* BiribiriLand_UpdateObstacles (0x80134A8C): the obstacles' own update, an
+/* BiribiriObstacles::Update (0x80134A8C): the obstacles' own update, an
  * inline function like their Draw, hit test and destroy helpers. It is too large to be expanded, so its one copy is emitted behind
  * its first user, clCGamePC::Update, while its two local initialisers are
  * written here, where it is parsed: ahead of the class names in .rodata. */
 
-inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
+inline void BiribiriObstacles::Update() {
     Vec nearest = { 0.0f, 0.0f, 0.0f };
     Vec camera = { 0.0f, 0.0f, 0.0f };
     Vec d;
@@ -126,37 +126,37 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
     }
     for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         float lift;
-        obs->obstacles[i].phase += 1.0f;
-        if (obs->obstacles[i].phase >= 120.0f) {
-            obs->obstacles[i].phase = 0.0f;
+        obstacles[i].phase += 1.0f;
+        if (obstacles[i].phase >= 120.0f) {
+            obstacles[i].phase = 0.0f;
         }
         lift = 0.0f;
         if (g_biribiriObstacles[i].glow) {
-            lift = 5.0f * LUT_Sin12Bit(3.0f * obs->obstacles[i].phase) + 5.0f;
+            lift = 5.0f * LUT_Sin12Bit(3.0f * obstacles[i].phase) + 5.0f;
         }
-        obs->obstacles[i].a = g_biribiriObstacles[i].a;
-        obs->obstacles[i].b = g_biribiriObstacles[i].b;
-        obs->obstacles[i].a.y += lift;
-        obs->obstacles[i].b.y += lift;
-        obs->obstacles[i].center.x = 0.5f * (obs->obstacles[i].a.x + obs->obstacles[i].b.x);
-        obs->obstacles[i].center.y = 0.5f * (obs->obstacles[i].a.y + obs->obstacles[i].b.y) + 5.8f;
-        obs->obstacles[i].center.z = 0.5f * (obs->obstacles[i].a.z + obs->obstacles[i].b.z);
-        if (obs->obstacles[i].hit == 0) {
+        obstacles[i].a = g_biribiriObstacles[i].a;
+        obstacles[i].b = g_biribiriObstacles[i].b;
+        obstacles[i].a.y += lift;
+        obstacles[i].b.y += lift;
+        obstacles[i].center.x = 0.5f * (obstacles[i].a.x + obstacles[i].b.x);
+        obstacles[i].center.y = 0.5f * (obstacles[i].a.y + obstacles[i].b.y) + 5.8f;
+        obstacles[i].center.z = 0.5f * (obstacles[i].a.z + obstacles[i].b.z);
+        if (obstacles[i].hit == 0) {
             if (best < 0.0f) {
-                nearest = obs->obstacles[i].center;
+                nearest = obstacles[i].center;
                 PSVECSubtract(&nearest, &camera, &d);
                 best = PSVECSquareMag(&d);
             } else {
-                PSVECSubtract(&obs->obstacles[i].center, &camera, &d);
+                PSVECSubtract(&obstacles[i].center, &camera, &d);
                 dist = PSVECSquareMag(&d);
                 if (dist < best) {
                     best = dist;
-                    nearest = obs->obstacles[i].center;
+                    nearest = obstacles[i].center;
                 }
             }
         }
     }
-    obs->model[6]->Exec();
+    model[6]->Exec();
     if (dist >= 0.0f) {
         if (!SoundMgr_IsActive(0x91)) {
             SoundMgr_PlaySE(0x91);
@@ -169,7 +169,6 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
 
 
 /* === clCGamePC::Update === */
-extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 } /* extern "C" */
 
 extern "C" {
@@ -450,12 +449,12 @@ int clCGamePC::Update() {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->SetSpeedScale(0.5f);
         this->car->FrameUpdate(0);
-        ChallengeGoalCamera_Update(this->goalCamera, this->scene, this->car->GetDriver()->GetKartRootMtx());
+        this->goalCamera->Update(this->scene, this->car->GetDriver()->GetKartRootMtx());
     }
     ClSound_UpdateListenerFromCourseCamera();
     this->lakitu->UpdateCountdown();
     this->environment->UpdateAndCullZones_Timed();
-    BiribiriLand_UpdateObstacles(this->obstacles);
+    this->obstacles->Update();
     if (this->finished == 0) {
         Vec pos;
         float(*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();

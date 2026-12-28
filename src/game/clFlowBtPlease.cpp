@@ -20,7 +20,6 @@
 /* The target passes the value as a const short here (it changes register
  * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
 struct Sprite;
-int Sprite_SetAnimParam(Sprite *, short key, const short value);
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/PlayerData.h"
 #include "game/RankingSpriteOwner_private.h"
@@ -112,6 +111,11 @@ static const short rankingScreenParams[4][3] = {
     { 6898, 6902, 3110 },
     { 6899, 6903, 3111 },
 };
+/* `const` on the result is needed: it decides the registers of the
+ * clPlayerPlate constructor. */
+static inline const short RankingScreenAnim(int screen, int index) {
+    return rankingScreenParams[screen][index];
+}
 static const short rankingLabels[24] = { 3122, 3123, 3132, 3126, 3134, 3131, 3133, 3127, 3124, 3130, 3128, 3125, 3129, 0, 3135, 3136, 3137, 3138, 3139, 3140, 3141, 3142, 3143, 3144 };
 static const short rankingResources[15] = { 0xC49, 0xC4A, 0xC4B, 0xC4C, 0xC51, 0xC52, 0xC53, 0xC54, 0xC59, 0xC5A, 0xC5B, 0xC5C, 0xC5E, 0xC61, 0xC62 };
 
@@ -261,18 +265,18 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     labelPos[0][0] = pos.x;
     labelPos[0][1] = pos.y;
     text0.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.get(), RES_BLANK, RES_BLANK);
-    Sprite_SetAnimParam(front.get(), RES_SYSFONT_DIGIT_0, RES_BLANK);
-    Sprite_SetAnimParam(front.get(), RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
-    Sprite_SetAnimParam(front.get(), RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
-    Sprite_SetAnimParam(front.get(), RES_SYSFONT_DIGIT_0 + 6, RES_BLANK);
+    front->SetAnimParam(RES_BLANK, RES_BLANK);
+    front->SetAnimParam(RES_SYSFONT_DIGIT_0, RES_BLANK);
+    front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 2, RES_BLANK);
+    front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 4, RES_BLANK);
+    front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 6, RES_BLANK);
     text2.SetTextureW(detail);
     text2.advance = -2.0f;
     front->Sample(RES_SYSFONT_DIGIT_0 + 8, &pos);
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
     text2.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.get(), RES_SYSFONT_DIGIT_0 + 8, RES_BLANK);
+    front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 8, RES_BLANK);
     text1.SetAlign(0);
     text1.SetTexture("%03d", number);
     front->Sample(RES_SYSFONT_DIGIT_0 + 10, &pos);
@@ -280,40 +284,39 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     labelPos[2][0] = pos.x + dx;
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.get(), RES_SYSFONT_DIGIT_0 + 10, RES_BLANK);
+    front->SetAnimParam(RES_SYSFONT_DIGIT_0 + 10, RES_BLANK);
     text1.SetAlign(2);
     front->Sample(RES_CP_FACE_FRAME_RED, &pos);
     labelPos[3][0] = pos.x;
     labelPos[3][1] = pos.y;
-    const short (*params)[3] = rankingScreenParams;
-    Sprite_SetAnimParam(back.get(), RES_VS_INFO_PANEL, params[screen][0]);
-    Sprite_SetAnimParam(front.get(), RES_VS_INFO_BAR_1, params[screen][1]);
+    back->SetAnimParam(RES_VS_INFO_PANEL, RankingScreenAnim(screen, 0));
+    front->SetAnimParam(RES_VS_INFO_BAR_1, RankingScreenAnim(screen, 1));
     if (screen == GetDisplayBufferIndex()) {
-        Sprite_SetAnimParam(front.get(), RES_VS_INFO_YOU_1, (short)(screen + RES_VS_INFO_YOU_1));
+        front->SetAnimParam(RES_VS_INFO_YOU_1, (short)(screen + RES_VS_INFO_YOU_1));
     } else {
-        Sprite_SetAnimParam(front.get(), RES_VS_INFO_YOU_1, RES_BLANK);
+        front->SetAnimParam(RES_VS_INFO_YOU_1, RES_BLANK);
     }
     labelA = -1;
     if (label == -1) {
-        Sprite_SetAnimParam(front.get(), RES_CP_MARIO_CAP, RES_BLANK);
+        front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
     } else if (label == 0) {
-        Sprite_SetAnimParam(front.get(), RES_CP_MARIO_CAP, RES_BLANK);
+        front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
         labelA = rankingLabels[character];
     } else {
-        Sprite_SetAnimParam(front.get(), RES_CP_MARIO_CAP, RES_BLANK);
+        front->SetAnimParam(RES_CP_MARIO_CAP, RES_BLANK);
         labelA = FaceEffect_GetEmblemId(label - 1);
         emblemLabel = 1;
     }
     if (label >= 0) {
         resource = screen + RES_NAMCAM_PHOTO_0;
-        Sprite_SetAnimParam(front.get(), RES_CP_FACE_FRAME_RED, RES_BLANK);
+        front->SetAnimParam(RES_CP_FACE_FRAME_RED, RES_BLANK);
         labelB = FaceEffect_GetEmblemRes(screen);
     } else {
         noPhoto = 1;
         resource = rankingResources[character];
         Sprite *sprite = front.get();
         short anim = FaceEffect_GetEmblemRes(screen);
-        Sprite_SetAnimParam(sprite, RES_CP_FACE_FRAME_RED, anim);
+        sprite->SetAnimParam(RES_CP_FACE_FRAME_RED, anim);
         labelB = -1;
     }
     back->SetPos(-640.0f, 0.0f);
@@ -357,8 +360,8 @@ clFlowBtPlease::clFlowBtPlease() {
     state = -1;
     Sprite *sprite = new Sprite(0x14F, 1, 0);
     bool longRound = g_longRoundFlag != 0;
-    Sprite_SetAnimParam(sprite, RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, longRound, 0));
-    Sprite_SetAnimParam(sprite, RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, longRound, 1));
+    sprite->SetAnimParam(RES_BGIMG_MH_5A, Course_GetBgImage(g_cupId, longRound, 0));
+    sprite->SetAnimParam(RES_BGIMG_MH_5B, Course_GetBgImage(g_cupId, longRound, 1));
     sprite->SetPos(320.0f, 240.0f);
     sprite->layer = 0;
     list.push_back(new nsMenuUtil::clMenuNode(sprite, 0));

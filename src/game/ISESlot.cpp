@@ -12,7 +12,6 @@
 
 #include "game/ItemObjectManager.h"
 
-extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot);
 
 /* The constructor, for KartItem's ten slots. */
 ISESlot::ISESlot() {
@@ -108,7 +107,7 @@ int ISESlot::SetItemLaunch(char val) {
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
  * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of
  * ISESlot::FrameUpdate, in its order, and they come in front of the two of
- * ItemSpawner_TimedRemapAndSpawn, the first function of the text and of the
+ * ISESlot::TimedRemapAndSpawn, the first function of the text and of the
  * exception table. So a function with the launch step was generated here
  * and left no code: nobody calls it and the linker drops it. In the original
  * this was probably the same function FrameUpdate expands; under
@@ -121,8 +120,7 @@ int ISESlot::SetItemLaunch(char val) {
  * a backward throw, releaseMode 6). */
 inline void ISESlot::AimItem() {
     Vec vec;
-    ISE_ScaleColumnDirectionByMagnitude(GetRaceContextPtr()->GetIfAlive(kartIdx), target, &vec,
-                                        8.0f);
+    GetRaceContextPtr()->GetIfAlive(kartIdx)->ScaleColumnDirectionByMagnitude(target, &vec, 8.0f);
     if (releaseMode == 6) {
         vec.x *= -1.0f;
         vec.y *= -1.0f;
@@ -141,7 +139,7 @@ int ISESlot::FrameUpdate() {
     }
     switch (this->subState) {
     case 0:
-        ItemSpawner_TimedRemapAndSpawn(this);
+        TimedRemapAndSpawn();
         break;
     case 1:
         if (this->releaseRequested != 0) {
@@ -208,15 +206,15 @@ int ISESlot::SetHomingTarget(KartDriver *target, KartDriver *kart) {
 
 /* The item chain stands in the function: that makes it long enough (over 30
  * statements) for the compiler to keep it as a call in FrameUpdate. */
-extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
+void ISESlot::TimedRemapAndSpawn() {
     int itemId;
     int result;
 
-    slot->timer += 1.0f;
-    if (slot->timer <= 10.0f) {
+    timer += 1.0f;
+    if (timer <= 10.0f) {
         return;
     }
-    itemId = slot->typeId;
+    itemId = typeId;
     result = itemId;
     if (itemId == ITEM_TRIPLE_SHELL) {
         result = ITEM_MIDORI_KOURA;
@@ -245,10 +243,10 @@ extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     } else if (itemId == ITEM_TRIPLE_KURO_KOURA) {
         result = ITEM_BLACK_KOURA;
     }
-    slot->timer = 0.0f;
-    slot->item = ItemObject_SpawnWithAlias(result, 0xFF);
-    ItemObject_SetOwner(slot->item, slot->kartIdx, slot->owner);
-    slot->subState++;
+    timer = 0.0f;
+    item = ItemObject_SpawnWithAlias(result, 0xFF);
+    ItemObject_SetOwner(item, kartIdx, owner);
+    subState++;
 }
 
 void ISESlot::Launch() {

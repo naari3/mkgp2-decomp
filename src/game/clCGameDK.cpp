@@ -398,7 +398,7 @@ int clCGameDK::Update() {
         if (endDelay > 0) {
             car->UpdateCamera(scene, 0);
         } else {
-            ChallengeGoalCamera_Update(goalCam, scene, car->GetDriver()->GetKartRootMtx());
+            goalCam->Update(scene, car->GetDriver()->GetKartRootMtx());
         }
     }
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && car->GetDriver()->CanReceiveItem(1)) {

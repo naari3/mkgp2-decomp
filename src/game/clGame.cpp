@@ -11,6 +11,7 @@
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/GameIds.h"
+#include "game/InputButtons.h"
 #include "game/CreditMgr.h"
 extern "C" {
 /* .rodata 0x80318270: the speed table every includer of the shared header
@@ -4483,7 +4484,7 @@ clGame::clGame() {
     g_itemChoiceMode = ITEMCHOICE_THREE;
     g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
-    g_currentSceneState = 2;
+    g_currentSceneState = FLOW_TITLE;
     g_isPcbHost = 0;
     g_localPcbRole = 0;
     g_playConfirmed = 0;
@@ -4595,7 +4596,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_namCamPhotoTaken = 0;
     g_raceCounter = 0;
     g_isCommHost = 0;
-    g_currentSceneState = 2;
+    g_currentSceneState = FLOW_TITLE;
     g_isPcbHost = 0;
     g_localPcbRole = 0;
     g_consecutiveWinsTier = 0;
@@ -5900,7 +5901,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1; /* only written (0 by SetCourseParams and the cold init) */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
-int g_currentSceneState = 2;
+int g_currentSceneState = FLOW_TITLE;
 int g_kartVariant = -1;
 int g_kartStartSlot = -1;
 int g_spawnedKartCount = 8;
@@ -5912,8 +5913,8 @@ int g_syncCupId = -1;
 char clGame_data_8040E1D4[24] = "ERROR! No stage number.";
 char clGame_data_8040E1EC[24] = "ERROR! No stage type.";
 /* Item triples (the three items of a kart slot or a round, as in
- * RaceKartSlot::items and g_roundItemChoices). */
-int clGame_data_8040E204[49][3] = {
+ * RaceKartSlot::items and g_roundItemChoices). Nothing reads the table. */
+int g_itemTripleTable[49][3] = {
     { ITEM_TERESA, ITEM_HARISENBON, ITEM_TARAI },
     { ITEM_TERESA, ITEM_KAKUKAKU_TIYA, ITEM_TARAI },
     { ITEM_HARISENBON, ITEM_DEKATIBI_TIYA, ITEM_AMA_GUMO },
@@ -6618,12 +6619,14 @@ int BattleRoulette_TickAndGetCounter(void)
     return g_battleRouletteCounter;
 }
 
+/* An item button in a button mask: either gated item button, or in scene
+ * states 4 and 5 also the plain ITEM bit. */
 unsigned char Input_IsItemButtonPressed(int buttons)
 {
-    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & 0x2000)) {
+    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & INPUT_ITEM)) {
         return 1;
     }
-    if (buttons & 0xC000) {
+    if (buttons & (INPUT_ITEM_BLUE | INPUT_ITEM_RED)) {
         return 1;
     }
     return 0;
