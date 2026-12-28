@@ -15515,3 +15515,24 @@ later in the file (JObjInline.h before debug.h, a header with inline bodies
 over the file's own globals), and headers whose inline functions or statics take
 numbers where they stand (the object changes and main.dol with it). Take those
 only together with the declaration they wait for.
+
+## Declarations from the owner's header (12-28 21:45Z)
+
+A unit's own prototype of another unit's function is replaced by an `#include`
+of the owner's header, then main.dol is compared. What came up on the way:
+
+- A caller with its own view of a struct passes it to a function that takes the
+  owner's type. Look for the same fields first: CoinCounters (CreditMgr,
+  Backup) was amcoin.c's CoinStats, and the two became one type.
+- `unsigned int x = f(); if (x == 0)` around a function that returns a pointer
+  compiles the same as the pointer itself.
+- C headers that a C++ unit reads need `extern "C"` also around their data
+  declarations: MWCC does not complain about a second linkage, clang does
+  (tools/host_check.py, "different language linkage").
+- An include put inside an `extern "C" {` block gives everything in it C
+  linkage. Put it at the top of the file.
+- dolphin/mtx.h cannot come into every game header: units that read
+  sysdolphin/baselib/debug.h first already have MSL's `__va_list`. So Quat
+  (game/types/Quat.h) stays apart from the SDK's Quaternion.
+- One unit may need `volatile` or another width where the others do not. Then
+  keep the unit's own line and say in the comment which statement needs it.
