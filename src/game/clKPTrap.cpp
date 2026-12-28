@@ -66,7 +66,7 @@ static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y) {
         __assert("jobj.h", 0x333, "jobj");
     }
     jobj->scale.y = y;
-    if (!(jobj->flags & 0x02000000) && jobj != 0) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
         JObj_SetMtxDirtyAsserted(jobj);
     }
 }

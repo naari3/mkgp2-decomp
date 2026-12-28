@@ -1410,22 +1410,22 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
     center.y = 0.5f * (hi.y + lo.y);
     center.z = 0.5f * (hi.z + lo.z);
     if (j) {
-        if (j->flags & 0xe00) {
-            switch (j->flags & 0xe00) {
-            case 0x200:
+        if (j->flags & JOBJ_BILLBOARD_MASK) {
+            switch (j->flags & JOBJ_BILLBOARD_MASK) {
+            case JOBJ_BILLBOARD:
                 center.x = 0.0f;
                 center.y = 0.0f;
                 center.z = 0.0f;
                 break;
-            case 0x400:
+            case JOBJ_VBILLBOARD:
                 center.x = 0.0f;
                 center.z = 0.0f;
                 break;
-            case 0x600:
+            case JOBJ_HBILLBOARD:
                 center.y = 0.0f;
                 center.z = 0.0f;
                 break;
-            case 0x800:
+            case JOBJ_RBILLBOARD:
                 center.x = 0.0f;
                 center.y = 0.0f;
                 break;
@@ -1685,7 +1685,7 @@ extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y) {
         return;
     }
     JObjTranslateDObjs(jobj, x, y);
-    if (!(jobj->flags & 0x1000)) {
+    if (!(jobj->flags & JOBJ_INSTANCE)) {
         for (jobj = jobj->child; jobj != 0; jobj = jobj->next) {
             JObjTree_TranslateTObjs(jobj, x, y);
         }
@@ -1752,7 +1752,7 @@ extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src) {
     if (jobj != 0 && src != 0) {
         MOBJBUF_ASSERT(jobj);
         JObj_SetMObjBuffers(jobj, src);
-        if (!(jobj->flags & 0x1000)) {
+        if (!(jobj->flags & JOBJ_INSTANCE)) {
             for (child = jobj->child; child != 0; child = child->next) {
                 JObjTree_SetMObjBuffers(child, src);
             }
@@ -1833,7 +1833,7 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
         return;
     }
     SetJObjDObjsFlag(jobj, v);
-    if (!(jobj->flags & 0x1000)) {
+    if (!(jobj->flags & JOBJ_INSTANCE)) {
         for (jobj = jobj->child; jobj != 0; jobj = jobj->next) {
             JObjTree_SetAdjustColorAlpha(jobj, v);
         }

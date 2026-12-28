@@ -164,7 +164,7 @@ static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
             __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned char update = 0;
-        if (!(joint->flags & 0x00800000) && (joint->flags & 0x40)) {
+        if (!(joint->flags & JOBJ_USER_DEFINED_MTX) && (joint->flags & JOBJ_MTX_DIRTY)) {
             update = 1;
         }
         if (update) {

@@ -51,7 +51,7 @@ static inline void JObjSetTranslate(HSD_JObj *j, const Vec *p) {
     j->translate.x = p->x;
     j->translate.y = p->y;
     j->translate.z = p->z;
-    if (!(j->flags & 0x2000000)) {
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(j);
     }
 }

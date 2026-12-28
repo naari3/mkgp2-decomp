@@ -183,7 +183,7 @@ static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
         __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -208,11 +208,11 @@ static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
     if (!jobj) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
-    if (jobj->flags & 0x20000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(jobj);
     }
 }
@@ -222,7 +222,7 @@ static inline void JObjSetScaleX(HSD_JObj *jobj, float x) {
         __assert("jobj.h", 0x325, "jobj");
     }
     jobj->scale.x = x;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(jobj);
     }
 }
@@ -232,7 +232,7 @@ static inline void JObjSetScaleZ(HSD_JObj *jobj, float z) {
         __assert("jobj.h", 0x341, "jobj");
     }
     jobj->scale.z = z;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObjSetMtxDirty(jobj);
     }
 }
