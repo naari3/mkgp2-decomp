@@ -458,6 +458,12 @@ static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     Item_OrbitHitter(item, &work->anchor, &work->timers[0], 1.0f, 0.5235987f, 0.26179934f);
 }
 
+/* The steps of the pen's spin-down (0 is ITEM_STEP_SETUP). */
+enum RakugakiSpinStep {
+    RAKUGAKI_TURN = 1,    /* 10 frames turning toward its bounce angle */
+    RAKUGAKI_TIP_OVER = 2 /* tips over, fading after 20 frames */
+};
+
 /* Pushed by a kart or against a wall: turns toward its bounce angle, tips
  * over and fades. */
 static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work) {
@@ -466,13 +472,13 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         work->timers[0] = 10;
         work->u18.spin = 0.0f;
         item->step++;
-    case ITEM_STEP_RUN:
+    case RAKUGAKI_TURN:
         if (work->timers[0] == 0) {
             work->timers[0] = 20;
             item->step++;
         }
         break;
-    case 2:
+    case RAKUGAKI_TIP_OVER:
         work->u18.spin -= 0.0026179934f;
         if (work->timers[0] == 0) {
             if (Item_FadeStep(item, 0.1f)) {
