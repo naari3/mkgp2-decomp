@@ -1203,6 +1203,8 @@ static inline void ResetVoiceQueue(void) {
     g_voiceQueueTail = 0;
     g_voiceLastTime = OSGetTime();
 }
+/* The priority test of VoiceQueue_Push against the last line queued (see
+ * there); with flush, a last line that loses empties the queue. */
 static inline unsigned char VoiceQueue_CanPush(short priority, unsigned char flush) {
     VoiceQueueEntry *last;
     if (priority > 0 && g_voiceQueueHead != 0) {
@@ -1222,6 +1224,7 @@ static inline unsigned char VoiceQueue_CanPush(short priority, unsigned char flu
     }
     return 1;
 }
+/* 1 when a line of this priority waits in the queue. */
 static inline unsigned char RaceVoice_Queued(short priority) {
     int i;
     for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
@@ -1231,12 +1234,16 @@ static inline unsigned char RaceVoice_Queued(short priority) {
     }
     return 0;
 }
+/* The clip that names finishing place rank (0-5 from 0x113); other ranks get
+ * the first place one. */
 static inline short RankVoice(int rank) {
     if (rank >= 0 && rank <= 5) {
         return rank + 0x113;
     }
     return 0x113;
 }
+/* The announcer's line naming a character (g_characterVoices), clip 0x43 for
+ * none. */
 static inline short SelectCharacter(int character) {
     short *table = g_characterVoices;
     short voice = 0x43;
@@ -1252,6 +1259,7 @@ static inline short SelectCharacter(int character) {
 static inline float *GetGoalLine(void) {
     return &g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4];
 }
+/* 1 when clip id waits in the queue. */
 static inline unsigned char RaceEvent_Queued(short id) {
     int i;
     for (i = g_voiceQueueTail; i < g_voiceQueueHead; i++) {
@@ -1296,6 +1304,7 @@ static inline short ItemVoiceWalk(VoiceItemMap *&map, int item, int response) {
     return -1;
 }
 
+/* Stops the clip that plays; StopVoice also forgets which one it was. */
 static inline void StopCurrentVoice(void) {
     if (g_currentVoiceStreamHandle != -1) {
         ClStream_Stop(g_currentVoiceStreamHandle);
@@ -1308,6 +1317,7 @@ static inline void StopCurrentVoice(void) {
 static inline short ItemVoiceCharacterForEntry(const RaceEntry *entry) {
     return Voice_LookupCharacterLine(entry->character, entry->id, 1);
 }
+/* Records that kart used item and returns its entry. */
 static inline RaceEntry *MarkItemEntry(int kart, int item) {
     RaceEntry *active;
     (active = &g_raceEntryArray[kart])->present = 1;
@@ -1323,12 +1333,15 @@ static inline void StopVoice(void) {
     g_voiceStreamStartTime = 0;
     g_voiceStreamLastPollTime = 0;
 }
+/* The clip at the front of the queue, -1 when it is empty. */
 static inline short TickPeek(void) {
     if (g_voiceQueueTail >= g_voiceQueueHead) {
         return -1;
     }
     return g_voiceQueue[g_voiceQueueTail].id;
 }
+/* Drops the clip at the front; an emptied queue starts over at 0 and notes
+ * the time. */
 static inline void TickPop(void) {
     if (g_voiceQueueTail < g_voiceQueueHead) {
         g_voiceQueueTail++;
@@ -1380,6 +1393,9 @@ static inline unsigned char TickFanfare(RaceEntry *entries) {
         return 0;
     }
 }
+/* 1 once the leader, on the last lap, crosses the course's goal fanfare line
+ * (by class, cup, long or short and reverse course); the first time it ends
+ * any call under way. */
 static inline unsigned char TickGoalCheck(void) {
     if (g_goalFanfareTriggered) {
         return 1;
@@ -1522,6 +1538,7 @@ int VoiceSystem_Init(void) {
     return 1;
 }
 
+/* Stops the announcer at the end of the race. Always returns 0. */
 int VoiceSystem_Shutdown(void) {
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -1771,6 +1788,9 @@ int Race_PerFrameTickAndAudio(void) {
     return 1;
 }
 
+/* The linked cabinet's side: plays the clip the host sent (SyncSlot voiceId),
+ * cutting off the one that plays. Returns 0 before VoiceSystem_Init, else 1.
+ * */
 int RaceVoice_PlaySyncRecvVoice(void) {
     int id;
     if (!g_voiceSystemInitDone) {
@@ -1794,6 +1814,9 @@ int RaceVoice_PlaySyncRecvVoice(void) {
     return 1;
 }
 
+/* Ties race entry kart (0-7) to its driver. playerType is the RACESLOT_* of
+ * the kart; racing karts take part in the calls, and the first of them is the
+ * top participant. Returns 1 when bound. */
 int VoiceSystem_BindKartDriver(int kart, int playerType, int character, KartDriver *driver) {
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -1828,6 +1851,7 @@ int VoiceSystem_BindKartCarObject(int kart, struct clCarObject *carObject) {
     return 1;
 }
 
+/* Leaves kart out of the announcer's calls. */
 int RaceVoice_SilenceEntry(int kart) {
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -2211,6 +2235,8 @@ int RaceVoice_SetHomingTarget(int idx, int target) {
     return 1;
 }
 
+/* After 30 seconds without a call on kart, counts down its pending count; at
+ * 0 it marks kart overtaken and starts the count again at -76. */
 int RaceVoice_TickOvertakeTimer(int kart) {
     OSTime now;
     if (!g_voiceSystemInitDone) {
@@ -2250,6 +2276,7 @@ int RaceVoice_RestartIntro(int unused) {
     return 1;
 }
 
+/* Wraps a clip id into the table's 0x282 entries. */
 int VoiceClip_WrapId(int id) {
     if (id < 0) {
         do {
@@ -2270,6 +2297,8 @@ VoiceClip *VoiceClip_Get(int id) {
 
 void RaceVoice_LiveTestButton(void) {}
 
+/* Plays clip id in place of the one that plays, at the announcer's volume,
+ * and counts the play. */
 int VoiceStream_Play(int id) {
     OSTime now;
     if (g_currentVoiceStreamHandle != -1) {
@@ -2287,6 +2316,8 @@ int VoiceStream_Play(int id) {
     return 1;
 }
 
+/* Plays clip soundId at full volume beside the announcer's stream. Returns 0
+ * when no stream is free. */
 int PlaySoundDSP(int soundId) {
     int handle = ClStream_PlayMono(g_voiceClipTable[soundId].path, 0, 1);
     if (handle == -1) {
@@ -2300,6 +2331,8 @@ bool RaceVoice_IsSilent(void) {
     return g_currentVoiceStreamHandle == -1;
 }
 
+/* Sets the laps at which the announcer calls the final lap, the middle of the
+ * race and the goal. */
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
     /* by number of laps, -1: no line */
     int finalLapCheckpoint[8] = { -1, -1, -1, 1, 2, 3, 4, 4 };
@@ -2315,6 +2348,7 @@ void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
     }
 }
 
+/* Counts coins taken less than 0.8 seconds apart. */
 void VoiceSystem_CountCoinStreak(void) {
     OSTime now;
     if (g_voiceSystemInitDone) {
@@ -2686,6 +2720,8 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
     return 1;
 }
 
+/* kart's item was blocked by target; no call when target is in a warp zone.
+ * */
 int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target) {
     clCarObject *item;
     if (!g_voiceSystemInitDone) {
@@ -2707,6 +2743,7 @@ int RaceVoice_OnItemDeflected(KartDriver *kart, KartDriver *target) {
     return 1;
 }
 
+/* target took hold of kart's item; no call when target is in a warp zone. */
 int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target) {
     clCarObject *item;
     if (!g_voiceSystemInitDone) {
@@ -2728,6 +2765,7 @@ int RaceVoice_OnItemHeld(KartDriver *kart, KartDriver *target) {
     return 1;
 }
 
+/* Makes a and b each other's rival for the calls. */
 int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b) {
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -2754,6 +2792,8 @@ int RaceVoice_MarkAnnounced(KartDriver *kart) {
     return 1;
 }
 
+/* Picks the kart the bomb calls are about; one whose bomb goes off sooner
+ * keeps the place. */
 int RaceVoice_SetSpeaker(KartDriver *kart, int bombTimer, unsigned char shielded) {
     if (!g_voiceSystemInitDone) {
         return 0;
@@ -2770,6 +2810,8 @@ int RaceVoice_SetSpeaker(KartDriver *kart, int bombTimer, unsigned char shielded
     return 1;
 }
 
+/* Mutes the queue for the goal and queues the goal line (Z214, which passes
+ * the mute). */
 void VoiceSystem_StartGoalFanfare(void) {
     if (g_voiceSystemInitDone) {
         if (!g_voiceQueueMuted) {
@@ -2783,6 +2825,8 @@ void VoiceSystem_StartGoalFanfare(void) {
 
 void RaceVoice_OnItemMove(void *pos) {}
 
+/* 1 while the clip still plays and has not run past its length; otherwise
+ * stops it and returns 0. */
 int VoiceStream_Poll(void) {
     OSTime now;
     if (g_currentVoiceStreamHandle == -1) {
@@ -2828,6 +2872,8 @@ unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriori
     return 1;
 }
 
+/* Queues clip id without the priority tests of VoiceQueue_Push. Returns 1
+ * when queued. */
 int VoiceQueue_PushSimple(short id, short priority) {
     if (g_voiceQueueHead >= 0x40) {
         return 0;
@@ -2842,6 +2888,8 @@ int VoiceQueue_PushSimple(short id, short priority) {
     return 1;
 }
 
+/* Seconds of speech left: the queued clips' lengths less what the playing one
+ * has played. */
 float VoiceQueue_GetRemainingSeconds(void) {
     float total = 0.0f;
     int i;
@@ -5188,6 +5236,7 @@ void RaceVoice_TickChildHitCall(void) {
     }
 }
 
+/* The entry of the kart in place player (0 the leader), or 0. */
 RaceEntry *RaceVoice_FindEntryByPlayer(int player) {
     int i;
     for (i = 0; i < 8; i++) {
