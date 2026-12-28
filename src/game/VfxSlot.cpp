@@ -20,7 +20,6 @@ struct cLNormal3DWrap_Slot;
 
 extern "C" clNormal3DNodeManager *g_normal3DWrapMgr;
 
-void VfxSlot_Render(VfxSlot *self);
 
 struct clNormal3DNodeManager;
 

@@ -6706,7 +6706,6 @@ struct TaBookend *TaMode_GetDemoCameraBookend(void)
 extern NameCode *wcscpy(NameCode *, const NameCode *); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/Debug.h"
 extern unsigned int wcslen(const unsigned short *); /* the same as wcscpy above */
-extern NameBool NameCheck_ScanBannedWords(NameCode *name);
 
 
 #include "game/types/namecode_str.h"

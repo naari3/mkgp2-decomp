@@ -269,9 +269,6 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
 
-extern "C" {
-void ItemBoxDebris_DrawParticle(DebrisParticle *p);
-}
 
 bool clItemBox::IsPickedUp() {
     return this->state == ITEMBOX_GONE;
