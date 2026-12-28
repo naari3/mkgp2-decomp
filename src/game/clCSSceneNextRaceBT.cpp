@@ -24,6 +24,8 @@ extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
 
 
+/* The "play by yourself?" yes/no popup of the versus next-race screen. ok is
+ * the answer once state reaches STATE_DONE. */
 NetJoinPopup::NetJoinPopup() {
     state = STATE_OPEN;
     timer = 0;
@@ -245,6 +247,12 @@ clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
     }
 }
 
+/* Versus "waiting for the others" screen after a race. Pressing the button
+ * enters the next battle; once no cabinet is still deciding (and the host
+ * confirms) the battle goes ahead, with this cabinet as a guest unless it is
+ * the host. With time left (t >= 1.5) the player can instead open the popup
+ * and choose to play alone, which leaves the group (role 0) and goes to the
+ * character select. */
 void clCSSceneNextRaceBT::Update() {
     if (done == 1) {
         return;
