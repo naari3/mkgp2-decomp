@@ -2,8 +2,8 @@
  * 0x8016E1C0..0x8016EACC: clKPChara, the Koopa course characters (Para-Troopas,
  * Koopa Troopas and Mecha-Koopas) standing by the track. Each one is a
  * clKPCharaData node with its placement and animation frame; the effect draws
- * them with one shared model per kind. The Koopa Troopas wake up when Koopa
- * (character 4) drives by.
+ * them with one shared model per kind. The Koopa Troopas and Para-Troopas
+ * react when Bowser (CHARA_BOWSER) comes within 500 units.
  *
  * It owns .rodata 0x8036D728..0x8036D91C, .data
  * 0x80491150..0x80491200 and .sdata 0x806CFA50..0x806CFA78; the compiler
@@ -30,32 +30,31 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 }
 
-/* Model, culling radius, height and scale of each kind. */
 /* CoursePropData::kind of the Koopa course characters: index into sKinds. */
 enum KPCharaKind {
-    KPCHARA_PATA = 0,
-    KPCHARA_NOKO = 1,
-    KPCHARA_MKOOPA = 2
+    KPCHARA_PATA = 0,  /* Para-Troopa */
+    KPCHARA_NOKO = 1,  /* Koopa Troopa */
+    KPCHARA_MKOOPA = 2 /* Mecha-Koopa */
 };
+/* Model, culling radius, height and scale of each kind. */
 static const CoursePropResource sKinds[3] = {
     { "KPC_pata.dat", 20.0f, 20.0f, 1.0f },
     { "KPC_noko.dat", 20.0f, 15.0f, 1.0f },
     { "KPC_mec_koopa.dat", 15.0f, 7.0f, 5.0f }
 };
 
-/* kind: 0 Koopa Troopa, 1 Para-Troopa, 2 Mecha-Koopa. */
-static const CoursePropData sNokoPata0 = { { 734.0f, 23.5f, -1962.5f }, -0.2617994f, 1 };
-static const CoursePropData sNokoPata0Rev = { { 153.0f, 24.0f, 2282.5f }, 3.1415927f, 1 };
-static const CoursePropData sNokoPata0Long = { { 972.0f, 23.5f, -1797.0f }, -1.5707964f, 1 };
-static const CoursePropData sNokoPata0LongRev = { { 931.0f, 42.5f, -1614.0f }, -2.3561945f, 1 };
-static const CoursePropData sNokoPata1 = { { 795.5f, 23.5f, -1944.0f }, -0.2617994f, 0 };
-static const CoursePropData sNokoPata1Rev = { { 184.5f, 24.0f, 2279.0f }, 3.8397243f, 0 };
-static const CoursePropData sNokoPata1Long = { { 963.5f, 23.5f, -1742.0f }, -1.5707964f, 0 };
-static const CoursePropData sNokoPata1LongRev = { { 901.5f, 41.0f, -1528.0f }, -2.3561945f, 0 };
-static const CoursePropData sMKoopa0 = { { -674.0f, 111.0f, -420.0f }, 0.0f, 2 };
-static const CoursePropData sMKoopa1 = { { -590.5f, 111.0f, -515.5f }, 1.5707964f, 2 };
-static const CoursePropData sMKoopa2 = { { -568.0f, 111.0f, 481.0f }, 3.4906585f, 2 };
-static const CoursePropData sMKoopa3 = { { -461.5f, 111.5f, 555.0f }, 2.3561945f, 2 };
+static const CoursePropData sNokoPata0 = { { 734.0f, 23.5f, -1962.5f }, -0.2617994f, KPCHARA_NOKO };
+static const CoursePropData sNokoPata0Rev = { { 153.0f, 24.0f, 2282.5f }, 3.1415927f, KPCHARA_NOKO };
+static const CoursePropData sNokoPata0Long = { { 972.0f, 23.5f, -1797.0f }, -1.5707964f, KPCHARA_NOKO };
+static const CoursePropData sNokoPata0LongRev = { { 931.0f, 42.5f, -1614.0f }, -2.3561945f, KPCHARA_NOKO };
+static const CoursePropData sNokoPata1 = { { 795.5f, 23.5f, -1944.0f }, -0.2617994f, KPCHARA_PATA };
+static const CoursePropData sNokoPata1Rev = { { 184.5f, 24.0f, 2279.0f }, 3.8397243f, KPCHARA_PATA };
+static const CoursePropData sNokoPata1Long = { { 963.5f, 23.5f, -1742.0f }, -1.5707964f, KPCHARA_PATA };
+static const CoursePropData sNokoPata1LongRev = { { 901.5f, 41.0f, -1528.0f }, -2.3561945f, KPCHARA_PATA };
+static const CoursePropData sMKoopa0 = { { -674.0f, 111.0f, -420.0f }, 0.0f, KPCHARA_MKOOPA };
+static const CoursePropData sMKoopa1 = { { -590.5f, 111.0f, -515.5f }, 1.5707964f, KPCHARA_MKOOPA };
+static const CoursePropData sMKoopa2 = { { -568.0f, 111.0f, 481.0f }, 3.4906585f, KPCHARA_MKOOPA };
+static const CoursePropData sMKoopa3 = { { -461.5f, 111.5f, 555.0f }, 2.3561945f, KPCHARA_MKOOPA };
 
 static const CoursePropData *sNormalProps[7] = {
     &sNokoPata0, &sNokoPata1, &sMKoopa0, &sMKoopa1, &sMKoopa2, &sMKoopa3, 0
