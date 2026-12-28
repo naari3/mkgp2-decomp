@@ -26,8 +26,8 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 
-/* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat;
- * ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
+/* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
+ * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
  * then thrown (variant != 0: put straight on the road) and homing for 300
  * frames (TaraiItem_TickActive). The first kart within 30 units and 45
  * degrees of its heading gets it on the head (TaraiItem_DropOnKart): it
