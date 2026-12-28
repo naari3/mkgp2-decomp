@@ -286,7 +286,7 @@ static inline void PCBComm_UpdateSync(void)
     PCBComm_UpdateSyncPhase5();
     for (i = 0; i < LINK_PCBS; ++i) {
         if (g_pcbSyncPhasePerPcb[i] == 0) {
-            if (g_pcbSyncTable.scenes[i] < 45) g_pcbSyncTable.timers[i] = 15.0f;
+            if (g_pcbSyncTable.scenes[i] < SYNC_RACE_EXIT) g_pcbSyncTable.timers[i] = 15.0f;
             else g_pcbSyncTable.timers[i] = 20.0f;
         }
     }

@@ -4483,7 +4483,7 @@ clGame::clGame() {
     g_itemChoiceMode = ITEMCHOICE_THREE;
     g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
-    g_currentSceneState = 2;
+    g_currentSceneState = FLOW_TITLE;
     g_isPcbHost = 0;
     g_localPcbRole = 0;
     g_playConfirmed = 0;
@@ -4595,7 +4595,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_namCamPhotoTaken = 0;
     g_raceCounter = 0;
     g_isCommHost = 0;
-    g_currentSceneState = 2;
+    g_currentSceneState = FLOW_TITLE;
     g_isPcbHost = 0;
     g_localPcbRole = 0;
     g_consecutiveWinsTier = 0;
@@ -5900,7 +5900,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1; /* only written (0 by SetCourseParams and the cold init) */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
-int g_currentSceneState = 2;
+int g_currentSceneState = FLOW_TITLE;
 int g_kartVariant = -1;
 int g_kartStartSlot = -1;
 int g_spawnedKartCount = 8;
