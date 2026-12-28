@@ -1,3 +1,8 @@
+/* clFlowRound (0x801C9288..0x801CB620): the round (race 1-4) select flow of
+ * a cup. A polymorphic class with RTTI: the ctor stores the vtable between
+ * the clFlowProcess base ctor and the ResCtrl member ctors, and -inline
+ * deferred makes CW pool the compiler-generated vtable with the TU's .data.
+ */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/MenuInput.h"
@@ -5,11 +10,6 @@
 #include "game/Rumble.h"
 #include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
-/* clFlowRound (0x801C9288..0x801CB620): the round (race 1-4) select flow of
- * a cup. A polymorphic class with RTTI: the ctor stores the vtable between
- * the clFlowProcess base ctor and the ResCtrl member ctors, and -inline
- * deferred makes CW pool the compiler-generated vtable with the TU's .data.
- */
 
 #include "game/types/size_t.h"
 #include "game/types/InputState.h"

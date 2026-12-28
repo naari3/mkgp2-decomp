@@ -1,4 +1,3 @@
-#include "game/misc3d/Draw2D.h"
 /*
  * 0x80141450..0x80141A6C: the goal logo (resource 0x139F) that the GP and
  * time-attack result boards put up (clCSResultGP, clCSResultTA): two
@@ -17,6 +16,7 @@
  * hands out f28..f31 from that (regalloc_patterns 51). The release helper
  * is C++ `delete` through the virtual destructor.
  */
+#include "game/misc3d/Draw2D.h"
 
 extern "C" {
 #include "game/SpriteHandle.h"

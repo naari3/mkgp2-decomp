@@ -1,3 +1,10 @@
+/*
+ * 0x80144430..0x80146160: clCSPartsTARanking (the time attack ranking board)
+ * and its rows, nsMenuUtil::clMenuNode / clSpriteNode. Compiled with
+ * -inline deferred,auto: the definitions are written in reverse address
+ * order and the compiler emits the RTTI, vtables and base lists of all five
+ * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
+ */
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -7,13 +14,6 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 
-/*
- * 0x80144430..0x80146160: clCSPartsTARanking (the time attack ranking board)
- * and its rows, nsMenuUtil::clMenuNode / clSpriteNode. Compiled with
- * -inline deferred,auto: the definitions are written in reverse address
- * order and the compiler emits the RTTI, vtables and base lists of all five
- * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
- */
 
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode PanelItem;

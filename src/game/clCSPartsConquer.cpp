@@ -1,6 +1,3 @@
-#include "game/TextRenderer_Draw.h"
-#include "game/GameIds.h"
-#include "game/types/PlayerData.h"
 /*
  * clCSPartsConquer : clCSPartsInerface, the cup-conquered part of the result
  * screen (0x8014095C..0x80141450): trophy model zoom/spin, cup sprites and the
@@ -12,6 +9,9 @@
  * them through one pooled .rodata base (+0x2C/0x18C/0x1AC). The two zero
  * tables are not referenced by any code that survives in this unit.
  */
+#include "game/TextRenderer_Draw.h"
+#include "game/GameIds.h"
+#include "game/types/PlayerData.h"
 #include "game/clsound/ClSound.h"
 
 #include "game/types/MtxTypes.h"

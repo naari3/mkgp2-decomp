@@ -1,5 +1,3 @@
-#include "game/GameIds.h"
-#include "game/types/CSAnimKey.h"
 /*
  * 0x8014388C..0x80143F8C: clCSParts (the model-chain result part, its
  * forwarding virtuals and dtor) and clCSPartsResultRank, the rank badge on
@@ -8,6 +6,8 @@
  * and with -sym on: clCSParts's members are in the class body
  * and go to CSParts.h's .text after this file's.
  */
+#include "game/GameIds.h"
+#include "game/types/CSAnimKey.h"
 
 #include "game/CSParts.h"
 

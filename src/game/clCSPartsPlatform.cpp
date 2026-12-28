@@ -1,8 +1,3 @@
-#include "game/types/str_fns.h"
-#include "game/DemoKartScene.h"
-#include "game/LObjList.h"
-#include "game/Scene3D.h"
-#include "game/GameIds.h"
 /*
  * 0x8014219C..0x8014388C: clCSPartsPlatform, the podium of the result
  * screen. A camera fly-in over a stage
@@ -15,6 +10,11 @@
  * the RTTI names are made when the first member function is read, before the
  * file names the constructor and Spawn pool when they are generated.
  */
+#include "game/types/str_fns.h"
+#include "game/DemoKartScene.h"
+#include "game/LObjList.h"
+#include "game/Scene3D.h"
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/miyazakishare/DListUtil.h"
 

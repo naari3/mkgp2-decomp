@@ -1,9 +1,9 @@
-#include <dolphin/gx.h>
 /*
  * 0x8014017C..0x8014095C: the confetti particle field drawn into the result
  * render targets: 72 quads
  * spawned from the 48/64-entry random tables, spun and dropped each frame.
  */
+#include <dolphin/gx.h>
 
 #include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"

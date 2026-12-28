@@ -1,8 +1,8 @@
-#include "game/misc3d/Draw2D.h"
 /*
  * 0x8014640C..0x801477BC: clCSPartsYNWindow, the yes/no (continue) window.
  * -inline deferred: the functions are written in reverse address order.
  */
+#include "game/misc3d/Draw2D.h"
 #include <stdarg.h>
 
 #include "game/types/InputPlayer.h"
