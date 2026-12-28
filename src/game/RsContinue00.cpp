@@ -132,6 +132,13 @@ extern "C" clRsContinueTask *clRsContinueTask_Create(int id) { return new clRsCo
 
 void clRsContinueTask::Finish() { delete this; }
 
+/* The continue choice (cursor 0 yes, 1 no) under a countdown that restarts
+ * when a coin goes in. Yes with credit plays on; yes without credit shows the
+ * coin count (and the first time gives the countdown once more); no closes.
+ * When the countdown ends on yes the play is confirmed, on no it closes. In GP
+ * a continue makes this round the next one (RoundResult::SetNext) while the
+ * card has not reached the cup's last round (the URA rounds count once
+ * unlocked). */
 void clRsContinueTask::Select() {
     bool ready;
     clMenuInput *in;
@@ -225,9 +232,9 @@ confirmed:
             DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
             if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
                 unsigned char all = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);
-                int m = 3;
+                int m = ROUND_INDEX_LAST_NORMAL;
                 if (all == 1) {
-                    m = 7;
+                    m = ROUND_INDEX_LAST;
                 }
                 if (!PlayerData_HasReachedRound(&g_playerData, g_ccClass, g_cupId, m)) {
                     clear = 1;
@@ -272,6 +279,7 @@ void clRsContinueTask::Confirm() {
     ItemDisplay_GetOrCreate()->Hide();
 }
 
+/* The continue screen's states; the start button lamp flickers while held. */
 void clRsContinueTask::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == 1) {
@@ -403,6 +411,8 @@ clRsContinue00::~clRsContinue00() {
 extern "C" clSceneInterface *clRsContinue00_Create() { return new clRsContinue00; }
 void clRsContinue00::Destroy() { delete this; }
 
+/* Follows the continue task's cursor into result until the task is gone, then
+ * resets the rank log (keeping the race set-up if the player continued). */
 void clRsContinue00::Update() {
     if (!done) {
         clMnTaskInterface *task = list->Find(0);
