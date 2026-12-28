@@ -845,126 +845,66 @@ static inline void SetRotation(HSD_JObj *j, Quat *q) {
 }
 }
 
-/* fakematch (inline nesting, byte offset): the three joint-table loops read
- * the table through a byte offset kept beside the index, inside wrappers
- * whose only job is the nesting depth.
- * natural: `joint = self->table[index];` in one loop per job. 12-27, lane 2:
- * indexing any one of the three loops changes clNormal3D::Exec or
- * DriveAnimAndSkin.
- *
- * The loops over the joint table. Both callers give every value of a loop a
- * register that depends on how deep the inline that owns it is nested: the index
- * outermost, the joint one level in, the table cursor or offset three levels in
- * (docs/thread_tips.md, "The step an inline value is created in"). The levels
- * without a value of their own only pass the others on. */
-static inline void ClearRotationLoop(clNormal3D *self, int &index, HSD_JObj *&joint) {
-    size_t offset;
-    for (index = 0, offset = 0; index < self->count; offset += sizeof(*self->table), ++index) {
-        joint = *reinterpret_cast<HSD_JObj *const *>(
-                reinterpret_cast<const unsigned char *>(self->table) + offset);
+/* The loops over the joint table. An animation sets a joint's rotation as
+ * angles. ConvertRotations turns them into quaternions after the step, and
+ * RestoreRotations puts the saved angles back before the next one. */
+static inline void ClearRotationFlags(clNormal3D *self) {
+    for (int index = 0; index < self->count; ++index) {
+        HSD_JObj *joint = self->table[index];
         if (joint) HSD_JObjClearFlags(joint, JOBJ_USE_QUATERNION);
     }
 }
-static inline void ClearRotationFlags(clNormal3D *self, int &index, HSD_JObj *&joint) {
-    ClearRotationLoop(self, index, joint);
-}
-static inline void ClearRotationFlags(clNormal3D *self, int &index) {
-    HSD_JObj *joint;
-    ClearRotationFlags(self, index, joint);
-}
-static inline void ClearRotationFlags(clNormal3D *self) {
-    int index;
-    ClearRotationFlags(self, index);
-}
-static inline void RestoreRotationLoop(clNormal3D *self, int &index, HSD_JObj *&joint) {
-    size_t offset;
+static inline void RestoreRotations(clNormal3D *self) {
+    self->quatRotations = 0;
     Quat *rotation = self->savedRotation;
-    for (index = 0, offset = 0; index < self->count;
-         ++rotation, offset += sizeof(*self->table), ++index) {
-        joint = *reinterpret_cast<HSD_JObj *const *>(
-                reinterpret_cast<const unsigned char *>(self->table) + offset);
-        SetRotation(joint, rotation);
+    for (int index = 0; index < self->count; ++index) {
+        SetRotation(self->table[index], &rotation[index]);
     }
 }
-static inline void RestoreRotations(clNormal3D *self, int &index, HSD_JObj *&joint) {
-    RestoreRotationLoop(self, index, joint);
-}
-static inline void RestoreRotations(clNormal3D *self, int &index) {
-    HSD_JObj *joint;
-    RestoreRotations(self, index, joint);
-}
-static inline void RestoreRotations(clNormal3D *self) {
-    int index;
-    self->quatRotations = 0;
-    RestoreRotations(self, index);
-}
-static inline void ConvertRotations(clNormal3D *self, int &index) {
-    for (index = 0; index < self->count; index++) {
-        HSD_JObj *joint = self->table[index];
-        if (joint) {
-            Vec angles;
-            Quat rotation;
-            GetRotation(joint, &rotation);
-            angles.x = rotation.x;
-            angles.y = rotation.y;
-            angles.z = rotation.z;
-            EulerToQuat(&angles, &rotation);
-            SetRotation(joint, &rotation);
-            HSD_JObjSetFlags(joint, JOBJ_USE_QUATERNION);
-        }
+static inline void ConvertRotation(HSD_JObj *joint) {
+    if (joint) {
+        Vec angles;
+        Quat rotation;
+        GetRotation(joint, &rotation);
+        angles.x = rotation.x;
+        angles.y = rotation.y;
+        angles.z = rotation.z;
+        EulerToQuat(&angles, &rotation);
+        SetRotation(joint, &rotation);
+        HSD_JObjSetFlags(joint, JOBJ_USE_QUATERNION);
     }
 }
 static inline void ConvertRotations(clNormal3D *self) {
-    int index;
-    ConvertRotations(self, index);
+    for (int index = 0; index < self->count; index++) {
+        ConvertRotation(self->table[index]);
+    }
     self->quatRotations = 1;
 }
-static inline void RequestJoints(clNormal3D *self, HSD_JObj **&cursor, int &index, int &count,
-                                 float frame) {
-    cursor = self->table;
-    count = self->count;
-    if (cursor != 0) {
-        for (index = 0; index < count; ++cursor, ++index)
-            HSD_JObjReqAnimByFlags(*cursor, 0x7FF, frame);
+static inline void RequestJoints(HSD_JObj **table, int count, float frame) {
+    for (int index = 0; index < count; ++index) {
+        HSD_JObjReqAnimByFlags(table[index], 0x7FF, frame);
     }
 }
-static inline void RequestJointLoop(clNormal3D *self, int &index, int &count, float frame) {
-    HSD_JObj **cursor;
-    RequestJoints(self, cursor, index, count, frame);
-}
-static inline void RequestJoints(clNormal3D *self, int &index, int &count, float frame) {
-    RequestJointLoop(self, index, count, frame);
-}
-static inline void RequestJoints(clNormal3D *self, int &count, float frame) {
-    int index;
-    RequestJoints(self, index, count, frame);
-}
 static inline void RequestJoints(clNormal3D *self, float frame) {
-    int count;
-    RequestJoints(self, count, frame);
+    HSD_JObj **table = self->table;
+    int count = self->count;
+    if (table) RequestJoints(table, count, frame);
 }
 static inline int HasDObjList(HSD_JObj *joint) {
     if (joint->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0;
     return 1;
 }
-static inline void AnimateJoints(HSD_JObj **table, int count, int &index, HSD_JObj *&joint) {
-    HSD_JObj **cursor = table;
-    for (index = 0; index < count; ++cursor, ++index) {
-        joint = *cursor;
-        if (joint != 0) {
-            HSD_AObjInterpretAnim(joint->aobj, joint, joint->class_info->animate);
-            if (HasDObjList(joint)) HSD_DObjAnimAll(joint->dobj);
-        }
+static inline void AnimateJoint(HSD_JObj *joint) {
+    if (joint != 0) {
+        HSD_AObjInterpretAnim(joint->aobj, joint, joint->class_info->animate);
+        if (HasDObjList(joint)) HSD_DObjAnimAll(joint->dobj);
     }
 }
-static inline void AnimateJoints(HSD_JObj **table, int count, int &index) {
-    HSD_JObj *joint;
-    AnimateJoints(table, count, index, joint);
-}
 static inline void AnimateJoints(HSD_JObj **table, int count) {
-    int index;
     if (table != 0) {
-        AnimateJoints(table, count, index);
+        for (int index = 0; index < count; ++index) {
+            AnimateJoint(table[index]);
+        }
         HSD_JObjCheckDepend(*table);
     }
 }
@@ -1008,30 +948,13 @@ int clNormal3D::Exec()
 }
 
 
-static inline void SaveJointRotations(clNormal3D *self, HSD_JObj *&joint, int &index) {
-    size_t offset;
-    Quat *rotation = self->savedRotation;
-    for (index = 0, offset = 0; index < self->count; offset += sizeof(*self->table), ++index) {
-        joint = *reinterpret_cast<HSD_JObj *const *>(
-                reinterpret_cast<const unsigned char *>(self->table) + offset);
-        GetRotation(joint, &rotation[index]);
-    }
-}
-static inline void SaveRotations(clNormal3D *self, int &index) {
-    HSD_JObj *joint;
-    if (self->savedRotation) SaveJointRotations(self, joint, index);
-}
 static inline void SaveRotations(clNormal3D *self) {
-    int index;
-    SaveRotations(self, index);
-}
-static inline void RequestJoints(clNormal3D *self, HSD_JObj **&cursor, int &count, float frame) {
-    int index;
-    RequestJoints(self, cursor, index, count, frame);
-}
-static inline void RequestJoints(clNormal3D *self, HSD_JObj **&cursor, float frame) {
-    int count;
-    RequestJoints(self, cursor, count, frame);
+    if (self->savedRotation) {
+        Quat *rotation = self->savedRotation;
+        for (int index = 0; index < self->count; ++index) {
+            GetRotation(self->table[index], &rotation[index]);
+        }
+    }
 }
 int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
 {
@@ -1051,16 +974,14 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
         { ScopedTimer timer(8); Attach(this,this->row); }
         {
             ScopedTimer timer(11);
-            HSD_JObj **cursor;
-            RequestJoints(this, cursor, this->frame);
+            RequestJoints(this, this->frame);
         }
     } else {
         if (frame>=0.0f) source->frame=frame;
         { ScopedTimer timer(8); Attach(this,source->row); }
         {
             ScopedTimer timer(11);
-            HSD_JObj **cursor;
-            RequestJoints(this, cursor, source->frame);
+            RequestJoints(this, source->frame);
         }
     }
     {

@@ -14533,6 +14533,18 @@ reference. What decided the last instructions, in the order they were found:
 - the search index belongs to the caller. As a local of the inline function it
   is created after the compiler's own pointer into slots[] and they swap.
 
+clNormal3D::Exec and DriveAnimAndSkin (12-28) had three loops over the joint
+table with hand-written byte offsets, inside up to five wrappers that only set
+the nesting depth. Written plainly one at a time, each was 3 to 20 lines off,
+which is why the mark stayed. The loops depend on each other: an offset the
+compiler makes takes the lowest saved register in use *so far*, so a cursor
+written by hand in a later loop (AnimateJoints' `++cursor`) moves the offset of
+an earlier one. With every loop of the function plain (`table[index]`, and
+the loop body in a function of the joint where the body is long) all wrappers
+could go and both functions match. So convert all loops of a function
+together, keep the best form of each even if it makes the count worse alone,
+and compare which register is first used where, not only the number of lines.
+
 Still open with this, best plain form so far:
 - KartFx_TripleStreakTick: 3 of 284, with the function's own `childIndex` passed
   to FreeBoostChildren by reference. The registers agree; the target copies the
