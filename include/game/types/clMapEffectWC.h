@@ -6,6 +6,8 @@ struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
 
+/* The Wario cup courses' map effects: CreateMapEffect makes one for CUP_WC.
+ * */
 struct clMapEffectWC : clMapEffect {
     PartsList *parts;
     unsigned char done;

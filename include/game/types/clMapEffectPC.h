@@ -7,6 +7,8 @@ struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
 
+/* The Pac-Man cup courses' map effects: CreateMapEffect makes one for CUP_PC.
+ * */
 struct clMapEffectPC : clMapEffect {
     PartsList *parts;
     PartsCtx *ctx;

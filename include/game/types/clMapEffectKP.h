@@ -7,6 +7,8 @@ struct clNormal3D;
 #include "game/types/ZoneVolume.h"
 #include "game/types/clMapEffect.h"
 
+/* The Bowser cup courses' map effects: CreateMapEffect makes one for CUP_KP.
+ * */
 struct clMapEffectKP : clMapEffect {
     PartsList *parts;
     ZoneVolume *zone;
