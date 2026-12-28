@@ -159,6 +159,12 @@ enum ChallengeInviteSprite {
     RES_INVITE_LETTER_ALPHA = 0x1CDD
 };
 
+/* The golden laurel wreath of the race result's rank display
+ * (tpl2_sp_res_no_1_2.tpl; CSPartsResultRank.cpp). */
+enum ResultRankSprite {
+    RES_RESULT_LAUREL = 0x1E91
+};
+
 /* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the
  * select screens: the steering wheel and pedal animations, the time-limit
  * counter, the button captions and the arrows. Names describe what the

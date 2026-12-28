@@ -200,7 +200,7 @@ public:
     virtual void Draw();
     virtual ~clHidaka_test00();
     clHidaka_test00() {
-        g_dbgSprMng2TestResId = 0x2AFA;
+        g_dbgSprMng2TestResId = 0x2AFA; /* the TIME UP logo (RES_TIMEUP_LOGO, clTimeupDisp.cpp) */
         PreloadResource(0x2AFA);
     }
 };
@@ -357,7 +357,7 @@ public:
     clHidaka_test06() {
         ResCtrl r;
         r.Clear();
-        r.resId = 0x868;
+        r.resId = RES_SEL_SPARKLE;
         r.flag = 1;
         r.x = 320.0f;
         r.y = 240.0f;
@@ -831,14 +831,14 @@ unsigned char clHidaka_test01::Update() {
     }
     ResCtrl r;
     r.Clear();
-    r.resId = 0xBFF;
+    r.resId = RES_CP_DEMO_PRIZE;
     r.flag = 1;
     r.x = 150.0f;
     r.y = 240.0f;
     r.z = 1.0f;
     r.DrawOnce(0);
     r.Clear();
-    r.resId = 0x1E91;
+    r.resId = RES_RESULT_LAUREL;
     r.flag = 1;
     r.x = 300.0f;
     r.y = 240.0f;
