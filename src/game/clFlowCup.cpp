@@ -912,7 +912,7 @@ void clFlowCup::RefreshUnlocks(int) {
     first = 1;
     offset = this->mode == clFlowCup::PAGE_SECOND ? 4 : 0;
     for (i = 0; i < 4; i++) {
-        if (RoundIsUnlocked(&g_playerData, i + offset)) {
+        if (g_playerData.RoundIsUnlocked(i + offset)) {
             this->roundState[i] = 1;
             this->unlockedRounds++;
         } else if (first) {
@@ -923,7 +923,7 @@ void clFlowCup::RefreshUnlocks(int) {
         }
     }
     if (this->message) {
-        if (RoundIsUnlocked(&g_playerData, this->mode == clFlowCup::PAGE_FIRST ? 3 : 7) == 1) {
+        if (g_playerData.RoundIsUnlocked(this->mode == clFlowCup::PAGE_FIRST ? 3 : 7) == 1) {
             *this->labelParam = 0x175c;
             *this->valueParam = FigureLabel(this) + 8;
         } else {

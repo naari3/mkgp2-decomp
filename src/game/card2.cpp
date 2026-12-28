@@ -1149,7 +1149,7 @@ unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 
 extern "C" {
 /* ura: the reverse (URA) side of the cup, rounds 4-7. */
-unsigned char RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
+unsigned char PlayerData::RoundCupIsCompleted(int cc, int cup, int ura) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -1157,7 +1157,7 @@ unsigned char RoundCupIsCompleted(PlayerData *p, int cc, int cup, int ura) {
         return 0;
     }
     ToCupRankColumn(cup);
-    if (p->cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
+    if (this->cupRank[cc][cup] >= (ura == 0 ? CUPRANK_CLEARED : CUPRANK_URA_CLEARED)) {
         return 1;
     }
     return 0;
@@ -1187,8 +1187,8 @@ unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int rou
 }
 
 extern "C" {
-unsigned char RoundIsUnlocked(PlayerData *p, int round) {
-    return PlayerData_HasReachedRound(p, g_ccClass, g_cupId, round);
+unsigned char PlayerData::RoundIsUnlocked(int round) {
+    return PlayerData_HasReachedRound(this, g_ccClass, g_cupId, round);
 }
 
 }

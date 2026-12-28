@@ -112,6 +112,12 @@ struct PlayerData {
     unsigned char AllCupsCompleteSigned(int cc);
     void CountPairOnce(int a, int b, int &n);
     int ExcludePairs(int n);
+    /* The cup itself is cleared (CUPRANK_CLEARED, or CUPRANK_URA_CLEARED
+     * with ura set), which PlayerData_RecordCupClear sets. */
+    unsigned char RoundCupIsCompleted(int cc, int cup, int ura);
+    /* round of the current cup and class is cleared: the round screens
+     * offer the cleared rounds and the first one after them. */
+    unsigned char RoundIsUnlocked(int round);
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];
