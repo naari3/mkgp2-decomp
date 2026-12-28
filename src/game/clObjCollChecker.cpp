@@ -8,20 +8,14 @@
 
 #include "game/MathInline.h"
 
+/* The C++ library's sqrt for a float: a call of sqrtf. The tests use it and
+ * Col_Normalize uses sqrtf: the compiler hands out the spill slots by the depth
+ * of the inline calls, which tells the two apart. */
+static inline float Sqrt(float x) { return sqrtf(x); }
+
 /* Makes v unit length (a zero vector stays zero). */
 static inline void Col_Normalize(Vec *v) {
-    float len = v->x * v->x + v->y * v->y + v->z * v->z;
-    /* sqrtf written out: with the call only TestPair's four spill
-     * slots change places. */
-    if (len > 0.0f) {
-        volatile float y;
-        double guess = __frsqrte(len);
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        guess = 0.5 * guess * (3.0 - len * (guess * guess));
-        y = (float)(len * guess);
-        len = y;
-    }
+    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (0.0f != len) {
         float inv = 1.0f / len;
         v->x *= inv;
@@ -64,7 +58,7 @@ inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) 
 
 static inline int Col_GetType(const CollisionObject *o) { return o->type; }
 
-inline void CollisionObject::Support(Vec *dir, Vec *out) {
+inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     Vec ext;
     Vec row;
     if (Col_GetType(this) != COLL_BOX) {
@@ -72,9 +66,9 @@ inline void CollisionObject::Support(Vec *dir, Vec *out) {
         out->y = 0.0f;
         out->z = 0.0f;
     } else {
-        ext.x = 0.0f;
-        ext.y = 0.0f;
-        ext.z = 0.0f;
+        ext.x = margin;
+        ext.y = margin;
+        ext.z = margin;
         BoxSupport(&ext, dir, out, row);
     }
 }
@@ -98,7 +92,7 @@ inline void CollisionObject::GetSupport(Vec *dir, Vec *out) {
 inline float CollisionObject::SphereSphere(CollisionObject *b) {
     float dsq = PSVECSquareDistance(&pos, &b->pos);
     float rs = radius + b->radius;
-    float d = sqrtf(rs * rs) - sqrtf(dsq);
+    float d = Sqrt(rs * rs) - Sqrt(dsq);
     if (d < 0.0f) {
         return -1.0f;
     }
@@ -263,24 +257,12 @@ void clObjCollChecker::TestPair(CollisionObject *a, CollisionObject *b) {
 /* The overlap of sphere a and box b along the line between their centres
  * (the box's extent that way plus the radius, minus the distance); -1 if apart. */
 float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
-    float dist = sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    float dist = Sqrt(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
     PSVECSubtract(&a->pos, &b->pos, &dir);
     Col_Normalize(&dir);
-    float r = a->radius;
-    if (b->type != COLL_BOX) {
-        sup.x = 0.0f;
-        sup.y = 0.0f;
-        sup.z = 0.0f;
-    } else {
-        Vec row;
-        Vec ext;
-        ext.x = r;
-        ext.y = r;
-        ext.z = r;
-        b->BoxSupport(&ext, &dir, &sup, row);
-    }
+    b->Support(&dir, &sup, a->radius);
     float d = PSVECMag(&sup) - dist;
     if (d < 0.0f) {
         d = -1.0f;
@@ -290,7 +272,7 @@ float clObjCollChecker::SphereBox(CollisionObject *a, CollisionObject *b) {
 
 /* The same for two boxes, from both extents along the centre line. */
 float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) {
-    float dist = sqrtf(PSVECSquareDistance(&a->pos, &b->pos));
+    float dist = Sqrt(PSVECSquareDistance(&a->pos, &b->pos));
     Vec dir;
     Vec sup;
     PSVECSubtract(&b->pos, &a->pos, &dir);
@@ -302,7 +284,7 @@ float clObjCollChecker::CalcPenetration(CollisionObject *a, CollisionObject *b) 
     b->Support(&dir, &sup);
     float sum = ra + PSVECMag(&sup);
     sum *= sum;
-    float d = sqrtf(sum) - dist;
+    float d = Sqrt(sum) - dist;
     if (d < 0.0f) {
         d = -1.0f;
     }
