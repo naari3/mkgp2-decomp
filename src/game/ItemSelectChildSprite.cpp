@@ -18,7 +18,6 @@ extern const float childOrigins[4][2] = {{162.0f, 40.0f}, {260.0f, 40.0f}, {162.
 extern const float childEffectPositions[2][2] = {{0.0f, -8.5f}, {0.0f, 11.5f}};
 extern const float childOffsets[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 
-static void Overlay_SetEnabled(ItemSelectChildOverlay *overlay, unsigned char enabled);
 
 inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
     for (int i = 0; i < 2; ++i) {
@@ -212,7 +211,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
         }
     }
     overlay = this->overlay;
-    Overlay_SetEnabled(overlay, enabled);
+    overlay->SetEnabled(enabled);
     ApplyLayout(active);
 }
 
@@ -262,14 +261,14 @@ void ItemSelectChildSprite::OnItemDecided() {
 
 /* Expanded inside ItemSelectChildSprite::Update; the stand-alone copy is emitted
  * here (its 2.0f sits second in the float pool) and dropped by the linker. */
-static void Overlay_SetEnabled(ItemSelectChildOverlay *overlay, unsigned char enabled) {
-    if (!overlay->active && enabled) {
-        overlay->active = 1;
-        overlay->fade->Set(2.0f, 1.0f, 10);
-        overlay->alpha->Set(0, 255, 10);
-    } else if (overlay->active && !enabled) {
-        overlay->active = 0;
-        overlay->fade->Set(1.0f, 0.0f, 10);
+void ItemSelectChildOverlay::SetEnabled(unsigned char enabled) {
+    if (!active && enabled) {
+        active = 1;
+        fade->Set(2.0f, 1.0f, 10);
+        alpha->Set(0, 255, 10);
+    } else if (active && !enabled) {
+        active = 0;
+        fade->Set(1.0f, 0.0f, 10);
     }
 }
 
