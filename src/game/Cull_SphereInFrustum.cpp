@@ -1,6 +1,7 @@
 /*
- * 0x801375D8..0x80138CE4: course object culling and occluder setup.
- * Activation and the per-frame update live in CoinSystem.cpp.
+ * 0x801375D8..0x80138CE4: frustum and occluder culling of spheres.
+ * Scene3D builds the frustum and calls Cull_BeginFrame each frame;
+ * CourseEnvironment collects the course's occluders and frees them.
  */
 #include "game/types/size_t.h"
 #include "game/Cull_SphereInFrustum.h"

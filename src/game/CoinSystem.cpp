@@ -1,5 +1,5 @@
 /*
- * 0x80138CE4..0x80139898: the course coins (g_coinRows): respawning, pickup
+ * 0x80138CE4..0x8013AB74: the course coins (g_coinRows): set-up, respawning, pickup
  * and drawing.
  *
  * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target has
