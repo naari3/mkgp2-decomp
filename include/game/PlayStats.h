@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -13,18 +12,6 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp);
 int PlayStats_BeginPlaySession(void);
 void PlayStats_IncCardRewrite(void);
 void PlayStats_IncPlayCount(void);
-
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void PlayStats_AccumulateCcClassPlay(void);
 void PlayStats_AddTotalPlaySeconds(unsigned int seconds);
@@ -47,18 +34,6 @@ void PlayStats_OnRace1stPlace_Stub(void);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void PlayStats_PublishCoinCreditShadow(void);
 int PlayStats_PublishStatsBlockShadow(void);
-
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void PlayStats_LoadOrInitForBoot(void);
 void PlayStats_ShutdownStub(void);

@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 struct Archive;
 
 #ifdef __cplusplus
@@ -20,9 +19,6 @@ int DVDLoad_WaitIfSamePage(unsigned int offset);
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/DVDFileInfo.h"
 

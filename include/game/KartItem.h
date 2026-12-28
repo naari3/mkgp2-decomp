@@ -20,9 +20,6 @@ float (*KartDriver_GetJointByIdx(struct KartDriver *kart, int idx))[4];
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
@@ -37,7 +34,6 @@ void ItemUseStats_DecrementForItem(struct ItemUseStats *budget, int category);
 #endif
 
 #ifdef __cplusplus
-#include "game/types/KartDriver.h"
 extern "C" {
 #endif
 /* Methods of KartDriver (C++ calls the members), by the C names their symbols

@@ -37,9 +37,6 @@ void TornadoEffect_SetModelMatrix(struct TornadoEffect *e, const float *m);
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct TornadoEffect;
 
 #ifdef __cplusplus

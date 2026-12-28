@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 struct KartAudioChannel;
 
 #ifdef __cplusplus
@@ -21,9 +20,6 @@ void KartAudioChannel_PlayVoice(struct KartAudioChannel *self, int ofs);
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/KartAudioChannel.h"
 

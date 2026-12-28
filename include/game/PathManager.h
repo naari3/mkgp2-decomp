@@ -19,9 +19,6 @@ struct Waypoint *Path_LookupCheckpointOffset(struct PathManager *path, int kartI
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct PathEntry;
 
 #ifdef __cplusplus
@@ -43,9 +40,6 @@ extern unsigned char g_playDemoActive;
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/PathCursor.h"
 

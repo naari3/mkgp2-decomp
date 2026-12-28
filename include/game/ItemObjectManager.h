@@ -24,9 +24,6 @@ void ItemObject_FreeToPool(struct ItemObject *self);
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct Vec;
 
 #ifdef __cplusplus

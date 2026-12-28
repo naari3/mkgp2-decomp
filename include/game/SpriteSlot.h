@@ -32,9 +32,6 @@ void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/SpriteSlot.h"
 #include "game/types/Vec.h"
 

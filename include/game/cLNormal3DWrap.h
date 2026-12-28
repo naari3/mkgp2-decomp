@@ -17,18 +17,6 @@ void cLNormal3DWrap_Slot_Render(struct cLNormal3DWrap_Slot *model);
 void cLNormal3DWrap_Slot_SetMatrixSource(struct cLNormal3DWrap_Slot *slot, void *src);
 void cLNormal3DWrap_Slot_SetColorRGBA(struct cLNormal3DWrap_Slot *model, float x, float y, float z, float w);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 int cLNormal3DWrap_Mgr_GetPeakActiveCount(void);
 void cLNormal3DWrap_Mgr_ReleaseSlot(struct clNormal3DNodeManager *mgr, struct cLNormal3DWrap_Slot *slot);
 void cLNormal3DWrap_Slot_AdvanceAnimFrame(struct cLNormal3DWrap_Slot *slot);

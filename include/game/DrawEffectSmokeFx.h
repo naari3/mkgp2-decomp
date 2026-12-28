@@ -14,26 +14,11 @@ extern "C" {
 void DrawEffect_KartWheel_TripleChildSpawn(struct DrawEffect *);
 void DrawEffect_KartWheel_TripleChildUpdate(struct DrawEffect *child, Vec pos, float scale, float alpha);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
 
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/DrawEffect.h"
 struct Mtx34;

@@ -65,9 +65,6 @@ extern unsigned char g_pcbLinkError;
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 struct CommCpuSlot;
 struct CommKartSlot;
 struct CommRingEntry;
@@ -87,31 +84,7 @@ struct CommRingEntry *RingBuffer_GetEntryHead(void);
 struct CommKartSlot *RingBuffer_GetKartSlot(int kartIdx);
 struct CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 extern unsigned char g_pcbSyncReady;
-
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 int BootPCBCheck_Exit(void);
 void DebugOverlay_DumpPcbState(void);

@@ -30,18 +30,6 @@ extern "C" {
 #endif
 extern const char *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 const char *Course_GetName(int id, int kind, int lang);
 
 #ifdef __cplusplus

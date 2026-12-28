@@ -19,26 +19,11 @@ void DrawEffect_Cb_UVScroll_Tick(struct DrawEffect *self);
 void VfxEffect_UpdateChildSpinMatrix_Helper(struct DrawEffect *self, float (*matrix)[4]);
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(struct DrawEffect *self, Vec position, float scale, float alpha);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
