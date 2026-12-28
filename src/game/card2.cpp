@@ -783,7 +783,8 @@ void PlayerData::SetMissGp() {
 }
 
 /* The course index runs over the whole [cup][reverse * 2 + long] table of the
- * class, so the cup is left at 0 below. */
+ * class, so the cup is left at 0 below. Only 100cc and 150cc have a row
+ * (row = cc - 1); a 50cc race marks nothing. MarkCourseVisited is the same. */
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
