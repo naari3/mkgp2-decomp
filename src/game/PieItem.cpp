@@ -123,12 +123,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
         item->subStep=0;
     case ITEM_STEP_HELD:
         switch(item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             item->sprite.SetMatrixSourceEnabled(1);
             context->child=ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(item);
             ++item->subStep;
-        case 1:
+        case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(item,context->child,1,0.0f,0.0f,0.9f);
             if(Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {

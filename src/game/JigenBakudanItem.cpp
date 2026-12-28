@@ -304,7 +304,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         break;
     case ITEM_STEP_THROWN: {
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(item);
             Item_StartSpriteAnim(item, 5);
             ItemObject_GetGroundTypeAt(item->position, &context->u14.t, 0);
@@ -314,7 +314,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             context->timers[2] = 0;
             ++item->subStep;
             break;
-        case 1: break;
+        case ITEM_STEP_RUN: break;
         }
         Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
             g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
@@ -389,7 +389,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             { 0.0f, 1.0f, 0.0f },
         };
         switch (item->subStep) {
-        case 0: {
+        case ITEM_STEP_SETUP: {
             Item_Stop(item);
             Item_StartSpriteAnim(item, 1);
             context->u14.t = 0.0f;
