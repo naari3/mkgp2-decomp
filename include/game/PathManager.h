@@ -10,13 +10,7 @@ struct KartDriver;
 struct PathManager;
 struct Waypoint;
 
-extern "C" {
-
-
-}
-
 struct PathEntry;
-
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */

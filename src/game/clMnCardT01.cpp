@@ -13,7 +13,6 @@
 #include "game/singleton.h"
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
-extern "C" {
 #include "game/clMnSetting.h"
 #include "game/CardSave_Tick.h"
 #include "game/Sci2CardRW.h"
@@ -21,7 +20,10 @@ extern "C" {
 #include "game/CreditMgr.h"
 #include "game/clMnPopup.h"
 #include "game/ContinueScene.h"
-}
+#include "game/UISeHelpers.h"
+#include "game/types/FlowPanel.h"
+#include "game/CreditReady.h"
+
 inline void clIntCounter::TickFade() {
     Step();
 }
@@ -40,11 +42,6 @@ static void UpdateKart(FlowPanel *kart) {
     kart->Update(input->dir != 0);
 }
 
-extern "C" {
-#include "game/UISeHelpers.h"
-#include "game/types/FlowPanel.h"
-#include "game/CreditReady.h"
-}
 /* 1 when the card can be bought now: free play, or enough coins are in. */
 static unsigned char CardCreditReady() {
     if (CreditMgr_GetPlayState(CREDIT_SLOT_GAME) == PLAYSTATE_FREE_PLAY) {

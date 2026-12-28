@@ -17,9 +17,4 @@ struct Vec;
 struct ItemObject;
 struct KartDriver;
 
-extern "C" {
-
-
-}
-
 #endif /* GAME_RACECONTEXT_H */

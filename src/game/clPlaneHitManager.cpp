@@ -39,6 +39,7 @@ struct SpecialFaceNative {
     void BuildPlaneAndEdges(const SpecialFaceSource *src);
 };
 #include <vector>
+#include "game/clPlaneHitManager.h"
 
 /* The instance pointer (teSingleton<clPlaneHitManager>::ms_instance) is in this unit's .sbss. */
 template <> clPlaneHitManager *teSingleton<clPlaneHitManager>::ms_instance;

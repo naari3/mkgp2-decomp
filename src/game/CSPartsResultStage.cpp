@@ -8,10 +8,8 @@
 #include "game/types/CSAnimKey.h"
 
 #include "game/CSParts.h"
-
-extern "C" {
 #include "game/clGame.h"
-}
+#include "game/types/clCSPartsResultStage.h"
 
 static const CSAnimKey kStageUraStarAnimKeys[3] = {
     { CSANIM_WAIT, 37, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
@@ -70,8 +68,6 @@ static const int kStageCourseSprites[17][2] = {
     {0x1A78, 0x1A79}, /* CUP_YI_CHALLENGE */
     {0x1A7C, 0x1A7D} /* CUP_DN_CHALLENGE */
 };
-
-#include "game/types/clCSPartsResultStage.h"
 
 clCSPartsResultStage::clCSPartsResultStage() {
     if (g_gameMode == GAMEMODE_GP) {

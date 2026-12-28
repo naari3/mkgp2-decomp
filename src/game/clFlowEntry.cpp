@@ -22,24 +22,23 @@
 #include "game/types/Sprite.h"
 #include "game/types/clFlowEntry.h"
 #include "game/ChoicePanelInline.h"
-extern "C" {
-/* Entry-screen animation for 0..4 peers. */
-int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 #include "game/Sci2CardRW.h"
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
-
-struct InputManager;
 #include "game/InputMgr.h"
-
 #include "game/clGame.h"
-unsigned char PCBComm_ConfirmHostLobby();
 #include "game/types/BackupData.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
-#include "game/types/clMenuInput.h"
 #include "game/BootDispatcher.h"
+extern "C" {
+/* Entry-screen animation for 0..4 peers. */
+int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
+
+struct InputManager;
+
+unsigned char PCBComm_ConfirmHostLobby();
 }
 
 clFlowEntry::clFlowEntry() {

@@ -13,7 +13,7 @@ extern "C" {
  * table, the flag and the chain head from here. */
 unsigned char g_sceneLightsActive;
 int g_sceneLightsNextId;
-SceneLightObj *g_sceneLightsHead;
+HSD_LObj *g_sceneLightsHead;
 SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];
 unsigned int g_sceneLightsUnreadLimit = 8; /* set to 8 here and in Init, never read */
 /* sysdolphin/baselib/archive.h returns void *, which C++ does not convert to this unit's BuiltinSceneDesc * */

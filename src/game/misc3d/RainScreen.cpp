@@ -11,29 +11,25 @@ struct HSD_MObj;
 #include "game/types/clNormal3D.h"
 #include "game/types/RainLayer.h"
 #include "game/types/RainScreen.h"
+#include "game/clNormal3D.h"
+#include "game/types/CameraFrustum.h"
+#include "game/types/mtx_fns.h"
+#include "sysdolphin/baselib/mobj.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/DObjNav.h"
 
 extern "C" {
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
 extern void HSD_DObjClearFlags(void *, unsigned int);
 extern void HSD_DObjSetFlags(void *, unsigned int);
-#include "game/clNormal3D.h"
-
-#include "game/types/CameraFrustum.h"
 
 /* The two rain layers: distance, texture repeat and scroll. */
 RainLayer g_rainScreenParams[2] = {
     {-1.0f, 2, 1, {0, 0}, 0.0f, -0.1f},
     {-150.0f, 3, 3, {0, 0}, 0.0f, -0.1f},
 };
-#include "game/types/mtx_fns.h"
-#include "sysdolphin/baselib/mobj.h"
-}
 
-extern "C" {
-#include "sysdolphin/baselib/jobj.h"
 }
-
-#include "game/DObjNav.h"
 
 RainScreen::RainScreen() {
     HSD_JObj *jobj;
@@ -74,7 +70,6 @@ RainScreen::~RainScreen() {
         delete model;
     }
 }
-
 
 /* Update: puts the overlay on the camera's view axis at the
  * distance of the first rain layer, sizes it to the view and scrolls the drops. */

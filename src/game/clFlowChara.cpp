@@ -19,6 +19,34 @@
 #include "game/speed_curves.h"
 #include "game/kart_class_tables.h"
 #include "game/unused_zero.h"
+#include "game/clNormal3D.h"
+#include "game/GetLangText.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/BootDispatcher.h"
+#include "game/types/Sprite.h"
+#include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
+#include "game/InputMgr.h"
+#include "game/clGame.h"
+#include "game/SpriteHandle.h"
+#include "game/PlayerData.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/types/clFlowProcess.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/TextManager.h"
+#include "game/types/clCamera.h"
+#include "game/types/LObjList.h"
+#include "game/types/operator_new.h"
+#include "game/types/clFlowChara.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/clCSOrgKartModel.h"
+#include "game/types/HSD_JObj.h"
+#include "game/clRom.h"
+#include "game/types/mtx_fns.h"
+#include "sysdolphin/baselib/debug.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/JObjInline.h"
+#include "game/types/teSingleton.h"
 static const float displayScale[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
 static const char *const demoModels[13] = { "kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_pacman.dat", "kart_demo_waluigi.dat", "kart_demo_peach.dat", "kart_demo_yoshi.dat", "kart_demo_monster.dat", "kart_demo_mametch.dat", "kart_demo_mspacman.dat", "kart_demo_kinopio.dat", "kart_demo_wario.dat", "kart_demo_donkey.dat", "kart_demo_koopa.dat" };
 static const char *const selectModels[13] = { "select_mario.dat", "select_luigi.dat", "select_pacman.dat", "select_waluigi.dat", "select_peach.dat", "select_yoshi.dat", "select_monster.dat", "select_mametch.dat", "select_mspacman.dat", "select_kinopio.dat", "select_wario.dat", "select_donkey.dat", "select_koopa.dat" };
@@ -26,12 +54,8 @@ static const float selectScale[3] = { 3.6f, 0.0f, 0.0f };
 
 extern "C" {
 extern signed char g_charaStatTable[3][13][3];
-#include "game/clNormal3D.h"
 struct HSD_JObj;
 
-#include "game/GetLangText.h"
-#include "game/TextRenderer_Draw.h"
-#include "game/BootDispatcher.h"
 }
 /* .data 0x8049AA58..0x8049ACB0 (the last 0x20 bytes are the switch table
  * the compiler generates for clFlowChara::Update). */
@@ -47,7 +71,6 @@ struct FrameParam {
 };
 
 extern "C" {
-
 signed char g_charaStatTable[3][13][3] = {
     { /* variant 0 */
         { 3, 3, 3 }, /* CHARA_MARIO */
@@ -119,47 +142,9 @@ float g_charaArrowPos[13][2] = {
     { 442.0f, 203.0f },
 };
 
-}
-
-#include "game/types/Sprite.h"
-#include "game/types/clMenuInput.h"
-#include "game/MenuInputReset.h"
-extern "C" {
 struct InputManager;
-#include "game/InputMgr.h"
+
 }
-
-extern "C" {
-
-#include "game/clGame.h"
-#include "game/SpriteHandle.h"
-#include "game/PlayerData.h"
-#include "game/SpriteGroupCreate.h"
-}
-
-#include "game/types/clFlowProcess.h"
-#include "game/types/ResCtrl.h"
-#include "game/types/TextManager.h"
-#include "game/types/clCamera.h"
-#include "game/types/LObjList.h"
-
-extern "C" {
-#include "game/types/operator_new.h"
-}
-#include "game/types/clFlowChara.h"
-#include "game/types/clNormal3D.h"
-#include "game/types/clCSOrgKartModel.h"
-#include "game/types/HSD_JObj.h"
-#include "game/clRom.h"
-extern "C" {
-#include "game/types/mtx_fns.h"
-#include "sysdolphin/baselib/debug.h"
-#include "sysdolphin/baselib/jobj.h"
-}
-#include "game/JObjInline.h"
-
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 
 /* -inline deferred: the definitions below come in reverse address order. */
 extern "C" {

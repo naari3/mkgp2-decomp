@@ -8,6 +8,7 @@
  * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
+#include "game/KartItem.h"
 #include "game/types/RaceContextArray.h"
 #include "game/HomingMarker.h"
 #include "game/types/clCamera.h"
@@ -31,34 +32,37 @@ struct KartDriver;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/ItemUseStats.h"
-extern "C" {
 #include "game/clGame.h"
-}
 #include "game/types/KartAnimId.h"
 #include "game/types/KartDriver.h"
-extern "C" {
-
 #include "game/PathCursor.h"
-
 #include "game/clNormal3D.h"
-
 #include "game/types/MtxTypes.h"
-
 #include "game/types/HSD_JObj.h"
-
 #include "game/types/Vec.h"
-
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-
-
 #include "game/ItemEffectState.h"
-
 #include "game/types/mtx_fns.h"
 #include "game/ItemObjectAccess.h"
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
+#include "game/car.h"
+#include "game/speed_curves.h"
+#include "game/types/CharacterData.h"
+#include "game/ItemClassTable.h"
+#include "game/KartJointData.h"
+#include "game/types/Quat.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/KartModelFiles.h"
+#include "game/BootDispatcher.h"
+#include "game/shadow.h"
+#include "game/types/clShadow.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
 
+extern "C" {
 /* ASSUMED: compiled-out assertions in KartDriver::TickKlaxon (the
  * conditions cannot be recovered); with five the state machine no longer
  * auto-inlines it. The state machine is big, so its inline limit is halved
@@ -69,10 +73,6 @@ extern "C" {
  * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
 
-#include "game/car.h"
-
-#include "game/speed_curves.h"
-
 /* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
  * (tools/data2c.py). The functions reach them through the unit's .rodata
  * anchor. */
@@ -82,7 +82,7 @@ extern "C" {
 /* 118 item kinds (ITEM_*) in an order of their own, green shell, banana,
  * tornado, ..., then two zeros. Nothing reads it. */
 static unsigned char s_unreadItemOrder[120] = { 0x3D, 0x32, 0x4E, 0x3E, 0x6D, 0x3F, 0x33, 0x6C, 0x52, 0x50, 0x39, 0x40, 0x3A, 0x2B, 0x5D, 0x5C, 0x5B, 0x2D, 0x2C, 0x46, 0x4A, 0x08, 0x71, 0x72, 0x69, 0x5A, 0x2E, 0x2F, 0x30, 0x31, 0x74, 0x54, 0x6E, 0x73, 0x29, 0x59, 0x17, 0x1A, 0x1C, 0x1B, 0x19, 0x1D, 0x22, 0x23, 0x55, 0x5E, 0x3C, 0x24, 0x5F, 0x60, 0x02, 0x01, 0x44, 0x43, 0x26, 0x25, 0x4D, 0x15, 0x78, 0x0A, 0x56, 0x0C, 0x42, 0x1F, 0x41, 0x12, 0x6F, 0x14, 0x3B, 0x1E, 0x75, 0x0B, 0x51, 0x0D, 0x4C, 0x20, 0x38, 0x09, 0x77, 0x11, 0x7A, 0x16, 0x47, 0x03, 0x58, 0x18, 0x48, 0x10, 0x37, 0x06, 0x34, 0x13, 0x2A, 0x0E, 0x76, 0x04, 0x05, 0x61, 0x27, 0x6B, 0x28, 0x6A, 0x07, 0x79, 0x0F, 0x21, 0x4F, 0x53, 0x65, 0x4B, 0x57, 0x45, 0x70, 0x67, 0x66, 0x62, 0x68, 0x63, 0x00, 0x00 };
-static char *mario_shadow_dat[CHARA_COUNT] = {
+static const char *mario_shadow_dat[CHARA_COUNT] = {
     "mario_shadow.dat",
     "luigi_shadow.dat",
     "wario_shadow.dat",
@@ -97,7 +97,7 @@ static char *mario_shadow_dat[CHARA_COUNT] = {
     "waluigi_shadow.dat",
     "mametch_shadow.dat"
 };
-static char *mario_sp_shadow_dat[CHARA_COUNT] = {
+static const char *mario_sp_shadow_dat[CHARA_COUNT] = {
     "mario_sp_shadow.dat",
     "luigi_sp_shadow.dat",
     "wario_sp_shadow.dat",
@@ -112,7 +112,7 @@ static char *mario_sp_shadow_dat[CHARA_COUNT] = {
     "waluigi_sp_shadow.dat",
     "mametch_sp_shadow.dat"
 };
-static char *mario_b_handle_dat[CHARA_COUNT][4] = {
+static const char *mario_b_handle_dat[CHARA_COUNT][4] = {
     "mario_b_handle.dat",
     "mario_b_tamb_cen.dat",
     "mario_b_tamb_l.dat",
@@ -217,7 +217,6 @@ static const char *robo_mario_handle_dat[49] = {
     0,
     0
 };
-#include "game/types/CharacterData.h"
 static CharacterData s_specialCharacterEntries[2] = {
     { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
     { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
@@ -236,11 +235,6 @@ static const char sBazookaPoisonBananaJoint[] = "item_bazooka_doku_banana_joint"
 static const char sBazookaDashMushroomJoint[] = "item_bazooka_dash_kinoko_joint";
 static const char sBazookaKillerJoint[] = "item_bazooka_killer_joint";
 
-
-#include "game/ItemClassTable.h"
-#include "game/KartJointData.h"
-
-#include "game/types/Quat.h"
 struct ItemEffectBus;
 
 struct HSD_JObj;
@@ -250,23 +244,8 @@ typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
 
-#include "game/ItemEffectBusPrivate.h"
-#include "game/Cull_SphereInFrustum.h"
-
-} /* extern "C" */
-
-#include "game/types/ScopedTimer.h"
-
-#include "game/types/KartModelFiles.h"
-extern "C" {
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
-#include "game/BootDispatcher.h"
-#include "game/shadow.h"
-#include "game/types/clShadow.h"
 }
-
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 
 /* Defined below. */
 extern "C" void SetAnimState(void *obj, int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);

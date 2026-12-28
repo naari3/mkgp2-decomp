@@ -20,14 +20,13 @@
 #include "game/types/operator_new.h"
 
 #include "game/types/GXChannel.h"
-
-extern "C" {
 #include "game/clGame.h"
-/* An SDK or C library function that no game header declares. */
-#include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
-#include "game/types/operator_new.h"
+
+extern "C" {
+/* An SDK or C library function that no game header declares. */
+#include "sysdolphin/baselib/jobj.h"
 }
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */

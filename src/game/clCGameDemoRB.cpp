@@ -24,9 +24,7 @@ extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
 extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
-}
 
-extern "C" {
 const char *g_challengeMapFile = "RL_challenge_map.dat";
 const char *g_challengeDemoRLPlayerJoint = "RL_demo_plyer_set_joint";
 const char *g_roboMarioBFile = "robo_mario_b.dat";

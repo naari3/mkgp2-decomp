@@ -26,9 +26,7 @@
 #include "game/Terrain.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/HSD_CObj.h"
-#include "game/types/math_fns.h"
 #include "game/types/PCCourseCamEntry.h"
-#include "game/types/Matrix44.h"
 #include "game/types/Mtx34Orthonormalize.h"
 
 /* .rodata 0x802EE320..0x802EE50B: play camera tables */

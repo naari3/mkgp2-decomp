@@ -22,7 +22,6 @@ extern "C++" {
 
 extern "C" {
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"
@@ -36,7 +35,6 @@ static inline void DeleteSprite(Sprite *&s) {
         s = 0;
     }
 }
-
 
 #include "game/types/clSceneInterface.h"
 

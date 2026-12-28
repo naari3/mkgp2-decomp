@@ -25,5 +25,4 @@
 
 struct ChoicePanel;
 
-
 #endif /* GAME_CHOICEPANEL_H */

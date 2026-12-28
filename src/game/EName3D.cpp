@@ -23,11 +23,11 @@
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/TextRenderer_Draw.h"
 
 extern "C" {
 /* MSL <wchar.h>, which game units do not see. */
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
-#include "game/TextRenderer_Draw.h"
 }
 
 static const char *kNamesJ[13] = {

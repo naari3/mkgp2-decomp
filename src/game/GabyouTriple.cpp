@@ -27,7 +27,6 @@
 #include "game/KartItem.h"
 #include "game/types/DrawEffect.h"
 
-
 #include "game/types/MtxTypes.h"
 
 #include "game/MathLib.h"

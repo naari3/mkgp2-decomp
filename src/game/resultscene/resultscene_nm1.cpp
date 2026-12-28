@@ -60,9 +60,7 @@ unsigned char has_title_changed(void) {
     if (title == g_playerData.title && titleParam == g_playerData.titleParam && titleName == g_playerData.titleName) return 0;
     return 1;
 }
-}
 
-extern "C" {
 clSceneInterface *clCSSceneGetTitle_Create(void) {
     return new clCSSceneGetTitle;
 }

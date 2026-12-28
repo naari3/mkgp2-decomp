@@ -17,10 +17,8 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 #include "game/types/operator_new.h"
 }
 
-
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-
 
 /* Owning pointer whose dtor deletes through the virtual dtor. */
 extern "C++" { /* includers may wrap this header in extern "C" */
@@ -42,7 +40,6 @@ extern "C" {
 #include "game/types/clMnTaskManager.h"
 
 /* clMnTaskManager: the menus' task list. */
-#include "game/types/clMnTaskManager.h"
 
 /* The counters: clCounterInterface and its float / int children. */
 #include "game/types/clCounters.h"

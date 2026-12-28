@@ -43,7 +43,6 @@ extern "C++" {
 #include "game/types/TextManager.h"
 
 /* 0x230-byte text manager. */
-#include "game/types/TextManager.h"
 #include "game/TexMgr.h"
 #include "game/TextRenderer_Draw.h"
 
@@ -71,7 +70,6 @@ struct SpriteBox;
 
 #include "game/types/ChoicePanel.h"
 
-
 struct NameEntry;
 
 /* The time attack record, laid out like PlayerData raceTime..kart. */
@@ -87,7 +85,6 @@ struct TaRun {
     void Set(int k, int ch, int c, bool rev, bool lng, int cu, int t) { time = t; cup = cu; longRound = lng; reverse = rev; cc = c; chara = ch; kart = k; }
 };
 
-
 struct RecName {
     unsigned short c[6];
 };
@@ -98,7 +95,6 @@ struct ItemDisplay;
 
 extern "C" {
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 extern TaRun g_taRaceRecord;
 #include "game/clFlowItem.h"
 #include "game/types/FlashFx.h"
@@ -174,7 +170,6 @@ struct RecordBanner {
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;
 #include "game/flowcard/name_entry.hpp"
-
 
 /* Coin continue panel (0x1C bytes). */
 struct CoinContinue {
@@ -253,6 +248,5 @@ struct clCSSceneAccoladeTA : clSceneInterface {
     void DrawResult(float alpha);
     void MakeDigits(int &res);
 };
-
 
 #endif

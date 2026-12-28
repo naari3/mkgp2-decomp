@@ -4,17 +4,20 @@
  */
 #include "game/misc3d/Draw2D.h"
 #include "game/GameIds.h"
-#include <stdarg.h>
-
 #include "game/types/InputPlayer.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/SelSlot.h"
-
 #include "game/clMnBackTask.h"
-extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/UISeHelpers.h"
+#include "game/CSParts.h"
+#include "game/types/MnPromptPair.h"
+#include "game/types/clCSPartsWindowArrow.h"
+#include "game/types/clCSPartsYNWindow.h"
+#include <stdarg.h>
+
+extern "C" {
+struct InputManager;
 /* The yes and no buttons: where they rest, their colours when picked and
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's
@@ -36,11 +39,6 @@ class clCSPartsYNWindow;
 
 }
 
-#include "game/CSParts.h"
-#include "game/UISeHelpers.h"
-#include "game/types/MnPromptPair.h"
-#include "game/types/clCSPartsWindowArrow.h"
-#include "game/types/clCSPartsYNWindow.h"
 /* SetCursor and TickTimer as IsReady expands them. */
 inline bool CountDown(clCSPartsYNWindow *self) {
     if (self->timer > 0) {

@@ -10,7 +10,6 @@
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
 
-
 /* Parameter list handed to the sprite (one value, -1 terminated); Update and
  * the factory write the value. */
 short g_spriteViewerResList[2] = {0, -1};

@@ -13,5 +13,4 @@ extern "C" {
 
 struct SpritePairOwner;
 
-
 #endif

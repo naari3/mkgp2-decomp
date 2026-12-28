@@ -22,6 +22,9 @@
 #include "game/PreviewModel.h"
 #include "game/ItemTables.h"
 #include "game/ColorPack.h"
+#include "game/CourseTables.h"
+#include "game/InputMgr.h"
+#include "game/Debug.h"
 
 extern "C" {
 #pragma push
@@ -29,10 +32,7 @@ extern "C" {
 float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
-#include "game/CourseTables.h"
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/Debug.h"
 }
 #pragma pop
 

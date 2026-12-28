@@ -11,16 +11,23 @@
  */
 #include "game/types/PrintState.h"
 #include "game/types/BackupData.h"
-
-extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
 #include "game/Sci2Card_Status.h"
 #include "game/Debug.h"
-#include "game/CardPrinterChecker_Draw.h"
 #include "game/types/operator_new.h"
 #include "game/Sci2Card.h"
 #include "game/Backup.h"
+
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+extern "C" {
+
+void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
+int Sci2Card_ClassifyStatusToCode(void);
+void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
+
 }
 
 /* Defined below. */

@@ -16,8 +16,6 @@
 /* FlowScene.h declares these on TextManager; same object. */
 inline void TextManager::SetText(const char *s) { SetTexture(s); }
 
-
-
 inline float TextManager::Advance(float gap) {
     float delta = gap - cursorX;
     return delta + advance;

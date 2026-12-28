@@ -4,6 +4,7 @@
  * splash at both ends), drawn as red_sphere.dat inside an animated
  * bubble_fire.dat, with a trail of bubble_fire_drop.dat billboards. Deferred compilation emits the definitions in reverse source
  * order. */
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
@@ -12,29 +13,24 @@
 #include "game/types/clKPBubble.h"
 #include "game/types/clLavaSplash.h"
 #include "game/types/math_fns.h"
-extern "C" {
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/GXChannel.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/JObjInline.h"
+extern "C" {
 /* baselib/dobj.h would redefine types/HSD_DObj.h: the DObj flag calls and
  * the SDK vector and matrix calls below take this file's own types. */
 void HSD_DObjSetFlags(HSD_DObj *,int);
-void __assert(char *,int,char *);
-}
-#include "game/types/operator_new.h"
 
-#include "game/types/MtxTypes.h"
-#include "game/types/GXChannel.h"
-extern "C" {
 /* on Vec and the local Mtx typedef; see above */
 #include "game/types/mtx_fns.h"
 
 /* as above */
 void HSD_DObjClearFlags(HSD_DObj *, int);
-
-#include "game/Cull_SphereInFrustum.h"
-#include "game/JObjInline.h"
 
 }
 

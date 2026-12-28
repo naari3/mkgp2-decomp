@@ -17,7 +17,6 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "dolphin/gx/GXGet.h"
 #include "dolphin/gx/GXTransform.h"
-#include <dolphin/mtx.h>
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/math_fns.h"
 #include "game/Profiler.h"
@@ -28,6 +27,7 @@
 #include "game/types/operator_new.h"
 #include "game/HsdRefInline.h"
 #include "sysdolphin/baselib/lobj.h"
+#include <dolphin/mtx.h>
 
 static Mtx *Scene3D_GetView(struct clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);

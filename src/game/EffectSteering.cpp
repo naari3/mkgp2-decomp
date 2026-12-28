@@ -17,11 +17,20 @@
 #include "game/Clamp.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-#include "game/types/nsEffectSteering_clAction.h"
 #include "game/types/clCarObject.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/clEffectSteering.h"
 #include "game/Debug.h"
+
+namespace nsEffectSteering {
+struct clAction {
+    clAction() {}
+    virtual ~clAction();
+    virtual void Reset() = 0;
+    virtual void Step() = 0;
+};
+}
+
 struct ESRing {
     ESRing(int n) : count(n)
     {
@@ -483,7 +492,6 @@ float clEffectSteering::TickAndGet() {
 unsigned char clEffectSteering::HasContent() {
     return this->inputMode != ESINPUT_NONE;
 }
-
 
 /* Drop the input listener. */
 void clEffectSteering::ReleaseAndClear() {

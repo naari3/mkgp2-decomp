@@ -15,7 +15,6 @@
 #include "game/types/clButtonLamp.h"
 
 #include "game/types/clMnCardClasses.h"
-#include <dolphin/os.h>
 #include "game/types/SpritePairOwner.h"
 #include "game/types/CoinCounter.h"
 #include "game/types/Sprite.h"
@@ -31,6 +30,20 @@
 #include "game/ChoicePanelInline.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
+#include "game/clMnSetting.h"
+#include "game/clFlowItem.h"
+#include "game/clFlow.h"
+#include "game/CreditMgr.h"
+#include "game/TimerDisp.h"
+#include "game/UISeHelpers.h"
+#include "game/Debug.h"
+#include "game/ContinueScene.h"
+#include "game/clFlowCourse.h"
+#include "game/PCBCheck.h"
+#include "game/InputMgr.h"
+#include "game/singleton/TimerDisp.h"
+#include "game/CreditReady.h"
+#include <dolphin/os.h>
 typedef clInputInterface InputPlayer;
 
 /* The countdown length constant (see RsContinue00.cpp, g_continueTimerStart):
@@ -38,7 +51,6 @@ typedef clInputInterface InputPlayer;
  * this file reads its copy and the original kept it all the same (probably a
  * constant of a header both continue screens include). */
 extern "C" {
-#include "game/clMnSetting.h"
 extern const int g_battleContinueCountdownFrames = g_countdownFrames;
 }
 
@@ -46,22 +58,8 @@ struct ItemDisplay;
 class clRankLog;
 
 extern "C" {
-#include "game/clFlowItem.h"
-#include "game/clFlow.h"
-#include "game/CreditMgr.h"
-}
-extern "C" {
-#include "game/TimerDisp.h"
-#include "game/UISeHelpers.h"
-#include "game/Debug.h"
-#include "game/ContinueScene.h"
-#include "game/clFlowCourse.h"
-#include "game/PCBCheck.h"
 struct InputManager;
-#include "game/InputMgr.h"
 }
-#include "game/singleton/TimerDisp.h"
-#include "game/CreditReady.h"
 
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.mode = RESCTRL_TEV_COLOR;
@@ -75,8 +73,6 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     labels[0].SetColor(0xFFFFFF00);
     labels[1].SetColor(0xFFFFFF00);
 }
-
-class clRankLog;
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     /* state: Update's steps of the battle continue prompt */

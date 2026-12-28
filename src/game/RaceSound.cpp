@@ -21,11 +21,14 @@
 
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
-extern "C" {
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
-
 #include "game/clGame.h"
+#include "game/clsound/ClSound.h"
+#include "game/RaceSound.h"
+#include "game/types/operator_new.h"
+#include "game/MtxTranslationInline.h"
+extern "C" {
 unsigned char g_raceSoundFirstUpdate = 1;
 RaceSound *g_raceSound;
 /* the two BGM streams of each cup */
@@ -39,10 +42,6 @@ static const int kBgmIdList_Cup7[2] = { BGM_STG7, BGM_STG7_S };
 static const int kBgmIdList_Cup8[2] = { BGM_STG8, BGM_STG8_S };
 static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
-#include "game/clsound/ClSound.h"
-#include "game/RaceSound.h"
-#include "game/types/operator_new.h"
-#include "game/MtxTranslationInline.h"
 
 /* RaceSound::Command's commands, one per wrapper below. */
 enum RaceSoundCommand {
@@ -651,5 +650,4 @@ void RaceSound::Update() {
         }
     }
 }
-
 } /* extern "C" */

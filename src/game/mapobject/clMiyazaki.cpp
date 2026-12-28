@@ -8,7 +8,6 @@
 #include "game/GameIds.h"
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
-#include "game/mapobject/clMiyazakiPrivate.h"
 #include "dolphin/dvd.h"
 
 #include "game/types/Vec.h"
@@ -18,7 +17,6 @@
 #include "game/types/clButtonLamp.h"
 #include "game/clCSSceneAttract.h"
 #include "sysdolphin/baselib/state.h"
-#include "game/miyazakiconsole/console_update_private.h"
 #include "game/types/clJobRunner.h"
 /* No key function, as in the original: the weak table's type name
  * ("clSceneInterface") is the last string of this unit. */
@@ -29,8 +27,6 @@
  * names stay behind at the end of this unit's .rodata
  * ("teSingleton<clMenuInput>", "clMenuInput"). */
 #include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/clButtonLamp.h"
 #include "game/types/clMnSystem01Battle.h"
 #include "game/SceneDrawList.h"
 #include "dolphin/gx/GXManage.h"
@@ -53,6 +49,91 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Profiler.h"
 #include "game/miyazakishare/DListUtil.h"
+#include "game/mapobject/mapobject.h"
+#include "game/types/clInputInterface.h"
+#include "game/InputMgr.h"
+
+/* Virtual input view: axis slots 0x10/0x14 return floats here. */
+
+/* One node of the map debug path editor (0x38 bytes): four control points,
+ * the selected one, and the next node. */
+struct clPathNode {
+    Vec points[4];
+    int index;
+    clPathNode *next;
+
+    clPathNode() {
+        next = 0;
+        points[0].x = 0.0f;
+        points[0].y = 0.0f;
+        points[0].z = 0.0f;
+        points[1].x = 0.0f;
+        points[1].y = 0.0f;
+        points[1].z = 0.0f;
+        points[2].x = 0.0f;
+        points[2].y = 0.0f;
+        points[2].z = 0.0f;
+        points[3].x = 0.0f;
+        points[3].y = 0.0f;
+        points[3].z = 0.0f;
+        index = 0;
+    }
+    ~clPathNode() {}
+    void Append(clPathNode *n);
+};
+
+/* clMiyazaki.cpp's, defined there. */
+extern clCamera *g_miyazakiViewerCamera;
+extern clNormal3D *g_miyazakiViewerModel;
+extern unsigned int g_miyazakiViewerMode;
+extern int g_miyazakiViewerTool, g_miyazakiViewerPopupKind, g_miyazakiViewerFilter;
+extern int g_miyazakiAccelHeldFrames, g_miyazakiBrakeHeldFrames;
+extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
+extern Vec g_miyazakiViewerEye, g_miyazakiViewerDir;
+
+static inline void MapDebugRemoveNode(clPathNode *node) {
+    if (node == 0) return;
+    clPathNode *prev = g_miyazakiPathHead;
+    if (node == prev) {
+        g_miyazakiPathHead = node->next;
+        delete node;
+        g_miyazakiPathCurrent = g_miyazakiPathHead;
+        return;
+    }
+    while (prev->next) {
+        clPathNode *p = prev->next;
+        if (p == node) {
+            clPathNode *next = p->next;
+            delete p;
+            prev->next = next;
+            g_miyazakiPathCurrent = prev;
+            return;
+        }
+        prev = p;
+    }
+}
+
+static inline void MapDebugSelectStart() {
+    clPathNode *node = g_miyazakiPathCurrent;
+    if (node) {
+        node->index = 0;
+        g_miyazakiViewerEye.x = node->points[0].x;
+        g_miyazakiViewerEye.z = node->points[0].z;
+    }
+}
+
+static inline void MapDebugMoveCamera(clInputInterface *input) {
+    float axis = input->GetSteering();
+    if (axis > 0.2f || axis < (-0.2f)) {
+        if (g_miyazakiViewerMode == 1) g_miyazakiViewerEye.x += 20.0f * axis;
+        else g_miyazakiViewerEye.x += 20.0f * axis;
+    }
+    axis = input->GetDefaultFloat();
+    if (axis > 0.2f || axis < (-0.2f)) {
+        if (g_miyazakiViewerMode == 1) g_miyazakiViewerEye.z -= 20.0f * axis;
+        else g_miyazakiViewerEye.y += 20.0f * axis;
+    }
+}
 
 /* The console's initialised small data (.sdata 0x806CFB70..0x806CFB88), in
  * address order: sound handles and settings, then viewer state. */
@@ -147,7 +228,6 @@ clMiyazaki::clMiyazaki() {
         clButtonLamp::GetInstance()->SetEnabled(1);
     }
 
-
 clMiyazaki::~clMiyazaki() {
     clButtonLamp::Destroy();
     if (g_miyazakiScene != 0) {
@@ -158,7 +238,6 @@ clMiyazaki::~clMiyazaki() {
     DbgConsole_Free();
     teSingleton<clMenuInput>::DeleteInstance();
 }
-
 
 int clMiyazaki::Update() {
 
@@ -363,7 +442,6 @@ int clMiyazaki_MenuCallback(int msg, void *, int cursor, int, unsigned int value
     }
     return 0;
 }
-
 
 const char *g_miyazakiVoiceMenuItems[21] = {
     "SELECT",
@@ -634,7 +712,6 @@ int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int id, int, unsigned int v
     return 0;
 }
 
-
 /* Defined next to the number menu's handler: its strings sit in the pool
  * between the handler's and the voice player's. */
 static void CreateNumberMenu() {
@@ -695,7 +772,6 @@ int MiyazakiConsole_OnNumberMenu(int msg, void *, int id, int, unsigned int valu
     }
     return 0;
 }
-
 
 void MiyazakiConsole_LoadCamera(const char *name) {
     GXDrawDone();
@@ -771,7 +847,6 @@ void MiyazakiConsole_LoadCamera(const char *name) {
     }
 }
 
-
 void clPathNode::Append(clPathNode *n) {
     if (next == 0) {
         next = n;
@@ -779,7 +854,6 @@ void clPathNode::Append(clPathNode *n) {
         next->Append(n);
     }
 }
-
 
 unsigned char MiyazakiConsole_AddPathNode() {
     clPathNode *n = new clPathNode;
@@ -794,7 +868,6 @@ unsigned char MiyazakiConsole_AddPathNode() {
     }
     return 0;
 }
-
 
 static inline void MapDebugEditOrPrint(clInputInterface *input, unsigned char left) {
     Vec *point;
@@ -917,7 +990,6 @@ void MapDebug_UpdateEdit() {
         HSD_CObjSetInterest(camera, &interest);
     }
 }
-
 
 static inline void MapDebugListFiles() {
                 Menu *menu = g_dbgMenuTop;
@@ -1125,7 +1197,6 @@ int MapDebug_OnFileMenu(int event, void *, int item, int, unsigned int selection
     }
     return 0;
 }
-
 
 static inline void ClearScene() {
     if (g_miyazakiScene) {
@@ -1372,5 +1443,4 @@ int MiyazakiConsole_OnCharacterMenu(int event, void *, int item, int, unsigned i
     }
     return 0;
 }
-
 

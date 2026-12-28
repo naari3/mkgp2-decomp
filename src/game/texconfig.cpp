@@ -13,6 +13,7 @@
  *   So the class belongs to this unit as well.
  */
 #include "game/types/clSceneInterface.h"
+#include "game/texconfig.h"
 
 /*
  * ASSUMED, not in the target: something here used the class, which made the
@@ -26,7 +27,6 @@ void SceneInterfaceUser(clSceneInterface *p) {
 }
 
 extern "C" {
-
 /* 1: palette files on the disc are compressed (texPalette.cpp) */
 extern const unsigned char g_texPaletteCompressed = 1;
 /* what a lit joint adds to the matrix setup: 1 = SETUP_NORMAL (extlib.cpp) */

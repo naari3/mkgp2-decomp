@@ -18,6 +18,10 @@
 #include "game/types/clScreenEffect.h"
 
 #include "game/speed_curves.h"
+#include "game/types/shared_data.h"
+#include "game/types/clCSPartsPlayDemo.h"
+#include "game/types/DemoRaceLimits.h"
+#include "game/SceneDrawInline.h"
 
 static const DemoEntry demoEntries[4] = {
     {12, 7, 0, 0, 0, "playlog7_short.bin"},
@@ -25,7 +29,6 @@ static const DemoEntry demoEntries[4] = {
     {12, 7, 1, 0, 0, "playlog7_long.bin"},
     {11, 8, 1, 0, 0, "playlog8_long.bin"},
 };
-#include "game/types/shared_data.h"
 
 static void FillDemoItemList() {
     int mode, cup, round;
@@ -42,8 +45,6 @@ static int *GetDemoItemList() {
     return GetEnemyParam()->GetItemList(mode, cup, round, 0);
 }
 
-
-
 /* 0x801634C4..0x8016504C: the attract part, the scene and the race they both
  * run. One file, built -inline deferred, so the source runs against the
  * addresses. The class names in .rodata show it: the first class generated
@@ -54,9 +55,6 @@ static int *GetDemoItemList() {
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;
 Vec g_playDemoInterest;
-
-#include "game/types/clCSPartsPlayDemo.h"
-#include "game/types/DemoRaceLimits.h"
 
 /* Laps, time and lap bonus of the attract-mode demo races, per cup and
  * round (.data 0x80490B60). */
@@ -433,8 +431,6 @@ unsigned char DemoRace::Tick() {
     else this->fade = 0.0f;
     return 0;
 }
-
-#include "game/SceneDrawInline.h"
 
 void DemoRace::Draw() {
     if (this->done != 1 && this->ready) {

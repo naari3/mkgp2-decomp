@@ -10,12 +10,17 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"
 #include "game/types/math_fns.h"
-extern "C" {
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
 #include "game/types/Quad.h"
-#include "game/types/SpawnRow.h"
-
+#include "game/types/mtx_fns.h"
+#include "game/Terrain.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/clNormal3D.h"
+#include "game/DrawEffectPool.h"
+#include "game/ServiceButtonPrivate.h"
+#include "game/types/operator_new.h"
+extern "C" {
 /* NokoNoko's .rodata: the path the walkers follow, the three behaviour
  * tables (one row per step, state -1 ends a table) and the model files. */
 const Vec kNokoNokoPath[21] = {
@@ -100,20 +105,8 @@ float g_nokonokoHitRadius;
 struct clNormal3D *g_nokonokoModels[4];
 Vec g_nokonokoHitPos;
 
-#include "game/types/mtx_fns.h"
-#include "game/Terrain.h"
-
 extern struct clNormal3D *g_nokonokoModels[];
-#include "game/Cull_SphereInFrustum.h"
-#include "game/clNormal3D.h"
 struct HSD_JObj;
-
-
-#include "game/DrawEffectPool.h"
-
-#include "game/ServiceButtonPrivate.h"
-#include "game/types/operator_new.h"
-
 } /* extern "C" */
 /* Observed allocation sizes; external constructors own unobserved fields.
  * Automatic new-expression cleanup replaces the old manual exception tables. */

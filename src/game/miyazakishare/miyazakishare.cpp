@@ -6,6 +6,9 @@
  * debug line and quad drawing. */
 #include "game/Scene3D.h"
 #include "game/types/math_fns.h"
+#include "game/types/SpecialFaceSource.h"
+#include "game/types/DListVtxDesc.h"
+#include "game/types/DListPObj.h"
 extern "C" {
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
@@ -22,7 +25,27 @@ extern "C" {
 #include "game/DListBoundsPrivate.h"
 #include "game/types/size_t.h"
 #include <game/dlistutil_extract_private.h>
-#include "game/DListGeometryPrivate.h"
+
+/* miyazakishare.cpp's face walk: reads a vertex's position (attribute 9,
+ * GX_VA_POS) through the vertex layout. */
+
+static inline void ReadPosition__Faces(unsigned char *p, Vec *out) {
+    int i;
+    for (i = 0; i < 22; ++i) {
+        if (!g_dlistVtxAttrs[i].desc || g_dlistVtxAttrs[i].desc->attr == 255) break;
+        if (g_dlistVtxAttrs[i].desc->attr == 9) {
+            DListVtxDesc *desc;
+            unsigned int index;
+            float *v;
+            if (g_dlistVtxAttrs[i].desc->type == 3) index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
+            else index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+            desc = g_dlistVtxAttrs[i].desc;
+            v = desc->array + index * (desc->stride / 4);
+            out->x = GXDATA_F32(v); out->y = GXDATA_F32(v + 1); out->z = GXDATA_F32(v + 2);
+            break;
+        }
+    }
+}
 
 /* .rodata 0x80376F60..0x80377030, in the compiler's order: the zero vectors
  * of DObj_ExtendBounds and DObj_GetBoundingSphere (made while the functions
@@ -575,7 +598,6 @@ MObjClassView g_adjustColorMObjClass = { AdjustColorMObj_InitClass };
 
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 #include <dolphin/gx.h>
-#include "game/types/math_fns.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/state.h"
 #include "sysdolphin/baselib/cobj.h"
@@ -606,7 +628,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **
 #include "game/DObjNav.h"
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 extern "C" {
-
 /* 1 when the vertex layout read by DList_SetupVtxLayout has attribute attr (a
  * GXAttr). */
 static unsigned char HasAttr__DList_Indices(int attr) {
@@ -791,17 +812,11 @@ static void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out) {
 #include "game/Debug.h"
 #include "game/types/clCamera.h"
 
-}
-
-extern "C" {
-
 struct HSD_JObj;
 struct HSD_DObj;
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi);
 
-
-struct HSD_JObj;
 struct HSD_PObj;
 unsigned char DList_GetWorldQuad(struct HSD_JObj *jobj, struct HSD_PObj *pobj, Vec *corner0, Vec *corner1, Vec *corner2, Vec *corner3);
 

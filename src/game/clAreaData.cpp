@@ -103,7 +103,6 @@ struct clAreaDataExact : clAreaData {
     clAreaDataExact(const ZoneSrc *src);
 };
 
-
 ZoneVolume::ZoneVolume(const ZoneSrc *src, int count) {
     head = 0;
     Build(src, count);

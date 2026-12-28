@@ -92,8 +92,6 @@ extern "C" {
 #include "sysdolphin/baselib/state.h"
 #include "game/CardSession.h"
 #include "game/SpriteHandle.h"
-}
-extern "C" {
 
 #include "game/Sci2CardRW.h"
 #include "game/Debug.h"
@@ -119,7 +117,6 @@ inline clRsCardT1::clRsCardT1() :
 
 #include "game/types/PlayerData.h"
 extern "C" {
-
 extern int g_cardMenuStep;
 #include "game/clMnCardT01.h"
 }

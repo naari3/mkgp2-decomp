@@ -10,25 +10,25 @@
 #include "game/types/CLUTHeader.h"
 #include "game/types/TEXDescriptor.h"
 #include "game/types/TEXPalette.h"
+#include "game/extlib.h"
+#include "game/OSAlloc_Game.h"
+#include "game/types/str_fns.h"
+#include "game/Debug.h"
+#include "game/texPalette.h"
 
 extern "C" {
-#include "game/extlib.h"
 unsigned int g_texPaletteTotalLoadedSize;
-#include "game/OSAlloc_Game.h"
 /* 1: palette files are compressed */
 #include "game/texconfig.h"
 
-#include "game/types/str_fns.h"
 int DVDOpen(const char *, DVDFileInfo *); /* dolphin/dvd.h needs MSL's stdarg.h, not on the game units' include path */
 void DVDClose(DVDFileInfo *); /* dolphin/dvd.h needs MSL's stdarg.h, not on the game units' include path */
 #include "game/DVDLoad.h"
 int DVDLoad_ReadChunkHandle(struct DVDLoadFile *file, void *dst, int length, int offset, int stage); /* not in game/DVDLoad.h */
 void *ZlibInflate_BufferToBuffer(const void *src, void *dst, int srcLen); /* no header declares it */
 #include "dolphin/os/OSCache.h"
-#include "game/Debug.h"
 #include <dolphin/gx/GXTexture.h>
 
-#include "game/texPalette.h"
 }
 
 /* Calls TEXLoadPalette until it gives a palette: a failed open or read

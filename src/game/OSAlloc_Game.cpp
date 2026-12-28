@@ -7,7 +7,6 @@
 #include "game/OSAlloc_Game.h"
 #include "game/Debug.h"
 
-
 struct Cell {
     Cell *prev;
     Cell *next;

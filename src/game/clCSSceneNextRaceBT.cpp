@@ -2,8 +2,7 @@
  * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the scene before the next
  * versus race on linked cabinets: a scrolling "waiting for host" text, the
  * player icons of clCSPartsContPlayerBT, a countdown and the coin popup
- * (NetJoinPopup) the player can open while waiting. The class and its
- * helpers are in NetJoin_private.h.
+ * (NetJoinPopup) the player can open while waiting.
  * Built with -inline deferred: the functions stand in the reverse of their
  * .text order. */
 #include "game/FlowPanelMsg.h"
@@ -11,18 +10,119 @@
 #include "game/types/FlowPanel.h"
 #include "game/types/ResCtrl.h"
 #include "game/ChoicePanelClass.h"
-#include "game/NetJoin_private.h"
 #include "game/ChoicePanelInline.h"
+#include "game/clMnSetting.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
+#include "game/ChoicePanel.h"
+#include "game/sprite/Sprite.h"
+#include "game/types/clButtonLamp.h"
+#include "game/FlowScene.h"
+#include "game/TextRenderer.h"
+#include "game/types/Sprite.h"
+#include "game/types/TextManager.h"
+#include "game/types/SpritePairOwner.h"
+#include "game/types/clCSPartsContPlayerBT.h"
+#include "game/types/ChoicePanel.h"
+#include "game/types/clTimerDisp.h"
+#include "game/clFlowItem.h"
+#include "game/clGame.h"
+#include "game/PCBCheck.h"
+#include "game/PlayStats.h"
+#include "game/GetLangText.h"
+#include "game/UISeHelpers.h"
+#include "game/SpriteHandle.h"
+#include "game/types/SpriteBox.h"
+#include "game/singleton/TimerDisp.h"
+#include "game/types/clSceneInterface.h"
+#include "game/os_time.h"
+#include "game/clFlow.h"
+
+/*
+ * 0x802253EC..0x8022664C: clCSSceneNextRaceBT, the next versus race scene (vtable
+ * __vt__19clCSSceneNextRaceBT, base clSceneInterface __vt__16clSceneInterface). Scrolls a "waiting
+ * for host" text, waits for the host PCB through a clCSPartsContPlayerBT and lets the
+ * player open a coin popup (NetJoinPopup) while waiting.
+ */
+
+typedef long long OSTime;
+#define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
+#define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
+#define OSTicksToMilliseconds(ticks) ((ticks) / (OS_TIMER_CLOCK / 1000))
+
+struct SpriteBox;
+
+extern "C" {
+/* fn_80226640 sets this timeout to 1200 at startup. MWCC sees the
+ * original const object here; the host declaration follows the C initializer. */
+extern const int g_nextRaceCountdownFrames;
+}
+
+class clRankLog;
+
+struct NetJoinPopup {
+    /* state: the join prompt's steps */
+    enum State {
+        STATE_OPEN = 0,
+        STATE_CHOOSE = 1,       /* the ChoicePanel; ok is its answer */
+        STATE_CLOSE_PANEL = 2,
+        STATE_CLOSE = 3,
+        STATE_DONE = 4
+    };
+    int state;
+    int timer;
+    bool ok;
+    ChoicePanel *popup;
+    Sprite *spr;
+    SpriteBox *boxes[3];
+    NetJoinPopup();
+    ~NetJoinPopup();
+    void Draw();
+    void Update();
+};
+
+struct clCSSceneNextRaceBT : clSceneInterface {
+    /* state: Update's steps between two battles */
+    enum State {
+        STATE_INTRO = 0,
+        STATE_WAIT = 1,         /* until the host confirms the next battle */
+        STATE_JOIN_POPUP = 2,   /* NetJoinPopup asks this cabinet to join */
+        STATE_DECIDED = 3,
+        STATE_DONE = 4
+    };
+    int state;
+    float time;
+    /* unused10..18: written by the constructor, never read */
+    int unused10;
+    int unused14;
+    int unused18;
+    unsigned char x1c;
+    float scroll;
+    unsigned char joined;
+    float scrollMin;
+    char pad2C[4];
+    OSTime t0;
+    unsigned char timing;
+    int count;
+    clMnTaskManager *list;
+    clCSPartsContPlayerBT *waiter;
+    FlowPanel *panel;
+    SpriteBox *box;
+    TextManager *text;
+    SpritePairOwner *prompt;
+    NetJoinPopup *popup;
+    clCSSceneNextRaceBT();
+    ~clCSSceneNextRaceBT();
+    void Destroy();
+    void Update();
+    void Draw();
+};
 
 /* The countdown length (read + 1 below): a dynamic const, so the file ends
  * with its static initializer. */
 extern "C" {
-#include "game/clMnSetting.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
 extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
-
 
 /* The "play by yourself?" yes/no popup of the versus next-race screen. ok is
  * the answer once state reaches STATE_DONE. */

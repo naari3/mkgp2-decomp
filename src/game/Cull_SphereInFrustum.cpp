@@ -17,6 +17,8 @@
 #include "game/PathCursor.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/math_fns.h"
+#include "game/DObjNav.h"
+#include "game/PObjNav.h"
 struct OccluderShape {
     Vec pts[4];
     float zmax;
@@ -176,9 +178,6 @@ void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
         top.MakePlane(&origin, &farCorner, &mirroredCorner);
     }
 }
-
-#include "game/DObjNav.h"
-#include "game/PObjNav.h"
 
 /* Adds an occluder for every quad of the model tree under root (not
  * descending into instances) to g_occluders. */

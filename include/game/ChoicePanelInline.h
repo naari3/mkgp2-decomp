@@ -38,8 +38,6 @@ extern void UiSE_Decide2(void);
 extern void UiSE_SelectChange(void);
 #include "game/CreditMgr.h"
 
-}
-extern "C" {
 #include "game/PopupInline.h"
 #include "game/types/clMenuInput.h"
 }

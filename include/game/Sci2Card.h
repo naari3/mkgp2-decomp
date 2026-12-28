@@ -15,7 +15,6 @@ struct Sci2Card *Sci2Card_Singleton_Get(void);
 struct Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused);
 void Sci2Card_Shutdown(void);
 
-
 }
 
 #endif /* GAME_SCI2CARD_H */

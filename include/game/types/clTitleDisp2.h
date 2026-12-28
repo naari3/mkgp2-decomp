@@ -14,7 +14,6 @@
 
 #include "game/types/Vec2.h"
 
-
 class clRankLog;
 
 extern "C" {
@@ -24,7 +23,6 @@ void DebugPrintf(const char *fmt, ...);
 }
 
 #include "game/types/teSingleton.h"
-class clRankLog;
 
 #include "game/types/clCDispInterface.h"
 
@@ -57,6 +55,5 @@ struct clTitleDisp2 : clCDispInterface {
     virtual void Start(int delay);
     void UpdateSprites();
 };
-
 
 #endif

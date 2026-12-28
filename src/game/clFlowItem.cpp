@@ -24,17 +24,30 @@
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
-#ifdef __MWERKS__
-#endif
 #include "game/singleton.h"
 #include "game/ItemSelectState.h"
 #include "game/SpriteAnimTraversal_private.h"
-
 #include "game/types/operator_new.h"
-
 #include "game/types/Sprite.h"
 #include "game/SpriteAnimHandle_private.h"
 #include "game/types/RefillChoice.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/PlayerData.h"
+#include "game/types/clMenuInput.h"
+#include "game/ItemTables.h"
+#include "game/ItemUnlockGrid.h"
+#include "game/PlayerData.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
+#include "game/UISeHelpers.h"
+#include "game/TimerDisp.h"
+#include "game/types/clFlowProcess.h"
+#include "game/types/clFlowItem.h"
+#include "game/clFlow.h"
+#include "game/types/teSingleton.h"
+#include "game/singleton/TimerDisp.h"
+
 struct ItemGridState {
     SpriteAnimHandle *groups[7];
     int handle;
@@ -55,10 +68,6 @@ struct ItemGridState {
     void SetTextAlpha(int alpha);
     void DrawGrid();
 };
-#include "game/types/ResCtrl.h"
-#include "game/types/PlayerData.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/clTimerDisp.h"
 
 extern "C" {
 // Shared item-selection palette and default item IDs.
@@ -94,17 +103,8 @@ static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f}
 static const int choiceResources[3] = {RES_ITEM_TILE_NEW_N, RES_ITEM_TILE_NEW_E, RES_ITEM_TILE_NEW_W};
 
 extern "C" {
-extern unsigned char g_roundItemChoices[3];
 clTimerDisp *g_timerDisp;
-#include "game/ItemTables.h"
-#include "game/ItemUnlockGrid.h"
-#include "game/PlayerData.h"
 
-#include "game/SpriteGroupCreate.h"
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
-#include "game/UISeHelpers.h"
-#include "game/TimerDisp.h"
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
 int sRefillChoiceGroup1Id = 81;
 int sRefillChoiceGroup2Id = 88;
@@ -320,15 +320,6 @@ static int ChoiceAdvanceRow(RefillChoice *self) {
 /* ------------------------------------------------------------------ */
 /* clFlowItem: the item-award flow scene that owns the selection.      */
 /* ------------------------------------------------------------------ */
-
-#include "game/types/clFlowProcess.h"
-
-#include "game/types/clFlowItem.h"
-#include "game/clFlow.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/singleton/TimerDisp.h"
-
 
 /* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
  * the strength-reduced walker of a loop that is the last use of the inline's
@@ -945,7 +936,6 @@ inline void RefillChoice::InitTexts() {
         text[i]->ApplyAlign();
     }
 }
-
 
 void ItemSelectState::InitSprites() {
     SpriteGroup_CreateOrInit(&groups[8], &sItemSelectGroup8Id, 1, 55.0f, 245.0f);

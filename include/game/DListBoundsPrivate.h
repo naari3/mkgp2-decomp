@@ -2,8 +2,9 @@
 #define GAME_DLIST_BOUNDS_PRIVATE_H
 /* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
  * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The
- * other two private headers of the unit (dlistutil_extract_private.h,
- * DListGeometryPrivate.h) take the layout declarations from here. */
+ * unit's other private header (dlistutil_extract_private.h) takes the layout
+ * declarations from here. */
+#include "sysdolphin/baselib/debug.h"
 #include "game/types/gx_data.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "sysdolphin/baselib/dobj.h"
@@ -17,7 +18,6 @@ extern unsigned int g_dlistVtxSize;
 extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
 extern void OSPanic(const char *, int, const char *, ...);
-extern void __assert(const char *, int, const char *);
 #include "game/types/mtx_fns.h"
 
 #include "game/JObjInline.h"

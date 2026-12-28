@@ -23,16 +23,13 @@
 #include "game/types/str_fns.h"
 #include "game/types/clCamera.h"
 #include "game/Cull_SphereInFrustum.h"
-/* The model file, the camera path joint and the coin joint prefix. */
-char *g_demoYIDatName = "challenge_demo_YI.dat";
-char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
-char *g_demoYICoinJointPrefix = "YI_challengete_coin";
-
-extern "C" {
 #include "game/CoinSystem.h"
 #include "game/types/clCSPlayDemoDeleteView.h"
 #include "game/clGame.h"
-}
+/* The model file, the camera path joint and the coin joint prefix. */
+const char *g_demoYIDatName = "challenge_demo_YI.dat";
+const char *g_demoYIPlayerJointName = "YI_challengete_player_set_joint";
+const char *g_demoYICoinJointPrefix = "YI_challengete_coin";
 
 /* The intro of the Yoshi Island challenge game: the camera run with the
  * player's kart on a joint, and the 50 coins placed on the

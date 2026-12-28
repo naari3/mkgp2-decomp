@@ -22,9 +22,14 @@ struct HSD_JObj;
 #include "game/types/VtxDesc.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "sysdolphin/baselib/mobj.h"
+#include "game/clNormal3D.h"
+#include "game/Debug.h"
+#include "game/clGame.h"
+#include "game/types/clSea.h"
 
 extern "C" {
-#include "sysdolphin/baselib/jobj.h"
 /* baselib/memory.h renumbers this unit's compiler labels; its two
  * allocator functions are declared here instead */
 void *HSD_MemAlloc(unsigned int size);
@@ -33,12 +38,8 @@ void HSD_Free(void *p);
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 void *memcpy(void *dst, const void *src, unsigned int n);
-#include "sysdolphin/baselib/mobj.h"
 /* SDK and C library prototypes; see the note above */
 void DCFlushRange(void *p, unsigned int n);
-#include "game/clNormal3D.h"
-#include "game/Debug.h"
-#include "game/clGame.h"
 }
 
 /* Texture-coordinate wave on one joint of the sea model. */
@@ -101,8 +102,6 @@ struct WaveTex {
         }
     }
 };
-
-#include "game/types/clSea.h"
 
 static const char *sDayModel = "sea_day.dat";
 static const char *sDayJoint = "MR_highway_kaimen_joint";

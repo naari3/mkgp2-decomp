@@ -28,9 +28,6 @@ static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int t
 
 #include "game/MathInline.h"
 
-}
-
-extern "C" {
 #include "MSL_C/arith.h"
 
 }

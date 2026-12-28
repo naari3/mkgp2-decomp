@@ -2,13 +2,8 @@
  * or the start button to choose solo play or the battle entry. */
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
-extern "C" {
-int g_figurePeerAnimIds[5] = {RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_VS_WAIT_DIGIT_0 + 2,
-                             RES_VS_WAIT_DIGIT_0 + 3, RES_VS_WAIT_DIGIT_4};
-}
 #include "game/clFlow.h"
 #include "game/types/InputManager.h"
-#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
@@ -19,15 +14,16 @@ int g_figurePeerAnimIds[5] = {RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 #include "game/types/clFlowFigure.h"
-
-extern "C" {
 #include "game/PCBCheck.h"
 #include "game/CreditMgr.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
+#include "game/TestMenuPage.h"
+#include "game/PlayStats.h"
+extern "C" {
+int g_figurePeerAnimIds[5] = {RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_VS_WAIT_DIGIT_0 + 2,
+                             RES_VS_WAIT_DIGIT_0 + 3, RES_VS_WAIT_DIGIT_4};
 }
 
 clFlowFigure::clFlowFigure() {
@@ -139,9 +135,7 @@ void clFlowFigure::Draw() {
 
 /* PollJoin comes first in .text: -inline deferred emits in reverse order. */
 #include "game/FlowScene.h"
-#include "game/TestMenuPage.h"
 extern "C" {
-#include "game/PlayStats.h"
 /* Start (or a coin going in) pays for a play and joins the versus entry;
  * with cancel held, or under half a second left, the player starts a GP game
  * alone instead. Back to the title when the time runs out or nobody is

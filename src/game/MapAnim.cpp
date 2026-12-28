@@ -690,7 +690,6 @@ int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *mode
     return LoadGroup(name, group, model, groups);
 }
 
-
 /* Adds the key-track, HSD-animated and instanced joints of the named entry to
  * bucket group; 0 if the name is not in groups. */
 int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, const TrackGroup *groups) {

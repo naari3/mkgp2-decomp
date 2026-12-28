@@ -11779,6 +11779,57 @@ editing mkgp2-pc too (list it in docs/notes/function_renames.md).
 PCBComm_BuildBroadcastSlot_bss_805A60C4, TaMode/VSMode_FrameUpdate_bss_*,
 lbl_806CF140, lbl_806D1500.)
 
+## Host compiler warnings (lane 2, 12-28)
+
+Checked 12-28 (lane 2): the baseline holds two units. KartItem.cpp 1 is
+`KartItem::TickKlaxon` running off its end (a `return` does not match,
+12-27); debug.c is the asm function above. The 36 "initializer-string ... too
+long" errors are UTF-8 strings that fit once converted to Shift-JIS, which
+the port does before compiling.
+
+The census compiles with -w, so clang's warnings show nowhere else.
+`python3 -I tools/host_check.py --all --warnings` lists them (they never fail
+the check). On 12-28, src/game and src/triforce had 1,320. Fixed that day, all
+with the same image:
+
+- 1,253 string literals stored in `char *`: the tables (CourseData,
+  DbgMenuEntry, TitleName, the label tables) hold `const char *`, and the
+  functions that return their entries return `const char *`. Return types are
+  not part of CW's mangled names, so symbols do not move.
+- 7 `delete` / `delete[]` of a `void *` buffer: `operator delete(p)` /
+  `operator delete[](p)` give the same call.
+
+Left, with the reason (65 on 12-28, all directories):
+
+| warning | where | why it stays |
+| --- | --- | --- |
+| this == 0 / if (this) (25) | Cull_SphereInFrustum, DrawEffectKartFx, DrawEffectPool, FlowDispatcher ("draw after 0"), Item, ItemObjectManager, OrthoCam, PreviewLight, SpriteHandle, SpriteSlot, clRom | members that test their own `this`, as the original does (FlowDispatcher's message says so). A free function would change the mangled names. clang may assume the test is always false; that is for the port to handle |
+| non-void function without return (11) | CalcEarnedCoins, five clFlowCC*::Update, YamanaScene_Create, clCGame::Update, clCGameDemo::Update, PcbRole_PromoteToClientConfirmed, GXChannel::PushTransform | a `return` adds an instruction under MWCC. The port links with -fno-strict-return |
+| format (6) | acLib, texPalette, amcoin | %d / %08x for unsigned long and pointers, same size on both targets |
+| 1.0e39f (5) | clCSPartsTARanking, clFlowGpPlease, csSceneCoinMilage | the literal is +inf as a float on both compilers |
+| switch case 0x8140 on char (DisplayContext), bool > 1 (clMnSystem), u8 to void * (CourseEnvironment), va_start after a float (clCSPartsYNWindow), sprintf(buf, text) (RankLog), operator new without throw() (MemoryManager_Alloc) | | the original's code; the image depends on the types as written |
+| delete of void *, extern with initializer (clCSSceneAttract), extern "C" extern (KartMovement) | | units of the asm thread, left to it |
+| sysdolphin: #undef __FILE__, unhandled enum values, a one-bit field set to 1 | | melee's form of those files |
+
+## What tools/port_readiness.py still counts (lane 2, 12-28)
+
+- Function symbols: the 16 `@12@...` / `@8@...` / `@92@...` names are MWCC's
+  own names for this-adjusting thunks (clCarObject, clEnemyThink, clMnSystem,
+  clResultType0x), so they count as named since 12-28: 7611 / 7611.
+- "Plain unsigned int array", 1 object: ModelBank.cpp's g_itemIdToIndexTable
+  is an index map, and every reader (ItemAliasSprite.cpp) keeps its indices in
+  `unsigned int` locals. The type is right; the counter cannot tell.
+- Vtables with the class in the symbol, 426 / 427: clNameDisp_data_804EE898
+  is no vtable but clFloatCounter's base list in clNameDisp.cpp (the RTTI of
+  clCounterInterface, offset 0, end). tools/rtti_classes.py takes a 12-byte
+  object that starts with an RTTI pointer for a table.
+- .sdata2 in data-only units, 544 bytes: sdata2_806D51BC and sdata2_806D52E0
+  (owners known, tried; docs/open_work.md).
+- Data with no C definition, 20 bytes: five 4-byte zero words between two
+  units (after clKPThunder, clRipple, clMnLabel, ItemSelect and CoinSystem),
+  where the next unit starts on 8. They are padding with `lbl_` names, not
+  data of either unit.
+
 ## sysdolphin assert strings as char objects (lane 1, 12-23)
 
 Most sysdolphin units (tobj.c, mobj.c, lobj.c, cobj.c) still pass named
@@ -15452,3 +15503,15 @@ shared address itself, before the loop pointers. All loops have to be changed
 together: with one of them left on a local pointer the registers stay swapped,
 which is why 600 forms of one loop had failed. Look for this wherever a local
 only holds the address of a global array and base and element are swapped.
+
+## Leftovers of joined files (12-28 21:10Z)
+
+Files made by joining units kept each part's include list, its `extern "C" {`
+pair and its "_private" header. 12-28 removed repeated includes, blocks closed
+and reopened at once and blank runs (295 files), moved mid-file includes to the
+top (about 170 files) and folded about 40 headers that only one .cpp read into
+that file. What did not move, and why: a header that needs a declaration made
+later in the file (JObjInline.h before debug.h, a header with inline bodies
+over the file's own globals), and headers whose inline functions or statics take
+numbers where they stand (the object changes and main.dol with it). Take those
+only together with the declaration they wait for.

@@ -17,20 +17,10 @@
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
-struct PieReturnTable { float value[11]; };
-extern "C" {
 #include "game/Item.h"
-struct KartDriver;
-extern const PieReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
-
-/* The flight / lock-on state machine. Vec value arguments use the native
- * C++ ABI and compiler-owned copies. */
-extern "C" {
-struct SpriteSlot;
 #include "game/ItemAlias.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-struct Vec;
 #include "game/types/math_fns.h"
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemFinish.h"
@@ -38,10 +28,19 @@ struct Vec;
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-}
-extern "C" {
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
+struct PieReturnTable { float value[11]; };
+extern "C" {
+struct KartDriver;
+extern const PieReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
+
+/* The flight / lock-on state machine. Vec value arguments use the native
+ * C++ ABI and compiler-owned copies. */
+extern "C" {
+struct SpriteSlot;
+struct Vec;
+
 }
 
 }

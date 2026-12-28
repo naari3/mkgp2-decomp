@@ -4,7 +4,6 @@
 /* clItemBoxManager.cpp's C-linkage functions, as defined there; the class is
  * in game/types/clItemBoxManager.h. */
 
-
 #include "game/types/clItemBoxManager.h"
 
 extern "C" {

@@ -23,7 +23,6 @@
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
-#include "game/types/clMenuInput.h"
 #include "game/types/SpriteAnimSample.h"
 
 #include "game/types/operator_new.h"
@@ -33,23 +32,20 @@
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clFlowRoulette.h"
-struct WeightedEntry { int id, weight; };
-
 #include "game/UISeHelpers.h"
-extern "C" {
 #include "game/clGame.h"
-#include "game/types/clMenuInput.h"
-
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"
-
 #include "game/ItemTables.h"
 #include "game/PlayerData.h"
+#include "game/Rand.h"
+#include "dolphin/os.h"
+struct WeightedEntry { int id, weight; };
+
+extern "C" {
 /* SpritePairOwner.h cannot be included here (the unit no longer builds
  * with it), so its tick is declared locally */
 /* An SDK or C library function that no game header declares. */
-unsigned int OSGetTick();
-#include "game/Rand.h"
 
 /* Weighted item tables of the three reels (id < 0: the character's own
    unlocked items, resolved through unlocked[]). */

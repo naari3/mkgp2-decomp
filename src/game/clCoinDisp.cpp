@@ -9,11 +9,9 @@
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CounterPop.h"
-
-extern "C" {
 #include "game/clFloatCntScheduler.h"
 #include "game/Tachometer.h"
-}
+#include "game/clCoinDisp.h"
 
 static const CountPos countPos[2][6] = {
     {
@@ -33,8 +31,6 @@ static const CountPos countPos[2][6] = {
         { 607.0f, 450.0f, 1.0f },
     },
 };
-extern "C" void clCoinDisp_Load(void);
-
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)

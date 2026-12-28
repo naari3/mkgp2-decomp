@@ -457,7 +457,6 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
         }
     }
 }
-
 } /* extern "C" */
 
 static void DrawBannerSprite(int id, float x, float y, unsigned int color) {

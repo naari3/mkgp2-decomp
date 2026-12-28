@@ -17,16 +17,8 @@
 #include "game/PreviewModel.h"
 #include "game/ItemTables.h"
 #include "game/clGame.h"
-
-extern "C" {
 #include "game/csAnim.h"
-}
-
-extern "C" {
-
 #include "game/CourseTables.h"
-
-}
 
 struct ShowAnimCommand {
     int op, frames;

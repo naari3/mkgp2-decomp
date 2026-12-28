@@ -11,6 +11,7 @@
 #include "game/types/Bitpack.h"
 #include "game/types/operator_new.h"
 #include "game/CardSaveData_Parser.h"
+#include "libc/string.h"
 extern "C" {
 #include "game/CardSaveParserPrivate.h"
 #include "game/CardChecksumPoolPrivate.h"
@@ -20,8 +21,6 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/ItemAlias.h"
 #include "util/bitpack.h"
-void *memset(void *, int, unsigned int);
-void *memcpy(void *, const void *, unsigned long);
 
 /* .data: the item list of each item variant (Items_ResolveOwnedAlias reads them), and
  * the header schema of the packed card record. */
@@ -246,8 +245,6 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
     data->unused198 = 0;
     data->unused17F = 0;
 }
-
-extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot);
 
 inline int LegacyCardData::OwnedAlias(const AliasRow* row, int item) {
     if (row->source == item && getItemList[row->ownedIndex] == 1) return row->result;

@@ -15,7 +15,6 @@
 #include "game/types/clScreenEffect.h"
 #include "game/HudPartMask.h"
 #include "game/types/size_t.h"
-#include "game/BiribiriLand_private.h"
 #include "game/singleton.h"
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
@@ -70,8 +69,29 @@
 #include "game/RaceGameSetup.h"
 #include "game/MtxTranslationInline.h"
 #include "game/ChallengeSetup.h"
-extern "C" {
+#include "game/MathInline.h"
+#include "game/types/Vec.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 
+typedef struct BiribiriObstacle {
+    Vec a, b, center, direction;
+    float phase;
+    unsigned char hit;
+    unsigned char pad[3];
+} BiribiriObstacle;
+/* The course's electric (biribiri) obstacles. */
+enum { BIRIBIRI_OBSTACLES = 9 };
+typedef struct BiribiriObstacles {
+    struct clNormal3D *model[7];
+    BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
+    unsigned char CheckHit(Vec *pos);
+    void DrawObstacles();
+
+    void Update();
+} BiribiriObstacles;
+
+extern "C" {
 float g_biribiriGlowYOffset = -20.0f;
 
 struct BiribiriObstacleDesc {
@@ -103,10 +123,6 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
     {{5100.0f, 0.0f, -8724.0f}, {5100.0f, 0.0f, -8950.0f}, -1.5707964f, 3, 1},
     {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
 };
-
-} /* extern "C" */
-
-extern "C" {
 
 /* BiribiriObstacles::Update (0x80134A8C): the obstacles' own update, an
  * inline function like their Draw, hit test and destroy helpers. It is too large to be expanded, so its one copy is emitted behind
@@ -167,11 +183,8 @@ inline void BiribiriObstacles::Update() {
     }
 }
 
-
 /* === clCGamePC::Update === */
-} /* extern "C" */
 
-extern "C" {
 struct InputManager;
 /* clCGame.cpp's challenge helpers, as MiniGame.h declares them, except that
  * the brake flag is a bool here: this unit passes its condition directly
@@ -207,9 +220,7 @@ struct BLGoalLine {
 };
 
 extern "C" {
-
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
-
 } /* extern "C" */
 
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */

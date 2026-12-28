@@ -18,15 +18,33 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
-#include "game/FlowPanelLayout_private.h"
 #include "game/types/Sprite.h"
 #include "game/types/size_t.h"
-#include "game/FlowPanelSetup_private.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowPanelNative.h"
 #include "game/SpriteHandle.h"
 #include "game/UISeHelpers.h"
 #include "game/types/operator_new.h"
+#include "game/FlowScene.h"
+#include "game/types/mem_fns.h"
+#include "game/types/FlowPanelOffset.h"
+
+struct TextManager;
+static inline FlowPanelOffset operator+(const FlowPanelOffset &a, const FlowPanelOffset &b) {
+    FlowPanelOffset r; r.x = a.x + b.x; r.y = a.y + b.y; return r;
+}
+static inline void PanelSetSpritePos(Sprite *s, const FlowPanelOffset &p) { s->x=p.x; s->y=p.y; }
+static inline void PanelShowIconAt(ResCtrl *icon, const FlowPanelOffset &p) { icon->flag=1; icon->x=p.x; icon->y=p.y; icon->z=1.0f; }
+extern "C" {
+extern const FlowPanelOffset g_flowPanelOffsets[];
+}
+static inline void PanelPlaceText(TextManager *t, const FlowPanelOffset &p) { t->SetPos(p.x,p.y); }
+static inline FlowPanelOffset PanelOffsetAt(float x,float y,const FlowPanelOffset &b) { FlowPanelOffset r; r.x=x+b.x; r.y=y+b.y; return r; }
+
+extern "C" {
+void UiSE_PanelOpen();
+}
+static inline void PanelShowIcon(ResCtrl *r, const FlowPanelOffset &p) { r->Show(p.x,p.y,1.0f); }
 
 inline void FlowPanel::InitMembers() {
     state = FlowPanel::STATE_CLOSED;

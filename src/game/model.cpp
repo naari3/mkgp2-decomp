@@ -10,7 +10,6 @@
 #include "sysdolphin/baselib/texp.h"
 #include "sysdolphin/baselib/debug.h"
 
-
 /* sysdolphin/baselib/jobj.h and mobj.h declare these with their own class
  * types; this unit reads them through its MJObj / MObjClassView views and
  * does not build with the sysdolphin class headers (see below). */

@@ -29,12 +29,7 @@ typedef struct JvsHandlerEntry {
     u8 rlen;
 } JvsHandlerEntry;
 
-typedef struct JvsStats {
-    s32 total;
-    s32 count;
-    s32 runs;
-    s32 streak;
-} JvsStats;
+#include "triforce/amjvs_stats.h"
 
 typedef struct JvsOutCfg {
     u8 data[0x10];

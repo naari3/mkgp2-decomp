@@ -6,14 +6,64 @@
 #include "game/Scene3D.h"
 #include "game/types/ClStreamSlot.h"
 #include "game/types/SoundEvent.h"
-#include "game/clsound_spatial_private.h"
 #include "game/clsound_s25_private.h"
 #include "dolphin/ai.h"
 #include "dolphin/ar.h"
-extern "C" int OSDisableInterrupts(void);
-extern "C" int OSRestoreInterrupts(int);
 #include "game/types/ClSoundDef.h"
 #include "game/clsound/ClSound.h"
+#include "game/speed_curves.h"
+#include "game/Debug.h"
+#include "game/types/BackupData.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/bitfields.h"
+#include "game/types/PlayerData.h"
+#include "game/Sci2CardRW.h"
+#include "game/clGame.h"
+#include "game/Profiler.h"
+#include "game/OSAlloc_Game.h"
+#include "game/DVDLoad.h"
+#include "game/types/mem_fns.h"
+#include "dolphin/mtx.h"
+
+/* ClSoundVec stays its own struct: written as Vec, ClSound.cpp no longer
+ * builds the same (tried 2026-12-27). */
+/* ClSoundVoice::flags, 0 for a free slot. The state field (CLVOICE_STATE) is 0 while the voice
+ * plays, FADING while ClSound_FadeOut / _FadeOutGroup lower its volume by
+ * the step in bits 11-13 each frame, then STOPPING until it is keyed off.
+ * The DIRTY bits ask ClSound_UpdateVoices to send that setting to the voice
+ * (sndFXCtrl); RESTARTED marks a looping sound already started again once. */
+enum ClSoundVoiceFlags {
+    CLVOICE_IN_USE = 0x1,
+    CLVOICE_FADING = 0x2,
+    CLVOICE_STOPPING = 0x4,
+    CLVOICE_STATE = 0x6,
+    CLVOICE_DIRTY_VOLUME = 0x10,
+    CLVOICE_DIRTY_PAN = 0x20,
+    CLVOICE_DIRTY_SURROUND = 0x40,
+    CLVOICE_DIRTY_PITCH = 0x80,
+    CLVOICE_DIRTY_SPEED = 0x100,
+    CLVOICE_DIRTY_REVERB = 0x200,
+    CLVOICE_DIRTY = 0x3F0,
+    CLVOICE_RESTARTED = 0x400,
+    CLVOICE_FADE_STEP_SHIFT = 11
+};
+typedef struct ClSoundVoice {
+    unsigned int flags, id;
+    unsigned char group, reserved9[3];
+    unsigned int handle;
+    unsigned char scale, volume, pan, surround;
+    unsigned short pitch, speed;
+    unsigned char category;
+    unsigned char replayDelay; /* frames left in which SoundMgr_Play of the same id does nothing */
+    unsigned char reserved1a[2];
+    void ResetVoice();
+} ClSoundVoice;
+extern unsigned char ClSound_Initialized;
+extern const ClSoundDef g_soundDefs[];
+extern ClSoundVoice g_soundVoices[32];
+
+extern "C" int OSDisableInterrupts(void);
+extern "C" int OSRestoreInterrupts(int);
 
 /* .rodata 0x80379100..0x8037D178: the speed curve header, the sound groups, the sound table,
  * the BGM file pairs and the stream/sound debug messages. */
@@ -24,8 +74,6 @@ typedef struct ClSoundRodataTail {
     char setSpeedFailed[44]; /* clStream messages nothing here prints */
     char setPanFailed[40];
 } ClSoundRodataTail;
-
-#include "game/speed_curves.h"
 
 /* Sound groups pushed at start-up, in load order (-1 = none). */
 static const int sSoundGroups[22] = { 19, 0, 1, 14, 13, 10, 9, 11, 18, 7, 12, 6, 8, 3, 2, 4, 5, 15, 16, 17, 20, 21 };
@@ -565,19 +613,13 @@ void *g_sndSampleDir;
 unsigned char g_soundReverbOn;
 /* defined further down in this file, with its other zero data */
 extern ClStreamSlot ClSound_ActiveStreams[4];
-#include "game/Debug.h"
 
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
 
-#include "game/types/BackupData.h"
 /* Volumes, 0x80 = full (.sdata). */
 unsigned char g_soundSystemVolume = 0x80;
 unsigned char g_soundGameVolume = 0x80;
 unsigned char g_soundAttractVolume = 0x80;
-#include "game/StrPcbDevice.h"
-
-#include "game/types/bitfields.h"
-#include "game/types/PlayerData.h"
 
 /* the listener: camera right and forward axes, and the eye pushed 50 units forward */
 static Vec s_listenerRight = {0.0f, 0.0f, 0.0f};
@@ -585,19 +627,11 @@ static Vec s_listenerForward = {0.0f, 0.0f, 0.0f};
 typedef struct ListenerPos { Vec pos; float w; } ListenerPos;
 static ListenerPos s_listenerPos = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
-#include "game/Sci2CardRW.h"
-
-#include "game/clGame.h"
-
 extern unsigned char g_soundAttractVolume;
 
 extern unsigned char g_soundGameVolume;
 
 extern unsigned char g_soundSystemVolume;
-
-#include "game/Profiler.h"
-
-#include "game/OSAlloc_Game.h"
 
 /* Separate objects let MWCC retain the shared BSS base and subobject addresses. */
 unsigned long g_aramBlockLengths[2];
@@ -605,8 +639,6 @@ static SND_AUX_REVERBHI ClSound_ReverbHI;
 static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
-#include "game/DVDLoad.h"
-#include "game/types/mem_fns.h"
 
 void ClSound_UpdateVoices(void);
 static unsigned char VolumeFromScale(float f);

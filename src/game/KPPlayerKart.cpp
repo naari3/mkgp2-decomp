@@ -15,6 +15,7 @@
 #include "game/KartJointData.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/KartAnimId.h"
+#include "game/types/operator_new.h"
 extern "C" {
 /* The model classes are C++; declare them before the C parts use them. */
 } /* extern "C" */
@@ -26,16 +27,6 @@ extern "C" {
  */
 
 struct HSD_JObj;
-struct HSD_JObj;
-#ifdef __MWERKS__
-extern "C" {
-#endif
-
-#include "game/types/operator_new.h"
-
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif
 #ifdef __MWERKS__
 extern "C" {
 #endif

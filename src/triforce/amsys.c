@@ -40,11 +40,6 @@ typedef struct AmBackup {
     /* 0x0C0 */ u8 padC0[0x134];
 } AmBackup;
 
-typedef struct AmFirm {
-    /* 0x0 */ u32 size;
-    /* 0x4 */ void* buf;
-} AmFirm;
-
 typedef struct AmSys {
     /* 0x00 */ u32 ready;
     /* 0x04 */ s32 mode;
@@ -66,16 +61,6 @@ typedef struct AmThread {
     /* 0x1318 */ OSMessageQueue queue;
     /* 0x1338 */ void* msgs[0x10];
 } AmThread;
-
-typedef struct AmOptions {
-    /* 0x00 */ u8 coinA;
-    /* 0x01 */ u8 coinB;
-    /* 0x02 */ u8 numCoin;
-    /* 0x04 */ u32 coinCfg;
-    /* 0x08 */ s32 clearCoin;
-    /* 0x0C */ u8 keep;
-    /* 0x10 */ AmFirm firm;
-} AmOptions;
 
 typedef struct AmBackupDesc {
     char id[8];

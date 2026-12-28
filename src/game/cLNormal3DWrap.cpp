@@ -25,7 +25,6 @@
 #include "sysdolphin/baselib/tobj.h"
 #include "game/types/HSD_JObj.h"
 extern "C" {
-
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
 

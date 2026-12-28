@@ -1,6 +1,7 @@
 #ifndef DNFLASH_PRIVATE_H
 #define DNFLASH_PRIVATE_H
 
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 /*
@@ -46,7 +47,6 @@ extern "C" {
 #include "game/clGame.h"
 extern const Vec g_dnFlashAreaMin[4];
 extern const Vec g_dnFlashAreaMax[4];
-void __assert(const char *file, int line, const char *cond);
 #include "game/clNormal3D.h"
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);

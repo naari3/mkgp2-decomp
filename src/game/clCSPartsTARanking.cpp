@@ -14,21 +14,30 @@
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 
-
 #include "game/types/clMenuNode.h"
+#include "game/types/ReverseMark.h"
+#include "game/SpriteHandle.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/clGame.h"
+#include "game/types/Sprite.h"
+#include "game/CSParts.h"
+#include "game/types/clCSPartsTARanking.h"
+#include "game/BootDispatcher.h"
+#include "game/GlyphLookup.h"
+#include "game/Backup.h"
+#include "game/CourseTables.h"
+#include "game/RankLog.h"
+#include "game/CourseUiTables.h"
+#include "game/types/teSingleton.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
 typedef nsMenuUtil::clSpriteNode PanelIcon;
 #include <string.h>
 #include <vector>
 #include <memory>
 typedef std::vector<PanelItem *> EntryVec;
-#include "game/types/ReverseMark.h"
 struct clCSPartsTARanking;
 
 extern "C" {
-#include "game/SpriteHandle.h"
-#include "game/SpriteGroupCreate.h"
-#include "game/clGame.h"
 extern const float kTaRankingSlideX[2][3];
 class clRankLog;
 extern const short kTaRankingCourseAnims[][2];
@@ -36,11 +45,6 @@ extern const short kTaRankingCourseAnims[][2];
 }
 
 /* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
-
-#include "game/types/Sprite.h"
-
-#include "game/CSParts.h"
-#include "game/types/clCSPartsTARanking.h"
 
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
@@ -112,17 +116,6 @@ static void PanelItem_Tick(PanelItem *p) {
 
 /* time attack record row (TaRecord_GetEntry_Current) */
 #include "game/types/TaEntry.h"
-#include "game/BootDispatcher.h"
-
-#include "game/GlyphLookup.h"
-extern "C" {
-#include "game/Backup.h"
-#include "game/CourseTables.h"
-#include "game/RankLog.h"
-#include "game/CourseUiTables.h"
-#include "game/types/teSingleton.h"
-class clRankLog;
-}
 
 using namespace std;
 

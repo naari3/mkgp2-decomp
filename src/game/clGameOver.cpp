@@ -13,12 +13,7 @@
 #include "game/types/clInputInterface.h"
 #include "game/RankLog.h"
 #include "game/clGame.h"
-extern "C" {
 #include "game/RoundResult.h"
-extern int g_gameMode;
-extern unsigned char g_gameOverReturned;
-class clRankLog;
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteHandle.h"
 #include "game/CardSession.h"
@@ -26,11 +21,13 @@ struct InputManager;
 #include "game/StrPcbDevice.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-class clRankLog;
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/PlayStats.h"
 #include "game/types/mem_fns.h"
+extern "C" {
+class clRankLog;
+struct InputManager;
 }
 
 clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {

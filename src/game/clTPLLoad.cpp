@@ -14,13 +14,11 @@
 #include "game/types/operator_new.h"
 #include "game/types/TEXHeader.h"
 #include "game/types/TEXDescriptor.h"
-#include <dolphin/gx.h>
 #include "game/types/GXStateSaver.h"
-#include <dolphin/mtx.h>
-extern "C" {
 #include "game/texPalette.h"
-#include "game/types/operator_new.h"
-}
+#include <dolphin/gx.h>
+#include <dolphin/mtx.h>
+
 clTPLexp::~clTPLexp() {
     refs--;
     if (refs <= 0 && palette != 0) {

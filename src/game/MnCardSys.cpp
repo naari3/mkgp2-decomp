@@ -11,12 +11,12 @@
 #include "game/types/clCardErrCheck.h"
 #include "game/clCardErrCheck.h"
 #include "game/types/clMnCardClasses.h"
+#include "game/Debug.h"
+#include "game/Sci2CardRW.h"
 
 extern "C" {
 extern int g_cardErrorCode;
 extern int g_cardErrorAction;
-#include "game/Debug.h"
-#include "game/Sci2CardRW.h"
 }
 
 /* The device errors every CardErr_Check* shares: sets g_cardErrorCode and
@@ -201,7 +201,6 @@ inline clCardErrCheck::~clCardErrCheck() {
 }
 
 clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {}
-
 
 /* ASSUMED: nothing calls it, so the linker dropped it. A function that deletes
  * a clCardErrCheck has to stand here: the destructor is inline (its table comes

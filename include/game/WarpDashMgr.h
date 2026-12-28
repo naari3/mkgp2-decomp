@@ -36,7 +36,6 @@ struct WarpDashMgr {
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 extern "C" {
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);

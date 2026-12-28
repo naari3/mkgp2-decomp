@@ -19,9 +19,7 @@
 #include "game/speed_curves.h"
 #include "game/types/HSD_JObj.h"
 
-
 #include "game/types/Vec.h"
-
 
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -40,6 +38,7 @@ struct HSD_JObj;
  * constructor's scale template is made when it is read, so it stands in
  * front of every string of the file. */
 #include "game/JObjInline.h"
+#include "game/BootDispatcher.h"
 
 inline void FinalLapBanner::AdvanceTimer() {
     timer += 1.0f;
@@ -69,10 +68,6 @@ inline void clNormal3D::SetRotationY(float v) {
  * model (Japanese or overseas variant) used by FinalLapBanner and places
  * its root JObj. */
 #include "game/types/size_t.h"
-#include "game/BootDispatcher.h"
-#include "game/types/operator_new.h"
-
-
 
 FinalLapBanner::FinalLapBanner(KartDriver *drv)
 {

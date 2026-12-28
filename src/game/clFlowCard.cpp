@@ -52,7 +52,6 @@ typedef std::unique_ptr<Sprite> OwnedSprite;
 
 #include "game/types/clFlowCard.h"
 
-
 struct SpritePair;
 struct CoinCounter;
 struct FlowPanel;
@@ -70,7 +69,6 @@ struct TextManager;
 
 extern "C" {
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 #include "game/clFlowItem.h"
 
 #include "game/Debug.h"
@@ -128,7 +126,6 @@ typedef nsMenuUtil::clStringNode TextNode;
     }
 
 #include "game/types/OldCardRewrite.h"
-
 
 /* 0x24: the renewal of a used-up card, or of a GP 1 card once rewritten
  * (main flow +0x20; coins on CREDIT_SLOT_CARD_RENEW). */
@@ -259,7 +256,6 @@ struct InputManager;
 #include "game/InputMgr.h"
 }
 
-
 /* 0x30: card insert / read step (main flow +0x0C). */
 struct CardRead {
     /* Steps: wait for the panel to open, have the reader take in a card,
@@ -325,12 +321,7 @@ struct CardRead {
 extern "C" {
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"
-}
 
-
-
-
-extern "C" {
 #include "game/clRom.h"
 #include "game/SpriteGroupCreate.h"
 }
@@ -346,7 +337,6 @@ struct KeyLabel {
     int y;
     inline ResCtrl MakeResCtrl() const;
 };
-
 
 #include "game/types/KeyGroup.h"
 
@@ -390,7 +380,6 @@ struct SpritePairOwner;
 
 #include "game/ChoicePanelInline.h"
 
-
 /* OldCardRewrite's caption layout per language, indexed by isEnglishVersion(), which
  * is 0 in this Japanese build: [0] Japanese, [1] English. */
 const float g_cardEntryCaptionScale[2] = { 0.8f, 0.65f };
@@ -400,7 +389,6 @@ const float g_cardEntryCaptionSpacing[2] = { -4.0f, -2.5f };
 #include "game/flowcard/card_read.hpp"
 
 #include "game/flowcard/new_card_buy.hpp"
-
 
 #include "game/flowcard/card_renew.hpp"
 

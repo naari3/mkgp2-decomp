@@ -15,15 +15,11 @@
 
 #include "game/SoundMgr_SE.h"
 
-
 #include "game/DrawEffectPool.h"
 
 #include "game/types/math_fns.h"
 
 #include "game/DrawEffectSmokeFx.h"
-
-
-#include "game/DrawEffectPool.h"
 
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"

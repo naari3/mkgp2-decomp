@@ -38,11 +38,11 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 #include "game/types/mtx_fns.h"
-#include "game/types/math_fns.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/RankLog.h"
 #include "game/Terrain.h"
 #include "game/types/teSingleton.h"
+#include "game/unused_zero.h"
 extern "C" {
 clNormal3D *g_itemCoinModel;
 clNormal3D *g_marioCoinModel;
@@ -59,8 +59,6 @@ void CoinRows_Draw();
 
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
-
-#include "game/unused_zero.h"
 
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
 /* TU-local observed ownership and coin-row layouts. */

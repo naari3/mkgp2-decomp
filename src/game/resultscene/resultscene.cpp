@@ -8,15 +8,16 @@
  * them. */
 #include "game/InputButtons.h"
 #include "game/Clamp.h"
-#include <vector>
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/resultscene_shared.h"
-
 #include "game/speed_curves.h"
 #include "game/unused_zero.h"
+#include "game/clGame.h"
+#include <vector>
+
 extern "C" {
 extern const int kResultKartOrder[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
 extern const float kResultModelPosA[3] = {0.0f, 0.0f, -5.0f};
@@ -348,9 +349,7 @@ void ResultFlakes::Update() {
         }
     }
 }
-}
 
-extern "C" {
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);
@@ -558,8 +557,6 @@ clStaffrollTask::clStaffrollTask(int cup) {
 }
 
 extern "C" {
-#include "game/clGame.h"
-
 unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(PlayerData *,int);
 /* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */

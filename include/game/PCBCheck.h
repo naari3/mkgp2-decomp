@@ -49,13 +49,6 @@ struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 extern "C" {
 extern unsigned int g_pcbCreditChanged;
 extern unsigned char g_pcbLinkError;
-}
-
-struct CommCpuSlot;
-struct CommKartSlot;
-struct CommRingEntry;
-
-extern "C" {
 
 unsigned char CommBroadcast_PendingCount(void);
 void CommBroadcast_SetKartRankNibble(int kart, int rank);

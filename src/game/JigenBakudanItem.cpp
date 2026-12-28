@@ -18,37 +18,30 @@
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 #include "game/types/CameraView.h"
-
-extern "C" {
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectPool.h"
 #include "game/ItemFinish.h"
-
-extern "C" {
 #include "game/ItemAlias.h"
 #include "game/DrawEffectFollowFx.h"
-struct SpriteSlot;
-}
 #include "game/DrawEffectItemFx.h"
-
-extern "C" {
 #include "game/KartItem.h"
-}
-
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
-extern "C" {
 #include "game/ItemStateInline.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 
+extern "C" {
+
+extern "C" {
+struct SpriteSlot;
+
 /* The held, launch, homing and attached-effect phases. */
 struct DrawEffect;
-#include "game/DrawEffectItemFx.h"
 }
 }
 

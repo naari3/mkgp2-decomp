@@ -36,7 +36,6 @@ typedef struct ItemInfoLabel {
     float y;
 } ItemInfoLabel;
 
-
 typedef struct ItemInfoPanel {
     int kind;                     /* 0x000 index into g_itemInfoPanelEntries */
     std::auto_ptr<Sprite> sprite; /* 0x004 */

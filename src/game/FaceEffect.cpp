@@ -20,12 +20,8 @@
 #include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
-
-extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/LUT_Trig.h"
-}
-
 #include "game/types/PlayerData.h"
 #include "game/types/ResCtrl.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -35,13 +31,18 @@ extern "C" {
 #include "game/types/clNormal3D.h"
 #include "game/types/clYTaskInterface.h"
 #include "game/types/clCounters.h"
+#include "game/clNormal3D.h"
+#include "game/speed_curves.h"
+#include "game/types/Vec2.h"
+#include "game/types/clFaceEffect.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
+#include "game/clGame.h"
+#include "game/FaceRotMtx.h"
+#include "game/types/clCamera.h"
+
 #include <memory>
 
-extern "C" {
-#include "game/clNormal3D.h"
-}
-
-#include "game/speed_curves.h"
 #include "game/types/NamCamCapture.h" /* its Draw member leaves three vectors here */
 #include "game/unused_zero.h"
 static const int kCpuNameRes[30] = {
@@ -80,8 +81,6 @@ const float FaceEffect_rodata_803DB4B8[56] = {
     -24.0f, 2.0f, -32.0f, 6.0f, -10.0f, 6.0f, -18.0f, 12.0f,
     -28.0f, 24.0f, -20.0f, 4.0f, -32.0f, 7.0f, -41.0f, 14.0f
 };
-
-#include "game/types/Vec2.h"
 
 static const Vec2 kIconOffset[13] = {
     {0.0f, 0.0f}, /* CHARA_MARIO */
@@ -211,15 +210,6 @@ static RankKey sRankKeys[26] = {
 };
 
 extern const float kGlowOffset[2] = {0.0f, 10.0f};
-
-#include "game/types/clFaceEffect.h"
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
-#include "game/clGame.h"
-
-
-#include "game/FaceRotMtx.h"
-#include "game/types/clCamera.h"
 
 /* Whether cabinet slot 0-3 is linked and confirmed. */
 static unsigned char IsSlotActive(int slot) {

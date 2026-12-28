@@ -23,26 +23,15 @@
 #include "game/HudManager.h"
 #include "game/types/Trail.h"
 
-
-
-
 #include "game/types/HSD_LObj.h"
 #include "game/HsdRefInline.h"
 
 #include "game/types/clJobRunner.h"
-struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 #include "game/types/clCGame.h"
-
-
 #include "game/types/clCGameDK.h"
-
-
-
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/RaceClock.h"
-struct RaceSound; extern RaceSound *g_raceSound;
-
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
@@ -58,7 +47,6 @@ struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/SpriteHandle.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
-
 #include "game/CourseEnvironment.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/TransparentDraw.h"
@@ -66,17 +54,55 @@ struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/types/clDrawManager.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/Terrain.h"
+#include "game/speed_curves.h"
+#include "game/unused_zero.h"
+#include "game/types/Vec3c.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/ISESlot.h"
+#include "game/types/ItemObject.h"
+#include "game/RaceContext.h"
+#include "game/InputMgr.h"
+#include "game/ChallengeGoalCamera.h"
+#include "game/PathCursor.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/debug.h"
+#include "game/types/mtx_fns.h"
+#include "game/RaceSoundInline.h"
+#include "game/CoinMilage.h"
+#include "game/JObjInline.h"
+#include "game/types/KartDriver.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/types/clShadow.h"
+#include "game/RaceSelection.h"
+#include "game/types/clCamera.h"
+#include "game/types/clMapEffectParts.h"
+#include "game/types/clWater.h"
+#include "game/types/RaceSound.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/ShotVec.h"
+#include "game/MiniGame.h"
+#include "game/ItemObjectManager.h"
+#include "game/BootDispatcher.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/teSingleton.h"
+#include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
+#include "game/RaceGameTeardown.h"
+#include "game/MtxTranslationInline.h"
+#include "game/SceneDrawInline.h"
+struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
+
+struct RaceSound; extern RaceSound *g_raceSound;
 
 #pragma section R ".extab_user"
 
 #pragma section R ".extabindex_user"
 
-
 /* .rodata 0x803561E8..0x80356708, owned by this TU (pool base of the mode ctor). */
 struct IconPos { float x, y; };
 
-#include "game/speed_curves.h"
-#include "game/unused_zero.h"
 /* Ten consecutive ids (the coin digits RES_COIN_DIGIT_0..+9) after them; no code in this file
  * reads the array. */
 static const int sUnusedIds[10] = {
@@ -87,11 +113,6 @@ static const IconPos s_iconPos[8] = {
     { 545.0f, 419.25f }, { 565.0f, 426.25f }, { 580.0f, 433.25f }, { 598.0f, 433.25f },
 };
 
-#include "game/types/Vec3c.h"
-#include "game/types/clInputInterface.h"
-#include "game/types/HSD_JObj.h"
-#include "game/types/ISESlot.h"
-#include "game/types/ItemObject.h"
 struct IconSet {
     ResCtrl icons[8];
     unsigned char exiting;
@@ -124,17 +145,7 @@ struct IconSet {
 
 extern "C" {
 Vec g_nokoNokoCamEye, g_nokoNokoCamInterest;
-#include "game/RaceContext.h"
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/ChallengeGoalCamera.h"
-#include "game/PathCursor.h"
-#include "game/SpriteGroupCreate.h"
-#include "game/Debug.h"
-#include "sysdolphin/baselib/debug.h"
-#include "game/types/mtx_fns.h"
-#include "game/RaceSoundInline.h"
-#include "game/CoinMilage.h"
 }
 
 inline KartDriver *clCGameDK::GetRender() {
@@ -142,8 +153,6 @@ inline KartDriver *clCGameDK::GetRender() {
 }
 
 /* HSD joint accessors keep their own assertions when inlined by callers. */
-
-#include "game/JObjInline.h"
 
 /* Shows count shown (at most 99) in the counter's two digit icons, the tens
  * blank below 10. */
@@ -186,35 +195,15 @@ static bool NkShouldHoldBrake(float accel, float brake) {
     return holding;
 }
 
-#include "game/types/KartDriver.h"
-
-#include "game/types/CourseEnvironment.h"
-#include "game/types/clShadow.h"
-
-#include "game/RaceSelection.h"
-
-#include "game/types/clCamera.h"
-#include "game/types/clMapEffectParts.h"
-#include "game/types/clWater.h"
-#include "game/types/RaceSound.h"
-#include "game/types/clNormal3D.h"
-
-#include "game/types/ShotVec.h"
 inline void ShotVec::Zero() {
     x = y = z = 0.0f;
 }
 
 #define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
-#include "game/MiniGame.h"
-#include "game/ItemObjectManager.h"
-#include "game/BootDispatcher.h"
-#include "game/StrPcbDevice.h"
 class clScreenEffect;
 class clItemBoxManager;
-#include "game/types/teSingleton.h"
 class clDrawManager;
-
 
 inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;
@@ -265,9 +254,6 @@ inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3
         shots->FireShot(&hit, &dir);
     }
 }
-
-#include "game/RaceGameSetup.h"
-#include "game/ChallengeSetup.h"
 
 /* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko challenge
  * mode, the same minigame-ctor shape as clCGameDN::clCGameDN. The TU owns
@@ -329,9 +315,6 @@ clCGameDK::clCGameDK() {
     }
     SetResourceLoadingFlag(1);
 }
-
-#include "game/RaceGameTeardown.h"
-#include "game/MtxTranslationInline.h"
 
 /* Frees everything the constructor made and the race managers. */
 clCGameDK::~clCGameDK() {
@@ -528,8 +511,6 @@ int clCGameDK::Update() {
     }
     return -2;
 }
-
-#include "game/SceneDrawInline.h"
 
 /* Draws the course, the kart, the Koopa Troopas, the coins, the items, the
  * water and effects, the HUD and the screen effects. */

@@ -78,8 +78,4 @@ void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t);
 
 }
 
-struct EulerAngles;
-struct MgrVec;
-struct Mtx34;
-
 #endif /* GAME_MATHLIB_H */

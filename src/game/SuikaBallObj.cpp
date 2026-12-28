@@ -10,11 +10,19 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/clNormal3D.h"
-#include "game/SuikaBallObjPhysicsPrivate.h"
 #include "game/types/Vec.h"
 #include "game/MapSwitchBoundsPrivate.h"
 #include "game/types/mtx_fns.h"
 #include "game/MtxTranslationInline.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/BallProbes.h"
+#include "game/Terrain.h"
+
+/* Declarations SuikaBallObj::UpdatePhysics (0x801240E4) uses; the ball is a
+ * SuikaBallObj (game/types/SuikaBallObj.h).
+ * Vec/Mtx mirror dolphin/mtx.h; that header currently requires unavailable
+ * standard headers through dolphin/types.h in this TU flag recipe. */
+
 struct HSD_JObj;
 
 /* The constructor (0x80124984) loads the suika ball model and sizes it from

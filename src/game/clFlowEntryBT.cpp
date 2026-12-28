@@ -24,19 +24,19 @@
 #include "game/ChoicePanelInline.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
+#include "game/types/BackupData.h"
+#include "game/InputMgr.h"
+#include "game/PCBCheck.h"
+#include "game/Sci2CardRW.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
 
 extern "C" {
-#include "game/types/BackupData.h"
 int g_entryBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/PCBCheck.h"
-#include "game/Sci2CardRW.h"
 }
 
 /* The versus entry wait: shows how many cabinets have joined and the time

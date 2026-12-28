@@ -7,26 +7,22 @@
 #include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/Rumble.h"
+#include "game/types/va_list.h"
+#include "game/types/InputPlayer.h"
+#include "game/InputMgr.h"
+#include "game/types/clCSPartsMsgWindow.h"
+#include "game/SpriteHandle.h"
 
 typedef struct { char c[256]; } TextBuf;
-#include "game/types/va_list.h"
 
 extern "C" {
 /* MSL's <stdio.h> is not on the game units' include path */
 extern int vsprintf(char *buf, const char *fmt, va_list args);
-}
 
-#include "game/types/InputPlayer.h"
-
-extern "C" {
 struct InputManager;
-#include "game/InputMgr.h"
 }
 
 struct clCSPartsMsgWindow;
-
-#include "game/types/clCSPartsMsgWindow.h"
-#include "game/SpriteHandle.h"
 
 static float Lerp(float a, float b, float t) {
     float d = b - a;

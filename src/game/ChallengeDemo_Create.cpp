@@ -19,6 +19,7 @@
 #include "game/clGame.h"
 
 #include "game/PlayStats.h"
+#include "game/ChallengeDemo_Create.h"
 
 /* The demo scene of this challenge cup, or 0 for another cup. */
 extern "C" struct clJobRunner *ChallengeDemo_Create()

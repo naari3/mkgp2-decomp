@@ -6,6 +6,7 @@
  */
 #include "game/types/EnemyItemReaction.h"
 #include "game/EnemyItemTable.h"
+#include "game/types/operator_new.h"
 
 /* What a hit by each item does to an enemy kart, by item id: posture,
  * duration, cooldown, driveParam, reaction, driveType, pushBack, effectKind. */
@@ -171,7 +172,6 @@ EnemyItemReaction g_enemyItemTable[159] = {
     /* ITEM_PUMP_HIT */ { POSTURE_SMALL, 300, 60, 0.8f, HITREACT_NONE, DRIVE_WEAVE, 13, EFFECT_PUMP }
 };
 
-#include "game/types/operator_new.h"
 EnemyItemTable *g_enemyItemTableInstance;
 
 EnemyItemTable *EnemyItemTable::Get(void) {

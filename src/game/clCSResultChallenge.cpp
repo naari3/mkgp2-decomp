@@ -19,22 +19,33 @@
 #include "game/types/clYTaskInterface.h"
 
 #include "game/types/Spark.h"
-
-struct HudResSet;
-
-extern "C" {
 #include "game/GetLangText.h"
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clGame.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/LUT_Trig.h"
-#include <stdlib.h>
 #include "game/StrPcbDevice.h"
 #include "game/CoinMilage.h"
 #include "game/Debug.h"
+#include "game/types/clCSResultChallenge.h"
+#include "game/types/TextManager.h"
+#include "game/types/HudResSet.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/RankSlot.h"
+#include "game/types/clResultTask.h"
+#include "game/types/clCSModel.h"
+#include "game/types/ConfettiField.h"
+#include "game/types/clCpop.h"
+#include "game/BootDispatcher.h"
+#include "game/clCSResultChallenge.h"
+
+struct HudResSet;
+
+extern "C" {
+struct InputManager;
+#include <stdlib.h>
 #include <string.h>
 
 }
@@ -56,21 +67,6 @@ inline void ResCtrl::FillColors(unsigned int c) {
  * .text, behind the HudResSet constructor that needs it. */
 #include "game/types/ResTrio.h"
 inline ResTrio::~ResTrio() {}
-#include "game/types/clCSResultChallenge.h"
-#include "game/types/TextManager.h"
-#include "game/types/HudResSet.h"
-
-#include "game/types/clInputInterface.h"
-
-#include "game/types/RankSlot.h"
-
-#include "game/types/clResultTask.h"
-
-#include "game/types/clCSModel.h"
-
-#include "game/types/ConfettiField.h"
-
-#include "game/types/clCpop.h"
 
 static clCTaskInterface *CreateCpopSuccess(int layer) {
     return new clCpopSuccess(layer, 0);
@@ -101,8 +97,6 @@ extern const ScoreTextIds g_challengeScoreTextIds[8] = {
 static const short sRecordDigitTex[10] = {
     0x23E7, 0x23E9, 0x23EB, 0x23ED, 0x23EF, 0x23F1, 0x23F3, 0x23F5, 0x23F7, 0x23F9,
 };
-#include "game/BootDispatcher.h"
-#include "game/clCSResultChallenge.h"
 
 /* The unit defers code generation (-inline deferred, -sym on): the functions
  * are written highest address first. clCSResultChallenge's table, record and

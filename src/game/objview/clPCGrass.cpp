@@ -11,13 +11,12 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/clPCGrass.h"
 #include "game/clNormal3D.h"
-extern "C" {
 #include "game/clGame.h"
 #include "game/types/operator_new.h"
-}
-static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
+
+static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
 /* Generated behind the functions that call it, being a template. */
 template <class T>
 T AbsValue(T x) {

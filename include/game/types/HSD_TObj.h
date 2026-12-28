@@ -1,19 +1,38 @@
 #ifndef GAME_TYPES_HSD_TOBJ_H
 #define GAME_TYPES_HSD_TOBJ_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* sysdolphin's texture object; members and offsets as in doldecomp/melee's
+ * baselib/tobj.h (libs/melee), with plain types for the GX enums. */
 typedef struct HSD_TObj HSD_TObj;
 struct HSD_TObj {
-    /* 0x000 */ unsigned char pad_000[0x40];
-    /* 0x040 */ int wrap_s;
-    /* 0x044 */ int wrap_t;
-    /* 0x048 */ unsigned char repeat_s;
-    /* 0x049 */ unsigned char repeat_t;
-    /* 0x04A */ unsigned char pad_04A[2];
-    /* 0x04C */ unsigned int flags; /* the low 4 bits: texture coordinate source */
-    /* 0x050 */ unsigned char pad_050[0x24];
-    /* 0x074 */ float mtx[3][4];
+    /* 0x00 */ void *class_info;
+    /* 0x04 */ unsigned short ref_count;
+    /* 0x06 */ unsigned short ref_count_individual;
+    /* 0x08 */ struct HSD_TObj *next;
+    /* 0x0C */ int id;           /* GXTexMapID */
+    /* 0x10 */ int src;          /* GXTexGenSrc */
+    /* 0x14 */ unsigned int mtxid;
+    /* 0x18 */ float rotate[4];  /* quaternion */
+    /* 0x28 */ float scale[3];
+    /* 0x34 */ float translate[3];
+    /* 0x40 */ int wrap_s;       /* GXTexWrapMode */
+    /* 0x44 */ int wrap_t;
+    /* 0x48 */ unsigned char repeat_s;
+    /* 0x49 */ unsigned char repeat_t;
+    /* 0x4A */ unsigned short desc_id;
+    /* 0x4C */ unsigned int flags; /* the low 4 bits: texture coordinate source */
+    /* 0x50 */ float blending;
+    /* 0x54 */ int magFilt;      /* GXTexFilter */
+    /* 0x58 */ void *imagedesc;  /* HSD_ImageDesc */
+    /* 0x5C */ void *tlut;
+    /* 0x60 */ void *lod;
+    /* 0x64 */ void *aobj;
+    /* 0x68 */ void **imagetbl;
+    /* 0x6C */ void **tluttbl;
+    /* 0x70 */ unsigned char tlut_no;
+    /* 0x74 */ float mtx[3][4];
+    /* 0xA4 */ int coord;        /* GXTexCoordID */
+    /* 0xA8 */ void *tev;        /* HSD_TObjTev */
 };
 
 #endif /* GAME_TYPES_HSD_TOBJ_H */

@@ -5,10 +5,11 @@
 
 #include "game/types/BBox.h"
 #include "game/types/Vec.h"
+#include "game/types/operator_new.h"
+#include "game/types/mtx_fns.h"
+#include "game/Cull_SphereInFrustum.h"
 
 extern "C" {
-#include "game/types/operator_new.h"
-
 /* The eight corner directions of a box (.data). */
 Vec g_bboxOctantDirs[8] = {
     { -1.0f, -1.0f, -1.0f },
@@ -24,7 +25,6 @@ Vec g_bboxOctantDirs[8] = {
 int g_bboxEntryCount;
 int g_bboxNodeCount;
 
-#include "game/types/mtx_fns.h"
 }
 
 /* The octant of `box` that holds the sphere, or -1 when it touches several. */
@@ -221,9 +221,7 @@ void BBox::EnsureChild(int oct) {
  * of an assertion is left in a release build, but the inliner counts the
  * empty statement, and that weight gives the expansion depth of both
  * recursive functions (docs/thread_tips.md, "Draw utility TU, solved"). */
-extern "C" {
-#include "game/Cull_SphereInFrustum.h"
-}
+
 #define BBOX_ASSERT(cond) ((void)0)
 
 void BBox::Visible() {

@@ -8,12 +8,13 @@
 #include "game/types/RainScreen.h"
 #include "../src/game/mapeffect/mapfx16a_private.h"
 #include "game/types/clDKRain.h"
+#include "game/speed_curves.h"
+#include "game/types/operator_new.h"
 
 /* This TU owns its rodata pool (0x8036CF68..0x8036D540): the ctor reaches it
  * through the section anchor, which puts the pool lis ahead of the vtable
  * stores. */
 extern "C" {
-#include "game/speed_curves.h"
 extern const ZoneSrc kDKRainZones[6] = {
     {{{-4945.345f, 292.07117f, -2679.008f}, {-4644.5933f, 292.07117f, -3423.3953f}, {-2331.0068f, 292.07117f, -2488.6455f}, {-2631.7588f, 292.07117f, -1744.2585f}}, 4, 0.0f, 0.0f},
     {{{-5272.824f, 292.07117f, -1868.464f}, {-4934.612f, 292.07117f, -2705.5693f}, {-2785.778f, 292.07117f, -1837.3843f}, {-3123.9912f, 292.07117f, -1000.2788f}}, 4, 0.0f, 0.0f},
@@ -22,10 +23,6 @@ extern const ZoneSrc kDKRainZones[6] = {
     {{{-795.0f, 0.0f, -644.0f}, {453.6f, 0.0f, -139.2f}, {243.6f, 0.0f, 379.8f}, {-1005.0f, 0.0f, -125.0f}}, 1, -5.0f, 0.0f},
     {{{453.6f, 0.0f, -139.2f}, {767.0f, 0.0f, -13.0f}, {557.0f, 0.0f, 506.0f}, {243.6f, 0.0f, 379.8f}}, 0, 0.0f, 0.0f},
 };
-}
-
-extern "C" {
-#include "game/types/operator_new.h"
 
 }
 

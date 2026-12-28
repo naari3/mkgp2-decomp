@@ -21,14 +21,37 @@
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 #include "game/ItemClassTable.h"
-#include "game/ItemAliasInline.h"
 #include "game/Item.h"
 #include "game/types/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
+#include "game/ItemObjectManager.h"
+
+/* Looking an item id up in the alias table (g_itemAliasTable, 155 rows).
+ * In its own header so that only its users carry the inline. */
+
+/* The source item of alias `id`, with *found (when given) set to whether
+ * `id` is an alias; `id` itself when it is not. */
+static inline int ItemAlias_FindSource(int id, signed char *found)
+{
+    int i;
+
+    for (i = 0; i < 155; i++) {
+        if (id == g_itemAliasTable[i].alias) {
+            if (found) {
+                *found = 1;
+            }
+            return g_itemAliasTable[i].source;
+        }
+    }
+    if (found) {
+        *found = 0;
+    }
+    return id;
+}
+
 extern "C" {
 /* Item pool rendering, frame updates and explicit resource cleanup. */
 } /* extern "C" */
-
 
 /* Item-object slot pool initialization, 0x800D81E0 (168 bytes).
  * clNormal3D allocation cleanup is emitted by the C++ new expression.
@@ -36,9 +59,7 @@ extern "C" {
 
 extern "C" {
 ItemObjectManager g_itemObjectManager;
-}
 
-extern "C" {
 int g_itemPoolCursor;
 } /* extern "C" */
 
@@ -126,8 +147,6 @@ void ItemObjectManager::TickActiveItems() {
     ItemHitRegistry_PruneStale();
 }
 /* Defined below. */
-extern "C" signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal);
-
 
 /* Item object manager: draw every active item slot and its ground shadow. */
 static signed char ItemGround_RenderType(Vec pos, float *height) {

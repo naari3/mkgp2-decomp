@@ -13,6 +13,7 @@
 #include "game/SpriteHandle.h"
 #include "game/GameIds.h"
 #include "game/types/clRubDisp.h"
+#include "game/ItemAlias.h"
 
 extern "C" {
 extern const int kItemBannerResIds[4][2];
@@ -23,7 +24,6 @@ const int kItemBannerResIds[4][2] = {
 const float kItemBannerOffsets[4][2] = {
     { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },
 };
-#include "game/ItemAlias.h"
 }
 
 struct clRubBack {

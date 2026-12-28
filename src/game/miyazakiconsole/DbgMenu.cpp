@@ -4,11 +4,12 @@
  * order: the file reads from DbgMenu_Push down to Menu::DeleteChildren. */
 #include "game/miyazakiconsole/miyazakiconsole.h"
 #include "game/miyazakiconsole/DbgMenu.h"
-#include "game/miyazakiconsole/console_draw_private.h"
-
 
 #include "game/types/clInputInterface.h"
 #include "game/InputButtons.h"
+#include "game/InputMgr.h"
+
+struct TextBuffer { char text[256]; void Clear() { text[0]=0; } };
 
 extern "C" {
 unsigned char g_dbgMenuPopupAtCursor = 1;
@@ -20,7 +21,6 @@ int g_dbgMenuBlinkTimer;
 unsigned int g_dbgMenuRepeatTimer;
 int g_dbgMenuX;
 int g_dbgMenuY;
-#include "game/InputMgr.h"
 
 }
 
@@ -127,7 +127,6 @@ void Menu::CursorDown() {
         this->cursor = 0;
     }
 }
-
 
 #define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 

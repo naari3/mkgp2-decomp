@@ -41,8 +41,6 @@
  * over the ground. A kart, an item or a wall makes it burst in smoke
  * (Item_Explode); pushed it circles the pusher; when its time is up, or
  * Item_AdvanceProjectileSimple gives up, it sinks and fades (Item_TickFall). */
-struct Mtx34 { float m[3][4]; };
-
 struct DrawEffect;
 
 /* Defined below. */
@@ -61,7 +59,7 @@ static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub);
 void Item_Tick_HigeMissile(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Mtx44 m;
-    Mtx34 m34;
+    Mtx m34;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -113,8 +111,8 @@ void Item_Tick_HigeMissile(ItemObject *self) {
         Mtx44_Scale_PerAxis(m, m, self->scale, self->scale, self->scale);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(m34.m, m);
-        Effect_KillerFire_FollowItem(sub->fx, m34.m);
+        Mtx_TransposeFromMtx44(m34, m);
+        Effect_KillerFire_FollowItem(sub->fx, m34);
     }
     ItemObject_TickTimers(sub->timers);
 }

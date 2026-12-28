@@ -9,6 +9,7 @@
 #include "game/types/clDrawManager.h"
 #include "game/types/clCamera.h"
 #include "game/speed_curves.h"
+#include "game/unused_zero.h"
 /* The two tire sprite resource ids: the first object of the .sdata2 pool. */
 static const int sTireSpriteResources[2] = { 7661, 7667 };
 /* The tire-sprite textures, palettes and TLUTs LoadEffect loads (.sdata,
@@ -16,9 +17,7 @@ static const int sTireSpriteResources[2] = { 7661, 7667 };
 GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };
 TEXPalette *g_tireSpritePalettes[2] = { 0, 0 };
 GXTlutObj *g_tireSpriteTluts[2] = { 0, 0 };
-#include "game/unused_zero.h"
 extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
-
 
 /* Loads the two textures of the sprite (picture and alpha mask); stops at
  * the first one already loaded or missing. */
@@ -66,8 +65,6 @@ void TireSprite_Load() {
     DebugPrintf("End LoadEffect - tire sprite\012");
 }
 
-
-
 void TireSprite_Release() {
     for (int i = 0; i < 2; i++) {
         if (g_tireSpritePalettes[i]) {
@@ -85,8 +82,6 @@ void TireSprite_Release() {
     }
 }
 
-
-
 void TireSprite_Draw(TireSprite *s);
 
 void TireSprite_Queue(TireSprite *s) {
@@ -94,7 +89,6 @@ void TireSprite_Queue(TireSprite *s) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)TireSprite_Draw, s, s->px, s->py - 1.0f, s->pz, 0.0f);
     }
 }
-
 
 static inline void LoadTireSpriteResources() {
     DebugPrintf("Start LoadEffect - tire sprite\012");

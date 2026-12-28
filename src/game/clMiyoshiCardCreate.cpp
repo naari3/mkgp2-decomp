@@ -35,7 +35,6 @@ struct MiyoshiCardCmd sMiyCardCmds[4] = {
 struct MiyoshiState;
 extern "C" {
 MiyoshiState *g_miyoshiState;
-#include "game/types/operator_new.h"
 }
 struct MiyoshiState {
     /* The menu rows, in the order DrawMenu lists them. */

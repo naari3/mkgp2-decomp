@@ -10,6 +10,7 @@
 #include "game/clGame.h"
 #include "game/ItemGroundProbe.h"
 #include "game/types/mem_fns.h"
+#include "libc/string.h"
 
 TerrainTypeEntry g_terrainTypeTable[9]
     __attribute__((aligned(32))) = {
@@ -25,7 +26,6 @@ TerrainTypeEntry g_terrainTypeTable[9]
     };
 
 char g_terrainDebugString[0x400];
-extern "C" char *strcat(char *dst, const char *src); /* no game header declares strcat (libc/string.h has strncat only) */
 
 /* ---- traction and slip ---- */
 

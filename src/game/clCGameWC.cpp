@@ -76,10 +76,7 @@
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
-
-
 extern "C" {
-
 struct InputManager;
 
 extern const RCQuadPtsC g_reverseStartQuad = {
@@ -110,7 +107,6 @@ static unsigned char RC_InsideStartQuad(Vec *p, float *n) {
     return 1;
 }
 }
-
 
 struct RCDirLine {
     Vec a;

@@ -11,10 +11,10 @@
 #include "game/shared_param_table.h"
 #include "game/popup_tables.h"
 #include "game/unused_zero.h"
+#include "game/clMnSetting.h"
 extern "C" {
 unsigned char g_cardRenewSaving;
 int g_cardRenewWriteStep;
-#include "game/clMnSetting.h"
 }
 /* Frames of the message fade: copied from the shared constant by the static
  * initialiser, which stands behind the header functions (-sym on). */

@@ -4,25 +4,24 @@
  * Deferred generation puts the definitions in reverse address order.
  * RTTI, the base list and the virtual table are compiler generated.
  */
+#include "sysdolphin/baselib/debug.h"
 #include "game/types/Vec.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clMapEffectParts.h"
 
 #include "game/types/clKPCandle.h"
+#include "game/clNormal3D.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-void __assert(char *, int, char *);
 #include "game/Cull_SphereInFrustum.h"
-#include "game/clNormal3D.h"
-#include "game/Debug.h"
-#include "sysdolphin/baselib/jobj.h"
 }
-
-#include "game/JObjInline.h"
 
 clKPCandle::clKPCandle(HSD_JObj *src) {
     DebugPrintf(" CreateMapEffect : clKPCandle\n");

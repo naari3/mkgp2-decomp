@@ -22,15 +22,8 @@
 #include "game/types/size_t.h"
 
 #include "game/types/operator_new.h"
-extern "C" {
-#include "game/types/operator_new.h"
 #include "game/Debug.h"
-class clRankLog;
 #include "game/types/teSingleton.h"
-class clRankLog;
-/* Backup.cpp takes the four entries as unsigned char; with that prototype
- * this call would truncate g_characterId, which the target does not. */
-int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
@@ -38,18 +31,9 @@ int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned ch
 #include "game/types/ItemClassColor.h"
 #include "game/CourseTables.h"
 #include "game/types/stCSItemData.h"
-}
-struct clCSModel;
-
 #include "game/speed_curves.h"
-
 #include "game/types/clSceneInterface.h"
-
 #include "game/types/clYTaskInterface.h"
-
-/* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
- * units), and the model page's parts. */
-#include "game/types/clCSPartsInerface.h"
 #include "game/types/clCSResultGP.h"
 #include "game/types/clCSResultTA.h"
 #include "game/types/clCSResultChallenge.h"
@@ -57,12 +41,22 @@ struct clCSModel;
 #include "game/types/clCSPartsYNWindow.h"
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/types/clCSPartsTARanking.h"
-
 #include "game/types/clCSModel.h"
 #include "game/SpriteHandle.h"
-
 #include "game/types/clTitleDisp2.h"
 #include "game/TitleNameHudUpdate.h"
+extern "C" {
+class clRankLog;
+/* Backup.cpp takes the four entries as unsigned char; with that prototype
+ * this call would truncate g_characterId, which the target does not. */
+int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
+}
+struct clCSModel;
+
+/* The menu parts the scene shows for scene numbers 0..2 and 11 (their own
+ * units), and the model page's parts. */
+#include "game/types/clCSPartsInerface.h"
+
 #include <dolphin/gx/GXManage.h>
 
 /* Sprite/sound id viewer (scene 3). */
@@ -175,7 +169,7 @@ public:
         clRankLog *db;
         db = teSingleton<clRankLog>::GetInstance();
         if (db) {
-            char *name = db->GetTitleName(title, variant, character, 0);
+            const char *name = db->GetTitleName(title, variant, character, 0);
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
         }
         if (changed) {

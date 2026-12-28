@@ -6,9 +6,4 @@
 
 struct KartDriver;
 
-extern "C" {
-
-
-}
-
 #endif /* GAME_KARTVARIANTBINDINGS_H */

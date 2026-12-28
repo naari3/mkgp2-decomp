@@ -5,8 +5,8 @@
  * them; game/RankLog.cpp). */
 typedef struct TitleName TitleName;
 struct TitleName {
-    /* 0x000 */ char *jp;
-    /* 0x004 */ char *en;
+    /* 0x000 */ const char *jp;
+    /* 0x004 */ const char *en;
 };
 
 #endif /* GAME_TYPES_TITLENAME_H */

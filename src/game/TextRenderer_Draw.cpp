@@ -13,6 +13,13 @@
 #include "game/GameIds.h"
 #include "game/GlyphTable.h"
 #include "game/types/math_fns.h"
+#include "game/types/CharEntry.h"
+#include "game/types/operator_new.h"
+#include "game/types/TextManager.h"
+#include "libc/stdarg.h"
+#include "dolphin/os.h"
+#include "libc/stdio.h"
+#include "libc/string.h"
 
 /* Glyph cell sizes { width, height } per language: the narrow (special)
  * glyphs, the full ones and the large font's. .sdata2 0x806DA738..0x806DA768. */
@@ -24,8 +31,6 @@ static const float sCellFullJp[2] = { 12.0f, 16.0f };
 static const float sCellLargeJp[2] = { 20.0f, 24.0f };
 
 extern "C" {
-#include "game/types/CharEntry.h"
-
 CharEntry g_cardCharSjisTable[815] = {
 {0x0,0x8140,0,0,0},
 {0x1,0x82A0,0,0,0},
@@ -844,23 +849,7 @@ CharEntry g_cardCharSjisTable[815] = {
 {0x32F,0x40,0,0,0},
 };
 
-#include "game/types/CharEntry.h"
-}
-
-extern "C" {
-#include "game/types/operator_new.h"
 void *g_textRenderer;
-}
-
-#include "game/types/TextManager.h"
-#include "game/TextRendererPrivate.h"
-#include "game/types/CharEntry.h"
-#include "libc/stdarg.h"
-
-extern "C" {
-#include "dolphin/os.h"
-#include "libc/stdio.h"
-#include "libc/string.h"
 
 /*
  * The TextManager setters, 0x801F8E90..0x801F9518 (types/TextManager.h):
@@ -874,10 +863,7 @@ extern "C" {
 /* wcscpy on the game's 16-bit characters: MSL_C/wstring.h says wchar_t, which
  * is a type of its own in C++. */
 unsigned short *wcscpy(unsigned short *, const unsigned short *);
-}
 
-
-extern "C" {
 /* Glyph lookup: the sprite resource of a character code in sGlyphTable, for
  * the normal, large and alt fonts. Two-byte codes (bit 0x8000 set) are in the
  * first GLYPH_WIDE_COUNT entries, one-byte codes in the GLYPH_NARROW_COUNT

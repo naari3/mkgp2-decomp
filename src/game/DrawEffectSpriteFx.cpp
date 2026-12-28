@@ -61,7 +61,6 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/FaceEffect.h"
 #include "game/SoundMgr_SE.h"
-#include "game/types/math_fns.h"
 #include "game/ResourceTable.h"
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/types/operator_new.h"

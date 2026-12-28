@@ -8,10 +8,13 @@
 #include "game/AnimState.h"
 #include "game/types/Vec.h"
 #include "game/types/AnimState.h"
-#include "game/AnimState_Step_private.h"
 #include "game/types/AnimEntry.h"
 #include "game/MathLib.h"
-#include "game/types/operator_new.h"
+
+/* Per-axis counters used while initializing parameter tracks. */
+typedef struct AnimCounter {
+    signed char v[3];
+} AnimCounter;
 
 extern "C" {
 enum { ANIM_STATE_SLOTS = 32 };

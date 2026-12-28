@@ -12,17 +12,30 @@
 #include "game/types/Vec.h"
 #include "game/types/clCamera.h"
 #include "game/types/clNormal3D.h"
-extern "C" {
 #include "game/SpriteHandle.h"
-#include <dolphin/gx/GXManage.h>
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/state.h"
-}
-#include "game/clCSSceneCourceAdjPrivate.h"
+#include "game/InputMgr.h"
+#include "sysdolphin/baselib/cobj.h"
+#include "game/types/clInputInterface.h"
+
+/* game/clCSSceneCourceAdj.cpp, the debug course / course map alignment viewer. */
+/* One course of the viewer: its model and scale, and the course map sprite
+ * drawn over it (sprite id, scale, angle in degrees). The viewer never reads
+ * unused10; by its values it is an offset (x, z) and a scale (x, z). */
+struct CourseAdjModelEntry {
+    const char *res;
+    float scale;
+    int icon;
+    float iconScale;
+    float unused10[4];
+    float iconAngle;
+};
 
 extern "C" {
+#include <dolphin/gx/GXManage.h>
+
 struct InputManager;
-#include "game/InputMgr.h"
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;
 float g_courseAdjFov;
@@ -34,7 +47,6 @@ float g_adjModelX;
 float g_adjModelZ;
 Vec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(const char *, float);
-#include "sysdolphin/baselib/cobj.h"
 }
 // The viewer owns this shared course-model and adjustment-step table.
 extern "C" const CourseAdjModelEntry g_adjCourseModels[14] = {

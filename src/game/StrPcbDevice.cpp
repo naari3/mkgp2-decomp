@@ -24,23 +24,15 @@ extern "C" StrPcb *g_strPcbInstance;
 extern "C" {
 extern Stopwatch g_strPcbLastOutputTick;
 extern Stopwatch g_strPcbLastResponseTick;
-}
 
-extern "C" {
 #include "game/types/BackupData.h"
-struct StrPcbChanStatus {
-    int word0;
-    int word4;
-    int word8;
-    int errorCount;
-};
+#include "triforce/amjvs_stats.h"
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
-/* triforce/amjvs.h returns unsigned char here and takes struct JvsStats
- * (amjvs_internal.h, the layout of StrPcbChanStatus); with the header the
- * code changes (12-27). */
+/* triforce/amjvs.h returns unsigned char here; with the header the code
+ * changes (12-27). */
 extern long AmJvs_GetNodeCount();
-extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* see AmJvs_GetNodeCount */
+extern void AmJvs_GetErrorStats(long node, JvsStats *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
@@ -53,8 +45,6 @@ const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 #include "game/acLib.h"
 #include "triforce/jvsboot.h"
 /* The class part: constructor, destructor and accessors. */
-
-
 } /* extern "C" */
 /* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530):
  * the StrPcb constructor addresses them all from one base register, which MWCC only
@@ -72,13 +62,6 @@ Stopwatch g_strPcbLastOutputTick;
 Stopwatch g_strPcbLastResponseTick;
 StrPcb *g_strPcbInstance;
 }
-extern "C" {
-
-} /* extern "C" */
-
-extern "C" {
-
-} /* extern "C" */
 
 static void DrainUart();
 
@@ -386,8 +369,8 @@ void StrPcb::ResetCommandsZero(u8 resetValues) {
     ClearTransient();
 }
 
-char *StrPcb::GetErrorCodeString() {
-    char *code = (char *)errorCode;
+const char *StrPcb::GetErrorCodeString() {
+    const char *code = (const char *)errorCode;
     if (stickyError == 0) {
         return "";
     }
@@ -703,7 +686,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
  * StrPcb::OutputTick, StrPcb::TimerTick.
  */
 void StrPcb::StateTick() {
-    StrPcbChanStatus chanStatus;
+    JvsStats chanStatus;
     long node;
 
     if (linkState == 4) {
@@ -731,7 +714,7 @@ void StrPcb::StateTick() {
     statusSent = status;
     node = AmJvs_GetNodeCount();
     AmJvs_GetErrorStats(node, &chanStatus);
-    if (AmJvs_SetGpOut(node, 1, &status) != 0 || chanStatus.errorCount >= 10) {
+    if (AmJvs_SetGpOut(node, 1, &status) != 0 || chanStatus.streak >= 10) {
         commError = 1;
         SetCommError();
         g_strPcbRespBuf[0] = 'E';

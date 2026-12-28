@@ -30,7 +30,6 @@
 
 #include "game/types/ResCtrl.h"
 
-
 #include "game/types/Sprite.h"
 
 extern "C++" {
@@ -40,7 +39,6 @@ extern "C++" {
 #include "game/types/TextManager.h"
 
 /* 0x230-byte text manager. */
-#include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPCcUc). */
 #include "game/types/clCSModel.h"
@@ -60,7 +58,6 @@ struct KartPose {
 
 extern "C" {
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 #include "game/types/FlashFx.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 #include "libc/stdlib.h"
@@ -74,9 +71,6 @@ extern "C" {
 #include "game/types/stCSItemData.h"
 #include "game/GetLangText.h"
 
-
-
-
 #include "game/CardSession.h"
 #include "game/CardReward.h"
 #include "game/ItemUnlockGrid.h"
@@ -86,7 +80,6 @@ extern "C" {
 #include "game/CoinMilage.h"
 #include "game/PlayerData.h"
 }
-
 
 /* Coin mileage display poses and diagnostic resource pool. */
 #include "game/unused_zero.h"
@@ -115,8 +108,6 @@ static const KartPose kKartPoses[13] = {
 /* The mileage font: digits 0..9 are RES_MILEAGE_DIGIT_0 + n. The two
  * animations also key their digit slots by these ids. */
 enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
-
-
 
 static unsigned int PackColor(int r, int g, int b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;

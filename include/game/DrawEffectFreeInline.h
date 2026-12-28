@@ -7,8 +7,6 @@
  * the inline. */
 
 struct DrawEffect;
-extern "C" {
-}
 
 /* Free the effect and clear the pointer to it. */
 static inline void DrawEffect_FreeAndClear(struct DrawEffect **slot)

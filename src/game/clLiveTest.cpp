@@ -10,14 +10,23 @@
 #include "game/InputButtons.h"
 #include "game/voice/RaceVoice.h"
 #include "game/types/InputManager.h"
-#include "game/clLiveTestPrivate.h"
 #include "game/types/clJobRunner.h"
 
 #include "game/types/DisplayContext.h"
-extern "C" {
 #include "game/DisplayContext.h"
 #include "game/BootDispatcher.h"
+#include "game/speed_curves.h"
+#include "game/TestMenuPage.h"
+#include "game/os_time.h"
+#include "game/types/VoiceClip.h"
+
+/* What clLiveTest.cpp uses from the voice code that no header declares. */
+
+extern "C" {
+int VoiceClip_WrapId(int id);
+extern OSTime g_voiceStreamLastPollTime, g_voiceStreamStartTime;
 }
+
 struct clLiveTest : clJobRunner {
     clLiveTest() {
         Frame_SetClearColor(0,0,0,0);
@@ -34,8 +43,6 @@ struct clLiveTest : clJobRunner {
     int selection;
     float fraction;
 };
-
-#include "game/speed_curves.h"
 
 extern "C" struct clJobRunner *clLiveTest_Create() { return new clLiveTest; }
 

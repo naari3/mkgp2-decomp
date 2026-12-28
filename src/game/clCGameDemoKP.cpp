@@ -18,7 +18,6 @@
 #include "game/types/DemoVfx.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
-#include "game/ChallengeDemoPrivate.h"
 #include "game/types/clCGameDemo.h"
 #include "game/types/clCGameDemoKP.h"
 #include "game/StrPcbDevice.h"
@@ -28,14 +27,31 @@
  * its string literals through the hoisted section base like the target. */
 #include "game/speed_curves.h"
 #include "sysdolphin/baselib/jobj.h"
+
+/* Deleting dispatch slot shared by scene and draw-manager objects. */
+struct DemoMode {
+    void *vtable;
+    unsigned char first;
+    unsigned char pad[3];
+    float frame;
+    clACamera *camera;
+    int owner;
+    clNormal3D *world, *extra, *effect;
+    HSD_JObj *joint;
+    HSD_JObj *joints[5];
+    KartDriver *driver;
+    KartVisual *visual;
+    Mtx matrix;
+    HSD_JObj *anchor;
+    void *vfx;
+};
+
 /* The model file and the camera path joint. */
-char *g_demoKPDatName = "challenge_demo_KP.dat";
-char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";
+const char *g_demoKPDatName = "challenge_demo_KP.dat";
+const char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";
 extern "C" {
 float g_demoKPEffectTexU = 1.0f;
-}
 
-extern "C" {
 extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
 }

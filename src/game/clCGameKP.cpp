@@ -28,19 +28,10 @@
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 
-
 #include "game/singleton.h"
 
 #include "game/types/clItemBoxManager.h"
-struct CoinVObj {
-    virtual ~CoinVObj();
-    virtual unsigned char Begin();
-    virtual void Draw();
-};
-
 #include "game/types/GXChannel.h"
-
-extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGame.h"
@@ -50,17 +41,12 @@ extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 #include "game/SceneFog.h"
-extern float g_koopaFlameOuterScale;
-extern float g_koopaFlameOuterAlpha;
-extern float g_koopaFlameInnerScale;
-extern float g_koopaFlameInnerAlpha;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-struct InputManager;
 #include "game/cmd.h"
 #include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
@@ -72,14 +58,6 @@ struct InputManager;
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/clMenuInput.h"
 #include "game/RaceClock.h"
-struct RaceSound; extern RaceSound *g_raceSound;
-
-extern float g_koopaFlameScaleMin;
-extern float g_koopaFlameScaleRange;
-extern float g_koopaFlameVelScale;
-extern float g_koopaFlameGrowMin;
-extern float g_koopaFlameGrowRange;
-int g_koopaFireballCooldown;
 #include "game/ZoneList.h"
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
@@ -91,10 +69,54 @@ int g_koopaFireballCooldown;
 #include "game/StrPcbDevice.h"
 #include "game/clTestMode.h"
 #include "game/ServiceButtonPrivate.h"
-extern float g_koopaFireballAngleOther;
-extern float g_koopaFireballAngleKoopa;
 #include "game/CoinInputConst.h"
 #include "game/RaceSoundInline.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/ShotVec.h"
+#include "game/types/KartDriver.h"
+#include "game/types/clCGame.h"
+#include "game/types/clCGameKP.h"
+#include "game/JObjInline.h"
+#include "game/types/CoinInput.h"
+#include "game/HomingMarker.h"
+#include "game/MtxTranslationInline.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/InputCmd.h"
+#include "game/types/KartVisual.h"
+#include "game/types/KartAudioChannel.h"
+#include "game/types/RaceSound.h"
+#include "game/types/teSingleton.h"
+#include "game/QuantizeInput.h"
+#include "game/os_time.h"
+#include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
+#include "game/SceneDrawInline.h"
+#include "game/RaceGameTeardown.h"
+struct CoinVObj {
+    virtual ~CoinVObj();
+    virtual unsigned char Begin();
+    virtual void Draw();
+};
+
+extern "C" {
+extern float g_koopaFlameOuterScale;
+extern float g_koopaFlameOuterAlpha;
+extern float g_koopaFlameInnerScale;
+extern float g_koopaFlameInnerAlpha;
+struct InputManager;
+struct RaceSound; extern RaceSound *g_raceSound;
+
+extern float g_koopaFlameScaleMin;
+extern float g_koopaFlameScaleRange;
+extern float g_koopaFlameVelScale;
+extern float g_koopaFlameGrowMin;
+extern float g_koopaFlameGrowRange;
+int g_koopaFireballCooldown;
+extern float g_koopaFireballAngleOther;
+extern float g_koopaFireballAngleKoopa;
 struct clCGameKP;
 struct DefeatDemo;
 struct BossKoopa;
@@ -103,10 +125,6 @@ struct BlackShell;
 class clMenuInput;
 
 }
-
-#include "game/types/HSD_JObj.h"
-
-#include "game/types/clNormal3D.h"
 
 /* The scene classes under their real names. clACamera's destructor is
  * inline, so this unit emits a weak copy of its table (the linker keeps
@@ -322,7 +340,6 @@ inline void BossKoopa::Draw() {
     this->fireball->Draw();
 }
 
-#include "game/types/ShotVec.h"
 inline void ShotVec::Zero() {
     x = y = z = 0.0f;
 }
@@ -338,13 +355,9 @@ struct InputCmd; struct KartVisual;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
-#include "game/types/KartDriver.h"
-#include "game/types/clCGame.h"
 /* Koopa coin challenge (MiniGame). The destructor is declared first, so it
  * is the key function: see the note at its definition. */
 /* The coins shot out of a hit (seven trail points each). */
-
-#include "game/types/clCGameKP.h"
 
 /* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the target reads the seven floats after it. */
 extern "C" const float g_kpUnreadFloats[7] = { 0.0f, 0.0f, 0.0f, 60.0f, 200.0f, 70.0f, 70.0f };
@@ -370,8 +383,6 @@ float g_koopaFlameOuterAlpha = 0.8f;
 float g_koopaFlameInnerScale = 0.7f;
 float g_koopaFlameInnerAlpha = 1.0f;
 
-#include "game/JObjInline.h"
-
 inline void clACamera::CoinScene3D_SetAnimFrame(float frame) {
     if (this->frame < 0.0f || frame < 0.0f) {
         return;
@@ -392,8 +403,6 @@ inline void clACamera::CoinScene3D_UpdateAnim() {
     HSD_CObjReqAnim(cobj, frame);
     HSD_CObjAnim(cobj);
 }
-
-#include "game/types/CoinInput.h"
 
 /* Holds the shell in the driver's hand: the joint's matrix turned a
  * quarter round Z, 2.5 along its Y axis. */
@@ -487,9 +496,6 @@ static int CoinHitIsNear(int hit) {
     }
     return near != 0;
 }
-
-#include "game/HomingMarker.h"
-#include "game/MtxTranslationInline.h"
 
 inline void BlackShell::Aim(const float *target) {
     this->aim.x = target[0];
@@ -645,9 +651,6 @@ inline void BlackShell::UpdateRolling() {
     }
 }
 
-#include "game/types/HSD_LObj.h"
-#include "game/HsdRefInline.h"
-
 inline BossKoopa::~BossKoopa() {
     int i;
 
@@ -667,21 +670,11 @@ inline DefeatDemo::~DefeatDemo() {
     delete scene;
 }
 
-#include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
-
-#include "game/types/CourseEnvironment.h"
-#include "game/InputCmd.h"
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
 };
-#include "game/types/KartVisual.h"
-#include "game/types/KartAudioChannel.h"
-#include "game/types/RaceSound.h"
 class clScreenEffect;
-#include "game/types/teSingleton.h"
 class clDrawManager;
-#include "game/QuantizeInput.h"
 
 /* The black shell (it_a_03_black_shell.dat) thrown from hand at speed
  * spd, with its effect and the ground area it may roll on. */
@@ -710,8 +703,6 @@ inline BlackShell::~BlackShell() {
     delete model;
     delete ground;
 }
-
-#include "game/os_time.h"
 
 /* The unit defers code generation (-inline deferred, -sym on), so the
  * functions below are written highest address first.
@@ -851,11 +842,6 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     flash = effect->ResolveJointByName("kpch_maguma_fluid_parts_chmf_in_joint");
 }
 
-#include "game/RaceGameSetup.h"
-#include "game/ChallengeSetup.h"
-
-#include "game/SceneDrawInline.h"
-
 /* Builds the Koopa challenge: the course, the player's kart and driver,
  * Bowser and his fireball, the shell, the castle debris, the coins, Lakitu,
  * the cameras, the defeat demo and the sound. */
@@ -917,8 +903,6 @@ clCGameKP::clCGameKP() {
     MenuInput_CreateNeutral();
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
-
-#include "game/RaceGameTeardown.h"
 
 clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete particles;

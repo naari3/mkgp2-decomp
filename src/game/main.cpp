@@ -36,7 +36,6 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/clTestMode.h"
 #include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
 #include "game/clGame.h"
 }
 

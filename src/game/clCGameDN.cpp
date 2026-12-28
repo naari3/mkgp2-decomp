@@ -58,7 +58,6 @@ static const Vec s_markerPos = { 0.0f, 0.0f, -5.0f };
 extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f };
 extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
 
-
 #include "game/RaceClock.h"
 
 #include "game/clDrawManager.h"
@@ -91,7 +90,6 @@ struct clCamera;
 #include "game/types/ChallengeGoalCamera.h"
 /* PredictLanding steps a copy of the kart movement. */
 #include "game/KartMovement.h"
-#include "game/HudManager.h"
 struct SpriteHandle;
 #include "game/types/clCGameDN.h"
 inline TimerDisplay::~TimerDisplay() {
@@ -177,7 +175,6 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/HsdRefInline.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
-
 
 extern "C" {
 #include "game/types/clScreenEffect.h"
@@ -561,9 +558,7 @@ void LandingGrid::Update() {
 }
 
 extern "C" {
-
 #include "game/Terrain.h"
-#include "game/DrawEffectPoolFns.h"
 
 #include "game/CoinMilage.h"
 }
@@ -1004,7 +999,6 @@ inline unsigned char clCGameDN::IsLeaving() {
                ? 1
                : (PSVECDotProduct(ro->GetVelocityPtr(), &goal->normal) < 0.0f ? 1 : 0);
 }
-
 
 /* DRIVE: a kart 6 above the ground inside the start zone hops (slow motion);
  * crossing the first goal line from the start zone starts the flight.

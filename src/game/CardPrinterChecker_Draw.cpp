@@ -21,7 +21,6 @@ const char *const g_printerErrorLabels[6][2][2] = {
  * is in an earlier unit; this unit's weak copy is dropped at
  * link together with its extab entry). Plain source order gives the extab.
  */
-
 } /* extern "C" */
 
 #include "game/types/va_list.h"

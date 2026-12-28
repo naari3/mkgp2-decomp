@@ -37,7 +37,6 @@ extern "C++" {
 #include "game/types/clHitReaction.h"
 #include "game/types/ScopedTimer.h"
 #include "game/MathInline.h"
-#include "game/types/Matrix44.h"
 #include "game/types/clShadow.h"
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
@@ -65,7 +64,6 @@ extern "C++" {
 #include "game/types/clShadowManager.h"
 #include "game/Tachometer.h"
 #include "libc/string.h"
-#include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
 #include "sysdolphin/baselib/fobj.h"
 #include "sysdolphin/baselib/random.h"
@@ -75,7 +73,6 @@ extern "C++" {
 #include "game/clEzTop.h"
 #include "game/speed_curves.h"
 extern "C" {
-
 /* .sbss in declaration order (C++; C would lay them out backwards) */
 float g_boostBlendLevel;
 float g_boostBlendScale;
@@ -128,12 +125,9 @@ struct ItemStateBlock {
     inline ItemStateBlock(clCarObject *o);
 };
 
-class clRankLog;
-
 struct InputManager;
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
 extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
-
 
 /* The items that still take effect while a tibikko gusuri or gunya gummi
  * effect runs (ItemSecondaryLane::Handle); 0-terminated, 13 checked. */
@@ -222,7 +216,6 @@ struct ItemEffectTable {
 };
 
 /* item effect bus with the u64 flag word exposed (flags @ +0x10) */
-
 
 /* 7-entry x 0x18 item remap descriptor table (.rodata sItemRemapTable) */
 struct ItemRemapEntry {
@@ -322,9 +315,6 @@ static unsigned char Flags_Test(unsigned long long flags, unsigned long long mas
     return result;
 }
 
-}
-
-extern "C" {
 struct clCarObject;
 /* defined further down in this unit */
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);

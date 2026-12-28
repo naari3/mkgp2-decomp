@@ -13,15 +13,22 @@
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/Profiler.h"
 #include "game/types/math_fns.h"
+#include "game/types/Matrix44.h"
+#include "game/kartmove/SpeedCurve.h"
+#include "game/kartmove/GroundHeight.h"
+#include "game/MathInline.h"
+#include "game/types/SpeedTable.h"
+#include "game/types/Vec3c.h"
+#include "game/types/V3.h"
+#include "game/types/Vec.h"
+#include "game/LUT_Trig.h"
+#include "game/Debug.h"
+#include "game/types/operator_new.h"
+#include "game/clGame.h"
 extern "C" {
 /* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
  * every other unit declares the function. */
 }
-#include "game/types/Matrix44.h"
-#include "game/kartmove/SpeedCurve.h"
-#include "game/kartmove/GroundHeight.h"
-
-#include "game/MathInline.h"
 
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
@@ -38,14 +45,6 @@ SuspParam g_suspParams[2] = {
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } }
 };
-
-extern "C" {
-#include "game/types/SpeedTable.h"
-
-} /* extern "C" */
-
-#include "game/types/Vec3c.h"
-
 
 extern "C" {
 /*
@@ -78,30 +77,17 @@ extern "C" {
  */
 
 typedef unsigned char u8;
-} /* extern "C" */
 
-#include "game/MathInline.h"
-
-#include "game/types/V3.h"
-
-extern "C" {
 /* ---- KartMovement::SetMatrix ---- */
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-}
-
-
-extern "C" {
-#include "game/types/Vec.h"
 } /* extern "C" */
-
 
 static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
-
 
 extern "C" {
 /* QuadFrame.cpp takes float *, and Mtx34_Orthonormalize is a header inline
@@ -111,15 +97,9 @@ extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
 extern void Mtx34_Orthonormalize(float (*m)[4]);
 }
 
-
 extern SuspParam g_suspParams[2];
-extern "C" {
-#include "game/Terrain_FlagsToTypeId.h"
-#include "game/LUT_Trig.h"
-#include "game/Debug.h"
-}
-extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
+extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
 extern "C" {
 /* SDK and C library prototypes; see the note above */
@@ -129,11 +109,6 @@ extern "C" {
  * The exception tables are shared across this span. */
 
 extern "C" {
-#include "game/types/operator_new.h"
-}
-
-extern "C" {
-#include "game/clGame.h"
 /* g_suspParams, 0.0f/96D4 and 10.0f are declared above. */
 }
 
@@ -154,8 +129,6 @@ inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clam
 }
 
 /* ---- car object setup, vector/matrix helpers, speed curves ---- */
-
-
 
 static void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
 
@@ -822,7 +795,6 @@ static void SetVector(Vec &n, float x, float y, float z) {
     n.y = y;
     n.z = z;
 }
-
 
 static void RemoveNormal(Vec& v, const Vec& n) {
     float dot = v.z*n.z + (v.x*n.x + v.y*n.y);

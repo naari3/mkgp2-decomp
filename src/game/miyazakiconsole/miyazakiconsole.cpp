@@ -4,26 +4,25 @@
 
 #include "game/types/va_list.h"
 #include "game/types/Sci2Card.h"
+#include "game/Debug.h"
+#include "game/Profiler.h"
+#include "sysdolphin/baselib/memory.h"
+#include "libc/string.h"
+#include "game/miyazakiconsole/miyazakiconsole.h"
 
 extern "C" {
-
 unsigned int g_dbgConsoleCols = 50;
 unsigned int g_dbgConsoleRows = 30;
 char g_dbgConsolePrintBuf[0x100];
 char *g_dbgConsoleBuf;
 /* MSL's <stdio.h> is not on the game units' include path */
 extern int vsprintf(char *buf, const char *fmt, va_list ap);
-#include "game/Debug.h"
 
 /* MSL's <string.h> is not on the game units' include path */
-extern char *strncat(char *, const char *, unsigned long);
-#include "game/Profiler.h"
-#include "sysdolphin/baselib/memory.h"
 
 /* Under the unit's -inline deferred the functions are generated last
  * to first: Printf, Flush, Clear, Free, Init in .text. */
 
-void DbgConsole_Clear(void);
 /* The debug console: a grid of g_dbgConsoleCols x g_dbgConsoleRows
  * characters, drawn with the overlay text by DbgConsole_Flush. Init makes the
  * grid once and blanks it. */

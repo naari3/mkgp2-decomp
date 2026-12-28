@@ -4104,7 +4104,6 @@ const float g_cosineTable[32769] = {
     -1.0f
 };
 
-
 /* Table steps per degree and per radian. */
 #define INDEX_PER_DEGREE (65536.0f / 360.0f)
 #define INDEX_PER_RADIAN ((float)(65536.0 / 6.283185307179586))

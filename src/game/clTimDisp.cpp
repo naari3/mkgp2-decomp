@@ -15,12 +15,9 @@
 #include "game/types/Vec2.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/clTimDisp.h"
-
-extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 #include "game/clFloatCntScheduler.h"
-}
 
 /* The display's resources: the icon in front of the digits (another one in
  * the last six seconds) and the first of the ten digits of each size. */

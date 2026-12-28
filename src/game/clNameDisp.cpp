@@ -24,10 +24,7 @@
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CounterPop.h"
-
-extern "C" {
 #include "game/TextRenderer_Draw.h"
-}
 
 /* Draw shows kanaLabels when isEnglishVersion() returns 0, as it always does
  * on this board (BootDispatcher.cpp). */

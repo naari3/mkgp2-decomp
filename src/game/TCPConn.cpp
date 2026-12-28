@@ -52,7 +52,7 @@ void FreeMediaBuffers() {
     int i;
 
     for (i = 0; i < MEDIA_BUFFERS; i++) {
-        delete[] g_mediaBuffers[i].data;
+        operator delete[](g_mediaBuffers[i].data);
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = 0;
     }

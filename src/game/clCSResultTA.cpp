@@ -9,25 +9,23 @@
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
 #include "game/speed_curves.h"
+#include "game/CSParts.h"
+#include "game/types/clResultTask.h"
+#include "game/types/clCSPartsMsgWindow.h"
+#include "game/types/clCSPartsResultTimeNum.h"
+#include "game/types/clCSPartsResultStage.h"
+#include "game/types/SpritePairOwner.h"
+#include "game/types/clCSResultTA.h"
+#include "game/types/TaEntry.h"
 /* Eight row heights nothing reads (38 apart). */
 static const float sUnusedRowY[8] = { 37.0f, 75.0f, 113.0f, 151.0f, 189.0f, 227.0f, 265.0f, 303.0f };
-#include "game/CSParts.h"
-
-#include "game/types/clResultTask.h"
 
 /* clCSPartsGoal, included without CLYTASK_CLASS_DELETE: this unit's
  * `new` must see no class operator delete, or the constructor's EH cleanup
  * calls a weak clCTaskInterface::operator delete the target does not have. */
 #include "game/types/clCSPartsGoal.h"
 
-#include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsAppearGhost;
-#include "game/types/clCSPartsResultTimeNum.h"
-#include "game/types/clCSPartsResultStage.h"
-
-#include "game/types/SpritePairOwner.h"
-
-#include "game/types/clCSResultTA.h"
 
 struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     clCSPartsAppearGhost() : clCSPartsMsgWindow() {}
@@ -43,8 +41,6 @@ struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     }
     virtual ~clCSPartsAppearGhost();
 };
-
-#include "game/types/TaEntry.h"
 
 inline unsigned char clCSResultTA_Pressed(int mask) {
     return GetInputManager()->GetPlayer(0)->IsPressed(mask);

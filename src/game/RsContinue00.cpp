@@ -37,9 +37,7 @@ extern "C" {
 extern "C" {
 /* "N more coins" / "N00 yen more", by the coin setting. */
 const char *g_continueCreditFormats[2] = { "コインをあと%d枚", "あと%d00円" };
-}
 
-extern "C" {
 #include "game/clMnSetting.h"
 extern const int g_continueTimerStart = g_countdownFrames;
 }
@@ -381,9 +379,7 @@ extern "C" {
 #include "sysdolphin/baselib/state.h"
 #include "game/CardSession.h"
 #include "game/types/teSingleton.h"
-class clRankLog;
 #include "game/types/clMenuInput.h"
-#include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/types/clRankLog.h"
 }

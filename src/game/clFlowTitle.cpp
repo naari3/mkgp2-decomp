@@ -15,22 +15,19 @@ struct InputManager;
 #include "game/types/clMenuInput.h"
 
 #include "game/types/clJobRunner.h"
+#include "game/clGame.h"
+#include "game/CreditMgr.h"
+#include "game/clFlow.h"
+#include "game/types/clFlowTitle.h"
+#include "game/SpriteHandle.h"
 
 extern "C" {
 extern unsigned char g_flowTitleActive;
-#include "game/clGame.h"
-}
 
-extern "C" {
-#include "game/CreditMgr.h"
-#include "game/clFlow.h"
 /* Returns the attract-mode clAttract (clAttract.cpp), a clJobRunner. */
 struct clJobRunner;
 struct clJobRunner *clAttract_Create(void);
 }
-
-#include "game/types/clFlowTitle.h"
-#include "game/SpriteHandle.h"
 
 clFlowTitle::clFlowTitle() {
     g_flowTitleActive = 1;

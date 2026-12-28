@@ -223,28 +223,19 @@ extern "C" {
 
 #include "game/types/operator_new.h"
 
-
-
 clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
-
-
-
 
 extern PopupInfo *g_popupInfoByLang[2];
 #include "game/BootDispatcher.h"
 
 #include "game/PopupInline.h"
 
-
 extern void UiSE_Decide2(void);
-
-
 
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
-
 
 }
 
@@ -327,14 +318,10 @@ class clRankLog;
 
 unsigned char has_title_changed();
 
-
 #include "game/CreditMgr.h"
 #include "game/types/clMenuInput.h"
 
-
-
 extern void UiSE_SelectChange(void);
-
 
 extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
@@ -369,8 +356,6 @@ static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
         s->prompt = 0;
     }
 }
-
-
 
 extern int rand(void);
 
@@ -569,7 +554,6 @@ inline ResultFlakes::ResultFlakes() {
 
 extern "C" {
 
-
 static inline void Slot_ResetPose(ResultKartSlot *k) {
     float s[3][4];
     float r[3][4];
@@ -673,6 +657,5 @@ static inline void Fade_Update(ResultFade *f) {
 }
 
 }
-
 
 #endif

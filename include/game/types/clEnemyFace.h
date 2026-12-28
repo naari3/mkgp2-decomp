@@ -24,10 +24,8 @@ extern "C++" {
 
 #include "game/types/Vec.h"
 
-
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
-
 
 #include "game/types/TireSprite.h"
 
@@ -55,6 +53,5 @@ unsigned char IsRaceStarted(void);
 int GetDisplayBufferIndex(void);
 #include "game/FaceEffect.h"
 }
-
 
 #endif

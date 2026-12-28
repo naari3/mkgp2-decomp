@@ -25,17 +25,20 @@
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
-
+#include "game/SpriteHandle.h"
+#include "game/Debug.h"
+#include "game/speed_curves.h"
+#include "game/unused_zero.h"
+#include "game/types/SpriteBox.h"
+#include "game/types/TextManager.h"
+#include "game/clGame.h"
+#include "game/types/RaceContextSlot.h"
+#include "game/types/clRubStar.h"
 
 extern "C" {
 /* MSL <wchar.h>, which game units do not see. */
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
-#include "game/SpriteHandle.h"
-#include "game/Debug.h"
 }
-
-#include "game/speed_curves.h"
-#include "game/unused_zero.h"
 
 /* Character names (kana, then upper-case romaji), indexed by character id. */
 extern "C" {
@@ -55,14 +58,6 @@ const char *g_alertPanelRomanNames[13] = {
 
 static const Vec2 sOffsets[4] = { { 0.0f, 0.0f }, { -74.0f, -14.0f }, { -54.0f, -10.0f }, { 44.0f, -10.0f } };
 static const Vec2 sBase = { 320.0f, 118.0f };
-
-#include "game/types/SpriteBox.h"
-#include "game/types/TextManager.h"
-#include "game/clGame.h"
-#include "game/types/RaceContextSlot.h"
-
-
-#include "game/types/clRubStar.h"
 
 clRubStar::clRubStar()
     : active(0), hold(0), hidden(1), fader(new clFloatCounter), text(0), kart(0), timer(0), item(-1) {
@@ -93,7 +88,6 @@ clRubStar::~clRubStar() {
         text = 0;
     }
 }
-
 
 /* The "super star" alert is put on hold while the player carries a
  * bump-to-pass item, and comes back when the hold times out (154 frames) or

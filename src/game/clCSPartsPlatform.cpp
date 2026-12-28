@@ -29,6 +29,14 @@
 #include "game/types/clCamera.h"
 
 #include "game/types/LObjList.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/clNormal3D.h"
+#include "game/LUT_Trig.h"
+#include "game/types/mtx_fns.h"
+#include "game/JObjInline.h"
+#include "game/types/FxData.h"
+#include "game/CSParts.h"
+#include "game/types/clCSPartsPlatform.h"
 
 extern "C" {
 const char *g_ceremonyJointNames[6] = {
@@ -60,13 +68,7 @@ HSD_JObj *g_podiumPropJointA;
 HSD_JObj *g_podiumPropJointB;
 int g_podiumPropRefs;
 
-#include "sysdolphin/baselib/jobj.h"
-#include "game/clNormal3D.h"
-#include "game/LUT_Trig.h"
-#include "game/types/mtx_fns.h"
 }
-
-#include "game/JObjInline.h"
 
 static void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
     HSD_JObjCopyMtx(jobj, mtx);
@@ -89,10 +91,6 @@ static void InvWorldScale(HSD_JObj *jobj, Mtx m) {
         PSMTXScale(m, 1.0f / sx, 1.0f / sy, 1.0f / sz);
     }
 }
-
-#include "game/types/FxData.h"
-
-#include "game/CSParts.h"
 
 /* .rodata 0x803608D0..0x80360C70 (TU-owned). The PoseChar ctor addresses the
  * scale table (+0x164), the joint-name format table (+0x2B4) and the two
@@ -191,8 +189,6 @@ struct PoseChar {
     void DrawScaled();
     void Draw();
 };
-
-#include "game/types/clCSPartsPlatform.h"
 
 void clCSPartsPlatform::Start() {
     started = 1;

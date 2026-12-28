@@ -27,8 +27,8 @@ public:
     void ResetPerRound(int slot, int newRound);
     void SetRaceResult(int slot, int result, int score);
     bool GetTitleResult(int *title, int *param, int *name);
-    char *GetTitleNameGlobal();
-    char *GetTitleName(int title, unsigned char count, int unused, int name);
+    const char *GetTitleNameGlobal();
+    const char *GetTitleName(int title, unsigned char count, int unused, int name);
     void FinalizeRaceWithRankSnapshot();
     void FinalizeRacePlayCountThenTitle();
     void HandleRaceResult(int result, int running);

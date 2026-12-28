@@ -36,19 +36,18 @@
 #include "game/BootDispatcher.h"
 #include "game/QuantizeInput.h"
 #include "game/PlayerData_IsUraUnlocked.h"
-#include "game/types/PcbListener.h"
-#include "game/types/PcbListener.h"
 #include "game/types/mem_fns.h"
 #include "game/os_time.h"
 #include "game/types/operator_new.h"
 #include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 #include "game/PlayerDataCard.h"
 #include "game/Profiler.h"
 #include "game/DVDLoad.h"
 #include "game/SpriteHandle.h"
 #include "game/Backup.h"
 #include "game/types/ScopedTimer.h"
+#include "game/types/TextManager.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 
 /* Message 1, what every cabinet sends about itself: the first 0x2C bytes of
@@ -75,9 +74,6 @@ struct PcbBlockMessage {
 struct CardPointers { CardRow *row[LINK_PCBS]; };
 
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
-
-#include "game/types/TextManager.h"
-#include "game/TextRenderer_Draw.h"
 
 extern "C" {
 #include "libc/stdlib.h"

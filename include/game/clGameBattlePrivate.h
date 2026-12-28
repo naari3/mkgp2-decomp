@@ -24,5 +24,4 @@ void SceneFlow_SetPlayDemoActive(unsigned char flag);
 void HSD_FObjForceLinearInterp(int);
 }
 
-
 #endif

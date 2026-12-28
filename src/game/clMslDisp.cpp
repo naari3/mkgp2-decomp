@@ -3,12 +3,10 @@
  * calls Draw in its render pass (KartItem.cpp). */
 #include "game/FlowScene.h"
 #include "game/GameIds.h"
-extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/operator_new.h"
-}
 #include "game/types/clMslDisp.h"
-#include "game/SpriteHandle.h"
+
 #include <dolphin/gx/GXEnum.h>
 
 clMslDisp::clMslDisp() {

@@ -27,30 +27,13 @@
 
 extern "C" {
 #include "game/Debug.h"
-#include "game/types/operator_new.h"
-}
 
-extern "C" {
 clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
 int g_aiLapBonusSet;
-}
 
-extern "C" {
-#include "game/types/GroupBonusRule.h"
-#include "game/types/KartCond.h"
-#include "game/types/DistanceBonusEntry.h"
-#include "game/types/ItemUseProbEntry.h"
-#include "game/types/ItemTargeting.h"
-#include "game/types/RangeEntry.h"
 #include "game/types/PcbLinkSlot.h"
-#include "game/types/ItemSuppressionEntry.h"
-#include "game/types/EnemyStartDash.h"
-#include "game/types/RivalPatternEntry.h"
-#include "game/types/LateralOffsetEntry.h"
-#include "game/types/PathVariantEntry.h"
 #include "game/clGame.h"
-#include "game/types/HitCooldownEntry.h"
 /* The hit cooldown and path rule lookups (0x801DC888): they search tables
  * this file defines, and their counts stand between the other tables'
  * counts. */
@@ -103,20 +86,11 @@ extern int g_rivalPatternCount;
 
 extern int g_lateralOffsetCount;
 extern LateralOffsetEntry g_lateralOffsetTable[];
-}
-
-
-extern "C" {
-
-#include "game/types/EnemyItemListEntry.h"
 
 extern int g_enemyItemListCount;
 extern EnemyItemListEntry g_enemyItemListTable[];
-}
 
-extern "C" {
 #include "game/types/KartTuningEntry.h"
-#include "game/types/ItemList.h"
 
 extern ItemList g_aiItemLists[];
 
@@ -3223,7 +3197,6 @@ ItemList g_aiBattleTaItemList22 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 
 ItemList g_aiBattleTaItemList23 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
 }
 
-
 /* The AI parameter tables (.data 0x804E21B0..0x804E4828): lateral offsets,
  * rival patterns, run chances, item rules, path variants and rules, hit
  * cooldowns and the item lists. Each table's count follows it. */
@@ -4037,7 +4010,6 @@ extern "C" float LateralOffset_GetMagnitude(int rank) {
     }
     return 0.0f;
 }
-
 
 /* The rival-pattern row for a kart of this rank whose rival (a player's kart
  * or a computer kart) is closer than the row's distance; -1 if none. */

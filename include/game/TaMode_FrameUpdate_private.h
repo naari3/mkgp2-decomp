@@ -38,12 +38,9 @@ long long OSGetTime(void);
 
 class clRankLog;
 
-class clScreenEffect;
-
 class clItemBoxManager;
 
 #include "game/QuantizeInput.h"
-
 
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };

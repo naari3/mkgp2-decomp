@@ -282,14 +282,11 @@ typedef clInputInterface InputPlayer;
 #include "game/types/LakituStart.h"
 #include "game/types/CourseEnvironment.h"
 #include "game/types/ChallengeGoalCamera.h"
-#include "game/HudManager.h"
 
 extern "C" {
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern unsigned char g_coinChallengeBonusPending[8];
 #include "game/RaceClock.h"
-extern int g_courseObjectLap;
 
 /* Draw */
 #include "game/clDrawManager.h"
@@ -315,7 +312,6 @@ struct InputManager;
 /* destructor */
 #include "game/BootDispatcher.h"
 #include "game/CoinSystem.h"
-#include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
@@ -323,13 +319,11 @@ struct InputManager;
 /* constructor */
 #include "sound/SoundChannels.h"
 #include "game/ItemObjectManager.h"
-#include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
 #include "sysdolphin/baselib/lobj.h"
 #include "game/PreloadEffectResources.h"
 #include "game/RaceSoundInline.h"
 
-#include "game/CoinSystem.h"
 }
 
 /* Construction views: the kart and the scene are built in place by their
@@ -477,7 +471,6 @@ clCGameYI::~clCGameYI() {
     clRom_PurgeAll();
     teSingleton<clDrawManager>::DeleteInstance();
 }
-
 
 inline void CoinIcons::SetIcons(int shown) {
     if (shown > 99) shown = 99;

@@ -33,7 +33,6 @@ typedef struct HSD_VtxDescList {
 
 /* JOBJ_* flags: game/types/HSD_JObj.h */
 
-
 /* The channel object itself: class GXChannel, game/types/GXChannel.h. */
 
 #define POBJ_CULLFRONT (1 << 14)
@@ -47,6 +46,5 @@ void HSD_MObjSetCurrent(HSD_MObj *mobj);
 void HSD_MObjSetup(HSD_MObj *mobj, u32 renderMode);
 void HSD_StateSetCullMode(GXCullMode mode);
 }
-
 
 #endif

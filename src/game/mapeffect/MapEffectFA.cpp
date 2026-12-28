@@ -7,8 +7,29 @@
 #include "game/types/clCamera.h"
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
-#include "game/MapEffectFAPrivate.h"
 #include "game/types/math_fns.h"
+#include "game/speed_curves.h"
+#include "game/clNormal3D.h"
+#include "game/types/operator_new.h"
+#include "game/clGame.h"
+#include "game/RaceSound.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/JObjInline.h"
+#include "game/mapobject/mapobject.h"
+#include "game/types/MapEffectFA.h"
+#include "game/types/MapEffectDef.h"
+
+/* MapEffectFA.cpp's data (the Kamek model shared by all of them, the spell
+ * models and their files) and what the unit includes. */
+
+extern "C" {
+extern int g_mapEffectFARefCount;
+extern clNormal3D *g_mapEffectFASharedModel;
+extern HSD_JObj *g_mapEffectFASharedJoint;
+extern clNormal3D *g_mapEffectFAModels[3];
+extern const char *g_magicEffectFiles[3];
+extern unsigned char g_mobjBufferMode1[];
+}
 
 /* The model and joint the effects share, and how many effects use them. */
 extern "C" {
@@ -16,7 +37,6 @@ clNormal3D *g_mapEffectFASharedModel;
 HSD_JObj *g_mapEffectFASharedJoint;
 int g_mapEffectFARefCount;
 }
-#include "game/speed_curves.h"
 extern "C" const char *g_magicEffectFiles[3] = { "magic_stick.dat", "magic_pink.dat", "magic_white.dat" };
 extern "C" clNormal3D *g_mapEffectFAModels[3] = { 0, 0, 0 };
 /* Animation keys of the magic effects: type 0 waits, 1 tweens to (x, scale, y)
@@ -119,11 +139,6 @@ MapEffectFA::MapEffectFA() {
     soundPlayed = 0;
 }
 
-extern "C" {
-#include "game/clNormal3D.h"
-#include "game/types/operator_new.h"
-}
-
 static void Release(void) {
     int i;
     if (g_mapEffectFASharedModel != 0) {
@@ -146,8 +161,6 @@ MapEffectFA::~MapEffectFA() {
 
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
-#include "game/clGame.h"
-#include "game/RaceSound.h"
 
 /* Kamek fades in over 30 frames once active, casts (phase 161 to 240,
  * setting released at 210) and fades out over 50 frames, always turned
@@ -261,12 +274,8 @@ void MapEffectFA::Update() {
         }
     }
 }
-}
 
-extern "C" {
-#include "sysdolphin/baselib/jobj.h"
 }
-#include "game/JObjInline.h"
 
 void MapEffectFA::Draw() {
     if (this->state == STATE_IDLE) {

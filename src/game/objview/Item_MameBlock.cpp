@@ -11,6 +11,21 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/DrawEffect.h"
+#include "game/KartItem.h"
+#include "game/Item.h"
+#include "game/ItemAlias.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemObjectManager.h"
+#include "game/ItemStateInline.h"
+#include "game/clGame.h"
+#include "game/ItemHitInline.h"
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
 const float kMameBlockCharacterLift[12] = {
@@ -20,25 +35,8 @@ const float kMameBlockCharacterLift[12] = {
 Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
 struct KartDriver;
-#include "game/KartItem.h"
-#include "game/Item.h"
-#include "game/ItemAlias.h"
-#include "game/DrawEffectItemFx.h"
-#include "game/DrawEffectSpawn.h"
-#include "game/SoundMgr_SE.h"
-
-#include "game/ItemObjectManager.h"
-#include "game/ItemStateInline.h"
-
-#include "game/clGame.h"
-#include "game/ItemHitInline.h"
 
 float g_mameBlockHeldScale = 2.0f;
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
 struct SpriteSlot;
 
 static void Drop(ItemObject *self, ItemWorkCommon *state);

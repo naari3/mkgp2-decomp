@@ -4,12 +4,9 @@
 
 #include "game/types/Vec.h"
 #include "game/mapeffect/clItemboxCheck.h"
-
-extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
-}
 
 clItemboxCheck *g_itemboxCheck;
 

@@ -1,4 +1,3 @@
-#include "game/DNStartCameraPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
 #include "game/types/math_fns.h"
@@ -6,6 +5,38 @@
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
 #include "game/MtxTranslationInline.h"
+#include "sysdolphin/baselib/debug.h"
+#include "game/miyazakishare/DListUtil.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/Vec.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/GXChannel.h"
+#include "game/types/FlashPoint.h"
+#include "game/types/clDNStartCamera.h"
+#include "game/types/mtx_fns.h"
+#include "game/KartItem.h"
+#include "game/JObjInline.h"
+#include "game/clGame.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "libc/stdio.h"
+
+/*
+ * 0x8022929C..0x80229998: clDNStartCamera (Dino Dino Jungle start-line
+ * cameramen). Ten cameramen turn to face the player while the player is in
+ * the start area, and six of them fire flashes (the clDNFlash FlashPart
+ * helpers) at random intervals. The TU owns .rodata 0x803D08F0..0x803D0DB0,
+ * addressed off one hoisted base.
+ */
+
+struct KartDriver;
+
+extern "C" {
+int rand(void);
+}
+
+extern const float g_dnStartCameraArea[4];
+
 extern const float g_dnStartCameraArea[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
 
 /* Deferred code generation: the definitions below are in reverse address

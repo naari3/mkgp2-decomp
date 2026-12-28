@@ -3,11 +3,9 @@
 #include "game/types/PcbLinkSlot.h"
 #include "triforce/acsocket.h"
 #include "game/Backup.h"
-extern "C" {
 #include "game/TCPConn.h"
 #include "game/types/PcbListener.h"
 #include "game/types/mem_fns.h"
-}
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
 

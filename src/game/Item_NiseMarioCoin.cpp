@@ -25,8 +25,6 @@
 #include "game/ItemSpriteInline.h"
 #include "game/types/math_fns.h"
 #include "game/ItemTicks.h"
-#ifdef __MWERKS__
-#endif
 
 /* Item_NiseMarioCoin_FloatSine: state tick of a floating item that bobs up
  * and down on a sine wave, spins slowly, and leaves the tracking state on a

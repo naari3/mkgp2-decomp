@@ -2,7 +2,6 @@
 #define GAME_TYPES_WARPZONE_H
 
 #include "game/types/Vec3c.h"
-#include "game/types/Vec3c.h"
 
 /* One warp/dash zone (0x50): its course node, the four edge vectors between
  * the node's corners, the plane normal and the exit direction. */
@@ -20,7 +19,6 @@ struct WarpZone {
     bool WarpZone_Contains(const Vec3c &p) const;
     float PlaneDistance(float x, float y, float z) const;
 };
-
 
 inline WarpZone::~WarpZone() {}
 

@@ -18,18 +18,42 @@
 #include "game/types/PcbLinkSlot.h"
 #include "game/CardRwResult.h"
 #include "game/clTestMode.h"
-extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/DebugCardNames.h"
+#include "game/types/NamCamCapture.h"
+#include "game/speed_curves.h"
+#include "game/clsound/ClSound.h"
+#include "game/DisplayContext.h"
+#include "game/types/clInputInterface.h"
+#include "game/InputMgr.h"
+#include "game/Backup.h"
+#include "game/BootDispatcher.h"
+#include "game/types/operator_new.h"
+#include "game/WrapInRange.h"
+#include "game/CardSave_Tick.h"
+#include "game/Sci2Card.h"
+#include "game/Sci2Card_Status.h"
+#include "game/clGame.h"
+#include "game/types/clAdjustment.h"
+#include "game/SpriteHandle.h"
+#include "game/NamCam.h"
+#include "game/JvsInput.h"
+#include "game/types/clInputJAMMA.h"
+#include "game/PCBCheck.h"
+#include "game/types/clJobRunner.h"
+#include "game/TCPConn.h"
+#include "game/CreditMgr.h"
+#include "game/types/DisplayContext.h"
+#include "game/types/Sprite.h"
+#include "game/types/clTestMode.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+extern "C" {
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
 /* Option labels of the card-create debug page (.sdata). */
-}
-#include "game/types/NamCamCapture.h"
-#include "game/speed_curves.h"
-extern "C" {
-/* The "WINS" figure the card debug page shows for each rank. */
 
+/* The "WINS" figure the card debug page shows for each rank. */
 
 struct TestMenuLine g_gameTestItems[16] = {
     {3, 1, "               GAME TEST        "},
@@ -828,17 +852,9 @@ CardFlowStep g_renewSteps[16] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
-}
 
-
-#include "game/clsound/ClSound.h"
-
-extern "C" {
-#include "game/DisplayContext.h"
 /* Defined below, after the pages that call it. */
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned char retry, unsigned char recover);
-}
-extern "C" {
 
 /* The card R/W status line that ten card pages print (defined below,
  * behind the pages; see the mark there). */
@@ -884,22 +900,16 @@ int UI_PageDispatcher(TestPage *self, int phase);
 
 }
 
-#include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 extern "C"{
 struct InputManager;
-#include "game/InputMgr.h"
 }
 #include <dolphin/os.h>
 extern "C"{
 
-#include "game/Backup.h"
-#include "game/BootDispatcher.h"
 }
 
-
 extern "C"{
-
 
 inline void TestPage::DrawMenu(TestMenuLine *items) {
     int selected = cursor + 11;
@@ -927,9 +937,7 @@ inline void TestPage::DrawHMS(int y, unsigned int secs) {
     DrawText(text, 0x1A4, y, 7, 1.0f, "%04dh%02dm%02ds", secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
-
 typedef long long OSTime;
-
 
 /* CardCreateState::phase. */
 enum CardCreatePhase {
@@ -952,12 +960,7 @@ struct CardCreateState {
 };
 extern "C"{
 
-#include "game/types/operator_new.h"
-#include "game/WrapInRange.h"
-
-#include "game/CardSave_Tick.h"
 }
-
 
 struct RenewCount {
     unsigned char remaining;
@@ -965,9 +968,6 @@ struct RenewCount {
 };
 extern "C"{
 
-
-#include "game/Sci2Card.h"
-#include "game/Sci2Card_Status.h"
 }
 /* the error code of the card unit, for the card test and renew pages */
 static int CardRW_CheckError()
@@ -1007,16 +1007,12 @@ inline unsigned char TestPage::HasFatalError() {
     return 0;
 }
 
-
 inline BackupData *TestPage::GetBackup() {
     return data;
 }
 
-
 extern "C"{
 
-
-#include "game/clGame.h"
 }
 /* Starts the card data transfer at step st and returns st, or the card
  * reader's current error in its place. */
@@ -1056,7 +1052,6 @@ inline void TestPage::DrawItems(int sel) {
     }
 }
 
-
 inline void TestPage::DrawCardDataCheckItems() {
     int i;
     int sel = sub + 3;
@@ -1075,19 +1070,15 @@ extern int g_printFontSent;
 
 }
 
-#include "game/types/clAdjustment.h"
 extern "C"{
 
-#include "game/SpriteHandle.h"
 }
-
 
 /* The camera test edits BackupData::panel.namCamOffsetY ("V POSITION", -12..12,
  * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
 
 extern Sprite *g_testModeSprite;
-#include "game/NamCam.h"
 }
 extern "C"{
 Sprite *g_testModeSprite;
@@ -1103,13 +1094,6 @@ static void DestroyImage(void)
     }
 }
 
-
-#include "game/JvsInput.h"
-
-
-#include "game/types/clInputJAMMA.h"
-
-
 extern "C"{
 
 extern int g_bootCountdownFrames;
@@ -1122,16 +1106,12 @@ static unsigned char CameraCheck_IsReady(void)
     return 0;
 }
 
-
 extern "C"{
 
-#include "game/PCBCheck.h"
 }
 typedef struct TestPage TestPage;
 
-
 extern "C"{
-
 
 /* Draws a page's menu rows with the cursor row blinking; row 6 is greyed
  * (colour 8) while the card reader is off or not fitted. */
@@ -1154,21 +1134,12 @@ inline void TestPage::DrawStandardItems(TestMenuLine *items) {
 }
 }
 
-#include "game/types/clJobRunner.h"
 extern "C"{
-#include "game/TCPConn.h"
 /* triforce/amjvs.h returns unsigned char; the code here uses the whole
  * register (no clrlwi before the test). */
 extern unsigned int AmJvs_GetBaseStatus(void);
 void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h, which needs <memory>, declares it too */
 }
-#include "game/CreditMgr.h"
-#include "game/types/DisplayContext.h"
-#include "game/types/Sprite.h"
-#include "game/types/clTestMode.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-
 
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner". */
 
@@ -1350,7 +1321,6 @@ static void NextItemButtonColor(TestPage *self) {
 }
 extern "C" {
 
-
 /* The game settings page of region 0 (JPN). */
 int GameSetting_Page(TestPage *self, int phase, int startCursor)
 {
@@ -1496,7 +1466,6 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-
 
 /* The game settings page of region 1 (ENG(A)); UI_PageDispatcher picks
  * the page by BackupData::options.region. */
@@ -1670,7 +1639,6 @@ int GameSetting_Page_EngA(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
-
 /* The game settings page of region 2 (ENG). */
 int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
 {
@@ -1792,7 +1760,6 @@ int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
 }
 }
 
-
 /* The test pages take the line to open on (startCursor, -1 for the page's
  * default); most ignore it. */
 extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
@@ -1838,7 +1805,6 @@ extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-
 
 /* Test mode: wheel and pedal calibration. It first lets the steering board
  * centre the wheel ("HANDLE INITIALIZE WAIT", BeginTimedNeutral and
@@ -2076,7 +2042,6 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
-
 /* Test mode: the camera picture. Until the cabinet number is on the
  * outputs it shows "CAMERA IP INITIALIZE WAIT"; then it starts a capture
  * and draws each new image, ITEM switches between MIRROR (live) and PHOTO
@@ -2263,7 +2228,6 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
-
 /* Test mode: the monitor test menu; TEST shows the chosen pattern
  * (clAdjustment) until TEST again, the last entry goes back. */
 extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
@@ -2312,7 +2276,6 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-
 
 /* Test mode: the sound page. TEST steps the GAME and ATTRACT volumes
  * (0..15, the defaults 12 and 8 drawn green) and saves on EXIT. REQUEST:
@@ -3014,7 +2977,6 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
-
 /* Card test: reads a card, writes its data back and prints its face again (g_cardTransferSteps). */
 extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 {
@@ -3559,7 +3521,6 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
-
 /* Card test (debug): makes a card with the chosen character, classes,
  * flags, rank and coins (PlayerData::Construct), then saves and writes it
  * (enum CardCreatePhase). */
@@ -3704,7 +3665,6 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
-
 /* Test mode: whether buying and renewing a card are free (freeCard.buy, freeCard.renew). */
 extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
 {
@@ -3762,7 +3722,6 @@ extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-
 
 /* Test mode: the closing time of each weekday (schedule.day, hour 0 =
  * OFF, 1..24, minutes in steps of 15), shown with the window of 10 minutes
@@ -3869,7 +3828,6 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-
 
 /* Bookkeeping, page 1: operating time, plays, coins and service credits. TEST on NEXT goes to the card
  * page, on EXIT to the top menu; the other bookkeeping pages follow in turn
@@ -3988,7 +3946,6 @@ int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
     return 1;
 }
 }
-
 
 /* Bookkeeping: Grand Prix plays, the share with a card, and the all-cups
  * results by class (see OperationTime_Page). */
@@ -4131,7 +4088,6 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 }
 }
 
-
 /* Bookkeeping: time trial plays and their share by course (see OperationTime_Page). */
 extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 {
@@ -4268,8 +4224,6 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-}
-extern "C" {
 
 /* Bookkeeping: each character's share of plays without a card and of new
  * cards (see OperationTime_Page). */
@@ -4346,7 +4300,6 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
     return 1;
 }
 }
-
 
 /* Test mode: clears the high scores, the bookkeeping or the whole backup
  * after a NO / YES question (sub 1 NO, 2 YES, then COMPLETE! shown for
@@ -4488,7 +4441,6 @@ extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startC
     return 1;
 }
 
-
 /* The dispatcher calls this page like the others, so it has more than the 30
  * statements up to which the unit's automatic inlining expands a function;
  * with the date's fields read in the DrawText call it has 22. */
@@ -4538,7 +4490,6 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-
 
 /* Runs the test mode page self->next (enum TestPage) for this phase; the
  * game options page has a version for each region. 0 for an unknown page. */
@@ -4662,7 +4613,6 @@ void CardRwStatus_Draw(TestPage *self, int status1, int status2, int status3)
     DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", status1, status2, status3);
 }
 extern "C" {
-
 
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
                                   unsigned char retry, unsigned char recover)

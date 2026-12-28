@@ -32,7 +32,6 @@
 #include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/random.h"
 #include "game/StrPcbDevice.h"
-#include "game/types/math_fns.h"
 #include "game/Mtx4x4_TransposeTo4x3.h"
 
 extern "C" clItemBoxStep g_itemBoxStepTable[4];
@@ -178,8 +177,6 @@ int clItemBox::Tick() {
 /* Draw an item box: through the debris responder in channel 2, otherwise
  * as the shared box model placed, spun and faded per box, when it is on
  * screen and in front of the camera. */
-extern "C" {
-}
 
 inline void clItemBox::DrawModel() {
     g_itemBoxModel->SetColorAlphaOnly(this->scale, 0);
@@ -268,7 +265,6 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 }
 
 /* Step functions, debris burst and its responder (0x8005D954..0x8005EA94). */
-
 
 bool clItemBox::IsPickedUp() {
     return this->state == ITEMBOX_GONE;

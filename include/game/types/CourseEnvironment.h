@@ -3,7 +3,7 @@
 
 /* The loaded course: models, collision, zones, shadows and effects (0x37C
  * bytes, CourseEnvironment.cpp). The tables the fields point at
- * (CourseObject, CourseZone, ZoneObject) are in CourseEnvironmentPrivate.h. */
+ * (CourseObject, CourseZone, ZoneObject) are in CourseEnvironment.cpp. */
 #include "game/types/Vec.h"
 struct HSD_JObj;
 struct clNormal3D;

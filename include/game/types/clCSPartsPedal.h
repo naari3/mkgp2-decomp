@@ -8,7 +8,6 @@
  * of its string pool. */
 #include "game/types/clCSPartsInerface.h"
 
-
 static inline void DrawPartSprite(clCSPartsInerface *p, int id, float a) {
     Draw2D_SpriteRGBA(p->obj, p->x, p->y, 1.0f, 1.0f, 1.0f, a, id, 0);
 }

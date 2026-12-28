@@ -17,12 +17,9 @@
 
 #include "game/DrawEffectHitFx.h"
 
-#include "game/DrawEffectPool.h"
-
 #include "game/ItemObjectManager.h"
 
 #include "game/types/VfxSlot.h"
-#include "game/ItemObjectManager.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/types/SpriteSlot.h"

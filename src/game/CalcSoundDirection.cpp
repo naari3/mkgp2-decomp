@@ -7,6 +7,12 @@
 #include "game/types/PathEntry.h"
 
 #include "game/types/PathCursor.h"
+#include "game/KartItem.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/math_fns.h"
+#include "game/types/operator_new.h"
+#include "game/clGame.h"
+#include "game/clRom.h"
 
 int g_autoDriveLookahead = 6;
 int g_autoDriveLastSegment = -1;
@@ -15,20 +21,14 @@ Waypoint *g_autoDriveTarget;    /* .sbss 0x806D10E4 */
 int *g_autoDrivePath;              /* .sbss 0x806D10E8 */
 int *g_autoDrivePathCopy;          /* .sbss 0x806D10EC: the same pointer again */
 #include "game/PathManager.h"
-#include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/math_fns.h"
-#include "game/types/operator_new.h"
-#include "game/clGame.h"
-#include "game/clRom.h"
 
 /* Load the course auto drive path and count its leading empty 16-byte entries;
  * without a file the pointers are cleared. Resets the lookahead state. */
 void AutoDrivePath_Load(void) {
-    char *path;
+    const char *path;
     int *p;
 
-    path = (char *)GetCourseAutoDrivePath();
+    path = GetCourseAutoDrivePath();
     if (path != 0) {
         g_autoDrivePath = (int *)DVDFile_LoadSync(path);
         g_autoDrivePathCopy = g_autoDrivePath;

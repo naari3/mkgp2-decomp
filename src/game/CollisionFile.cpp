@@ -37,9 +37,6 @@ int g_collisionFileCount;
 #include "game/DVDLoad.h"
 #include "game/CollisionFile_FixupPointers.h"
 
-}
-
-extern "C" {
 #include "game/types/operator_new.h"
 
 }
@@ -66,9 +63,9 @@ inline void CollisionFile::Free() {
 }
 
 /* Reads the file at `path`; `file` is closed by the caller. */
-inline void CollisionFile::Load(const char *path, CollisionDVDFileInfo *file) {
+inline void CollisionFile::Load(const char *path, DVDFileInfo *file) {
     if (DVDOpen(path, file)) {
-        u32 length = (file->length + 31) & ~31;
+        unsigned long length = (file->length + 31) & ~31;
         if (data) {
             OSFreeToHeap(__OSCurrHeap, data);
             data = 0;
@@ -77,7 +74,7 @@ inline void CollisionFile::Load(const char *path, CollisionDVDFileInfo *file) {
             data = OSAllocFromHeap(__OSCurrHeap, length);
             size = length;
         }
-        u32 last = file->startAddr + file->length - 1;
+        unsigned long last = file->startAddr + file->length - 1;
         DVDLoad_WaitIfSamePage(file->startAddr);
         int result = DVDReadPrio(file, data, length, 0, 2);
         DVDLoad_RecordOpStart(last);
@@ -91,7 +88,7 @@ inline void CollisionFile::Load(const char *path, CollisionDVDFileInfo *file) {
 }
 
 CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) {
-    CollisionDVDFileInfo file;
+    DVDFileInfo file;
     g_collisionFileCount = g_collisionFileNames->CountCollisionTypes();
     Load(path, &file);
     while (!DVDClose(&file)) {}

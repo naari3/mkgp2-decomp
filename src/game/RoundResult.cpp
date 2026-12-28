@@ -9,6 +9,7 @@
 #include "game/RoundResult.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
+#include "game/PlayerDataCard.h"
 extern "C" {
 unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one RoundResult */
 #include "game/RaceClock.h"
@@ -16,7 +17,6 @@ unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
 #include "game/PlayerData_IsUraUnlocked.h"
-unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int ura);
 }
 
 #define ROUNDRESULT_IMPL

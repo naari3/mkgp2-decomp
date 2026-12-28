@@ -17,9 +17,6 @@
 #include "game/PathCursor.h"
 #include "game/types/math_fns.h"
 #include "game/types/Vec3c.h"
-extern "C" {
-
-} /* extern "C" */
 
 /* ---- RaceContextSlot ---- */
 

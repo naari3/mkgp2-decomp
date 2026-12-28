@@ -11,9 +11,7 @@
 /* FlowScene.h sees the TextManager destructor out of line; the stack
  * TextManager in Update emits it. */
 #include "game/GlyphTable.h"
-extern "C" {
 #include "libc/string.h"
-}
 
 /* Title position, and the per-character scale and spacing of the title name
  * (index isEnglishVersion()). */

@@ -18,7 +18,6 @@
 #include "game/KartItem.h"
 #include "game/DrawEffectPool.h"
 extern "C" {
-
 const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
 const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 struct DrawEffect;

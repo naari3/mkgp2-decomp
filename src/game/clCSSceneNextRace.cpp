@@ -22,24 +22,31 @@
 #include "game/CSParts.h"
 #include "game/DemoKartScene.h"
 #include "game/singleton.h"
-#include "game/clCSSceneNextRacePrivate.h"
 
 #include "game/speed_curves.h"
-
-#include "game/types/clMenuInput.h"
-
-extern "C" {
-class clRankLog;
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
 #include "game/RankLog.h"
-}
+#include "game/BootDispatcher.h"
+#include "game/types/RoundResult.h"
+#include "game/CardReward.h"
+#include "game/CourseTables.h"
+#include "game/misc3d/Draw2D.h"
+#include "game/types/BackupData.h"
+#include "game/ItemTables.h"
+#include "game/types/ItemClassColor.h"
+#include "game/GetLangText.h"
+#include "game/SpriteHandle.h"
 
+/* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
+
+extern "C" {
+class clRankLog;
+}
 
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
 #include "game/types/clCSPartsYNWindow.h"
-class clRankLog;
 
 struct clCSPartsYNWindowNR;
 static unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
@@ -201,14 +208,6 @@ struct clCSSceneNextRace : clSceneInterface {
     int item;
     clCSSceneNextRace();
 };
-extern "C" {
-void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
-}
-extern "C" {
-#include "game/BootDispatcher.h"
-#include "game/types/RoundResult.h"
-#include "game/CardReward.h"
-}
 
 extern "C" struct clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }
 inline clCSSceneNextRace::clCSSceneNextRace() {

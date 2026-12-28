@@ -22,9 +22,7 @@
 #include "game/types/clShadow.h"
 #include "game/types/KartDriver.h"
 
-
 #include "game/types/PathManager.h"
-
 
 #include "game/types/clCamera.h"
 
@@ -68,7 +66,6 @@ extern "C" {
 #include "game/HitMessageOverlay.h"
 
 extern "C" {
-
 /* Laps, time limit and lap bonus by cup, cc class and round length
  * (normal, long) (.data). */
 RaceParams kRaceParamsTable[8][3][2] = {
@@ -169,7 +166,6 @@ struct InputManager;
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 
-
 #include "game/CoinSystem.h"
 
 #include "game/types/clDrawManager.h"
@@ -185,7 +181,6 @@ class clLineManager;
 #include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-class clRankLog;
 class clScreenEffect;
 class clItemBoxManager;
 class clDrawManager;

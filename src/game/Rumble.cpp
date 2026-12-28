@@ -7,14 +7,14 @@
 #include "game/StrPcbDevice.h"
 #include "game/types/clButtonLamp.h"
 #include "game/Rumble.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 RumbleState *g_rumble;
-#include "game/types/operator_new.h"
 }
 
 inline void RumbleState::operator delete(void *p) {
-    delete p;
+    ::operator delete(p);
 }
 
 /* Sends the two outputs to the lamps: through the JVS button lamps, or as

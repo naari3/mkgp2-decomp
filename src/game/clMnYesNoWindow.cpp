@@ -12,6 +12,7 @@
 #include "game/CreditMgr.h"
 #include "game/clMnPopup.h"
 #include "game/clMnYesNoWindow.h"
+#include "game/Debug.h"
 /* clMnCdAllow's start position, and the x / y offsets of the two button
  * sprites (RES_SEL3_SHADOW, then RES_SEL3_WINDOW): named objects, the head of the .sdata2 pool
  * (0x806DAAF8..0x806DAB10). */
@@ -48,9 +49,6 @@ inline void clMnTaskManager::SpawnSpark(int id, int layer, float x, float y, uns
  * Selector sparkle and right-hand button drawing (0x802052E0..0x80205DCC).
  */
 
-extern "C" {
-}
-
 inline float clMnYesNoInterface::ButtonX(float offset) const {
     return scaleX * offset + (x + slideX);
 }
@@ -66,7 +64,6 @@ inline void clMnYesNoInterface::PlaceButton(ResCtrl &c, unsigned int col, float 
     float py = ButtonY(oy);
     c.Show(px, py, 1.0f);
 }
-
 
 inline float clMnYesNoInterface::SpriteX(float offset) const {
     return offset * scaleX + (x + slideX);
@@ -144,7 +141,6 @@ inline void clMnSelYes::DrawBackground() {
  */
 
 extern "C" {
-#include "game/Debug.h"
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
 
 }

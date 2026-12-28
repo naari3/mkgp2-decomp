@@ -8,5 +8,4 @@ struct SceneModel;
 
 struct LObjList;
 
-
 #endif /* GAME_LOBJLIST_H */

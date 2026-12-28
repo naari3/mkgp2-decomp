@@ -61,7 +61,6 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 extern "C" {
 
 struct clJobRunner;

@@ -11,7 +11,6 @@ extern "C" {
 
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 
-
 }
 
 #endif /* GAME_CLLINEMANAGER_H */

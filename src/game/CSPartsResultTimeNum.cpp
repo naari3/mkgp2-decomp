@@ -7,6 +7,7 @@
 #include "game/types/CSAnimKey.h"
 
 #include "game/CSParts.h"
+#include "game/types/clCSPartsResultTimeNum.h"
 
 static const CSAnimKey kTimeNumShowKeys[1] = {
     { CSANIM_HOLD, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f }
@@ -18,8 +19,6 @@ static const CSAnimKey kTimeNumBlinkKeys[4] = {
     { CSANIM_TWEEN, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.8f },
     { CSANIM_GOTO, 0, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
-
-#include "game/types/clCSPartsResultTimeNum.h"
 
 clCSPartsResultTimeNum::clCSPartsResultTimeNum(int res) {
     PreloadResource(res);

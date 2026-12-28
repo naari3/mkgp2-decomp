@@ -13,6 +13,20 @@
 #include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clCSSceneCardBrowse.h"
+#include "game/types/clInputInterface.h"
+#include "game/clMnBackTask.h"
+#include "game/SpriteHandle.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/InputMgr.h"
+#include "game/clsound/ClSound.h"
+#include "game/UISeHelpers.h"
+#include "game/GetLangText.h"
+#include "game/ItemTables.h"
+#include "game/types/ItemClassColor.h"
+#include "game/CourseTables.h"
+#include "game/RankLog.h"
+#include "game/InputButtons.h"
+#include "game/types/teSingleton.h"
 
 extern "C" struct clSceneInterface *clCSSceneCardBrowse_Create(void) {
     return new clCSSceneCardBrowse;
@@ -20,39 +34,18 @@ extern "C" struct clSceneInterface *clCSSceneCardBrowse_Create(void) {
 
 /* Shared small-data constants used by the scene helpers. */
 
-
-#include "game/types/clMenuInput.h"
-
-#include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-
-#include "game/clMnBackTask.h"
 extern "C" {
-#include "game/SpriteHandle.h"
-#include "sysdolphin/baselib/state.h"
 struct InputManager;
-#include "game/InputMgr.h"
 /* clGame.cpp's; clGame.h fails the host build of this unit (linkage) */
-void SetSyncTarget(int id);
-#include "game/clsound/ClSound.h"
-#include "game/UISeHelpers.h"
-#include "game/GetLangText.h"
-#include "game/ItemTables.h"
-#include "game/types/ItemClassColor.h"
-#include "game/CourseTables.h"
-#include "game/PreviewModel.h"
 class clRankLog;
-#include "game/RankLog.h"
 
 }
 
 /* The TU .rodata 0x803678D8..0x80367F68: shared curve, color and layout
  * tables, followed by the scene text pool. */
 #include "game/speed_curves.h"
-#include "game/InputButtons.h"
-#include "game/types/teSingleton.h"
-class clRankLog;
 
 /* RGB colours, three words each. */
 #include "game/shared_param_table.h"
@@ -117,15 +110,6 @@ static unsigned int Item_NameSprite(int n) {
 }
 
 struct OptionDrawPoint { float x, y; };
-
-extern "C" {
-
-}
-
-extern "C" {
-clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
-
-}
 
 /* A count's hundreds, tens and ones. */
 static void SplitDigits3(signed char *digits, const unsigned short &count) {

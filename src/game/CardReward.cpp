@@ -2,11 +2,64 @@
  * a race or a character's card earns (CardReward_Pick, _PickForCharacter,
  * _RollRandomItem, CardSnapshot_ResolveCommonItems), and the last pick
  * (CardReward_GetPicked, _GetItem). */
-#include "game/CardRewardPickersPrivate.h"
 #include "game/PlayerDataCard.h"
 #include "game/CardTrack.h"
 #include "game/GameIds.h"
+#include "game/types/PlayerData.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/PlayerData.h"
+#include "game/Rand.h"
+#include "game/WrapInRange.h"
+#include "game/CardReward.h"
+#include "game/clGame.h"
 
+/*
+ * game/CardReward.cpp (0x80209330..0x80209FA4): the card reward item
+ * pickers, which pick an item the player does not own yet in a shuffled
+ * order, and the reward tables they read.
+ */
+
+/* One reward table: g_rewardItemLists[0] for rounds 0..3, [1] for 4..7. */
+struct RewardItemList {
+    const int *items;
+    int count;
+};
+
+extern "C" {
+extern RewardItemList g_rewardItemLists[2];
+
+extern int g_cardRewardItem;
+
+extern int g_cardRewardPicked;
+extern int g_cardRewardCharaItems[65];
+extern int g_cardRewardCommonItems;
+extern int g_cardRewardRandomItem;
+}
+
+static inline bool CardOK() {
+    if (IsCardPlayAvailable()) {
+        return true;
+    }
+    return false;
+}
+
+/* Fills out[0..n) with tbl[0..n) in a random order. */
+static inline void Shuffle(int *out, const int *tbl, int n) {
+    bool *used = new bool[n];
+    for (int i = 0; i < n; i++) {
+        out[i] = -1;
+        used[i] = 0;
+    }
+    for (int i = 0; i < n; i++) {
+        int r = Rand15() % n;
+        while (used[r] == 1) {
+            r = WrapInRange(r + 1, 0, n - 1);
+        }
+        used[r] = 1;
+        out[i] = tbl[r];
+    }
+    delete[] used;
+}
 
 extern "C" int g_cardRewardRoundItems[32];
 

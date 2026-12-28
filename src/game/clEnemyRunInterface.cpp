@@ -26,19 +26,14 @@
 #include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/types/clObjCollChecker.h"
-#include "game/PhysicsGroundPrivate.h"
 #include "game/types/Vec.h"
-#include "game/PhysicsCollisionPrivate.h"
 #include "game/types/AIPairRecord.h"
 #include "game/types/PathEntry.h"
 #include "game/types/PathCursor.h"
 #include <stddef.h>
-#include "game/GroundedMovementPrivate.h"
 #include "game/singleton.h"
-#include "game/SmoothingPrivate.h"
 #include "game/types/math_fns.h"
 
-#include "game/EnemyRunInitPrivate.h"
 #include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 #include "game/clEnemyParam.h"
@@ -50,6 +45,17 @@
  * or more of them address them off one section base. */
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"
+#include "game/types/Vec3c.h"
+#include "game/types/Matrix44.h"
+#include "game/Terrain.h"
+#include "game/FlowScene.h"
+
+extern "C" {
+double cos(double);
+double sin(double);
+void QuadFrame_FromPackedCorners(float *, float *, float *);
+void Mtx34_Orthonormalize(float (*m)[4]);
+}
 
 /* The free functions of this TU that call each other, with their real
  * parameter types, and the path helpers that two parts read through
@@ -57,9 +63,7 @@
 extern "C" {
 #include "game/PathCursor.h"
 #include "game/MathInline.h"
-}
 
-extern "C" {
 /* A call keeps these seven initialised at startup (__sinit) instead of
  * constant data, and their values in the unit's float pool. */
 static float Tuned(float v) { return v; }
@@ -223,7 +227,6 @@ void clEnemyRunInterface::UpdateSmoothing() {
 extern "C" {
 #include "game/ThinkBoxCreate.h"
 #include "game/clLineManager.h"
-#include "game/PathCursor.h"
 #include "game/EnemyParamAux.h"
 }
 
@@ -555,7 +558,6 @@ void clEnemyRunInterface::GroundedMovement() {
 
 /* 0x801EE7F0..0x801EECD8 */
 extern "C" {
-#include "game/ThinkBoxCreate.h"
 #include "game/PathManager.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/PathManager.h"
@@ -1117,7 +1119,6 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 
 /* 0x801ECB04..0x801ECB88 */
 extern "C" {
-
 /* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
  * the ground, already hopping (spinning) or was just hit. */
 void clEnemyRunInterface::StartSpin() {
@@ -1243,7 +1244,6 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
 
 /* 0x801EC734..0x801EC894 */
 extern "C" {
-
 void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
     this->minimumSpeed = minSpeed;
     this->targetMinimumSpeed = minSpeed;
@@ -1303,7 +1303,6 @@ float clEnemyRunInterface::GetSpeed() { return this->speed; }
 
 /* 0x801EC700..0x801EC734 */
 extern "C" {
-
 int clEnemyRunInterface::GetPath() {
     PathFollower *follower = this->path.get();
     if (follower != 0) {
@@ -1316,7 +1315,6 @@ int clEnemyRunInterface::GetPath() {
 
 /* 0x801EC6CC..0x801EC700 */
 extern "C" {
-
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
     return self->GetWaypointIndex();
 }
@@ -1325,7 +1323,6 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
 
 /* 0x801EC698..0x801EC6CC */
 extern "C" {
-
 int clEnemyRunInterface::GetWaypointIndex() const {
     if (this->path.get() != 0) {
         return this->path->GetWaypointIndex();

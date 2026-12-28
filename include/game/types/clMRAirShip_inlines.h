@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLMRAIRSHIP_INLINES_H
 #define GAME_TYPES_CLMRAIRSHIP_INLINES_H
 
+#include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 
 #include "game/types/HSD_JObj.h"
@@ -13,7 +14,6 @@ extern "C" {
 void DebugPrintf(const char *, ...);
 #include "game/types/mtx_fns.h"
 double atan2(double, double);
-void __assert(char *, int, char *);
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
 #include "sysdolphin/baselib/jobj.h"
 }

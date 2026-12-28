@@ -6,13 +6,12 @@
  */
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/MnPromptPair.h"
+#include "game/clMnSetting.h"
 
 extern "C" {
-
 /* Where the menus put the handle and pedal prompts (clCSPartsChallenge.cpp too); the
  * shared .sdata2 block at 0x806DA848 holds them. */
 extern const float g_handlePromptX, g_handlePromptY;
-extern const float g_pedalPromptX, g_pedalPromptY;
 }
 
 /*

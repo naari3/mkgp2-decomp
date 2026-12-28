@@ -16,25 +16,20 @@
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
 #include "game/speed_curves.h"
-
-extern "C" {
-extern int g_gameMode, g_currentSceneState; extern enum CcClass g_ccClass;
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
+#include "game/types/Sprite.h"
+#include "game/SpriteHandle.h"
+#include "game/types/teSingleton.h"
+
+extern "C" {
+struct InputManager;
 }
 static float interpolate(float start, float end, int frame, float duration) {
     float step = (end - start) / duration;
     return step * frame + start;
-}
-#include "game/types/Sprite.h"
-extern "C" {
-#include "game/SpriteHandle.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/types/clMenuInput.h"
 }
 
 clFlowClass::clFlowClass() {

@@ -24,7 +24,6 @@
 #include "game/types/WarpZone.h"
 #include "game/WarpDashMgr.h"
 extern "C" {
-
 /* Course-side warp node: four ground corners plus entry/exit points. */
 struct WarpNode {
     Vec corner[4]; /* 0x00 */
@@ -32,7 +31,6 @@ struct WarpNode {
     Vec exitAim;   /* 0x3C */
     float exitYaw;   /* 0x48: the heading out of the zone, degrees */
 };
-
 } /* extern "C" */
 
 /* The two dash managers; an explicit zero initialiser keeps it in .sdata. */
@@ -188,7 +186,6 @@ static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {
 extern "C" {
 /* --- forward decls --- */
 void WarpDashMgr_Cleanup();
-
 } /* extern "C" */
 
 /* Precompute the zone's edge vectors, `normal` (the first edge as a unit
@@ -344,7 +341,6 @@ extern "C" void WarpDashMgr_Cleanup() {
     }
 }
 
-
 /* Whether p is inside the zone's quad seen from above (inside all four
  * edges). */
 inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
@@ -367,7 +363,6 @@ inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
     return true;
 }
 
-
 static float WarpVec_Dot(const Vec3c &a, const Vec &b) {
     float x = a.x * b.x;
     float y = a.y * b.y;
@@ -380,7 +375,6 @@ inline float WarpZone::PlaneDistance(float x, float y, float z) const {
     p.Sub(node->corner[0]);
     return WarpVec_Dot(p, normal);
 }
-
 
 /* The warp zone containing (x, z), or -1 (also when disabled). */
 int WarpDashMgr::FindWarpZone(float x, float y, float z) {

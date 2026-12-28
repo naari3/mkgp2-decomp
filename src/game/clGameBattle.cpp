@@ -34,6 +34,85 @@
 #include "game/types/Vec.h"
 
 #include "game/types/clGameBattle.h"
+#include "game/Debug.h"
+#include "game/clGame.h"
+#include "game/types/clShadow.h"
+#include "game/types/PathManager.h"
+#include "game/types/clCamera.h"
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/types/FinalLapBanner.h"
+#include "game/types/AISystem.h"
+#include "game/HudManager.h"
+#include "game/types/ItemSelect.h"
+#include "game/types/RaceSound.h"
+#include "game/types/ItemShowcase.h"
+#include "game/types/PcbLinkSlot.h"
+#include "game/types/KartDriver.h"
+#include "game/types/BackupData.h"
+#include "game/RaceClock.h"
+#include "game/PCBCheck.h"
+#include "game/clRom.h"
+#include "game/SceneDrawList.h"
+#include "game/TransitionEffect.h"
+#include "game/clLineManager.h"
+#include "sysdolphin/baselib/lobj.h"
+#include "game/BootDispatcher.h"
+#include "sound/SoundChannels.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/RaceContext.h"
+#include "game/CoinSystem.h"
+#include "game/RankLog.h"
+#include "game/car.h"
+#include "game/KartItem.h"
+#include "game/Tachometer.h"
+#include "game/HitMessageOverlay.h"
+#include "game/CalcSoundDirection.h"
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
+#include "game/SpriteHandle.h"
+#include "game/clEnemyParam.h"
+#include "game/os_time.h"
+#include "game/RaceSelection.h"
+#include "game/clGameBattlePrivate.h"
+#include "game/types/clScreenEffect.h"
+#include "game/ItemShowcase.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/types/CommRing.h"
+#include "game/types/AIItemSlot.h"
+#include "game/KartMovement.h"
+#include "game/types/clInputInterface.h"
+#include "game/ThinkBoxCreate.h"
+#include "game/clEzTop.h"
+#include "game/DrawEffectPool.h"
+#include "game/Rand.h"
+#include "game/PlayStats.h"
+#include "game/InputMgr.h"
+#include "game/PlayerData.h"
+#include "game/types/ISESlot.h"
+#include "dolphin/vi/vifuncs.h"
+#include "game/TCPConn.h"
+#include "game/AIItemSlot.h"
+#include "game/clObjCollChecker.h"
+#include "game/ItemSelect.h"
+#include "game/PathManager.h"
+#include "game/JyugemuFlag.h"
+#include "game/LapBanner.h"
+#include "game/CourseEnvironment.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
+#include "game/QuantizeInput.h"
+#include "game/SceneFog.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/HudPartMask.h"
+#include "game/clGameBattle.h"
+#include "game/types/clDrawManager.h"
+#include "game/clDrawManager.h"
+#include "game/TransparentDraw.h"
+#include "game/JyugemuReverseFlag.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/SceneDrawInline.h"
 
 /* the unit's .bss block at 0x805D2AA8 */
 static long long s_vsIdleSince[CAR_SLOTS];
@@ -41,8 +120,6 @@ static Vec s_vsCamEye;
 static Vec s_vsCamInterest;
 
 extern "C" {
-#include "game/Debug.h"
-#include "game/clGame.h"
 /* This file's link state, .sdata 0x806CF140..0x806CF150. */
 int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
@@ -75,20 +152,6 @@ clGameBattle::clGameBattle()
     g_btUnreadFlag = 0;
 }
 
-#include "game/types/clShadow.h"
-#include "game/types/PathManager.h"
-#include "game/types/clCamera.h"
-#include "game/types/JyugemuFlag.h"
-#include "game/types/JyugemuReverseFlag.h"
-#include "game/types/CourseEnvironment.h"
-#include "game/types/FinalLapBanner.h"
-#include "game/types/AISystem.h"
-#include "game/HudManager.h"
-#include "game/types/ItemSelect.h"
-#include "game/types/RaceSound.h"
-#include "game/types/ItemShowcase.h"
-#include "game/types/PcbLinkSlot.h"
-#include "game/types/KartDriver.h"
 struct VSRaceRow { signed char laps; float remaining, bonus; };
 
 /* Laps, time limit and time bonus of a versus race: [cup][class][round]. */
@@ -136,46 +199,14 @@ static VSRaceRow VS_MODE[8][3][2] = {
 };
 
 extern "C" {
-
-#include "game/types/BackupData.h"
 extern unsigned char g_vsRandSeed[CAR_SLOTS];
 extern int g_vsKartSlot, g_vsSyncPhase;
-#include "game/RaceClock.h"
-extern int g_sceneTransitionTimer, g_raceResultCode;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
-extern unsigned char g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
 extern unsigned long *HSD_RandSeedPtr;
 class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern PathManager* g_vsPathManager;
-
-#include "game/PCBCheck.h"
-#include "game/clRom.h"
-#include "game/SceneDrawList.h"
-#include "game/TransitionEffect.h"
-#include "game/clLineManager.h"
-#include "sysdolphin/baselib/lobj.h"
-#include "game/BootDispatcher.h"
-#include "sound/SoundChannels.h"
-#include "game/DrawEffectPoolFns.h"
-#include "game/RaceContext.h"
-#include "game/CoinSystem.h"
-#include "game/RankLog.h"
-#include "game/car.h"
-#include "game/KartItem.h"
-#include "game/Tachometer.h"
-#include "game/HitMessageOverlay.h"
-
-
-#include "game/CalcSoundDirection.h"
-#include "game/PreloadEffectResources.h"
-#include "game/PreloadItemResources.h"
-#include "game/SpriteHandle.h"
-#include "game/clEnemyParam.h"
-class clRankLog;
-#include "game/os_time.h"
-#include "game/RaceSelection.h"
 
 /* Loads a linked versus race once the cabinets agree on it (clGameBattle's
  * SYNC_RACE_WAIT): seeds the random numbers with the shared seed, then
@@ -449,15 +480,6 @@ void VSMode_Init(void* self_)
 #undef delete
 #undef new
 
-#include "game/clGameBattlePrivate.h"
-#include "game/types/clScreenEffect.h"
-extern "C" {
-
-#include "game/ItemShowcase.h"
-
-#include "game/ClRomTable_PurgeAll.h"
-
-}
 /* Ends a versus race: stops the voices and, unless the next race follows at
  * once (SYNC_RACE_ENTER), frees everything the race built (sound, karts,
  * HUD, scene, path, items, effects, lights, lines) in the order of the
@@ -541,39 +563,13 @@ clGameBattle::~clGameBattle() {
  * debug exit button) or -2 to stay.
  */
 #include "game/singleton.h"
-#include "game/types/CommRing.h"
-#include "game/types/AIItemSlot.h"
-#include "game/KartMovement.h"
-#include "game/types/clInputInterface.h"
 extern "C" {
 extern int g_vsNoInputFrames;
-extern int g_vsSeedDelay;
-#include "game/ThinkBoxCreate.h"
-#include "game/clEzTop.h"
 
-#include "game/DrawEffectPool.h"
-#include "game/Rand.h"
-#include "game/PlayStats.h"
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/PlayerData.h"
-#include "game/types/ISESlot.h"
-#include "dolphin/vi/vifuncs.h"
-#include "game/TCPConn.h"
-#include "game/AIItemSlot.h"
-#include "game/clObjCollChecker.h"
-#include "game/ItemSelect.h"
 
-#include "game/PathManager.h"
-#include "game/JyugemuFlag.h"
-#include "game/LapBanner.h"
-#include "game/CourseEnvironment.h"
-
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
 class clScreenEffect;
 class clItemBoxManager;
-#include "game/QuantizeInput.h"
 }
 
 /* both sides seed their random streams from the byte the host sent */
@@ -1133,17 +1129,6 @@ unsigned char g_vsReadySent;
 unsigned char g_vsWaitingForReady;
 unsigned char g_vsIdleAutoSteer[CAR_SLOTS];
 }
-
-#include "game/SceneFog.h"
-#include "game/types/clItemBoxManager.h"
-#include "game/HudPartMask.h"
-#include "game/clGameBattle.h"
-#include "game/types/clDrawManager.h"
-#include "game/clDrawManager.h"
-#include "game/TransparentDraw.h"
-#include "game/JyugemuReverseFlag.h"
-#include "sysdolphin/baselib/state.h"
-#include "game/SceneDrawInline.h"
 
 /* The versus race's counterpart of clGameSingle::Draw. Only draws once the
  * scene is running, and draws the other karts before the local one. */
