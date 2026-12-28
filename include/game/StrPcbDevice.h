@@ -11,9 +11,9 @@ extern "C" {
 int Clamp_Int(int, int, int);
 float Saturate_Double(float v, float lo, float hi);
 
-struct StrPcb *StrPcb_GetInstance(void);
-void StrPcb_Shutdown(void);
-void StrPcb_EnsureInstance(void);
+struct StrPcb *StrPcb_GetInstance();
+void StrPcb_Shutdown();
+void StrPcb_EnsureInstance();
 
 }
 

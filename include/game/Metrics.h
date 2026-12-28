@@ -9,7 +9,7 @@ extern "C" {
 float MetricsTable_Get(int index);
 float Profiler_DrawBar(int x, int y, int index);
 
-void MetricsTable_ResetAll(void);
+void MetricsTable_ResetAll();
 
 }
 

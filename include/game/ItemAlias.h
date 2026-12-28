@@ -16,7 +16,7 @@ void ItemObject_NullTick(struct ItemObject *self);
 int ItemAliasTable_LookupSlotIndex(int id);
 int ItemAlias_SourceToDest(int srcId);
 unsigned char ItemClass_IsSelectable(int id);
-void ItemTable_PopulateAliasedSlots(void);
+void ItemTable_PopulateAliasedSlots();
 
 }
 

@@ -9,9 +9,9 @@
 extern "C" {
 
 void clItemBoxManager_Bind(int index);
-void clItemBoxManager_LoadAssets(void);
-void clItemBoxManager_TeardownAssets(void);
-void clItemBoxManager_UnbindCurrent(void);
+void clItemBoxManager_LoadAssets();
+void clItemBoxManager_TeardownAssets();
+void clItemBoxManager_UnbindCurrent();
 
 }
 

@@ -6,7 +6,7 @@
  * debug overlay prints "clRom %04d"). FileLoader_Open finds or loads one;
  * clRom::Release drops a reference; GetCurrent (clRom::GetCurrent) returns
  * the archive. */
-typedef struct clRom {
+struct clRom {
     int references;             /* 0x00 */
     const char *path;           /* 0x04 */
     struct clRom *previous;     /* 0x08 */
@@ -19,6 +19,6 @@ typedef struct clRom {
 
     void Release();
     void TakeArchiveData();
-} clRom;
+};
 
 #endif /* GAME_TYPES_CLROM_H */

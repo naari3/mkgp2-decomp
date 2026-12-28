@@ -15,12 +15,12 @@ enum CoinKind {
 
 extern "C" {
 
-void CoinRows_DrawTimed(void);
-void CoinSystem_RespawnWaitingCoins(void);
+void CoinRows_DrawTimed();
+void CoinSystem_RespawnWaitingCoins();
 struct SpawnRow;
 int CoinSystem_Init(struct SpawnRow *table, int mode);
-void CoinSystem_Shutdown(void);
-void CoinSystem_TimedUpdate(void);
+void CoinSystem_Shutdown();
+void CoinSystem_TimedUpdate();
 
 }
 
@@ -35,7 +35,7 @@ extern int g_coinsCollectedBySlot[4];
 
 extern "C" {
 
-void CoinRows_CollectAll(void);
+void CoinRows_CollectAll();
 int CoinSystem_RemoveCoins(struct KartDriver *owner, int n);
 
 }

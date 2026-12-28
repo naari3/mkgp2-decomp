@@ -11996,6 +11996,10 @@ it on 11 units on 12-28 with the dol unchanged.
 `typedef struct X { ... } X;` (or an untagged one) into `struct X { ... };`;
 lane 1 ran it on 28 units below 0x80140000 on 12-28 (51 types, dol and
 host_check unchanged).
+Lane 1 also wrote empty parameter lists as `()` instead of `(void)` in its
+units and their own headers. A header that a C file still includes keeps
+`(void)`, or the C file loses the prototype: game/ClRomTable_PurgeAll.h
+(sound/SoundChannels.c) and game/OSAlloc_Game.h (MSL_C/GCN_mem_alloc.c).
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument

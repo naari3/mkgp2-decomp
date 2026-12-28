@@ -9,7 +9,7 @@ struct clJobRunner;
 
 extern "C" {
 
-struct clJobRunner *ChallengeDemo_Create(void);
+struct clJobRunner *ChallengeDemo_Create();
 
 }
 

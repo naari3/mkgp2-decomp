@@ -2,10 +2,10 @@
 #define GAME_TYPES_PATHCURSOR_H
 
 /* One course path waypoint; a list ends at the first negative flag. */
-typedef struct Waypoint {
+struct Waypoint {
     int flag;
     float x, y, z;
-} Waypoint;
+};
 
 /* Cursor over a course path's waypoint list (constructor and
  * PathCursor::ResetToPath set it up). The path manager embeds one at 0. */

@@ -9,11 +9,11 @@ struct clCSModel;
 
 extern "C" {
 
-void PreviewModel_ClearLists(void);
-void PreviewModel_FreeLists(void);
-int PreviewModel_InitLists(void);
+void PreviewModel_ClearLists();
+void PreviewModel_FreeLists();
+int PreviewModel_InitLists();
 void PreviewModel_Queue(struct clCSModel *m, int layer);
-void PreviewModel_RenderAll(void);
+void PreviewModel_RenderAll();
 void PreviewModel_RenderLayer(int layer);
 
 }

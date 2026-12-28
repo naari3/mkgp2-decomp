@@ -6,7 +6,7 @@
 
 extern "C" {
 
-int TransparentDraw_SortAndDispatch(void);
+int TransparentDraw_SortAndDispatch();
 int TransparentDraw_RemoveByOwner(int owner);
 
 }

@@ -50,8 +50,6 @@ int g_coinSparkDelay;
 int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
-void CoinSystem_RespawnWaitingCoins();
-void CoinRows_CollectAll();
 void CoinRows_Draw();
 }
 

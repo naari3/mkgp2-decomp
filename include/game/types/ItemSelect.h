@@ -4,10 +4,10 @@
 /* A kart's item roulette (0x88 bytes; ItemSelect.cpp has its members, the
  * race scenes create it). Slot 3 is also the direct-give staging slot. */
 struct KartDriver;
-typedef struct ItemSlot { int itemId; int uses; } ItemSlot;
+struct ItemSlot { int itemId; int uses; };
 /* ItemSelect::usesLeft during a spin: set from the item once the roulette stops. */
 #define ITEMSELECT_USES_PENDING (-2)
-typedef struct ItemSelect {
+struct ItemSelect {
     int kart;                 /* 0x00 the kart's start slot */
     ItemSlot slots[10];       /* 0x04 */
     int slot, lastSlot, result; /* 0x54 */
@@ -33,6 +33,6 @@ typedef struct ItemSelect {
     void RollSlot();
     void DrawUIHelperIfActive();
     void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
-} ItemSelect;
+};
 
 #endif /* GAME_TYPES_ITEMSELECT_H */

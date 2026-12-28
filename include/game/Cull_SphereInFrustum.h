@@ -23,7 +23,7 @@ unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r);
 extern "C" {
 
 void Occluder_CollectFromJObj(struct HSD_JObj *root);
-void Occluder_FreeAll(void);
+void Occluder_FreeAll();
 
 }
 

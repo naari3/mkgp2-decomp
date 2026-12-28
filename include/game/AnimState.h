@@ -9,8 +9,8 @@ extern "C" {
 
 struct AnimState *AnimStatePool_Alloc(void *data);
 void AnimStatePool_Free(void *state);
-void AnimStatePool_FreeAll(void);
-void AnimStatePool_ZeroInit(void);
+void AnimStatePool_FreeAll();
+void AnimStatePool_ZeroInit();
 
 }
 

@@ -7,9 +7,9 @@
 
 extern "C" {
 
-int NamCam_End(void);
+int NamCam_End();
 int NamCam_PollImage(char **outData, unsigned int *outSize);
-int NamCam_Init(void);
+int NamCam_Init();
 int NamCam_LoadImage(void *imageData, void *dst, void *info);
 
 }

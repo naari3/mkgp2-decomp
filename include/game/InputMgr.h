@@ -11,10 +11,10 @@ class clInputInterface;
 
 extern "C" {
 
-struct InputManager *GetInputManager(void);
+struct InputManager *GetInputManager();
 
-void InputMgr_Init(void);
-void InputMgr_Shutdown(void);
+void InputMgr_Init();
+void InputMgr_Shutdown();
 
 }
 

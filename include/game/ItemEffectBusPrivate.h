@@ -2,7 +2,7 @@
 #define ITEM_EFFECT_BUS_PRIVATE_H
 
 typedef unsigned long long ItemEffectMask;
-typedef struct ItemEffectBus {
+struct ItemEffectBus {
     struct KartDriver *driver;
     unsigned char bonkPending;
     unsigned char pad05[3];
@@ -59,6 +59,6 @@ typedef struct ItemEffectBus {
     void TickTornadoCooldown();
     void SnapshotAndClearSpawnFlags();
     void SnapshotAndFullReset();
-} ItemEffectBus;
+};
 
 #endif
