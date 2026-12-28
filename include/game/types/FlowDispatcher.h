@@ -6,7 +6,21 @@
  * time, with the sequence menu as the fallback scene.
  *
  *   FlowDispatcher_Create   the constructor is inline there
- *   Flow_TransitionTo, DebugOverlay_Dispatch, MainGameLoop
+ *   MainGameLoop            each frame: the debug overlay, Draw and Update
+ *                           of the current runner, the PCB link and the
+ *                           service button; it ends on Update's -3, the
+ *                           service button (test mode) or a link or
+ *                           steering board error (an error screen until
+ *                           cabinet button 0x1000)
+ *   Flow_TransitionTo       deletes the current runner and builds the next:
+ *                           -4 the sequence menu, -1 the next row of the
+ *                           table, otherwise that row
+ *   DebugOverlay_Dispatch   draws debug overlay page `overlay` (1-13:
+ *                           frame times, profiler bars, memory, sound,
+ *                           PCB, kart physics, build stamp)
+ *
+ * A runner's Update returns -2 to stay, -3 to end the application, or a
+ * row index (or -1 / -4) to switch to.
  */
 #include "game/types/FlowEntry.h"
 #include "game/types/clJobRunner.h"
@@ -18,11 +32,11 @@ struct FlowDispatcher {
     clJobRunner *current;    /* 0x08 */
     int count;              /* 0x0C rows in entries */
     clJobRunner *menu;       /* 0x10 the sequence menu (clMenu, game/clMenu.cpp) */
-    int overlay;            /* 0x14 */
-    float average[3];       /* 0x18 */
-    float total[3];         /* 0x24 */
-    int frames;             /* 0x30 */
-    int cleanupTag;         /* 0x34 */
+    int overlay;            /* 0x14 debug overlay page, 0 = none; buttons 0x40 / 0x80 step it when debugDisplay is on */
+    float average[3];       /* 0x18 page 1: JOB, DRAW, RENDER times over the last 60 frames */
+    float total[3];         /* 0x24 their sums for the current 60 frames */
+    int frames;             /* 0x30 frames summed in total */
+    int cleanupTag;         /* 0x34 raised by each transition (SceneFlow_SetCleanupTag) */
     inline FlowDispatcher(const FlowEntry *table, int start);
     ~FlowDispatcher();
 };
