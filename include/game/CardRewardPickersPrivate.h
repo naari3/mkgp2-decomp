@@ -18,8 +18,6 @@ struct RewardItemList {
 extern "C" {
 extern int g_roundIndex;
 extern RewardItemList g_rewardItemLists[2];
-struct PlayerData;
-unsigned char PlayerData_LoadFromCard(struct PlayerData *self, const void *raw, unsigned char publish);
 #include "game/SpriteGroupCreate.h"
 #include "game/PlayerData.h"
 #include "game/Rand.h"
