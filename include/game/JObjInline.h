@@ -1,5 +1,11 @@
 #ifndef GAME_JOBJINLINE_H
 #define GAME_JOBJINLINE_H
+
+#include "sysdolphin/baselib/debug.h"
+#include "game/types/HSD_JObj.h"
+#include "game/JObjNav.h"
+#include "game/types/mtx_fns.h"
+
 /*
  * The sysdolphin jobj.h inlines the game uses, under their HSD names. The
  * assert lines ("jobj.h", 0x25D / 0x47C) are the original header's, as
@@ -8,12 +14,8 @@
  * header shifts the @N numbers of the TUs that include it, and their data
  * keys with them (tools/data_key_check.py --write).
  */
-#include "sysdolphin/baselib/debug.h"
-#include "game/types/HSD_JObj.h"
-#include "game/JObjNav.h"
 
 extern "C" {
-#include "game/types/mtx_fns.h"
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 }

@@ -1,6 +1,8 @@
 #ifndef GAME_SPRITEHANDLE_H
 #define GAME_SPRITEHANDLE_H
 
+#include "game/types/ResCtrl.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -40,7 +42,5 @@ void SpriteHandle_SetRot(int h, float r);
 void SpriteHandle_SetUV(int h, float *uv);
 
 }
-
-#include "game/types/ResCtrl.h"
 
 #endif /* GAME_SPRITEHANDLE_H */

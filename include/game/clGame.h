@@ -1,6 +1,12 @@
 #ifndef GAME_CLGAME_H
 #define GAME_CLGAME_H
 
+#include "game/GameIds.h"
+#include "game/types/teSingleton.h"
+#include "game/types/SpawnRow.h"
+#include "game/types/RankEntry.h"
+#include "game/types/CourseObject.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -12,7 +18,6 @@ struct RankSlot;
 
 struct clCamera;
 
-#include "game/GameIds.h"
 extern "C" {
 
 struct CharacterData *GetCharacterDataEntry(int id);
@@ -111,7 +116,6 @@ extern int g_syncCupId;
 
 /* teSingleton<clGame>::ms_instance; the class is in game/types/clGame.h */
 extern "C++" { class clGame; }
-#include "game/types/teSingleton.h"
 class clGame;
 extern "C" clGame *clGame_GetOrCreate(void);
 
@@ -134,9 +138,6 @@ extern int g_battleRouletteCounter;
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/SpawnRow.h"
-#include "game/types/RankEntry.h"
-
 extern "C" {
 
 int BattleRoulette_TickAndGetCounter(void);
@@ -157,8 +158,6 @@ struct RankEntry *RaceResult_GetRankEntry(int i);
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
-
-#include "game/types/CourseObject.h"
 
 extern "C" {
 

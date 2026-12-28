@@ -1,6 +1,9 @@
 #ifndef GAME_TYPES_STRPCB_H
 #define GAME_TYPES_STRPCB_H
 
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+
 /* The item button lamps in StrPcb::status (SetStatusBits lights one only
  * where the backup's panel settings have that button). */
 enum StrPcbLamp {
@@ -11,12 +14,10 @@ enum StrPcbLamp {
 /* StrPcb: the steering wheel board (force feedback), driven over the serial
  * port and the JVS outputs (StrPcbDevice.cpp). */
 #include "game/types/bitfields.h"
-#include "game/types/size_t.h"
 
 typedef unsigned char u8;
 
 extern "C++" {
-#include "game/types/operator_new.h"
 struct StrPcbBuffer {
     int *p;
 

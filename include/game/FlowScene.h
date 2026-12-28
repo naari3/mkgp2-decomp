@@ -1,6 +1,14 @@
 #ifndef GAME_FLOWSCENE_H
 #define GAME_FLOWSCENE_H
+
 #include "game/types/size_t.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/TexMgr.h"
+#include "game/BootDispatcher.h"
+#include "game/CreditMgr.h"
+#include "game/types/clMnTaskManager.h"
+#include "game/types/ResCtrl.h"
 
 /*
  * Card / continue / result flow scene hierarchy (0x801FC1E0..0x80207324).
@@ -17,9 +25,6 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 #include "game/types/operator_new.h"
 }
 
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-
 /* Owning pointer whose dtor deletes through the virtual dtor. */
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
@@ -30,14 +35,6 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 
 /* 0x230-byte text manager. */
 #include "game/types/TextManager.h"
-#include "game/TexMgr.h"
-
-extern "C" {
-#include "game/BootDispatcher.h"
-#include "game/CreditMgr.h"
-}
-
-#include "game/types/clMnTaskManager.h"
 
 /* clMnTaskManager: the menus' task list. */
 
@@ -56,7 +53,5 @@ struct clMnCardT0Interface : clMnTaskInterface {
     int cursor;
     clMnCardT0Interface(int id);
 };
-
-#include "game/types/ResCtrl.h"
 
 #endif

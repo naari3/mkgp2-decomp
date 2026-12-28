@@ -1,8 +1,11 @@
 #ifndef GAME_DRAWEFFECTPOOL_H
 #define GAME_DRAWEFFECTPOOL_H
 
-/* The DrawEffect pool: 0x200 entries of 0x1CC bytes at g_drawEffectSlots. */
 #include "game/types/DrawEffect.h"
+#include "game/types/mem_fns.h"
+#include "game/types/Vec.h"
+
+/* The DrawEffect pool: 0x200 entries of 0x1CC bytes at g_drawEffectSlots. */
 
 extern "C" DrawEffect g_drawEffectSlots[0x200];
 extern "C" DrawEffectCallback g_drawEffectTypeCallbacks[18];
@@ -31,7 +34,6 @@ enum DrawEffectType {
  * draw with. */
 #include "game/types/CameraView.h"
 extern "C" CameraView g_drawEffectCamera;
-#include "game/types/mem_fns.h"
 
 static inline int DrawEffect_AllocSlot()
 {
@@ -79,7 +81,5 @@ void VfxSlotMgr_Shutdown();
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
-
-#include "game/types/Vec.h"
 
 #endif
