@@ -42,7 +42,10 @@ enum DbgMenuKey {
     DBGMENU_KEY_CANCEL = 11  /* button 0x400; closes a popup */
 };
 
-typedef int (*MenuCallback)(int msg, void *user, int cursor, int arg3, unsigned int arg4);
+/* value: the key (DBGMENU_MSG_KEY) or the line picked in the popup
+ * (DBGMENU_MSG_POPUP); onTop: for DBGMENU_MSG_DRAW whether the menu is the
+ * top one, else 1. */
+typedef int (*MenuCallback)(int msg, void *user, int cursor, int onTop, unsigned int value);
 
 struct MenuItem {
     char name[0x24];

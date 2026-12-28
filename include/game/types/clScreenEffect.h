@@ -10,6 +10,9 @@ extern "C++" {
 #include <memory>
 }
 
+/* The owned types derive from the plain ones (tried 12-28: one class each
+ * with the constructor in it; RenderPass then loses the registers its base
+ * pointers have, 30 words). */
 struct TransitionFadeInit : TransitionFade {
     TransitionFadeInit() { delay = 0.0f; remaining = 0.0f; }
     ~TransitionFadeInit() {}
