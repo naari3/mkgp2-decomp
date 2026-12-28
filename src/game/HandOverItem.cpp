@@ -31,7 +31,7 @@ struct KartDriver;
 struct Vec;
 
 /* Defined below. */
-void Item_HandOver_HandToHandTick(ItemObject *self, HandOverWork *sub);
+void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub);
 
 /* Item_Tick_HandOver (0x800FD648): the magic hand's tick (g_itemClassTable). */
 void Item_Tick_HandOver(ItemObject *self) {
@@ -42,7 +42,7 @@ void Item_Tick_HandOver(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_E_01_MAGIC_HAND);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        Item_HandOver_HandToHandTick(self, sub);
+        Item_HandOver_HandToHand(self, sub);
         break;
     case ITEM_STATE_REACT:
     case ITEM_STATE_DONE:
@@ -75,7 +75,7 @@ enum HandOverStealSubStep {
  * the long one; an older hand of the same kart gives up) looking for a kart
  * within 70 and 45 degrees ahead. Found, it reaches out, takes that kart's
  * item (sound 0xB1, a hit), and brings it back to the user's hand. */
-void Item_HandOver_HandToHandTick(ItemObject *self, HandOverWork *sub) {
+void Item_HandOver_HandToHand(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
     float inv[4][4];
     Vec pos;

@@ -40,11 +40,11 @@ static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
 
 /* Defined below. */
-void Item_RakugakiPen_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
+void Item_RakugakiPen_BoundToVictim(ItemObject *, ItemWorkCommon *);
 
-void Item_RakugakiPen_FallRecoveryTick(ItemObject *, ItemWorkCommon *);
+void Item_RakugakiPen_FallRecovery(ItemObject *, ItemWorkCommon *);
 
-void Item_RakugakiPen_FlightAndLockOnTick(ItemObject *, ItemWorkCommon *);
+void Item_RakugakiPen_FlightAndLockOn(ItemObject *, ItemWorkCommon *);
 
 void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed char kind, float yaw);
 static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work);
@@ -62,21 +62,21 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
         item->sprite.Init(ITEMMODEL_IT_J_00_RAKUGAKI_PEN);
         Item_StartActiveWithPriority(item, 2);
     case ITEM_STATE_ACTIVE:
-        Item_RakugakiPen_FlightAndLockOnTick(item, work);
+        Item_RakugakiPen_FlightAndLockOn(item, work);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_RakugakiPen_BoundToVictimTick(item, work);
+            Item_RakugakiPen_BoundToVictim(item, work);
             break;
         case ITEM_REACT_BLOCKED:
-            Item_RakugakiPen_FallRecoveryTick(item, work);
+            Item_RakugakiPen_FallRecovery(item, work);
             break;
         case ITEM_REACT_TETHER:
             RakugakiPenItem_TetherToKart(item, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            Item_RakugakiPen_FallRecoveryTick(item, work);
+            Item_RakugakiPen_FallRecovery(item, work);
             break;
         case ITEM_REACT_PUSHED:
             RakugakiPenItem_OrbitBack(item, work);
@@ -85,10 +85,10 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
             RakugakiPenItem_SpinDownTick(item, work);
             break;
         case ITEM_REACT_FELL:
-            Item_RakugakiPen_FallRecoveryTick(item, work);
+            Item_RakugakiPen_FallRecovery(item, work);
             break;
         case ITEM_REACT_TIMEOUT:
-            Item_RakugakiPen_FallRecoveryTick(item, work);
+            Item_RakugakiPen_FallRecovery(item, work);
             break;
         }
         break;
@@ -108,7 +108,7 @@ void Item_Tick_RakugakiPen(ItemObject *item) {
 /* In the hand until thrown (launch 1) or dropped (launch 2), then flies at
  * its target for 300 frames, with dust and sound 0x84 when it is blocked or
  * hit by an item. */
-void Item_RakugakiPen_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work) {
+void Item_RakugakiPen_FlightAndLockOn(ItemObject *item, ItemWorkCommon *work) {
     Vec joint, wallNormal, wallPoint, correction, hitPos, approachPos, approachVelocity, burstPos;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -260,7 +260,7 @@ void Item_RakugakiPen_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work
 
 /* Blocked, hit by an item, off the course or out of time: falls (tumbling
  * by the reaction) and fades. */
-void Item_RakugakiPen_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
+void Item_RakugakiPen_FallRecovery(ItemObject *item, ItemWorkCommon *work) {
     Vec initialRoot, followingRoot;
     float ground;
     switch (item->step) {
@@ -341,7 +341,7 @@ enum RakugakiBoundSubStep {
 /* On the kart it hit: rides at the kart's joint 15 playing its scribble
  * animations, with hit flashes, then fades; it is knocked off when the
  * kart is struck by another item. */
-void Item_RakugakiPen_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
+void Item_RakugakiPen_BoundToVictim(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
     float yaw;
     switch (item->step) {
