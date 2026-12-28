@@ -2987,9 +2987,6 @@ game/clEzMenu.cpp:
 	.sdata      start:0x806CFFF0 end:0x806D0010
 	.sdata2     start:0x806DA550 end:0x806DA570
 
-game/autodata/sdata2_806DA570.c:
-	.sdata2     start:0x806DA570 end:0x806DA600
-
 game/clEzNamCam2.cpp:
 	extab       start:0x80016FB4 end:0x800173D8
 	extabindex  start:0x80028D24 end:0x80028E44
@@ -2998,6 +2995,7 @@ game/clEzNamCam2.cpp:
 	.data       start:0x804E52B4 end:0x804E53B0
 	.sdata      start:0x806D0010 end:0x806D0050
 	.sbss       start:0x806D1960 end:0x806D1968
+	.sdata2     start:0x806DA570 end:0x806DA600
 
 game/clEzTop.cpp:
 	extab       start:0x800173D8 end:0x800174E4
