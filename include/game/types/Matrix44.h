@@ -131,6 +131,16 @@ struct Matrix44 {
         m[2][0] = s;
         m[2][2] = c;
     }
+    void SetRotationZ(float angle)
+    {
+        Identity();
+        float c = cosf(angle);
+        float s = sinf(angle);
+        m[0][0] = c;
+        m[0][1] = s;
+        m[1][1] = c;
+        m[1][0] = -s;
+    }
     static float RowTimesColumn(const float *row, const float *column)
     {
         float value = row[0] * column[0];

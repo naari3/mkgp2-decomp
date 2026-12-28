@@ -24,9 +24,9 @@ struct KartVisual {
     struct DrawEffect *effect; /* 0x10 */
     void *x14;  /* SpawnHitEffect spawns only while set; nothing sets it */
     float wheelHeight;
-    float modelMatrix[16];
+    Matrix44 modelMatrix;
     Vec3c matrixRow;
-    float localMatrix[16];
+    Matrix44 localMatrix;
     clNormal3D *model;        /* 0xA8: tornado.dat */
     float steer;
     float initialTireStrength;

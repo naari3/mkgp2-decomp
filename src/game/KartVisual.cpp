@@ -65,17 +65,6 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
 
 /* libm's double cos and sin; the unit takes no math header */
 
-static inline void TE_MtxIdentity(Matrix44 *a) {
-    int i;
-    int j;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            a->m[i][j] = 0.0f;
-        }
-    }
-    a->m[0][0] = a->m[1][1] = a->m[2][2] = a->m[3][3] = 1.0f;
-}
-
 /* a = a * b, worked out in `product` first. */
 static inline void TE_MtxMul(Matrix44 *a, const Matrix44 *b, float *product) {
     float *output;
@@ -99,19 +88,6 @@ static inline void TE_MtxMul(Matrix44 *a, const Matrix44 *b, float *product) {
     for (i = 0; i < 16; ++i) {
         a->v[i] = product[i];
     }
-}
-
-static inline void TE_MtxRotationZ(Matrix44 *a, float angle) {
-    float c;
-    float s;
-
-    TE_MtxIdentity(a);
-    c = cosf(angle);
-    s = sinf(angle);
-    a->m[0][0] = c;
-    a->m[0][1] = s;
-    a->m[1][1] = c;
-    a->m[1][0] = -s;
 }
 
 static inline ItemEffectBus *TE_GetItemBus(const KartVisual *e) {
@@ -355,8 +331,8 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             }
             break;
         case ITEM_TATUMAKI_HIT:
-            this->model->SetJObjPositionXYZ(this->modelMatrix[12], this->modelMatrix[13],
-                                            this->modelMatrix[14]);
+            this->model->SetJObjPositionXYZ(this->modelMatrix.v[12], this->modelMatrix.v[13],
+                                            this->modelMatrix.v[14]);
             if (this->tireEffectsEnabled == 1) {
                 this->model->SetColorAlphaOnly(0.3f, 0);
             } else {
@@ -529,23 +505,21 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     float t3[16];
     float t2[16];
 
-    TE_MtxIdentity(out);
+    out->Identity();
     out->m[0][0] *= 1.2f * this->scale.x;
     out->m[1][1] *= 1.2f * this->scale.y;
     out->m[2][2] *= 1.2f * this->scale.z;
     TE_MtxMul(out, src, t1);
 
     st = TE_GetItemBus(this);
-    TE_MtxIdentity(&a);
+    a.Identity();
     ang = 0.017453292519943295 * Saturate<float>(this->lean, -10.0f, 10.0f);
-    TE_MtxRotationZ(&r, ang);
+    r.SetRotationZ(ang);
     TE_MtxMul(&r, &a, t2);
 
     a = r;
     TE_MtxMul(&a, out, t3);
-    for (k = 0; k < 16; k++) {
-        out->v[k] = a.v[k];
-    }
+    out->Set(a);
 
     if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
         float k = this->wheelScale;
@@ -613,11 +587,7 @@ void KartVisual::SpawnHitEffect(float x, float y, float z, float centerX, float 
  * source gets its own alias set (GC/2.6), so each load runs one ahead of the
  * previous store. */
 void KartVisual::SetModelMatrix(const float *m) {
-    int i;
-
-    for (i = 0; i < 16; i++) {
-        this->modelMatrix[i] = m[i];
-    }
+    modelMatrix.Set(*(const Matrix44 *)m);
 }
 
 /* 0x800578D4 size:0x8 */
@@ -976,13 +946,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);
     SetMatrixRow(0.0f, 0.0f, 0.0f);
-    for (i = 0; i < 16; i++) {
-        this->localMatrix[i] = 0.0f;
-    }
-    this->localMatrix[15] = 1.0f;
-    this->localMatrix[10] = 1.0f;
-    this->localMatrix[5] = 1.0f;
-    this->localMatrix[0] = 1.0f;
+    this->localMatrix.Init();
     this->steer = 0.0f;
     this->initialTireStrength = 0.0f;
     this->fullTireStrength = 0;
