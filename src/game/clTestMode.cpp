@@ -907,8 +907,15 @@ inline void TestPage::DrawHMS(int y, unsigned int secs) {
 typedef long long OSTime;
 
 
+/* CardCreateState::phase. */
+enum CardCreatePhase {
+    CARDCREATE_EDIT = 0,  /* choosing the card's contents */
+    CARDCREATE_SAVE = 1,  /* card_save_trigger, then CardSave_Tick until it is done */
+    CARDCREATE_WRITE = 2, /* card_rw_state_machine until it is done */
+    CARDCREATE_DONE = 3
+};
 struct CardCreateState {
-    int phase;
+    int phase; /* enum CardCreatePhase */
     int cursor;
     int timer;
     int character;
@@ -2448,6 +2455,10 @@ static inline void StepCursor(TestPage *self, InputPlayer *input, int last) {
 }
 extern "C" {
 
+/* Test mode: the card reader menu. On entry it sends the print font to the
+ * reader once (g_printFontSent) and asks its status; a card left inside is
+ * ejected first (g_cardRwTopSteps from step 5). TEST opens test page
+ * cursor + 15, the last entry goes back to the top menu. */
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2579,6 +2590,7 @@ static inline void ResetCardTest(TestPage *self) {
     self->error = CARDRW_OK;
 }
 
+/* Card test: runs the reader's cleaning with a cleaning card (g_cleaningTestSteps). */
 extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2648,6 +2660,8 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
     return 1;
 }
 
+/* Card test: writes and reads back a card (g_readWriteTestSteps); the
+ * backup's card record is put back afterwards. */
 extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2722,6 +2736,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
     return 1;
 }
 
+/* Card test: dispenses a new card and ejects it (g_dispenseTestSteps). */
 extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2783,6 +2798,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
     return 1;
 }
 
+/* Card test: prints a test card (g_printTestSteps). */
 extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2851,6 +2867,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Card test: reads a card and says whether it is a game card, a special card or no longer valid (g_cardCheckSteps). */
 extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -2974,6 +2991,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Card test: reads a card, writes its data back and prints its face again (g_cardTransferSteps). */
 extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3113,6 +3131,9 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Card test: writes the copy of the last card kept in the backup
+ * (card.captured, saved at card.savedAt) back to a card
+ * (g_dataRepairSteps). */
 extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3225,6 +3246,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
     return 1;
 }
 
+/* Card test: prints a card's surface again (g_reprintSteps). */
 extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3308,6 +3330,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Card test: initializes the reader and shows its error, if any. */
 extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3409,6 +3432,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
     return 1;
 }
 
+/* Card test: reads a card, ejects it, and writes its data to a newly dispensed card (g_renewSteps). */
 extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3512,6 +3536,9 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Card test (debug): makes a card with the chosen character, classes,
+ * flags, rank and coins (PlayerData::Construct), then saves and writes it
+ * (enum CardCreatePhase). */
 extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
 {
 
@@ -3536,7 +3563,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
             st->coins = 0;
             st->cursor = 0;
             st->extra = 0;
-            st->phase = 0;
+            st->phase = CARDCREATE_EDIT;
             st->timer = 0;
         }
         self->createState = st;
@@ -3552,7 +3579,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
             ok = 1;
         }
         st = self->createState;
-        if (st->phase == TESTPHASE_ENTER) {
+        if (st->phase == CARDCREATE_EDIT) {
             if (up == 1) {
                 st->cursor = WrapInRange(st->cursor + 1, 0, 10);
             } else if (ok == 1) {
@@ -3597,22 +3624,22 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
                         st->flag[0], st->flag[1], st->flag[2], sDebugCardWins[st->rank],
                         coins, st->extra);
                     card_save_trigger(0);
-                    st->phase = 1;
+                    st->phase = CARDCREATE_SAVE;
                     break;
                 }
             }
-        } else if (st->phase == TESTPHASE_INPUT) {
+        } else if (st->phase == CARDCREATE_SAVE) {
             if (CardSave_Tick() == 1) {
-                st->phase = 2;
+                st->phase = CARDCREATE_WRITE;
                 card_rw_kick_state_machine();
             }
-        } else if (st->phase == TESTPHASE_DRAW) {
+        } else if (st->phase == CARDCREATE_WRITE) {
             if (card_rw_state_machine() == 1) {
-                st->phase = 3;
+                st->phase = CARDCREATE_DONE;
             }
         }
         st->timer++;
-        if (st->phase == 3) {
+        if (st->phase == CARDCREATE_DONE) {
             delete self->createState;
             self->next = TESTPAGE_CARD_TEST;
             CardRW_TestTopMenu_Page(self, 0, 10);
@@ -3654,6 +3681,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: whether buying and renewing a card are free (freeCard.buy, freeCard.renew). */
 extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
