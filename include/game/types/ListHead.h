@@ -4,7 +4,8 @@
 struct LNode;
 
 /* An MSL std::list as clCSSceneAttract sees it: the element count, then the
- * sentinel node {last, first}; end() is (LNode *)&last. */
+ * sentinel node {last, first}; end() is (LNode *)&last. No code uses it
+ * now; clCSSceneAttract.cpp only includes it. */
 typedef struct ListHead ListHead;
 struct ListHead {
     /* 0x000 */ int count;

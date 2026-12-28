@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_LISTNODE_H
 #define GAME_TYPES_LISTNODE_H
 
-/* A node of the std::list that clCSSceneAttract walks (List, ListIter). */
+/* A std::list node: clCSSceneAttract's ListPos points at one. */
 typedef struct ListNode {
     ListNode *prev;
     ListNode *next;
