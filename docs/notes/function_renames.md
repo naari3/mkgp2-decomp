@@ -4824,3 +4824,8 @@ retryable error they start `card_save_trigger(1)` (rewrite) or
 `card_save_trigger(0)` (a new card).
 `ShowReceiptTest__8CoinWaitFv` (0x801C0824) is `ShowNoNewCards__8CoinWaitFv`:
 it shows FLOWMSG_NO_NEW_CARDS when the dispenser is empty.
+Command 0x20 asks the reader whether a card is inside (the eject code sends
+it and then tests IsCardInside / IsNoCard): `SendCmdSpace__8Sci2CardFv`
+(0x80077AFC) is `SendCmdStatus__8Sci2CardFv`, `SCI2CMD_SPACE` is
+`SCI2CMD_STATUS`, `Sci2Card_BeginSpace` is `Sci2Card_BeginStatus` and
+`Sci2Card_WaitPingStatus` is `Sci2Card_WaitStatus`.

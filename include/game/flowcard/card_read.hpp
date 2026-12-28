@@ -167,7 +167,7 @@ inline void CardRead::TickPing() {
         if (!card_ping_state_machine()) {
             return;
         }
-    } else if (!Sci2Card_WaitPingStatus()) {
+    } else if (!Sci2Card_WaitStatus()) {
         return;
     }
     if (Sci2Card_GetPrintErrorCode() >= CARDRW_ERR_LINK) {
@@ -195,7 +195,7 @@ inline void CardRead::TickPing() {
             card_send_read_cmd_init();
         } else if (this->pinged == 0) {
             this->pinged = 1;
-            Sci2Card_BeginSpace();
+            Sci2Card_BeginStatus();
         } else {
             Finish();
         }

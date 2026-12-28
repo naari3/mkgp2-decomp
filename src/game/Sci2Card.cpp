@@ -424,12 +424,12 @@ unsigned int Sci2Card::Eject()
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdSpace()
+unsigned char Sci2Card::SendCmdStatus()
 {
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_SPACE, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_STATUS, 0, 0) == 1) {
         StartCommand();
         return 1;
     }

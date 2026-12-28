@@ -623,7 +623,7 @@ unsigned char card_eject_state_machine(void)
                 g_cardCmdResult = card_eject_init();
             } else {
                 g_cardEjected = 1;
-                card->SendCmdSpace();
+                card->SendCmdStatus();
             }
         }
     } else if (card->IsIdleOrExhausted() == 1) {
@@ -649,7 +649,7 @@ unsigned char card_eject_state_machine(void)
             Command_Finish(CARDRW_OK);
             return 1;
         }
-        card->SendCmdSpace();
+        card->SendCmdStatus();
     }
     return 0;
 }
@@ -1773,17 +1773,17 @@ unsigned char Sci2Card_WaitCleanComplete(void)
     return 1;
 }
 
-/* start a space command and remember whether it was sent. */
-unsigned char Sci2Card_BeginSpace(void)
+/* start a status query (command 0x20) and remember whether it was sent. */
+unsigned char Sci2Card_BeginStatus(void)
 {
     Command_Begin();
-    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdSpace();
+    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdStatus();
     return g_cardCmdResult;
 }
 
-/* wait for the ping reply; on success note whether a card is
+/* wait for the status reply; on success note whether a card is
  * inserted, otherwise record a failure code. */
-unsigned char Sci2Card_WaitPingStatus(void)
+unsigned char Sci2Card_WaitStatus(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
 
