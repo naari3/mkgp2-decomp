@@ -33,20 +33,44 @@ const char *g_lakituCountdownJointNames[6] = {
 int g_vsPeerLap;
 }
 
-void LakituStart::SetCountdownHoldFrames(int frames) {
-    this->holdFrames = frames;
+LakituStart::LakituStart(const char *desc, int start, float px, float py, float pz) {
+    model = 0;
+    PSMTXIdentity(matrix);
+    g_lakituDropStarted = 0;
+    model = new clNormal3D(desc, 0);
+    if (model) {
+        model->SetAnimLoop(0.0f, 0, g_lakituStartInitScale, 0.0f, 0.0f);
+        float sz, sx;
+        GetStartPosition(start, &sx, 0, &sz);
+        matrix[0][3] = sx + g_lakituStartOffsetX;
+        matrix[1][3] = 0.0f;
+        matrix[2][3] = sz + g_lakituStartOffsetZ;
+        Vec p;
+        p.x = sx;
+        p.z = sz;
+        Terrain_GetGroundHeight(&p, &p.y, 0, 0);
+        frame = 0.0f;
+        released = 0.0f;
+        ground = p.y + g_lakituStartOffsetY;
+        angle = 0.5f;
+        phase = LAKITU_PHASE_INIT;
+        SetRaceStartFlag(0);
+        g_countdownPhase = 4;
+    }
+    x = px;
+    y = py;
+    z = pz;
+    holdFrames = 0;
 }
 
-/* 0x8003D304: draw Lakitu while the countdown animation is still running. */
-int LakituStart::RenderJObjIfWithinRange() {
-    if (this->model == 0) {
-        return 0;
+/*
+ * LakituStart::~LakituStart @ 0x8003DAE0 (size 0x60): deletes the
+ * Lakitu's model (clNormal3D).
+ */
+LakituStart::~LakituStart() {
+    if (model != 0) {
+        delete model;
     }
-    if (this->frame >= g_lakituStartEndFrame) {
-        return 0;
-    }
-    this->model->RenderJObjTree(7);
-    return 1;
 }
 
 static inline void HideCountdown(LakituStart *self) {
@@ -54,6 +78,7 @@ static inline void HideCountdown(LakituStart *self) {
         self->model->HideJObj(self->model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
     }
 }
+
 unsigned char LakituStart::UpdateCountdown() {
     if (!this->model) {
         return 0;
@@ -164,42 +189,18 @@ unsigned char LakituStart::UpdateCountdown() {
     return 1;
 }
 
-/*
- * LakituStart::~LakituStart @ 0x8003DAE0 (size 0x60): deletes the
- * Lakitu's model (clNormal3D).
- */
-LakituStart::~LakituStart() {
-    if (model != 0) {
-        delete model;
+/* 0x8003D304: draw Lakitu while the countdown animation is still running. */
+int LakituStart::RenderJObjIfWithinRange() {
+    if (this->model == 0) {
+        return 0;
     }
+    if (this->frame >= g_lakituStartEndFrame) {
+        return 0;
+    }
+    this->model->RenderJObjTree(7);
+    return 1;
 }
 
-LakituStart::LakituStart(const char *desc, int start, float px, float py, float pz) {
-    model = 0;
-    PSMTXIdentity(matrix);
-    g_lakituDropStarted = 0;
-    model = new clNormal3D(desc, 0);
-    if (model) {
-        model->SetAnimLoop(0.0f, 0, g_lakituStartInitScale, 0.0f, 0.0f);
-        float sz, sx;
-        GetStartPosition(start, &sx, 0, &sz);
-        matrix[0][3] = sx + g_lakituStartOffsetX;
-        matrix[1][3] = 0.0f;
-        matrix[2][3] = sz + g_lakituStartOffsetZ;
-        Vec p;
-        p.x = sx;
-        p.z = sz;
-        Terrain_GetGroundHeight(&p, &p.y, 0, 0);
-        frame = 0.0f;
-        released = 0.0f;
-        ground = p.y + g_lakituStartOffsetY;
-        angle = 0.5f;
-        phase = LAKITU_PHASE_INIT;
-        SetRaceStartFlag(0);
-        g_countdownPhase = 4;
-    }
-    x = px;
-    y = py;
-    z = pz;
-    holdFrames = 0;
+void LakituStart::SetCountdownHoldFrames(int frames) {
+    this->holdFrames = frames;
 }

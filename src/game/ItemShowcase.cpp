@@ -22,96 +22,6 @@ extern "C" {
 #include "game/csAnim.h"
 }
 
-ItemShowcase::~ItemShowcase() {
-    if (model != 0) {
-        delete model;
-    }
-    if (triple != 0) {
-        delete triple;
-    }
-    if (pair != 0) {
-        delete pair;
-    }
-    PreviewModel_FreeLists();
-    if (loaded) {
-        ReleaseResource(RES_CP_DEMO_PRIZE);
-    }
-    ReleaseResource(RES_RESULT_SPARKLE);
-    if (anim != 0) {
-        delete anim;
-    }
-}
-
-void ItemShowcase::Draw() {
-    if (timer != 0) {
-        if (loaded) {
-            SpriteHandle_DrawAllLayersThunk2();
-        }
-        if (model != 0) {
-            PreviewModel_RenderLayer(7);
-        }
-        if (triple != 0) {
-            triple->Queue();
-            PreviewModel_RenderLayer(7);
-        }
-        if (pair != 0) {
-            pair->Queue();
-            PreviewModel_RenderLayer(7);
-        }
-        PreviewModel_RenderAll();
-        if (anim != 0) {
-            anim->DrawTrack(4, -1);
-        }
-        SpriteHandle_DrawAllLayersThunk2();
-    }
-}
-
-bool ItemShowcase::Update() {
-    if (timer == 0) {
-        return true;
-    }
-    timer--;
-    if (timer < 20.0f) {
-        anim->ResetTrack(-1);
-        glow -= 0.05f;
-        if (glow < 0.0f) {
-            glow = 0.0f;
-        }
-        alpha -= 0.05f;
-        if (alpha < 0.0f) {
-            alpha = 0.0f;
-        }
-    } else {
-        glow += 0.05f;
-        if (1.0f < glow) {
-            glow = 1.0f;
-        }
-        alpha += 0.05f;
-        if (1.0f < alpha) {
-            alpha = 1.0f;
-        }
-    }
-    if (loaded) {
-        Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, RES_CP_DEMO_PRIZE, 0);
-    }
-    if (model != 0) {
-        model->SetAlpha(alpha);
-        PreviewModel_Queue(model, 7);
-    }
-    if (triple != 0) {
-        triple->SetAlpha(alpha);
-        triple->Update();
-    }
-    if (pair != 0) {
-        pair->SetAlpha(alpha);
-        pair->Update();
-    }
-    if (anim != 0) {
-        anim->update(0.0f, 0.0f, alpha);
-    }
-    return false;
-}
-
 extern "C" {
 
 #include "game/CourseTables.h"
@@ -218,4 +128,94 @@ ItemShowcase::ItemShowcase(int t) {
     anim->Append(new clCSAnim(0x96A, 0, 1, sparkleB, 0));
     anim->Append(new clCSAnim(0x96A, 0, 1, sparkleC, 0));
     anim->PlayTrack(-1);
+}
+
+bool ItemShowcase::Update() {
+    if (timer == 0) {
+        return true;
+    }
+    timer--;
+    if (timer < 20.0f) {
+        anim->ResetTrack(-1);
+        glow -= 0.05f;
+        if (glow < 0.0f) {
+            glow = 0.0f;
+        }
+        alpha -= 0.05f;
+        if (alpha < 0.0f) {
+            alpha = 0.0f;
+        }
+    } else {
+        glow += 0.05f;
+        if (1.0f < glow) {
+            glow = 1.0f;
+        }
+        alpha += 0.05f;
+        if (1.0f < alpha) {
+            alpha = 1.0f;
+        }
+    }
+    if (loaded) {
+        Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, RES_CP_DEMO_PRIZE, 0);
+    }
+    if (model != 0) {
+        model->SetAlpha(alpha);
+        PreviewModel_Queue(model, 7);
+    }
+    if (triple != 0) {
+        triple->SetAlpha(alpha);
+        triple->Update();
+    }
+    if (pair != 0) {
+        pair->SetAlpha(alpha);
+        pair->Update();
+    }
+    if (anim != 0) {
+        anim->update(0.0f, 0.0f, alpha);
+    }
+    return false;
+}
+
+void ItemShowcase::Draw() {
+    if (timer != 0) {
+        if (loaded) {
+            SpriteHandle_DrawAllLayersThunk2();
+        }
+        if (model != 0) {
+            PreviewModel_RenderLayer(7);
+        }
+        if (triple != 0) {
+            triple->Queue();
+            PreviewModel_RenderLayer(7);
+        }
+        if (pair != 0) {
+            pair->Queue();
+            PreviewModel_RenderLayer(7);
+        }
+        PreviewModel_RenderAll();
+        if (anim != 0) {
+            anim->DrawTrack(4, -1);
+        }
+        SpriteHandle_DrawAllLayersThunk2();
+    }
+}
+
+ItemShowcase::~ItemShowcase() {
+    if (model != 0) {
+        delete model;
+    }
+    if (triple != 0) {
+        delete triple;
+    }
+    if (pair != 0) {
+        delete pair;
+    }
+    PreviewModel_FreeLists();
+    if (loaded) {
+        ReleaseResource(RES_CP_DEMO_PRIZE);
+    }
+    ReleaseResource(RES_RESULT_SPARKLE);
+    if (anim != 0) {
+        delete anim;
+    }
 }

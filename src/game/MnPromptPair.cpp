@@ -13,43 +13,6 @@ extern "C" {
  * shared .sdata2 block at 0x806DA848 holds them. */
 extern const float g_handlePromptX, g_handlePromptY;
 extern const float g_pedalPromptX, g_pedalPromptY;
-
-void MnPromptPair::CloseHandle() {
-    if (this->handle) {
-        this->handle->Close();
-    }
-}
-
-/* Tests the handle but finishes the pedal prompt: the original does so. */
-void MnPromptPair::ShowHandle() {
-    if (this->handle) {
-        this->pedal->Finish();
-    }
-    this->handle = clMnHandleTask_Create(this->layer, 0);
-    this->handle->SetPos(g_handlePromptX, g_handlePromptY);
-}
-
-void MnPromptPair::ClosePedal() {
-    if (this->pedal) {
-        this->pedal->Close();
-    }
-}
-
-void MnPromptPair::ShowPedal() {
-    if (this->pedal) {
-        this->pedal->Finish();
-    }
-    this->pedal = clMnPedalSprTask_Create(0, this->layer, 0);
-    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
-}
-
-void MnPromptPair::ShowPedalForMessage() {
-    if (this->pedal) {
-        this->pedal->Finish();
-    }
-    this->pedal = clMnPedalSprTask_Create(1, this->layer, 0);
-    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
-}
 }
 
 /*
@@ -58,18 +21,18 @@ void MnPromptPair::ShowPedalForMessage() {
  * deleted (Finish) and dropped.
  */
 
-extern "C" {
+MnPromptPair::MnPromptPair(int layer) {
+    this->layer = layer;
+    pedal = 0;
+    handle = 0;
+}
 
-void MnPromptPair::Draw() {
-    if (this->pedal) {
-        if (this->pedal->CanDraw()) {
-            this->pedal->Draw();
-        }
+MnPromptPair::~MnPromptPair() {
+    if (pedal) {
+        pedal->Finish();
     }
-    if (this->handle) {
-        if (this->handle->CanDraw()) {
-            this->handle->Draw();
-        }
+    if (handle) {
+        handle->Finish();
     }
 }
 
@@ -94,19 +57,52 @@ void MnPromptPair::Update() {
     }
 }
 
-extern "C++" MnPromptPair::~MnPromptPair() {
-    if (pedal) {
-        pedal->Finish();
+void MnPromptPair::Draw() {
+    if (this->pedal) {
+        if (this->pedal->CanDraw()) {
+            this->pedal->Draw();
+        }
     }
-    if (handle) {
-        handle->Finish();
+    if (this->handle) {
+        if (this->handle->CanDraw()) {
+            this->handle->Draw();
+        }
     }
 }
 
-extern "C++" MnPromptPair::MnPromptPair(int layer) {
-    this->layer = layer;
-    pedal = 0;
-    handle = 0;
+void MnPromptPair::ShowPedalForMessage() {
+    if (this->pedal) {
+        this->pedal->Finish();
+    }
+    this->pedal = clMnPedalSprTask_Create(1, this->layer, 0);
+    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
+void MnPromptPair::ShowPedal() {
+    if (this->pedal) {
+        this->pedal->Finish();
+    }
+    this->pedal = clMnPedalSprTask_Create(0, this->layer, 0);
+    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+}
+
+void MnPromptPair::ClosePedal() {
+    if (this->pedal) {
+        this->pedal->Close();
+    }
+}
+
+/* Tests the handle but finishes the pedal prompt: the original does so. */
+void MnPromptPair::ShowHandle() {
+    if (this->handle) {
+        this->pedal->Finish();
+    }
+    this->handle = clMnHandleTask_Create(this->layer, 0);
+    this->handle->SetPos(g_handlePromptX, g_handlePromptY);
+}
+
+void MnPromptPair::CloseHandle() {
+    if (this->handle) {
+        this->handle->Close();
+    }
 }

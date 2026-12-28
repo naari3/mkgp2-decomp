@@ -34,6 +34,87 @@ int g_multiItemByCount[13][3] = {
 
 #include "game/clGame.h"
 
+#include "game/types/BackupData.h"
+
+#include "game/types/operator_new.h"
+
+} /* extern "C" */
+
+static inline void ClearLights() {
+    if (g_backupData.itemButtonBlue == 1) {
+        StrPcb_GetInstance()->ClearStatusBits(4);
+    }
+    if (g_backupData.itemButtonRed == 1) {
+        StrPcb_GetInstance()->ClearStatusBits(8);
+    }
+}
+
+ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
+    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
+        slots[i].itemId = 0;
+    }
+    slot = -1;
+    lastSlot = -1;
+    result = -1;
+    timer = 0;
+    unused68 = 0;
+    usesLeft = 0;
+    active = 1;
+    spinning = 0;
+    unused74 = 0;
+    queuedItem = -1;
+    hud = new ItemSelectChildSprite(player);
+    playSE = player;
+    cooldown = 0;
+    if (playSE == 1) {
+        ClearLights();
+    }
+}
+
+ItemSelect::~ItemSelect() {
+    delete hud;
+    hud = 0;
+    cooldown = 0;
+    if (playSE == 1) {
+        ClearLights();
+    }
+}
+
+void ItemSelect::Reset(unsigned char newValue) {
+    if (this->playSE == 1) {
+        this->cooldown = 0;
+        if (this->playSE == 1) {
+            ClearLights();
+        }
+    }
+    this->playSE = newValue;
+}
+
+int ItemSelect::AddSlotItem(int itemId, int uses) {
+    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
+        if (this->slots[i].itemId == 0) {
+            this->slots[i].itemId = itemId;
+            this->slots[i].uses = uses;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* The slot count depends on g_itemChoiceMode:
+ * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
+ * the item button lights of the cabinet are cleared through the StrPcb. */
+int ItemSelect::GetSlotItemId(int idx) {
+    int maxSlot;
+    if (idx <= -1) {
+        maxSlot = (g_itemChoiceMode == 1) ? 3 : 5;
+        if (maxSlot + 1 <= idx) {
+            return -1;
+        }
+    }
+    return this->slots[idx].itemId;
+}
+
 inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
     if (kart->GetCurrentItemId() != -1) {
         return 1;
@@ -44,114 +125,8 @@ inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
     return 0;
 }
 
-inline void ItemSelect::RollSlot() {
-    this->slot = BattleRoulette_TickAndGetCounter() % 3;
-    if (this->slot == this->lastSlot) {
-        this->slot = (this->slot + 1) % 3;
-    }
-}
-
-unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
-    if (this->slot == -1) {
-        return 0;
-    }
-    this->slot = -1;
-    this->queuedItem = -1;
-    this->usesLeft = 0;
-    this->timer = 0;
-    if (this->hud != 0) {
-        this->hud->SetItem(-1, 0);
-    }
-    kart->CancelAndQueueDefault();
-    this->cooldown = 0x1e;
-    this->visible = 1;
-    return 1;
-}
-
-unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
-    if (IsBusy(kart) == 1) {
-        if (queue == 1 && this->queuedItem == -1) {
-            if (kart->GetCurrentItemId() == ITEM_BERO || kart->GetCurrentItemId() == 0xef) {
-                this->queuedItem = item;
-            }
-        }
-        return 0;
-    }
-    this->slots[3].itemId = item;
-    this->slots[3].uses = 1;
-    this->slot = 3;
-    this->lastSlot = 3;
-    this->timer = 1;
-    this->active = 1;
-    this->usesLeft = 1;
-    switch (this->slots[3].itemId) {
-    case ITEM_TRIPLE_SHELL:
-    case ITEM_TRIPLE_BANANA:
-    case ITEM_TRIPLE_KINOKO:
-    case ITEM_TRIPLE_PIE:
-    case ITEM_TRIPLE_TARAI:
-    case ITEM_TRIPLE_ENMAKU:
-    case ITEM_TRIPLE_TERESA:
-    case ITEM_TRIPLE_GABYOU:
-    case ITEM_TRIPLE_KAKUKAKU_TIYA:
-    case ITEM_TRIPLE_HARISENBON:
-    case ITEM_TRIPLE_RAKUGAKI_PEN:
-    case ITEM_TRIPLE_TATUMAKI:
-    case ITEM_TRIPLE_KURO_KOURA:
-        this->usesLeft = 3;
-        break;
-    }
-    return 1;
-}
-
-int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
-    if (this->queuedItem != -1) {
-        return -1;
-    }
-    if (this->usesLeft != 0) {
-        return -1;
-    }
-    if (IsBusy(kart) == 1) {
-        return -1;
-    }
-    if (kart->noItems == 1) {
-        return -1;
-    }
-    if (g_gameMode == GAMEMODE_VS) {
-        if (g_isCommHost == 1) {
-            RollSlot();
-        } else if (forced > 0) {
-            this->slot = forced - 1;
-        } else {
-            return -1;
-        }
-    } else {
-        RollSlot();
-    }
-    this->lastSlot = this->slot;
-    this->result = -1;
-    this->timer = 0x78;
-    if (this->hud != 0) {
-        this->hud->OnRouletteStart();
-    }
-    if (this->playSE != 0) {
-        SoundMgr_PlaySE(0x4d);
-    }
-    this->usesLeft = ITEMSELECT_USES_PENDING;
-    this->active = 1;
-    this->spinning = 1;
-    return this->slot;
-}
-
-void ItemSelect::DrawHud() {
-    if (this->hud != 0) {
-        this->hud->Draw();
-    }
-}
-
 /* Queued pickups, selection, HUD feedback and item use.
  * The two switches intentionally retain the per-item presentation mapping. */
-
 static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
     if (car->GetDriver()->GetCurrentItemId() != -1) {
         return 1;
@@ -161,14 +136,7 @@ static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
     }
     return 0;
 }
-static inline void ClearLights() {
-    if (g_backupData.itemButtonBlue == 1) {
-        StrPcb_GetInstance()->ClearStatusBits(4);
-    }
-    if (g_backupData.itemButtonRed == 1) {
-        StrPcb_GetInstance()->ClearStatusBits(8);
-    }
-}
+
 static inline void SetLights() {
     if (g_backupData.itemButtonBlue == 1) {
         StrPcb_GetInstance()->SetStatusBits(4, 0);
@@ -177,6 +145,7 @@ static inline void SetLights() {
         StrPcb_GetInstance()->SetStatusBits(8, 0);
     }
 }
+
 static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     if (IsBusy(self, car) == 1) {
         return;
@@ -206,6 +175,7 @@ static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
         break;
     }
 }
+
 static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot, float value) {
     if (self->slots[slot].uses <= 0) {
         return 0;
@@ -420,74 +390,107 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
     }
 }
 
-/* Slot helpers and lifecycle. The slot count depends on g_itemChoiceMode:
- * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
- * the item button lights of the cabinet are cleared through the StrPcb. */
-#include "game/types/BackupData.h"
+void ItemSelect::DrawHud() {
+    if (this->hud != 0) {
+        this->hud->Draw();
+    }
+}
 
-#include "game/types/operator_new.h"
+inline void ItemSelect::RollSlot() {
+    this->slot = BattleRoulette_TickAndGetCounter() % 3;
+    if (this->slot == this->lastSlot) {
+        this->slot = (this->slot + 1) % 3;
+    }
+}
 
-int ItemSelect::GetSlotItemId(int idx) {
-    int maxSlot;
-    if (idx <= -1) {
-        maxSlot = (g_itemChoiceMode == 1) ? 3 : 5;
-        if (maxSlot + 1 <= idx) {
+int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
+    if (this->queuedItem != -1) {
+        return -1;
+    }
+    if (this->usesLeft != 0) {
+        return -1;
+    }
+    if (IsBusy(kart) == 1) {
+        return -1;
+    }
+    if (kart->noItems == 1) {
+        return -1;
+    }
+    if (g_gameMode == GAMEMODE_VS) {
+        if (g_isCommHost == 1) {
+            RollSlot();
+        } else if (forced > 0) {
+            this->slot = forced - 1;
+        } else {
             return -1;
         }
+    } else {
+        RollSlot();
     }
-    return this->slots[idx].itemId;
+    this->lastSlot = this->slot;
+    this->result = -1;
+    this->timer = 0x78;
+    if (this->hud != 0) {
+        this->hud->OnRouletteStart();
+    }
+    if (this->playSE != 0) {
+        SoundMgr_PlaySE(0x4d);
+    }
+    this->usesLeft = ITEMSELECT_USES_PENDING;
+    this->active = 1;
+    this->spinning = 1;
+    return this->slot;
 }
 
-int ItemSelect::AddSlotItem(int itemId, int uses) {
-    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
-        if (this->slots[i].itemId == 0) {
-            this->slots[i].itemId = itemId;
-            this->slots[i].uses = uses;
-            return 1;
+unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
+    if (IsBusy(kart) == 1) {
+        if (queue == 1 && this->queuedItem == -1) {
+            if (kart->GetCurrentItemId() == ITEM_BERO || kart->GetCurrentItemId() == 0xef) {
+                this->queuedItem = item;
+            }
         }
+        return 0;
     }
-    return 0;
+    this->slots[3].itemId = item;
+    this->slots[3].uses = 1;
+    this->slot = 3;
+    this->lastSlot = 3;
+    this->timer = 1;
+    this->active = 1;
+    this->usesLeft = 1;
+    switch (this->slots[3].itemId) {
+    case ITEM_TRIPLE_SHELL:
+    case ITEM_TRIPLE_BANANA:
+    case ITEM_TRIPLE_KINOKO:
+    case ITEM_TRIPLE_PIE:
+    case ITEM_TRIPLE_TARAI:
+    case ITEM_TRIPLE_ENMAKU:
+    case ITEM_TRIPLE_TERESA:
+    case ITEM_TRIPLE_GABYOU:
+    case ITEM_TRIPLE_KAKUKAKU_TIYA:
+    case ITEM_TRIPLE_HARISENBON:
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
+    case ITEM_TRIPLE_TATUMAKI:
+    case ITEM_TRIPLE_KURO_KOURA:
+        this->usesLeft = 3;
+        break;
+    }
+    return 1;
 }
 
-void ItemSelect::Reset(unsigned char newValue) {
-    if (this->playSE == 1) {
-        this->cooldown = 0;
-        if (this->playSE == 1) {
-            ClearLights();
-        }
+unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
+    if (this->slot == -1) {
+        return 0;
     }
-    this->playSE = newValue;
+    this->slot = -1;
+    this->queuedItem = -1;
+    this->usesLeft = 0;
+    this->timer = 0;
+    if (this->hud != 0) {
+        this->hud->SetItem(-1, 0);
+    }
+    kart->CancelAndQueueDefault();
+    this->cooldown = 0x1e;
+    this->visible = 1;
+    return 1;
 }
-
-extern "C++" ItemSelect::~ItemSelect() {
-    delete hud;
-    hud = 0;
-    cooldown = 0;
-    if (playSE == 1) {
-        ClearLights();
-    }
-}
-
-extern "C++" ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
-    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
-        slots[i].itemId = 0;
-    }
-    slot = -1;
-    lastSlot = -1;
-    result = -1;
-    timer = 0;
-    unused68 = 0;
-    usesLeft = 0;
-    active = 1;
-    spinning = 0;
-    unused74 = 0;
-    queuedItem = -1;
-    hud = new ItemSelectChildSprite(player);
-    playSE = player;
-    cooldown = 0;
-    if (playSE == 1) {
-        ClearLights();
-    }
-}
-
-} /* extern "C" */

@@ -7,46 +7,23 @@
 
 #include "game/types/clScreenEffect.h"
 
-/* ASSUMED: a function the linker dropped. The unit's literal pool starts
- * with 0.0f although Tick, the first function in the text, meets 1/60,
- * 8/60 and -3 before it; so something that uses 0.0f was generated in
- * front of Tick. Its name and exact body are not known. */
-void KartEffectFadeTransit::Reset() {
+KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, TornadoEffect *body, clPlayCamera *shadow,
+                                             unsigned char isPlayer) {
+    this->isPlayer = isPlayer;
+    this->kart = kart;
+    this->body = body;
+    this->shadow = shadow;
     Clear();
 }
 
-void KartEffectFadeTransit::Tick() {
-    KartMovement *owner;
-    float limit;
+KartEffectFadeTransit::~KartEffectFadeTransit() {}
 
-    if ((this->level != 0) && (this->elapsed < this->duration)) {
-        limit = 8.0f / 60.0f;
-        this->elapsed += 1.0f / 60.0f;
-        if (this->elapsed <= limit) {
-            this->shadow->SetHeightOffset(-3.0f * ((limit - this->elapsed) / limit));
-        }
-        if (this->elapsed >= this->duration) {
-            this->shadow->SetHeightOffset(0.0f);
-            Clear();
-
-            owner = this->kart;
-            if (owner->speedCurve.numSpeedCurves > 0) {
-                if (owner->speedCurve.progress < 0.0f) {
-                    owner->speedCurve.progress = 0.0f;
-                }
-                owner->speedCurve.speedClass = 0;
-            }
-            this->body->SetWarpTransit(0);
-            this->shadow->BeginFadeCleanup();
-        }
-    }
+unsigned char KartEffectFadeTransit::IsActive() {
+    return this->level != 0;
 }
 
-/* car.cpp asks this whether a drift should shake the wheel, passing the
- * fade object and the drift time; in the shipped game it always says no. */
-extern "C" unsigned char KartEffectFade_CheckDriftShake(void *obj, float t)
-{
-    return 0;
+unsigned int KartEffectFadeTransit::GetLevel() {
+    return this->level;
 }
 
 static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {
@@ -83,21 +60,44 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
     }
 }
 
-unsigned int KartEffectFadeTransit::GetLevel() {
-    return this->level;
+/* car.cpp asks this whether a drift should shake the wheel, passing the
+ * fade object and the drift time; in the shipped game it always says no. */
+extern "C" unsigned char KartEffectFade_CheckDriftShake(void *obj, float t)
+{
+    return 0;
 }
 
-unsigned char KartEffectFadeTransit::IsActive() {
-    return this->level != 0;
+void KartEffectFadeTransit::Tick() {
+    KartMovement *owner;
+    float limit;
+
+    if ((this->level != 0) && (this->elapsed < this->duration)) {
+        limit = 8.0f / 60.0f;
+        this->elapsed += 1.0f / 60.0f;
+        if (this->elapsed <= limit) {
+            this->shadow->SetHeightOffset(-3.0f * ((limit - this->elapsed) / limit));
+        }
+        if (this->elapsed >= this->duration) {
+            this->shadow->SetHeightOffset(0.0f);
+            Clear();
+
+            owner = this->kart;
+            if (owner->speedCurve.numSpeedCurves > 0) {
+                if (owner->speedCurve.progress < 0.0f) {
+                    owner->speedCurve.progress = 0.0f;
+                }
+                owner->speedCurve.speedClass = 0;
+            }
+            this->body->SetWarpTransit(0);
+            this->shadow->BeginFadeCleanup();
+        }
+    }
 }
 
-KartEffectFadeTransit::~KartEffectFadeTransit() {}
-
-KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, TornadoEffect *body, clPlayCamera *shadow,
-                                             unsigned char isPlayer) {
-    this->isPlayer = isPlayer;
-    this->kart = kart;
-    this->body = body;
-    this->shadow = shadow;
+/* ASSUMED: a function the linker dropped. The unit's literal pool starts
+ * with 0.0f although Tick, the first function in the text, meets 1/60,
+ * 8/60 and -3 before it; so something that uses 0.0f was generated in
+ * front of Tick. Its name and exact body are not known. */
+void KartEffectFadeTransit::Reset() {
     Clear();
 }

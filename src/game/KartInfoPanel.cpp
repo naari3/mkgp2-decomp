@@ -1,10 +1,6 @@
 /*
  * KartInfoPanel (types/KartInfoPanel.h): the item info panel of the GP
- * "please" flow. Draw, the setters, KartInfoPanel::SetItem and the
- * constructor are one class in one unit; the C-named methods keep C linkage.
- *
- * The sprite member is a std::auto_ptr; the C-style
- * methods reach the raw Sprite through get() or operator->.
+ * "please" flow.
  */
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
@@ -20,98 +16,13 @@ const KartInfoEntry g_kartInfoPanelEntries[] = {
     { 0x19F, { 0x17A4, 0x1E1D, RES_ITEM_TILE_MIDORI_KOURA }, RES_BLANK, { 0x1ECF, 0x1ED1, 0x1ED3 } },
 };
 
-static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned char r, unsigned char g,
-                             unsigned char b) {
-    float y = self->y + part->y;
-    float x = self->x + part->x;
-    const char *s = part->text;
-    TextManager t;
-    t.SetTexture(s);
-    t.SetPos(x, y);
-    unsigned char a = (int)(255.0f * self->alpha);
-    t.advance = -1.0f;
-    t.color = (r << 24) | (g << 16) | (b << 8) | a;
-    TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
-}
-
-void KartInfoPanel::Draw() {
-    sprite->Draw();
-    if ((unsigned char)(g_kartInfoPanelEntries[kind].name >= 0) == 1) {
-        DrawLabel(this, &name, 0xE0, 0x20, 0x20); /* red */
-    }
-    for (int i = 0; i < 3; ++i) {
-        if ((unsigned char)(g_kartInfoPanelEntries[kind].text[i] >= 0) == 1) {
-            DrawLabel(this, &subs[i], 0xFF, 0xFF, 0xFF); /* white */
-        }
-    }
-}
-
-void KartInfoPanel::SetAlpha(float v) {
-    sprite->alpha = v;
-    alpha = v;
-}
-
-static inline void SetChildPos(Sprite *child, float x, float y) {
-    child->x = x;
-    child->y = y;
-}
-
-void KartInfoPanel::SetPos(float x, float y) {
-    this->x = x;
-    this->y = y;
-    SetChildPos(sprite.get(), this->x, this->y);
-}
-
-void KartInfoPanel::SetItem(int item, unsigned char loadText) {
-    short v;
-    int a;
-    int i;
-
-    v = Item_GetTier(item);
-    if (v >= 0) {
-        a = v + 0x17A3;
-        sprite->SetAnimParam(params[0], a);
-        params[0] = a;
-    }
-    v = Item_GetOverlayIcon(item);
-    if (v >= 0) {
-        a = v + 0x1E1D;
-        sprite->SetAnimParam(params[1], a);
-        params[1] = a;
-    }
-    if (Item_GetIconSprite(item, 0) >= 0) {
-        a = (short)Item_GetIconSprite(item, 0);
-        sprite->SetAnimParam(params[2], a);
-        params[2] = a;
-    }
-    if (loadText) {
-        name.text = Item_GetLocalizedName(item);
-        for (i = 0; i < 3; i++) {
-            subs[i].text = Item_GetShortDescription(item, i);
-        }
-    }
-}
-
-void KartInfoPanel::SetLayer(int v) { layer = v; }
-
-void KartInfoPanel::SetLayerAndSprite(int v) {
-    layer = v;
-    sprite->layer = layer;
-}
-
 /* MSL <wchar.h>, which game units do not see. */
 extern "C" {
 wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 }
 
-static unsigned char HasText(short v) { return v >= 0; }
-
-/* An ordinary function expanded into the constructor (the linker drops its
- * copy): its 1.0f is pooled here, ahead of the constructor's 0.0f. */
-static void ResetAlpha(KartInfoPanel *self) {
-    self->sprite->SetAlpha(1.0f);
-    self->alpha = 1.0f;
-}
+static unsigned char HasText(short v);
+static void ResetAlpha(KartInfoPanel *self);
 
 KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanelEntries[k].res, 1, 0)) {
     int t;
@@ -152,4 +63,92 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
         sprite->SetAnimParam(g_kartInfoPanelEntries[kind].text[j], RES_BLANK);
     }
     sprite->SetAnimTime(t);
+}
+
+/* An ordinary function expanded into the constructor (the linker drops its
+ * copy): its 1.0f is pooled here, ahead of the constructor's 0.0f. */
+static void ResetAlpha(KartInfoPanel *self) {
+    self->sprite->SetAlpha(1.0f);
+    self->alpha = 1.0f;
+}
+
+static unsigned char HasText(short v) { return v >= 0; }
+
+void KartInfoPanel::SetLayerAndSprite(int v) {
+    layer = v;
+    sprite->layer = layer;
+}
+
+void KartInfoPanel::SetLayer(int v) { layer = v; }
+
+void KartInfoPanel::SetItem(int item, unsigned char loadText) {
+    short v;
+    int a;
+    int i;
+
+    v = Item_GetTier(item);
+    if (v >= 0) {
+        a = v + 0x17A3;
+        sprite->SetAnimParam(params[0], a);
+        params[0] = a;
+    }
+    v = Item_GetOverlayIcon(item);
+    if (v >= 0) {
+        a = v + 0x1E1D;
+        sprite->SetAnimParam(params[1], a);
+        params[1] = a;
+    }
+    if (Item_GetIconSprite(item, 0) >= 0) {
+        a = (short)Item_GetIconSprite(item, 0);
+        sprite->SetAnimParam(params[2], a);
+        params[2] = a;
+    }
+    if (loadText) {
+        name.text = Item_GetLocalizedName(item);
+        for (i = 0; i < 3; i++) {
+            subs[i].text = Item_GetShortDescription(item, i);
+        }
+    }
+}
+
+static inline void SetChildPos(Sprite *child, float x, float y) {
+    child->x = x;
+    child->y = y;
+}
+
+void KartInfoPanel::SetPos(float x, float y) {
+    this->x = x;
+    this->y = y;
+    SetChildPos(sprite.get(), this->x, this->y);
+}
+
+void KartInfoPanel::SetAlpha(float v) {
+    sprite->alpha = v;
+    alpha = v;
+}
+
+static inline void DrawLabel(KartInfoPanel *self, KartInfoLabel *part, unsigned char r, unsigned char g,
+                             unsigned char b) {
+    float y = self->y + part->y;
+    float x = self->x + part->x;
+    const char *s = part->text;
+    TextManager t;
+    t.SetTexture(s);
+    t.SetPos(x, y);
+    unsigned char a = (int)(255.0f * self->alpha);
+    t.advance = -1.0f;
+    t.color = (r << 24) | (g << 16) | (b << 8) | a;
+    TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
+}
+
+void KartInfoPanel::Draw() {
+    sprite->Draw();
+    if ((unsigned char)(g_kartInfoPanelEntries[kind].name >= 0) == 1) {
+        DrawLabel(this, &name, 0xE0, 0x20, 0x20); /* red */
+    }
+    for (int i = 0; i < 3; ++i) {
+        if ((unsigned char)(g_kartInfoPanelEntries[kind].text[i] >= 0) == 1) {
+            DrawLabel(this, &subs[i], 0xFF, 0xFF, 0xFF); /* white */
+        }
+    }
 }

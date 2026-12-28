@@ -33,172 +33,6 @@ int strcmp(const char *a, const char *b);
 /* sysdolphin/baselib/archive.h takes a struct Archive *; this unit passes void * */
 void HSD_ArchiveFree(void *archive);
 void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */
-
-HSD_JObj *JObj_GetNext(HSD_JObj *self) {
-    if (self == 0) {
-        return 0;
-    }
-    return self->next;
-}
-
-HSD_JObj *JObj_GetChild(HSD_JObj *self) {
-    if (self == 0) {
-        return 0;
-    }
-    return self->child;
-}
-
-HSD_DObj *DObj_GetNext(HSD_DObj *self) {
-    if (self != 0) {
-        return self->next;
-    }
-    return 0;
-}
-
-unsigned int clRom_GetPeakCount() {
-    return g_romActiveCountPeak;
-}
-}
-
-void *clRom::GetCurrent() {
-    return archive;
-}
-
-clRom::~clRom() {
-    --g_romActiveCount;
-    if (archive != 0) {
-        if (rawBlock == 0) {
-            HSD_ArchiveFree(archive);
-        } else {
-            HSD_Free(archive);
-        }
-    }
-    if (previous == 0) {
-        g_romListHead = next;
-    } else {
-        previous->next = next;
-    }
-    if (next == 0) {
-        g_romListTail = previous;
-    } else {
-        next->previous = previous;
-    }
-}
-
-clRom::clRom(const char *name) {
-    int attempt;
-
-    g_romActiveCount++;
-    if (g_romActiveCountPeak < g_romActiveCount) {
-        g_romActiveCountPeak = g_romActiveCount;
-    }
-    rawBlock = 0;
-    references = 1;
-    path = name;
-    previous = 0;
-    next = 0;
-    archive = 0;
-    attempt = 1;
-    while ((archive = DVDLoad_OpenAllocReadRelocSync(name)) == 0) {
-        attempt++;
-        DebugPrintf("%s retry %d\n", attempt);
-    }
-    if (g_romListHead == 0) {
-        g_romListHead = this;
-        g_romListTail = this;
-    } else {
-        previous = g_romListTail;
-        g_romListTail->next = this;
-        g_romListTail = this;
-    }
-}
-
-extern "C" void *DVDFile_LoadSync(const char *path) {
-    int size = (DVDLoad_GetFileLength(path) + 0x1F) & ~0x1F;
-    void *buf = new char[size];
-
-    DVDLoad_ReadFileTimed(path, buf, size, 0, 0);
-    return buf;
-}
-
-extern "C" void clRom_DumpListOverlay()
-{
-    int index = 0;
-    clRom *node = g_romListHead;
-
-    while (node != 0) {
-        OverlayText(3, 1, index + 1, "No%02d : %02d : %s", index, node->references, node->path);
-        node = node->next;
-        ++index;
-    }
-}
-
-extern "C" void SetResourceLoadingFlag(unsigned char flag) {
-    g_resourceLoadingFlag = flag;
-}
-
-extern "C" int clRom_PurgeAll()
-{
-    int count = 0;
-    clRom* cursor = g_romListHead;
-    while (cursor != 0) {
-        clRom *next = cursor->next;
-        delete cursor;
-        cursor = next;
-        ++count;
-    }
-    return count;
-}
-
-void clRom::Release() {
-    if (this != 0) {
-        --this->references;
-        if (this->references <= 0) {
-            delete this;
-        }
-    }
-}
-
-static inline clRom *FileLoader_Find(const char *name) {
-    clRom *p;
-
-    for (p = g_romListHead; p != 0; p = p->next) {
-        if (strcmp(p->path, name) == 0) {
-            return p;
-        }
-    }
-    return 0;
-}
-
-extern "C" clRom *FileLoader_Open(const char *name)
-{
-    clRom *p = FileLoader_Find(name);
-
-    if (p != 0) {
-        p->references++;
-        return p;
-    }
-    p = new clRom(name);
-    if (p->archive == 0) {
-        delete p;
-        return 0;
-    }
-    if (g_resourceLoadingFlag == 1) {
-        p->references++;
-    }
-    return p;
-}
-
-/* Keeps only the archive's data block (HSD_ArchiveTakeData) and frees the
- * archive around it; rawBlock marks the rom as holding the bare block. */
-void clRom::TakeArchiveData() {
-    if (this->archive == 0 || this->rawBlock == 1) {
-        return;
-    }
-    this->rawBlock = 1;
-    void *data = HSD_ArchiveTakeData(this->archive);
-    HSD_ArchiveFree(this->archive);
-    this->archive = data;
 }
 
 static inline clPlaneHitManager *clPlaneHitManager_Get() {
@@ -245,4 +79,170 @@ extern "C" int Collision_RegisterSpecialFaces()
         }
     }
     return count;
+}
+
+/* Keeps only the archive's data block (HSD_ArchiveTakeData) and frees the
+ * archive around it; rawBlock marks the rom as holding the bare block. */
+void clRom::TakeArchiveData() {
+    if (this->archive == 0 || this->rawBlock == 1) {
+        return;
+    }
+    this->rawBlock = 1;
+    void *data = HSD_ArchiveTakeData(this->archive);
+    HSD_ArchiveFree(this->archive);
+    this->archive = data;
+}
+
+static inline clRom *FileLoader_Find(const char *name) {
+    clRom *p;
+
+    for (p = g_romListHead; p != 0; p = p->next) {
+        if (strcmp(p->path, name) == 0) {
+            return p;
+        }
+    }
+    return 0;
+}
+
+extern "C" clRom *FileLoader_Open(const char *name)
+{
+    clRom *p = FileLoader_Find(name);
+
+    if (p != 0) {
+        p->references++;
+        return p;
+    }
+    p = new clRom(name);
+    if (p->archive == 0) {
+        delete p;
+        return 0;
+    }
+    if (g_resourceLoadingFlag == 1) {
+        p->references++;
+    }
+    return p;
+}
+
+void clRom::Release() {
+    if (this != 0) {
+        --this->references;
+        if (this->references <= 0) {
+            delete this;
+        }
+    }
+}
+
+extern "C" int clRom_PurgeAll()
+{
+    int count = 0;
+    clRom* cursor = g_romListHead;
+    while (cursor != 0) {
+        clRom *next = cursor->next;
+        delete cursor;
+        cursor = next;
+        ++count;
+    }
+    return count;
+}
+
+extern "C" void SetResourceLoadingFlag(unsigned char flag) {
+    g_resourceLoadingFlag = flag;
+}
+
+extern "C" void clRom_DumpListOverlay()
+{
+    int index = 0;
+    clRom *node = g_romListHead;
+
+    while (node != 0) {
+        OverlayText(3, 1, index + 1, "No%02d : %02d : %s", index, node->references, node->path);
+        node = node->next;
+        ++index;
+    }
+}
+
+extern "C" void *DVDFile_LoadSync(const char *path) {
+    int size = (DVDLoad_GetFileLength(path) + 0x1F) & ~0x1F;
+    void *buf = new char[size];
+
+    DVDLoad_ReadFileTimed(path, buf, size, 0, 0);
+    return buf;
+}
+
+clRom::clRom(const char *name) {
+    int attempt;
+
+    g_romActiveCount++;
+    if (g_romActiveCountPeak < g_romActiveCount) {
+        g_romActiveCountPeak = g_romActiveCount;
+    }
+    rawBlock = 0;
+    references = 1;
+    path = name;
+    previous = 0;
+    next = 0;
+    archive = 0;
+    attempt = 1;
+    while ((archive = DVDLoad_OpenAllocReadRelocSync(name)) == 0) {
+        attempt++;
+        DebugPrintf("%s retry %d\n", attempt);
+    }
+    if (g_romListHead == 0) {
+        g_romListHead = this;
+        g_romListTail = this;
+    } else {
+        previous = g_romListTail;
+        g_romListTail->next = this;
+        g_romListTail = this;
+    }
+}
+
+clRom::~clRom() {
+    --g_romActiveCount;
+    if (archive != 0) {
+        if (rawBlock == 0) {
+            HSD_ArchiveFree(archive);
+        } else {
+            HSD_Free(archive);
+        }
+    }
+    if (previous == 0) {
+        g_romListHead = next;
+    } else {
+        previous->next = next;
+    }
+    if (next == 0) {
+        g_romListTail = previous;
+    } else {
+        next->previous = previous;
+    }
+}
+
+void *clRom::GetCurrent() {
+    return archive;
+}
+
+unsigned int clRom_GetPeakCount() {
+    return g_romActiveCountPeak;
+}
+
+extern "C" HSD_DObj *DObj_GetNext(HSD_DObj *self) {
+    if (self != 0) {
+        return self->next;
+    }
+    return 0;
+}
+
+HSD_JObj *JObj_GetChild(HSD_JObj *self) {
+    if (self == 0) {
+        return 0;
+    }
+    return self->child;
+}
+
+extern "C" HSD_JObj *JObj_GetNext(HSD_JObj *self) {
+    if (self == 0) {
+        return 0;
+    }
+    return self->next;
 }

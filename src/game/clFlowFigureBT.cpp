@@ -33,6 +33,117 @@ struct InputManager;
 #include "game/PlayStats.h"
 }
 
+clFlowFigureBT::clFlowFigureBT() {
+    SetSyncTarget(FLOW_FIGURE_BT);
+    role = PcbSync_AnyPeerConfirmed();
+    SetLocalPcbRole(role);
+    PreloadResource(RES_VS_ENTRY_OPEN);
+    PreloadResource(0x1E86);
+    sprites[0] = new Sprite(0x1E2, 1, 0);
+    sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprites[4] = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    state = -1;
+    peerCount = CountPeersInBattleWithRole(role);
+    sync = PcbSyncTable_GetMyValue();
+    coins = CreditMgr_GetCoinCount(0, -1);
+    wait = 2;
+    InitRumbleController(1);
+    SetRumbleOutput(0, 1);
+    SetRumbleOutput(1, 1);
+    sprites[1]->SetAnimParam(0x1B18, g_figureBTPeerAnimIds[peerCount]);
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        MenuInput_SetEnabled(1);
+    }
+}
+
+clFlowFigureBT::~clFlowFigureBT() {
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        MenuInput_SetEnabled(0);
+    }
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
+    ReleaseResource(RES_VS_ENTRY_OPEN);
+    ReleaseResource(0x1E86);
+    sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], 0x1B18);
+    delete sprites[0];
+    delete sprites[1];
+    delete sprites[2];
+    delete sprites[3];
+    delete sprites[4];
+    FlowTimer_Set(-1.0f);
+}
+
+int clFlowFigureBT::Update() {
+    OSTime now;
+    int n;
+
+    RumbleUpdate();
+    now = OSGetTime();
+    if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 4.0f) {
+        startTime = now;
+        PlaySoundDSP(0x271);
+    }
+    if (sprites[0] != 0) {
+        sprites[0]->AdvanceAnim(0.0165f);
+    }
+    if (sprites[3] != 0) {
+        if (!sprites[3]->AdvanceAnim(0.0165f)) {
+            delete sprites[3];
+            sprites[3] = 0;
+        }
+    }
+    if (sprites[4] != 0) {
+        sprites[4]->AdvanceAnim(0.0165f);
+    }
+    n = CountPeersInBattleWithRole(role);
+    if (peerCount != n) {
+        if (sprites[1] != 0) {
+            sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], g_figureBTPeerAnimIds[n]);
+        }
+        peerCount = n;
+    }
+    sync = PcbSyncTable_GetMyValue();
+    FlowTimer_Set(sync);
+    {
+        float s = sync;
+        if (s < 6.0f && sprites[2] != 0) {
+            sprites[2]->SetAnimTime(6.0f - s);
+        }
+    }
+    return Step();
+}
+
+void clFlowFigureBT::Draw() {
+    if (sprites[0] != 0) {
+        sprites[0]->Draw();
+    }
+    if (sprites[3] != 0) {
+        sprites[3]->Draw();
+    } else {
+        SprSlot_Create(0x1E86, 4, 0, 0, 0);
+        SprSlot_SetPos(320.0f, 223.0f);
+        SprSlot_Commit();
+        SprSlot_Create(0x1B4C, 4, 0, 0, 0);
+        SprSlot_SetPos(320.0f, 226.0f);
+        SprSlot_Commit();
+        if (sprites[4] != 0) {
+            SprSlot_Create(0x1597, 4, 0, 0, 0);
+            SprSlot_SetPos(160.0f, 403.0f);
+            SprSlot_Commit();
+            sprites[4]->Draw();
+        }
+    }
+    if (sprites[1] != 0) {
+        sprites[1]->Draw();
+    }
+    if (sync < 6.0f && sprites[2] != 0) {
+        sprites[2]->Draw();
+    }
+}
+
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {
         g_pcbCreditChanged = 1;
@@ -95,115 +206,4 @@ int clFlowFigureBT::Step() {
     }
     coins = CreditMgr_GetCoinCount(0, -1);
     return state;
-}
-
-void clFlowFigureBT::Draw() {
-    if (sprites[0] != 0) {
-        sprites[0]->Draw();
-    }
-    if (sprites[3] != 0) {
-        sprites[3]->Draw();
-    } else {
-        SprSlot_Create(0x1E86, 4, 0, 0, 0);
-        SprSlot_SetPos(320.0f, 223.0f);
-        SprSlot_Commit();
-        SprSlot_Create(0x1B4C, 4, 0, 0, 0);
-        SprSlot_SetPos(320.0f, 226.0f);
-        SprSlot_Commit();
-        if (sprites[4] != 0) {
-            SprSlot_Create(0x1597, 4, 0, 0, 0);
-            SprSlot_SetPos(160.0f, 403.0f);
-            SprSlot_Commit();
-            sprites[4]->Draw();
-        }
-    }
-    if (sprites[1] != 0) {
-        sprites[1]->Draw();
-    }
-    if (sync < 6.0f && sprites[2] != 0) {
-        sprites[2]->Draw();
-    }
-}
-
-int clFlowFigureBT::Update() {
-    OSTime now;
-    int n;
-
-    RumbleUpdate();
-    now = OSGetTime();
-    if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 4.0f) {
-        startTime = now;
-        PlaySoundDSP(0x271);
-    }
-    if (sprites[0] != 0) {
-        sprites[0]->AdvanceAnim(0.0165f);
-    }
-    if (sprites[3] != 0) {
-        if (!sprites[3]->AdvanceAnim(0.0165f)) {
-            delete sprites[3];
-            sprites[3] = 0;
-        }
-    }
-    if (sprites[4] != 0) {
-        sprites[4]->AdvanceAnim(0.0165f);
-    }
-    n = CountPeersInBattleWithRole(role);
-    if (peerCount != n) {
-        if (sprites[1] != 0) {
-            sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], g_figureBTPeerAnimIds[n]);
-        }
-        peerCount = n;
-    }
-    sync = PcbSyncTable_GetMyValue();
-    FlowTimer_Set(sync);
-    {
-        float s = sync;
-        if (s < 6.0f && sprites[2] != 0) {
-            sprites[2]->SetAnimTime(6.0f - s);
-        }
-    }
-    return Step();
-}
-
-clFlowFigureBT::~clFlowFigureBT() {
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
-    }
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
-    DestroyRumbleController();
-    ReleaseResource(RES_VS_ENTRY_OPEN);
-    ReleaseResource(0x1E86);
-    sprites[1]->SetAnimParam(g_figureBTPeerAnimIds[peerCount], 0x1B18);
-    delete sprites[0];
-    delete sprites[1];
-    delete sprites[2];
-    delete sprites[3];
-    delete sprites[4];
-    FlowTimer_Set(-1.0f);
-}
-
-clFlowFigureBT::clFlowFigureBT() {
-    SetSyncTarget(FLOW_FIGURE_BT);
-    role = PcbSync_AnyPeerConfirmed();
-    SetLocalPcbRole(role);
-    PreloadResource(RES_VS_ENTRY_OPEN);
-    PreloadResource(0x1E86);
-    sprites[0] = new Sprite(0x1E2, 1, 0);
-    sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    sprites[4] = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    state = -1;
-    peerCount = CountPeersInBattleWithRole(role);
-    sync = PcbSyncTable_GetMyValue();
-    coins = CreditMgr_GetCoinCount(0, -1);
-    wait = 2;
-    InitRumbleController(1);
-    SetRumbleOutput(0, 1);
-    SetRumbleOutput(1, 1);
-    sprites[1]->SetAnimParam(0x1B18, g_figureBTPeerAnimIds[peerCount]);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
-    }
 }

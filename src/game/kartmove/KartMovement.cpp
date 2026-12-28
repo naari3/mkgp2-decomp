@@ -39,130 +39,15 @@ SuspParam g_suspParams[2] = {
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } }
 };
 
-/* ---- KartMovement::CalcMaxSpeed ---- */
 extern "C" {
 #include "game/types/SpeedTable.h"
 
 extern double __fabs(double);
-
-static inline float LookupSpeed(KartMovement *k) {
-    int i;
-    float s = 0.0f;
-    for (i = 0; i < k->speedCurve.speedTable[k->speedCurve.speedClass].count; i++) {
-        const SpeedTable *t = &k->speedCurve.speedTable[k->speedCurve.speedClass];
-        if ((float)__fabs(t->pts[i].key - t->maxProgress) < 1.0f) {
-            s = k->speedCurve.speedTable[k->speedCurve.speedClass].pts[i].speed;
-            break;
-        }
-    }
-    if (k->speedCurve.clamp == 1 && s >= 55.555557f) {
-        s = 55.555557f;
-    }
-    return s;
-}
-
-/* Debug text: the terrain under the wheels, the position and the two effect
- * scales. */
-void KartMovement::DrawDebugOverlay() {
-    OverlayText(2, 2, 0x12, "left  %s", Terrain_FlagsToDebugString(terrainL));
-    OverlayText(2, 2, 0x13, "right %s", Terrain_FlagsToDebugString(terrainR));
-    OverlayText(2, 2, 0x14, "tns %f %f", posXYZ.x, posXYZ.z);
-    OverlayText(2, 2, 0x15, "mue scale   %f", mueScale);
-    OverlayText(2, 2, 0x16, "spd scale   %f", spdScale);
-}
-
-/* The reverse switch: the steering flag and the movement flag together
- * (was its own unit, KartMovement_SetReverse.c, right before this file). */
-void KartMovement::SetReverse(int v) {
-    reverseSteer = v;
-    speedCurve.reverse = reverseSteer;
-}
-
-float KartMovement::CalcMaxSpeed(int) {
-    return 3.6f * LookupSpeed(this);
-}
 } /* extern "C" */
 
 #include "game/types/Vec3c.h"
-/* ---- KartMovement::CalcCurrentSpeed ---- */
-extern "C" {
-float KartMovement::CalcCurrentSpeed(int) const {
-    float speed = Car_Vec3Length(&velocity);
-    speed *= 3.6f;
-    return speed;
-}
-float KartMovement::CalcSpeedWithCoinBonus(unsigned char bonus) const {
-    float speed = Car_Vec3Length(&velocity);
-    if (bonus == 1) speed *= 1.0f + coinBonus;
-    speed *= 3.6f;
-    return speed;
-}
-} /* extern "C" */
 
-/* ---- KartMovement::RotateByYaw ---- */
 
-static inline void Identity(Matrix44 *a) {
-    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) a->m[i][j] = 0.0f;
-    a->m[0][0] = a->m[1][1] = a->m[2][2] = a->m[3][3] = 1.0f;
-}
-
-static inline void AccumulateProduct(float &value, float right, float left) {
-    value += left * right;
-}
-
-static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
-    Matrix44 product;
-    float *out = (float *)product.m;
-    int j;
-    int index;
-    int i;
-    float value;
-    index = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            value = a->m[i][0]*b->m[0][j];
-            AccumulateProduct(value, b->m[1][j], a->m[i][1]);
-            AccumulateProduct(value, b->m[2][j], a->m[i][2]);
-            AccumulateProduct(value, b->m[3][j], a->m[i][3]);
-            out[index+j] = value;
-        }
-        index += 4;
-    }
-    for (int i = 0; i < 16; i++) ((float *)a)[i] = out[i];
-}
-
-static inline void TransformVector(Vec3c *v, const Matrix44 *m) {
-    float x = v->x, y = v->y, z = v->z;
-    v->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
-    v->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
-    v->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
-}
-
-static inline void RotateYaw(Matrix44 *transform, float angle) {
-    Matrix44 rotation;
-    Identity(&rotation);
-    float c, s;
-    double radians = 0.017453292519943295 * angle;
-    c = (float)cos((float)radians);
-    s = (float)sin((float)radians);
-    rotation.m[0][0] = c; rotation.m[2][0] = s;
-    rotation.m[2][2] = c; rotation.m[0][2] = -s;
-    Multiply(&rotation, transform);
-    *transform = rotation;
-}
-
-void KartMovement::RotateByYaw(float angle) {
-    Matrix44 transform;
-    this->yaw += angle;
-    Identity(&transform);
-    RotateYaw(&transform, angle);
-    TransformVector(&this->velocity, &transform);
-    TransformVector(&this->impulse, &transform);
-    Multiply(&this->orientation, &transform);
-    Multiply(&this->matrixD8, &transform);
-}
-
-/* ---- KartMovement::SetPosition ---- */
 extern "C" {
 /*
  * KartMovement::SetPosition @ 0x8019A4A0 (size 0x40).
@@ -194,300 +79,33 @@ extern "C" {
  */
 
 typedef unsigned char u8;
-
-void KartMovement::SetPosition(Vec *pos, u8 flag) {
-    float z, y, x;
-
-    x = pos->x;
-    y = pos->y;
-    orientation.m[3][0] = x;
-    z = pos->z;
-    orientation.m[3][1] = y;
-    orientation.m[3][2] = z;
-
-    posXYZ.x = x;
-    posXYZ.y = y;
-    posXYZ.z = z;
-
-    if (flag == 1) {
-        prevPos.x = x;
-        prevPos.y = y;
-        prevPos.z = z;
-    }
-}
 } /* extern "C" */
 
-/* ---- KartMovement::SetMatrix ---- */
 #include "game/MathInline.h"
 
 #include "game/types/V3.h"
 
 extern "C" {
+/* ---- KartMovement::SetMatrix ---- */
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 extern double atan2(double y, double x);
 }
 
-static inline void SetV3(Vec *d, float x, float y, float z) {
-    d->x = x;
-    d->y = y;
-    d->z = z;
-}
 
-void KartMovement::SetMatrix(float *m) {
-    int i;
-    this->prevPos.x = this->posXYZ.x;
-    this->prevPos.y = this->posXYZ.y;
-    this->prevPos.z = this->posXYZ.z;
-    for (i = 0; i < 16; i++) {
-        ((float *)this->orientation.m)[i] = m[i];
-    }
-    SetV3(&this->posXYZ, m[12], m[13], m[14]);
-    Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
-    float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    if (len <= 0.0f) {
-        dir.z = 0.0f;
-        dir.y = 0.0f;
-        dir.x = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        dir.x *= inv;
-        dir.y *= inv;
-        dir.z *= inv;
-    }
-    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
-}
-
-/* ---- KartMovement::SetRotation ---- */
-
-void KartMovement::SetRotation(float *m) {
-    int i;
-    float tx = this->orientation.m[3][0];
-    float ty = this->orientation.m[3][1];
-    float tz = this->orientation.m[3][2];
-    for (i = 0; i < 16; i++) {
-        ((float *)this->orientation.m)[i] = m[i];
-    }
-    this->orientation.m[3][0] = tx;
-    this->orientation.m[3][1] = ty;
-    this->orientation.m[3][2] = tz;
-    Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
-    float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    if (len <= 0.0f) {
-        dir.z = 0.0f;
-        dir.y = 0.0f;
-        dir.x = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        dir.x *= inv;
-        dir.y *= inv;
-        dir.z *= inv;
-    }
-    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
-}
-
-/* ---- KartMovement::GetWheelDrop ---- */
-extern "C" {
-
-float KartMovement::GetWheelDrop(int i) {
-    const KartParamSet *r = config;
-    float v = wheelCompression[i];
-    float d = v - r->driveWheelRadius;
-    if (i < 2) {
-        d = v - r->wheelRadius;
-    }
-    return d;
-}
-
-/* ---- KartMovement::SetTravelProgress ---- */
-
-void KartMovement::SetTravelProgress(float p) {
-    if (p > speedCurve.speedTable[speedCurve.speedClass].maxProgress) {
-        p = speedCurve.speedTable[speedCurve.speedClass].maxProgress;
-    }
-    speedCurve.progress = p;
-}
-} /* extern "C" */
-
-/* ---- KartMovement::TryJump ---- */
 extern "C" {
 #include "game/types/Vec.h"
-
-static inline void RemoveComponent(Vec *v, Vec *n) {
-    float d = v->x * n->x + v->y * n->y + v->z * n->z;
-    v->x -= n->x * d;
-    v->y -= n->y * d;
-    v->z -= n->z * d;
-}
-
-unsigned char KartMovement::TryJump(float f) {
-    int n;
-    float zero;
-
-    n = 0;
-    if (wheelGrounded[0] == 1) {
-        n++;
-    }
-    if (wheelGrounded[1] == 1) {
-        n++;
-    }
-    if (wheelGrounded[2] == 1) {
-        n++;
-    }
-    if (wheelGrounded[3] == 1) {
-        n++;
-    }
-    if (n <= 1 || liftVelocity.y > (zero = 0.0f)) {
-        return 0;
-    }
-    liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
-    SetV3(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
-    RemoveComponent(&velocity, &supportNormal);
-    fallVelocity.x = zero;
-    fallVelocity.y = zero;
-    fallVelocity.z = zero;
-    supportPoint.x = posXYZ.x;
-    supportPoint.y = posXYZ.y;
-    supportPoint.z = posXYZ.z;
-    jumping = 1;
-    return 1;
-}
 } /* extern "C" */
 
-/* ---- KartMovement::PitchUpAndLift ---- */
 
-static inline void SetRotation(Matrix44 *m, float m00, float m10, float m20,
-                               float m01, float m11, float m21,
-                               float m02, float m12, float m22) {
-    m->m[0][0] = m00; m->m[1][0] = m10; m->m[2][0] = m20;
-    m->m[0][1] = m01; m->m[1][1] = m11; m->m[2][1] = m21;
-    m->m[0][2] = m02; m->m[1][2] = m12; m->m[2][2] = m22;
-}
-
-static inline void QuatMatrix(Matrix44 *m, Quatc *q) {
-    float xx = q->x*q->x;
-    float yy = q->y*q->y;
-    float zz = q->z*q->z;
-    float xy = q->x*q->y;
-    float xz = q->x*q->z;
-    float yz = q->y*q->z;
-    float wx = q->w*q->x;
-    float wy = q->w*q->y;
-    float wz = q->w*q->z;
-    SetRotation(m, 1.0f - 2.0f*(yy+zz),
-                2.0f*(xy-wz), 2.0f*(xz+wy),
-                2.0f*(xy+wz), 1.0f - 2.0f*(xx+zz),
-                2.0f*(yz-wx), 2.0f*(xz-wy),
-                2.0f*(yz+wx), 1.0f - 2.0f*(xx+yy));
-}
-
-static inline float sinf(float x) { return (float)sin(x); }
-static inline float cosf(float x) { return (float)cos(x); }
-static inline void SetAxisAngle(Quatc *q, const float *axis, float angle) {
-    float z = axis[2];
-    float y = axis[1];
-    float x = axis[0];
-    float half = 0.5f * angle;
-    float s = sinf(half);
-    q->x = x*s; q->y = y*s; q->z = z*s;
-    q->w = cosf(half);
-}
-
-void KartMovement::PitchUpAndLift(float, float, float) {
-    Matrix44 rotation;
-    Quatc q;
-    Identity(&rotation);
-    SetAxisAngle(&q, this->orientation.m[0], 1.0f);
-    QuatMatrix(&rotation, &q);
-    Vec position;
-    position.x = this->orientation.m[3][0];
-    position.y = 50.0f + this->orientation.m[3][1];
-    position.z = this->orientation.m[3][2];
-    this->orientation.m[3][0] = 0.0f;
-    this->orientation.m[3][1] = 0.0f;
-    this->orientation.m[3][2] = 0.0f;
-    Multiply(&this->orientation, &rotation);
-    this->orientation.m[3][0] = position.x;
-    this->orientation.m[3][1] = position.y;
-    this->orientation.m[3][2] = position.z;
-}
-
-/* ---- KartMovement::AddHorizontalImpulse ---- */
-extern "C" {
-
-static inline void ForceSet(Vec &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
-static inline void ForceAdd(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
-static inline void ForceScale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
-static inline float ForceLength(const Vec &v) {
-    return MathInline_sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
-}
-static inline void ForceNormalize(Vec &v) {
-    float len = ForceLength(v);
-    if (len <= 0.0f) {
-        v.x = v.y = v.z = 0.0f;
-    } else {
-        ForceScale(v, 1.0f / len);
-    }
-}
-static inline float ForceDot(const Vec *const a, const Vec *const b) {
-    float x = a->x * b->x;
-    float y = a->y * b->y;
-    float z = a->z * b->z;
-    return z + (x + y);
-}
-/* Adds a thousandth of the component along `n`, horizontally. `n` is itself
- * const: a plain pointer or a reference gives other registers. */
-static inline void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
-    v.x += 0.001f * (n->x * dot);
-    v.z += 0.001f * (n->z * dot);
-}
-
-void KartMovement::AddHorizontalImpulse(const Vec *input) {
-    Vec v;
-    ForceSet(v, input->x, input->y, input->z);
-    v.y = 0.0f;
-    if (ForceLength(v) <= 0.0f) return;
-    Vec n;
-    ForceSet(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
-    ForceNormalize(n);
-    ForceAddAlong(v, &n, ForceDot(&n, &v));
-    ForceAdd(this->impulse, v);
-    float len = ForceLength(this->impulse);
-    if (len > 1000.0f) {
-        ForceScale(this->impulse, 1000.0f / len);
-    }
-}
-} /* extern "C" */
-
-/* ---- KartMovement::CollisionUpdate ---- */
 #include "libc/stddef.h"
 
-static inline float LengthSquared(const Vec3c& v) {
-    return v.z*v.z + (v.x*v.x + v.y*v.y);
+static inline void Identity(Matrix44 *a) {
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) a->m[i][j] = 0.0f;
+    a->m[0][0] = a->m[1][1] = a->m[2][2] = a->m[3][3] = 1.0f;
 }
-static inline void Normalize(Vec3c& v) {
-    float len = LengthSquared(v);
-    len = MathInline_sqrtf(len);
-    if (len <= 0.0f) {
-        v.z = 0.0f; v.y = 0.0f; v.x = 0.0f;
-    } else {
-        float scale = 1.0f / len;
-        float x = v.x, y = v.y, z = v.z;
-        x *= scale; y *= scale; z *= scale;
-        v.x = x; v.y = y; v.z = z;
-    }
-}
-static inline void ScaleCollisionVector(Vec3c &v, float scale) {
-    v.x *= scale;
-    v.y *= scale;
-    v.z *= scale;
-}
-static inline void SetJumpNormal(Vec &n, float x, float y, float z) {
-    n.x = x;
-    n.y = y;
-    n.z = z;
-}
+static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 struct CollisionMatrix {
     float m[16];
     void Identity() {
@@ -554,140 +172,7 @@ struct CollisionMatrix {
         for (int i = 0; i < 16; ++i) kart->orientation.v[i] = out[i];
     }
 };
-static inline void Copy(Matrix44& dst, const Matrix44& src) { for (int i = 0; i < 16; ++i) dst.v[i] = src.v[i]; }
-static inline float PlainDot(const Vec3c& a, const Vec3c& b) {
-    float x = a.x*b.x;
-    float y = a.y*b.y;
-    float z = a.z*b.z;
-    return z + (x + y);
-}
-static inline void RemoveNormal(Vec& v, const Vec& n) {
-    float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
-    v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
-}
 
-void KartMovement::CollisionUpdate() {
-    Vec3c previous(this->prevPos.x, this->prevPos.y, this->prevPos.z);
-    Vec point, normal;
-    Vec3c *cp;
-    int retries = 0;
-    if (Terrain_RaycastWall(&previous, &this->posXYZ, &point, &normal) == 1) {
-        this->posXYZ.x = point.x;
-        this->posXYZ.z = point.z;
-    }
-    Vec3c forward(this->orientation.v[8], this->orientation.v[9], this->orientation.v[10]);
-    Normalize(forward);
-    Vec3c up(this->orientation.v[4], this->orientation.v[5], this->orientation.v[6]);
-    Normalize(up);
-    float len = MathInline_sqrtf(LengthSquared(up));
-    ScaleCollisionVector(up, 15.0f * (1.0f - len));
-    unsigned char collided;
-    Vec3c hitPoint, hitNormal, contact;
-    cp = &contact;
-    do {
-        collided = 0;
-        for (int corner = 0; corner < 4; ++corner) {
-            CollisionMatrix transform;
-            for (int j = 0; j < 16; ++j) transform.m[j] = this->orientation.v[j];
-            transform.Scale(this->scale);
-            const Vec* local = &this->config->box[corner];
-            transform.Transform(*local, *cp);
-            if (Terrain_RaycastWall(&this->posXYZ, cp, &hitPoint, &hitNormal) != 1) continue;
-            this->wallPoint.x = hitPoint.x; this->wallPoint.y = hitPoint.y; this->wallPoint.z = hitPoint.z;
-            hitPoint.x -= cp->x; hitPoint.y -= cp->y; hitPoint.z -= cp->z;
-            hitPoint.y = 0.0f;
-            this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
-            this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
-            if (corner < 2) {
-                Saturate_Double(PlainDot(forward, hitNormal), 0.5f, 1.0f);
-                float yawChange = 1.5f * this->steerTurn;
-                float c, s;
-                double angle = 0.017453292519943295 * yawChange;
-                this->yaw += yawChange;
-                CollisionMatrix identity, rotation;
-                float kartProduct[16];
-                const float *rotationRow=rotation.m;
-                identity.Identity(); rotation.Identity();
-                c = (float)cos((float)angle);
-                s = (float)sin((float)angle);
-                rotation.m[0] = c; rotation.m[8] = s; rotation.m[10] = c; rotation.m[2] = -s;
-                rotation.MultiplyRows(identity,rotationRow);
-                identity = rotation;
-                CollisionMatrix::MultiplyKart(identity,this,kartProduct);
-                this->orientation.v[12] = this->posXYZ.x; this->orientation.v[13] = this->posXYZ.y; this->orientation.v[14] = this->posXYZ.z;
-                float vx = this->velocity.x, vy = this->velocity.y, vz = this->velocity.z;
-                /* fakematch: an unused intrinsic result is kept by the frontend and
-                 * deleted at register allocation. Until then its fdivs occupies the
-                 * FPU, so every matrix coefficient and the 1.0f argument below are
-                 * loaded before the first multiply, and the block is scheduled again
-                 * afterwards (docs/regalloc_patterns.md section 112).
-                 * natural: unknown; some unused value computed from the old velocity.
-                 * 12-25: reading the coefficients through a pointer advanced by hand
-                 * does not load them early (58 lines).
-                 * 12-28: a quotient stored in one of the function's own variables
-                 * that is written again later (dot, height, speed, yawChange, len,
-                 * angle, c) or tested by an empty `if` is removed by the frontend
-                 * like an unused one (29 lines). */
-#ifdef __MWERKS__
-                float slope = __fabsf(vx / vz);
-#endif
-                this->velocity.x = identity.m[12] + (vz*identity.m[8] + (identity.m[0]*vx + vy*identity.m[4]));
-                this->velocity.y = identity.m[13] + (vz*identity.m[9] + (identity.m[1]*vx + vy*identity.m[5]));
-                this->velocity.z = identity.m[14] + (vz*identity.m[10] + (vx*identity.m[2] + vy*identity.m[6]));
-                float groundHeight;
-                if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, 1.0f) == 1) {
-                    float height = groundHeight - cp->y;
-                    if (height > 5.0f && height < 15.0f && this->currentSpeed > 100.0f) {
-                        float speed = 0.7f*this->speedCurve.progress;
-                        float maxSpeed = this->speedCurve.speedTable[this->speedCurve.speedClass].maxProgress;
-                        if (speed > maxSpeed) speed = maxSpeed;
-                        this->speedCurve.progress = speed;
-                        int count = 0;
-                        if (this->wheelGrounded[0] == 1) count = 1;
-                        if (this->wheelGrounded[1] == 1) ++count;
-                        if (this->wheelGrounded[2] == 1) ++count;
-                        if (this->wheelGrounded[3] == 1) ++count;
-                        if (count > 1 && !(this->liftVelocity.y > 0.0f)) {
-                            this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
-                            SetJumpNormal(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
-                            RemoveNormal(this->velocity, this->supportNormal);
-                            this->fallVelocity.z = this->fallVelocity.y = this->fallVelocity.x = 0.0f;
-                            this->supportPoint = this->posXYZ;
-                            this->jumping = 1;
-                        }
-                    }
-                }
-                this->frontHit = 1;
-                const Vec *const hit = &hitNormal;
-                Vec3c n(hit->x, hit->y, hit->z);
-                if (this->hitTimer == 0) {
-                    float damping=this->wallDamping;
-                    this->velocity.x *= damping; this->velocity.y *= damping; this->velocity.z *= damping;
-                    this->velocity.x += hitNormal.x; this->velocity.y += hitNormal.y; this->velocity.z += hitNormal.z;
-                }
-                n.x *= 0.35f; n.y *= 0.35f; n.z *= 0.35f;
-                float dot = this->velocity.z*n.z + (this->velocity.x*n.x + this->velocity.y*n.y);
-                this->velocity.x -= n.x*dot; this->velocity.y -= n.y*dot; this->velocity.z -= n.z*dot;
-                this->hitTimer = 15;
-                if (this->speedCurve.progress > 2000.0f) {
-                    float speed = 0.99f*this->speedCurve.progress;
-                    float maxSpeed = this->speedCurve.speedTable[this->speedCurve.speedClass].maxProgress;
-                    if (speed > maxSpeed) speed = maxSpeed;
-                    this->speedCurve.progress = speed;
-                }
-            } else {
-                this->rearHit = 1;
-            }
-            this->hit = 1;
-            collided = 1;
-            ++retries;
-            this->movementOffset.z = this->movementOffset.y = this->movementOffset.x = 0.0f;
-            break;
-        }
-    } while (collided && retries < 16);
-}
-
-/* ---- KartMovement::OrientFromCorners ---- */
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
 
@@ -700,76 +185,6 @@ extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
 extern void Mtx34_Orthonormalize(float (*m)[4]);
 }
 
-void KartMovement::OrientFromCorners() {
-    Vec3c c[4];
-    Vec3c axes[3];
-    float h;
-    c[0].x = this->elems[1].x;
-    c[0].y = this->elems[1].y;
-    c[0].z = this->elems[1].z;
-    c[1].x = this->elems[0].x;
-    c[1].y = this->elems[0].y;
-    c[1].z = this->elems[0].z;
-    c[2].x = this->elems[3].x;
-    c[2].y = this->elems[3].y;
-    c[2].z = this->elems[3].z;
-    c[3].x = this->elems[2].x;
-    c[3].y = this->elems[2].y;
-    c[3].z = this->elems[2].z;
-    QuadFrame_FromPackedCorners(c, axes, &h);
-    this->posXYZ.y = h;
-    this->orientation.m[0][0] = axes[0].x;
-    this->orientation.m[0][1] = axes[0].y;
-    this->orientation.m[0][2] = axes[0].z;
-    this->orientation.m[1][0] = axes[1].x;
-    this->orientation.m[1][1] = axes[1].y;
-    this->orientation.m[1][2] = axes[1].z;
-    this->orientation.m[2][0] = axes[2].x;
-    this->orientation.m[2][1] = axes[2].y;
-    this->orientation.m[2][2] = axes[2].z;
-    this->orientation.m[3][1] = h;
-    Mtx34_Orthonormalize(this->orientation.m);
-}
-
-/* Ground query with the usual depth. An ordinary function that its callers
- * expand; the linker drops its own copy, which leaves 10.0f in front of
- * KartMovement::UpdateSuspension's 0.1f in the pool. */
-unsigned char KartMovement_ProbeGround(Vec *pos, float *height, Vec *normal, unsigned int *terrain) {
-    return Terrain_GetGroundHeightWithPenetration(pos, height, normal, terrain, 10.0f);
-}
-/* ---- KartMovement::UpdateSuspension ---- */
-extern "C" {
-
-void KartMovement::UpdateSuspension() {
-    int i;
-    if (this->orientation.m[1][1] < 0.0f) {
-        return;
-    }
-    for (i = 0; i < 4; i++) {
-        float v = this->wheelCompression[i];
-        if (this->wheelGrounded[i] == 1) {
-            SuspParam *p = &g_suspParams[i >> 1];
-            float *tgt = &p->target;
-            float d = *tgt - v;
-            if (d < 0.0f) {
-                v = d * p->rateDown + v;
-                if (v < *tgt || (float)__fabs(v - *tgt) < 0.1f) {
-                    v = *tgt;
-                }
-            } else {
-                v = d * p->rateUp + v;
-                if (v > *tgt || (float)__fabs(v - *tgt) < 0.1f) {
-                    v = *tgt;
-                }
-            }
-            this->wheelCompression[i] = v;
-            this->elems[i].y += v;
-        }
-    }
-}
-} /* extern "C" */
-
-/* ---- KartMovement::UpdateGroundContact ---- */
 
 extern SuspParam g_suspParams[2];
 extern "C" {
@@ -777,203 +192,8 @@ extern "C" {
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 }
-
-static inline void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
-    float z, y, x;
-    x = v->x; y = v->y; z = v->z;
-    dst->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
-    dst->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
-    dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
-}
-
-static inline void Clear0(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
-void KartMovement::UpdateGroundContact() {
-    Vec3c up;
-    Vec normal;
-    unsigned int terrain;
-    float height;
-    unsigned char contact = 0;
-    float lift;
-    float uy, ux, uz;
-    Clear0(this->groundNormal);
-    lift = 0.0f;
-    uy = this->orientation.m[1][1]; uz = this->orientation.m[1][2]; ux = this->orientation.m[1][0];
-    up.x = ux; up.y = uy; up.z = uz;
-    unsigned char inverted;
-    if (up.y < 0.0f) inverted = 1;
-    else inverted = 0;
-    if (KartMovement_ProbeGround(&this->posXYZ, &height, &normal, &terrain) == 1) {
-        this->terrainL = terrain;
-        this->terrainR = terrain;
-        if (this->airborne == 0) {
-            float traction = Terrain_GetTractionFactor(this->terrainR);
-            float tractionB = Terrain_GetTractionFactor(this->terrainL);
-            tractionB = tractionB + traction;
-            traction = 0.5f * tractionB;
-            float slip = Terrain_GetSlipFactor(this->terrainR);
-            float slipB = Terrain_GetSlipFactor(this->terrainL);
-            slipB = slipB + slip;
-            this->mueScale = 0.5f * slipB;
-            if (this->spdScale > traction) {
-                this->velocity.x *= 0.7f;
-                this->velocity.y *= 0.7f;
-                this->velocity.z *= 0.7f;
-            }
-            this->spdScale = traction;
-        }
-    } else DebugPrintf("fall out 1\n");
-    for (int i = 0; i < 4; i++) {
-        float h, compression;
-        Vec n;
-        Vec *corner = &this->elems[i];
-        this->wheelGrounded[i] = 1;
-        TransformCorner(corner, &this->orientation, (Vec *)&this->config->box[i]);
-        h = 0.0f;
-        if (Terrain_GetGroundHeightWithPenetration(corner, &h, &n, 0, 20.0f) == 1) {
-            if (!inverted) {
-                compression = corner->y - h;
-                if (compression >= 0.0f) {
-                    if (compression > g_suspParams[i >> 1].limit) {
-                        compression = g_suspParams[i >> 1].limit;
-                        this->wheelGrounded[i] = 0;
-                        h = corner->y;
-                    } else {
-                        contact = 1;
-                        if (n.y > 0.0f) {
-                            this->groundNormal.x += n.x;
-                            this->groundNormal.y += n.y;
-                            this->groundNormal.z += n.z;
-                        }
-                    }
-                } else { compression = 0.0f; contact = 1; }
-            } else {
-                compression = g_suspParams[i >> 1].limit;
-                float clearance = -10.0f * LUTTrig_SinRad(1.5707964f * up.y);
-                float d = corner->y - h;
-                if (d < clearance) {
-                    float delta = clearance - d;
-                    if (lift < delta) lift = delta;
-                    h = corner->y;
-                    this->wheelGrounded[i] = 1;
-                } else { this->wheelGrounded[i] = 0; h = corner->y; }
-            }
-        } else {
-            DebugPrintf("fall out 2\n");
-            h = this->elems[i].y;
-            compression = this->wheelCompression[i];
-        }
-        this->elems[i].y = h;
-        this->wheelCompression[i] = compression;
-    }
-    for (int j = 0; j < 4; j++) this->elems[j].y += lift;
-    if (contact == 1) {
-        this->fallVelocity.y += 1.0f;
-        if (this->fallVelocity.y > 0.0f) this->fallVelocity.y = 0.0f;
-    }
-    float len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
-    if (len > 0.0f) {
-        len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
-        if (len <= 0.0f) {
-            this->groundNormal.z = 0.0f; this->groundNormal.y = 0.0f; this->groundNormal.x = 0.0f;
-        } else {
-            float scale = 1.0f / len;
-            this->groundNormal.x *= scale; this->groundNormal.y *= scale; this->groundNormal.z *= scale;
-        }
-    } else {
-        float x, y, z;
-        z = this->orientation.m[1][2]; y = this->orientation.m[1][1]; x = this->orientation.m[1][0];
-        this->groundNormal.x = x; this->groundNormal.y = y; this->groundNormal.z = z;
-    }
-}
-
-/* ---- KartMovement::ApplyYaw ---- */
-
-static inline double QuatX(const Quatc *q) { return q->x; }
-static inline double QuatY(const Quatc *q) { return q->y; }
-static inline double QuatZ(const Quatc *q) { return q->z; }
-static inline double QuatW(const Quatc *q) { return q->w; }
-
-static inline void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
 extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
-/* The rotation is written out here: as an inline function it is over the
- * default size limit (inline_max_size 512). `z = qz = ...` keeps the three
- * products in order z, y, x. */
-void KartMovement::ApplyYaw() {
-    float dz = this->orientation.m[2][2];
-    float dx = this->orientation.m[2][0];
-    Vec3c direction(dx, 0.0f, dz);
-    Car_Vec3Normalize(&direction);
-    float c = LUTTrig_CosRad((float)(0.017453292519943295 * this->yaw));
-    Vec3c target(LUTTrig_SinRad((float)(0.017453292519943295 * this->yaw)), 0.0f, c);
-    Quatc q;
-    float qx, qy, qz;
-    float wz, wy, wx, yz, xz, xy, zz, yy, xx;
-    float angle, x, y, z, w;
-    float sw, scale, half;
-    Car_Vec3CrossInPlace(&target, &direction);
-    angle = target.x + target.y + target.z;
-    if (0.0f != angle) {
-        half = 0.5f * angle;
-        scale = LUTTrig_SinRad(half) / angle;
-        sw = LUTTrig_CosRad(half);
-        z = qz = target.z*scale;
-        y = qy = target.y*scale;
-        x = qx = target.x*scale;
-        QSet(&q, qx, qy, qz, sw);
-        Matrix44 rotation;
-        Identity(&rotation);
-        x = QuatX(&q);
-        y = QuatY(&q);
-        z = QuatZ(&q);
-        w = QuatW(&q);
-        xx = x*x;
-        yy = y*y;
-        zz = z*z;
-        xy = x*y;
-        xz = x*z;
-        yz = y*z;
-        wx = w*x;
-        wy = w*y;
-        wz = w*z;
-        rotation.m[0][0] = 1.0f - 2.0f*(yy+zz);
-        rotation.m[1][0] = 2.0f*(xy-wz);
-        rotation.m[2][0] = 2.0f*(xz+wy);
-        rotation.m[0][1] = 2.0f*(xy+wz);
-        rotation.m[1][1] = 1.0f - 2.0f*(xx+zz);
-        rotation.m[2][1] = 2.0f*(yz-wx);
-        rotation.m[0][2] = 2.0f*(xz-wy);
-        rotation.m[1][2] = 2.0f*(yz+wx);
-        rotation.m[2][2] = 1.0f - 2.0f*(xx+yy);
-        Multiply(&this->orientation, &rotation);
-        for (int i = 12; i > 0; i--) {}
-        Mtx34_Orthonormalize(this->orientation.m);
-    }
-    this->orientation.m[3][0] = this->posXYZ.x;
-    this->orientation.m[3][1] = this->posXYZ.y;
-    this->orientation.m[3][2] = this->posXYZ.z;
-}
-
-/* ---- KartMovement::SyncPrevMatrices ---- */
-extern "C" {
-
-void KartMovement::SyncPrevMatrices() {
-    int i;
-    int j;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            matrixD8.m[i][j] = orientation.m[i][j];
-        }
-    }
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            previous.m[i][j] = orientation.m[i][j];
-        }
-    }
-}
-} /* extern "C" */
-
-/* ---- KartMovement::PhysicsStep ---- */
 
 extern "C" {
 /* SDK and C library prototypes; see the note above */
@@ -981,26 +201,159 @@ double asin(double);
 void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);
 }
 
+/* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
+ * The exception tables are shared across this span. */
+
+extern "C" {
+#include "game/types/operator_new.h"
+}
+
+extern "C" {
+#include "game/clGame.h"
+/* g_suspParams, 0.0f/96D4 and 10.0f are declared above. */
+}
+
+unsigned char KartMovement_ProbeGround(Vec *pos, float *height, Vec *normal, unsigned int *terrain);
+
+inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clampSpeed) {
+    clamp = clampSpeed;
+    speedTable = table;
+    numSpeedCurves = curveCount;
+    progress = 0.0f;
+    throttle = 0.0f;
+    driveSpeed = 0.0f;
+    speedClass = 0;
+    brake = 0.0f;
+    accelScale = 1.0f;
+    capped = 1;
+    reverse = 0;
+}
+
+/* ---- car object setup, vector/matrix helpers, speed curves ---- */
+
+static inline void AccumulateProduct(float &value, float right, float left) {
+    value += left * right;
+}
+
+static inline void Copy(Matrix44& dst, const Matrix44& src) { for (int i = 0; i < 16; ++i) dst.v[i] = src.v[i]; }
+
+static inline void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
+
+static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {
+    float tmp[16];
+    float *out;
+    int k, i;
+    if (dst == a || dst == b) {
+        out = tmp;
+    } else {
+        out = dst->m[0];
+    }
+    for (k = 0, i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            float sum = a->m[i][0] * b->m[0][j];
+            AccumulateProduct(sum, b->m[1][j], a->m[i][1]);
+            AccumulateProduct(sum, b->m[2][j], a->m[i][2]);
+            AccumulateProduct(sum, b->m[3][j], a->m[i][3]);
+            out[k + j] = sum;
+        }
+        k += 4;
+    }
+    if (dst == a || dst == b) {
+        for (int i = 0; i < 16; ++i) {
+            dst->m[0][i] = tmp[i];
+        }
+    }
+}
+
+static inline int IsSpecialMovementMode() { return g_gameMode == GAMEMODE_VS ? 1 : 0; }
+
+KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChannel *audio, float x, float z, float angle)
+    : kartSlot(slot), config(params),
+      speedCurve(config->speedCurves, config->numSpeedCurves, IsSpecialMovementMode()),
+      movementOffset(1.5f, 0.95f)
+{
+    audioChannel = audio;
+    gripLimit = config->gripLimit;
+    responseScale = config->responseScale;
+    posXYZ.Set(x, 0.0f, z);
+    prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
+    yaw = angle;
+    Identity(&orientation);
+    Matrix44 rotation;
+    Identity(&rotation);
+    float radians = (float)(0.017453292519943295 * yaw);
+    float c = (float)cos(radians);
+    float sn = (float)sin(radians);
+    rotation.m[0][0] = c; rotation.m[2][0] = sn;
+    rotation.m[2][2] = c; rotation.m[0][2] = -sn;
+    MatrixMultiply(&rotation, &rotation, &orientation);
+    orientation = rotation;
+    Copy(previous, orientation);
+    Identity(&matrixD8);
+    heading.Set(0.0f, 0.0f, 0.0f);
+    velocityDelta.Set(0.0f, 0.0f, 0.0f);
+    desiredVelocity.Set(0.0f, 0.0f, 0.0f);
+    velocity.Set(0.0f, 0.0f, 0.0f);
+    previousVelocity.Set(0.0f, 0.0f, 0.0f);
+    fallVelocity.Set(0.0f, 0.0f, 0.0f);
+    yawDelta = 0.0f; prevYaw = yaw;
+    response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; wheelSpin = 0.0f; driveWheelSpin = 0.0f;
+    unk1EC.Set(0.0f, 0.0f, 0.0f);
+    impulse.Set(0.0f, 0.0f, 0.0f);
+    Identity(&matrix204);
+    hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; unk24C = 1.0f; unk250 = 0.0f;
+    unk1C0 = 0.0f; landed = 0;
+    groundNormal.Set(0.0f, 1.0f, 0.0f);
+    wheelGrounded[0] = 1; wheelCompression[0] = g_suspParams[0].target;
+    wheelGrounded[1] = 1; wheelCompression[1] = g_suspParams[0].target;
+    wheelGrounded[2] = 1; wheelCompression[2] = g_suspParams[1].target;
+    wheelGrounded[3] = 1; wheelCompression[3] = g_suspParams[1].target;
+    supportPoint.Set(0.0f, 0.0f, 0.0f);
+    liftVelocity.Set(0.0f, 0.0f, 0.0f);
+    jumping = 0; airborne = 0;
+    unk2C0 = 1; terrainL = 1; terrainR = 1;
+    maxFallSpeed = 35.0f; speedScale = 1.0f; yawThresholdExceeded = 0;
+    coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
+    jumpBoost = 0; unk2FD = 0; atTargetSpeed = 0;
+    boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
+    gripScale = 1.0f; scale = 1.0f;
+    positionOffset.Set(0.0f, 0.0f, 0.0f);
+    GroundHeight ground;
+    if (KartMovement_ProbeGround(&posXYZ, &ground.value, 0, 0) == 1) {
+        posXYZ.y = ground.value; prevPos.y = ground.value;
+    }
+    wallDamping = 0.7f; reverseSteer = 0;
+}
+
+KartMovement::~KartMovement() {}
+
+/* ---- KartMovement::PhysicsStep ---- */
+
 static inline float ScaleOffset(float value, float scale, float offset) {
     return value * scale + offset;
 }
+
 static inline float YawScale(float gain, float offset, float turnMagnitude) {
     return gain * (offset + turnMagnitude);
 }
+
 static inline float MinimumResponse(KartMovement *k) {
     return k->config->minResponse * k->mueScale;
 }
-static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
+
 static inline void Add(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
+
 static inline void Sub(Vec &v, const Vec &b) { v.x -= b.x; v.y -= b.y; v.z -= b.z; }
-static inline void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
+
 static inline float Dot(const Vec &a, const Vec &b) {
     float x = a.x*b.x;
     float y = a.y*b.y;
     float z = a.z*b.z;
     return z + (x+y);
 }
+
 static inline float Abs(float v) { return __fabs(v); }
+
 static inline void Clear(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 
 static inline float SteeringMagnitude(float value) {
@@ -1015,6 +368,7 @@ static inline int QuantizeSteering(float value) {
 static inline void ProjectScale(Vec &v, float scale) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] *= scale;
 }
+
 static inline void ProjectAdd(Vec &v, const Vec &b) {
     for (int i = 0; i < 3; ++i) (&v.x)[i] += (&b.x)[i];
 }
@@ -1325,118 +679,796 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     Clear(this->positionOffset);
 }
 
-/* ---- car object setup, vector/matrix helpers, speed curves ---- */
-/* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
- * The exception tables are shared across this span. */
+/* ---- KartMovement::SyncPrevMatrices ---- */
 
-extern "C" {
-#include "game/types/operator_new.h"
+void KartMovement::SyncPrevMatrices() {
+    int i;
+    int j;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            matrixD8.m[i][j] = orientation.m[i][j];
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            previous.m[i][j] = orientation.m[i][j];
+        }
+    }
 }
 
-KartMovement::~KartMovement() {}
+/* ---- KartMovement::ApplyYaw ---- */
 
-extern "C" {
-#include "game/clGame.h"
-/* g_suspParams, 0.0f/96D4 and 10.0f are declared above. */
+static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
+    Matrix44 product;
+    float *out = (float *)product.m;
+    int j;
+    int index;
+    int i;
+    float value;
+    index = 0;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            value = a->m[i][0]*b->m[0][j];
+            AccumulateProduct(value, b->m[1][j], a->m[i][1]);
+            AccumulateProduct(value, b->m[2][j], a->m[i][2]);
+            AccumulateProduct(value, b->m[3][j], a->m[i][3]);
+            out[index+j] = value;
+        }
+        index += 4;
+    }
+    for (int i = 0; i < 16; i++) ((float *)a)[i] = out[i];
 }
 
-static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {
-    float tmp[16];
-    float *out;
-    int k, i;
-    if (dst == a || dst == b) {
-        out = tmp;
+static inline double QuatX(const Quatc *q) { return q->x; }
+
+static inline double QuatY(const Quatc *q) { return q->y; }
+
+static inline double QuatZ(const Quatc *q) { return q->z; }
+
+static inline double QuatW(const Quatc *q) { return q->w; }
+
+static inline void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
+
+/* The rotation is written out here: as an inline function it is over the
+ * default size limit (inline_max_size 512). `z = qz = ...` keeps the three
+ * products in order z, y, x. */
+void KartMovement::ApplyYaw() {
+    float dz = this->orientation.m[2][2];
+    float dx = this->orientation.m[2][0];
+    Vec3c direction(dx, 0.0f, dz);
+    Car_Vec3Normalize(&direction);
+    float c = LUTTrig_CosRad((float)(0.017453292519943295 * this->yaw));
+    Vec3c target(LUTTrig_SinRad((float)(0.017453292519943295 * this->yaw)), 0.0f, c);
+    Quatc q;
+    float qx, qy, qz;
+    float wz, wy, wx, yz, xz, xy, zz, yy, xx;
+    float angle, x, y, z, w;
+    float sw, scale, half;
+    Car_Vec3CrossInPlace(&target, &direction);
+    angle = target.x + target.y + target.z;
+    if (0.0f != angle) {
+        half = 0.5f * angle;
+        scale = LUTTrig_SinRad(half) / angle;
+        sw = LUTTrig_CosRad(half);
+        z = qz = target.z*scale;
+        y = qy = target.y*scale;
+        x = qx = target.x*scale;
+        QSet(&q, qx, qy, qz, sw);
+        Matrix44 rotation;
+        Identity(&rotation);
+        x = QuatX(&q);
+        y = QuatY(&q);
+        z = QuatZ(&q);
+        w = QuatW(&q);
+        xx = x*x;
+        yy = y*y;
+        zz = z*z;
+        xy = x*y;
+        xz = x*z;
+        yz = y*z;
+        wx = w*x;
+        wy = w*y;
+        wz = w*z;
+        rotation.m[0][0] = 1.0f - 2.0f*(yy+zz);
+        rotation.m[1][0] = 2.0f*(xy-wz);
+        rotation.m[2][0] = 2.0f*(xz+wy);
+        rotation.m[0][1] = 2.0f*(xy+wz);
+        rotation.m[1][1] = 1.0f - 2.0f*(xx+zz);
+        rotation.m[2][1] = 2.0f*(yz-wx);
+        rotation.m[0][2] = 2.0f*(xz-wy);
+        rotation.m[1][2] = 2.0f*(yz+wx);
+        rotation.m[2][2] = 1.0f - 2.0f*(xx+yy);
+        Multiply(&this->orientation, &rotation);
+        for (int i = 12; i > 0; i--) {}
+        Mtx34_Orthonormalize(this->orientation.m);
+    }
+    this->orientation.m[3][0] = this->posXYZ.x;
+    this->orientation.m[3][1] = this->posXYZ.y;
+    this->orientation.m[3][2] = this->posXYZ.z;
+}
+
+/* ---- KartMovement::UpdateGroundContact ---- */
+
+static inline void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
+    float z, y, x;
+    x = v->x; y = v->y; z = v->z;
+    dst->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
+    dst->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
+    dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
+}
+
+static inline void Clear0(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+
+void KartMovement::UpdateGroundContact() {
+    Vec3c up;
+    Vec normal;
+    unsigned int terrain;
+    float height;
+    unsigned char contact = 0;
+    float lift;
+    float uy, ux, uz;
+    Clear0(this->groundNormal);
+    lift = 0.0f;
+    uy = this->orientation.m[1][1]; uz = this->orientation.m[1][2]; ux = this->orientation.m[1][0];
+    up.x = ux; up.y = uy; up.z = uz;
+    unsigned char inverted;
+    if (up.y < 0.0f) inverted = 1;
+    else inverted = 0;
+    if (KartMovement_ProbeGround(&this->posXYZ, &height, &normal, &terrain) == 1) {
+        this->terrainL = terrain;
+        this->terrainR = terrain;
+        if (this->airborne == 0) {
+            float traction = Terrain_GetTractionFactor(this->terrainR);
+            float tractionB = Terrain_GetTractionFactor(this->terrainL);
+            tractionB = tractionB + traction;
+            traction = 0.5f * tractionB;
+            float slip = Terrain_GetSlipFactor(this->terrainR);
+            float slipB = Terrain_GetSlipFactor(this->terrainL);
+            slipB = slipB + slip;
+            this->mueScale = 0.5f * slipB;
+            if (this->spdScale > traction) {
+                this->velocity.x *= 0.7f;
+                this->velocity.y *= 0.7f;
+                this->velocity.z *= 0.7f;
+            }
+            this->spdScale = traction;
+        }
+    } else DebugPrintf("fall out 1\n");
+    for (int i = 0; i < 4; i++) {
+        float h, compression;
+        Vec n;
+        Vec *corner = &this->elems[i];
+        this->wheelGrounded[i] = 1;
+        TransformCorner(corner, &this->orientation, (Vec *)&this->config->box[i]);
+        h = 0.0f;
+        if (Terrain_GetGroundHeightWithPenetration(corner, &h, &n, 0, 20.0f) == 1) {
+            if (!inverted) {
+                compression = corner->y - h;
+                if (compression >= 0.0f) {
+                    if (compression > g_suspParams[i >> 1].limit) {
+                        compression = g_suspParams[i >> 1].limit;
+                        this->wheelGrounded[i] = 0;
+                        h = corner->y;
+                    } else {
+                        contact = 1;
+                        if (n.y > 0.0f) {
+                            this->groundNormal.x += n.x;
+                            this->groundNormal.y += n.y;
+                            this->groundNormal.z += n.z;
+                        }
+                    }
+                } else { compression = 0.0f; contact = 1; }
+            } else {
+                compression = g_suspParams[i >> 1].limit;
+                float clearance = -10.0f * LUTTrig_SinRad(1.5707964f * up.y);
+                float d = corner->y - h;
+                if (d < clearance) {
+                    float delta = clearance - d;
+                    if (lift < delta) lift = delta;
+                    h = corner->y;
+                    this->wheelGrounded[i] = 1;
+                } else { this->wheelGrounded[i] = 0; h = corner->y; }
+            }
+        } else {
+            DebugPrintf("fall out 2\n");
+            h = this->elems[i].y;
+            compression = this->wheelCompression[i];
+        }
+        this->elems[i].y = h;
+        this->wheelCompression[i] = compression;
+    }
+    for (int j = 0; j < 4; j++) this->elems[j].y += lift;
+    if (contact == 1) {
+        this->fallVelocity.y += 1.0f;
+        if (this->fallVelocity.y > 0.0f) this->fallVelocity.y = 0.0f;
+    }
+    float len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
+    if (len > 0.0f) {
+        len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
+        if (len <= 0.0f) {
+            this->groundNormal.z = 0.0f; this->groundNormal.y = 0.0f; this->groundNormal.x = 0.0f;
+        } else {
+            float scale = 1.0f / len;
+            this->groundNormal.x *= scale; this->groundNormal.y *= scale; this->groundNormal.z *= scale;
+        }
     } else {
-        out = dst->m[0];
+        float x, y, z;
+        z = this->orientation.m[1][2]; y = this->orientation.m[1][1]; x = this->orientation.m[1][0];
+        this->groundNormal.x = x; this->groundNormal.y = y; this->groundNormal.z = z;
     }
-    for (k = 0, i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            float sum = a->m[i][0] * b->m[0][j];
-            AccumulateProduct(sum, b->m[1][j], a->m[i][1]);
-            AccumulateProduct(sum, b->m[2][j], a->m[i][2]);
-            AccumulateProduct(sum, b->m[3][j], a->m[i][3]);
-            out[k + j] = sum;
-        }
-        k += 4;
+}
+
+/* ---- KartMovement::UpdateSuspension ---- */
+
+void KartMovement::UpdateSuspension() {
+    int i;
+    if (this->orientation.m[1][1] < 0.0f) {
+        return;
     }
-    if (dst == a || dst == b) {
-        for (int i = 0; i < 16; ++i) {
-            dst->m[0][i] = tmp[i];
+    for (i = 0; i < 4; i++) {
+        float v = this->wheelCompression[i];
+        if (this->wheelGrounded[i] == 1) {
+            SuspParam *p = &g_suspParams[i >> 1];
+            float *tgt = &p->target;
+            float d = *tgt - v;
+            if (d < 0.0f) {
+                v = d * p->rateDown + v;
+                if (v < *tgt || (float)__fabs(v - *tgt) < 0.1f) {
+                    v = *tgt;
+                }
+            } else {
+                v = d * p->rateUp + v;
+                if (v > *tgt || (float)__fabs(v - *tgt) < 0.1f) {
+                    v = *tgt;
+                }
+            }
+            this->wheelCompression[i] = v;
+            this->elems[i].y += v;
         }
     }
 }
 
-static inline int IsSpecialMovementMode() { return g_gameMode == GAMEMODE_VS ? 1 : 0; }
+/* ---- KartMovement::OrientFromCorners ---- */
 
-inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clampSpeed) {
-    clamp = clampSpeed;
-    speedTable = table;
-    numSpeedCurves = curveCount;
-    progress = 0.0f;
-    throttle = 0.0f;
-    driveSpeed = 0.0f;
-    speedClass = 0;
-    brake = 0.0f;
-    accelScale = 1.0f;
-    capped = 1;
-    reverse = 0;
+/* Ground query with the usual depth. An ordinary function that its callers
+ * expand; the linker drops its own copy, which leaves 10.0f in front of
+ * KartMovement::UpdateSuspension's 0.1f in the pool. */
+unsigned char KartMovement_ProbeGround(Vec *pos, float *height, Vec *normal, unsigned int *terrain) {
+    return Terrain_GetGroundHeightWithPenetration(pos, height, normal, terrain, 10.0f);
 }
 
-KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChannel *audio, float x, float z, float angle)
-    : kartSlot(slot), config(params),
-      speedCurve(config->speedCurves, config->numSpeedCurves, IsSpecialMovementMode()),
-      movementOffset(1.5f, 0.95f)
-{
-    audioChannel = audio;
-    gripLimit = config->gripLimit;
-    responseScale = config->responseScale;
-    posXYZ.Set(x, 0.0f, z);
-    prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
-    yaw = angle;
-    Identity(&orientation);
+void KartMovement::OrientFromCorners() {
+    Vec3c c[4];
+    Vec3c axes[3];
+    float h;
+    c[0].x = this->elems[1].x;
+    c[0].y = this->elems[1].y;
+    c[0].z = this->elems[1].z;
+    c[1].x = this->elems[0].x;
+    c[1].y = this->elems[0].y;
+    c[1].z = this->elems[0].z;
+    c[2].x = this->elems[3].x;
+    c[2].y = this->elems[3].y;
+    c[2].z = this->elems[3].z;
+    c[3].x = this->elems[2].x;
+    c[3].y = this->elems[2].y;
+    c[3].z = this->elems[2].z;
+    QuadFrame_FromPackedCorners(c, axes, &h);
+    this->posXYZ.y = h;
+    this->orientation.m[0][0] = axes[0].x;
+    this->orientation.m[0][1] = axes[0].y;
+    this->orientation.m[0][2] = axes[0].z;
+    this->orientation.m[1][0] = axes[1].x;
+    this->orientation.m[1][1] = axes[1].y;
+    this->orientation.m[1][2] = axes[1].z;
+    this->orientation.m[2][0] = axes[2].x;
+    this->orientation.m[2][1] = axes[2].y;
+    this->orientation.m[2][2] = axes[2].z;
+    this->orientation.m[3][1] = h;
+    Mtx34_Orthonormalize(this->orientation.m);
+}
+
+/* ---- KartMovement::CollisionUpdate ---- */
+static inline float LengthSquared(const Vec3c& v) {
+    return v.z*v.z + (v.x*v.x + v.y*v.y);
+}
+
+static inline void Normalize(Vec3c& v) {
+    float len = LengthSquared(v);
+    len = MathInline_sqrtf(len);
+    if (len <= 0.0f) {
+        v.z = 0.0f; v.y = 0.0f; v.x = 0.0f;
+    } else {
+        float scale = 1.0f / len;
+        float x = v.x, y = v.y, z = v.z;
+        x *= scale; y *= scale; z *= scale;
+        v.x = x; v.y = y; v.z = z;
+    }
+}
+
+static inline void ScaleCollisionVector(Vec3c &v, float scale) {
+    v.x *= scale;
+    v.y *= scale;
+    v.z *= scale;
+}
+
+static inline void SetJumpNormal(Vec &n, float x, float y, float z) {
+    n.x = x;
+    n.y = y;
+    n.z = z;
+}
+
+static inline float PlainDot(const Vec3c& a, const Vec3c& b) {
+    float x = a.x*b.x;
+    float y = a.y*b.y;
+    float z = a.z*b.z;
+    return z + (x + y);
+}
+
+static inline void RemoveNormal(Vec& v, const Vec& n) {
+    float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
+    v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
+}
+
+void KartMovement::CollisionUpdate() {
+    Vec3c previous(this->prevPos.x, this->prevPos.y, this->prevPos.z);
+    Vec point, normal;
+    Vec3c *cp;
+    int retries = 0;
+    if (Terrain_RaycastWall(&previous, &this->posXYZ, &point, &normal) == 1) {
+        this->posXYZ.x = point.x;
+        this->posXYZ.z = point.z;
+    }
+    Vec3c forward(this->orientation.v[8], this->orientation.v[9], this->orientation.v[10]);
+    Normalize(forward);
+    Vec3c up(this->orientation.v[4], this->orientation.v[5], this->orientation.v[6]);
+    Normalize(up);
+    float len = MathInline_sqrtf(LengthSquared(up));
+    ScaleCollisionVector(up, 15.0f * (1.0f - len));
+    unsigned char collided;
+    Vec3c hitPoint, hitNormal, contact;
+    cp = &contact;
+    do {
+        collided = 0;
+        for (int corner = 0; corner < 4; ++corner) {
+            CollisionMatrix transform;
+            for (int j = 0; j < 16; ++j) transform.m[j] = this->orientation.v[j];
+            transform.Scale(this->scale);
+            const Vec* local = &this->config->box[corner];
+            transform.Transform(*local, *cp);
+            if (Terrain_RaycastWall(&this->posXYZ, cp, &hitPoint, &hitNormal) != 1) continue;
+            this->wallPoint.x = hitPoint.x; this->wallPoint.y = hitPoint.y; this->wallPoint.z = hitPoint.z;
+            hitPoint.x -= cp->x; hitPoint.y -= cp->y; hitPoint.z -= cp->z;
+            hitPoint.y = 0.0f;
+            this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
+            this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
+            if (corner < 2) {
+                Saturate_Double(PlainDot(forward, hitNormal), 0.5f, 1.0f);
+                float yawChange = 1.5f * this->steerTurn;
+                float c, s;
+                double angle = 0.017453292519943295 * yawChange;
+                this->yaw += yawChange;
+                CollisionMatrix identity, rotation;
+                float kartProduct[16];
+                const float *rotationRow=rotation.m;
+                identity.Identity(); rotation.Identity();
+                c = (float)cos((float)angle);
+                s = (float)sin((float)angle);
+                rotation.m[0] = c; rotation.m[8] = s; rotation.m[10] = c; rotation.m[2] = -s;
+                rotation.MultiplyRows(identity,rotationRow);
+                identity = rotation;
+                CollisionMatrix::MultiplyKart(identity,this,kartProduct);
+                this->orientation.v[12] = this->posXYZ.x; this->orientation.v[13] = this->posXYZ.y; this->orientation.v[14] = this->posXYZ.z;
+                float vx = this->velocity.x, vy = this->velocity.y, vz = this->velocity.z;
+                /* fakematch: an unused intrinsic result is kept by the frontend and
+                 * deleted at register allocation. Until then its fdivs occupies the
+                 * FPU, so every matrix coefficient and the 1.0f argument below are
+                 * loaded before the first multiply, and the block is scheduled again
+                 * afterwards (docs/regalloc_patterns.md section 112).
+                 * natural: unknown; some unused value computed from the old velocity.
+                 * 12-25: reading the coefficients through a pointer advanced by hand
+                 * does not load them early (58 lines).
+                 * 12-28: a quotient stored in one of the function's own variables
+                 * that is written again later (dot, height, speed, yawChange, len,
+                 * angle, c) or tested by an empty `if` is removed by the frontend
+                 * like an unused one (29 lines). */
+#ifdef __MWERKS__
+                float slope = __fabsf(vx / vz);
+#endif
+                this->velocity.x = identity.m[12] + (vz*identity.m[8] + (identity.m[0]*vx + vy*identity.m[4]));
+                this->velocity.y = identity.m[13] + (vz*identity.m[9] + (identity.m[1]*vx + vy*identity.m[5]));
+                this->velocity.z = identity.m[14] + (vz*identity.m[10] + (vx*identity.m[2] + vy*identity.m[6]));
+                float groundHeight;
+                if (Terrain_GetGroundHeightWithPenetration(&contact, &groundHeight, 0, 0, 1.0f) == 1) {
+                    float height = groundHeight - cp->y;
+                    if (height > 5.0f && height < 15.0f && this->currentSpeed > 100.0f) {
+                        float speed = 0.7f*this->speedCurve.progress;
+                        float maxSpeed = this->speedCurve.speedTable[this->speedCurve.speedClass].maxProgress;
+                        if (speed > maxSpeed) speed = maxSpeed;
+                        this->speedCurve.progress = speed;
+                        int count = 0;
+                        if (this->wheelGrounded[0] == 1) count = 1;
+                        if (this->wheelGrounded[1] == 1) ++count;
+                        if (this->wheelGrounded[2] == 1) ++count;
+                        if (this->wheelGrounded[3] == 1) ++count;
+                        if (count > 1 && !(this->liftVelocity.y > 0.0f)) {
+                            this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
+                            SetJumpNormal(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
+                            RemoveNormal(this->velocity, this->supportNormal);
+                            this->fallVelocity.z = this->fallVelocity.y = this->fallVelocity.x = 0.0f;
+                            this->supportPoint = this->posXYZ;
+                            this->jumping = 1;
+                        }
+                    }
+                }
+                this->frontHit = 1;
+                const Vec *const hit = &hitNormal;
+                Vec3c n(hit->x, hit->y, hit->z);
+                if (this->hitTimer == 0) {
+                    float damping=this->wallDamping;
+                    this->velocity.x *= damping; this->velocity.y *= damping; this->velocity.z *= damping;
+                    this->velocity.x += hitNormal.x; this->velocity.y += hitNormal.y; this->velocity.z += hitNormal.z;
+                }
+                n.x *= 0.35f; n.y *= 0.35f; n.z *= 0.35f;
+                float dot = this->velocity.z*n.z + (this->velocity.x*n.x + this->velocity.y*n.y);
+                this->velocity.x -= n.x*dot; this->velocity.y -= n.y*dot; this->velocity.z -= n.z*dot;
+                this->hitTimer = 15;
+                if (this->speedCurve.progress > 2000.0f) {
+                    float speed = 0.99f*this->speedCurve.progress;
+                    float maxSpeed = this->speedCurve.speedTable[this->speedCurve.speedClass].maxProgress;
+                    if (speed > maxSpeed) speed = maxSpeed;
+                    this->speedCurve.progress = speed;
+                }
+            } else {
+                this->rearHit = 1;
+            }
+            this->hit = 1;
+            collided = 1;
+            ++retries;
+            this->movementOffset.z = this->movementOffset.y = this->movementOffset.x = 0.0f;
+            break;
+        }
+    } while (collided && retries < 16);
+}
+
+/* ---- KartMovement::AddHorizontalImpulse ---- */
+
+static inline void ForceSet(Vec &v, float x, float y, float z) { v.x = x; v.y = y; v.z = z; }
+
+static inline void ForceAdd(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
+
+static inline void ForceScale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
+
+static inline float ForceLength(const Vec &v) {
+    return MathInline_sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
+}
+
+static inline void ForceNormalize(Vec &v) {
+    float len = ForceLength(v);
+    if (len <= 0.0f) {
+        v.x = v.y = v.z = 0.0f;
+    } else {
+        ForceScale(v, 1.0f / len);
+    }
+}
+
+static inline float ForceDot(const Vec *const a, const Vec *const b) {
+    float x = a->x * b->x;
+    float y = a->y * b->y;
+    float z = a->z * b->z;
+    return z + (x + y);
+}
+
+/* Adds a thousandth of the component along `n`, horizontally. `n` is itself
+ * const: a plain pointer or a reference gives other registers. */
+static inline void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
+    v.x += 0.001f * (n->x * dot);
+    v.z += 0.001f * (n->z * dot);
+}
+
+void KartMovement::AddHorizontalImpulse(const Vec *input) {
+    Vec v;
+    ForceSet(v, input->x, input->y, input->z);
+    v.y = 0.0f;
+    if (ForceLength(v) <= 0.0f) return;
+    Vec n;
+    ForceSet(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
+    ForceNormalize(n);
+    ForceAddAlong(v, &n, ForceDot(&n, &v));
+    ForceAdd(this->impulse, v);
+    float len = ForceLength(this->impulse);
+    if (len > 1000.0f) {
+        ForceScale(this->impulse, 1000.0f / len);
+    }
+}
+
+/* ---- KartMovement::PitchUpAndLift ---- */
+
+static inline void SetRotation(Matrix44 *m, float m00, float m10, float m20,
+                               float m01, float m11, float m21,
+                               float m02, float m12, float m22) {
+    m->m[0][0] = m00; m->m[1][0] = m10; m->m[2][0] = m20;
+    m->m[0][1] = m01; m->m[1][1] = m11; m->m[2][1] = m21;
+    m->m[0][2] = m02; m->m[1][2] = m12; m->m[2][2] = m22;
+}
+
+static inline void QuatMatrix(Matrix44 *m, Quatc *q) {
+    float xx = q->x*q->x;
+    float yy = q->y*q->y;
+    float zz = q->z*q->z;
+    float xy = q->x*q->y;
+    float xz = q->x*q->z;
+    float yz = q->y*q->z;
+    float wx = q->w*q->x;
+    float wy = q->w*q->y;
+    float wz = q->w*q->z;
+    SetRotation(m, 1.0f - 2.0f*(yy+zz),
+                2.0f*(xy-wz), 2.0f*(xz+wy),
+                2.0f*(xy+wz), 1.0f - 2.0f*(xx+zz),
+                2.0f*(yz-wx), 2.0f*(xz-wy),
+                2.0f*(yz+wx), 1.0f - 2.0f*(xx+yy));
+}
+
+static inline float sinf(float x) { return (float)sin(x); }
+
+static inline float cosf(float x) { return (float)cos(x); }
+
+static inline void SetAxisAngle(Quatc *q, const float *axis, float angle) {
+    float z = axis[2];
+    float y = axis[1];
+    float x = axis[0];
+    float half = 0.5f * angle;
+    float s = sinf(half);
+    q->x = x*s; q->y = y*s; q->z = z*s;
+    q->w = cosf(half);
+}
+
+void KartMovement::PitchUpAndLift(float, float, float) {
+    Matrix44 rotation;
+    Quatc q;
+    Identity(&rotation);
+    SetAxisAngle(&q, this->orientation.m[0], 1.0f);
+    QuatMatrix(&rotation, &q);
+    Vec position;
+    position.x = this->orientation.m[3][0];
+    position.y = 50.0f + this->orientation.m[3][1];
+    position.z = this->orientation.m[3][2];
+    this->orientation.m[3][0] = 0.0f;
+    this->orientation.m[3][1] = 0.0f;
+    this->orientation.m[3][2] = 0.0f;
+    Multiply(&this->orientation, &rotation);
+    this->orientation.m[3][0] = position.x;
+    this->orientation.m[3][1] = position.y;
+    this->orientation.m[3][2] = position.z;
+}
+
+/* ---- KartMovement::TryJump ---- */
+
+static inline void SetV3(Vec *d, float x, float y, float z) {
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
+
+static inline void RemoveComponent(Vec *v, Vec *n) {
+    float d = v->x * n->x + v->y * n->y + v->z * n->z;
+    v->x -= n->x * d;
+    v->y -= n->y * d;
+    v->z -= n->z * d;
+}
+
+unsigned char KartMovement::TryJump(float f) {
+    int n;
+    float zero;
+
+    n = 0;
+    if (wheelGrounded[0] == 1) {
+        n++;
+    }
+    if (wheelGrounded[1] == 1) {
+        n++;
+    }
+    if (wheelGrounded[2] == 1) {
+        n++;
+    }
+    if (wheelGrounded[3] == 1) {
+        n++;
+    }
+    if (n <= 1 || liftVelocity.y > (zero = 0.0f)) {
+        return 0;
+    }
+    liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
+    SetV3(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
+    RemoveComponent(&velocity, &supportNormal);
+    fallVelocity.x = zero;
+    fallVelocity.y = zero;
+    fallVelocity.z = zero;
+    supportPoint.x = posXYZ.x;
+    supportPoint.y = posXYZ.y;
+    supportPoint.z = posXYZ.z;
+    jumping = 1;
+    return 1;
+}
+
+/* ---- KartMovement::SetTravelProgress ---- */
+
+void KartMovement::SetTravelProgress(float p) {
+    if (p > speedCurve.speedTable[speedCurve.speedClass].maxProgress) {
+        p = speedCurve.speedTable[speedCurve.speedClass].maxProgress;
+    }
+    speedCurve.progress = p;
+}
+
+/* ---- KartMovement::GetWheelDrop ---- */
+
+float KartMovement::GetWheelDrop(int i) {
+    const KartParamSet *r = config;
+    float v = wheelCompression[i];
+    float d = v - r->driveWheelRadius;
+    if (i < 2) {
+        d = v - r->wheelRadius;
+    }
+    return d;
+}
+
+/* ---- KartMovement::SetRotation ---- */
+
+void KartMovement::SetRotation(float *m) {
+    int i;
+    float tx = this->orientation.m[3][0];
+    float ty = this->orientation.m[3][1];
+    float tz = this->orientation.m[3][2];
+    for (i = 0; i < 16; i++) {
+        ((float *)this->orientation.m)[i] = m[i];
+    }
+    this->orientation.m[3][0] = tx;
+    this->orientation.m[3][1] = ty;
+    this->orientation.m[3][2] = tz;
+    Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
+    float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    if (len <= 0.0f) {
+        dir.z = 0.0f;
+        dir.y = 0.0f;
+        dir.x = 0.0f;
+    } else {
+        float inv = 1.0f / len;
+        dir.x *= inv;
+        dir.y *= inv;
+        dir.z *= inv;
+    }
+    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+}
+
+/* ---- KartMovement::SetPosition ---- */
+
+void KartMovement::SetMatrix(float *m) {
+    int i;
+    this->prevPos.x = this->posXYZ.x;
+    this->prevPos.y = this->posXYZ.y;
+    this->prevPos.z = this->posXYZ.z;
+    for (i = 0; i < 16; i++) {
+        ((float *)this->orientation.m)[i] = m[i];
+    }
+    SetV3(&this->posXYZ, m[12], m[13], m[14]);
+    Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
+    float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    if (len <= 0.0f) {
+        dir.z = 0.0f;
+        dir.y = 0.0f;
+        dir.x = 0.0f;
+    } else {
+        float inv = 1.0f / len;
+        dir.x *= inv;
+        dir.y *= inv;
+        dir.z *= inv;
+    }
+    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+}
+
+void KartMovement::SetPosition(Vec *pos, u8 flag) {
+    float z, y, x;
+
+    x = pos->x;
+    y = pos->y;
+    orientation.m[3][0] = x;
+    z = pos->z;
+    orientation.m[3][1] = y;
+    orientation.m[3][2] = z;
+
+    posXYZ.x = x;
+    posXYZ.y = y;
+    posXYZ.z = z;
+
+    if (flag == 1) {
+        prevPos.x = x;
+        prevPos.y = y;
+        prevPos.z = z;
+    }
+}
+
+/* ---- KartMovement::RotateByYaw ---- */
+
+static inline void TransformVector(Vec3c *v, const Matrix44 *m) {
+    float x = v->x, y = v->y, z = v->z;
+    v->x = m->m[3][0] + (z*m->m[2][0] + (m->m[0][0]*x + y*m->m[1][0]));
+    v->y = m->m[3][1] + (z*m->m[2][1] + (m->m[0][1]*x + y*m->m[1][1]));
+    v->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
+}
+
+static inline void RotateYaw(Matrix44 *transform, float angle) {
     Matrix44 rotation;
     Identity(&rotation);
-    float radians = (float)(0.017453292519943295 * yaw);
-    float c = (float)cos(radians);
-    float sn = (float)sin(radians);
-    rotation.m[0][0] = c; rotation.m[2][0] = sn;
-    rotation.m[2][2] = c; rotation.m[0][2] = -sn;
-    MatrixMultiply(&rotation, &rotation, &orientation);
-    orientation = rotation;
-    Copy(previous, orientation);
-    Identity(&matrixD8);
-    heading.Set(0.0f, 0.0f, 0.0f);
-    velocityDelta.Set(0.0f, 0.0f, 0.0f);
-    desiredVelocity.Set(0.0f, 0.0f, 0.0f);
-    velocity.Set(0.0f, 0.0f, 0.0f);
-    previousVelocity.Set(0.0f, 0.0f, 0.0f);
-    fallVelocity.Set(0.0f, 0.0f, 0.0f);
-    yawDelta = 0.0f; prevYaw = yaw;
-    response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; wheelSpin = 0.0f; driveWheelSpin = 0.0f;
-    unk1EC.Set(0.0f, 0.0f, 0.0f);
-    impulse.Set(0.0f, 0.0f, 0.0f);
-    Identity(&matrix204);
-    hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; unk24C = 1.0f; unk250 = 0.0f;
-    unk1C0 = 0.0f; landed = 0;
-    groundNormal.Set(0.0f, 1.0f, 0.0f);
-    wheelGrounded[0] = 1; wheelCompression[0] = g_suspParams[0].target;
-    wheelGrounded[1] = 1; wheelCompression[1] = g_suspParams[0].target;
-    wheelGrounded[2] = 1; wheelCompression[2] = g_suspParams[1].target;
-    wheelGrounded[3] = 1; wheelCompression[3] = g_suspParams[1].target;
-    supportPoint.Set(0.0f, 0.0f, 0.0f);
-    liftVelocity.Set(0.0f, 0.0f, 0.0f);
-    jumping = 0; airborne = 0;
-    unk2C0 = 1; terrainL = 1; terrainR = 1;
-    maxFallSpeed = 35.0f; speedScale = 1.0f; yawThresholdExceeded = 0;
-    coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
-    jumpBoost = 0; unk2FD = 0; atTargetSpeed = 0;
-    boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;
-    gripScale = 1.0f; scale = 1.0f;
-    positionOffset.Set(0.0f, 0.0f, 0.0f);
-    GroundHeight ground;
-    if (KartMovement_ProbeGround(&posXYZ, &ground.value, 0, 0) == 1) {
-        posXYZ.y = ground.value; prevPos.y = ground.value;
-    }
-    wallDamping = 0.7f; reverseSteer = 0;
+    float c, s;
+    double radians = 0.017453292519943295 * angle;
+    c = (float)cos((float)radians);
+    s = (float)sin((float)radians);
+    rotation.m[0][0] = c; rotation.m[2][0] = s;
+    rotation.m[2][2] = c; rotation.m[0][2] = -s;
+    Multiply(&rotation, transform);
+    *transform = rotation;
 }
 
+void KartMovement::RotateByYaw(float angle) {
+    Matrix44 transform;
+    this->yaw += angle;
+    Identity(&transform);
+    RotateYaw(&transform, angle);
+    TransformVector(&this->velocity, &transform);
+    TransformVector(&this->impulse, &transform);
+    Multiply(&this->orientation, &transform);
+    Multiply(&this->matrixD8, &transform);
+}
+
+/* ---- KartMovement::CalcCurrentSpeed ---- */
+
+float KartMovement::CalcSpeedWithCoinBonus(unsigned char bonus) const {
+    float speed = Car_Vec3Length(&velocity);
+    if (bonus == 1) speed *= 1.0f + coinBonus;
+    speed *= 3.6f;
+    return speed;
+}
+
+float KartMovement::CalcCurrentSpeed(int) const {
+    float speed = Car_Vec3Length(&velocity);
+    speed *= 3.6f;
+    return speed;
+}
+
+/* ---- KartMovement::CalcMaxSpeed ---- */
+
+static inline float LookupSpeed(KartMovement *k) {
+    int i;
+    float s = 0.0f;
+    for (i = 0; i < k->speedCurve.speedTable[k->speedCurve.speedClass].count; i++) {
+        const SpeedTable *t = &k->speedCurve.speedTable[k->speedCurve.speedClass];
+        if ((float)__fabs(t->pts[i].key - t->maxProgress) < 1.0f) {
+            s = k->speedCurve.speedTable[k->speedCurve.speedClass].pts[i].speed;
+            break;
+        }
+    }
+    if (k->speedCurve.clamp == 1 && s >= 55.555557f) {
+        s = 55.555557f;
+    }
+    return s;
+}
+
+float KartMovement::CalcMaxSpeed(int) {
+    return 3.6f * LookupSpeed(this);
+}
+
+/* The reverse switch: the steering flag and the movement flag together
+ * (was its own unit, KartMovement_SetReverse.c, right before this file). */
+void KartMovement::SetReverse(int v) {
+    reverseSteer = v;
+    speedCurve.reverse = reverseSteer;
+}
+
+/* Debug text: the terrain under the wheels, the position and the two effect
+ * scales. */
+void KartMovement::DrawDebugOverlay() {
+    OverlayText(2, 2, 0x12, "left  %s", Terrain_FlagsToDebugString(terrainL));
+    OverlayText(2, 2, 0x13, "right %s", Terrain_FlagsToDebugString(terrainR));
+    OverlayText(2, 2, 0x14, "tns %f %f", posXYZ.x, posXYZ.z);
+    OverlayText(2, 2, 0x15, "mue scale   %f", mueScale);
+    OverlayText(2, 2, 0x16, "spd scale   %f", spdScale);
+}

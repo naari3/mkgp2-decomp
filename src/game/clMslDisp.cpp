@@ -5,7 +5,14 @@
 #include "game/types/clMslDisp.h"
 #include "game/SpriteHandle.h"
 
-void clMslDisp::Draw() {}
+clMslDisp::clMslDisp() {
+    flag = 0;
+    x = 0.0f;
+    y = 0.0f;
+    PreloadResource(0x1CB6);
+}
+
+clMslDisp::~clMslDisp() { ReleaseResource(0x1CB6); }
 
 void clMslDisp::Update() {
     ResCtrl c;
@@ -21,11 +28,4 @@ void clMslDisp::Update() {
     }
 }
 
-clMslDisp::~clMslDisp() { ReleaseResource(0x1CB6); }
-
-clMslDisp::clMslDisp() {
-    flag = 0;
-    x = 0.0f;
-    y = 0.0f;
-    PreloadResource(0x1CB6);
-}
+void clMslDisp::Draw() {}

@@ -4,8 +4,7 @@
  * lands near one (clCGameKP calls TriggerNear) hides the piece and throws
  * its fragments (KP_castle_hahen_NN_MM) out at random; they fall and splash
  * into the lava (clLavaSplash) below y -110. CountActive and AllActive tell
- * the challenge how many pieces are broken. Draw, Update, TriggerNear, the
- * two counts, the destructor and the constructor, in that order. The TU owns .rodata
+ * the challenge how many pieces are broken. The TU owns .rodata
  * 0x8036D690..0x8036D728 (spawn table and names), which CW addresses
  * through one hoisted base.
  */
@@ -63,45 +62,67 @@ static const DebrisSpawn sDebrisSpawn[4] = {
 
 #include "game/JObjInline.h"
 
+CastleDebris::CastleDebris() {
+    unsigned int g;
+    int i;
+    char name[0x100];
+
+    model = new clNormal3D("KP_challenge_ashi.dat", 0);
+    groups = new DebrisGroup[4];
+    for (g = 0; g < 4; g++) {
+        sprintf(name, "KP_castle_hontai%02d_joint", g + 1);
+        groups[g].root = model->ResolveJointByName(name);
+        groups[g].active = 0;
+        groups[g].items = new Debris[sDebrisSpawn[g].count];
+        for (i = 0; i < sDebrisSpawn[g].count; i++) {
+            sprintf(name, "KP_castle_hahen_%02d_%02d_joint", g + 1, i);
+            groups[g].items[i].jobj = model->ResolveJointByName(name);
+            HSD_JObjSetFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
+        }
+    }
+    splash = new clLavaSplash();
+    randIdx = 0;
+}
+
+CastleDebris::~CastleDebris() {
+    unsigned int g;
+
+    for (g = 0; g < 4; g++) {
+        delete[] groups[g].items;
+    }
+    delete[] groups;
+    delete model;
+    delete splash;
+}
+
+unsigned char CastleDebris::AllActive() {
+    unsigned int g;
+
+    for (g = 0; g < 4; g++) {
+        if (this->groups[g].active == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int CastleDebris::CountActive() {
+    int n = 0;
+    unsigned int g;
+
+    for (g = 0; g < 4; g++) {
+        if (this->groups[g].active == 1) {
+            n++;
+        }
+    }
+    return n;
+}
+
 static inline float DebrisBurst_Rand(CastleDebris *self) {
     if (++self->randIdx >= 64) {
         self->randIdx = 0;
     }
     return g_randTable64[self->randIdx];
-}
-
-extern "C" {
-
-void CastleDebris::Draw() {
-    this->model->RenderJObjTree(7);
-    this->splash->Draw();
-}
-
-void CastleDebris::Update() {
-    unsigned int g;
-    int i;
-    Vec pos;
-
-    for (g = 0; g < 4; g++) {
-        if (this->groups[g].active) {
-            for (i = 0; i < sDebrisSpawn[g].count; i++) {
-                if (this->groups[g].items[i].alive) {
-                    HSD_JObjGetTranslation(this->groups[g].items[i].jobj, &pos);
-                    if (this->groups[g].items[i].vel.y > -10.0f) {
-                        this->groups[g].items[i].vel.y -= 0.2f;
-                    }
-                    PSVECAdd(&pos, &this->groups[g].items[i].vel, &pos);
-                    HSD_JObjSetTranslate(this->groups[g].items[i].jobj, &pos);
-                    if (pos.y < -110.0f) {
-                        this->splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
-                        HSD_JObjSetFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
-                        this->groups[g].items[i].alive = 0;
-                    }
-                }
-            }
-        }
-    }
-    this->splash->Update();
 }
 
 int CastleDebris::TriggerNear(Vec *at, float radius) {
@@ -135,59 +156,34 @@ int CastleDebris::TriggerNear(Vec *at, float radius) {
     return -1;
 }
 
-int CastleDebris::CountActive() {
-    int n = 0;
-    unsigned int g;
-
-    for (g = 0; g < 4; g++) {
-        if (this->groups[g].active == 1) {
-            n++;
-        }
-    }
-    return n;
-}
-
-unsigned char CastleDebris::AllActive() {
-    unsigned int g;
-
-    for (g = 0; g < 4; g++) {
-        if (this->groups[g].active == 0) {
-            return 0;
-        }
-    }
-    return 1;
-}
-}
-
-CastleDebris::~CastleDebris() {
-    unsigned int g;
-
-    for (g = 0; g < 4; g++) {
-        delete[] groups[g].items;
-    }
-    delete[] groups;
-    delete model;
-    delete splash;
-}
-
-CastleDebris::CastleDebris() {
+void CastleDebris::Update() {
     unsigned int g;
     int i;
-    char name[0x100];
+    Vec pos;
 
-    model = new clNormal3D("KP_challenge_ashi.dat", 0);
-    groups = new DebrisGroup[4];
     for (g = 0; g < 4; g++) {
-        sprintf(name, "KP_castle_hontai%02d_joint", g + 1);
-        groups[g].root = model->ResolveJointByName(name);
-        groups[g].active = 0;
-        groups[g].items = new Debris[sDebrisSpawn[g].count];
-        for (i = 0; i < sDebrisSpawn[g].count; i++) {
-            sprintf(name, "KP_castle_hahen_%02d_%02d_joint", g + 1, i);
-            groups[g].items[i].jobj = model->ResolveJointByName(name);
-            HSD_JObjSetFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
+        if (this->groups[g].active) {
+            for (i = 0; i < sDebrisSpawn[g].count; i++) {
+                if (this->groups[g].items[i].alive) {
+                    HSD_JObjGetTranslation(this->groups[g].items[i].jobj, &pos);
+                    if (this->groups[g].items[i].vel.y > -10.0f) {
+                        this->groups[g].items[i].vel.y -= 0.2f;
+                    }
+                    PSVECAdd(&pos, &this->groups[g].items[i].vel, &pos);
+                    HSD_JObjSetTranslate(this->groups[g].items[i].jobj, &pos);
+                    if (pos.y < -110.0f) {
+                        this->splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
+                        HSD_JObjSetFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
+                        this->groups[g].items[i].alive = 0;
+                    }
+                }
+            }
         }
     }
-    splash = new clLavaSplash();
-    randIdx = 0;
+    this->splash->Update();
+}
+
+void CastleDebris::Draw() {
+    this->model->RenderJObjTree(7);
+    this->splash->Draw();
 }

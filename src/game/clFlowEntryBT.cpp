@@ -37,43 +37,54 @@ struct InputManager;
 #include "game/Sci2CardRW.h"
 }
 
-int clFlowEntryBT::Step() {
+clFlowEntryBT::clFlowEntryBT() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);
-    if (waiting) {
-        if (PcbSync_CountConfirmedAtEntryOrFigure() == 0) {
-            delete dialog;
-            waiting = 0;
-            startTime = OSGetTime();
-            active = 0;
-            finished = 0;
-            dialog = 0;
-        }
-    } else {
-        OSTime now = OSGetTime();
-        if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
-            if (g_localPcbRole != 0) {
-                g_gameMode = GAMEMODE_VS;
-                SetTimerModeEnabled(1);
-            } else {
-                g_gameMode = GAMEMODE_GP;
-                SetTimerModeEnabled(0);
-            }
-            state = FLOW_CARD;
-        }
+    SetLocalPcbRole(5);
+    waiting = 1;
+    startTime = OSGetTime();
+    active = 0;
+    finished = 0;
+    dialog = 0;
+    sync = PcbSyncTable_GetMyValue();
+    peerCount = CountPeersInBattleWithRole(g_localPcbRole);
+    icon = new Sprite(0x1E5, 1, 0.0f, 0.0f);
+    fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    state = -1;
+    takeCard = 1;
+    icon->SetAnimParam(6936, g_entryBTPeerAnimIds[peerCount]);
+    if (!CardRwAvailable_Get() || CardRwOff_Get()) {
+        takeCard = 0;
+    } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
+        takeCard = 0;
     }
-    return state;
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        MenuInput_SetEnabled(1);
+    }
+    SetupBgSprites(1);
+    InitRumbleController(1);
+    SetRumbleOutput(0, 1);
+    SetRumbleOutput(1, 1);
+    if (takeCard) {
+        card_send_insert_cmd_init();
+    } else {
+        icon->SetAnimParam(6945, 6944);
+    }
 }
 
-void clFlowEntryBT::Draw() {
+clFlowEntryBT::~clFlowEntryBT() {
+    SetRumbleOutput(0, 0);
+    SetRumbleOutput(1, 0);
+    DestroyRumbleController();
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        MenuInput_SetEnabled(0);
+    }
     if (icon != 0) {
-        icon->Draw();
+        icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], 6936);
     }
-    if (sync < 6.0f && fade != 0) {
-        fade->Draw();
-    }
-    if (dialog != 0) {
-        ChoicePanel_Draw(dialog);
-    }
+    delete dialog;
+    delete icon;
+    delete fade;
+    FlowTimer_Set(-1.0f);
 }
 
 int clFlowEntryBT::Update() {
@@ -177,52 +188,41 @@ int clFlowEntryBT::Update() {
     return -1;
 }
 
-clFlowEntryBT::~clFlowEntryBT() {
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
-    DestroyRumbleController();
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
-    }
+void clFlowEntryBT::Draw() {
     if (icon != 0) {
-        icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], 6936);
+        icon->Draw();
     }
-    delete dialog;
-    delete icon;
-    delete fade;
-    FlowTimer_Set(-1.0f);
+    if (sync < 6.0f && fade != 0) {
+        fade->Draw();
+    }
+    if (dialog != 0) {
+        ChoicePanel_Draw(dialog);
+    }
 }
 
-clFlowEntryBT::clFlowEntryBT() {
+int clFlowEntryBT::Step() {
     SetSyncTarget(FLOW_ENTRY_BT + 1);
-    SetLocalPcbRole(5);
-    waiting = 1;
-    startTime = OSGetTime();
-    active = 0;
-    finished = 0;
-    dialog = 0;
-    sync = PcbSyncTable_GetMyValue();
-    peerCount = CountPeersInBattleWithRole(g_localPcbRole);
-    icon = new Sprite(0x1E5, 1, 0.0f, 0.0f);
-    fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    state = -1;
-    takeCard = 1;
-    icon->SetAnimParam(6936, g_entryBTPeerAnimIds[peerCount]);
-    if (!CardRwAvailable_Get() || CardRwOff_Get()) {
-        takeCard = 0;
-    } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
-        takeCard = 0;
-    }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
-    }
-    SetupBgSprites(1);
-    InitRumbleController(1);
-    SetRumbleOutput(0, 1);
-    SetRumbleOutput(1, 1);
-    if (takeCard) {
-        card_send_insert_cmd_init();
+    if (waiting) {
+        if (PcbSync_CountConfirmedAtEntryOrFigure() == 0) {
+            delete dialog;
+            waiting = 0;
+            startTime = OSGetTime();
+            active = 0;
+            finished = 0;
+            dialog = 0;
+        }
     } else {
-        icon->SetAnimParam(6945, 6944);
+        OSTime now = OSGetTime();
+        if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
+            if (g_localPcbRole != 0) {
+                g_gameMode = GAMEMODE_VS;
+                SetTimerModeEnabled(1);
+            } else {
+                g_gameMode = GAMEMODE_GP;
+                SetTimerModeEnabled(0);
+            }
+            state = FLOW_CARD;
+        }
     }
+    return state;
 }

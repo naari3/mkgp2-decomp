@@ -18,31 +18,26 @@ static const char *const s_metricNames[METRIC_SLOT_COUNT] = {
     "SCREFF-DRAW", "SCREFF-CAPTURE", "NODE-SHARE", "N3WRAP",
 };
 
-extern "C" {
-
-void MetricsTable_ResetAll() {
-    for (int i = 0; i < METRIC_SLOT_COUNT; i++) {
-        g_metricsTable[i].value = 0.0f;
-    }
-}
-
-float MetricsTable_Get(int index) {
-    if (MetricSlot_IsOutOfRange(index) == 1) {
-        return 0.0f;
-    }
-    float value = g_metricsTable[index].value;
-    float result = 0.0f;
-    if (value > result) {
-        result = value / 0.016666668f;
-    }
-    return result;
-}
-}
 #ifdef __MWERKS__
 extern "C" {
 #endif
 
 #include "game/Profiler.h"
+
+#ifdef __MWERKS__
+} /* extern "C" */
+#endif
+
+extern "C" {
+MetricSlot g_metricsTable[METRIC_SLOT_COUNT];
+}
+
+extern "C" void Profiler_RecordFrame(int slot, float value) {
+    if (MetricSlot_IsOutOfRange(slot) == 1) {
+        return;
+    }
+    g_metricsTable[slot].value += value;
+}
 
 float Profiler_DrawBar(int x, int y, int index) {
     float ratio;
@@ -60,18 +55,20 @@ float Profiler_DrawBar(int x, int y, int index) {
     return ratio;
 }
 
-void Profiler_RecordFrame(int slot, float value) {
-    if (MetricSlot_IsOutOfRange(slot) == 1) {
-        return;
+float MetricsTable_Get(int index) {
+    if (MetricSlot_IsOutOfRange(index) == 1) {
+        return 0.0f;
     }
-    g_metricsTable[slot].value += value;
+    float value = g_metricsTable[index].value;
+    float result = 0.0f;
+    if (value > result) {
+        result = value / 0.016666668f;
+    }
+    return result;
 }
 
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif
-
-extern "C" {
-MetricSlot g_metricsTable[METRIC_SLOT_COUNT];
+void MetricsTable_ResetAll() {
+    for (int i = 0; i < METRIC_SLOT_COUNT; i++) {
+        g_metricsTable[i].value = 0.0f;
+    }
 }
-

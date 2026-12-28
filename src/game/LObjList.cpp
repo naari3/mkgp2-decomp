@@ -10,33 +10,6 @@
 extern "C" {
 /* The head of the scene's light list (.sbss 0x806D1130). */
 HSD_LObj *g_sceneLights;
-
-int LObjList::ApplyForCObj() {
-    if (!this->archive) {
-        return 0;
-    }
-    HSD_LObjDeleteCurrentAll(0);
-    for (int i = 0; i < 8; ++i) {
-        if (this->lights[i]) {
-            HSD_LObjAddCurrent(this->lights[i]);
-        }
-    }
-    return 1;
-}
-extern "C++" LObjList::~LObjList() {
-    if (archive) {
-        for (int i = 0; i < 8; ++i) {
-            if (lights[i]) {
-                HSD_LObjRemoveAll(lights[i]);
-            }
-        }
-        archive->Release();
-    }
-    if (g_sceneLights) {
-        HSD_LObjRemoveAll(g_sceneLights);
-        g_sceneLights = 0;
-    }
-}
 }
 
 /* The constructor loads a scene archive and its lights into the list. */
@@ -57,7 +30,6 @@ BuiltinLightDesc g_sceneFillLightDesc = {
 BuiltinLightDesc g_sceneDefaultLightDesc = {
     0, &g_sceneFillLightDesc, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF }, 0, 0, 0
 };
-extern "C" {
 
 static inline void LoadSeparateLights(LObjList *self) {
     int i;
@@ -71,6 +43,7 @@ static inline void LoadSeparateLights(LObjList *self) {
         }
     }
 }
+
 static inline void LoadSceneLights(LObjList *self, unsigned char chainLights) {
     int i;
     if (self->scene->lights) {
@@ -93,7 +66,7 @@ static inline void LoadSceneLights(LObjList *self, unsigned char chainLights) {
     }
 }
 
-extern "C++" LObjList::LObjList(const char* path, unsigned char chainLights) {
+LObjList::LObjList(const char* path, unsigned char chainLights) {
     int i;
     archive = 0;
     for (i = 0; i < 8; ++i) lights[i] = 0;
@@ -103,4 +76,31 @@ extern "C++" LObjList::LObjList(const char* path, unsigned char chainLights) {
         LoadSceneLights(this, chainLights);
     }
 }
+
+LObjList::~LObjList() {
+    if (archive) {
+        for (int i = 0; i < 8; ++i) {
+            if (lights[i]) {
+                HSD_LObjRemoveAll(lights[i]);
+            }
+        }
+        archive->Release();
+    }
+    if (g_sceneLights) {
+        HSD_LObjRemoveAll(g_sceneLights);
+        g_sceneLights = 0;
+    }
+}
+
+int LObjList::ApplyForCObj() {
+    if (!this->archive) {
+        return 0;
+    }
+    HSD_LObjDeleteCurrentAll(0);
+    for (int i = 0; i < 8; ++i) {
+        if (this->lights[i]) {
+            HSD_LObjAddCurrent(this->lights[i]);
+        }
+    }
+    return 1;
 }
