@@ -578,6 +578,8 @@ static inline void SetTitle(int id, int param) {
     g_titleParam = param;
 }
 
+/* Whether slot is this cabinet's player. The range test uses && where ||
+ * was meant, so it is never true. */
 static inline unsigned char IsLocalSlot(int slot) {
     if (slot < 0 && slot > 3) {
         return 0;

@@ -2193,7 +2193,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         float mz = 0.5f * (rm[2][3] + mtx2.m[3][2]);
         SetVec(&ev.position, mx, my, mz);
         if (invincible == 1 && victimInvincible == 0) {
-            if (victim->slot >= 0 && victim->slot <= 3) {
+            if (victim->slot >= RACESLOT_KART_FIRST && victim->slot <= RACESLOT_KART_LAST) {
                 ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem(&ev, 0x122);
             } else {
@@ -2204,7 +2204,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             ev.kind = ITEM_HAMMER_M;
             this->ApplyIncomingItem(&ev, -1);
         } else if (heavy == 1 && victimHeavy == 0) {
-            if (victim->slot >= 0 && victim->slot <= 3) {
+            if (victim->slot >= RACESLOT_KART_FIRST && victim->slot <= RACESLOT_KART_LAST) {
                 ev.kind = ITEM_HAMMER_M;
                 victim->hitReaction->ApplyIncomingItem(&ev, 0x123);
             } else {
