@@ -43,9 +43,7 @@ void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/cobj.h"
 #include "game/Cull_SphereInFrustum.h"
-/* as above */
 #include "game/clGame.h"
-/* as above */
 void __assert(char *, int, char *);
 #include "game/JObjInline.h"
 #include "game/types/operator_new.h"

@@ -35,8 +35,6 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 
 #include "game/Cull_SphereInFrustum.h"
 
-/* as above */
-
 }
 
 clKPBubble::clKPBubble(HSD_JObj *root) {
