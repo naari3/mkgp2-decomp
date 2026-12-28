@@ -359,8 +359,8 @@ struct KeyLabel {
 
 /* The two prompt sprites Draw shows under the pedal pair. */
 extern "C" const KeyLabel g_flowCardPromptLabels[2] = {
-    { 0x1875, 244, 450 },
-    { 0x1874, 400, 450 }
+    { RES_JOU_CAPTION_SELECT, 244, 450 },
+    { RES_JOU_CAPTION_OK, 400, 450 }
 };
 
 struct SpritePair {
