@@ -131,13 +131,13 @@ void ItemHitFlash_Spawn(DrawEffect *self) {
     int bank, role, slot;
     DrawEffect *child;
     switch (self->type) {
-    case 2:
+    case DRAWFX_HIT_FLASH_GREEN:
         bank = 0;
         break;
-    case 3:
+    case DRAWFX_HIT_FLASH_RED:
         bank = 1;
         break;
-    case 4:
+    case DRAWFX_HIT_FLASH_BIO:
         bank = 2;
         break;
     }

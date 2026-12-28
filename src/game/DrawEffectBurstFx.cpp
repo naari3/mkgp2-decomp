@@ -275,10 +275,10 @@ void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (self->type) {
-        case 0xA:
+        case DRAWFX_SMOKE_SMALL:
             self->variant = 0;
             break;
-        case 0xB:
+        case DRAWFX_SMOKE_LARGE:
             self->variant = 1;
             break;
         }

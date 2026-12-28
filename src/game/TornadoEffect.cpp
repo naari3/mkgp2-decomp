@@ -628,7 +628,7 @@ void TornadoEffect::SpawnHitEffect(float x, float y, float z, float centerX, flo
                                    float scale) {
     if (this->x14) {
         Vec pos = { x, y, z };
-        DrawEffect_SpawnWithDescriptor(0, pos);
+        DrawEffect_SpawnWithDescriptor(DRAWFX_NONE, pos);
     }
 }
 
@@ -1001,7 +1001,7 @@ TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float
 void TornadoEffect::InitDetails(KartDriver *drv, float x, float y, float z) {
     int i;
     Vec pos = { x, y, z };
-    this->effect = DrawEffect_SpawnWithDescriptor(1, pos);
+    this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);
     this->matrixRow.x = 0.0f;
     this->matrixRow.y = 0.0f;

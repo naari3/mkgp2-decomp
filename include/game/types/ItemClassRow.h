@@ -27,7 +27,7 @@ typedef struct ItemClassRow {
     signed char targetPick; /* enum ItemTargetPick */
     unsigned char pad9[3];
     const char *name;
-    unsigned char effect;
+    unsigned char effect;  /* DrawEffectType of its hit flash; only the DRAWFX_HIT_FLASH_* values spawn one */
     unsigned char pad11[3];
 } ItemClassRow;
 

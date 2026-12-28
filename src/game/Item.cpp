@@ -1886,14 +1886,14 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
     e = 0;
     switch (g_itemClassTable[self->kind].effect) {
-    case 2:
-        e = DrawEffect_SpawnByType(2);
+    case DRAWFX_HIT_FLASH_GREEN:
+        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_GREEN);
         break;
-    case 3:
-        e = DrawEffect_SpawnByType(3);
+    case DRAWFX_HIT_FLASH_RED:
+        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_RED);
         break;
-    case 4:
-        e = DrawEffect_SpawnByType(4);
+    case DRAWFX_HIT_FLASH_BIO:
+        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_BIO);
         break;
     }
     if (e != 0) {
