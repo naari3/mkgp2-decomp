@@ -1154,27 +1154,36 @@ void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
     }
 }
 
+/* What an item that reaches a kart does to it (HitDriver_Classify). */
+enum HitDriverClass {
+    HITDRV_HIT = 1,      /* the item hits */
+    HITDRV_BLOCKED = 2,  /* unhittable, already hit or shielded: nothing but ITEMFX_HIT_BLOCKED */
+    HITDRV_REFLECT = 3,  /* ITEMFX_HANSYA_SHIELD (the callers below do nothing) */
+    HITDRV_REIKONKA = 5  /* ITEMFX_REIKONKA (the same) */
+};
 static inline int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
     if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
-        return 2;
+        return HITDRV_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_ITEM_HIT)) {
-        return 2;
+        return HITDRV_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_SHIELD)) {
-        return 2;
+        return HITDRV_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_HANSYA_SHIELD)) {
-        return 3;
+        return HITDRV_REFLECT;
     }
     if (effects->HasFlag(ITEMFX_REIKONKA)) {
-        return 5;
+        return HITDRV_REIKONKA;
     }
-    return 1;
+    return HITDRV_HIT;
 }
 
+/* Hits every kart (but excluded) whose centre, 5 units above its root, is
+ * within the item's radius + 5. */
 void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 {
     int i;
@@ -1203,15 +1212,15 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
                 classification = HitDriver_Classify(driver);
                 switch (classification) {
-                case 1:
+                case HITDRV_HIT:
                     ItemHit_Dispatch(item, 0, &position, driver);
                     break;
-                case 2:
+                case HITDRV_BLOCKED:
                     if (driver->itemBus != 0) {
                         driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                     }
                     break;
-                case 3:
+                case HITDRV_REFLECT:
                     break;
                 default:
                     break;
@@ -1221,6 +1230,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     }
 }
 
+/* Item_PropagateHitToDriversInRadius without the distance check. */
 extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
 {
     int i;
@@ -1238,15 +1248,15 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             }
             classification = HitDriver_Classify(driver);
             switch (classification) {
-            case 1:
+            case HITDRV_HIT:
                 ItemHit_Dispatch(item, 0, &item->position, driver);
                 break;
-            case 2:
+            case HITDRV_BLOCKED:
                 if (driver->itemBus != 0) {
                     driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                 }
                 break;
-            case 3:
+            case HITDRV_REFLECT:
                 break;
             default:
                 break;
