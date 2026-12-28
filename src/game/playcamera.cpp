@@ -151,7 +151,7 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
         PCCourseCamEntry *e;
 
         if (mode == 0) {
-            round = (int)g_roundIndex;
+            round = g_roundIndex;
         } else if (g_reverseRoundFlag == 0) {
             if (g_longRoundFlag == 0) {
                 round = 0;
@@ -163,8 +163,8 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
         } else {
             round = 5;
         }
-        cup = (int)g_cupId;
-        cc = (int)g_ccClass;
+        cup = g_cupId;
+        cc = g_ccClass;
         for (i = 0; i < (int)g_pcCourseCamCount; i++) {
             e = &g_pcCourseCams[i];
             if ((e->gameMode == -1 || mode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
