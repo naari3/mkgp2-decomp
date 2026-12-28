@@ -27,14 +27,14 @@ struct clTimDisp : clCDispInterface {
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clFloatCounter> digitScale;
     std::auto_ptr<clFloatCounter> iconScale;
-    float value;
+    float timeLeft;  /* seconds, 0..999 */
     unsigned char showDigits;
     unsigned char lastSeconds; /* 6 seconds or less: only the big digit */
     int lastDigit;
     LastSecondsDigit *mark;
     clTimDisp(int layer_);
     ~clTimDisp();
-    void SetValue(float v);
+    void SetTimeLeft(float v);
     virtual void Update();
     virtual void Draw();
     virtual void Start(int delay);

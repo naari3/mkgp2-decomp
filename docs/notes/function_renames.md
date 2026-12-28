@@ -5267,7 +5267,9 @@ teSingleton<T>::ms_instance;` followed by the clearing store is
 
 0x80072074 / 0x8007270C, `GameSetting_Page_VariantA` / `_VariantB` -> `GameSetting_Page_Eng` / `GameSetting_Page_EngA`: UI_PageDispatcher runs GameSetting_Page for region 0 (JPN), _EngA for 1 ("ENG(A)") and _Eng for 2 ("ENG"); TestPage / clTestMode `variant` is `region`.
 ## clCoinDisp's setter (lane 3, 12-28)
+## clCoinDisp and clTimDisp setters (lane 3, 12-28)
 
 | Address | Old | New |
 |---|---|---|
 | 0x80215D8C | SetValue__10clCoinDispFi | SetCoins__10clCoinDispFi |
+| 0x802524A0 | SetValue__9clTimDispFf | SetTimeLeft__9clTimDispFf |

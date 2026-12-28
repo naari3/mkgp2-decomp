@@ -130,7 +130,7 @@ HudManager::~HudManager() {
 
 void HudManager::SetTimeLeft(float v) {
     if (parts[HUD_TIMER]) {
-        dynamic_cast<clTimDisp *>(parts[HUD_TIMER])->SetValue(v);
+        dynamic_cast<clTimDisp *>(parts[HUD_TIMER])->SetTimeLeft(v);
     }
     timeLeft = v;
     if (timeLeft <= 3.0f && timeLeft > 2.0f && warnSecond < 0) {
