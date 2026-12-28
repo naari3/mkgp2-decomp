@@ -349,7 +349,7 @@ int PseudoRandom_NextIndex(void) {
 }
 }
 
-static inline float FrameVecSquare(const Vec *v) {
+static float FrameVecSquare(const Vec *v) {
     float x = v->x * v->x, y = v->y * v->y, z = v->z * v->z;
     return (x + y) + z;
 }
