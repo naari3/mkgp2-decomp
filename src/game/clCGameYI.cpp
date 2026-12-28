@@ -269,7 +269,8 @@ extern "C" SpawnRow *g_coinChallengeCoinSets[3][2] = {
 
 #include "game/types/Vec.h"
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
@@ -465,7 +466,7 @@ clCGameYI::~clCGameYI() {
         delete shadow;
     }
     if (lights != 0) {
-        ObjUnref(lights);
+        HsdRef_Unref(lights);
     }
     delete env;
     delete icons;
