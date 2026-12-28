@@ -166,7 +166,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         if (sub->target->effectsEnabled != 0) {
             o = ItemObject_AllocFromPool(OjamaScreen_Update);
-            EffectActor_BindKartTargetPair(o, sub->driver, sub->target);
+            OjamaScreen_BindKarts(o, sub->driver, sub->target);
         }
         if (sub->target->effectsEnabled == 0) {
             self->state = ITEM_STATE_REACT;

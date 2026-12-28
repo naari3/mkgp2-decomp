@@ -8,7 +8,7 @@ extern "C" {
 
 struct KartDriver;
 struct ItemObject;
-void EffectActor_BindKartTargetPair(ItemObject *o, KartDriver *kart, KartDriver *target);
+void OjamaScreen_BindKarts(ItemObject *o, KartDriver *thrower, KartDriver *victim);
 void OjamaScreen_Update(ItemObject *self);
 
 }

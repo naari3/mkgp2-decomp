@@ -198,8 +198,8 @@ static inline void Carrot_Billboard(float m[4][4]) {
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
 struct Carrots {
-    KartDriver *kart;      /* 0x00 */
-    KartDriver *owner;     /* 0x04 */
+    KartDriver *thrower;   /* 0x00 */
+    KartDriver *victim;    /* 0x04 the kart whose screen they cover */
     int names[2];          /* 0x08 the two name sprites (NameSprites_Select) */
     int timer;             /* 0x10 */
     int skipDelay;         /* 0x14 */
@@ -899,11 +899,11 @@ void OjamaFrameBoardDraw(DrawEffect *self) {
     }
 }
 
-/* The carrot effect's karts: the thrower and the kart it hit. */
-void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target) {
+/* OjamaScreen_Update's karts: the thrower and the kart it hit. */
+void OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDriver *victim) {
     Carrots *c = (Carrots *)self->work;
-    c->kart = kart;
-    c->owner = target;
+    c->thrower = thrower;
+    c->victim = victim;
 }
 
 /* OjamaScreen_Update (0x800B2AF8): what ITEM_OJAMA_FRAME puts on the screen
@@ -921,7 +921,7 @@ void OjamaScreen_Update(ItemObject *self) {
         self->sprite.flags = 1;
         self->draw = (void (*)(void *))OjamaScreen_AddDraw;
         self->drawArg = self;
-        NameSprites_Select(c->names, c->kart);
+        NameSprites_Select(c->names, c->thrower);
         c->timer = 600;
         c->skipDelay = 3;
         c->holdDelay = 3;
@@ -1026,10 +1026,10 @@ void OjamaScreen_Update(ItemObject *self) {
         }
     }
 
-    if (c->skipDelay == 0 && (c->owner->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
+    if (c->skipDelay == 0 && (c->victim->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
         c->timer = 0;
     }
-    if (c->holdDelay == 0 && !(c->owner->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
+    if (c->holdDelay == 0 && !(c->victim->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
         c->timer = 0;
     }
 
