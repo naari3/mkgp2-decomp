@@ -365,6 +365,8 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Item_HideInFirstPerson(self, sub->target);
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 

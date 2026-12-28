@@ -241,6 +241,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

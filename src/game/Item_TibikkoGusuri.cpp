@@ -253,6 +253,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

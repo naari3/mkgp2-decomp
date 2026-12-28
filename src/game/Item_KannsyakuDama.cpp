@@ -344,6 +344,7 @@ static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *su
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

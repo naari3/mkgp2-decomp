@@ -257,6 +257,8 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work) {
     }
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:

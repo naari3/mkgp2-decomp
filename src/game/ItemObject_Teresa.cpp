@@ -318,6 +318,8 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     Item_EaseScale(self, 0.6f * sub->target->GetItemSizeFactor());
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -335,6 +337,7 @@ static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

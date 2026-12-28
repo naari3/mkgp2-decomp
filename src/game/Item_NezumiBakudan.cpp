@@ -244,6 +244,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

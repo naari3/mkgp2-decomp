@@ -580,7 +580,8 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
-/* Caught: pulled to the catching kart's joint 13 and gone. */
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

@@ -753,6 +753,7 @@ static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w) 
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

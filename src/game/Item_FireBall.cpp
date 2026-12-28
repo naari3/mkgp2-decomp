@@ -401,7 +401,8 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     Item_EaseScale(self, 1.2f);
 }
 
-/* Caught: pulled to the catching kart's joint 13 and gone. */
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

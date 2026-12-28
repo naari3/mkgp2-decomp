@@ -312,6 +312,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
