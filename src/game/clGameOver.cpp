@@ -37,8 +37,8 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     ProcessSystemTick(0);
     PlayStats_EndPlaySession();
     ProcessSystemTick(0);
-    clButtonLamp_GetInstance()->SetLamp0(1);
-    clButtonLamp_GetInstance()->SetLamp1(0);
+    clButtonLamp::GetInstance()->SetLamp0(1);
+    clButtonLamp::GetInstance()->SetLamp1(0);
     if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
@@ -84,7 +84,7 @@ clGameOver::~clGameOver() {
     clRom_PurgeAll();
     SpriteSystem_End(0);
     StrPcb_GetInstance()->WaitForState1();
-    clButtonLamp_GetInstance()->SetLamp0(0);
+    clButtonLamp::GetInstance()->SetLamp0(0);
 }
 
 void clGameOver::Update() {
@@ -114,7 +114,7 @@ void clGameOver::Update() {
             timer = 0;
             state = STATE_FADE;
             SpriteHandle_SetActiveFlag(fade, 1);
-            clButtonLamp_GetInstance()->SetLamp0(0);
+            clButtonLamp::GetInstance()->SetLamp0(0);
         }
         break;
     case STATE_FADE:

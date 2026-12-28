@@ -23,8 +23,8 @@ static inline int SelectCardMode(RoundResult *cfg) {
 
 clMnSystem::clMnSystem() : task(0), state(0) {
     RoundResult *cfg;
-    clButtonLamp_GetInstance();
-    clButtonLamp *d = clButtonLamp_GetInstance();
+    clButtonLamp::GetInstance();
+    clButtonLamp *d = clButtonLamp::GetInstance();
     d->enabled = 1;
     clMnSetting_GetInstance();
     cfg = RoundResult_GetInstance();
@@ -71,7 +71,7 @@ clMnSystem::~clMnSystem() {
         clStream_stop(BGM_SYS_SLT);
     }
     SpriteHandle_ResetAll();
-    clButtonLamp_Destroy();
+    clButtonLamp::Destroy();
     delete teSingleton<clMenuInput>::ms_instance;
     teSingleton<clMenuInput>::ms_instance = 0;
 }
@@ -107,7 +107,7 @@ void clMnSystem::Update() {
         state = 5;
     }
     UpdateScenes();
-    StatusOutput_Update(clButtonLamp_GetInstance());
+    clButtonLamp::GetInstance()->Update();
 }
 
 void clMnSystem::Draw() {

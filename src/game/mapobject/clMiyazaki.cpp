@@ -144,12 +144,12 @@ clMiyazaki::clMiyazaki() {
         if (teSingleton<clMenuInput>::GetInstance()!=0) {
             MenuInput_SetEnabled(1);
         }
-        clButtonLamp_GetInstance()->SetEnabled(1);
+        clButtonLamp::GetInstance()->SetEnabled(1);
     }
 
 
 clMiyazaki::~clMiyazaki() {
-    clButtonLamp_Destroy();
+    clButtonLamp::Destroy();
     if (g_miyazakiScene != 0) {
         g_miyazakiScene->Destroy();
         g_miyazakiScene = 0;
@@ -180,7 +180,7 @@ int clMiyazaki::Update() {
         } else {
             clMnLabelManager_Update();
             g_miyazakiScene->Update();
-            StatusOutput_Update(clButtonLamp_GetInstance());
+            clButtonLamp::GetInstance()->Update();
         }
         clCSSceneAttract_DebugPrint();
     } else {

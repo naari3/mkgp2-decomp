@@ -4472,3 +4472,6 @@ Same day, sources:
   (they were second names of functions the callers can name directly).
 - `kVoiceMidRaceCheckpointByTotalLaps` and `kVoiceFinalLap...` are local arrays of
   `VoiceSystem_SetCheckpointsForTotalLaps`.
+| 0x801DABFC | `StatusOutput_Update` | `Update__12clButtonLampFv` |
+| 0x801DAE54 | `clButtonLamp_Destroy` | `Destroy__12clButtonLampFv` |
+| 0x801DAEC0 | `clButtonLamp_GetInstance` | `GetInstance__12clButtonLampFv` |
