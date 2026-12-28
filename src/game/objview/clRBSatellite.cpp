@@ -3,11 +3,10 @@
  * Rainbow course: every child joint of the model is turned about Y by one
  * shared angle. The model is drawn elsewhere (Draw is clMapEffectParts's).
  *
- * One TU (was objview/fn_8018E37C.c, fn_8018E4B4.c and fn_8018E510.cpp),
- * compiled with -inline deferred: the definitions are in reverse address
- * order. It owns .rodata 0x80378078..0x803780C8, .data 0x80495E80..0x80495EA8
- * and .sdata 0x806CFC30..0x806CFC40; the compiler emits the class name,
- * RTTI, base list and vtable.
+ * Compiled with -inline deferred: the definitions are in reverse
+ * address order. It owns .rodata 0x80378078..0x803780C8, .data
+ * 0x80495E80..0x80495EA8 and .sdata 0x806CFC30..0x806CFC40; the compiler
+ * emits the class name, RTTI, base list and vtable.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/JObjTree.h"

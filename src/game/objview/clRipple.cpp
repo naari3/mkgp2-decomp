@@ -4,13 +4,11 @@
  * and forth (a morph between two copies of the same mesh) while their
  * materials fade.
  *
- * One TU (was objview/fn_8018F1B0.c, fn_8018F1E0.c, fn_8018F4A4.c,
- * fn_8018F614.cpp, zprobe/fn_8018F7D4.c and objview/fn_8018F8A8.c),
- * compiled with -inline deferred: the definitions are in reverse address
- * order. It owns .rodata 0x80378210..0x80378524, .data
+ * Compiled with -inline deferred: the definitions are in reverse
+ * address order. It owns .rodata 0x80378210..0x80378524, .data
  * 0x80495ED0..0x80495EF8, .sdata 0x806CFC58..0x806CFC78 and .sdata2
- * 0x806D9488..0x806D94C0; the compiler emits the class names, RTTI, base
- * list and vtable.
+ * 0x806D9488..0x806D94C0; the compiler emits the class names, RTTI, base list
+ * and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/GameIds.h"

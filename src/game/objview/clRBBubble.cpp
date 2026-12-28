@@ -4,12 +4,10 @@
  * joint is an emitter, particles of three sizes rise and sway, and the vent
  * nearest to the camera carries the bubble sound.
  *
- * One TU (was objview/fn_8018D968.cpp, fn_8018DAD0.c, misc3d/fn_8018DFC4.c,
- * objview/fn_8018E000.c and fn_8018E108.cpp), compiled with -inline deferred:
- * the definitions are in reverse address order. It owns .rodata
- * 0x80377F70..0x80378078, .data 0x80495E50..0x80495E80 and .sdata
- * 0x806CFC18..0x806CFC30; the compiler emits the class names, RTTI, base list
- * and vtable.
+ * Compiled with -inline deferred: the definitions are in reverse
+ * address order. It owns .rodata 0x80377F70..0x80378078, .data
+ * 0x80495E50..0x80495E80 and .sdata 0x806CFC18..0x806CFC30; the compiler
+ * emits the class names, RTTI, base list and vtable.
  */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clCamera.h"

@@ -5,11 +5,9 @@
  * them with one shared model per kind. The Koopa Troopas wake up when Koopa
  * (character 4) drives by.
  *
- * One TU (was Scene_8016E1C0.cpp, mapeffect/CoursePropCtor.cpp,
- * misc3d/fn_8016E7E4.c and misc3d/fn_8016E8E0.c). It owns .rodata
- * 0x8036D728..0x8036D91C, .data 0x80491150..0x80491200 and .sdata
- * 0x806CFA50..0x806CFA78; the compiler emits the class names, RTTI, base
- * lists and vtables.
+ * It owns .rodata 0x8036D728..0x8036D91C, .data
+ * 0x80491150..0x80491200 and .sdata 0x806CFA50..0x806CFA78; the compiler
+ * emits the class names, RTTI, base lists and vtables.
  */
 /* The base class has only inline virtuals: this unit's dropped table is the
  * six zero words behind the clKPCharaData table (.data 0x80491200). */

@@ -5,13 +5,11 @@
  * WaterItem, drawn only when its bounding sphere is in view, whose texture
  * scrolls by the WaterItem's speed.
  *
- * One TU (was objview/fn_801954F4.c, fn_8019561C.c, fn_8019571C.c,
- * fn_801957AC.cpp, fn_80195A7C.cpp, MapWaterEffect_Init.c, fn_80195CD4.c,
- * fn_80195DA8.cpp and fn_80195F54.c), compiled with -inline deferred: the
- * definitions are in reverse address order. It owns .rodata
- * 0x8037D220..0x8037D884, .data 0x80495F48..0x80495F98, .sdata
- * 0x806CFCB0..0x806CFCC0 and .sdata2 0x806D9550..0x806D9560; the compiler
- * emits the class names, RTTI, base list and vtable.
+ * Compiled with -inline deferred: the definitions are in reverse
+ * address order. It owns .rodata 0x8037D220..0x8037D884, .data
+ * 0x80495F48..0x80495F98, .sdata 0x806CFCB0..0x806CFCC0 and .sdata2
+ * 0x806D9550..0x806D9560; the compiler emits the class names, RTTI, base list
+ * and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/HSD_JObj.h"
