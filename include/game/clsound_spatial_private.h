@@ -30,7 +30,9 @@ typedef struct ClSoundVoice {
     unsigned int handle;
     unsigned char scale, volume, pan, surround;
     unsigned short pitch, speed;
-    unsigned char category, delay, reserved1a[2];
+    unsigned char category;
+    unsigned char replayDelay; /* frames left in which SoundMgr_Play of the same id does nothing */
+    unsigned char reserved1a[2];
 } ClSoundVoice;
 extern unsigned char ClSound_Initialized;
 extern const ClSoundDef g_soundDefs[];

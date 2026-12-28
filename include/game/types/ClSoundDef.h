@@ -11,7 +11,7 @@ typedef struct ClSoundDef {
     unsigned char volume;
     unsigned char reserved11;
     unsigned short pitch;
-    unsigned char reserved14;
+    unsigned char replayDelay; /* frames after a start in which the sound is not started again */
     unsigned char category;
     unsigned char reserved16[2];
     unsigned int attributes;

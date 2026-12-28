@@ -785,8 +785,8 @@ void ClSound_UpdateVoices(void) {
                 continue;
             }
         } else {
-            if (voice->delay) {
-                voice->delay--;
+            if (voice->replayDelay) {
+                voice->replayDelay--;
             }
             if (voice->handle == -1) {
                 if (voice->id != 1 && voice->id != 2) {
@@ -1117,14 +1117,15 @@ unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     return 1;
 }
 
-/* False while the sound still waits out its start delay. */
+/* False while the sound is still inside its replay delay (a new
+ * SoundMgr_Play of it would do nothing). */
 unsigned char ClSound_IsReady(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 0;
     }
     i = FindSlot(id);
-    if (i >= 0 && g_soundVoices[i].delay) {
+    if (i >= 0 && g_soundVoices[i].replayDelay) {
         return 0;
     }
     return 1;
@@ -1248,6 +1249,13 @@ static inline void SoundQueue_Push(unsigned int id) {
     }
 }
 
+/* Starts sound id (bits 27-30 are a category; the rest index g_soundDefs,
+ * below 0x1EA). Within its replay delay a playing id is left alone and 1 is
+ * returned; else the playing copy is stopped. A def of mode 2 also stops
+ * the other sounds of its group and category. The sound takes a free voice
+ * slot (ClSound_UpdateVoices starts it) and its id goes on the sound
+ * queue. Returns 0 when nothing is started (not initialized, a bad id or
+ * no free slot). */
 unsigned char SoundMgr_Play(unsigned int id) {
     int i;
     int slot;
@@ -1264,7 +1272,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
     }
     slot = FindSlot(id);
     if (slot >= 0) {
-        if (g_soundVoices[slot].delay != 0) {
+        if (g_soundVoices[slot].replayDelay != 0) {
             return 1;
         }
         SoundQueue_Stop(g_soundVoices[slot].id);
@@ -1300,7 +1308,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
     g_soundVoices[i].surround = 0x40;
     g_soundVoices[i].pitch = g_soundDefs[index].pitch;
     g_soundVoices[i].speed = 0x2000;
-    g_soundVoices[i].delay = g_soundDefs[index].reserved14;
+    g_soundVoices[i].replayDelay = g_soundDefs[index].replayDelay;
     if (g_soundVoices[i].pitch != 0x2000) {
         g_soundVoices[i].flags |= CLVOICE_DIRTY_PITCH;
     }
