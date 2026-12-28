@@ -795,11 +795,6 @@ static inline void RRLightUnref(HsdRefObj *obj) {
     }
 }
 
-static inline void RRCameraRelease(clShadow *camera) {
-    if (camera) {
-        delete camera;
-    }
-}
 
 static inline void RRDestroyRival(RIRival *rival) {
     if (rival) {
@@ -831,7 +826,9 @@ clCGameRB::~clCGameRB() {
         delete car;
         RRDestroyRival(rival);
         g_raceCamera = 0;
-        RRCameraRelease(shadow);
+        if (shadow) {
+            delete shadow;
+        }
         if (lights) {
             RRLightUnref(lights);
         }
