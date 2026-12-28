@@ -59,6 +59,7 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 #include "game/types/SpriteBox.h"
 #include "game/types/TextManager.h"
 #include "game/clGame.h"
+#include "game/types/RaceContextSlot.h"
 
 
 #include "game/types/clRubStar.h"
@@ -203,7 +204,7 @@ void clRubStar::Refresh() {
         hidden = 0;
         local = 0;
         slot = kart->slot;
-        if (slot != 6) {
+        if (slot != RACESLOT_CPU_KART) {
             int role = PcbSlot_GetByIndex(slot)->hdr.bytes.head.role;
             if (role == g_localPcbRole) {
                 local = 1;

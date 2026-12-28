@@ -56,7 +56,7 @@ clENo3D::clENo3D(KartDriver *k, int p) {
     enabled = 1;
     resId = -1;
     int slot = k->slot;
-    if (slot != 6) {
+    if (slot != RACESLOT_CPU_KART) {
         PcbLinkSlot *s = PcbSlot_GetByIndex(slot);
         if (s->hdr.bytes.head.role == g_localPcbRole) {
             resId = slot + 0xC29;
