@@ -1092,7 +1092,7 @@ void ItemWnd::ShowKart() {
         }
         label.Clear();
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param), -1);
-        if (entry->type == 3) {
+        if (entry->type == MILESTONE_ORIGINAL_KART) {
             texts[0].SetTexture(GetLangText(LANG_GOT_KART_1, -1), name);
             texts[1].SetTexture(GetLangText(LANG_GOT_KART_2, -1));
             label.resId = RES_BLANK;
@@ -1141,7 +1141,7 @@ void ItemWnd::ShowKart() {
     case 2: {
         float s = 1.0f;
         float f = timer / 15.0f;
-        if (entry->type == 4) {
+        if (entry->type == MILESTONE_KART_TUNE) {
             s = s - 0.4f * f;
         }
         if (item != 0) {
@@ -1168,7 +1168,7 @@ void ItemWnd::ShowKart() {
         label.SetColor(c);
         SetTextAlpha(c);
         if (item != 0) {
-            if (entry->type == 4) {
+            if (entry->type == MILESTONE_KART_TUNE) {
                 item->SetColor(0.6f, 0.6f, 0.6f, f);
             } else {
                 item->SetColor(1.0f, 1.0f, 1.0f, f);
@@ -1258,17 +1258,17 @@ void ItemWnd::Update() {
         break;
     case STATE_SHOW:
         switch (entry->type) {
-        case 1:
+        case MILESTONE_ITEM:
             ShowItem();
             break;
-        case 0:
+        case MILESTONE_TICKET:
             ShowTicket();
             break;
-        case 3: /* the character's original kart */
-        case 4: /* that kart tuned up */
+        case MILESTONE_ORIGINAL_KART:
+        case MILESTONE_KART_TUNE:
             ShowKart();
             break;
-        case 2: /* the view button unlocked */
+        case MILESTONE_VIEW_UNLOCK:
             ShowViewUnlock();
             break;
         }

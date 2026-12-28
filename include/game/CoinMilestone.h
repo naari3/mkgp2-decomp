@@ -1,6 +1,15 @@
 #ifndef GAME_COINMILESTONE_H
 #define GAME_COINMILESTONE_H
 
+/* What a milestone gives (csSceneCoinMilage's ItemWnd shows each kind). */
+enum CoinMilestoneType {
+    MILESTONE_TICKET = 0,       /* ItemWnd::ShowTicket */
+    MILESTONE_ITEM = 1,         /* an item for the card (CardReward_PickForCharacter) */
+    MILESTONE_VIEW_UNLOCK = 2,  /* the view change button */
+    MILESTONE_ORIGINAL_KART = 3,/* the character's original kart */
+    MILESTONE_KART_TUNE = 4     /* that kart tuned up */
+};
+
 /* Coin mileage milestone (93 entries at g_coinMilestones). */
 typedef struct CoinMilestone {
     int threshold;
