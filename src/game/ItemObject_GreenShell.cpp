@@ -90,9 +90,9 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
     case ITEM_BLACK_KOURA:
         o = ItemObject_SpawnWithAlias(0x63, 0xFF);
         if (o != 0) {
-            o->common.aliased = w->shellColor;
+            o->common.aliased = w->aliased;
             if (copyTimer) {
-                o->common.aliasKind = w->shellTimer;
+                o->common.aliasKind = w->aliasKind;
             }
             Vec3_Copy(&o->position, &self->position);
             o->common.owner = w->owner;

@@ -446,7 +446,7 @@ void PakkunFlowerItem_Tick(ItemObject *self)
         self->hitState = ITEMHIT_OFF;
         w->hand = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (w->hand != 0) {
-            w->hand->pakkunFlower.shellColor = w->shellColor;
+            w->hand->pakkunFlower.aliased = w->aliased;
             w->hand->common.active = 1;
             w->hand->kind = 0x57;
             w->hand->parent = self;
