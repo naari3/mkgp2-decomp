@@ -36,6 +36,7 @@ public:
     StarSparkle *particles;        /* 60 sparkles */
     int delay;                     /* frames until the next launch */
     int randomIndex, variationIndex; /* g_randTable64 / g_randTable48 positions */
+    StarSparkle *Particle(int i) { return &particles[i]; }
     float Variation();
     void FreeParticle(StarSparkle *&out);
     void InitializeMatrix(clCamera *scene, int index);
