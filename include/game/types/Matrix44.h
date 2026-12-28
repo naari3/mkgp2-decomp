@@ -114,6 +114,12 @@ struct Matrix44 {
         m[2][2] = src[2][2];
         m[3][2] = src[2][3];
     }
+    void Translate(const Vec &v)
+    {
+        m[3][0] += v.x;
+        m[3][1] += v.y;
+        m[3][2] += v.z;
+    }
     void SetRotationX(float angle)
     {
         Identity();
@@ -222,5 +228,31 @@ struct Matrix44 {
     }
 #endif
 };
+
+#ifdef __cplusplus
+static inline void AccumulateProduct(float &value, float right, float left) {
+    value += left * right;
+}
+
+/* a = a * b. For a matrix inside the kart: as Matrix44::operator*= the row
+ * pointer starts at the member, here it starts at the kart. */
+static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
+    Matrix44 product;
+    float *out = product.v;
+    const float *right = b->v;
+    int index = 0;
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            float value = a->m[i][0] * right[j];
+            AccumulateProduct(value, right[4 + j], a->m[i][1]);
+            AccumulateProduct(value, right[8 + j], a->m[i][2]);
+            AccumulateProduct(value, right[12 + j], a->m[i][3]);
+            out[index + j] = value;
+        }
+        index += 4;
+    }
+    a->Set(product);
+}
+#endif
 
 #endif /* GAME_TYPES_MATRIX44_H */

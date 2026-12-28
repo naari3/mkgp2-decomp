@@ -97,30 +97,6 @@ extern "C" {
 } /* extern "C" */
 
 
-static inline void AccumulateProduct(float &value, float right, float left) {
-    value += left * right;
-}
-
-/* a = a * b. For a matrix inside the kart: as Matrix44::operator*= the row
- * pointer starts at the member, here it starts at the kart. */
-static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
-    Matrix44 product;
-    float *out = product.v;
-    const float *right = b->v;
-    int index = 0;
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            float value = a->m[i][0] * right[j];
-            AccumulateProduct(value, right[4 + j], a->m[i][1]);
-            AccumulateProduct(value, right[8 + j], a->m[i][2]);
-            AccumulateProduct(value, right[12 + j], a->m[i][3]);
-            out[index + j] = value;
-        }
-        index += 4;
-    }
-    a->Set(product);
-}
-
 static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
