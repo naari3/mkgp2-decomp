@@ -44,7 +44,7 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
 void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 
 /* The egg's states, by the reaction its roll ends in. */
-void EggItem_Dispatch(ItemObject *self) {
+void Item_Tick_Egg(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
@@ -333,7 +333,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* Plain static helpers of EggItem_Dispatch, inlined there: defined
+/* Plain static helpers of Item_Tick_Egg, inlined there: defined
  * here, their constants open the unit's pool. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);

@@ -1,4 +1,4 @@
-/* HonooNoMotoFlame_Update (0x800F38F8): the flame of the fire breath
+/* Item_Tick_HonooNoMotoFlame (0x800F38F8): the flame of the fire breath
  * (ITEM_HONOO_NO_MOTO_HIT, spawned by ISESlot::FrameUpdate) riding on the
  * kart's joint 16. It grows over 20 frames, drives a bound ring effect
  * and pushes hits to drivers within its radius until its timer expires. */
@@ -19,7 +19,7 @@
 /* The flame of the fire source: grows out from the kart's joint 16 to 75
  * ahead over 20 frames, burns every kart it reaches, and keeps its flame
  * effect on it, for up to 1800 frames or until let go. */
-void HonooNoMotoFlame_Update(ItemObject *self) {
+void Item_Tick_HonooNoMotoFlame(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:

@@ -35,11 +35,11 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
 void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
 void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
 
-/* ItemObject_Tick_Dossun (0x800EDE8C): per-frame tick of the Dossun
+/* Item_Tick_Dossun (0x800EDE8C): per-frame tick of the Dossun
  * (Thwomp) item. State 1 is held/flying, state 2 dispatches on the drop
  * sub-state, sub-state 3 reels the item back to the kart's teresa joint (KARTJOINT_TERESA) before
  * it is retired. */
-void ItemObject_Tick_Dossun(ItemObject *self) {
+void Item_Tick_Dossun(ItemObject *self) {
     DossunWork *w = (DossunWork *)(self->work);
 
     switch (self->state) {
@@ -459,7 +459,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, 0.0f, 0.017453289f);
 }
 
-/* A plain static helper of ItemObject_Tick_Dossun, inlined there:
+/* A plain static helper of Item_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
     Item_ReturnToOwner(self, &w->groundY, &w->u18.tetherScale, 0.087266445f, 0.087266445f);

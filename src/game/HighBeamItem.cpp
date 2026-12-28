@@ -1,7 +1,7 @@
-/* The onara and the high beam: OnaraItem_Tick, then the HighBeamItem
+/* The onara and the high beam: Item_Tick_Onara, then the HighBeamItem
  * functions (this unit was BombItem.c).
  *
- * OnaraItem_Tick (0x800FBBD4): the onara (ITEM_ONARA). State 0 waits for the
+ * Item_Tick_Onara (0x800FBBD4): the onara (ITEM_ONARA). State 0 waits for the
  * use flag, then lights the kart wave glow, plays its sound at the kart and
  * starts a 10-frame countdown. State 1 spawns the cloud (ITEM_ONARA_HIT,
  * Item_Tick_SmokeCloud) by the kart once it runs out and frees the item. All
@@ -48,7 +48,7 @@ enum HighBeamSubStep {
     HIGHBEAM_FADE = 3
 };
 
-/* HighBeamItem_Tick (0x800FC854): the high beam (ITEM_HIGH_BEAM,
+/* Item_Tick_HighBeam (0x800FC854): the high beam (ITEM_HIGH_BEAM,
  * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
  * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
  * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
@@ -56,7 +56,7 @@ enum HighBeamSubStep {
  * the timer runs out or the kart loses the item flag, and phase 3 fades it
  * out. While thrown it rides in front of the
  * kart, lerped from the hand matrix. State 3 frees the item. */
-void HighBeamItem_Tick(ItemObject *self) {
+void Item_Tick_HighBeam(ItemObject *self) {
     Mtx44 m;
     Mtx44 root;
     Mtx44 local;
@@ -416,7 +416,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
 
 /* Wario's gas: on use the gas effect and sound 0xB7, then 10 frames later
  * the gas cloud (ITEM_ONARA_HIT) behind the kart; then the item goes. */
-void OnaraItem_Tick(ItemObject *self) {
+void Item_Tick_Onara(ItemObject *self) {
     DrawEffect *glow;
     ItemObject *cloud;
     Vec pos;

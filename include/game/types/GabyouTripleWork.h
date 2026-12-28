@@ -6,7 +6,7 @@
 #include "game/types/Vec.h"
 
 /* Work area of the triple-gabyou (thumbtack) items: the parent held over
- * the kart (GabyouTripleParent_Update) and the trio dragged behind it
+ * the kart (Item_Tick_GabyouTriple) and the trio dragged behind it
  * (Item_Tick_BananaTrain). Shared slots agree with ItemWorkCommon. */
 typedef struct GabyouTripleWork GabyouTripleWork;
 /* Items held by one triple item (three tacks, three bananas). */

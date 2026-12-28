@@ -86,13 +86,13 @@ static void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     }
 }
 
-/* ItemObject_Tick_Harisenbon: harisenbon (it_c_04_harisenbon_A) with its two
+/* Item_Tick_Harisenbon: harisenbon (it_c_04_harisenbon_A) with its two
  * child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
  * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending
  * picked by the end code in 0xCB (orbit the bound kart, tether back, fall
  * and fade out). Every frame the children follow the parent's null joint,
  * scaled by a keyframe curve of the parent's animation. */
-void ItemObject_Tick_Harisenbon(ItemObject *self) {
+void Item_Tick_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
     HarisenbonWork *sub = (HarisenbonWork *)(self->work);
@@ -106,7 +106,7 @@ void ItemObject_Tick_Harisenbon(ItemObject *self) {
         self->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_A);
         self->sprite.flags = 4;
         for (i = 0; i < 2; i++) {
-            sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            sub->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (sub->children[i] != 0) {
                 if (i == 0) {
                     sub->children[i]->sprite.Init(ITEMMODEL_IT_C_04_HARISENBON_B);

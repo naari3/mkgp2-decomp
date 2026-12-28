@@ -50,7 +50,7 @@ void OnchiSpeaker_HeldThrown(ItemObject *item, ItemWorkCommon *state);
 /* The speaker's states: held, then thrown and homing; on the kart it hits
  * it stays and blares (OnchiSpeaker_HauntHitKart), pushed it circles the
  * pusher, and else it fades (OnchiSpeaker_StickAndFade). */
-void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
+void Item_Tick_OnchiSpeaker(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:

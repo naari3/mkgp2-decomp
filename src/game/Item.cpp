@@ -773,7 +773,7 @@ float yaw, float cone, float radius)
  * places it and keeps its animation in step with the kart's. */
 ItemObject *ItemObject_AllocItemSetEffect(void)
 {
-    ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
+    ItemObject *e = ItemObject_AllocFromPool(Item_Tick_Null);
     if (e != 0) {
         e->sprite.Init(ITEMMODEL_ITEM_SET_PA);
         e->sprite.flags = 4;

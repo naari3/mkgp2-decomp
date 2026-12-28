@@ -7,7 +7,7 @@
 struct ItemObject;
 
 /* Work area (ItemObject::work) of the banana kinds 0x32..0x36
- * (BananaTriple_Dispatch and its state ticks). */
+ * (Item_Tick_BananaTriple and its state ticks). */
 typedef struct BananaWork BananaWork;
 struct BananaWork {
     /* 0x000 */ unsigned char applyTransform;  /* push position/rotation to the sprite */

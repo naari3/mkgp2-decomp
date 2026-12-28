@@ -1,7 +1,7 @@
 /*
  * GabyouTriple (0x800F3B20..0x800F4C28): ITEM_TRIPLE_GABYOU, three tacks
  * (it_c_06_gabyou.dat) held over the kart and thrown in a spread, each an
- * ITEM_GABYOU (GabyouTripleParent_Update at the end of the text).
+ * ITEM_GABYOU (Item_Tick_GabyouTriple at the end of the text).
  *
  * The thrown tack (GabyouTripleChild_Update): per-frame state machines for the homing
  * phase (TickActive), the post-hit / anchored-follow resolve (TickHitResolve)
@@ -63,11 +63,11 @@ static ItemWorkCommon *Work(ItemObject *o) {
 }
 struct Vec;
 
-/* GabyouTripleParent_Update: triple-gabyou (thumbtack) item held over the
+/* Item_Tick_GabyouTriple: triple-gabyou (thumbtack) item held over the
  * kart. It shows three sprite children around a carried gabyou. When
  * released (launch == ITEM_LAUNCH_RELEASE) it launches three ItemObject objects in a spread
  * and frees itself. */
-void GabyouTripleParent_Update(ItemObject *self) {
+void Item_Tick_GabyouTriple(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     ItemObject *c;
     int i;
@@ -77,7 +77,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
         self->scale = 0.6f;
         self->sprite.alpha = 0.0f;
         for (i = 0; i < TRIPLE_ITEMS; i++) {
-            sub->items[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            sub->items[i] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.Init(ITEMMODEL_IT_C_06_GABYOU);
                 sub->items[i]->sprite.flags = 4;

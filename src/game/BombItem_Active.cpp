@@ -56,7 +56,7 @@ static void BombItem_Explode(ItemObject *item, ItemWorkCommon *work)
 
 /* The bob-omb's tick: held and thrown, then its reaction (explode on a kart
  * or an item, circle back when pushed, else fade). */
-void BombItem_Update(ItemObject *item) {
+void Item_Tick_Bomb(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
     Vec joint;
     switch (item->state) {
@@ -265,7 +265,7 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
-/* Plain static helpers of BombItem_Update, inlined there: defined here, their
+/* Plain static helpers of Item_Tick_Bomb, inlined there: defined here, their
  * constants open the unit's pool. */
 static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     Item_OrbitHitter(item, &work->anchor, &work->timers[0], 2.0f, 0.26179934f, 0.26179934f);

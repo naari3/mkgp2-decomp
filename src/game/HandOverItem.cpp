@@ -33,8 +33,8 @@ struct Vec;
 /* Defined below. */
 void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
 
-/* HandOverItem_Tick (0x800FD648): the magic hand's tick (g_itemClassTable). */
-void HandOverItem_Tick(ItemObject *self) {
+/* Item_Tick_HandOver (0x800FD648): the magic hand's tick (g_itemClassTable). */
+void Item_Tick_HandOver(ItemObject *self) {
     HandOverWork *sub = (HandOverWork *)self->work;
 
     switch (self->state) {

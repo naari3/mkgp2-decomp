@@ -46,7 +46,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub);
 /* The oil's states: held, thrown and flying (TickActive), then its
  * reaction: a kart hit, an item hit, a fall or a time-out end in
  * TickHitResolve; pushed, it circles the pusher. */
-void NebanebaOilItem_Update(ItemObject *self) {
+void Item_Tick_NebanebaOil(ItemObject *self) {
     float mtx[4][4];
     ItemWorkCommon *sub = &self->common;
 

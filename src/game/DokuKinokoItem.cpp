@@ -43,7 +43,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub);
 
 /* The mushroom's states, by the reaction its roll ends in. */
-void DokuKinokoItem_Update(ItemObject *self) {
+void Item_Tick_DokuKinoko(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {

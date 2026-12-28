@@ -83,7 +83,7 @@ static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
 
 /* The chomp's tick: its run, then its reaction (fade out on an item, a wall,
  * a fall or the time-out). */
-void WanwanItem_Tick(ItemObject *self) {
+void Item_Tick_Wanwan(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
@@ -409,7 +409,7 @@ static void FadeAlpha(ItemObject *self) {
 
 /* The launch tick's tether and fade-out blocks. Plain static functions
  * defined ahead of WanwanItem_TickActive: they are generated (and their
- * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
+ * constants pooled) first, then inlined into Item_Tick_Wanwan and dropped. */
 static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

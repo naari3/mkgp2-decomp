@@ -41,7 +41,7 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
 /* The block's tick: held and thrown, then its reaction (shatter on a kart
  * or item, else fade). */
-extern "C" void BlockItem_Update(ItemObject *item) {
+extern "C" void Item_Tick_Block(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     float matrix[4][4];
     switch (item->state) {
@@ -285,7 +285,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
     }
 }
 
-/* Plain static helpers of BlockItem_Update, inlined there: defined here,
+/* Plain static helpers of Item_Tick_Block, inlined there: defined here,
  * in front of BlockItem_TickActive, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
     Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, 0.087266445f, 0.087266445f);

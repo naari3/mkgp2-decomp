@@ -5,7 +5,7 @@
 #include "game/types/Vec.h"
 
 /* Work area (ItemObject::work) of the hand-held item kinds 0x24..0x29
- * (ItemObject_Tick_Powerup): shown in the driver's hand, then
+ * (Item_Tick_Powerup): shown in the driver's hand, then
  * dropped, spun off or attached to the kart by the kind's own tick. */
 typedef struct HandheldItemWork HandheldItemWork;
 struct HandheldItemWork {

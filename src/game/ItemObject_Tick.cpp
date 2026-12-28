@@ -143,7 +143,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub);
 void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work);
 
 /* A placeholder item: it waits for the launch request, then frees itself. */
-void ItemObject_Tick_AwaitInitThenFree(ItemObject *self) {
+void Item_Tick_AwaitInitThenFree(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->state = ITEM_STATE_ACTIVE;
@@ -156,13 +156,13 @@ void ItemObject_Tick_AwaitInitThenFree(ItemObject *self) {
     }
 }
 
-/* ItemObject_Tick_Hammer (0x800E33C4): the hammers and other
+/* Item_Tick_Hammer (0x800E33C4): the hammers and other
  * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
  * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the
  * kart's hand joint (KARTJOINT_HAND), grows in with a sine pulse after being fired, hits the
  * kart that touches it and fades out on the hold flag 0x18C. ITEM_DENGEKI_STICK
  * also drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
-void ItemObject_Tick_Hammer(ItemObject *self) {
+void Item_Tick_Hammer(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
     Vec lp;
     Vec rot;
@@ -337,12 +337,12 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* ItemObject_Tick_Food (0x800E2CF0): the food items
+/* Item_Tick_Food (0x800E2CF0): the food items
  * (ITEM_CAKE..ITEM_PRINCESS_DRINK). Each kind is held either by the character's hand or by the
  * kart's hand joint (KARTJOINT_HAND) with a per-kind offset/rotation, scaled by the driver's
  * boost bonus, and drives a child effect until the release flag is set
  * (ITEM_NIKU and ITEM_PRINCESS_DRINK play an SE when dropped). */
-void ItemObject_Tick_Food(ItemObject *self) {
+void Item_Tick_Food(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec ofs;
@@ -523,12 +523,12 @@ void ItemObject_Tick_Food(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* ItemObject_Tick_Mushroom (0x800E246C): the mushrooms
+/* Item_Tick_Mushroom (0x800E246C): the mushrooms
  * (ITEM_MIRACLE_KINOKO..ITEM_HEAVY_KINOKO) held by the character until the release flag is set.
  * ITEM_KYODAIKA_KINOKO pulses its scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a
  * second sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
  * others drive a child effect from a named joint. */
-void ItemObject_Tick_Mushroom(ItemObject *self) {
+void Item_Tick_Mushroom(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     PulseTable tbl;
     float m[4][4];
@@ -596,7 +596,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         case ITEM_NURUNURU_KINOKO:
             self->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
-            w->child = ItemObject_AllocFromPool(ItemObject_NullTick);
+            w->child = ItemObject_AllocFromPool(Item_Tick_Null);
             if (w->child != 0) {
                 w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
                 w->child->sprite.SetTranslateDxDy(0.0f, -0.008333334f);
@@ -724,11 +724,11 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-/* ItemObject_Tick_KartGear (0x800E1E70): the kart bodies and
+/* Item_Tick_KartGear (0x800E1E70): the kart bodies and
  * gear (ITEM_WARIO_CAR..ITEM_HANSYA_SHIELD). The item stays in the character's hand with a per-kind
  * offset/rotation (ITEM_REIKONKA spins) until the release flag is set, and a
  * child effect follows it each frame. */
-void ItemObject_Tick_KartGear(ItemObject *self) {
+void Item_Tick_KartGear(ItemObject *self) {
     HeldPropWork *w = (HeldPropWork *)self->work;
     float m[4][4];
     Vec rot;
@@ -870,7 +870,7 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
  * shield, fake alarm). Holds the item in the character's hand with a
  * per-kind offset and rotation, launches or drops it on the hold flag, then
  * runs the kind's own tick. A child effect follows the item each frame. */
-void ItemObject_Tick_Powerup(ItemObject *self) {
+void Item_Tick_Powerup(ItemObject *self) {
     float inv[4][4];
     float m[4][4];
     float jm[4][4];
@@ -1514,7 +1514,7 @@ enum CongaSubStep {
  * fades it in, starting its SE once it is triggered. CONGA_BEAT grows the ring
  * over the kart (scaled by the Kinopio boost bonus) and hits drivers in
  * range every 30 frames, then fades out. */
-void ItemObject_Tick_Conga(ItemObject *self) {
+void Item_Tick_Conga(ItemObject *self) {
     int i;
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;

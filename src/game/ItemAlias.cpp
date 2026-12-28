@@ -110,4 +110,4 @@ int ItemAlias_SourceToDest(int srcId) {
     return 0;
 }
 
-void ItemObject_NullTick(ItemObject *self) {}
+void Item_Tick_Null(ItemObject *self) {}

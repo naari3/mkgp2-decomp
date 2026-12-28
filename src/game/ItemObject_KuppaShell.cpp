@@ -39,11 +39,11 @@ static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w);
 void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 
-/* ItemObject_Tick_KuppaShell (0x800F1F84): per-frame tick of the
+/* Item_Tick_KuppaShell (0x800F1F84): per-frame tick of the
  * Kuppa (Bowser) shell. State 1 is held/flying, state 2 dispatches on how
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
-void ItemObject_Tick_KuppaShell(ItemObject *self) {
+void Item_Tick_KuppaShell(ItemObject *self) {
     KuppaShellWork *w = (KuppaShellWork *)(self->work);
 
     switch (self->state) {
@@ -284,7 +284,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     }
 }
 
-/* Plain static helpers of ItemObject_Tick_KuppaShell, inlined there:
+/* Plain static helpers of Item_Tick_KuppaShell, inlined there:
  * defined here, their constants open the unit's pool. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w) {
     Item_ReturnToOwner(self, &w->tether, &w->tetherScale, 0.087266445f, 0.087266445f);

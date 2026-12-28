@@ -274,7 +274,7 @@ void Effect_DossunPressPuff_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The fire breath flame's effect (HonooNoMotoFlame_Update in
+/* The fire breath flame's effect (Item_Tick_HonooNoMotoFlame in
  * HonooNoMotoFlame.cpp): binds
  * FXMODEL__FLAME_TIP hidden; the item drives it each frame with
  * Effect_FlameTip_FollowItem, which grows it in and spawns a
@@ -369,7 +369,7 @@ void Effect_KoopaFire_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The electric stick's effect (ItemObject_Tick_Hammer): two
+/* The electric stick's effect (Item_Tick_Hammer): two
  * hidden matrix-driven children (resources 0x29 and 0x28) that
  * Effect_DengekiStickGlow_FollowItem turns toward the camera on the
  * item's matrix each frame. */

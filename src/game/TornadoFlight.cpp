@@ -65,7 +65,7 @@ enum TornadoEndStep {
 };
 
 /* The three funnel sprites orbit the hand joint until the item is launched. */
-void TornadoItem_HoldTick(ItemObject *self) {
+void Item_Tick_TornadoHold(ItemObject *self) {
     float handMtx[4][4];
     float m[4][4];
     TornadoFlightWork *sub = (TornadoFlightWork *)&self->common;
@@ -75,7 +75,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         for (i = 0; i < TORNADO_CHILDREN; i++) {
-            sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            sub->tornado.children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(ITEMMODEL_TORNADO_ITEM);
                 sub->tornado.children[i]->sprite.flags = 4;
@@ -196,7 +196,7 @@ void Tornado_FlightTick(ItemObject *self) {
         sub->common.rollSeCh = -1;
 
         for (i = 0; i < TORNADO_CHILDREN; i++) {
-            sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            sub->tornado.children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(ITEMMODEL_TORNADO);
                 if (i == 0) {

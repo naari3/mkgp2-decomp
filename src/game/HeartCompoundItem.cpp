@@ -49,7 +49,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub);
 
 /* The heart's tick: carried, then released; keeps its heart effect at
  * the centre joint. When done, the holder may get items again. */
-void HeartCompoundItem_Update(ItemObject *self) {
+void Item_Tick_HeartCompound(ItemObject *self) {
     Mtx jm;
     ItemWorkCommon *sub = &self->common;
 

@@ -54,7 +54,7 @@ static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 /* The scribble pen: held and thrown, then by its reaction it scribbles on
  * the kart it hit, falls away, is absorbed, or spins down off a kart or a
  * wall. */
-void RakugakiPenItem_Tick(ItemObject *item) {
+void Item_Tick_RakugakiPen(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
 
     switch (item->state) {

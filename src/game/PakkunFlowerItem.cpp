@@ -46,12 +46,12 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w);
 void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);
 
-/* PakkunFlowerItem_Tick (0x800FFBB8): per-frame tick of the pakkun flower item.
+/* Item_Tick_PakkunFlower (0x800FFBB8): per-frame tick of the pakkun flower item.
  * On spawn it allocates its partner object (ITEM_PAKKUN_FLOWER_HIT) and splits the two
  * blade joints between them. State 1 is held/flying, state 2 fades it out
  * or tethers it back to the kart. Each frame the partner follows the
  * item's top joint, scaled by the spin pace. */
-void PakkunFlowerItem_Tick(ItemObject *self) {
+void Item_Tick_PakkunFlower(ItemObject *self) {
     PakkunFlowerWork *w = &self->pakkunFlower;
     float m[4][4];
 
@@ -66,7 +66,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
         self->sprite.flags = 4;
         self->hitPriority = 4;
         self->hitState = ITEMHIT_OFF;
-        w->hand = ItemObject_AllocFromPool(ItemObject_NullTick);
+        w->hand = ItemObject_AllocFromPool(Item_Tick_Null);
         if (w->hand != 0) {
             w->hand->pakkunFlower.aliased = w->aliased;
             w->hand->common.active = 1;

@@ -125,7 +125,7 @@ void Item_Tick_Pump(ItemObject *self) {
         self->sprite.Init((unsigned char)g_pumpModelIndex);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.flags = 4;
-        sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
+        sub->child = ItemObject_AllocFromPool(Item_Tick_Null);
         if (sub->child) {
             sub->child->sprite.Init((unsigned char)g_pumpStandModelIndex);
             sub->child->sprite.SetMatrixSourceEnabled(1);

@@ -76,7 +76,7 @@ extern "C" void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCo
 /* ---- orbit, tether and hit ---- */
 
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
-extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
+extern "C" void Item_Tick_JigenBakudan(ItemObject *item)
 {
     unsigned int ones, tens;
     int childIndex;
@@ -96,7 +96,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
         case ITEM_JIGEN_BAKUDAN_SMALL:
         case ITEM_JIGEN_BAKUDAN_BIG:
             for (int i = 0; i < 2; ++i) {
-                context->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+                context->children[i] = ItemObject_AllocFromPool(Item_Tick_Null);
                 if (context->children[i]) {
                     context->children[i]->sprite.Init(ITEMMODEL_IT_D_00_TIME_BOMB_S_TIME);
                     context->children[i]->sprite.SetMatrixSourceEnabled(1);
@@ -105,7 +105,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
             }
             break;
         case ITEM_HANDLE_KIN:
-            context->children[0] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            context->children[0] = ItemObject_AllocFromPool(Item_Tick_Null);
             if (context->children[0]) {
                 context->children[0]->sprite.Init(ITEMMODEL_IT_D_02_HANDLE_VIRUS_HANDOLE);
                 context->children[0]->sprite.SetMatrixSourceEnabled(1);

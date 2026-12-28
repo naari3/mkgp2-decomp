@@ -57,7 +57,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
 /* The pie's tick: thrown and locking on, then its reaction (in the face of
  * the kart it hit, spin down at a wall, circle back when pushed, else fall
  * and fade). */
-extern "C" void PieItem_Tick(ItemObject *item) {
+extern "C" void Item_Tick_Pie(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:

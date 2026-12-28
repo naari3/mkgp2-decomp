@@ -45,7 +45,7 @@ static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state);
 
 /* The barrel's tick: held and homing, then its reaction (rebound off a kart,
  * break on an item or a wall, drift on the ground). */
-void TaruItem_Dispatch(ItemObject *item) {
+void Item_Tick_Taru(ItemObject *item) {
     ItemWorkCommon *state = &item->common;
     float matrix[4][4];
     switch (item->state) {
@@ -372,7 +372,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
-/* Plain static helpers of TaruItem_Dispatch, inlined there: defined here,
+/* Plain static helpers of Item_Tick_Taru, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     Item_ReturnToOwner(item, &state->u14.tether, &state->u18.tetherScale, 0.087266445f, 0.087266445f);

@@ -5,7 +5,7 @@
 #include "game/types/Vec.h"
 
 /* Work area (ItemObject::work) of the Teresa (Boo) item, ITEM_TERESA
- * (ItemObject_Tick_Teresa and its _GrabAndArc / _TrackToKart subs). */
+ * (Item_Tick_Teresa and its _GrabAndArc / _TrackToKart subs). */
 typedef struct TeresaWork TeresaWork;
 struct TeresaWork {
     /* 0x000 */ unsigned char pad_000[0x4];

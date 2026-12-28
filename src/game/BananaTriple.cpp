@@ -81,7 +81,7 @@ extern "C" void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
 /* The bananas (ITEM_BANANA, ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the
  * banana cannon's two shots): set up, then run the state, then place the
  * model. */
-void BananaTriple_Dispatch(ItemObject *item) {
+void Item_Tick_BananaTriple(ItemObject *item) {
     float matrix[4][4];
     Vec position;
     BananaWork *state = (BananaWork *)item->work;
