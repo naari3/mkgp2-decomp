@@ -1,3 +1,6 @@
+/* Debug output: DebugPrintf formats and reports a line while the backup
+ * option debugDisplay is on; the game's own OSReport and OSPanic are empty
+ * in this build. */
 #include "game/types/va_list.h"
 #include "game/Debug.h"
 
