@@ -25,6 +25,7 @@ struct RoundResult {
      * confirmed; flagF picks its first state) never runs. */
     unsigned char flagE;
     unsigned char flagF;
+    unsigned char HasEnding() const { return ending >= 0; }
     int ending;                 /* 0x10 clCSSceneEnding index, -1 for none */
     unsigned char done;         /* 0x14 */
     int coins;                  /* 0x18 coins collected this round */

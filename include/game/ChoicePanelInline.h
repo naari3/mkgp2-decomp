@@ -125,10 +125,10 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     for (it = (void **)sprites.begin(); it != (void **)sprites.end(); ++it) *it = 0;
     for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) *it = 0;
     sprites.at(0) = new Sprite(
-        mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->a].pad0 : g_titlePopupAnims[PopupInfo_Get(idxA)->a].anim10,
+        mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxA)->linesA].otherIn,
         1, 0);
     sprites.at(1) = new Sprite(
-        mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->b].pad0 : g_titlePopupAnims[PopupInfo_Get(idxB)->b].anim10,
+        mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].chosenIn : g_titlePopupAnims[PopupInfo_Get(idxB)->linesB].otherIn,
         1, 0);
     sprites.at(0)->SetAnimParam(0x23e7, 0x1ecd);
     sprites.at(1)->SetAnimParam(0x23e7, 0x1ecd);
@@ -184,15 +184,15 @@ extern "C" inline void ChoicePanel_Close(ChoicePanel *o) {
 extern "C" inline void ChoicePanel_StartConfirm(ChoicePanel *o) {
     int anim;
     if (o->mode == 0) {
-        anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].animC;
+        anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->linesA].chosenDecide;
     } else {
-        anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim14;
+        anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->linesA].otherLoop;
     }
     o->sprites.at(0)->SetupAnim(anim, 1, 0);
     if (o->mode == 1) {
-        anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].animC;
+        anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->linesB].chosenDecide;
     } else {
-        anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim14;
+        anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->linesB].otherLoop;
     }
     o->sprites.at(1)->SetupAnim(anim, 1, 0);
     ChoicePanel_RefreshLayout(o);
@@ -203,11 +203,11 @@ extern "C" inline void ChoicePanel_TickConfirm(ChoicePanel *o) {
     if (o->active) {
         UiSE_Decide2();
         if (o->mode == 0) {
-            o->sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim18, 1, 0);
+            o->sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxB)->linesB].otherOut, 1, 0);
             o->labels.at(2)->SetTexture("");
             o->labels.at(3)->SetTexture("");
         } else {
-            o->sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim18, 1, 0);
+            o->sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxA)->linesA].otherOut, 1, 0);
             o->labels.at(0)->SetTexture("");
             o->labels.at(1)->SetTexture("");
         }
@@ -225,9 +225,9 @@ extern "C" inline void ChoicePanel_TickHide(ChoicePanel *o) {
     }
     if (cnt == 2) {
         if (o->mode == 0) {
-            o->sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim8, 1, 0);
+            o->sprites.at(0)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxA)->linesA].chosenOut, 1, 0);
         } else {
-            o->sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim8, 1, 0);
+            o->sprites.at(1)->SetupAnim(g_titlePopupAnims[PopupInfo_Get(o->idxB)->linesB].chosenOut, 1, 0);
         }
         ChoicePanel_RefreshLayout(o);
         o->fadeAlpha = 0x80;
@@ -245,11 +245,11 @@ extern "C" inline void ChoicePanel_RefreshLayout(ChoicePanel *o) {
     o->sprites.at(1)->SetAnimParam(0x23e7, 0x1ecd);
     {
         PopupInfo *inf = PopupInfo_Get(o->idxA);
-        o->sprites.at(0)->SetAnimParam(0x1cfb, inf->a4);
+        o->sprites.at(0)->SetAnimParam(0x1cfb, inf->pictureA);
     }
     {
         PopupInfo *inf = PopupInfo_Get(o->idxB);
-        o->sprites.at(1)->SetAnimParam(0x1cfb, inf->b14);
+        o->sprites.at(1)->SetAnimParam(0x1cfb, inf->pictureB);
     }
     o->sprites.at(1)->SetAnimParam(0x1565, 0x1566);
     o->sprites.at(1)->SetAnimParam(0x1cf5, 0x1cf6);
@@ -310,10 +310,10 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
             o->labels.at(1)->ApplyAlign();
             if (o->state == 0) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                o->sprites.at(0)->SetupAnim(g_titlePopupAnims[info->a].pad0, 1, 0);
+                o->sprites.at(0)->SetupAnim(g_titlePopupAnims[info->linesA].chosenIn, 1, 0);
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                o->sprites.at(0)->SetupAnim(g_titlePopupAnims[info->a].pad4, 1, 0);
+                o->sprites.at(0)->SetupAnim(g_titlePopupAnims[info->linesA].chosenLoop, 1, 0);
                 o->sprites.at(0)->SetLoop(1);
             }
             if (teSingleton<clMenuInput>::GetInstance()) {
@@ -419,11 +419,11 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
     }
     if (o->shownMode != o->mode && o->state < 3 && o->state > 0) {
         int anim;
-        if (o->mode == 0) anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].pad4;
-        else anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim14;
+        if (o->mode == 0) anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->linesA].chosenLoop;
+        else anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->linesA].otherLoop;
         o->sprites.at(0)->SetupAnim(anim, 1, 0);
-        if (o->mode == 1) anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].pad4;
-        else anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim14;
+        if (o->mode == 1) anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->linesB].chosenLoop;
+        else anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->linesB].otherLoop;
         o->sprites.at(1)->SetupAnim(anim, 1, 0);
         o->sprites.at(0)->SetLoop(1);
         o->sprites.at(1)->SetLoop(1);

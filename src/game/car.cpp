@@ -175,6 +175,7 @@ struct ItemEffectLane {
     ItemObject *itemObj;                     /* +0x0c: the item object that caused it, or 0 */
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
+    unsigned char HasItem() const { return itemId >= 0; }
     inline void Clear(clCarObject *owner, struct clEffectSteering *steering, struct clEffectSpeed *speed);
     inline void Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
                       struct clEffectSpeed *speedEffect, const struct ItemEffectDesc *desc, int itemId,
@@ -209,9 +210,11 @@ struct ItemEffectTable {
     inline void Clear();
     inline ItemEffectTable(clCarObject *o);
     int GetEffectItemId() const { return effectItemId; }
+    /* 1 while no item hits the kart. */
+    unsigned char IsHitGuarded() const { return hitGuardFrames > 0; }
     /* The first lane's running effect, 0 when it runs none. */
     int GetEventMode() const {
-        if ((unsigned char)(lanes[0].itemId >= 0) == 1) {
+        if (lanes[0].HasItem() == 1) {
             return lanes[0].mode;
         }
         return 0;
@@ -2002,7 +2005,7 @@ int clCarObject::HandleObstacleHit(
     if (this->stateBlock->damage->IsActive() == 1) {
         return 0;
     }
-    if ((unsigned char)(this->effectTable->hitGuardFrames > 0) == 1) {
+    if (this->effectTable->IsHitGuarded() == 1) {
         return 0;
     }
     ItemObject copy = *evt;
@@ -2049,7 +2052,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         blocked = 1;
     } else if (this->stateBlock->damage->IsActive() == 1) {
         blocked = 1;
-    } else if ((unsigned char)(this->effectTable->hitGuardFrames > 0) == 1) {
+    } else if (this->effectTable->IsHitGuarded() == 1) {
         blocked = 1;
     } else if (this->itemHitCooldown > 0) {
         blocked = 1;

@@ -53,6 +53,7 @@ typedef struct FlowPanel {
     void SetLayout(int kind);
     void InitMembers();
     void ClosePanel();
+    unsigned char IsClosed() const { return state == STATE_CLOSED; }
 } FlowPanel;
 
 #endif /* GAME_TYPES_FLOWPANEL_H */

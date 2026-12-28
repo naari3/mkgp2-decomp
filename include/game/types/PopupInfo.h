@@ -1,26 +1,29 @@
 #ifndef GAME_TYPES_POPUPINFO_H
 #define GAME_TYPES_POPUPINFO_H
 
-/* A yes/no popup's sprite set (one row of four, picked by PopupInfo::a / b). */
+/* The animations of a yes/no popup's button, one row per number of text
+ * lines (PopupInfo::linesA / linesB), for the button the cursor is on and for
+ * the other one: how it comes in, its loop while the choice is open, and how it
+ * goes out. */
 typedef struct {
-    int pad0;
-    int pad4;
-    int anim8;
-    int animC;
-    int anim10;
-    int anim14;
-    int anim18;
+    int chosenIn;
+    int chosenLoop;
+    int chosenOut;    /* after the decision, once the other one has gone */
+    int chosenDecide; /* the press */
+    int otherIn;
+    int otherLoop;
+    int otherOut;
 } PopupAnim;
 
 /* One yes/no popup: for each of the two buttons, how many text lines it has,
- * its sprite id, and the two lines. */
+ * its picture, and the two lines. */
 typedef struct {
-    int a;
-    int a4;
+    int linesA;
+    int pictureA; /* the resource shown for 0x1CFB */
     const char *textA;
     const char *textB;
-    int b;
-    int b14;
+    int linesB;
+    int pictureB;
     const char *textC;
     const char *textD;
 } PopupInfo;

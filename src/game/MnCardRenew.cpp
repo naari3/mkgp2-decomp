@@ -187,7 +187,7 @@ void clMnCardRenew::Eject() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
     case SUB_EJECT_START:
-        if ((unsigned char)(this->text->state == FlowPanel::STATE_CLOSED) == 1) {
+        if (this->text->IsClosed() == 1) {
             this->text->autoClose = 0;
             this->subState = SUB_EJECTING;
             this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
@@ -274,7 +274,7 @@ void clMnCardRenew::Create() {
                 break;
             }
         } else if (card_rw_get_substate() == CARDCMD_EJECT_START && this->mode == 1) {
-            if ((unsigned char)(this->text->state == FlowPanel::STATE_CLOSED) == 1) {
+            if (this->text->IsClosed() == 1) {
                 this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             }
         } else if (card_rw_get_substate() == CARDCMD_EJECT) {
