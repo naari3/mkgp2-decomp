@@ -5,7 +5,7 @@
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/nokonoko/NokoNoko.h"

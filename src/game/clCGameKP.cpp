@@ -15,7 +15,7 @@
 #include "game/types/clCarObject.h"
 #include "game/types/DemoVfx.h"
 #include "game/HudManager.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
@@ -88,7 +88,7 @@ int g_koopaFireballCooldown;
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
-#include "game/CardCreate_Page.h"
+#include "game/clTestMode.h"
 #include "game/ServiceButtonPrivate.h"
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;

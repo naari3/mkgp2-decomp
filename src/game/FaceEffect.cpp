@@ -6,7 +6,7 @@
  */
 #include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"

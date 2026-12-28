@@ -4,7 +4,7 @@
 /* The NamCam (cabinet camera) capture: a 0x4B000-byte image buffer and its
  * live/ready flags. All inline; used by the NamCam photo flow
  * (clFlowNamcam.cpp), the attract-mode camera pages (clCSSceneAttract.cpp)
- * and the test menu's camera page (CardCreate_Page.cpp).
+ * and the test menu's camera page (clTestMode.cpp).
  */
 #include "game/BootDispatcher.h"
 #include "game/types/operator_new.h"
@@ -59,7 +59,7 @@ struct NamCamCapture {
     }
     /* Draws the last frame into (x0, y0)..(x1, y1) of the 640x480 screen; u, v
      * shift the picture inside its margin (BackupData::panel.namCamOffsetX/Y). The
-     * linker keeps CardCreate_Page.cpp's copy (FlashFadeOverlay_Draw,
+     * linker keeps clTestMode.cpp's copy (FlashFadeOverlay_Draw,
      * 0x80070EA8), and `angle` in the first unit that includes this
      * (BootDispatcher.cpp's .sbss). A unit that includes this header carries
      * the three vectors in its .rodata. */

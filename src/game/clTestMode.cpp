@@ -15,7 +15,7 @@
 #include "game/types/BackupData.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/CardRwResult.h"
-#include "game/CardCreate_Page.h"
+#include "game/clTestMode.h"
 extern "C" {
 #include "game/Sci2CardRW.h"
 #include "game/DebugCardNames.h"

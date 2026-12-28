@@ -16,7 +16,7 @@
 #include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/types/TrackKey.h"
 #include "game/types/TrackGroup.h"
 

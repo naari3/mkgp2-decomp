@@ -4,7 +4,7 @@
  * (phase 0), lets go at g_lakituStartReleaseFrame and is drawn until the
  * animation ends. */
 #include "game/types/clCamera.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"

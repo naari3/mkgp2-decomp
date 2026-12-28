@@ -13,7 +13,7 @@
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/Vec.h"
 #include "game/HudPartMask.h"

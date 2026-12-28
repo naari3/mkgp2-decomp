@@ -137,7 +137,7 @@ class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
 #include "game/types/BackupData.h"
 #include "game/Profiler.h"
-#include "game/CardCreate_Page.h"
+#include "game/clTestMode.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
@@ -2034,7 +2034,7 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     GXPosition2f32(x + w, y + h);
     GXPosition2f32(x, y + h);
 }
-/* The menu input singleton (CardCreate_Page.cpp keeps it). The unit sees it with its
+/* The menu input singleton (clTestMode.cpp keeps it). The unit sees it with its
  * inline destructors and emits weak tables for it, which the linker drops
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */

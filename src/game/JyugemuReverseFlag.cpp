@@ -1,7 +1,7 @@
 /* Lakitu's "reverse" warning flag. Built with -inline deferred, which emits
  * the functions in reverse source order (target: SetState, Render, Tick,
  * destructor, constructor, SetEnable). */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"

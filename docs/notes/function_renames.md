@@ -5291,3 +5291,5 @@ No symbol changes. `(float)sin(x)` and the like, WarpAutoRun_sinf/cosf,
 AngleSin/AngleCos, Mtx44Sin/Mtx44Cos, NamCam_sinf/cosf and CardSinF are the
 `sinf`, `cosf`, `tanf`, `asinf`, `atanf`, `atan2f` of game/types/math_fns.h. MathInline_sqrtf
 (game/MathInline.h) is `sqrtf`, the name MSL gives it.
+
+- 2026-12-28 lane 2: three units renamed after what they hold (splits.txt, configure.py; no symbol changed, none had a mkgp2-pc patch): `game/mapeffect/WeatherSystem.cpp` -> `game/RaceSound.cpp` (the race BGM and kart-sound controller; its header `game/mapeffect/WeatherSystem.h` -> `game/RaceSound.h`, 38 includers), `game/CardTaskManager_RenderOverlay.cpp` -> `game/BootCheckManager.cpp` (BootCheckManager and the nsWakeup checkers), `game/CardCreate_Page.cpp` -> `game/clTestMode.cpp` (clTestMode and all test-mode pages; its header `game/CardCreate_Page.h` -> `game/clTestMode.h`, beside types/clTestMode.h). mkgp2-pc: configure.py and splits.txt follow on the next sync. Port-patched files whose include line changed: KartItem.cpp, clGameBattle.cpp and the others among the 38 (`game/RaceSound.h`); their dry runs fail as many hunks as before.

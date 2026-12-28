@@ -20,7 +20,7 @@
 #include "game/types/KartDriver.h"
 #include "game/MiniGame.h"
 #include "game/SceneFog.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"

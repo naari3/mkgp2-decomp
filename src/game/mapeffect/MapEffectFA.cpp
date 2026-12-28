@@ -147,7 +147,7 @@ MapEffectFA::~MapEffectFA() {
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
 #include "game/clGame.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 
 /* Kamek fades in over 30 frames once active, casts (phase 161 to 240,
  * setting released at 210) and fades out over 50 frames, always turned

@@ -12,7 +12,7 @@
  * address, still a separate unit).
  *
  * Every part uses the real symbol names (no `_pN` aliases left). */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clItemBoxManager.h"
 #include "game/GameIds.h"
 #include "game/ItemTables.h"

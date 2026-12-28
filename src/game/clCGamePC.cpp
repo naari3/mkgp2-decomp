@@ -24,7 +24,7 @@
 #include "sysdolphin/baselib/state.h"
 #include "game/speed_curves.h"
 #include "game/SceneFog.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"

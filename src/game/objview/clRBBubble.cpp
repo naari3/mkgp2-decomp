@@ -18,7 +18,7 @@
 #include "game/types/MtxTypes.h"
 
 #include "game/types/Vec.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 struct HSD_JObj;
 struct HSD_MObj;

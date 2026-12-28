@@ -18,7 +18,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/ISESlot.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
 struct KartDriver;

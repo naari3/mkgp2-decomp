@@ -16,7 +16,7 @@
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/HudManager.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"

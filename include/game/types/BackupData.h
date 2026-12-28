@@ -70,7 +70,7 @@ typedef struct BackupFreeCard {
 
 /* The backup record g_backupData (working copy; g_backupShadowCopy is the
  * published copy, 0x6A20 bytes). 0x20..0x64 are the test mode settings:
- * the names follow the GAME OPTIONS page (CardCreate_Page.cpp,
+ * the names follow the GAME OPTIONS page (clTestMode.cpp,
  * GameSetting_Page) and the boot code that applies them. The publish
  * routines assign the whole record; the padding stays unnamed so that the copy
  * leaves it out. */

@@ -40,7 +40,7 @@ static const int kBgmIdList_Cup8[2] = { BGM_STG8, BGM_STG8_S };
 static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 #include "game/clsound/ClSound.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
 

@@ -14,7 +14,7 @@
  * .rodata order. */
 #include "game/types/KartAudioChannel.h"
 
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 
 #include "game/Debug.h"
 

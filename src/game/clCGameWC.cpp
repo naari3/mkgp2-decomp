@@ -9,7 +9,7 @@
 #include "game/HudManager.h"
 #include "game/GameIds.h"
 #include "game/SceneFog.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"

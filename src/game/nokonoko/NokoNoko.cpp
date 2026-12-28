@@ -5,7 +5,7 @@
 #include "game/types/SpawnRow.h"
 #include "game/mapobject/mapobject.h"
 #include "game/os_time.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"

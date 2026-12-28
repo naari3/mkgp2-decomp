@@ -4,7 +4,7 @@
  * blown from their mouth joint. Deferred definitions follow reverse target
  * address order. The compiler owns the class vtable, base list, RTTI
  * and type names. */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/DemoKartScene.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"

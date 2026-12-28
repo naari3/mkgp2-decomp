@@ -8,7 +8,7 @@
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"

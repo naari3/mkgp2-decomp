@@ -12,7 +12,7 @@
  * clRecDisp, clRnkDisp, clCoinDisp, ...: the setters from the last one back).
  */
 
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
 #include "game/FlowScene.h"

@@ -86,7 +86,7 @@ clPacnflower::~clPacnflower() {
 
 extern "C" {
 
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
 }

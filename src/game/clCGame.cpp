@@ -10,7 +10,7 @@
  * address to the first.
  */
 #include "game/MiniGame.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/clJobRunner.h"

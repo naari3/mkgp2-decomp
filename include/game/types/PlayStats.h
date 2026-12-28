@@ -5,7 +5,7 @@
  * BackupData::stats). Members as the
  * PlayStats_Counters, PlayStats_Session and PlayStats_Accumulate units
  * update them; the names follow the test menu BOOKKEEPING pages that show
- * them (CardCreate_Page.cpp) and the credit kinds CreditMgr_TryConfirmPlay
+ * them (clTestMode.cpp) and the credit kinds CreditMgr_TryConfirmPlay
  * counts. The gaps are not written by any of them.
  *
  * The cups and characters are members of their own, not arrays: the copy

@@ -17,7 +17,7 @@
  */
 #include <dolphin/gx/GXEnum.h>
 #include "game/HitMessageOverlay.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/types/PhotoResTable.h"
 

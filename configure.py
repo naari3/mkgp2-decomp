@@ -556,7 +556,7 @@ config.libs = [
             # kwarg routes this TU through the mwcc_sjis_extab build rule so
             # the postprocess hook runs.
             MslObject(Matching, "game/FlowDispatcher.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
-            MslObject(Matching, "game/CardTaskManager_RenderOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
+            MslObject(Matching, "game/BootCheckManager.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/RaceContext.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/STLContainer.cpp", extab_padding=b"\x02\x55", extra_cflags=[*cflags_msl_cpp]),
             Object(Matching, "game/ItemHitFlash.cpp", extra_cflags=["-inline deferred"]),
@@ -748,7 +748,7 @@ config.libs = [
             Object(Matching, "game/ItemObject_OnchiSpeaker.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/BananaTriple.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PCBCheck.cpp", extra_cflags=["-inline deferred"], extab_padding=b""),
-            Object(Matching, "game/CardCreate_Page.cpp", extab_padding=b"", extra_cflags=["-sym off", "-inline deferred", "-i include/libc"]),
+            Object(Matching, "game/clTestMode.cpp", extab_padding=b"", extra_cflags=["-sym off", "-inline deferred", "-i include/libc"]),
             Object(Matching, "game/BananaField.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/DVDLoad.cpp", extab_padding=b"\x00\x00"),
             MslObject(Matching, "game/clScreenEffect.cpp", extab_padding=b"", extra_cflags=["-i include/libc", "-inline deferred", *cflags_msl_cpp]),
@@ -1007,7 +1007,7 @@ config.libs = [
             Object(Matching, "game/mapeffect/clDKOstrich.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/mapeffect/clDKRain.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/SceneFog.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/mapeffect/WeatherSystem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            Object(Matching, "game/RaceSound.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clKPBubble.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clKPCandle.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/mapeffect/clKPChara.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),

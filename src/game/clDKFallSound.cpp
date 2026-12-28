@@ -2,7 +2,7 @@
  * course. The constructor takes the world position of every child joint of
  * the given joint; Update keeps sound 0x2A playing and places it at the
  * position nearest the listener (SoundMgr_SetPosNearest). */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
 
