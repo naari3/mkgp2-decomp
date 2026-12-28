@@ -5843,17 +5843,20 @@ char *g_debugDaytimeLabels[4] = {
  * or less, which the compiler drops with the table. */
 static const char *sDebugModeLabels[1] = { "FREE RUN" };
 /* --- .rodata 0x8032061C..0x80320960: card-name conversion tables and messages --- */
-static const NameCode sLower[26] = {
+/* A card name is NAME_CHARS SJIS characters; the tables are the characters it
+ * may use (the kana tables end in a 0). */
+enum { NAME_CHARS = 5, KANA_CODES = 81, LETTER_CODES = 26, DIGIT_CODES = 10 };
+static const NameCode sLower[LETTER_CODES] = {
     0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A,  /* ａｂｃｄｅｆｇｈｉｊ */
     0x828B, 0x828C, 0x828D, 0x828E, 0x828F, 0x8290, 0x8291, 0x8292, 0x8293, 0x8294,  /* ｋｌｍｎｏｐｑｒｓｔ */
     0x8295, 0x8296, 0x8297, 0x8298, 0x8299, 0x829A,  /* ｕｖｗｘｙｚ */
 };
-static const NameCode sUpper[26] = {
+static const NameCode sUpper[LETTER_CODES] = {
     0x8260, 0x8261, 0x8262, 0x8263, 0x8264, 0x8265, 0x8266, 0x8267, 0x8268, 0x8269,  /* ＡＢＣＤＥＦＧＨＩＪ */
     0x826A, 0x826B, 0x826C, 0x826D, 0x826E, 0x826F, 0x8270, 0x8271, 0x8272, 0x8273,  /* ＫＬＭＮＯＰＱＲＳＴ */
     0x8274, 0x8275, 0x8276, 0x8277, 0x8278, 0x8279,  /* ＵＶＷＸＹＺ */
 };
-static const NameCode sKatakana[82] = {
+static const NameCode sKatakana[KANA_CODES + 1] = {
     0x8340, 0x8341, 0x8342, 0x8343, 0x8344, 0x8345, 0x8346, 0x8347, 0x8348, 0x8349,  /* ァアィイゥウェエォオ */
     0x834A, 0x834B, 0x834C, 0x834D, 0x834E, 0x834F, 0x8350, 0x8351, 0x8352, 0x8353,  /* カガキギクグケゲコゴ */
     0x8354, 0x8355, 0x8356, 0x8357, 0x8358, 0x8359, 0x835A, 0x835B, 0x835C, 0x835D,  /* サザシジスズセゼソゾ */
@@ -5864,7 +5867,7 @@ static const NameCode sKatakana[82] = {
     0x8387, 0x8388, 0x8389, 0x838A, 0x838B, 0x838C, 0x838D, 0x838E, 0x838F, 0x8392,  /* ョヨラリルレロヮワヲ */
     0x8393, 0x0000,  /* ン */
 };
-static const NameCode sHiragana[82] = {
+static const NameCode sHiragana[KANA_CODES + 1] = {
     0x829F, 0x82A0, 0x82A1, 0x82A2, 0x82A3, 0x82A4, 0x82A5, 0x82A6, 0x82A7, 0x82A8,  /* ぁあぃいぅうぇえぉお */
     0x82A9, 0x82AA, 0x82AB, 0x82AC, 0x82AD, 0x82AE, 0x82AF, 0x82B0, 0x82B1, 0x82B2,  /* かがきぎくぐけげこご */
     0x82B3, 0x82B4, 0x82B5, 0x82B6, 0x82B7, 0x82B8, 0x82B9, 0x82BA, 0x82BB, 0x82BC,  /* さざしじすずせぜそぞ */
@@ -5880,20 +5883,20 @@ static const NameCode sSymbols[26] = {
     0x817C, 0x817E, 0x8180, 0x8181, 0x815E, 0x815F, 0x8151, 0x8144, 0x8145, 0x8147,  /* −×÷＝／＼＿．・； */
     0x8146, 0x8196, 0x819E, 0x815B, 0x8140, 0x0000,  /* ：＊◇ー　 */
 };
-static const NameCode sDigits[10] = {
+static const NameCode sDigits[DIGIT_CODES] = {
     0x824F, 0x8250, 0x8251, 0x8252, 0x8253, 0x8254, 0x8255, 0x8256, 0x8257, 0x8258,  /* ０１２３４５６７８９ */
 };
 static const NameCharacterSets sCharacterSets[10] = {
-    { sHiragana, 81, sKatakana, 81 },
-    { sHiragana, 81, 0, 0 },
-    { sKatakana, 81, 0, 0 },
-    { sUpper, 26, sLower, 26 },
-    { sUpper, 26, 0, 0 },
-    { sLower, 26, 0, 0 },
-    { sDigits, 10, 0, 0 },
-    { sHiragana, 81, sSymbols, 24 },
-    { sUpper, 26, sSymbols, 24 },
-    { sLower, 26, sSymbols, 24 },
+    { sHiragana, KANA_CODES, sKatakana, KANA_CODES },
+    { sHiragana, KANA_CODES, 0, 0 },
+    { sKatakana, KANA_CODES, 0, 0 },
+    { sUpper, LETTER_CODES, sLower, LETTER_CODES },
+    { sUpper, LETTER_CODES, 0, 0 },
+    { sLower, LETTER_CODES, 0, 0 },
+    { sDigits, DIGIT_CODES, 0, 0 },
+    { sHiragana, KANA_CODES, sSymbols, 24 },
+    { sUpper, LETTER_CODES, sSymbols, 24 },
+    { sLower, LETTER_CODES, sSymbols, 24 },
 };
 
 
@@ -6752,7 +6755,7 @@ static inline int extract_one(const NameCode *buf, NameCode *out, int position,
 {
     int cursor;
     int length = 0;
-    for (cursor = position; cursor < 5; cursor++) {
+    for (cursor = position; cursor < NAME_CHARS; cursor++) {
         if (contains(buf[cursor], set, count) == 1) out[length++] = buf[cursor];
         else if (length > 0) break;
     }
@@ -6763,7 +6766,7 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
 {
     int cursor;
     int length = 0;
-    for (cursor = position; cursor < 5; cursor++) {
+    for (cursor = position; cursor < NAME_CHARS; cursor++) {
         if (contains(buf[cursor], a, na) == 1) out[length++] = buf[cursor];
         else if (contains(buf[cursor], b, nb) == 1) out[length++] = buf[cursor];
         else if (length > 0) break;
@@ -6773,7 +6776,7 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
 
 /* A scan may consume several characters while it walks the table. */
 #define COLLECT_RUN(SET, COUNT) \
-    for (k = position; k < 5; k++) { \
+    for (k = position; k < NAME_CHARS; k++) { \
         found = 0; \
         for (j = 0; j < (COUNT); j++) { \
             if (buf[position] == (SET)[j]) { \
@@ -6785,19 +6788,19 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     }
 
 #define SPLIT_PARTS(WITH_SYMBOLS) \
-    for (word = 0; word < 5; word++) memset(parts[word], 0, 10); \
+    for (word = 0; word < NAME_CHARS; word++) memset(parts[word], 0, sizeof(parts[word])); \
     position = 0; \
-    for (part = 0; part < 5; part++) { \
+    for (part = 0; part < NAME_CHARS; part++) { \
         length = 0; \
-        COLLECT_RUN(sUpper, 26); \
+        COLLECT_RUN(sUpper, LETTER_CODES); \
         if (length > 0) continue; \
-        COLLECT_RUN(sLower, 26); \
+        COLLECT_RUN(sLower, LETTER_CODES); \
         if (length > 0) continue; \
-        COLLECT_RUN(sHiragana, 81); \
+        COLLECT_RUN(sHiragana, KANA_CODES); \
         if (length > 0) continue; \
-        COLLECT_RUN(sKatakana, 81); \
+        COLLECT_RUN(sKatakana, KANA_CODES); \
         if (length > 0) continue; \
-        COLLECT_RUN(sDigits, 10); \
+        COLLECT_RUN(sDigits, DIGIT_CODES); \
         if (length > 0) continue; \
         if (WITH_SYMBOLS) { COLLECT_RUN(sSymbols, 25); } \
     }
@@ -6822,12 +6825,12 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
 #define CHECK_PARTS(WITH_SYMBOLS) { NameBool found; int position, length, part; \
     SPLIT_PARTS(WITH_SYMBOLS); \
     PRINT_PARTS(); \
-    for (k = 0; k < 5; k++) { \
+    for (k = 0; k < NAME_CHARS; k++) { \
         memset(first, 0, 12); \
         NAMECODE_STRCPY(first, parts[k]); \
         DebugPrintf("%s\n", first); \
         CHECK_WORD(first); \
-        for (j = k + 1; j < 5; j++) { \
+        for (j = k + 1; j < NAME_CHARS; j++) { \
             NAMECODE_STRCAT(first, parts[j]); \
             DebugPrintf("%s\n", first); \
             CHECK_WORD(first); \
@@ -6839,7 +6842,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
 {
     NameCode buf[6];
     NameCode first[6], second[6];
-    NameCode parts[5][5];
+    NameCode parts[NAME_CHARS][NAME_CHARS];
     NameCode single[2];
     NameCode *open;
     const NameCode *boundary_set;
@@ -6850,7 +6853,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     unsigned int group;
     int boundary_count;
     wcscpy(buf, name);
-    buf[5] = 0;
+    buf[NAME_CHARS] = 0;
     CHECK_WORD(buf);
     for (group = 0; group < 10; group++) {
         for (k = 0; k < 6; k++) { second[k] = 0; first[k] = 0; }
@@ -6875,10 +6878,10 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     }
     for (group = 0; group < 12; group++) {
         boundary_set = sHiragana;
-        boundary_count = 81;
-        if ((int)group >= 11) { boundary_set = sLower; boundary_count = 26; }
-        else if ((int)group >= 10) { boundary_set = sUpper; boundary_count = 26; }
-        else if ((int)group >= 5) { boundary_set = sKatakana; boundary_count = 81; }
+        boundary_count = KANA_CODES;
+        if ((int)group >= 11) { boundary_set = sLower; boundary_count = LETTER_CODES; }
+        else if ((int)group >= 10) { boundary_set = sUpper; boundary_count = LETTER_CODES; }
+        else if ((int)group >= 5) { boundary_set = sKatakana; boundary_count = KANA_CODES; }
         next = find_code(buf, g_nameDelimiterPairs[group].open);
         open = next;
         if (next) {
@@ -6943,13 +6946,13 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             if (!prefix_found) count = 0;
         }
         if (count >= 2) {
-            for (j = 0; j < 26; j++) {
+            for (j = 0; j < LETTER_CODES; j++) {
                 if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
             set = sUpper;
-            bcount = 26;
-            if (prefix_found == 1) { set = sLower; bcount = 26; }
+            bcount = LETTER_CODES;
+            if (prefix_found == 1) { set = sLower; bcount = LETTER_CODES; }
             found = 0;
             if (open + 1) {
                 q = set;
@@ -6986,13 +6989,13 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         }
         DebugPrintf("Counter is%d\n", count);
         if (count >= 1) {
-            for (j = 0; j < 26; j++) {
+            for (j = 0; j < LETTER_CODES; j++) {
                 if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
             set = sUpper;
-            bcount = 26;
-            if (prefix_found == 1) { set = sLower; bcount = 26; }
+            bcount = LETTER_CODES;
+            if (prefix_found == 1) { set = sLower; bcount = LETTER_CODES; }
             found = 0;
             if (open + 2) {
                 q = set;
@@ -7006,44 +7009,44 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     }
     CHECK_PARTS(1);
     found = 0;
-    for (k = 0; k < 5; k++) {
-        for (j = 0; j < 81; j++) {
+    for (k = 0; k < NAME_CHARS; k++) {
+        for (j = 0; j < KANA_CODES; j++) {
             if (buf[k] == sHiragana[j]) { found = 1; break; }
         }
         if (found) break;
     }
-    for (k = 0; k < 5; k++) {
-        for (j = 0; j < 81; j++) {
+    for (k = 0; k < NAME_CHARS; k++) {
+        for (j = 0; j < KANA_CODES; j++) {
             if (buf[k] == sKatakana[j]) { found = 1; break; }
         }
         if (found) break;
     }
     if (!found) {
         count = 0;
-        for (k = 0; k < 5; k++) {
-            for (j = 0; j < 26; j++) if (buf[k] == sUpper[j]) { count++; break; }
+        for (k = 0; k < NAME_CHARS; k++) {
+            for (j = 0; j < LETTER_CODES; j++) if (buf[k] == sUpper[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (!found) {
         count = 0;
-        for (k = 0; k < 5; k++) {
-            for (j = 0; j < 26; j++) if (buf[k] == sLower[j]) { count++; break; }
+        for (k = 0; k < NAME_CHARS; k++) {
+            for (j = 0; j < LETTER_CODES; j++) if (buf[k] == sLower[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (!found) {
         count = 0;
-        for (k = 0; k < 5; k++) {
-            for (j = 0; j < 10; j++) if (buf[k] == sDigits[j]) { count++; break; }
+        for (k = 0; k < NAME_CHARS; k++) {
+            for (j = 0; j < DIGIT_CODES; j++) if (buf[k] == sDigits[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (found) {
-        for (k = 0; k < 5;) {
+        for (k = 0; k < NAME_CHARS;) {
             for (j = 0; j < 25; j++) {
                 if (buf[k] == sSymbols[j]) {
-                    for (j = k; j < 5; j++) buf[j] = buf[j + 1];
+                    for (j = k; j < NAME_CHARS; j++) buf[j] = buf[j + 1];
                     break;
                 }
             }
@@ -7061,14 +7064,14 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     int leading;
     int i;
     int j;
-    if (wcslen(name) > 5) {
+    if (wcslen(name) > NAME_CHARS) {
         DebugPrintf("checkCardName over name string %d\n", wcslen(name));
         return 0;
     }
     wcscpy(buf, name);
-    buf[5] = 0;
+    buf[NAME_CHARS] = 0;
     cursor = buf;
-    for (leading = 0; leading < 5; leading++) {
+    for (leading = 0; leading < NAME_CHARS; leading++) {
         if (buf[leading] != 0x8140) break;
     }
     if (leading > 0) {
@@ -7080,8 +7083,8 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     }
     if (NameCheck_ScanBannedWords(buf) == 1) return 1;
     /* full-width katakana -> hiragana */
-    for (i = 0; i < 5; i++) {
-        for (j = 0; j < 81; j++) {
+    for (i = 0; i < NAME_CHARS; i++) {
+        for (j = 0; j < KANA_CODES; j++) {
             if (cursor[i] == sKatakana[j]) {
                 cursor[i] = sHiragana[j];
                 break;
@@ -7090,8 +7093,8 @@ unsigned char NameCheck_CardName(const unsigned short *name)
     }
     if (NameCheck_ScanBannedWords(buf) == 1) return 1;
     /* full-width lower case -> upper case */
-    for (i = 0; i < 5; i++) {
-        for (j = 0; j < 26; j++) {
+    for (i = 0; i < NAME_CHARS; i++) {
+        for (j = 0; j < LETTER_CODES; j++) {
             if (*cursor == sLower[j]) {
                 *cursor = sUpper[j];
                 break;
