@@ -9,6 +9,7 @@
  * clEName3D's (0x802300C8) is defined last.
  */
 
+#include "game/types/RaceContextSlot.h"
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
 #include "game/types/operator_new.h"
@@ -126,7 +127,7 @@ clEName3D::clEName3D(KartDriver *k, int p) {
         name = kNamesE[chara];
     }
     unsigned short wname[6] = {0xFFFF};
-    if (k->slot != 6) {
+    if (k->slot != RACESLOT_CPU_KART) {
         PcbLinkSlot *s = PcbSlot_GetByIndex(k->slot);
         if (s->hdr.bytes.head.role == g_localPcbRole && s->hdr.bytes.status.cardUse) {
             wcsncpy(wname, s->info.name, 12);

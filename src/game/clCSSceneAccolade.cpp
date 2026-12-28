@@ -1,5 +1,5 @@
 /*
- * 0x8014ADB4..0x8014D540: clCSSceneAccolade, the cup / race result screen
+ * 0x8014ADB4..0x8014D4B8: clCSSceneAccolade, the cup / race result screen
  * after a grand prix or versus race (result stage and platform, the prize
  * or reward item, a new title through clCSSceneGetTitle, the cup-clear
  * coins), with the pump models it stands on (ObjTrio / ObjPair and their

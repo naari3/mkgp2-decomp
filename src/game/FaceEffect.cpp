@@ -4,6 +4,7 @@
  * functions that pick a player's emblem / name plate resources.
  * Owns .rodata 0x803DAF98..0x803DB6D0 and .data 0x804EE248..0x804EE398.
  */
+#include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Scene3D.h"
@@ -247,7 +248,7 @@ static inline int ClampSlot(int slot) {
 
 static inline int EmblemResOf(int slot) {
     slot = ClampSlot(slot);
-    if (slot == 6) {
+    if (slot == RACESLOT_CPU_KART) {
         return -1;
     }
     return kEmblemRes[slot];
