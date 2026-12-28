@@ -3081,7 +3081,7 @@ sits in front of the first function's own constants is a dropped function.
   small vectors and tables); those stay in autodata, declared non-const.
 - When an autodata file loses its last object that another unit names, the
   linker drops the whole file. An object nothing references (the card pack
-  messages, `kCardPackMessages` in CardSaveData_Parser.cpp) needs a config.yml
+  messages that stood in CardSaveData_Parser.cpp until 12-28) needs a config.yml
   `force_active` line. Sign: one section of main.dol is shorter by exactly the
   object's size. In a .cpp the definition also needs `extern const`, since a
   namespace-scope const has internal linkage there.
@@ -14830,8 +14830,7 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (3, 12-28 11:20Z): CardSaveData_Parser, DVDLoad,
-clNormal3D. clFloatCntSchedule was one, with its two destructors as
+Still in address order (2, 12-28 11:30Z): DVDLoad, clNormal3D. clFloatCntSchedule was one, with its two destructors as
 strong functions; both are inline, and its own functions (a constructor and a
 destructor of an owner) are dropped.
 clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
@@ -14949,3 +14948,7 @@ Sprite were turned after these were known:
   function; its other callers call the exported one and get it expanded.
 - After turning a file, the "@N" keys in tools/extab_user_renames.json have
   other numbers.
+- Strings that nothing uses, behind the strings of the last function: the file
+  had one more function, which the linker dropped. Written as a function (after
+  the version of it that is still in the image, if there is one) it puts them
+  there without a table (card_pack_legacy in CardSaveData_Parser.cpp).

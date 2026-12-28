@@ -691,7 +691,7 @@ config.libs = [
             Object(Matching, "game/CreditMgr.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/CardPrinterChecker_Draw.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/KartJointData.cpp"),
-            Object(Matching, "game/CardSaveData_Parser.cpp", extab_padding=b""),
+            Object(Matching, "game/CardSaveData_Parser.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/OperationClockState.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PlayStats.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clCGameDemoWC.cpp", extab_padding=b"\x00\x00", extra_cflags=["-sym off", "-inline deferred"]),

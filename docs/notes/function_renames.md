@@ -5217,3 +5217,5 @@ symbols, and the data:
 | Address | Old | New |
 |---|---|---|
 | 0x8039E9F8 | g_kartInfoPanelEntries | g_itemInfoPanelEntries |
+
+The pool strings at 0x803175A0 (`kCardPackMessages`) belong to `card_pack_legacy`, a dropped function in CardSaveData_Parser.cpp, which is written from the highest address down now (12-28 11:30Z).
