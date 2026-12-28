@@ -25,7 +25,7 @@ int g_tlutNameIds[16] = {
 
 #include "game/types/ResourceSlot.h"
 
-extern unsigned char IsValidResourceId(int id);
+extern unsigned char IsValidResourceId(int id); /* ResourceTable.cpp; not in game/ResourceTable.h */
 extern int ResourceTable_GetSlotIndex(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
 #include "game/ResourceTable.h"
 extern int ResourceTable_GetGroupKey(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
@@ -196,6 +196,7 @@ struct SpriteUVTable {
 #include "game/types/SavedGXState.h"
 
 extern "C" {
+/* Defined below. */
 void SpriteHandle_Begin2D(unsigned char posMode);
 #include "sysdolphin/baselib/state.h"
 extern SavedGXState g_spriteSavedGXState; /* defined further down in this file */
@@ -247,10 +248,8 @@ ResourceSlot g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
+/* Defined below; not in game/SpriteHandle.h. */
 void SpriteHandle_DrawAllLayers(void);
-void SpriteHandle_DrawLayerMask(unsigned int mask);
-void ResEntry_ReleaseAll(void);
-void SpriteHandle_InitSystem(void);
 extern "C" int SpriteResId_Resolve(int x);
 
 

@@ -28,6 +28,7 @@ extern "C" void *HSD_JObjLoadJoint(void *);
 extern "C" void HSD_JObjAddAnimAll(void *jobj, void *anim, void *matAnim, void *shapeAnim);
 extern "C" void HSD_JObjAddChild(void *, void *);
 
+/* Defined below; the class records that follow name the ClassInit ones. */
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
 void *MObj1_TEVStateInit(MObjView *self, void *tobjTop, void **list);
 int MObj_InitMember(MObjView *self, void *desc);
