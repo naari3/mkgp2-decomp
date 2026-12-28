@@ -5102,3 +5102,12 @@ follow.
 | 0x806CFEF8 | g_enemyRunChanceCount | g_enemyStartDashCount |
 
 2026-12-28 (lane 2): clFlowChara.cpp: `GetFrameIdxFromVisualIdx__11clFlowCharaFi` -> `CharacterAtSlot__11clFlowCharaFi` (it returns the CharacterId in a slot of the selection screen; g_characterId is set from it).
+## clEnemyThink::SetPendingItem (lane 3)
+
+clEnemyThinkBox calls it with an item rolled after an item box hit; 120
+frames later the item goes into the AI's item slot. It restores nothing.
+restoreItem/restoreTimer are now pendingItem/pendingTimer.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801E6C10 | SetItemRestore__12clEnemyThinkFi | SetPendingItem__12clEnemyThinkFi |

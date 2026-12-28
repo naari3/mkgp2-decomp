@@ -187,8 +187,8 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     maxSpeed = 0.0f;
     minSpeed = 0.0f;
     itemBoxHit = 0;
-    restoreTimer = 0;
-    restoreItem = 0;
+    pendingTimer = 0;
+    pendingItem = 0;
     cooldown = 0;
     shieldTimer = 0;
     highBeamTimer = 0;
@@ -502,10 +502,10 @@ void clEnemyThink::SetTargetSpeed(float min, float max) {
 
 void clEnemyThink::SetItemBoxHit(unsigned char v) { itemBoxHit = v; }
 
-void clEnemyThink::SetItemRestore(int enable) {
-    this->restoreItem = enable;
-    if (enable != 0) {
-        this->restoreTimer = 120;
+void clEnemyThink::SetPendingItem(int item) {
+    this->pendingItem = item;
+    if (item != 0) {
+        this->pendingTimer = 120;
         this->itemTimer = EnemyParam_RollRandRange(this);
     }
 }
@@ -709,14 +709,14 @@ void clEnemyThink::UpdateItemEffects() {
     if (!this->item.p) {
         return;
     }
-    if (this->restoreTimer > 0) {
-        --this->restoreTimer;
-        if (this->restoreTimer <= 0) {
-            this->restoreTimer = 0;
-            if (this->restoreItem != 0) {
-                ItemDegu(this)->SetItem(this->restoreItem, 1);
+    if (this->pendingTimer > 0) {
+        --this->pendingTimer;
+        if (this->pendingTimer <= 0) {
+            this->pendingTimer = 0;
+            if (this->pendingItem != 0) {
+                ItemDegu(this)->SetItem(this->pendingItem, 1);
             }
-            this->restoreItem = 0;
+            this->pendingItem = 0;
         }
     }
     bus = this->driver->itemBus;

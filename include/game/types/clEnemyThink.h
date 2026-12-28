@@ -45,7 +45,7 @@ public:
     void SetAvoidance(unsigned char v);
     void SetTargetSpeed(float min, float max);
     void SetItemBoxHit(unsigned char v);
-    void SetItemRestore(int enable);
+    void SetPendingItem(int item);
     void SetItemTarget(KartDriver *target);
     void SetPosition(float *pos);
     void SetYaw(float v);
@@ -69,8 +69,8 @@ public:
     int slot;                             /* 0x88: the kart slot again (clEnemyThinkBox passes i twice) */
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char itemBoxHit;                 /* 0x94: set when an item box hits */
-    int restoreTimer;                     /* 0x98 */
-    int restoreItem;                      /* 0x9C */
+    int pendingTimer;                     /* 0x98: 120 after an item box; then pendingItem goes into the item slot */
+    int pendingItem;                      /* 0x9C */
     int cooldown;                         /* 0xA0 */
     float kartScale;                      /* 0xA4: 2 while the giant mushroom (kyodaika) lasts, else 1 */
     int effectItem;                       /* 0xA8: the item whose effect runs now (ItemDegu grantedItem), -1 none */
