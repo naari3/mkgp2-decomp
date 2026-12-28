@@ -1,12 +1,13 @@
 #ifndef GAME_TYPES_CLITEMBOXMANAGER_H
 #define GAME_TYPES_CLITEMBOXMANAGER_H
 
+#include "game/types/teSingleton.h"
+
 /* clItemBoxManager (clItemBoxManager.cpp), the teSingleton that owns the
  * course's item boxes; teSingleton<clItemBoxManager>::ms_instance is its instance (teSingleton's
  * ms_instance). C++ only. */
 
 #include <list>
-#include "game/types/teSingleton.h"
 
 class clItemBoxResponder;
 struct clItemBox;

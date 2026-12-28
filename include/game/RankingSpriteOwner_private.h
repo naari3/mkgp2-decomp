@@ -4,9 +4,10 @@
 #include "game/sprite/Sprite.h"
 #include "game/FlowScene.h"
 #include "dolphin/mtx.h"
-
 #include "game/types/Sprite.h"
 #include "game/types/KartDriver.h"
+#include "game/types/FadeTrack.h"
+
 extern "C++" {
 #include <memory>
 }
@@ -15,6 +16,5 @@ struct RankingPlacement {
     float RankingPlacementY() const;
     float RankingPlacementZ() const;
 };
-#include "game/types/FadeTrack.h"
 
 #endif

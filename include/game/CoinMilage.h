@@ -1,6 +1,8 @@
 #ifndef GAME_COINMILAGE_H
 #define GAME_COINMILAGE_H
 
+#include "game/types/PlayerData.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -18,8 +20,6 @@ void SetChallengeCoins(int coins);
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
-
-#include "game/types/PlayerData.h"
 
 extern "C" {
 

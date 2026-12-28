@@ -2,6 +2,13 @@
 #define GAME_TYPES_CLTITLEDISP2_H
 
 #include "game/Debug.h"
+#include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
+#include "game/types/Vec2.h"
+#include "game/clGame.h"
+#include "game/SpriteHandle.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clCDispInterface.h"
 
 /*
  * Player title name HUD part @ 0x802529C8..0x80253294 (vtable __vt__12clTitleDisp2).
@@ -11,21 +18,7 @@
  * The glyph codes come from laying the name out in a temporary TextManager.
  */
 
-#include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
-
-#include "game/types/Vec2.h"
-
 class clRankLog;
-
-extern "C" {
-#include "game/clGame.h"
-#include "game/SpriteHandle.h"
-}
-
-#include "game/types/teSingleton.h"
-
-#include "game/types/clCDispInterface.h"
 
 struct clTitleDisp2 : clCDispInterface {
     /* state: the race HUD panel's steps, as in clCrsDisp */

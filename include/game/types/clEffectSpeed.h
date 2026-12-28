@@ -1,11 +1,12 @@
 #ifndef GAME_TYPES_CLEFFECTSPEED_H
 #define GAME_TYPES_CLEFFECTSPEED_H
 
+#include "game/types/FrameCounter.h"
+
 /* The kart's speed effect, owned by clCarObject (car.cpp); members in
  * game/ef_speed.cpp. The counterpart of clEffectSteering, whose debug text
  * gives the class name this one is modelled on. */
 #include <memory>
-#include "game/types/FrameCounter.h"
 class clCarObject;
 extern "C++" {
 namespace nsEffectSpeed {

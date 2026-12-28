@@ -3,10 +3,24 @@
 
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"
-
 #include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
+#include "game/types/operator_new.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/Vec.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/GXChannel.h"
+#include "game/types/FlashPoint.h"
+#include "game/types/FlashPart.h"
+#include "game/types/clDNFlash.h"
+#include "game/clGame.h"
+#include "game/clNormal3D.h"
+#include "game/types/mtx_fns.h"
+#include "game/JObjInline.h"
+#include "game/JObjNav.h"
+
 /*
  * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
  * src/game/clDNFlash.cpp.
@@ -20,38 +34,18 @@
  */
 
 extern "C++" {
-#include "game/types/operator_new.h"
 }
 
-#include "game/types/MtxTypes.h"
-
-#include "game/types/Vec.h"
-
-#include "game/types/HSD_JObj.h"
-
-#include "game/types/clNormal3D.h"
-
 struct KartDriver;
-
-#include "game/types/GXChannel.h"
-
-#include "game/types/FlashPoint.h"
-
-#include "game/types/FlashPart.h"
 
 struct TriggerBox {
     Vec a;
     Vec b;
 };
 
-#include "game/types/clDNFlash.h"
-
 extern "C" {
-#include "game/clGame.h"
 extern const Vec g_dnFlashAreaMin[4];
 extern const Vec g_dnFlashAreaMax[4];
-#include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
 int rand(void);
 }
 
@@ -85,9 +79,5 @@ static inline int AreaIndexV(const Vec &p) {
     }
     return ix + iz * 3;
 }
-
-#include "game/JObjInline.h"
-
-#include "game/JObjNav.h"
 
 #endif

@@ -7,13 +7,17 @@
 #include "game/TextRenderer_Draw.h"
 #include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
-
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
+#include "game/NamCamCountTask.h"
+#include "game/clGame.h"
+#include "game/types/clInputInterface.h"
+#include "game/InputMgr.h"
+
 #include <dolphin/gx/GXStruct.h>
 
 /* Private views of the camera capture flow, inferred from target accesses. */
@@ -57,7 +61,6 @@ struct NamCamSession {
     ~NamCamSession() { NamCam_End(); delete[] pixels; }
 };
 
-#include "game/NamCamCountTask.h"
 /* The scene list the camera scene owns (its destructor is defined here, in
  * NamCamFlow_mntask.inc). */
 #include "game/types/clMnTaskManager.h"
@@ -106,10 +109,7 @@ public:
 extern "C" {
 extern const int g_namCamSkipTime;
 struct PcbSyncSnapshot;
-#include "game/clGame.h"
-#include "game/types/clInputInterface.h"
 struct InputManager;
-#include "game/InputMgr.h"
 void UiSE_TimeVoice(int);
 void UiSE_NamCamDone();
 extern const int g_namCamReviewTime;

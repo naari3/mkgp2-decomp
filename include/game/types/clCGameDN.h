@@ -4,6 +4,8 @@
 #include "game/types/Matrix44.h"
 #include "game/types/clCGame.h"
 #include "game/types/Vec.h"
+#include "game/types/TimerDisplay.h"
+#include "game/types/GoalLinePair.h"
 
 /* The jump-distance mini-game (MiniGame "DN"): drive off the ramp, the
  * distance flown past the goal line is scored and paid out in coins.
@@ -22,8 +24,6 @@ struct HudManager;
 struct KartMovement;
 struct SpriteHandle;
 struct clCSModel;
-
-#include "game/types/TimerDisplay.h"
 
 /* The camera of the jump-distance game (clCGameDN::Update sets the state): it
  * leaves the race camera alone (JDCAM_FOLLOW), watches a hop from the side
@@ -47,8 +47,6 @@ struct JDCamera {
     float Wave() const;
     void UpdateJumpCamera();
 };
-
-#include "game/types/GoalLinePair.h"
 
 /* A line across the course; normal points the way the kart must cross. */
 struct GoalLine {

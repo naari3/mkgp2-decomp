@@ -6,22 +6,21 @@
 #include "game/TexMgr.h"
 #include "game/singleton.h"
 #include "game/types/clTimerDisp.h"
-
 #include "game/types/CoinCounter.h"
-
 #include "game/types/FlowPanel.h"
-
 #include "game/types/SpritePairOwner.h"
-
-struct ChoicePanel;
-
-extern "C" {
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/clFlowItem.h"
 #include "game/UISeHelpers.h"
-extern const char *g_noCardWarningText[][3];
 #include "game/BootDispatcher.h"
+#include "game/types/ChoicePanel.h"
+#include "game/singleton/TimerDisp.h"
+
+struct ChoicePanel;
+
+extern "C" {
+extern const char *g_noCardWarningText[][3];
 void CreditHud_SetActiveSlot(int slot);
 
 }
@@ -29,10 +28,6 @@ void CreditHud_SetActiveSlot(int slot);
 extern "C++" {
 #include <memory>
 }
-
-#include "game/types/ChoicePanel.h"
-
-#include "game/singleton/TimerDisp.h"
 
 /* The card menu's buy screen (clMnCardT01.cpp). */
 struct clMnCardT01 : clMnCardT0Interface {

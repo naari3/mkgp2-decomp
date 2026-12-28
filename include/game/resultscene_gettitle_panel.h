@@ -1,6 +1,8 @@
 #ifndef GAME_RESULTSCENE_GETTITLE_PANEL_H
 #define GAME_RESULTSCENE_GETTITLE_PANEL_H
 
+#include "game/ChoicePanelInline.h"
+
 /*
  * The functions of the title-result screen that the original kept in a
  * header: clCSPartsGetTitle::Finish and the whole ChoicePanel (included by
@@ -18,7 +20,5 @@
  */
 
 inline void clCSPartsGetTitle::Finish() { delete this; }
-
-#include "game/ChoicePanelInline.h"
 
 #endif /* GAME_RESULTSCENE_GETTITLE_PANEL_H */

@@ -3,12 +3,14 @@
 
 #include "game/FlowCountdown.h"
 #include "game/clMnBackTask.h"
-
-/* Pedal banner and its font sprites; shared legacy countdown views remain available. */
-
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/GameIds.h"
+#include "game/SpriteHandle.h"
+#include "game/clFloatCntScheduler.h"
+#include "game/types/AnimResStep.h"
+
+/* Pedal banner and its font sprites; shared legacy countdown views remain available. */
 
 struct LObjList;
 
@@ -17,11 +19,6 @@ struct clCamera;
 struct clMnPedalFontLeft;
 struct clMnPedalFontRight;
 struct clMnHandleFont;
-
-extern "C" {
-#include "game/SpriteHandle.h"
-#include "game/clFloatCntScheduler.h"
-}
 
 /* Sprite overlay drawn on top of clMnPedalSprTask (types 0..2). */
 struct clMnPedalFontRight {
@@ -88,8 +85,6 @@ struct clMnPedalFontLeft {
         y = py;
     }
 };
-
-#include "game/types/AnimResStep.h"
 
 /* Animated countdown banner. */
 struct clMnPedalSprTask : clMnTaskInterface {

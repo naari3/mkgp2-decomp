@@ -2,6 +2,7 @@
 #define GAME_PATHMANAGER_H
 
 #include "game/types/PathManager.h"
+#include "game/types/PathCursor.h"
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -17,7 +18,5 @@ struct PathEntry;
 extern "C" {
 extern unsigned char g_playDemoActive;
 }
-
-#include "game/types/PathCursor.h"
 
 #endif /* GAME_PATHMANAGER_H */

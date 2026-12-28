@@ -1,6 +1,9 @@
 #ifndef GAME_CLENEMYPARAM_H
 #define GAME_CLENEMYPARAM_H
 
+#include "game/types/Vec.h"
+#include "game/types/clEnemyParam.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -19,7 +22,6 @@ void clEnemyParam_Release(void);
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-#include "game/types/Vec.h"
 class clEnemyThink;
 
 extern "C" {
@@ -55,7 +57,5 @@ extern "C" {
 extern int g_aiLapBonusSet;
 extern char kAIKartSpeedScales[];
 }
-
-#include "game/types/clEnemyParam.h"
 
 #endif /* GAME_CLENEMYPARAM_H */

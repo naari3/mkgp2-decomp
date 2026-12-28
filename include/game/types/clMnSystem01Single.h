@@ -5,32 +5,28 @@
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/clCSSceneCreators.h"
 #include "game/types/clMnSystem.h"
-
 #include "game/clsound/ClSound.h"
+#include "game/FlowScene.h"
+#include "game/types/clSceneInterface.h"
+#include "game/types/clMnSetting.h"
+#include "game/types/MenuFactoryId.h"
+#include "game/types/PlayerData.h"
+#include "game/types/clMenuInput.h"
+#include "game/clMnLabel.h"
+#include "game/clGame.h"
+#include "game/clMnSetting.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
+
 /*
  * 0x8020BD68..0x8020C650: grand prix menu scene (same menuFactory state
  * machine as the battle menu, plus the class / cup preselect).
  */
 
-#include "game/FlowScene.h"
-
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
-#include "game/types/clSceneInterface.h"
 
-#include "game/types/clMnSetting.h"
-#include "game/types/MenuFactoryId.h"
-
-#include "game/types/PlayerData.h"
-
-#include "game/types/clMenuInput.h"
-
-#include "game/clMnLabel.h"
 extern "C" {
-#include "game/clGame.h"
-#include "game/clMnSetting.h"
 struct clSceneInterface;
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
 }
 
 static inline void SetCC(bool on) {

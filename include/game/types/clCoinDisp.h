@@ -1,11 +1,12 @@
 #ifndef GAME_TYPES_CLCOINDISP_H
 #define GAME_TYPES_CLCOINDISP_H
 
+#include "game/types/clCDispInterface.h"
+
 /* clCoinDisp: the coin counter of the race HUD (game/clCoinDisp.cpp). */
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
-#include "game/types/clCDispInterface.h"
 class clFloatCounter;
 class clCoinDisp : public clCDispInterface {
 public:

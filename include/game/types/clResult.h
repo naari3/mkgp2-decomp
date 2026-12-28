@@ -2,17 +2,15 @@
 #define GAME_TYPES_CLRESULT_H
 
 #include "game/clFlow.h"
-
 #include "game/types/clJobRunner.h"
 #include "game/GameIds.h"
 #include "game/MenuModeLane_private.h"
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType00.h"
 #include "game/types/clResultType02.h"
-extern "C" {
 #include "game/CardSession.h"
 #include "game/PlayerData.h"
-}
+
 struct clResult : clJobRunner {
     virtual int Update();
     virtual void Draw();

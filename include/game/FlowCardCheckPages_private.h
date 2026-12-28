@@ -2,40 +2,20 @@
 #define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 
 #include "game/clGame.h"
-
 #include "game/clFlow.h"
-
 #include "game/sprite/Sprite.h"
-
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
-/* FlowCardCheck.cpp's declarations: the card check pages and what they call
- * (once shared by the scene-update and page units, now one file). */
-
-extern "C++" {
 #include "game/types/operator_new.h"
-}
-
 #include "game/types/Vec2.h"
-
 #include "game/types/Sprite.h"
 #include "game/SpriteAnimHandle_private.h"
-
 #include "game/types/TextManager.h"
-
 #include "game/types/PlayerData.h"
-
 #include "game/types/clInputInterface.h"
-typedef clInputInterface InputPlayer;
-
 #include "game/types/clMenuInput.h"
-
 #include "game/types/ResCtrl.h"
-
 #include "game/types/SpritePairOwner.h"
-
-extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/ItemTables.h"
 #include "game/UISeHelpers.h"
@@ -46,22 +26,32 @@ struct InputManager;
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/BootDispatcher.h"
+#include "game/FlowCardCheckInterface.h"
+#include "game/types/clFlowProcess.h"
+#include "game/types/clFlowCardCheck.h"
+#include "game/types/teSingleton.h"
+#include "game/singleton.h"
+
+/* FlowCardCheck.cpp's declarations: the card check pages and what they call
+ * (once shared by the scene-update and page units, now one file). */
+
+extern "C++" {
 }
 
-#include "game/FlowCardCheckInterface.h"
+typedef clInputInterface InputPlayer;
+
+extern "C" {
+struct InputManager;
+}
 
 inline clFlowCCInterface::~clFlowCCInterface() {}
 
 struct SpritePairOwner;
-#include "game/types/clFlowProcess.h"
-
-#include "game/types/clFlowCardCheck.h"
 
 extern "C" const Vec2 g_cardCheckTitlePos;
 extern "C" {
 
 class clRankLog;
-#include "game/types/teSingleton.h"
 }
 
 class clFlowCCBattle;
@@ -171,7 +161,5 @@ public:
     virtual void SlideIn();
     virtual void OnHidden();
 };
-
-#include "game/singleton.h"
 
 #endif

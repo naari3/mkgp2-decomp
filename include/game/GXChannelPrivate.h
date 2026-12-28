@@ -1,6 +1,13 @@
 #ifndef GAME_GXCHANNEL_PRIVATE_H
 #define GAME_GXCHANNEL_PRIVATE_H
 
+#include "game/types/HSD_PObj.h"
+#include "game/types/HSD_MObj.h"
+#include "sysdolphin/baselib/dobj.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_CObj.h"
+#include "sysdolphin/baselib/cobj.h"
+
 /* GX channel: binds an HSD JObj/DObj pair (with its MObj and first PObj)
  * as the current GX render state.  Used by extlib.cpp
  * (0x8007D11C..0x8007DC08).  The HSD objects are the shared game/types
@@ -21,16 +28,6 @@ typedef struct HSD_VtxDescList {
     void *vertex;         /* 0x14 */
 } HSD_VtxDescList;
 
-#include "game/types/HSD_PObj.h"
-
-#include "game/types/HSD_MObj.h"
-
-#include "sysdolphin/baselib/dobj.h"
-
-#include "game/types/HSD_JObj.h"
-
-#include "game/types/HSD_CObj.h"
-
 /* JOBJ_* flags: game/types/HSD_JObj.h */
 
 /* The channel object itself: class GXChannel, game/types/GXChannel.h. */
@@ -38,7 +35,6 @@ typedef struct HSD_VtxDescList {
 #define POBJ_CULLFRONT (1 << 14)
 #define POBJ_CULLBACK (1 << 15)
 
-#include "sysdolphin/baselib/cobj.h"
 extern "C" {
 void HSD_JObjSetCurrent(HSD_JObj *jobj);
 void HSD_MObjSetCurrent(HSD_MObj *mobj);

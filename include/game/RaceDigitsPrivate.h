@@ -1,17 +1,19 @@
 #ifndef GAME_RACE_DIGITS_PRIVATE_H
 #define GAME_RACE_DIGITS_PRIVATE_H
+
 #include "game/FlowScene.h"
+#include "game/types/DigitPosition.h"
+#include "game/types/DigitMap.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
+
 extern "C++" {
 #include <list>
 }
 extern "C" {
 extern float g_recDigitOffsets[3][10][2];
-#include "game/types/DigitPosition.h"
 extern const RecPanelPositions g_recDigitPanelPositions[2];
-#include "game/types/DigitMap.h"
 extern const DigitMap g_raceDigitMap;
-#include "game/SpriteHandle.h"
-#include "game/clGame.h"
 /* Defined in clFloatCntScheduler.cpp, which has no header. */
 unsigned int RecTime_GetDigit(int pos, float time);
 }

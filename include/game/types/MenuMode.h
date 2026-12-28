@@ -1,9 +1,11 @@
 #ifndef GAME_TYPES_MENUMODE_H
 #define GAME_TYPES_MENUMODE_H
 
+#include "game/types/clSceneInterface.h"
+#include "game/CreditHud.h"
+
 /* The EzTop / flow menu mode objects (clFlow, clEzTop, clResult). The
  * includer declares operator new / delete. */
-#include "game/types/clSceneInterface.h"
 struct MenuModeBase : clSceneInterface {
     virtual void _key();
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
@@ -30,7 +32,6 @@ struct GameModeBase {
     GameModeBase();
     ~GameModeBase();
 };
-#include "game/CreditHud.h"
 struct MenuMode : GameModeBase {
     MenuMode();
     MenuModeBase *scene;

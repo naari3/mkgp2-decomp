@@ -3,43 +3,40 @@
 
 #include "game/clGameMain.h"
 #include "game/clEzTop.h"
-
 #include "game/PlayStats.h"
-
 #include "game/PlayerData.h"
 #include "game/CoinSystem.h"
 #include "game/ItemObjectManager.h"
 #include "game/JyugemuFlag.h"
 #include "game/RankLog.h"
 #include "game/RaceSound.h"
-
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Vec.h"
-
 #include "game/types/clInputInterface.h"
-
-extern "C" {
 #include "game/types/teSingleton.h"
-class clScreenEffect;
 #include "game/RaceClock.h"
-
-struct InputManager;
 #include "game/InputMgr.h"
-long long OSGetTime(void);
 #include "game/clGame.h"
 #include "game/CalcSoundDirection.h"
 #include "game/PathManager.h"
 #include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
+#include "game/QuantizeInput.h"
+#include "game/TaDemoCamera.h"
+#include "game/types/mtx_fns.h"
+
+extern "C" {
+class clScreenEffect;
+
+struct InputManager;
+long long OSGetTime(void);
 }
 
 class clRankLog;
 
 class clItemBoxManager;
-
-#include "game/QuantizeInput.h"
 
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
@@ -55,8 +52,6 @@ extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
-#include "game/TaDemoCamera.h"
-#include "game/types/mtx_fns.h"
 int TaRecord_InsertResult(unsigned short *name, unsigned char title, unsigned char titleParam, unsigned char titleName, int kart, float time);
 
 }

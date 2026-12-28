@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_ITEMINFOPANEL_H
 #define GAME_TYPES_ITEMINFOPANEL_H
 
+#include "game/types/Sprite.h"
+
 /*
  * ItemInfoPanel (0x160 bytes): the item info panel of the GP "please" flow
  * (clFlowGpPlease's clItemInfoNode): one sprite with a red title label and
@@ -14,7 +16,6 @@
 extern "C++" {
 #include <memory>
 }
-#include "game/types/Sprite.h"
 
 typedef wchar_t ItemInfoChar;
 

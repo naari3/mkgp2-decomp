@@ -1,6 +1,8 @@
 #ifndef GAME_BACKUP_H
 #define GAME_BACKUP_H
 
+#include "game/types/TaEntry.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -16,12 +18,6 @@ struct TaEntry *TaRecord_GetEntry_Current(int index);
 struct TaEntry *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse);
 float TaRecord_GetTime_Current(int row);
 void card_backup(void);
-
-}
-
-#include "game/types/TaEntry.h"
-
-extern "C" {
 
 int Backup_ClearBookkeeping(void);
 int Backup_ClearHiScores(void);

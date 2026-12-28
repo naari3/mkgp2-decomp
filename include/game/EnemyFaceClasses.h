@@ -2,22 +2,20 @@
 #define GAME_ENEMYFACECLASSES_H
 
 #include "game/clGame.h"
+#include "game/types/Vec3c.h"
+#include "game/types/KartDriver.h"
+#include "game/types/clEName3D.h"
+#include "game/GameIds.h"
+#include "game/types/MtxTypes.h"
+#include "game/types/clEFacePoly.h"
+#include "game/FaceEffect.h"
+#include "game/types/clCTaskManager.h"
+#include "game/types/clCDispInterface.h"
+#include "game/types/PathEntry.h"
 
 /* The EnemyFace classes, shared by the EnemyFace units through
  * types/clEnemyFace.h. */
 #include <memory>
-#include "game/types/Vec3c.h"
-#include "game/types/KartDriver.h"
-#include "game/types/clEName3D.h"
-
-#include "game/GameIds.h"
-
-#include "game/types/MtxTypes.h"
-#include "game/types/clEFacePoly.h"
-
-extern "C" {
-#include "game/FaceEffect.h"
-}
 
 struct clEFace3D {
     virtual ~clEFace3D();
@@ -40,10 +38,6 @@ struct clEFace3D {
         model = new clEFacePoly(k, nameRes, photoRes, emblemRes);
     }
 };
-
-#include "game/types/clCTaskManager.h"
-
-#include "game/types/clCDispInterface.h"
 
 struct clEnemyFace : clCDispInterface {
     virtual void Update();
@@ -68,8 +62,6 @@ struct clEnemyFace : clCDispInterface {
     virtual void Start(int delay);
     void Sort();
 };
-
-#include "game/types/PathEntry.h"
 
 struct FaceRequest {
     KartDriver *kart;

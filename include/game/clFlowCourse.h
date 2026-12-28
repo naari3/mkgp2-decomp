@@ -1,9 +1,10 @@
 #ifndef GAME_CLFLOWCOURSE_H
 #define GAME_CLFLOWCOURSE_H
-#include "game/FlowScene.h"
 
+#include "game/FlowScene.h"
 #include "game/types/Sprite.h"
 #include "game/types/clFlowProcess.h"
+#include "game/types/CourseBanner.h"
 
 struct CoursePulse {
     Sprite *sprite;
@@ -20,8 +21,6 @@ struct CourseIcon {
     int index;
     CourseIcon(int);
 };
-
-#include "game/types/CourseBanner.h"
 
 struct CourseSlot { Sprite *sprite; int state; };
 /* The course select flow scene (game/flow_course.cpp). */

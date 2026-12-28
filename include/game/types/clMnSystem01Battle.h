@@ -4,39 +4,34 @@
 #include "game/clCSSceneCreators.h"
 #include "game/Debug.h"
 #include "game/Sci2CardRW.h"
+#include "game/clsound/ClSound.h"
+#include "game/FlowScene.h"
+#include "game/types/clMnSetting.h"
+#include "game/types/MenuFactoryId.h"
+#include "game/types/PlayerData.h"
+#include "game/types/PcbLinkSlot.h"
+#include "game/types/clMenuInput.h"
+#include "game/clMnLabel.h"
+#include "game/types/operator_new.h"
+#include "game/PCBCheck.h"
+#include "game/clMnSetting.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
 
 extern "C++" {
 #include <memory>
 }
-#include "game/clsound/ClSound.h"
 /*
  * 0x8020B4F8..0x8020BD68: battle menu scene (menuFactory state machine that
  * spawns the card / character select sub scenes and fades the screen).
  */
 
-#include "game/FlowScene.h"
-
 /* Scene object with a done flag (base vtable __vt__16clSceneInterface). */
 #include "game/types/clSceneInterface.h"
 
-#include "game/types/clMnSetting.h"
-#include "game/types/MenuFactoryId.h"
-
-#include "game/types/PlayerData.h"
-
-#include "game/types/PcbLinkSlot.h"
-
-#include "game/types/clMenuInput.h"
-
-#include "game/clMnLabel.h"
 extern "C" {
-#include "game/types/operator_new.h"
-#include "game/PCBCheck.h"
 clMnTaskInterface *clMnBackTask_Create(int id);
-#include "game/clMnSetting.h"
 struct clSceneInterface;
-#include "game/SpriteHandle.h"
-#include "game/BootDispatcher.h"
 }
 
 /* CreateInputState comes from clMnSystem.h (same TU). */

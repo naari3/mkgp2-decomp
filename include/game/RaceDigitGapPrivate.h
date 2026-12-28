@@ -4,10 +4,10 @@
 #include "game/clGame.h"
 #include "game/Sci2CardRW.h"
 #include "game/BootDispatcher.h"
-
 #include "game/RaceDigitsPrivate.h"
-extern "C" {
 #include "game/RaceClock.h"
+
+extern "C" {
 extern const DigitPosition g_raceDigitPositions[2][4];
 }
 struct AdvanceCard : DigitHudBase {

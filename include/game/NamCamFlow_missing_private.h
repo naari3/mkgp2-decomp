@@ -5,8 +5,10 @@
 #include "game/clGame.h"
 #include "game/NamCam.h"
 #include "game/clTPLLoad.h"
-
 #include "game/types/clButtonLamp.h"
+#include "game/types/BackupData.h"
+#include "game/G2DLoad.h"
+
 #include <dolphin/gx.h>
 #include <dolphin/os/OSCache.h>
 /* GXPosition2s16 and GXTexCoord1x8 written out: the SDK inlines from
@@ -20,8 +22,6 @@ static inline void NamCamTexCoord(unsigned char index) {
 }
 
 extern "C" {
-#include "game/types/BackupData.h"
-#include "game/G2DLoad.h"
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (NamCamFlow_layout_private.h) */
 extern const float kNamCamBorderA[4][2], kNamCamBorderB[4][2];

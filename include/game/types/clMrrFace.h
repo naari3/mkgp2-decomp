@@ -3,14 +3,17 @@
 
 #include "game/SpriteHandle.h"
 #include "game/ItemTables.h"
-
 #include "game/types/VObject.h"
 #include "game/FlowScene.h"
 #include "game/clEnemyParam.h"
 #include "game/GameIds.h"
-
 #include "game/types/clFaceEffect.h"
 #include "game/types/PathEntry.h"
+#include "game/types/PathCursor.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+#include "game/FaceEffect.h"
+
 struct PathManager;
 struct clMrrFace {
     virtual ~clMrrFace();
@@ -30,13 +33,7 @@ struct clMrrFace {
     void DrawPanelItem(float x, float y, float scale);
 };
 struct RivalPosition { float x, y, z; };
-#include "game/types/PathCursor.h"
-extern "C" {
-#include "game/clGame.h"
-#include "game/KartItem.h"
 
-#include "game/FaceEffect.h"
-}
 inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :
     render(render_), layer(layer_), active(0),
     x(0.0f), y(0.0f), scale(0.4f),

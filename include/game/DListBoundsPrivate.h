@@ -2,11 +2,6 @@
 #define GAME_DLIST_BOUNDS_PRIVATE_H
 
 #include "game/Debug.h"
-
-/* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
- * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The
- * unit's other private header (dlistutil_extract_private.h) takes the layout
- * declarations from here. */
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/gx_data.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -16,13 +11,17 @@
 #include "game/types/VtxDesc.h"
 #include "game/types/VtxAttrEntry.h"
 #include "game/types/HSD_PObj.h"
+#include "game/types/mtx_fns.h"
+#include "game/JObjInline.h"
+
+/* miyazakishare.cpp's display-list vertex layout (g_dlistVtxAttrs, filled by
+ * DList_SetupVtxLayout) and the bounding-box helper of its bounds walk. The
+ * unit's other private header (dlistutil_extract_private.h) takes the layout
+ * declarations from here. */
 extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern void DList_SetupVtxLayout(VtxDesc *verts);
 extern const char g_miyazakishareFileName[], g_dlistUnknownCommandMsg[];
-#include "game/types/mtx_fns.h"
-
-#include "game/JObjInline.h"
 
 static inline void Extend__Bounds(Vec *lo, Vec *hi, Vec *v) {
     if (0.0f==lo->x && 0.0f==lo->y && 0.0f==lo->z &&

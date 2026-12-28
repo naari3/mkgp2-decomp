@@ -1,17 +1,18 @@
 #ifndef GAME_TYPES_CLENEMYTHINK_H
 #define GAME_TYPES_CLENEMYTHINK_H
 
-/* clEnemyThink: the controller of one computer kart (clEnemyThink.cpp).
- * The AI system (clEnemyThinkBox.cpp) owns eight of them in g_enemyThinks and
- * calls their C-named accessors. */
 #include "game/types/EnemyKartParts.h"
 #include "game/types/DriveBehavior.h"
-extern "C++" {
-#include <memory>
-}
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
+
+/* clEnemyThink: the controller of one computer kart (clEnemyThink.cpp).
+ * The AI system (clEnemyThinkBox.cpp) owns eight of them in g_enemyThinks and
+ * calls their C-named accessors. */
+extern "C++" {
+#include <memory>
+}
 
 extern "C++" { /* includers may wrap this header in extern "C" */
 struct PathManager;

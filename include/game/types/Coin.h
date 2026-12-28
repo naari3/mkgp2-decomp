@@ -2,6 +2,8 @@
 #define GAME_TYPES_COIN_H
 
 #include "game/types/Vec.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 
 /* A course coin (g_coinRows): CoinSystem_UpdateAll runs its state
  * machine, CoinSystem_RemoveCoins takes coins back from a kart. */
@@ -9,9 +11,6 @@ typedef struct CoinSpark {
     float life;  /* 0x0: frames since spawn, < 0 = idle */
     Vec offset;  /* 0x4: from the coin's current position */
 } CoinSpark;
-
-#include "game/ItemEffectBusPrivate.h"
-#include "game/types/KartDriver.h"
 
 /* Coin::state, the step CoinSystem_UpdateAll runs. 8..10 have code there
  * (8/9 behave as 5/6, 10 homes with a shorter lead and catch radius) but

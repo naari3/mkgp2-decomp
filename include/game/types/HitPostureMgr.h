@@ -2,11 +2,12 @@
 #define GAME_TYPES_HITPOSTUREMGR_H
 
 #include "game/types/math_fns.h"
+#include "game/types/Matrix44.h"
+
 /* A computer kart's hit-posture manager (clEnemyHitPosture.cpp): it owns one
  * of each posture and plays the one an item hit asks for. C++ only. */
 
 #include <memory>
-#include "game/types/Matrix44.h"
 
 struct KartDriver;
 struct KartVisual;

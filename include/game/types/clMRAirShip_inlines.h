@@ -3,20 +3,19 @@
 
 #include "game/Debug.h"
 #include "game/types/math_fns.h"
-
 #include "sysdolphin/baselib/debug.h"
 #include "game/miyazakishare/DListUtil.h"
-
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
+#include "game/types/mtx_fns.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/JObjInline.h"
 
 /* This file's inline joint setters pool their assertion strings locally. */
 extern "C" {
-#include "game/clNormal3D.h"
-#include "game/types/mtx_fns.h"
 void HSD_JObjDispAll(HSD_JObj *, float (*)[4], unsigned int, unsigned int);
-#include "sysdolphin/baselib/jobj.h"
 }
 
 /* One airship of clMRAirShip flying its closed Bezier path: its joints, the
@@ -32,7 +31,5 @@ struct AirShipPathState {
     const Vec *CyclicPoint(int count, int index);
     void Swing(float swing, float turn);
 };
-
-#include "game/JObjInline.h"
 
 #endif

@@ -1,6 +1,8 @@
 #ifndef GAME_TRANSITIONEFFECT_H
 #define GAME_TRANSITIONEFFECT_H
 
+#include "game/types/clScreenEffect.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -25,7 +27,5 @@ extern "C" {
 struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 
 }
-
-#include "game/types/clScreenEffect.h"
 
 #endif /* GAME_TRANSITIONEFFECT_H */

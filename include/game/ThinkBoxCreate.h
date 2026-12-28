@@ -1,6 +1,9 @@
 #ifndef GAME_THINKBOXCREATE_H
 #define GAME_THINKBOXCREATE_H
 
+#include "game/types/AIItemSlot.h"
+#include "game/types/AIPairRecord.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -11,9 +14,6 @@ extern "C" {
 float PseudoRandom_Next(void);
 int PseudoRandom_NextIndex(void);
 }
-
-#include "game/types/AIItemSlot.h"
-#include "game/types/AIPairRecord.h"
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */

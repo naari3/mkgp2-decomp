@@ -3,12 +3,11 @@
 
 #include "game/types/DebrisBurst.h"
 #include "game/types/Vec.h"
+#include "game/types/pmf.h"
+#include "game/types/Vec3c.h"
 
 typedef struct clItemBox clItemBox;
-#include "game/types/pmf.h"
 PMF_TYPE(clItemBoxStep, clItemBox, int, ());
-
-#include "game/types/Vec3c.h"
 
 /* clItemBox::state, the index of its step function in g_itemBoxStepTable:
  * the box grows in, bobs until a kart hits it and bursts into debris; when

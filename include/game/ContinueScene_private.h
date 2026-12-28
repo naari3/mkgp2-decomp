@@ -6,11 +6,26 @@
 #include "game/UISeHelpers.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 #include "game/PlayerDataCard.h"
-
 #include "game/types/clRankLog.h"
 #include "game/ItemDisplay.h"
-
 #include "game/ChoicePanel.h"
+#include "game/FlowScene.h"
+#include "game/types/PlayerData.h"
+#include "game/types/RoundResult.h"
+#include "game/types/FlowPanel.h"
+#include "game/types/SpritePairOwner.h"
+#include "game/types/ChoicePanel.h"
+#include "game/types/clTimerDisp.h"
+#include "game/clFlowItem.h"
+#include "game/clGame.h"
+#include "game/types/teSingleton.h"
+#include "game/types/BackupData.h"
+#include "game/CreditMgr.h"
+#include "game/singleton/TimerDisp.h"
+#include "game/CreditIds.h"
+#include "game/CreditReady.h"
+#include "game/types/CoinCounter.h"
+
 /*
  * Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
  *
@@ -19,43 +34,20 @@
  * scene; its out-of-line copies are the functions at the end of the range.
  */
 
-#include "game/FlowScene.h"
-#include "game/types/PlayerData.h"
-#include "game/types/RoundResult.h"
-
-#include "game/types/FlowPanel.h"
-
-#include "game/types/SpritePairOwner.h"
-
-#include "game/types/ChoicePanel.h"
-
-#include "game/types/clTimerDisp.h"
-
 struct ItemDisplay;
 class clRankLog;
 
 extern "C" {
-#include "game/clFlowItem.h"
 extern const int g_continueTimerStart;
-#include "game/clGame.h"
-#include "game/types/teSingleton.h"
 extern const char *g_continueCreditFormats[2];
-#include "game/types/BackupData.h"
-#include "game/CreditMgr.h"
 
 int sprintf(char *buf, const char *fmt, ...);
 struct PlayerData;
 }
 
-#include "game/singleton/TimerDisp.h"
-
-#include "game/CreditIds.h"
-#include "game/CreditReady.h"
 extern "C++" {
 #include <memory>
 }
-
-#include "game/types/CoinCounter.h"
 
 struct ContinueScene : clMnCardT0Interface {
     int retries;

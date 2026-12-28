@@ -1,17 +1,17 @@
 #ifndef GAME_HUDMANAGER_H
 #define GAME_HUDMANAGER_H
 
+#include "game/FlowScene.h"
+#include "game/types/clCTaskManager.h"
+#include "game/types/clCDispInterface.h"
+
 /*
  * HUD manager: its task list (count-down numbers, result overlays) at +0x00
  * and 23 part slots at +0x10.
  */
 
-#include "game/FlowScene.h"
 extern "C++" {
-#include "game/types/clCTaskManager.h"
 }
-
-#include "game/types/clCDispInterface.h"
 
 /* The part slots (HudManager::parts, RegisterOverlay's kind), named after
  * the display CreatePart makes for them. The UNUSED slots get no part in

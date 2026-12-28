@@ -1,11 +1,13 @@
 #ifndef GAME_TYPES_CLPLAYCAMERA_H
 #define GAME_TYPES_CLPLAYCAMERA_H
 
+#include "game/types/Vec.h"
+#include "game/types/PlayCamMtxBuf.h"
+#include "game/types/Vec3c.h"
+
 /* A kart's race camera (playcamera.cpp); clCarObject owns one. The
  * constructor takes the character, the kart type and the start slot as
  * owner, viewIndex and scene, and the kart's movement as src. */
-#include "game/types/Vec.h"
-#include "game/types/PlayCamMtxBuf.h"
 
 struct KartMovement;
 
@@ -33,8 +35,6 @@ struct PlayCamShake {
     void Step();
     Vec GetOffset() const;
 };
-
-#include "game/types/Vec3c.h"
 
 /* clPlayCamera::holdMode (PlayCamera_SetHoldMode): what the race camera
  * looks at while an item holds the kart. */

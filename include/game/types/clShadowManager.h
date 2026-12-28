@@ -1,12 +1,13 @@
 #ifndef GAME_TYPES_CLSHADOWMANAGER_H
 #define GAME_TYPES_CLSHADOWMANAGER_H
 
+#include "game/types/teSingleton.h"
+#include "game/types/Vec3c.h"
+
 /* The shadow volumes of a course (game/clShadowManager.cpp): up to 0x40
  * convex boxes of six faces each, read from an archive. */
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include "game/types/DListQuad.h"
-#include "game/types/teSingleton.h"
-#include "game/types/Vec3c.h"
 
 /* Vec3c's empty constructor and destructor make the implicit ones of
  * ShadowAreaEdge real functions (0x800AB130 and 0x800AA9E4). */

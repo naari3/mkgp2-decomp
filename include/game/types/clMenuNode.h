@@ -1,6 +1,14 @@
 #ifndef GAME_TYPES_CLMENUNODE_H
 #define GAME_TYPES_CLMENUNODE_H
 
+#include "game/types/FadeTrack.h"
+#include "game/types/Sprite.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/TextManager.h"
+#include "game/ColorPack.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/SpriteHandle.h"
+
 /*
  * The rows of a menu or ranking list, nsMenuUtil:: (RTTI names). Every
  * inline member is in this one header: under -sym on they share its .text,
@@ -9,15 +17,6 @@
  * linker keeps the first copy of each: game/clCSPartsTARanking.cpp's
  * clMenuNode and clSpriteNode, game/clFlowGpPlease.cpp's clFilterNode.
  */
-#include "game/types/FadeTrack.h"
-#include "game/types/Sprite.h"
-#include "game/types/ResCtrl.h"
-#include "game/types/TextManager.h"
-#include "game/ColorPack.h"
-#include "game/TextRenderer_Draw.h"
-extern "C" {
-#include "game/SpriteHandle.h"
-}
 
 namespace nsMenuUtil {
 
