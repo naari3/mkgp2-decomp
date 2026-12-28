@@ -787,16 +787,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
 
 /* 0x801EDFEC..0x801EE36C */
 
-static inline float vector_length(const Vec3c &v) {
-    return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
-}
-
-static inline void subtract_vector(Vec3c &dest, const Vec &src) {
-    dest.x -= src.x;
-    dest.y -= src.y;
-    dest.z -= src.z;
-}
-
 static inline void set_scaled(Vec &dest, float ax, float ay, float az, float factor) {
     dest.x = ax * factor;
     dest.y = ay * factor;
@@ -826,7 +816,7 @@ static inline void apply_push(clEnemyRunInterface *self, Vec *const push) {
         }
     }
 
-    subtract_vector(self->position, *push);
+    self->position.Sub(*push);
 }
 
 void clEnemyRunInterface::ApplyCollisionForce() {
@@ -843,7 +833,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     float angleDelta;
     float dz;
 
-    len = vector_length(collision);
+    len = collision.Length();
     limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
@@ -851,7 +841,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     if (active != 0) {
-        subtract_vector(position, collision);
+        position.Sub(collision);
     }
 
     scale = 0.92f;
@@ -875,7 +865,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
         this->push.z += callVec.z;
     }
 
-    len = vector_length(this->push);
+    len = this->push.Length();
     limit = g_enemyPushLimit;
     if (limit < len) {
         scale = limit / len;
@@ -1123,7 +1113,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
         Vec3c normal;
         endpoint.Set(original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]), original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]), original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]));
         if (Terrain_RaycastWall(&position, ep, &correction, &normal)) {
-            subtract_vector(correction, endpoint);
+            correction.Sub(endpoint);
             correction.y = 0.0f;
             position.x += correction.x;
             position.y += correction.y;
@@ -1167,7 +1157,7 @@ static inline float RelativeHitYaw(float yaw, float heading)
 static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
     movement = position;
-    subtract_vector(movement, previous);
+    movement.Sub(previous);
     movement.Scale(scale);
     position.x = previous.x + movement.x;
     position.y = previous.y + movement.y;
@@ -1287,7 +1277,7 @@ void clEnemyRunInterface::StartSpin() {
             this->spinning = 1;
             this->owner->SetAnimSpin();
             this->vectorA8.y = 2.5f;
-            set_vector(this->vectorB4, 0.0f, 0.0f, 0.0f);
+            this->vectorB4.Set(0.0f, 0.0f, 0.0f);
         }
     }
 }

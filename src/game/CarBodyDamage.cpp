@@ -390,32 +390,12 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     out->z = z;
 }
 
-static inline void Normalize(Vec3c *v) {
-    float length = sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / length;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
-
 static inline float LengthSquared(float x, float y, float z) {
     // Preserve the rounded component products before summing X + Y, then Z.
     float yy = y * y;
     float xx = x * x;
     float zz = z * z;
     return zz + (xx + yy);
-}
-
-static inline void Scale(Vec3c *a, float scale) {
-    a->x *= scale;
-    a->y *= scale;
-    a->z *= scale;
 }
 
 // Scalar length arguments preserve the matrix-row evaluation boundary.
@@ -429,19 +409,11 @@ static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
         v->x = 0.0f;
     } else {
         float inv = 1.0f / length;
-        Scale(v, inv);
+        v->Scale(inv);
     }
 }
 
 // Axis normalization uses zero consistently for the degenerate-vector checks.
-static inline void ArmAxisNormalize(Vec3c *v) {
-    Normalize(v);
-}
-
-static inline void ArmSet(Vec3c *v, float x, float y, float z) {
-    v->Set(x, y, z);
-}
-
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
 static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
@@ -500,16 +472,16 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->vel.x-=up.x; self->vel.y-=up.y; self->vel.z-=up.z;
     Vec3c v;
     v = self->vel;
-    Normalize(&v);
+    v.Normalize();
     Vec3c axis;
     CopyVector(&axis,&up);
     CrossVector(&axis,&v,&axis);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if (length2 > 0.0f) {
-        ArmAxisNormalize(&axis);
+        axis.Normalize();
         self->axis = axis;
     } else {
-        ArmSet(&self->axis, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
+        self->axis.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
     }
     Quatc q;
     ArmAxisAngle(&q,&self->axis);
@@ -677,12 +649,6 @@ static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     }
 }
 
-static inline void Subtract(Vec3c *a, const Vec3c *b) {
-    a->x -= b->x;
-    a->y -= b->y;
-    a->z -= b->z;
-}
-
 static inline float HalfCos() {
     float half = 0.08975979f;
     return cosf(half);
@@ -730,15 +696,15 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     NormalizeCopy(&v,velocity);
     Vec3c up;
     NormalizeRow(&up, self->start.m[1]);
-    {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); Scale(&up,dot);}
-    Subtract(&v,&up);
-    Normalize(&v);
+    {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); up.Scale(dot);}
+    v.Sub(up);
+    v.Normalize();
     Vec3c axis;
     CopyVector(&axis, &v);
     CrossVector(&axis, &up, &axis);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if (length2 > 0.0f) {
-        Normalize(&axis);
+        axis.Normalize();
         self->spin = axis;
     } else {
         self->spin.Set(self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
