@@ -81,6 +81,8 @@ clGameOver::~clGameOver() {
     clButtonLamp::GetInstance()->SetLamp0(0);
 }
 
+/* "GAME OVER": plays the animation, waits 40 frames (the item button or the
+ * accelerator skips), fades to black over 30 frames and finishes. */
 void clGameOver::Update() {
     if (done == 1) {
         return;
