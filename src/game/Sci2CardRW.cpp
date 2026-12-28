@@ -277,7 +277,9 @@ static char *CardFace_Digits(int wins)
     return g_cardFaceNumberText;
 }
 
-static void CardSM_GetPrintStatus(void)
+/* Reads the reader's three reply status bytes and drops them: the caller
+ * tests the reply through the Sci2Card predicates afterwards. */
+static void CardSM_ReadAndDropStatus(void)
 {
     unsigned char status1;
     unsigned char status2;
@@ -1443,7 +1445,7 @@ unsigned char Sci2Card_PrintCardFace_PollState(void)
         return 1;
     }
     card = Sci2Card_Singleton_Get();
-    CardSM_GetPrintStatus();
+    CardSM_ReadAndDropStatus();
     if (card->IsIdleOrExhausted() == 1) {
         if (!card->IsReplyOk()) {
             Sci2Card_SetFailCode();
