@@ -199,7 +199,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             if (sub->u00.directHit != 0) {
-                sub->u00.directHit -= 1;
+                sub->u00.directHit--;
             }
             if (sub->u00.directHit != 0) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0xcb, 3);

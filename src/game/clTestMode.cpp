@@ -1234,14 +1234,12 @@ clTestMode::~clTestMode()
 int clTestMode::Update()
 {
     int t;
-    t = this->clockTimer + 1;
-    this->clockTimer = t;
-    if (t >= 0x258) {
+    if (++this->clockTimer >= 0x258) {
         OperationClock_Commit();
         this->clockTimer = 0;
     }
     UI_PageDispatcher((TestPage *)this, TESTPHASE_INPUT);
-    this->blinkTimer += 1;
+    this->blinkTimer++;
     if (this->blinkTimer > 0x32) {
         this->blinkTimer = 0;
     }
@@ -3773,7 +3771,7 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
                     }
                     if (endM >= 60) {
                         endM = 0;
-                        endH += 1;
+                        endH++;
                     }
                     DrawText(self->text, 0x142, y, 7, 1.0f, "%2d:%02d - %2d:%02d", startH, startM, endH, endM);
                 }

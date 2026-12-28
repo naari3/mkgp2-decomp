@@ -246,7 +246,7 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
         res[0].Show(535.0f, 360.0f, 1.0f);
     } else {
         float w = isEnglishVersion() == 0 ? 12.0f : 20.0f;
-        int len1, len2, n, m, total;
+        int len1, len2, n, m;
         float x0, x;
         skipCheck = 1;
         len1 = strlen(GetLangText(g_challengeScoreTextIds[idx - 1].before, -1));

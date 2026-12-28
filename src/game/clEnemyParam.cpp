@@ -3785,7 +3785,7 @@ static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
         cup = (cup - 1) * 24 + g_ccClass * 8 + round;
     } else {
         cup += g_ccClass * 8;
-        cup -= 1;
+        cup--;
     }
     p = &kAIBaseSpeedTable_BattleTimeAttack.speeds[cup];
     if (mode == 0) {
@@ -3810,7 +3810,7 @@ static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
         cup = (cup - 1) * 192 + g_ccClass * 64 + round * 8 + kart;
     } else {
         cup += g_ccClass * 8;
-        cup -= 1;
+        cup--;
     }
     if (mode == 0) {
         return &g_kartTuningTable[cup];

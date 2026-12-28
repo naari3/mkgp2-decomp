@@ -333,9 +333,7 @@ int clFlowRound::Update() {
     int prev;
     int next;
     int round;
-    int anim;
     RoundResPair *res;
-    float dy;
     float t;
     RoundSlot *slot;
     RoundPos *pos;

@@ -4004,7 +4004,7 @@ void clCSSceneAttract::Update() {
             index++;
             if (g_attractStatusEntries[index].kind == 13) {
                 if (g_attractKind13Seen == 1) {
-                    index += 1;
+                    index++;
                 }
                 g_attractKind13Seen = 1;
             }

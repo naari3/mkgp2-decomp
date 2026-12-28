@@ -505,7 +505,7 @@ void KartVisual::TriggerWheelScaleAnim(float v) {
     if (this->targetWheelScale > this->wheelScale) {
         this->wheelScaleStep = 0.1f;
     } else {
-        this->wheelScaleStep = (-0.1f);
+        this->wheelScaleStep = -0.1f;
     }
 }
 
@@ -655,15 +655,12 @@ void KartVisual::Tick(int display) {
     switch (this->wheelScaleMode) {
     case WHEELSCALE_NORMAL:
         if (old > 1.0f) {
-            this->wheelScale = old - 0.1f;
+            this->wheelScale -= 0.1f;
             if (this->wheelScale < 1.0f) {
                 this->wheelScale = 1.0f;
             }
         } else {
-            {
-                float step = 0.1f;
-                this->wheelScale = old + step;
-            }
+            this->wheelScale += 0.1f;
             if (this->wheelScale > 1.0f) {
                 this->wheelScale = 1.0f;
             }
@@ -671,25 +668,21 @@ void KartVisual::Tick(int display) {
         break;
     case WHEELSCALE_TARGET:
         if (old > this->targetWheelScale) {
-            this->wheelScale = old - 0.1f;
+            this->wheelScale -= 0.1f;
             if (this->wheelScale < this->targetWheelScale) {
                 this->wheelScale = this->targetWheelScale;
             }
         } else {
-            {
-                float step = 0.1f;
-                this->wheelScale = old + step;
-            }
+            this->wheelScale += 0.1f;
             if (this->wheelScale > this->targetWheelScale) {
                 this->wheelScale = this->targetWheelScale;
             }
         }
         break;
     case WHEELSCALE_PULSE: {
-        float d = this->wheelScaleStep;
-        float v = old + d;
+        float v = old + this->wheelScaleStep;
         if (v > 1.25f || v < 0.75f) {
-            this->wheelScaleStep = -d;
+            this->wheelScaleStep = -this->wheelScaleStep;
         }
         this->wheelScale = Saturate<float>(v, 0.75f, 1.25f);
         break;
@@ -717,7 +710,7 @@ void KartVisual::Tick(int display) {
         if (this->tireRate < 0.7f) {
             inc = 0.1f;
         } else {
-            inc = (-0.1f);
+            inc = -0.1f;
         }
         max = 0.49f;
         if (this->fullTireStrength == 1) {
@@ -900,7 +893,6 @@ KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y
 /* KartVisual::InitDetails @ 0x80056CB0 (size 0x210). The spawn position
  * comes in f1..f3, passed straight through from the constructor. */
 void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
-    int i;
     Vec pos = { x, y, z };
     this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);

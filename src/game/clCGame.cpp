@@ -454,7 +454,7 @@ static inline int course_index() {
     if (course >= 9) {
         course -= 9;
     } else {
-        course -= 1;
+        course--;
     }
     return course;
 }
@@ -606,7 +606,7 @@ static inline int CupIndexAt(const void *cup) {
     if (idx >= 9) {
         idx -= 9;
     } else {
-        idx -= 1;
+        idx--;
     }
     return idx;
 }

@@ -534,10 +534,7 @@ void clCSKartModel::Animate() {
         if (this->ponytail) {
             this->ponytail->Exec();
         }
-        frame = this->frame;
-        frame += 1.0f;
-        this->frame = frame;
-        if (frame >= this->end_frame) {
+        if ((this->frame += 1.0f) >= this->end_frame) {
             this->frame = 0.0f;
         }
     }

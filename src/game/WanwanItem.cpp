@@ -157,7 +157,6 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     Vec *p;
     int i;
     float ang;
-    float mag;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:

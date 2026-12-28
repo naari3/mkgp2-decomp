@@ -91,9 +91,7 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 }
 static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {
-    step = frame->time + step;
-    frame->time = step;
-    return step;
+    return frame->time += step;
 }
 /* Keeps sound 40 looping at the nearest prop. Each prop loops its idle
  * frames 0-44; a kart within 300 units of an idle one starts its snap at

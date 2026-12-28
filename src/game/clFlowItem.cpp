@@ -1212,7 +1212,7 @@ int clFlowItem::Update() {
         }
         break;
     }
-    this->frameCounter += 1;
+    this->frameCounter++;
     for (i = 0; i < 2; i++) {
         if (this->bgSpr[i]) {
             this->bgSpr[i]->sprite->AdvanceAnim(0.0165f);

@@ -157,7 +157,7 @@ int ISESlot::FrameUpdate() {
                 ItemObject_SetLaunch(this->item, 1);
                 this->item = 0;
                 this->active = 0;
-                this->subState += 1;
+                this->subState++;
             }
         }
         break;

@@ -34,7 +34,7 @@ void AutoDrivePath_Load(void) {
         g_autoDrivePathCopy = g_autoDrivePath;
         g_autoDrivePathEmptyEntries = 0;
         for (p = g_autoDrivePath; *p == 0; p += 4) {
-            g_autoDrivePathEmptyEntries += 1;
+            g_autoDrivePathEmptyEntries++;
         }
     } else {
         g_autoDrivePath = 0;

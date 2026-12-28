@@ -243,7 +243,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
-        self->step += 1;
+        self->step++;
         self->subStep = 0;
         /* fall through */
     case ITEM_STEP_RUN:
@@ -326,7 +326,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     self->position.y = groundY;
                     self->velocity.y = 0.0f;
                     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-                    self->subStep += 1;
+                    self->subStep++;
                 }
                 break;
             case GABYOU_SETTLE:
@@ -352,7 +352,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
                     Item_Stop(self);
                     sub->fx = DrawEffect_SpawnDirect(Effect_Kira2_Tick);
-                    self->subStep += 1;
+                    self->subStep++;
                 }
                 break;
             case GABYOU_STUCK:
@@ -401,7 +401,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
             Vec3_Copy(&sub->vel, &self->velocity);
             Item_Stop(self);
         }
-        self->step += 1;
+        self->step++;
         break;
     case ITEM_STEP_RUN:
         break;
@@ -459,7 +459,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitter(self, &sub->anchor);
         sub->timers[0] = 0x1E;
-        self->step += 1;
+        self->step++;
         break;
     case ITEM_STEP_RUN:
         break;

@@ -276,7 +276,7 @@ extern "C" int NokoNoko_CountDefeated(void) {
     count = 0;
     for (p = g_nokonokoHead; p != 0; p = p->next) {
         if (p->state >= NOKO_KNOCKED) {
-            count += 1;
+            count++;
         }
     }
     return count;
@@ -500,9 +500,8 @@ void NokoNoko::Update() {
         if (this->yaw < 0.0f) {
             this->yaw += 6.283184f;
         }
-        f = this->yaw;
-        if (f >= 6.283184f) {
-            this->yaw = f - 6.283184f;
+        if (this->yaw >= 6.283184f) {
+            this->yaw -= 6.283184f;
         }
         this->pos.x += g_nokoNokoSpeedScale * (this->speed * LookupSin(this->yaw));
         this->pos.y -= 1.0f;

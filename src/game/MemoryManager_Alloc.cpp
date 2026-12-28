@@ -58,7 +58,7 @@ void *operator new(size_t size) {
     MemoryManager_CheckReady();
 
     if (size == 0) {
-        size += 1;
+        size++;
     }
 
     ptr = OSAllocFromHeap(__OSCurrHeap, size);
@@ -81,7 +81,7 @@ void *operator new[](size_t size) {
     MemoryManager_CheckReady();
 
     if (size == 0) {
-        size += 1;
+        size++;
     }
 
     ptr = OSAllocFromHeap(__OSCurrHeap, size);
@@ -138,7 +138,7 @@ void *operator new(size_t size, const char *tag, int) {
     }
 
     if (size == 0) {
-        size += 1;
+        size++;
     }
 
     ptr = OSAllocFromHeap(__OSCurrHeap, size);
@@ -172,7 +172,7 @@ void *MemoryManager_AllocMessage(unsigned long size, char *tag) {
     }
 
     if (size == 0) {
-        size += 1;
+        size++;
     }
 
     ptr = OSAllocFromHeap(__OSCurrHeap, size);

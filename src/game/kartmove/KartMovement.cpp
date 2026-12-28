@@ -879,7 +879,6 @@ void KartMovement::CollisionUpdate() {
             if (corner < 2) {
                 Saturate<float>(PlainDot(forward, hitNormal), 0.5f, 1.0f);
                 float yawChange = 1.5f * this->steerTurn;
-                float c, s;
                 double angle = 0.017453292519943295 * yawChange;
                 this->yaw += yawChange;
                 Matrix44 identity;

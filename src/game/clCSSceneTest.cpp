@@ -369,14 +369,14 @@ public:
             if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
                 titleId += 10;
             } else {
-                titleId += 1;
+                titleId++;
             }
         }
         if (repeat == -1 || repeat == -20) {
             if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
                 titleId -= 10;
             } else {
-                titleId -= 1;
+                titleId--;
             }
         }
         if (titleId < 0) {

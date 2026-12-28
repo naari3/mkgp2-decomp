@@ -670,7 +670,6 @@ inline void TimerDisplay::UpdateDigits() {
  * during a hop. After the end: the result and coins are shown and saved, and
  * the mode returns the next scene once the result overlay is done (-2 until then). */
 int clCGameDN::Update() {
-    int i;
     Vec eye, interest;
 
     if (ready == 0) {

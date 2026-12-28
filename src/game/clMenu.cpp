@@ -44,7 +44,7 @@ int clMenu::Update() {
 
     dir = 0;
     decide = 0;
-    this->blink += 1;
+    this->blink++;
     this->blink &= 0x1F;
     p = GetInputManager()->GetPlayer(0);
     if (p->IsPressed(0x40) == 1) {

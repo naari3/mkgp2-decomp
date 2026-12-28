@@ -188,10 +188,10 @@ clFlowKart::~clFlowKart() {
 int clFlowKart::Update() {
     RumbleUpdate();
     if (pending) {
-        state += 1;
+        state++;
         pending = 0;
     }
-    frame += 1;
+    frame++;
     switch (state) {
     case STATE_OPEN:
         if (frame == 1) {

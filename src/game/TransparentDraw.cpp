@@ -132,9 +132,9 @@ int SceneLights_SelectNearest() {
                     for (j = k + 1; j < SCENE_LIGHT_SLOTS; j++) {
                         if (g_sceneLightSlots[j].rank != -1) {
                             if (a->dist > g_sceneLightSlots[j].dist) {
-                                a->rank += 1;
+                                a->rank++;
                             } else {
-                                g_sceneLightSlots[j].rank += 1;
+                                g_sceneLightSlots[j].rank++;
                             }
                         }
                     }

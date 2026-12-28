@@ -62,7 +62,7 @@ void Timer_Decrement() {
     if (g_globalTimer <= 0) {
         return;
     }
-    g_globalTimer -= 1;
+    g_globalTimer--;
 }
 
 unsigned int GlobalTimer_IsRunning() {

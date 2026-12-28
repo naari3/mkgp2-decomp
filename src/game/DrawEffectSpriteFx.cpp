@@ -580,7 +580,7 @@ void MagnetRing_Update(DrawEffect *self) {
         self->ring.masterPhase = 0.0f;
         self->slot.draw = (void (*)(VfxSlot *))MagnetRing_DrawCb;
         self->slot.drawArg = self;
-        self->state += 1;
+        self->state++;
     }
     if (self->finished != 0) {
         self->ring.slotA->Free();

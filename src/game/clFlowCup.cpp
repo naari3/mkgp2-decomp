@@ -300,7 +300,6 @@ clFlowCup::clFlowCup() {
 }
 
 clFlowCup::~clFlowCup() {
-    int round;
     int i;
     int j;
 

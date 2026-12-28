@@ -167,7 +167,7 @@ static int in_window(OSCalendarTime *time) {
     if (time->hour != 0) {
         return 0;
     }
-    day -= 1;
+    day--;
     if (day == -1) {
         day = 6;
     }

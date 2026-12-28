@@ -1425,9 +1425,8 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
                                             &this->boostBlend);
         bonus += outA;
     }
-    cur = this->coinBonusSmoothed;
-    if (cur > bonus) {
-        this->coinBonusSmoothed = cur - 0.1f;
+    if (this->coinBonusSmoothed > bonus) {
+        this->coinBonusSmoothed -= 0.1f;
         if (this->coinBonusSmoothed < bonus) {
             this->coinBonusSmoothed = bonus;
         }

@@ -578,9 +578,7 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     if (context->timers[1] == 0) {
-        lifetime = item->sprite.alpha;
-        decrement = 0.05f;
-        item->sprite.alpha = lifetime - decrement;
+        item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
             Item_Finish(item);
             return;

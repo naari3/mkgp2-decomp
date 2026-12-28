@@ -338,7 +338,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             work->timers[2] = 0;
             self->sprite.alpha = 0.0f;
             self->scale = 0.1f;
-            self->subStep += 1;
+            self->subStep++;
             /* fall through */
         case TORNADO_DROP:
             self->velocity.y += (-0.6f);
@@ -443,7 +443,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->tornado.scaleStep = 0.2f;
-        self->step += 1;
+        self->step++;
         /* fall through */
     case TORNADO_SHRINK:
         if (Item_FadeStep(self, 0.05f)) {
@@ -477,7 +477,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         Item_Stop(self);
         sub->common.u14.tether = 0.0f;
         sub->tornado.scaleStep = self->scale;
-        self->step += 1;
+        self->step++;
         /* fall through */
     case TORNADO_SHRINK:
         if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) !=
@@ -519,7 +519,7 @@ void Tornado_HomingChildTick(ItemObject *self) {
         Vec3_Subtract_DestFirst(&self->common.anchor, &kartPos, &work->tornado.children[0]->position);
         Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
         work->tornado.finished = 0;
-        self->state += 1;
+        self->state++;
         break;
     case ITEM_STATE_ACTIVE:
         break;

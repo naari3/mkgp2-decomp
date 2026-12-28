@@ -230,7 +230,7 @@ Sprite::~Sprite() {
         data = 0;
         name = 0;
     }
-    g_liveSpriteCount -= 1;
+    g_liveSpriteCount--;
 }
 
 /* The sprite animation to use in the English versions (test menu region not

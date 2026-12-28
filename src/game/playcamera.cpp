@@ -562,8 +562,6 @@ float SB_YawFlipped(float yaw) {
 
 void clPlayCamera::SetHoldMode(int value) {
     Vec cam;
-    float len;
-    float inv;
 
     holdMode = value;
     GetCourseScene3D()->GetEyePosition(&cam);

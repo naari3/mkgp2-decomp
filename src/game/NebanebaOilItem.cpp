@@ -373,7 +373,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         child = sub->child;
         if (child != 0) {
             if (((ItemWorkCommon *)child->work)->timers[0] != 0) {
-                ((ItemWorkCommon *)child->work)->timers[0] -= 1;
+                ((ItemWorkCommon *)child->work)->timers[0]--;
             }
             Vec3_Copy(&sub->child->position, &self->position);
             sub->child->position.y -= 1.2f * self->scale;

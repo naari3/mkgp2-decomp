@@ -990,9 +990,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     } else {
                         this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
                     };
-                    float value = this->turnTransition - 0.1f;
-                    this->turnTransition = value;
-                    if (value <= 0.0f) {
+                    if ((this->turnTransition -= 0.1f) <= 0.0f) {
                         this->turnTransition = 0.0f;
                         this->turnBank = KARTANIM_HANDLE;
                     }
