@@ -1,4 +1,3 @@
-/* ---- Rand.c ---- */
 extern "C" int rand(void);
 extern "C" void srand(unsigned int seed);
 #include "game/Rand.h"

@@ -1,4 +1,3 @@
-/* ---- ItemAlias.c ---- */
 /* g_itemAliasTable: 0x9B entries, each 0xC bytes (3 ints).
  *   +0x0: src item id
  *   +0x4: remap (hit context) id

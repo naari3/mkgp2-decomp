@@ -1,4 +1,3 @@
-/* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"

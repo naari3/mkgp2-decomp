@@ -260,7 +260,6 @@ int TCPConn_PollSend(TCPConn *self)
     return 1;
 }
 
-/* ---- TCPConn.c ---- */
 /* TCPConn rx-message peek/consume helpers.
  *
  * role 1 = incoming connection.
