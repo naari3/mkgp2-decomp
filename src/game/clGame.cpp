@@ -6324,6 +6324,8 @@ struct SpawnRow *GetCourseItemBoxes(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].itemBoxes[g_courseVariantIdx];
 }
 
+/* The coin layout of this course and round (g_courseCoinTables); the time
+ * trial has its own for 150cc. 0 for the test course. */
 SpawnRow *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;

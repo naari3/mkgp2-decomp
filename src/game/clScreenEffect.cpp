@@ -275,6 +275,9 @@ int clScreenEffect::SetQuadColor(int mode, float r, float g, float b, float alph
     return 1;
 }
 
+/* The roulette model in front of the course camera, coming from 1000 to
+ * 500 units away and fading in with fade, turned by angle; then a cyan
+ * quad over the screen. */
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *self, float fade, float angle)
 {
     MtxPtr matrix = GetCourseScene3D()->GetInvViewMatrix();
@@ -309,7 +312,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
     RestoreScreenChannel();
 }
 
-/* The roulette transition: the spinning screen (DrawCarRouletteAndQuad)
+/* The roulette transition: the turning model (DrawCarRouletteAndQuad)
  * and, while active, a frame of four quads over it, nearly opaque at the
  * screen's edges and fading towards a 140 x 60 hole in the middle. */
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *self)
