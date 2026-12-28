@@ -58,6 +58,10 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w);
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w);
 static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w);
 
+/* A thrown kart part: held and thrown at its target; it rebounds off the
+ * kart it hits, breaks up on an item or a wall, circles a kart that pushes
+ * it, or falls and fades. The kakukaku tyre carries its smoke and glow
+ * (DrawEffect_Kakukaku_SpawnChildren), placed at the part's joint. */
 void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float m[4][4];
@@ -202,6 +206,8 @@ void Item_Tick_KartPart(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+/* In the hand until thrown or dropped, then rolls at its target and turns
+ * into the reaction its collision gives. */
 void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     int hit;
 
@@ -328,6 +334,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     }
 }
 
+/* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     float gy;
 
@@ -416,6 +423,7 @@ static inline void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w) {
     Item_KartPart_SpawnPieces(self, w);
 }
 
+/* After a kart hit: bounces off that kart, hits it and fades. */
 static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
     Vec p;
 
