@@ -163,8 +163,8 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    Mtx44RotateY(&mtx, &mtx, 0.10471976f);
-    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+    mtx.RotateY(0.10471976f);
+    mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     axis.y += -0.85f;
     timer--;
     if (axis.y < 0.0f) {
@@ -209,8 +209,8 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    Mtx44RotateY(&mtx, &mtx, 0.20943952f);
-    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+    mtx.RotateY(0.20943952f);
+    mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     timer--;
     owner->kart->SetMatrix(mtx.v);
 }
@@ -245,7 +245,7 @@ inline bool nsCarBodyDamage::clDamage::Tick() {
     start.v[13] += vel.y;
     start.v[14] += vel.z;
     Mtx44Concat(&mtx, &mtx, &rot);
-    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+    mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     owner->kart->SetRotation(mtx.v);
     owner->kart->SetVelocity(&vel);
     return true;
@@ -280,7 +280,7 @@ inline bool nsCarBodyDamage::clFlyDamage::Tick() {
         start.v[14] += vel.z;
         Snap();
         Mtx44Concat(&mtx, &mtx, &rot);
-        Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
+        mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
         vel.y += -1.0f;
         timer--;
         owner->kart->SetMatrix(mtx.v);

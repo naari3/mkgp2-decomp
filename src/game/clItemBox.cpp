@@ -367,10 +367,10 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;
-    Mtx44Identity(&m);
-    Mtx44RotateY(&m, &m, particle->rotation);
-    Mtx44RotateX(&m, &m, particle->spin);
-    Mtx44SetTranslation(&m, particle->x, particle->y, particle->z);
+    m.Init();
+    m.RotateY(particle->rotation);
+    m.RotateX(particle->spin);
+    m.SetTranslation(particle->x, particle->y, particle->z);
     m.v[0] *= particle->scale; m.v[4] *= particle->scale; m.v[8] *= particle->scale;
     m.v[1] *= particle->scale; m.v[5] *= particle->scale; m.v[9] *= particle->scale;
     m.v[2] *= particle->scale; m.v[6] *= particle->scale; m.v[10] *= particle->scale;

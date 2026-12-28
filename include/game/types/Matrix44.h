@@ -120,6 +120,14 @@ struct Matrix44 {
         rotation *= *this;
         *this = rotation;
     }
+    /* The same about the x axis. */
+    void RotateX(float angle)
+    {
+        Matrix44 rotation;
+        rotation.SetRotationX(angle);
+        rotation *= *this;
+        *this = rotation;
+    }
 #endif
 };
 

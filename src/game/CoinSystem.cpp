@@ -549,9 +549,9 @@ extern "C" void CoinRows_Draw()
         if (v.z > -2000.0f) {
             Matrix44 m;
             o->visible = 1;
-            Mtx44Identity(&m);
-            Mtx44RotateY(&m, &m, o->spin);
-            Mtx44SetTranslation(&m, o->cur.x, o->cur.y, o->cur.z);
+            m.Init();
+            m.RotateY(o->spin);
+            m.SetTranslation(o->cur.x, o->cur.y, o->cur.z);
             Mtx4x4_TransposeTo4x3(&m, o->mtx);
         }
     }
@@ -601,13 +601,13 @@ extern "C" void CoinRows_Draw()
                         float scale = 1.5f - 0.8f * f;
                         float fade = 1.0f - f;
                         float alpha = fade * o->scale;
-                        Mtx44Identity(&sc);
+                        sc.Init();
                         sc.v[0] = scale;
                         sc.v[5] = scale;
                         sc.v[10] = scale;
-                        Mtx44Identity(&m);
-                        Mtx44Concat(&m, &m, &sc);
-                        Mtx44SetTranslation(&m, pos.x, pos.y, pos.z);
+                        m.Init();
+                        m *= sc;
+                        m.SetTranslation(pos.x, pos.y, pos.z);
                         Mtx4x4_TransposeTo4x3(&m, mtx);
                         g_coinSparkleModel->SetColorAlphaOnly(alpha, 0);
                         ch.PushTransform(mtx);
