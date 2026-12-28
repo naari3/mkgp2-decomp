@@ -53,6 +53,9 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub);
 static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub);
 static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub);
 
+/* The moustache missile: launched and homing; it rebounds off the kart it
+ * hits, bursts on an item or a wall, circles a kart that pushes it, or
+ * falls when its time is up. */
 void Item_Tick_HigeMissile(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Mtx44 m;
@@ -122,6 +125,7 @@ static void Item_HigeMissile_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
     Item_Explode(self, sub);
 }
 
+/* After a kart hit: bounces off that kart, hits it and bursts. */
 static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 
@@ -144,6 +148,8 @@ static void Item_HigeMissile_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Waits for the driver: fired (launch 1, with a puff of smoke) it starts
+ * homing, dropped (launch 2) it is gone. */
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
@@ -191,6 +197,8 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Flies at its target for 300 frames with its flame (Effect_KillerFire_Init)
+ * and turns into the reaction its collision gives. */
 void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub) {
     int collision;
 
@@ -281,6 +289,7 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Out of time: stops, follows the ground and fades. */
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
@@ -303,6 +312,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
+/* Bursts into smoke with sound 0x87 and is gone. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
