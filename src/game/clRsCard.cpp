@@ -184,6 +184,7 @@ static inline void CloseHandleTask(clMnTaskInterface *task) {
     clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>(task));
 }
 #include "game/clRsCard.h"
+/* The error screen's code and text, by CardRwResult - CARDRW_ERR_EJECT_JAM. */
 extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM },
     { CARDERRNO_LINK, CARDERRTEX_LINK },
@@ -260,11 +261,11 @@ void clRsCardT1::CheckErrors() {
 }
 
 void clRsCardT1::DrawError() {
-    int error = this->error - 100;
+    int error = this->error - CARDRW_ERR_EJECT_JAM;
     if (error < 0) {
         error = 0;
     }
-    if (error > 6) {
+    if (error > CARDRW_ERR_SYSTEM - CARDRW_ERR_EJECT_JAM) {
         error = 0;
     }
     ResCtrl ctrl;
