@@ -260,7 +260,8 @@ clNormal3DNodeManager::~clNormal3DNodeManager() {
 }
 
 /* A slot drawing effect model index (FXMODEL_*), loading the model the
- * first time; 0 for a bad index or when no slot is free. */
+ * first time; 0 for a bad index or when no slot is free (that is checked
+ * only once the model is loaded). */
 cLNormal3DWrap_Slot *clNormal3DNodeManager::AcquireSlot(int index, unsigned char flags) {
     const char *archive;
     cLNormal3DWrap_Slot *slot;
