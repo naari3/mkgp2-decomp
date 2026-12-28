@@ -296,8 +296,8 @@ void PompInkDrip_AddDraw(VfxSlot *self);
 void PompSquash_Update(DrawEffect *self);
 void InkTip_Update(DrawEffect *self);
 void OjamaScreen_Render(ItemObject *self);
-void OjamaScreen_AddDraw(char *self);
-void OjamaFrameBoardDraw(DrawEffect *self);
+void OjamaScreen_AddDraw(ItemObject *self);
+void OjamaFrameBoard_Draw(DrawEffect *self);
 void OjamaFrameBoard_DrawCb(DrawEffect *self);
 void ParticleBurst_DrawCb(DrawEffect *self);
 void ParticleBurst_Update(DrawEffect *self);
@@ -741,11 +741,11 @@ void OjamaFrameBoard_DrawCb(DrawEffect *self) {
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))OjamaFrameBoardDraw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))OjamaFrameBoard_Draw,
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* OjamaFrameBoardDraw's tables (copied into locals): panel corners (back
+/* OjamaFrameBoard_Draw's tables (copied into locals): panel corners (back
  * then front), the corner signs, two zeroed scratch rows and the uv corners. */
 static const RibbonPts sRibbonPts = {{
     {-1.61452f, 1.54501f, 0.28736f},
@@ -762,7 +762,7 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-/* OjamaFrameBoardDraw (0x800B3250): draws the ojama frame's board. It sets
+/* OjamaFrameBoard_Draw (0x800B3250): draws the ojama frame's board. It sets
  * up a one-texture, vertex-colour GX pass, then draws the back panel
  * (work.handle[1], the line sprite) and the front picture (work.handle[0],
  * the name sprite) as quads through the effect's transposed world matrix.
@@ -772,7 +772,7 @@ static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
-void OjamaFrameBoardDraw(DrawEffect *self) {
+void OjamaFrameBoard_Draw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
         int color;
         Vec pts[8];
@@ -1042,7 +1042,7 @@ void OjamaScreen_Update(ItemObject *self) {
 /* OjamaScreen_AddDraw: queue OjamaScreen_Render in the sorted draw
  * list at the camera-transformed anchor (same shape as
  * PompInkDrip_AddDraw). */
-void OjamaScreen_AddDraw(char *self) {
+void OjamaScreen_AddDraw(ItemObject *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
