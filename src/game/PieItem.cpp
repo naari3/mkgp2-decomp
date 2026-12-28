@@ -124,7 +124,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             item->scale=2.0f;
             item->sprite.alpha=1.0f;
             item->sprite.animated=1;
-            Item_SetStep(item, 2);
+            Item_SetStep(item, ITEM_STEP_THROWN);
             return;
         }
         ++item->step;

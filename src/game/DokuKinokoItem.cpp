@@ -162,7 +162,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
-            self->subStep = 1;
+            self->subStep = ITEM_STEP_RUN;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;

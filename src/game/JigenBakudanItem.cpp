@@ -248,6 +248,11 @@ static inline void Recover(ItemObject *item, int reaction)
     Item_React(item, reaction);
 }
 
+/* The bomb's step after ITEM_STEP_THROWN: it hit a kart and rides it. */
+enum JigenStep {
+    JIGEN_ON_KART = 3
+};
+
 void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
@@ -333,7 +338,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         case ITEMCOLL_HELD:
             if (collision == ITEMCOLL_HELD) RaceVoice_OnItemHeld(context->driver, ItemTracker_GetTargetKart(item));
             Item_HitOffKeepTarget(item, &context->target);
-            if (collision == ITEMCOLL_HIT) { Item_SetStep(item, 3); return; }
+            if (collision == ITEMCOLL_HIT) { Item_SetStep(item, JIGEN_ON_KART); return; }
             if (collision == ITEMCOLL_BLOCKED) { Recover(item, ITEM_REACT_BLOCKED); return; }
             Recover(item, ITEM_REACT_TETHER);
             return;
@@ -373,7 +378,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
         }
         break;
     }
-    case 3: {
+    case JIGEN_ON_KART: {
         /* Copied whole (132 bytes) before the subphase dispatch. */
         Vec radii[11] = {
             { 0.0f, 2.5f, 0.0f },
@@ -413,7 +418,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             ++item->subStep;
             item->mode = 0;
         }
-        case 1: {
+        case ITEM_STEP_RUN: {
             switch (item->kind) {
             case ITEM_JIGEN_BAKUDAN_SMALL: Item_EaseScale(item, 0.7f * context->target->GetItemSizeFactor()); break;
             case ITEM_JIGEN_BAKUDAN_BIG: Item_EaseScale(item, 0.7f * context->target->GetItemSizeFactor()); break;
