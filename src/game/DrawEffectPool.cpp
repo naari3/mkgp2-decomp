@@ -26,11 +26,11 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     DrawEffect_Cb_Feather_Tick,
     DrawEffect_Cb_Smoke_Spawner,
     DrawEffect_Cb_Smoke_Spawner,
-    CharaPop12_SpawnAll,
+    CharaPop_SpawnParts,
     ToonSmoke_SpawnAll,
     VfxBannerSequence_Tick,
-    VfxSpritePopup_TickType1,
-    VfxSpritePopup_TickType0,
+    DrawEffect_FadeToBlackA_Tick,
+    DrawEffect_FadeToBlackB_Tick,
     0
 };
 #include "game/types/VfxSlot.h"

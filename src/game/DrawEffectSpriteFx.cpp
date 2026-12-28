@@ -129,7 +129,7 @@ void ToonSmoke_Update(DrawEffect *e);
  * first static object of .rodata (the speed table) with addi+lwzx. The pop
  * number is the effect's variant and its countdown timers[0].
  */
-void CharaPop12_Update(ItemObject *self);
+void CharaPop_Part_Update(ItemObject *self);
 /*
  * PompInkDrip @ 0x800B1670..0x800B1C88.
  *
@@ -1543,11 +1543,12 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* CharaPop12_Update (0x800B1014): one part (joint +0x10 of 14) of the
- * character "pop" model (sprite 0x9A) flying off: the other joints are
+/* CharaPop_Part_Update (0x800B1014): one of the twelve parts of the
+ * character "pop" model (sprite 0x9A, joints g_charaPopJointNames) flying
+ * off: the other joints are
  * hidden, the part keeps its offset from the model origin and is flung
  * outward with a spin for 55 frames. */
-void CharaPop12_Update(ItemObject *self) {
+void CharaPop_Part_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -1602,14 +1603,15 @@ void CharaPop12_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-void CharaPop12_SpawnAll(DrawEffect *effect) {
+/* Effect type 12: breaks the pop model into its twelve parts. */
+void CharaPop_SpawnParts(DrawEffect *effect) {
     int i;
 
     for (i = 0; i < 12; i++) {
-        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop12_Update);
+        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop_Part_Update);
         if (obj != 0) {
             obj->variant = i;
-            CharaPop12_Update(obj);
+            CharaPop_Part_Update(obj);
         }
     }
     effect->Free();
@@ -1791,7 +1793,9 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
     }
 }
 
-extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
+/* Effect types 15 and 16 (g_drawEffectTypeCallbacks): two identical fades
+ * of the whole screen to black over 22 frames. */
+extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
  switch(p->state) {
  case DRAWEFFECT_STATE_SETUP: {
      ResCtrl r;
@@ -1832,7 +1836,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  }
 }
 
-extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
+extern "C" void DrawEffect_FadeToBlackB_Tick(DrawEffect *p) {
  switch(p->state) {
  case DRAWEFFECT_STATE_SETUP: {
      ResCtrl r;
