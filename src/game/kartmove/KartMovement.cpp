@@ -626,7 +626,11 @@ void KartMovement::CollisionUpdate() {
                  * afterwards (docs/regalloc_patterns.md section 112).
                  * natural: unknown; some unused value computed from the old velocity.
                  * 12-25: reading the coefficients through a pointer advanced by hand
-                 * does not load them early (58 lines). */
+                 * does not load them early (58 lines).
+                 * 12-28: a quotient stored in one of the function's own variables
+                 * that is written again later (dot, height, speed, yawChange, len,
+                 * angle, c) or tested by an empty `if` is removed by the frontend
+                 * like an unused one (29 lines). */
 #ifdef __MWERKS__
                 float slope = __fabsf(vx / vz);
 #endif
