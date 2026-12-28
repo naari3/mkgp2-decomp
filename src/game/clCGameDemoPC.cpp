@@ -22,6 +22,8 @@ const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
 }
 
+/* Loads the challenge map with its camera, the challenge object and the
+ * player's kart on the map's player joint. */
 clCGameDemoPC::clCGameDemoPC() {
     first = 1;
     time = 0.0f;
@@ -60,6 +62,9 @@ clCGameDemoPC::~clCGameDemoPC() {
     DemoScene_ReleaseManagers();
 }
 
+/* One frame: the map, camera and object at frame `time`, the kart on the
+ * joint, hopping at frame 150 and landing at 190. Returns 15 after 300
+ * frames or when INPUT_CANCEL skips the demo, -2 otherwise. */
 int clCGameDemoPC::Update() {
     if (first) {
         first = 0;
@@ -112,7 +117,7 @@ int clCGameDemoPC::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         return 0xF;
     }
     return -2;

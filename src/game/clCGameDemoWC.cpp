@@ -2,7 +2,7 @@
  * The kart rides the demo map's player joint for 270 frames among the
  * cherry blossoms (clWCBlossom), playing the hand poses of
  * g_demoWCEventActions at g_demoWCEventFrames (0: hands down, 1 and 2: the
- * two wall-hit animations); cabinet button 0x400 skips it. This unit also
+ * two wall-hit animations); INPUT_CANCEL skips it. This unit also
  * emits the weak copy of clACamera's destructor. */
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
@@ -23,6 +23,8 @@ float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
 int g_demoWCEventActions[6] = {0,2,0,1,2,0};
 void clCGameDemo::Draw() {}
 int clCGameDemo::Update() {}
+/* Loads the challenge map with its camera, the blossoms and the player's
+ * kart on the map's player joint. */
 clCGameDemoWC::clCGameDemoWC() {
     first = 1;
     frame = 0.0f;
@@ -51,6 +53,9 @@ inline void clACamera::SetSceneFrame(float frame) {
     DemoScene_SeekCamera(this, frame);
 }
 
+/* One frame: the map, camera and blossoms at frame `time`, the kart on the
+ * joint with the hand pose due at this frame. Returns 15 after 270 frames
+ * or when INPUT_CANCEL skips the demo, -2 otherwise. */
 int clCGameDemoWC::Update() {
     Vec previous, current, delta, eye, target;
     float distance;
@@ -96,7 +101,7 @@ int clCGameDemoWC::Update() {
     this->scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 15 : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 15 : -2;
 }
 
 void clCGameDemoWC::Draw() {

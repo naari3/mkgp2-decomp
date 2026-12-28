@@ -123,7 +123,7 @@ clCGameDemoKP::~clCGameDemoKP() {
  * 90-105) and the wind sphere under Bowser (to 80), fades the winds out at
  * 120-125 (its time test is always true), scrolls the lava and turns the
  * sky, and drives the kart along the scene's player joint; 0xF at the end
- * or on button bit 0x400, else -2. */
+ * or on INPUT_CANCEL, else -2. */
 int clCGameDemoKP::Update() {
     if (first) {
         first = 0;
@@ -235,7 +235,7 @@ int clCGameDemoKP::Update() {
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
     vfx->Update();
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         return 0xF;
     }
     return -2;

@@ -1,7 +1,7 @@
 /* 0x80124F2C..0x80125948: clCGameDemoDK, the DK STAGE challenge demo (260
  * frames): the kart, holding the 10-ton hammer, uses it at frame 100, and a
  * green hit flash goes off at each Noko Noko shell on the frames in
- * sShellHitFrames. Button bit 0x400 skips it. */
+ * sShellHitFrames. INPUT_CANCEL skips it. */
 #include "game/GameIds.h"
 #include "game/DemoKartScene.h"
 #include "game/types/InputManager.h"
@@ -68,7 +68,7 @@ clCGameDemoDK::~clCGameDemoDK() {
 /* One frame: plays scene, camera and shells at the frame, drives the kart
  * along the scene's player joint (steering from its turn), uses the hammer
  * at frame 100, flashes the shell hits; 0xF at the end or on button bit
- * 0x400, else -2. */
+ * INPUT_CANCEL, else -2. */
 int clCGameDemoDK::Update() {
     if (first) {
         first = 0;
@@ -130,7 +130,7 @@ int clCGameDemoDK::Update() {
     scene->GetInterest(&target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         return 0xF;
     }
     return -2;
