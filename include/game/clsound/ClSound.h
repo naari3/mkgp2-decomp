@@ -53,6 +53,8 @@ unsigned char clStream_IsPlaying(unsigned int id);
 
 /* Volume settings. */
 unsigned char ClSound_GetBgmVolume(void);
+/* The stream volume for a card VOLUME setting 0..4 (0, 0x50, 0x5F, 0x73,
+ * 0x7F); forcedId < 0 takes the inserted card's, 0x5F without a card. */
 unsigned char ClSound_CardVolumeLevel(int forcedId);
 void ClSound_SetGameVolume(unsigned char volume);
 void ClSound_SetAttractMode(unsigned char on);
