@@ -129,9 +129,9 @@ clDNFlash::clDNFlash(HSD_JObj *) {
             points[area][counts[area]].used = 0;
             counts[area]++;
         }
-        next = JObjNext(jobj);
+        next = HSD_JObjGetNext(jobj);
         if (next == 0) {
-            next = JObjChild(jobj);
+            next = HSD_JObjGetChild(jobj);
         }
     }
     delete path;

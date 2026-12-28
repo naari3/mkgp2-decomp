@@ -107,7 +107,7 @@ void __assert(char *, int, char *);
 #include "game/Cull_SphereInFrustum.h"
 #include "sysdolphin/baselib/jobj.h"
 }
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 static inline void Check(HSD_JObj *j, int line) {
     if (!j) {
         __assert("jobj.h", line, "jobj");
@@ -147,9 +147,9 @@ void clKPThunder::Draw() {
     for (int i = 0; i < 5; i++) {
         CourseSpark *spark = &this->sparks[i];
         if (spark->active) {
-            HSD_JObj *j = JObjChild(this->root);
+            HSD_JObj *j = HSD_JObjGetChild(this->root);
             for (int n = 0; n < spark->index; n++) {
-                j = JObjNext(j);
+                j = HSD_JObjGetNext(j);
             }
             Check(j, 0x3E4);
             float pos[3];

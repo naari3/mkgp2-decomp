@@ -9,7 +9,7 @@
  * emits the class name, RTTI, base list and vtable.
  */
 #include "game/types/clMapEffectParts.h"
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 #include "game/types/HSD_JObj.h"
 
 extern "C" {
@@ -49,7 +49,7 @@ void clRBSatellite::Update() {
     if (angle >= 6.2831855f) {
         angle -= 6.2831855f;
     }
-    for (j = JObjChild(root); j != 0; j = JObjNext(j)) {
+    for (j = HSD_JObjGetChild(root); j != 0; j = HSD_JObjGetNext(j)) {
         HSD_JObjSetRotationY(j, angle);
     }
 }

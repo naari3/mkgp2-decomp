@@ -6,7 +6,7 @@
  * address order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/DemoKartScene.h"
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clPCGrass.h"
@@ -121,7 +121,7 @@ void clPCGrass::Update() {
         if (models[i]) {
             n = 0;
             root = models[i]->GetRootJObj();
-            for (j = JObjChild(root); j; j = JObjNext(j)) {
+            for (j = HSD_JObjGetChild(root); j; j = HSD_JObjGetNext(j)) {
                 if (n & 1) {
                     HSD_JObjSetScaleY(j, odd);
                 } else {

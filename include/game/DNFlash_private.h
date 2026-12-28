@@ -93,6 +93,6 @@ static inline void GetTranslation(HSD_JObj *jobj, Vec *out) {
     *out = jobj->translate;
 }
 
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 
 #endif

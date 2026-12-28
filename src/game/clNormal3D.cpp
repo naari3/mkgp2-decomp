@@ -53,29 +53,9 @@ extern "C" {
 extern unsigned int HSD_JObjGetFlags(HSD_JObj *);
 HSD_TObj *HSD_TObjGetNext(HSD_TObj *tobj); /* tobj.h does not declare it */
 #include "game/types/mtx_fns.h"
-HSD_JObj *JObj_GetNext(HSD_JObj *jobj);
-HSD_JObj *JObj_GetChild(HSD_JObj *jobj);
-HSD_DObj *DObj_GetNext(HSD_DObj *dobj);
 
-#include "game/JObjTree.h"
-
-
-static inline HSD_DObj *dobj_next(HSD_DObj *dobj) {
-    HSD_DObj *n;
-    if (dobj != 0) {
-        n = dobj->next;
-    } else {
-        n = 0;
-    }
-    return n;
-}
-
-static inline HSD_MObj *dobj_mobj(HSD_DObj *dobj) {
-    if (dobj != 0) {
-        return dobj->mobj;
-    }
-    return 0;
-}
+#include "game/JObjNav.h"
+#include "game/DObjNav.h"
 
 
 void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
@@ -88,8 +68,8 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
         HSD_DObj *dobj = HSD_JObjGetDObj(jobj);
 
         PSMTXTrans(m, x, y, 0.0f);
-        for (; dobj != 0; dobj = dobj_next(dobj)) {
-            HSD_MObj *mobj = dobj_mobj(dobj);
+        for (; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+            HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
             if (mobj != 0) {
                 HSD_TObj *tobj;
                 for (tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
@@ -99,11 +79,11 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
                 }
             }
         }
-        if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
-            TranslateAndMul(x, y, JObjChild(jobj));
+        if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && HSD_JObjGetChild(jobj) != 0) {
+            TranslateAndMul(x, y, HSD_JObjGetChild(jobj));
         }
-        if (JObjNext(jobj) != 0) {
-            TranslateAndMul(x, y, JObjNext(jobj));
+        if (HSD_JObjGetNext(jobj) != 0) {
+            TranslateAndMul(x, y, HSD_JObjGetNext(jobj));
         }
     } else {
         int i;
@@ -112,8 +92,8 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
             HSD_DObj *dobj = HSD_JObjGetDObj(this->table[i]);
 
             PSMTXTrans(m, x, y, 0.0f);
-            for (; dobj != 0; dobj = dobj_next(dobj)) {
-                HSD_MObj *mobj = dobj_mobj(dobj);
+            for (; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+                HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
                 if (mobj != 0) {
                     HSD_TObj *tobj;
                     for (tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
@@ -128,43 +108,6 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
 }
 
 
-/* Third level: the target calls the out-of-line accessors here. */
-static inline void SetFlags_L3(clNormal3D *self, unsigned int flags, HSD_JObj *jobj)
-{
-    HSD_DObj *dobj;
-
-    if (jobj == 0) {
-        jobj = self->root;
-    }
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObj_GetNext(dobj)) {
-        dobj->mobj->rendermode |= flags;
-    }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObj_GetChild(jobj) != 0) {
-        self->SetFlags(flags, JObj_GetChild(jobj));
-    }
-    if (JObj_GetNext(jobj) != 0) {
-        self->SetFlags(flags, JObj_GetNext(jobj));
-    }
-}
-
-static inline void SetFlags_L2(clNormal3D *self, unsigned int flags, HSD_JObj *jobj)
-{
-    HSD_DObj *dobj;
-
-    if (jobj == 0) {
-        jobj = self->root;
-    }
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = dobj_next(dobj)) {
-        dobj->mobj->rendermode |= flags;
-    }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
-        SetFlags_L3(self, flags, JObj_GetChild(jobj));
-    }
-    if (JObjNext(jobj) != 0) {
-        SetFlags_L3(self, flags, JObj_GetNext(jobj));
-    }
-}
-
 void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
 {
     HSD_DObj *dobj;
@@ -172,18 +115,16 @@ void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
     if (jobj == 0) {
         jobj = this->root;
     }
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = dobj_next(dobj)) {
+    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         dobj->mobj->rendermode |= flags;
     }
-    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObjChild(jobj) != 0) {
-        SetFlags_L2(this, flags, JObjChild(jobj));
+    if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && HSD_JObjGetChild(jobj) != 0) {
+        SetFlags(flags, HSD_JObjGetChild(jobj));
     }
-    if (JObjNext(jobj) != 0) {
-        SetFlags_L2(this, flags, JObjNext(jobj));
+    if (HSD_JObjGetNext(jobj) != 0) {
+        SetFlags(flags, HSD_JObjGetNext(jobj));
     }
 }
-
-
 
 
 void clNormal3D::SetColorRGBA(HSD_JObj *model, float r, float g, float b, float a)
@@ -213,7 +154,6 @@ void clNormal3D::SetColorAlphaOnly(float a, HSD_JObj *model)
         MJObj_SetColorRGBA_Float((struct MJObj *)model, 1.0f, 1.0f, 1.0f, a);
     }
 }
-
 
 
 #include "game/JObjInline.h"
@@ -538,7 +478,6 @@ void clNormal3D::SetEnabled(unsigned char value)
 {
     this->enabled = value;
 }
-
 
 
 int clNormal3D::GetJObjPositionVec(Vec *position)
@@ -1058,8 +997,6 @@ HSD_JObj *clNormal3D::GetRootJObj()
 
 /* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
  * source binding, JObj display, and the per-frame matrix drive (timed). */
-
-
 
 
 static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)

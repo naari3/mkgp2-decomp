@@ -78,14 +78,14 @@ game/Scene3D.cpp:
 game/clNormal3D.cpp:
 	extab       start:0x80005950 end:0x80005BC0
 	extabindex  start:0x8001F604 end:0x8001F814
-	.text       start:0x80030D24 end:0x80034A3C
+	.text       start:0x80030D24 end:0x80034A84
 	.rodata     start:0x802E9780 end:0x802E9800
 	.sdata2     start:0x806D2340 end:0x806D2380
 
 game/clRom.cpp:
 	extab       start:0x80005BC0 end:0x80005C18
 	extabindex  start:0x8001F814 end:0x8001F880
-	.text       start:0x80034A3C end:0x80035220
+	.text       start:0x80034A84 end:0x80035220
 	.rodata     start:0x802E9800 end:0x802E9828
 	.sbss       start:0x806D0FE0 end:0x806D0FF8
 

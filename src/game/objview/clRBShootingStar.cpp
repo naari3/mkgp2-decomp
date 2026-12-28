@@ -7,7 +7,7 @@
  * 30. */
 #include "game/objview/part_render_private.h"
 #include "game/types/clCamera.h"
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 #include "game/miyazakishare/DListUtil.h"
 extern "C" {
 #include "game/clNormal3D.h"
@@ -49,7 +49,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     HSD_JObj *joint = root->ResolveJointByName("RB_road_rb_star_joint");
     count = 0;
     HSD_JObj *j;
-    for (j = JObjChild(joint); j; j = JObjNext(j)) {
+    for (j = HSD_JObjGetChild(joint); j; j = HSD_JObjGetNext(j)) {
         count++;
     }
     if (count == 0) {
@@ -60,7 +60,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = new ShootingStar[count];
     int i;
-    for (i = 0, j = JObjChild(joint); i < count && j; i++, j = JObjNext(j)) {
+    for (i = 0, j = HSD_JObjGetChild(joint); i < count && j; i++, j = HSD_JObjGetNext(j)) {
         matrices[i].age = -1.0f;
         matrices[i].joint = j;
     }

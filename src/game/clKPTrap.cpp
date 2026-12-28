@@ -56,7 +56,7 @@ extern "C" {
 #include "game/KartItem.h"
 #include "game/clPlaneHitManager.h"
 }
-#include "game/JObjTree.h"
+#include "game/JObjNav.h"
 
 
 #include "game/JObjMtxDirty.h"
@@ -262,7 +262,7 @@ void clKPTrap::Draw() {
         e = &entries[i];
 
         if (e->state >= GROW_GROWING) {
-            for (jobj = JObjChild(e->jobj); jobj != 0; jobj = JObjNext(jobj)) {
+            for (jobj = HSD_JObjGetChild(e->jobj); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
                 HSD_JObjSetScaleY(jobj, e->scale);
             }
             HSD_JObjDispAll(e->jobj, 0, 7, 0);
