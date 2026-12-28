@@ -96,7 +96,7 @@ struct MenuItem g_gameSettingItems[29] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_gameSettingItemsB[31] = {
+struct MenuItem g_gameSettingItemsEngA[31] = {
     {3, 1, "              GAME OPTIONS      "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "              LINK :            "},
@@ -129,7 +129,7 @@ struct MenuItem g_gameSettingItemsB[31] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct MenuItem g_gameSettingItemsA[27] = {
+struct MenuItem g_gameSettingItemsEng[27] = {
     {3, 1, "              GAME OPTIONS      "},
     {3, 2, "           [DEFAULT IN      ]   "},
     {3, 4, "              LINK :            "},
@@ -1582,7 +1582,7 @@ int GameSetting_Page_EngA(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         joined = PcbSync_CountJoinedPcbs();
-        TestPage_DrawItems(self, g_gameSettingItemsB, self->cursor + 3);
+        TestPage_DrawItems(self, g_gameSettingItemsEngA, self->cursor + 3);
         if (self->text != 0) {
             DrawText(self->text, 0x16c, 0x30, 2, 1.0f, "GREEN");
             if (joined <= 1) {
@@ -1735,7 +1735,7 @@ int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         joined = PcbSync_CountJoinedPcbs();
-        TestPage_DrawItems(self, g_gameSettingItemsA, self->cursor + 3);
+        TestPage_DrawItems(self, g_gameSettingItemsEng, self->cursor + 3);
         if (self->text != 0) {
             DrawText(self->text, 0x16c, 0x30, 2, 1.0f, "GREEN");
             if (joined <= 1) {
