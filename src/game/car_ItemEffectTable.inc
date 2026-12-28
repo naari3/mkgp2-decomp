@@ -158,7 +158,7 @@ static inline int RemapItem(int itemId, ItemObject *itemObj) {
     return itemId;
 }
 static inline int FindIgnored(int id) {
-    static const int kIgnored[1] = {62};
+    static const int kIgnored[1] = {ITEM_BLACK_KOURA};
     const int *p = &kIgnored[1];
     int n = 1;
     while (p--, n-- > 0) {
