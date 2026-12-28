@@ -52,8 +52,6 @@
     "...rodata.0": "lbl_803285C0"
   },
   "src/game/clEzNamCam2.cpp": {
-    "__dt__17NamCamScaleHolderFv": "__dt__Q23std26auto_ptr<14clFloatCounter>Fv",
-    "__dt__16NamCamListHolderFv": "__dt__Q23std27auto_ptr<15clMnTaskManager>Fv",
     "__nwa__10NamCamTextFUl": "__nwa__FUl",
     "__dla__10NamCamTextFPv": "__dla__FPv",
     "__ct__10NamCamTextFv": "__ct__11TextManagerFv",

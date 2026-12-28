@@ -6490,15 +6490,11 @@ Other holders checked the same day (each was a struct with `T *p` and
   CoinWindowHolder (the last two hold a FlowPanel; its destructor's home is
   still named `__dt__15Own<9FlowPanel>Fv` in clFlowCard, reached through a
   key in each unit's block).
-- NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
-  NamCamListHolder) compile to the same code as auto_ptr but the unit's
-  weak destructors change order. Target: ~SessionHolder, ~BufferOwner,
-  ~ImageOwner, ~ByteHolder, ~auto_ptr<clFloatCounter>,
-  ~auto_ptr<FlowSceneList>. With auto_ptr for Scale and List only, the two
-  auto_ptr destructors come first; with Session as auto_ptr too, all three
-  come first. So either the session holder is not auto_ptr, or BufferOwner,
-  ImageOwner and ByteHolder are templates of the same header as well. Left
-  as they are.
+- clEzNamCam2's six (session, image, buffers, two one-byte owners, counter,
+  task list) are std::auto_ptr since 2026-12-28. Changing three of them had
+  put the destructors in two groups; with all six in `<memory>` they come out
+  in the target's order. The extra null check of the one-byte owner's
+  destructor means that what it owns has an empty destructor of its own.
 - AIOwn (clCarObject, clEnemyThink) became `std::auto_ptr` on 2026-12-28,
   see "clCarObject's owners as std::auto_ptr" at the end of this file.
 - C7Owner (CarBodyDamage.cpp, `-sym on`): with auto_ptr the four destructors
@@ -14494,8 +14490,6 @@ for a header switch that hides the inline destructor from some units.
   clPlayerPlate's constructor, whose two calls with `params[screen][0/1]`
   take other registers (about 45 forms tried; with `const short` parameters it
   is clFlow, clFlowChara, clFlowCup and three more that differ).
-- clEzNamCam2's owners are not std::auto_ptr; the reason is at
-  `NamCamByteHolder` in game/NamCamFlow_private.h.
 - A statement `x = f(...)` whose target goes through auto_ptr's `operator->`
   evaluates in another order than through a plain pointer. Take the value into
   a local first: `float markX = ...; reverseMark->sprite->x = markX;`.
@@ -15363,3 +15357,8 @@ old class is still there (identical code), then the type, then the symbols.
 - Weak destructors in the wrong order under `-sym on`: look for an empty
   destructor written out in one of the owned classes and take it out, before
   giving up on std::auto_ptr.
+- A local filled from `get()` is merged with get()'s temporary, so its place in
+  the declarations has no effect. If the target only comes out with the local
+  numbered by its declaration, a cast on the `get()` keeps the two apart
+  (ItemEffectTable's constructor, clEzNamCam2::Update). It is a last resort:
+  try accessors and expanded helpers first.

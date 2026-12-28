@@ -63,7 +63,7 @@ inline void clEzNamCam2::CopyCapture() {
         int height = g_backupData.panel.namCamOffsetY;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
-            capture.p->buffers.p->pixels, 320, 240, 6,
+            capture->buffers->pixels, 320, 240, 6,
             (unsigned short)((int)lbl_806DA5B4 - width),
             (unsigned short)((int)lbl_806DA5B8 - height),
             (unsigned short)((int)lbl_806DA5BC - width),
@@ -103,7 +103,7 @@ void NamCamImage::Draw() {
     g_namCamTexCoords[2] = u1; g_namCamTexCoords[3] = v0;
     g_namCamTexCoords[4] = u1; g_namCamTexCoords[5] = v1;
     g_namCamTexCoords[6] = u0; g_namCamTexCoords[7] = v1;
-    ((GXStateSaver *)display.p)->Save();
+    ((GXStateSaver *)display.get())->Save();
     OverlayView_Setup(0);
     GXSetZCompLoc(GX_FALSE);
     GXSetZMode(GX_FALSE, GX_ALWAYS, GX_TRUE);
@@ -133,7 +133,7 @@ void NamCamImage::Draw() {
     NamCamPosition(xLeft, halfHeight + y); NamCamTexCoord(3);
     GXSetZCompLoc(GX_TRUE);
     GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
-    ((GXStateSaver *)display.p)->Restore();
+    ((GXStateSaver *)display.get())->Restore();
 }
 
 clEzNamCamCount::~clEzNamCamCount() {}
@@ -143,17 +143,17 @@ void clEzNamCamCount::Update() {
     rc.resId = digit + RES_NAMCAM_DIGIT_0;
     rc.Show(x, y, lbl_806DA590);
     rc.SetColor(0xFFFFFF00 | (unsigned char)fade->Value());
-    rc.SetScale(scale.p->Value());
+    rc.SetScale(scale->Value());
     rc.DrawOnce(layer);
     if (timer == 15)
-        scale.p->Set(lbl_806DA5C8, lbl_806DA590, 5);
+        scale->Set(lbl_806DA5C8, lbl_806DA590, 5);
     else if (timer == 40)
-        scale.p->Set(lbl_806DA590, lbl_806DA5D8, 5);
+        scale->Set(lbl_806DA590, lbl_806DA5D8, 5);
     else if (timer == 45)
-        scale.p->Set(lbl_806DA5D8, lbl_806DA5DC, 15);
+        scale->Set(lbl_806DA5D8, lbl_806DA5DC, 15);
     if (timer == 45) fade->Set(255, 0, 15);
     fade->Step();
-    scale.p->Step();
+    scale->Step();
     timer++;
     if (timer > 60) finishState = 1;
 }
@@ -216,7 +216,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
 #include "src/game/NamCamFlow_mntask.inc"
 
 clEzNamCam2::~clEzNamCam2() {
-    list.p->KillAll();
+    list->KillAll();
     /* Normal array destruction uses the global array-delete runtime. */
     ::delete[] text;
     ReleaseResource(RES_NAMCAM_BG_TALL);
@@ -296,15 +296,15 @@ void clEzNamCam2::TickCountdown() {
     id = 6;
     do {
         if (timer == time) {
-            list.p->AddCountdown(id, number);
-            clMnTaskInterface *task = list.p->Find(id);
+            list->AddCountdown(id, number);
+            clMnTaskInterface *task = list->Find(id);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
                 counter->x = lbl_806DA5CC;
                 counter->y = lbl_806DA5D0;
             }
-            list.p->AddCountdown(id + 1, number);
-            task = list.p->Find(id + 1);
+            list->AddCountdown(id + 1, number);
+            task = list->Find(id + 1);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
                 counter->x = lbl_806DA5D4;
@@ -361,7 +361,7 @@ void clEzNamCam2::TickCountdown() {
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);
     bool finish = false;
-    if (capture.p->ready && timer <= g_namCamSkipTime && input->IsPressed(INPUT_ITEM))
+    if (capture->ready && timer <= g_namCamSkipTime && input->IsPressed(INPUT_ITEM))
         finish = true;
     if (timer <= 0) finish = true;
     if (finish) {
@@ -369,7 +369,7 @@ void clEzNamCam2::TickCountdown() {
         fade->Set(255, 0, 8);
         color = 0xFFFFFF00;
         UiSE_NamCamDone();
-        list.p->KillAll();
+        list->KillAll();
     }
 }
 
@@ -498,7 +498,9 @@ void clEzNamCam2::Update() {
     DrawLabels();
     DrawPrompt();
     if (state >= clEzNamCam2::STATE_FADE_IN && state <= clEzNamCam2::STATE_FLASH) {
-        capture = this->capture.p;
+        /* The casts here and at `buffer` keep these two locals apart from get()'s
+         * own temporaries; without them the registers differ. */
+        capture = (NamCamSession *)this->capture.get();
         static int loadDelay = 0; /* frames to wait before the next capture is loaded */
         if (loadDelay > 0) --loadDelay;
         if (loadDelay <= 0) {
@@ -506,12 +508,12 @@ void clEzNamCam2::Update() {
             unsigned char descriptor[12];
             if (NamCam_PollImage(&handle, 0) == 1) {
                 if (NamCam_LoadImage(handle, capture->pixels, descriptor) == 1) {
-                    source = capture->buffers.p;
+                    source = capture->buffers.get();
                     sourcePixels = capture->pixels;
                     memcpy(source->descriptor, descriptor, 12);
                     memcpy(source->pixels, sourcePixels, source->size);
-                    buffer = capture->buffers.p;
-                    image = capture->image.p;
+                    buffer = (NamCamBuffers *)capture->buffers.get();
+                    image = capture->image.get();
                     pixels = buffer->pixels;
                     unsigned short *size = (unsigned short *)buffer->descriptor;
                     DCFlushRange(pixels, GXGetTexBufferSize(size[2], size[3], GX_TF_RGBA8, GX_FALSE, 0));
@@ -526,7 +528,7 @@ void clEzNamCam2::Update() {
             loadDelay = 0;
         }
     }
-    list.p->Update();
+    list->Update();
     ResCtrl overlay;
     unsigned int color = this->color | (unsigned char)fade->Value();
     overlay.Clear();
@@ -540,13 +542,13 @@ void clEzNamCam2::Update() {
 void clEzNamCam2::Draw() {
     if (!done) {
         SpriteHandle_DrawSingleLayer(0);
-        if (camera == 1) capture.p->image.p->Draw();
+        if (camera == 1) capture->image->Draw();
         SpriteHandle_DrawAllLayersThunk2();
     }
 }
 
 NamCamImage::NamCamImage() : ready(0),
-    display((unsigned char *)new GXStateSaver), scratch(new unsigned char) {}
+    display((NamCamByte *)new GXStateSaver), scratch(new NamCamByte) {}
 
 NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
     pixels = new char[size];
