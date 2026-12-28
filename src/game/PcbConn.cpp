@@ -30,6 +30,9 @@ TCPConn::~TCPConn()
     Close();
 }
 
+/* Sets up a connection to cabinet `channel` once: an accepted socket
+ * (socket >= 0, ACTIVE) or none yet (OPEN, to connect to port 5000 + 8 at
+ * the cabinet's address); mode is TCPCONN_SEND or receive. */
 void TCPConn::Init(int channel, int socket, int mode)
 {
     if (active == 1) {
@@ -61,6 +64,10 @@ void TCPConn::Init(int channel, int socket, int mode)
     address.addr = PcbIdToIp_GetCached(this->channel);
 }
 
+/* Closes the socket (a failed close is tried again on the next calls, 4
+ * tries in all), moves to the next lower port (5008 down to 5000, then
+ * round again) and waits 5 polls before connecting again; the 16th close
+ * gives up (PCBCONN_OVER). */
 inline void TCPConn::CloseSocket()
 {
     int result;
@@ -165,6 +172,9 @@ int TCPConn::RecycleIfOver()
     return 1;
 }
 
+/* Appends a message (a 4-byte header: type, size with the header, then
+ * length bytes) to the send buffer. 0 on a receive connection or when the
+ * buffer has no room. */
 int TCPConn::EnqueueMessage(unsigned short type, unsigned short length, const void* source)
 {
     unsigned short total;
@@ -301,6 +311,9 @@ static inline unsigned char TCPConn_SelectReady(int socket, int write)
 
 static inline unsigned char TCPConn_Writable(int socket) { return TCPConn_SelectReady(socket, 1); }
 
+/* Sends the buffered messages when the socket is writable and the last
+ * send is done; a frame with no message sends an empty one (type 0xFFFF).
+ * 1 when a send was started. */
 int TCPConn::PollSend()
 {
     unsigned short *header;
