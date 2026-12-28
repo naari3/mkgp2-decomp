@@ -62,9 +62,9 @@ SuikaBallObj::~SuikaBallObj() {
 }
 extern "C" {
 /* One frame of the watermelon ball. A kart (when given) that touches it
- * pushes it out and bounces it; struck with the middle of its front the
- * ball is kicked straight ahead (twice the kart's speed), off-centre at up
- * to 45 degrees (1.5 times), and grazed with a side it only spins. Then: at
+ * pushes it out and bounces it; hit near the kart's centre line the ball
+ * is kicked along the kart's heading (twice its speed), a little off it at
+ * up to 45 degrees (1.5 times), and further out it only spins. Then: at
  * most speed 10, moved, stopped at walls (four probes around it, bounced),
  * kept on the ground (bounced), rolled, and slowed by goal, ground or air
  * drag; gravity. */
