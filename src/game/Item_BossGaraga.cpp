@@ -91,7 +91,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             sub->u14.t = 0.0f;
-            sub->fx = DrawEffect_SpawnDirect(Effect_SeC2_PositionalUpdate);
+            sub->fx = DrawEffect_SpawnDirect(Effect_BossGaraga_Update);
             sub->u18.animSpeed = 0.0f;
             Vec3_Copy(&sub->anchor, &self->position);
             Mtx44_GetTranslation_RowMajor(&t, sub->target->GetKartRootMtx());
@@ -183,9 +183,9 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
             Mtx44_Translate(m, m, self->position);
             if (self->sprite.animated != 0) {
-                Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, sub->u18.animSpeed);
+                Effect_BossGaraga_FollowItem(sub->fx, m, sub->u18.animSpeed);
             } else {
-                Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, 0.0f);
+                Effect_BossGaraga_FollowItem(sub->fx, m, 0.0f);
             }
         }
         break;

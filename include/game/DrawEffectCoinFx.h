@@ -26,10 +26,10 @@ extern "C" {
 void Effect_TwoChild_Res35_36_FollowItem(struct DrawEffect *effect, float matrix[4][4], float alpha);
 void Effect_BindRes31or34_FollowItem(struct DrawEffect *effect, Vec position, float scale, float alpha);
 void Effect_BindRes31or34_Init(struct DrawEffect *effect);
-void Effect_BindRes5Aor5B_AnimSpeed(struct DrawEffect *effect, float matrix[4][4], float phase);
+void Effect_BossGaraga_FollowItem(struct DrawEffect *effect, float matrix[4][4], float phase);
 void Effect_FourSpark_Res65_68_Update(struct DrawEffect *effect);
 void Effect_KartTrailRes3A_Update(struct DrawEffect *effect);
-void Effect_SeC2_PositionalUpdate(struct DrawEffect *effect);
+void Effect_BossGaraga_Update(struct DrawEffect *effect);
 void Effect_SparkSprayCompound_Init(struct DrawEffect *effect);
 void Effect_SpinBurst_Update(struct DrawEffect *effect);
 void Effect_SparkSprayCompound_FollowItem(struct DrawEffect *effect, Vec position, float scale, float alpha);

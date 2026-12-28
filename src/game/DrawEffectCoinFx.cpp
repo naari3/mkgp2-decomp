@@ -386,7 +386,12 @@ void Effect_BindRes25_FollowItem(DrawEffect *effect, Vec position, float scale, 
     }
 }
 
-void Effect_SeC2_PositionalUpdate(DrawEffect *effect) {
+/* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps sound effect
+ * 0xC2 playing at its position until it is finished. The item calls
+ * Effect_BossGaraga_FollowItem each frame: model 0x5A held at a frame of
+ * the phase while it is below 1, then model 0x5B playing, on the item's
+ * matrix. */
+void Effect_BossGaraga_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.visible = 0;
@@ -414,7 +419,7 @@ void Effect_SeC2_PositionalUpdate(DrawEffect *effect) {
     }
 }
 
-void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, float matrix[4][4], float phase) {
+void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float phase) {
     if (effect) {
         if (phase < 1.0f) {
             if ((unsigned char)effect->slot.resource != 0x5A) {
