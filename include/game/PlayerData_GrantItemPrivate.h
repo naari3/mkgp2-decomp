@@ -7,10 +7,5 @@
  * TU owns the actual constant pool. */
 #include "game/types/UnlockRemap.h"
 #include "game/types/UnlockGrant.h"
-typedef struct UnlockCategory { const int *ids; int count; } UnlockCategory;
-typedef struct UnlockCategories {
-    int gold[3]; /* the three gold item ids */
-    UnlockCategory categories[7];
-} UnlockCategories;
 
 #endif
