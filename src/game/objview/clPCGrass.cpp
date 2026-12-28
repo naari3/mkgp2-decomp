@@ -1,5 +1,9 @@
-/* clPCGrass (0x8018D068..0x8018D64C): the PC course's grass. -inline deferred:
- * the functions are written in reverse address order. */
+/* clPCGrass (0x8018D068..0x8018D64C): the swaying grass of the Pac-Man cup's
+ * courses. The course variant and the round pick which of the five tufts
+ * (PCA_grass_a..e.dat) are loaded; Update stretches every other joint of
+ * each tuft up to 1.3 times its height in a 60-frame loop, the others in
+ * the opposite phase. -inline deferred: the functions are written in reverse
+ * address order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/DemoKartScene.h"
 #include "game/JObjTree.h"
