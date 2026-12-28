@@ -39,7 +39,7 @@ struct Waypoint;
 
 extern "C" {
 
-int Path_CountWaypointsAndSnapGround(struct Waypoint *list);
+int Path_CountWaypointsAndSnapGround(Waypoint *list);
 
 }
 

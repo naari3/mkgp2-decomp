@@ -11,8 +11,8 @@ struct DrawEffect;
 extern "C" {
 #endif
 
-void VfxLaugh_Tick(struct DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
-void VfxLaughInner_Tick(struct DrawEffect *self);
+void VfxLaugh_Tick(DrawEffect *self, Vec pos, unsigned char visible, float scale, float alpha);
+void VfxLaughInner_Tick(DrawEffect *self);
 
 #ifdef __cplusplus
 }

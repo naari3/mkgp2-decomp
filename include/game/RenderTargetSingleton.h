@@ -5,7 +5,7 @@
  * users' own declarations). */
 extern "C" {
 struct RenderTargetHolder;
-extern struct RenderTargetHolder *g_previewLight;
+extern RenderTargetHolder *g_previewLight;
 extern unsigned int g_previewLightRefCount;
 extern char g_renderTargetLightDesc[];
 }

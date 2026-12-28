@@ -8,8 +8,8 @@ extern "C" {
 
 struct KartDriver;
 struct ItemObject;
-void EffectActor_BindKartTargetPair(struct ItemObject *o, struct KartDriver *kart, struct KartDriver *target);
-void KartPair3ArmUpdate(struct ItemObject *self);
+void EffectActor_BindKartTargetPair(ItemObject *o, KartDriver *kart, KartDriver *target);
+void KartPair3ArmUpdate(ItemObject *self);
 
 }
 
@@ -18,21 +18,21 @@ void KartPair3ArmUpdate(struct ItemObject *self);
 
 extern "C" {
 
-void CarrotItemEffect_Update(struct ItemObject *self);
-void CelebPop17_SpawnAll(struct DrawEffect *parent);
-void CharaPop12_SpawnAll(struct DrawEffect *effect);
-void CourseInteractMover_Update(struct ItemObject *self);
-void DebrisArray_Update(struct DrawEffect *self);
-void KartAttachedSpin_Update(struct ItemObject *self);
-void KartBurstShard_SpawnSet(struct DrawEffect *self);
-void KartShellRibbon_Update(struct DrawEffect *self);
-void SpawnRisingTextAndBurst(struct DrawEffect *effect);
-void TripleBladeRing_FollowItem(struct DrawEffect *self, float itemMtx[3][4], float alpha);
-void TripleBladeRing_Update(struct DrawEffect *self);
-void TwinSpriteOverlay_Update(struct DrawEffect *self);
-void VfxBannerSequence_Tick(struct DrawEffect *self);
-void VfxSpritePopup_TickType0(struct DrawEffect *p);
-void VfxSpritePopup_TickType1(struct DrawEffect *p);
+void CarrotItemEffect_Update(ItemObject *self);
+void CelebPop17_SpawnAll(DrawEffect *parent);
+void CharaPop12_SpawnAll(DrawEffect *effect);
+void CourseInteractMover_Update(ItemObject *self);
+void DebrisArray_Update(DrawEffect *self);
+void KartAttachedSpin_Update(ItemObject *self);
+void KartBurstShard_SpawnSet(DrawEffect *self);
+void KartShellRibbon_Update(DrawEffect *self);
+void SpawnRisingTextAndBurst(DrawEffect *effect);
+void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);
+void TripleBladeRing_Update(DrawEffect *self);
+void TwinSpriteOverlay_Update(DrawEffect *self);
+void VfxBannerSequence_Tick(DrawEffect *self);
+void VfxSpritePopup_TickType0(DrawEffect *p);
+void VfxSpritePopup_TickType1(DrawEffect *p);
 
 }
 

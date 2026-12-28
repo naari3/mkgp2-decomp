@@ -11,7 +11,7 @@ extern "C" {
 int ItemAlias_DestToSource(int destId, signed char *foundOut);
 int ItemAlias_HitRemapLookup(int id);
 signed char ItemClass_GetCategory(int idx);
-void ItemObject_NullTick(struct ItemObject *self);
+void ItemObject_NullTick(ItemObject *self);
 
 int ItemAliasTable_LookupSlotIndex(int id);
 int ItemAlias_SourceToDest(int srcId);

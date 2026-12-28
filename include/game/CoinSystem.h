@@ -18,7 +18,7 @@ extern "C" {
 void CoinRows_DrawTimed();
 void CoinSystem_RespawnWaitingCoins();
 struct SpawnRow;
-int CoinSystem_Init(struct SpawnRow *table, int mode);
+int CoinSystem_Init(SpawnRow *table, int mode);
 void CoinSystem_Shutdown();
 void CoinSystem_TimedUpdate();
 
@@ -36,7 +36,7 @@ extern int g_coinsCollectedBySlot[4];
 extern "C" {
 
 void CoinRows_CollectAll();
-int CoinSystem_RemoveCoins(struct KartDriver *owner, int n);
+int CoinSystem_RemoveCoins(KartDriver *owner, int n);
 
 }
 

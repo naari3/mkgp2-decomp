@@ -14,16 +14,16 @@ struct clJobRunner;
 extern "C" {
 
 extern class clCarObject *g_carObjects[];
-extern struct ItemSelect *g_itemSelects[];
+extern ItemSelect *g_itemSelects[];
 extern int g_raceResultCode;
 extern int g_sceneTransitionTimer;
 extern struct clObjCollChecker *g_objCollChecker;
 extern int g_carPathIds[];
 
 void *CourseData_GetDefaultPathKey_Safe();
-struct BuiltinLightDesc *GetCourseLightDesc();
+BuiltinLightDesc *GetCourseLightDesc();
 void RaceScene_ClearPlayerSlotPointers();
-struct KartDriver *CarObjects_FindBySlot(int type, int *outIndex);
+KartDriver *CarObjects_FindBySlot(int type, int *outIndex);
 struct clJobRunner *GameMode_DispatchSceneInit();
 class clCarObject *GetPlayerCarBySlot(int slot);
 

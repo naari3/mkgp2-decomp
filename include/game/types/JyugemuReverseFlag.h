@@ -9,7 +9,7 @@ struct clNormal3D;
 struct KartDriver;
 struct JyugemuReverseFlag {
     clNormal3D *model;
-    struct KartDriver *driver;
+    KartDriver *driver;
     unsigned char state;
     int timer;
     float phase;

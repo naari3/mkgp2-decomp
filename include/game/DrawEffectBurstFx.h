@@ -7,12 +7,12 @@
 
 extern "C" {
 
-void DrawEffect_Cb_KartFlatBurst_Spawner(struct DrawEffect *self);
-void DrawEffect_Cb_KartHaloPlate_Init(struct DrawEffect *self);
-void DrawEffect_Cb_KartRotatingSparkle_Tick(struct DrawEffect *self);
-void DrawEffect_Cb_KartSparkleSpray_Spawner(struct DrawEffect *self);
-void DrawEffect_Cb_KartTwoPlaneRing_Tick(struct DrawEffect *self);
-void DrawEffect_Splatter_Update(struct DrawEffect *self);
+void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self);
+void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self);
+void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self);
+void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self);
+void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self);
+void DrawEffect_Splatter_Update(DrawEffect *self);
 
 }
 

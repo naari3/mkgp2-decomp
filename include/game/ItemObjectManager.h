@@ -13,10 +13,10 @@ void ItemObjectManager_Init();
 void ItemObjectManager_Render();
 void ItemObjectManager_Reset();
 void ItemObjectManager_Update();
-struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
+ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, Vec *normal);
-struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
-void ItemObject_FreeToPool(struct ItemObject *self);
+ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
+void ItemObject_FreeToPool(ItemObject *self);
 
 }
 
@@ -24,7 +24,7 @@ struct Vec;
 
 extern "C" {
 
-unsigned char ItemObject_RaycastWall(Vec from, Vec to, struct Vec *outPos, struct Vec *outNormal);
+unsigned char ItemObject_RaycastWall(Vec from, Vec to, Vec *outPos, Vec *outNormal);
 
 }
 

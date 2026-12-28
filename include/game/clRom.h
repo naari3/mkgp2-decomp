@@ -15,7 +15,7 @@ void *DVDFile_LoadSync(const char *path);
 struct clRom *FileLoader_Open(const char *path);
 void SetResourceLoadingFlag(unsigned char flag);
 int clRom_PurgeAll();
-struct HSD_JObj *JObj_GetChild(struct HSD_JObj *self);
+HSD_JObj *JObj_GetChild(HSD_JObj *self);
 int Collision_RegisterSpecialFaces();
 unsigned int clRom_GetPeakCount();
 
