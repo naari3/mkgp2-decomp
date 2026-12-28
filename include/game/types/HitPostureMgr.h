@@ -69,6 +69,7 @@ public:
     std::auto_ptr<clEnemyHitSlip> slip;
     std::auto_ptr<clEnemyHitTornado> tornado;
     std::auto_ptr<clEnemyHitJump> jump;
+    void ForceAction(int state);
 };
 
 #endif /* GAME_TYPES_HITPOSTUREMGR_H */

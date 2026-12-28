@@ -94,6 +94,7 @@ struct clCrsDisp : clCDispInterface {
         float w, h;
         SpriteHandle_GetResourceSize(resId, &w, &h);
     }
+    void WorldToMap(float *ppx, float *ppz);
 };
 
 #endif

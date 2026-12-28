@@ -49,6 +49,8 @@ struct Sprite {
     int Release();
     int Preload();
     unsigned char Load(int id, unsigned char preload, short *params);
+    void SetX(float x);
+    void DrawAt();
 };
 
 #endif /* GAME_TYPES_SPRITE_H */

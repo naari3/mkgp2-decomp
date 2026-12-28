@@ -16,6 +16,9 @@ struct TPLHolder {
     void SelectTexture(G2DSprite *s, unsigned int index);
     void Draw(G2DSprite *s);
     void DrawAtZ(G2DSprite *s, float z);
+    void LoadTexture(G2DSprite *s);
+    void SelectSpriteTextureU43(G2DSprite *s);
+    void SelectSpriteTexture(G2DSprite *s, unsigned int index);
 };
 
 #endif /* GAME_TYPES_TPLHOLDER_H */

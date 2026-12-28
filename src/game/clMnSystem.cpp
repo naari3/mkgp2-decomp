@@ -22,9 +22,9 @@
 
 int g_cardMode;
 
-static inline int SelectCardMode(RoundResult *cfg) {
+inline int RoundResult::SelectCardMode() {
     int mode = 1;
-    if (cfg->hasNext) {
+    if (hasNext) {
         mode = 2;
     }
     return mode;
@@ -52,7 +52,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
             state = 1;
         } else {
             state = 3;
-            g_cardMode = SelectCardMode(cfg);
+            g_cardMode = cfg->SelectCardMode();
             if (teSingleton<clMenuInput>::GetInstance() == 0) {
                 CreateInputState();
             }
@@ -295,7 +295,7 @@ void clMnSystem01::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
-static inline void AddInitialTask(clMnTaskManager *l) { l->Add(clMnBackTask_Create(0), 2); }
+inline void clMnTaskManager::AddInitialTask() { Add(clMnBackTask_Create(0), 2); }
 
 clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);
@@ -315,7 +315,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
     fade->Set(0xFF, 0, 0xF);
     ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
-    AddInitialTask(list.get());
+    list.get()->AddInitialTask();
     int id = state;
     int mode;
     int chara;
@@ -469,7 +469,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
         SyncSlot_GetHostSend()->choice.bytes.phase = 1;
     }
     bgmStarted = false;
-    AddInitialTask(list.p);
+    list.p->AddInitialTask();
     Factory();
 }
 

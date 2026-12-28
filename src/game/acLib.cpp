@@ -64,10 +64,10 @@ extern "C" int AcLib_Init(int a, int b, int c) {
 
 extern "C" void AcLib_Shutdown(void) { AmSys_Shutdown(); }
 
-static inline void CopyMediaRequest(MediaRequest *dst, const MediaRequest *src) {
-    dst->state = src->state;
-    STRUCT_COPY(&dst->params, &src->params);
-    dst->len = src->len;
+inline void MediaRequest::CopyFrom(const MediaRequest *src) {
+    state = src->state;
+    STRUCT_COPY(&params, &src->params);
+    len = src->len;
 }
 
 /* Takes the next media request from the queue and runs it. */
@@ -77,7 +77,7 @@ static inline void AcLib_RunMediaRequest(void) {
         if (req == 0) {
             return;
         }
-        CopyMediaRequest(&g_mediaRequestSlot.req, req);
+        g_mediaRequestSlot.req.CopyFrom(req);
     }
     {
         MediaRequest *cur = &g_mediaRequestSlot.req;

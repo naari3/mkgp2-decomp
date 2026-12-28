@@ -199,12 +199,12 @@ int CardReward_GetItem(void) {
     return g_cardRewardItem;
 }
 
-static inline bool HasAllItems(PlayerData *pd) {
+inline bool PlayerData::HasAllItems() {
     for (unsigned int k = 0; k < sizeof(g_rewardItemLists) / sizeof(g_rewardItemLists[0]); k++) {
         const RewardItemList &l = g_rewardItemLists[k];
         int j = l.count;
         while (j-- > 0) {
-            if (!PlayerData_HasItem(pd, l.items[j], 1)) {
+            if (!PlayerData_HasItem(this, l.items[j], 1)) {
                 return false;
             }
         }
@@ -249,7 +249,7 @@ int CardSnapshot_ResolveCommonItems(CardRow **cards) {
     }
     for (int i = 0; i < 4; i++) {
         if (snaps[i]) {
-            if (HasAllItems(snaps[i]) == 1) {
+            if (snaps[i]->HasAllItems() == 1) {
                 delete snaps[i];
                 valid--;
                 snaps[i] = 0;

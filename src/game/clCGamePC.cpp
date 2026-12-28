@@ -203,6 +203,7 @@ struct BLGoalLine {
         normal.y = dir.y;
         normal.z = dir.x;
     }
+    unsigned char CheckGoal(Vec *pos);
 };
 
 extern "C" {
@@ -346,13 +347,13 @@ static inline void BiribiriCameraRelease(clShadow *camera) {
     }
 }
 
-static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
-    if (obstacles) {
+inline void BiribiriObstacles::DestroyObstacles() {
+    if (this) {
         int i;
         for (i = 0; i < 7; i++) {
-            delete obstacles->model[i];
+            delete model[i];
         }
-        delete obstacles;
+        delete this;
     }
 }
 
@@ -375,7 +376,7 @@ clCGamePC::~clCGamePC() {
         }
         delete this->environment;
         delete this->hud;
-        BiribiriDestroyObstacles(this->obstacles);
+        this->obstacles->DestroyObstacles();
         if (this->goal) {
             delete this->goal;
         }
@@ -386,17 +387,17 @@ clCGamePC::~clCGamePC() {
     }
 }
 
-static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec *pos) {
+inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     unsigned int i;
     Vec d;
 
     for (i = 0; i < 9; i++) {
-        if (obs->obstacles[i].hit == 0) {
+        if (obstacles[i].hit == 0) {
             float dot;
-            PSVECSubtract(pos, &obs->obstacles[i].a, &d);
-            dot = PSVECDotProduct(&d, &obs->obstacles[i].direction);
-            if (dot < 10.0f && dot > (-10.0f) && pos->y < obs->obstacles[i].center.y) {
-                obs->obstacles[i].hit = 1;
+            PSVECSubtract(pos, &obstacles[i].a, &d);
+            dot = PSVECDotProduct(&d, &obstacles[i].direction);
+            if (dot < 10.0f && dot > (-10.0f) && pos->y < obstacles[i].center.y) {
+                obstacles[i].hit = 1;
                 SoundMgr_PlaySE(0x90);
                 return 1;
             }
@@ -405,11 +406,11 @@ static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec
     return 0;
 }
 
-static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos) {
+inline unsigned char BLGoalLine::CheckGoal(Vec *pos) {
     Vec d;
 
-    PSVECSubtract(pos, &goal->a, &d);
-    return PSVECDotProduct(&d, &goal->normal) > 0.0f;
+    PSVECSubtract(pos, &a, &d);
+    return PSVECDotProduct(&d, &normal) > 0.0f;
 }
 
 int clCGamePC::Update() {
@@ -449,7 +450,7 @@ int clCGamePC::Update() {
         Vec pos;
         float(*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
         Mtx_GetTranslation(&pos, mtx);
-        if (BiribiriCheckObstacleHit(this->obstacles, &pos)) {
+        if (this->obstacles->CheckHit(&pos)) {
             ItemObject info;
             this->car->GetDriver()->ReactRear();
             memset(&info, 0, sizeof(info));
@@ -458,7 +459,7 @@ int clCGamePC::Update() {
             this->car->HandleObstacleHit(
                 &info);
         }
-        if (BiribiriCheckGoal(this->goal, &pos)) {
+        if (this->goal->CheckGoal(&pos)) {
             this->success = 1;
             this->finished = 1;
             this->car->CancelEffects();
@@ -524,7 +525,7 @@ int clCGamePC::Update() {
 /* The mini-game base; its key function and table live in clCGame.cpp. */
 
 /* The Biribiri land (electric gates) mini-game. */
-static inline void BiribiriDrawObstacles(BiribiriObstacles *obs) {
+inline void BiribiriObstacles::DrawObstacles() {
     unsigned int i;
 
     for (i = 0; i < 9; i++) {
@@ -533,30 +534,30 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs) {
         if (model != 0) {
             yaw += 3.141592f;
         }
-        obs->model[model]->SetJObjPositionVec(&obs->obstacles[i].a);
-        obs->model[model]->SetJObjRotationY(yaw);
-        obs->model[model]->RenderJObjTree(7);
+        this->model[model]->SetJObjPositionVec(&obstacles[i].a);
+        this->model[model]->SetJObjRotationY(yaw);
+        this->model[model]->RenderJObjTree(7);
         if (g_biribiriObstacles[i].glow) {
-            obs->model[5]->SetJObjPositionX(obs->obstacles[i].a.x);
-            obs->model[5]->SetJObjPositionY(obs->obstacles[i].a.y + g_biribiriGlowYOffset);
-            obs->model[5]->SetJObjPositionZ(obs->obstacles[i].a.z);
-            obs->model[5]->SetJObjRotationY(yaw);
-            obs->model[5]->RenderJObjTree(7);
+            this->model[5]->SetJObjPositionX(obstacles[i].a.x);
+            this->model[5]->SetJObjPositionY(obstacles[i].a.y + g_biribiriGlowYOffset);
+            this->model[5]->SetJObjPositionZ(obstacles[i].a.z);
+            this->model[5]->SetJObjRotationY(yaw);
+            this->model[5]->RenderJObjTree(7);
         }
-        obs->model[model]->SetJObjPositionVec(&obs->obstacles[i].b);
-        obs->model[model]->SetJObjRotationY(yaw);
-        obs->model[model]->RenderJObjTree(7);
+        this->model[model]->SetJObjPositionVec(&obstacles[i].b);
+        this->model[model]->SetJObjRotationY(yaw);
+        this->model[model]->RenderJObjTree(7);
         if (g_biribiriObstacles[i].glow) {
-            obs->model[5]->SetJObjPositionX(obs->obstacles[i].b.x);
-            obs->model[5]->SetJObjPositionY(obs->obstacles[i].b.y + g_biribiriGlowYOffset);
-            obs->model[5]->SetJObjPositionZ(obs->obstacles[i].b.z);
-            obs->model[5]->SetJObjRotationY(yaw);
-            obs->model[5]->RenderJObjTree(7);
+            this->model[5]->SetJObjPositionX(obstacles[i].b.x);
+            this->model[5]->SetJObjPositionY(obstacles[i].b.y + g_biribiriGlowYOffset);
+            this->model[5]->SetJObjPositionZ(obstacles[i].b.z);
+            this->model[5]->SetJObjRotationY(yaw);
+            this->model[5]->RenderJObjTree(7);
         }
-        if (obs->obstacles[i].hit == 0) {
-            obs->model[6]->SetJObjPositionVec(&obs->obstacles[i].center);
-            obs->model[6]->SetJObjRotationY(yaw);
-            obs->model[6]->RenderJObjTree(7);
+        if (obstacles[i].hit == 0) {
+            this->model[6]->SetJObjPositionVec(&obstacles[i].center);
+            this->model[6]->SetJObjRotationY(yaw);
+            this->model[6]->RenderJObjTree(7);
         }
     }
 }
@@ -572,7 +573,7 @@ void clCGamePC::Draw() {
         this->lakitu->RenderJObjIfWithinRange();
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
-        BiribiriDrawObstacles(this->obstacles);
+        this->obstacles->DrawObstacles();
         Scene_DrawItemsAndFlush();
         this->environment->RenderSubsystemPass4_Timed();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);

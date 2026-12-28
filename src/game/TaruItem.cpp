@@ -107,10 +107,10 @@ static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
     TaruItem_Shatter(item, state);
 }
 
-static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
-    if (sub->rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0xbd, sub->rollSeCh);
-        sub->rollSeCh = -1;
+inline void ItemWorkCommon::StopBarrelRollSE() {
+    if (rollSeCh >= 0) {
+        SoundMgr_StopSE_OrSpecial(0xbd, rollSeCh);
+        rollSeCh = -1;
     }
 }
 
@@ -190,7 +190,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            TaruItem_StopRollSE(sub);
+            sub->StopBarrelRollSE();
             if (collision == ITEMCOLL_HIT) {
                 sub->directHit = 1;
             } else {
@@ -206,7 +206,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             break;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            TaruItem_StopRollSE(sub);
+            sub->StopBarrelRollSE();
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -219,7 +219,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
-            TaruItem_StopRollSE(sub);
+            sub->StopBarrelRollSE();
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -232,7 +232,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             } else {
                 Item_HitOff(self);
                 Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
-                TaruItem_StopRollSE(sub);
+                sub->StopBarrelRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;
             }
@@ -269,11 +269,11 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     SoundMgr_PlaySE_WithChannel(0xbd, self->position, sub->rollSeCh);
                 }
             } else {
-                TaruItem_StopRollSE(sub);
+                sub->StopBarrelRollSE();
             }
         } else {
             Item_HitOff(self);
-            TaruItem_StopRollSE(sub);
+            sub->StopBarrelRollSE();
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
@@ -281,7 +281,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         Item_HitOff(self);
-        TaruItem_StopRollSE(sub);
+        sub->StopBarrelRollSE();
         Item_React(self, ITEM_REACT_TIMEOUT);
         return;
     }

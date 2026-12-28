@@ -122,6 +122,7 @@ public:
     void Start(int item);
 };
 
+struct clEFace3D;
 class clEFacePoly {
 public:
     virtual ~clEFacePoly();
@@ -144,6 +145,8 @@ public:
     void DrawPen(const int &pen, float (&projection)[3][4], float (&translation)[3][4], float (&temporary)[3][4]);
     void DrawPoly();
     void Trigger(int item);
+    void FaceScale(float scale);
+    void FacePosition(clEFace3D *face);
 };
 
 #endif /* GAME_TYPES_CLEFACEPOLY_H */

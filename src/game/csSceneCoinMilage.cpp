@@ -300,6 +300,9 @@ struct ItemWnd {
         label.DrawOnce(labelLayer);
         fade.DrawOnce(3);
     }
+    void SetTicketText(const char *name);
+    void SetItemLabels(unsigned int color);
+    void SetItemSprites(float alpha);
 };
 
 /* "N more coins to the next item" window (0x1CC). */
@@ -440,22 +443,22 @@ struct clCSSceneCoinMilage : clSceneInterface {
 #include "game/BootDispatcher.h"
 #include "game/PreviewModel.h"
 
-static inline void SetTicketText(ItemWnd *w, const char *name) {
-    w->texts[0].SetTexture(GetLangText(LANG_GOT_FRAME, -1), name);
+inline void ItemWnd::SetTicketText(const char *name) {
+    texts[0].SetTexture(GetLangText(LANG_GOT_FRAME, -1), name);
 }
 
 static inline void FormatItemNames(char *buf, int first, int second) {
     sprintf(buf, "%s＆%s", Chara_GetName(first, -1), Chara_GetName(second, -1));
 }
 
-static inline void SetItemLabels(ItemWnd *w, unsigned int color) {
-    w->label.SetColor(color);
-    w->SetTextAlpha(color);
+inline void ItemWnd::SetItemLabels(unsigned int color) {
+    label.SetColor(color);
+    SetTextAlpha(color);
 }
 
-static inline void SetItemSprites(ItemWnd *w, float alpha) {
-    w->spr[1]->alpha = alpha;
-    w->spr[2]->alpha = alpha;
+inline void ItemWnd::SetItemSprites(float alpha) {
+    spr[1]->alpha = alpha;
+    spr[2]->alpha = alpha;
 }
 
 struct clSceneInterface;
@@ -954,7 +957,7 @@ void ItemWnd::ShowItem() {
         unsigned int textColor = white;
         unsigned int labelColor = white;
         float alpha = timer / 15.0f;
-        SetItemSprites(this, alpha);
+        SetItemSprites(alpha);
         f = alpha;
         int a = (int)(255.0f * f);
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
@@ -963,7 +966,7 @@ void ItemWnd::ShowItem() {
         texts[4].color = textColor;
         texts[5].color = textColor;
         texts[6].color = textColor;
-        SetItemLabels(this, labelColor);
+        SetItemLabels(labelColor);
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
             spr[1]->alpha = 1.0f;
@@ -984,7 +987,7 @@ void ItemWnd::ShowItem() {
         unsigned int textColor = white;
         unsigned int labelColor = white;
         float alpha = 1.0f - timer / 10.0f;
-        SetItemSprites(this, alpha);
+        SetItemSprites(alpha);
         f = alpha;
         int a = (int)(255.0f * f);
         texts[3].color = PackColor(0xE0, 0x20, 0x20, a);
@@ -993,7 +996,7 @@ void ItemWnd::ShowItem() {
         texts[4].color = textColor;
         texts[5].color = textColor;
         texts[6].color = textColor;
-        SetItemLabels(this, labelColor);
+        SetItemLabels(labelColor);
         if (timer >= 10) {
             label.resId = -1;
             sub = 0;
@@ -1029,7 +1032,7 @@ void ItemWnd::ShowTicket() {
         spr[1]->SetAnimParam(0xC3F, (short)CoinTicket_GetAnimId(CoinMilestone_GetTicket(entry->param)));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
-        SetTicketText(this, CoinTicket_GetText(entry->param));
+        SetTicketText(CoinTicket_GetText(entry->param));
         texts[0].ApplyAlign();
         texts[1].SetTexture(GetLangText(LANG_FRAME_NOTE, -1));
         texts[1].ApplyAlign();

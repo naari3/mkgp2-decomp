@@ -18,6 +18,7 @@ public:
     float scale;
     clFaceRank(KartDriver *, int);
     void Draw();
+    void HideFaceRank();
 };
 extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;

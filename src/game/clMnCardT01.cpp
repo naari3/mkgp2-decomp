@@ -22,12 +22,12 @@ extern "C" {
 #include "game/clMnPopup.h"
 #include "game/ContinueScene.h"
 }
-static inline void BuyFadeTick(clIntCounter *f) {
-    f->Step();
+inline void clIntCounter::TickFade() {
+    Step();
 }
 inline void clMnCardT01::StepSaveFade(clMenuInput *input) {
     clIntCounter *f = this->fader.get();
-    BuyFadeTick(f);
+    f->TickFade();
     if (input->held == 1 || this->fader->Done()) {
         this->window->Close();
         this->subState = clMnCardT01::SAVE_WAIT_POPUP;
@@ -249,7 +249,7 @@ void clMnCardT01::Update() {
         break;
     case STATE_FADE_IN: {
         clIntCounter *f = fader.get();
-        BuyFadeTick(f);
+        f->TickFade();
         if (fader->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) {

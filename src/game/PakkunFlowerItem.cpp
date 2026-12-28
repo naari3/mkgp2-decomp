@@ -141,17 +141,17 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-static inline void PaceKey_Eval(PaceKey *k, float x, float *out) {
+inline void PaceKey::Eval(float x, float *out) {
     int j;
 
-    if (x <= k->t[0]) {
-        *out = k->v[0];
-    } else if (k->t[3] <= x) {
-        *out = k->v[3];
+    if (x <= t[0]) {
+        *out = v[0];
+    } else if (t[3] <= x) {
+        *out = v[3];
     } else {
         for (j = 0; j < 3; j++) {
-            if (k->t[j] < x && x <= k->t[j + 1]) {
-                *out = (x - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
+            if (t[j] < x && x <= t[j + 1]) {
+                *out = (x - t[j]) * ((v[j + 1] - v[j]) / (t[j + 1] - t[j])) + v[j];
             }
         }
     }
@@ -285,7 +285,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             if (w->hand != 0) {
                 x = w->hand->sprite.frame;
                 k = g_pakkunHandPaceKeys;
-                PaceKey_Eval(&k, x, &w->pace);
+                k.Eval(x, &w->pace);
                 if (w->hand->sprite.state == SPRITE_ANIM_DONE) {
                     w->timers[0] = 0;
                 }

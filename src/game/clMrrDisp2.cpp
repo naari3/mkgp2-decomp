@@ -335,26 +335,26 @@ extern "C" {
 #include "game/types/math_fns.h"
 }
 
-static inline void DrawPanelItem(clMrrFace *self, float x, float y, float scale) {
-    unsigned char visible = self->active;
-    int item = self->render->itemStats->GetEquippedItemId();
+inline void clMrrFace::DrawPanelItem(float x, float y, float scale) {
+    unsigned char visible = active;
+    int item = render->itemStats->GetEquippedItemId();
     if (item > -1) {
-        if (self->item) {
-            delete self->item;
+        if (this->item) {
+            delete this->item;
         }
-        self->item = new clMrrItem(self->render, item, self->layer);
-    } else if (self->render->GetCurrentItemId() == -1) {
-        delete self->item;
-        self->item = 0;
+        this->item = new clMrrItem(render, item, layer);
+    } else if (render->GetCurrentItemId() == -1) {
+        delete this->item;
+        this->item = 0;
     }
-    if (self->item) {
-        if (self->item->state == clMrrItem::STATE_GONE) {
-            delete self->item;
-            self->item = 0;
+    if (this->item) {
+        if (this->item->state == clMrrItem::STATE_GONE) {
+            delete this->item;
+            this->item = 0;
         } else {
-            self->item->SetPos(x, y);
-            self->item->scale = scale;
-            self->item->Draw(visible);
+            this->item->SetPos(x, y);
+            this->item->scale = scale;
+            this->item->Draw(visible);
         }
     }
 }
@@ -470,7 +470,7 @@ void clMrrFace::DrawItemPanel() {
     }
     itemX = g_itemPanelFacePartOffsets[8] * scale + x;
     itemY = g_itemPanelFacePartOffsets[9] * scale + y;
-    DrawPanelItem(this, itemX, itemY, scale);
+    DrawPanelItem(itemX, itemY, scale);
     if (PanelSuppressed(render) == 1) {
         active = saved;
     }

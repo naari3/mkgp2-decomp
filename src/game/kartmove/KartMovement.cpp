@@ -224,8 +224,8 @@ static inline float YawScale(float gain, float offset, float turnMagnitude) {
     return gain * (offset + turnMagnitude);
 }
 
-static inline float MinimumResponse(KartMovement *k) {
-    return k->config->minResponse * k->mueScale;
+inline float KartMovement::MinimumResponse() {
+    return config->minResponse * mueScale;
 }
 
 static inline void Add(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
@@ -265,10 +265,10 @@ static inline float Dot(const Vec *const a, const Vec *const b) {
     return z + (x + y);
 }
 
-static inline void ApplyDisplacement(KartMovement *k, Vec &displacement, float scale) {
-    k->prevPos.Set(k->posXYZ.x, k->posXYZ.y, k->posXYZ.z);
+inline void KartMovement::ApplyDisplacement(Vec &displacement, float scale) {
+    prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
     Scale(displacement, scale);
-    Add(k->posXYZ, displacement);
+    Add(posXYZ, displacement);
 }
 
 void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsigned char active) {
@@ -356,7 +356,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         targetResponse = limit / force;
         targetResponse *= this->responseScale;
         Scale(this->previousVelocity, targetResponse);
-        float lower = MinimumResponse(this);
+        float lower = MinimumResponse();
         if (targetResponse <= lower) targetResponse = lower;
         targetDamping = this->config->slideDamping;
     } else {
@@ -375,7 +375,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         if (alignment > 0.0f)
         {
             float correction = alignment*this->config->alignResponse;
-            targetResponse = Saturate<float>(targetResponse + correction, MinimumResponse(this), 1.0f);
+            targetResponse = Saturate<float>(targetResponse + correction, MinimumResponse(), 1.0f);
         }
         if (this->response > targetResponse) {
             this->response -= this->config->responseFall;
@@ -458,7 +458,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float dzOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dz + dz);
         float dyOut = (1.0f / 60.0f) * ((1.0f / 120.0f) * dy + dy);
         Vec3c displacement(dxOut, dyOut, dzOut);
-        ApplyDisplacement(this, displacement, 10.0f+this->coinBonus);
+        ApplyDisplacement(displacement, 10.0f+this->coinBonus);
         Add(this->posXYZ, this->positionOffset);
         Add(this->posXYZ, this->movementOffset);
     }
@@ -1153,24 +1153,24 @@ float KartMovement::CalcCurrentSpeed(int) const {
 
 /* ---- KartMovement::CalcMaxSpeed ---- */
 
-static inline float LookupSpeed(KartMovement *k) {
+inline float KartMovement::LookupSpeed() {
     int i;
     float s = 0.0f;
-    for (i = 0; i < k->speedCurve.speedTable[k->speedCurve.speedClass].count; i++) {
-        const SpeedTable *t = &k->speedCurve.speedTable[k->speedCurve.speedClass];
+    for (i = 0; i < speedCurve.speedTable[speedCurve.speedClass].count; i++) {
+        const SpeedTable *t = &speedCurve.speedTable[speedCurve.speedClass];
         if (fabsf(t->pts[i].key - t->maxProgress) < 1.0f) {
-            s = k->speedCurve.speedTable[k->speedCurve.speedClass].pts[i].speed;
+            s = speedCurve.speedTable[speedCurve.speedClass].pts[i].speed;
             break;
         }
     }
-    if (k->speedCurve.clamp == 1 && s >= 55.555557f) {
+    if (speedCurve.clamp == 1 && s >= 55.555557f) {
         s = 55.555557f;
     }
     return s;
 }
 
 float KartMovement::CalcMaxSpeed(int) {
-    return 3.6f * LookupSpeed(this);
+    return 3.6f * LookupSpeed();
 }
 
 /* The reverse switch: the steering flag and the movement flag together

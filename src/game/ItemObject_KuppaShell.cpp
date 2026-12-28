@@ -83,10 +83,10 @@ void ItemObject_Tick_KuppaShell(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-static inline void KuppaShell_StopRollSE(KuppaShellWork *w) {
-    if (w->seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0xB2, w->seCh);
-        w->seCh = -1;
+inline void KuppaShellWork::StopRollSE() {
+    if (seCh >= 0) {
+        SoundMgr_StopSE_OrSpecial(0xB2, seCh);
+        seCh = -1;
     }
 }
 
@@ -168,7 +168,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
             break;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            KuppaShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -180,7 +180,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
-            KuppaShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -192,7 +192,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
                 Item_BounceOffWall(0.5f, 0.0f, self, n, 0xCB, 3);
             } else {
                 Item_HitOffAndStop(self);
-                KuppaShell_StopRollSE(w);
+                w->StopRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;
             }
@@ -218,13 +218,13 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
             }
         } else {
             Item_HitOff(self);
-            KuppaShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
             Item_HitOff(self);
-            KuppaShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_TIMEOUT);
             return;
         }

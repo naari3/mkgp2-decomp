@@ -132,10 +132,10 @@ void ItemObject_Tick_Shell(ItemObject *self) {
     }
 }
 
-static inline void GreenShell_StopRollSE(GreenShellWork *w) {
-    if (w->seCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(0x80, w->seCh);
-        w->seCh = -1;
+inline void GreenShellWork::StopRollSE() {
+    if (seCh >= 0) {
+        SoundMgr_StopSE_OrSpecial(0x80, seCh);
+        seCh = -1;
     }
 }
 
@@ -268,7 +268,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             } else {
                 w->bounces = 0;
             }
-            GreenShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -280,7 +280,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             break;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &w->driver, &w->target);
-            GreenShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -294,11 +294,11 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             Item_HitOff(self);
             if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
-                GreenShell_StopRollSE(w);
+                w->StopRollSE();
                 Item_React(self, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            GreenShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
@@ -311,20 +311,20 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             } else {
                 Item_HitOff(self);
                 Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
-                GreenShell_StopRollSE(w);
+                w->StopRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;
             }
         }
         if (!Item_AdvanceProjectileGravity(self, &w->groundY, 7.0f, 1.0f, -0.2f)) {
             Item_HitOff(self);
-            GreenShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
         if (w->timers[0] == 0) {
             Item_HitOff(self);
-            GreenShell_StopRollSE(w);
+            w->StopRollSE();
             Item_React(self, ITEM_REACT_TIMEOUT);
             return;
         }

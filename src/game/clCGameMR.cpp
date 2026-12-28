@@ -228,6 +228,8 @@ struct GoalSegment {
         normal.y = dir.y;
         normal.z = dir.x;
     }
+    float Side(Vec *pos);
+    bool IsPassed(Vec *pos);
 };
 struct GoalLineSet {
     GoalSegment *lines[4];
@@ -238,26 +240,27 @@ struct GoalLineSet {
             lines[i] = new GoalSegment(tbl[i][0], tbl[i][1]);
         }
     }
+    bool UpdateGates(Vec *pos);
 };
-static inline float Gate_Side(GoalSegment *gate, Vec *pos) {
+inline float GoalSegment::Side(Vec *pos) {
     Vec rel;
-    PSVECSubtract(pos, &gate->p0, &rel);
-    return PSVECDotProduct(&rel, &gate->normal);
+    PSVECSubtract(pos, &p0, &rel);
+    return PSVECDotProduct(&rel, &normal);
 }
 
-static inline bool Gate_IsPassed(GoalSegment *gate, Vec *pos) {
-    if (Gate_Side(gate, pos) > 0.0f) {
+inline bool GoalSegment::IsPassed(Vec *pos) {
+    if (Side(pos) > 0.0f) {
         return true;
     }
     return false;
 }
 
-static inline bool GateList_Update(GoalLineSet *list, Vec *pos) {
-    if (list->next >= 4) {
+inline bool GoalLineSet::UpdateGates(Vec *pos) {
+    if (next >= 4) {
         return false;
     }
-    if (Gate_IsPassed(list->lines[list->next], pos) == true) {
-        list->next++;
+    if (lines[next]->IsPassed(pos) == true) {
+        next++;
         return true;
     }
     return false;
@@ -265,8 +268,8 @@ static inline bool GateList_Update(GoalLineSet *list, Vec *pos) {
 
 #include "game/HsdRefInline.h"
 
-static inline void FreeBufs(clCGameMR *self) {
-    GoalLineSet *bufs = self->checkpoints;
+inline void clCGameMR::FreeBufs() {
+    GoalLineSet *bufs = checkpoints;
     if (bufs != 0) {
         for (int i = 0; i < 4; i++) {
             if (bufs->lines[i] != 0) {
@@ -321,7 +324,7 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 }
 
 /* Deferred code generation emits these in target address order. */
-static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, float kz, float spread) {
+inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) {
     if (IsCardPlayAvailable()) {
         int i;
         float heading;
@@ -333,23 +336,23 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, flo
         SoundMgr_PlaySE(0xab);
         i = 0;
         for (int k = 0; k < 6; k++) {
-            if (fw->shots[k].active == 0) {
+            if (shots[k].active == 0) {
                 i = k;
                 break;
             }
         }
         heading = atan2f(kx - pos->x, kz - pos->z);
         angle = heading + spread;
-        fw->shots[i].active = 1;
-        fw->shots[i].timer = 0;
-        fw->shots[i].alpha = 0.0f;
-        fw->shots[i].rot = 0.0f;
-        fw->shots[i].pos.x = pos->x;
-        fw->shots[i].pos.y = pos->y;
-        fw->shots[i].pos.z = pos->z;
-        fw->shots[i].vel.x = 0.7f * LUTTrig_SinRad(angle);
-        fw->shots[i].vel.z = 0.7f * LUTTrig_CosRad(angle);
-        fw->shots[i].vel.y = 1.8199999f;
+        shots[i].active = 1;
+        shots[i].timer = 0;
+        shots[i].alpha = 0.0f;
+        shots[i].rot = 0.0f;
+        shots[i].pos.x = pos->x;
+        shots[i].pos.y = pos->y;
+        shots[i].pos.z = pos->z;
+        shots[i].vel.x = 0.7f * LUTTrig_SinRad(angle);
+        shots[i].vel.z = 0.7f * LUTTrig_CosRad(angle);
+        shots[i].vel.y = 1.8199999f;
     }
 }
 
@@ -435,7 +438,7 @@ clCGameMR::clCGameMR() {
 
 clCGameMR::~clCGameMR() {
     delete this->coinBurst;
-    FreeBufs(this);
+    FreeBufs();
     SoundMgr_Stop(0x24);
     if (g_raceSound != 0) {
         delete g_raceSound;
@@ -569,28 +572,28 @@ int clCGameMR::Update() {
         kx = mtx[0][3];
         kz = mtx[2][3];
         pos = this->suikaBall->pos;
-        if (Gate_Side(this->goalLine, &pos) > 0.0f) {
+        if (this->goalLine->Side(&pos) > 0.0f) {
             this->suikaBall->goal = 1;
             this->goalReached = 1;
             this->finished = 1;
             this->state = -50;
             this->coins += 5;
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.0f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.5235987f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, -0.5235987f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, 1.570796f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, -1.570796f);
+            this->coinBurst->Launch(&pos, kx, kz, 0.0f);
+            this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+            this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+            this->coinBurst->Launch(&pos, kx, kz, 1.570796f);
+            this->coinBurst->Launch(&pos, kx, kz, -1.570796f);
         }
-        if (GateList_Update(this->checkpoints, &pos) == true) {
+        if (this->checkpoints->UpdateGates(&pos) == true) {
             if (this->checkpoints->next <= 3) {
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, -0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
                 this->coins += 2;
             } else {
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, -0.5235987f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, 1.570796f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, -1.570796f);
+                this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, 1.570796f);
+                this->coinBurst->Launch(&pos, kx, kz, -1.570796f);
                 this->coins += 4;
             }
         }

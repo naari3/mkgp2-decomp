@@ -15,12 +15,12 @@
 
 struct StarJoints { const char *joints[3]; };
 
-static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *group) {
+inline void DrawEffect::ReleaseSprayChildren(DrawEffectWork *group) {
     int index;
     for (index = 0; index < 8; ++index) {
         DrawEffect_FreeAndClear(&group->children[index]);
     }
-    effect->Free();
+    Free();
 }
 
 void Effect_SparkPlain_Update(DrawEffect *effect);
@@ -214,7 +214,7 @@ void Effect_SparkSprayCompound_Update(DrawEffect *effect) {
         }
     }
     if (effect->finished) {
-        ReleaseSprayChildren(effect, group);
+        effect->ReleaseSprayChildren(group);
     } else {
         ItemObject_TickTimers(group->timers);
     }

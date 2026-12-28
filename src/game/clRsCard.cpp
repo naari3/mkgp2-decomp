@@ -137,14 +137,14 @@ static inline int IsAsciiKeyboard() {
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/clMnCardT01.h"
-static inline void SetTaskTimer(clMnTaskInterface *task, int timer) {
-    dynamic_cast<clMnTimeSprTask *>(task)->SetTimer(timer);
+inline void clMnTaskInterface::SetTaskTimer(int timer) {
+    dynamic_cast<clMnTimeSprTask *>(this)->SetTimer(timer);
 }
-static inline void ClosePedalTask(clMnTaskInterface *task) {
-    dynamic_cast<clMnPedalSprTask *>(task)->Close();
+inline void clMnTaskInterface::ClosePedalTask() {
+    dynamic_cast<clMnPedalSprTask *>(this)->Close();
 }
-static inline void CloseHandleTask(clMnTaskInterface *task) {
-    dynamic_cast<clMnHandleTask *>(task)->Close();
+inline void clMnTaskInterface::CloseHandleTask() {
+    dynamic_cast<clMnHandleTask *>(this)->Close();
 }
 #include "game/clRsCard.h"
 /* The error screen's code and text, by CardRwResult - CARDRW_ERR_EJECT_JAM. */
@@ -414,17 +414,17 @@ void clRsCard::Select() {
         int result = dynamic_cast<clMnCardT01 *>(task)->timer;
         task = this->list->Find(TASK_TIMER);
         if (task) {
-            SetTaskTimer(task, result);
+            task->SetTaskTimer(result);
         }
     } else {
         task = this->list->Find(TASK_HANDLE);
         if (task) {
-            CloseHandleTask(task);
+            task->CloseHandleTask();
         }
         this->list->Kill(TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
         if (task) {
-            ClosePedalTask(task);
+            task->ClosePedalTask();
         }
         this->list->Kill(TASK_SELECT);
         PlayStats_CountCardPlay(1);
@@ -463,17 +463,17 @@ void clRsCard::Result() {
         int result = dynamic_cast<clMnCardRenew *>(task)->timer;
         task = this->list->Find(TASK_TIMER);
         if (task) {
-            SetTaskTimer(task, result);
+            task->SetTaskTimer(result);
         }
     } else {
         task = this->list->Find(TASK_HANDLE);
         if (task) {
-            CloseHandleTask(task);
+            task->CloseHandleTask();
         }
         this->list->Kill(TASK_TIMER);
         task = this->list->Find(TASK_PEDAL);
         if (task) {
-            ClosePedalTask(task);
+            task->ClosePedalTask();
         }
         if (this->selection == 0) {
             clMnTaskManager *list = this->list.get();
@@ -556,11 +556,11 @@ void clRsCard::Update() {
         case STATE_CLOSE: {
             clMnTaskInterface *task = this->list->Find(TASK_HANDLE);
             if (task) {
-                CloseHandleTask(task);
+                task->CloseHandleTask();
             }
             task = this->list->Find(TASK_PEDAL);
             if (task) {
-                ClosePedalTask(task);
+                task->ClosePedalTask();
             }
             this->list->Kill(TASK_TIMER);
             this->state = STATE_CLOSING;

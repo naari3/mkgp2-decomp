@@ -20,6 +20,9 @@ struct ItemAliasSprite {
     void SetItem(int item);
 
     void Render();
+    void DrawPrimary();
+    void SetItemPos(float y, float x);
+    void SetItemScale(float scale);
 };
 extern "C" {
 void SpriteLayer_SetResource(int,int);

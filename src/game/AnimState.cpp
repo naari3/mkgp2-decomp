@@ -166,7 +166,7 @@ void AnimState::Init(AnimEntry *newEntries) {
     }
 }
 
-static inline void AnimState_Apply(AnimState *s, AnimEntry *e, char type, signed char key, float t,
+inline void AnimState::Apply(AnimEntry *e, char type, signed char key, float t,
                                    signed char *posCount, signed char *rotCount, signed char *scaleCount,
                                    signed char *valueCount) {
     float v;
@@ -177,34 +177,34 @@ static inline void AnimState_Apply(AnimState *s, AnimEntry *e, char type, signed
     }
     switch ((signed char)type) {
     case ANIMTRACK_POS_X:
-        s->pos[posCount[0]++].x = v;
+        pos[posCount[0]++].x = v;
         break;
     case ANIMTRACK_POS_Y:
-        s->pos[posCount[1]++].y = v;
+        pos[posCount[1]++].y = v;
         break;
     case ANIMTRACK_POS_Z:
-        s->pos[posCount[2]++].z = v;
+        pos[posCount[2]++].z = v;
         break;
     case ANIMTRACK_ROT_X:
-        s->rot[rotCount[0]++].x = BuildOrientationFromYaw(v);
+        rot[rotCount[0]++].x = BuildOrientationFromYaw(v);
         break;
     case ANIMTRACK_ROT_Y:
-        s->rot[rotCount[1]++].y = BuildOrientationFromYaw(v);
+        rot[rotCount[1]++].y = BuildOrientationFromYaw(v);
         break;
     case ANIMTRACK_ROT_Z:
-        s->rot[rotCount[2]++].z = BuildOrientationFromYaw(v);
+        rot[rotCount[2]++].z = BuildOrientationFromYaw(v);
         break;
     case ANIMTRACK_SCALE_X:
-        s->scale[scaleCount[0]++].x = v;
+        scale[scaleCount[0]++].x = v;
         break;
     case ANIMTRACK_SCALE_Y:
-        s->scale[scaleCount[1]++].y = v;
+        scale[scaleCount[1]++].y = v;
         break;
     case ANIMTRACK_SCALE_Z:
-        s->scale[scaleCount[2]++].z = v;
+        scale[scaleCount[2]++].z = v;
         break;
     case ANIMTRACK_VALUE:
-        s->value[(*valueCount)++] = v;
+        value[(*valueCount)++] = v;
         break;
     }
 }
@@ -319,7 +319,7 @@ int AnimState::Step() {
                 if ((signed char)e->type == ANIMTRACK_CURRENT) {
                     this->current = e->ints[key];
                 } else {
-                    AnimState_Apply(this, e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);
+                    Apply(e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);
                 }
             }
             k++;

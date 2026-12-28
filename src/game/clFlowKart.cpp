@@ -55,7 +55,7 @@ struct InputManager;
 #include "game/types/operator_new.h"
 }
 static inline void copy_position(Vec *destination, const Vec *source) { *destination = *source; }
-static inline void ApplyFlowInput(clFlowKart *self, clMenuInput *state) { self->selection += state->dir; }
+inline void clFlowKart::ApplyInput(clMenuInput *state) { selection += state->dir; }
 struct FKParams { int v[5]; };
 
 extern "C" {
@@ -212,7 +212,7 @@ int clFlowKart::Update() {
     case STATE_SELECT: {
         int previous = selection;
         if (teSingleton<clMenuInput>::GetInstance()) {
-            ApplyFlowInput(this, teSingleton<clMenuInput>::GetInstance());
+            ApplyInput(teSingleton<clMenuInput>::GetInstance());
             if (selection > 1) {
                 selection = 1;
             }

@@ -109,9 +109,9 @@ clFlowClass::~clFlowClass() {
     ReleaseResource(0x1666);
     ReleaseResource(RES_VS_WAIT_BAR);
     ReleaseResource(0x1B13);
-    /* fakematch (unrolled): the three class sprites are deleted last
+    /* Written out one by one: the three class sprites are deleted last
          * to first, one by one.
-         * natural: for (int i = 2; i >= 0; i--) delete this->sprites[i];
+         * not matching: for (int i = 2; i >= 0; i--) delete this->sprites[i];
          * (12-27, lane 2: the destructor's code changes). */
     delete this->sprites[2];
     delete this->sprites[1];

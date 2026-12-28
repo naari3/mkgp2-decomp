@@ -25,6 +25,8 @@ struct SprFlag {
     unsigned char fadingOut; /* 0 fading in, 1 fading out (over 8 frames) */
     int fadeFrame;
     inline SprFlag();
+    void ShowFlag();
+    void Hide();
 };
 
 #include "game/types/clFlowRound.h"
@@ -116,9 +118,9 @@ static inline void input_reset(void) {
 }
 
 extern "C" {
-static inline void DrawSprite(Sprite *spr) {
-    if (spr != 0) {
-        spr->Draw();
+inline void Sprite::DrawAt() {
+    if (this != 0) {
+        Draw();
     }
 }
 
@@ -157,18 +159,18 @@ inline void clFlowRound::SetTitle(int idx) {
     }
 }
 
-static inline void ShowFlag(SprFlag *flag) {
-    if (flag->visible != 1 || flag->fadingOut != 0) {
-        flag->visible = 1;
-        flag->fadingOut = 0;
-        flag->fadeFrame = 0;
+inline void SprFlag::ShowFlag() {
+    if (visible != 1 || fadingOut != 0) {
+        visible = 1;
+        fadingOut = 0;
+        fadeFrame = 0;
     }
 }
 
-static inline void HideFlag(SprFlag *flag) {
-    if (flag->visible != 0 && flag->fadingOut != 1) {
-        flag->fadingOut = 1;
-        flag->fadeFrame = 0;
+inline void SprFlag::Hide() {
+    if (visible != 0 && fadingOut != 1) {
+        fadingOut = 1;
+        fadeFrame = 0;
     }
 }
 
@@ -389,7 +391,7 @@ int clFlowRound::Update() {
             if (this->mode == clFlowRound::ROUNDS_URA && this->round <= 1) {
                 flag = this->modeFlag;
                 if (flag != 0) {
-                    ShowFlag(flag);
+                    flag->ShowFlag();
                 }
             }
         }
@@ -415,10 +417,10 @@ int clFlowRound::Update() {
             if (flag != 0) {
                 if (this->mode == clFlowRound::ROUNDS_URA && this->round <= 1) {
                     if (flag->visible == 0) {
-                        ShowFlag(flag);
+                        flag->ShowFlag();
                     }
                 } else {
-                    HideFlag(flag);
+                    flag->Hide();
                 }
             }
         }
@@ -480,7 +482,7 @@ int clFlowRound::Update() {
             this->nextPhase = 1;
             flag = this->modeFlag;
             if (flag != 0) {
-                HideFlag(flag);
+                flag->Hide();
             }
             SetRumbleOutput(0, 0);
         }
@@ -588,15 +590,15 @@ void clFlowRound::Draw() {
     SprSlot_Commit();
 
     if (this->round % 2 == 0 && this->slots[this->round].spr != 0) {
-        DrawSprite(this->slots[this->round].spr);
+        this->slots[this->round].spr->DrawAt();
     }
     for (i = 0; i < 4; i++) {
         if (i != this->round && this->slots[i].spr != 0) {
-            DrawSprite(this->slots[i].spr);
+            this->slots[i].spr->DrawAt();
         }
     }
     if (this->round % 2 == 1 && this->slots[this->round].spr != 0) {
-        DrawSprite(this->slots[this->round].spr);
+        this->slots[this->round].spr->DrawAt();
     }
     if (this->modeFlag != 0 && this->modeFlag->visible != 0) {
         this->modeFlag->spr->Draw();

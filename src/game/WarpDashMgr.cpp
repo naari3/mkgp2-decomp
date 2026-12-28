@@ -190,7 +190,7 @@ void WarpDashMgr_Cleanup();
 extern "C" void WarpZone_GetOBBYaw(WarpDashMgr *mgr, int zone, float *yaw);
 
 /* Precompute the zone's edge vectors, `normal` (the first edge as a unit
- * vector, the axis WarpZone_PlaneDistance measures along) and the unit exit
+ * vector, the axis PlaneDistance measures along) and the unit exit
  * direction from exitPos to exitAim. */
 WarpZone::WarpZone(const WarpNode *n) : node(n) {
     int i;
@@ -351,21 +351,21 @@ extern "C" void WarpDashMgr_Cleanup() {
 }
 
 
-static inline bool WarpZone_Contains(const WarpZone &zone, const Vec3c &p) {
-    float dx = p.x - zone.node->corner[1].x;
-    float dz = p.z - zone.node->corner[1].z;
-    if (-dz * zone.edge[0].x + dx * zone.edge[0].z > 0.0f) {
+inline bool WarpZone::WarpZone_Contains(const Vec3c &p) const {
+    float dx = p.x - node->corner[1].x;
+    float dz = p.z - node->corner[1].z;
+    if (-dz * edge[0].x + dx * edge[0].z > 0.0f) {
         return false;
     }
-    if (-dz * zone.edge[1].x + dx * zone.edge[1].z > 0.0f) {
+    if (-dz * edge[1].x + dx * edge[1].z > 0.0f) {
         return false;
     }
-    dx = p.x - zone.node->corner[3].x;
-    dz = p.z - zone.node->corner[3].z;
-    if (-dz * zone.edge[2].x + dx * zone.edge[2].z > 0.0f) {
+    dx = p.x - node->corner[3].x;
+    dz = p.z - node->corner[3].z;
+    if (-dz * edge[2].x + dx * edge[2].z > 0.0f) {
         return false;
     }
-    if (-dz * zone.edge[3].x + dx * zone.edge[3].z > 0.0f) {
+    if (-dz * edge[3].x + dx * edge[3].z > 0.0f) {
         return false;
     }
     return true;
@@ -379,12 +379,12 @@ static inline float WarpVec_Dot(const Vec3c &a, const Vec &b) {
     return z + (x + y);
 }
 
-static inline float WarpZone_PlaneDistance(const WarpZone &zone, float x, float y, float z) {
+inline float WarpZone::PlaneDistance(float x, float y, float z) const {
     Vec3c p(x, y, z);
-    p.x -= zone.node->corner[0].x;
-    p.y -= zone.node->corner[0].y;
-    p.z -= zone.node->corner[0].z;
-    return WarpVec_Dot(p, zone.normal);
+    p.x -= node->corner[0].x;
+    p.y -= node->corner[0].y;
+    p.z -= node->corner[0].z;
+    return WarpVec_Dot(p, normal);
 }
 
 
@@ -397,7 +397,7 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
     }
     Vec3c p(x, y, z);
     for (int i = 0; i < (int)mgr->zones.size(); i++) {
-        if (WarpZone_Contains(mgr->zones[i], p) == true) {
+        if (mgr->zones[i].WarpZone_Contains(p) == true) {
             return i;
         }
     }
@@ -410,7 +410,7 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
             DebugPrintf("no warp id\n");
         } else {
             const WarpZone *wz = &mgr->zones[zone];
-            float t = WarpZone_PlaneDistance(*wz, x, y, z);
+            float t = wz->PlaneDistance(x, y, z);
             Vec3c d(wz->dir.x, wz->dir.y, wz->dir.z);
             d.x *= t;
             d.y *= t;
@@ -432,7 +432,7 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
     }
     Vec3c p(x, y, z);
     for (int i = 0; i < (int)mgr->obbs.size(); i++) {
-        if (WarpZone_Contains(mgr->obbs[i], p) == true) {
+        if (mgr->obbs[i].WarpZone_Contains(p) == true) {
             return i;
         }
     }

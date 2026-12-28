@@ -107,6 +107,7 @@ struct RIRival {
     RIRival(PathManager *path, int startSlot, const RIRivalInfo *course);
     void Update();
     void Tactics();
+    void DestroyRival();
 };
 
 } /* extern "C" */
@@ -802,16 +803,16 @@ static inline void RRCameraRelease(clShadow *camera) {
     }
 }
 
-static inline void RRDestroyRival(RIRival *rival) {
-    if (rival) {
-        if (rival->path && rival->pathSlot >= 0) {
-            rival->path->ResetCursorForKart(rival->pathSlot);
+inline void RIRival::DestroyRival() {
+    if (this) {
+        if (path && pathSlot >= 0) {
+            path->ResetCursorForKart(pathSlot);
         }
-        delete rival->car;
-        if (rival->follower) {
-            delete rival->follower;
+        delete car;
+        if (follower) {
+            delete follower;
         }
-        delete rival;
+        delete this;
     }
 }
 
@@ -830,7 +831,7 @@ clCGameRB::~clCGameRB() {
         delete goalCamera;
         SetPlayerCarObject(0);
         delete car;
-        RRDestroyRival(rival);
+        rival->DestroyRival();
         g_raceCamera = 0;
         RRCameraRelease(shadow);
         if (lights) {
@@ -850,7 +851,7 @@ clCGameRB::~clCGameRB() {
 /* The routes of a lane (g_rivalRoutes, two per lane; a warp zone moves the
  * rival on to the next).
  *
- * RRPathFollower::Update's two helpers below (RR_FindNearest, RR_Follow,
+ * RRPathFollower::Update's two helpers below (RR_FindNearest, Follow,
  * 0x80135EFC size:0x24C with them) are inlines in the original too: the search keeps
  * `li r28,0 ... mr r29,r28` for `best = 0` / `i = 0`, and value numbering
  * only merges two `li` when the destinations are compiler temporaries, which
@@ -1164,42 +1165,42 @@ static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
 
 /* Moves the target on to the next point once pos is within 150 of it, and
  * past the route's end point by the speed (endDist). */
-static inline void RR_Follow(RRPathFollower *pf, const Vec *pts, int last, const Vec *pos, Vec *relp) {
+inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec *relp) {
     /* The position and the two constants are read inside the loop: the
      * compiler moves all four in front of it, in the target's order (x,
      * 0.0f, z, 150.0f). Locals for them in front of the loop come out as
      * x, z and then the constants, in other registers. */
     for (;;) {
         float dot;
-        pf->target.x = pts[pf->seg].x;
-        pf->target.y = 0.0f;
-        pf->target.z = pts[pf->seg].z;
-        if (pf->seg == last) {
-            const Vec *c = &pts[pf->seg];
-            pf->dir.x = c[0].x - c[-1].x;
-            pf->dir.y = 0.0f;
-            pf->dir.z = c[0].z - c[-1].z;
+        target.x = pts[seg].x;
+        target.y = 0.0f;
+        target.z = pts[seg].z;
+        if (seg == last) {
+            const Vec *c = &pts[seg];
+            dir.x = c[0].x - c[-1].x;
+            dir.y = 0.0f;
+            dir.z = c[0].z - c[-1].z;
         } else {
-            const Vec *c = &pts[pf->seg];
-            pf->dir.x = c[1].x - c[0].x;
-            pf->dir.y = 0.0f;
-            pf->dir.z = c[1].z - c[0].z;
+            const Vec *c = &pts[seg];
+            dir.x = c[1].x - c[0].x;
+            dir.y = 0.0f;
+            dir.z = c[1].z - c[0].z;
         }
-        PSVECNormalize(&pf->dir, &pf->dir);
-        relp->x = pf->target.x - pos->x;
+        PSVECNormalize(&dir, &dir);
+        relp->x = target.x - pos->x;
         relp->y = 0.0f;
-        relp->z = pf->target.z - pos->z;
-        dot = PSVECDotProduct(relp, &pf->dir);
-        if (pf->seg == last) {
-            if (dot < pf->endDist) {
+        relp->z = target.z - pos->z;
+        dot = PSVECDotProduct(relp, &dir);
+        if (seg == last) {
+            if (dot < endDist) {
                 float t = 150.0f - dot;
-                pf->target.x = pf->dir.x * t + pf->target.x;
-                pf->target.z = pf->dir.z * t + pf->target.z;
+                target.x = dir.x * t + target.x;
+                target.z = dir.z * t + target.z;
             }
             return;
         }
         if (dot < 150.0f) {
-            pf->seg++;
+            seg++;
         } else {
             return;
         }
@@ -1215,7 +1216,7 @@ void RRPathFollower::Update(const Vec *pos) {
         this->needsSearch = 0;
         this->seg = RR_FindNearest(pts, count, pos);
     }
-    RR_Follow(this, pts, count - 1, pos, &rel);
+    Follow(pts, count - 1, pos, &rel);
 }
 
 /* Steers the rival toward its aim point, eases off in sharp turns, hops

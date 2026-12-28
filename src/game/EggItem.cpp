@@ -92,10 +92,10 @@ void EggItem_Dispatch(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-static inline void EggItem_StopRollSE(ItemWorkCommon *sub) {
-    if (sub->rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(200, sub->rollSeCh);
-        sub->rollSeCh = -1;
+inline void ItemWorkCommon::StopRollSE() {
+    if (rollSeCh >= 0) {
+        SoundMgr_StopSE_OrSpecial(200, rollSeCh);
+        rollSeCh = -1;
     }
 }
 
@@ -170,7 +170,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             if (collision == ITEMCOLL_HIT) {
                 sub->u00.directHit = 1;
             } else {
@@ -186,7 +186,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             break;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -198,7 +198,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -210,7 +210,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0xcb, 3);
             } else {
                 Item_HitOffAndStop(self);
-                EggItem_StopRollSE(sub);
+                sub->StopRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;
             }
@@ -243,11 +243,11 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     SoundMgr_PlaySE_WithChannel(200, self->position, sub->rollSeCh);
                 }
             } else {
-                EggItem_StopRollSE(sub);
+                sub->StopRollSE();
             }
         } else {
             Item_HitOff(self);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
@@ -255,7 +255,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         Item_HitOff(self);
-        EggItem_StopRollSE(sub);
+        sub->StopRollSE();
         Item_React(self, ITEM_REACT_TIMEOUT);
         return;
     }

@@ -63,6 +63,11 @@ struct clEzMenu : clSceneInterface {
     void DrawOptionAndLevel();
     void DrawLevel();
     void DrawNone();
+    void SetColorRange(int from, int to, unsigned int c);
+    void SetAlphaRange(int from, int to, unsigned char alpha);
+    void DrawRange(int from, int to, float z);
+    void SetOption();
+    void DrawFirstSprites();
 };
 
 /* Defined in this header (not the .cpp), as the original: with -sym on

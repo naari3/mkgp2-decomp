@@ -265,19 +265,19 @@ void ItemAliasSprite::SetItem(int item) {
     }
 }
 
-static inline void DrawPrimarySprite(ItemAliasSprite *self) {
-    SpriteLayer_SetResource(self->handles[0], self->resource);
-    SpriteHandle_SetPos(self->handles[0], self->x, self->y);
-    SpriteHandle_SetScale(self->handles[0], self->scaleX, self->scaleY);
-    unsigned int color = self->color;
-    SpriteHandle_SetRGB(self->handles[0], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
-    SpriteHandle_SetCornerAlpha(self->handles[0], color & 255);
-    SpriteHandle_SetActiveFlag(self->handles[0], self->active);
-    SpriteHandle_RecomputeCull(self->handles[0]);
+inline void ItemAliasSprite::DrawPrimary() {
+    SpriteLayer_SetResource(handles[0], resource);
+    SpriteHandle_SetPos(handles[0], x, y);
+    SpriteHandle_SetScale(handles[0], scaleX, scaleY);
+    unsigned int color = this->color;
+    SpriteHandle_SetRGB(handles[0], color >> 24, (color >> 16) & 255, (color >> 8) & 255);
+    SpriteHandle_SetCornerAlpha(handles[0], color & 255);
+    SpriteHandle_SetActiveFlag(handles[0], active);
+    SpriteHandle_RecomputeCull(handles[0]);
 }
 
 void ItemAliasSprite::Draw() {
-    DrawPrimarySprite(this);
+    DrawPrimary();
     unsigned int color;
     unsigned char show = 0;
     if (this->alias) {

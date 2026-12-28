@@ -44,6 +44,8 @@ struct JDCamera {
     Vec vel;
     float t;
     JDCamera(clCamera *s);
+    float Wave() const;
+    void UpdateJumpCamera();
 };
 
 #include "game/types/GoalLinePair.h"
@@ -92,6 +94,7 @@ struct LandingGrid {
     GridCell cells2[15];
     LandingGrid(const char *m0, const char *m1, const Vec *pos, const float *xs, const float *ys);
     void Update();
+    void DrawDigit(GridCell *g);
 };
 
 struct clCGameDN : clCGame {
@@ -141,6 +144,7 @@ struct clCGameDN : clCGame {
     void HandlePhysics();
     void UpdateGameplay();
     void PredictLanding();
+    unsigned char IsLeaving();
 };
 
 #endif /* GAME_TYPES_CLCGAMEDN_H */

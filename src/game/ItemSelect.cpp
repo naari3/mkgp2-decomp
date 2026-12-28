@@ -177,15 +177,15 @@ static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     }
 }
 
-static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot, float value) {
-    if (self->slots[slot].uses <= 0) {
+inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value) {
+    if (slots[slot].uses <= 0) {
         return 0;
     }
-    if (!car->UseItem(self->slots[slot].itemId, value)) {
+    if (!car->UseItem(slots[slot].itemId, value)) {
         return 0;
     }
-    self->cooldown = 30;
-    self->visible = 1;
+    cooldown = 30;
+    visible = 1;
     return 1;
 }
 
@@ -376,7 +376,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
     } else {
         this->result = -1;
         if (car->IsJumping() != 1 && this->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
-            if (UseItem(this, car, this->slot, value) == 1) {
+            if (UseItem(car, this->slot, value) == 1) {
                 this->usesLeft--;
                 if (this->usesLeft <= 0) {
                     this->slot = -1;

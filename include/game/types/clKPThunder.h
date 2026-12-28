@@ -21,5 +21,6 @@ struct clKPThunder : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     clKPThunder(HSD_JObj *at);
+    void ApplyTransform(HSD_JObj *j);
 };
 #endif

@@ -116,6 +116,7 @@ struct IconSet {
         slide = 0.0f;
     }
     ~IconSet() { SpriteHandle_ResetAll(); }
+    void UpdateIcons();
 };
 
 extern "C" {
@@ -132,8 +133,8 @@ struct InputManager;
 #include "game/CoinMilage.h"
 }
 
-static inline KartDriver *NkGetRender(clCGameDK *self) {
-    return self->car->GetDriver();
+inline KartDriver *clCGameDK::GetRender() {
+    return car->GetDriver();
 }
 
 /* HSD joint accessors keep their own assertions when inlined by callers. */
@@ -157,19 +158,19 @@ static inline void NkSetCounter(IconSet *icons, int shown) {
 }
 
 /* Slides the counter off to the right once it is leaving, and draws it. */
-static inline void NkUpdateIcons(IconSet *icons) {
+inline void IconSet::UpdateIcons() {
     int i;
-    if (icons->exiting != 0) {
-        if (icons->slide >= 1.0f) {
+    if (exiting != 0) {
+        if (slide >= 1.0f) {
             return;
         }
-        icons->slide += 0.1f;
+        slide += 0.1f;
         for (i = 0; i < 8; i++) {
-            icons->icons[i].Show(640.0f * icons->slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
+            this->icons[i].Show(640.0f * slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
         }
     }
     for (i = 0; i < 8; i++) {
-        icons->icons[i].DrawOnce(0);
+        this->icons[i].DrawOnce(0);
     }
 }
 
@@ -211,10 +212,10 @@ class clItemBoxManager;
 class clDrawManager;
 
 
-static inline int NkFindFreeShot(clCGameCoinBase *s) {
+inline int clCGameCoinBase::FindFreeShot() {
     int idx = 0;
     for (int i = 0; i < 6; i++) {
-        if (s->shots[i].active == 0) {
+        if (shots[i].active == 0) {
             idx = i;
             break;
         }
@@ -230,7 +231,7 @@ static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
             SoundMgr_Stop(0xab);
         }
         SoundMgr_PlaySE(0xab);
-        int i = NkFindFreeShot(s);
+        int i = s->FindFreeShot();
         s->shots[i].active = 1;
         s->shots[i].timer = 0;
         s->shots[i].alpha = 0.0f;
@@ -246,9 +247,9 @@ static inline void NkFireShot(clCGameCoinBase *s, Vec *pos, Vec *dir) {
 
 /* When the kart at pos knocks out a Koopa Troopa within radius, throws a
  * coin from it, away from the kart and along the kart's velocity. */
-static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit, Vec &dir, Vec3c &vel) {
+inline void clCGameDK::CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3c &vel) {
     if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
-        self->car->GetVelocity(&vel);
+        car->GetVelocity(&vel);
         dir.x = hit.x - pos->x;
         dir.y = 0.0f;
         dir.z = hit.z - pos->z;
@@ -256,7 +257,7 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
         dir.x = 0.42f * (0.4f * vel.x + dir.x);
         dir.z = 0.42f * (0.4f * vel.z + dir.z);
         dir.y = 2.0f;
-        clCGameCoinBase *shots = self->shots;
+        clCGameCoinBase *shots = this->shots;
         NkFireShot(shots, &hit, &dir);
     }
 }
@@ -403,7 +404,7 @@ int clCGameDK::Update() {
     }
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && car->GetDriver()->CanReceiveItem(1)) {
         car->GetDriver()->UseItem(0, 0);
-        NkGetRender(this)->itemResult = -1;
+        GetRender()->itemResult = -1;
     }
     ClSound_UpdateListenerFromCourseCamera();
     lakitu->UpdateCountdown();
@@ -414,7 +415,7 @@ int clCGameDK::Update() {
     Mtx_GetTranslation(&pos, mtx);
     Vec3c vel;
     Vec target;
-    NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
+    CheckHit(&pos, 12.0f, hit, dir, vel);
 
     {
         ISESlot *slot = car->GetDriver()->GetCurrentISESlot();
@@ -424,7 +425,7 @@ int clCGameDK::Update() {
             if (joint != 0) {
                 HSD_JObjSetupMatrix(joint);
                 Mtx_GetTranslation(&pos, joint->mtx);
-                NkCheckHit(this, &pos, 8.0f, hit, dir, vel);
+                CheckHit(&pos, 8.0f, hit, dir, vel);
             }
         }
     }
@@ -437,7 +438,7 @@ int clCGameDK::Update() {
             NokoNoko_StopAllAlive();
             won = 1;
             endDelay = 30;
-            NkGetRender(this)->itemResult = 0;
+            GetRender()->itemResult = 0;
             g_raceEnded = 1;
         } else {
             mtx = car->GetDriver()->GetKartRootMtx();
@@ -449,17 +450,17 @@ int clCGameDK::Update() {
                 PSVECNormalize(&pos, &pos);
                 float dot = PSVECDotProduct(&target, &pos);
                 if (dot > 0.5f) {
-                    NkGetRender(this)->stageLength = 0.0f;
+                    GetRender()->stageLength = 0.0f;
                 } else if (dot > -0.4f) {
                     Mtx_GetAxisX(&pos, mtx);
                     PSVECNormalize(&pos, &pos);
                     if (PSVECDotProduct(&target, &pos) > 0.0f) {
-                        NkGetRender(this)->stageLength = 1.0f;
+                        GetRender()->stageLength = 1.0f;
                     } else {
-                        NkGetRender(this)->stageLength = 2.0f;
+                        GetRender()->stageLength = 2.0f;
                     }
                 } else {
-                    NkGetRender(this)->stageLength = 0.0f;
+                    GetRender()->stageLength = 0.0f;
                 }
             }
         }
@@ -475,7 +476,7 @@ int clCGameDK::Update() {
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 NokoNoko_StopAllAlive();
-                NkGetRender(this)->itemResult = 0;
+                GetRender()->itemResult = 0;
                 g_raceEnded = 1;
             }
         }
@@ -484,7 +485,7 @@ int clCGameDK::Update() {
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
-    NkUpdateIcons(icons);
+    icons->UpdateIcons();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
         if (endDelay > 0) {

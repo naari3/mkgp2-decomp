@@ -64,6 +64,7 @@ struct SlotIcon {
             anim = 0;
         }
     }
+    void SetState(int t);
 };
 
 static inline int QuerySlotState(int i) {
@@ -88,41 +89,41 @@ static inline int QuerySlotState(int i) {
     return t;
 }
 
-static inline void SetSlotState(SlotIcon *ic, int t) {
-    if (ic->state == t) {
+inline void SlotIcon::SetState(int t) {
+    if (state == t) {
         return;
     }
     if (t == SLOT_ABSENT) {
-        ic->locked = 0;
+        locked = 0;
     }
-    if (ic->locked == 1) {
+    if (locked == 1) {
         return;
     }
-    if (ic->state == SLOT_FIGURE && t == SLOT_WAITING) {
-        ic->state = SLOT_NEXT_RACE;
-        ic->locked = 1;
+    if (state == SLOT_FIGURE && t == SLOT_WAITING) {
+        state = SLOT_NEXT_RACE;
+        locked = 1;
     } else {
-        ic->state = t;
+        state = t;
     }
-    if (ic->state == SLOT_ABSENT) {
-        ic->anim->SetKey(RES_SLOT_LABEL_0, RES_SLOT_LABEL_ABSENT);
-        if (ic->isMe == 0) {
-            ic->anim->SetKey(RES_SLOT_FRAME_0, ic->slot + RES_SLOT_FRAME_ABSENT_0);
+    if (state == SLOT_ABSENT) {
+        anim->SetKey(RES_SLOT_LABEL_0, RES_SLOT_LABEL_ABSENT);
+        if (isMe == 0) {
+            anim->SetKey(RES_SLOT_FRAME_0, slot + RES_SLOT_FRAME_ABSENT_0);
         }
     } else {
-        ic->anim->SetKey(RES_SLOT_LABEL_0, ic->slot + RES_SLOT_LABEL_0);
-        if (ic->isMe == 0) {
-            ic->anim->SetKey(RES_SLOT_FRAME_0, ic->slot + RES_SLOT_FRAME_0);
+        anim->SetKey(RES_SLOT_LABEL_0, slot + RES_SLOT_LABEL_0);
+        if (isMe == 0) {
+            anim->SetKey(RES_SLOT_FRAME_0, slot + RES_SLOT_FRAME_0);
         } else {
-            ic->anim->SetKey(RES_SLOT_FRAME_0, ic->slot + RES_SLOT_FRAME_SELF_0);
+            anim->SetKey(RES_SLOT_FRAME_0, slot + RES_SLOT_FRAME_SELF_0);
         }
     }
-    if (ic->state != SLOT_WAITING && ic->state != SLOT_FIGURE) {
-        ic->anim->SetKey(0x156C, RES_BLANK);
+    if (state != SLOT_WAITING && state != SLOT_FIGURE) {
+        anim->SetKey(0x156C, RES_BLANK);
     } else {
-        ic->anim->SetKey(0x156C, 0x156C);
+        anim->SetKey(0x156C, 0x156C);
     }
-    ic->anim->SetKey(0x157A, g_contPlayerIconKeyByState[ic->state]);
+    anim->SetKey(0x157A, g_contPlayerIconKeyByState[state]);
 }
 
 clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
@@ -177,7 +178,7 @@ void clCSPartsContPlayerBT::Update() {
     case STATE_TRACK: {
         for (int i = 0; i < 4; i++) {
             slotState[i] = QuerySlotState(i);
-            SetSlotState(icons[i], slotState[i]);
+            icons[i]->SetState(slotState[i]);
         }
         break;
     }

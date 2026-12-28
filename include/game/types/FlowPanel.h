@@ -51,6 +51,8 @@ typedef struct FlowPanel {
     void SetPos(float x, float y);
     void SetText(const char *text, int idx);
     void SetLayout(int kind);
+    void InitMembers();
+    void ClosePanel();
 } FlowPanel;
 
 #endif /* GAME_TYPES_FLOWPANEL_H */

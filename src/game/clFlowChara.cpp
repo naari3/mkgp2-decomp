@@ -286,8 +286,8 @@ clFlowChara::~clFlowChara() {
     DestroyRumbleController();
     delete leftArrow;
     delete rightArrow;
-    /* fakematch (unrolled): the three stat sprites are deleted one by one.
-     * natural: for (i = 0; i < 3; i++) delete stats[i]; (12-27, lane 2:
+    /* Written out one by one: the three stat sprites are deleted.
+     * not matching: for (i = 0; i < 3; i++) delete stats[i]; (12-27, lane 2:
      * the destructor's code changes). */
     delete stats[0];
     delete stats[1];

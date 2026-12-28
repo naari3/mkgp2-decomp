@@ -68,6 +68,7 @@ struct clAreaDataSimple : clAreaData {
         return 1;
     }
     clAreaDataSimple(const ZoneSrc *src);
+    void Extend(const Vec *p);
 };
 
 struct clAreaDataExact : clAreaData {
@@ -161,18 +162,18 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     }
 }
 
-static inline void BoxZone_Extend(clAreaDataSimple *z, const Vec *p) {
-    if (p->x < z->minX) {
-        z->minX = p->x;
+inline void clAreaDataSimple::Extend(const Vec *p) {
+    if (p->x < minX) {
+        minX = p->x;
     }
-    if (p->x > z->maxX) {
-        z->maxX = p->x;
+    if (p->x > maxX) {
+        maxX = p->x;
     }
-    if (p->z < z->minZ) {
-        z->minZ = p->z;
+    if (p->z < minZ) {
+        minZ = p->z;
     }
-    if (p->z > z->maxZ) {
-        z->maxZ = p->z;
+    if (p->z > maxZ) {
+        maxZ = p->z;
     }
 }
 
@@ -193,9 +194,9 @@ clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
     PSVECNormalize(&v, &v);
     minX = maxX = src->p[0].x;
     minZ = maxZ = src->p[0].z;
-    BoxZone_Extend(this, &src->p[1]);
-    BoxZone_Extend(this, &src->p[2]);
-    BoxZone_Extend(this, &src->p[3]);
+    Extend(&src->p[1]);
+    Extend(&src->p[2]);
+    Extend(&src->p[3]);
 }
 
 void clAreaData::Append(clAreaData *add) {

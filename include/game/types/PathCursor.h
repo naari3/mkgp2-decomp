@@ -5,6 +5,7 @@
 struct Waypoint {
     int flag;
     float x, y, z;
+    float SegmentYaw(const Waypoint *b) const;
 };
 
 /* Cursor over a course path's waypoint list (constructor and
@@ -27,6 +28,9 @@ struct PathCursor {
     Waypoint *Advance();
     int FindBestAhead(int start, int from, int to, float x, float y, float z, float *outDist);
     int FindNearest(float *outDist, float x, float y, float z, float maxDist);
+    float Distance(float x, float y, float z);
+    float OffsetDistance(int step, float x, float y, float z);
+    float ProjectAlongSegment(int step, float x, float z);
 };
 
 #endif /* GAME_TYPES_PATHCURSOR_H */

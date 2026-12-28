@@ -47,8 +47,8 @@ clCGameDemoWC::clCGameDemoWC() {
     DemoScene_FinishSetup(&scene, &normal, &drawHandle);
 }
 
-static inline void SceneSetFrame(clACamera *scene, float frame) {
-    DemoScene_SeekCamera(scene, frame);
+inline void clACamera::SetSceneFrame(float frame) {
+    DemoScene_SeekCamera(this, frame);
 }
 
 int clCGameDemoWC::Update() {
@@ -64,7 +64,7 @@ int clCGameDemoWC::Update() {
     }
     this->normal->SetAnimFrame(this->frame);
     this->normal->Exec();
-    SceneSetFrame(this->scene, this->frame);
+    this->scene->SetSceneFrame(this->frame);
     this->scene->Tick(-1.0f);
     this->blossom->Update();
     Mtx_GetTranslation(&previous, this->matrix);

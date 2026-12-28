@@ -28,6 +28,7 @@ struct ISESlot {
     int Deactivate();
     int Init(struct KartDriver *owner, int kartSlot, int ownerSlot, int type);  /* kartSlot: the owner's RaceSlotType; a CPU kart aims at its race slot's target */
     void Launch();
+    void AimItem();
 };
 
 #endif /* GAME_TYPES_ISESLOT_H */

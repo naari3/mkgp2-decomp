@@ -59,6 +59,7 @@ struct ListBase {
     iterator insert(iterator pos, clCSModel *const &value);
     void clear() { erase(begin(), end()); }
     void push_back(clCSModel *const &value) { insert(end(), value); }
+    void EraseFrom(ListNodeBase *e);
 };
 
 struct ListMid : ListBase {
@@ -98,6 +99,7 @@ struct PreviewLists {
             lists[i].clear();
         }
     }
+    void RenderAll();
 };
 
 extern "C" { PreviewLists *g_previewLists; }
@@ -108,13 +110,13 @@ static inline void RenderRange(CIter first, const ListBase::iterator &last) {
     }
 }
 
-static inline void EraseFrom(ListBase &l, ListNodeBase *e) {
-    l.erase(ListBase::iterator(e->next), ListBase::iterator(e));
+inline void ListBase::EraseFrom(ListNodeBase *e) {
+    erase(ListBase::iterator(e->next), ListBase::iterator(e));
 }
 
-static inline void RenderAll(PreviewLists *p) {
+inline void PreviewLists::RenderAll() {
     for (int i = 0; i < 8; i++) {
-        PreviewList &l = p->lists[i];
+        PreviewList &l = lists[i];
         if (!l.empty()) {
             RenderRange(l.begin(), l.end());
             l.clear();
@@ -155,7 +157,7 @@ extern "C" void PreviewModel_Queue(clCSModel *m, int layer) {
 }
 
 extern "C" void PreviewModel_RenderAll() {
-    if (g_previewLists) RenderAll(g_previewLists);
+    if (g_previewLists) g_previewLists->RenderAll();
 }
 
 extern "C" void PreviewModel_RenderLayer(int layer) {
@@ -165,7 +167,7 @@ extern "C" void PreviewModel_RenderLayer(int layer) {
             ListNodeBase *e = &l.end_;
             CIter b = ListBase::iterator(e->next);
             RenderRange(b, ListBase::iterator(e));
-            EraseFrom(l, e);
+            l.EraseFrom(e);
         }
     }
 }

@@ -13,6 +13,7 @@ extern "C" {
 typedef struct CollisionTypeEntry {
     const char *name;
     const char *longName;
+    int CountCollisionTypes() const;
 } CollisionTypeEntry;
 
 const CollisionTypeEntry g_collisionFileNames[14] = {
@@ -49,10 +50,10 @@ static inline const char *CollisionTypeName(const CollisionTypeEntry *types, int
 
 /* The unsigned index and the accessor above keep the table walked by offset
  * (lwzx) as in the target; types[i].name written here becomes a pointer. */
-static inline int CountCollisionTypes(const CollisionTypeEntry *types) {
+inline int CollisionTypeEntry::CountCollisionTypes() const {
     int count = 0;
     unsigned int i = 0;
-    while (CollisionTypeName(types, i) != 0) { i++; count++; }
+    while (CollisionTypeName(this, i) != 0) { i++; count++; }
     return count;
 }
 
@@ -91,7 +92,7 @@ inline void CollisionFile::Load(const char *path, CollisionDVDFileInfo *file) {
 
 CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) {
     CollisionDVDFileInfo file;
-    g_collisionFileCount = CountCollisionTypes(g_collisionFileNames);
+    g_collisionFileCount = g_collisionFileNames->CountCollisionTypes();
     Load(path, &file);
     while (!DVDClose(&file)) {}
 }

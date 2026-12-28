@@ -24,6 +24,11 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-28 15:01Z (naari3): calls or statements written out one after another
+  are not a fakematch when the loop form was tried and does not match. A loop
+  that calls something is never unrolled by the compiler, so the original wrote
+  them out too. Keep a comment that names the loop that was tried. The 11
+  places still marked `fakematch (unrolled)` lost the mark.
 - 2026-12-28 03:45Z: before writing a function that nothing calls (or keeping
   a one-function file), check the unit's neighbours for a member of its class:
   `tools/helpers/boundary_owners.py` lists them. One invented function and

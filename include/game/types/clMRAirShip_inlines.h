@@ -26,6 +26,8 @@ struct AirShipPathState {
     float time;
     Vec position;
     float yaw;
+    const Vec *CyclicPoint(int count, int index);
+    void Swing(float swing, float turn);
 };
 
 #include "game/JObjInline.h"

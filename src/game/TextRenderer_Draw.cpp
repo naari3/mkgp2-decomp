@@ -1054,8 +1054,8 @@ static inline unsigned short LookupNarrow(const char *cursor) {
     return glyph;
 }
 
-static inline void DecodeText(TextManager *self, char *cursor) {
-    unsigned short *out = self->glyphs;
+inline void TextManager::DecodeText(char *cursor) {
+    unsigned short *out = glyphs;
     int count = 0;
     for (; *cursor && count < 255; ++count, ++out, ++cursor) {
         if (*(unsigned short *)cursor & 0x8000) {
@@ -1070,7 +1070,7 @@ static inline void DecodeText(TextManager *self, char *cursor) {
     if (count < 255) {
         *out = 0xFFFF;
     } else {
-        self->glyphs[255] = 0xFFFF;
+        glyphs[255] = 0xFFFF;
     }
 }
 
@@ -1082,7 +1082,7 @@ void TextManager::SetTexture(const char *format, ...) {
     vsprintf(buffer, format, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    DecodeText(this, buffer);
+    DecodeText(buffer);
 }
 
 void TextManager::SetTextureW(const void *format, ...) {
@@ -1095,7 +1095,7 @@ void TextManager::SetTextureW(const void *format, ...) {
     vsprintf(buffer, (const char *)narrowFormat, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    DecodeText(this, buffer);
+    DecodeText(buffer);
 }
 
 /* 1 draws at text->z (TextManager::SetPosZ); anything else is 0. */

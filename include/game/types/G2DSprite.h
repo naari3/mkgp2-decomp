@@ -67,6 +67,8 @@ struct G2DSprite : G2DDrawDesc {
     void SetBlend(int src, int dst);
     void SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY);
     void SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY);
+    void LoadMatrix();
+    void Wrap();
 };
 
 #endif /* GAME_TYPES_G2DSPRITE_H */

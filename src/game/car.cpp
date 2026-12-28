@@ -100,6 +100,8 @@ struct ItemSecondaryLane {
     int Handle(int itemId);
     inline void Clear();
     inline ItemSecondaryLane(clCarObject *o, unsigned char act);
+    unsigned char IsReflectLane() const;
+    void CmuSlotTick();
 };
 /* An entry of the item effect table (ItemEffectTable::Apply) to start: the
  * item id it is filed under, -1 for none, and how long it lasts. */
@@ -632,11 +634,11 @@ static inline void Car_ScaleSpeed(KartMovement *mv, float s) {
  * flag r6): it comes from a getter inside a wrapper inline. Passing
  * self->secondary directly swaps the two registers (regalloc_patterns 56). */
 /* Respond (the item box hit) reflects unless the lane runs one of four items. */
-static inline unsigned char KartItem_IsReflectLane(const ItemSecondaryLane *sec) {
+inline unsigned char ItemSecondaryLane::IsReflectLane() const {
     const unsigned int *t = sNoReflectItems;
     int i;
     for (i = 0; i < 4; i++) {
-        if (sec->itemId == (int)t[i]) {
+        if (itemId == (int)t[i]) {
             return 0;
         }
     }
@@ -645,20 +647,20 @@ static inline unsigned char KartItem_IsReflectLane(const ItemSecondaryLane *sec)
 
 /* 0.5 / 3.0 are literals on purpose: with the extern doubles the sum is coloured before
  * the two constants (f2 instead of f4), regalloc_patterns 83. */
-static inline void KartItem_AddImpactClamped(KartMovement *mv, const Vec3c &v) {
+inline void KartMovement::AddImpactClamped(const Vec3c &v) {
     float len;
-    mv->movementOffset.Add(v);
-    len = mv->movementOffset.Length();
-    if (len > mv->movementOffset.scale) {
-        float k = mv->movementOffset.scale / len;
-        mv->movementOffset.Scale(k);
+    movementOffset.Add(v);
+    len = movementOffset.Length();
+    if (len > movementOffset.scale) {
+        float k = movementOffset.scale / len;
+        movementOffset.Scale(k);
     }
 }
 
 /* The speed at the top of the current speed table: the entry whose key is
  * the table's maximum progress. */
-static inline float TickTopSpeed(clCarObject *self) {
-    KartMovement *mv = self->movement.p;
+inline float clCarObject::TickTopSpeed() {
+    KartMovement *mv = movement.p;
     float speed = 0.0f;
     for (int i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
         if (fabsf(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
@@ -673,30 +675,30 @@ static inline float TickTopSpeed(clCarObject *self) {
 /* The engine sound level: engineVolume scaled by how far the kart is along
  * its speed curve (by speed over top speed while the curve is capped, 1.1x
  * after more than 1/15 s in the air), clamped to 0..engineVolume. */
-static inline float TickEngineVolume(clCarObject *self) {
+inline float clCarObject::TickEngineVolume() {
     unsigned char gate;
     float drift;
     float vol;
     float best;
     KartMovement *mv;
 
-    gate = self->raceStarted;
-    drift = self->engineVolume;
-    mv = self->movement.p;
+    gate = raceStarted;
+    drift = engineVolume;
+    mv = movement.p;
     if (gate == 1) {
-        if (mv->airborne == 1 && self->airTime > 0.06666667f) {
+        if (mv->airborne == 1 && airTime > 0.06666667f) {
             drift *= 1.1f;
             vol = Saturate<float>(drift * (mv->speedCurve.progress /
                                            mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress),
                                   0.0f, drift);
         } else if (mv->speedCurve.capped == 1) {
-            best = TickTopSpeed(self);
+            best = TickTopSpeed();
             if (mv->speedCurve.clamp == 1) {
                 if (best >= 55.555557f) {
                     best = 55.555557f;
                 }
             }
-            vol = Saturate<float>(drift * (self->movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)), 0.0f,
+            vol = Saturate<float>(drift * (movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)), 0.0f,
                                   drift);
         } else {
             float rr2 =
@@ -725,31 +727,31 @@ static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     o->Set(x, y, z);
 }
 
-static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
-    m->velocity = v;
+inline void KartMovement::SetWarpVelocity(const Vec3c &v) {
+    velocity = v;
 }
 
 /* clCarObject::MainUpdate: the quaternion has a constructor and an empty
  * destructor, which is why its four zero stores and its stack slot
  * survive. What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
-static inline void CmuSlotTick(ItemSecondaryLane *slot) {
-    if (slot->itemId >= 0) {
+inline void ItemSecondaryLane::CmuSlotTick() {
+    if (itemId >= 0) {
         unsigned char expired = 0;
         int id;
-        slot->blend = slot->blend - 0.016666668f;
-        id = slot->itemId;
+        blend = blend - 0.016666668f;
+        id = itemId;
         switch (id) {
         case ITEM_BANANA_TRAIN: {
-            unsigned char hit = ItemEffectBus_HasFlag(slot->owner->driver->itemBus, ITEMFX_BANANA_TRAIN_DONE);
+            unsigned char hit = ItemEffectBus_HasFlag(owner->driver->itemBus, ITEMFX_BANANA_TRAIN_DONE);
             if (hit == 1) {
                 expired = 1;
             }
             break;
         }
         }
-        if (slot->blend < 0.0f || expired == 1) {
-            slot->Clear();
+        if (blend < 0.0f || expired == 1) {
+            Clear();
         }
     }
 }
@@ -799,21 +801,21 @@ inline int ItemStateBlock::UpdateCurItem() {
 }
 
 /* The item waiting in the state block hits the kart. */
-static inline void Car_StartItemHit(clCarObject *self, ItemEffectBus *bus) {
-    self->hopping = 0;
-    ItemEffectTable *table = self->effectTable.p;
+inline void clCarObject::StartItemHit(ItemEffectBus *bus) {
+    hopping = 0;
+    ItemEffectTable *table = effectTable.p;
     int itemId = table->effectItemId;
     unsigned char hasItem = table->lanes[0].itemId >= 0;
     bus->ApplyItemEventSet(itemId, (hasItem == 1) ? table->lanes[0].mode : 0);
-    self->visual.p->SetSecondaryItemVisual(itemId, 1);
-    self->audio.p->PlayHitConfirmSE(itemId);
+    visual.p->SetSecondaryItemVisual(itemId, 1);
+    audio.p->PlayHitConfirmSE(itemId);
 }
 
-static inline void Car_ApplyWaitingItem(clCarObject *self, ItemEffectBus *bus, int result) {
+inline void clCarObject::ApplyWaitingItem(ItemEffectBus *bus, int result) {
     switch (result) {
     case 0:
-        Car_StartItemHit(self, bus);
-        self->secondary.p->Clear();
+        StartItemHit(bus);
+        secondary.p->Clear();
         break;
     case 1:
         break;
@@ -830,19 +832,19 @@ static inline void Car_ApplyWaitingItem(clCarObject *self, ItemEffectBus *bus, i
 /* The constructor (exceptions on). Members are owned-pointer holders built
  * from tagged new-expressions; the compiler's extab destroys the built
  * members and bases when a later constructor throws. */
-static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
+inline float KartMovement::CalcKeySpeedFromTable() {
     int i;
     float keySpeed;
 
     keySpeed = 0.0f;
-    for (i = 0; i < mv->speedCurve.speedTable[mv->speedCurve.speedClass].count; i++) {
-        if (fabsf(mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].key -
-                          mv->speedCurve.speedTable[mv->speedCurve.speedClass].maxProgress) < 1.0f) {
-            keySpeed = mv->speedCurve.speedTable[mv->speedCurve.speedClass].pts[i].speed;
+    for (i = 0; i < speedCurve.speedTable[speedCurve.speedClass].count; i++) {
+        if (fabsf(speedCurve.speedTable[speedCurve.speedClass].pts[i].key -
+                          speedCurve.speedTable[speedCurve.speedClass].maxProgress) < 1.0f) {
+            keySpeed = speedCurve.speedTable[speedCurve.speedClass].pts[i].speed;
             break;
         }
     }
-    if (mv->speedCurve.clamp == 1) {
+    if (speedCurve.clamp == 1) {
         if (keySpeed >= 55.555557f) {
             keySpeed = 55.555557f;
         }
@@ -850,12 +852,12 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     return keySpeed;
 }
 
-static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
+inline float clCarObject::CalcMaxSpeedWithBonus() {
     KartMovement *mv;
     float max;
 
-    mv = self->movement.p;
-    max = 3.6f * KartItem_CalcKeySpeedFromTable(mv);
+    mv = movement.p;
+    max = 3.6f * mv->CalcKeySpeedFromTable();
     max = max * (1.0f + mv->coinBonus);
     return max;
 }
@@ -1037,7 +1039,7 @@ float clCarObject::GetCurrentSpeed() const { /* 0x8004F0F8 size:0x28 */
 
 /* Stays a free function: as a member the loop gets other registers. */
 float clCarObject::GetMaxSpeedWithBonus() { /* 0x8004F040 size:0xB8 */
-    return KartItem_CalcMaxSpeedWithBonus_inl(this);
+    return CalcMaxSpeedWithBonus();
 }
 
 float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 */
@@ -1073,7 +1075,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         this->camera.get()->StepSimple(lineCam, worldObj);
     } else {
         mv = this->movement.get();
-        keySpeed = KartItem_CalcKeySpeedFromTable(mv);
+        keySpeed = mv->CalcKeySpeedFromTable();
         ratio = Saturate<float>(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         bus = this->driver->itemBus;
         sel = 0.0f;
@@ -1295,8 +1297,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         this->itemHitCooldown = 0x2d;
         break;
     case CAR_EFFECT_ENDED:
-        Car_ApplyWaitingItem(
-            this, bus, this->effectTable->Apply(this->stateBlock->effect.itemId, 0, this->stateBlock->effect.duration));
+        ApplyWaitingItem(bus, this->effectTable->Apply(this->stateBlock->effect.itemId, 0, this->stateBlock->effect.duration));
         break;
     case CAR_EFFECT_NONE: {
         /* Tilted by more than 45 degrees: turn the kart back upright, five
@@ -1329,7 +1330,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     (this->effectTable.p)->TickLanes();
     {
         slot = this->secondary.p;
-        CmuSlotTick(slot);
+        slot->CmuSlotTick();
     }
     this->UpdateCoinBonus();
     this->input.p->PushSample(0, this->steerInput, this->accelInput, this->brakeInput);
@@ -1392,7 +1393,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
         m->ClearVelocity();
         this->autoRun.get()->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
-        CarObject_SetWarpVelocity(this->movement.get(), vel);
+        this->movement.get()->SetWarpVelocity(vel);
         this->movement->yaw = yaw;
         this->steerInput = 0.0f;
         this->accelInput = 1.0f;
@@ -1748,7 +1749,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             }
         }
     }
-    this->audio.p->SetEngineVolume(TickEngineVolume(this));
+    this->audio.p->SetEngineVolume(TickEngineVolume());
     st = this->visual.p->wheelScaleChange;
     mode = -1;
     if (st != 0) {
@@ -1901,7 +1902,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
     d.Scale(-(1.0f / len));
     if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)heavyResists) {
         d.Scale(0.2f * len);
-        KartItem_AddImpactClamped(this->movement.p, d);
+        this->movement.p->AddImpactClamped(d);
         len = 16.0f - len;
         if (len < 0.0f) {
             len = 1.0f;
@@ -1919,7 +1920,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
     Vec3c forward(mtx.m[2][0], mtx.m[2][1], mtx.m[2][2]);
     forward.Scale(2.0f * -forward.Dot(d));
     d.Add(forward);
-    KartItem_AddImpactClamped(this->movement.p, d);
+    this->movement.p->AddImpactClamped(d);
 }
 
 int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
@@ -1970,7 +1971,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     if (driver.get()->goalReached == 1) {
         return 0;
     }
-    if ((unsigned char)KartItem_IsReflectLane(secondary.get()) == 0) {
+    if ((unsigned char)secondary.get()->IsReflectLane() == 0) {
         return 0;
     }
     if (isPlayer != 0) {

@@ -14,17 +14,17 @@ clEFace3D::~clEFace3D() { delete model; }
 FaceRequest g_enemyFaceRequests[4];
 static inline unsigned char FaceHidden(KartDriver *k) { return (k->itemBus->mask & ITEMFX_INVISIBLE) == 0 ? 0 : 1; }
 
-static inline void FaceScale(clEFacePoly *model, float scale) {
-    model->scale = scale;
-    model->effect->faceScale = scale;
+inline void clEFacePoly::FaceScale(float scale) {
+    this->scale = scale;
+    effect->faceScale = scale;
 }
 
-static inline void FacePosition(clEFacePoly *model, clEFace3D *face) {
-    model->pos = face->position;
+inline void clEFacePoly::FacePosition(clEFace3D *face) {
+    pos = face->position;
 }
 
-static inline void FaceDepthRange(clCamera *scene) {
-    HSD_CObj *cobj = scene->cobj;
+inline void clCamera::FaceDepthRange() {
+    HSD_CObj *cobj = this->cobj;
     HSD_CObjGetNear(cobj);
     HSD_CObjGetFar(cobj);
 }
@@ -90,7 +90,7 @@ void clEnemyFace::Sort() {
         return;
     }
     float (*m)[4];
-    FaceDepthRange(scene);
+    scene->FaceDepthRange();
     Vec eye;
     scene->GetEyePosition(&eye);
     KartDriver *player = g_playerRenderObj;
@@ -178,12 +178,12 @@ void clEnemyFace::Update() {
         clEFace3D *f = faces[k];
         if (f) {
             if (FaceHidden(f->kart) == 1) {
-                FaceScale(f->model, 0.0f);
+                f->model->FaceScale(0.0f);
                 f->model->Update();
             } else {
-                FacePosition(f->model, f);
+                f->model->FacePosition(f);
                 float s = 1.2240002f * f->scale;
-                FaceScale(f->model, s);
+                f->model->FaceScale(s);
                 f->model->Update();
             }
             names[k]->Draw();

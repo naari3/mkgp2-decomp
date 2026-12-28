@@ -6,6 +6,7 @@
  * its static initializer are DbgScene_InitAnimSlotArray.cpp's. */
 #include "game/types/AnimState.h"
 
+struct AnimEntry;
 struct Particle {
     float x;
     float y;
@@ -16,6 +17,7 @@ struct Particle {
     AnimState anim;
     int handle;
     Particle();
+    void ResetParticle(AnimEntry *anim);
 };
 
 #endif /* GAME_TYPES_DBGPARTICLE_H */

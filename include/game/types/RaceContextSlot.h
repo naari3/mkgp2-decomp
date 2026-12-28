@@ -72,6 +72,9 @@ struct RaceContextSlot {
     /* 0x0B8 */ struct KartDriver *targetKart;
     RaceContextSlot();
     ~RaceContextSlot();
+    void Clear();
+    unsigned char IsAlive();
+    void TryLock(int index, RaceContextSlot *other, float radius);
 };
 
 #endif /* GAME_TYPES_RACECONTEXTSLOT_H */

@@ -46,6 +46,7 @@ struct PathFollower {
     void SetWaypointIndex(int index);
     void AdvanceWaypoint();
     void Update();
+    void ResetFollower();
 };
 
 #endif /* GAME_TYPES_PATHFOLLOWER_H */

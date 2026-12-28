@@ -44,10 +44,10 @@ struct InputManager;
 #include "game/types/ResCtrl.h"
 
 /* The same as ResCtrl::SetColor, written as a loop (it compiles differently). */
-static inline void HudRes_FillColors(ResCtrl *r, unsigned int c) {
+inline void ResCtrl::FillColors(unsigned int c) {
     int j;
     for (j = 0; j < 4; j++) {
-        r->colors[j] = c;
+        colors[j] = c;
     }
 }
 
@@ -117,9 +117,9 @@ static inline int HudColor_SetAlpha(int c, int a) {
     return (c & ~0xFF) | (unsigned char)a;
 }
 
-static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
+inline void HudResSet::SetTailScale(float sx, float sy) {
     for (int i = 0; i < 3; i++) {
-        o->tail.res[i].SetScaleXY(sx, sy);
+        tail.res[i].SetScaleXY(sx, sy);
     }
 }
 
@@ -225,7 +225,7 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     res[10].resId = t;
     res[10].mode = RESCTRL_TEV_TINT;
     for (i = 0; i < 11; i++) {
-        HudRes_FillColors(&res[i], 0xFFFFFF00);
+        res[i].FillColors(0xFFFFFF00);
     }
     texts[0].SetTexture(GetLangText(LANG_CHALLENGE_COINS, -1));
     texts[0].SetPos(80.0f, 380.0f);
@@ -501,7 +501,7 @@ inline void HudResSet::Update() {
     switch (state) {
     case HUD_OPEN:
         if (timer <= 15) {
-            HudTail_SetScale(this, 1.0f, timer / 15.0f);
+            SetTailScale(1.0f, timer / 15.0f);
         } else if (timer >= 45) {
             state = HUD_TEXT_IN;
             timer = 0;

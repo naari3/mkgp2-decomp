@@ -55,6 +55,7 @@ struct clTitleDisp2 : clCDispInterface {
     virtual void Update();
     virtual void Draw();
     virtual void Start(int delay);
+    void UpdateSprites();
 };
 
 

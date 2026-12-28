@@ -51,38 +51,38 @@ clWCSnow::~clWCSnow() {
     delete[] particles;
     DebugPrintf(" DeleteMapEffect : clWCSnow\n");
 }
-static inline SnowParticle *FindFree(clWCSnow *o) {
+inline SnowParticle *clWCSnow::FindFree() {
     int i;
     for (i = 0; i < SNOW_PARTICLES; i++) {
-        if (o->particles[i].active == 0) {
-            return &o->particles[i];
+        if (particles[i].active == 0) {
+            return &particles[i];
         }
     }
     return 0;
 }
-static inline float RandomX(clWCSnow *o, float lo, float hi) {
-    if (o->randomX >= 64) {
-        o->randomX = 0;
+inline float clWCSnow::RandomX(float lo, float hi) {
+    if (randomX >= 64) {
+        randomX = 0;
     }
-    return (hi - lo) * g_randTable64[o->randomX++] + lo;
+    return (hi - lo) * g_randTable64[randomX++] + lo;
 }
-static inline float RandomY(clWCSnow *o, float lo, float hi) {
-    if (o->randomY >= 48) {
-        o->randomY = 0;
+inline float clWCSnow::RandomY(float lo, float hi) {
+    if (randomY >= 48) {
+        randomY = 0;
     }
-    return (hi - lo) * g_randTable48[o->randomY++] + lo;
+    return (hi - lo) * g_randTable48[randomY++] + lo;
 }
-static inline float RandomDelay(clWCSnow *o, float lo, float hi) {
-    if (o->randomDelay >= 64) {
-        o->randomDelay = 0;
+inline float clWCSnow::RandomDelay(float lo, float hi) {
+    if (randomDelay >= 64) {
+        randomDelay = 0;
     }
-    return (hi - lo) * g_randTable64[o->randomDelay++] + lo;
+    return (hi - lo) * g_randTable64[randomDelay++] + lo;
 }
-static inline float RandomParam(clWCSnow *o, float lo, float hi) {
-    if (o->randomParam >= 48) {
-        o->randomParam = 0;
+inline float clWCSnow::RandomParam(float lo, float hi) {
+    if (randomParam >= 48) {
+        randomParam = 0;
     }
-    return (hi - lo) * g_randTable48[o->randomParam++] + lo;
+    return (hi - lo) * g_randTable48[randomParam++] + lo;
 }
 
 /* A flake lives in screen space: x (0-1, wrapping) sways on a sine, y
@@ -90,7 +90,7 @@ static inline float RandomParam(clWCSnow *o, float lo, float hi) {
  * forward motion. It is invisible within 5 of either end of the depth
  * range and fades over the next 5; past an end it wraps to the other end
  * while snowing and dies otherwise. It also dies below the screen. */
-static inline void UpdateParticle(clWCSnow *o, SnowParticle *q, float motion) {
+inline void clWCSnow::UpdateParticle(SnowParticle *q, float motion) {
     float speed;
     q->angle += q->angularSpeed;
     if (motion > 0.0f) {
@@ -106,14 +106,14 @@ static inline void UpdateParticle(clWCSnow *o, SnowParticle *q, float motion) {
     }
     q->y += speed;
     if (q->depth < -65.0f) {
-        if (o->enabled) {
+        if (enabled) {
             q->depth = -3.0f;
             q->alpha = 0.0f;
         } else {
             q->active = 0;
         }
     } else if (q->depth > -3.0f) {
-        if (o->enabled) {
+        if (enabled) {
             q->depth = -65.0f;
             q->alpha = 0.0f;
         } else {
@@ -182,42 +182,42 @@ void clWCSnow::Update() {
             randomParam = 0;
             randomDelay = 0;
             for (i = 0; i < 25; i++) {
-                p = FindFree(this);
+                p = FindFree();
                 if (p == 0) {
                     break;
                 }
                 p->active = 1;
-                p->x = RandomX(this, 0.0f, 1.0f);
-                p->y = RandomY(this, 0.0f, 1.0f);
-                p->depth = RandomParam(this, -65.0f, -60.0f);
+                p->x = RandomX(0.0f, 1.0f);
+                p->y = RandomY(0.0f, 1.0f);
+                p->depth = RandomParam(-65.0f, -60.0f);
                 p->alpha = 0.0f;
-                p->speed = RandomParam(this, 0.003f, 0.008f);
-                p->amplitude = RandomParam(this, 0.001f, 0.003f);
-                p->angle = RandomParam(this, 0.0f, 360.0f);
-                p->angularSpeed = RandomParam(this, 4.0f, 8.0f);
+                p->speed = RandomParam(0.003f, 0.008f);
+                p->amplitude = RandomParam(0.001f, 0.003f);
+                p->angle = RandomParam(0.0f, 360.0f);
+                p->angularSpeed = RandomParam(4.0f, 8.0f);
             }
             delay = 0;
         } else if (delay != 0) {
             delay--;
         } else {
-            p = FindFree(this);
+            p = FindFree();
             if (p != 0) {
                 p->active = 1;
-                p->x = RandomX(this, 0.0f, 1.0f);
+                p->x = RandomX(0.0f, 1.0f);
                 p->y = 0.0f;
-                p->depth = RandomParam(this, -60.0f, -10.0f);
+                p->depth = RandomParam(-60.0f, -10.0f);
                 p->alpha = 0.0f;
-                p->speed = RandomParam(this, 0.003f, 0.008f);
-                p->amplitude = RandomParam(this, 0.001f, 0.003f);
-                p->angle = RandomParam(this, 0.0f, 360.0f);
-                p->angularSpeed = RandomParam(this, 4.0f, 8.0f);
-                delay = (int)RandomDelay(this, 3.0f, 7.0f);
+                p->speed = RandomParam(0.003f, 0.008f);
+                p->amplitude = RandomParam(0.001f, 0.003f);
+                p->angle = RandomParam(0.0f, 360.0f);
+                p->angularSpeed = RandomParam(4.0f, 8.0f);
+                delay = (int)RandomDelay(3.0f, 7.0f);
             }
         }
     }
     for (i = 0; i < SNOW_PARTICLES; i++) {
         if (particles[i].active) {
-            UpdateParticle(this, &particles[i], motion);
+            UpdateParticle(&particles[i], motion);
         }
     }
 }

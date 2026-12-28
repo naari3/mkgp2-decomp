@@ -7,8 +7,10 @@
  * point out of the frustum, so the culling tests compare dot products of
  * a view-space point with the radius. nearZ and farZ are the negated clip
  * distances (view space looks down -z). */
+struct Vec;
 struct FrustumPlane {
     float x, y, z, d;
+    void MakePlane(Vec *a, Vec *b, Vec *c);
 };
 
 struct CameraFrustum {

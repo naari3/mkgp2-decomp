@@ -28,12 +28,12 @@ int g_popupCoinValue;
 #include "game/types/BackupData.h"
 }
 
-static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
-    return list->Find(id);
+inline clMnTaskInterface *clMnTaskManager::FindTask(int id) {
+    return Find(id);
 }
 
-static inline void TaskInsert(clMnTaskManager *list, clMnTaskInterface *task, int mode) {
-    list->Add(task, mode);
+inline void clMnTaskManager::InsertTask(clMnTaskInterface *task, int mode) {
+    Add(task, mode);
 }
 
 /* Message popup window. */
@@ -71,6 +71,7 @@ public:
     virtual void Update();
     virtual void Draw();
     void UpdatePicture();
+    void LayoutTexts(float s, int &line);
 };
 
 /* Popup used for POPUP_INSERT_N_COINS (the coin message). */
@@ -103,9 +104,9 @@ struct PopupTextCursor {
 /* `line` is a local of Update passed by reference: a named local of the
  * compiled function keeps its own `li 0`, an inline local would be CSEd into
  * `mr` (regalloc_patterns 67). */
-static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
+inline void clMnPopup::LayoutTexts(float s, int &line) {
     float ts = s;
-    if (popup->msgId == 4) {
+    if (msgId == 4) {
         ts *= 1.2f;
     }
     PopupTextCursor cursor;
@@ -113,8 +114,8 @@ static inline void LayoutPopupTexts(clMnPopup *popup, float s, int &line) {
     float base = -40.0f;
     for (line = 0; line < 4; cursor.Next(), ++line) {
         float yy = s * (base + (float)cursor.dy);
-        (cursor.Get(popup->texts))->SetPos(popup->x + ox, popup->y + yy);
-        (cursor.Get(popup->texts))->SetScale(ts, ts);
+        (cursor.Get(texts))->SetPos(x + ox, y + yy);
+        (cursor.Get(texts))->SetScale(ts, ts);
     }
 }
 
@@ -162,12 +163,12 @@ extern "C" int MsgPopup_Open(int msg) {
         g_popupState.cur = msg;
         if (msg == POPUP_INSERT_N_COINS) {
             int layer = g_popupLayer;
-            TaskInsert(g_popupTasks, new clMnPopupCoin(msg, layer, 0), 0);
+            g_popupTasks->InsertTask(new clMnPopupCoin(msg, layer, 0), 0);
         } else {
             int layer = g_popupLayer;
-            TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
+            g_popupTasks->InsertTask(new clMnPopup(msg, layer, 0), 0);
         }
-        clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
+        clMnTaskInterface *t = g_popupTasks->FindTask(0);
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
             p->x = 320.0f;
@@ -182,7 +183,7 @@ extern "C" int MsgPopup_Close(void) {
     if (g_popupTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
+    clMnTaskInterface *t = g_popupTasks->FindTask(0);
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
         if (p->state < clMnPopup::STATE_CLOSE) {
@@ -200,7 +201,7 @@ extern "C" int MsgPopup_Finish(void) {
     if (g_popupTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
+    clMnTaskInterface *t = g_popupTasks->FindTask(0);
     if (t) {
         t->finishState = 1;
         return 1;
@@ -220,7 +221,7 @@ extern "C" int MsgPopup_GetCurrent(void) {
 }
 
 extern "C" void clMnPopupManager_Update(void) {
-    clMnTaskInterface *t = TaskFind(g_popupTasks, 0);
+    clMnTaskInterface *t = g_popupTasks->FindTask(0);
     if (t == 0) {
         g_popupState.cur = -1;
     }
@@ -372,7 +373,7 @@ void clMnPopup::Update() {
         ctrls[2].Show(px, py, 1.0f);
     }
     UpdatePicture();
-    LayoutPopupTexts(this, s, line);
+    LayoutTexts(s, line);
     fade->Step();
     scaleX->Step();
     scaleY->Step();

@@ -45,6 +45,8 @@ struct DigitPanel {
     }
     void SetPos(const DigitPosition &v) { float a=v.x; float b=v.y; position.x=a; position.y=b; }
     void Update();
+    void CopyPosition(const DigitPosition &src);
+    void BeginHide();
 };
 typedef std::auto_ptr<DigitPanel> DigitOwner;
 struct DigitHudBase {

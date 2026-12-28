@@ -239,22 +239,22 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     { ITEM_JIGEN_BAKUDAN_BIG, 59, 48, -1, -1 },
 };
 #include "game/PlayStats.h"
-static inline int CountUnlocked(PlayerData *p) {
+inline int PlayerData::CountUnlocked() {
     int n = 0, i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (p->unlockFlags[i] == 1) {
+        if (unlockFlags[i] == 1) {
             n++;
         }
     }
-    return ExcludePairs(p, n);
+    return ExcludePairs(this, n);
 }
-static inline int CheckRemap(PlayerData *p, const UnlockRemap *r, int id) {
-    if (r->baseId == id && p->extraFlags[r->flagIdx] == 1) {
+inline int PlayerData::CheckRemap(const UnlockRemap *r, int id) {
+    if (r->baseId == id && extraFlags[r->flagIdx] == 1) {
         return r->resultId;
     }
     return -1;
 }
-static inline int Resolve(PlayerData *p, int idx) {
+inline int PlayerData::Resolve(int idx) {
     const UnlockRemap *remap;
     int id, i, r;
     if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) {
@@ -263,7 +263,7 @@ static inline int Resolve(PlayerData *p, int idx) {
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
-        r = CheckRemap(p, remap, id);
+        r = CheckRemap(remap, id);
         if (r >= 0) {
             id = r;
             break;
@@ -309,7 +309,7 @@ static inline int CompletionStage(void) {
 }
 /* The cup's round 3, its last front round, is cleared (cupRank 4), as
  * PlayerData_HasReachedRound(p, cc, cup, 3). */
-static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
+inline unsigned char PlayerData::RankReached(int cc, int cup) {
     int rank;
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
@@ -322,7 +322,7 @@ static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     } else {
         cup -= CUP_MR;
     }
-    rank = p->cupRank[(unsigned int)cc][cup];
+    rank = cupRank[(unsigned int)cc][cup];
     if (rank >= 4) {
         return 1;
     }
@@ -330,11 +330,11 @@ static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
 }
 /* Every cup but CUP_RB has its round 3 cleared in class cc; the callers
  * then set g_allCupsComplete[cc]. */
-static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
+inline unsigned char PlayerData::AllCupsComplete(int cc) {
     unsigned char all = 1;
     int cup;
     for (cup = CUP_MR; cup <= CUP_DN; cup++) {
-        if (cup != CUP_RB && RankReached(self, cc, cup) == 0) {
+        if (cup != CUP_RB && RankReached(cc, cup) == 0) {
             all = 0;
             break;
         }
@@ -344,7 +344,7 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
 
 /* Same test as RankReached above without the unsigned index of the class
  * row; the two readers were compiled from different spellings. */
-static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
+inline unsigned char PlayerData::RankReachedSigned(int cc, int cup) {
     if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
@@ -357,18 +357,18 @@ static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
         cup -= CUP_MR;
     }
     {
-        int rank = p->cupRank[cc][cup];
+        int rank = cupRank[cc][cup];
         if (rank >= 4) {
             return 1;
         }
     }
     return 0;
 }
-static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
+inline unsigned char PlayerData::AllCupsCompleteSigned(int cc) {
     unsigned char all = 1;
     int cup;
     for (cup = CUP_MR; cup <= CUP_DN; cup++) {
-        if (cup != CUP_RB && RankReachedSigned(self, cc, cup) == 0) {
+        if (cup != CUP_RB && RankReachedSigned(cc, cup) == 0) {
             all = 0;
             break;
         }
@@ -635,7 +635,7 @@ unsigned char PlayerData_HasItem(PlayerData *self, int id, unsigned char aliases
 void PlayerData::RefreshAllCupsComplete() {
     int cc;
     for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
-        if (AllCupsCompleteSigned(this, cc) == 1) {
+        if (AllCupsCompleteSigned(cc) == 1) {
             g_allCupsComplete[cc] = 1;
         }
     }
@@ -707,7 +707,7 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
             g_pendingEnding = award;
             RoundResult_GetInstance()->ending = award;
         }
-        if (AllCupsComplete(this, cc) == 1) {
+        if (AllCupsComplete(cc) == 1) {
             g_allCupsComplete[cc] = 1;
         }
         this->lastClearCupClass = cc;
@@ -828,7 +828,7 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
-        r = CheckRemap(self, remap, id);
+        r = self->CheckRemap(remap, id);
         if (r >= 0) {
             id = r;
             break;
@@ -841,7 +841,7 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
  * With select 1 it also becomes lastGetItem, and when the grant unlocked
  * the last missing item, allItems is set. */
 void PlayerData::GrantItem(int id, unsigned char select) {
-    int before = CountUnlocked(this);
+    int before = CountUnlocked();
     int flagIdx;
     int i;
     for (i = 0; i < 120; i++) {
@@ -860,12 +860,12 @@ void PlayerData::GrantItem(int id, unsigned char select) {
     if (select == 1) {
         int after;
         for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-            if (id == Resolve(this, i)) {
+            if (id == Resolve(i)) {
                 this->lastGetItem = i;
                 break;
             }
         }
-        after = CountUnlocked(this);
+        after = CountUnlocked();
         if (before != after && after == ExcludePairs(this, PLAYERDATA_ITEM_COUNT)) {
             this->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();

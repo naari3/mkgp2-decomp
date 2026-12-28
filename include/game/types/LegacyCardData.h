@@ -7,6 +7,7 @@
  * PlayerData. Member names follow the card field names the parser reads
  * (the tag strings in CardSaveData_Parser's pool). Course order in the
  * [6] arrays is MR, DK, WC, PC, KP, RB. */
+struct AliasRow;
 typedef struct LegacyCardData {
     /* 0x000 */ unsigned short name[6]; /* NAME, five units and a terminator */
     /* 0x00C */ signed char chara; /* CHARA */
@@ -53,6 +54,7 @@ typedef struct LegacyCardData {
     /* 0x194 */ unsigned int itemPackLast; /* ITEMPACK-LAST-TAG */
     /* 0x198 */ unsigned char unused198;
     /* 0x199 */ unsigned char pad199[7];
+    int OwnedAlias(const AliasRow* row, int item);
 } LegacyCardData;
 
 typedef char LegacyCardData_size_check[sizeof(LegacyCardData) == 0x1A0 ? 1 : -1];

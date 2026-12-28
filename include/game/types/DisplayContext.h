@@ -37,6 +37,7 @@ struct DisplayContext {
      * register the target gives Flush's loop offset. */
     int EntryCount() { return count; }
     void Flush();
+    void Miyoshi_DrawMenu();
 };
 
 #endif /* GAME_TYPES_DISPLAYCONTEXT_H */

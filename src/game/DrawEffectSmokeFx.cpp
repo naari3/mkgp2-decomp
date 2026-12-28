@@ -57,7 +57,7 @@ static inline void ApplyDustStage(DrawEffect **slot, const float *row, float pha
     }
 }
 
-static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *delta, int i,
+inline void DrawEffect::UpdateChild(DrawEffectWork *group, Vec *delta, int i,
                                const DustCurve *curve, const Vec *globalPosition) {
     if (group->children[i]) {
         if (curve->values[0] <= group->clock.time && group->clock.time < curve->values[2]) {
@@ -71,11 +71,11 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
         }
         if (i == 3) {
             float magnitude;
-            Vec3_Subtract_DestFirst(delta, globalPosition, &self->pos);
+            Vec3_Subtract_DestFirst(delta, globalPosition, &pos);
             magnitude = Vec3_Magnitude(delta);
             if (magnitude) {
                 Vec3_Scale(1.0f / magnitude, delta, delta);
-                Vec3_Add_DestFirst(&group->children[i]->pos, &self->pos, delta);
+                Vec3_Add_DestFirst(&group->children[i]->pos, &pos, delta);
             }
         }
         group->children[i]->slot.SetPositionFromVec(group->children[i]->pos);
@@ -134,7 +134,7 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
         return;
     }
     for (i = 0; i < 4; ++i) {
-        UpdateChild(self, group, &delta, i, &g_dustBurstCurves[i], &g_drawEffectCamera.eye);
+        self->UpdateChild(group, &delta, i, &g_dustBurstCurves[i], &g_drawEffectCamera.eye);
     }
 }
 

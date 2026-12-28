@@ -954,6 +954,7 @@ typedef struct RaceEntry {
     struct KartDriver *rival; /* 0x60 */
     unsigned char announced; /* 0x64 */
     unsigned char pad65[0x3];
+    unsigned char TickFanfare();
 } RaceEntry;
 
 extern RaceEntry g_raceEntryArray[8];
@@ -1383,7 +1384,7 @@ static inline RaceEntry *TickFindLeader(RaceEntry *entries) {
 /* Starts the goal fanfare (mutes the queue) when the fanfare player
  * finishes (variant 0) or, in versus, when the leader finishes while that
  * player is not first (variant 1). Returns 1 once muted, else 0. */
-static inline unsigned char TickFanfare(RaceEntry *entries) {
+inline unsigned char RaceEntry::TickFanfare() {
     RaceEntry *array;
     if (g_voiceQueueMuted) {
         return 1;
@@ -1391,7 +1392,7 @@ static inline unsigned char TickFanfare(RaceEntry *entries) {
     array = g_raceEntryArray;
     if (!array[g_goalFanfarePlayerIndex].kart->goalReached) {
         if (g_gameMode == GAMEMODE_VS && array[g_goalFanfarePlayerIndex].rank != 0) {
-            if (TickFindLeader(entries)->kart->goalReached) {
+            if (TickFindLeader(this)->kart->goalReached) {
                 g_voiceQueueMuted = 1;
                 g_goalFanfareStartTime = OSGetTime();
                 g_goalFanfareSubState = 0;
@@ -1732,7 +1733,7 @@ int Race_PerFrameTickAndAudio(void) {
                 }
             }
         } else if (RaceVoice_CheckGoalTrigger()) {
-            goal = TickFanfare(entries);
+            goal = entries->TickFanfare();
             if (!goal) {
                 RaceVoice_TickFinalStretchCall();
             } else {

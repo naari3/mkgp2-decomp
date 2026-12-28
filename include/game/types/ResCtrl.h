@@ -70,6 +70,8 @@ struct ResCtrl {
     unsigned char DrawOnce(int layer);
     int CreateHandleEx(int type, unsigned char keep);
     void Clear();
+    void ResetDesc();
+    void FillColors(unsigned int c);
 };
 
 #endif /* GAME_TYPES_RESCTRL_H */

@@ -13,6 +13,7 @@ struct KartDriver;
 #include "game/types/Vec.h"
 
 /* The kart select flow scene (game/clFlowKart.cpp). */
+struct clMenuInput;
 class clFlowKart : public clFlowProcess {
 public:
     virtual ~clFlowKart();
@@ -39,6 +40,7 @@ public:
     void UpdateDisplay(int);
     void SetupDrivers(int character);
     int HandleConfirm();
+    void ApplyInput(clMenuInput *state);
 };
 
 #endif

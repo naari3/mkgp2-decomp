@@ -95,6 +95,7 @@ typedef struct BackupData {
     /* 0x274 */ PlayStats stats; /* g_playStats as last saved */
     /* 0x4E0 */ HiScoreName names[2][9][2][2][10];
     /* 0x31E0 */ float times[2][9][2][2][50];
+    void SaveWrittenPlayer(PlayerData *player);
 } BackupData;
 
 typedef char BackupData_size_check[sizeof(BackupData) == 0x6A20 ? 1 : -1];

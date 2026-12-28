@@ -584,12 +584,11 @@ void clPlayCamera::SetHeightOffset(float value)
 }
 
 /* Matrix blend toward a target, 0x8006181C..0x80061918. */
-static inline void LerpRow(clPlayCamera *camera, const float *target, float t, float scale, int row)
-{
+inline void clPlayCamera::LerpRow(const float *target, float t, float scale, int row) {
     int j;
     for (j = 0; j < 3; j++) {
         int k = row + j;
-        camera->view.m->v[k] += t * (scale * (target[k] - camera->view.m->v[k]));
+        view.m->v[k] += t * (scale * (target[k] - view.m->v[k]));
     }
 }
 
@@ -600,7 +599,7 @@ void clPlayCamera::LerpView(const float *target, float t)
     t = Saturate<float>(70.0f * t, 0.6f, 1.0f);
     for (i = 0; i < 3; i++) {
         int row = i * 4;
-        LerpRow(this, target, t, sShadowLerpRates[i], row);
+        LerpRow(target, t, sShadowLerpRates[i], row);
     }
     Mtx34_Orthonormalize(view.m->m);
     *(Vec *)&view.m->v[12] = *(const Vec *)(target + 12);

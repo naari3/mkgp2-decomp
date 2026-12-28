@@ -60,6 +60,15 @@ struct ItemEffectBus {
     void TickStruckFrames();
     void SnapshotAndClearSpawnFlags();
     void SnapshotAndFullReset();
+    unsigned char IsUnhittable() const;
+    unsigned char HasOverlayFlag();
+    unsigned char StateHasFlag(ItemEffectMask mask);
+    unsigned char HasOwnFlag(ItemEffectMask mask);
+    void GetPosition(float *const x, float *const y, float *const z) const;
+    unsigned char HasCollisionFlag(unsigned long long mask) const;
+    int HasFlags(unsigned long long mask);
+    int HasFlag(unsigned long long mask);
+    unsigned char ReactionChanged(int reaction);
 };
 
 #endif

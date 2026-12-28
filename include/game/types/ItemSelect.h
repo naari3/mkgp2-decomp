@@ -7,6 +7,7 @@ struct KartDriver;
 struct ItemSlot { int itemId; int uses; };
 /* ItemSelect::usesLeft during a spin: set from the item once the roulette stops. */
 #define ITEMSELECT_USES_PENDING (-2)
+struct clCarObject;
 struct ItemSelect {
     int kart;                 /* 0x00 the kart's start slot */
     ItemSlot slots[10];       /* 0x04 */
@@ -33,6 +34,7 @@ struct ItemSelect {
     void RollSlot();
     void DrawHud();
     void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
+    unsigned char UseItem(clCarObject *car, int slot, float value);
 };
 
 #endif /* GAME_TYPES_ITEMSELECT_H */

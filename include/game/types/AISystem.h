@@ -19,6 +19,8 @@ struct AISystem {
     ~AISystem();
     void RenderAll(int arg);
     void Update();
+    void UpdateAll();
+    clEnemyThinkBoxInterface *GetThinkBox();
 };
 
 #endif /* GAME_TYPES_AISYSTEM_H */

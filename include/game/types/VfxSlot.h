@@ -47,6 +47,8 @@ struct VfxSlot {
     void StartVisible();
 
     void SetPositionFromVec(Vec pos);
+    void SetPosV(Vec v);
+    void RenderIfUnmasked();
 };
 
 #endif /* GAME_TYPES_VFXSLOT_H */

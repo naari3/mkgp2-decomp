@@ -75,37 +75,34 @@ clLineManager::~clLineManager() {
 
 
 
-static inline unsigned char LoadMemoryTable(clLineManager *self, int course, int variant, int alternate, const char *pool);
-static inline void LoadFileData(clLineManager *self, const char *file, unsigned long &size);
-static inline void LoadFileTable(clLineManager *self, int course, int variant, int alternate, const char *pool);
 clLineManager::clLineManager(int course, int variant, int alternate) : keys(0) {
     const char *pool = "mr_highway_short_line.bin";
-    if (LoadMemoryTable(this, course, variant, alternate, pool) != 1) {
-        LoadFileTable(this, course, variant, alternate, pool);
+    if (LoadMemoryTable(course, variant, alternate, pool) != 1) {
+        LoadFileTable(course, variant, alternate, pool);
     }
 }
 
-static inline void LoadFileTable(clLineManager *self, int course, int variant, int alternate, const char *pool) {
+inline void clLineManager::LoadFileTable(int course, int variant, int alternate, const char *pool) {
 
     const char *file;
     unsigned long size;
     if (alternate == 0) file = pathFiles[course][variant][0];
     else file = pathFiles[course][variant][1];
-    LoadFileData(self, file, size);
+    LoadFileData(file, size);
 }
 
 
-static inline void LoadFileData(clLineManager *self, const char *file, unsigned long &size) {
+inline void clLineManager::LoadFileData(const char *file, unsigned long &size) {
     if (file) {
         size = (DVDLoad_GetFileLength(file) + 31) & ~31;
-        self->keys = (Waypoint **)new char[size];
+        keys = (Waypoint **)new char[size];
         DebugPrintf("line data load file is %s size %d\n", file, size);
-        DVDLoad_ReadFileTimed(file, self->keys, size, 0, 0);
-        self->SetupLines();
+        DVDLoad_ReadFileTimed(file, keys, size, 0, 0);
+        SetupLines();
     }
 }
 
-static inline unsigned char LoadMemoryTable(clLineManager *self, int course, int variant, int alternate, const char *pool) {
+inline unsigned char clLineManager::LoadMemoryTable(int course, int variant, int alternate, const char *pool) {
 
     const void *source;
     unsigned long size;
@@ -117,7 +114,7 @@ static inline unsigned char LoadMemoryTable(clLineManager *self, int course, int
         size = pathSources[course][variant][1].size;
     }
 
-    return self->LoadMemory(source, size, pool);
+    return LoadMemory(source, size, pool);
 }
 
 inline unsigned char clLineManager::LoadMemory(const void *source, unsigned long size, const char *pool) {

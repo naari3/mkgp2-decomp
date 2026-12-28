@@ -17,6 +17,7 @@ enum SpriteAnimState {
     SPRITE_ANIM_DONE = 1,
     SPRITE_ANIM_WRAP = 2
 };
+struct SpriteAnimEntry;
 struct SpriteSlot {
     /* 0x000 */ unsigned char flags;  /* RegisterDraw: 1 sorted without depth bias, 2 hidden */
     /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitBillboard, 1 = SpriteSlot::Init; never read */
@@ -62,6 +63,8 @@ struct SpriteSlot {
     void Init(unsigned char modelIndex);
 
     void BuildJoint12EulerTransform(struct KartDriver *driver, Vec offset, Vec euler, float scale);
+    SpriteAnimEntry *GetAnim();
+    float GetFrame();
 };
 
 #endif /* GAME_TYPES_SPRITESLOT_H */

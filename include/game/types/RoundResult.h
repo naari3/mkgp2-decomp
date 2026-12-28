@@ -60,6 +60,7 @@ struct RoundResult {
         nextRound = round;
     }
     void UpdateShowResult();
+    int SelectCardMode();
 #endif
 };
 

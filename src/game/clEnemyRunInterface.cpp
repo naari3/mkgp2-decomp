@@ -557,7 +557,7 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/types/PathManager.h"
 }
-/* The kart that AvoidRivals steers around, filled by findRival. */
+/* The kart that AvoidRivals steers around, filled by FindRival. */
 struct RivalAvoidanceCandidate {
     int id;
     float distance, angle;
@@ -572,8 +572,8 @@ struct RivalAvoidanceCandidate {
     }
     ~RivalAvoidanceCandidate() {}
 };
-static inline float rivalSegmentYaw(const Waypoint *a, const Waypoint *b) {
-    float angle=atan2f(b->x-a->x, b->z-a->z);
+inline float Waypoint::SegmentYaw(const Waypoint *b) const {
+    float angle=atan2f(b->x-x, b->z-z);
     return angle;
 }
 static inline float reduceRivalAngle(float angle, float bound, float turn) {
@@ -588,15 +588,15 @@ static inline float normalizeRivalAngle(float angle) {
     angle=reduceRivalAngle(angle,3.1415927f,6.2831855f);
     return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
 }
-static inline unsigned char findRival(clEnemyRunInterface *self,RivalAvoidanceCandidate &candidate) {
-    AIPairRecord *tracking=&g_aiPairRecords[self->kartId];
+inline unsigned char clEnemyRunInterface::FindRival(RivalAvoidanceCandidate &candidate) {
+    AIPairRecord *tracking=&g_aiPairRecords[kartId];
     if(tracking->nearestKart<0) return 0;
     {
         PathEntry *rival=g_pathSystem->GetEntry(tracking->nearestKart);
         if(rival->node<0) return 0;
         else {
-            PathEntry *entry=g_pathSystem->GetEntry(self->pathId);
-            float yaw=self->yaw;
+            PathEntry *entry=g_pathSystem->GetEntry(pathId);
+            float yaw=this->yaw;
             float angle=normalizeRivalAngle(atan2f(*rival->px-*entry->px, *rival->pz-*entry->pz)-yaw);
             if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
                 candidate.distance=tracking->distanceSquared;
@@ -619,7 +619,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
     if(!entry || entry->node<0) return 0.0f;
     avoiding=0;
     RivalAvoidanceCandidate candidate;
-    unsigned char found=findRival(this,candidate);
+    unsigned char found=FindRival(candidate);
     if(!found) return 0.0f;
     if(2.7e+05f<candidate.distance || candidate.distance<192.0f) return 0.0f;
     avoiding=1;
@@ -643,7 +643,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
         Waypoint *a=path->GetWaypointPtr(nearest);
         Waypoint *b=path->GetWaypointPtr((nearest+1)%path->GetTotalCount());
         if(b->flag<0) b=path->GetWaypointPtr(0);
-        yaw=rivalSegmentYaw(a,b);
+        yaw=a->SegmentYaw(b);
     } else yaw=GetCourseStartYaw();
     yaw=1.5707964f+yaw;
     float s=LUTTrig_SinRad(yaw);
@@ -754,15 +754,15 @@ static inline void set_scaled(Vec &dest, float ax, float ay, float az, float fac
     dest.z = az * factor;
 }
 
-static inline void apply_push(clEnemyRunInterface *self, Vec *const push) {
+inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
     float dx;
     float dy;
     float dz;
     float scale;
     int timer;
-    set_vector(*push, self->push.x, self->push.y, self->push.z);
+    set_vector(*push, this->push.x, this->push.y, this->push.z);
 
-    if (self->spinning == 0) {
+    if (spinning == 0) {
         /* Original damping is one ULP below 0.6f. */
         scale = 0.59999996f;
         dx = push->x * scale;
@@ -770,14 +770,14 @@ static inline void apply_push(clEnemyRunInterface *self, Vec *const push) {
         dz = push->z * scale;
         set_vector(*push, dx, dy, dz);
 
-        timer = self->collisionTimer;
+        timer = collisionTimer;
         if (timer > 0) {
             scale = (float)(20 - timer) / 20.0f;
             set_scaled(*push, dx, dy, dz, scale);
         }
     }
 
-    self->position.Sub(*push);
+    position.Sub(*push);
 }
 
 void clEnemyRunInterface::ApplyCollisionForce() {
@@ -834,7 +834,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     if (active != 0) {
-        apply_push(this, &push);
+        ApplyPush(&push);
     }
 
     scale = 0.88f;
@@ -1010,9 +1010,8 @@ static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3
     position.z = previous.z + movement.z;
 }
 
-static inline unsigned char HasCollisionFlag(const ItemEffectBus *bus, unsigned long long mask)
-{
-    if ((bus->mask & mask) == 0) return 0;
+inline unsigned char ItemEffectBus::HasCollisionFlag(unsigned long long mask) const {
+    if ((this->mask & mask) == 0) return 0;
     return 1;
 }
 
@@ -1022,7 +1021,7 @@ static inline unsigned char HasCollisionFlag(const ItemEffectBus *bus, unsigned 
 struct ItemEffectFlags {
     const ItemEffectBus *bus;
     ItemEffectFlags(const ItemEffectBus *b) : bus(b) {}
-    bool Has(unsigned long long mask) const { return HasCollisionFlag(bus, mask); }
+    bool Has(unsigned long long mask) const { return bus->HasCollisionFlag(mask); }
 };
 
 bool clEnemyRunInterface::KartCollisionCheck() {
@@ -1208,14 +1207,14 @@ extern "C" {
  * toward the requested minSpeed/maxSpeed by at most ten times the kart's
  * tuned accel rate per call, and store the requests as the targets. */
 
-static inline float AccelRate(KartTuningEntry *entry) {
-    return 1000.0f * entry->accelRate;
+inline float KartTuningEntry::AccelRate() {
+    return 1000.0f * accelRate;
 }
 
 void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float step = 10.0f * AccelRate(GetEnemyParam()->GetKartTuningEntry(cup, round, this->kartId));
+    float step = 10.0f * GetEnemyParam()->GetKartTuningEntry(cup, round, this->kartId)->AccelRate();
     float d = minSpeed - this->minimumSpeed;
     if (step < d) this->minimumSpeed += step;
     else if (d < -step) this->minimumSpeed -= step;

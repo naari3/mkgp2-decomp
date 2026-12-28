@@ -5,6 +5,7 @@
 typedef struct PaceKey {
     float t[4];
     float v[4];
+    void Eval(float x, float *out);
 } PaceKey;
 
 #endif /* GAME_TYPES_PACEKEY_H */

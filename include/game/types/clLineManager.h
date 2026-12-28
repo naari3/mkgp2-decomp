@@ -22,6 +22,9 @@ public:
     Waypoint *GetPath(int idx);
     Waypoint *GetDefaultPathKey();
     int ResolveByKey(const Waypoint *path);
+    void LoadFileTable(int course, int variant, int alternate, const char *pool);
+    void LoadFileData(const char *file, unsigned long &size);
+    unsigned char LoadMemoryTable(int course, int variant, int alternate, const char *pool);
 };
 
 #endif /* GAME_TYPES_CLLINEMANAGER_H */

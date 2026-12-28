@@ -38,6 +38,7 @@ struct AnimState {
     float GetTotalScaleY();
     float GetTotalScaleZ();
     float GetTotalValue();
+    void Apply(AnimEntry *e, char type, signed char key, float t, signed char *posCount, signed char *rotCount, signed char *scaleCount, signed char *valueCount);
 };
 
 #endif /* GAME_TYPES_ANIMSTATE_H */

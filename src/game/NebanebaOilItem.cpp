@@ -107,14 +107,14 @@ static inline void NebanebaOilItem_Fall(float *v, float g) {
     *v = *v + g;
 }
 
-static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub) {
-    DrawEffect *fx = sub->effect;
+inline void ItemWorkCommon::DropChildren() {
+    DrawEffect *fx = effect;
     if (fx != 0) {
         fx->finished = 1;
     }
-    sub->effect = 0;
-    ItemTracker_ReleaseLock(sub->child);
-    Item_FreeAndClear(&sub->child);
+    effect = 0;
+    ItemTracker_ReleaseLock(child);
+    Item_FreeAndClear(&child);
 }
 
 void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
@@ -205,12 +205,12 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_PopUp(self, 0.5f);
             SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
             NebanebaOilItem_SpawnHitSplash(self->position, sub->target);
-            NebanebaOilItem_DropChildren(sub);
+            sub->DropChildren();
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            NebanebaOilItem_DropChildren(sub);
+            sub->DropChildren();
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -347,7 +347,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             }
         } else {
             Item_HitOff(self);
-            NebanebaOilItem_DropChildren(sub);
+            sub->DropChildren();
             Item_React(self, ITEM_REACT_FELL);
             return;
         }

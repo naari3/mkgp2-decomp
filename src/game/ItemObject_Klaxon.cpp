@@ -46,12 +46,12 @@ ScaleKey g_hornScaleKeys[2][3] = {
 };
 struct SpriteSlot;
 
-static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out) {
+inline void ScaleKey::Eval(float x, float *out) {
     int j;
 
     for (j = 0; j < 4; j++) {
-        if (k->t[j] <= x && x < k->t[j + 1]) {
-            *out = (x - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
+        if (t[j] <= x && x < t[j + 1]) {
+            *out = (x - t[j]) * ((v[j + 1] - v[j]) / (t[j + 1] - t[j])) + v[j];
         }
     }
 }
@@ -126,7 +126,7 @@ void ItemObject_Tick_Klaxon(ItemObject *self) {
             k = g_hornScaleKeys[n];
             out = &scale[n * 3];
             for (i = 0; i < 3; i++) {
-                ScaleKey_Eval(&k[i], x, &out[i]);
+                k[i].Eval(x, &out[i]);
             }
         }
         self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0], scale[1], scale[2]);

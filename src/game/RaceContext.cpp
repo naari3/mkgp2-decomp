@@ -119,34 +119,34 @@ RaceContextArray::~RaceContextArray() {}
 
 /* ---- kart slots ---- */
 
-static inline void Slot_Clear(RaceContextSlot *slot) {
-    slot->type = RACESLOT_FREE;
-    slot->id = -1;
-    slot->phase = RACESLOT_PHASE_NONE;
-    slot->modeTimer = 0;
-    slot->srcMtx = 0;
-    slot->driverIndex = 0;
-    slot->word88 = 0;
-    slot->word8C = 0;
-    slot->target = -1;
-    slot->lockedBy = -1;
+inline void RaceContextSlot::Clear() {
+    type = RACESLOT_FREE;
+    id = -1;
+    phase = RACESLOT_PHASE_NONE;
+    modeTimer = 0;
+    srcMtx = 0;
+    driverIndex = 0;
+    word88 = 0;
+    word8C = 0;
+    target = -1;
+    lockedBy = -1;
 }
 
 void RaceContextArray::ClearSlots() {
     int index;
     for (index = 0; index < RACE_CONTEXT_SLOTS; index++) {
-        Slot_Clear(&this->slots[index]);
+        this->slots[index].Clear();
     }
 }
 
-static inline unsigned char Slot_IsAlive(RaceContextSlot *slot) {
-    return slot->type != RACESLOT_FREE;
+inline unsigned char RaceContextSlot::IsAlive() {
+    return type != RACESLOT_FREE;
 }
 
 static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
                                    KartDriver *ownerKart, int driverIndex) {
     RaceContextSlot *slot = &slots[index];
-    if (Slot_IsAlive(slot) != 1) {
+    if (slot->IsAlive() != 1) {
         slot->type = type;
         slot->id = id;
         slot->srcMtx = srcMtx;
@@ -181,7 +181,7 @@ static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, Item
     Vec *position = (Vec *)ItemObject_GetPositionPtr(item);
     RaceContextSlot *slot = &slots[index];
     /* The external getter can invalidate the free-slot observation. */
-    if (Slot_IsAlive(slot) != 1) {
+    if (slot->IsAlive() != 1) {
         slot->type = RACESLOT_ITEM;
         slot->id = id;
         slot->srcMtx = 0;
@@ -215,8 +215,8 @@ int RaceContextArray::Free(int index) {
         return index;
     }
     slot = &this->slots[index];
-    if (Slot_IsAlive(slot) == 1) {
-        Slot_Clear(slot);
+    if (slot->IsAlive() == 1) {
+        slot->Clear();
     }
     return -1;
 }
@@ -228,19 +228,19 @@ static inline float Vec_Distance(Vec *a, Vec *b) {
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
 
-static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlot *other, float radius) {
-    if (self->phase != RACESLOT_PHASE_LOCKED) {
-        radius *= self->scale;
-        if (!(radius < Vec_Distance(&self->pos, &other->pos))) {
-            self->target = index;
-            self->targetSlot = other;
-            self->targetKart = other->ownerKart;
-            self->phase = RACESLOT_PHASE_LOCKED;
-            if (self->id == RACESLOT_ID_TRACKER) {
+inline void RaceContextSlot::TryLock(int index, RaceContextSlot *other, float radius) {
+    if (phase != RACESLOT_PHASE_LOCKED) {
+        radius *= scale;
+        if (!(radius < Vec_Distance(&pos, &other->pos))) {
+            target = index;
+            targetSlot = other;
+            targetKart = other->ownerKart;
+            phase = RACESLOT_PHASE_LOCKED;
+            if (id == RACESLOT_ID_TRACKER) {
                 other->modeTimer = 480;
                 other->phase = RACESLOT_PHASE_CAUGHT;
             }
-            if (self->id == RACESLOT_ID_TERESA) {
+            if (id == RACESLOT_ID_TERESA) {
                 other->modeTimer = 0;
                 other->phase = RACESLOT_PHASE_CAUGHT_BY_TERESA;
             }
@@ -268,7 +268,7 @@ void RaceContextArray::PerFrameUpdate() {
 
     for (k = 0; k < RACE_CONTEXT_SLOTS - 1; k++) {
         slot = &this->slots[k];
-        if (Slot_IsAlive(slot) == 1) {
+        if (slot->IsAlive() == 1) {
             if (slot->srcMtx != 0) {
                 PSMTXCopy(*slot->srcMtx, slot->srcCopy);
                 slot->srcCopy[0][3] = 0.0f;
@@ -298,10 +298,10 @@ void RaceContextArray::PerFrameUpdate() {
 
     for (i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
         slot = &this->slots[i];
-        if (Slot_IsAlive(slot) == 1) {
+        if (slot->IsAlive() == 1) {
             for (j = 0; j < RACE_CONTEXT_SLOTS; j++) {
                 other = &this->slots[j];
-                if (i == j || Slot_IsAlive(other) != 1) {
+                if (i == j || other->IsAlive() != 1) {
                     continue;
                 }
                 otherType = other->type;
@@ -328,10 +328,10 @@ void RaceContextArray::PerFrameUpdate() {
                     continue;
                 }
                 if (otherType >= RACESLOT_KART_FIRST && otherType <= RACESLOT_KART_LAST) {
-                    Slot_TryLock(slot, j, other, 18.0f);
+                    slot->TryLock(j, other, 18.0f);
                 }
                 if (otherType == RACESLOT_CPU_KART) {
-                    Slot_TryLock(slot, j, other, 24.0f);
+                    slot->TryLock(j, other, 24.0f);
                 }
             }
             if (slot->modeTimer > 0) {
@@ -350,7 +350,7 @@ RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
         return 0;
     }
     slot = &this->slots[index];
-    if (Slot_IsAlive(slot) & 1) {
+    if (slot->IsAlive() & 1) {
         return slot;
     }
     return 0;

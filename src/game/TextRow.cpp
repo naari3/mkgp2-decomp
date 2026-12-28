@@ -14,14 +14,14 @@
 #include "game/ColorPack.h"
 
 /* FlowScene.h declares these on TextManager; same object. */
-static inline void SetText(TextManager *t, const char *s) { t->SetTexture(s); }
+inline void TextManager::SetText(const char *s) { SetTexture(s); }
 
 
 static inline void SetAlign(TextManager *t, int mode) { t->SetAlign(mode); }
 
-static inline float Advance(TextManager *t, float gap) {
-    float delta = gap - t->cursorX;
-    return delta + t->advance;
+inline float TextManager::Advance(float gap) {
+    float delta = gap - cursorX;
+    return delta + advance;
 }
 
 TextRow::TextRow() {
@@ -52,7 +52,7 @@ void TextRow::Draw() {
 void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing) {
     this->dirty = 1;
     TextManager *t = new TextManager;
-    SetText(t, text);
+    t->SetText(text);
     t->color = Color_PackRGBA(r, g, b, this->alpha);
     t->SetPos(this->x, this->y);
     t->SetScale(this->sx, this->sy);
@@ -87,7 +87,7 @@ void TextRow::Layout() {
     for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
         SetAlign(*it, 0);
         (*it)->SetPos(x, this->y);
-        x += Advance(*it, gap);
+        x += (*it)->Advance(gap);
         (*it)->ApplyAlign();
     }
 }

@@ -154,21 +154,21 @@ void clRBBubble::Enable(bool on) {
     }
 }
 
-static inline BubbleParticle *FreeParticle(clRBBubble *o) {
+inline BubbleParticle *clRBBubble::FreeParticle() {
     int i;
     for (i = 0; i < BUBBLE_PARTICLES; i++) {
-        if (o->parts[i].type == BUBBLE_FREE) {
-            return &o->parts[i];
+        if (parts[i].type == BUBBLE_FREE) {
+            return &parts[i];
         }
     }
     return 0;
 }
-static inline void UpdateParticles(clRBBubble *o) {
+inline void clRBBubble::UpdateParticles() {
     BubbleParticle *p;
     int i;
     for (i = 0; i < BUBBLE_PARTICLES; i++) {
         float start;
-        p = &o->parts[i];
+        p = &parts[i];
         if (p->type == BUBBLE_FREE) {
             continue;
         }
@@ -222,7 +222,7 @@ void clRBBubble::Update() {
         if (!(dist < 2250000.0f)) {
             continue;
         }
-        BubbleParticle *p = FreeParticle(this);
+        BubbleParticle *p = FreeParticle();
         if (!p) {
             continue;
         }
@@ -254,7 +254,7 @@ void clRBBubble::Update() {
         SoundMgr_PlaySE(0x38);
     }
     SoundMgr_SetPos(0x38, &nearest);
-    UpdateParticles(this);
+    UpdateParticles();
 }
 
 void clRBBubble::Draw() {

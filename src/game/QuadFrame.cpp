@@ -31,6 +31,8 @@ struct QuadVector {
     QuadVector operator-(const QuadVector &v) const {
         return QuadVector(*this, v, Difference);
     }
+    float Length() const;
+    QuadVector &Normalize();
 };
 
 extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
@@ -52,27 +54,27 @@ static inline QuadVector midpoint(const QuadVector *p, const QuadVector *q, floa
     return QuadVector(half * a.x + half * b.x, half * a.y + half * b.y, half * a.z + half * b.z);
 }
 
-static inline float length(const QuadVector &v) {
-    float xx = v.x * v.x;
-    float yy = v.y * v.y;
-    float zz = v.z * v.z;
+inline float QuadVector::Length() const {
+    float xx = x * x;
+    float yy = y * y;
+    float zz = z * z;
     float xy = xx + yy;
     return sqrtf(zz + xy);
 }
 
-static inline QuadVector &normalize(QuadVector &v) {
-    float len = length(v);
+inline QuadVector &QuadVector::Normalize() {
+    float len = Length();
     if (len <= 0.0f) {
-        v.z = 0.0f;
-        v.y = 0.0f;
-        v.x = 0.0f;
+        z = 0.0f;
+        y = 0.0f;
+        x = 0.0f;
     } else {
         float scale = 1.0f / len;
-        v.x *= scale;
-        v.y *= scale;
-        v.z *= scale;
+        x *= scale;
+        y *= scale;
+        z *= scale;
     }
-    return v;
+    return *this;
 }
 
 /* A frame from four corners: a and b are the front pair, c and d the back
@@ -88,18 +90,18 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
 
     /* Bind the value temporaries to keep their storage alive through normalization. */
     const QuadVector &forwardDelta = ab - cd;
-    QuadVector &forward = normalize(const_cast<QuadVector &>(forwardDelta));
+    QuadVector &forward = (const_cast<QuadVector &>(forwardDelta)).Normalize();
     out[6] = forward.x;
     out[7] = forward.y;
     out[8] = forward.z;
 
     const QuadVector &right = bd - ac;
-    QuadVector &side = normalize(const_cast<QuadVector &>(right));
+    QuadVector &side = (const_cast<QuadVector &>(right)).Normalize();
     out[0] = side.x;
     out[1] = side.y;
     out[2] = side.z;
     forward = QuadVector(side, forward, QuadVector::Cross);
-    normalize(forward);
+    forward.Normalize();
     *height = (b->y + a->y + d->y + c->y) / 4.0f;
 }
 

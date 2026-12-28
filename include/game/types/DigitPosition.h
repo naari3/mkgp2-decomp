@@ -4,6 +4,8 @@
 typedef struct DigitPosition {
     float x;
     float y;
+    float GetX() const;
+    float GetY() const;
 } DigitPosition;
 
 /* clRecDisp's digit panels: the total time and one line per lap. */

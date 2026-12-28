@@ -6,6 +6,9 @@
 struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct HudManager; struct IconSet; struct LakituStart; struct clCGameDKCoin; struct clCamera; struct clJobRunner; struct clShadow; struct clWater;
 
 /* The DK coin challenge (src/game/clCGameDK.cpp). */
+struct KartDriver;
+struct Vec3c;
+struct Vec;
 struct clCGameDK : clCGame {
     virtual int Update();
     virtual void Draw();
@@ -29,5 +32,7 @@ struct clCGameDK : clCGame {
     int count;
     clCGameDKCoin *shots;
     clCGameDK();
+    KartDriver *GetRender();
+    void CheckHit(Vec *pos, float radius, Vec &hit, Vec &dir, Vec3c &vel);
 };
 #endif /* GAME_TYPES_CLCGAMEDK_H */

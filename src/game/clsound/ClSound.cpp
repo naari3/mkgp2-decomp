@@ -1528,11 +1528,11 @@ static unsigned char VolumeFromScale(float f) {
     return 128.0f * Saturate<float>(f, 0.0f, 1.0f);
 }
 
-static inline void ResetVoice(ClSoundVoice *voice) {
-    voice->id = -1;
-    voice->group = 255;
-    voice->category = 255;
-    voice->flags = 0;
+inline void ClSoundVoice::ResetVoice() {
+    id = -1;
+    group = 255;
+    category = 255;
+    flags = 0;
 }
 
 /* Once a frame, interrupts off: steps the fades, keys off the stopping
@@ -1553,7 +1553,7 @@ void ClSound_UpdateVoices(void) {
         id = voice->id & ~0x78000000;
         if ((voice->flags & CLVOICE_STATE) == CLVOICE_FADING) {
             if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
-                ResetVoice(voice);
+                voice->ResetVoice();
                 continue;
             }
             {
@@ -1569,7 +1569,7 @@ void ClSound_UpdateVoices(void) {
             }
         } else if ((voice->flags & CLVOICE_STATE) == CLVOICE_STOPPING) {
             if (voice->handle == -1 || sndFXCheck(voice->handle) == -1) {
-                ResetVoice(voice);
+                voice->ResetVoice();
                 continue;
             }
             if (voice->volume) {
@@ -1577,7 +1577,7 @@ void ClSound_UpdateVoices(void) {
                 voice->flags |= CLVOICE_DIRTY_VOLUME;
             } else {
                 if (sndFXKeyOff(voice->handle)) {
-                    ResetVoice(voice);
+                    voice->ResetVoice();
                 }
                 continue;
             }
@@ -1623,7 +1623,7 @@ void ClSound_UpdateVoices(void) {
                     continue;
                 }
                 SoundQueue_Stop(voice->id);
-                ResetVoice(voice);
+                voice->ResetVoice();
                 continue;
             }
         }

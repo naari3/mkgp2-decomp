@@ -15,6 +15,7 @@ struct FlashPart {
     void Tick();
     void Start(FlashPoint *pt);
     void Init();
+    void StartPart(FlashPoint *pt);
 };
 
 #endif /* GAME_TYPES_FLASHPART_H */

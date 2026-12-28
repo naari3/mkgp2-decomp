@@ -91,6 +91,16 @@ struct clNormal3D {
     int BindMatrixSource(float (*mtx)[4], HSD_JObj *jobj);
     int RenderJObjTree(int mode);
     int DriveAnimMatrix();
+    void SetPositionX(float v);
+    void SetPositionY(float v);
+    void SetPositionZ(float v);
+    void SetRotationY(float v);
+    void SetModelAlpha(float a);
+    void Attach(AnimRow *row);
+    void ClearRotationFlags();
+    void RestoreRotations();
+    void ConvertRotations();
+    void SaveRotations();
 };
 
 #endif /* GAME_TYPES_CLNORMAL3D_H */

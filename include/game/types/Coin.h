@@ -48,6 +48,8 @@ typedef struct Coin {
     float mtx[3][4];       /* 0x3C: draw matrix */
     int unused6C;           /* 0x6C: cleared by CoinSystem_Init, not read */
     CoinSpark sparks[COIN_SPARKS]; /* 0x70 */
+    void WrapSpin();
+    void StartHoming();
 } Coin;
 
 #endif /* GAME_TYPES_COIN_H */

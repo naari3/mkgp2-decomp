@@ -20,6 +20,7 @@ struct KartAudioChannel;
 struct CollisionObject;
 struct KartVisual;
 struct KartDriver;
+struct ItemEffectBus;
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
     clEnemyThink(int chara, int id, int character, int slot);
@@ -83,6 +84,13 @@ public:
 public:
     unsigned int GetItemType() const;
     unsigned int GetWaypointIndex() const;
+    void ResetEffects(int effectItem);
+    void StartEffectTimer(ItemEffectBus *bus, int &timer, int duration, int id);
+    void StartEffectItem(ItemEffectBus *bus, int effect, int id);
+    void Expire(ItemEffectBus *bus, int &timer, int id);
+    void SetSpeed(float min, float max);
+    void Notify();
+    float LapBonus(int kart);
 };
 }
 

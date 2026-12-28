@@ -62,6 +62,10 @@ struct clACamera : clCamera {
             HSD_CObjAnim(cobj);
         }
     }
+    void SetSceneFrame(float frame);
+    void CoinScene3D_SetAnimFrame(float frame);
+    void CoinScene3D_UpdateAnim();
+    void SetFrame(float f);
 };
 
 #endif /* GAME_TYPES_CLACAMERA_H */

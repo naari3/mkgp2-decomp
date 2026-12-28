@@ -223,22 +223,22 @@ static inline void CreateBankMenu(const char *name) {
         for (int i=0;i<9;i++) m->AddItem(g_miyazakiSoundBankNames[i]);
     }
 }
-static inline void AddSoundKinds(Menu *m) {
-    m->AddItem("MARIO");
-    m->AddItem("LUIGI");
-    m->AddItem("WARIO");
-    m->AddItem("PEACH");
-    m->AddItem("KOOPA");
-    m->AddItem("KINOPIO");
-    m->AddItem("DONKEY");
-    m->AddItem("YOSHI");
-    m->AddItem("PACMAN");
-    m->AddItem("MSPACMAN");
-    m->AddItem("MONSTER");
+inline void Menu::AddSoundKinds() {
+    AddItem("MARIO");
+    AddItem("LUIGI");
+    AddItem("WARIO");
+    AddItem("PEACH");
+    AddItem("KOOPA");
+    AddItem("KINOPIO");
+    AddItem("DONKEY");
+    AddItem("YOSHI");
+    AddItem("PACMAN");
+    AddItem("MSPACMAN");
+    AddItem("MONSTER");
 }
 static inline void CreateSoundKindMenu() {
     Menu *m=DbgMenu_OpenPopup("Chara Select",1);
-    if (m!=0) AddSoundKinds(m);
+    if (m!=0) m->AddSoundKinds();
 }
 static inline bool ListStreamFiles(Menu *&m) {
     m=DbgMenu_Push("ModelViewer");
@@ -429,9 +429,9 @@ const char *g_miyazakiFileFilters[37] = {
     "9*.dat",
 };
 static const unsigned int consoleData_57C[13] = {215, 236, 257, 278, 299, 321, 342, 363, 384, 405, 426, 448, 469};
-static inline int MenuBottom(Menu *m) {
-    if (m==0) return 0;
-    if (m->count<9) return m->count+3;
+inline int Menu::Bottom() {
+    if (this==0) return 0;
+    if (count<9) return count+3;
     return 12;
 }
 static inline void SoundMenuDraw() {
@@ -451,14 +451,14 @@ static inline void SoundMenuDraw() {
         Menu *m=g_dbgMenuTop;
         int x=g_dbgMenuX;
         int y=g_dbgMenuY;
-        int bottom=MenuBottom(m);
+        int bottom=m->Bottom();
         DbgConsole_Printf(x,y+bottom,"Accel  : Play");
     }
     {
         Menu *m=g_dbgMenuTop;
         int x=g_dbgMenuX;
         int y=g_dbgMenuY;
-        int bottom=MenuBottom(m);
+        int bottom=m->Bottom();
         DbgConsole_Printf(x,y+bottom+1,"Handle : Change Parameter");
     }
 }
@@ -1135,8 +1135,8 @@ static inline void ClearScene() {
     }
     if (g_dbgMenuActive != 1) g_dbgMenuActive = 1;
 }
-static inline void SetScene(clSceneInterface *scene) {
-    g_miyazakiScene = scene;
+inline void clSceneInterface::SetScene() {
+    g_miyazakiScene = this;
     if (g_dbgMenuActive != 0) g_dbgMenuActive = 0;
 }
 
@@ -1156,7 +1156,7 @@ static inline void SelectCharacterMenu() {
 static inline int SelectSubmenu(int item, int selection) {
     int mode;
     switch (item) {
-    case 3: SetScene(clCSSceneEnding_Create(selection)); return 0;
+    case 3: clCSSceneEnding_Create(selection)->SetScene(); return 0;
     case 4:
         switch (g_miyazakiDemoMenuLevel) {
         case 0: {
@@ -1173,7 +1173,7 @@ static inline int SelectSubmenu(int item, int selection) {
             mode = selection == 1 ? 1 : 0;
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            SetScene(clCSScenePlayDemo_Create(g_miyazakiDemoSelection, mode));
+            clCSScenePlayDemo_Create(g_miyazakiDemoSelection, mode)->SetScene();
             break;
         }
         }
@@ -1239,13 +1239,13 @@ static inline int SelectSubmenu(int item, int selection) {
                 SelectCharacterMenu();
                 break;
             }
-            default: SetScene(clCSSceneTest_Create(selection, selection)); break;
+            default: clCSSceneTest_Create(selection, selection)->SetScene(); break;
             }
             break;
         case 1:
             switch (g_miyazakiDemoSelection) {
             case 2:
-            case 7: SetScene(clCSSceneTest_Create(g_miyazakiDemoSelection, selection)); break;
+            case 7: clCSSceneTest_Create(g_miyazakiDemoSelection, selection)->SetScene(); break;
             }
             break;
         }
@@ -1288,12 +1288,12 @@ int MiyazakiConsole_OnCharacterMenu(int event, void *, int item, int, unsigned i
                     if (i == 0) RankSlot_AppendOrUpdate(1,0,character,0,0,0,-1,1,0.0f,0.0f,-1);
                     else RankSlot_AppendOrUpdate(0,6,character,0,0,0,-1,1,0.0f,0.0f,-1);
                 }
-                SetScene(clCSSceneAccolade_Create());
+                clCSSceneAccolade_Create()->SetScene();
                 return 0;
             case 1:
                 g_playerData.lastCharacter = character;
-                SetScene(clCSSceneCardBrowse_Create()); return 0;
-            case 2: SetScene(clCSSceneAttract_Create()); return 0;
+                clCSSceneCardBrowse_Create()->SetScene(); return 0;
+            case 2: clCSSceneAttract_Create()->SetScene(); return 0;
             case 3: {
                 Menu *menu = DbgMenu_OpenPopup("Ending Select", 1);
                 if (menu) {
@@ -1320,9 +1320,9 @@ int MiyazakiConsole_OnCharacterMenu(int event, void *, int item, int, unsigned i
                 }
                 return 0;
             }
-            case 5: SetScene(clCSSceneGetTitle_Create()); return 0;
-            case 6: SetScene(clCSSceneNextRace_Create()); return 0;
-            case 7: SetScene(clCSSceneCourceAdj_Create()); return 0;
+            case 5: clCSSceneGetTitle_Create()->SetScene(); return 0;
+            case 6: clCSSceneNextRace_Create()->SetScene(); return 0;
+            case 7: clCSSceneCourceAdj_Create()->SetScene(); return 0;
             case 8:
                 clMnLabelManager_Load(0); clMnLabel_Add(0);
                 if (g_dbgMenuActive != 0) g_dbgMenuActive = 0;

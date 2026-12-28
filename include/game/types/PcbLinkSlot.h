@@ -168,6 +168,9 @@ typedef struct PcbLinkSlot {
     signed char readIndex;
     signed char writeIndex;
     unsigned char pad_A3A[2];
+    void ClearSlotData(int index);
+    void InitSlot(int i);
+    void ResetScratchSlot(int index);
 } PcbLinkSlot;
 
 extern "C" {

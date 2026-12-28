@@ -28,17 +28,17 @@ int g_bboxNodeCount;
 }
 
 /* The octant of `box` that holds the sphere, or -1 when it touches several. */
-static inline int FindOctant(BBox *box, Vec *pos, float radius) {
+inline int BBox::FindOctant(Vec *pos, float radius) {
     float cx, hz, hy, hx;
-    hx = 0.25f * (box->max.x - box->min.x);
-    hy = 0.25f * (box->max.y - box->min.y);
-    hz = 0.25f * (box->max.z - box->min.z);
-    for (box->cursor = 0; box->cursor < 8; box->cursor++) {
-        int oct = box->cursor;
+    hx = 0.25f * (max.x - min.x);
+    hy = 0.25f * (max.y - min.y);
+    hz = 0.25f * (max.z - min.z);
+    for (cursor = 0; cursor < 8; cursor++) {
+        int oct = cursor;
         float cy, cz;
-        cx = hx * g_bboxOctantDirs[oct].x + box->center.x;
-        cy = hy * g_bboxOctantDirs[oct].y + box->center.y;
-        cz = hz * g_bboxOctantDirs[oct].z + box->center.z;
+        cx = hx * g_bboxOctantDirs[oct].x + center.x;
+        cy = hy * g_bboxOctantDirs[oct].y + center.y;
+        cz = hz * g_bboxOctantDirs[oct].z + center.z;
         if (pos->x - radius > cx - hx && pos->y - radius > cy - hy && pos->z - radius > cz - hz &&
             pos->x + radius < cx + hx && pos->y + radius < cy + hy && pos->z + radius < cz + hz) {
             return oct;
@@ -118,7 +118,7 @@ void BBox::Clear() {
 
 /* Files a display object under the smallest box that holds its sphere. */
 void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
-    int oct = FindOctant(this, pos, radius);
+    int oct = FindOctant(pos, radius);
     if (oct >= 0) {
         BBox *c;
         EnsureChild(oct);

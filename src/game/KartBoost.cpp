@@ -29,12 +29,12 @@ unsigned int KartBoost::GetLevel() {
     return this->level;
 }
 
-static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {
-    if (level >= 0 && level < kart->speedCurve.numSpeedCurves) {
-        if (kart->speedCurve.progress < minTimer) {
-            kart->speedCurve.progress = minTimer;
+inline void KartMovement::SetLevel(int level, float minTimer) {
+    if (level >= 0 && level < speedCurve.numSpeedCurves) {
+        if (speedCurve.progress < minTimer) {
+            speedCurve.progress = minTimer;
         }
-        kart->speedCurve.speedClass = level;
+        speedCurve.speedClass = level;
     }
 }
 
@@ -44,7 +44,7 @@ void KartBoost::Apply(int level, float duration) {
         this->duration = duration;
         this->elapsed = 0.0f;
         this->kart->response = 0.6f;
-        kart_set_level(this->kart, this->level, 0.0f);
+        this->kart->SetLevel(this->level, 0.0f);
         this->body->SetDashFx(1);
         this->camera->BeginBoostScale();
         if (this->isPlayer == 1) {

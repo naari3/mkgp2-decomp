@@ -249,8 +249,8 @@ void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)
 
 extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot);
 
-static inline int OwnedAlias(LegacyCardData* self, const AliasRow* row, int item) {
-    if (row->source == item && self->getItemList[row->ownedIndex] == 1) return row->result;
+inline int LegacyCardData::OwnedAlias(const AliasRow* row, int item) {
+    if (row->source == item && getItemList[row->ownedIndex] == 1) return row->result;
     return -1;
 }
 
@@ -290,7 +290,7 @@ extern "C" int Items_ResolveOwnedAlias(LegacyCardData* self, int slot) {
         item = g_variantItemTables[item][g_playerData.lastCharacter];
     }
     for (i = 0; i < 104; ++i) {
-        int alias = OwnedAlias(self, &g_ownedItemAliasRows[i], item);
+        int alias = self->OwnedAlias(&g_ownedItemAliasRows[i], item);
         if (alias >= 0) { item = alias; break; }
     }
     return item;

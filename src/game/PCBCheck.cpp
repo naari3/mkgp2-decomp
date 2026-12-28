@@ -134,49 +134,47 @@ int PCBComm_UpdateSyncPhase5(void);
 int PCBComm_UpdateSyncPhase1(void);
 
 /* no symbol */
-static inline void PCBCheck_ClearSlotData(PcbLinkSlot *slot, int index)
-{
+inline void PcbLinkSlot::ClearSlotData(int index) {
     int j;
     if (index >= 0 && index < LINK_PCBS) {
-        if (slot->flags.byte.local == 1) {
-            slot->readIndex = 0;
-            slot->writeIndex = 2;
+        if (flags.byte.local == 1) {
+            readIndex = 0;
+            writeIndex = 2;
         } else {
-            slot->readIndex = 0;
-            slot->writeIndex = 1;
+            readIndex = 0;
+            writeIndex = 1;
         }
-        memset(slot, 0, 0x2C);
+        memset(this, 0, 0x2C);
         for (j = 0; j < 64; ++j) {
-            memset(slot->samples[j], 0, 0x28);
+            memset(samples[j], 0, 0x28);
         }
     }
 }
 
 /* Opens slot i's connection to its cabinet. No symbol. */
-static inline void PCBCheck_InitSlot(PcbLinkSlot *slot, int i)
-{
+inline void PcbLinkSlot::InitSlot(int i) {
     int id;
     if (i < 0 || i >= LINK_PCBS) return;
     id = i + 1;
-    PCB_FLAGS_SET_ID(slot->flags, half, id);
-    slot->flags.byte.sendUp = 0;
-    slot->flags.byte.recvUp = 0;
-    slot->timeout = 0;
-    slot->flags.byte.blocks = 0;
-    slot->flags.byte.cardPending = 0;
-    slot->flags.byte.received = 1;
-    if (PCB_FLAGS_ID(slot->flags, half) == g_myPcbId) {
-        slot->flags.byte.local = 1;
-        slot->primary = 0;
-        slot->secondary = 0;
+    PCB_FLAGS_SET_ID(flags, half, id);
+    flags.byte.sendUp = 0;
+    flags.byte.recvUp = 0;
+    timeout = 0;
+    flags.byte.blocks = 0;
+    flags.byte.cardPending = 0;
+    flags.byte.received = 1;
+    if (PCB_FLAGS_ID(flags, half) == g_myPcbId) {
+        flags.byte.local = 1;
+        primary = 0;
+        secondary = 0;
     } else {
-        slot->flags.byte.local = 0;
-        slot->primary = g_pcbOutgoingConns[id - 1];
-        slot->secondary = 0;
-        slot->primary->Close();
-        slot->primary->Init(i + 1, -1, TCPCONN_SEND);
+        flags.byte.local = 0;
+        primary = g_pcbOutgoingConns[id - 1];
+        secondary = 0;
+        primary->Close();
+        primary->Init(i + 1, -1, TCPCONN_SEND);
     }
-    PCBCheck_ClearSlotData(slot, i);
+    ClearSlotData(i);
 }
 
 int PCBComm_Init(void)
@@ -207,7 +205,7 @@ int PCBComm_Init(void)
             g_pcbOutgoingConns[i] = new TCPConn;
             g_pcbIncomingConns[i] = new TCPConn;
         }
-        PCBCheck_InitSlot(&g_pcbLinkSlots[i], i);
+        g_pcbLinkSlots[i].InitSlot(i);
     }
     CommBroadcast_ClearTable();
     memset(&g_pcbSyncTable, 0, 0x1C);
@@ -674,19 +672,18 @@ CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx) {
     return &g_ringBufferBase[g_ringReadIdx].cpus[kartIdx];
 }
 
-static inline void ResetScratchSlot(PcbLinkSlot *slot, int index)
-{
+inline void PcbLinkSlot::ResetScratchSlot(int index) {
     int row;
     if (index < 0 || index >= LINK_PCBS) return;
-    if (slot->flags.byte.local == 1) {
-        slot->readIndex = 0;
-        slot->writeIndex = 2;
+    if (flags.byte.local == 1) {
+        readIndex = 0;
+        writeIndex = 2;
     } else {
-        slot->readIndex = 0;
-        slot->writeIndex = 1;
+        readIndex = 0;
+        writeIndex = 1;
     }
     for (row = 0; row < 64; ++row) {
-        memset(slot->samples[row], 0, sizeof(slot->samples[row]));
+        memset(samples[row], 0, sizeof(samples[row]));
     }
 }
 
@@ -694,7 +691,7 @@ void PcbSlot_ResetScratchAreas(void)
 {
     int index;
     for (index = 0; index < LINK_PCBS; ++index) {
-        ResetScratchSlot(&g_pcbLinkSlots[index], index);
+        g_pcbLinkSlots[index].ResetScratchSlot(index);
     }
 }
 
@@ -1354,7 +1351,7 @@ static inline void PCBCheck_ResetLinks(int requested)
         slot->flags.byte.sendUp = 0;
         slot->timeout = 0;
         slot->flags.byte.received = 1;
-        PCBCheck_ClearSlotData(slot, index);
+        slot->ClearSlotData(index);
         ++index;
         --count;
     }
@@ -1393,7 +1390,7 @@ int PCBCheck_ProcessLinks(void)
             } else {
                 PCBCheck_ResetLinks(i);
                 if (g_flowTitleActive != 0) {
-                    PCBCheck_InitSlot(slot, i);
+                    slot->InitSlot(i);
                 }
             }
         }

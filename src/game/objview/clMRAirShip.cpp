@@ -51,11 +51,11 @@ static const AirShipPathDef sShipDefs[AIRSHIPS] = {
     {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, sRedShipPath, 12},
     {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, sGreenShipPath, 9}
 };
-static inline const Vec *CyclicPoint(AirShipPathState *path, int count, int index) {
+inline const Vec *AirShipPathState::CyclicPoint(int count, int index) {
     if (index >= count) {
         index -= count;
     }
-    return &path->points[index];
+    return &points[index];
 }
 clMRAirShip::clMRAirShip() {
     int i;
@@ -84,8 +84,8 @@ clMRAirShip::clMRAirShip() {
     paths = new AirShipPathState[AIRSHIPS];
     for (i = 0; i < AIRSHIPS; i++) {
         const AirShipPathDef *def = &sShipDefs[i];
-        /* fakematch (unrolled): a loop over the four joints changes the code.
-         * natural: `for (k = 0; k < 4; k++) paths[i].joint[k] = ResolveJointByName(object, def->joint[k]);` */
+        /* Written out one by one: a loop over the four joints changes the code.
+         * not matching: `for (k = 0; k < 4; k++) paths[i].joint[k] = ResolveJointByName(object, def->joint[k]);` */
         paths[i].joint[0] = object->ResolveJointByName(def->joint[0]);
         paths[i].joint[1] = object->ResolveJointByName(def->joint[1]);
         paths[i].joint[2] = object->ResolveJointByName(def->joint[2]);
@@ -96,7 +96,7 @@ clMRAirShip::clMRAirShip() {
         paths[i].time = 0.0f;
         AirShipPathState *p = &paths[i];
         for (int control = 0; control < 3; control++) {
-            const Vec *v = CyclicPoint(p, p->count, p->index + control);
+            const Vec *v = p->CyclicPoint(p->count, p->index + control);
             p->control[control] = *v;
         }
         p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
@@ -135,15 +135,15 @@ void clMRAirShip::Update() {
                 p->index = 0;
             }
             {
-                const Vec *v = CyclicPoint(p, p->count, p->index);
+                const Vec *v = p->CyclicPoint(p->count, p->index);
                 p->control[0] = *v;
             }
             {
-                const Vec *v = CyclicPoint(p, p->count, p->index + 1);
+                const Vec *v = p->CyclicPoint(p->count, p->index + 1);
                 p->control[1] = *v;
             }
             {
-                const Vec *v = CyclicPoint(p, p->count, p->index + 2);
+                const Vec *v = p->CyclicPoint(p->count, p->index + 2);
                 p->control[2] = *v;
             }
             p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
@@ -173,11 +173,11 @@ void clMRAirShip::Update() {
     }
 }
 
-static inline void SwingAirShipPathState(AirShipPathState *p, float swing, float turn) {
-    HSD_JObj *joint = p->joint[1];
+inline void AirShipPathState::Swing(float swing, float turn) {
+    HSD_JObj *joint = this->joint[1];
     if (joint) {
         HSD_JObjSetRotationX(joint, swing);
-        HSD_JObjSetRotationY(p->joint[1], turn);
+        HSD_JObjSetRotationY(this->joint[1], turn);
     }
 }
 /* Draws each airship whose 400-unit sphere (150 above its path point) is in
@@ -203,7 +203,7 @@ void clMRAirShip::Draw() {
         probe.y = 150.0f + p->position.y;
         probe.z = p->position.z;
         if (Cull_SphereVisible(&probe, 400.0f)) {
-            SwingAirShipPathState(p, swing, turn);
+            p->Swing(swing, turn);
             joint = p->joint[2];
             if (joint) {
                 HSD_JObjSetRotationZ(joint, rotation);

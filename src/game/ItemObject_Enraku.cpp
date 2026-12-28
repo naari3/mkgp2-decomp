@@ -38,11 +38,11 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w);
 static void Enraku_Fall(ItemObject *self, EnrakuWork *w);
 void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 
-static inline void Enraku_KillSmoke(EnrakuWork *w) {
-    if (w->eff != 0) {
-        w->eff->finished = 1;
+inline void EnrakuWork::KillSmoke() {
+    if (eff != 0) {
+        eff->finished = 1;
     }
-    w->eff = 0;
+    eff = 0;
 }
 
 /* ItemObject_Tick_Enraku (0x800F0EE0): per-frame tick of the
@@ -92,7 +92,7 @@ void ItemObject_Tick_Enraku(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        Enraku_KillSmoke(w);
+        w->KillSmoke();
         Item_Dispose(self);
         return;
     }
@@ -143,7 +143,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                Enraku_KillSmoke(w);
+                w->KillSmoke();
                 Item_SetState(self, ITEM_STATE_DONE);
                 break;
             }
@@ -231,7 +231,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         w->timers[0] = 10;
-        Enraku_KillSmoke(w);
+        w->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -258,7 +258,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
             o->common.owner = w->owner;
             o->common.driver = w->driver;
         }
-        Enraku_KillSmoke(w);
+        w->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -275,7 +275,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
         Item_StopNoShadow(self);
         w->tether = 0.0f;
         w->tetherScale = self->scale;
-        Enraku_KillSmoke(w);
+        w->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -290,7 +290,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
-        Enraku_KillSmoke(w);
+        w->KillSmoke();
         self->step++;
     case ITEM_STEP_RUN:
         break;

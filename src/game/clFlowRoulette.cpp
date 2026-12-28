@@ -122,12 +122,13 @@ struct RandomState {
             counter = 6;
         }
     }
+    void StopRoll();
 };
 
-static inline void StopRoll(RandomState *roll) {
+inline void RandomState::StopRoll() {
     UI_PlayRouletteStopSE(0);
-    roll->active = 1;
-    roll->last = roll->selected;
+    active = 1;
+    last = selected;
 }
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
@@ -433,7 +434,7 @@ int clFlowRoulette::Decide() {
         }
         if (this->stage == STAGE_STOP1) {
             UI_StopRouletteSpinSE();
-            StopRoll(this->random[0]);
+            this->random[0]->StopRoll();
             this->CommitSlotAnim(0, this->selected[0]);
             this->countdown = 180;
         }
@@ -446,14 +447,14 @@ int clFlowRoulette::Decide() {
     }
     if (this->countdown != 0) {
         if (150.0f == (float)--this->countdown) {
-            StopRoll(this->random[1]);
+            this->random[1]->StopRoll();
             this->CommitSlotAnim(1, this->selected[1]);
             this->textures[0][0]->color = 0xE02020FF;
             this->textures[0][1]->color = 0xFFFFFFFF;
             this->textures[0][2]->color = 0xFFFFFFFF;
             this->textures[0][3]->color = 0xFFFFFFFF;
         } else if (120.0f == (float)this->countdown) {
-            StopRoll(this->random[2]);
+            this->random[2]->StopRoll();
             this->CommitSlotAnim(2, this->selected[2]);
             this->textures[1][0]->color = 0xE02020FF;
             this->textures[1][1]->color = 0xFFFFFFFF;

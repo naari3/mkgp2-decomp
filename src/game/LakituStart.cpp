@@ -79,9 +79,9 @@ LakituStart::~LakituStart() {
     }
 }
 
-static inline void HideCountdown(LakituStart *self) {
+inline void LakituStart::HideCountdown() {
     for (unsigned i = 0; i < 6; ++i) {
-        self->model->HideJObj(self->model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
+        model->HideJObj(model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
     }
 }
 
@@ -138,12 +138,12 @@ unsigned char LakituStart::UpdateCountdown() {
     if (this->frame < 120.0f) {
         if (this->phase < LAKITU_PHASE_DROP) {
             this->phase = LAKITU_PHASE_DROP;
-            HideCountdown(this);
+            HideCountdown();
         }
     } else if (this->frame < 180.0f) {
         if (this->phase < LAKITU_PHASE_COUNT_3) {
             this->phase = LAKITU_PHASE_COUNT_3;
-            HideCountdown(this);
+            HideCountdown();
             g_countdownPhase = 3;
             this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
                                   JOBJ_HIDDEN);
@@ -152,7 +152,7 @@ unsigned char LakituStart::UpdateCountdown() {
     } else if (this->frame < 240.0f) {
         if (this->phase < LAKITU_PHASE_COUNT_2) {
             this->phase = LAKITU_PHASE_COUNT_2;
-            HideCountdown(this);
+            HideCountdown();
             g_countdownPhase = 2;
             this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
                                   JOBJ_HIDDEN);
@@ -163,7 +163,7 @@ unsigned char LakituStart::UpdateCountdown() {
     } else if (this->frame < 300.0f) {
         if (this->phase < LAKITU_PHASE_COUNT_1) {
             this->phase = LAKITU_PHASE_COUNT_1;
-            HideCountdown(this);
+            HideCountdown();
             g_countdownPhase = 1;
             this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
                                   JOBJ_HIDDEN);
@@ -176,7 +176,7 @@ unsigned char LakituStart::UpdateCountdown() {
     } else if (true) {
         if (this->phase < LAKITU_PHASE_GO) {
             this->phase = LAKITU_PHASE_GO;
-            HideCountdown(this);
+            HideCountdown();
             g_countdownPhase = 0;
             this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[3]),
                                   JOBJ_HIDDEN);

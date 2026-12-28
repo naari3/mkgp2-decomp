@@ -41,23 +41,23 @@ static float WaypointDistance(const Waypoint *p, float x, float y, float z) {
     return PathCursor_Sqrt(dx);
 }
 
-static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, float z) {
+inline float PathCursor::Distance(float x, float y, float z) {
     Waypoint *p;
 
-    if (path->points == 0) {
+    if (points == 0) {
         return -1.0f;
     }
-    p = &path->points[path->cursor];
+    p = &points[cursor];
     return WaypointDistance(p, x, y, z);
 }
 
-static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, float y, float z) {
+inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
     Waypoint *p;
 
-    if (path->points == 0) {
+    if (points == 0) {
         return -1.0f;
     }
-    p = &path->points[PathCursor_Wrap(path, step)];
+    p = &points[PathCursor_Wrap(this, step)];
     return WaypointDistance(p, x, y, z);
 }
 
@@ -79,7 +79,7 @@ int PathCursor::FindNearest(float *outDist, float x, float y, float z, float max
     best = -1;
     this->cursor = 0;
     for (i = 0; this->points[i].flag >= 0; i++) {
-        dist = Nearest_CursorDistance(this, x, y, z);
+        dist = Distance(x, y, z);
         if (dist < maxDist && dist < bestDist) {
             best = i;
             bestDist = dist;
@@ -88,12 +88,12 @@ int PathCursor::FindNearest(float *outDist, float x, float y, float z, float max
     }
     this->cursor = saved;
     if (outDist != 0) {
-        *outDist = Nearest_OffsetDistance(this, 4, x, y, z);
+        *outDist = OffsetDistance(4, x, y, z);
     }
     return best;
 }
 
-static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, float x, float z) {
+inline float PathCursor::ProjectAlongSegment(int step, float x, float z) {
     Vec dir;
     Vec to;
     float dist;
@@ -101,17 +101,17 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     int point;
     int prev;
 
-    if (path->points == 0) {
+    if (points == 0) {
         return -1.0f;
     }
-    point = PathCursor_Wrap(path, step);
-    prev = PathCursor_Wrap(path, step - 1);
-    dir.x = path->points[prev].x - path->points[point].x;
+    point = PathCursor_Wrap(this, step);
+    prev = PathCursor_Wrap(this, step - 1);
+    dir.x = points[prev].x - points[point].x;
     dir.y = 0.0f;
-    dir.z = path->points[prev].z - path->points[point].z;
-    to.x = x - path->points[point].x;
+    dir.z = points[prev].z - points[point].z;
+    to.x = x - points[point].x;
     to.y = 0.0f;
-    to.z = z - path->points[point].z;
+    to.z = z - points[point].z;
     dist = PSVECMag(&to);
     PSVECNormalize(&dir, &dir);
     PSVECNormalize(&to, &to);
@@ -150,7 +150,7 @@ int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, flo
     best = -1;
     this->cursor = start;
     for (; step <= to; step++) {
-        dist = PathCursor_ProjectAlongSegment(this, step, x, z);
+        dist = ProjectAlongSegment(step, x, z);
         if (dist >= 0.0f) {
             best = PathCursor_Wrap(this, step);
             break;

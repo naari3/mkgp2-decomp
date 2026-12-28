@@ -161,9 +161,9 @@ extern "C" void PreloadEffectResources(int set) {
     }
 }
 
-/* fakematch (unrolled): several cases open runs of consecutive table
+/* Written out one by one: several cases open runs of consecutive table
  * entries one call at a time.
- * natural: a loop over each run (12-27, lane 2: the loops change the
+ * not matching: a loop over each run (12-27, lane 2: the loops change the
  * function). PreloadEffectResources below is the same. */
 void PreloadItemResources(int item) {
     switch (ItemAlias_DestToSource(item, 0)) {

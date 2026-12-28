@@ -153,11 +153,11 @@ clFRnkDisp::~clFRnkDisp() {
 
 extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) { return new clFRnkDisp(layer); }
 
-static inline void HideFaceRank(clFaceRank *faceRank) {
-    faceRank->hidden = 1;
+inline void clFaceRank::HideFaceRank() {
+    hidden = 1;
     for (int i = 0; i < 4; ++i) {
-        SpriteHandle_SetActiveFlag(faceRank->sprites[i], 0);
-        SpriteHandle_RecomputeCull(faceRank->sprites[i]);
+        SpriteHandle_SetActiveFlag(sprites[i], 0);
+        SpriteHandle_RecomputeCull(sprites[i]);
     }
 }
 void clFRnkDisp::Update() {
@@ -188,7 +188,7 @@ void clFRnkDisp::Update() {
     case PHASE_SHOWN:
         break;
     case PHASE_SLIDE_OUT: {
-        HideFaceRank(this->faceRank);
+        this->faceRank->HideFaceRank();
         phase = PHASE_HIDDEN;
         this->x = g_faceRankHudPos[hudRow][0];
         this->y = g_faceRankHudPos[hudRow][1];
@@ -254,8 +254,8 @@ void clFRnkDisp::Start(int delay) {
 /* Keep the bus test and the reaction check in the same inline operation. */
 #include "game/ItemEffectBusInline.h"
 
-static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction) {
-    unsigned char changed = ItemEffectBus_HasFlag(status, ITEMFX_ITEM_STRUCK);
+inline unsigned char ItemEffectBus::ReactionChanged(int reaction) {
+    unsigned char changed = ItemEffectBus_HasFlag(this, ITEMFX_ITEM_STRUCK);
     if (changed) {
         changed = reaction != -1;
     }
@@ -290,7 +290,7 @@ void clFRnkDisp::UpdateReaction() {
     } else if (status->mask & ITEMFX_YUKI_GUMO) {
         reaction = -2;
     }
-    unsigned char changed = ReactionChanged(status, reaction);
+    unsigned char changed = status->ReactionChanged(reaction);
     if (changed) {
         selected = reaction;
     }

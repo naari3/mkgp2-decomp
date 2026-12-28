@@ -23,16 +23,14 @@
 #include "game/MtxTranslationInline.h"
 
 /* The animation row the slot plays. */
-static inline SpriteAnimEntry *SpriteSlot_GetAnim(SpriteSlot *slot)
-{
-    return &g_itemDescriptorTable[slot->modelIndex].anims[slot->anim];
+inline SpriteAnimEntry *SpriteSlot::GetAnim() {
+    return &g_itemDescriptorTable[modelIndex].anims[anim];
 }
 
 /* The slot's frame, counted from the start of the model's animation. */
-static inline float SpriteSlot_GetFrame(SpriteSlot *slot)
-{
-    SpriteAnimEntry *e = SpriteSlot_GetAnim(slot);
-    return e->start + slot->frame;
+inline float SpriteSlot::GetFrame() {
+    SpriteAnimEntry *e = GetAnim();
+    return e->start + frame;
 }
 
 /* Initialize the sprite slot with model modelIndex (g_itemDescriptorTable)
@@ -75,7 +73,7 @@ void SpriteSlot::AdvanceFrame() {
     if (this->object == 0) {
         return;
     }
-    e = SpriteSlot_GetAnim(this);
+    e = GetAnim();
     switch (this->state) {
     case SPRITE_ANIM_PLAYING:
         this->frame += this->speed;
@@ -346,7 +344,7 @@ void SpriteSlot::SetAnim(signed char anim, float frame) {
     }
     this->state = SPRITE_ANIM_PLAYING;
     this->frame = t - g_itemDescriptorTable[this->modelIndex].anims[this->anim].start;
-    this->object->SetAnimLoop(SpriteSlot_GetFrame(this), 0, 1.0f, 0.0f, 0.0f);
+    this->object->SetAnimLoop(GetFrame(), 0, 1.0f, 0.0f, 0.0f);
     ClearAnimSpeed();
 }
 
