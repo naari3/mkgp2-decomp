@@ -147,6 +147,11 @@ inline void clMnCardT0::Close() {
     state = STATE_CLOSING;
 }
 
+/* STATE_READ: mirrors the read screen's choice and timer. When it has
+ * ended: after yes (choice 0, a card was read), a card with no plays left
+ * gets the renew screen (clMnCardT02), except in versus, and any other card
+ * closes the menu. After no: versus closes; an empty dispenser shows the
+ * no-new-cards notice; otherwise the buy screen (clMnCardT01) opens. */
 void clMnCardT0::Advance() {
 
     int mode;
@@ -192,6 +197,10 @@ void clMnCardT0::Advance() {
     }
 }
 
+/* Opens, fades in to the read (or a renew screen already queued), then
+ * follows the running screen, copying its choice to result and its timer
+ * to the timer sprite, and closes once that screen has ended. Sets
+ * finishState when every task and popup is gone. */
 void clMnCardT0::Update() {
 
     int saveTimer;
