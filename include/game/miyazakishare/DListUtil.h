@@ -79,7 +79,11 @@ int DList_CountVertices(struct HSD_PObj *pobj);
 unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
 int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
 unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr);
-/* Debug. */
+/* Debug. A quad, line or point in world space through the current
+ * camera, in one colour (blended), drawn over everything when zalways is
+ * set. DebugDraw_ScreenFill covers scene's whole view with one colour,
+ * depth units in front of the camera without a depth test, blended or,
+ * with additive, added. */
 void DebugDraw_Quad(struct Vec *p0, struct Vec *p1, struct Vec *p2, struct Vec *p3, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_Line(struct Vec *p0, struct Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 void DebugDraw_Point(struct Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
