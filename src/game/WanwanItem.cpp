@@ -38,7 +38,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work);
 
 /* Falls and follows the ground, tipping over (hit by an item or a wall) or
  * pitching with its motion, slowing, and fades out once its delay is up. */
-static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
+static void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
 
     switch (self->step) {
