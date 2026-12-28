@@ -186,10 +186,10 @@ struct clMnCdAllowDraw : clMnTaskInterface {
     int layer;
     float x;
     float y;
-    unsigned char flag;
-    clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char flag_)
+    unsigned char toRight;  /* moves right; 0: moves left, drawn mirrored */
+    clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char toRight_)
         : clMnTaskInterface(id), offset(new clFloatCounter), scale(new clFloatCounter), alpha(new clFloatCounter),
-          layer(layer_), x(x_), y(y_), flag(flag_) {
+          layer(layer_), x(x_), y(y_), toRight(toRight_) {
         offset.get()->Set(0.0f, 32.0f, 0x14);
         scale.get()->Set(0.8f, 1.0f, 0xA);
         alpha.get()->Set(0.0f, 1.0f, 0xA);

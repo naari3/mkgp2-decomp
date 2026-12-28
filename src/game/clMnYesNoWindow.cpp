@@ -42,8 +42,8 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) { return dyna
 
 /* Not called, but it names clMnCdAllowDraw's constructor: without it the
  * unit's string pool loses three entries. */
-static inline void SpawnSpark(clMnTaskManager *l, int id, int layer, float x, float y, unsigned char flag) {
-    l->Add(new clMnCdAllowDraw(id, layer, x, y, flag), 0);
+static inline void SpawnSpark(clMnTaskManager *l, int id, int layer, float x, float y, unsigned char toRight) {
+    l->Add(new clMnCdAllowDraw(id, layer, x, y, toRight), 0);
 }
 
 /*
@@ -678,7 +678,7 @@ void clMnCdAllowDraw::Update() {
     float s = scale->Value();
     unsigned int col = (unsigned int)(255.0f * alpha->Value()) | ~0xFF;
     float px;
-    if (flag) {
+    if (toRight) {
         px = x + off;
     } else {
         px = x - off;
@@ -687,7 +687,7 @@ void clMnCdAllowDraw::Update() {
     c.Show(px, y, 1.0f);
     c.SetColor(col);
     c.SetScale(s);
-    c.flipX = flag == 0;
+    c.flipX = toRight == 0;
     c.flipY = 0;
     c.DrawOnce(layer);
     offset->Step();

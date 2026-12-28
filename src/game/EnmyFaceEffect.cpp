@@ -754,12 +754,12 @@ void clEFacePolyEffect::UpdSlide() {
             if (type == TYPE_RAKUGAKI_PEN) {
                 mode = PEN_RAKUGAKI;
                 pos2 = sPosA;
-                scale2 = 1.5f;
+                penScale = 1.5f;
                 sub = 1;
             } else {
                 mode = PEN_PENCIL;
                 pos2 = sPosB;
-                scale2 = 1.5f;
+                penScale = 1.5f;
                 sub = 2;
             }
             break;
@@ -779,7 +779,7 @@ void clEFacePolyEffect::UpdSlide() {
             }
             break;
         case 3:
-            scale2 -= 0.02f;
+            penScale -= 0.02f;
             pos2.x += 0.1f;
             if (++timer >= 30) {
                 state = 1;
@@ -800,10 +800,10 @@ void clEFacePolyEffect::UpdSlide() {
     if (mode != -1) {
         Mtx sc, rot;
         PSMTXRotRad(rot, 'X', type == TYPE_RAKUGAKI_PEN ? 210.0f : 150.0f);
-        PSMTXScale(sc, scale2, scale2, scale2);
-        PSMTXTrans(mtxC, pos2.x, pos2.y, pos2.z);
+        PSMTXScale(sc, penScale, penScale, penScale);
+        PSMTXTrans(penMtx, pos2.x, pos2.y, pos2.z);
         PSMTXConcat(rot, sc, sc);
-        PSMTXConcat(mtxC, sc, mtxC);
+        PSMTXConcat(penMtx, sc, penMtx);
     }
 }
 
@@ -1167,7 +1167,7 @@ inline void clEFacePoly::DrawPen(const int &pen, FaceMtx &projection, FaceMtx &t
         if (pen == clEFacePolyEffect::PEN_RAKUGAKI) {
             frame += 360.0f;
         }
-        PSMTXConcat(projection, effect->mtxC, temporary);
+        PSMTXConcat(projection, effect->penMtx, temporary);
         PSMTXConcat(translation, temporary, temporary);
         models[pen]->SetAnimBinding(temporary, 0);
         models[pen]->SetAnimFrame(frame);
