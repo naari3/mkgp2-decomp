@@ -31,7 +31,7 @@ struct WarpNode {
     Vec corner[4]; /* 0x00 */
     Vec exitPos;   /* 0x30 */
     Vec exitAim;   /* 0x3C */
-    float speed;     /* 0x48 */
+    float exitYaw;   /* 0x48: the heading out of the zone, degrees */
 };
 
 } /* extern "C" */
@@ -187,8 +187,11 @@ extern "C" {
 void WarpDashMgr_Cleanup();
 
 } /* extern "C" */
-extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed);
+extern "C" void WarpZone_GetOBBYaw(WarpDashMgr *mgr, int zone, float *yaw);
 
+/* Precompute the zone's edge vectors, `normal` (the first edge as a unit
+ * vector, the axis WarpZone_PlaneDistance measures along) and the unit exit
+ * direction from exitPos to exitAim. */
 WarpZone::WarpZone(const WarpNode *n) : node(n) {
     int i;
     for (i = 0; i < 4; i++) {
@@ -227,6 +230,8 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
     this->state = WARPRUN_DRIVING;
 }
 
+/* The auto-run's velocity for this frame: one unit more along yawTarget,
+ * capped at length 100, and the current heading. 0 when no zone is set. */
 int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     WarpDashMgr *mgr;
     int zone;
@@ -255,6 +260,9 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     return 1;
 }
 
+/* One frame of the auto-run: until `timer` runs out turn the kart's heading
+ * `yaw` 5% of the way to the dash zone's exit yaw per frame. Returns the
+ * WARPRUN_* state (ENDED on the frame driving stops). */
 int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
     WarpDashMgr *mgr;
     float angle;
@@ -273,7 +281,7 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
         return this->state;
     }
     this->timer -= 0.016666668f;
-    WarpZone_GetOBBSpeed(mgr, this->zone, &this->yaw);
+    WarpZone_GetOBBYaw(mgr, this->zone, &this->yaw);
     this->yawTarget = this->yaw;
     angle = yaw;
     if (angle > 0.0f) {
@@ -396,7 +404,7 @@ extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float
     return -1;
 }
 
-extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z) {
+extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z) {
     if (mgr->enabled) {
         if (zone == -1) {
             DebugPrintf("no warp id\n");
@@ -410,7 +418,7 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
             *ox = d.x + wz->node->exitPos.x;
             *oy = d.y + wz->node->exitPos.y;
             *oz = d.z + wz->node->exitPos.z;
-            *speed = wz->node->speed;
+            *yaw = wz->node->exitYaw;
         }
     }
 }
@@ -434,12 +442,12 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
 /* Only ProcessAutoRun calls this and expands it there, so the linker drops
  * this copy; it is generated first of the four, which is why "no dash id"
  * precedes "no warp id" in .rodata. */
-extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed) {
+extern "C" void WarpZone_GetOBBYaw(WarpDashMgr *mgr, int zone, float *yaw) {
     if (mgr->enabled) {
         if (zone == -1) {
             DebugPrintf("no dash id\n");
         } else {
-            *speed = mgr->obbs[zone].node->speed;
+            *yaw = mgr->obbs[zone].node->exitYaw;
         }
     }
 }
