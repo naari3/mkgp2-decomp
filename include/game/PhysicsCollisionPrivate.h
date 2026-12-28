@@ -8,6 +8,7 @@
 #include "game/clObjCollChecker.h"
 #include "game/types/mtx_fns.h"
 #include "game/KartItem.h"
+#include "sysdolphin/baselib/mtx.h"
 
 /* Declarations the kart physics units share. */
 
@@ -15,7 +16,6 @@ extern "C" {
 extern struct clEnemyThink *g_enemyThinks[];
 extern struct clObjCollChecker *g_objCollChecker;
 struct clCarObject *GetPlayerCarBySlot(int slot);
-void HSD_MtxGetRotation(const void *, void *);
 struct KartDriver;
 double cos(double);
 double sin(double);

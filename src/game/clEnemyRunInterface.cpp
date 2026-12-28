@@ -1058,9 +1058,9 @@ bool clEnemyRunInterface::KartCollisionCheck() {
             clCarObject *car = GetPlayerCarBySlot(slot);
             if (car) {
                 float *matrix = car->GetTransformMatrix();
-                float rotationMatrix[12];
+                float rotationMatrix[3][4];
                 float rotation[4];
-                Mtx4x4_TransposeTo4x3(matrix, rotationMatrix);
+                Mtx4x4_TransposeTo4x3(matrix, rotationMatrix[0]);
                 HSD_MtxGetRotation(rotationMatrix, rotation);
                 Vec angles = {0.0f, 0.0f, 0.0f};
                 angles.x = 0.017453292f * rotation[0];
