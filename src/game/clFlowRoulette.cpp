@@ -132,7 +132,7 @@ static inline void StopRoll(RandomState *roll) {
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
 clFlowRoulette::clFlowRoulette() :
-    timeLeft(-1.0f), child(new SpritePairOwner(0x74, -1, 0x1875, -1, 5)) {
+    timeLeft(-1.0f), child(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SELECT, -1, 5)) {
     int i, j, character;
     SetSyncTarget(FLOW_ROULETTE);
     for (i = 0; i < 3; ++i) {

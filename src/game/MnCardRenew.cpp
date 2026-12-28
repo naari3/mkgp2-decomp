@@ -2,6 +2,7 @@
  * has no plays left, paid with coins or free play, then the write or the
  * eject. The binary names this file "MnCardRenew.cpp". */
 #include "game/ItemDisplay.h"
+#include "game/GameIds.h"
 #include "game/types/FlowPanel.h"
 #include "game/FlowPanelMsg.h"
 #include "game/CardRwResult.h"
@@ -38,7 +39,7 @@ clMnCardRenew::clMnCardRenew(int mode_, int id) : clMnCardT0Interface(id) {
     CreditHud_SetActiveSlot(slot);
     prompt = new CoinCounter(slot);
     text = new FlowPanel;
-    mark = new SpritePairOwner(0x74, 0x4a, 0x1874, 0x1875, 3);
+    mark = new SpritePairOwner(0x74, 0x4a, RES_JOU_CAPTION_OK, RES_JOU_CAPTION_SELECT, 3);
     mark->SetFrontPos(346.0f, 454.0f);
     mark->SetFrontHandlePos(400.0f, 450.0f);
     mark->SetBackPos(193.0f, 450.0f);

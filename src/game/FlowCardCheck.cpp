@@ -200,7 +200,7 @@ static inline void PositionOffsetText(TextManager *text, const Vec2 &position, f
 
 clFlowCCDate::clFlowCCDate() : camera(1), live(1), brakeLatched(0), flashTimer(0), indicator(0) {
     int i;
-    indicator = new SpritePairOwner(0x75, 0x4A, 0x1875, 0x1875, 6);
+    indicator = new SpritePairOwner(0x75, 0x4A, RES_JOU_CAPTION_SELECT, RES_JOU_CAPTION_SELECT, 6);
     indicator->SetFrontPos(525.0f, 290.0f);
     indicator->SetBackPos(525.0f, 378.0f);
     indicator->SetFrontHandlePos(576.0f, 286.0f);
@@ -436,7 +436,7 @@ clFlowCCItem::clFlowCCItem() :
     for (int k = 0; k < 7; k++) {
         grp[k] = 0;
     }
-    indicator = new SpritePairOwner(-1, 0x4A, -1, 0x1875, 4);
+    indicator = new SpritePairOwner(-1, 0x4A, -1, RES_JOU_CAPTION_SELECT, 4);
     indicator->SetBackPos(597.0f + slide, 344.0f);
     indicator->SetBackHandlePos(597.0f + slide, 380.0f);
     SpriteGroup_CreateOrInit(&grp[0], kItemGrp0, 0, kItemGrpPos[0].x, kItemGrpPos[0].y);
@@ -1394,7 +1394,7 @@ clFlowCardCheck::clFlowCardCheck() :
     for (int i = 0; i < 60; i++) {
         PreloadResource(CardRes(pd, i));
     }
-    indicator = new SpritePairOwner(0x74, 0x14, 0x186F, 0x1871, 5);
+    indicator = new SpritePairOwner(0x74, 0x14, RES_JOU_CAPTION_CANCEL_WIDE, RES_JOU_CAPTION_PAGE, 5);
     indicator->SetFrontPos(383.0f, 450.0f);
     indicator->SetBackPos(193.0f, 454.0f);
     indicator->SetFrontHandlePos(451.0f, 450.0f);
