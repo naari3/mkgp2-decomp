@@ -144,7 +144,8 @@ enum ItemHeldStep {
 };
 
 /* The same two for the items whose tick holds them from step 0 on (the
- * bag, the surprise box, the mask and the mouse bomb). */
+ * bag, the surprise box, the mask, the mouse bomb, the rabbit ears, the
+ * shrinking potion and the obstruction frame). */
 enum ItemHandStep {
     ITEM_STEP_IN_HAND = 0,
     ITEM_STEP_LET_GO = 1
