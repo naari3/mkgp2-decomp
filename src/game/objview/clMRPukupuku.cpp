@@ -14,7 +14,6 @@
 #include "game/Cull_SphereInFrustum.h"
 extern "C" {
 struct clNormal3D;
-/* An SDK or C library function that no game header declares. */
 }
 
 extern const Path g_pukupukuArcs[3] = {

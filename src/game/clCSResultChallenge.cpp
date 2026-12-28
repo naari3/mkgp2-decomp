@@ -547,8 +547,6 @@ void clCSResultChallenge::TickHud() {
     }
 }
 
-/* Views of the HudResSet sub-objects touched by the intro steps. */
-
 extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D8);
     PreloadResource(RES_COIN_DIGIT_0);

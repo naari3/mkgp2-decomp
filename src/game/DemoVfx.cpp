@@ -25,7 +25,6 @@
 #include "game/clNormal3D.h"
 
 extern "C" {
-/* An SDK or C library function that no game header declares. */
 #include "sysdolphin/baselib/jobj.h"
 }
 

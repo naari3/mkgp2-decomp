@@ -342,7 +342,6 @@ extern "C" unsigned char ClStream_IsActive(unsigned int i) {
     return g_ClStreams[i].state != CLSTREAM_IDLE;
 }
 
-/* MSL string.h is not available to this unit */
 /* Reads the rest of the head buffer of the ring (0x35A0 bytes) from disc
  * when that buffer is free, and marks it read once full. At the end of the
  * file it goes back to the loop start, or, without a loop, fills the

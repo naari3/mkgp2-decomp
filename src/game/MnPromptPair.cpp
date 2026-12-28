@@ -15,9 +15,9 @@ extern const float g_handlePromptX, g_handlePromptY;
 }
 
 /*
- * 0x801674AC..0x80167744: MnPromptPair's draw, update, deleting destructor
- * and constructor (types/MnPromptPair.h). A prompt that has finished is
- * deleted (Finish) and dropped.
+ * 0x801674AC..0x80167744: MnPromptPair (types/MnPromptPair.h), the pedal and
+ * handle prompts of a menu screen. A prompt that has finished is deleted
+ * (Finish) and dropped.
  */
 
 MnPromptPair::MnPromptPair(int layer) {
