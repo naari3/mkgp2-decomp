@@ -59,7 +59,7 @@ inline void clFlowKart::ApplyInput(clMenuInput *state) { selection += state->dir
 struct FKParams { int v[5]; };
 
 extern "C" {
-signed char g_kartSelectStatTable[3][13][3] = {
+signed char g_kartSelectStatTable[3][CHARA_COUNT][3] = {
     { /* level 0 */
         { 3, 3, 3 }, /* CHARA_MARIO */
         { 3, 3, 3 }, /* CHARA_LUIGI */
