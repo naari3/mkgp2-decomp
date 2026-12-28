@@ -412,7 +412,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     y = 0.0f;
     scale = 1.0f;
     animOn = 0;
-    mode = -1;
+    mode = FACEMARK_NONE;
     timer = 0;
     resId = -1;
     state = STATE_IDLE;
@@ -458,33 +458,33 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     ItemEffectBus *st = kart->itemBus;
     int prev = mode;
     if (TestBits(st, ITEMFX_ITEM_STRUCK) == 1) {
-        mode = -1;
+        mode = FACEMARK_NONE;
         prev = -1;
         timer = 0;
     }
     if (TestBits(st, ITEMFX_RAKUGAKI)) {
-        mode = 0;
+        mode = FACEMARK_PEN;
     } else if (st->mask & ITEMFX_HANAKUSO) {
-        mode = 4;
+        mode = FACEMARK_WARIO;
     } else if (st->mask & ITEMFX_HIGE_MISSILE) {
-        mode = 5;
+        mode = FACEMARK_WALUIGI;
     } else if (st->mask & ITEMFX_DODEKA_ENPITU) {
-        mode = 6;
+        mode = FACEMARK_PENCIL;
     } else if (st->mask & ITEMFX_PIE) {
-        mode = 2;
+        mode = FACEMARK_PIE;
     } else if (st->mask & ITEMFX_PUMP_HIT) {
-        mode = 3;
+        mode = FACEMARK_PUMP;
     } else if (st->mask & ITEMFX_KAMEN) {
         int n = kart->GetHitFaceVariant();
         if (n < 0) {
-            mode = 7;
+            mode = FACEMARK_MASK;
         } else {
-            mode = n + 7;
+            mode = n + FACEMARK_MASK;
         }
     } else {
-        mode = -1;
+        mode = FACEMARK_NONE;
     }
-    if (mode != -1) {
+    if (mode != FACEMARK_NONE) {
         if (prev != mode) {
             timer = 600;
         } else if (TestBits(st, ITEMFX_ITEM_STRUCK) == 1) {
@@ -526,7 +526,7 @@ void clFaceEffect::Update(unsigned char draw) {
 void clFaceEffect::Dummy(unsigned char) {}
 
 void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
-    if (mode == -1) {
+    if (mode == FACEMARK_NONE) {
         UpdateSprites(draw, px, py);
     } else {
         animOn = 0;
@@ -537,14 +537,14 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     case STATE_START:
         alpha = 0.0f;
         counter = 0;
-        if (mode == 6) {
+        if (mode == FACEMARK_PENCIL) {
             state = STATE_PEN;
             penStep = PEN_SETUP;
             penX = 0.0f;
             penY = 0.0f;
             penRot = 0.0f;
             penAlpha = 0.0f;
-        } else if (mode == 2 || mode == 3) {
+        } else if (mode == FACEMARK_PIE || mode == FACEMARK_PUMP) {
             state = STATE_SHOW;
             alpha = 1.0f;
             counter = 0;
@@ -555,7 +555,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             glow = 0.0f;
             glowSpeed = 0.1f;
         }
-        if (mode == 0 || mode == 1) {
+        if (mode == FACEMARK_PEN || mode == FACEMARK_PEN_ALT) {
             if (SoundMgr_IsActive(0xD3) == 1) {
                 SoundMgr_Stop(0xD3);
             }
@@ -646,7 +646,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         break;
     case STATE_RESET:
         state = STATE_IDLE;
-        mode = -1;
+        mode = FACEMARK_NONE;
         counter = 0;
         penStep = PEN_SETUP;
         glow = 0.0f;

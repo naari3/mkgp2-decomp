@@ -2,8 +2,9 @@
 #define GAME_TYPES_CLFACEEFFECT_H
 
 #include "game/sprite/Sprite.h"
-/* clFaceEffect (game/FaceEffect.cpp): the reaction icon (tears, sweat,
- * pencil scribble, ...) drawn on a rival's face icon. */
+/* clFaceEffect (game/FaceEffect.cpp): the mark an item leaves on a kart's
+ * face icon (tpl2_cp_namCAM_ef_*: a pen scribble, a pie, the pump, Wario's
+ * and Waluigi's faces, the giant pencil, the masks). */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/Sprite.h"
@@ -11,12 +12,26 @@ struct clNormal3D;
 
 class clFaceEffect {
 public:
+    /* mode: the mark shown, picked from the kart's item effect flags; the
+     * value indexes kModeRes. FACEMARK_MASK + n is the mask n
+     * (KartDriver::GetHitFaceVariant). */
+    enum Mark {
+        FACEMARK_NONE = -1,
+        FACEMARK_PEN = 0,        /* ITEMFX_RAKUGAKI */
+        FACEMARK_PEN_ALT = 1,    /* same sprite, never picked */
+        FACEMARK_PIE = 2,        /* ITEMFX_PIE */
+        FACEMARK_PUMP = 3,       /* ITEMFX_PUMP_HIT */
+        FACEMARK_WARIO = 4,      /* ITEMFX_HANAKUSO */
+        FACEMARK_WALUIGI = 5,    /* ITEMFX_HIGE_MISSILE */
+        FACEMARK_PENCIL = 6,     /* ITEMFX_DODEKA_ENPITU */
+        FACEMARK_MASK = 7        /* ITEMFX_KAMEN; 7..9 */
+    };
     /* state: UpdateSpecial's steps for the face icon a hit puts up */
     enum State {
         STATE_IDLE = 0,
         STATE_START = 1,       /* Force / Request */
         STATE_GLOW_IN = 2,     /* fades in with a pulsing glow */
-        STATE_PEN = 3,         /* mode 6: the pen draws on the face (penStep 0-4) */
+        STATE_PEN = 3,         /* FACEMARK_PENCIL: the pencil draws on the face (penStep 0-4) */
         STATE_SHOW = 4,        /* held for 600 frames */
         STATE_SHOWN = 5,
         STATE_FADE_OUT = 6,    /* FadeOut */
