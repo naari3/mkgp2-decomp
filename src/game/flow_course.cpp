@@ -913,13 +913,20 @@ void clFlowCourse::Draw() {
         }
     }
 }
+/* Puts the course's picture, map and name into the row sprite. */
+static inline void SetRowPictures(CourseSlot *row, course_rows::RowLayout *layout) {
+    row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
+    row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
+    row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
+    row->sprite->Preload();
+}
+
 int clFlowCourse::SetRowState(int index, int state) {
     using course_rows::RowAnimation;
     using course_rows::RowLayout;
     using course_rows::g_courseRowAnims;
     using course_rows::g_courseRowLayouts;
     using course_rows::SetRowScale;
-    using course_rows::SetRowPictures;
     CourseSlot *row = &slots[index];
     if (state != ROW_IDLE) {
         if (state == ROW_APPEAR) {
@@ -942,7 +949,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[1].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[1].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         break;
@@ -955,7 +962,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[2].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         row->sprite->SetLoop(1);
@@ -969,7 +976,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[3].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[3].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         break;
@@ -982,7 +989,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[4].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[4].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         break;
@@ -995,7 +1002,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[5].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
@@ -1009,7 +1016,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[6].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[6].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
@@ -1023,7 +1030,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[7].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[7].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         break;
@@ -1038,7 +1045,6 @@ int clFlowCourse::AdvanceRow(int index) {
     using course_rows::g_courseRowAnims;
     using course_rows::g_courseRowLayouts;
     using course_rows::SetRowScale;
-    using course_rows::SetRowPictures;
     CourseSlot *row = &slots[index];
     if (!row->sprite) {
         return 0;
@@ -1055,7 +1061,7 @@ int clFlowCourse::AdvanceRow(int index) {
         } else {
             row->sprite->SetupAnim(animations[5].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
@@ -1071,7 +1077,7 @@ int clFlowCourse::AdvanceRow(int index) {
         } else {
             row->sprite->SetupAnim(animations[2].resource, 0, 0);
         }
-        SetRowPictures(row->sprite, layout);
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         row->sprite->SetLoop(1);

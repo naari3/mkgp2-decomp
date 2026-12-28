@@ -15156,6 +15156,11 @@ one inline function and build. What decided whether it matched:
   own header and build main.dol, not only the objects that use it.
 - The parameter type's const matters: `const RowLayout *` swaps the load of
   the value and the `li` of the id before it (SetRowPictures).
+- Matching only with a reference to a pointer (`clCSModel *const &model`) says
+  that the member is read again at each call, which is what written-out text
+  does; the display pose of an item model (5 files) is left written out for
+  that reason. Pass the object that owns the pointer instead where there is
+  one (SetRowPictures takes the CourseSlot).
 - Not matched in any form tried: Draw2D's clock digits, the child slots of
   DrawEffectFollowFx, KartDriver's steering wheel blocks.
 ## Naming numbered steps with enums (12-28 15:55Z, lane 2)

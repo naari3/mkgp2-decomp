@@ -592,13 +592,18 @@ void KartItem_RenderCb_Mode1_Pre(GXTevStageID stage) {
     GXSetTevSwapMode(stage, GX_TEV_SWAP0, GX_TEV_SWAP0);
 }
 
-void KartItem_RenderCb_Mode2or4_Post(GXTevStageID stage) {
-    static const GXColor color = { 0x80, 0x80, 0x00, 0x00 };
-
+/* A last stage that adds `color` to the drawn colour. */
+static inline void AddColorStage(GXTevStageID stage, const GXColor &color) {
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
     GXSetTevColor(GX_TEVREG0, color);
     GXSetTevColorIn(stage, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
     GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+}
+
+void KartItem_RenderCb_Mode2or4_Post(GXTevStageID stage) {
+    static const GXColor color = { 0x80, 0x80, 0x00, 0x00 };
+
+    AddColorStage(stage, color);
 }
 
 void KartItem_RenderCb_Mode2or4_Pre() {
@@ -608,10 +613,7 @@ void KartItem_RenderCb_Mode2or4_Pre() {
 void KartItem_RenderCb_Mode6_Post(GXTevStageID stage) {
     static const GXColor color = { 0x20, 0x00, 0x80, 0x00 };
 
-    GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
-    GXSetTevColor(GX_TEVREG0, color);
-    GXSetTevColorIn(stage, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
-    GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    AddColorStage(stage, color);
 }
 
 void KartItem_RenderCb_Mode6_Pre() {
@@ -621,10 +623,7 @@ void KartItem_RenderCb_Mode6_Pre() {
 void KartItem_RenderCb_Mode5_Post(GXTevStageID stage) {
     static const GXColor color = { 0x80, 0x80, 0x80, 0x00 };
 
-    GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
-    GXSetTevColor(GX_TEVREG0, color);
-    GXSetTevColorIn(stage, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
-    GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    AddColorStage(stage, color);
 }
 
 void KartItem_RenderCb_Mode5_Pre() {
@@ -634,10 +633,7 @@ void KartItem_RenderCb_Mode5_Pre() {
 void KartItem_RenderCb_Mode3_Post(GXTevStageID stage) {
     static const GXColor color = { 0x00, 0x80, 0x00, 0x00 };
 
-    GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
-    GXSetTevColor(GX_TEVREG0, color);
-    GXSetTevColorIn(stage, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
-    GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    AddColorStage(stage, color);
 }
 
 void KartItem_RenderCb_Mode3_Pre() {
@@ -647,10 +643,7 @@ void KartItem_RenderCb_Mode3_Pre() {
 void KartItem_RenderCb_DefaultCycle_Post(GXTevStageID stage) {
     static const GXColor color = { 0x80, 0x00, 0x00, 0x00 };
 
-    GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
-    GXSetTevColor(GX_TEVREG0, color);
-    GXSetTevColorIn(stage, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);
-    GXSetTevColorOp(stage, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
+    AddColorStage(stage, color);
 }
 
 void KartItem_RenderCb_DefaultCycle_Pre() {

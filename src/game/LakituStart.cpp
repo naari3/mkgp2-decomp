@@ -82,6 +82,10 @@ LakituStart::~LakituStart() {
     }
 }
 
+inline void LakituStart::ShowCountdownJoint(int i) {
+    model->ShowJObj(model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
+}
+
 inline void LakituStart::HideCountdown() {
     for (unsigned i = 0; i < 6; ++i) {
         model->HideJObj(model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
@@ -152,8 +156,7 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = LAKITU_PHASE_COUNT_3;
             HideCountdown();
             g_countdownPhase = 3;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
-                                  JOBJ_HIDDEN);
+            ShowCountdownJoint(0);
             SoundMgr_PlaySE(69);
         }
     } else if (this->frame < 240.0f) {
@@ -161,10 +164,8 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = LAKITU_PHASE_COUNT_2;
             HideCountdown();
             g_countdownPhase = 2;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
-                                  JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[1]),
-                                  JOBJ_HIDDEN);
+            ShowCountdownJoint(0);
+            ShowCountdownJoint(1);
             SoundMgr_PlaySE(69);
         }
     } else if (this->frame < 300.0f) {
@@ -172,12 +173,9 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = LAKITU_PHASE_COUNT_1;
             HideCountdown();
             g_countdownPhase = 1;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
-                                  JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[1]),
-                                  JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[2]),
-                                  JOBJ_HIDDEN);
+            ShowCountdownJoint(0);
+            ShowCountdownJoint(1);
+            ShowCountdownJoint(2);
             SoundMgr_PlaySE(69);
         }
     } else if (true) {
@@ -185,12 +183,9 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = LAKITU_PHASE_GO;
             HideCountdown();
             g_countdownPhase = 0;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[3]),
-                                  JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[4]),
-                                  JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[5]),
-                                  JOBJ_HIDDEN);
+            ShowCountdownJoint(3);
+            ShowCountdownJoint(4);
+            ShowCountdownJoint(5);
             SoundMgr_PlaySE(70);
         }
     }
