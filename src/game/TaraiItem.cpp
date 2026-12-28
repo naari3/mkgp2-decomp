@@ -141,7 +141,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         Item_NextStep(item);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             Item_ShowFadingIn(item);
@@ -169,7 +169,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
         }
         }
         break;
-    case 2: {
+    case ITEM_STEP_THROWN: {
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
             item->hitState = ITEMHIT_ACTIVE;

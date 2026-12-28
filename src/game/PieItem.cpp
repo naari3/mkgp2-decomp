@@ -121,7 +121,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
         }
         ++item->step;
         item->subStep=0;
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch(item->subStep) {
         case 0:
             item->sprite.SetMatrixSourceEnabled(1);
@@ -151,7 +151,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             }
         }
         return;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch(item->subStep) {
         case 3:
         case 4:
