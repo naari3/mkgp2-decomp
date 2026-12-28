@@ -11,7 +11,6 @@
 #include <vector>
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
-/* ---- clCarObject::SetReverse (0x80049F3C) ---- */
 #include "game/types/Vec.h"
 
 #include "game/KartMovement.h"
@@ -91,7 +90,6 @@ class clRankLog;
 /* The two coin pickup sounds, played in turn. */
 int g_coinVoiceOffsets[2] = { 7, 8 };
 
-/* ---- clCarObject::UseItem (0x8004A0A4): reads this unit's pool (0.1f) ---- */
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
     clCarObject *owner;          /* 0x0 */

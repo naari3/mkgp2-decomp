@@ -89,10 +89,6 @@ static const IconPos s_iconPos[8] = {
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check retains the original RTTI-name pool order. */
 
-/* clCGameDK::Update (0x801289B8): per-frame update of the Noko Noko
- * challenge. Same frame shape as clCGameYI::Update; adds the
- * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
- * counter icons and the nearest-shell arrow. */
 #include "game/types/Vec3c.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/HSD_JObj.h"
@@ -189,12 +185,6 @@ static inline bool NkShouldHoldBrake(float accel, float brake) {
     return holding;
 }
 
-/* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko
- * challenge mode, the same minigame-ctor shape as clCGameDN::clCGameDN.
- * The TU owns .rodata 0x803561E8..0x80356708, so the icon table and the
- * model file names are addressed off one pool base (r30). Mangled names
- * are mapped in tools/extab_user_renames.json. */
-
 #include "game/types/KartDriver.h"
 
 #include "game/types/CourseEnvironment.h"
@@ -277,6 +267,11 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
 
 #include "game/RaceGameSetup.h"
 
+/* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko challenge
+ * mode, the same minigame-ctor shape as clCGameDN::clCGameDN. The TU owns
+ * .rodata 0x803561E8..0x80356708, so the icon table and the model file names
+ * are addressed off one pool base (r30). Mangled names are mapped in
+ * tools/extab_user_renames.json. */
 clCGameDK::clCGameDK() {
     float x, z;
     float camA, camB;
@@ -373,6 +368,10 @@ clCGameDK::~clCGameDK() {
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
+/* clCGameDK::Update (0x801289B8): per-frame update of the Noko Noko
+ * challenge. Same frame shape as clCGameYI::Update; adds the DK-coin shots
+ * fired at hit shells (CGameCoin.hpp inline), the defeated counter icons and
+ * the nearest-shell arrow. */
 int clCGameDK::Update() {
     clInputInterface *input;
     float accel, brake;

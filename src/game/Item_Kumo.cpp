@@ -59,15 +59,14 @@ static const VecCurve5 sWobbleCurve = {
 };
 static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
 
-/* Item_Kumo_FollowKart: held-item tick for the 0x71..0x73 item kinds. Spawns and
- * fades the attached effect, follows the kart toward the camera side, and
- * scales its joints along keyframe curves. */
-
 struct DrawEffect;
 
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub);
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub);
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub);
+/* Item_Kumo_FollowKart: held-item tick for the 0x71..0x73 item kinds. Spawns
+ * and fades the attached effect, follows the kart toward the camera side,
+ * and scales its joints along keyframe curves. */
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub);
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);

@@ -79,11 +79,6 @@ static inline void RCCameraRelease(clShadow *camera) {
     }
 }
 
-/* clCGameWC::Update (0x800AD134..0x800AD910): per-frame update of the
- * reverse-run challenge (drive the course backwards inside the start quad,
- * reach the goal plane before the timer runs out). Same frame as
- * clCGameYI::Update. */
-
 extern "C" {
 
 struct InputManager;
@@ -214,6 +209,10 @@ clCGameWC::clCGameWC() {
     SetResourceLoadingFlag(1);
 }
 
+/* clCGameWC::Update (0x800AD134..0x800AD910): per-frame update of the
+ * reverse-run challenge (drive the course backwards inside the start quad,
+ * reach the goal plane before the timer runs out). Same frame as
+ * clCGameYI::Update. */
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
  * CSE'd early and lands before 1.0f in .sdata2. */
 

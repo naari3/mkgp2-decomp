@@ -55,12 +55,6 @@ int g_coinSparkYIdx;
 void CoinRows_Draw();
 }
 
-/* CoinSystem_UpdateAll (0x80139898): per-frame update of the course coins.
- * First every kart in a valid slot picks up the idle coins (state 2) it is
- * close enough to; then each coin runs its state machine:
- *   0 respawn wait, 1 rise, 2 idle spin, 3 collected (sparkle + count),
- *   4 gone, 5/8 drop delay, 6/9 drop flight, 7/10 homing to the kart. */
-
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
