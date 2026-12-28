@@ -112,6 +112,7 @@ static TachGlyphPos s_tachPos[40] = {
 };
 static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 
+/* Defined below. */
 float Tach_GetDigitSpeed();
 void Tach_PlaceFrame();
 

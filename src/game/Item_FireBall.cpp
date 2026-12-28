@@ -41,6 +41,7 @@
  * ground. */
 struct SpriteSlot;
 
+/* Defined below. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw);
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w);
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w);

@@ -35,6 +35,7 @@ struct KartDriver;
 
 struct DrawEffect;
 
+/* Defined below. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
 static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target);
 static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);

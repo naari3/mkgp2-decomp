@@ -32,6 +32,7 @@ struct Vec;
 static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, 0.0f, -1.570796f };
 
+/* Defined below. */
 static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w);
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w);
 static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w);

@@ -107,6 +107,7 @@ Vec g_pumpMountOffsets[CHARA_COUNT] = {
     { 0.0f, 1.5f, -1.0f }
 };
 
+/* Defined below. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub);
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub);
 static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub);

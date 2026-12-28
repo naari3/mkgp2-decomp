@@ -42,6 +42,7 @@ SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
 };
 
+/* Defined below. */
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 
 /* In the hand until used (then it circles the kart, kept at its offset) or

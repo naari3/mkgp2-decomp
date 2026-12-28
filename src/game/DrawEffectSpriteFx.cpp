@@ -278,6 +278,7 @@ struct BurstParticle {
     signed char delay; /* 0x1C */
     signed char dead;  /* 0x1D */
 };
+/* Defined below. */
 void ParticleBurst_Draw(DrawEffect *self);
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };

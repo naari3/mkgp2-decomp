@@ -34,6 +34,7 @@ struct KartDriver;
 static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
 
+/* Defined below. */
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state);
 static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state);

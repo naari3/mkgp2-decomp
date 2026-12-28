@@ -124,6 +124,7 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
     { -1, -1, -1, -1, { { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } }, { { 0.0f, 1000.0f, 0.0f }, { 1000.0f, 1000.0f, 0.0f }, { 500.0f, 0.0f, 500.0f } } } }
 };
 
+/* Defined below. */
 float SB_Radians(float degrees);
 void Mtx44S_RotY180(Matrix44 *m);
 float SB_FadeAngle(float t);

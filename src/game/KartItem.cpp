@@ -268,6 +268,7 @@ extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_j
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
+/* Defined below. */
 extern "C" void SetAnimState(void *obj, int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
 
 /* The item-use counters (was ItemUseStats.c after this file: its .data, the

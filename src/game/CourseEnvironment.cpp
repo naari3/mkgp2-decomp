@@ -450,6 +450,7 @@ enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
 class clShadowManager;
 template <> clShadowManager *teSingleton<clShadowManager>::ms_instance;
 
+/* Defined below. */
 extern "C" void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi, float lo);
 
 CourseEnvironment::CourseEnvironment() {

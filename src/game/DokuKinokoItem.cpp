@@ -35,6 +35,7 @@
 #include "game/ItemTicks.h"
 struct KartDriver;
 
+/* Defined below. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub);

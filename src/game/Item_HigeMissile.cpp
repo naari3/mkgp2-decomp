@@ -45,6 +45,7 @@ struct Mtx34 { float m[3][4]; };
 
 struct DrawEffect;
 
+/* Defined below. */
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub);
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
 static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub);

@@ -125,6 +125,7 @@ void ItemObjectManager::TickActiveItems() {
     this->frame++;
     ItemHitRegistry_PruneStale();
 }
+/* Defined below. */
 extern "C" signed char ItemObject_GetGroundTypeAt(Vec position, float *height, Vec *normal);
 
 

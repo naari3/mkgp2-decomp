@@ -37,6 +37,7 @@
 #include "game/DrawEffectSlotInline.h"
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
+/* Defined below. */
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]);
 void HighBeamItem_InitOrDestroyBeam(ItemObject *self);
 

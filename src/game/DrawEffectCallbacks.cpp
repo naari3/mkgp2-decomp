@@ -24,12 +24,14 @@ Vec g_groundTintSand = { 1.0f, 1.0f, 0.9f };
 
 Vec g_groundTintMud = { 0.65f, 0.55f, 0.25f };
 
+/* Defined below. */
 extern void DrawEffect_MudOrWater_Update(DrawEffect *self);
 
 static inline void TransformVelocity(Vec *v, float m[4][4]) {
     Mtx44_TransformVec3(v, m, *v);
 }
 
+/* Defined below. */
 extern void DrawEffect_ShellHit_Update(DrawEffect *effect);
 
 void DrawEffect_KartSmokeRing_Update(DrawEffect *self);

@@ -37,6 +37,7 @@
 #include "game/ItemTicks.h"
 struct ItemWorkCommon;
 
+/* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub);
 void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);

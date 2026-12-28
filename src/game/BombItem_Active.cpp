@@ -34,6 +34,7 @@ struct SpriteSlot;
 struct KartDriver;
 struct Vec;
 
+/* Defined below. */
 extern void BombItem_TickActive(ItemObject *, BombWork *);
 
 static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);

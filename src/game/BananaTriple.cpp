@@ -68,6 +68,7 @@ char g_bananaTripleJointNames[5][3][0x40] = {
 #ifdef __MWERKS__
 #endif
 
+/* Defined below. */
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state);
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state);
 void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state);

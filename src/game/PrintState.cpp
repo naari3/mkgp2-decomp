@@ -23,6 +23,7 @@ extern "C" {
 #include "game/Backup.h"
 }
 
+/* Defined below. */
 void DrawTitle(void);
 
 PrintState::PrintState()

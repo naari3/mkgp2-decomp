@@ -43,6 +43,7 @@ struct DrawEffect;
 #define ROLE (self->work.flags[1])
 #define SLOT (self->work.flags[2])
 
+/* Defined below. */
 void ItemHitFlash_PartTick(DrawEffect *self);
 
 /* Splits a hit flash (green, red or bio bank by type) into its parts, one

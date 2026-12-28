@@ -32,6 +32,7 @@ struct Vec;
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 
+/* Defined below. */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub);
 void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub);
 

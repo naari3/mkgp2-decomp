@@ -35,6 +35,7 @@ extern const int g_lightingSetupFlags;
 
 extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping); /* tobj.c; no header declares it */
 struct TECnst;
+/* Defined below. */
 void GXChannel_PushChannelColors(struct TECnst *clist);
 }
 

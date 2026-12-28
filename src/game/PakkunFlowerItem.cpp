@@ -41,6 +41,7 @@ const PaceKey g_pakkunHandPaceKeys = {
 struct KartDriver;
 struct Vec;
 
+/* Defined below. */
 void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work);
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w);
 void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);

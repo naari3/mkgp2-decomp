@@ -37,6 +37,7 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
+/* Defined below. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub);
 static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub);

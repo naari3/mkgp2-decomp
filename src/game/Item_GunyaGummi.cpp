@@ -60,6 +60,7 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
     { ANIMTRACK_END, { 0, 0, 0 }, 0 }
 };
 
+/* Defined below. */
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub);
 void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub);
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub);

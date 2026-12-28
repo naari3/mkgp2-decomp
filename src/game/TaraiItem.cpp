@@ -39,6 +39,7 @@
 static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
 static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
 
+/* Defined below. */
 static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state);
 void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state);
 void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state);

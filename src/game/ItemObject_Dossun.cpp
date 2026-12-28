@@ -30,6 +30,7 @@
 
 struct Vec;
 
+/* Defined below. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w);
 void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
 void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);

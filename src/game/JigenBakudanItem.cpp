@@ -52,6 +52,7 @@ struct DrawEffect;
 }
 }
 
+/* Defined below. */
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
 static void JigenBakudanItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
 extern "C" void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context);
@@ -76,6 +77,7 @@ static void EaseToKindScale(ItemObject *item)
     }
 }
 
+/* Defined below. */
 extern "C" void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context);
 
 /* ---- orbit, tether and hit ---- */

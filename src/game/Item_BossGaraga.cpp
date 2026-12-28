@@ -48,6 +48,7 @@
 static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
 static const Vec sHeldRotation = { 0.785398f, 2.356194f, 0.0f };
 
+/* Defined below. */
 static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub);
