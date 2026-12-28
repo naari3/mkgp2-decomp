@@ -3505,7 +3505,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
                 CardRW_TestTopMenu_Page(self, 0, 8);
             }
         } else if (self->step == 1) {
-            Sci2Card_Singleton_Get()->SendCmdRetry(1);
+            Sci2Card_Singleton_Get()->SendCmdInit(1);
             ++self->step;
         } else if (self->step == 2) {
             struct Sci2Card *card = Sci2Card_Singleton_Get();

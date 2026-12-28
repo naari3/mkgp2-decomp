@@ -4812,3 +4812,7 @@ Command 0x7D clears printed lines (the receipt code sends lines 1 to 12
 before a full print; the debug command list of clMiyoshiCardCreate has
 ERASE): `SendCmdLedSet__8Sci2CardFii` (0x80077484) is
 `SendCmdErase__8Sci2CardFii`, and `SCI2CMD_LED` is `SCI2CMD_ERASE`.
+Command 0x10 initialises the reader (the CARD R/W hardware init page sends
+it, so do the boot printer check and the font transfer):
+`SendCmdRetry__8Sci2CardFUc` (0x80077BA4) is `SendCmdInit__8Sci2CardFUc`, and
+`SCI2CMD_RETRY` is `SCI2CMD_INIT`.

@@ -40,7 +40,7 @@ enum Sci2CardCtrl {
 
 /* The command byte of each sender (Sci2Card::BuildPacket's subCmd). */
 enum Sci2CardCmd {
-    SCI2CMD_RETRY = 0x10,       /* SendCmdRetry */
+    SCI2CMD_INIT = 0x10,        /* SendCmdInit: the hardware init page sends it, and the font transfer first */
     SCI2CMD_SPACE = 0x20,       /* SendCmdSpace */
     SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions */
     SCI2CMD_PING = 0x40,        /* SendCmdPing (status) */
@@ -73,7 +73,7 @@ typedef struct Sci2Card {
     unsigned char SendCmdDispense();
     unsigned int Eject();
     unsigned char SendCmdSpace();
-    unsigned char SendCmdRetry(unsigned char flag);
+    unsigned char SendCmdInit(unsigned char flag);
     unsigned char GetResponseStatus(unsigned char *status1, unsigned char *status2,
                                     unsigned char *status3);
     unsigned char IsCommandDone();

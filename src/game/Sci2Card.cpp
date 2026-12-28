@@ -436,7 +436,7 @@ unsigned char Sci2Card::SendCmdSpace()
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdRetry(unsigned char flag)
+unsigned char Sci2Card::SendCmdInit(unsigned char flag)
 {
     unsigned char data;
 
@@ -447,7 +447,7 @@ unsigned char Sci2Card::SendCmdRetry(unsigned char flag)
     if (flag == 1) {
         data = '1';
     }
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_RETRY, &data, 1) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_INIT, &data, 1) == 1) {
         StartCommand();
         return 1;
     }

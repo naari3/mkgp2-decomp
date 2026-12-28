@@ -1497,7 +1497,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
     payload = CardPrintJob_GetFontPagePayload(g_printFontPage);
     switch (g_cardCmdStep) {
     case 0:
-        card->SendCmdRetry(0);
+        card->SendCmdInit(0);
         g_cardCmdStep++;
         break;
     case 1:

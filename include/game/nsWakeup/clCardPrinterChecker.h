@@ -149,7 +149,7 @@ inline void nsWakeup::clCardPrinterChecker::Init() {
         Sci2Card *card=Sci2Card_Singleton_Get();
         DebugPrintf("init card printer\n"); DebugPrintf("get status\n");
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepStart);
-        card->SendCmdRetry(0);
+        card->SendCmdInit(0);
     }
 }
 inline int nsWakeup::clCardPrinterChecker::Tick() {
