@@ -70,10 +70,10 @@ unsigned char KartDriver::IsForwardDotBelowThreshold(Vec *from, Vec *to) {
 #include "game/clNormal3D.h"
 
 
-/* KartDriver::SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
+/* KartDriver::ShowCannonAmmo @ 0x8003DDAC: show the bazooka accessory's
  * joint for the shot (banana, poison banana, dash mushroom or killer) and
  * hide the other three. */
-int KartDriver::SetExpressionByIndex(int index) {
+int KartDriver::ShowCannonAmmo(int index) {
     if (accessory == 0) {
         return 0;
     }
@@ -1197,13 +1197,13 @@ unsigned char KartDriver::EquipItem(int item) {
     }
     if (GetItemCategory(this->currentItemId) == ITEMCAT_CANNON) {
         if (this->currentItemId == ITEM_BANANA_HOU_2) {
-            SetExpressionByIndex(0);
+            ShowCannonAmmo(0);
         } else if (this->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
-            SetExpressionByIndex(1);
+            ShowCannonAmmo(1);
         } else if (this->currentItemId == ITEM_KINOKO_HOU_2) {
-            SetExpressionByIndex(2);
+            ShowCannonAmmo(2);
         } else if (this->currentItemId == ITEM_KILLER_2) {
-            SetExpressionByIndex(3);
+            ShowCannonAmmo(3);
         }
         this->showAccessory = 1;
     }

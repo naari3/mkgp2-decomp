@@ -182,7 +182,7 @@ struct KartDriver {
     int SetTirePitchAndPropeller(float pitch);
     int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode);
     unsigned char IsForwardDotBelowThreshold(struct Vec *from, struct Vec *to);
-    int SetExpressionByIndex(int index);
+    int ShowCannonAmmo(int ammo);
     int UpdateEquipped();
     int TickKlaxon(int buttons);
     int TickBeroAttack();
