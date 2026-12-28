@@ -21,7 +21,6 @@
 #include "game/Item.h"
 
 #include "game/KartItem.h"
-#define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 struct KartDriver;
 #include "game/ShellPile.h"

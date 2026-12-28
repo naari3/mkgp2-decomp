@@ -7,6 +7,10 @@
 #include "game/types/SoundEvent.h"
 #include "game/clsound_spatial_private.h"
 #include "game/clsound_s25_private.h"
+#include "dolphin/ai.h"
+#include "dolphin/ar.h"
+extern "C" int OSDisableInterrupts(void);
+extern "C" int OSRestoreInterrupts(int);
 #include "game/types/ClSoundDef.h"
 #include "game/clsound/ClSound.h"
 
@@ -547,17 +551,17 @@ const ClSoundRodataTail ClSound_SetPosXYZ_rodata_8037CEC4 = {
 
 /* The sound system's heap hooks (ASSUMED a file-scope constant: the target
  * places this initializer ahead of every float constant of the file). */
-static const SND_HOOKS s_soundHooks = { SoundHeap_Alloc, SoundHeap_Free };
+static const SND_HOOKS s_soundHooks = { (void *)SoundHeap_Alloc, (void *)SoundHeap_Free };
 
 extern SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
 
-unsigned int g_aramBlockLengths[2];
-unsigned char g_soundReverbOn;
-void *g_sndSampleDir;
-void *g_sndProjectData;
-void *g_sndPoolData;
-unsigned char g_soundAttractMode;
 unsigned char ClSound_Initialized;
+SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
+unsigned char g_soundAttractMode;
+void *g_sndPoolData;
+void *g_sndProjectData;
+void *g_sndSampleDir;
+unsigned char g_soundReverbOn;
 /* defined further down in this file, with its other zero data */
 extern ClStreamSlot ClSound_ActiveStreams[4];
 #include "game/Debug.h"
@@ -691,14 +695,6 @@ unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned char rate) {
 unsigned char g_soundSystemVolume = 0x80;
 unsigned char g_soundGameVolume = 0x80;
 unsigned char g_soundAttractVolume = 0x80;
-extern unsigned char g_soundReverbOn;
-extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
-extern unsigned int sndFXCheck(unsigned int);
-extern unsigned char sndFXKeyOff(unsigned int);
-extern unsigned int sndFXStartEx(unsigned short, unsigned int, unsigned char, unsigned char);
-extern void sndFXCtrl(unsigned int, unsigned char, unsigned int);
-extern void sndFXCtrl14(unsigned int, unsigned char, unsigned short);
 #include "game/StrPcbDevice.h"
 
 static inline void ResetVoice(ClSoundVoice* voice) {
@@ -707,33 +703,27 @@ static inline void ResetVoice(ClSoundVoice* voice) {
     voice->category=255;
     voice->flags=0;
 }
-static inline void RemoveQueued(unsigned int id) {
+
+/* Marks a queued sound as released and moves it up behind the ones released
+ * before it. */
+static inline void SoundQueue_Stop(unsigned int id) {
     int i;
-    for (i=0;i<SOUND_QUEUE_LEN;i++) {
-        if (g_soundQueue[i].id == -1) break;
+    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
+        if (g_soundQueue[i].id == 0xFFFFFFFF) break;
         if (id == g_soundQueue[i].id) {
-            SoundEvent *q;
-            SoundEvent *e;
-            g_soundQueue[i].state=SOUNDEVENT_RELEASED;
-            g_soundQueue[i].countdown=0;
-            q=g_soundQueue;
-            e=&q[i];
-            for (;i>0;e--) {
-                SoundEvent tmp;
-                int k;
-                if (e[-1].state == SOUNDEVENT_RELEASED) break;
-                k=i-1;
-                tmp=*e;
-                i--;
-                e->id=q[k].id;
-                e->state=q[k].state;
-                e->countdown=q[k].countdown;
-                q[k]=tmp;
+            g_soundQueue[i].state = SOUNDEVENT_RELEASED;
+            g_soundQueue[i].countdown = 0;
+            for (; i > 0; i--) {
+                if (g_soundQueue[i - 1].state == SOUNDEVENT_RELEASED) break;
+                SoundEvent t = g_soundQueue[i];
+                g_soundQueue[i] = g_soundQueue[i - 1];
+                g_soundQueue[i - 1] = t;
             }
             break;
         }
     }
 }
+
 void ClSound_UpdateVoices(void) {
     int interrupts;
     int i;
@@ -798,7 +788,7 @@ void ClSound_UpdateVoices(void) {
                     if (voice->speed != 0x2000) voice->flags |= 0x100;
                     continue;
                 }
-                RemoveQueued(voice->id);
+                SoundQueue_Stop(voice->id);
                 ResetVoice(voice);
                 continue;
             }
@@ -1040,11 +1030,10 @@ unsigned char ClSound_SetPos(unsigned int id, const Vec *pos) {
 
 unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     int i;
-    Vec v;
     if (!ClSound_Initialized) {
         return 1;
     }
-    v = ClSound_SetPosXYZ_rodata_8037CEC4.origin;
+    Vec v = ClSound_SetPosXYZ_rodata_8037CEC4.origin;
     v.x = x;
     v.y = y;
     v.z = z;
@@ -1075,31 +1064,6 @@ unsigned char ClSound_IsActive(unsigned int id) {
     return 0;
 }
 
-static inline void SoundQueue_Stop(unsigned int id) {
-    SoundEvent *e;
-    int i;
-    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
-        if (g_soundQueue[i].id == 0xFFFFFFFF) break;
-        if (id == g_soundQueue[i].id) {
-            g_soundQueue[i].state = SOUNDEVENT_RELEASED;
-            g_soundQueue[i].countdown = 0;
-            e = &g_soundQueue[i];
-            for (; i > 0; e--) {
-                SoundEvent t;
-                int k;
-                if (e[-1].state == SOUNDEVENT_RELEASED) break;
-                k = i - 1;
-                t = *e;
-                i--;
-                e->id = g_soundQueue[k].id;
-                e->state = g_soundQueue[k].state;
-                e->countdown = g_soundQueue[k].countdown;
-                g_soundQueue[k] = t;
-            }
-            break;
-        }
-    }
-}
 
 unsigned char ClSound_StopAll(void) {
     int i;
@@ -1170,35 +1134,6 @@ unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed) {
     return 1;
 }
 
-/* SoundQueue_Stop with the entry before the moving one held in a pointer:
- * SoundMgr_Play needs that, the other callers need the indexed form. */
-static inline void StopExistingVoice(unsigned int id) {
-    SoundEvent *e;
-    SoundEvent *prev;
-    int i;
-    for (i = 0; i < SOUND_QUEUE_LEN; i++) {
-        if (g_soundQueue[i].id == 0xFFFFFFFF) break;
-        if (id == g_soundQueue[i].id) {
-            g_soundQueue[i].state = SOUNDEVENT_RELEASED;
-            g_soundQueue[i].countdown = 0;
-            e = &g_soundQueue[i];
-            for (; i > 0; e--) {
-                SoundEvent t;
-                int k;
-                if (e[-1].state == SOUNDEVENT_RELEASED) break;
-                k = i - 1;
-                prev = &g_soundQueue[k];
-                t = *e;
-                i--;
-                e->id = prev->id;
-                e->state = prev->state;
-                e->countdown = prev->countdown;
-                *prev = t;
-            }
-            break;
-        }
-    }
-}
 
 static inline int SoundQueue_Find(unsigned int id) {
     int i;
@@ -1210,18 +1145,10 @@ static inline int SoundQueue_Find(unsigned int id) {
 }
 
 static inline void SoundQueue_RemoveAt(int found) {
-    SoundEvent *dst;
-    SoundEvent *src;
-    int i = found;
-    dst = &g_soundQueue[i];
-    for (; i < SOUND_QUEUE_LEN - 1; i++) {
-        src = &g_soundQueue[i + 1];
-        dst->id = src->id;
-        dst->state = src->state;
-        dst->countdown = src->countdown;
-        dst++;
+    for (int i = found; i < SOUND_QUEUE_LEN - 1; i++) {
+        g_soundQueue[i] = g_soundQueue[i + 1];
     }
-    g_soundQueue[36].id = 0xFFFFFFFF;
+    g_soundQueue[SOUND_QUEUE_LEN - 1].id = 0xFFFFFFFF;
 }
 
 static inline void SoundQueue_Push(unsigned int id) {
@@ -1258,7 +1185,7 @@ unsigned char SoundMgr_Play(unsigned int id) {
         if (g_soundVoices[slot].delay != 0) {
             return 1;
         }
-        StopExistingVoice(g_soundVoices[slot].id);
+        SoundQueue_Stop(g_soundVoices[slot].id);
         g_soundVoices[slot].flags = (g_soundVoices[slot].flags & ~6) | 4;
     }
     if (g_soundDefs[index].mode == 2) {
@@ -1443,7 +1370,6 @@ void clSound_setSystemVolume(unsigned char volume) {
 }
 
 /* SDK and C library prototypes; see the note above */
-extern int sprintf(char *, const char *, ...);
 #include "game/Profiler.h"
 static inline void DrawSoundEvents(void) {
     SoundEvent *event;
@@ -1529,9 +1455,6 @@ void ClSound_Update(void) {
 #include "game/OSAlloc_Game.h"
 /* MusyX and SDK functions: musyx/musyx.h and the dolphin headers need MSL
  * headers that are not on the game units' include path */
-extern void sndQuit(void);
-extern void ARReset(void);
-extern void AIReset(void);
 
 void ClSound_Shutdown(void) {
     int i;
@@ -1567,16 +1490,11 @@ void ClSound_Shutdown(void) {
 
 
 /* Separate objects let MWCC retain the shared BSS base and subobject addresses. */
-SoundEvent g_soundQueue[SOUND_QUEUE_LEN];
+unsigned long g_aramBlockLengths[2];
 static SND_AUX_REVERBHI ClSound_ReverbHI;
 static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
-extern unsigned char ClSound_Initialized, g_soundAttractMode;
-extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
-extern unsigned int ARInit(unsigned int *, unsigned int);
-extern void ARQInit(void);
-extern void AIInit(void *);
 #include "game/DVDLoad.h"
 /* SDK and C library prototypes; see the note above */
 #include "game/types/mem_fns.h"

@@ -588,8 +588,6 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
  * transition and the brake-hold timer every mini-game uses. The timer's
  * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
  * above, which puts the timer in this file. */
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
 #include "game/singleton.h"
@@ -711,4 +709,3 @@ unsigned char clCGame::HandleBrakeInput(bool brake) { /* HandleBrakeInput__7clCG
     }
     return 0;
 }
-C_REGION_END

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SpriteSlot.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
 #include "game/JointByName.h"
@@ -120,7 +121,6 @@ ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.
  * (scaled by the Kinopio boost bonus) and hits drivers in range every 30
  * frames, then fades out. */
 
-extern "C" void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
 struct SpriteSlot;
 #include "game/SoundMgr_SE.h"
 #include "game/Item.h"
@@ -255,12 +255,8 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-extern "C" void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 #include "game/DrawEffectCoinFx.h"
 /* by-value call sites; the parameter is laid out like the argument copy */
-extern "C" void SpriteSlot_SetPositionFromVec(struct SpriteSlot *self, Vec v);
-extern "C" void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec rot);
-extern "C" void SpriteSlot_SetScaleXYZ(struct SpriteSlot *slot, float x, float y, float z);
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
 static inline float LerpScalar(float a, float b, float t)
@@ -362,8 +358,6 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * the kart, faces it, and fades out once the driver's trio flag drops or
  * its 600-frame life ends. */
 
-extern "C" void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
-extern "C" void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale); /* with SpriteSlot.h in place of the local copies the unit's code changes */
 
 void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
 {
@@ -686,7 +680,6 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
-extern "C" void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #include "game/types/math_fns.h"
 
 static inline float sinf(float x)
@@ -905,7 +898,6 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * offset/rotation (kind 0x21 spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-extern "C" void SpriteSlot_InitLoop(struct SpriteSlot *self, unsigned char modelIndex);
 
 void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 {
@@ -1053,7 +1045,6 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 #include "game/DrawEffectPool.h"
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
-extern "C" void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy); /* with SpriteSlot.h in place of the local copies the unit's code changes */
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 {
@@ -1257,7 +1248,6 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * boost bonus, and drives a child effect until the release flag is set
  * (kinds 0x14/0x15 play an SE when dropped). */
 
-extern "C" void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
 
 void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 {
@@ -1445,7 +1435,6 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
  * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
 
-extern "C" void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
 #include "game/DrawEffectItemFx.h"
 
 void ItemObject_Tick_DispatchShellGroup(ItemObject *self)

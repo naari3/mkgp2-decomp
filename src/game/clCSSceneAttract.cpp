@@ -24,6 +24,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
+#include "game/G2DLoad.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/clItemBoxManager.h"
@@ -141,7 +142,6 @@ clCSSceneAttract *g_attractScene;
 #include "game/Profiler.h"
 extern const char *g_attractKindNames[];
 #include "game/CardCreate_Page.h"
-extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/TextRenderer_Draw.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
@@ -568,8 +568,6 @@ struct SprInst {
 
 static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
 
-extern "C" void G2D_Begin(unsigned int mode);
-extern "C" void G2D_End(void);
 
 /* The attract parts' resources: scene objects and sprite textures cached
  * by key, and two layers of sprite draws queued for the frame. */
@@ -1924,7 +1922,7 @@ inline clCSPartsSales::~clCSPartsSales() {
 inline void clCSPartsSales::Release() {
     delete this;
 }
-/* The menu input singleton (clMenuInput.cpp). The unit sees it with its
+/* The menu input singleton (CardCreate_Page.cpp keeps it). The unit sees it with its
  * inline destructors and emits weak tables for it, which the linker drops
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */

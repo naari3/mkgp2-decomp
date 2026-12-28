@@ -7,6 +7,8 @@
  */
 
 #include "game/Rumble.h"
+#include "game/KartPreview.h"
+#include "game/clGame.h"
 #include "game/MenuInput.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
@@ -37,7 +39,6 @@ void SetSyncTarget(int id);
 #include "game/UISeHelpers.h"
 #include "game/GetLangText.h"
 #include "game/ItemTables.h"
-extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 #include "game/types/ItemClassColor.h"
 #include "game/CourseTables.h"
 /* KartPreview.h queues a clCSModel *; the browser passes void *, so it keeps
@@ -142,7 +143,6 @@ struct OptionDrawPoint { float x, y; };
 
 extern "C" {
 /* KartPreview.cpp's; see the PreviewModel_Queue note above */
-extern void PreviewModel_FreeLists(void);
 
 }
 

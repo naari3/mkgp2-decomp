@@ -89,6 +89,8 @@ extern unsigned char g_pcbSyncReady;
 int BootPCBCheck_Exit(void);
 void DebugOverlay_DumpPcbState(void);
 
+unsigned char PcbSync_AllKartsInValidSelectState(void);
+unsigned char PcbSync_AnyJoinedIsHost(void);
 #ifdef __cplusplus
 }
 #endif

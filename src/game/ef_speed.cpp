@@ -1,4 +1,5 @@
 #include "game/types/nsEffectSpeed.h"
+#include "game/ef_speed.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 
@@ -8,7 +9,6 @@ extern "C" {
 void MemoryManager_TimedFree(void *p);
 }
 
-extern "C" void EffectSpeed_Stop(SpeedInitOwner *o);
 
 
 extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";

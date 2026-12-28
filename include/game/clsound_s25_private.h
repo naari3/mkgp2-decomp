@@ -3,6 +3,10 @@
 /* Layouts follow dolphin/dvd.h and musyx/musyx.h. Their umbrella includes
  * require unavailable C library headers in the game compiler profile. */
 #include "game/types/DVDFileInfo.h"
+struct ClStream;
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern int DVDOpen(const char *, DVDFileInfo *);
 extern int DVDReadPrio(DVDFileInfo *, void *, int, int, int);
 extern int DVDClose(DVDFileInfo *);
@@ -25,4 +29,23 @@ extern void sndAuxCallbackReverbHI(unsigned char, void *, void *);
 extern void sndAuxCallbackChorus(unsigned char, void *, void *);
 extern void sndSetAuxProcessingCallbacks(unsigned char, void (*)(unsigned char, void *, void *), void *, unsigned char, unsigned int, void (*)(unsigned char, void *, void *), void *, unsigned char, unsigned int);
 extern void sndVolume(unsigned char, unsigned short, unsigned char);
+void sndStreamMixParameter(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
+void sndStreamFrq(unsigned int, unsigned int);
+void sndStreamADPCMParameter(unsigned int, void *);
+void sndStreamARAMUpdate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+unsigned char sndStreamActivate(unsigned int);
+void sndStreamDeactivate(unsigned int);
+void sndStreamFree(unsigned int handle);
+unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
+    unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
+    unsigned int, int (*)(int, unsigned int, int, unsigned int, ClStream *), ClStream *, unsigned int);
+extern void sndQuit(void);
+extern unsigned int sndFXCheck(unsigned int);
+extern unsigned char sndFXKeyOff(unsigned int);
+extern unsigned int sndFXStartEx(unsigned short, unsigned int, unsigned char, unsigned char);
+extern void sndFXCtrl(unsigned int, unsigned char, unsigned int);
+extern void sndFXCtrl14(unsigned int, unsigned char, unsigned short);
+#ifdef __cplusplus
+}
+#endif
 #endif

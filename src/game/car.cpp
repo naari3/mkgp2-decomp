@@ -28,8 +28,9 @@ extern "C" {
 float g_boostBlendLevel;
 float g_boostBlendScale;
 int g_carObjectCount;
+#include "game/types/teSingleton.h"
 class clCollPlayer;
-clCollPlayer *g_carObjectList;
+extern "C++" { template <> clCollPlayer *teSingleton<clCollPlayer>::ms_instance; }
 int g_coinVoiceAlternate;
 signed char g_coinVoiceAlternateInit;
 clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
@@ -79,7 +80,6 @@ class clRankLog;
 #include "game/KartItem.h"
 struct ItemSecondaryLane;
 #include "game/ItemAlias.h"
-#define TESINGLETON_OWN
 #include "game/RankLog.h"
 
 #include "game/ItemEffectBusInline.h"
@@ -117,8 +117,6 @@ extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* Kart
 #include "game/StrPcbDevice.h"
 #include "game/ShadowAreaMgr.h"
 #include "game/Tachometer.h"
-extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
-extern void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
 #include "libc/string.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
@@ -541,8 +539,6 @@ inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
 /* The two interfaces of a kart (keyed in clHitReaction.cpp; slot names as in clEnemyThink.cpp). */
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
-/* One instance, registered by the constructor (g_carObjectList). */
-#include "game/types/teSingletonCarList.h"
 /* The karts of a race, for the kart-kart collision sweep. */
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
@@ -992,9 +988,6 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
 /* The constructor (exceptions on). Members are owned-pointer holders built
  * from tagged new-expressions; the compiler's extab destroys the built
  * members and bases when a later constructor throws. */
-/* g_carObjectList is teSingleton<clCollPlayer>::ms_instance; every read
- * maps a null instance to 0 (the singleton's accessor, written out). */
-
 static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     int i;
     float keySpeed;
@@ -1317,13 +1310,13 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     driver.p->hitReaction = this;
-    if ((g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList) == 0) {
+    if (SINGLETON_INSTANCE(clCollPlayer::ms_instance) == 0) {
         new clCollPlayer();
     }
     g_carObjectCount++;
     if (g_gameMode != GAMEMODE_TA) {
         clCarObject *me = this;
-        clCollPlayer *l = (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList);
+        clCollPlayer *l = SINGLETON_INSTANCE(clCollPlayer::ms_instance);
         l->list.push_back(me);
     }
     {
@@ -1341,7 +1334,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     if (g_gameMode != GAMEMODE_TA) {
-        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->frame = 0;
+        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->frame = 0;
     }
     g_playerCarObject = this;
 }
@@ -1356,13 +1349,13 @@ clCarObject::~clCarObject()
     }
     {
         clCarObject *const me = this;
-        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->list.remove(me);
+        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->list.remove(me);
     }
     {
-        if ((g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList) != 0) {
+        if (SINGLETON_INSTANCE(clCollPlayer::ms_instance) != 0) {
             if (--g_carObjectCount <= 0) {
-                delete g_carObjectList;
-                g_carObjectList = 0;
+                delete clCollPlayer::ms_instance;
+                clCollPlayer::ms_instance = 0;
             }
         }
     }
@@ -1563,7 +1556,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->Tick();
     GetInputManager()->GetPlayer(0);
     {
-        (g_carObjectList == 0 ? (clCollPlayer *)0 : g_carObjectList)->RunCollisionSweep();
+        SINGLETON_INSTANCE(clCollPlayer::ms_instance)->RunCollisionSweep();
     }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
@@ -1696,7 +1689,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
 }
 void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
     float mtxPrev[16];          /* sp+0xa0 */
-    float mtxC[16];             /* sp+0x60 */
+    Matrix44 mtxC;              /* sp+0x60 */
     Vec v_scaled = {0.0f, 0.0f, 0.0f};
     KartDriver *drv;
     clRankLog *t;
@@ -1852,8 +1845,8 @@ Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
         this->position.z = pz;
     }
     TornadoEffect_SetSpinAngle(this->tornado.p, this->movement.p->driveWheelSpin);
-    TornadoEffect_ComposeRenderMatrix(this->tornado.p, this->movement.p->previous.m[0], mtxC);
-    Mtx4x4_TransposeTo4x3(mtxC, this->worldMatrix);
+    TornadoEffect_ComposeRenderMatrix(this->tornado.p, &this->movement.p->previous, &mtxC);
+    Mtx4x4_TransposeTo4x3(&mtxC, this->worldMatrix);
     drv = this->driver.p;
     drv->SetWheel0TranslateY(-this->movement.p->GetWheelDrop(0));
     drv = this->driver.p;

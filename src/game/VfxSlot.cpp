@@ -215,7 +215,6 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
  * reset its animation and register the slot's draw callback. */
 
 struct clNormal3DNodeManager;
-extern "C" struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(struct clNormal3DNodeManager *mgr, int index, unsigned char flags);
 
 void VfxSlot_BindResource(VfxSlot *self, int resource)
 {

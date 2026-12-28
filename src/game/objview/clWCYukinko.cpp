@@ -2,6 +2,7 @@
  * target address order. The compiler owns the class vtable, base list, RTTI
  * and type names. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/DemoKartScene.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -35,7 +36,6 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 /* An SDK or C library function that no game header declares. */
-extern void __assert(char *, int, char *);
 }
 // Original shared pool: short/long placements, origin, type names and resources.
 static const Obj987Position sShortPositions[2] = {

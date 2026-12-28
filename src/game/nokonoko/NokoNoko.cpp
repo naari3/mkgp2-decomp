@@ -3,6 +3,7 @@
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
 #include "game/ItemBoxSpawn.h"
+#include "game/mapobject/mapobject.h"
 #include "game/os_time.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -303,7 +304,6 @@ void NokoNoko::Update() {
  * kind from the shared random table and faces it along the nearest path
  * segment. */
 
-extern double atan2(double y, double x);
 
 #include "game/DrawEffectPool.h"
 

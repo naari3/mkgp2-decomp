@@ -1,4 +1,5 @@
 #include "game/Scene3D.h"
+#include "game/types/math_fns.h"
 extern "C" {
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"

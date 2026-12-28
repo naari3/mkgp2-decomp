@@ -3,6 +3,7 @@
  * addresses. The copy of Vec3c's inline destructor (0x80036E40) is the first
  * in link order; every other unit's is dropped by the linker. */
 #include "game/types/Vec3c.h"
+#include "dolphin/mtx.h"
 
 struct QuadVector {
     float x, y, z;
@@ -38,7 +39,6 @@ extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVecto
  * the file asks for the out-of-line ~Vec3c it holds, and the destructor's
  * exception table comes last, so what asked for it was generated last: a
  * function with a Vec3c alive over a call. Its name and body are not known. */
-extern "C" void PSVECCrossProduct(const Vec *a, const Vec *b, Vec *out);
 extern "C" void QuadFrame_UnusedVector(float *frame) {
     Vec3c side;
     PSVECCrossProduct((Vec *)&frame[3], (Vec *)&frame[6], &side);

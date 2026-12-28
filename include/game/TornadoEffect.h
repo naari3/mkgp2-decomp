@@ -5,6 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct TornadoEffect;
+struct Matrix44;
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,6 +46,8 @@ extern "C" {
 
 void TornadoEffect_TriggerShadowArea(struct TornadoEffect *obj);
 
+void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const struct Matrix44 *src, struct Matrix44 *out);
+void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
 #ifdef __cplusplus
 }
 #endif

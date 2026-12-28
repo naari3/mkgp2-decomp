@@ -5,30 +5,24 @@
  * so the functions are in reverse address order; the ==== markers give each
  * function's address.
  */
-/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
-#define CLMENUINPUT_CONSTRUCTED
 #include "game/sprite/Sprite.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
-#include "game/types/c_region.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clButtonLamp.h"
-C_REGION_BEGIN
 /* Made from 18 units by tools/merge_tus.py (they held .text
  * 0x801B7EF8..0x801BA034). */
 /* ==== .bss pool: countdown sprites, used through the section anchor by FlowTimer_UpdateDigits and __ct__6clFlowFv ==== */
 /* defined in C++ mode: a C++ TU lays .bss out in definition order, a C TU in first-use order */
 #include "game/types/size_t.h"
-C_REGION_END
 #include "game/types/Sprite.h"
 extern "C" {
 Sprite *g_flowTimerDigitSprites[3];
 Sprite *g_flowTimerRingSprites[4];
 short *g_flowTimerDigitParams[5];
 }
-C_REGION_BEGIN
-
+extern "C" {
 /* .sdata: reset to -1 when the flow ends (clFlow::~clFlow). */
 int g_flowBannerState = -1;
 #include "game/types/CupCourseEntry.h"
@@ -129,8 +123,9 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 
 } /* extern "C" */
 
+}
+
 /* ==== clFlow::clFlow (0x801B9928) ==== */
-C_REGION_END
 #include "game/types/operator_new.h"
 #include "game/types/MenuMode.h"
 #include "game/ItemSelectChildSprite.h"
@@ -391,10 +386,8 @@ clFlow::~clFlow() {
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
-C_REGION_BEGIN
 
 /* ==== clFlow::Update (0x801B8EC0) ==== */
-C_REGION_END
 #include "game/SpritePairOwner.h"
 extern "C"{
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
@@ -621,10 +614,8 @@ int clFlow::Update() {
     }
     return -2;
 }
-C_REGION_BEGIN
 
 /* ==== clFlow::Draw (0x801B8BD8) ==== */
-C_REGION_END
 void clFlow::Draw() {
     if (g_flowBgSprite) g_flowBgSprite->Draw();
     if (g_flowBannerSprite) g_flowBannerSprite->Draw();
@@ -673,10 +664,8 @@ void clFlow::Draw() {
     }
     SpriteHandle_DrawAllLayersThunk1();
 }
-C_REGION_BEGIN
 
 /* ==== SetupBgSprites (0x801B8A80) ==== */
-C_REGION_END
 extern "C" int SetupBgSprites(unsigned char enable) {
     if (g_flowBannerState >= 0 && enable == 1) {
         return 0;
@@ -708,7 +697,6 @@ extern "C" int SetupBgSprites(unsigned char enable) {
     }
     return 1;
 }
-C_REGION_BEGIN
 
 /* ==== FlowModeBanner_SetAnim (0x801B89C8) ==== */
 extern "C" {
@@ -738,7 +726,6 @@ int FlowModeBanner_SetAnim(unsigned char flag) {
 } /* extern "C" */
 
 /* ==== FlowGuide_Open (0x801B8918) ==== */
-C_REGION_END
 static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
     sprite->x = x;
     sprite->y = y;
@@ -756,7 +743,6 @@ extern "C" int FlowGuide_Open(int value) {
     g_flowGuideState = 0;
     return 1;
 }
-C_REGION_BEGIN
 
 /* ==== FlowGuide_SetText (0x801B8874) ==== */
 extern "C" {
@@ -808,7 +794,6 @@ unsigned char FlowGuide_IsActive(void) {
 } /* extern "C" */
 
 /* ==== FlowCaption_Open (0x801B85DC) ==== */
-C_REGION_END
 extern "C"{
 int FlowCaption_Open(int kind, unsigned char alt, short param);
 }
@@ -849,7 +834,6 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
     g_flowCaptionState = 0;
     return 1;
 }
-C_REGION_BEGIN
 
 /* ==== FlowCaption_Decide (0x801B8540) ==== */
 extern "C" {
@@ -1028,7 +1012,6 @@ int FlowTimer_UpdateDigits(void) {
 
 } /* extern "C" */
 
-C_REGION_END
 
 extern "C" void FlowCoinDisplay_Show(int player) {
     if (player != -1 && g_flowCoinSprite != 0) return;

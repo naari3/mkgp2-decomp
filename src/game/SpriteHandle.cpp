@@ -1,6 +1,6 @@
 #include <list>
+#include "game/Debug.h"
 #include <dolphin/gx.h>
-#include "game/types/c_region.h"
 #include "game/clItemBoxManager.h"
 #include "game/SpriteHandle.h"
 #include "game/DisplayBuffer.h"
@@ -260,7 +260,6 @@ ResourceSlot::ResourceSlot() {
 #pragma pop
 
 /* ---- handle pool drawing ---- */
-#include "game/types/c_region.h"
 /*
  * 0x8011DF98..0x8011EB1C: sprite handle pool. Drawing a handle runs its draw
  * callback (or the default quad), frees a one-frame handle's pool slot and
@@ -1620,7 +1619,6 @@ extern "C" const SpriteUVTable g_spriteUVTable = { { { {0, 1}, {0, 0}, {1, 0}, {
 /* ASSUMED: a debug print nothing calls (the linker drops it); only its two
  * format strings are left in the target, after the table, kept by "active:"
  * renames in tools/extab_user_renames.json. */
-extern "C" void OSReport(const char *fmt, ...);
 static void SpriteHandle_DebugReport(int id, float x, float y, float rot, int line, const char *file)
 {
     OSReport("id:%d, pos:%f,%f rot:%f", id, x, y, rot);

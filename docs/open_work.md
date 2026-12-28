@@ -240,7 +240,7 @@ data extern without a reason is left there (461 at 15:40Z). How:
 - Caller-view switches in the owner headers: Item.h `ITEM_PROBE_BY_VALUE`,
   `ITEM_BEND_BY_VALUE`, `ITEM_RENDER_BY_VALUE`, `ITEM_LOCALY0_BY_VALUE`,
   `ITEM_NEAREST_BY_VALUE`; SpriteSlot.h `SPRITESLOT_TRANSFORM_BY_VALUE`;
-  SoundMgr_SE.h `SOUNDMGR_PLAYSE_POS_PTR`. A unit that wraps such a call for
+  (SoundMgr_SE.h's switch is gone since 12-28). A unit that wraps such a call for
   the host (`Foo_ByValue`, port_abi.md) defines the switch under
   `__MWERKS__` only, and includes the header ahead of any game/byvalue/*.h
   (their macros rename the header's names).

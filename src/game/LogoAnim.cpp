@@ -1,6 +1,4 @@
 #include "game/misc3d/Draw2D.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * 0x80141450..0x80141A6C: the goal logo (resource 0x139F) that the GP and
  * time-attack result boards put up (clCSResultGP, clCSResultTA): two
@@ -19,7 +17,6 @@ C_REGION_BEGIN
  * hands out f28..f31 from that (regalloc_patterns 51). The release helper
  * is C++ `delete` through the virtual destructor.
  */
-C_REGION_END
 
 extern "C" {
 #include "game/SpriteHandle.h"

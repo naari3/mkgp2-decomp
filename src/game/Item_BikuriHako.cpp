@@ -147,7 +147,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectSpriteFx.h"
-#define SOUNDMGR_PLAYSE_POS_PTR
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 

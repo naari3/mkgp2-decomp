@@ -174,7 +174,6 @@ void SpriteSlot_SetTranslateDxDy(SpriteSlot *slot, float dx, float dy)
 /* ---- SpriteSlot_SetJointScaleByName ---- */
 /* Scale a named joint of the slot's object. */
 
-extern "C" void JObj_SetScale(void *object, struct HSD_JObj *jobj, float x, float y, float z);
 
 void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x, float y, float z)
 {

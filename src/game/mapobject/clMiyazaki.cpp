@@ -1,5 +1,3 @@
-/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
-#define CLMENUINPUT_CONSTRUCTED
 /* Original console TU: 0x8017CE1C..0x8017FF10.
  * Deferred generation uses reverse source order. The namespaces retain the
  * existing external type views; per-TU ABI bridges keep the public symbols.
@@ -30,7 +28,7 @@
 #include "game/types/clSceneInterface.h"
 /* The menu input singleton is constructed and deleted here with the
  * header's inline destructors, so the unit carries weak copies of them and
- * of the tables; the linker keeps clMenuInput.cpp's, and only the type
+ * of the tables; the linker keeps CardCreate_Page.cpp's, and only the type
  * names stay behind at the end of this unit's .rodata
  * ("teSingleton<clMenuInput>", "clMenuInput"). */
 #include "game/types/clMenuInput.h"

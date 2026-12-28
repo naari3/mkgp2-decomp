@@ -8,6 +8,7 @@
  */
 
 #include "game/types/PlayerData.h"
+#include "game/PlayerDataCard.h"
 #include "game/CardTrack.h"
 #include "game/GameIds.h"
 
@@ -37,7 +38,6 @@ class clRankLog;
 /* Defined further down. PlayerDataCard.h has the callers' unsigned char view,
  * which this file cannot include beside the definition. */
 struct PlayerData;
-extern "C" unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
 
 /* card_unpack and card_pack test the rank through a byte: with the int
  * result used directly, card_unpack's code changes. */

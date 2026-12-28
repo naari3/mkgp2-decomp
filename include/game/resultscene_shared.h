@@ -215,8 +215,11 @@ extern struct InputManager *GetInputManager(void);
 
 }
 
-#define CLCSSCENEGETTITLE_INLINE_CTOR
 #include "game/types/clCSSceneGetTitle.h"
+inline clCSSceneGetTitle::clCSSceneGetTitle() {
+    started = 0;
+    sub = new clCSPartsGetTitle(0, 0);
+}
 
 extern "C" {
 

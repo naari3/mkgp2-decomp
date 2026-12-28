@@ -5,8 +5,10 @@
  * (unused) and a display slot that must be the local player's.
  *
  * -inline deferred: the functions are defined in reverse address order. */
-#define TESINGLETON_OWN
+/* ~teSingleton<clRankLog> is defined in RankLog_singleton.inc. */
+#define TESINGLETON_DTOR_SPECIALIZED
 #include "game/RankLog.h"
+#include "dolphin/os.h"
 #include "game/mapeffect/clItemboxCheck.h"
 #include "game/GameIds.h"
 #include "game/KartItem.h"
@@ -334,7 +336,6 @@ int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
 #include "game/os_time.h"
-extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td); /* dolphin/os.h needs MSL's stdarg.h, not on the game units' include path */
 #include "game/Backup.h"
 extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 
@@ -563,10 +564,7 @@ extern int g_rankLogPrevZone;  /* previous hazard zone */
 /* clRankLog : teSingleton<clRankLog> (names from the game's RTTI,
  * tools/rtti_classes.py). The compiler emits both vtables, the base list,
  * the RTTI records and the class-name strings. */
-#define TESINGLETON_DTOR_SPECIALIZED
-#include "game/types/teSingleton.h"
 template <> teSingleton<clRankLog>::~teSingleton();
-
 #include "game/types/clRankLog.h"
 
 static inline clRankLog *tracker(void)
@@ -1075,11 +1073,13 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
 };
 }
 
+#include "game/car.h"
+
 /* teSingleton<clRankLog>::~teSingleton, generated right after ~clRankLog;
  * in a file of its own so that under -sym on its .text follows the main
- * file's (docs/notes/rtti_classes.md). */
+ * file's (docs/notes/rtti_classes.md). The template's own destructor has the
+ * same code, but its extab entry comes last instead of third (12-28). */
 #include "src/game/RankLog_singleton.inc"
-#include "game/car.h"
 
 clRankLog::~clRankLog() {}
 

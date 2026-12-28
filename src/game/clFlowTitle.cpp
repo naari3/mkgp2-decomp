@@ -1,7 +1,5 @@
 /* clFlowTitle (0x801B785C..0x801B7B04): the title step of the flow, which
  * runs the attract loop (clAttract) until a player joins. */
-/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
-#define CLMENUINPUT_CONSTRUCTED
 #include "game/types/clFlowProcess.h"
 #include "game/GameIds.h"
 #include "game/StrPcbDevice.h"

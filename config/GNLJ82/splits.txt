@@ -462,22 +462,14 @@ game/SceneDrawList.cpp:
 	.sbss       start:0x806D10F0 end:0x806D1100
 
 game/CardCreate_Page.cpp:
-	extab       start:0x800080F0 end:0x800082A0
-	extabindex  start:0x80020FCC end:0x800211B8
-	.text       start:0x80066350 end:0x80073E20
-	.rodata     start:0x8030E598 end:0x80310DB8
-	.data       start:0x803FBF80 end:0x803FDF28
-	.sdata      start:0x806CEF28 end:0x806CEF58
+	extab       start:0x800080F0 end:0x800082D8
+	extabindex  start:0x80020FCC end:0x800211F4
+	.text       start:0x80066350 end:0x80073F6C
+	.rodata     start:0x8030E598 end:0x80310DE0
+	.data       start:0x803FBF80 end:0x803FDF50
+	.sdata      start:0x806CEF28 end:0x806CEF68
 	.sbss       start:0x806D1100 end:0x806D1110
 	.sdata2     start:0x806D2C70 end:0x806D2EA0
-
-game/clMenuInput.cpp:
-	extab       start:0x800082A0 end:0x800082D8
-	extabindex  start:0x800211B8 end:0x800211F4
-	.text       start:0x80073E20 end:0x80073F6C
-	.rodata     start:0x80310DB8 end:0x80310DE0
-	.data       start:0x803FDF28 end:0x803FDF50
-	.sdata      start:0x806CEF58 end:0x806CEF68
 
 game/Backup.cpp:
 	extab       start:0x800082D8 end:0x80008360
@@ -1121,7 +1113,7 @@ game/ItemObjectManager.cpp:
 	.sbss       start:0x806D14D0 end:0x806D14D8
 	.sdata2     start:0x806D5A80 end:0x806D5AB8
 
-game/Item.c:
+game/Item.cpp:
 	extab       start:0x8000B35C end:0x8000B47C
 	extabindex  start:0x80023A20 end:0x80023BD0
 	.text       start:0x800D8840 end:0x800DD5FC
@@ -1818,7 +1810,7 @@ game/Cull_SphereInFrustum.cpp:
 	.sbss       start:0x806D1518 end:0x806D1528
 	.sdata2     start:0x806D73E0 end:0x806D73E8
 
-game/CoinSystem.c:
+game/CoinSystem.cpp:
 	extab       start:0x8000D268 end:0x8000D328
 	extabindex  start:0x80024C68 end:0x80024CB0
 	.text       start:0x80138CE4 end:0x8013AB74
@@ -2525,7 +2517,7 @@ game/objtable/ZoneTable.cpp:
 	.rodata     start:0x803785F8 end:0x803790FC
 	.sbss       start:0x806D16A8 end:0x806D16B0
 
-game/clsound/ClSound.c:
+game/clsound/ClSound.cpp:
 	extab       start:0x80012224 end:0x80012314
 	extabindex  start:0x800270B0 end:0x80027218
 	.text       start:0x80190768 end:0x80194184

@@ -304,11 +304,8 @@ static inline void *GetDrawManager() {
 #include "game/types/operator_new.h"
 #include "game/DrawEffectSpriteFx.h"
 
-extern "C" void VfxSpritePopup_TickType0(DrawEffect *p);
 
-extern "C" void VfxSpritePopup_TickType1(DrawEffect *p);
 
-extern "C" void VfxBannerSequence_Tick(DrawEffect *self);
 
 void CelebPop17_SpawnAll(DrawEffect *parent);
 
@@ -364,7 +361,6 @@ void DebrisArray_DrawForward(DrawEffect *self);
 
 void DebrisArray_DrawCb(DrawEffect *self);
 
-extern "C" void DebrisArray_Update(DrawEffect *self);
 
 extern "C" void DebrisArray_Update(DrawEffect *self)
 {

@@ -1,8 +1,8 @@
 /* clAttract tail of clAreaData.cpp; kept as a separate nondeferred unit so its
  * class action follows the area-family tables without changing text order. */
 #include "game/types/size_t.h"
+#include "game/clCSSceneCreators.h"
 struct clSceneInterface;
-extern "C" struct clSceneInterface *clCSSceneAttract_Create(void);
 #include "game/types/operator_new.h"
 #include "game/types/clSceneInterface.h"
 

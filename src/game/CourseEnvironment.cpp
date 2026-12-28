@@ -4,10 +4,8 @@
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffect.h"
 struct clNormal3D;
-#pragma cplusplus off
-#include "game/types/c_region.h"
 #include "game/Scene3D.h"
-C_REGION_BEGIN
+extern "C" {
 #include "game/ObjectChainRenderPrivate.h"
 #include "game/GameIds.h"
 #include "game/JObjInline.h"
@@ -46,10 +44,8 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, str
     next = obj->GetFirstChildJObj(node);
     if (next) ObjectChain_RenderInZRange(cam, arg, next, obj, hi, lo);
 }
-C_REGION_END
-#pragma cplusplus reset
+}
 
-#pragma cplusplus on
 #include "game/SceneFog.h"
 #include "game/types/size_t.h"
 #include "game/CourseEnvironmentPrivate.h"

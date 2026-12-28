@@ -30,6 +30,8 @@ void cLNormal3DWrap_Slot_SetRotationXYZ(struct cLNormal3DWrap_Slot *slot, float 
 void cLNormal3DWrap_Slot_SetRotationZ(struct cLNormal3DWrap_Slot *slot, float z);
 void cLNormal3DWrap_Slot_SetScaleVec3(struct cLNormal3DWrap_Slot *slot, float x, float y, float z);
 
+struct clNormal3DNodeManager;
+struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(struct clNormal3DNodeManager *mgr, int index, unsigned char flags);
 #ifdef __cplusplus
 }
 #endif

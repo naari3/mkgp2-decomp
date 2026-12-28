@@ -22,7 +22,6 @@ static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 struct DrawEffect;
-extern "C" void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z); /* DrawEffectHitFx.c takes the variant as unsigned char; this unit passes an int */
 #include "game/ItemAlias.h"
 
 typedef struct BurstPos {

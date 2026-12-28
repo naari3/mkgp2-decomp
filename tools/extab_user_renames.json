@@ -879,7 +879,7 @@
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@745": "active:lbl_803BFF08"
+    "@754": "active:lbl_803BFF08"
   },
   "src/game/clMnSetting.cpp": {
     "__nw__FUl": "Alloc",
@@ -926,6 +926,7 @@
     "insert__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUlUlRCUl": "PtrVec_InsertFill"
   },
   "src/game/clMnSystem.cpp": {
+    "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "ResetCommandsNeutral__6StrPcbFUc": "StrPcb_ResetCommands_Neutral",
     "ForceRunNeutral__6StrPcbFv": "StrPcb_ForceRun_Neutral",
     "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
@@ -1704,9 +1705,7 @@
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__dt__13NamCamTextureFv": "__dt__39TransitionRenderState<14clScreenEffect>Fv",
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28"
+    "__dt__13NamCamTextureFv": "__dt__39TransitionRenderState<14clScreenEffect>Fv"
   },
   "src/game/dnBress.cpp": {
     "SetColorRGBA__10clNormal3DFPvffff": "Object_SetColorRGBA",
@@ -1807,8 +1806,6 @@
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__16KartAudioChannelFiUcUciPf": "KartAudioChannel_Init",
@@ -2193,8 +2190,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/main.cpp": {
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__dt__10SelectBaseFv": "__dt__11clJobRunnerFv",
     "__nw__FUl": "Alloc",
@@ -2301,12 +2296,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "...rodata.0": "lbl_803285C0",
     "pathFiles": "kCup0LineBinTable"
-  },
-  "src/game/clMenuInput.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28"
   },
   "src/game/clScreenEffect.cpp": {
     "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
@@ -2515,8 +2504,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/clResultInterface.cpp": {
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -2802,8 +2789,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__6SpriteFv": "Sprite_Destroy",
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState"
   },
   "src/game/clDKFallSound.cpp": {
@@ -2952,8 +2937,6 @@
     "ResetCommandsNeutralDefault__6StrPcbFv": "StrPcb_ResetCommands_NeutralDefault",
     "ForceRunNeutral__6StrPcbFv": "StrPcb_ForceRun_Neutral",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState"
   },
   "src/game/clRnkDisp.cpp": {
@@ -3163,8 +3146,6 @@
     "RenderJObjTree__10clNormal3DFi": "Object_RenderJObjTree",
     "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "Exec__10clNormal3DFv": "clNormal3D_Exec",
-    "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
-    "__vt__26teSingleton<11clMenuInput>": "teSingleton_clMenuInput_vtable_803FDF28",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -3402,8 +3383,6 @@
     "g_dbgMenuX__11create_view": "g_dbgMenuX",
     "g_dbgMenuY__11create_view": "g_dbgMenuY",
     "lbl_806D923C__11create_view": "lbl_806D923C",
-    "lbl_803FDF28__11create_view": "teSingleton_clMenuInput_vtable_803FDF28",
-    "lbl_803FDF40__11create_view": "clMenuInput_vtable_803FDF40",
     "DbgConsole_Init__11create_viewFv": "DbgConsole_Init",
     "DbgMenu_Push__11create_viewFPCc": "DbgMenu_Push",
     "clMiyazaki_MenuCallback__11create_viewFv": "clMiyazaki_MenuCallback",
@@ -3689,7 +3668,7 @@
     "SetViewport__8clShadowFffffff": "SceneRender_SetViewportRect",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/CoinSystem.c": {
+  "src/game/CoinSystem.cpp": {
     "SetColorAlphaOnly__10clNormal3DFfPv": "Object_SetColorAlphaOnly",
     "GetVelocityPtr__10KartDriverFv": "KartMovement_GetVelocityPtr",
     "GetVelocityMagnitude__10KartDriverFv": "KartMovement_GetVelocityMagnitude",

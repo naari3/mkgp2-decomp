@@ -58,19 +58,16 @@ public:
 /* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
-#pragma cplusplus off
-#include "game/types/c_region.h"
 #include "game/types/KartTuningEntry.h"
-C_REGION_BEGIN
+extern "C" {
 #include "game/EnemyParamAux.h"
-int g_pseudoRandomCounter;
-void *g_aiCollisionMgr;
-struct PathManager *g_pathSystem;
 int g_aiStartPhaseFrames;
+struct PathManager *g_pathSystem;
+void *g_aiCollisionMgr;
+int g_pseudoRandomCounter;
 #include "game/ThinkBoxSinit.h"
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
-C_REGION_END
-#pragma cplusplus reset
+}
 
 #include "game/types/size_t.h"
 #include "game/types/AIPairRecord.h"
@@ -295,8 +292,7 @@ void RankingMgr_UpdatePositions(AISystem *self) {
 }
 }
 
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 #include "game/PathData.h"
 void AISystem_RenderAll(void *self, int arg) {
     int i;
@@ -309,11 +305,9 @@ void AISystem_RenderAll(void *self, int arg) {
         PathFollower_Render(PathFollower_EnsureGlobalAlloc(), 0);
     }
 }
-C_REGION_END
-#pragma cplusplus reset
+}
 
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 #include "game/types/PcbLinkSlot.h"
 float PseudoRandom_Next(void) {
     float tbl[16] = {0.625f, 0.25f, 1.0f, 0.0625f, 0.125f, 0.75f, 0.4375f, 0.9375f,
@@ -330,8 +324,7 @@ int PseudoRandom_NextIndex(void) {
     }
     return tbl[g_pseudoRandomCounter++ % 16];
 }
-C_REGION_END
-#pragma cplusplus reset
+}
 
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
@@ -767,8 +760,7 @@ static float FollowBonusNear(clEnemyThinkBoxGrandPrix *self, AIPairRecord *recor
     return bonus;
 }
 
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) {
     unsigned long long f = s->mask;
     f |= s->snapshot;
@@ -821,8 +813,7 @@ float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *self, int kart, flo
     }
     return bonus;
 }
-C_REGION_END
-#pragma cplusplus reset
+}
 
 #include "game/clNormal3D.h"
 #include "game/car.h"

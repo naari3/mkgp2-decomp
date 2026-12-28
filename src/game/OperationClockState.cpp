@@ -3,9 +3,9 @@
  */
 
 #include "game/types/OSCalendarTime.h"
+#include "dolphin/os.h"
 
 #include "game/os_time.h"
-extern "C" void OSTicksToCalendarTime(long long ticks, OSCalendarTime *td); /* dolphin/os.h needs MSL's stdarg.h, not on the game units' include path */
 
 #include "game/types/OperationClockState.h"
 #include "game/OperationClockState.h"

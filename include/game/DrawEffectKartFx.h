@@ -18,6 +18,7 @@ void DrawEffect_SetTerrainTypes(struct DrawEffect *self, signed char left, signe
 void DrawEffect_SetWarpTransit(struct DrawEffect *self, unsigned char value);
 void KartFx_MasterTick(DrawEffect *self);
 
+struct DrawEffect *DrawEffect_SetTarget(struct DrawEffect *self, int value); /* +0xCC: the owning driver */
 #ifdef __cplusplus
 }
 #endif

@@ -1,5 +1,3 @@
-/* Constructs the menu input (game/types/clMenuInput.h), which an earlier header already declares. */
-#define CLMENUINPUT_CONSTRUCTED
 /* The program's main file: the scene table, main() and the three small
  * scenes defined with it (clTitle, clStageSelect, clSeqEnding; one header
  * each). SceneTable.c, DemoFlow_ResetTwoFlags.c, main.c and
@@ -38,7 +36,7 @@ extern "C" {
 #include "dolphin/demo/DEMOPuts.h"
 #include "game/clCSSceneCreators.h"
 #include "game/SpriteHandle.h"
-#include "game/clMenuInput.h"
+#include "game/CardCreate_Page.h"
 #include "game/MenuInput.h"
 #include "game/clGame.h"
 }

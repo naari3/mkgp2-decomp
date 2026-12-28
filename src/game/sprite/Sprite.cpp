@@ -3,6 +3,7 @@
  * (g_sprSlotState, defined at the end). */
 extern "C" {
 #include "game/sprite/Sprite.h"
+#include "game/clRom.h"
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"
 #include "game/SpriteAnimTraversal_private.h"
@@ -914,7 +915,6 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
 }
 
 /* clRom.cpp's (it returns void * and takes char *); the sprite loader's own view */
-extern void *DVDFile_LoadSync(const char *path);
 
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
     SpriteAnimData *d;

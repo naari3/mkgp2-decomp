@@ -1,13 +1,10 @@
 #include "game/misc3d/Draw2D.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* clCSPartsMsgWindow (0x80141A6C..0x8014219C): the result screens' message
  * window (sprite 0x57F). It pops open, stays until the pedal, button 0x2000
  * or 180 frames, and closes; a subclass draws the message in DrawMessage
  * (clCSPartsAppearGhost). The unit emits the class's RTTI and vtable.
  * Deferred definitions are in reverse address order. px2/py2/sx2/sy2 are
  * animated but nothing draws with them. */
-C_REGION_END
 #include "game/Rumble.h"
 
 typedef struct { char c[256]; } TextBuf;

@@ -78,6 +78,7 @@ extern int g_cardUnpackStatus;
 extern int g_cardRwSubState;
 extern int g_cardSaveStep;
 extern int g_cardCmdSubStep;
+unsigned char card_is_ejected();
 #ifdef __cplusplus
 }
 #endif

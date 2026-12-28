@@ -7,7 +7,6 @@ typedef clInputInterface InputPlayer;
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/PCBCheck.h"
-extern "C" unsigned char PcbSync_AnyJoinedIsHost(void);
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 

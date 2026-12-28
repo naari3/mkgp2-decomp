@@ -41,6 +41,7 @@ void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 int clNormal3D_Exec(struct clNormal3D *self);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
+void JObj_SetScale(void *object, struct HSD_JObj *jobj, float x, float y, float z);
 #ifdef __cplusplus
 }
 #endif

@@ -19,14 +19,7 @@
 
 #include "game/types/MtxTypes.h"
 
-/* A C aggregate, as in the old C units: `nearest = origin` is then a word
- * copy (lwz/stw), not a float member copy. */
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 #include "game/types/Vec.h"
-C_REGION_END
-#pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 struct HSD_JObj;
@@ -175,7 +168,7 @@ static inline void CopyPos(Vec *pos, HSD_JObj *joint) {
 }
 void clRBBubble::Update() {
     clCamera *camera;
-    Vec eye, pos, delta, nearest;
+    Vec eye, pos, delta;
     float best, dist, r;
     int i;
     BubbleEmitter *e;
@@ -184,7 +177,7 @@ void clRBBubble::Update() {
     camera=GetCourseScene3D();
     if (!camera) return;
     camera->GetEyePosition(&eye);
-    nearest=origin;
+    Vec nearest=origin;
     best=-1.0f;
     for(i=0;i<count;i++) {
         e=&emitters[i];

@@ -1,9 +1,7 @@
 #include "game/types/MtxTypes.h"
-#include "game/types/c_region.h"
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"
 #include "game/MathLib.h"
-#pragma cplusplus on
 #include "game/voice/RaceVoice.h"
 #include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
@@ -11,12 +9,10 @@
 #include "game/ItemModelTables.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
-#pragma cplusplus reset
 #include "game/types/ItemKindDef.h"
 /* The shared speed curve table opens the unit's .rodata (0x8032D9C8); the
  * file is built with read-only strings (-rostr). */
 #include "game/speed_curves.h"
-C_REGION_BEGIN
 /* ==== the item hit registry (0x800d8840, formerly ItemHitRegistry.c) ====
  * The items currently registered against a kart, with per-kind counters:
  * g_itemHitRegistry (.bss, 64 entries), g_itemHitTotal and the counters of
@@ -26,20 +22,116 @@ C_REGION_BEGIN
 #include "game/types/Vec.h"
 #include "game/types/Float3.h"
 #include "game/types/ItemObject.h"
+#include "game/RaceContext.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/DrawEffectPool.h"
+#include "game/DrawEffectAccess.h"
+#include "game/KartItem.h"
+#include "game/MathInline.h"
+#include "game/clGame.h"
+#include "game/ItemAlias.h"
+#include "game/ItemObjectManager.h"
+#include "game/SoundMgr_SE.h"
+#include "game/types/ItemWorkCommon.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/ItemEffectBus.h"
+#include "game/ItemObjectPool.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectItemFx.h"
+#include "game/SpriteSlot.h"
+#include "game/types/size_t.h"
+#include "game/types/CameraView.h"
+#include "game/types/ItemClassRow.h"
+#include "game/Item.h"
 
-/* The three wall probes of the homing steer: how far ahead, and to which
- * side (in units of 45 degrees). ASSUMED helper: the two tables are local
- * initialisers (each loaded by its own address, created ahead of
- * Item_HomingScanAndSteer and in this order) that are copied inside the
- * probe loop into locals declared in the other order; an inline function
- * that hands both out is the smallest source that gives all three. */
-static inline void ItemHoming_GetProbeTables(Float3 *distances, Float3 *factors)
+static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {
-    Float3 d = { { 15.0f, 15.0f, 50.0f } };
-    Float3 f = { { 0.0f, 1.0f, -1.0f } };
-    *distances = d;
-    *factors = f;
+    Vec targetPosition;
+    Mtx44_GetTranslation_RowMajor(&targetPosition,
+        KartDriver_GetKartRootMtx(driver));
+    return Vec3_HorizontalYawTo(origin, &targetPosition);
 }
+static inline void *ItemHoming_FindTarget(Vec scanOrigin, void *owner, float currentYaw)
+{
+    void *bestDriver;
+    int index;
+    struct KartDriver *driver;
+    float bestAngle;
+    float angle;
+    Vec candidatePosition;
+    bestDriver = 0;
+    index = 0;
+    for (; index < 128; index++) {
+        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
+        if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+            driver = slot->ownerKart;
+            if (owner == 0 || owner != driver) {
+                float distance;
+                Mtx44_GetTranslation_RowMajor(&candidatePosition,
+                    KartDriver_GetKartRootMtx(driver));
+                angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(
+                    Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
+                distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
+                if (angle < 0.785398f && distance < 300.0f &&
+                    (bestDriver == 0 || angle < bestAngle)) {
+                    bestDriver = driver;
+                    bestAngle = angle;
+                }
+            }
+        }
+    }
+    return bestDriver;
+}
+/* The two probe tables of this function lead the ones below in .rodata, so it
+ * was compiled ahead of them.
+ * The angle to turn the velocity by: straight at the target when nothing is
+ * in the way, else along the first wall the three probes meet, else 0. */
+static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, float currentYaw, int scanEnabled)
+{
+    if (item->common.homing != 0) {
+        float targetYaw = ItemHoming_GetTargetYaw(origin, item->common.homing);
+        Vec directProbe;
+        Vec directHit;
+        Vec directNormal;
+        Vec3_Set(&directProbe, 0.0f, 0.0f, 15.0f);
+        Vec2_RotateY(&directProbe, &directProbe, targetYaw);
+        Vec3_Add_DestFirst(&directProbe, origin, &directProbe);
+        if (ItemObject_RaycastWallStub(*origin, directProbe,
+            &directHit, &directNormal) == 0) {
+            return BuildOrientationFromYaw(targetYaw - currentYaw);
+        }
+    } else if (scanEnabled != 0) {
+        item->common.homing = (KartDriver *)ItemHoming_FindTarget(*origin, item->common.driver, currentYaw);
+    }
+    if (item->common.homing != 0) {
+        int index;
+        for (index = 0; index < 3; index++) {
+            Vec avoidProbe;
+            Vec avoidHit;
+            Vec avoidNormal;
+            /* How far ahead each probe reaches, and to which side (in units of 45 degrees). */
+            Float3 probeDistances = { { 15.0f, 15.0f, 50.0f } };
+            Float3 turnFactors = { { 0.0f, 1.0f, -1.0f } };
+            Vec3_Set(&avoidProbe, 0.0f, 0.0f,
+                probeDistances.value[index]);
+            Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
+                0.017453289f * (45.0f * turnFactors.value[index]) + currentYaw));
+            Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
+            if (ItemObject_RaycastWallStub(*origin, avoidProbe,
+                &avoidHit, &avoidNormal) != 0) {
+                float relativeYaw;
+                currentYaw -= Vec3_ToYaw(&avoidNormal);
+                relativeYaw = BuildOrientationFromYaw(currentYaw);
+                if (0.0f < BuildOrientationFromYaw(currentYaw)) {
+                    return BuildOrientationFromYaw(1.570796f - relativeYaw);
+                }
+                return BuildOrientationFromYaw(-1.570796f - relativeYaw);
+            }
+        }
+    }
+    return 0.0f;
+}
+
 /* Start values of Item_BuildOrUpdateAttachTransform (0x8032DDDC,
  * 0x8032DDE8: ahead of the hit table in .rodata, so defined up here). */
 static const Vec s_gabyouAttachPos = { 0.0f, 0.0f, 0.0f };
@@ -82,12 +174,12 @@ typedef struct ItemHitEntry {
 
 ItemHitEntry g_itemHitRegistry[64];
 
-int g_itemHitKind69Count;
-int g_itemHitKind62Count;
-int g_itemHitKind46Count;
 int g_itemHitTotal;
+int g_itemHitKind46Count;
+int g_itemHitKind62Count;
+int g_itemHitKind69Count;
 
-unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
+extern "C" unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
     int i;
     int j;
 
@@ -114,7 +206,7 @@ unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *out
     return 1;
 }
 
-int ItemHitRegistry_AddEntry(ItemObject *item) {
+extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
     int i;
     int found;
 
@@ -227,12 +319,8 @@ void ItemHitRegistry_Reset(void) {
  * first so the C parts find ItemObject, clHitReaction and the race slots
  * already defined. */
 /* ==== Item_ComputeBiasedTargetPos (0x800d8e20) ==== */
-#include "game/DrawEffectSpawn.h"
 struct DrawEffect;
-#include "game/DrawEffectPool.h"
 struct VfxSlot;
-#include "game/DrawEffectAccess.h"
-#include "game/KartItem.h"
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
@@ -268,7 +356,6 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
     Vec3_Add_DestFirst(out, &kartPos, &d);
 }
 /* ==== Vec3_AddNormalizedXZ (0x800d8f6c) ==== */
-#include "game/MathInline.h"
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 {
     Vec step;
@@ -287,8 +374,6 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
-#include "game/clGame.h"
-#include "game/ItemAlias.h"
 void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, unsigned int *state)
 {
     Vec kartPosition;
@@ -349,8 +434,6 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
     }
 }
 
-C_REGION_END
-#pragma cplusplus on
 
 extern "C"{
 int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchStep, ItemObject *item, float *progress)
@@ -393,14 +476,16 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
 
 
 /* ==== Item_OrbitAnchorKart (0x800d9340) ==== */
-#pragma cplusplus off
-C_REGION_BEGIN
 int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch)
 {
     ItemObject *anchor;
     int lost;
     if (self == 0) {
-        return;
+#ifdef __MWERKS__
+        return; /* returns self, which is null */
+#else
+        return 0;
+#endif
     }
     anchor = self->hitBy;
     if (anchor == 0 || off == 0) {
@@ -461,8 +546,7 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dY
 }
 
 /* ==== motion: gravity, falling drop, wall bounce (0x800d957c) ==== */
-#include "game/ItemObjectManager.h"
-int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
+extern "C" int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
 float gravity)
 {
@@ -595,12 +679,9 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
     }
     return 0;
 }
-#define SOUNDMGR_PLAYSE_POS_PTR
-#include "game/SoundMgr_SE.h"
 /* DrawEffectCallbacks.c reads no second argument (void *unused); this file passes the velocity */
-extern void DrawEffect_TrailDot_Spawn(Vec position, Vec velocity,
+extern "C" void DrawEffect_TrailDot_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
-#include "game/ItemObjectManager.h"
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
 {
     float wallYaw;
@@ -665,98 +746,9 @@ void Item_EaseScale(ItemObject *item, float scalar)
     }
 }
 
-/* ==== homing (0x800d9d74) ==== */
-#include "game/types/Float3.h"
-#include "game/RaceContext.h"
-static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
-{
-    Vec targetPosition;
-    Mtx44_GetTranslation_RowMajor(&targetPosition,
-        KartDriver_GetKartRootMtx(driver));
-    return Vec3_HorizontalYawTo(origin, &targetPosition);
-}
-static inline void *ItemHoming_FindTarget(Vec scanOrigin, void *owner, float currentYaw)
-{
-    void *bestDriver;
-    int index;
-    struct KartDriver *driver;
-    float bestAngle;
-    float angle;
-    Vec candidatePosition;
-    bestDriver = 0;
-    index = 0;
-    for (; index < 128; index++) {
-        RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
-        if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
-            driver = slot->ownerKart;
-            if (owner == 0 || owner != driver) {
-                float distance;
-                Mtx44_GetTranslation_RowMajor(&candidatePosition,
-                    KartDriver_GetKartRootMtx(driver));
-                angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(
-                    Vec3_HorizontalYawTo(&scanOrigin, &candidatePosition) - currentYaw));
-                distance = Vec3_HorizontalDistance(&scanOrigin, &candidatePosition);
-                if (angle < 0.785398f && distance < 300.0f &&
-                    (bestDriver == 0 || angle < bestAngle)) {
-                    bestDriver = driver;
-                    bestAngle = angle;
-                }
-            }
-        }
-    }
-    return bestDriver;
-}
-/* The angle to turn the velocity by: straight at the target when nothing is
- * in the way, else along the first wall the three probes meet, else 0. */
-static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, float currentYaw, int scanEnabled)
-{
-    Vec directProbe;
-    Vec directHit;
-    Vec directNormal;
-    Vec avoidProbe;
-    Vec avoidHit;
-    Vec avoidNormal;
-    Float3 probeDistances;
-    Float3 turnFactors;
-    if (item->common.homing != 0) {
-        float targetYaw = ItemHoming_GetTargetYaw(origin, item->common.homing);
-        Vec3_Set(&directProbe, 0.0f, 0.0f, 15.0f);
-        Vec2_RotateY(&directProbe, &directProbe, targetYaw);
-        Vec3_Add_DestFirst(&directProbe, origin, &directProbe);
-        if (ItemObject_RaycastWallStub(*origin, directProbe,
-            &directHit, &directNormal) == 0) {
-            return BuildOrientationFromYaw(targetYaw - currentYaw);
-        }
-    } else if (scanEnabled != 0) {
-        item->common.homing = (KartDriver *)ItemHoming_FindTarget(*origin, item->common.driver, currentYaw);
-    }
-    if (item->common.homing != 0) {
-        int index;
-        for (index = 0; index < 3; index++) {
-            ItemHoming_GetProbeTables(&probeDistances, &turnFactors);
-            Vec3_Set(&avoidProbe, 0.0f, 0.0f,
-                probeDistances.value[index]);
-            Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
-                0.017453289f * (45.0f * turnFactors.value[index]) + currentYaw));
-            Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
-            if (ItemObject_RaycastWallStub(*origin, avoidProbe,
-                &avoidHit, &avoidNormal) != 0) {
-                float relativeYaw;
-                currentYaw -= Vec3_ToYaw(&avoidNormal);
-                relativeYaw = BuildOrientationFromYaw(currentYaw);
-                if (0.0f < BuildOrientationFromYaw(currentYaw)) {
-                    return BuildOrientationFromYaw(1.570796f - relativeYaw);
-                }
-                return BuildOrientationFromYaw(-1.570796f - relativeYaw);
-            }
-        }
-    }
-    return 0.0f;
-}
-
+/* ==== homing (0x800d9d74), with the inline functions at the top of the file ==== */
 void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
 {
-    Vec origin;
     float currentYaw;
     float adjustment;
     if (item == 0) {
@@ -767,7 +759,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
     } else {
         currentYaw = Vec3_ToYaw(&item->velocity);
     }
-    origin = item->position;
+    Vec origin = item->position;
     adjustment = Item_HomingSteerAngle(item, &origin, currentYaw, scanEnabled);
     if (adjustment) {
         Vec2_RotateY(&item->velocity, &item->velocity, adjustment);
@@ -813,16 +805,13 @@ float yaw, float length, float bend)
 {
     Vec probe;
     float heightA, heightB;
-    Vec positionCopy, probeCopy;
     Vec3_Set(velocity, 0.0f, 0.0f, length);
     Vec2_RotateY(velocity, velocity, yaw);
-    positionCopy = position;
-    if (ItemObject_GetGroundTypeAt(positionCopy, &heightA, 0) != 0) {
+    if (ItemObject_GetGroundTypeAt(position, &heightA, 0) != 0) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &position, &probe);
-        probeCopy = probe;
-        if (ItemObject_GetGroundTypeAt(probeCopy, &heightB, 0) != 0) {
+        if (ItemObject_GetGroundTypeAt(probe, &heightB, 0) != 0) {
             float reciprocal;
             heightA = position.y - heightA;
             probe.y = heightB + heightA;
@@ -949,7 +938,7 @@ int mode, float height, float yaw, float scale)
 
 /* ==== Item_RenderCharacterScaledFromJoint12 (0x800da740) ==== */
 struct SpriteSlot;
-extern void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
+extern "C" void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
 void Item_RenderCharacterScaledFromJoint12(ItemObject *item,
 Vec offset, Vec euler, int mode, float scale)
 {
@@ -1027,8 +1016,6 @@ int mode, float baseScale)
 }
 
 /* ==== Item_FadeIn and the hand joint transform (0x800dabbc) ==== */
-#include "game/types/ItemObject.h"
-#include "game/types/ItemWorkCommon.h"
 static inline void Item_FadeIn(ItemObject *item, float rate)
 {
     float maximum = 1.0f;
@@ -1042,8 +1029,6 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     float root[4][4];
     float local[4][4];
     float adjust[4][4];
-    Vec rootPos;
-    Vec handPos;
     float factor;
     float offset;
     if (item) {
@@ -1056,7 +1041,9 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         factor = Item_HeldScaleForChara(item->common.driver->chara);
         item->scale = scale * factor;
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(item->common.driver));
+        Vec rootPos;
         Mtx44_GetTranslation_ColMajor(&rootPos, root);
+        Vec handPos;
         Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->common.driver, 12));
         Matrix4_Copy(local, root);
         Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
@@ -1085,10 +1072,7 @@ void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 
 /* ==== hits passed on to the drivers (0x800daebc) ==== */
 typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
-#include "game/ItemEffectBusPrivate.h"
-#include "game/types/ItemObject.h"
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-#include "game/ItemEffectBus.h"
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
     unsigned char result;
@@ -1119,7 +1103,7 @@ static inline int HitDriver_Classify(const KartDriver *kart)
     }
     return 1;
 }
-void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
+extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
 {
     int i;
     for (i = 0; i < 128; i++) {
@@ -1157,7 +1141,6 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     int i;
     KartDriver *driver;
     HitMtx44 matrix;
-    Vec position;
     float radius;
     if (item == 0) {
         return;
@@ -1176,7 +1159,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
                 continue;
             }
             Mtx_TransposeToMtx44(matrix.m, KartDriver_GetKartRootMtx(driver));
-            position = s_hitPropagateOffset;
+            Vec position = s_hitPropagateOffset;
             Mtx44_TransformVec3(&position, matrix.m, position);
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
                 classification = HitDriver_Classify((const KartDriver *)driver);
@@ -1200,7 +1183,6 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 }
 
 /* ==== ItemObject_TargetFirstHomingMatch (0x800db2b0) ==== */
-#include "game/ItemObjectPool.h"
 static inline ItemObject *find_homing(ItemObject *self, void *target) {
     int i;
     for (i = 0; i < 0x100; i++) {
@@ -1226,8 +1208,6 @@ void ItemObject_TargetFirstHomingMatch(ItemObject *self, void *target) {
 }
 
 /* ==== ground explosion (0x800db3c0) ==== */
-#include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectItemFx.h"
 /* Set the item off along `yaw`, following the slope of the ground ahead. */
 static inline void Item_SetVelocityAlongGround(ItemObject *self, const Vec *origin, float yaw)
 {
@@ -1255,14 +1235,13 @@ static inline void Item_SetVelocityAlongGround(ItemObject *self, const Vec *orig
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)
 {
     float inverseMatrix[4][4];
-    Vec origin;
     float yaw;
     DrawEffect *effect;
     int i;
     if (self != 0) {
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         yaw = self->rotation.y;
-        origin = self->position;
+        Vec origin = self->position;
         Item_SetVelocityAlongGround(self, &origin, yaw);
         for (i = 0; i < 6; ++i) {
             effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
@@ -1290,11 +1269,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
 }
 
 /* ==== KartDriver_GrantItemIfBounded, KartDriver_CancelItem (0x800db6bc) ==== */
-C_REGION_END
-#pragma cplusplus on
-#include "game/types/KartDriver.h"
 extern "C"{
-#include "game/ItemAlias.h"
 void KartDriver_GrantItemIfBounded(KartDriver *kart, int id, unsigned char force) {
     if (kart != 0 && id != -1) {
         if ((unsigned char)ItemAliasTable_LookupSlotIndex((unsigned char)ItemAlias_DestToSource(id, 0)) < 0x44) {
@@ -1311,8 +1286,6 @@ int KartDriver_CancelItem(KartDriver *kart) {
 }
 
 /* ==== Item_ComputeYawRelativeApproach (0x800db784) ==== */
-#pragma cplusplus off
-C_REGION_BEGIN
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart,
 Vec position, Vec direction)
 {
@@ -1371,7 +1344,8 @@ float step)
     }
     Vec3_ScaleXZ(velocity, velocity, nextSpeed);
     Vec2_RotateY(velocity, velocity, 0.017453289f * (18.0f * step));
-    return item->state == ITEM_STATE_REACT;
+    if (item->state == ITEM_STATE_REACT) return 1;
+    return 0;
 }
 
 /* ==== ground pitch probes (0x800dba00) ==== */
@@ -1437,16 +1411,13 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
     Vec probe;
     float groundY;
     float probeY;
-    Vec posCopy, probeCopy;
     Vec3_Set(vel, 0.0f, 0.0f, speed);
     Vec2_RotateY(vel, vel, yaw);
-    posCopy = pos;
-    if (ItemObject_GetGroundTypeAt(posCopy, &groundY, 0)) {
+    if (ItemObject_GetGroundTypeAt(pos, &groundY, 0)) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
         Vec3_Add_DestFirst(&probe, &pos, &probe);
-        probeCopy = probe;
-        if (ItemObject_GetGroundTypeAt(probeCopy, &probeY, 0)) {
+        if (ItemObject_GetGroundTypeAt(probe, &probeY, 0)) {
             groundY = pos.y - groundY;
             probe.y = probeY + groundY;
             Vec3_Subtract_DestFirst(vel, &probe, &pos);
@@ -1457,7 +1428,6 @@ void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, f
 }
 
 /* ==== Item_BuildOrUpdateAttachTransform (0x800dbef8) ==== */
-#include "game/types/ItemObject.h"
 struct Accessory;
 struct HSD_JObj;
 struct clHitReaction;
@@ -1466,30 +1436,24 @@ struct KartHelper;
 struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;
-#include "game/SpriteSlot.h"
 void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
     float m[4][4];
     float root[4][4];
     float mtx[4][4];
     float sm[4][4];
-    Vec pos;
-    Vec rot;
-    Vec rootPos;
-    Vec handPos;
     float scale;
     float frame;
     float a;
     float b;
     float t;
     float x;
-    Vec posCopy, handPosCopy;
-    pos = s_gabyouAttachPos;
+    Vec pos = s_gabyouAttachPos;
     if (kart != 0) {
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, 0xC));
         pos.y += Item_HeldHeightForChara(kart->chara);
     }
-    rot = s_gabyouAttachRot;
+    Vec rot = s_gabyouAttachRot;
     if (kart != 0) {
         rot.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(kart));
     }
@@ -1501,8 +1465,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(scale, m, m);
         Matrix4_PreMultiplyRotY(rot.y, m, m);
-        posCopy = pos;
-        Mtx44_Translate(m, m, posCopy);
+        Mtx44_Translate(m, m, pos);
         Matrix4_Copy(dst, m);
         return;
     }
@@ -1511,12 +1474,13 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     Vec3_Copy(&item->position, &pos);
     Vec3_Copy(&item->rotation, &rot);
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(kart));
+    Vec rootPos;
     Mtx44_GetTranslation_ColMajor(&rootPos, root);
+    Vec handPos;
     Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(kart, 0xC));
     Matrix4_Copy(mtx, root);
     Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, mtx, mtx);
-    handPosCopy = handPos;
-    Mtx44_Translate(mtx, mtx, handPosCopy);
+    Mtx44_Translate(mtx, mtx, handPos);
     Matrix4_Identity(sm);
     Mtx44_Scale_Uniform(item->scale, sm, sm);
     Matrix4_PreMultiplyTranslation(0.0f, Item_HeldHeightForChara(kart->chara), 0.0f, sm, sm);
@@ -1576,11 +1540,10 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 }
 
 /* ==== FindNearestDriverWithinConeAndRadius (0x800dc4c8) ==== */
-#include "game/types/RaceContextSlot.h"
-void *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance,
+struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance,
 float yaw, float cone, float radius)
 {
-    void *best = 0;
+    struct KartDriver *best = 0;
     float bestAngle;
     float bestDist;
     Vec p;
@@ -1642,15 +1605,12 @@ void KartDriver_TransformWorldToLocalY0(Vec *out, Vec world, struct KartDriver *
     float m[4][4];
     float inv[4][4];
     Vec v;
-    Vec vCopy1, vCopy2;
     Vec3_Copy(&v, &world);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(kart));
     Mtx44_Inverse_GaussJordan(inv, m);
-    vCopy1 = v;
-    Mtx44_TransformVec3(&v, inv, vCopy1);
+    Mtx44_TransformVec3(&v, inv, v);
     v.x = 0.0f;
-    vCopy2 = v;
-    Mtx44_TransformVec3(out, m, vCopy2);
+    Mtx44_TransformVec3(out, m, v);
 }
 
 /* ==== KartCharacterParam getters (0x800dc784) ==== */
@@ -1723,24 +1683,14 @@ int KartCharacterParam_GetIdentityIndex(const KartDriver* self)
     default: return 0;
     }
 }
-C_REGION_END
 
 
 /* ---- item hit delivery (0x800DCA70..0x800DD5FC) ---- */
-#pragma cplusplus on
 /* ---- ItemHit_Dispatch ---- */
 /* ItemHit_Dispatch (0x800DCA70): deliver an item hit to the kart it touched
  * (explicit kart, or the one in the item's hit-registry slot), show the hit
  * message, work out the impact point and spawn the hit effect there.
  * C++ for the virtual-call sequence on the kart's hit sink (vtable +0x8). */
-#include "game/types/size_t.h"
-#include "game/ItemModelTables.h"
-#include "game/types/CameraView.h"
-#include "game/types/DrawEffect.h"
-#include "game/types/clHitReaction.h"
-#include "game/types/ItemClassRow.h"
-#include "game/types/ItemObject.h"
-#include "game/types/RaceContextSlot.h"
 
 extern "C" {
 #include "game/ItemClassTable.h"
@@ -1957,7 +1907,6 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
 }
 
-#pragma cplusplus reset
 
 /* ---- KartItem_QueryEffectStateFromIse ---- */
 
@@ -1988,14 +1937,10 @@ int KartItem_QueryEffectStateFromIse(KartDriver *self)
 }
 
 /* ---- KartItem_ApplyEffectToTarget ---- */
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* Apply a hit item's effect to its target kart: mode 2/3 raise the
  * target's effect-bus spin flag (2 also plays the positional hit SE),
  * mode 1 knocks the target down, notifies the owner's item handler and
  * logs the defeat for rank tracking. */
-C_REGION_END
-#pragma cplusplus on
 
 
 #include "game/ItemEffectBusPrivate.h"

@@ -3,6 +3,7 @@
  * that is flushed to the overlay text each frame. */
 
 #include "game/types/va_list.h"
+#include "game/types/Sci2Card.h"
 
 extern "C" {
 
@@ -20,7 +21,6 @@ extern char *strncat(char *, const char *, unsigned long);
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern void *memset(void *, int, unsigned long);
 #include "sysdolphin/baselib/memory.h"
 
 /* Under the unit's -inline deferred the functions are generated last

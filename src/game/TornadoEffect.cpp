@@ -1,4 +1,6 @@
+#include "game/types/Matrix44.h"
 #include "game/GameIds.h"
+#include "game/PhysicsCollisionPrivate.h"
 /* The kart's visual controller (TornadoEffect): wheel and tire effects, the
  * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
  *
@@ -30,15 +32,11 @@ struct clNormal3D;
 #include "game/StrPcbDevice.h"
 typedef struct TornadoEffect TornadoEffect;
 
-typedef union { float m[4][4]; float f[16]; } TEMtx;
 /* Whether the item being set is the one already shown; the tests on it read
  * it once and keep it, as an enum does. The names are ours. */
 enum ItemVisualChange { ITEM_VISUAL_CHANGED, ITEM_VISUAL_SAME };
 
 /* Callers stand in front of their callees in this file. */
-extern "C" void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out);
-extern "C" void TornadoEffect_SetScale(struct TornadoEffect *e, unsigned char now, float x, float y, float z);
-extern "C" void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
 void TornadoEffect_RenderCallback(void *e);
 
 /* clDrawManager::AddSorted and clNormal3D::GetJObjRotationY under their C
@@ -72,10 +70,8 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
 }
 
 /* libm's double cos and sin; the unit takes no math header */
-extern "C" double cos(double x);
-extern "C" double sin(double x);
 
-static inline void TE_MtxIdentity(TEMtx *a)
+static inline void TE_MtxIdentity(Matrix44 *a)
 {
     int i;
     int j;
@@ -88,10 +84,10 @@ static inline void TE_MtxIdentity(TEMtx *a)
 }
 
 /* a = a * b, worked out in `product` first. */
-static inline void TE_MtxMul(TEMtx *a, const TEMtx *b, float *product)
+static inline void TE_MtxMul(Matrix44 *a, const Matrix44 *b, float *product)
 {
     float *output;
-    const float *right = b->f;
+    const float *right = b->v;
     int n;
     int i;
     int j;
@@ -109,11 +105,11 @@ static inline void TE_MtxMul(TEMtx *a, const TEMtx *b, float *product)
         n += 4;
     }
     for (i = 0; i < 16; ++i) {
-        a->f[i] = product[i];
+        a->v[i] = product[i];
     }
 }
 
-static inline void TE_MtxRotationZ(TEMtx *a, float angle)
+static inline void TE_MtxRotationZ(Matrix44 *a, float angle)
 {
     float c;
     float s;
@@ -234,7 +230,6 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     }
 }
 
-extern "C" struct DrawEffect *DrawEffect_SetTarget(struct DrawEffect *self, int value); /* +0xCC: the owning driver */
 
 /* 0x80058DDC size:0xC */
 void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
@@ -556,13 +551,13 @@ void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned cha
 /* 0x80057A8C: the kart's model matrix: scale, lean, then the position. GC/2.6
  * gives the const effect parameter its own alias set, allowing the three scale
  * loads to run between the identity stores. */
-extern "C" void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
+extern "C" void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const Matrix44 *src, Matrix44 *out)
 {
     ItemEffectBus *st;
     float x, y, z;
-    TEMtx a;
+    Matrix44 a;
     float t1[16];
-    TEMtx r;
+    Matrix44 r;
     int k;
     float ang;
     float t3[16];
@@ -583,7 +578,7 @@ extern "C" void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const 
     a = r;
     TE_MtxMul(&a, out, t3);
     for (k = 0; k < 16; k++) {
-        out->f[k] = a.f[k];
+        out->v[k] = a.v[k];
     }
 
     if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {

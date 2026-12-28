@@ -12,6 +12,7 @@
  */
 
 #include "game/miyazakishare/DListUtil.h"
+#include "game/mapobject/mapobject.h"
 #include "game/types/Vec.h"
 
 #include "game/types/MarkerPath.h"
@@ -46,7 +47,6 @@ extern "C" {
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
 #include "game/types/mtx_fns.h"
-extern double atan2(double, double);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
 }

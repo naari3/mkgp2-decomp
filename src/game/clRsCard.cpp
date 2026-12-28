@@ -166,7 +166,6 @@ static inline int IsAsciiKeyboard() {
 
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
-extern "C" unsigned char card_is_ejected();
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 #include "game/types/clMnCardT01.h"

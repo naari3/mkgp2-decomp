@@ -93,6 +93,8 @@ Rules found on the way (GC/1.3.2):
 
 ### Second class: clMenuInput (4 minutes, 2 compiles)
 
+(12-28: the file is the end of CardCreate_Page.cpp and is joined to it; what
+follows describes it while it stood alone.)
 `src/game/clMenuInput.cpp` replaces four one-function units and the first
 function of a fifth. Differences from clScreenEffect:
 

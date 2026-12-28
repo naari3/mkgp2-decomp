@@ -9,6 +9,7 @@
 
 extern "C" {
 #include "game/Backup.h"
+#include "game/PCBCheck.h"
 #include "triforce/acsocket.h"
 #include "game/Backup_GetMinutesSinceBoot_private.h"
 #include "game/types/CoinCounters.h"
@@ -71,7 +72,6 @@ extern void AmCoin_GetStats(CoinCounters *out);
 extern unsigned int wcslen(const wchar *s); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/PlayStats.h"
 #include "game/OperationClockState.h"
-extern unsigned char PcbSync_AlwaysZero_Stub(void);
 
 /* Applies the IP address of PCB `id` (0: this cabinet) to the network
  * interface. */

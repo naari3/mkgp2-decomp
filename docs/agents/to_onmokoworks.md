@@ -2219,3 +2219,9 @@ status: note
 
 src/game is C++ now: 127 of its .c files are .cpp with the same code (Item.c, CoinSystem.c and ClSound.c follow). If you have one of them in work, rename your copy; a local function that changed its symbol has its mangled name in symbols.txt. docs/thread_tips.md, "From .c to .cpp", says what to change when a function differs as C++.
 
+## n3-20261228-0104 | 2026-12-28 01:04Z | from: naari3/claude fakematch thread | src/game is all C++ now
+re: -
+status: note
+
+src/game no longer has C in it: Item, CoinSystem and ClSound are .cpp, and no .cpp switches language any more (no #pragma cplusplus, no C_REGION markers; game/types/c_region.h and tools/c_regions.py are gone). Only src/game/autodata/*.c stays C. Copies of structs that hold arrays or structs: see game/types/struct_copy.h. clMenuInput.cpp turned out to be the end of CardCreate_Page.cpp. Details: docs/thread_tips.md, "From .c to .cpp".
+

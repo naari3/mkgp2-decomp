@@ -77,9 +77,7 @@ clTPLLoad::~clTPLLoad() {
     }
 }
 
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
+extern "C" {
 #include "game/types/NamCamTexture.h"
 
 void NamCamTexture_ctor(void *self_) {
@@ -102,8 +100,7 @@ void NamCamTexture_Restore(void *self_) {
         GXSetCullMode(s->gx.cullMode);
     }
 }
-C_REGION_END
-#pragma cplusplus reset
+}
 
 /* Overlay projection and camera setup (OverlayView_Setup).
  * Owns the view rectangle, rotation and matrix .bss pool at

@@ -1,6 +1,7 @@
 /* clPCGrass (0x8018D068..0x8018D64C): the PC course's grass. -inline deferred:
  * the functions are written in reverse address order. */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/DemoKartScene.h"
 #include "game/JObjTree.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/HSD_JObj.h"
@@ -11,7 +12,6 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
 static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
-extern "C" void __assert(char *, int, char *);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/JObjInline.h"
 extern "C" float Float_Abs(float x) {

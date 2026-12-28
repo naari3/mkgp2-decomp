@@ -25,8 +25,6 @@
 
 extern "C" {
 extern int g_cardMode;
-extern void *teSingleton_clMenuInput_vtable_803FDF28[];
-extern void *clMenuInput_vtable_803FDF40[];
 #include "game/MemoryManager_Alloc.h"
 #include "game/clMnSetting.h"
 #include "game/SpriteHandle.h"
@@ -44,28 +42,7 @@ void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);
 }
 
-/* Builds the clMenuInput by hand: `new clMenuInput` here gets
- * clMnSystem01Battle's constructor inlined into clMnSystem01Battle_Create,
- * which the target calls (docs/open_work.md). */
-static inline void CreateInputState() {
-    InputState *p = (InputState *)Alloc(0x28);
-    if (p != 0) {
-        *(void **)p = teSingleton_clMenuInput_vtable_803FDF28;
-        g_pInputState = p;
-        *(void **)p = clMenuInput_vtable_803FDF40;
-        p->enabled = 0;
-        p->flag5 = 1;
-        p->armed = 1;
-        p->notch = 0;
-        p->idleTimer = 0;
-        p->cooldown = 0;
-        p->dir = INPUT_STEP_NONE;
-        p->held = 0;
-        p->edge = 0;
-        p->buttons = 0;
-        p->prevButtons = 0;
-    }
-}
+static inline void CreateInputState() { new clMenuInput; }
 
 struct clMnSystem : clEzTopInterface, private clCardErrCheck {
     clSceneInterface *task;

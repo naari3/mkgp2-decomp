@@ -1,4 +1,5 @@
 /* acLib reset handling. */
+#include "game/types/struct_copy.h"
 #include "game/acLib_private.h"
 
 extern "C" {
@@ -155,16 +156,11 @@ int g_acLibCoinInputDisabled;
 int g_coinHistoryPos;
 }
 
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 static inline void CopyMediaRequest(struct MediaRequest *dst, const struct MediaRequest *src) {
     dst->state = src->state;
-    dst->params = src->params;
+    STRUCT_COPY(&dst->params, &src->params);
     dst->len = src->len;
 }
-C_REGION_END
-#pragma cplusplus reset
 
 extern "C" int AcLib_Update(void) {
     if (AmSys_IsReady()) {

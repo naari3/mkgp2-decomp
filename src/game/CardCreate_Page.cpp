@@ -2,7 +2,7 @@
 #include "game/StrPcbDevice.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/bitfields.h"
-/* The test mode's pages, .text 0x80066350..0x80073E20: units merged by
+/* The test mode's pages, .text 0x80066350..0x80073F6C: units merged by
  * tools/merge_tus.py, with CardRW_ErrorDisplay (0x80066350) joined in front
  * 12-22: it reads this file's .rodata block and its 1.0f (0x806D2D44) from
  * the same .sdata2 pool, which the file owns (0x806D2C70..0x806D2EA0, all
@@ -14,11 +14,9 @@
 #include "game/types/BackupData.h"
 #include "game/types/PcbLinkSlot.h"
 #include "game/CardRwResult.h"
-#pragma cplusplus off
-#include "game/types/c_region.h"
-C_REGION_BEGIN
+#include "game/CardCreate_Page.h"
+extern "C" {
 #include "game/Sci2CardRW.h"
-#include "game/clMenuInput.h"
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
 /* 8-aligned in the original: probably the first object of a TU. */
@@ -58,12 +56,10 @@ static const char * s_cardCreateCharacterNames[13] = {
     "MAMETCH",
 };
 const char *g_cardCreateItemModeNames[2] = { "Take Standard", "Take All" };
-C_REGION_END
-#pragma cplusplus on
+}
 #include "game/types/NamCamCapture.h"
 #include "game/speed_curves.h"
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 /* The "WINS" figure the card debug page shows for each rank. */
 static int s_cardCreateWins[16] = {
     0, 4, 9, 14, 19, 24, 29, 34,
@@ -845,19 +841,17 @@ CardFlowStep g_renewSteps[16] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
-C_REGION_END
+}
 
 
 /* ==== CardRW_ErrorDisplay (0x80066350) ==== */
-#pragma cplusplus on
 #include "game/clsound/ClSound.h"
 
 extern "C" {
 #include "game/DisplayContext.h"
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned char retry, unsigned char recover);
 }
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 /* The card R/W status line that ten card pages print (defined below,
  * behind the pages; see the mark there). */
@@ -901,10 +895,9 @@ int SwitchTest_Page(TestPage *, int, int);
 int SystemInfo_UI(TestPage *, int, int);
 int UI_PageDispatcher(TestPage *self, int phase);
 
-C_REGION_END
+}
 
 /* ==== SystemInfo_UI (0x80066B74) ==== */
-#pragma cplusplus on
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 extern "C"{
@@ -1194,7 +1187,6 @@ static inline void DestroyImage(void)
 
 
 /* ==== LampTestIndiv_Page (0x800712D8) ==== */
-#pragma cplusplus on
 #include "game/JvsInput.h"
 
 
@@ -1265,6 +1257,7 @@ extern "C"{
 extern unsigned int AmJvs_GetBaseStatus(void);
 
 extern bool g_testModeActive;
+void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWakeup.h declares it with int */
 }
 #include "game/types/DisplayContext.h"
 #include "game/types/Sprite.h"
@@ -1281,6 +1274,24 @@ extern bool g_testModeActive;
  * speaker streams, the day and model names) sit in the pool in front of every
  * code literal, in the order this reversed source parses them, and why the
  * clTestMode base list comes before the jump tables. */
+/* The three entry points of the service menu close the unit's .text. */
+extern "C" void Sci2Card_StartTestReceipt(void)
+{
+    Sci2Card_PrintReceipt_StartFlow(3, 1, 1);
+}
+
+extern "C" void Sci2Card_StartFullReceipt(void)
+{
+    Sci2Card_PrintReceipt_StartFlow(3, 1, 0);
+}
+
+extern "C" struct clJobRunner *OpenFullServiceMenu(void)
+{
+    ServiceMenuOpen_Set(1);
+    SetSyncTarget(SYNC_SERVICE_MENU);
+    return new clTestMode(-1);
+}
+
 clTestMode::clTestMode(int pageId_)
 {
     Sprite *spr;
@@ -1417,8 +1428,7 @@ int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 }
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 
 int GameSetting_Page(TestPage *self, int phase, int startCursor)
@@ -1489,8 +1499,8 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
             }
             if (self->cursor == 7) {
                 CardRwAvailable_Set(self->data->cardRwAvailable);
-                CardRwOff_Set(self->data->cardRw == 0);
-                CameraOff_Set(self->data->camera == 0);
+                CardRwOff_Set(self->data->cardRw == 0 ? 1 : 0);
+                CameraOff_Set(self->data->camera == 0 ? 1 : 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1653,8 +1663,8 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int startCursor)
             }
             if (self->cursor == 8) {
                 CardRwAvailable_Set(self->data->cardRwAvailable);
-                CardRwOff_Set(self->data->cardRw == 0);
-                CameraOff_Set(self->data->camera == 0);
+                CardRwOff_Set(self->data->cardRw == 0 ? 1 : 0);
+                CameraOff_Set(self->data->camera == 0 ? 1 : 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1815,7 +1825,7 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
                     cs->itemButtonBlue = 1;
             }
             if (self->cursor == 6) {
-                CameraOff_Set(self->data->camera == 0);
+                CameraOff_Set(self->data->camera == 0 ? 1 : 0);
                 Backup_PublishShadowCopy_Inline();
                 PcbIdToIpAndModify(0);
                 self->next = TESTPAGE_TOP;
@@ -1883,8 +1893,7 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int startCursor)
     }
     return 1;
 }
-C_REGION_END
-#pragma cplusplus on
+}
 
 
 /* The test pages take the line to open on (startCursor, -1 for the page's
