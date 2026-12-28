@@ -1,7 +1,10 @@
-/* clCSSceneCourceAdj: 0x8015B70C..0x8015BED4.
- * Deferred generation emits the definitions below in reverse source order.
- * Vtable, base list and RTTI are emitted by MWCC from the real scene class.
- */
+/* clCSSceneCourceAdj (0x8015B70C..0x8015BED4, "COURCE" on screen): a debug
+ * scene that shows each course model (g_adjCourseModels) from above with its
+ * course map sprite laid over it at 40 % alpha, for lining the two up: the
+ * model's X and Z and the camera height (X, Y, H on screen) move with the
+ * wheel, button 0x400 picks which one, and 0x2000 held makes steps ten
+ * times larger. Deferred generation emits
+ * the definitions below in reverse source order. */
 
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clSceneInterface.h"

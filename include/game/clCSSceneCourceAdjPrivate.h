@@ -1,6 +1,6 @@
 #ifndef GAME_CLCSSCENECOURCEADJPRIVATE_H
 #define GAME_CLCSSCENECOURCEADJPRIVATE_H
-/* Debug model viewer: select a resource and adjust rotation/camera. */
+/* game/clCSSceneCourceAdj.cpp, the debug course / course map alignment viewer. */
 #include "game/types/clInputInterface.h"
 /* One course of the viewer: its model and scale, and the course map sprite
  * drawn over it (sprite id, scale, angle in degrees). The viewer never reads
