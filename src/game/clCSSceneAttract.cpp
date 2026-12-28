@@ -1117,7 +1117,7 @@ public:
     clNormal3D *AcquireModel(int id);
 };
 
-static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) {
+static TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) {
     if (key >= 12) {
         return 0;
     }
@@ -1427,7 +1427,7 @@ static const int kDemoKartCharas[2] = {6, 0};
 /* the logo quad's width and height */
 static const float kLogoSize[2] = {269.0f, 16.0f};
 
-static inline void RaceDrawLogo(float alpha) {
+static void RaceDrawLogo(float alpha) {
     if (alpha <= 0.0f) {
         return;
     }
