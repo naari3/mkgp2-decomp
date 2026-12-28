@@ -125,12 +125,8 @@ void WanwanItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(work->timers);
 }
 
-/* The steps of the chomp's active state (0 is ITEM_STEP_SETUP), and the sub
- * steps of its run. */
-enum WanwanStep {
-    WANWAN_HELD = 1,
-    WANWAN_RUN = 2
-};
+/* The sub steps of the chomp's run (ITEM_STEP_THROWN; 0 is
+ * ITEM_STEP_SETUP). */
 enum WanwanRunSubStep {
     WANWAN_RUN_STEER = 1,    /* 600 frames, steering between the walls */
     WANWAN_RUN_STRAIGHT = 2, /* 180 frames on its heading */
@@ -167,7 +163,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
         /* fall through */
-    case WANWAN_HELD:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -196,7 +192,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             break;
         }
         break;
-    case WANWAN_RUN:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);

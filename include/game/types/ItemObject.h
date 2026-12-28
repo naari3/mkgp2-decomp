@@ -135,4 +135,12 @@ enum ItemStepPhase {
     ITEM_STEP_RUN = 1
 };
 
+/* The first steps of a held item's active state: in the kart's hand
+ * (until work->launch says thrown or dropped), then let go. Steps after
+ * these are the item's own. */
+enum ItemHeldStep {
+    ITEM_STEP_HELD = 1,
+    ITEM_STEP_THROWN = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

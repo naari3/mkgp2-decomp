@@ -96,10 +96,9 @@ static inline float Dossun_ClampPitch(float p) {
     return p;
 }
 
-/* The steps of the Dossun's (Thwomp's) active state, and their sub steps
+/* The Dossun's (Thwomp's) steps after ITEM_STEP_HELD, and their sub steps
  * (0 is ITEM_STEP_SETUP). */
 enum DossunStep {
-    DOSSUN_HELD = 1,  /* in the kart's hand until thrown */
     DOSSUN_RISE = 2,  /* thrown: homes in while it rises 60 above the ground */
     DOSSUN_STOMP = 3  /* stomps on the spot until its hit registry entry goes */
 };
@@ -123,7 +122,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case DOSSUN_HELD:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->buildMtx = 0;

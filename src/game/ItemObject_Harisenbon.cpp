@@ -200,12 +200,8 @@ void ItemObject_Tick_Harisenbon(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-/* The steps of the harisenbon's active state (0 is ITEM_STEP_SETUP) and of
- * the thrown one; the thrown sub steps keep sub->phase beside them. */
-enum HarisenbonStep {
-    HARISENBON_HELD = 1,
-    HARISENBON_THROWN = 2
-};
+/* The sub steps of the thrown harisenbon (ITEM_STEP_THROWN; 0 is
+ * ITEM_STEP_SETUP), kept beside sub->phase. */
 enum HarisenbonThrownSubStep {
     HARISENBON_HOMING = 1,  /* homes in, lunging once its run-up animation ends */
     HARISENBON_FALL = 2,    /* after 300 frames or a wall: drops and bounces */
@@ -231,7 +227,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case HARISENBON_HELD:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -253,7 +249,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
         }
         break;
-    case HARISENBON_THROWN:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
