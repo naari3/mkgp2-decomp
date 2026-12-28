@@ -1,3 +1,8 @@
+/* The L and M blocks (ITEM_BLOCK_L / ITEM_BLOCK_M, it_l_03_l_block.dat and
+ * it_l_03_m_block.dat), 0x800F2D60..0x800F38F8: held in the hand, thrown
+ * ahead, they home on a kart and bounce off walls; a kart or item hit breaks
+ * them into pieces (ShellPile_Spawn); at the end of their time they fade out,
+ * and one that drops off the course falls on while it fades. */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
@@ -14,9 +19,6 @@
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 
-/* ---- the active block: lifetime, gravity, tether ---- */
-/* Active held/flight/ground state, 0x800F2D60..0x800F33DC.
- */
 #include "game/Item.h"
 #include "game/ItemHitRegistry.h"
 #include "game/ItemAlias.h"
@@ -35,8 +37,6 @@ static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
 extern "C" void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context);
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
-
-/* ---- BlockItem_Shatter and the update ---- */
 
 extern "C" void BlockItem_Update(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
