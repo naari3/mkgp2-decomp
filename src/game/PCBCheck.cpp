@@ -857,6 +857,8 @@ unsigned char BootPCBCheck_Poll(void)
     return 1;
 }
 
+/* The boot link check's screen: "PCB ID : n OK" or "CHECKING..." for
+ * each cabinet and the seconds left. */
 int BootPCBCheck_Display(void)
 {
     int i;
