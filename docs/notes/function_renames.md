@@ -5310,3 +5310,5 @@ PhysicsGroundMatrix), Mtx44f (HitPostureMgr) and DriveMtx (DriveBehavior) are
 | Address | Old | New |
 |---|---|---|
 | 0x801ED798 | AlignToGround__19clEnemyRunInterfaceFP3VecP19PhysicsGroundMatrixf | AlignToGround__19clEnemyRunInterfaceFP3VecP8Matrix44f |
+
+- 2026-12-28 lane 2: `Item_Tick_SwarmCloud` (Item_Explosion.cpp) -> `Item_Tick_SmokeCloud`: the hit form of the smoke screen, mushroom powder and fart items, a smoke cloud.
