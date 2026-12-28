@@ -39,7 +39,7 @@ struct clFlowCard : clFlowProcess {
     CardRead *read;
     CoinWait *coin;
     NameEntry *name;
-    clFlowCardCheck *print;
+    clFlowCardCheck *check;
     int state;
     CardBuy *buy;
     CardEntry *entry;

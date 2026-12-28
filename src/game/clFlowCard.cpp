@@ -429,7 +429,7 @@ template <class T> void ShowLabels(const T *list, int n, int layer) {
 clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
     coin = 0;
     name = 0;
-    print = 0;
+    check = 0;
     state = STATE_READ;
     buy = 0;
     entry = 0;
@@ -451,7 +451,7 @@ clFlowCard::~clFlowCard() {
     delete read;
     delete coin;
     delete name;
-    delete print;
+    delete check;
     delete buy;
     delete entry;
     if (Sci2Card_IsCardInReader() == 1) {
@@ -482,7 +482,7 @@ int clFlowCard::Update() {
                 buy = new CardBuy(0);
                 state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {
-                print = new clFlowCardCheck();
+                check = new clFlowCardCheck();
                 state = STATE_CHECK;
                 sprites->show = 0;
             } else {
@@ -498,7 +498,7 @@ int clFlowCard::Update() {
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_IsCardInReader() == 1) {
-                print = new clFlowCardCheck();
+                check = new clFlowCardCheck();
                 state = STATE_CHECK;
                 sprites->show = 0;
             } else {
@@ -519,7 +519,7 @@ int clFlowCard::Update() {
                 buy = new CardBuy(1);
                 state = STATE_BUY;
             } else if (Sci2Card_IsCardInReader() == 1) {
-                print = new clFlowCardCheck();
+                check = new clFlowCardCheck();
                 state = STATE_CHECK;
                 sprites->show = 0;
             } else {
@@ -550,10 +550,10 @@ int clFlowCard::Update() {
             clRom_PurgeAll();
             state = STATE_CHECK;
             sprites->show = 0;
-            print = new clFlowCardCheck();
+            check = new clFlowCardCheck();
         }
     } else if (state == STATE_CHECK) {
-        if (print->Update() != -1) {
+        if (check->Update() != -1) {
             state = STATE_DONE;
         }
     }
@@ -577,7 +577,7 @@ void clFlowCard::Draw() {
     } else if (state == STATE_NAME) {
         name->Draw();
     } else if (state == STATE_CHECK) {
-        print->Draw();
+        check->Draw();
     } else if (state == STATE_BUY) {
         buy->Draw();
     } else if (state == STATE_ENTRY) {
