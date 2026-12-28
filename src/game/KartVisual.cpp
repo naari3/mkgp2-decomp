@@ -249,7 +249,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     if (r == 0) {
         switch (item) {
         case ITEM_DEKATIBI_TIYA:
-            if (this->mode == 0 && !same) {
+            if (this->isRaceKart == 0 && !same) {
                 this->wheelScaleMode = WHEELSCALE_PULSE;
                 this->wheelScaleStep = 0.1f;
             }
@@ -419,7 +419,7 @@ void KartVisual::ClearItemVisual(int item) {
     }
     if (r != 0) {
         if (r == KARTVIS_HIT) {
-            if (this->mode == 0) {
+            if (this->isRaceKart == 0) {
                 this->wheelScaleMode = WHEELSCALE_NORMAL;
             }
             TriggerWheelScaleAnim(1.0f);
@@ -884,9 +884,9 @@ void KartVisual_RenderCallback(void *e) {
 /* KartVisual::KartVisual @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c::~Vec3c), which gives the exception
  * table its destroy-member actions. */
-KartVisual::KartVisual(unsigned char kind, KartDriver *drv, float x, float y, int character,
+KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y, int character,
                              unsigned char tireEffects, float z) {
-    mode = kind;
+    isRaceKart = raceKart;
     characterId = character;
     tireEffectsEnabled = tireEffects;
     driver = drv;

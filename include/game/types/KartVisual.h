@@ -48,7 +48,7 @@ enum KartWheelScaleMode {
 };
 
 struct KartVisual {
-    unsigned char mode;
+    unsigned char isRaceKart; /* 1 for a race kart (clCarObject), 0 for a demo scene's */
     int characterId;
     unsigned char tireEffectsEnabled;
     KartDriver *driver;       /* 0x0C */
@@ -97,7 +97,7 @@ struct KartVisual {
     int wheelScaleChange;
     int primaryItem;
     int secondaryItem;
-    KartVisual(unsigned char mode, KartDriver *driver, float x, float y, int chara,
+    KartVisual(unsigned char raceKart, KartDriver *driver, float x, float y, int chara,
                   unsigned char tires, float z);
     ~KartVisual();
 
