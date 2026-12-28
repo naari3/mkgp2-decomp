@@ -7,68 +7,68 @@
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_806DA080_Pool {
+typedef struct g_defaultNameMario_Pool {
     char s_000[8];
-} lbl_806DA080_Pool;
+} g_defaultNameMario_Pool;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_806DA088_Pool {
+typedef struct g_defaultNameLuigi_Pool {
     char s_000[8];
-} lbl_806DA088_Pool;
+} g_defaultNameLuigi_Pool;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_806DA090_Pool {
+typedef struct g_defaultNameWario_Pool {
     char s_000[8];
-} lbl_806DA090_Pool;
+} g_defaultNameWario_Pool;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_806DA098_Pool {
+typedef struct g_defaultNamePeach_Pool {
     char s_000[8];
-} lbl_806DA098_Pool;
+} g_defaultNamePeach_Pool;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_806DA0A0_Pool {
+typedef struct g_defaultNameKoopa_Pool {
     char s_000[8];
-} lbl_806DA0A0_Pool;
+} g_defaultNameKoopa_Pool;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_806DA0B0_Pool {
+typedef struct g_defaultNamePac_Pool {
     char s_000[8];
-} lbl_806DA0B0_Pool;
+} g_defaultNamePac_Pool;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
-typedef struct lbl_806DA0B8_Pool {
+typedef struct g_defaultNameRed_Pool {
     char s_000[8];
-} lbl_806DA0B8_Pool;
+} g_defaultNameRed_Pool;
 
 
-const lbl_806DA080_Pool lbl_806DA080 = {
+const g_defaultNameMario_Pool g_defaultNameMario = {
     "まりお"
 };
-const lbl_806DA088_Pool lbl_806DA088 = {
+const g_defaultNameLuigi_Pool g_defaultNameLuigi = {
     "るいじ"
 };
-const lbl_806DA090_Pool lbl_806DA090 = {
+const g_defaultNameWario_Pool g_defaultNameWario = {
     "わりお"
 };
-const lbl_806DA098_Pool lbl_806DA098 = {
+const g_defaultNamePeach_Pool g_defaultNamePeach = {
     "ぴーち"
 };
-const lbl_806DA0A0_Pool lbl_806DA0A0 = {
+const g_defaultNameKoopa_Pool g_defaultNameKoopa = {
     "くっぱ"
 };
 /* Shift-JIS text */
-const char lbl_806DA0A8[8] = "ｄｋ";
-const lbl_806DA0B0_Pool lbl_806DA0B0 = {
+const char g_defaultNameDk[8] = "ｄｋ";
+const g_defaultNamePac_Pool g_defaultNamePac = {
     "ｐａｃ"
 };
-const lbl_806DA0B8_Pool lbl_806DA0B8 = {
+const g_defaultNameRed_Pool g_defaultNameRed = {
     "ｒｅｄ"
 };
 const char g_cardTagVersion[] = "VERSION";

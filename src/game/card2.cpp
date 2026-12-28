@@ -453,37 +453,37 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx);
 #include "game/CoinMilestone.h"
 /* The default player names (.data 0x8049B608); their strings come right
  * before PlayerData::Construct's pool slot. */
-extern char lbl_806DA080[];
-extern char lbl_806DA088[];
-extern char lbl_806DA090[];
-extern char lbl_806DA098[];
-extern char lbl_806DA0A0[];
-extern char lbl_806DA0A8[];
-extern char lbl_806DA0B0[];
-extern char lbl_806DA0B8[];
+extern char g_defaultNameMario[];
+extern char g_defaultNameLuigi[];
+extern char g_defaultNameWario[];
+extern char g_defaultNamePeach[];
+extern char g_defaultNameKoopa[];
+extern char g_defaultNameDk[];
+extern char g_defaultNamePac[];
+extern char g_defaultNameRed[];
 extern const char *g_defaultPlayerNames[13][2] = {
-    lbl_806DA080,
+    g_defaultNameMario,
     "ｍａｒｉｏ",
-    lbl_806DA088,
+    g_defaultNameLuigi,
     "ｌｕｉｇｉ",
-    lbl_806DA090,
+    g_defaultNameWario,
     "ｗａｒｉｏ",
-    lbl_806DA098,
+    g_defaultNamePeach,
     "ｐｅａｃｈ",
-    lbl_806DA0A0,
+    g_defaultNameKoopa,
     "ｋｉｎｇ",
     "きのぴお",
     "ｔｏａｄ",
     "どんきー",
-    lbl_806DA0A8,
+    g_defaultNameDk,
     "よっしー",
     "ｙｏｓｈｉ",
     "ぱっくまん",
-    lbl_806DA0B0,
+    g_defaultNamePac,
     "みずまっく",
     "Ｍｓ．ｐ",
     "あかべい",
-    lbl_806DA0B8,
+    g_defaultNameRed,
     "わるいーじ",
     "ｗａｌｕ",
     "まめっち",
