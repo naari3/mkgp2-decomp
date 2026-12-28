@@ -58,7 +58,7 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
             for (i = 0; i < 0x80; i++) {
                 RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
                 if (slot != 0 &&
-                    (slot->type == 0 || (unsigned int)(slot->type - 1) <= 2 || slot->type == 6)) {
+                    (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {
                     float m[4][4];
                     Vec pos;
                     float yaw;

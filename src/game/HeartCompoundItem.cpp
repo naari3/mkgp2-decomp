@@ -62,7 +62,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         }
         for (i = 0; i < 0x80; i++) {
             slot = GetRaceContextPtr()->GetIfAlive(i);
-            if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+            if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
                 kart = slot->ownerKart;
                 if (sub->driver != kart && kart->GetCurrentItemId() != -1) {
                     int j;
@@ -81,7 +81,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[1] == 0) {
             for (i = 0; i < 0x80; i++) {
                 slot = GetRaceContextPtr()->GetIfAlive(i);
-                if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
+                if (slot != 0 && ((unsigned int)slot->type <= RACESLOT_KART_LAST || slot->type == RACESLOT_CPU_KART)) {
                     KartDriver *other = slot->ownerKart;
 
                     if (sub->driver != other && other->GetCurrentItemId() != -1) {
