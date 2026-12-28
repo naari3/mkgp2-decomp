@@ -213,7 +213,6 @@ static MidRaceTrigger g_voiceMidRaceTriggers[5][2] = {
  * a file-scope constant: the target places it ahead of every float constant
  * of the file). */
 typedef struct VoiceList3 { short v[3]; } VoiceList3;
-static const VoiceList3 kBehindPhrases = { VOICE_LIVE_Z256, VOICE_LIVE_Z257, VOICE_LIVE_Z258 };
 VoiceClip g_voiceClipTable[642] = {
     { 0, { 0, 0, 0 }, 1.42f, "live_A01.dsp" },
     { 0, { 0, 0, 0 }, 1.46f, "live_A02.dsp" },
@@ -2656,7 +2655,7 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
     if (g_goalFanfareTriggered) {
         return 1;
     }
-    if (target->itemBus->mask & 0x0080000000000000ULL) {
+    if (target->itemBus->mask & ITEMFX_UNHITTABLE) {
         g_voiceCallState = VOICECALL_NONE;
         return 1;
     }
@@ -4715,7 +4714,7 @@ void RaceVoice_TickReactionCalls(void) {
             }
         } break;
         default: {
-            VoiceList3 backList = kBehindPhrases;
+            VoiceList3 backList = { VOICE_LIVE_Z256, VOICE_LIVE_Z257, VOICE_LIVE_Z258 };
             int i;
             for (i = 0; i < 3; i++) {
                 short voice;
@@ -5179,10 +5178,10 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(other->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(other->itemBus, ITEMFX_REIKONKA)) {
         return -1.0f;
     }
-    if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
         return -1.0f;
     }
     m = self->GetKartRootMtx();
@@ -5226,10 +5225,10 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     if (self == other) {
         return -1.0f;
     }
-    if (ItemEffectBus_HasFlag(other->itemBus, 0x80)) {
+    if (ItemEffectBus_HasFlag(other->itemBus, ITEMFX_REIKONKA)) {
         return -1.0f;
     }
-    if ((other->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
         return -1.0f;
     }
     m = self->GetKartRootMtx();

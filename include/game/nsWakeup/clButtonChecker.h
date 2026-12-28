@@ -2,12 +2,12 @@
 #define GAME_NSWAKEUP_CLBUTTONCHECKER_H
 extern "C" {
 CardTextLine g_buttonCheckerLines[3][2] = {
-    { { 212.0f, 256.0f, (const char *)kMsgCallAttendantJa, 1, 255, 255, 255, 255 },
-      { 119.0f, 240.0f, (const char *)kMsgCallAttendant, 1, 255, 255, 255, 255 } },
-    { { 160.0f, 300.0f, (const char *)kMsgItemButtonErrorJa, 1, 255, 255, 255, 255 },
-      { 204.0f, 300.0f, (const char *)kMsgItemButtonError, 1, 255, 255, 255, 255 } },
-    { { 130.0f, 300.0f, (const char *)kMsgVsCancelButtonErrorJa, 1, 255, 255, 255, 255 },
-      { 140.0f, 300.0f, (const char *)kMsgVsCancelButtonError, 1, 255, 255, 255, 255 } }
+    { { 212.0f, 256.0f, "係員を呼んでください", 1, 255, 255, 255, 255 },
+      { 119.0f, 240.0f, "Please call an attendant", 1, 255, 255, 255, 255 } },
+    { { 160.0f, 300.0f, "アイテムボタンに異常があります", 1, 255, 255, 255, 255 },
+      { 204.0f, 300.0f, "Item button Error", 1, 255, 255, 255, 255 } },
+    { { 130.0f, 300.0f, "対戦キャンセルボタンに異常があります", 1, 255, 255, 255, 255 },
+      { 140.0f, 300.0f, "Versus Cancel button Error", 1, 255, 255, 255, 255 } }
 };
 }
 namespace nsWakeup {
@@ -23,35 +23,30 @@ struct clButtonChecker : clInterface {
 }
 inline nsWakeup::clButtonChecker::~clButtonChecker() {}
 inline void nsWakeup::clButtonChecker::Init() {
-    WaitInputObject *self=this;
-
-    self->polling=1; self->bluePressed=0; self->redPressed=0; self->delay=60;
+    polling=1; bluePressed=0; redPressed=0; delay=60;
 }
 inline int nsWakeup::clButtonChecker::Tick() {
-    WaitInputObject *self=this;
-
-    if (self->delay != 0) { --self->delay; return CHECK_BUSY; }
-    if (self->polling) {
+    if (delay != 0) { --delay; return CHECK_BUSY; }
+    if (polling) {
         clInputInterface *input = GetInputManager()->GetPlayer(0);
-        if (g_backupData.itemButtonBlue && input->IsHeld(0x2000)==1) self->bluePressed=1;
-        if (g_backupData.itemButtonRed && input->IsHeld(0x400)==1) self->redPressed=1;
-        self->polling=0;
+        if (g_backupData.itemButtonBlue && input->IsHeld(0x2000)==1) bluePressed=1;
+        if (g_backupData.itemButtonRed && input->IsHeld(0x400)==1) redPressed=1;
+        polling=0;
     }
-    if (self->bluePressed) return CHECK_ERROR;
-    return (self->redPressed != 0) + 2;
+    if (bluePressed) return CHECK_ERROR;
+    if (redPressed) return CHECK_ERROR;
+    return CHECK_OK;
 }
 inline void nsWakeup::clButtonChecker::After() {
 }
 inline void nsWakeup::clButtonChecker::Draw() {
-    WaitInputObject *self=this;
-
-    if (self->bluePressed) {
-        CardDrawWait(0x0);
-        CardDrawWait(0x40);
-    } else if (self->redPressed) {
-        CardDrawWait(0x0);
-        CardDrawWait(0x80);
+    if (bluePressed) {
+        DrawButtonLine(0);
+        DrawButtonLine(1);
+    } else if (redPressed) {
+        DrawButtonLine(0);
+        DrawButtonLine(2);
     }
 }
-extern "C" inline clInterface *clButtonChecker_New() { return new WaitInputObject; }
+extern "C" inline clInterface *clButtonChecker_New() { return new clButtonChecker; }
 #endif

@@ -834,7 +834,7 @@ game/clGameRuleSelector.cpp:
 
 game/ItemRes_LookupDatPathByKey.cpp:
 	.text       start:0x800A58A0 end:0x800A59F0
-	.rodata     start:0x80322200 end:0x80324B10
+	.rodata     start:0x80322200 end:0x80324B0C
 
 game/SpecialFaceTables.cpp:
 	.rodata     start:0x80324B10 end:0x80324B98
@@ -1173,7 +1173,7 @@ game/BananaTriple.cpp:
 	extab       start:0x8000B5A4 end:0x8000B5C4
 	extabindex  start:0x80023D8C end:0x80023DBC
 	.text       start:0x800E8818 end:0x800E9E94
-	.rodata     start:0x8032EFF0 end:0x8032F544
+	.rodata     start:0x8032EFF0 end:0x8032F440
 	.data       start:0x804211B0 end:0x80421598
 	.sdata      start:0x806CF3C0 end:0x806CF3C8
 	.sdata2     start:0x806D5D90 end:0x806D5DE0
@@ -1182,6 +1182,7 @@ game/TaruItem.cpp:
 	extab       start:0x8000B5C4 end:0x8000B5DC
 	extabindex  start:0x80023DBC end:0x80023DE0
 	.text       start:0x800E9E94 end:0x800EADB4
+	.rodata     start:0x8032F440 end:0x8032F480
 	.data       start:0x80421598 end:0x804215C0
 	.sdata2     start:0x806D5DE0 end:0x806D5E28
 
@@ -1189,6 +1190,7 @@ game/EggItem.cpp:
 	extab       start:0x8000B5DC end:0x8000B5F4
 	extabindex  start:0x80023DE0 end:0x80023E04
 	.text       start:0x800EADB4 end:0x800EBC00
+	.rodata     start:0x8032F480 end:0x8032F4AE
 	.data       start:0x804215C0 end:0x804215E8
 	.sdata2     start:0x806D5E28 end:0x806D5E78
 
@@ -1196,6 +1198,7 @@ game/TaraiItem.cpp:
 	extab       start:0x8000B5F4 end:0x8000B60C
 	extabindex  start:0x80023E04 end:0x80023E28
 	.text       start:0x800EBC00 end:0x800ED010
+	.rodata     start:0x8032F4B0 end:0x8032F4F4
 	.data       start:0x804215E8 end:0x80421610
 	.sdata2     start:0x806D5E78 end:0x806D5ED0
 
@@ -1210,6 +1213,7 @@ game/ItemObject_OnchiSpeaker.cpp:
 	extab       start:0x8000B624 end:0x8000B644
 	extabindex  start:0x80023E4C end:0x80023E7C
 	.text       start:0x800EE120 end:0x800EF2DC
+	.rodata     start:0x8032F4F8 end:0x8032F518
 	.data       start:0x80421638 end:0x80421688
 	.sdata2     start:0x806D5F18 end:0x806D5F70
 
@@ -1224,6 +1228,7 @@ game/ItemObject_Enraku.cpp:
 	extab       start:0x8000B654 end:0x8000B664
 	extabindex  start:0x80023E94 end:0x80023EAC
 	.text       start:0x800F091C end:0x800F17F4
+	.rodata     start:0x8032F518 end:0x8032F544
 	.data       start:0x804216B0 end:0x804216D8
 	.sdata2     start:0x806D5FE0 end:0x806D6010
 
@@ -1368,7 +1373,7 @@ game/Item_WaraiBukuro.cpp:
 	extab       start:0x8000B814 end:0x8000B834
 	extabindex  start:0x80024134 end:0x80024164
 	.text       start:0x801046C4 end:0x80105CC4
-	.rodata     start:0x803311D0 end:0x80331692
+	.rodata     start:0x803311D0 end:0x80331610
 	.data       start:0x80421A28 end:0x80421B08
 	.sdata2     start:0x806D65E0 end:0x806D6650
 
@@ -1383,6 +1388,7 @@ game/Item_RarryX.cpp:
 	extab       start:0x8000B84C end:0x8000B85C
 	extabindex  start:0x80024188 end:0x800241A0
 	.text       start:0x80107040 end:0x80107B00
+	.rodata     start:0x80331610 end:0x80331628
 	.sdata2     start:0x806D66C0 end:0x806D66E0
 
 game/Item_Explosion.cpp:
@@ -1395,6 +1401,7 @@ game/Item_KannsyakuDama.cpp:
 	extab       start:0x8000B874 end:0x8000B88C
 	extabindex  start:0x800241C4 end:0x800241E8
 	.text       start:0x80108484 end:0x801092B0
+	.rodata     start:0x80331628 end:0x80331648
 	.data       start:0x80421B30 end:0x80421BAC
 	.sdata      start:0x806CF3E0 end:0x806CF3E8
 	.sdata2     start:0x806D6718 end:0x806D6748
@@ -1403,6 +1410,7 @@ game/Item_PetitMonster.cpp:
 	extab       start:0x8000B88C end:0x8000B8A4
 	extabindex  start:0x800241E8 end:0x8002420C
 	.text       start:0x801092B0 end:0x8010A384
+	.rodata     start:0x80331648 end:0x80331668
 	.data       start:0x80421BB0 end:0x80421BD8
 	.sdata2     start:0x806D6748 end:0x806D6788
 
@@ -1410,6 +1418,7 @@ game/Item_BossGaraga.cpp:
 	extab       start:0x8000B8A4 end:0x8000B8C4
 	extabindex  start:0x8002420C end:0x8002423C
 	.text       start:0x8010A384 end:0x8010B664
+	.rodata     start:0x80331668 end:0x80331680
 	.data       start:0x80421BD8 end:0x80421C28
 	.sdata2     start:0x806D6788 end:0x806D67E0
 
@@ -1417,6 +1426,7 @@ game/Item_Tick_Killer2Shot.cpp:
 	extab       start:0x8000B8C4 end:0x8000B8D4
 	extabindex  start:0x8002423C end:0x80024254
 	.text       start:0x8010B664 end:0x8010BEE0
+	.rodata     start:0x80331680 end:0x80331692
 	.data       start:0x80421C28 end:0x80421C50
 	.sdata2     start:0x806D67E0 end:0x806D6800
 

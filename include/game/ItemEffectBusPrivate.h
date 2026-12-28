@@ -19,8 +19,8 @@ struct ItemEffectBus {
     float position[3];
     float bonkPosition[3];
     float timer48;
-    int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while flag 0x08000000_00000000 is set (TornadoEffect) */
-    int tornadoCooldown;
+    int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while ITEMFX_KIN_STUCK is set (TornadoEffect) */
+    int struckFrames;
     ItemEffectBus(struct KartDriver *driver);
     /* Copied by value where the face effects test the hit bits
      * (*kart->itemBus). The copy the compiler would make has the same
@@ -44,7 +44,7 @@ struct ItemEffectBus {
         bonkPosition[2] = o.bonkPosition[2];
         timer48 = o.timer48;
         heldItemType = o.heldItemType;
-        tornadoCooldown = o.tornadoCooldown;
+        struckFrames = o.struckFrames;
     }
     ~ItemEffectBus();
 
@@ -53,11 +53,11 @@ struct ItemEffectBus {
     void RegisterBonkPosition(float x, float y, float z);
     void ApplyItemEventClear(unsigned int event);
     void ApplyItemEventSet(unsigned int event, int mode);
-    int ArmTornadoAndQuery(int id);
+    int MarkItemStruck(int id);
     void ApplyItemConfirm(int item);
     void ClearMask(unsigned long long mask);
     void OrMask(unsigned long long mask);
-    void TickTornadoCooldown();
+    void TickStruckFrames();
     void SnapshotAndClearSpawnFlags();
     void SnapshotAndFullReset();
 };

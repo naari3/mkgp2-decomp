@@ -110,7 +110,7 @@ int clCGameDemoPC::Update() {
     if (190.0f == time) {
         tornado->ResumeTireEffect(1.0f);
     }
-    driver->itemBus->TickTornadoCooldown();
+    driver->itemBus->TickStruckFrames();
     Vec eye;
     Vec target;
     scene->GetEyePosition(&eye);

@@ -29,7 +29,6 @@
 #include "game/types/SpriteSlot.h"
 #include "game/types/math_fns.h"
 #include "game/DrawEffectItemFx.h"
-#include "game/BananaTriple.h"
 #include "game/ItemAlias.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
@@ -127,7 +126,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         } else if (state->timers[2] == 0) {
             smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KlaxonNote_Tick);
             if (smoke) {
-                JointByName_GetWorldPosition(&smoke->pos, &item->sprite, g_onchiSpeakerJointName);
+                JointByName_GetWorldPosition(&smoke->pos, &item->sprite, "item_speaker2_joint");
                 smoke->work.driver = state->target;
             }
             state->timers[2] = 10;
@@ -140,7 +139,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         state->u18.angle = BuildOrientationFromYaw(0.034906577f + state->u18.angle);
         Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
         Mtx44_GetTranslation_ColMajor(&root, m);
-        Vec local = g_onchiSpeakerKartOffset;
+        Vec local = { 0.0f, 20.0f, 15.0f };
         Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->u18.angle));
         Mtx44_TransformVec3(&local, m, local);
         yaw = Vec3_HorizontalYawTo(&item->position, &root);
@@ -153,7 +152,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
                 state->timers[0] = 0;
             }
-            if (input->mask & ITEMFX_TORNADO) {
+            if (input->mask & ITEMFX_ITEM_STRUCK) {
                 DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }

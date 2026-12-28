@@ -6,9 +6,8 @@
  * like the literals they replace. Each bit is named after what sets it:
  * ItemEffectBus::ApplyItemEventSet (hit by an item), ApplyItemConfirm (the
  * kart's own item) or the code named in the comment. Bits not listed have
- * no known meaning yet: 0x1, 0x4, 0x4000, 0x8000, 0x08000000 (item 0x53),
- * 0x02_00000000 (item 0x67), 0x100_00000000 (the star items, with
- * ITEMFX_SHIELD and ITEMFX_INVINCIBLE) and 0x800_00000000 (item 0x9E). */
+ * no known meaning yet: 0x1, 0x4, 0x4000, 0x8000 and 0x100_00000000 (the
+ * star items, with ITEMFX_SHIELD and ITEMFX_INVINCIBLE). */
 typedef unsigned long long ItemEffectMask;
 
 static const ItemEffectMask ITEMFX_TERESA          = 0x0000000000000002ULL;
@@ -23,7 +22,7 @@ static const ItemEffectMask ITEMFX_HANSYA_SHIELD   = 0x0000000000000400ULL;
 static const ItemEffectMask ITEMFX_ENRAKU          = 0x0000000000000800ULL;  /* also item 0x65 */
 static const ItemEffectMask ITEMFX_KLAXON_USE      = 0x0000000000001000ULL;
 static const ItemEffectMask ITEMFX_KLAXON_HIT      = 0x0000000000002000ULL;
-static const ItemEffectMask ITEMFX_TORNADO         = 0x0000000000010000ULL;
+static const ItemEffectMask ITEMFX_ITEM_STRUCK     = 0x0000000000010000ULL;  /* an item reached the kart: ItemEffectBus::MarkItemStruck sets it, TickStruckFrames clears it a frame later */
 static const ItemEffectMask ITEMFX_DENGEKI_STICK   = 0x0000000000020000ULL;
 static const ItemEffectMask ITEMFX_OIL             = 0x0000000000040000ULL;  /* nebaneba oil */
 static const ItemEffectMask ITEMFX_FIRE            = 0x0000000000080000ULL;
@@ -34,11 +33,13 @@ static const ItemEffectMask ITEMFX_JUMP_FUUIN      = 0x0000000000800000ULL;
 static const ItemEffectMask ITEMFX_ONCHI_USE       = 0x0000000001000000ULL;
 static const ItemEffectMask ITEMFX_ONCHI_HIT       = 0x0000000002000000ULL;
 static const ItemEffectMask ITEMFX_HIGH_BEAM       = 0x0000000004000000ULL;
+static const ItemEffectMask ITEMFX_HIGH_BEAM_HIT   = 0x0000000008000000ULL;
 static const ItemEffectMask ITEMFX_HEAVY_KINOKO    = 0x0000000010000000ULL;
 static const ItemEffectMask ITEMFX_INVINCIBLE      = 0x0000000020000000ULL;  /* the star items */
 static const ItemEffectMask ITEMFX_ITEM_FUUIN      = 0x0000000040000000ULL;
 static const ItemEffectMask ITEMFX_RANK_LOST       = 0x0000000080000000ULL;  /* car.cpp: the kart fell back a place this frame */
 static const ItemEffectMask ITEMFX_BONK            = 0x0000000100000000ULL;  /* RegisterBonkPosition */
+static const ItemEffectMask ITEMFX_ONARA          = 0x0000000200000000ULL;  /* the onara cloud: KartFx_KartTintTick tints the kart green */
 static const ItemEffectMask ITEMFX_BOSS_GARAGA     = 0x0000000400000000ULL;
 static const ItemEffectMask ITEMFX_RAKUGAKI        = 0x0000000800000000ULL;
 static const ItemEffectMask ITEMFX_HANAKUSO        = 0x0000001000000000ULL;
@@ -47,6 +48,7 @@ static const ItemEffectMask ITEMFX_BIKUURI_BALL    = 0x0000004000000000ULL;  /* 
 static const ItemEffectMask ITEMFX_INVISIBLE       = 0x0000008000000000ULL;  /* toumei kinoko, reikonka */
 static const ItemEffectMask ITEMFX_SPIN            = 0x0000020000000000ULL;  /* CarBodyDamage, clEnemyHitPosture */
 static const ItemEffectMask ITEMFX_PUMP            = 0x0000040000000000ULL;
+static const ItemEffectMask ITEMFX_PUMP_HIT        = 0x0000080000000000ULL;
 static const ItemEffectMask ITEMFX_GUNYA_GUMMI     = 0x0000100000000000ULL;
 static const ItemEffectMask ITEMFX_BANANA_TRAIN    = 0x0000200000000000ULL;
 static const ItemEffectMask ITEMFX_MAGNET          = 0x0000400000000000ULL;  /* coins home in from ten times as far; KartFx_KyuusyuuTick draws the rings */

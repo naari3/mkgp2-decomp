@@ -2,27 +2,27 @@
 #define GAME_NSWAKEUP_CLSTEERCHECKER_H
 extern "C" {
 CardTextLine g_steerCheckerLines[5][2] = {
-    { { 232.0f, 300.0f, (const char *)kMsgProgramErrorJa, 1, 255, 255, 255, 255 },
-      { 212.0f, 300.0f, (const char *)kMsgProgramError, 1, 255, 255, 255, 255 } },
-    { { 144.0f, 348.0f, (const char *)kMsgDoNotTouchWheelJa, 1, 255, 0, 0, 255 },
-      { 184.0f, 348.0f, (const char *)kMsgDoNotTouchWheel, 1, 255, 0, 0, 255 } },
-    { { 212.0f, 256.0f, (const char *)kMsgCallAttendantJa, 1, 255, 255, 255, 255 },
-      { 119.0f, 240.0f, (const char *)kMsgCallAttendant, 1, 255, 255, 255, 255 } },
-    { { 188.0f, 325.0f, (const char *)kMsgWheelErrorJa, 1, 255, 255, 255, 255 },
-      { 232.0f, 332.0f, (const char *)kMsgWheelError, 1, 255, 255, 255, 255 } },
-    { { 208.0f, 332.0f, (const char *)kMsgJvsIoError, 1, 255, 255, 255, 255 },
-      { 208.0f, 332.0f, (const char *)kMsgJvsIoError, 1, 255, 255, 255, 255 } }
+    { { 232.0f, 300.0f, "予想しない例外", 1, 255, 255, 255, 255 },
+      { 212.0f, 300.0f, "Program error", 1, 255, 255, 255, 255 } },
+    { { 144.0f, 348.0f, "ハンドルに手を触れないでください", 1, 255, 0, 0, 255 },
+      { 184.0f, 348.0f, "Do not touch wheel", 1, 255, 0, 0, 255 } },
+    { { 212.0f, 256.0f, "係員を呼んでください", 1, 255, 255, 255, 255 },
+      { 119.0f, 240.0f, "Please call an attendant", 1, 255, 255, 255, 255 } },
+    { { 188.0f, 325.0f, "ハンドルに異常があります", 1, 255, 255, 255, 255 },
+      { 232.0f, 332.0f, "Wheel error", 1, 255, 255, 255, 255 } },
+    { { 208.0f, 332.0f, "JVS I/O ERROR", 1, 255, 255, 255, 255 },
+      { 208.0f, 332.0f, "JVS I/O ERROR", 1, 255, 255, 255, 255 } }
 };
 }
 extern "C" void StrPcb_DrawErrorScreen(void) {
-    CardDrawWelcome(0x80);
+    DrawSteerLine(2);
     StrPcb *pcb = StrPcb_GetInstance();
     if (!pcb->GetCommErrorFlag()) {
-        CardDrawWelcome(0xC0);
+        DrawSteerLine(3);
         const char *error = pcb->GetErrorCodeString();
         TexMgr_DrawText_Format_Variant2(0, 308.0f, 296.0f, "%c%c%c",
             error[0], error[1], error[2]);
-    } else CardDrawWelcome(0x100);
+    } else DrawSteerLine(4);
     CardDrawFrame();
 }
 namespace nsWakeup {
@@ -30,22 +30,20 @@ struct clSteerChecker : clInterface {
     CardStep step; int result, counter;
     clSteerChecker() : step(__ptmf_null), result(0) {}
     int StepStatus() {
-        WelcomeObject *self=this;
         switch (int status = StrPcb_GetInstance()->TimerTick()) {
         case 0: return CHECK_BUSY;
-        case 1: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); self->result = 0; return CHECK_OK;
-        case 2: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return CHECK_ERROR;
+        case 1: step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); result = 0; return CHECK_OK;
+        case 2: step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); result = 2; return CHECK_ERROR;
         default:
-            DebugPrintf(g_printerExecModeErrorMsg, status);
-            self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 3; return CHECK_ERROR;
+            DebugPrintf("error exec mode %d\n", status);
+            step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); result = 3; return CHECK_ERROR;
         }
     }
     int StepCommCheck() {
-        WelcomeObject *self=this;
         StrPcb *pcb = StrPcb_GetInstance();
         pcb->GetErrorCodeString();
         if (pcb->HasError() == 1 || pcb->GetCommErrorFlag() == 1) {
-            self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return CHECK_ERROR;
+            step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); result = 2; return CHECK_ERROR;
         }
         return CHECK_OK;
     }
@@ -63,49 +61,41 @@ struct clSteerChecker : clInterface {
 }
 inline nsWakeup::clSteerChecker::~clSteerChecker() {}
 inline unsigned char nsWakeup::clSteerChecker::Ready() {
-    WelcomeObject *self=this;
-
-    if (self->result == 2 || self->result == 3) return 1;
+    if (result == 2 || result == 3) return 1;
     return 0;
 }
 inline void nsWakeup::clSteerChecker::Init() {
-    WelcomeObject *self=this;
-
-    self->state = 1; self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepStatus);
-    self->result = 1; self->counter = 0;
+    state = 1; step = PMF_OF_AS(CardStep, &clSteerChecker::StepStatus);
+    result = 1; counter = 0;
     StrPcb_GetInstance()->BeginTimedNeutral();
 }
 inline int nsWakeup::clSteerChecker::Tick() {
-    WelcomeObject *self=this;
-
-    ++self->counter;
-    return PMF_CALL(self, self->step)();
+    ++counter;
+    return PMF_CALL(this, step)();
 }
 inline void nsWakeup::clSteerChecker::After() {
 }
 inline void nsWakeup::clSteerChecker::Draw() {
-    WelcomeObject *self=this;
-
-    switch (self->result) {
+    switch (result) {
     case 1:
-        if ((self->counter & 31) < 24) CardDrawWelcome(0x40);
+        if ((counter & 31) < 24) DrawSteerLine(1);
         break;
     case 2:
-        CardDrawWelcome(0x80);
+        DrawSteerLine(2);
         {
             StrPcb *pcb = StrPcb_GetInstance();
             if (!pcb->GetCommErrorFlag()) {
-                CardDrawWelcome(0xC0);
+                DrawSteerLine(3);
                 const char *error = pcb->GetErrorCodeString();
                 TexMgr_DrawText_Format_Variant2(0,308.0f,296.0f,"%c%c%c",
                     error[0],error[1],error[2]);
-            } else CardDrawWelcome(0x100);
+            } else DrawSteerLine(4);
             CardDrawFrame();
         }
         break;
-    case 3: CardDrawWelcome(0); break;
+    case 3: DrawSteerLine(0); break;
     }
-    if (self->result != 1) {
+    if (result != 1) {
         ResCtrl rc;
         rc.mode=2;
         rc.width=540.0f; rc.height=380.0f;
@@ -114,5 +104,5 @@ inline void nsWakeup::clSteerChecker::Draw() {
         rc.DrawOnce(7);
     }
 }
-extern "C" inline clInterface *clSteerChecker_New() { return new WelcomeObject; }
+extern "C" inline clInterface *clSteerChecker_New() { return new clSteerChecker; }
 #endif

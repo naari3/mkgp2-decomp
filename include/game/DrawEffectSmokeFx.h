@@ -22,7 +22,7 @@ struct Mtx34;
 extern "C" {
 
 void Effect_OilPool_Tick(DrawEffect *self);
-void EffectVfx7F_PulseFan_Tick(DrawEffect *self);
+void Effect_Kira2_Tick(DrawEffect *self);
 void Effect_PeachFeather_Tick(DrawEffect *self);
 void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_SurpriseBall_Update(DrawEffect *self);

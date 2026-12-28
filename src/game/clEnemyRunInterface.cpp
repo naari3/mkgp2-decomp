@@ -307,9 +307,9 @@ void clEnemyRunInterface::GroundedMovement() {
 
     if (wanderTimer>0) --wanderTimer;
     else {
-        int lateral=owner->rank;
+        int rank=owner->rank;
         float random=PseudoRandom_Next();
-        float magnitude = LateralOffset_GetMagnitude(lateral);
+        float magnitude = LateralOffset_GetMagnitude(rank);
         lateralWander = magnitude * random;
         wanderTimer=PseudoRandom_NextIndex()%120+160;
     }
@@ -326,14 +326,14 @@ void clEnemyRunInterface::GroundedMovement() {
         break;
     case -1: default:
         if (avoidanceTimer<=0) {
-            int lateral;
+            int rank;
             AIPairRecord *pair=&g_aiPairRecords[kartId];
             float magnitude=1.0f;
             if (pair->nearestKart>=0) {
-                lateral=owner->rank;
+                rank=owner->rank;
                 float distance=MathInline_sqrtf(pair->distanceSquared);
                 int driver=RaceSlot_GetDriverId(pair->nearestKart);
-                int pattern=RivalAvoidance_CalcPattern(lateral,driver,distance);
+                int pattern=RivalAvoidance_CalcPattern(rank,driver,distance);
                 if (pattern>=0) {
                     avoidanceMode=RivalPattern_GetAvoidMode(pattern);
                     avoidanceTimer=RivalPattern_GetAvoidTimer(pattern);
@@ -556,7 +556,7 @@ void clEnemyRunInterface::GroundedMovement() {
     float steering=heading;
     if (avoidanceEnabled) {
         AIPairRecord *pair=g_aiPairRecords+kartId;
-        if (pair->avoidState!=2) steering=heading+CalcRivalAvoidance();
+        if (pair->paceState!=AI_PACE_HOLD_BACK) steering=heading+CalcRivalAvoidance();
     }
     if (cooldown<=0) steering+=CalcSteering(steering);
     steering+=yawBias;

@@ -31,47 +31,47 @@ struct KartFxState {
     /* 0x041 */ unsigned char pad_041[0x3];
     /* 0x044 */ float strength;    /* ring burst */
     /* 0x048 */ float sparkAccum;  /* drift spark spawn accumulator */
-    /* 0x04C */ DrawEffect *horn;
-    /* 0x050 */ DrawEffect *drift;
+    /* 0x04C */ DrawEffect *spin;
+    /* 0x050 */ DrawEffect *elec;   /* KartFx_ElecTick: dengeki stick or thunder strike */
     /* 0x054 */ unsigned char flashDelay;
     /* 0x055 */ unsigned char flashIndex;
     /* 0x056 */ unsigned char landDelay;
     /* 0x057 */ unsigned char boostPrevious[2];
     /* 0x059 */ unsigned char pad_059[0x3];
-    /* 0x05C */ DrawEffect *streak;
-    /* 0x060 */ DrawEffect *spark;
+    /* 0x05C */ DrawEffect *dizzyStars;
+    /* 0x060 */ DrawEffect *tint;  /* KartFx_KartTintTick: red, green or blue kart tint */
     /* 0x064 */ unsigned char auxDelay;
     /* 0x065 */ unsigned char pad_065[0x3];
-    /* 0x068 */ DrawEffect *wheel;
+    /* 0x068 */ DrawEffect *kakukaku;
     /* 0x06C */ unsigned char wheelPrevious;
     /* 0x06D */ unsigned char wheelDelay;
     /* 0x06E */ unsigned char pad_06E[0x2];
-    /* 0x070 */ DrawEffect *fire;
-    /* 0x074 */ DrawEffect *status;
-    /* 0x078 */ DrawEffect *matrix;
-    /* 0x07C */ DrawEffect *trail;
+    /* 0x070 */ DrawEffect *guruSwirl;
+    /* 0x074 */ DrawEffect *freeze;
+    /* 0x078 */ DrawEffect *itemSeal;
+    /* 0x07C */ DrawEffect *onchiSound;
     /* 0x080 */ unsigned char timer;
     /* 0x081 */ unsigned char previousActive;
     /* 0x082 */ unsigned char mutekiCooldown;
     /* 0x083 */ unsigned char pad_083[0x1];
     /* 0x084 */ DrawEffect *kyuusyuu;
     /* 0x088 */ DrawEffect *effect88;  /* released with the others; no spawner seen yet */
-    /* 0x08C */ DrawEffect *shield;        /* KartFx_ShieldTick variant 0, while item-effect bit 0x40 */
-    /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while bit 0x400 */
+    /* 0x08C */ DrawEffect *shield;        /* KartFx_ShieldTick variant 0, while ITEMFX_SHIELD */
+    /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while ITEMFX_HANSYA_SHIELD */
     /* 0x094 */ unsigned char smokeCooldown;
     /* 0x095 */ unsigned char pad_095[0x3];
     /* 0x098 */ DrawEffect *chain[3][2];
-    /* 0x0B0 */ DrawEffect *flamePair;
+    /* 0x0B0 */ DrawEffect *sideWater;
     /* 0x0B4 */ unsigned char hitCooldown;
     /* 0x0B5 */ unsigned char mushroomCooldown;
     /* 0x0B6 */ unsigned char pad_0B6[0x2];
-    /* 0x0B8 */ DrawEffect *starAura;
+    /* 0x0B8 */ DrawEffect *grassAhead;
     /* 0x0BC */ unsigned char starCooldown;
     /* 0x0BD */ unsigned char driftCooldown;
     /* 0x0BE */ unsigned char driftSide;
     /* 0x0BF */ unsigned char pad_0BF[0x1];
     /* 0x0C0 */ float driftGrowth;
-    /* 0x0C4 */ DrawEffect *chargeTrail;  /* EffectVfx10_KartTrail_Tick while charged */
+    /* 0x0C4 */ DrawEffect *driftGlow;  /* KartFx_DriftGlowTick while charged */
     /* 0x0C8 */ float exhaustGrowth;  /* KartFx_DriftBlurTick strength */
     /* 0x0CC */ unsigned char pad_0CC[0x34];
 };

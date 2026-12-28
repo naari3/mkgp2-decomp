@@ -10,9 +10,9 @@
  * getters. */
 typedef struct RivalPatternEntry {
     KartCond cond;
-    int kart;           /* -1: any */
+    int rank;           /* the kart's race position, -1: any */
     float maxDistance;
-    int group;          /* -1: any */
+    int rivalGroup;     /* 0: the nearest kart is a player, 1: a computer kart, -1: any */
     int avoidMode;
     int avoidTimer;
     float magnitude;

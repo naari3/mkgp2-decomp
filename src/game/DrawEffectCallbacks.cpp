@@ -28,7 +28,7 @@ static inline void TransformVelocity(Vec *v, float m[4][4]) {
 extern void DrawEffect_ShellHit_Update(DrawEffect *effect);
 
 void DrawEffect_KartSmokeRing_Update(DrawEffect *self);
-void DrawEffect_SmokeRingTimed_Update(DrawEffect *self);
+void DrawEffect_WaterRingTimed_Update(DrawEffect *self);
 void DrawEffect_MudOrWaterTier_Update(DrawEffect *self);
 extern "C" void DrawEffect_TrailDot_Spawn(Vec pos, Vec vel, signed char kind, Vec dir);
 
@@ -198,7 +198,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, signed char strength) {
             }
         }
         if (ground == 4) {
-            self = DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
+            self = DrawEffect_SpawnDirect(DrawEffect_WaterRingTimed_Update);
             if (self != 0) {
                 Vec3_Copy(&self->pos, &p);
                 self->pos.y += 1.0f;
@@ -278,7 +278,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
         }
         break;
     case 4:
-        e = DrawEffect_SpawnDirect(DrawEffect_SmokeRingTimed_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_WaterRingTimed_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &p);
             e->pos.y += 1.0f;
@@ -449,11 +449,11 @@ void DrawEffect_MudOrWaterTier_Update(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_SmokeRingTimed_Update (0x800CB0C8): smoke ring (resource
+/* DrawEffect_WaterRingTimed_Update (0x800CB0C8): water ring (resource
  * 0x86) that waits 3 frames, then drifts with its velocity while growing;
  * the fade length (10/20/40 frames) and size depend on the tier in +0x190. */
 
-void DrawEffect_SmokeRingTimed_Update(DrawEffect *self) {
+void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
     case 0:
         switch (self->step) {

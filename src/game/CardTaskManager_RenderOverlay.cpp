@@ -3,111 +3,9 @@
  * the card reader and the camera), with the CHECKING / OK / NG overlay. */
 #include "game/types/nsWakeup.h"
 extern "C" {
-
-/* The messages, in .rodata order (0x80312850..0x80312DEC). */
-extern const char kMsgChecking[12] = "CHECKING...";
 static const char *const g_cardTaskStateNames[6] = {
-    "NG", kMsgChecking, "OK", "Error", "NG", "NG"
+    "NG", "CHECKING...", "OK", "Error", "NG", "NG"
 };
-extern const char kMsgProgramErrorJa[16] = "予想しない例外";
-extern const char kMsgProgramError[] = "Program error";
-extern const char kMsgDoNotTouchWheelJa[36] = "ハンドルに手を触れないでください";
-extern const char kMsgDoNotTouchWheel[] = "Do not touch wheel";
-extern const char kMsgCallAttendantJa[24] = "係員を呼んでください";
-extern const char kMsgCallAttendant[] = "Please call an attendant";
-extern const char kMsgWheelErrorJa[28] = "ハンドルに異常があります";
-extern const char kMsgWheelError[] = "Wheel error";
-extern const char kMsgJvsIoError[] = "JVS I/O ERROR";
-extern const char kMsgItemButtonErrorJa[32] = "アイテムボタンに異常があります";
-extern const char kMsgItemButtonError[] = "Item button Error";
-extern const char kMsgVsCancelButtonErrorJa[40] = "対戦キャンセルボタンに異常があります";
-extern const char kMsgVsCancelButtonError[] = "Versus Cancel button Error";
-extern const char kMsgCardRwOutOfOrderJa[28] = "カードR／Wは使用できません";
-extern const char kMsgCardRwOutOfOrder[] = "Card R/W is out of order";
-extern const char kMsgPressItemOrCancelJa[60] = "アイテムボタンまたは対戦キャンセルボタンを押してください";
-extern const char kMsgPressItemOrCancel[] = "Press Item button or Versus Cancel button";
-extern const char kMsgCardEjectedJa[24] = "カードが払い出されます";
-extern const char kMsgCardEjected[] = "Card will be ejected";
-extern const char kMsgTakeCardJa[24] = "カードをお取りください";
-extern const char kMsgTakeCard[] = "Take card";
-extern const char kMsgCleanCardRwJa[36] = "カードR／Wのクリーニング時期です";
-extern const char kMsgCleanCardRw[] = "Please clean the card R/W";
-extern const char kMsgRunCardRwCleaningJa[44] = "カードR／Wのクリーニングを実行してください";
-extern const char kMsgCleanOnStartJa1[32] = "起動後にカードクリーニングを";
-extern const char kMsgSkipPadded[] = "          Skip";
-extern const char kMsgCleanOnStartJa2[12] = "して下さい";
-extern const char kMsgWhenActivating[] = "when activating";
-extern const char kMsgCleaningNowJa1[24] = "カードクリーニングを";
-extern const char kMsgCardRwWillBeCleaned[] = "Card R/W will be cleaned";
-extern const char kMsgCleaningNowJa2[12] = "実行します";
-extern const char kMsgSkipJa[12] = "スキップ";
-extern const char *const g_printerCheckerTexts[26] = {
-    kMsgCallAttendantJa,
-    kMsgCallAttendant,
-    kMsgCardRwOutOfOrderJa,
-    kMsgCardRwOutOfOrder,
-    kMsgPressItemOrCancelJa,
-    kMsgPressItemOrCancel,
-    kMsgCardEjectedJa,
-    kMsgCardEjected,
-    kMsgTakeCardJa,
-    kMsgTakeCard,
-    kMsgCleanCardRwJa,
-    kMsgCleanCardRw,
-    kMsgRunCardRwCleaningJa,
-    "",
-    kMsgCleanOnStartJa1,
-    kMsgSkipPadded,
-    kMsgCleanOnStartJa2,
-    kMsgCleanCardRw,
-    "",
-    kMsgWhenActivating,
-    kMsgCleaningNowJa1,
-    kMsgCardRwWillBeCleaned,
-    kMsgCleaningNowJa2,
-    "",
-    kMsgSkipJa,
-    "Skip"
-};
-extern const char kMsgCameraErrorJa[24] = "カメラに異常があります";
-extern const char kMsgCameraError[] = "CAMERA ERROR";
-extern const char kMsgCameraDisabledJa[24] = "カメラは使用できません";
-extern const char kMsgCameraDisabled[] = "CAMERA DISABLED";
-extern const char kMsgPressItemOrCancelJa2[56] = "アイテムボタンまたは対戦キャンセルボタンを押して下さい";
-extern const CardTextLine g_cameraCheckerTexts[8] = {
-    { 212.0f, 256.0f, kMsgCallAttendantJa, 1, 255, 255, 255, 255 },
-    { 119.0f, 240.0f, kMsgCallAttendant, 1, 255, 255, 255, 255 },
-    { 240.0f, 300.0f, kMsgCameraErrorJa, 0, 255, 255, 255, 255 },
-    { 260.0f, 300.0f, kMsgCameraError, 0, 255, 255, 255, 255 },
-    { 200.0f, 256.0f, kMsgCameraDisabledJa, 1, 255, 255, 255, 255 },
-    { 200.0f, 256.0f, kMsgCameraDisabled, 1, 255, 255, 255, 255 },
-    { 100.0f, 360.0f, kMsgPressItemOrCancelJa2, 0, 255, 255, 255, 255 },
-    { 132.0f, 360.0f, "Press Item button or Versus Cancel Button", 0, 255, 255, 255, 255 },
-};
-static const char sDeviceCheckTitle[] = "Device Check";
-static const char sGameVersionCode[] = "MK2100-1-NA-MPR0-A36";
-
-}
-extern "C" {
-extern const char g_cameraCheckTimeoutMsg[] = "time out error\n";
-extern const char g_cameraCheckRetryMsg[] = "data recive error. retry %d\n";
-extern const char g_printerFontTransferMsg[] = "trans extend font to card printer\n";
-/* Two pools of printer log lines: the code prints the first line of each
- * by name; the lines after it are kept with their padding. */
-extern const char g_printerJobMsgs[92] =
-    "no used card printer\n\0\0\0"
-    "card printer no exec\n\0\0\0"
-    "transfer time is %f\n\0\0\0\0"
-    "card remain check\n\0";
-extern const char g_printerCheckerMsgs[88] =
-    "wait status\n\0\0\0\0"
-    "setup cleaning\n\0"
-    "cleaning select\n\0\0\0\0"
-    "card eject\n\0"
-    "remain card job end \n\0\0";
-extern const char g_printerCleaningMsg[] = "exec cleaning\n";
-extern const char g_printerCleaningErrorMsg[] = "cleaning error\n";
-extern const char g_printerExecModeErrorMsg[] = "error exec mode %d\n";
 }
 #include "game/types/CardTaskEntry.h"
 #include "game/types/CardTaskManager.h"
@@ -229,8 +127,8 @@ void CardTaskManager::RenderOverlay() {
         }
         TexMgr_DrawText_Format_Variant2(1, 60.0f, 0x3C + i * 0x26, "%s", desc);
         TexMgr_DrawText_Format_Variant2(1, 250.0f, 0x3C + i * 0x26, "%s", name);
-        TexMgr_DrawText_Format_Variant2(1, 32.0f, 32.0f, sDeviceCheckTitle);
-        TexMgr_DrawText_Format_Variant2(1, 32.0f, 444.0f, sGameVersionCode);
+        TexMgr_DrawText_Format_Variant2(1, 32.0f, 32.0f, "Device Check");
+        TexMgr_DrawText_Format_Variant2(1, 32.0f, 444.0f, "MK2100-1-NA-MPR0-A36");
         if (i == this->current) {
             t->Draw();
         }

@@ -60,9 +60,6 @@ static const DebrisSpawn sDebrisSpawn[4] = {
     {10, {68.5f, -55.0f, 72.0f}},
     {9, {-70.5f, -55.0f, 70.5f}},
 };
-static const char sDebrisModel[0x18] = "KP_challenge_ashi.dat";
-static const char sDebrisGroupJoint[0x1C] = "KP_castle_hontai%02d_joint";
-static const char sDebrisItemJoint[0x24] = "KP_castle_hahen_%02d_%02d_joint";
 
 #include "game/JObjInline.h"
 
@@ -178,15 +175,15 @@ CastleDebris::CastleDebris() {
     int i;
     char name[0x100];
 
-    model = new clNormal3D(sDebrisModel, 0);
+    model = new clNormal3D("KP_challenge_ashi.dat", 0);
     groups = new DebrisGroup[4];
     for (g = 0; g < 4; g++) {
-        sprintf(name, sDebrisGroupJoint, g + 1);
+        sprintf(name, "KP_castle_hontai%02d_joint", g + 1);
         groups[g].root = model->ResolveJointByName(name);
         groups[g].active = 0;
         groups[g].items = new Debris[sDebrisSpawn[g].count];
         for (i = 0; i < sDebrisSpawn[g].count; i++) {
-            sprintf(name, sDebrisItemJoint, g + 1, i);
+            sprintf(name, "KP_castle_hahen_%02d_%02d_joint", g + 1, i);
             groups[g].items[i].jobj = model->ResolveJointByName(name);
             HSD_JObjSetFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
         }

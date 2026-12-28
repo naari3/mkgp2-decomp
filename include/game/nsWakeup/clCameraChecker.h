@@ -1,61 +1,67 @@
 #ifndef GAME_NSWAKEUP_CLCAMERACHECKER_H
 #define GAME_NSWAKEUP_CLCAMERACHECKER_H
+extern "C" {
+extern const CardTextLine g_cameraCheckerTexts[4][2] = {
+    { { 212.0f, 256.0f, "係員を呼んでください", 1, 255, 255, 255, 255 },
+      { 119.0f, 240.0f, "Please call an attendant", 1, 255, 255, 255, 255 } },
+    { { 240.0f, 300.0f, "カメラに異常があります", 0, 255, 255, 255, 255 },
+      { 260.0f, 300.0f, "CAMERA ERROR", 0, 255, 255, 255, 255 } },
+    { { 200.0f, 256.0f, "カメラは使用できません", 1, 255, 255, 255, 255 },
+      { 200.0f, 256.0f, "CAMERA DISABLED", 1, 255, 255, 255, 255 } },
+    { { 100.0f, 360.0f, "アイテムボタンまたは対戦キャンセルボタンを押して下さい", 0, 255, 255, 255, 255 },
+      { 132.0f, 360.0f, "Press Item button or Versus Cancel Button", 0, 255, 255, 255, 255 } },
+};
+}
 namespace nsWakeup {
 struct clCameraChecker : clInterface {
     int countdown; CardStep step; int result,retries,timeout;
     clCameraChecker() : countdown(3000), step(__ptmf_null), result(0) {}
     int Entry() {
-        CameraObject *self=this;
-        --self->countdown;
-        if (StrPcb_GetInstance()->IsInErrorState()==1 || self->countdown<0) {
-            self->step=PMF_OF_AS(CardStep, &clCameraChecker::DownloadWait);
-            self->retries=3; self->timeout=300;
+        --countdown;
+        if (StrPcb_GetInstance()->IsInErrorState()==1 || countdown<0) {
+            step=PMF_OF_AS(CardStep, &clCameraChecker::DownloadWait);
+            retries=3; timeout=300;
             NamCam_Init();
         }
         return CHECK_BUSY;
     }
     int Skip() { return CHECK_NG; }
     int DownloadWait() {
-        CameraObject *self=this;
-        if (self->timeout-- < 0) {
-            self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); self->result=1;
+        if (timeout-- < 0) {
+            step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); result=1;
             CameraCheckFailed_Set(1); CameraOff_Set(1);
-            DebugPrintf(g_cameraCheckTimeoutMsg); ServiceMenuOpen_Set(1);
+            DebugPrintf("time out error\n"); ServiceMenuOpen_Set(1);
             return CHECK_ERROR;
         }
         char imageInfo[0x10];
         char *handle;
         if (NamCam_PollImage(&handle,0)==0) return CHECK_BUSY;
-        self->timeout=300;
+        timeout=300;
         char *buffer = new char[0x4B000];
         unsigned int loaded=NamCam_LoadImage(handle,buffer,imageInfo)!=0;
         delete[] buffer;
         if (!loaded) {
-            DebugPrintf(g_cameraCheckRetryMsg,--self->retries);
-            if (self->retries<=0) { self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); return CHECK_BUSY; }
+            DebugPrintf("data recive error. retry %d\n",--retries);
+            if (retries<=0) { step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); return CHECK_BUSY; }
         }
-        self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_OK;
+        step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_OK;
     }
     int WaitButton1000() {
-        CameraObject *self=this;
         if (GetInputManager()->GetPlayer(0)->IsPressed(0x1000)==1) {
-            self->result=2; self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton2400); CameraAvailable_Set(0);
+            result=2; step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton2400); CameraAvailable_Set(0);
         }
         return CHECK_ERROR;
     }
     int WaitButton2400() {
-        CameraObject *self=this;
         if (!GetInputManager()->GetPlayer(0)->IsPressed(0x2400)) return CHECK_ERROR;
         DebugPrintf("wait\n");
-        self->result=0; self->step=PMF_OF_AS(CardStep, &clCameraChecker::ShutdownTick); return CHECK_ERROR;
+        result=0; step=PMF_OF_AS(CardStep, &clCameraChecker::ShutdownTick); return CHECK_ERROR;
     }
     int ShutdownTick() {
-        CameraObject *self=this;
-        if (NamCam_PollEnd()==0) return self->state;
-        self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_NG;
+        if (NamCam_PollEnd()==0) return state;
+        step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return CHECK_NG;
     }
-    int Finish() {
-        CameraObject *self=this; return self->state; }
+    int Finish() { return state; }
     virtual ~clCameraChecker();
     virtual unsigned char Ready();
     virtual void Init();
@@ -66,20 +72,15 @@ struct clCameraChecker : clInterface {
 }
 inline nsWakeup::clCameraChecker::~clCameraChecker() {}
 inline unsigned char nsWakeup::clCameraChecker::Ready() {
-    CameraObject *self=this;
- return self->result!=0; }
+ return result!=0; }
 inline void nsWakeup::clCameraChecker::Init() {
-    CameraObject *self=this;
-
-    if (!CameraAvailable_Get()) self->step=PMF_OF_AS(CardStep, &clCameraChecker::Skip);
-    else { DebugPrintf("namcam check\n"); self->step=PMF_OF_AS(CardStep, &clCameraChecker::Entry); }
+    if (!CameraAvailable_Get()) step=PMF_OF_AS(CardStep, &clCameraChecker::Skip);
+    else { DebugPrintf("namcam check\n"); step=PMF_OF_AS(CardStep, &clCameraChecker::Entry); }
 }
 inline int nsWakeup::clCameraChecker::Tick() {
-    CameraObject *self=this;
-
     Stopwatch timer;
     timer.Start();
-    int result=PMF_CALL(self, self->step)();
+    int result=PMF_CALL(this, step)();
     unsigned char slow=timer.ElapsedSeconds() >= 1.0f ? 1 : 0;
     if (slow==1) StrPcb_GetInstance()->DrainInputBuffer();
     return result;
@@ -87,22 +88,20 @@ inline int nsWakeup::clCameraChecker::Tick() {
 inline void nsWakeup::clCameraChecker::After() {
  NamCam_End(); }
 inline void nsWakeup::clCameraChecker::Draw() {
-    CameraObject *self=this;
-
-    switch (self->result) {
+    switch (result) {
     case 1:
-        CardDrawCamera(0x0);
-        CardDrawCamera(0x40);
+        DrawCameraLine(0);
+        DrawCameraLine(1);
         break;
     case 2:
-        CardDrawCamera(0x40);
-        CardDrawCamera(0x80);
-        CardDrawCamera(0xc0);
+        DrawCameraLine(1);
+        DrawCameraLine(2);
+        DrawCameraLine(3);
         break;
     }
-    if (self->Ready()==1) CardDrawFrame();
+    if (Ready()==1) CardDrawFrame();
 }
 extern "C" inline clInterface *CameraChecker_Alloc() {
-    return new CameraObject;
+    return new clCameraChecker;
 }
 #endif

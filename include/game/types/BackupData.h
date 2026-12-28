@@ -34,7 +34,7 @@ typedef struct BackupData {
     /* 0x000 */ unsigned char version;
     unsigned char pad001[3];
     /* 0x004 */ int listenSocket; /* PcbListener's open socket, kept from its destructor to the next constructor; -1 for none */
-    /* 0x008 */ int w08;
+    /* 0x008 */ int w08; /* set to 0 with the defaults; only the backup copies read it */
     /* 0x00C */ unsigned int coinsSeen;
     /* 0x010 */ unsigned int creditsSeen;
     unsigned char pad014[4];
@@ -47,10 +47,10 @@ typedef struct BackupData {
     /* 0x025 */ unsigned char camera; /* CAMERA on (CameraOff is its inverse) */
     /* 0x026 */ unsigned char speedKmh; /* GAME OPTIONS speed unit: KM/H when set, MPH when 0 (Tachometer's unit index) */
     /* 0x027 */ unsigned char coin; /* COIN */
-    /* 0x028 */ unsigned char b28;
+    /* 0x028 */ unsigned char b28; /* default 1 for region 2, else 0; only the backup copies read it */
     /* 0x029 */ unsigned char vsBonus; /* VS BONUS (PCB flag bit 0) */
     /* 0x02A */ unsigned char debugDisplay; /* *DEBUG DISPLAY; also skips the boot notice */
-    /* 0x02B */ unsigned char b2B;
+    /* 0x02B */ unsigned char b2B; /* default 0x60; only the backup copies read it */
     /* 0x02C */ unsigned char volume; /* 0..15, default 12 */
     /* 0x02D */ unsigned char effectsVolume; /* 0..15, default 8 */
     /* 0x02E */ unsigned char soundMode;

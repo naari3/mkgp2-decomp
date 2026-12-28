@@ -28,7 +28,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
+void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
     int i;
 
@@ -82,7 +82,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
-        Item_FireBall_SpawnHitFlash(self, w, 6, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, 6, 0.0f);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -197,7 +197,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[3] = 0;
             Vec3_Copy(&w->anchor, &self->velocity);
             self->sprite.SetScale(1.0f);
-            Item_FireBall_SpawnHitFlash(self, w, 0, 0.0f);
+            Item_FireBall_SpawnHitSplash(self, w, 0, 0.0f);
             w->fx = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->fx != 0) {
                 switch (self->kind) {
@@ -281,7 +281,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                 }
                 if (w->bounces != 0) {
                     if (w->timers[2] == 0) {
-                        Item_FireBall_SpawnHitFlash(self, w, 1, self->rotation.y);
+                        Item_FireBall_SpawnHitSplash(self, w, 1, self->rotation.y);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
@@ -305,7 +305,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
                     self->position.y = 0.6f * self->scale + gy;
                     self->velocity.y = 4.0f;
                     if (w->timers[2] == 0) {
-                        Item_FireBall_SpawnHitFlash(self, w, 2, 0.0f);
+                        Item_FireBall_SpawnHitSplash(self, w, 2, 0.0f);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
@@ -331,13 +331,13 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
 static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     switch (self->mode) {
     case 1:
-        Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, 3, 0.0f);
         break;
     case 4:
-        Item_FireBall_SpawnHitFlash(self, w, 4, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, 4, 0.0f);
         break;
     case 7:
-        Item_FireBall_SpawnHitFlash(self, w, 5, self->rotation.y);
+        Item_FireBall_SpawnHitSplash(self, w, 5, self->rotation.y);
         break;
     }
     Item_Finish(self);
@@ -357,7 +357,7 @@ static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
         if (w->bounces) {
             ItemHit_Dispatch(self, 0, 0, w->target);
         }
-        Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
+        Item_FireBall_SpawnHitSplash(self, w, 3, 0.0f);
         Item_Finish(self);
     }
     Vec3_AddNormalizedXZ(self, &w->offset, w->anchor);

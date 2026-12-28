@@ -21,12 +21,7 @@
 #include "game/PathCursor.h"
 #include "game/clGame.h"
 
-static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned long long mask) {
-    if ((flags->mask & mask) == 0) {
-        return 0;
-    }
-    return 1;
-}
+#include "game/ItemEffectBusInline.h"
 
 int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
@@ -38,7 +33,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = HasRearTargetFlag(target->itemBus, ITEMFX_REIKONKA);
+    unsigned char hidden = ItemEffectBus_HasFlag(target->itemBus, ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }
@@ -88,7 +83,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = HasRearTargetFlag(target->itemBus, ITEMFX_REIKONKA);
+    unsigned char hidden = ItemEffectBus_HasFlag(target->itemBus, ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }
@@ -141,7 +136,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = HasRearTargetFlag(target->itemBus, ITEMFX_REIKONKA);
+    unsigned char hidden = ItemEffectBus_HasFlag(target->itemBus, ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }

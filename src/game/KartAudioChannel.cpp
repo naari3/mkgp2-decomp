@@ -319,13 +319,13 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     case ITEM_DOKU_KINOKO:
     case ITEM_GENKAKU_KINOKO:
     case ITEM_NEBANEBA_OIL:
-    case 0x4B:
+    case ITEM_NEBANEBA_OIL_HIT:
     case ITEM_WANWAN:
     case ITEM_PIE:
     case ITEM_ONBORO_HANDLE:
     case ITEM_DEKATIBI_TIYA:
     case ITEM_KAKUKAKU_TIYA:
-    case 0x65:
+    case ITEM_ENRAKU_HIT:
     case ITEM_KANNSYAKU_DAMA:
     case 0x137:
         PlayVoice(0xC);
@@ -344,18 +344,18 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
         PlayVoice(0xE);
         break;
     case ITEM_BLACK_KOURA:
-    case 0x4F:
-    case 0x63:
+    case ITEM_TATUMAKI_HIT:
+    case ITEM_BOMB_EXPLOSION:
         PlayVoice(0xF);
         break;
     case ITEM_TARAI:
     case ITEM_DOSSUN:
         PlayVoice(0x10);
         break;
-    case 0x53:
+    case ITEM_HIGH_BEAM_HIT:
         break;
     case ITEM_ONCHI_SPEAKER:
-    case 0x49:
+    case ITEM_KINOKO_HOU_2_HIT:
     case ITEM_BOM_HEI:
     default:
         PlayVoice(0xE);

@@ -45,8 +45,8 @@ enum Sci2CardCmd {
     SCI2CMD_OPTIONS = 0x33,     /* SendCmdOptions: (1, 0) reads the card, (0, 1) takes in an inserted card */
     SCI2CMD_CANCEL = 0x40,      /* SendCmdCancel: stops waiting for a card to be inserted */
     SCI2CMD_TRACK_WRITE = 0x53, /* SendTrackData */
-    SCI2CMD_REGISTER_FONT = 0x7A, /* SendCmdRegisterFont: one page of the receipt font */
-    SCI2CMD_PRINT_LINE = 0x7C,  /* SendCmdPrintLine: one line of the receipt */
+    SCI2CMD_REGISTER_FONT = 0x7A, /* SendCmdRegisterFont: one page of the font for the card face */
+    SCI2CMD_PRINT_LINE = 0x7C,  /* SendCmdPrintLine: one line printed on the card face */
     SCI2CMD_ERASE = 0x7D,       /* SendCmdErase: clears printed lines first..last (1..23) */
     SCI2CMD_EJECT = 0x80,       /* Eject */
     SCI2CMD_CLEAN = 0xA0,       /* SendCmdClean */
@@ -69,7 +69,7 @@ typedef struct Sci2Card {
                                    unsigned char highlight);
     int SendTrackData(const void *data, int len, unsigned char track);
     void GetResponsePayload(void *payload);
-    unsigned char ForceFailState();
+    unsigned char AskReplyAgain();
     unsigned char SendCmdOptions(unsigned char read, unsigned char option);
     unsigned char SendCmdDispense();
     unsigned int Eject();

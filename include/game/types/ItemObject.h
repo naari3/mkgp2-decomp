@@ -96,9 +96,9 @@ enum ItemCollisionResult {
     ITEMCOLL_NONE = 0,
     ITEMCOLL_HIT = 1,       /* hit the kart; the hit is reported */
     ITEMCOLL_BLOCKED = 2,   /* the kart is protected (or has finished) */
-    ITEMCOLL_DEFLECTED = 3, /* item bus bit 0x400: the item glances off */
+    ITEMCOLL_DEFLECTED = 3, /* ITEMFX_HANSYA_SHIELD: the item glances off */
     ITEMCOLL_HELD = 4,
-    ITEMCOLL_NO_HIT = 5     /* contact without a kart, or item bus bit 0x80 */
+    ITEMCOLL_NO_HIT = 5     /* contact without a kart, or ITEMFX_REIKONKA */
 };
 
 /* ItemObject::mode in ITEM_STATE_REACT: what the item reacts to, set with

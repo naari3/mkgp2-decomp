@@ -707,7 +707,7 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver) {
         int lines[4] = { 0x2B00, 0x2B01, 0x2B02, 0x2B03 };
         int slot = driver->slot;
         if (g_gameMode == GAMEMODE_GP) {
-            if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamFlag &&
+            if (CameraAvailable_Get() && CameraOff_Get() != 1 && g_playerData.camera && g_namCamPhotoTaken &&
                 slot != 6) {
                 ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 ids[1] = lines[slot];
@@ -1024,7 +1024,7 @@ void KartPair3ArmUpdate(ItemObject *self) {
         }
     }
 
-    if (c->skipDelay == 0 && (c->owner->itemBus->mask & ITEMFX_TORNADO)) {
+    if (c->skipDelay == 0 && (c->owner->itemBus->mask & ITEMFX_ITEM_STRUCK)) {
         c->timer = 0;
     }
     if (c->holdDelay == 0 && !(c->owner->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
@@ -1172,7 +1172,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
 
     if (self->common.timers[1] == 0) {
         bus = self->common.target->itemBus;
-        if ((bus->mask & ITEMFX_TORNADO) != 0) {
+        if ((bus->mask & ITEMFX_ITEM_STRUCK) != 0) {
             self->common.timers[0] = 0;
             bus->ClearMask(ITEMFX_USA_MIMI);
         }
@@ -1212,10 +1212,11 @@ void CarrotItemEffect_Update(ItemObject *self) {
     }
 }
 
-/* KartBurstShard_SpawnSet (0x800B1FBC): one-shot DrawEffect callback that
- * spawns a KartFadeInEffect at the parent's translation plus 6 burst shards
- * fanned around Z by the angle table, then frees itself. */
-void KartBurstShard_SpawnSet(DrawEffect *self) {
+/* PompSplat_Spawn (0x800B1FBC): one-shot DrawEffect callback that
+ * spawns a pump squash (PompSquash_Update) at the parent's translation plus
+ * 6 ink tips (InkTip_Update) fanned around Z by the angle table, then frees
+ * itself. */
+void PompSplat_Spawn(DrawEffect *self) {
     float m[4][4];
     Vec pos;
     DrawEffect *child;
@@ -1341,10 +1342,10 @@ void PompInkDrip_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_TORNADO) != 0) {
+    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_ITEM_STRUCK) != 0) {
         self->work.flags[0] = 1;
     }
-    if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & 0x80000000000ULL) == 0) {
+    if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & ITEMFX_PUMP_HIT) == 0) {
         self->work.flags[0] = 1;
     }
     if (self->work.flags[0]) {
@@ -1679,7 +1680,7 @@ void ToonSmoke_Update(DrawEffect *e) {
     }
 }
 
-void CelebPop17_SpawnAll(DrawEffect *parent) {
+void ToonSmoke_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
         DrawEffect *child = DrawEffect_SpawnDirect(ToonSmoke_Update);

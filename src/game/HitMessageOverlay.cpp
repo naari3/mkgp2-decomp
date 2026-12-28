@@ -226,7 +226,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     PhotoResTable photos = { { 11008, 11009, 11010, 11011 } };
     set = src->slot;
     if (g_gameMode == GAMEMODE_GP) {
-        if (set != 6 && g_namCamFlag == 1) {
+        if (set != 6 && g_namCamPhotoTaken == 1) {
             nameRes = FaceEffect_GetNameRes(set, src->chara, 1);
             g_hitMessagePhotoRes = photos.res[set];
             g_hitMessageEmblemRes = FaceEffect_GetEmblemRes(set);

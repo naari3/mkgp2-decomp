@@ -1161,8 +1161,8 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
                         PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[2], &quad->vertex[3]);
                         PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[3], &quad->vertex[2]);
                         quad->flags = 0;
-                        quad->value1 = 0.0f;
-                        quad->value2 = 0.0f;
+                        quad->top = 0.0f;
+                        quad->bottom = 0.0f;
                         ++count;
                         used = 0;
                         if (count >= capacity) {
@@ -1176,8 +1176,8 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
                         PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[2], &quad->vertex[2]);
                         PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &pos[3], &quad->vertex[3]);
                         quad->flags = 0;
-                        quad->value1 = 0.0f;
-                        quad->value2 = 0.0f;
+                        quad->top = 0.0f;
+                        quad->bottom = 0.0f;
                         ++count;
                         used = 0;
                         if (count >= capacity) {

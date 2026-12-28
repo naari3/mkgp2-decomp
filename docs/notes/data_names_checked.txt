@@ -793,7 +793,7 @@ g_currentSceneState
 g_kartVariant
 g_kartStartSlot
 g_spawnedKartCount
-g_namCamFlag
+g_namCamPhotoTaken
 g_courseObjectLap
 g_syncCupId
 g_vsMyPcb
@@ -1502,7 +1502,7 @@ g_twinOverlayAnimB_track0b
 g_twinOverlayAnimB_track11
 g_twinOverlayAnimB
 g_charaPopJointNames
-g_hornBlastCurves
+g_bazookaBlastCurves
 g_subFlameCurves
 g_kartTrailScale
 g_boostRayColors
@@ -1648,7 +1648,7 @@ kItemConfirmMask_SuperStar
 kItemConfirmMask_Magnet
 kItemConfirmMask_Unibo
 kItemConfirmMask_Pump
-kTornadoCooldownClearMask
+kItemStruckClearMask
 twinYaws
 g_glyphClipMinXY
 g_glyphClipMaxX

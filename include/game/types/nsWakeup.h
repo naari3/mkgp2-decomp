@@ -39,12 +39,8 @@ struct clCardPrinterChecker;
 struct clCameraChecker;
 }
 using namespace nsWakeup;
-typedef clInterface CardTaskObject;
-typedef clSteerChecker WelcomeObject;
-typedef clButtonChecker WaitInputObject;
-typedef clCardPrinterChecker PrintObject;
-typedef clCameraChecker CameraObject;
 /* FlowScene.h sees the TextManager destructor out of line; this unit emits it. */
+#include "game/os_time.h"
 #include "game/types/Stopwatch.h"
 #include "game/types/CardTextLine.h"
 #include "game/types/BackupData.h"
@@ -52,12 +48,8 @@ extern "C" {
 extern void *__vt__Q28nsWakeup11clInterface[], *__vt__Q28nsWakeup15clButtonChecker[];
 extern CardTextLine g_steerCheckerLines[][2];
 extern CardTextLine g_buttonCheckerLines[][2];
-extern const CardTextLine g_cameraCheckerTexts[8];
+extern const CardTextLine g_cameraCheckerTexts[4][2];
 extern const char *const g_printerCheckerTexts[26];
-extern const char kMsgChecking[];
-extern const char  g_cameraCheckTimeoutMsg[], g_cameraCheckRetryMsg[], g_printerFontTransferMsg[], g_printerJobMsgs[];
-extern const char g_printerCheckerMsgs[], g_printerCleaningMsg[], g_printerCleaningErrorMsg[], g_printerExecModeErrorMsg[], lbl_80312F5C[];
-extern const char lbl_80312F8C[], lbl_80312FA0[];
 void DebugPrintf(const char *, ...);
 struct Sci2Card;
 #include "game/Sci2Card_Status.h"
@@ -87,12 +79,12 @@ int vsprintf(char *, const char *, va_list);
 void TexMgr_DrawText_Format(float, float, int, int, int, int, int, const char *, ...);
 void TexMgr_DrawText_Format_Variant2(int, float, float, const char *, ...);
 }
-static inline void CardDrawLine(CardTextLine *line) {
-    TexMgr_DrawText_Format(line->x, line->y, line->font,
-        line->r, line->g, line->b, line->a, line->format);
+static inline void CardDrawLine(const CardTextLine &line) {
+    TexMgr_DrawText_Format(line.x, line.y, line.font,
+        line.r, line.g, line.b, line.a, line.format);
 }
-static inline void CardDrawWelcome(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)g_steerCheckerLines + offset) + isEnglishVersion());
+static inline void DrawSteerLine(int line) {
+    CardDrawLine(g_steerCheckerLines[line][isEnglishVersion()]);
 }
 static inline void CardDrawFrame() {
     ResCtrl rc;
@@ -102,12 +94,11 @@ static inline void CardDrawFrame() {
     rc.SetColor(0xFFFFFF7F);
     rc.DrawOnce(7);
 }
-#define CardMicroseconds(ticks) (((ticks) * 8) / ((*(unsigned int *)0x800000F8 / 4) / 125000))
-static inline void CardDrawWait(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)g_buttonCheckerLines + offset) + isEnglishVersion());
+static inline void DrawButtonLine(int line) {
+    CardDrawLine(g_buttonCheckerLines[line][isEnglishVersion()]);
 }
-static inline void CardDrawCamera(unsigned int offset) {
-    CardDrawLine((CardTextLine *)((unsigned char *)g_cameraCheckerTexts + offset) + isEnglishVersion());
+static inline void DrawCameraLine(int line) {
+    CardDrawLine(g_cameraCheckerTexts[line][isEnglishVersion()]);
 }
 #endif
 

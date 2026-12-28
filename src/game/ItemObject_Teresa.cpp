@@ -141,7 +141,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
     }
     if (sub->target != 0 && sub->timers[2] == 0) {
         ItemEffectBus *st = sub->target->itemBus;
-        if (ItemEffectBus_HasFlag(st, ITEMFX_TORNADO)) {
+        if (ItemEffectBus_HasFlag(st, ITEMFX_ITEM_STRUCK)) {
             Teresa_Burst(self, sub);
             return;
         } else if (!(st->mask & 2ULL)) {

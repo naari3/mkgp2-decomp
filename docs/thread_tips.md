@@ -14658,3 +14658,37 @@ Still open with this, best plain form so far:
   `__copy`), `T copy = *p;` is one block copy. HandleObstacleHit's 0x1EC-byte
   "event" with a `char raw[]` union was simply an ItemObject initialized that
   way, after the early returns.
+- Where a constant lies in .rodata tells whether it was a local's
+  initializer. A `static const` at file scope is emitted at its definition, an
+  initializer (`Vec up = { 0, 1, 0 };`, `int d[4] = { 0 };`, `char b[64] = "";`)
+  where its function is parsed, and the strings of a table just before the
+  table. So `*(Buf40 *)buf = *(const Buf40 *)kZeros;` is plain
+  `char buf[0x40] = "";`. When all of a file's constants are written that way
+  and one still lands in the wrong place, the order of the functions is wrong
+  or that code was an inline function defined further up
+  (ItemWnd::SetGotItemText, clCSSceneAttract's parts).
+- A unit's .rodata range can end too early or start too late in splits.txt:
+  every unit's .rodata starts 8-byte aligned, so a "padding word" at the end
+  of a table, or a neighbour that has to define and export constants only this
+  unit reads, is a wrong boundary. The item units (Taru, Egg, Tarai, Onchi
+  speaker, Enraku, RarryX, Kannsyaku-dama, Petit monster, Garaga, Killer2)
+  each got their offsets, zero vectors and joint names back this way. A unit
+  whose string literals belong in .rodata needs `-rostr` in configure.py.
+- Three .cpp files' text in one: RankLog's title checks and the singleton's
+  destructor merge into RankLog.cpp with identical .text (the checks before
+  DetermineTitle, DateTitle_GetHourSlot after them, the destructor's
+  specialization between), but the destructor's extab entry then comes later
+  than third. So the .inc files stay.
+- Octal escapes in strings are Shift-JIS text; write it as text
+  (sjiswrap converts it). RankLog's 149 names were the last ones.
+- An unused `static const char *names[]` (not const itself) in a header is
+  dropped, and so are its strings of eight characters and less (.sdata2); the
+  longer strings stay in .rodata. So a run of strings nothing reads, short
+  names missing from it, is a header's table: DebugCardNames.h in
+  BootDispatcher, the unread popup texts, clKPTrap's joint names, clGame's
+  "FREE RUN". Unused `static const char *const` scalars go the same way; a
+  const array of them stays.
+- A run of named strings ahead of a function's literals usually belongs to a
+  table defined there: move the table's definition to the strings (clGame's
+  daytime labels, clFlowBtPlease's and CoinMilage's names, each nsWakeup
+  checker's texts in its own header).

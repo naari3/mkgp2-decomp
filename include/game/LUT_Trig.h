@@ -8,8 +8,8 @@
 extern "C" {
 
 float LUTTrig_SinDeg(float deg);
-float LUTTrig_SinRad(float);
-float LUTTrig_CosRad(float);
+float LUTTrig_SinRad(float rad);
+float LUTTrig_CosRad(float rad);
 float LUTTrig_CosDeg(float deg);
 
 }

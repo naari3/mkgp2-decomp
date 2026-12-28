@@ -26,7 +26,6 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemSpriteInline.h"
 #include "game/DrawEffectItemFx.h"
-#include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 struct KartDriver;
 
@@ -289,7 +288,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x62);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        self->sprite.SetJointVisibilityByName(g_kansakuPurpleJointName, JOBJ_HIDDEN, 1);
+        self->sprite.SetJointVisibilityByName("kansaku_motion_80f_purple_joint", JOBJ_HIDDEN, 1);
         Item_BeginFadeIn(self);
         self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         self->sprite.SetScale(0.0f);

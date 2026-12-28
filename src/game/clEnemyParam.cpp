@@ -230,12 +230,12 @@ float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
 extern int g_itemUseProbCount;
 extern ItemUseProbEntry g_itemUseProbTable[];
 
-unsigned char AI_RollItemUseProbability(int kart) {
+unsigned char AI_RollItemUseProbability(int rank) {
     int i;
 
     for (i = 0; i < g_itemUseProbCount; i++) {
         if (KartCond_MatchesRace(g_itemUseProbTable[i].cond)) {
-            if (g_itemUseProbTable[i].kart == -1 || kart == g_itemUseProbTable[i].kart) {
+            if (g_itemUseProbTable[i].rank == -1 || rank == g_itemUseProbTable[i].rank) {
                 if (PseudoRandom_Next() <= g_itemUseProbTable[i].probability) {
                     return 1;
                 }
@@ -436,11 +436,12 @@ int RivalPattern_GetAvoidMode(int idx) {
 
 extern int g_rivalPatternCount;
 
-int RivalAvoidance_CalcPattern(int kart, int rank, float distance) {
+int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance) {
     int group;
     int i;
 
-    switch (rank) {
+    /* Driver ids 0-3 are the players' slots, 6 the computer karts. */
+    switch (rivalDriver) {
     case 0:
     case 1:
     case 2:
@@ -455,9 +456,9 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance) {
     }
     for (i = 0; i < g_rivalPatternCount; i++) {
         if (KartCond_MatchesRace(g_rivalPatterns[i].cond)) {
-            if ((g_rivalPatterns[i].kart == -1 || kart == g_rivalPatterns[i].kart) &&
+            if ((g_rivalPatterns[i].rank == -1 || rank == g_rivalPatterns[i].rank) &&
                 distance < g_rivalPatterns[i].maxDistance &&
-                (g_rivalPatterns[i].group == -1 || group == g_rivalPatterns[i].group)) {
+                (g_rivalPatterns[i].rivalGroup == -1 || group == g_rivalPatterns[i].rivalGroup)) {
                 return i;
             }
         }
@@ -468,12 +469,12 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance) {
 extern int g_lateralOffsetCount;
 extern LateralOffsetEntry g_lateralOffsetTable[];
 
-float LateralOffset_GetMagnitude(int kart) {
+float LateralOffset_GetMagnitude(int rank) {
     int i;
 
     for (i = 0; i < g_lateralOffsetCount; i++) {
         if (PathCond_Matches(g_lateralOffsetTable[i].cond)) {
-            if (g_lateralOffsetTable[i].kart == -1 || kart == g_lateralOffsetTable[i].kart) {
+            if (g_lateralOffsetTable[i].rank == -1 || rank == g_lateralOffsetTable[i].rank) {
                 return g_lateralOffsetTable[i].magnitude;
             }
         }

@@ -40,8 +40,6 @@
 #include "game/ItemTicks.h"
 struct ItemWorkCommon;
 
-extern const char g_goroEggJointName[]; /* "item_goro_egg" joint name */
-extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name */
 
 /* Plain static helpers of EggItem_Dispatch, inlined there: defined
  * here, their constants open the unit's pool. */
@@ -310,8 +308,8 @@ void EggItem_Dispatch(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x3c);
-        self->sprite.SetJointVisibilityByName(g_goroEggJointName, JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName(g_goroEggShardJointName, JOBJ_HIDDEN, 1);
+        self->sprite.SetJointVisibilityByName("item_goro_egg_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("item_goro_egg_hahen_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 4);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:

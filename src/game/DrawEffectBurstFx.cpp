@@ -15,7 +15,7 @@ void DrawEffect_Cb_Fog_Tick(DrawEffect *self);
 void DrawEffect_WaterRing_Update(DrawEffect *self);
 void DrawEffect_WaterTip_Update(DrawEffect *self);
 
-void DrawEffect_Splatter_Update(DrawEffect *self) {
+void DrawEffect_WaterSplash_Update(DrawEffect *self) {
     DrawEffect *e;
     float base = 0.0f;
     float yaw;
@@ -137,7 +137,7 @@ void DrawEffect_Cb_YellowAura_Tick(DrawEffect *self) {
     }
 }
 
-void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self) {
+void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
     DrawEffect *e;
 
     switch (self->state) {
@@ -229,11 +229,11 @@ void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_Cb_KartRotatingSparkle_Tick (0x800CA000): tumbling sparkle
+/* DrawEffect_Cb_Feather_Tick (0x800CA000): tumbling feather
  * (resource 0x87 [eff_feather_yellow.dat] or 0x88) with random spin rates. It bobs by |f(yaw)|,
  * lives 120 frames and then fades out. */
 
-void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self) {
+void DrawEffect_Cb_Feather_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
@@ -269,7 +269,7 @@ void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self) {
     DrawEffect_TickTimer(&self->work.timers[0]);
 }
 
-void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self) {
+void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
     DrawEffect *e;
 
     switch (self->state) {

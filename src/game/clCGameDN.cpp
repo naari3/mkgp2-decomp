@@ -281,7 +281,7 @@ clCGameDN::clCGameDN() {
     lines[1] = 0;
     lines[2] = 0;
     gauge = 0;
-    introCam = 0;
+    jumpCam = 0;
     ready = 0;
     reached = 0;
     endDelay = 0;
@@ -323,7 +323,7 @@ clCGameDN::clCGameDN() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*car->GetMovement());
-    introCam = new JDCamera(scene);
+    jumpCam = new JDCamera(scene);
     lines[0] = new GoalLine(&sGoalLine0);
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
@@ -375,8 +375,8 @@ clCGameDN::~clCGameDN() {
     Frame_SetHook(0, 0);
     delete grid;
     delete sim;
-    if (introCam != 0) {
-        delete introCam;
+    if (jumpCam != 0) {
+        delete jumpCam;
     }
     delete scene;
     delete lakitu;
@@ -602,13 +602,13 @@ static inline float Wave(const JDCamera *c) { return LUTTrig_CosRad(0.017453292f
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
 static inline float Square(const float &a) { return a * a; }
 
-static inline void UpdateIntroCamera(JDCamera *cam) {
+static inline void UpdateJumpCamera(JDCamera *cam) {
     Vec eye, at, pos, d;
     Vec save, hit, normal;
     switch (cam->state) {
-    case 0:
+    case JDCAM_FOLLOW:
         break;
-    case 1: {
+    case JDCAM_HOP: {
         float len;
         float r;
 
@@ -623,13 +623,13 @@ static inline void UpdateIntroCamera(JDCamera *cam) {
         cam->cobj->SetEyePosition(&pos);
         break;
     }
-    case 2:
-        cam->state = 3;
+    case JDCAM_FLIGHT_START:
+        cam->state = JDCAM_FLIGHT;
         break;
-    case 3:
+    case JDCAM_FLIGHT:
         cam->cobj->SetEyePosition(&cam->pos);
         break;
-    case 4:
+    case JDCAM_LANDED:
         if (cam->t < 90.0f) {
             float s;
 
@@ -702,7 +702,7 @@ int clCGameDN::Update() {
     itemSlot->Update(ready);
     HandlePhysics();
     ClSound_UpdateListenerFromCourseCamera();
-    UpdateIntroCamera(introCam);
+    UpdateJumpCamera(jumpCam);
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
     if (g_raceEnded == 0) {
@@ -1045,7 +1045,7 @@ void clCGameDN::UpdateGameplay() {
                     }
                     landing->start = 1;
                     landing->count = landing->div;
-                    introCam->state = 1;
+                    jumpCam->state = JDCAM_HOP;
                     state = STATE_HOP;
                     launchTimer = 0.016666668f;
                 }
@@ -1062,7 +1062,7 @@ void clCGameDN::UpdateGameplay() {
                         if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
                             speed = car->GetDriver()->GetVelocityMagnitude();
                             PredictLanding();
-                            introCam->state = 2;
+                            jumpCam->state = JDCAM_FLIGHT_START;
                             state = STATE_FLIGHT;
                         }
                     }
@@ -1074,7 +1074,7 @@ void clCGameDN::UpdateGameplay() {
         AddDistance(this);
         launchTimer += 0.016666668f;
         if (gauge->running == 0) {
-            introCam->state = 0;
+            jumpCam->state = JDCAM_FOLLOW;
             launchTimer = 0.0f;
             state = STATE_DRIVE;
         }
@@ -1089,7 +1089,7 @@ void clCGameDN::UpdateGameplay() {
                     if (InStartZone(car->GetDriver()->GetKartRootMtx()) == 1) {
                         speed = car->GetDriver()->GetVelocityMagnitude();
                         PredictLanding();
-                        introCam->state = 2;
+                        jumpCam->state = JDCAM_FLIGHT_START;
                         state = STATE_FLIGHT;
                     }
                 }
@@ -1099,7 +1099,7 @@ void clCGameDN::UpdateGameplay() {
     case STATE_FLIGHT:
         if (car->IsAirborne() == 0) {
             state = STATE_LANDED;
-            introCam->state = 4;
+            jumpCam->state = JDCAM_LANDED;
             break;
         }
         AddDistance(this);
@@ -1115,7 +1115,7 @@ void clCGameDN::UpdateGameplay() {
     }
     case STATE_STOPPING:
         if (0.0f == car->GetDriver()->GetVelocityMagnitude()) {
-            introCam->state = 0;
+            jumpCam->state = JDCAM_FOLLOW;
             g_raceEnded = 1;
             reached = 1;
             if (IsCardValid() == 0) {
@@ -1229,7 +1229,7 @@ void clCGameDN::PredictLanding() {
         camY = 0.5f;
         camZ = 0.1f * (land.z - tgt.z);
     }
-    cam = introCam;
+    cam = jumpCam;
     cam->pos.x = tgt.x;
     cam->pos.y = tgt.y;
     cam->pos.z = tgt.z;

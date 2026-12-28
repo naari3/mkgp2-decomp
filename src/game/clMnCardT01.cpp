@@ -350,10 +350,8 @@ void clMnCardT01::Draw() {
 
 extern "C" {
 /* 8-aligned in the original: probably the first object of a TU */
-extern const char kMsgNoCardLoseCoinsJa1[36] = "作らない場合、今回レースで獲得した";
-extern const char kMsgNoCardLoseCoinsJa2[36] = "マリオコインはすべてなくなります。";
 const char *g_noCardWarningText[2][3] = {
-    kMsgNoCardLoseCoinsJa1, kMsgNoCardLoseCoinsJa2, " ",
+    "作らない場合、今回レースで獲得した", "マリオコインはすべてなくなります。", " ",
     "If you do not have a card,", "you will lose all MARIO COIN", "received in this race."
 };
 }

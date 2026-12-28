@@ -516,12 +516,12 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
     }
 }
 
-/* EffectVfx7F_PulseFan_Tick (0x800C34F8): pulsing fan sprite (resource
- * 0x7F). It waits a random 0..119 frames hidden, then plays one 36-frame
+/* Effect_Kira2_Tick (0x800C34F8): pulsing sparkle (resource 0x7F
+ * [eff_kira2.dat]). It waits a random 0..119 frames hidden, then plays one 36-frame
  * pulse (scale 1 + sin over a full turn) while spinning in a random
  * direction, and goes back to waiting. */
 
-void EffectVfx7F_PulseFan_Tick(DrawEffect *self) {
+void Effect_Kira2_Tick(DrawEffect *self) {
     float s;
 
     switch (self->state) {
@@ -839,7 +839,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float sca
     }
 }
 
-/* Effect_PeachFeather_Tick (0x800C27D4): tumbling dust chunk (resource
+/* Effect_PeachFeather_Tick (0x800C27D4): tumbling feather (resource
  * 0x88) thrown out in a random direction; its horizontal speed decays,
  * it falls with a tumble-dependent rate and follows the kart's motion.
  * It fades after 10 frames, or 120 when spawned without a kart. */

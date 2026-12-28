@@ -234,7 +234,7 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
                 if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal++;
                 }
-            } else if (item->kind == 0x62) {
+            } else if (item->kind == ITEM_RARRY_X_HIT) {
                 g_itemHitKind62Count++;
                 if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal++;
@@ -276,7 +276,7 @@ void ItemHitRegistry_PruneStale(void) {
                 if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal--;
                 }
-            } else if (it->kind == 0x62) {
+            } else if (it->kind == ITEM_RARRY_X_HIT) {
                 g_itemHitKind62Count--;
                 if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal--;
@@ -1070,7 +1070,7 @@ void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 /* ==== hits passed on to the drivers (0x800daebc) ==== */
 typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
+static inline unsigned char HitEffect_IsUnhittable(const ItemEffectBus *effects)
 {
     unsigned char result;
     if ((effects->mask & ITEMFX_UNHITTABLE) == 0) {
@@ -1083,7 +1083,7 @@ static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 static inline int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
-    if (HitEffect_HasProtected(effects)) {
+    if (HitEffect_IsUnhittable(effects)) {
         return 2;
     }
     if ((effects->mask & ITEMFX_ITEM_HIT) != 0) {
@@ -1776,7 +1776,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         hit = target->hitReaction->ApplyIncomingItem(self, -1);
     } else {
         alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(self->kind));
-        if (self->kind == 0x63) {
+        if (self->kind == ITEM_BOMB_EXPLOSION) {
             alias = 0x14;
         }
         memcpy(&copy, self, sizeof(copy));
@@ -1789,7 +1789,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
     if (hit) {
         flag = 1;
-        if (self->kind == ITEM_HIGH_BEAM || self->kind == 0x53) {
+        if (self->kind == ITEM_HIGH_BEAM || self->kind == ITEM_HIGH_BEAM_HIT) {
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);
@@ -2044,23 +2044,11 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     return 0;
 }
 
-static inline unsigned char ItemCollision_HasFlag(ItemEffectBus *st, unsigned long long mask)
-{
-    unsigned char r;
-
-    if ((st->mask & mask) == 0) {
-        r = 0;
-    } else {
-        r = 1;
-    }
-    return r;
-}
-
 static inline int ItemCollision_Classify(KartDriver *kart)
 {
     ItemEffectBus *st = kart->itemBus;
 
-    if (ItemCollision_HasFlag(st, ITEMFX_UNHITTABLE)) {
+    if (ItemEffectBus_HasFlag(st, ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
     if (st->mask & ITEMFX_ITEM_HIT) {

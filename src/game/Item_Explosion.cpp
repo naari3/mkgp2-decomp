@@ -71,9 +71,9 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
 #define EFFECT (w->fx)
 
 /* Item classes 101-103, which classes 64, 88 and 81 turn into
- * (g_itemAliasTable): a cloud that spawns the KartItemTrail swarm effect,
- * hovers about 10 units over the ground for 900 frames and registers as a
- * hit area; class 103 (0x67) also drifts with the driver's kart. */
+ * (g_itemAliasTable): a cloud that spawns the item smoke swarm
+ * (DrawEffect_Cb_ItemSmoke_Swarm), hovers about 10 units over the ground
+ * for 900 frames and registers as a hit area; class 103 (0x67) also drifts with the driver's kart. */
 void Item_Tick_SwarmCloud(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     Vec t;
@@ -93,7 +93,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
         self->hitPriority = 1;
         self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
-        EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_SpawnerSwarm);
+        EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemSmoke_Swarm);
         if (EFFECT) {
             EFFECT->variant = self->kind;
             Vec3_Copy(&EFFECT->pos, &self->position);
@@ -101,7 +101,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
         w->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
         Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-        if (self->kind == 0x67 && w->driver) {
+        if (self->kind == ITEM_ONARA_HIT && w->driver) {
             w->u14.t = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, w->driver->GetKartRootMtx());
         }
@@ -110,7 +110,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
-        if (self->kind == 0x67 && w->driver) {
+        if (self->kind == ITEM_ONARA_HIT && w->driver) {
             w->u14.t += 0.02f;
             if (1.0f < w->u14.t) {
                 w->u14.t = 1.0f;
@@ -233,12 +233,12 @@ void Item_Tick_Explosion(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
         self->sprite.cls = 0x9B;
-        if (self->kind == 0x63) {
+        if (self->kind == ITEM_BOMB_EXPLOSION) {
             self->scale = 65.0f;
         } else {
             self->scale = 19.5f;
         }
-        if (self->kind == 0x63) {
+        if (self->kind == ITEM_BOMB_EXPLOSION) {
             w->timers[0] = 1;
         } else {
             w->timers[0] = 0;
@@ -246,12 +246,12 @@ void Item_Tick_Explosion(ItemObject *self) {
         w->fx = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
         if (w->fx) {
             Vec3_Copy(&w->fx->pos, &self->position);
-            if (self->kind == 0x63) {
+            if (self->kind == ITEM_BOMB_EXPLOSION) {
                 w->fx->scale = 1.0f;
             } else {
                 w->fx->scale = 0.3f;
             }
-            if (self->kind == 0x63) {
+            if (self->kind == ITEM_BOMB_EXPLOSION) {
                 w->fx->work.flags[0] = 0;
             } else {
                 w->fx->work.flags[0] = 1;
@@ -262,7 +262,7 @@ void Item_Tick_Explosion(ItemObject *self) {
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
-        if (self->kind == 0x63 && w->timers[0] != 0) {
+        if (self->kind == ITEM_BOMB_EXPLOSION && w->timers[0] != 0) {
             Item_PropagateHitToDriversInRadius(self, 0);
         }
         if (w->timers[0] == 0) {

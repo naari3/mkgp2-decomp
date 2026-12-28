@@ -10,45 +10,14 @@
 #include "game/clMnPopupText.h"
 
 extern "C" {
-extern const int g_yesNoButtonResAlt[14];
-extern const int g_yesNoButtonRes[14];
+extern const int g_noButtonRes[14];
+extern const int g_yesButtonRes[14];
 extern const int g_popupBadgeRes[30];
 #include "game/types/BackupData.h"
 }
 
 /* ---- message tables ---- */
 /* Message strings and pointer tables share the original read-only pool. */
-extern "C" {
-extern const char kNamCamHintJpLine1[];
-extern const char kNamCamHintJpLine2[];
-extern const char kNamCamHintEnLine1[];
-extern const char kNamCamHintEnLine2[];
-extern const char msgString_803C0508[];
-extern const char msgString_803C0764[];
-extern const char msgString_803C0820[];
-extern const char msgString_803C0868[];
-extern const char msgString_803C0A14[];
-extern const char msgString_803C0A34[];
-extern const char msgString_803C0A58[];
-extern const char msgString_803C0A64[];
-extern const char msgString_803C0A80[];
-extern const char msgString_803C0AAC[];
-extern const char msgString_803C0B2C[];
-extern const char msgString_803C0CEC[];
-extern const char msgString_803C0D08[];
-extern const char msgString_803C0D1C[];
-extern const char msgString_803C0EBC[];
-extern const char msgString_803C10C4[];
-extern const char msgString_803C11C8[];
-extern const char msgString_803C1340[];
-extern const char msgString_803C1354[];
-extern const char msgString_803C1368[];
-extern const char msgString_803C13C4[];
-extern const char msgString_803C15F0[];
-extern const char msgString_803C161C[];
-extern const char msgString_803C1638[];
-}
-
 extern "C" const char *const g_charNameTextJp[11] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ",
     "クッパ", "キノピオ", "ドンキーコング", "ヨッシー",
@@ -69,7 +38,9 @@ extern "C" const char *const g_noFaceRaceEntryMsgJp[4] = {
     " 顔写真なしガチンコレース ", " 他の参加者を待っています ", "マリオカードを入れられます", "対戦プレイヤーが準備中です",
 };
 
-extern "C" const char msgString_803C0508[] = "対戦キャンセルボタンを押しながら\nコインをいれると対戦エントリーを\nキャンセルできます。";
+/* Nothing reads this one or the other static texts below; the compiler drops
+ * the pointers and leaves their strings. The names are ours. */
+static const char *const sCancelEntryHintJp = "対戦キャンセルボタンを押しながら\nコインをいれると対戦エントリーを\nキャンセルできます。";
 
 extern "C" const char *const g_playModeDescJp[9] = {
     " １人プレイ", "６カップ２４コースで", "優勝をめざします！", " １人プレイ",
@@ -84,14 +55,12 @@ extern "C" const char *const g_cardSaveHintsJp[15] = {
     " 加速", " 重さ", "最高速",
 };
 
-extern "C" const char msgString_803C0764[] = "他のプレイヤーを待っています";
+static const char *const sWaitPlayersTextJp = "他のプレイヤーを待っています";
 
-extern "C" const char kNamCamHintJpLine1[] = "アイテムボタンで好きなタイミングに";
 
-extern "C" const char kNamCamHintJpLine2[] = "シャッターをきることもできます。";
 
 /* clEzNamCam2's shutter hint, two lines (Japanese and English). */
-extern "C" const char *const g_namCamHintJp[2] = { kNamCamHintJpLine1, kNamCamHintJpLine2 };
+extern "C" const char *const g_namCamHintJp[2] = { "アイテムボタンで好きなタイミングに", "シャッターをきることもできます。" };
 
 extern "C" const char *const g_difficultyNameTextJp[4] = {
     " 初級 ", " 中級 ", " 上級 ", "超上級",
@@ -101,9 +70,9 @@ extern "C" const char *const g_challengeRoundHintJp[3] = {
     "　", "どのラウンドを選んでもチャレンジゲームに挑戦できます", "どのラウンドを選んでもチャレンジゲームに挑戦できます",
 };
 
-extern "C" const char msgString_803C0820[] = "ブレーキを踏みながらアクセルで決定するとスタッフゴーストが出現します";
+static const char *const sStaffGhostHintJp = "ブレーキを踏みながらアクセルで決定するとスタッフゴーストが出現します";
 
-extern "C" const char msgString_803C0868[] = "コンディションを選んでください";
+static const char *const sSelectConditionTextJp = "コンディションを選んでください";
 
 extern "C" const char *const g_courseConditionTextJp[48] = {
     "　昼間　", "", "　夕方　", "",
@@ -120,23 +89,23 @@ extern "C" const char *const g_courseConditionTextJp[48] = {
     "　海中　", "", "　海底　", "",
 };
 
-extern "C" const char msgString_803C0A14[] = "新しいアイテムパックを作ります";
+static const char *sNewItemPackTextJp[3] = {
+    "新しいアイテムパックを作ります",
+    "アイテムボックスのアイテムを自由に",
+    "選べます。",
+};
 
-extern "C" const char msgString_803C0A34[] = "アイテムボックスのアイテムを自由に";
-
-extern "C" const char msgString_803C0A58[] = "選べます。";
-
-extern "C" const char msgString_803C0A64[] = "最近作ったアイテムパック";
-
-extern "C" const char msgString_803C0A80[] = "以前使ったアイテムパックでレースします。";
-
-extern "C" const char msgString_803C0AAC[] = "アイテムボタンを押してください。";
+static const char *sLatestItemPackTextJp[3] = {
+    "最近作ったアイテムパック",
+    "以前使ったアイテムパックでレースします。",
+    "アイテムボタンを押してください。",
+};
 
 extern "C" const char *const g_itemPackHintJp[3] = {
     "決定したアイテムはレース中に", "アイテムボックスを通過すると", "手に入ります。",
 };
 
-extern "C" const char msgString_803C0B2C[] = "このレースでは以下のアイテムを使用します。";
+static const char *const sItemsUsedTextJp = "このレースでは以下のアイテムを使用します。";
 
 extern "C" const char *const g_cupNameTextJp[6] = {
     "マリオステージ", "ＤＫステージ", "ワリオステージ", "PAC-MANステージ",
@@ -149,11 +118,11 @@ extern "C" const char *const g_courseNameTextJp[12] = {
     "クッパキャッスル", "キャッスルウォール", "レインボーコースター", "レインボーダウンヒル",
 };
 
-extern "C" const char msgString_803C0CEC[] = "レースで使用するアイテム";
-
-extern "C" const char msgString_803C0D08[] = "ダッシュキノコ３つ";
-
-extern "C" const char msgString_803C0D1C[] = "で最速を目指せ！";
+static const char *sRaceItemsTextJp[3] = {
+    "レースで使用するアイテム",
+    "ダッシュキノコ３つ",
+    "で最速を目指せ！",
+};
 
 extern "C" const char *const g_charNameTextEn[11] = {
     "MARIO", "LUIGI", "WARIO", "PEACH",
@@ -175,7 +144,7 @@ extern "C" const char *const g_noFaceRaceEntryMsgEn[4] = {
     "Versus race without face picture.", "Waiting for other challenger.", "Mario Card can be inserted", "   Challenger Waiting    ",
 };
 
-extern "C" const char msgString_803C0EBC[] = "Hold the brake and gas \nto skip versus.";
+static const char *const sCancelEntryHintEn = "Hold the brake and gas \nto skip versus.";
 
 extern "C" const char *const g_playModeDescEn[12] = {
     "   Single Player", "   Challenge 6 cups", "      24 races !", "   ",
@@ -193,13 +162,11 @@ extern "C" const char *const g_kartStatLabelsEn[3] = {
     "Acceleration", "Weight", "Speed ",
 };
 
-extern "C" const char msgString_803C10C4[] = "        Please wait!        ";
+static const char *const sWaitPlayersTextEn = "        Please wait!        ";
 
-extern "C" const char kNamCamHintEnLine1[] = "Press the item button";
 
-extern "C" const char kNamCamHintEnLine2[] = " to snap a picture.";
 
-extern "C" const char *const g_namCamHintEn[2] = { kNamCamHintEnLine1, kNamCamHintEnLine2 };
+extern "C" const char *const g_namCamHintEn[2] = { "Press the item button", " to snap a picture." };
 
 extern "C" const char *const g_difficultyNameTextEn[4] = {
     " 　   EASY", "   　NORMAL", "　   MASTER", "  　 MASTER",
@@ -209,7 +176,7 @@ extern "C" const char *const g_challengeRoundHintEn[3] = {
     "　", "     You can race a challenge game in any round. ", "　　 You can race a challenge game in any round.　　",
 };
 
-extern "C" const char msgString_803C11C8[] = "     S E L E C T     C O N D I T I O N";
+static const char *const sSelectConditionTextEn = "     S E L E C T     C O N D I T I O N";
 
 extern "C" const char *const g_courseConditionTextEn[48] = {
     "Daytime ", "　", "Evening ", "　",
@@ -226,17 +193,17 @@ extern "C" const char *const g_courseConditionTextEn[48] = {
     "　Moon", "　", "  Deep", " Sea",
 };
 
-extern "C" const char msgString_803C1340[] = "Create new pack.";
-
-extern "C" const char msgString_803C1354[] = "Latest pack used.";
-
-extern "C" const char msgString_803C1368[] = "Press Item button.";
+static const char *sItemPackTextEn[3] = {
+    "Create new pack.",
+    "Latest pack used.",
+    "Press Item button.",
+};
 
 extern "C" const char *const g_itemPackHintEn[3] = {
     "Items can be obtained by ", "running through the item boxes.", "",
 };
 
-extern "C" const char msgString_803C13C4[] = "Following item will be used in this race.";
+static const char *const sItemsUsedTextEn = "Following item will be used in this race.";
 
 extern "C" const char *const g_cupNameTextEn[6] = {
     "MARIO STAGE", "DK STAGE", "WARIO STAGE", "PAC-MAN STAGE",
@@ -258,11 +225,11 @@ extern "C" const char *const g_courseConditionShortTextEn[24] = {
     "Tree of Beans", "Moon", "Coral", "Deep Sea",
 };
 
-extern "C" const char msgString_803C15F0[] = "Following items will be used in this race";
-
-extern "C" const char msgString_803C161C[] = "Use 3 dash mushrooms to ";
-
-extern "C" const char msgString_803C1638[] = " reach maximum speed.";
+static const char *sRaceItemsTextEn[3] = {
+    "Following items will be used in this race",
+    "Use 3 dash mushrooms to ",
+    " reach maximum speed.",
+};
 
 /* The one-space line of the popup message tables. A named object: the
  * target has it here in .sdata2, before "card."; as a literal it is pooled
@@ -337,11 +304,11 @@ extern "C" const char *const g_popupTextEn[120] = {
     "　", "Please insert %d coin(s)", "　", "　",
 };
 
-extern "C" const int g_yesNoButtonRes[14] = { 0x736, 0x737, 0x738, 0x73a, 0x73a, 0x73f, 0x73e, 0x73e, 0x73e, 0x747, 0x73a, 0x738, 0x738, 0x73a };
+extern "C" const int g_yesButtonRes[14] = { 0x736, 0x737, 0x738, 0x73a, 0x73a, 0x73f, 0x73e, 0x73e, 0x73e, 0x747, 0x73a, 0x738, 0x738, 0x73a };
 
-extern "C" const int g_yesNoButtonResAlt[14] = { 0x746, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73f, 0x73d, 0x73d, 0x73d, 0x73d };
+extern "C" const int g_noButtonRes[14] = { 0x746, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73f, 0x73d, 0x73d, 0x73d, 0x73d };
 
-extern "C" const char *const g_yesNoTextJp[14][2] = {
+extern "C" const char *const g_yesTextJp[14][2] = {
     "　　カードを入れて", "　　　 ください", "　", "　",
     "　", "　", "　", "　",
     "　　次のラウンドの", "挑戦権を手に入れました！", "　", "　",
@@ -351,7 +318,7 @@ extern "C" const char *const g_yesNoTextJp[14][2] = {
     "  ", "  ", kPopupBlank, kPopupBlank,
 };
 
-extern "C" const char *const g_yesNoAltTextJp[14][2] = {
+extern "C" const char *const g_noTextJp[14][2] = {
     "", "", "", kPopupBlank,
     "今回のゲームデータは", "　記録されません。", "　コンティニュー", "　　　しない",
     "　", "　", "　", "　",
@@ -361,7 +328,7 @@ extern "C" const char *const g_yesNoAltTextJp[14][2] = {
     "このカードでゲームを", "することはできません", "　コンティニュー", "　　　しない",
 };
 
-extern "C" const char *const g_yesNoTextEn[14][2] = {
+extern "C" const char *const g_yesTextEn[14][2] = {
     "   Please ", " insert card", "　", "　",
     "　", "　", "　", "　",
     " You got the title to ", "challenge the  next round !", "　", "　",
@@ -371,7 +338,7 @@ extern "C" const char *const g_yesNoTextEn[14][2] = {
     kPopupBlank, kPopupBlank, kPopupBlank, kPopupBlank,
 };
 
-extern "C" const char *const g_yesNoAltTextEn[14][2] = {
+extern "C" const char *const g_noTextEn[14][2] = {
     "　", "　", "　", "　",
     "", kPopupBlank, kPopupBlank, kPopupBlank,
     "You can challenge", " next round !", "　", "　",
@@ -386,7 +353,7 @@ extern "C" const char *const g_popupFallbackText[5] = {
     0,
 };
 
-extern "C" const char *YesNo_GetTextAlt(int msg, int line) {
+extern "C" const char *YesNo_GetNoText(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;
@@ -395,12 +362,12 @@ extern "C" const char *YesNo_GetTextAlt(int msg, int line) {
         return g_popupFallbackText[checkedLine];
     }
     if (isEnglishVersion() == 0) {
-        return g_yesNoAltTextJp[msg][checkedLine];
+        return g_noTextJp[msg][checkedLine];
     }
-    return g_yesNoAltTextEn[msg][checkedLine];
+    return g_noTextEn[msg][checkedLine];
 }
 
-extern "C" const char *YesNo_GetText(int msg, int line) {
+extern "C" const char *YesNo_GetYesText(int msg, int line) {
     int checkedLine = line;
     if (line > 1 || line < 0) {
         checkedLine = 0;
@@ -409,23 +376,23 @@ extern "C" const char *YesNo_GetText(int msg, int line) {
         return g_popupFallbackText[checkedLine];
     }
     if (isEnglishVersion() == 0) {
-        return g_yesNoTextJp[msg][checkedLine];
+        return g_yesTextJp[msg][checkedLine];
     }
-    return g_yesNoTextEn[msg][checkedLine];
+    return g_yesTextEn[msg][checkedLine];
 }
 
-extern "C" int YesNo_GetButtonResAlt(int msg) {
+extern "C" int YesNo_GetNoButtonRes(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
-    return g_yesNoButtonResAlt[msg];
+    return g_noButtonRes[msg];
 }
 
-extern "C" int YesNo_GetButtonRes(int msg) {
+extern "C" int YesNo_GetYesButtonRes(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
-    return g_yesNoButtonRes[msg];
+    return g_yesButtonRes[msg];
 }
 
 extern "C" const char *MsgPopup_GetText(int msg, int line) {

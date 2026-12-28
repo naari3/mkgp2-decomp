@@ -258,7 +258,7 @@ void VSMode_Init(void* self_)
             GetStartPosition(slot, &x, 0, &z);
             g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), GetCcClass(), peer->info.classes.bytes.kart, human, -1, 1, 0);
             g_carObjects[i]->GetDriver()->SetPlayerName(peer->info.name);
-            if (g_namCamFlag)
+            if (g_namCamPhotoTaken)
                 g_carObjects[i]->GetDriver()->SetRankIcon(cameraPeer);
             VoiceSystem_BindKartCarObject(slot, g_carObjects[i]);
         } else {

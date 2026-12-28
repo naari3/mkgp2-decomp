@@ -49,7 +49,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
     std::auto_ptr<clFloatCounter> pulse;
     std::auto_ptr<clFloatCounter> zoomX;
     std::auto_ptr<clFloatCounter> zoomY;
-    clMnYesNoInterface(int kind_, bool flag, int layer_, int id);
+    clMnYesNoInterface(int kind_, bool yes, int layer_, int id);
     ~clMnYesNoInterface();
 
     void Animate();

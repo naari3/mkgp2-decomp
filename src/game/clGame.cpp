@@ -4548,7 +4548,7 @@ extern int g_rankSlotCount;
 extern unsigned char g_courseRanksInitialized;
 extern void *g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
-extern unsigned char g_namCamFlag;
+extern unsigned char g_namCamPhotoTaken;
 extern unsigned char g_isCommHost;
 extern unsigned char g_raceStarted;
 extern int g_reverseRoundFlag;
@@ -4589,7 +4589,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_cardUse = 0;
     g_pcbSendStateFlag0 = 0;
     g_cardHasUra = 0;
-    g_namCamFlag = 0;
+    g_namCamPhotoTaken = 0;
     g_raceCounter = 0;
     g_isCommHost = 0;
     g_currentSceneState = 2;
@@ -5845,8 +5845,16 @@ static const char *const sBannedWords[1067] = {
     "ｗｈｏｒｅ",
     "ｙｏｔｓｕ"
 };
-const char SetCourseParams_rodata_80320604[12] = "MIDNIGHT";
-const char clGame_rodata_80320610[12] = "FREE RUN";
+char *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
+char *g_debugDaytimeLabels[4] = {
+    "DAYTIME",
+    "EVENING",
+    "NIGHT",
+    "MIDNIGHT",
+};
+/* Never read; the rest of its strings, if it had more, were of eight characters
+ * or less, which the compiler drops with the table. */
+static const char *sDebugModeLabels[1] = { "FREE RUN" };
 /* --- .rodata 0x8032061C..0x80320960: card-name conversion tables and messages --- */
 static const NameCode sLower[26] = {
     0x8281, 0x8282, 0x8283, 0x8284, 0x8285, 0x8286, 0x8287, 0x8288, 0x8289, 0x828A,  /* ａｂｃｄｅｆｇｈｉｊ */
@@ -5905,9 +5913,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 /* ==== RaceData_8009BEF4.c ==== */
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
-extern const char SetCourseParams_rodata_80320604[12];
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
-char *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
 int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1;
 int g_itemChoiceMode = 1;
@@ -5916,15 +5922,9 @@ int g_kartVariant = -1;
 int g_kartStartSlot = -1;
 int g_spawnedKartCount = 8;
 unsigned char g_raceTimerOn = 1;
-unsigned char g_namCamFlag = 1;
+unsigned char g_namCamPhotoTaken = 1;
 int g_courseObjectLap = -1;
 int g_syncCupId = -1;
-char *g_debugDaytimeLabels[4] = {
-    "DAYTIME",
-    "EVENING",
-    "NIGHT",
-    (char *)SetCourseParams_rodata_80320604,
-};
 /* Left behind by code the original link dropped. */
 char clGame_data_8040E1D4[24] = "ERROR! No stage number.";
 char clGame_data_8040E1EC[24] = "ERROR! No stage type.";

@@ -28,9 +28,11 @@ void __assert(const char *, int, const char *);
 /* Original constant pool. Named arrays precede the compiler RTTI strings;
  * the deferred destructor and constructor supply the following literals. */
 #include "game/speed_curves.h"
-static const char sKPJointA[] = "_jkabe_A_joint";
-static const char sKPAtariA[] = "_kabe_atari_A_joint";
-static const char sKPHaniA[] = "_kabe_hani_A_joint";
+/* Never read: the names of a first version of the trap. The compiler drops the
+ * table and leaves the strings. */
+static const char *sOldJointNames[3] = {
+    "_jkabe_A_joint", "_kabe_atari_A_joint", "_kabe_hani_A_joint",
+};
 
 static inline HSD_PObj *GetPObj(HSD_DObj *d) {
     if (d) {
