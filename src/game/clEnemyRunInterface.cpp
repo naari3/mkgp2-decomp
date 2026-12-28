@@ -49,12 +49,12 @@
 #include "game/types/Matrix44.h"
 #include "game/Terrain.h"
 #include "game/FlowScene.h"
+#include "game/types/Mtx34Orthonormalize.h"
 #include "game/QuadFrame.h"
 
 extern "C" {
 double cos(double);
 double sin(double);
-void Mtx34_Orthonormalize(float (*m)[4]);
 }
 
 /* The free functions of this TU that call each other, with their real
