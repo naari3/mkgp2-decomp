@@ -959,7 +959,7 @@ enum GroupBonusState {
     GROUP_NO_BONUS = 1,
     GROUP_BONUS = 2
 };
-static inline void ClassifyRecord(AIPairRecord *record, float range, int *count, int *result) {
+static void ClassifyRecord(AIPairRecord *record, float range, int *count, int *result) {
     *result = GROUP_OUT;
     if (record && record->driver) {
         unsigned char active = record->inSpeedRange;
@@ -977,20 +977,20 @@ static inline void ClassifyRecord(AIPairRecord *record, float range, int *count,
         }
     }
 }
-static inline void ResetSpeedBonus(AIPairRecord *record) {
+static void ResetSpeedBonus(AIPairRecord *record) {
     if (record) {
         record->speedBonus = 0.0f;
         record->inSpeedRange = 0;
     }
 }
-static inline void UpdateRecords(int &i, AIPairRecord *base, Vec *position, float bonus, float pz) {
+static void UpdateRecords(int &i, AIPairRecord *base, Vec *position, float bonus, float pz) {
     for (i = 0; i < 8; ++i) {
         AIPairRecord *record = &base[i];
         record->speedBonus = bonus;
         UpdateRecord(record, base, position, pz);
     }
 }
-static inline float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
+static float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
 }
 /* The hosting cabinet's frame: refresh the pair records and hand out the group bonus. */
 void clEnemyThinkBoxVSsvr::Update() {
@@ -1039,7 +1039,7 @@ void clEnemyThinkBoxVSsvr::Update() {
     }
 }
 
-static inline int ItemAt(const int *items, unsigned int index) {
+static int ItemAt(const int *items, unsigned int index) {
     return items[index];
 }
 /* The host runs the computer karts and writes their position, yaw, item use
@@ -1199,7 +1199,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
 extern "C" {
 typedef Vec AIVec;
 /* The nearest other kart of record (into record), with p as scratch. */
-static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
+static void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
     AIPairRecord *other;
     int j;
     float (*m)[4];
