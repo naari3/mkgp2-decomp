@@ -28,10 +28,6 @@ extern "C" {
 #include <dolphin/gx/GXEnum.h>
 }
 
-static inline unsigned int PackRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
-    return (r << 24) | (g << 16) | (b << 8) | a;
-}
-
 /* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
     int layer;
@@ -173,7 +169,7 @@ void clCpopSuccess::Intro() {
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
     rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
-    rc.SetColor(PackRGBA(g, g, g, 0xFF));
+    rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
     alpha[2].Step();
     scale[2].Step();
@@ -247,7 +243,7 @@ void clCpopSuccess::Hold() {
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
     rc.Show(sPromptPos[0] + off, sPromptPos[1], 1.0f);
-    rc.SetColor(PackRGBA(g, g, g, 0xFF));
+    rc.SetColor((g << 24) | (g << 16) | (g << 8) | 0xFF);
     rc.DrawOnce(layer);
     rc.Show(sPromptPos[0] - off, sPromptPos[1], 1.0f);
     rc.DrawOnce(layer);
