@@ -8,9 +8,9 @@ struct Sprite;
 
 struct clFlowFigure : clFlowProcess {
     unsigned char pad_4;
-    signed char peerCount;
+    signed char peerCount;  /* cabinets that have joined (CountPeersWithRole(1)) */
     signed char inputDelay; /* frames before the menu button counts */
-    float syncValue;        /* the sync countdown; at 0 the flow returns to the title */
+    float timeLeft;         /* the entry's seconds left (PcbSyncTable_GetMyValue); at 0 back to the title */
     float coins;            /* coin count seen last frame */
     int next;               /* the flow chosen, -1 while waiting */
     OSTime startTime;

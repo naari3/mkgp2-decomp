@@ -484,7 +484,7 @@ int clFlow::Update() {
             if (g_flowBannerState == 0) {
                 if (!g_flowBannerSprite->AdvanceAnim(0.0165f)) {
                     g_flowBannerSprite->SetupAnim(0x4C, 1, 0);
-                    g_flowBannerSprite->SetFlag(1);
+                    g_flowBannerSprite->SetLoop(1);
                     ++g_flowBannerState;
                 }
             } else if (g_flowBannerState == 1)
@@ -499,7 +499,7 @@ int clFlow::Update() {
             g_flowGuideSprite->Preload();
             Sprite *sprite = g_flowGuideSprite;
             sprite->SetPos(-26.0f, 45.0f);
-            g_flowGuideSprite->SetFlag(1);
+            g_flowGuideSprite->SetLoop(1);
             ++g_flowGuideState;
         }
         if (g_flowGuideState == 2 && !active) {
@@ -521,7 +521,7 @@ int clFlow::Update() {
                 else
                     g_flowCaptionSprite->SetupAnim(0x184, 1, 0);
             }
-            g_flowCaptionSprite->SetFlag(1);
+            g_flowCaptionSprite->SetLoop(1);
             ++g_flowCaptionState;
         }
         if (g_flowCaptionState == 2) {
@@ -530,7 +530,7 @@ int clFlow::Update() {
                 g_flowCaptionSprite->SetupAnim(0x150, 1, 0);
                 Sprite *sprite = g_flowCaptionSprite;
                 sprite->SetPos(320.0f, 265.0f);
-                g_flowCaptionSprite->SetFlag(1);
+                g_flowCaptionSprite->SetLoop(1);
             }
             if (g_flowCaptionKind == 21) {
                 int frame = g_flowCaptionTimer;
@@ -748,7 +748,7 @@ int FlowGuide_SetText(int value) {
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)value);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
-    g_flowGuideSprite->SetFlag(1);
+    g_flowGuideSprite->SetLoop(1);
     return 1;
 }
 } /* extern "C" */
@@ -767,7 +767,7 @@ int FlowGuide_Close(void) {
     g_flowGuideSprite->SetAnimParam(RES_TITLE_CARD_QUESTION, (short)g_flowGuideMsgId);
     g_flowGuideSprite->Preload();
     g_flowGuideSprite->SetPos(-26.0f, 45.0f);
-    g_flowGuideSprite->SetFlag(0);
+    g_flowGuideSprite->SetLoop(0);
     g_flowGuideState = 2;
     return 1;
 }
@@ -801,7 +801,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
         }
         g_flowCaptionSprite->SetPos(320.0f, 210.0f);
         g_flowCaptionSprite->SetScaleY(0.0f);
-        g_flowCaptionSprite->SetFlag(1);
+        g_flowCaptionSprite->SetLoop(1);
         g_flowCaptionState = 2;
         return 1;
     }
@@ -855,7 +855,7 @@ int FlowCaption_SetValue(short value) {
     sprite->SetupAnim(0x167, 0, 0);
     g_flowCaptionSprite->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, value);
     g_flowCaptionSprite->Preload();
-    g_flowCaptionSprite->SetFlag(1);
+    g_flowCaptionSprite->SetLoop(1);
     return 1;
 }
 
@@ -1018,7 +1018,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
         g_flowCostTensDigit = g_flowCoinSprite->FindParam(0x1D65);
         g_flowCostUnitsDigit = g_flowCoinSprite->FindParam(0x1D66);
         g_flowCoinSprite->SetPos(560.0f, 453.0f);
-        g_flowCoinSprite->SetFlag(1);
+        g_flowCoinSprite->SetLoop(1);
         g_flowCoinSprite->layer = 7;
         if (cost != -1) {
             if (coinsTens != 0) {

@@ -314,7 +314,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
         PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, self->column, self->row)), 0);
     if (!self->done) resource = RES_ITEM_TILE_UNKNOWN;
     self->groups[1]->SetAnimParamCached(self->resource, resource);
-    self->groups[1]->sprite->SetFlag(1);
+    self->groups[1]->sprite->SetLoop(1);
     self->resource = resource;
     return 1;
 }
@@ -473,7 +473,7 @@ void RefillChoice::Update() {
         if (++timer == 15) {
             horizontal = 1;
             groups[1]->Reload(0x51);
-            groups[1]->sprite->SetFlag(1);
+            groups[1]->sprite->SetLoop(1);
             groups[1]->SetAnimParamCached(0x17e4, count + 0x17e4);
             resource = RES_ITEM_TILE_MIDORI_KOURA;
             selected = 0;
@@ -580,7 +580,7 @@ void RefillChoice::MoveCursor(int step) {
             GridItem(g_itemGridIds, this->column, this->row)), 0);
         if (!done) resource = RES_ITEM_TILE_UNKNOWN;
         groups[1]->SetAnimParamCached(this->resource, resource);
-        groups[1]->sprite->SetFlag(1);
+        groups[1]->sprite->SetLoop(1);
         this->resource = resource;
     }
 }

@@ -585,7 +585,7 @@ config.libs = [
             MslObject(Matching, "game/clRsCard.cpp", extab_padding=b"", extra_cflags=["-inline deferred,noauto", *cflags_msl_cpp]),
             MslObject(Matching, "game/clRsContinue.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/CreditHud.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
-            Object(Matching, "game/LampTester.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
+            Object(Matching, "game/clAdjustmentDraw.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/misc3d/Backup_Region.cpp", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/MnCardRenew.cpp", extab_padding=b"\xC7\x02" * 2, extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/SpritePairOwner.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),

@@ -86,22 +86,22 @@ static inline void UpdateSlots(DrawEffect *slot) {
     } while (i < 512);
 }
 
-extern "C" void VfxSlotMgr_Update(Vec position,Vec target) {
+extern "C" void VfxSlotMgr_Update(Vec position, Vec target) {
     ScopedTimer timer(METRIC_EFFECT_EXEC);
-    Vec eye=position;
-    Vec lookAt=target;
-    BuildCamera(eye,lookAt);
+    Vec eye = position;
+    Vec lookAt = target;
+    BuildCamera(eye, lookAt);
     UpdateSlots(g_drawEffectSlots);
 }
 
 extern "C" void VfxSlotMgr_Shutdown() {
-    for(int i=0;i<512;++i) {
-        DrawEffect *slot=&g_drawEffectSlots[i];
+    for (int i = 0; i < 512; ++i) {
+        DrawEffect *slot = &g_drawEffectSlots[i];
         slot->slot.Release();
-        slot->active=0;
+        slot->active = 0;
     }
     delete g_normal3DWrapMgr;
-    g_normal3DWrapMgr=0;
+    g_normal3DWrapMgr = 0;
     TireSprite_Release();
 }
 

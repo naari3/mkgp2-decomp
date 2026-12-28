@@ -23,7 +23,7 @@ struct clFlashViewer : clJobRunner {
         animation = 0;
         repeat = 0;
         sprite = new Sprite(0, 1, 0);
-        sprite->SetFlag(1);
+        sprite->SetLoop(1);
         sprite->SetPos(320.0f, 240.0f);
     }
 };
@@ -95,7 +95,7 @@ int clFlashViewer::Update() {
     }
     if (changed) {
         sprite->SetupAnim(animation, 1, 0);
-        sprite->SetFlag(1);
+        sprite->SetLoop(1);
         dt = 0.0f;
     }
     if (repeat > 0) {
@@ -103,9 +103,9 @@ int clFlashViewer::Update() {
     }
     if (in->IsPressed(0x800)) {
         if (sprite->IsLooping()) {
-            sprite->SetFlag(0);
+            sprite->SetLoop(0);
         } else {
-            sprite->SetFlag(1);
+            sprite->SetLoop(1);
         }
     }
     SprSlot_ClearAll();

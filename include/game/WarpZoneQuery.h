@@ -11,7 +11,7 @@ extern "C" {
 struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
 int WarpZone_FindContaining(struct WarpDashMgr *mgr, float x, float y, float z);
 void WarpZone_CalcExitPosition(struct WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz,
-                               float *speed, float x, float y, float z);
+                               float *yaw, float x, float y, float z);
 int WarpZone_FindContainingOBB(struct WarpDashMgr *mgr, float x, float y, float z);
 
 }

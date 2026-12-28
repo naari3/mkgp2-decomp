@@ -107,7 +107,7 @@ typedef struct TestPage {
     CardBackup keptCard; /* 0x60 */
     struct DisplayContext *text; /* 0x270 */
     struct BackupData *data; /* 0x274: &g_backupData (clTestMode's constructor) */
-    class clAdjustment *lampTester; /* 0x278 */
+    class clAdjustment *monitorTest; /* 0x278 */
     CardRWStepFn tick; /* 0x27C */
     struct CardCreateState *createState; /* 0x280 */
     int error; /* 0x284 */

@@ -535,7 +535,7 @@ int clFlowCourse::Update() {
                 this->cupName->SetAnimParam(0x1970, animIds[this->selection / 2]);
                 this->cupName->Preload();
                 this->cupName->SetPos(320.0f, 386.0f);
-                this->cupName->SetFlag(1);
+                this->cupName->SetLoop(1);
             }
             PlaySelectChangeSE();
             g_syncCupId = this->selection;
@@ -738,14 +738,14 @@ int clFlowCourse::Update() {
     if (this->left) {
         if (!this->left->AdvanceAnim(0.0165f) && !this->exiting) {
             this->left->SetupAnim(0x16D, 1, 0);
-            this->left->SetFlag(1);
+            this->left->SetLoop(1);
         }
         this->left->SetPos(320.0f + this->scrollX, 213.0f);
     }
     if (this->right) {
         if (!this->right->AdvanceAnim(0.0165f) && !this->exiting) {
             this->right->SetupAnim(0x16F, 1, 0);
-            this->right->SetFlag(1);
+            this->right->SetLoop(1);
         }
         this->right->SetPos(960.0f + this->scrollX, 213.0f);
     }
@@ -753,7 +753,7 @@ int clFlowCourse::Update() {
         this->cupName->SetupAnim(0x1BF, 0, 0);
         this->cupName->SetAnimParam(0x1970, RES_ROUND_BANNER_YOSHI);
         this->cupName->Preload();
-        this->cupName->SetFlag(1);
+        this->cupName->SetLoop(1);
     }
     if (this->pageHintA) {
         this->pageHintA->AdvanceAnim(0.0165f);
@@ -964,7 +964,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         row->sprite->Preload();
         SetRowScale(row->sprite, animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
-        row->sprite->SetFlag(1);
+        row->sprite->SetLoop(1);
         break;
     }
     case ROW_CHOSEN: {
@@ -1013,7 +1013,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         row->sprite->Preload();
         SetRowScale(row->sprite, animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
-        row->sprite->SetFlag(1);
+        row->sprite->SetLoop(1);
         break;
     }
     case ROW_UNSELECTED: {
@@ -1030,7 +1030,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         row->sprite->Preload();
         SetRowScale(row->sprite, animations[6].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
-        row->sprite->SetFlag(1);
+        row->sprite->SetLoop(1);
         break;
     }
     case ROW_DISMISS: {
@@ -1081,7 +1081,7 @@ int clFlowCourse::AdvanceRow(int index) {
         row->sprite->Preload();
         SetRowScale(row->sprite, animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
-        row->sprite->SetFlag(1);
+        row->sprite->SetLoop(1);
         break;
     }
     case ROW_SELECTED:
@@ -1100,7 +1100,7 @@ int clFlowCourse::AdvanceRow(int index) {
         row->sprite->Preload();
         SetRowScale(row->sprite, animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
-        row->sprite->SetFlag(1);
+        row->sprite->SetLoop(1);
         break;
     }
     case ROW_LEAVE:

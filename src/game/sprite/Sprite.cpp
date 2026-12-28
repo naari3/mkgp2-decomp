@@ -405,7 +405,7 @@ unsigned char Sprite::Sample(int wanted, SpriteAnimSample *out) {
                        x, y, scaleX, scaleY, rot, alpha);
 }
 
-int Sprite::SetFlag(int flag) {
+int Sprite::SetLoop(int flag) {
     if (data == 0) {
         return 0;
     }

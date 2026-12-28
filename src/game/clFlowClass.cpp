@@ -161,13 +161,13 @@ int clFlowClass::Update() {
             AnimIds anims = { { 333, 2, 332 } };
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f)) {
                 this->sprites[i]->SetupAnim(anims.values[i], 1, 0);
-                this->sprites[i]->SetFlag(1);
+                this->sprites[i]->SetLoop(1);
                 --this->count;
             }
         }
         if (this->extra && !this->extra->AdvanceAnim(0.0165f)) {
             this->extra->SetupAnim(0x46, 1, 0);
-            this->extra->SetFlag(1);
+            this->extra->SetLoop(1);
             --this->count;
         }
         if (this->count == 0 && this->elapsed > 15.0f) {
@@ -198,9 +198,9 @@ int clFlowClass::Update() {
                     this->mode = GAMEMODE_TA;
                     if (this->selection == 0) {
                         this->sprites[0]->SetupAnim(0x14D, 1, 0);
-                        this->sprites[0]->SetFlag(1);
+                        this->sprites[0]->SetLoop(1);
                         this->sprites[1]->SetupAnim(2, 1, 0);
-                        this->sprites[1]->SetFlag(1);
+                        this->sprites[1]->SetLoop(1);
                         PlaySelectChangeSE();
                         this->selection = 1;
                     }
@@ -243,9 +243,9 @@ int clFlowClass::Update() {
                 AnimIds leave = { { 333, 331, 332 } };
                 AnimIds enter = { { 12, 2, 7 } };
                 this->sprites[old]->SetupAnim(leave.values[old], 1, 0);
-                this->sprites[old]->SetFlag(1);
+                this->sprites[old]->SetLoop(1);
                 this->sprites[this->selection]->SetupAnim(enter.values[this->selection], 1, 0);
-                this->sprites[this->selection]->SetFlag(1);
+                this->sprites[this->selection]->SetLoop(1);
                 PlaySelectChangeSE();
             }
         }
@@ -349,7 +349,7 @@ int clFlowClass::Update() {
             if (this->sprites[i] && !this->sprites[i]->AdvanceAnim(0.0165f)) {
                 AnimIds anims = { { 12, 2, 7 } };
                 this->sprites[i]->SetupAnim(anims.values[i], 1, 0);
-                this->sprites[i]->SetFlag(1);
+                this->sprites[i]->SetLoop(1);
                 SetSyncTarget(FLOW_CLASS + 1);
                 this->fading = 1;
                 StartScreenFade(0.0f);
@@ -394,7 +394,7 @@ int clFlowClass::Update() {
                 if (i == this->selection) {
                     AnimIds anims = { { 12, 2, 7 } };
                     this->sprites[i]->SetupAnim(anims.values[i], 1, 0);
-                    this->sprites[i]->SetFlag(1);
+                    this->sprites[i]->SetLoop(1);
                 } else {
                     delete this->sprites[i];
                     this->sprites[i] = 0;

@@ -1,6 +1,6 @@
 /*
- * 0x80127584..0x80127ECC: challenge demo where the kart spins out at
- * frame 150 (SetAnimSpin, tyre effects off) and recovers at frame 190.
+ * 0x80127584..0x80127ECC: challenge demo where the kart hops at
+ * frame 150 (SetAnimJump, tyre effects off) and lands at frame 190.
  */
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -104,7 +104,7 @@ int clCGameDemoPC::Update() {
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     visual->Tick(GetDisplayBufferIndex());
     if (150.0f == time) {
-        driver->SetAnimSpin();
+        driver->SetAnimJump();
         visual->SuppressTireEffect();
     }
     if (190.0f == time) {

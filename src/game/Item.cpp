@@ -314,7 +314,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
                 if (w->driver != 0) {
                     team = ItemCollision_GetTeam(w->driver);
                     if (team != kart->slot) {
-                        w->driver->KnockDown(kart->raceSlot);
+                        w->driver->Cheer(kart->raceSlot);
                     }
                     w->driver->hitReaction->PlayHitSE(kart, self->kind);
                     ItemCollision_LogDefeat(self, team);
@@ -368,7 +368,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         }
         team = owner->slot;
         if (team != target->slot) {
-            owner->KnockDown(target->raceSlot);
+            owner->Cheer(target->raceSlot);
         }
         item->common.driver->hitReaction->PlayHitSE(target, item->kind);
         log = teSingleton<clRankLog>::GetInstance();

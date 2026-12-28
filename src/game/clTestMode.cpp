@@ -2314,7 +2314,7 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) {
         self->cursor = 4;
         self->sub = -1;
-        self->lampTester = new clAdjustment(0);
+        self->monitorTest = new clAdjustment(0);
         SpriteHandle_ResetAll();
     }
     if (phase == TESTPHASE_INPUT) {
@@ -2327,28 +2327,28 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
         }
         if (pl->IsPressed(0x1000)) {
             if (self->cursor == 4) {
-                delete self->lampTester;
-                self->lampTester = 0;
+                delete self->monitorTest;
+                self->monitorTest = 0;
                 self->next = TESTPAGE_TOP;
             }
             if (self->sub == -1) {
                 self->sub = self->cursor;
-                if (self->lampTester != 0) {
-                    self->lampTester->Select(self->sub);
+                if (self->monitorTest != 0) {
+                    self->monitorTest->Select(self->sub);
                 }
             } else {
                 self->sub = -1;
             }
         }
-        if (self->lampTester != 0) {
-            self->lampTester->Update();
+        if (self->monitorTest != 0) {
+            self->monitorTest->Update();
         }
     }
     if (phase == TESTPHASE_DRAW) {
         if (self->sub == -1) {
             TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
-        } else if (self->lampTester != 0) {
-            self->lampTester->Draw();
+        } else if (self->monitorTest != 0) {
+            self->monitorTest->Draw();
         }
         SpriteHandlePool_GC();
     }

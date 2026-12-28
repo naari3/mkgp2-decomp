@@ -187,21 +187,10 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     itemTimer = 0;
     hitTimer = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
-    float m[16];
-    int i;
-    float *cursor = m;
-    for (i = 0; i < 16; ++i) {
-        *cursor++ = 0.0f;
-    }
-    m[0] = m[5] = m[10] = m[15] = 1.0f;
-    float y, z, x;
-    z = position.z;
-    y = position.y;
-    x = position.x;
-    m[12] = x;
-    m[13] = y;
-    m[14] = z;
-    Mtx4x4_TransposeTo4x3(m, matrix);
+    Matrix44 m;
+    m.Init();
+    m.SetTranslation(position.x, position.y, position.z);
+    Mtx4x4_TransposeTo4x3(&m, matrix);
     driver->hitReaction = this;
     if (path) {
         pathId = path->RegisterCarObject(&position.x, &position.y, &position.z, 0, driver.p, -1);

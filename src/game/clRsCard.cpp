@@ -427,7 +427,7 @@ void clRsCard::Select() {
             ClosePedalTask(task);
         }
         this->list->Kill(TASK_SELECT);
-        PlayStats_AccumulatePlayTime(1);
+        PlayStats_CountCardPlay(1);
         if (this->selection == 0) {
             this->state = STATE_NAME;
             ItemDisplay_GetOrCreate()->Start(0x1AD8);

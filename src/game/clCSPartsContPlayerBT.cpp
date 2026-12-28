@@ -51,7 +51,7 @@ struct SlotIcon {
         }
         anim = new SpriteAnimHandle(0xC9);
         anim->SetAnimParamCached(RES_SLOT_LABEL_0, s + RES_SLOT_LABEL_0);
-        anim->sprite->SetFlag(1);
+        anim->sprite->SetLoop(1);
         if (isMe == 1) {
             anim->SetAnimParamCached(RES_SLOT_FRAME_0, s + RES_SLOT_FRAME_SELF_0);
         } else {

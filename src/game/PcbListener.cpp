@@ -10,6 +10,9 @@
 
 /* ---- accept ---- */
 
+/* A listener on port 5000. One that a previous listener left open (kept in
+ * g_backupData.listenSocket by the destructor) is taken over, already
+ * accepting. */
 PcbListener::PcbListener() {
     socket = -1;
     retries = 0;
@@ -41,6 +44,9 @@ PcbListener::~PcbListener() {
     CloseSocket();
 }
 
+/* One step of the listener (nothing while `pause`): the states fall through
+ * close, open, bind, listen and accept as each step succeeds. 1 once a peer
+ * is connected. */
 unsigned char PcbListener::Poll(unsigned char pause) {
     if (pause == 1) {
         return 0;
@@ -94,7 +100,7 @@ unsigned char PcbListener::Poll(unsigned char pause) {
  * reverse of this order (accept, listen, bind, close, open), because the
  * functions are generated last to first. They are not `inline`: the compiler
  * numbers a string when it compiles the function that holds it, so `inline`
- * helpers would number them in the order the switch below reaches them
+ * helpers would number them in the order the switch above reaches them
  * (close first). -inline auto puts every one into PcbListener::Poll and the
  * linker drops the unused copies. */
 unsigned char PcbListener::PollOpen() {
@@ -115,6 +121,8 @@ unsigned char PcbListener::PollOpen() {
     return 1;
 }
 
+/* Close the socket (0 while a failed close is retried, up to 8 times) and
+ * move on to the next port, 5000 to 5008. */
 unsigned char PcbListener::CloseSocket() {
     int result;
     if (socket < 0) {
@@ -198,6 +206,8 @@ unsigned char PcbListener::PollAccept() {
     return 0;
 }
 
+/* Listen for the next peer: accept again after a connection, start over
+ * from WAIT. */
 int PcbListener::Rearm() {
     if (socket < 0) {
         return 0;

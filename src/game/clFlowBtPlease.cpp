@@ -252,7 +252,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     noPhoto = 0;
     emblemLabel = 0;
     tracks[3].SetAll(fromX, toX, 0.06666667f, 0.0f, fromX);
-    mark->SetFlag(1);
+    mark->SetLoop(1);
     mark->layer = 7;
     front->SetPos(0.0f, 0.0f);
     text0.SetTextureW(name);

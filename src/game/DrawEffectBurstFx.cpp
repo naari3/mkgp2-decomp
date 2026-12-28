@@ -45,7 +45,6 @@ void DrawEffect_WaterSplash_Update(DrawEffect *self) {
 }
 
 void DrawEffect_WaterTip_Update(DrawEffect *self) {
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (Rand_RangeIntMax(0x10) % 2) {
@@ -77,7 +76,6 @@ void DrawEffect_WaterTip_Update(DrawEffect *self) {
 }
 
 void DrawEffect_WaterRing_Update(DrawEffect *self) {
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(0x86); /* eff_plate_waterring.dat */
@@ -208,7 +206,6 @@ void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
 }
 
 void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(0x75, 0); /* isekifire.dat */

@@ -27,6 +27,17 @@ struct Vec3c : Vec {
         float zz = z * v.z;
         return zz + (xx + yy);
     }
+    /* this = v x this; returns the sum of the new components. */
+    float Cross(const Vec &v)
+    {
+        const Vec &b = v;
+        float cx = b.y * z - b.z * y;
+        float cy = b.z * x - b.x * z;
+        float cz = b.x * y - b.y * x;
+        float sum = cx + cy + cz;
+        Set(cx, cy, cz);
+        return sum;
+    }
     float Length() const { return sqrtf(Dot(*this)); }
     float Normalize()
     {
@@ -50,16 +61,6 @@ struct Vec3c : Vec {
  * behind that function; short callers have them expanded. */
 extern "C" {
 static inline void SetVec(Vec *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
-
-inline float Car_Vec3CrossInPlace(Vec *a, const Vec *b) {
-    const Vec &v = *b;
-    float x = v.y * a->z - v.z * a->y;
-    float y = v.z * a->x - v.x * a->z;
-    float z = v.x * a->y - v.y * a->x;
-    float sum = x + y + z;
-    SetVec(a, x, y, z);
-    return sum;
-}
 
 inline float Car_Vec3Length(const Vec *v) {
     float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);

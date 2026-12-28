@@ -1778,69 +1778,71 @@ extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
 /* Effect types 15 and 16 (g_drawEffectTypeCallbacks): two identical fades
  * of the whole screen to black over 22 frames. */
 extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
- switch(p->state) {
- case DRAWEFFECT_STATE_SETUP: {
-     ResCtrl r;
-     r.Clear();
-     r.mode = RESCTRL_TEV_COLOR;
-     r.Show(320.0f, 240.0f, 1.0f);
-     r.SetSize(640.0f, 480.0f);
-     r.SetColor(0);
-     p->work.handle[0] = r.CreateHandle(0);
-     p->work.fade.level = 0.0f;
-     p->work.timers[0] = 22;
-     ++p->state;
-     break;
- }
- case DRAWEFFECT_STATE_RUN: break;
- }
- if(p->work.timers[0]) --p->work.timers[0];
- if (p->work.timers[0] == 0) {
-     SpriteHandle_Destroy(p->work.handle[0]);
-     p->Free();
- } else {
-     float step, limit, alpha;
-     alpha = p->work.fade.level;
-     step = 0.05f;
-     limit = 1.0f;
-     p->work.fade.level = alpha + step;
-     if (limit < p->work.fade.level)
-         p->work.fade.level = limit;
-     SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
-     SpriteHandle_RecomputeCull(p->work.handle[0]);
- }
+    switch (p->state) {
+    case DRAWEFFECT_STATE_SETUP: {
+        ResCtrl r;
+        r.Clear();
+        r.mode = RESCTRL_TEV_COLOR;
+        r.Show(320.0f, 240.0f, 1.0f);
+        r.SetSize(640.0f, 480.0f);
+        r.SetColor(0);
+        p->work.handle[0] = r.CreateHandle(0);
+        p->work.fade.level = 0.0f;
+        p->work.timers[0] = 22;
+        ++p->state;
+        break;
+    }
+    case DRAWEFFECT_STATE_RUN: break;
+    }
+    if (p->work.timers[0])
+        --p->work.timers[0];
+    if (p->work.timers[0] == 0) {
+        SpriteHandle_Destroy(p->work.handle[0]);
+        p->Free();
+    } else {
+        float step, limit, alpha;
+        alpha = p->work.fade.level;
+        step = 0.05f;
+        limit = 1.0f;
+        p->work.fade.level = alpha + step;
+        if (limit < p->work.fade.level)
+            p->work.fade.level = limit;
+        SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
+        SpriteHandle_RecomputeCull(p->work.handle[0]);
+    }
 }
 
 extern "C" void DrawEffect_FadeToBlackB_Tick(DrawEffect *p) {
- switch(p->state) {
- case DRAWEFFECT_STATE_SETUP: {
-     ResCtrl r;
-     r.Clear();
-     r.mode = RESCTRL_TEV_COLOR;
-     r.Show(320.0f, 240.0f, 1.0f);
-     r.SetSize(640.0f, 480.0f);
-     r.SetColor(0);
-     p->work.handle[0] = r.CreateHandle(0);
-     p->work.fade.level = 0.0f;
-     p->work.timers[0] = 22;
-     ++p->state;
-     break;
- }
- case DRAWEFFECT_STATE_RUN: break;
- }
- if(p->work.timers[0]) --p->work.timers[0];
- if (p->work.timers[0] == 0) {
-     SpriteHandle_Destroy(p->work.handle[0]);
-     p->Free();
- } else {
-     float step, limit, alpha;
-     alpha = p->work.fade.level;
-     step = 0.05f;
-     limit = 1.0f;
-     p->work.fade.level = alpha + step;
-     if (limit < p->work.fade.level)
-         p->work.fade.level = limit;
-     SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
-     SpriteHandle_RecomputeCull(p->work.handle[0]);
- }
+    switch (p->state) {
+    case DRAWEFFECT_STATE_SETUP: {
+        ResCtrl r;
+        r.Clear();
+        r.mode = RESCTRL_TEV_COLOR;
+        r.Show(320.0f, 240.0f, 1.0f);
+        r.SetSize(640.0f, 480.0f);
+        r.SetColor(0);
+        p->work.handle[0] = r.CreateHandle(0);
+        p->work.fade.level = 0.0f;
+        p->work.timers[0] = 22;
+        ++p->state;
+        break;
+    }
+    case DRAWEFFECT_STATE_RUN: break;
+    }
+    if (p->work.timers[0])
+        --p->work.timers[0];
+    if (p->work.timers[0] == 0) {
+        SpriteHandle_Destroy(p->work.handle[0]);
+        p->Free();
+    } else {
+        float step, limit, alpha;
+        alpha = p->work.fade.level;
+        step = 0.05f;
+        limit = 1.0f;
+        p->work.fade.level = alpha + step;
+        if (limit < p->work.fade.level)
+            p->work.fade.level = limit;
+        SpriteHandle_SetCornerAlpha(p->work.handle[0], (unsigned char)(int)(255.0f * p->work.fade.level));
+        SpriteHandle_RecomputeCull(p->work.handle[0]);
+    }
 }

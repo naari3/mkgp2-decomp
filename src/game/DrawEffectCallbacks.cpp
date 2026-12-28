@@ -348,7 +348,6 @@ extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 }
 
 void DrawEffect_ShellHit_Update(DrawEffect *self) {
-
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(0x1B, 0); /* koura_hit.dat */

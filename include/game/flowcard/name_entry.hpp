@@ -198,7 +198,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     ResNode *r;
     {
         s = new Sprite(0x3F, 1, 0);
-        s->SetFlag(1);
+        s->SetLoop(1);
         s->x = 600.0f;
         s->y = 300.0f;
         s->scaleX = 0.9f;
@@ -209,7 +209,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     }
     {
         s = new Sprite(0x4A, 1, 0);
-        s->SetFlag(1);
+        s->SetLoop(1);
         s->x = 147.0f;
         s->y = 450.0f;
         o = new FadeObj(s, 30);
@@ -218,7 +218,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     }
     {
         s = new Sprite(0x75, 1, 0);
-        s->SetFlag(1);
+        s->SetLoop(1);
         s->x = 269.0f;
         s->y = 454.0f;
         o = new FadeObj(s, 30);
@@ -227,7 +227,7 @@ inline NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new
     }
     {
         s = new Sprite(0x74, 1, 0);
-        s->SetFlag(1);
+        s->SetLoop(1);
         s->x = 407.0f;
         s->y = 454.0f;
         o = new FadeObj(s, 30);

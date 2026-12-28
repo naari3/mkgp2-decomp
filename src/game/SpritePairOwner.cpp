@@ -15,12 +15,12 @@ SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontH
     handles[1] = -1;
     if (back >= 0) {
         sprites[1] = new Sprite(back, 1, 0);
-        sprites[1]->SetFlag(1);
+        sprites[1]->SetLoop(1);
         sprites[1]->layer = layer;
     }
     if (front >= 0) {
         sprites[0] = new Sprite(front, 1, 0);
-        sprites[0]->SetFlag(1);
+        sprites[0]->SetLoop(1);
         sprites[0]->layer = layer;
     }
     ResCtrl rc;

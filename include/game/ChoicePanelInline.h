@@ -161,9 +161,9 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     cursor.get()->SetPos(320.0f, 250.0f);
     cursor->rot = mode == 0 ? 0.0f : 3.141592f;
     prompt0.get()->SetPos(193.0f, 450.0f);
-    prompt0->SetFlag(1);
+    prompt0->SetLoop(1);
     prompt1.get()->SetPos(346.0f, 454.0f);
-    prompt1->SetFlag(1);
+    prompt1->SetLoop(1);
     ChoicePanel_RefreshLayout(this);
 }
 
@@ -314,7 +314,7 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
                 o->sprites.at(0)->SetupAnim(g_titlePopupAnims[info->a].pad4, 1, 0);
-                o->sprites.at(0)->SetFlag(1);
+                o->sprites.at(0)->SetLoop(1);
             }
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
@@ -381,7 +381,7 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
         int cnt = Popup_CountIdle(o);
         if (cnt == 2 && o->cursor->IsRunning() != 1) {
             o->cursor->SetupAnim(0x9c, 1, 0);
-            o->cursor->SetFlag(1);
+            o->cursor->SetLoop(1);
             o->state = 1;
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
@@ -425,8 +425,8 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
         if (o->mode == 1) anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].pad4;
         else anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim14;
         o->sprites.at(1)->SetupAnim(anim, 1, 0);
-        o->sprites.at(0)->SetFlag(1);
-        o->sprites.at(1)->SetFlag(1);
+        o->sprites.at(0)->SetLoop(1);
+        o->sprites.at(1)->SetLoop(1);
         o->cursor->rot = o->mode == 0 ? 0.0f : 3.141592f;
         ChoicePanel_RefreshLayout(o);
         o->shownMode = o->mode;

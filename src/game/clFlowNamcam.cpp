@@ -148,9 +148,9 @@ clFlowNamcam::clFlowNamcam() {
             labels[i]->Preload();
         }
         icons[i]->SetPos(51.0f * (float)i + 65.0f, 308.0f);
-        icons[i]->SetFlag(1);
+        icons[i]->SetLoop(1);
         labels[i]->SetPos(320.0f, 137.0f);
-        labels[i]->SetFlag(1);
+        labels[i]->SetLoop(1);
     }
     background = new Sprite(0x1ad, 0, 320.0f, 240.0f);
     title = new Sprite(0x5e, 1, 65.0f, 308.0f);

@@ -122,7 +122,7 @@ inline void clFlowCup::PlayCupMusic(int sel) {
         this->music->SetupAnim(0x183, 0, 0);
         this->music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[this->musicSel]);
         this->music->Preload();
-        this->music->SetFlag(1);
+        this->music->SetLoop(1);
     }
 }
 
@@ -389,8 +389,8 @@ int clFlowCup::Update() {
         if (this->timer == 60) {
             this->arrowLeft = new Sprite(0x9C, 1, 0);
             this->arrowRight = new Sprite(0x9C, 1, 0);
-            this->arrowLeft->SetFlag(1);
-            this->arrowRight->SetFlag(1);
+            this->arrowLeft->SetLoop(1);
+            this->arrowRight->SetLoop(1);
             this->SetTileState(this->round, TILE_SELECTED);
             UpdateSides();
             FlowTimer_Set(this->timeLeft);
@@ -770,7 +770,7 @@ int clFlowCup::SetTileState(int index, int state) {
     case TILE_UNSELECTED:
         ShowTile(slot, index, 384, 0.0f);
         slot->sprite->SetScale(0.7f);
-        slot->sprite->SetFlag(1);
+        slot->sprite->SetLoop(1);
         break;
     case TILE_DISMISS:
         ShowTile(slot, index, 49, 0.0f);
@@ -779,14 +779,14 @@ int clFlowCup::SetTileState(int index, int state) {
     case TILE_SELECTED:
         ShowTile(slot, index, 50, 15.0f);
         slot->sprite->SetScale(1.0f);
-        slot->sprite->SetFlag(1);
+        slot->sprite->SetLoop(1);
         break;
     case TILE_CHOSEN:
         ShowTile(slot, index, 51, 15.0f);
         slot->sprite->SetScale(1.0f);
         break;
     case TILE_LEAVE:
-        slot->sprite->SetFlag(0);
+        slot->sprite->SetLoop(0);
         break;
     }
     return 1;
@@ -810,7 +810,7 @@ unsigned char clFlowCup::TickSlot(int index) {
     case TILE_APPEAR:
         ShowTile(slot, index, 0x182, 0.0f);
         slot->sprite->SetScale(0.7f);
-        slot->sprite->SetFlag(1);
+        slot->sprite->SetLoop(1);
         break;
     case TILE_DISMISS:
         delete slot->sprite;

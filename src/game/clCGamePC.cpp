@@ -559,7 +559,6 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs) {
 }
 
 void clCGamePC::Draw() {
-
     if (this->visible == 0) {
         return;
     }

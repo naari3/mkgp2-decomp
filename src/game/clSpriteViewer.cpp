@@ -36,7 +36,7 @@ struct clSpriteViewer : clJobRunner {
         g_spriteViewerResList[0] = resource;
         sprite = new Sprite(SPRITE_VIEWER_ANIMATION, 1, g_spriteViewerResList);
         sprite->SetPos(100.0f, 100.0f);
-        sprite->SetFlag(1);
+        sprite->SetLoop(1);
     }
     void Reload() {
         sprite->Release();

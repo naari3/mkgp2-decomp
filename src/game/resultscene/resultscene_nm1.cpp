@@ -129,7 +129,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, -26.0f, 45.0f);
     anims[2]->SetAnimParamCached(0x1ad4, 0x1ad9);
     anims[1]->sprite->alpha = 0.0f;
-    anims[1]->sprite->SetFlag(1);
+    anims[1]->sprite->SetLoop(1);
     texts[0] = new TextManager;
     int charId = g_characterId;
     texts[0]->SetTexture(teSingleton<clRankLog>::GetInstance()->GetTitleName(title, rank, charId, character));
