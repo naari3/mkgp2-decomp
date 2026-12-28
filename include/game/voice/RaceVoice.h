@@ -5,6 +5,12 @@
  * the voice queue, the per-kart call triggers the item code reports to,
  * and the live (network sync) voice stream. Only the functions other
  * files call are declared here.
+ *
+ * The int results are status words nobody reads: 0 before VoiceSystem_Init
+ * (Init itself when the system is already up, Shutdown always), for a kart
+ * index outside 0..7 or a null kart, and when an item call is dropped
+ * (target in a warp zone); otherwise 1. PlaySoundDSP is 0 when the sound
+ * did not start.
  */
 
 extern "C" {
