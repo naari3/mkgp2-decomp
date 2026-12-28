@@ -34,7 +34,7 @@
 #include "game/Item.h"
 #include "game/types/mem_fns.h"
 #include "game/ItemTicks.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/ItemFinish.h"
 #include "game/types/math_fns.h"

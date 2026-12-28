@@ -24,7 +24,7 @@ extern "C" {
 
 extern "C" {
 #include "game/ItemAlias.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 struct SpriteSlot;
 void Effect_TipSparkPair_FollowItem(DrawEffect *, Vec, float, float);
 }

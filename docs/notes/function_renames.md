@@ -5316,3 +5316,5 @@ PhysicsGroundMatrix), Mtx44f (HitPostureMgr) and DriveMtx (DriveBehavior) are
 - 2026-12-28 lane 2: `Item_SealMissile_ClampOn59__FP10ItemObjectP15SealMissileWork` -> `Item_SealMissile_ClampOnJump__...`: the clamp of ITEM_JUMP_FUUIN_MISILE (0x59).
 
 - 2026-12-28 lane 2: `SoundMgr_CountActiveSEInstances` -> `SoundMgr_FindFreeSEChannel`: it returns the first of the 8 channels the SE is not playing on (-1 when none), which the callers keep as their seCh.
+
+- 2026-12-28 lane 2: unit `game/DrawEffectCoinFx.cpp` -> `game/DrawEffectFollowFx.cpp` (header game/DrawEffectCoinFx.h -> game/DrawEffectFollowFx.h): it has no coin effect; it holds the effects that follow an item or a kart (magnet rings, klaxon wave, star rings, shield spheres, ink splats). No mkgp2-pc patch involved.

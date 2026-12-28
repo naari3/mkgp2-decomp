@@ -19,7 +19,7 @@
 #include "game/Item.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 
 /* g_effectModelTable rows of the shell pieces, it_a_00_green_shell_piece1..5.dat
  * and it_a_05_gold_shell_piece1..5.dat; Effect_ShellShard_Update picks one of

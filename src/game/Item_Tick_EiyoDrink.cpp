@@ -11,7 +11,7 @@
 
 #include "game/types/MtxTypes.h"
 
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemTicks.h"
 /* The unit's initialised small data (.sdata 0x806CF428..0x806CF440). */

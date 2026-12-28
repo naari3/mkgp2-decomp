@@ -14,7 +14,7 @@
 #include "game/speed_curves.h"
 
 #include "game/DrawEffectSpawn.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 #include "game/DrawEffectHitFx.h"
 #include "game/Item.h"
 #include "game/KartItem.h"

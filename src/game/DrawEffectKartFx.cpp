@@ -150,7 +150,7 @@ static inline void ReleaseTrailGroup(KartFxState *fx)
     }
 }
 
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 
 #include "game/Item.h"
 

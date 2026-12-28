@@ -1,5 +1,5 @@
-#ifndef GAME_DRAWEFFECTCOINFX_H
-#define GAME_DRAWEFFECTCOINFX_H
+#ifndef GAME_DRAWEFFECTFOLLOWFX_H
+#define GAME_DRAWEFFECTFOLLOWFX_H
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -37,4 +37,4 @@ void Effect_UsoAlarmLights_Init(DrawEffect *effect);
 
 }
 
-#endif /* GAME_DRAWEFFECTCOINFX_H */
+#endif /* GAME_DRAWEFFECTFOLLOWFX_H */

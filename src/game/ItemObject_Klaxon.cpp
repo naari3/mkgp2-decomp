@@ -23,7 +23,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemStateInline.h"
 #include "game/ItemDispose.h"
-#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectFollowFx.h"
 #include "game/ItemTicks.h"
 
 /* Hand offset and rotation of the held horn, and the rest scale of both bells. */

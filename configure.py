@@ -644,7 +644,7 @@ config.libs = [
             Object(Matching, "game/DrawEffectItemFx.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/DrawEffectBurstFx.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/DrawEffectCallbacks.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/DrawEffectCoinFx.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
+            Object(Matching, "game/DrawEffectFollowFx.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/ItemClassTable.cpp"),
             Object(Matching, "game/ItemModelTables.cpp"),
             Object(Matching, "game/AnimState.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),  #g2
