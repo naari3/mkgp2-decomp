@@ -40,7 +40,7 @@ void SpriteSlot::SetAnimFrameAndApplyScale(signed char anim, float frame) {
 
 /* ---- JointByName ---- */
 /*
- * JointByName matrix getters (GitHub claim issue #13)
+ * JointByName matrix getters
  *
  * JointByName_GetLocalMatrix4x3      @ 0x800D6670 (size 0xB8)
  * JointByName_GetMatrix4x4Transposed @ 0x800D6728 (size 0xB8)

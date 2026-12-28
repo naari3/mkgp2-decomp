@@ -243,7 +243,7 @@ typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject
                                   void *effectState, void *speedEffect, void *itemObj,
                                   unsigned char kind, int isPrimary);
 
-/* ItemEffectDesc::steerKind: the EffectSteering_InitFor* call a lane makes. */
+/* ItemEffectDesc::steerKind: the clEffectSteering::InitFor* call a lane makes. */
 enum ItemSteerKind {
     ITEMSTEER_NONE = 0,
     ITEMSTEER_LOCK = 1,
