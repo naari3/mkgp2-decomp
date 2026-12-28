@@ -95,8 +95,8 @@ typedef struct TestPage {
     int brake; /* 0x48 */
     int accel; /* 0x4C */
     unsigned char openedByExtra; /* 0x50 (clTestMode's constructor) */
-    unsigned char itemLamp; /* 0x51 LAMP TEST: ITEM BUTTON lamp on (StrPcb status bit 4) */
-    unsigned char cancelLamp; /* 0x52 LAMP TEST: CANCEL BUTTON lamp on (status bit 8) */
+    unsigned char itemLamp; /* 0x51 LAMP TEST: ITEM BUTTON lamp on (STRPCB_LAMP_BLUE) */
+    unsigned char cancelLamp; /* 0x52 LAMP TEST: CANCEL BUTTON lamp on (STRPCB_LAMP_RED) */
     unsigned char pad53[0x8];
     unsigned char failed; /* 0x5B */
     unsigned char ready; /* 0x5C */
