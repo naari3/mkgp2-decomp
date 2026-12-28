@@ -222,7 +222,7 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/types/clCamera.h"
 
 /* Whether cabinet slot 0-3 is linked and confirmed. */
-static inline unsigned char IsSlotActive(int slot) {
+static unsigned char IsSlotActive(int slot) {
     unsigned char r;
     if (slot < 0 || slot > 3) {
         r = 0;
@@ -234,7 +234,7 @@ static inline unsigned char IsSlotActive(int slot) {
     return r;
 }
 
-static inline int ClampSlot(int slot) {
+static int ClampSlot(int slot) {
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
         slot = 0;
     }
@@ -245,7 +245,7 @@ static inline int ClampSlot(int slot) {
  * emblem of its win streak once it has a tier (the slot's own wins, or this
  * cabinet's); for a computer kart its CPU name, with the special names 13 and
  * 14 in the Rainbow challenge. */
-static inline int NameResOf(int chara, int slot, unsigned char useSlotWins) {
+static int NameResOf(int chara, int slot, unsigned char useSlotWins) {
     if ((slot < 0 || slot > 3) && slot != RACESLOT_CPU_KART) {
         slot = 0;
     }
