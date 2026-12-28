@@ -9,7 +9,6 @@
 extern "C" {
 #endif
 
-unsigned char Contains__10ZoneVolumeFP3Vec(void *, struct Vec *);
 
 #ifdef __cplusplus
 }

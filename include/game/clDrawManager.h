@@ -26,9 +26,6 @@ extern "C" {
  * keep: the C units call these. */
 int clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
 int clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj, float x, float y, float z, float bias);
-void clDrawMan_Buckets_Dispatch(struct clDrawManager *self);
-void clDrawMan_Buckets_Reset(struct clDrawManager *self);
-void clDrawMan_SetMaxClipZ(struct clDrawManager *self, float z);
 #ifdef __cplusplus
 }
 #endif

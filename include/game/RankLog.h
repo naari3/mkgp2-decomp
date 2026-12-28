@@ -11,10 +11,7 @@ struct clRankLog;
 extern "C" {
 #endif
 
-void RankLog_Reset(clRankLog *);
-void RankLog_SetRaceResult(clRankLog *stats, int display, int pos, int time);
 void TitleStats_ResetRaceStagingState(clRankLog *log);
-void TitleTracker_ResetPerRound(clRankLog *stats, int display, int lap);
 
 #ifdef __cplusplus
 }
@@ -54,17 +51,6 @@ extern "C" {
 #endif
 /* Methods of clRankLog (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-void RankLog_OnRoundComplete(clRankLog *log);
-void TitleStats_AccumDistanceCounter(struct clRankLog *self, int slot, unsigned char moving);
-const char *get_title_name(clRankLog *mgr, int title, int count, int chara, int name);
-char *get_title_name_global(clRankLog *);
-void PlayerData_RefreshDerivedStats(clRankLog *self);
-void RankLog_UpdatePerFrame(clRankLog *self);
-void TitleTracker_OnAttract_Stub(clRankLog *self);
-void TitleTracker_OnRaceStart_Stub(clRankLog *self);
-void TitleStats_FinalizeRace_WithRankSnapshot(clRankLog *self);
-void race_result_handler(clRankLog *self, int result, int running);
-int get_title_result(struct clRankLog *self, int *title, int *param, int *name);
 #ifdef __cplusplus
 }
 #endif

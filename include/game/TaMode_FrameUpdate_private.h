@@ -30,7 +30,6 @@ long long OSGetTime(void);
 #include "game/clGame.h"
 #include "game/CalcSoundDirection.h"
 #include "game/PathManager.h"
-void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/Tachometer.h"
 #include "game/TransitionEffect.h"
 }
@@ -64,6 +63,5 @@ int __ptmf_test(const void *);
 int TaRecord_InsertResult(unsigned short *name, unsigned char e0, unsigned char e1, unsigned char e2, int kart, float time);
 
 void PlayStats_IncTaBestRecord(void);
-void TitleStats_CaptureRoundContext(clRankLog *, int, float);
 }
 #endif

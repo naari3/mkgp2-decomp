@@ -56,7 +56,6 @@ const float *MiniGame_GetCourseData(void);
 int MiniGame_GetTargetDistance(void);
 int MiniGame_GetTimerValue(void);
 union CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
-void __dt__7clCGameFv(void *, int);
 
 #ifdef __cplusplus
 }
