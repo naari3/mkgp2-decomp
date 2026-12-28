@@ -36,6 +36,8 @@ CamView *g_orthoCamView;
 
 #include "game/types/operator_new.h"
 
+/* Loads the camera from g_orthoCamDesc and gives it the frustum of its
+ * perspective (fovy and aspect) at the near plane; inactive. */
 inline CamView::CamView() {
     float halfTan; /* first the fovy in degrees, then tan(fovy / 2) */
     float aspect;
