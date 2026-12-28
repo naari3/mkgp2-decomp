@@ -20,6 +20,9 @@ int g_coinHistoryPos;
 
 extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
 
+/* Starts the AM system and the JVS chain (polling until it is up) and sets
+ * the coin chutes by the number of I/O boards: one board, or two with the
+ * second board's chute on port 1. Returns 0, or AmSys_Init's error. */
 extern "C" int AcLib_Init(int a, int b, int c) {
     int i;
     int boards;
@@ -100,6 +103,9 @@ static inline void AcLib_RunMediaRequest(void) {
     }
 }
 
+/* Once a frame: JVS, coin switches of up to two boards, one queued coin
+ * request (decrementing a board's coin counter), the coin backup, and the
+ * reset check. */
 extern "C" int AcLib_Update(void) {
     if (AmSys_IsReady()) {
         AmJvs_Update();
@@ -136,6 +142,10 @@ static inline void ReadCoinPulse(unsigned int service, unsigned int *counts, int
     }
 }
 
+/* Reads the per-player coin (0x40) and service (0x80) switches of a board
+ * into bits 4 and up. A coin switch that was on for the last 7 samples and
+ * is now off counts as one coin, reported to the chute as 8 frames of
+ * pulse unless the player's service switch is on. */
 extern "C" int AcLib_PollBoardCoins(int board, int id) {
     int a;
     unsigned char *data;
@@ -214,6 +224,10 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     return 0;
 }
 
+/* On a reset request from the network board (or its error): asks the game's
+ * onReset hook, then shuts everything down, blacks the screen and resets.
+ * Both arms of the kind == 3 test reset the same way; only the DVD command
+ * before differs. */
 extern "C" int acLibUpdateMedia(void) {
     NetResetState *rs = Net_GetResetState();
     int reset = 0;
