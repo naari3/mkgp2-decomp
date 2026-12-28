@@ -1,7 +1,7 @@
 /* clFlowCard (0x801BA9A0..0x801C1F88): the card step of the game flow and
  * the flow pieces it runs in turn: the card read (CardRead), then by the
  * result the rewrite of a GP 1 card (OldCardRewrite), the renewal of a
- * used-up card (CardBuy), the purchase of a new card (CoinWait) and the name
+ * used-up card (CardRenew), the purchase of a new card (NewCardBuy) and the name
  * entry (NameEntry) for a new card, and
  * the pages of what the card holds (clFlowCardCheck) before the flow goes
  * on. */
@@ -133,7 +133,7 @@ typedef nsMenuUtil::clStringNode TextNode;
 
 /* 0x24: the renewal of a used-up card, or of a GP 1 card once rewritten
  * (main flow +0x20; coins on CREDIT_SLOT_CARD_RENEW). */
-struct CardBuy {
+struct CardRenew {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE), then
      * write a new card (CREATE), rewrite the old one (REWRITE) or eject it,
      * close. NOTICE shows a message (cards off, or no new cards in the
@@ -160,8 +160,8 @@ struct CardBuy {
     unsigned char noticeOnly; /* opened on a notice: no choice, no coins */
     unsigned char rewrite;
     unsigned char kicked;
-    CardBuy(unsigned char rewrite);
-    ~CardBuy();
+    CardRenew(unsigned char rewrite);
+    ~CardRenew();
     bool RWError();
     void TickChoice();
     void TickCreate();
@@ -183,7 +183,7 @@ extern "C" {
 #include "game/CardSave_Tick.h"
 }
 
-inline bool CardBuy::RWError() {
+inline bool CardRenew::RWError() {
     switch (Sci2Card_GetPrintErrorCode()) {
     case CARDRW_ERR_WRITE:
         this->SetError(CARDERRNO_WRITE, CARDERRTEX_WRITE);
@@ -210,7 +210,7 @@ inline bool CardBuy::RWError() {
 
 /* 0x20: the purchase of a new card from the dispenser when none was read
  * (main flow +0x10; coins on CREDIT_SLOT_CARD_BUY). */
-struct CoinWait {
+struct NewCardBuy {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE; CREDIT
      * while the coins are counted), save the card, close. NOTICE shows a
      * message (cards off, or no new cards in the dispenser); ERROR an E5x
@@ -234,8 +234,8 @@ struct CoinWait {
     int errCode;
     Own<CoinCounter> credit;
     Own<FlowPanel> msg;
-    CoinWait();
-    ~CoinWait();
+    NewCardBuy();
+    ~NewCardBuy();
     void ShowNoNewCards();
     void TickPanelOpen();
     void TickChoice();
@@ -402,10 +402,10 @@ const float g_cardEntryCaptionSpacing[2] = { -4.0f, -2.5f };
 
 #include "game/flowcard/card_read.hpp"
 
-#include "game/flowcard/coin_wait.hpp"
+#include "game/flowcard/new_card_buy.hpp"
 
 
-#include "game/flowcard/card_buy.hpp"
+#include "game/flowcard/card_renew.hpp"
 
 inline ResCtrl KeyLabel::MakeResCtrl() const {
     ResCtrl r;
@@ -430,11 +430,11 @@ template <class T> void ShowLabels(const T *list, int n, int layer) {
 #include "game/flowcard/string_node.hpp"
 
 clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
-    coin = 0;
+    newCard = 0;
     name = 0;
     check = 0;
     state = STATE_READ;
-    buy = 0;
+    renew = 0;
     oldCard = 0;
     usedUp = 0;
     legacyCard = 0;
@@ -452,10 +452,10 @@ clFlowCard::clFlowCard() : sprites(new SpritePair()), read(new CardRead(0)) {
 clFlowCard::~clFlowCard() {
     DestroyRumbleController();
     delete read;
-    delete coin;
+    delete newCard;
     delete name;
     delete check;
-    delete buy;
+    delete renew;
     delete oldCard;
     if (Sci2Card_IsCardInReader() == 1) {
         CardPrint_QueueName();
@@ -482,22 +482,22 @@ int clFlowCard::Update() {
                 oldCard = new OldCardRewrite(0);
                 state = STATE_OLD_CARD;
             } else if (usedUp == 1) {
-                buy = new CardBuy(0);
-                state = STATE_BUY;
+                renew = new CardRenew(0);
+                state = STATE_RENEW;
             } else if (Sci2Card_IsCardInReader() == 1) {
                 check = new clFlowCardCheck();
                 state = STATE_CHECK;
                 sprites->show = 0;
             } else {
-                coin = new CoinWait();
-                state = STATE_COIN;
+                newCard = new NewCardBuy();
+                state = STATE_NEW_CARD;
             }
         }
-    } else if (state == STATE_BUY) {
-        buy->Update();
-        if (buy->IsDone() == 1) {
-            delete buy;
-            buy = 0;
+    } else if (state == STATE_RENEW) {
+        renew->Update();
+        if (renew->IsDone() == 1) {
+            delete renew;
+            renew = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_IsCardInReader() == 1) {
@@ -519,8 +519,8 @@ int clFlowCard::Update() {
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (usedUp == 1) {
-                buy = new CardBuy(1);
-                state = STATE_BUY;
+                renew = new CardRenew(1);
+                state = STATE_RENEW;
             } else if (Sci2Card_IsCardInReader() == 1) {
                 check = new clFlowCardCheck();
                 state = STATE_CHECK;
@@ -529,11 +529,11 @@ int clFlowCard::Update() {
                 state = STATE_DONE;
             }
         }
-    } else if (state == STATE_COIN) {
-        coin->Update();
-        if (coin->IsDone() == 1) {
-            delete coin;
-            coin = 0;
+    } else if (state == STATE_NEW_CARD) {
+        newCard->Update();
+        if (newCard->IsDone() == 1) {
+            delete newCard;
+            newCard = 0;
             SpriteHandle_ResetAll();
             clRom_PurgeAll();
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NEW_CARD) {
@@ -575,14 +575,14 @@ void clFlowCard::Draw() {
     }
     if (state == STATE_READ) {
         read->Draw();
-    } else if (state == STATE_COIN) {
-        coin->Draw();
+    } else if (state == STATE_NEW_CARD) {
+        newCard->Draw();
     } else if (state == STATE_NAME) {
         name->Draw();
     } else if (state == STATE_CHECK) {
         check->Draw();
-    } else if (state == STATE_BUY) {
-        buy->Draw();
+    } else if (state == STATE_RENEW) {
+        renew->Draw();
     } else if (state == STATE_OLD_CARD) {
         oldCard->Draw();
     }

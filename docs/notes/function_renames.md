@@ -4892,3 +4892,11 @@ Mario Kart Arcade GP 1 card and asks whether to rewrite it for GP 2
 `__ct__14OldCardRewriteFUc` .. `Draw__14OldCardRewriteFv`, with the two local
 statics of the constructor; clFlowCard's `STATE_ENTRY`/`entry` are
 `STATE_OLD_CARD`/`oldCard`.
+In the card flow `CardBuy` is `CardRenew` (it renews a used-up card, coins on
+CREDIT_SLOT_CARD_RENEW, card_save_trigger(1)) and `CoinWait` is `NewCardBuy`
+(it sells a new card from the dispenser when none was read, CREDIT_SLOT_CARD_BUY,
+card_save_trigger(0)); their member functions follow (`__ct__7CardBuyFUc` is
+`__ct__9CardRenewFUc`, `__ct__8CoinWaitFv` is `__ct__10NewCardBuyFv`, and so
+on), the headers are include/game/flowcard/card_renew.hpp and new_card_buy.hpp,
+and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
+`renew`/`newCard`/`STATE_RENEW`/`STATE_NEW_CARD`.
