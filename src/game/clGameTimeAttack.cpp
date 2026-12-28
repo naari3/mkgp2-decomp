@@ -282,7 +282,7 @@ clGameTimeAttack::clGameTimeAttack() {
         g_taGhostCursor = (TaGhostFrame *)g_taGhostFileData;
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
-            g_taGhostCar->GetDriver()->EquipItem(0x17);
+            g_taGhostCar->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
             (g_taGhostCar->GetDriver()->itemBus)->OrMask(ITEMFX_INVISIBLE);
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
@@ -342,7 +342,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taItemUseCooldown = 0;
     g_taBoostItemsLeft = 3;
     PreloadItemResources(0x17);
-    g_carObjects[0]->GetDriver()->EquipItem(0x17);
+    g_carObjects[0]->GetDriver()->EquipItem(ITEM_DASH_KINOKO);
     g_taSound = new ItemSelectChildSprite(0);
     if (g_taSound) g_taSound->SetItem(0x117, 0);
     StrPcb_GetInstance()->SetStatusBits(4, 0);
@@ -482,7 +482,7 @@ int clGameTimeAttack::Update()
                         g_taItemUseCooldown = 30;
                     }
                 }
-            } else render->EquipItem(0x17);
+            } else render->EquipItem(ITEM_DASH_KINOKO);
         }
     } else {
         steer = AutoDrive_CalcInput((g_carObjects[0])->GetDriver(), g_taPathManager, &accel, 0);
@@ -512,7 +512,7 @@ int clGameTimeAttack::Update()
                         (g_taGhostCar)->ApplyBoost(5, 3.0f);
                         --g_taGhostItemUses;
                     }
-                } else render->EquipItem(0x17);
+                } else render->EquipItem(ITEM_DASH_KINOKO);
             }
         } else if (g_taGhostCar) {
             steer = AutoDrive_CalcInput((g_taGhostCar)->GetDriver(), g_taPathManager, &accel, g_taGhostHandle);
