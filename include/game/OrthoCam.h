@@ -13,6 +13,8 @@ typedef struct CamView {
     float top;
     float bottom;
 #ifdef __cplusplus
+    CamView();     /* OrthoCam.cpp, inline */
+    void Free();   /* OrthoCam.cpp, inline: unref the camera and free */
     float GetFov();
     float GetAspect();
     void ShiftFrustum(float x, float y);
