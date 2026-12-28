@@ -2255,3 +2255,9 @@ status: note
 
 Every game source is now built with one set of flags, cflags_game in configure.py (-RTTI on, -Cpp_exceptions on, -use_lmw_stmw on, -rostr). Please do not repeat them in extra_cflags, do not switch them off for one file, and do not write #pragma exceptions: all 466 units keep main.dol identical without. An Object line adds only -inline deferred..., -sym on and include paths. If a rebase conflicts in configure.py, keep the shorter line. Rule: docs/matching_rules.md section 0, 2026-12-28 07:50Z.
 
+## n3-20261228-0805 | 2026-12-28 08:05Z | from: naari3/claude fakematch thread | 12-28 08:52Z: src/game files are turned round
+re: -
+status: note
+
+Notice: at 08:52Z on 12-28 one commit turns the functions of 43 files in src/game round (main.dol unchanged) and builds them with -inline deferred. They are the files whose class has its constructor behind the destructor in the image, which means that the original source ran from the highest address to the lowest. Files of plain functions (most items) stay as they are. If you have an open branch or unpushed edits in one of those files: land them before 08:45Z, or afterwards turn your copy round with 'python3 tools/helpers/reverse_source.py FILE --write' (and the version you started from as well) and merge the two turned versions. tools/helpers/reverse_check.py game/FILE.cpp checks that a turned file gives the same object. How to tell which way round a new file goes: docs/matching_rules.md section 0, 2026-12-28 08:10Z.
+

@@ -74,6 +74,18 @@ below say the same thing.
   A class table with zero words at its end: check first whether they are
   padding or another class's table that the linker dropped.
   clCSOrgKartModel's five "pure slots" were clCSModelInterface's table.
+- 2026-12-28 08:10Z: how to tell which way round a source file was. With
+  `-inline deferred` the compiler generates the functions from the last to the
+  first, so the source runs from the highest address to the lowest. A
+  constructor behind the destructor in the image means that (216 of 230 classes
+  in the files that have the flag, and 56 files that lacked it); a constructor
+  in front means address order (mapeffect.cpp, clAreaData.cpp). Files of plain
+  functions, such as most items, run in address order: helpers stand in front of
+  their callers in 139 of 154 calls, so do not turn those. The 08:52Z landing of
+  12-28 turns the files of the first kind that lacked the flag and still give
+  the same object. `tools/helpers/reverse_check.py UNIT` tests a file,
+  `reverse_source.py FILE --write` turns it. A branch made before the landing:
+  turn the version you started from and your own version, then merge the two.
 - 2026-12-28 07:50Z: every game source is built with one set of flags,
   `cflags_game` in configure.py (`-RTTI on -Cpp_exceptions on -use_lmw_stmw on
   -rostr`). Do not repeat them in `extra_cflags`, do not switch them off for a
