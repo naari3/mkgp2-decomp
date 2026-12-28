@@ -196,7 +196,7 @@ struct ItemEffectTable {
     int OnHit(const struct ItemEffectDesc *desc, int itemId, void *itemObj, int duration);
     void TickLanes();
     void TickStatus();
-    int GenericHandler(int itemId, void *itemObj, int duration);
+    int ApplyTableEffect(int itemId, void *itemObj, int duration);
     inline void Clear();
     inline ItemEffectTable(clCarObject *o);
 };

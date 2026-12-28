@@ -12387,7 +12387,7 @@ Still declared (tools/data_order.json). Two readings checked:
   (CInline_GenerateDeferredFuncs). Class data in front of function data is
   therefore what deferred code generation gives: with `-inline deferred`
   clCarObject's vtable moves in front of clCollPlayer's. But the unit then
-  expands functions defined after their callers (GenericHandler,
+  expands functions defined after their callers (ApplyTableEffect,
   SelectAndDispatch, TryStartByCategory, Handle, PerFrameStep change; with
   `deferred,noauto` still five), CmuMainBody is not expanded and the text
   order falls apart (188 lines). Not followed further. Note the two jump
@@ -12502,7 +12502,7 @@ extab order is
     94 95 96 85
 
 (58 ItemSecondaryLane::Handle, 59..63 ItemEffectTable::Apply,
-SelectAndDispatch, GenericHandler, OnHit, ItemEffect_Dispatch, 64/65
+SelectAndDispatch, ApplyTableEffect, OnHit, ItemEffect_Dispatch, 64/65
 TickLanes/TickStatus, 66..68 the three OnApply functions, 69..73
 ItemStateBlock). Every jump is the known rule: an inline function that is
 referenced but not expanded is generated right after its first user. The
@@ -12530,7 +12530,7 @@ per function, objdump labels a multi-section object wrongly):
 - TickLanes/TickStatus defined the same way right after MainUpdate give
   `80 82 93 64 65` (target `80 82 64 65 93`): Quat_Dtor, still pending from
   MainUpdate, is generated when the next definition starts.
-- Handle and GenericHandler expand ApplyBoost in the target although
+- Handle and ApplyTableEffect expand ApplyBoost in the target although
   ApplyBoost (45) is generated much later. An inline helper with
   ApplyBoost's body, defined before the include and called by Handle,
   GenericHandler and ApplyBoost, gives both handlers the target's calls.

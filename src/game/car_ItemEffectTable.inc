@@ -180,10 +180,12 @@ inline int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int dur
         o->ApplyIncomingItem(&msg, -1);
         return 1;
     }
-    return GenericHandler(sel, itemObj, duration);
+    return ApplyTableEffect(sel, itemObj, duration);
 }
 
-inline int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int duration) { /* 0x800501B0 size:0x140 GenericHandler__15ItemEffectTableFiPvi */
+/* The dash mushroom boosts; any other item with a row in sItemEffectDescs
+ * starts that row's effect (OnHit) unless the kart is guarded. */
+inline int ItemEffectTable::ApplyTableEffect(int itemId, void *itemObj, int duration) { /* 0x800501B0 size:0x140 */
     unsigned int n;
     ItemEffectDesc *desc;
 
