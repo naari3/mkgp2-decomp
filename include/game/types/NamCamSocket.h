@@ -21,7 +21,7 @@ typedef struct NamCamSocket {
     /* 0x04 */ unsigned int addr;
     /* 0x08 */ unsigned char zero[0x8];
     /* 0x10 */ char state;  /* enum NamCamSockState */
-    /* 0x11 */ char step;
+    /* 0x11 */ char step;  /* in SEND and RECV: enum NamCamSendStep / NamCamRecvStep (NamCam.cpp) */
     /* 0x12 */ unsigned char unused12[2];  /* cleared by NamCam_Init, never read */
     /* 0x14 */ int socket;
     /* 0x18 */ unsigned char ready;

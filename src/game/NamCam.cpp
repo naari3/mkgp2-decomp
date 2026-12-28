@@ -161,6 +161,17 @@ extern "C" int NamCam_PollEnd()
     return 0;
 }
 
+/* NamCamSocket::step while sending and while receiving. */
+enum NamCamSendStep {
+    NAMCAM_SEND_BEGIN = 0,
+    NAMCAM_SEND_WRITE = 1,   /* once the socket is writable, sends the rest of the request */
+    NAMCAM_SEND_WAIT_ACK = 2 /* waits for the send's result; back to WRITE until all 26 bytes are out */
+};
+enum NamCamRecvStep {
+    NAMCAM_RECV_BEGIN = 0,
+    NAMCAM_RECV_READ = 1
+};
+
 /* Fetches one JPEG from the camera over HTTP, a step a call: close (and
  * wait out the retry count), open and connect, send "GET /img.jpg", receive
  * until the camera closes. 1 when a whole image (ending in FF D9) came in,
@@ -215,15 +226,15 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
                 return 0;
             }
             NAMCAM_CONN->state = NAMCAM_SOCK_SEND;
-            NAMCAM_CONN->step = 0;
+            NAMCAM_CONN->step = NAMCAM_SEND_BEGIN;
         }
         break;
     case NAMCAM_SOCK_SEND:
         switch (NAMCAM_CONN->step) {
-        case 0:
+        case NAMCAM_SEND_BEGIN:
             NAMCAM_CONN->sent = 0;
             NAMCAM_CONN->step++;
-        case 1: {
+        case NAMCAM_SEND_WRITE: {
             NamCamTimeout tv = { 0, 0 };
             NamCamFdSet fds;
             unsigned int len;
@@ -251,7 +262,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
             }
             NAMCAM_CONN->step++;
         }
-        case 2:
+        case NAMCAM_SEND_WAIT_ACK:
             if (acPollResponse(NAMCAM_CONN->socket) != 1) {
                 return 0;
             }
@@ -264,20 +275,20 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
             }
             NAMCAM_CONN->sent += n;
             if (NAMCAM_CONN->sent < 0x1A) {
-                NAMCAM_CONN->step = 1;
+                NAMCAM_CONN->step = NAMCAM_SEND_WRITE;
                 return 0;
             }
             NAMCAM_CONN->state = NAMCAM_SOCK_RECV;
-            NAMCAM_CONN->step = 0;
+            NAMCAM_CONN->step = NAMCAM_RECV_BEGIN;
             break;
         }
         break;
     case NAMCAM_SOCK_RECV:
         switch (NAMCAM_CONN->step) {
-        case 0:
+        case NAMCAM_RECV_BEGIN:
             NAMCAM_CONN->received = 0;
             NAMCAM_CONN->step++;
-        case 1: {
+        case NAMCAM_RECV_READ: {
             NamCamTimeout tv = { 0, 0 };
             NamCamFdSet fds;
 
