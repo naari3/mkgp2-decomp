@@ -62,16 +62,6 @@ struct Vec3c : Vec {
 extern "C" {
 static inline void SetVec(Vec *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 
-inline float Car_Vec3CrossInPlace(Vec *a, const Vec *b) {
-    const Vec &v = *b;
-    float x = v.y * a->z - v.z * a->y;
-    float y = v.z * a->x - v.x * a->z;
-    float z = v.x * a->y - v.y * a->x;
-    float sum = x + y + z;
-    SetVec(a, x, y, z);
-    return sum;
-}
-
 inline float Car_Vec3Length(const Vec *v) {
     float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     return len;

@@ -12937,6 +12937,7 @@ kind (car.cpp, clCSSceneAttract.cpp, clFlowCard.cpp):
   puts its header's block first: the class and the free functions next to it in
   the image belong in the same header. That is why Car_Vec3* are in
   types/Vec3c.h and Car_Mtx44* are next to MovementQuat in KartMatrix.h.
+  (12-28: they are members, see "One vector class and one matrix class".)
 - A dropped weak function leaves no table, so the target cannot say where it
   was. The reading "the target has the destructors last" was wrong.
 - A named local raises the estimate without changing the code. Use that when a
@@ -15052,3 +15053,21 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
   row pointer starts at the kart, not at the member), Mtx44Concat in
   CarBodyDamage. playcamera's rotations use Init, not Identity, in front of
   the same steps as SetRotationX/Y and keep them written out.
+- The out-of-line functions behind KartMovement.cpp are these members:
+  0x8019E9C0 Vec3c::Cross, 0x8019EA08 Length, 0x8019EA8C Normalize,
+  0x8019EB9C Matrix44::TransformPoint, 0x8019EC18 RotateY. PhysicsStep calls
+  them, every other user expands them. The register order (this, out, v) gives
+  the argument order of Transform, TransformPoint and Rotate.
+- ~Quatc is in Matrix44.h: under -sym on a header's block stands where its
+  first function was generated. With Quatc in a header of its own the matrix
+  functions come out behind SpeedCurve_UpdateSpeedCap.
+- Vec3c::Cross needs `const Vec &b = v;`: without it its size estimate is below
+  the limit and PhysicsStep expands it.
+- car.cpp's `float *pd = &d.x`, `float mtx[16]` and "read through a pointer"
+  helpers were stand-ins for the members. With Vec3c and Matrix44 the plain
+  text matches in Trap, Explosion, Projectile, ItemEffect_Dispatch,
+  ApplyImpact and Tick. In Collide only the difference vector is assigned
+  field by field from three float locals.
+- Still a free function on a Vec: Car_Vec3Length in Terrain.cpp and
+  RaceContext.cpp. With a Vec3c there: 241 and 25 lines.
+

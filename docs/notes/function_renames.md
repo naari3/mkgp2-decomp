@@ -5318,3 +5318,12 @@ PhysicsGroundMatrix), Mtx44f (HitPostureMgr) and DriveMtx (DriveBehavior) are
 - 2026-12-28 lane 2: `SoundMgr_CountActiveSEInstances` -> `SoundMgr_FindFreeSEChannel`: it returns the first of the 8 channels the SE is not playing on (-1 when none), which the callers keep as their seCh.
 
 - 2026-12-28 lane 2: unit `game/DrawEffectCoinFx.cpp` -> `game/DrawEffectFollowFx.cpp` (header game/DrawEffectCoinFx.h -> game/DrawEffectFollowFx.h): it has no coin effect; it holds the effects that follow an item or a kart (magnet rings, klaxon wave, star rings, shield spheres, ink splats). No mkgp2-pc patch involved.
+| 0x8019E9C0 | Car_Vec3CrossInPlace | Cross__5Vec3cFRC3Vec |
+| 0x8019EA08 | Car_Vec3Length | Length__5Vec3cCFv |
+| 0x8019EA8C | Car_Vec3Normalize | Normalize__5Vec3cFv |
+| 0x8019EB9C | Car_Mtx44TransformPoint | TransformPoint__8Matrix44CFP3VecRC3Vec |
+| 0x8019EC18 | Car_Mtx44PreRotateY | RotateY__8Matrix44Ff |
+
+The last five are members of Vec3c and Matrix44 that KartMovement::PhysicsStep
+calls instead of expanding. game/kartmove/KartMatrix.h and game/types/Quatc.h
+are gone: the quaternion class is in game/types/Matrix44.h.
