@@ -8,7 +8,7 @@
 
 struct KartDriver;
 extern "C" {
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
+unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
 }
 
 /* Start fading the sprite in: transparent now, alpha animated from here. */
@@ -25,11 +25,11 @@ static inline void Item_ShowFadingIn(ItemObject *item)
     Item_BeginFadeIn(item);
 }
 
-/* Hide the sprite while `kart` is in its final-lap coin jump, show it
- * otherwise. */
-static inline void Item_HideDuringCoinJump(ItemObject *item, struct KartDriver *kart)
+/* Hide the sprite while the race is seen from `kart`'s driver seat (the
+ * first-person view), show it otherwise. */
+static inline void Item_HideInFirstPerson(ItemObject *item, struct KartDriver *kart)
 {
-    if (FinalLapCoinJump_CheckActiveForObject(kart) != 0) {
+    if (Kart_IsFirstPersonViewer(kart) != 0) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;

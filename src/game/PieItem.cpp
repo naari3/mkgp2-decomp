@@ -173,7 +173,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
         BuildOrientationFromYaw(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
-    if (FinalLapCoinJump_CheckActiveForObject(context->target)) item->sprite.animated = 0;
+    if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
 }
 }
@@ -241,7 +241,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     Item_EaseScale(item, 2.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(context->target))
+    if (Kart_IsFirstPersonViewer(context->target))
         item->sprite.animated = 0;
     else
         item->sprite.animated = 1;
@@ -280,7 +280,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             ++item->subStep;
         case 1:
             Item_RenderFlyingFromKart(item,context->child,1,0.0f,0.0f,0.9f);
-            if(FinalLapCoinJump_CheckActiveForObject(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
+            if(Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {
             case 1:
                 item->sprite.animated=1;

@@ -185,7 +185,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         Mtx44_GetTranslation_RowMajor(&anchorTrans, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
     }
-    Item_HideDuringCoinJump(self, sub->target);
+    Item_HideInFirstPerson(self, sub->target);
 }
 
 static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub) {
@@ -222,7 +222,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             /* fall through */
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(1.2f, -0.26179934f, 2.0f, self, 1);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;

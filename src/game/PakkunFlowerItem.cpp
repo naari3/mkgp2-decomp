@@ -212,7 +212,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

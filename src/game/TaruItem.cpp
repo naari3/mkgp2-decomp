@@ -174,7 +174,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             /* fallthrough */
         case ITEM_STEP_RUN:
             Item_RenderCharacterScaledFromJoint12(self, g_taruHeldOffset, g_taruHeldRotation, 1, 2.5f);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;

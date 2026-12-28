@@ -273,7 +273,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     }
-    if (FinalLapCoinJump_CheckActiveForObject(work->target)) {
+    if (Kart_IsFirstPersonViewer(work->target)) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;
@@ -346,7 +346,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     Item_EaseScale(item, 1.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(work->target)) {
+    if (Kart_IsFirstPersonViewer(work->target)) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;
@@ -373,7 +373,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
             Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
-            if (FinalLapCoinJump_CheckActiveForObject(work->driver)) {
+            if (Kart_IsFirstPersonViewer(work->driver)) {
                 item->sprite.animated = 0;
             } else {
                 item->sprite.animated = 1;

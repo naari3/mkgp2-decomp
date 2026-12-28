@@ -373,7 +373,7 @@ void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
         break;
     }
     }
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     effect->slot.SetPositionFromVec(effect->pos);
     effect->slot.SetScaleUniform(effect->scale);
 }
@@ -501,7 +501,7 @@ void Effect_SmokePiece_Update(DrawEffect *effect) {
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     ItemObject_TickTimers(effect->work.timers);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
 void Effect_HitSplash_Update(DrawEffect *effect) {
@@ -607,5 +607,5 @@ void Effect_HitSplash_Update(DrawEffect *effect) {
         effect->slot.SetScaleVec3(scale * (1.0f + anisotropy), scale * (1.0f - anisotropy), scale);
     }
     ItemObject_TickTimers(effect->work.timers);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }

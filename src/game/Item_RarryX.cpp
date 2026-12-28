@@ -186,7 +186,7 @@ void Item_Tick_RarryX(ItemObject *self) {
         case ITEM_STEP_SETUP: {
             Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
         }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

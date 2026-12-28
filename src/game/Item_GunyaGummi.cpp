@@ -152,7 +152,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec3_AddNormalizedXZ(self, &sub->offset, sub->anchor);
     Vec3_Add_DestFirst(&self->position, &root, &sub->offset);
     Item_EaseScale(self, 2.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+    if (Kart_IsFirstPersonViewer(sub->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -362,7 +362,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
             Matrix4_Multiply(m, scale, m);
             Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         }
-        Item_HideDuringCoinJump(self, w->driver);
+        Item_HideInFirstPerson(self, w->driver);
         switch (w->launch) {
         case 1:
             self->sprite.animated = 1;

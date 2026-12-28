@@ -303,7 +303,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         if (w->child) {
             self->sprite.SetAnimFrameAndApplyScale(1, w->child->sprite.frame);
         }
-        Item_HideDuringCoinJump(self, w->driver);
+        Item_HideInFirstPerson(self, w->driver);
         if (w->launch) {
             self->sprite.animated = 1;
             if (w->launch == 1) {

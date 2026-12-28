@@ -12,7 +12,7 @@
 #include "game/MathLib.h"
 struct KartDriver;
 extern "C" {
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
+unsigned char Kart_IsFirstPersonViewer(struct KartDriver *driver);
 }
 #include "game/KartItem.h"
 

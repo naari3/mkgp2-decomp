@@ -126,7 +126,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     Item_EaseScale(self, 1.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
+    if (Kart_IsFirstPersonViewer(w->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -156,7 +156,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, -0.5235987f, 0.7f, self, 1);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->u34.anchor);

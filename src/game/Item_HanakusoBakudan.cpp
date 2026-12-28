@@ -84,7 +84,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
             self->velocity.y += -0.1f;
         }
     } else {
-        if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+        if (Kart_IsFirstPersonViewer(sub->target)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;

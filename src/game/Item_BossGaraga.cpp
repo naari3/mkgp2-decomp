@@ -177,7 +177,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        Item_HideDuringCoinJump(self, sub->target);
+        Item_HideInFirstPerson(self, sub->target);
         if (sub->fx) {
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotX(-1.570796f, m, m);
@@ -290,7 +290,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderHandheldByCharacter(self, g_bossGaragaHeldOffset, g_bossGaragaHeldRotation, 2, 1.6f);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);

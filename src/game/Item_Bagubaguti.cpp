@@ -163,7 +163,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(0.0f, 2.0943947f, 1.0f, self, 1);
-                Item_HideDuringCoinJump(self, sub->driver);
+                Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);

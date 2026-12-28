@@ -162,7 +162,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     } else {
         Item_EaseScale(item, 8.0f);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(state->target)) {
+    if (Kart_IsFirstPersonViewer(state->target)) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;
@@ -290,7 +290,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             } else {
                 Item_RenderCharacterScaledFromJoint12(self, sHeldOffsetKind34, sHeldRotationKind34, 1, 3.5f);
             }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

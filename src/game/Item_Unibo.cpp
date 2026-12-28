@@ -40,7 +40,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     if (self->variant == 0) {
         if (w->seCh < 0) {
             w->seCh = SoundMgr_CountActiveSEInstances(0xCC);
@@ -105,7 +105,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     if (w->launch) {
         if (w->launch == 1) {
             for (i = 0; i < 3; i++) {

@@ -139,7 +139,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
         e->scale = HighBeam_Scale(self);
         e->slot.visible = 1;
-        if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+        if (Kart_IsFirstPersonViewer(w->driver)) {
             e->slot.visible = 0;
         } else {
             e->slot.visible = 1;
@@ -369,7 +369,7 @@ void HighBeamItem_Tick(ItemObject *self) {
             self->step++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
-            Item_HideDuringCoinJump(self, self->common.driver);
+            Item_HideInFirstPerson(self, self->common.driver);
             switch (self->common.launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -424,7 +424,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                 Item_FadeOut(self, 0.1f);
                 break;
             }
-            Item_HideDuringCoinJump(self, self->common.driver);
+            Item_HideInFirstPerson(self, self->common.driver);
             Mtx_TransposeToMtx44(root, self->common.driver->GetKartRootMtx());
             Matrix4_Identity(local);
             Matrix4_PreMultiplyRotX(0.087266445f, local, local);

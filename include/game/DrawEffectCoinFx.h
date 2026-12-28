@@ -9,8 +9,8 @@ struct Vec;
 extern "C" {
 
 struct DrawEffect;
-void CoinJumpFx_SpawnSlots(DrawEffect *);
-void CoinJumpFx_UpdateParticleGrid(DrawEffect *fx, Vec pos, float scale, float alpha);
+void KyuusyuuFx_Init(DrawEffect *);
+void KyuusyuuFx_Update(DrawEffect *fx, Vec pos, float scale, float alpha);
 void Effect_RefreshStandby_Init(DrawEffect *); /* the definition's own type */
 void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha);
 void Effect_InkSplat_Update(DrawEffect *);

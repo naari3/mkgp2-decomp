@@ -480,7 +480,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(sub->common.driver) != 0) {
+    if (Kart_IsFirstPersonViewer(sub->common.driver) != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

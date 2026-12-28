@@ -65,7 +65,7 @@ clGameBattle::clGameBattle()
     RaceSlot_ResetAll();
     g_spawnedKartCount = 4;
     RankSlot_ResetAll();
-    g_finalLapCoinJumpEnabled = 0;
+    g_firstPersonView = 0;
     RaceScene_ClearPlayerSlotPointers();
     g_vsPeerLap = 0;
     ProcessSystemTick("OK clGame::setting()");
@@ -645,7 +645,7 @@ int clGameBattle::Update()
 
     pad = GetInputManager()->GetPlayer(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
-        GetPlayerCarObject()->ToggleCoinJump();
+        GetPlayerCarObject()->ToggleFirstPersonView();
     }
 
     for (int i = 0; i < 4; i++) {
@@ -1053,8 +1053,8 @@ int clGameBattle::Update()
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            if (g_finalLapCoinJumpEnabled == 1) {
-                GetPlayerCarObject()->ToggleCoinJump();
+            if (g_firstPersonView == 1) {
+                GetPlayerCarObject()->ToggleFirstPersonView();
             }
             g_hitMessageEnabled = 0;
             g_carObjects[g_vsMyPcb]->OnFallOff();

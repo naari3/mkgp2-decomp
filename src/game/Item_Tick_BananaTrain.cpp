@@ -57,7 +57,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
         break;
     }
 
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
 
     for (i = 0; i < 3; i++) {
         if (sub->items[i] == 0) {
@@ -181,7 +181,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
     if (sub->timers[0] == 0) {
         for (j = 0; j < 3; j++) {
             if (sub->items[j] != 0) {
-                if (!FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+                if (!Kart_IsFirstPersonViewer(sub->driver)) {
                     n = ItemObject_AllocFromPool(KartAttachedSpin_Update);
                     if (n != 0) {
                         Vec3_Copy(&n->position, &sub->items[j]->position);
@@ -220,7 +220,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
         self->sprite.animated = 1;
         self->sprite.TickAnim();
         self->sprite.animated = 0;
-        Item_HideDuringCoinJump(self, sub->driver);
+        Item_HideInFirstPerson(self, sub->driver);
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
                 JointByName_GetLocalMatrix4x3(sub->items[i]->sprite.matrix, &self->sprite,

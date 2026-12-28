@@ -21,7 +21,7 @@
 unsigned char g_spinBurstResIdsA[6] = { 0x3F, 0x40, 0x41, 0x42, 0x43, 0 };
 unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
 
-void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
+void KyuusyuuFx_Init(DrawEffect *effect) {
     int i, j;
     DrawEffectWork *group = &effect->work;
     switch (effect->state) {
@@ -39,16 +39,16 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
                     group->children[index]->slot.visible = 0;
                     switch (index) {
                     case 0:
-                        group->coinJump.childPhase[index] = 0.0f;
+                        group->kyuusyuu.childPhase[index] = 0.0f;
                         break;
                     case 1:
-                        group->coinJump.childPhase[index] = 45.0f;
+                        group->kyuusyuu.childPhase[index] = 45.0f;
                         break;
                     case 2:
-                        group->coinJump.childPhase[index] = 0.0f;
+                        group->kyuusyuu.childPhase[index] = 0.0f;
                         break;
                     case 3:
-                        group->coinJump.childPhase[index] = 30.0f;
+                        group->kyuusyuu.childPhase[index] = 30.0f;
                         break;
                     }
                 }
@@ -60,7 +60,7 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
                 group->children[4]->slot.BindResourceEx(0x2C, 0);
                 group->children[4]->slot.SetUVScroll(0.0f, -0.033333335f);
                 group->children[4]->slot.visible = 0;
-                group->coinJump.spin = 0.0f;
+                group->kyuusyuu.spin = 0.0f;
             }
         }
         ++effect->state;
@@ -84,9 +84,10 @@ void CoinJumpFx_SpawnSlots(DrawEffect *effect) {
     }
 }
 
-/* Spawns the sprites CoinJumpFx_UpdateParticleGrid places. */
+/* Places, scales and fades the kyuusyuu rings KyuusyuuFx_Init spawned
+ * (resources 0x2A, 0x2B and, for the kart variant, 0x2C: ef_9syu_*.dat). */
 
-void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec position, float scale, float alpha) {
+void KyuusyuuFx_Update(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         float particleScale = 1.8f * scale;
         DrawEffectWork *group = &effect->work;
@@ -102,43 +103,43 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec position, float scale
                     child->scale = particleScale;
                     child->slot.alpha = alpha;
                     if (i == 0) {
-                        group->coinJump.childPhase[index] += 0.5f;
-                        if (90.0f < group->coinJump.childPhase[index]) {
-                            group->coinJump.childPhase[index] -= 90.0f;
+                        group->kyuusyuu.childPhase[index] += 0.5f;
+                        if (90.0f < group->kyuusyuu.childPhase[index]) {
+                            group->kyuusyuu.childPhase[index] -= 90.0f;
                         }
                         child->rot.z = BuildOrientationFromYaw(0.017453289f *
-                                                               (-6.0f * group->coinJump.childPhase[index]));
-                        child->scale *= -0.006666667f * group->coinJump.childPhase[index] + 1.0f;
-                        if (0.0f <= group->coinJump.childPhase[index] &&
-                            group->coinJump.childPhase[index] <= 15.0f) {
-                            child->slot.alpha *= 0.06666667f * group->coinJump.childPhase[index];
-                        } else if (15.0f <= group->coinJump.childPhase[index] &&
-                                   group->coinJump.childPhase[index] <= 70.0f) {
-                        } else if (70.0f <= group->coinJump.childPhase[index] &&
-                                   group->coinJump.childPhase[index] <= 90.0f) {
-                            child->slot.alpha *= -0.05f * (group->coinJump.childPhase[index] - 70.0f) + 1.0f;
+                                                               (-6.0f * group->kyuusyuu.childPhase[index]));
+                        child->scale *= -0.006666667f * group->kyuusyuu.childPhase[index] + 1.0f;
+                        if (0.0f <= group->kyuusyuu.childPhase[index] &&
+                            group->kyuusyuu.childPhase[index] <= 15.0f) {
+                            child->slot.alpha *= 0.06666667f * group->kyuusyuu.childPhase[index];
+                        } else if (15.0f <= group->kyuusyuu.childPhase[index] &&
+                                   group->kyuusyuu.childPhase[index] <= 70.0f) {
+                        } else if (70.0f <= group->kyuusyuu.childPhase[index] &&
+                                   group->kyuusyuu.childPhase[index] <= 90.0f) {
+                            child->slot.alpha *= -0.05f * (group->kyuusyuu.childPhase[index] - 70.0f) + 1.0f;
                         }
                     } else {
                         Vec delta;
                         float inv;
-                        group->coinJump.childPhase[index] += 0.5f;
-                        if (60.0f < group->coinJump.childPhase[index]) {
-                            group->coinJump.childPhase[index] -= 60.0f;
+                        group->kyuusyuu.childPhase[index] += 0.5f;
+                        if (60.0f < group->kyuusyuu.childPhase[index]) {
+                            group->kyuusyuu.childPhase[index] -= 60.0f;
                         }
                         Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
                         inv = 1.0f / Vec3_Magnitude(&delta);
                         Vec3_Scale(scale * (5.0f * inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
-                        if (0.0f <= group->coinJump.childPhase[index] &&
-                            group->coinJump.childPhase[index] <= 30.0f) {
-                            child->scale *= -0.003333334f * group->coinJump.childPhase[index] + 1.0f;
+                        if (0.0f <= group->kyuusyuu.childPhase[index] &&
+                            group->kyuusyuu.childPhase[index] <= 30.0f) {
+                            child->scale *= -0.003333334f * group->kyuusyuu.childPhase[index] + 1.0f;
                         } else {
                             child->scale *=
-                                -0.026666665f * (group->coinJump.childPhase[index] - 30.0f) + 0.9f;
+                                -0.026666665f * (group->kyuusyuu.childPhase[index] - 30.0f) + 0.9f;
                         }
-                        if (0.0f <= group->coinJump.childPhase[index] &&
-                            group->coinJump.childPhase[index] <= 15.0f) {
-                            child->slot.alpha *= 0.06666667f * group->coinJump.childPhase[index];
+                        if (0.0f <= group->kyuusyuu.childPhase[index] &&
+                            group->kyuusyuu.childPhase[index] <= 15.0f) {
+                            child->slot.alpha *= 0.06666667f * group->kyuusyuu.childPhase[index];
                         }
                     }
                     child->slot.SetPositionFromVec(child->pos);
@@ -155,15 +156,15 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec position, float scale
                 Vec3_Copy(&child->pos, &position);
                 child->scale = 1.2f * scale;
                 child->slot.alpha = alpha;
-                group->coinJump.spin += 1.0f;
-                if (360.0f < group->coinJump.spin) {
-                    group->coinJump.spin -= 360.0f;
+                group->kyuusyuu.spin += 1.0f;
+                if (360.0f < group->kyuusyuu.spin) {
+                    group->kyuusyuu.spin -= 360.0f;
                 }
                 Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
                 inv = 1.0f / Vec3_Magnitude(&delta);
                 Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
-                child->rot.z = BuildOrientationFromYaw(0.017453289f * (-group->coinJump.spin));
+                child->rot.z = BuildOrientationFromYaw(0.017453289f * (-group->kyuusyuu.spin));
                 child->slot.SetPositionFromVec(child->pos);
                 DrawEffect_UpdateSlotRotScale(child);
                 child->slot.visible = 1;
@@ -214,7 +215,7 @@ void Effect_KlaxonWave_Update(DrawEffect *effect) {
     Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
     Mtx44_Translate(matrix, matrix, effect->pos);
     Mtx_TransposeFromMtx44(effect->slot.mtx, matrix);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->work.driver)) {
+    if (Kart_IsFirstPersonViewer(effect->work.driver)) {
         effect->slot.visible = 0;
     } else {
         effect->slot.visible = 1;
@@ -272,7 +273,7 @@ void Effect_PookaBalloon_Update(DrawEffect *effect) {
     if (group->driver) {
         Vec3_Add_DestFirst(&effect->pos, &root, &group->offset);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(group->driver)) {
+    if (Kart_IsFirstPersonViewer(group->driver)) {
         effect->slot.visible = 0;
     } else {
         effect->slot.visible = 1;
@@ -734,7 +735,7 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
         Mtx44_GetTranslation_RowMajor(&root, effect->work.driver->GetKartRootMtx());
         Vec3_Add_DestFirst(&effect->pos, &root, &effect->work.offset);
     }
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     ItemObject_TickTimers(effect->work.timers);
@@ -820,7 +821,7 @@ void Effect_InkSplat_Update(DrawEffect *effect) {
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->work.timers);
-    if (FinalLapCoinJump_CheckActiveForObject(effect->work.driver)) {
+    if (Kart_IsFirstPersonViewer(effect->work.driver)) {
         effect->slot.visible = 0;
     } else {
         effect->slot.visible = 1;

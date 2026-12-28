@@ -167,7 +167,7 @@ void ShellPilePiece_Tick(ItemObject *self) {
         break;
     }
 
-    Item_HideDuringCoinJump(self, w->target);
+    Item_HideInFirstPerson(self, w->target);
     self->velocity.y = self->velocity.y - 0.01f * w->u14.spin;
     if (w->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;

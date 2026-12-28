@@ -2128,7 +2128,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     }
     if (this->shadow) {
         if (!(this->itemBus->mask & 0x8000000000ULL) &&
-            (!this->localPlayer || !g_finalLapCoinJumpEnabled)) {
+            (!this->localPlayer || !g_firstPersonView)) {
             this->shadow->BindMatrixSource(this->matrixSource, 0);
         } else {
             Mtx matrix;

@@ -37,7 +37,7 @@ void Item_Tick_Magnet(ItemObject *self) {
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
-        Item_HideDuringCoinJump(self, w->driver);
+        Item_HideInFirstPerson(self, w->driver);
         if (w->fx) {
             if (self->sprite.animated) {
                 MagnetRing_FollowItem(w->fx, self->sprite.matrix, self->sprite.alpha);

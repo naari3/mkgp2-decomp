@@ -275,7 +275,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         break;
     }
     Item_EaseScale(self, 0.8f * w->target->GetConst1p5());
-    if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
+    if (Kart_IsFirstPersonViewer(w->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -366,7 +366,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.56f, self, 1);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 Item_Throw(self, &w->launch, 5.0f, 0.0f, &w->offset);

@@ -136,7 +136,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         ItemObject_FreeToPool(self);
         return;
     }
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx) {
         Vec pos;

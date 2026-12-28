@@ -200,7 +200,7 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
         Mtx44_TransformVec3(&effect->pos, matrix, offset);
     }
     effect->slot.SetPositionFromVec(effect->pos);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
 void Effect_KartAuraCompound_Update(DrawEffect *effect) {
@@ -374,7 +374,7 @@ void Effect_Heart_Update(DrawEffect *self) {
     }
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -895,7 +895,7 @@ void Effect_PeachFeather_Tick(DrawEffect *self) {
     if (self->work.timers[0] != 0) {
         self->work.timers[0]--;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;

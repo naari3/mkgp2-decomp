@@ -55,11 +55,11 @@ PCShake::~PCShake() {}
 
 PCSpin::~PCSpin() {}
 
-void clPlayCamera::SetCoinJumpEnabled(int enabled)
+void clPlayCamera::SetFirstPersonView(int enabled)
 {
-    coinJumpEnabled = enabled;
+    firstPersonView = enabled;
     snapNext = 1;
-    g_finalLapCoinJumpEnabled = coinJumpEnabled;
+    g_firstPersonView = firstPersonView;
 }
 
 /* Shake, spin and angle helpers. They are ordinary (not `inline`) functions:
@@ -480,7 +480,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 }
                 CamFx_Get()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, courseCamWeight);
             }
-        } else if (coinJumpEnabled == 0) {
+        } else if (firstPersonView == 0) {
             float x;
             float y;
             float lo;
@@ -810,9 +810,9 @@ void clPlayCamera::RotateByYaw(float yaw) {
 clPlayCamera::~clPlayCamera() {}
 
 clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement *src_, unsigned char active_,
-                           unsigned char isPlayer, unsigned char coinJumpEnabled_, float yaw)
+                           unsigned char isPlayer, unsigned char firstPersonView_, float yaw)
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
-      src(src_), coinJumpEnabled(coinJumpEnabled_), snapNext(1),
+      src(src_), firstPersonView(firstPersonView_), snapNext(1),
       view((float *)operator new(0x40, "playcamera.cpp", 0x8E)),
       fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(CAMHOLD_FOLLOW),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {

@@ -1181,7 +1181,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
         self->common.timers[0] = 0;
     }
 
-    Item_HideDuringCoinJump(self, self->common.target);
+    Item_HideInFirstPerson(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
         ItemObject_FreeToPool(self);

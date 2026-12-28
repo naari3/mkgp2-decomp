@@ -377,7 +377,7 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
 {
     Vec kartPosition;
     int allowed;
-    int finalLap;
+    int firstPerson;
     if (item == 0) {
         return;
     }
@@ -409,26 +409,26 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
         *state = 0;
     }
     if (item->common.target == 0) {
-        finalLap = 0;
+        firstPerson = 0;
     } else {
         if (item->common.target == 0) {
-            finalLap = 0;
+            firstPerson = 0;
         } else if (item->common.target->effectsEnabled != 0) {
-            finalLap = 1;
+            firstPerson = 1;
         } else {
-            finalLap = 0;
+            firstPerson = 0;
         }
-        if (finalLap != 0) {
-            if (g_finalLapCoinJumpEnabled != 0) {
-                finalLap = 1;
+        if (firstPerson != 0) {
+            if (g_firstPersonView != 0) {
+                firstPerson = 1;
             } else {
-                finalLap = 0;
+                firstPerson = 0;
             }
         } else {
-            finalLap = 0;
+            firstPerson = 0;
         }
     }
-    if ((unsigned char)finalLap != 0) {
+    if ((unsigned char)firstPerson != 0) {
         *state = 0;
     }
 }
@@ -1569,8 +1569,8 @@ float yaw, float cone, float radius)
     return best;
 }
 
-/* ==== FinalLapCoinJump_CheckActiveForObject (0x800dc638) ==== */
-unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
+/* ==== Kart_IsFirstPersonViewer (0x800dc638) ==== */
+unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
 {
     int active;
     if (object == 0) {
@@ -1584,7 +1584,7 @@ unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
         active = 0;
     }
     if (active) {
-        return g_finalLapCoinJumpEnabled != 0;
+        return g_firstPersonView != 0;
     }
     return 0;
 }
@@ -1714,7 +1714,7 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
     return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }
 
-static inline int Kart_HasCoinJumpSlot(KartDriver *kart)
+static inline int Kart_EffectsEnabled(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
@@ -1725,13 +1725,13 @@ static inline int Kart_HasCoinJumpSlot(KartDriver *kart)
     return 0;
 }
 
-static inline unsigned char Kart_IsFinalLapCoinJump(KartDriver *kart)
+static inline unsigned char Kart_InFirstPersonView(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
     }
-    if (Kart_HasCoinJumpSlot(kart)) {
-        if (g_finalLapCoinJumpEnabled) {
+    if (Kart_EffectsEnabled(kart)) {
+        if (g_firstPersonView) {
             return 1;
         }
         return 0;
@@ -1878,7 +1878,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Vec3_Scale(scale * (1.0f / m), &d2, &d2);
         Vec3_Add_DestFirst(&out, &kp2, &d2);
     }
-    if (Kart_IsFinalLapCoinJump(target)) {
+    if (Kart_InFirstPersonView(target)) {
         return;
     }
     if (kind != 0) {

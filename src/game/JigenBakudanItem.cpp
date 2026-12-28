@@ -251,7 +251,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1);
                 break;
             }
-            if (FinalLapCoinJump_CheckActiveForObject(context->driver)) item->sprite.animated = 0;
+            if (Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             switch (context->launch) {
             case 1:
@@ -428,7 +428,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 item->rotation.y = BuildOrientationFromYaw(progress);
             }
             if (1.0f == context->u14.t) {
-                if (FinalLapCoinJump_CheckActiveForObject(context->target)) item->sprite.animated = 0;
+                if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
                 else item->sprite.animated = 1;
             } else item->sprite.animated = 1;
             if (1.0f == context->u14.t) {

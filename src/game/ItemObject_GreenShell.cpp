@@ -218,7 +218,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

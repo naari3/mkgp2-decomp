@@ -134,7 +134,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+    if (Kart_IsFirstPersonViewer(sub->target)) {
         self->sprite.flags |= 2;
     } else {
         self->sprite.flags &= ~2;
@@ -216,7 +216,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-0.5f, -0.26179934f, 0.7f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+            if (Kart_IsFirstPersonViewer(sub->driver)) {
                 self->sprite.flags |= 2;
             } else {
                 self->sprite.flags &= ~2;

@@ -167,7 +167,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+    if (Kart_IsFirstPersonViewer(sub->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -298,7 +298,7 @@ void Item_Tick_Kamen(ItemObject *self) {
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
-                Item_HideDuringCoinJump(self, sub->driver);
+                Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     Item_BeginFadeIn(self);

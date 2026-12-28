@@ -258,7 +258,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+    if (Kart_IsFirstPersonViewer(sub->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -449,7 +449,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->offset);

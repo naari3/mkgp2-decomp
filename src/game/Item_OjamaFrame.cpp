@@ -274,7 +274,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
-                Item_HideDuringCoinJump(self, sub->driver);
+                Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     Item_BeginFadeIn(self);

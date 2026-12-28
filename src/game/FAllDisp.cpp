@@ -11,7 +11,7 @@
 void clFAllDisp::Update() {}
 
 void clFAllDisp::Draw() {
-    if (g_finalLapCoinJumpEnabled == 1) {
+    if (g_firstPersonView == 1) {
         return;
     }
     if (visible) {

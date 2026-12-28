@@ -92,7 +92,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }
-        Item_HideDuringCoinJump(self, sub->driver);
+        Item_HideInFirstPerson(self, sub->driver);
         for (i = 0; i < 3; i++) {
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.animated = self->sprite.animated;
@@ -425,7 +425,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
         break;
     }
-    if ((unsigned char)FinalLapCoinJump_CheckActiveForObject(sub->target) != 0) {
+    if ((unsigned char)Kart_IsFirstPersonViewer(sub->target) != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

@@ -110,7 +110,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             if (g != 0) {
                 self->sprite.SetAnimFrameAndApplyScale(self->sprite.anim, g->sprite.frame);
             }
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;

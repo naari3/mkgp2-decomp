@@ -42,10 +42,10 @@ struct DrawEffectParams_sparkle {
     float peakAlpha;  /* alpha it fades in to */
     float grow;
 };  /* sparkle spray */
-struct DrawEffectParams_coinJump {
+struct DrawEffectParams_kyuusyuu {
     float childPhase[4];  /* per child ring: frame of its 90 / 60 frame cycle */
     float spin;           /* the fifth child's rot.z, degrees */
-};  /* coin jump rings (CoinJumpFx_*) */
+};  /* kyuusyuu (absorb) rings (KyuusyuuFx_*) */
 struct DrawEffectParams_twoChild {
     float fade;  /* 0 to 1: the children's alpha factor */
     float turn;  /* 0 to 1: rotation phase of the children */

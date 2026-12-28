@@ -223,7 +223,7 @@ clGameTimeAttack::clGameTimeAttack() {
     int character = g_characterId;
     g_vsPeerLap = 0;
     RaceSlot_InitSlot(0, GetDisplayBufferIndex(), character, 1, 0);
-    g_finalLapCoinJumpEnabled = 0;
+    g_firstPersonView = 0;
     ProcessSystemTick("OK clGame::setting()");
     SetResourceLoadingFlag(0);
     SceneDrawList_Init();
@@ -493,7 +493,7 @@ int clGameTimeAttack::Update()
     (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000)
-        g_carObjects[0]->ToggleCoinJump();
+        g_carObjects[0]->ToggleFirstPersonView();
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
         coins = 0;
@@ -609,7 +609,7 @@ int clGameTimeAttack::Update()
     }
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            if (g_finalLapCoinJumpEnabled == 1) g_carObjects[0]->ToggleCoinJump();
+            if (g_firstPersonView == 1) g_carObjects[0]->ToggleFirstPersonView();
             (g_carObjects[0])->OnFallOff();
             g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;

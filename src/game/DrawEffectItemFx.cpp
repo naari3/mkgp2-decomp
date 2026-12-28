@@ -203,7 +203,7 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
     if (1.0f < self->slot.alpha) {
         self->slot.alpha = 1.0f;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -734,7 +734,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self) {
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -1345,7 +1345,7 @@ void Effect_Kansyakudama_Update(DrawEffect *effect) {
         break;
     }
     ItemObject_TickTimers(effect->work.timers);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
 void Effect_BombRing_Update(DrawEffect *effect) {
@@ -1381,6 +1381,6 @@ void Effect_BombRing_Update(DrawEffect *effect) {
     effect->slot.SetPositionFromVec(effect->pos);
     effect->slot.SetRotationXYZFromVec(effect->rot);
     effect->slot.SetScaleVec3(effect->scale, effect->scale * effect->work.ramp.t, effect->scale);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     ItemObject_TickTimers(effect->work.timers);
 }

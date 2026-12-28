@@ -194,7 +194,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         Matrix4_PreMultiplyRotY(self->rotation.y, m0, m0);
         Matrix4_Multiply(m1, m0, m1);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m1);
-        Item_HideDuringCoinJump(self, sub->driver);
+        Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case 1:
             self->sprite.animated = 1;

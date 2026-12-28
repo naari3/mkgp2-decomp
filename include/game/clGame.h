@@ -81,7 +81,7 @@ extern int g_countdownPhase;
 extern int g_courseVariantIdx;
 extern int g_cupId;
 extern int g_currentSceneState;
-extern unsigned char g_finalLapCoinJumpEnabled;
+extern unsigned char g_firstPersonView;
 extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
 extern int g_raceRewardItem;

@@ -220,7 +220,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             } else {
                 Item_BuildLocalTransformFromHandJoint(3.0f, -0.26179934f, 1.2f, self, 1);
             }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;

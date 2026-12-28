@@ -224,7 +224,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         break;
     }
     Item_EaseScale(self, 5.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(state->target)) {
+    if (Kart_IsFirstPersonViewer(state->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -329,7 +329,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         break;
     }
     Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
-    if (FinalLapCoinJump_CheckActiveForObject(state->driver)) {
+    if (Kart_IsFirstPersonViewer(state->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

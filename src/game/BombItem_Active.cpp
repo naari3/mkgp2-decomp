@@ -115,7 +115,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);

@@ -1306,7 +1306,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(0x3c), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
-    rumbleCooldown(0), fellOff(0), coinSePending(1), coinBonusEnabled(1), coinJumpEnabled(0), unk100(0),
+    rumbleCooldown(0), fellOff(0), coinSePending(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
     autoDrive(autoRunMode(pathId)), resultSePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (g_ezTopUseMenuSystem == 0) {
@@ -2043,7 +2043,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 }
 
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
-    if (this->coinJumpEnabled == 0 || this->isPlayer == 0 || this->camera.get()->IsRenderReady() == 1) {
+    if (this->firstPersonView == 0 || this->isPlayer == 0 || this->camera.get()->IsRenderReady() == 1) {
         if (this->kartSlot == 4) {
             this->tornado.get()->SetSecondaryVisualState(10, 0);
         }
@@ -2711,15 +2711,17 @@ void clCarObject::SetIsPlayer(unsigned char on) {
     this->isPlayer = on;
 }
 
-/* The final-lap coin jump on the player's kart: the camera shows it every
- * other call while it is armed. */
-void clCarObject::ToggleCoinJump() {
+/* The first-person (driver seat) view, unlocked at 4000 coin mileage: the
+ * player's button switches it on and off; the race modes switch it off at
+ * the goal. While it is on, the player's kart, its shadow, its effects and
+ * the items it carries are not drawn. */
+void clCarObject::ToggleFirstPersonView() {
     if (this->isPlayer != 0) {
-        if (this->coinJumpEnabled == 1) {
-            this->coinJumpEnabled = 0;
+        if (this->firstPersonView == 1) {
+            this->firstPersonView = 0;
         } else {
-            this->coinJumpEnabled = 1;
+            this->firstPersonView = 1;
         }
-        this->camera->SetCoinJumpEnabled(this->coinJumpEnabled);
+        this->camera->SetFirstPersonView(this->firstPersonView);
     }
 }
