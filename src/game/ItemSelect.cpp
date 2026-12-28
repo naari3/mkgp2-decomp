@@ -262,7 +262,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                 if (this->playSE == 1) ClearLights();
                 this->visible = 1;
                 if (this->playSE == 1) SetLights();
-                car->PlaySE09();
+                car->PlayItemDecidedVoice();
             } else this->timer = 1;
             if (this->hud) {
                 this->hud->OnItemDecided();

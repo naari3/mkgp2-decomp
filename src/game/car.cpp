@@ -2266,7 +2266,8 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     return 1;
 }
 
-void clCarObject::PlaySE09() { /* 0x8004B118 size:0x28  PlaySE09__11clCarObjectFv */
+/* The character's voice line 9, when the roulette decides its item (ItemSelect). */
+void clCarObject::PlayItemDecidedVoice() { /* 0x8004B118 size:0x28 */
     KartAudioChannel_PlayVoice(this->audio.get(), 0x9);
 }
 
