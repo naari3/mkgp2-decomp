@@ -216,14 +216,10 @@ bool clCardErrCheck::HasEjectTask() {
     return list->Find(100) != 0;
 }
 
-static inline bool IsSceneActive(clCardErrCheck *self) {
-    return self->list->Find(100) != 0;
-}
-
 /* Opens the card error menu (task 100) when a card error asks for one and
  * none is up, then runs the list. */
 void clCardErrCheck::UpdateScenes() {
-    bool active = IsSceneActive(this);
+    bool active = this->list->Find(100) != 0;
     if (!active) {
         if (g_cardErrorAction == CARDACT_ERROR_DEVICE) {
             card_eject_init();
