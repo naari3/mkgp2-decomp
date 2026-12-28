@@ -284,7 +284,7 @@ inline void clEnemyThink::Notify() {
     clObjCollChecker *coll = g_aiCollisionMgr;
     if (coll) coll->Add(GetCollidedObject(), 0);
 }
-static inline void UpdateKart(AISystem *self, int i) {
+static void UpdateKart(AISystem *self, int i) {
     clEnemyThink *ctrl = g_enemyThinks[i];
     if (ctrl) {
         self->box->UpdateKart(i);
