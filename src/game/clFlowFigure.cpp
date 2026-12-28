@@ -12,6 +12,7 @@ int g_figurePeerAnimIds[5] = {0x1B18, 0x1B19, 0x1B1A, 0x1B1B, 0x1EC2};
 #include "game/os_time.h"
 #include "game/types/Sprite.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 #include "game/types/clFlowFigure.h"
@@ -52,9 +53,7 @@ clFlowFigure::clFlowFigure() {
 }
 
 clFlowFigure::~clFlowFigure() {
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();

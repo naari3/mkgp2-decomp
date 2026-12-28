@@ -9,6 +9,7 @@
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */
 #include "game/ItemDisplay.h"
+#include "game/MenuInputReset.h"
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
 #include "game/Rumble.h"
@@ -347,9 +348,7 @@ clRsCard::clRsCard() :
 }
 
 clRsCard::~clRsCard() {
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     delete name;
     list->KillAll();
 }

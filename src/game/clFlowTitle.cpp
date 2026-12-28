@@ -1,6 +1,7 @@
 /* clFlowTitle (0x801B76C8..0x801B7B04): the title step of the flow, which
  * runs the attract loop (clAttract) until a player joins. */
 #include "game/types/clFlowProcess.h"
+#include "game/MenuInputReset.h"
 #include "game/types/clInputInterface.h"
 struct InputManager;
 #include "game/InputMgr.h"
@@ -57,11 +58,7 @@ clFlowTitle::~clFlowTitle() {
     }
     RaceFlow_ResetState_FullColdInit();
     RaceSlot_ResetAll();
-    if (teSingleton<clMenuInput>::GetInstance() == 0) {
-        new clMenuInput;
-    }
-    StrPcb_GetInstance()->ForceRunNeutral();
-    StrPcb_GetInstance()->ResetCommandsNeutral(1);
+    MenuInput_CreateNeutral();
     SpriteHandle_ResetAll();
     g_flowTitleActive = 0;
 }

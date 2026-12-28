@@ -8,6 +8,7 @@
 #include "game/singleton.h"
 #include "game/types/operator_new.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMenuInput.h"
@@ -60,9 +61,7 @@ clCSSceneChangeSingle::~clCSSceneChangeSingle() {
         delete panel;
         panel = 0;
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
 }
 
 void clCSSceneChangeSingle::Update() {

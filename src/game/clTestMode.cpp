@@ -1179,9 +1179,7 @@ clTestMode::clTestMode(int pageId_)
     clStream_StopAll();
     Frame_SetClearColor(0, 0, 0, 0);
     this->isEnglishFlag = isEnglishVersion();
-    if (g_displayContext == 0) {
-        g_displayContext = new DisplayContext;
-    }
+    DisplayContext_Ensure();
     this->displayCtx = g_displayContext;
     this->blinkTimer = 0;
     this->clockTimer = 0;

@@ -2,6 +2,7 @@
  * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
  * shells and the coin particles. */
 #include "game/Clamp.h"
+#include "game/MenuInputReset.h"
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
@@ -912,11 +913,7 @@ clCGameKP::clCGameKP() {
     }
     InitRumbleController(0);
     SetResourceLoadingFlag(1);
-    if (teSingleton<clMenuInput>::GetInstance() == 0) {
-        new clMenuInput;
-    }
-    StrPcb_GetInstance()->ForceRunNeutral();
-    StrPcb_GetInstance()->ResetCommandsNeutral(1);
+    MenuInput_CreateNeutral();
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 

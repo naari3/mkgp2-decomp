@@ -1,4 +1,5 @@
 /* Deferred generation: definitions are in reverse target-address order. */
+#include "game/singleton/TimerDisp.h"
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/singleton.h"
@@ -20,10 +21,7 @@ clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
 }
 clResultInterface::~clResultInterface() {
-    if (g_timerDisp) {
-        delete g_timerDisp;
-        g_timerDisp = 0;
-    }
+    TimerDisp_Destroy();
     SpriteHandle_TeardownHook();
     clButtonLamp::GetInstance()->SetStatus(0);
     clButtonLamp::Destroy();

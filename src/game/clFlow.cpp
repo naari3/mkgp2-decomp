@@ -6,6 +6,7 @@
  * function's address.
  */
 #include "game/sprite/Sprite.h"
+#include "game/MenuInputReset.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
@@ -229,13 +230,6 @@ int FlowTimer_Set(float);
 void FlowCoinDisplay_Show(int);
 }
 
-inline void CourseEnsureInput() {
-    if (teSingleton<clMenuInput>::GetInstance() == 0) {
-        new clMenuInput;
-    }
-    StrPcb_GetInstance()->ForceRunNeutral();
-    StrPcb_GetInstance()->ResetCommandsNeutral(1);
-}
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
     teSingleton<clMenuInput>::DeleteInstance();
@@ -298,7 +292,7 @@ clFlow::clFlow() {
     ProcessSystemTick(0);
     if (g_continueChosen) {
         if (g_continueAsBattleGuest) {
-            CourseEnsureInput();
+            MenuInput_CreateNeutral();
             if (CountPeersWithRole(-1) == 1) {
                 SetLocalPcbRole(0);
                 g_gameMode = GAMEMODE_GP;
@@ -306,17 +300,17 @@ clFlow::clFlow() {
             }
             child = new clFlowClass;
         } else if (g_gameMode == GAMEMODE_VS) {
-            CourseEnsureInput();
+            MenuInput_CreateNeutral();
             g_gameMode = GAMEMODE_GP;
             child = new clFlowClass;
         } else if (g_continueAfterGpClear) {
-            CourseEnsureInput();
+            MenuInput_CreateNeutral();
             if (PlayerData_IsCurrentCupStageCleared(&g_playerData))
                 child = new clFlowCup;
             else
                 child = new clFlowRound;
         } else {
-            CourseEnsureInput();
+            MenuInput_CreateNeutral();
             child = new clFlowChara;
         }
     } else

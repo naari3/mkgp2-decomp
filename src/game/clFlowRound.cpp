@@ -7,6 +7,7 @@
 #include "game/GameIds.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/bitfields.h"
@@ -109,12 +110,6 @@ const RoundArrow kRoundArrows[4] = {
     { 0.0f, 0.0f, 0.0f, 144.0f, 204.0f, -40.0f }, { 124.0f, 195.0f, 150.0f, 260.0f, 195.0f, 40.0f },
     { 254.0f, 204.0f, -150.0f, 388.0f, 204.0f, -40.0f }, { 384.0f, 195.0f, 150.0f, 0.0f, 0.0f, 0.0f },
 };
-}
-
-static inline void input_reset(void) {
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
 }
 
 extern "C" {
@@ -310,7 +305,7 @@ clFlowRound::~clFlowRound() {
     int i;
 
     DestroyRumbleController();
-    input_reset();
+    MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupBannerRes[g_cupRoundResRow[g_cupId]]);
     ReleaseResource(g_roundMirrorLabels[0]);
@@ -620,7 +615,7 @@ static int CheckDecide(clFlowRound *self) {
         self->timeLeft -= 0.016666668f;
         GetInputManager()->GetPlayer(0);
         if (teSingleton<clMenuInput>::GetInstance()->held == 1 || self->timeLeft < 0.0f) {
-            input_reset();
+            MenuInput_Disable();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             {
                 int r = self->round;

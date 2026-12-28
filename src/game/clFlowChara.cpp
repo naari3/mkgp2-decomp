@@ -123,6 +123,7 @@ float g_charaArrowPos[13][2] = {
 
 #include "game/types/Sprite.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
@@ -279,9 +280,7 @@ clFlowChara::clFlowChara() {
 clFlowChara::~clFlowChara() {
     int i;
 
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
     delete leftArrow;

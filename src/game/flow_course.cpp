@@ -192,6 +192,7 @@ unsigned char PreloadResource(int id);
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/types/clMenuInput.h"
 }
 
@@ -360,9 +361,7 @@ enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     if (g_gameMode == GAMEMODE_VS) {
         g_syncCupId = selected;

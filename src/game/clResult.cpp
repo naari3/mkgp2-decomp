@@ -1,4 +1,5 @@
 /* Deferred generation: definitions are in reverse target-address order. */
+#include "game/singleton/TimerDisp.h"
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/types/clResult.h"
@@ -26,10 +27,7 @@ clResult::~clResult() {
     clMnPopupManager_Free();
     clMnYesNoManager_Free();
     ItemDisplay_Destroy();
-    if (g_timerDisp) {
-        delete g_timerDisp;
-        g_timerDisp = 0;
-    }
+    TimerDisp_Destroy();
     FlashFx_Destroy();
     RoundResult_Destroy();
     PreviewLight_Release();

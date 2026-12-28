@@ -13,4 +13,11 @@ static inline clTimerDisp *TimerDisp_GetOrCreate() {
     return g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
 }
 
+static inline void TimerDisp_Destroy(void) {
+    if (g_timerDisp != 0) {
+        delete g_timerDisp;
+        g_timerDisp = 0;
+    }
+}
+
 #endif /* GAME_SINGLETON_TIMERDISP_H */

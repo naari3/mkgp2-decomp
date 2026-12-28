@@ -779,9 +779,7 @@ int BootPCBCheck_Init(void) {
     if (g_bootPcbCheckDisplay != 0) {
         return 0;
     }
-    if (g_displayContext == 0) {
-        g_displayContext = new DisplayContext;
-    }
+    DisplayContext_Ensure();
     g_bootPcbCheckDisplay = g_displayContext;
     if (g_displayContext == 0) {
         return 0;

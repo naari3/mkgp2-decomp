@@ -13,6 +13,7 @@
 #include "game/singleton.h"
 
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/speed_curves.h"
 
 extern "C" {
@@ -97,9 +98,7 @@ clFlowClass::clFlowClass() {
 
 clFlowClass::~clFlowClass() {
     EndScreenFade(1);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
     ReleaseResource(0x166F);
@@ -488,9 +487,7 @@ int clFlowClass::TickConfirm() {
     GetInputManager()->GetPlayer(0);
     if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
-        if (teSingleton<clMenuInput>::GetInstance()) {
-            teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-        }
+        MenuInput_Disable();
         if (this->selection == 0) {
             g_ccClass = CCCLASS_50;
         }
