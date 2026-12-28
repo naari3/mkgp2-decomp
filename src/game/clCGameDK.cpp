@@ -263,6 +263,7 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
 }
 
 #include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
 
 /* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko challenge
  * mode, the same minigame-ctor shape as clCGameDN::clCGameDN. The TU owns
@@ -271,7 +272,6 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
  * tools/extab_user_renames.json. */
 clCGameDK::clCGameDK() {
     float x, z;
-    float camA, camB;
     const DKCourseData *course;
     float speed;
 
@@ -297,14 +297,8 @@ clCGameDK::clCGameDK() {
     goalCam = new ChallengeGoalCamera;
     water = new clWater;
     ProcessSystemTick(0);
-    scene->GetPerspective(&camA, &camB);
-    camA += 10.0f;
-    scene->SetPerspective(camA, camB);
-    hud = new HudManager(0);
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    ChallengeGame_WidenView(&scene);
+    ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;

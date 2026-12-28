@@ -69,6 +69,7 @@
 #include "game/ChallengeInput.h"
 #include "game/SceneDrawInline.h"
 #include "game/RaceGameTeardown.h"
+#include "game/ChallengeSetup.h"
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
@@ -156,7 +157,6 @@ class clDrawManager;
 
 clCGameWC::clCGameWC() {
     Vec pos;
-    float camA, camB;
 
     RaceGame_InitManagers();
     environment = new CourseEnvironment;
@@ -176,14 +176,8 @@ clCGameWC::clCGameWC() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    scene->GetPerspective(&camA, &camB);
-    camA += 10.0f;
-    scene->SetPerspective(camA, camB);
-    hud = new HudManager(0);
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    ChallengeGame_WidenView(&scene);
+    ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;

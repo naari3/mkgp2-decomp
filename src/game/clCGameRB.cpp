@@ -75,6 +75,7 @@
 #include "game/types/CourseEnvironment.h"
 #include "game/RaceSelection.h"
 #include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
 #include "game/MtxTranslationInline.h"
 extern "C" {
 
@@ -691,7 +692,6 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
 
 clCGameRB::clCGameRB() {
     Vec pos;
-    float camA, camB;
     const RIRivalInfo *course;
     float *mtx;
 
@@ -741,9 +741,7 @@ clCGameRB::clCGameRB() {
     scene = new clCamera(GetKartModelNameEntry((int)g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    scene->GetPerspective(&camA, &camB);
-    camA += 10.0f;
-    scene->SetPerspective(camA, camB);
+    ChallengeGame_WidenView(&scene);
     hud = new HudManager(participants);
     hud->RegisterOverlay(HUD_TIMER, 0);
     hud->RegisterOverlay(HUD_COURSE, 0);

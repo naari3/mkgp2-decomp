@@ -414,6 +414,7 @@ CoinIcons::CoinIcons(int n) {
 }
 
 #include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
 
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {
@@ -429,12 +430,8 @@ clCGameYI::clCGameYI() {
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
     scene=new clCamera(GetKartModelNameEntry(g_characterId,-1)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
-    float projectionX,projectionZ;
-    scene->GetPerspective(&projectionX, &projectionZ);
-    projectionX+=10.0f; scene->SetPerspective(projectionX, projectionZ);
-    hud=new HudManager(0);
-    hud->RegisterOverlay(HUD_TIMER, 0); hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0); hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    ChallengeGame_WidenView(&scene);
+    ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();

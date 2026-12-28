@@ -65,6 +65,7 @@
 #include "game/types/KartDriver.h"
 #include "game/RaceGameSetup.h"
 #include "game/MtxTranslationInline.h"
+#include "game/ChallengeSetup.h"
 extern "C" {
 
 float g_biribiriGlowYOffset = -20.0f;
@@ -259,7 +260,6 @@ static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
 
 clCGamePC::clCGamePC() {
     Vec pos;
-    float camA, camB;
 
     car = 0;
     lakitu = 0;
@@ -297,14 +297,8 @@ clCGamePC::clCGamePC() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    scene->GetPerspective(&camA, &camB);
-    camA += 10.0f;
-    scene->SetPerspective(camA, camB);
-    hud = new HudManager(0);
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    ChallengeGame_WidenView(&scene);
+    ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
