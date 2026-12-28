@@ -33,6 +33,9 @@ void PathData::Release(void) {
     g_pathData = 0;
 }
 
+/* The racing line variant (0-5, clamped) of the current course, or a
+ * one-point dummy path outside the 8 race cups. The cup and round flags are
+ * only checked, not used: the line manager already holds this course's set. */
 void *PathData::GetByContext(int variant) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;

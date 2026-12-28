@@ -36,6 +36,9 @@ static const GXVtxAttrFmtList sDebugVtxFmt[] = {
 
 #include "game/types/mem_fns.h"
 
+/* The debug text overlay: loads the IPL font (SJIS or ANSI) and allocates the
+ * text entry table. Note: current is set up (white, scale 1) and then
+ * cleared to zero again before the table is allocated. */
 DisplayContext::DisplayContext() {
     this->font = 0;
     this->current.x = 0;
