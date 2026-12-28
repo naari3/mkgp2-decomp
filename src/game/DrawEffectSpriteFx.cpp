@@ -304,9 +304,9 @@ void PompSquash_Update(DrawEffect *self);
 
 void InkTip_Update(DrawEffect *self);
 
-void CarrotItemEffect_Render(ItemObject *self);
+void OjamaScreen_Render(ItemObject *self);
 
-void CarrotItemEffect_AddDraw(char *self);
+void OjamaScreen_AddDraw(char *self);
 
 void OjamaFrameBoardDraw(DrawEffect *self);
 
@@ -919,7 +919,7 @@ void OjamaScreen_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         self->sprite.InitNonLoop(0x8D); /* it_w_01_ojama.dat */
         self->sprite.flags = 1;
-        self->draw = (void (*)(void *))CarrotItemEffect_AddDraw;
+        self->draw = (void (*)(void *))OjamaScreen_AddDraw;
         self->drawArg = self;
         NameSprites_Select(c->names, c->kart);
         c->timer = 600;
@@ -1062,22 +1062,22 @@ void OjamaScreen_Update(ItemObject *self) {
     }
 }
 
-/* CarrotItemEffect_AddDraw: queue CarrotItemEffect_Render in the sorted draw
+/* OjamaScreen_AddDraw: queue OjamaScreen_Render in the sorted draw
  * list at the camera-transformed anchor (same shape as
  * PompInkDrip_AddDraw). */
-void CarrotItemEffect_AddDraw(char *self) {
+void OjamaScreen_AddDraw(char *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        (void (*)(void *))CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
+        (void (*)(void *))OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
-/* CarrotItemEffect_Render (0x800B23CC): draws the carrot item effect. Three
- * carrot models are placed at spawn points projected through the course
- * camera and rendered, then the two trailing ribbons are drawn as quads
- * through each carrot's matrix. Its tables are initialized locals, whose
+/* OjamaScreen_Render (0x800B23CC): draws OjamaScreen_Update's three
+ * carrots. The models are placed at their screen points projected through
+ * the course camera and rendered, then the thrower's two sprites (names[])
+ * are drawn as quads through each carrot's matrix. Its tables are initialized locals, whose
  * templates the compiler reads from the first static object of .rodata. */
-void CarrotItemEffect_Render(ItemObject *self) {
+void OjamaScreen_Render(ItemObject *self) {
     int i;
     int k;
     int j;
