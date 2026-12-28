@@ -6,6 +6,10 @@
  * files each header's functions separately. The includer has HSD_DObj already,
  * from game/types/HSD_DObj.h or sysdolphin's dobj.h. */
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj)
 {
     return dobj != 0 ? dobj->next : 0;
@@ -15,5 +19,9 @@ static inline HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj)
 {
     return dobj != 0 ? dobj->mobj : 0;
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_DOBJNAV_H */
