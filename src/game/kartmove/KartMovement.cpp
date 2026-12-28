@@ -827,7 +827,7 @@ void KartMovement::CollisionUpdate() {
                         if (this->wheelGrounded[3] == 1) ++count;
                         if (count > 1 && !(this->liftVelocity.y > 0.0f)) {
                             this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
-                            SetVector(this->supportNormal,this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
+                            this->supportNormal.Set(this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
                             RemoveNormal(this->velocity, this->supportNormal);
                             this->fallVelocity.z = this->fallVelocity.y = this->fallVelocity.x = 0.0f;
                             this->supportPoint = this->posXYZ;
@@ -895,7 +895,7 @@ void KartMovement::AddHorizontalImpulse(const Vec *input) {
     ForceNormalize(n);
     ForceAddAlong(v, &n, Dot(&n, &v));
     this->impulse.Add(v);
-    float len = ForceLength(this->impulse);
+    float len = this->impulse.Length();
     if (len > 1000.0f) {
         this->impulse.Scale(1000.0f / len);
     }
@@ -953,8 +953,8 @@ unsigned char KartMovement::TryJump(float f) {
     }
     liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
     SetVec(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
-    RemoveComponent(&velocity, &supportNormal);
-    SetVector(fallVelocity, zero, zero, zero);
+    RemoveNormal(velocity, supportNormal);
+    fallVelocity.Set(0.0f, 0.0f, 0.0f);
     supportPoint = posXYZ;
     jumping = 1;
     return 1;
@@ -1028,10 +1028,10 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
     orientation.m[3][1] = y;
     orientation.m[3][2] = z;
 
-    SetVector(posXYZ, x, y, z);
+    posXYZ.Set(x, y, z);
 
     if (flag == 1) {
-        SetVector(prevPos, x, y, z);
+        prevPos.Set(x, y, z);
     }
 }
 
@@ -1060,7 +1060,7 @@ void KartMovement::RotateByYaw(float angle) {
     Matrix44 transform;
     this->yaw += angle;
     transform.Identity();
-    RotateYaw(&transform, angle);
+    transform.RotateY(0.017453292519943295 * angle);
     TransformVector(&this->velocity, &transform);
     TransformVector(&this->impulse, &transform);
     this->orientation *= transform;
