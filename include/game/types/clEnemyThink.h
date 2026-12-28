@@ -95,6 +95,8 @@ public:
     float LapBonus(int kart);
 
     KartVisual *UpdateTerrainColors(const Matrix44 &mat);
+
+    void HalfStep(Vec &velocity);
 };
 }
 

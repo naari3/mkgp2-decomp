@@ -200,7 +200,6 @@ static inline void TransformPoint(const Matrix44 &mat, float x, float y, float z
     *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-static void HalfStep(clEnemyThink *self, Vec &velocity);
 /* A computer kart's frame: the posture and drive step set the speed range,
  * yaw bias and whether it may turn; warp zones are taken (on Yoshi Island
  * any, elsewhere only the one of the kart's lap segment); then movement,
@@ -281,7 +280,7 @@ void clEnemyThink::Update() {
     scaled *= mat;
     mat = scaled;
     Vec rotation, bounds, center, velocity;
-    HalfStep(this, velocity);
+    HalfStep(velocity);
     PSMTXMultVec((const float(*)[4])this->driver->GetKartRootMtx(), &sKartCentreOffset, &center);
     PSVECAdd(&center, &velocity, &center);
     bounds = sKartBounds;
@@ -766,10 +765,10 @@ KartVisual *clEnemyThink::UpdateTerrainColors(const Matrix44 &mat) {
 }
 
 /* Half of this frame's motion, which the collision box is moved ahead by. */
-static void HalfStep(clEnemyThink *self, Vec &velocity) {
-    velocity.x = (self->position.x - self->previous.x) / 2.0f;
-    velocity.y = (self->position.y - self->previous.y) / 2.0f;
-    velocity.z = (self->position.z - self->previous.z) / 2.0f;
+void clEnemyThink::HalfStep(Vec &velocity) {
+    velocity.x = (position.x - previous.x) / 2.0f;
+    velocity.y = (position.y - previous.y) / 2.0f;
+    velocity.z = (position.z - previous.z) / 2.0f;
 }
 
 /* An item box asks whether the kart takes it: no after the goal, while its
