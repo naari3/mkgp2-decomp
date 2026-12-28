@@ -258,8 +258,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     matrix.Set(this->orientation);
     matrix.RotateY((float)(0.017453292519943295 * (1.2f * this->steerTurn)));
     matrix.m[3][0] = 0.0f; matrix.m[3][1] = 0.0f; matrix.m[3][2] = 0.0f;
-    this->heading.x = 0.0f; this->heading.y = 0.0f;
-    this->heading.z = 1.0f;
+    this->heading.Set(0.0f, 0.0f, 1.0f);
     matrix.TransformPoint(&this->heading, this->heading);
     this->speedCurve.throttle = 0.0f;
     if (brake > 0.0f) {
@@ -581,7 +580,7 @@ void KartMovement::UpdateGroundContact() {
     this->groundNormal.Set(0.0f, 0.0f, 0.0f);
     lift = 0.0f;
     uy = this->orientation.m[1][1]; uz = this->orientation.m[1][2]; ux = this->orientation.m[1][0];
-    up.x = ux; up.y = uy; up.z = uz;
+    up.Set(ux, uy, uz);
     unsigned char inverted;
     if (up.y < 0.0f) inverted = 1;
     else inverted = 0;
@@ -655,7 +654,7 @@ void KartMovement::UpdateGroundContact() {
     } else {
         float x, y, z;
         z = this->orientation.m[1][2]; y = this->orientation.m[1][1]; x = this->orientation.m[1][0];
-        this->groundNormal.x = x; this->groundNormal.y = y; this->groundNormal.z = z;
+        this->groundNormal.Set(x, y, z);
     }
 }
 
@@ -786,7 +785,9 @@ void KartMovement::CollisionUpdate() {
                  * 12-28: a quotient stored in one of the function's own variables
                  * that is written again later (dot, height, speed, yawChange, len,
                  * angle, c) or tested by an empty `if` is removed by the frontend
-                 * like an unused one (29 lines). */
+                 * like an unused one (29 lines). With the velocity turned by
+                 * TransformCorner, any quotient kept by fabsf (240 pairs tried)
+                 * gives 8 lines, all register numbers. */
                 float slope = fabsf(vx / vz);
                 this->velocity.x = identity.v[12] + (vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]));
                 this->velocity.y = identity.v[13] + (vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]));
