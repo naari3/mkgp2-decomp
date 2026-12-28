@@ -340,12 +340,12 @@ void clMnSystem01Single::OnTaskDone(int st) {
         PlayerData *pd = &g_playerData;
         switch (st) {
         case 0:
-            state = 11;
+            state = MNFACTORY_CLASS;
             break;
-        case 1:
+        case MNFACTORY_CARD:
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID ||
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN) {
-                state = 5;
+                state = MNFACTORY_CARD_BROWSE;
             } else {
                 state = 2;
             }
@@ -358,12 +358,12 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 state = 0;
             } else {
                 fade->Set(0, 0xFF, 0xF);
-                state = 7;
+                state = MNFACTORY_NAMCAM;
             }
             break;
         case 3:
             clMnSetting_GetInstance()->CopyName(pd);
-            state = 5;
+            state = MNFACTORY_CARD_BROWSE;
             card_force_backup_now();
             break;
         case 4:
@@ -372,32 +372,32 @@ void clMnSystem01Single::OnTaskDone(int st) {
                     state = 0;
                 } else {
                     fade->Set(0, 0xFF, 0xF);
-                    state = 7;
+                    state = MNFACTORY_NAMCAM;
                 }
             } else {
-                state = 5;
+                state = MNFACTORY_CARD_BROWSE;
             }
             break;
-        case 5:
+        case MNFACTORY_CARD_BROWSE:
             if (pd->camera == 0) {
                 state = 0;
             } else {
                 fade->Set(0, 0xFF, 0xF);
-                state = 7;
+                state = MNFACTORY_NAMCAM;
             }
             break;
-        case 7:
+        case MNFACTORY_NAMCAM:
             fade->Set(0xFF, 0, 0xF);
             state = 0;
             break;
         case 6:
-            state = 11;
+            state = MNFACTORY_CLASS;
             break;
-        case 11:
+        case MNFACTORY_CLASS:
             state = 12;
             break;
         case 12:
-            state = -1;
+            state = MNFACTORY_END;
             fade->Set(0, 0xFF, 0xF);
             break;
         }
@@ -412,7 +412,7 @@ void clMnSystem01Single::Update() {
     clMnLabelManager_Update();
     list->Update();
     if (task == 0) {
-        if (state == -1 && fade->Value() == 0xFF) {
+        if (state == MNFACTORY_END && fade->Value() == 0xFF) {
             list->Kill(0);
             done = true;
         } else {
@@ -460,7 +460,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
         CreateInputState();
     }
     if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-        state = 1;
+        state = MNFACTORY_CARD;
     } else {
         state = 2;
     }
@@ -491,13 +491,13 @@ void clMnSystem01Battle::OnTaskDone(int st) {
                 if (Sci2Card_IsCardInReader()) {
                     state = 4;
                 } else {
-                    state = 1;
+                    state = MNFACTORY_CARD;
                 }
             } else {
                 state = 4;
             }
             break;
-        case 1:
+        case MNFACTORY_CARD:
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_VALID ||
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_REWRITTEN ||
                 Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
@@ -521,17 +521,17 @@ void clMnSystem01Battle::OnTaskDone(int st) {
         case 4:
         case 5:
             fade->Set(0, 0xFF, 0xF);
-            state = 7;
+            state = MNFACTORY_NAMCAM;
             break;
-        case 7:
+        case MNFACTORY_NAMCAM:
             fade->Set(0xFF, 0, 0xF);
-            state = 11;
+            state = MNFACTORY_CLASS;
             break;
-        case 11:
+        case MNFACTORY_CLASS:
             state = 12;
             break;
         case 12:
-            state = -1;
+            state = MNFACTORY_END;
             fade->Set(0, 0xFF, 0xF);
             break;
         }
@@ -553,7 +553,7 @@ void clMnSystem01Battle::Update() {
     clMnLabelManager_Update();
     list.p->Update();
     if (task == 0) {
-        if (state == -1 && fade->Value() == 0xFF) {
+        if (state == MNFACTORY_END && fade->Value() == 0xFF) {
             list.p->Kill(0);
             done = true;
         } else {

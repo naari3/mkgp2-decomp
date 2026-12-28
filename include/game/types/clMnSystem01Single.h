@@ -14,6 +14,7 @@
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clMnSetting.h"
+#include "game/types/MenuFactoryId.h"
 
 #include "game/types/PlayerData.h"
 
@@ -71,12 +72,12 @@ struct clMnSystem01Single : clSceneInterface {
     void OnTaskDone(int st);
     /* The mode is known already: go on to the class and cup menus. */
     void KeepMode() {
-        state = 0xB;
+        state = MNFACTORY_CLASS;
         SetMode(g_gameMode);
     }
     void SelectFirstState() {
         if (CardRwAvailable_Get() && !CardRwOff_Get()) {
-            state = 1;
+            state = MNFACTORY_CARD;
         } else {
             state = 2;
         }
@@ -90,20 +91,20 @@ struct clMnSystem01Single : clSceneInterface {
         case 6:
         case 12:
             break;
-        case 1:
+        case MNFACTORY_CARD:
             task = clMnCard_Create();
             break;
-        case 5:
+        case MNFACTORY_CARD_BROWSE:
             clMnLabel_Select(0xF);
             task = clCSSceneCardBrowse_Create();
             break;
-        case 7:
+        case MNFACTORY_NAMCAM:
             if (fade->Value() == 0xFF) {
                 fade->Set(0, 0, 1);
                 task = clEzNamCam2_Create(chara, 0);
             }
             break;
-        case 11:
+        case MNFACTORY_CLASS:
             if (PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
                 SetCC(true);
             } else {
