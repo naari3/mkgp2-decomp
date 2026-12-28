@@ -132,47 +132,46 @@ inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
 
 /* The view-space frustum of a camera with vertical field of view fovy
  * (radians): the clip distances and the four side planes through the eye. */
-extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, float znear, float zfar)
-{
+void CameraFrustum::Build(float fovy, float aspect, float znear, float zfar) {
     Vec origin;
     Vec b;
     Vec c;
-    if (frustum != 0) {
-        frustum->nearZ = -znear;
-        frustum->farZ = -zfar;
+    if (this != 0) {
+        nearZ = -znear;
+        farZ = -zfar;
         float t = tanf(0.5f * fovy);
         float w = t * aspect;
         origin.x = 0.0f;
         origin.y = 0.0f;
         origin.z = 0.0f;
-        b.x = frustum->farZ * w;
-        b.y = -frustum->farZ * t;
-        b.z = frustum->farZ;
+        b.x = farZ * w;
+        b.y = -farZ * t;
+        b.z = farZ;
         c.x = b.x;
         c.y = -b.y;
         c.z = b.z;
-        frustum->right.MakePlane(&origin, &b, &c);
-        b.x = -frustum->farZ * w;
-        b.y = frustum->farZ * t;
-        b.z = frustum->farZ;
+        right.MakePlane(&origin, &b, &c);
+        b.x = -farZ * w;
+        b.y = farZ * t;
+        b.z = farZ;
         c.x = b.x;
         c.y = -b.y;
         c.z = b.z;
-        frustum->left.MakePlane(&origin, &b, &c);
-        b.x = -frustum->farZ * w;
-        b.y = -frustum->farZ * t;
-        b.z = frustum->farZ;
+        left.MakePlane(&origin, &b, &c);
+        b.x = -farZ * w;
+        b.y = -farZ * t;
+        b.z = farZ;
         c.x = -b.x;
         c.y = b.y;
         c.z = b.z;
-        frustum->bottom.MakePlane(&origin, &b, &c);
-        b.x = frustum->farZ * w;
-        b.y = frustum->farZ * t;
-        b.z = frustum->farZ;
+        bottom.MakePlane(&origin, &b, &c);
+        b.x = farZ * w;
+        b.y = farZ * t;
+        b.z = farZ;
         c.x = -b.x;
         c.y = b.y;
         c.z = b.z;
-        frustum->top.MakePlane(&origin, &b, &c);
+        top.MakePlane(&origin, &b, &c);
     }
 }
 
