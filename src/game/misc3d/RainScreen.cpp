@@ -17,11 +17,10 @@ struct HSD_MObj;
 #include "sysdolphin/baselib/mobj.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/DObjNav.h"
+#include "sysdolphin/baselib/dobj.h"
 
 extern "C" {
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
-extern void HSD_DObjClearFlags(void *, unsigned int);
-extern void HSD_DObjSetFlags(void *, unsigned int);
 
 /* The two rain layers: distance, texture repeat and scroll. */
 RainLayer g_rainScreenParams[2] = {

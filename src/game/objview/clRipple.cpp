@@ -26,11 +26,10 @@ struct HSD_JObj;
 #include "game/clNormal3D.h"
 #include "game/clGame.h"
 #include "game/types/clRipple.h"
+#include "sysdolphin/baselib/memory.h"
 
 extern "C" {
 /* HSD runtime prototypes: no shared game header declares these. */
-void *HSD_MemAlloc(unsigned int size);
-void HSD_Free(void *p);
 #include <dolphin/os/OSCache.h>
 #include <dolphin/gx/GXGeometry.h>
 }

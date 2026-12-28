@@ -1,3 +1,5 @@
+#include "dolphin/os.h"
+#include "libc/stdio.h"
 /* The card printer check's text (0x8008F5D4..0x8008FA2C): the error labels
  * E51..E55 and the reader's status bytes. */
 extern "C" {
@@ -34,9 +36,6 @@ extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [c
 /* Not from dolphin/os.h or the MSL headers: with dolphin/os.h this unit
  * declares __va_list twice (game/types/va_list.h), and the MSL headers are
  * not on the game units' include path. */
-extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
-extern int vsprintf(char *, const char *, va_list);
 #include "libc/string.h"
 #include "game/Sci2Card.h"
 #include "game/Sci2Card_Status.h"

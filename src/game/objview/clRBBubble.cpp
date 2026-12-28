@@ -47,7 +47,6 @@ extern "C" {
  * MSL C headers, which this unit builds without. */
 #include "sysdolphin/baselib/mobj.h"
 /* as above */
-void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin.

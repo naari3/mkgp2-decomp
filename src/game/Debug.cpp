@@ -5,10 +5,9 @@
 #include "game/Debug.h"
 #include "game/types/BackupData.h"
 #include "libc/stdio.h"
+#include "dolphin/os.h"
 
 /* dolphin/os.h needs MSL's stdarg.h, not on the game units' include path */
-extern "C" int OSDisableInterrupts(void);
-extern "C" void OSRestoreInterrupts(int);
 
 /* Formats into a stack buffer with interrupts off and reports it, while
  * the debug display option is on. */

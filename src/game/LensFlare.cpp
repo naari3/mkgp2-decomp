@@ -29,6 +29,7 @@
 #include "game/JObjInline.h"
 
 #include <dolphin/gx/GXStruct.h> /* GXRenderModeObj */
+#include "sysdolphin/baselib/dobj.h"
 
 extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
@@ -38,8 +39,6 @@ extern "C" {
  * render mode (current.vi.rmode); this unit reads only that part. */
 extern GXRenderModeObj HSD_VIData;
 /* baselib/dobj.h would redefine types/HSD_DObj.h */
-void HSD_DObjSetFlags(HSD_DObj *, int);
-void HSD_DObjClearFlags(HSD_DObj *, int);
 /* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
 }
