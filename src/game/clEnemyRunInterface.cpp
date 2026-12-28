@@ -169,8 +169,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 }
 
 /* 0x801EFFA4..0x801F05A8 */
-/* Native reconstruction. */
-
 /* A computer kart's frame of movement after the start: drive along the path
  * (or fly on while airborne), apply the knock-back, resolve walls and karts,
  * stand on the ground, and move the speed range toward its target by at most
@@ -223,7 +221,7 @@ void clEnemyRunInterface::UpdateSmoothing() {
 }
 
 /* 0x801EED14..0x801EFFA4 */
-/* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
+/* Grounded AI movement. */
 
 extern "C" {
 #include "game/ThinkBoxCreate.h"
@@ -687,7 +685,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 }
 
 /* 0x801EE36C..0x801EE7F0 */
-/* clEnemyRunInterface::ApplyMovementForce matches. The transit block computes the scale before delta and
+/* ApplyMovementForce: the transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
  * every backend temp), so the backend load is numbered after the 0.0125f
@@ -706,9 +704,9 @@ static float MovementInverseLength(const Vec3c &v)
 
 /* The start dash (startDashSpeed added along the motion for startDashFrames,
  * then fading by 0.8 a frame) and the item boost: 120 frames of motion scaled
- * up by 2.5 at first, falling to 1. The two start dash
- * branches repeat the push along the motion: one inline for both makes the
- * function 0x20 bytes shorter (tried 12-28). */
+ * up by 2.5 at first, falling to 1. The two start dash branches repeat the
+ * push along the motion: one inline for both makes the function 0x20 bytes
+ * shorter (tried 12-28). */
 void clEnemyRunInterface::ApplyMovementForce() {
     if (startDashFrames > 0) {
         Vec3c delta(position.x, position.y, position.z);
@@ -749,7 +747,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.y -= previous.y;
         delta.z -= previous.z;
         delta.Scale(s);
-        position.x = delta.x + ((float*)&previous)[0]; /* previous.x read through a pointer: with previous.x the loads are ordered differently (tried 12-28) */
+        position.x = delta.x + ((float*)&previous)[0];
         position.y = delta.y + previous.y;
         position.z = delta.z + previous.z;
         --boostTimer;
