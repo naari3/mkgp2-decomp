@@ -25,7 +25,7 @@ struct ItemSelect {
     ~ItemSelect();
     unsigned char CancelItem(KartDriver *kart);
     unsigned char GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue);
-    int StartRouletteSpin(KartDriver *kart, int unused, int forced);
+    int StartRouletteSpin(KartDriver *kart, int unused, int hostSlot);
     int GetSlotItemId(int idx);
     int AddSlotItem(int itemId, int uses);
     void Reset(unsigned char newValue);

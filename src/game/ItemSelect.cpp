@@ -403,7 +403,10 @@ inline void ItemSelect::RollSlot() {
     }
 }
 
-int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
+/* Starts the item roulette; -1 while an item is held, queued or still
+ * rolling. In versus the host rolls the slot and the other cabinet takes
+ * hostSlot (the host's slot + 1; 0: not received yet). */
+int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
     if (this->queuedItem != -1) {
         return -1;
     }
@@ -419,8 +422,8 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
     if (g_gameMode == GAMEMODE_VS) {
         if (g_isCommHost == 1) {
             RollSlot();
-        } else if (forced > 0) {
-            this->slot = forced - 1;
+        } else if (hostSlot > 0) {
+            this->slot = hostSlot - 1;
         } else {
             return -1;
         }
