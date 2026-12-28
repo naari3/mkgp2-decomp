@@ -36,7 +36,6 @@
 
 extern "C" {
 struct InputManager;
-extern unsigned int __dt__7ResCtrlFv[];
 extern const float g_resultGPSlotX[6];
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
