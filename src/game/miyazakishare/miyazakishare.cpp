@@ -607,6 +607,8 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 extern "C" {
 
+/* 1 when the vertex layout read by DList_SetupVtxLayout has attribute attr (a
+ * GXAttr). */
 static inline unsigned char HasAttr__DList_Indices(int attr) {
     int i;
     if (g_dlistVtxSize == 0) {
@@ -622,6 +624,8 @@ static inline unsigned char HasAttr__DList_Indices(int attr) {
     }
     return 0;
 }
+/* Writes idx as vertex vtx's index of attribute attr (8 or 16 bits as the
+ * layout says). 0 when the layout has no attr. */
 static inline unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx, int idx) {
     int i;
     for (i = 0; i < 22; i++) {
@@ -640,6 +644,8 @@ static inline unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx
     }
     return 0;
 }
+/* The size of the display list command at p, 0 for a primitive (whose
+ * vertices follow its 3-byte header). An unknown command stops the game. */
 static inline unsigned int CmdSize__DList_Indices(unsigned char *p) {
     switch (*p) {
     case 0x00:
@@ -672,6 +678,8 @@ static inline unsigned int CmdSize__DList_Indices(unsigned char *p) {
     OSPanic(g_miyazakishareFileName, 0x103, g_dlistUnknownCommandMsg);
     return 0;
 }
+/* Reads vertex vtx's index of attribute attr into out. 0 when the layout has
+ * no attr. */
 static inline unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx, unsigned short *out) {
     int i;
     for (i = 0; i < 22; i++) {
@@ -690,6 +698,8 @@ static inline unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx
     }
     return 0;
 }
+/* The position (GX_VA_POS) of the vertex at p, from its index into the
+ * position array. 0 when the layout has none. */
 static inline unsigned char ReadBoundsPosition__DList_Bounds(unsigned char *p, Vec *out) {
     int i;
     for (i = 0; i < 22; ++i) {
@@ -1091,6 +1101,9 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
     return count;
 }
 
+/* Reads the polygon object's quads, and its triangle strips four vertices at
+ * a time as quads, into out in world space by jobj's matrix, up to capacity.
+ * Returns how many it read. */
 int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *out, int capacity) {
     Vec pos[4];
     unsigned char *end;
@@ -1176,6 +1189,8 @@ int DList_GetWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuadInfo *ou
     }
 }
 
+/* The same for exactly six quads (a triangle strip gives one quad per two
+ * triangles). Returns 1 once it has six, 0 when the object has fewer. */
 unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DListQuad *out) {
     int i;
     Vec pos[4];
@@ -1266,6 +1281,9 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
     return 0;
 }
 
+/* Grows min / max by every vertex of the joint tree under root that is not
+ * hidden, in world space (instances' children left out). Returns 0 without
+ * root. */
 unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
@@ -1356,6 +1374,9 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
     return 1;
 }
 
+/* A sphere around d's vertices: the centre of their box (on the axis of a
+ * billboard joint) and the distance to its farther corner, in world space
+ * when j is given. Returns 0 when d has no polygons. */
 unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *radius) {
     Vec v = { 0.0f, 0.0f, 0.0f };
     Vec lo = { 0.0f, 0.0f, 0.0f };
@@ -1441,6 +1462,8 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
     return 1;
 }
 
+/* How many quads and triangles the polygon object draws (lines, points and
+ * fans not counted). */
 unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
     unsigned int count;
     unsigned char *p;
@@ -1490,6 +1513,7 @@ unsigned int DList_CountFaces(struct HSD_PObj *pobj) {
     return count;
 }
 
+/* How many vertices the polygon object's display list sends. */
 int DList_CountVertices(struct HSD_PObj *pobj) {
     unsigned int count;
     unsigned char *p;
@@ -1520,6 +1544,8 @@ int DList_CountVertices(struct HSD_PObj *pobj) {
     return count;
 }
 
+/* Reads each vertex's index of attribute attr into indices, in display list
+ * order. Returns 0 when the layout has no attr or count is too small. */
 unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
@@ -1565,6 +1591,8 @@ unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *
     return 1;
 }
 
+/* Writes indices back as each vertex's index of attribute attr, in display
+ * list order. Returns 0 when the layout has no attr or count is too small. */
 int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count) {
     unsigned int idx;
     unsigned char *p;
@@ -1610,6 +1638,8 @@ int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, i
     return 1;
 }
 
+/* Numbers the vertices' indices of attribute attr 0, 1, 2 ... in display list
+ * order, so that each vertex has its own entry. */
 unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr) {
     int idx;
     unsigned char *p;
