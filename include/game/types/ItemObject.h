@@ -179,4 +179,11 @@ enum ItemTossSubStep {
     ITEM_TOSS_LANDED = 2
 };
 
+/* The step after ITEM_STEP_RUN of an item riding the kart it hit: an item
+ * striking that kart (ITEMFX_ITEM_STRUCK) knocks it off, and it falls away
+ * and fades. */
+enum ItemClingStep {
+    ITEM_CLING_KNOCKED_OFF = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

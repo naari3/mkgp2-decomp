@@ -335,12 +335,8 @@ static inline float LerpF(float a, float b, float t) {
     return t;
 }
 
-/* The steps of the laughing bag on the kart it hit (0 is ITEM_STEP_SETUP),
- * and the sub steps of the first. */
-enum WaraiStep {
-    WARAI_CLING = 1,
-    WARAI_KNOCKED_OFF = 2 /* struck by an item: falls away and fades */
-};
+/* The sub steps of the laughing bag on the kart it hit (0 is
+ * ITEM_STEP_SETUP). */
 enum WaraiClingSubStep {
     WARAI_SLIDE_HOME = 1, /* round to (0, 12, 15) in kart space */
     WARAI_SWAY = 2
@@ -388,7 +384,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_WaraiLine);
         w->timers[1] = 10;
         Item_NextStep(self);
-    case WARAI_CLING:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 4);
@@ -498,7 +494,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             return;
         }
         break;
-    case WARAI_KNOCKED_OFF:
+    case ITEM_CLING_KNOCKED_OFF:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->timers[0] = 10;
