@@ -15392,6 +15392,15 @@ them went back into the caller with the same image. The other half (a
 type) is needed: the function's own parameters and return type change the
 order of the loads or the registers.
 
+- A unit's .sdata2 constants that change registers when written as literals
+  (12-28, lane 2, clDNStartDino.cpp): keep the `extern const float lbl_...;`
+  declarations at the top and define the objects (`extern const float
+  lbl_... = v;`) at the end of the file, after every reader. The readers then
+  load them as objects exactly as with the autodata definitions, and the
+  unit's .sdata2 comes out as its tables, these objects in definition order,
+  then the compiler's literals. Defined above a reader, MWCC folds the value
+  into a literal and the pool holds it twice.
+
 ## A pool that starts with constants no function reads in that order: a dropped class at the end of the file (clEzNamCam2, 12-28 20:30Z)
 
 Under `-inline deferred` the last function of the file is generated first, so
