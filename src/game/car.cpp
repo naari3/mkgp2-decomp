@@ -1757,17 +1757,9 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         this->visual.p->TriggerShadowArea();
     }
     {
-        Vec3c row;
-        float vy = 10.0f;
-        float k0 = 0.0f;
-        float rx, ry, rz;
-
-        row.Set(k0, vy, k0);
-        rx = matrix.m[0][0] * k0 + vy * matrix.m[1][0] + k0 * matrix.m[2][0] + matrix.m[3][0];
-        ry = matrix.m[0][1] * k0 + vy * matrix.m[1][1] + k0 * matrix.m[2][1] + matrix.m[3][1];
-        rz = k0 * matrix.m[0][2] + vy * matrix.m[1][2] + k0 * matrix.m[2][2] + matrix.m[3][2];
-        row.Set(rx, ry, rz);
-        this->visual.p->SetMatrixRow(rx, ry, rz);
+        Vec3c row(0.0f, 10.0f, 0.0f);
+        matrix.TransformPoint(row, &row);
+        this->visual.p->SetMatrixRow(row.x, row.y, row.z);
     }
     this->visual.p->SetModelMatrix(matrix.v);
     this->visual.p->SetSteer(this->steerInput);

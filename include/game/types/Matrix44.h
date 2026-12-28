@@ -64,6 +64,13 @@ struct Matrix44 {
         out->y = m[0][1] * x + y * m[1][1] + z * m[2][1];
         out->z = x * m[0][2] + y * m[1][2] + z * m[2][2];
     }
+    void TransformPoint(const Vec &p, Vec *out) const
+    {
+        float x = p.x, y = p.y, z = p.z;
+        out->x = m[0][0] * x + y * m[1][0] + z * m[2][0] + m[3][0];
+        out->y = m[0][1] * x + y * m[1][1] + z * m[2][1] + m[3][1];
+        out->z = x * m[0][2] + y * m[1][2] + z * m[2][2] + m[3][2];
+    }
     void Scale(float scale)
     {
         for (int row = 0; row < 3; ++row) {
