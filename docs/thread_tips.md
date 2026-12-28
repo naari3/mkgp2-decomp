@@ -14141,7 +14141,7 @@ one is not known, no unit that expands it was recognised (12-27).
 
 Checked the same way without a match (for each, every function the unit calls
 and the constants it reads, in order): clCSPartsTARanking, clDKBirdB,
-CourseEnvironment, KartEffectFadeTransit, Terrain, ef_speed, Draw2D, NokoNoko.
+CourseEnvironment, KartBoost, Terrain, ef_speed, Draw2D, NokoNoko.
 
 clMnYesNoWindow.cpp is one more case of "a one-line Create stays a call when the
 constructor has 30 statements or fewer and an estimate over 512" (12-25 section

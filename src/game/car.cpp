@@ -26,7 +26,7 @@
 #include "game/types/Vec3c.h"
 #include "game/types/clEffectSpeed.h"
 #include "game/types/clEffectSteering.h"
-#include "game/types/KartEffectFadeTransit.h"
+#include "game/types/KartBoost.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
 #include "game/AIOwn.h"
@@ -139,7 +139,6 @@ static inline clRankLog *rank_log() {
 }
 
 struct InputManager;
-extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */
 extern int HSD_Randi(int range); /* sysdolphin/baselib/random.h does not declare it */
 
@@ -486,7 +485,7 @@ extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovemen
 /* ---- clCarObject and its parts ---- */
 class clCarObject;
 class clHitReaction;
-/* The camera argument of the fade ctor is read through a local, which
+/* The camera argument of the boost ctor is read through a local, which
  * loads it before the plain .p arguments, as in the target
  * (regalloc_patterns 91). */
 inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
@@ -1100,7 +1099,7 @@ unsigned char clCarObject::ApplyBoost(int id,
     }
     this->audio.get()->PlayVoice(0x5);
     this->audio.get()->PlaySE(0x55);
-    this->fade.get()->Apply(id, amount);
+    this->boost.get()->Apply(id, amount);
     this->boosting = 1;
     this->engineVolume = 0.858f;
     return 1;
@@ -1210,7 +1209,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 */
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
 int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 */
-    return fade.get()->GetLevel();
+    return boost.get()->GetLevel();
 }
 void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x8004EDD4 size:0x204 */
     KartMovement *mv;
@@ -1259,7 +1258,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     visual(new("car.cpp", 0x184) KartVisual(1, driver.get(), x, 0.0f, character, isPlayer, y)),
     camera(new("car.cpp", 0x185) clPlayCamera(character, type, GetKartStartSlot(kartSlot), movement.get(),
                                               player, camArg, 0, z)),
-    fade(new("car.cpp", 0x186) KartEffectFadeTransit(movement.p, visual.p, CameraArg(camera), player)),
+    boost(new("car.cpp", 0x186) KartBoost(movement.p, visual.p, CameraArg(camera), player)),
     stateBlock(new("car.cpp", 0x187) ItemStateBlock(this)),
     steering(new("car.cpp", 0x188) clEffectSteering(this, isPlayer)),
     speed(new("car.cpp", 0x189) clEffectSpeed(this)),
@@ -1363,7 +1362,7 @@ void clCarObject::ApplyInput(
         if (this->raceStarted == 0 && active == 1) {
             if (this->rocketStart == 1) {
                 this->movement.get()->SetTravelProgress(10000.0f);
-                this->fade.get()->Apply(4, 1.0f);
+                this->boost.get()->Apply(4, 1.0f);
                 this->audio.get()->PlayVoice(6);
                 this->audio.get()->PlaySE(0x54);
             } else {
@@ -1635,7 +1634,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     if (b == 1) {
         this->input.get()->SetCooldown(2);
     }
-    if (this->fade.get()->IsActive() == 0) {
+    if (this->boost.get()->IsActive() == 0) {
         if (this->boosting == 1) {
             bus->ClearByTable8(0x40);
             this->boosting = 0;
@@ -1774,7 +1773,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             }
         }
         if (flag == 1) {
-            if (KartEffectFade_CheckDriftShake(this->fade.p, this->driftTime) == 1) {
+            if (KartBoost_CheckDriftShake(this->boost.p, this->driftTime) == 1) {
                 int t2 = (int)(12.0f * this->driftTime + 8.0f);
                 if (this->isPlayer != 0) {
                     StrPcb_GetInstance()->StartShake(t2, 3, -1.0f);
@@ -1819,7 +1818,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     this->driver.p->ItemStateMachine_Timed(buttons, -this->shownSteering, 0.0f);
     HSD_FObjForceLinearInterp(1);
-    this->fade.p->Tick();
+    this->boost.p->Tick();
 }
 void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     float *mtx;            /* r30: movement->mtx98 */
@@ -1943,7 +1942,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         this->airTime = 0.0f;
         this->movement.p->maxFallSpeed = 35.0f;
     }
-    if (this->fade.p->IsActive() == 0) {
+    if (this->boost.p->IsActive() == 0) {
         if (this->engineVolume > 0.78f) {
             this->engineVolume = this->engineVolume - 0.002f;
             if (this->engineVolume < 0.78f) {

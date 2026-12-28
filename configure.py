@@ -631,7 +631,7 @@ config.libs = [
             Object(Matching, "game/TransparentDraw.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/KartVisual.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/CarBodyDamage.cpp", extab_padding=b"", extra_cflags=[*cflags_msl_cpp]),
-            Object(Matching, "game/KartEffectFadeTransit.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
+            Object(Matching, "game/KartBoost.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/KartItemRender.cpp", extab_padding=b"", extra_cflags=["-inline deferred", "-i include/libc"]),
             Object(Matching, "game/EffectSteering.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PreloadItemResources.cpp", extra_cflags=["-inline deferred"]),

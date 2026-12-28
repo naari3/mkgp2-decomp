@@ -1,13 +1,13 @@
 #include "game/types/KartVisual.h"
 #include "game/KartMovement.h"
-#include "game/types/KartEffectFadeTransit.h"
+#include "game/types/KartBoost.h"
 #include "game/types/clPlayCamera.h"
 #include "game/TransitionEffect.h"
 #include "game/types/operator_new.h"
 
 #include "game/types/clScreenEffect.h"
 
-KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, KartVisual *body, clPlayCamera *shadow,
+KartBoost::KartBoost(KartMovement *kart, KartVisual *body, clPlayCamera *shadow,
                                              unsigned char isPlayer) {
     this->isPlayer = isPlayer;
     this->kart = kart;
@@ -16,13 +16,13 @@ KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, KartVisual *bod
     Clear();
 }
 
-KartEffectFadeTransit::~KartEffectFadeTransit() {}
+KartBoost::~KartBoost() {}
 
-unsigned char KartEffectFadeTransit::IsActive() {
+unsigned char KartBoost::IsActive() {
     return this->level != 0;
 }
 
-unsigned int KartEffectFadeTransit::GetLevel() {
+unsigned int KartBoost::GetLevel() {
     return this->level;
 }
 
@@ -44,7 +44,7 @@ static inline struct clScreenEffect *camera_effect() {
     return mgr;
 }
 
-void KartEffectFadeTransit::Apply(int level, float duration) {
+void KartBoost::Apply(int level, float duration) {
     if (level != 0) {
         this->level = level;
         this->duration = duration;
@@ -60,14 +60,12 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
     }
 }
 
-/* car.cpp asks this whether a drift should shake the wheel, passing the
- * fade object and the drift time; in the shipped game it always says no. */
-extern "C" unsigned char KartEffectFade_CheckDriftShake(void *obj, float t)
+unsigned char KartBoost_CheckDriftShake(KartBoost *boost, float driftTime)
 {
     return 0;
 }
 
-void KartEffectFadeTransit::Tick() {
+void KartBoost::Tick() {
     KartMovement *owner;
     float limit;
 
@@ -98,6 +96,6 @@ void KartEffectFadeTransit::Tick() {
  * with 0.0f although Tick, the first function in the text, meets 1/60,
  * 8/60 and -3 before it; so something that uses 0.0f was generated in
  * front of Tick. Its name and exact body are not known. */
-void KartEffectFadeTransit::Reset() {
+void KartBoost::Reset() {
     Clear();
 }

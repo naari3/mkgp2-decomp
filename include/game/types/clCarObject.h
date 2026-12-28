@@ -15,7 +15,7 @@ struct KartDriver;
 struct InputCmd;
 struct KartVisual;
 struct clPlayCamera;
-struct KartEffectFadeTransit;
+struct KartBoost;
 struct ItemStateBlock;
 struct clEffectSteering;
 struct clEffectSpeed;
@@ -40,7 +40,7 @@ public:
     AIOwn<InputCmd> input;               /* 0x30 */
     AIOwn<KartVisual> visual;             /* 0x34 */
     AIOwn<clPlayCamera> camera;              /* 0x38 */
-    AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
+    AIOwn<KartBoost> boost;               /* 0x3c */
     AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
     AIOwn<clEffectSteering> steering;            /* 0x44 */
     AIOwn<clEffectSpeed> speed;            /* 0x48: ef_speed.cpp */

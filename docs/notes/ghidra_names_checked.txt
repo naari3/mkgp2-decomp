@@ -1442,7 +1442,7 @@ Object_GetRootJObj
 TornadoEffect_ClearItemVisual
 TornadoEffect_SetPrimaryItemVisual
 TornadoEffect_SetSecondaryItemVisual
-KartEffectFade_CheckDriftShake
+KartBoost_CheckDriftShake
 PSVECSubtract
 PSVECNormalize
 PSVECMag
