@@ -981,9 +981,7 @@ void KartMovement::CollisionUpdate() {
                  * that is written again later (dot, height, speed, yawChange, len,
                  * angle, c) or tested by an empty `if` is removed by the frontend
                  * like an unused one (29 lines). */
-#ifdef __MWERKS__
-                float slope = __fabsf(vx / vz);
-#endif
+                float slope = fabsf(vx / vz);
                 this->velocity.x = identity.v[12] + (vz*identity.v[8] + (identity.v[0]*vx + vy*identity.v[4]));
                 this->velocity.y = identity.v[13] + (vz*identity.v[9] + (identity.v[1]*vx + vy*identity.v[5]));
                 this->velocity.z = identity.v[14] + (vz*identity.v[10] + (vx*identity.v[2] + vy*identity.v[6]));
