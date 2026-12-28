@@ -78,7 +78,6 @@ extern "C" {
 
 typedef unsigned char u8;
 
-/* ---- KartMovement::SetMatrix ---- */
 } /* extern "C" */
 
 
@@ -724,10 +723,6 @@ void KartMovement::OrientFromCorners() {
 }
 
 /* ---- KartMovement::CollisionUpdate ---- */
-static float LengthSquared(const Vec3c& v) {
-    return v.z*v.z + (v.x*v.x + v.y*v.y);
-}
-
 static void RemoveNormal(Vec& v, const Vec& n) {
     float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
@@ -750,7 +745,7 @@ void KartMovement::CollisionUpdate() {
     forward.Normalize();
     Vec3c up(this->orientation.v[4], this->orientation.v[5], this->orientation.v[6]);
     up.Normalize();
-    float len = sqrtf(LengthSquared(up));
+    float len = sqrtf(up.Dot(up));
     up.Scale(15.0f * (1.0f - len));
     unsigned char collided;
     Vec3c hitPoint, hitNormal, contact;
@@ -764,10 +759,10 @@ void KartMovement::CollisionUpdate() {
             const Vec* local = &this->config->box[corner];
             transform.TransformPoint(cp, *local);
             if (Terrain_RaycastWall(&this->posXYZ, cp, &hitPoint, &hitNormal) != 1) continue;
-            this->wallPoint.x = hitPoint.x; this->wallPoint.y = hitPoint.y; this->wallPoint.z = hitPoint.z;
-            hitPoint.x -= cp->x; hitPoint.y -= cp->y; hitPoint.z -= cp->z;
+            this->wallPoint = hitPoint;
+            hitPoint.Sub(*cp);
             hitPoint.y = 0.0f;
-            this->posXYZ.x += hitPoint.x; this->posXYZ.y += hitPoint.y; this->posXYZ.z += hitPoint.z;
+            this->posXYZ.Add(hitPoint);
             this->orientation.v[12] = this->posXYZ.x; this->orientation.v[14] = this->posXYZ.z;
             if (corner < 2) {
                 Saturate<float>(forward.Dot(hitNormal), 0.5f, 1.0f);
@@ -813,7 +808,7 @@ void KartMovement::CollisionUpdate() {
                             this->liftVelocity.y = 12.5f * (1.0f-this->orientation.v[5]) + 18.75f;
                             this->supportNormal.Set(this->orientation.v[4],this->orientation.v[5],this->orientation.v[6]);
                             RemoveNormal(this->velocity, this->supportNormal);
-                            this->fallVelocity.z = this->fallVelocity.y = this->fallVelocity.x = 0.0f;
+                            this->fallVelocity.Set(0.0f, 0.0f, 0.0f);
                             this->supportPoint = this->posXYZ;
                             this->jumping = 1;
                         }
@@ -825,7 +820,7 @@ void KartMovement::CollisionUpdate() {
                 if (this->hitTimer == 0) {
                     float damping=this->wallDamping;
                     this->velocity.Scale(damping);
-                    this->velocity.x += hitNormal.x; this->velocity.y += hitNormal.y; this->velocity.z += hitNormal.z;
+                    this->velocity.Add(hitNormal);
                 }
                 n.Scale(0.35f);
                 RemoveNormal(this->velocity, n);
@@ -978,7 +973,7 @@ void KartMovement::SetRotation(float *m) {
     UpdateYaw();
 }
 
-/* ---- KartMovement::SetPosition ---- */
+/* ---- KartMovement::SetMatrix ---- */
 
 void KartMovement::SetMatrix(float *m) {
     int i;
@@ -1028,7 +1023,7 @@ void KartMovement::RotateByYaw(float angle) {
     this->matrixD8 *= transform;
 }
 
-/* ---- KartMovement::CalcCurrentSpeed ---- */
+/* ---- KartMovement::CalcSpeedWithCoinBonus, CalcCurrentSpeed ---- */
 
 float KartMovement::CalcSpeedWithCoinBonus(unsigned char bonus) const {
     float speed = velocity.Length();
