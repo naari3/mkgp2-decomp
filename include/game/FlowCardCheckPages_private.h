@@ -157,9 +157,10 @@ public:
 /* The basic data page: name, plays left and coins. */
 class clFlowCCDate : public clFlowCCInterface {
 public:
-    bool datePage;            /* PlayerData::camera while the page is open */
-    unsigned char dateMode, leverLatched;
-    int flashTimer;
+    bool camera;              /* PlayerData::camera while the page is open; the brake flips it */
+    unsigned char live;       /* PlayerData::live, set by steering */
+    unsigned char brakeLatched;
+    int flashTimer;           /* "setting changed" (text 11) shows for 120 frames after a live change */
     SpritePairOwner *indicator;
     SpriteAnimHandle *grp[6];
     TextManager *text[12];
