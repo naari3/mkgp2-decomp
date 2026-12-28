@@ -110,6 +110,8 @@ struct PlayerData {
     unsigned char AllCupsComplete(int cc);
     unsigned char RankReachedSigned(int cc, int cup);
     unsigned char AllCupsCompleteSigned(int cc);
+    void CountPairOnce(int a, int b, int &n);
+    int ExcludePairs(int n);
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];

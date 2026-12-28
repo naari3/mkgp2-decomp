@@ -27,8 +27,8 @@
 
 extern "C" {
 
-static inline void CountPairOnce(PlayerData *p, int a, int b, int &n) {
-    if (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1) {
+inline void PlayerData::CountPairOnce(int a, int b, int &n) {
+    if (this->unlockFlags[a] == 1 && this->unlockFlags[b] == 1) {
         n--;
     }
 }
@@ -37,12 +37,12 @@ static inline void CountPairOnce(PlayerData *p, int a, int b, int &n) {
  * slots 0x3D/0x3E, 0x3F/0x40, 0x41/0x42, 0x43/0x44 and 0x64/0x65 hold the
  * M and L forms of the hammer, block, special coin, fire ball and the
  * plain and W pikopiko hammer (kItemBaseIdTable). */
-static inline int ExcludePairs(PlayerData *p, int n) {
-    CountPairOnce(p, 0x3D, 0x3E, n);
-    CountPairOnce(p, 0x3F, 0x40, n);
-    CountPairOnce(p, 0x41, 0x42, n);
-    CountPairOnce(p, 0x43, 0x44, n);
-    CountPairOnce(p, 0x64, 0x65, n);
+inline int PlayerData::ExcludePairs(int n) {
+    CountPairOnce(0x3D, 0x3E, n);
+    CountPairOnce(0x3F, 0x40, n);
+    CountPairOnce(0x41, 0x42, n);
+    CountPairOnce(0x43, 0x44, n);
+    CountPairOnce(0x64, 0x65, n);
     return n;
 }
 
@@ -252,7 +252,7 @@ inline int PlayerData::CountUnlocked() {
             n++;
         }
     }
-    return ExcludePairs(this, n);
+    return ExcludePairs(n);
 }
 inline int PlayerData::CheckRemap(const UnlockRemap *r, int id) {
     if (r->baseId == id && extraFlags[r->flagIdx] == 1) {
@@ -856,7 +856,7 @@ void PlayerData::GrantItem(int id, unsigned char select) {
             }
         }
         after = CountUnlocked();
-        if (before != after && after == ExcludePairs(this, PLAYERDATA_ITEM_COUNT)) {
+        if (before != after && after == ExcludePairs(PLAYERDATA_ITEM_COUNT)) {
             this->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
@@ -880,11 +880,11 @@ int PlayerData::CountItems() {
             n++;
         }
     }
-    return ExcludePairs(this, n);
+    return ExcludePairs(n);
 }
 
 int PlayerData::GetItemTotal() {
-    return ExcludePairs(this, PLAYERDATA_ITEM_COUNT);
+    return ExcludePairs(PLAYERDATA_ITEM_COUNT);
 }
 
 void PlayerData::IncPlayCount() {
