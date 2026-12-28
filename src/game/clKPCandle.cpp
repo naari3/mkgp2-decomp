@@ -1,4 +1,6 @@
-/* clKPCandle: course candle markers, 0x8016D79C..0x8016DA30.
+/* clKPCandle, 0x8016D79C..0x8016DA30: the candle flames of the Bowser
+ * castle course. One looping billboard (candlefire.dat) is drawn 8 units
+ * above each child of the course joint passed in, when it is in view.
  * Deferred generation puts the definitions in reverse address order.
  * RTTI, the base list and the virtual table are compiler generated.
  */
