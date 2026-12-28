@@ -999,12 +999,11 @@ static void FillFaceUV(float *uv, const float *rect) {
 }
 
 static void FillFaceUVExpanded(float *uv, const float *rect) {
-    float bottom, left, right, top, mid, difference;
+    float bottom, left, mid, right, top;
     top = rect[1];
     bottom = rect[3];
     left = rect[0];
-    difference = bottom - top;
-    mid = 0.5f * difference + top;
+    mid = 0.5f * (bottom - top) + top;
     right = rect[2];
     uv[0] = left;
     uv[1] = mid;
@@ -1024,32 +1023,9 @@ static void FillFaceUVExpanded(float *uv, const float *rect) {
     uv[15] = mid;
 }
 
-/* FillFaceUVExpanded's body written out (calling it does not match), then
- * the offset doubled. */
+/* The same with the offset doubled. */
 static void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offset) {
-    float bottom, left, mid, top, right, difference;
-    top = rect[1];
-    bottom = rect[3];
-    left = rect[0];
-    difference = bottom - top;
-    mid = 0.5f * difference + top;
-    right = rect[2];
-    uv[0] = left;
-    uv[1] = mid;
-    uv[2] = right;
-    uv[3] = mid;
-    uv[4] = right;
-    uv[5] = top;
-    uv[6] = left;
-    uv[7] = top;
-    uv[8] = left;
-    uv[9] = bottom;
-    uv[10] = right;
-    uv[11] = bottom;
-    uv[12] = right;
-    uv[13] = mid;
-    uv[14] = left;
-    uv[15] = mid;
+    FillFaceUVExpanded(uv, rect);
     offset->x += offset->x;
     offset->z += offset->z;
 }

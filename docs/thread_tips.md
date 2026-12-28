@@ -15543,7 +15543,7 @@ of the owner's header, then main.dol is compared. What came up on the way:
 ## A pointer parameter that is `const` changes the code (12-28 22:00Z)
 
 GC/2.6 treats loads through a pointer to const as reads that no store in the
-function can change. Two results, both exact at once where years of forms
+function can change. Two results, both exact at once where thousands of forms
 without `const` were not:
 
 - **PlayerData_IsUraUnlocked** no longer needs GC/1.2.5n. With `PlayerData *p`
