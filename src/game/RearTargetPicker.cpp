@@ -134,6 +134,10 @@ static inline void SetSide(RearTarget *result, float dot, float limit) {
     }
 }
 
+/* 1 when target (not this kart, not hidden by ITEMFX_REIKONKA or
+ * ITEMFX_INVISIBLE) is within 40 of this kart, in height and on the ground
+ * plane; fills result's kart and distance, and its side (SetSide, limit 0.5)
+ * unless the target is straight behind. */
 int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];
@@ -173,6 +177,8 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     return 1;
 }
 
+/* FindMeleeTarget with a reach of 80 on the ground plane and a wider
+ * "ahead" cone (|right . delta| < 0.6). */
 int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];
@@ -212,6 +218,10 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     return 1;
 }
 
+/* 1 when target is ahead of this kart and within 820 on the ground plane,
+ * at any height. A target straight ahead gets side 0; one off to a side does
+ * not get a side but plays its SURPRISE pose (SurpriseA on the left,
+ * SurpriseB on the right). */
 int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
     float(*matrix)[4];

@@ -94,7 +94,7 @@ extern "C" int CoinSystem_Init(const struct SpawnRow *table, int kind)
     if (g_coinRowCount == 0) goto fail;
     {
         struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
-        if (log) log->UpdateTechnicalFlag(g_coinRowCount);
+        if (log) log->SetCourseCoinCount(g_coinRowCount);
     }
     g_coinRows = new Coin[g_coinRowCount];
     if (!g_coinRows) goto fail;

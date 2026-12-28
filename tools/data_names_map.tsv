@@ -6853,7 +6853,7 @@ lbl_806CF1D0	g_specialFaceGroupCup3Long
 lbl_806CF1D8	g_specialFaceGroupCup6Short
 lbl_806CF1E0	g_specialFaceGroupNone
 lbl_806CF1E8	g_rankLogEmptyText
-lbl_806CF1F4	g_rankLogPrevAir
+lbl_806CF1F4	g_rankLogPrevRank
 lbl_806CF204	RankLog_data_806CF204
 lbl_806CF208	RankLog_data_806CF208
 lbl_806CF20C	g_rankLogStandstillFrames
@@ -7700,8 +7700,8 @@ lbl_806D13C4	g_taIdleSinceLo
 lbl_806D13C8	g_taShadowLight
 lbl_806D13CC	g_taRandSeed
 lbl_806D13D0	g_titleResultDetermined
-lbl_806D13EC	g_technicalSection
-lbl_806D13F0	g_rankLogPrevSection
+lbl_806D13EC	g_courseCoinCount
+lbl_806D13F0	g_rankLogPrevCoins
 lbl_806D1404	g_titleRoundCup
 lbl_806D1408	g_titleRoundLong
 lbl_806D140C	g_titleRoundReverse

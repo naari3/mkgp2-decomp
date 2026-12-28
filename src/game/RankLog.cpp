@@ -48,8 +48,8 @@ int g_nameId;
 int g_totalScore;
 int g_jumpCount; /* jumps this race (IncJumpCount); 50 earn a title */
 unsigned char g_longDriftDone; /* a drift of 5 s or more this race (OnDriftEnd) */
-int g_technicalSection;
-int g_rankLogPrevSection;
+int g_courseCoinCount;
+int g_rankLogPrevCoins;
 int g_wrongWayFrames;
 /* Per-race title statistics of the local kart, cleared by initStartRace. */
 int g_kartBumps; /* bumps into another kart (OnKartBump) */
@@ -78,7 +78,7 @@ unsigned char g_rankLogRaceFlag;
 int g_scoreThreshold;
 unsigned int g_hazardZonesTouched;
 int g_hazardPassCount;
-extern int g_technicalTitleGrade;
+extern int g_coinTitleGrade;
 extern int g_raceResult;
 extern int g_prevRaceResult;
 extern int g_prevPrevRaceResult;
@@ -86,11 +86,11 @@ extern int g_titleRoundRank;
 extern float g_titleRoundTime;
 extern int g_playCount;
 extern int g_rankingPosition;
-extern int g_rankLogPrevAir;
-extern int g_airStateFrames;
+extern int g_rankLogPrevRank;
+extern int g_leadChangeFrames;
 extern int g_rankLogPrevZone;
 extern int g_rankLogStandstillFrames;
-extern int g_maxCoins;
+extern int g_longestLeadStandstill;
 
 #include "game/types/PlayerData.h"
 
@@ -542,14 +542,14 @@ const int g_originalKartCoinMilage[13][2] = {
 char *g_rankLogEmptyText = "";
 int g_rankingPosition = -1;
 int g_raceResult = -1;
-int g_rankLogPrevAir = -1;
-int g_airStateFrames = -1;
-int g_technicalTitleGrade = -1;
+int g_rankLogPrevRank = -1;
+int g_leadChangeFrames = -1;
+int g_coinTitleGrade = -1;
 int g_playCount = -1;
 int g_titleRoundRank = -1;
 float g_titleRoundTime = -1.0f;
 int g_rankLogStandstillFrames = -1;
-int g_maxCoins = -1;
+int g_longestLeadStandstill = -1;
 int g_prevRaceResult = -1;
 int g_prevPrevRaceResult = -1;
 int g_rankLogPrevZone = -1;
@@ -688,10 +688,10 @@ static inline int TargetScore(void) {
 #include "game/types/Vec.h"
 
 
-extern int g_rankLogPrevAir;  /* previous air state */
-extern int g_airStateFrames;  /* frames since air-state change, -1 = unset */
+extern int g_rankLogPrevRank;  /* the kart's race position last frame */
+extern int g_leadChangeFrames;  /* frames since first place was taken or lost (to 60) */
 extern int g_rankLogStandstillFrames;  /* current standstill frames */
-extern int g_maxCoins;    /* longest standstill frames */
+extern int g_longestLeadStandstill;    /* longest standstill in first place, frames */
 extern int g_rankLogPrevZone;  /* previous hazard zone */
 
 
@@ -895,13 +895,13 @@ extern "C++" void clRankLog::initStartRace()
     g_raceResult = -1;
     g_totalScore = 0;
     g_playCount = -1;
-    g_rankLogPrevAir = -1;
-    g_airStateFrames = -1;
+    g_rankLogPrevRank = -1;
+    g_leadChangeFrames = -1;
     g_jumpCount = 0;
     g_longDriftDone = 0;
-    g_technicalSection = 0;
-    g_rankLogPrevSection = 0;
-    g_technicalTitleGrade = -1;
+    g_courseCoinCount = 0;
+    g_rankLogPrevCoins = 0;
+    g_coinTitleGrade = -1;
     g_wrongWayFrames = 0;
     g_kartBumps = 0;
     g_ladyBumps = 0;
@@ -926,7 +926,7 @@ extern "C++" void clRankLog::initStartRace()
     g_hazardZonesTouched = 0;
     g_hazardPassCount = 0;
     g_rankLogStandstillFrames = -1;
-    g_maxCoins = -1;
+    g_longestLeadStandstill = -1;
     g_scoreThreshold = -1;
     g_rankLogRaceFlag = 0;
     g_timesHit = 0;
@@ -1126,20 +1126,24 @@ void clRankLog::TickWrongWay(int slot, unsigned char reversing) {
     }
 }
 
-extern "C++" void clRankLog::UpdateTechnicalFlag(int v)
+/* Called by CoinSystem with the number of coins on the course; a course with
+ * coins starts the coin grade at 2 (no coin taken yet). */
+extern "C++" void clRankLog::SetCourseCoinCount(int v)
 {
-    g_technicalSection = v;
+    g_courseCoinCount = v;
     if (v > 0) {
-        g_technicalTitleGrade = 2;
+        g_coinTitleGrade = 2;
     }
 }
 
+/* For the local kart: when round 1 ends with every coin of the course taken,
+ * coin grade 0; clears the item-box and hazard-zone masks. */
 extern "C++" void clRankLog::ResetPerRound(int slot, int newRound)
 {
     if (IsLocalSlot(slot) == 1) {
-        if (newRound == 1 && g_technicalSection > 0) {
+        if (newRound == 1 && g_courseCoinCount > 0) {
             if (RoundResult_GetInstance()->coinGoal == RoundResult_GetInstance()->coins) {
-                g_technicalTitleGrade = 0;
+                g_coinTitleGrade = 0;
             }
         }
         g_itemboxesHitMask = 0;
@@ -1147,11 +1151,13 @@ extern "C++" void clRankLog::ResetPerRound(int slot, int newRound)
     }
 }
 
+/* For the local kart: stores result and score; coin grade 1 when the kart
+ * holds as many coins as the course has. */
 extern "C++" void clRankLog::SetRaceResult(int slot, int result, int score)
 {
     if (IsLocalSlot(slot) == 1) {
-        if (g_technicalSection > 0 && g_technicalSection == g_rankLogPrevSection) {
-            g_technicalTitleGrade = 1;
+        if (g_courseCoinCount > 0 && g_courseCoinCount == g_rankLogPrevCoins) {
+            g_coinTitleGrade = 1;
         }
         g_raceResult = result;
         g_totalScore = score;
@@ -1169,29 +1175,29 @@ extern "C" {
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps,
-    TitleCheck_ResultRightAfterJump, TitleCheck_ThreeShieldBlocks, TitleCheck_HazardPasses, TitleCheck_LongDrift,
+    TitleCheck_LeadChangedAtFinish, TitleCheck_ThreeShieldBlocks, TitleCheck_HazardPasses, TitleCheck_LongDrift,
     TitleCheck_SecondPlay, TitleCheck_FiftyJumps, TitleCheck_NoItemUsed, TitleCheck_SixKartGearHits,
     TitleCheck_NoBumpsNoWalls, TitleCheck_WrongWay900, TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits,
-    TitleCheck_NineThrowHits, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ItemsLeftLowRank,
-    TitleCheck_HitSevenTimes, TitleCheck_FewBoxItems, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
-    TitleCheck_TechGradeMax_NoLoss, TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
+    TitleCheck_NineThrowHits, TitleCheck_StoodStillLeading180, TitleCheck_WinAfterNonWin, TitleCheck_ItemsLeftLowRank,
+    TitleCheck_HitSevenTimes, TitleCheck_FewBoxItems, TitleCheck_CoinGrade0, TitleCheck_CoinGrade1,
+    TitleCheck_CoinGrade2_NoLoss, TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
     TitleCheck_SundayThirdRound, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_TaTitleChecks[16] = {
     TitleCheck_FirstPlayEver, TitleCheck_NewClearedCountStep, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone,
     TitleCheck_HazardPasses, TitleCheck_LongDrift, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
-    TitleCheck_WrongWay900, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
+    TitleCheck_WrongWay900, TitleCheck_CoinGrade0, TitleCheck_CoinGrade1, TitleCheck_CoinGrade2_NoLoss,
     TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_SundayThirdRound, TitleCheck_AlwaysFalse
 };
 TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
     TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, TitleCheck_CoinMilage,
-    TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps, TitleCheck_ResultRightAfterJump, TitleCheck_ThreeShieldBlocks,
+    TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps, TitleCheck_LeadChangedAtFinish, TitleCheck_ThreeShieldBlocks,
     TitleCheck_HazardPasses, TitleCheck_LongDrift, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
     TitleCheck_NoItemUsed, TitleCheck_SixKartGearHits, TitleCheck_NoBumpsNoWalls, TitleCheck_WrongWay900,
-    TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits, TitleCheck_NineThrowHits, TitleCheck_Coins180,
+    TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits, TitleCheck_NineThrowHits, TitleCheck_StoodStillLeading180,
     TitleCheck_WinAfterNonWin, TitleCheck_UpgradedKartVsWin, TitleCheck_ItemsLeftLowRank, TitleCheck_HitSevenTimes,
-    TitleCheck_FewBoxItems, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
+    TitleCheck_FewBoxItems, TitleCheck_CoinGrade0, TitleCheck_CoinGrade1, TitleCheck_CoinGrade2_NoLoss,
     TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition, TitleCheck_SundayThirdRound,
     TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
@@ -1209,9 +1215,14 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
 clRankLog::~clRankLog() {}
 
 extern "C" {
+/* Each race frame for the player's kart: counts frames since it took or lost
+ * first place and its longest standstill in first place, drops the "no coin
+ * taken" coin grade once its coin count changes, marks the hazard zones it
+ * slowed below half speed in (and counts each zone it left without), and
+ * marks the item boxes it hit. */
 void clRankLog::UpdatePerFrame() {
-    int section;
-    int air;
+    int coins;
+    int rank;
     clCarObject *car;
     float speed;
     float maxSpeed;
@@ -1228,40 +1239,40 @@ void clRankLog::UpdatePerFrame() {
     if (g_raceEnded != 0) {
         return;
     }
-    air = car->GetDriver()->rank;
-    section = car->GetDriver()->coins;
+    rank = car->GetDriver()->rank;
+    coins = car->GetDriver()->coins;
     float (*m)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos = {0.0f, 0.0f, 0.0f};
     Mtx_GetTranslation(&pos, m);
     speed = car->GetCurrentSpeed();
     maxSpeed = car->GetMaxSpeedWithBonus();
-    if (g_airStateFrames == -1) {
-        g_rankLogPrevAir = air;
-        g_airStateFrames = 0;
+    if (g_leadChangeFrames == -1) {
+        g_rankLogPrevRank = rank;
+        g_leadChangeFrames = 0;
         return;
     }
-    if (g_rankLogPrevAir != air) {
-        if ((g_rankLogPrevAir != 0 && air == 0) || (g_rankLogPrevAir == 0 && air != 0)) {
-            g_airStateFrames = 0;
+    if (g_rankLogPrevRank != rank) {
+        if ((g_rankLogPrevRank != 0 && rank == 0) || (g_rankLogPrevRank == 0 && rank != 0)) {
+            g_leadChangeFrames = 0;
         }
     }
-    if (0.0f == car->GetDriver()->GetVelocityMagnitude() && air == 0) {
+    if (0.0f == car->GetDriver()->GetVelocityMagnitude() && rank == 0) {
         g_rankLogStandstillFrames++;
-        if (g_rankLogStandstillFrames > g_maxCoins) {
-            g_maxCoins = g_rankLogStandstillFrames;
+        if (g_rankLogStandstillFrames > g_longestLeadStandstill) {
+            g_longestLeadStandstill = g_rankLogStandstillFrames;
         }
     } else {
         g_rankLogStandstillFrames = 0;
     }
-    g_rankLogPrevAir = air;
-    if (g_airStateFrames < 60) {
-        g_airStateFrames++;
+    g_rankLogPrevRank = rank;
+    if (g_leadChangeFrames < 60) {
+        g_leadChangeFrames++;
     }
-    if (g_rankLogPrevSection != section) {
-        if (g_technicalTitleGrade == 2) {
-            g_technicalTitleGrade = -1;
+    if (g_rankLogPrevCoins != coins) {
+        if (g_coinTitleGrade == 2) {
+            g_coinTitleGrade = -1;
         }
-        g_rankLogPrevSection = section;
+        g_rankLogPrevCoins = coins;
     }
     zones = ZoneTable_Get();
     if (zones != 0) {
