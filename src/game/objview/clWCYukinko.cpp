@@ -157,15 +157,14 @@ static inline YukinkoParticle *FindFree(Owner *o) {
     return 0;
 }
 #include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
 
 /* A particle at joint j's position, moving in j's frame (z forward at 10
  * a frame at first, random x and y drift), at a random size that keeps
  * growing. */
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     HSD_JObjGetMtxPtr(j);
-    p->pos.x = j->mtx[0][3];
-    p->pos.y = j->mtx[1][3];
-    p->pos.z = j->mtx[2][3];
+    Mtx_GetTranslation(&p->pos, j->mtx);
     p->xAxis.x = j->mtx[0][0];
     p->xAxis.y = j->mtx[1][0];
     p->xAxis.z = j->mtx[2][0];

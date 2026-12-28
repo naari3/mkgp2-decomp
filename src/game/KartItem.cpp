@@ -1517,9 +1517,7 @@ void KartDriver::GetJointPosition(int idx, Vec *out) {
     } else {
         mtx = KartDriver_GetJointByIdx(this, idx);
     }
-    out->x = mtx[0][3];
-    out->y = mtx[1][3];
-    out->z = mtx[2][3];
+    Mtx_GetTranslation(out, mtx);
 }
 
 int KartDriver::ReactRear() {

@@ -1199,6 +1199,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
  * file's (docs/notes/rtti_classes.md). The template's own destructor has the
  * same code, but its extab entry comes last instead of third (12-28). */
 #include "src/game/RankLog_singleton.inc"
+#include "game/MtxTranslationInline.h"
 
 clRankLog::~clRankLog() {}
 
@@ -1226,9 +1227,7 @@ void clRankLog::UpdatePerFrame() {
     section = car->GetDriver()->coins;
     float (*m)[4] = car->GetDriver()->GetKartRootMtx();
     Vec pos = {0.0f, 0.0f, 0.0f};
-    pos.x = m[0][3];
-    pos.y = m[1][3];
-    pos.z = m[2][3];
+    Mtx_GetTranslation(&pos, m);
     speed = car->GetCurrentSpeed();
     maxSpeed = car->GetMaxSpeedWithBonus();
     if (g_airStateFrames == -1) {

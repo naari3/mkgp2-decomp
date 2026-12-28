@@ -341,6 +341,7 @@ clCGameDK::clCGameDK() {
 }
 
 #include "game/RaceGameTeardown.h"
+#include "game/MtxTranslationInline.h"
 
 clCGameDK::~clCGameDK() {
     if (g_raceSound != 0) {
@@ -420,9 +421,7 @@ int clCGameDK::Update() {
     water->Update();
 
     mtx = car->GetDriver()->GetKartRootMtx();
-    pos.x = mtx[0][3];
-    pos.y = mtx[1][3];
-    pos.z = mtx[2][3];
+    Mtx_GetTranslation(&pos, mtx);
     Vec3c vel;
     Vec target;
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
@@ -434,9 +433,7 @@ int clCGameDK::Update() {
             HSD_JObj *joint = obj->sprite.object->ResolveJointByName("item_center_joint");
             if (joint != 0) {
                 HSD_JObjSetupMatrix(joint);
-                pos.x = joint->mtx[0][3];
-                pos.y = joint->mtx[1][3];
-                pos.z = joint->mtx[2][3];
+                Mtx_GetTranslation(&pos, joint->mtx);
                 NkCheckHit(this, &pos, 8.0f, hit, dir, vel);
             }
         }
@@ -454,9 +451,7 @@ int clCGameDK::Update() {
             g_raceEnded = 1;
         } else {
             mtx = car->GetDriver()->GetKartRootMtx();
-            pos.x = mtx[0][3];
-            pos.y = mtx[1][3];
-            pos.z = mtx[2][3];
+            Mtx_GetTranslation(&pos, mtx);
             if (NokoNoko_FindNearest(&pos, &target)) {
                 PSVECSubtract(&target, &pos, &target);
                 PSVECNormalize(&target, &target);

@@ -477,6 +477,7 @@ static inline int CoinHitIsNear(int hit) {
 }
 
 #include "game/HomingMarker.h"
+#include "game/MtxTranslationInline.h"
 
 inline void CoinShell::Aim(const float *target) {
     this->aim.x = target[0];
@@ -606,9 +607,7 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     float m[3][4];
 
     self->t += 1.0f;
-    pos.x = self->mtx[0][3];
-    pos.y = self->mtx[1][3];
-    pos.z = self->mtx[2][3];
+    Mtx_GetTranslation(&pos, self->mtx);
     PSMTXScale(m, 1.0f, 1.0f, 1.0f);
     PSMTXConcat(self->mtx, m, self->mtx);
     PSMTXRotRad(m, 'Y', 0.5235988f);
@@ -1003,9 +1002,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
         mtx = HSD_JObjGetMtxPtr(this->jobj);
         for (i = 0; i < 64; i++) {
             if (this->flames[i].life < 0.0f) {
-                this->flames[i].pos.x = mtx[0][3];
-                this->flames[i].pos.y = mtx[1][3];
-                this->flames[i].pos.z = mtx[2][3];
+                Mtx_GetTranslation(&this->flames[i].pos, mtx);
                 this->flames[i].vel.x = mtx[0][2];
                 this->flames[i].vel.y = mtx[1][2];
                 this->flames[i].vel.z = mtx[2][2];
@@ -1344,9 +1341,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 break;
             case CoinShell::SHELL_ROLLING:
-                shellPos.x = shell.active->mtx[0][3];
-                shellPos.y = shell.active->mtx[1][3];
-                shellPos.z = shell.active->mtx[2][3];
+                Mtx_GetTranslation(&shellPos, shell.active->mtx);
                 hit = debris->TriggerNear(&shellPos, 5.0f);
                 if (hit >= 0) {
                     ss = shellSet;

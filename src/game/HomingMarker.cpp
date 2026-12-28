@@ -123,6 +123,7 @@ extern const float kColorCyan[4], kColorWhite[4], kColorRed[4];
 extern "C" {
 extern const Vec2f kWobbleAmplitude[];
 #include "game/KartItem.h"
+#include "game/MtxTranslationInline.h"
 }
 
 /* ---- HomingReticle::Draw ---- */
@@ -261,9 +262,7 @@ void HomingMarker::Update() {
     if (scene && this->kart) {
         float(*m)[4] = this->kart->GetKartRootMtx();
 
-        this->target.x = m[0][3];
-        this->target.y = m[1][3];
-        this->target.z = m[2][3];
+        Mtx_GetTranslation(&this->target, m);
         this->target.x = 5.0f * m[0][1] + this->target.x;
         this->target.y = 5.0f * m[1][1] + this->target.y;
         this->target.z = 5.0f * m[2][1] + this->target.z;

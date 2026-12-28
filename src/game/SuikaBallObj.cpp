@@ -14,6 +14,7 @@
 #include "game/types/Vec.h"
 #include "game/MapSwitchBoundsPrivate.h"
 #include "game/types/mtx_fns.h"
+#include "game/MtxTranslationInline.h"
 struct HSD_JObj;
 
 /* The constructor (0x80124984) loads the suika ball model and sizes it from
@@ -81,9 +82,7 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*kart)[4], Vec *kart_
      forward.x = kart[0][2];
      forward.y = kart[1][2];
      forward.z = kart[2][2];
-     center.x = kart[0][3];
-     center.y = kart[1][3];
-     center.z = kart[2][3];
+     Mtx_GetTranslation(&center, kart);
      PSVECSubtract(&ball->pos, &center, &delta);
      if (PSVECMag(&delta) < distance) {
          float side_abs, side, speed;

@@ -75,6 +75,7 @@
 #include "game/types/CourseEnvironment.h"
 #include "game/RaceSelection.h"
 #include "game/RaceGameSetup.h"
+#include "game/MtxTranslationInline.h"
 extern "C" {
 
 struct PathManager;
@@ -1010,12 +1011,8 @@ void RIRival::Tactics() {
     mtx = this->car->GetDriver()->GetKartRootMtx();
     {
         float (*o)[4] = this->render->GetKartRootMtx();
-        me.x = mtx[0][3];
-        me.y = mtx[1][3];
-        me.z = mtx[2][3];
-        other.x = o[0][3];
-        other.y = o[1][3];
-        other.z = o[2][3];
+        Mtx_GetTranslation(&me, mtx);
+        Mtx_GetTranslation(&other, o);
     }
     dist = this->follower->CalcDistance(&other, &me);
     PSVECSubtract(&other, &me, &dir);
@@ -1298,9 +1295,7 @@ void RIRival::Update() {
     }
     this->car->FrameUpdate(0);
     (this->car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
-    this->pos.x = mtx[0][3];
-    this->pos.y = mtx[1][3];
-    this->pos.z = mtx[2][3];
+    Mtx_GetTranslation(&this->pos, mtx);
     if (WarpZone_FindContaining(WarpDashMgr_GetInstance(0), this->pos.x, this->pos.y, this->pos.z) != -1) {
         RRPathFollower *follower = this->follower;
         if (++follower->route >= 2) {

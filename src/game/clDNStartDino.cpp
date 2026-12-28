@@ -642,6 +642,7 @@ extern const char *const kDNStartDino_waterfallAnimated[];
 #include "game/types/clCamera.h"
 #include "game/unused_zero.h"
 #include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
 extern const TrackSet kNoTracks = {{0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern const TrackKey kYIA_booB_a_boo_Tracks0[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
 extern const TrackKey kYIA_booB_a_boo_Tracks1[6] = { { 0, 0, 0.0f }, { 60, 0, 62.72f }, { 120, 0, 0.0f }, { 180, 0, 62.72f }, { 240, 0, 0.52f }, { -1, 0, 0.0f } };
@@ -1366,14 +1367,10 @@ void clDNStartDino::Update() {
             local.z = g_dnStartDinoFireDirZ;
             float(*mm)[4] = HSD_JObjGetMtxPtr(fireL);
             PSMTXMultVecSR(mm, &local, &fireDir[0]);
-            firePos[0].x = mm[0][3];
-            firePos[0].y = mm[1][3];
-            firePos[0].z = mm[2][3];
+            Mtx_GetTranslation(&firePos[0], mm);
             mm = HSD_JObjGetMtxPtr(fireR);
             PSMTXMultVecSR(mm, &local, &fireDir[1]);
-            firePos[1].x = mm[0][3];
-            firePos[1].y = mm[1][3];
-            firePos[1].z = mm[2][3];
+            Mtx_GetTranslation(&firePos[1], mm);
             SoundMgr_SetPos(0x34, firePos);
             hinoko->SetPos(firePos);
             hinoko->SetDir(fireDir);

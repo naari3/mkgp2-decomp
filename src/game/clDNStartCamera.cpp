@@ -4,6 +4,7 @@
 
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
+#include "game/MtxTranslationInline.h"
 extern const float g_dnStartCameraArea[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
 
 /* Deferred code generation: the definitions below are in reverse address
@@ -63,9 +64,7 @@ static inline void UpdateFlash(clDNStartCamera *self, int i) {
         }
         HSD_JObj *j = self->flashJoints[i];
         HSD_JObjSetupMatrix(j);
-        self->flashes[i].pt.pos.x = j->mtx[0][3];
-        self->flashes[i].pt.pos.y = j->mtx[1][3];
-        self->flashes[i].pt.pos.z = j->mtx[2][3];
+        Mtx_GetTranslation(&self->flashes[i].pt.pos, j->mtx);
         self->flashes[i].fp.Start(&self->flashes[i].pt);
     } else {
         fp->Tick();

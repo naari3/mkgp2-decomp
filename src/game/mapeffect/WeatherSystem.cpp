@@ -41,6 +41,7 @@ static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 #include "game/clsound/ClSound.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/operator_new.h"
+#include "game/MtxTranslationInline.h"
 
 /* RaceSound::Command's commands, one per wrapper below. */
 enum RaceSoundCommand {
@@ -464,9 +465,7 @@ void RaceSound::Update() {
                     float speed;
                     k = RaceSlot_GetDriverPtr(nearest);
                     KartPosition(k, &p);
-                    q.x = this->matrix[nearest][0][3];
-                    q.y = this->matrix[nearest][1][3];
-                    q.z = this->matrix[nearest][2][3];
+                    Mtx_GetTranslation(&q, this->matrix[nearest]);
                     PSVECSubtract(&p, &q, &delta);
                     speed = Saturate<float>(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
                     pitch = (int)(8191.0f * speed) + 0x2000;

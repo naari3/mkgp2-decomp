@@ -64,6 +64,7 @@
 #include "game/RaceSelection.h"
 #include "game/types/KartDriver.h"
 #include "game/RaceGameSetup.h"
+#include "game/MtxTranslationInline.h"
 extern "C" {
 
 float g_biribiriGlowYOffset = -20.0f;
@@ -462,9 +463,7 @@ int clCGamePC::Update() {
     if (this->finished == 0) {
         Vec pos;
         float(*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
-        pos.x = mtx[0][3];
-        pos.y = mtx[1][3];
-        pos.z = mtx[2][3];
+        Mtx_GetTranslation(&pos, mtx);
         if (BiribiriCheckObstacleHit(this->obstacles, &pos)) {
             ItemObject info;
             this->car->GetDriver()->ReactRear();

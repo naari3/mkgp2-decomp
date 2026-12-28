@@ -533,9 +533,7 @@ void clDNBress::Update() {
         } else if (timer == g_dnBressWindupSoundFrame[type]) {
             HSD_JObj *jobj = joint;
             HSD_JObjSetupMatrix(jobj);
-            pos.x = jobj->mtx[0][3];
-            pos.y = jobj->mtx[1][3];
-            pos.z = jobj->mtx[2][3];
+            Mtx_GetTranslation(&pos, jobj->mtx);
             if (g_gameMode != GAMEMODE_VS) {
                 SoundMgr_PlaySE(0x3D);
                 SoundMgr_SetPos(0x3D, &pos);

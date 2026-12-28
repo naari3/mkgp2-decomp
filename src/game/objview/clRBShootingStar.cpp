@@ -100,6 +100,7 @@ static inline float variation(clRBShootingStar *o) {
     return g_randTable48[o->variationIndex++];
 }
 #include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
 
 static inline void freeParticle(clRBShootingStar *o, StarSparkle *&out) {
     for (int i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
@@ -206,9 +207,7 @@ void clRBShootingStar::Draw() {
     for (i = 0; i < count; i++) {
         p = &matrices[i];
         if (!(p->age < 0.0f)) {
-            pos.x = p->matrix[0][3];
-            pos.y = p->matrix[1][3];
-            pos.z = p->matrix[2][3];
+            Mtx_GetTranslation(&pos, p->matrix);
             if (Cull_SphereVisible(&pos, 50.0f)) {
                 model->SetAnimFrame(p->age);
                 model->SetAnimBinding(p->matrix, 0);

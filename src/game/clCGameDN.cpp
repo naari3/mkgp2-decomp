@@ -846,6 +846,7 @@ extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/ChallengeGoalCamera.h"
+#include "game/MtxTranslationInline.h"
 }
 
 static inline float WrapAngle(float a) {
@@ -1026,9 +1027,7 @@ void clCGameDN::UpdateGameplay() {
                 Vec pos;
                 float ground;
 
-                pos.x = mtx[0][3];
-                pos.y = mtx[1][3];
-                pos.z = mtx[2][3];
+                Mtx_GetTranslation(&pos, mtx);
                 ground = 0.0f;
                 Terrain_GetGroundHeight(&pos, &ground, 0, 0);
                 if (pos.y - ground >= 6.0f) {
@@ -1142,9 +1141,7 @@ static unsigned char AddDistance(clCGameDN *self) {
     TimerDisplay *display;
     CoinTable *tbl;
 
-    pos.x = mtx[0][3];
-    pos.y = mtx[1][3];
-    pos.z = mtx[2][3];
+    Mtx_GetTranslation(&pos, mtx);
     len = DistXZ(&pos, &self->last);
     self->distance += 3.6f * len / 100.0f;
     self->last = pos;
@@ -1201,9 +1198,7 @@ void clCGameDN::PredictLanding() {
     land.y = sim->posXYZ.y;
     land.z = sim->posXYZ.z;
     m = car->GetDriver()->GetKartRootMtx();
-    root.x = m[0][3];
-    root.y = m[1][3];
-    root.z = m[2][3];
+    Mtx_GetTranslation(&root, m);
     PSVECSubtract(&land, &root, &dir);
     dir.y = 0.0f;
     PSVECNormalize(&dir, &dir);
