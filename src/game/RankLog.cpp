@@ -708,6 +708,8 @@ template <> teSingleton<clRankLog>::~teSingleton();
 #include "game/types/clRankLog.h"
 
 extern "C" {
+/* The hour of the clock as a title slot: 0 before 10:00, then one slot an
+ * hour up to 12 from 21:00, and 13 at night (22:00 to 05:00). */
 int DateTitle_GetHourSlot(void)
 {
     OSCalendarTime td;

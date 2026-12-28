@@ -1502,6 +1502,11 @@ void ResEntry_Release(ResourceSlot *slot) {
     slot->tlutNames = 0;
 }
 
+/* Loads sprite resource id's texture (and palette) into GX_TEXMAP0 and
+ * gives its rectangle in texture coordinates in uv (u0, v0, u1, v1); a
+ * chained second resource goes into GX_TEXMAP1 and uv2. The half texel is
+ * added to u twice and never to v, as the original does. 0 for an unknown
+ * id or a group not loaded. */
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
 {
     float sx, sy;
