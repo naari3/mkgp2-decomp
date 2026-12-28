@@ -11,7 +11,7 @@ extern "C" {
 
 struct KartDriver;
 unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
-struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance, float yaw, float cone, float radius);
+struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, struct KartDriver *exclude, int byDistance, float yaw, float cone, float radius);
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
 void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);

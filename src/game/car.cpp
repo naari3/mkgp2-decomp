@@ -461,7 +461,7 @@ static const TornadoItem sTornadoItems[1] = {
 static const BossGrabItem sBossGrabItems[1] = {
     {ITEM_BOSS_GARAGA, 60, -1, -1},
 };
-/* The items CarObject::HandleItemEffect takes on (321 and 322 have no names yet). */
+/* The items ItemSecondaryLane::Handle (car_ItemEffectTable.inc) takes on (321 and 322 have no names yet). */
 static const int sHandledEffectItems[38] = {
     ITEM_DASH_KINOKO, ITEM_STAR, ITEM_PRINCESS_DRINK, ITEM_SHELL_BODY, ITEM_WARIO_CAR, ITEM_TAMAGO_BODY, ITEM_MIRACLE_KINOKO, ITEM_STAR_BANANA,
     ITEM_POWER_ESA, ITEM_MONSTER_SHIELD, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU, ITEM_NINNIKU, ITEM_MELON,

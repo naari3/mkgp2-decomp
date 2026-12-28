@@ -237,11 +237,13 @@ inline int KartDriver::CheckItemCollision() {
     return ITEMCOLL_HIT;
 }
 
-inline void ItemObject::LogDefeat(int team) {
+/* Counts the hit for the thrower's results (clRankLog), when a player kart
+ * (slot 0 to 3) threw it. */
+inline void ItemObject::LogHit(int ownerSlot) {
     ItemWorkCommon *w = &common;
     struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
 
-    if (log != 0 && team >= 0 && team <= 3) {
+    if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
         int t = w->driver->slot;
         log->OnItemHitKart(t, ItemClass_GetCategory(kind));
     }
@@ -276,7 +278,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     KartDriver *kart;
     int result;
     ItemEffectBus *st;
-    int team;
+    int ownerSlot;
 
     if (self == 0) {
         return ITEMCOLL_NONE;
@@ -306,12 +308,12 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         case ITEMCOLL_HIT:
             if (w->active == 0 || w->hitCooldown != 0) {
                 if (w->driver != 0) {
-                    team = w->driver->GetSlot();
-                    if (team != kart->slot) {
+                    ownerSlot = w->driver->GetSlot();
+                    if (ownerSlot != kart->slot) {
                         w->driver->Cheer(kart->raceSlot);
                     }
                     w->driver->hitReaction->PlayHitSE(kart, self->kind);
-                    self->LogDefeat(team);
+                    self->LogHit(ownerSlot);
                 }
             }
             break;
@@ -348,9 +350,9 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         }
         break;
     case ITEMCOLL_HIT: {
-        int ownerTeam;
+        int logSlot;
         KartDriver *owner;
-        int team;
+        int ownerSlot;
         struct clRankLog *log;
 
         if (item->common.active && item->common.hitCooldown == 0) {
@@ -360,15 +362,15 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         if (owner == 0) {
             break;
         }
-        team = owner->slot;
-        if (team != target->slot) {
+        ownerSlot = owner->slot;
+        if (ownerSlot != target->slot) {
             owner->Cheer(target->raceSlot);
         }
         item->common.driver->hitReaction->PlayHitSE(target, item->kind);
         log = teSingleton<clRankLog>::GetInstance();
-        if (log != 0 && team >= 0 && team <= 3) {
-            ownerTeam = item->common.driver->slot;
-            log->OnItemHitKart(ownerTeam, ItemClass_GetCategory(item->kind));
+        if (log != 0 && ownerSlot >= 0 && ownerSlot <= 3) {
+            logSlot = item->common.driver->slot;
+            log->OnItemHitKart(logSlot, ItemClass_GetCategory(item->kind));
         }
         break;
     }
@@ -500,6 +502,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         }
         Vec3_Subtract_DestFirst(&toKart, &kartPos, &itemPos);
         dist = Vec3_Magnitude(&toKart);
+        /* Both branches put the point on the item's radius toward the kart. */
         if (dist < radius) {
             Vec3_Scale((1.0f / dist) * radius, &toKart, &toKart);
             Vec3_Add_DestFirst(&out, &itemPos, &toKart);
@@ -592,6 +595,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
 }
 
+/* ==== per-character getters (0x800dc784..0x800dca70, last one first) ==== */
 /* The character as an index into per-character tables (an unknown id gives 0). */
 int KartDriver::GetCharaIndex() const
 {
@@ -613,9 +617,7 @@ int KartDriver::GetCharaIndex() const
     }
 }
 
-/* ==== flying items drawn from the kart (0x800da63c) ==== */
-/* How much a held item is scaled for each character, and how high above
- * the hand it sits. */
+/* How much a held item is scaled for each character. */
 static float Item_HeldScaleForChara(int chara)
 {
     switch (chara) {
@@ -695,7 +697,7 @@ float KartDriver::GetItemSizeFactor()
     return 1.5f;
 }
 
-/* ==== KartCharacterParam getters (0x800dc784) ==== */
+/* The boost flame's size by character: 1.2 for Bowser and DK, 1.1 for Wario. */
 float KartDriver::GetBoostFxSizeFactor() const
 {
     switch (this->chara) {
@@ -737,6 +739,7 @@ void KartDriver_GetJoint13_WorldPos(Vec *out, KartDriver *driver)
 }
 
 /* ==== Kart_IsFirstPersonViewer (0x800dc638) ==== */
+/* Kart_InFirstPersonView written out (a call to it builds other code). */
 unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
 {
     int active;
@@ -757,7 +760,7 @@ unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
 }
 
 /* ==== FindNearestDriverWithinConeAndRadius (0x800dc4c8) ==== */
-struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *exclude, int byDistance,
+struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, KartDriver *exclude, int byDistance,
 float yaw, float cone, float radius)
 {
     struct KartDriver *best = 0;
@@ -1158,32 +1161,28 @@ void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
     }
 }
 
-/* What an item that reaches a kart does to it (HitDriver_Classify). */
-enum HitDriverClass {
-    HITDRV_HIT = 1,      /* the item hits */
-    HITDRV_BLOCKED = 2,  /* unhittable, already hit or shielded: nothing but ITEMFX_HIT_BLOCKED */
-    HITDRV_REFLECT = 3,  /* ITEMFX_HANSYA_SHIELD (the callers below do nothing) */
-    HITDRV_REIKONKA = 5  /* ITEMFX_REIKONKA (the same) */
-};
+/* KartDriver::CheckItemCollision for a const kart (calling that instead
+ * builds other code); the callers below do nothing on ITEMCOLL_DEFLECTED
+ * and ITEMCOLL_NO_HIT. */
 static int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
     if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
-        return HITDRV_BLOCKED;
+        return ITEMCOLL_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_ITEM_HIT)) {
-        return HITDRV_BLOCKED;
+        return ITEMCOLL_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_SHIELD)) {
-        return HITDRV_BLOCKED;
+        return ITEMCOLL_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_HANSYA_SHIELD)) {
-        return HITDRV_REFLECT;
+        return ITEMCOLL_DEFLECTED;
     }
     if (effects->HasFlag(ITEMFX_REIKONKA)) {
-        return HITDRV_REIKONKA;
+        return ITEMCOLL_NO_HIT;
     }
-    return HITDRV_HIT;
+    return ITEMCOLL_HIT;
 }
 
 /* Hits every kart (but excluded) whose centre, 5 units above its root, is
@@ -1216,15 +1215,15 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
                 classification = HitDriver_Classify(driver);
                 switch (classification) {
-                case HITDRV_HIT:
+                case ITEMCOLL_HIT:
                     ItemHit_Dispatch(item, 0, &position, driver);
                     break;
-                case HITDRV_BLOCKED:
+                case ITEMCOLL_BLOCKED:
                     if (driver->itemBus != 0) {
                         driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                     }
                     break;
-                case HITDRV_REFLECT:
+                case ITEMCOLL_DEFLECTED:
                     break;
                 default:
                     break;
@@ -1252,15 +1251,15 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             }
             classification = HitDriver_Classify(driver);
             switch (classification) {
-            case HITDRV_HIT:
+            case ITEMCOLL_HIT:
                 ItemHit_Dispatch(item, 0, &item->position, driver);
                 break;
-            case HITDRV_BLOCKED:
+            case ITEMCOLL_BLOCKED:
                 if (driver->itemBus != 0) {
                     driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                 }
                 break;
-            case HITDRV_REFLECT:
+            case ITEMCOLL_DEFLECTED:
                 break;
             default:
                 break;
