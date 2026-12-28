@@ -12,6 +12,9 @@ extern "C" unsigned char IsDisplayModeEnabled(int mode); /* Scene3D.cpp */
 #include "game/types/BackupData.h"
 
 extern "C" {
+/* Not from dolphin/os.h or MSL_C/printf.h: with dolphin/os.h this unit
+ * declares __va_list twice (game/types/va_list.h), and printf.h needs MSL's
+ * ansi_files.h, not on the game units' include path. */
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
