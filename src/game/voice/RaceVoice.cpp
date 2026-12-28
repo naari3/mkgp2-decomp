@@ -3187,8 +3187,12 @@ void RaceVoice_PushCourseIntro(void) {
     }
 }
 
+/* Once the leader, with g_goalTriggerCheckpoint laps left, crosses the
+ * course's goal call line (g_voiceGoalTriggerLines by class, cup, long and
+ * reverse round), starts
+ * the goal fanfare call, picked by the top player's rank and lead. 1 from
+ * then on. */
 unsigned char RaceVoice_CheckGoalTrigger(void) {
-
     int rankIndex;
     signed char rank;
     if (g_voiceGoalTriggered) {
