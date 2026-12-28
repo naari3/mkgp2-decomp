@@ -305,6 +305,9 @@ void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, signed char kind) {
     }
 }
 
+/* The dust or splash of an item landing at `at` (within 500 of the camera):
+ * a smoke ring on road, sand and mud, four drops on water and mud
+ * splashes, by the ground under it. */
 extern "C" void DrawEffect_ItemHitFx_Spawn(Vec at, ItemObject *owner)
 {
     Vec pos;

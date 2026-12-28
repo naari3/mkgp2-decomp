@@ -1393,6 +1393,11 @@ static inline void PCBCheck_ResetLinks(int requested)
     g_pcbListener->Rearm();
 }
 
+/* Polls both connections of every cabinet. A connection being cut, or no
+ * receive connection for 3 seconds while sending works, resets the link:
+ * all links with a link error when the cabinet plays with this one, else
+ * only its own. This cabinet sends the sync table (g_pcbSyncReady) when no
+ * linked cabinet before it in id order has both connections up. */
 int PCBCheck_ProcessLinks(void)
 {
     int candidate = -1;
