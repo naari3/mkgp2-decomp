@@ -1689,7 +1689,8 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
 }
 
 extern "C" void AdjustColorMObj_InitClass(void) {
-    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, g_myClassLibraryName, g_adjustColorMObjClassName, 0x54, 0x24);
+    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, g_myClassLibraryName, g_adjustColorMObjClassName,
+                     0x54, 0x24);
     g_adjustColorMObjClass.load = AdjustColorMObj_Load;
     g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
 }
@@ -1742,8 +1743,8 @@ void Curve_QuadBezier(Vec *p0, Vec *p1, Vec *p2, Vec *out, float t) {
     out->z = p0->z * uu + p1->z * b1 + p2->z * tt;
 }
 
-void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
-                  unsigned char a, unsigned char zalways) {
+void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
+                     unsigned char zalways) {
     struct HSD_CObj *cobj;
 
     if (p0 == 0) {
@@ -1779,8 +1780,8 @@ void DebugDraw_Point(Vec *p0, unsigned char r, unsigned char g, unsigned char b,
     }
 }
 
-void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b,
-                  unsigned char a, unsigned char zalways) {
+void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned char b, unsigned char a,
+                    unsigned char zalways) {
     struct HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0) {
@@ -1817,8 +1818,8 @@ void DebugDraw_Line(Vec *p0, Vec *p1, unsigned char r, unsigned char g, unsigned
     }
 }
 
-void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g,
-                 unsigned char b, unsigned char a, unsigned char zalways) {
+void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigned char g, unsigned char b,
+                    unsigned char a, unsigned char zalways) {
     struct HSD_CObj *cobj;
 
     if (p0 == 0 || p1 == 0 || p2 == 0 || p3 == 0) {
@@ -1857,7 +1858,8 @@ void DebugDraw_Quad(Vec *p0, Vec *p1, Vec *p2, Vec *p3, unsigned char r, unsigne
     }
 }
 
-void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth) {
+void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b,
+                          unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];
     float fov;
     float aspect;

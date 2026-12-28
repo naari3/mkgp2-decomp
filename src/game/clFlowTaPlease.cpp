@@ -17,15 +17,17 @@ extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/Backup.h"
 #include "game/CourseUiTables.h"
 }
-inline C8ParamSprite::C8ParamSprite(int resource,int mode) {
-    float pos=394.0f;
-    float scale=1.0f;
-    float alpha=0.0f;
-    Sprite_CreateWithParams((Sprite *)this,resource,mode,pos,pos,scale,scale,alpha,alpha);
+inline C8ParamSprite::C8ParamSprite(int resource, int mode) {
+    float pos = 394.0f;
+    float scale = 1.0f;
+    float alpha = 0.0f;
+    Sprite_CreateWithParams((Sprite *)this, resource, mode, pos, pos, scale, scale, alpha, alpha);
 }
 inline C8SpriteBox::C8SpriteBox() {
-    enabled=0; mode=FADE_IN; timer=0;
-    sprite=new C8ParamSprite(0x9E,1);
+    enabled = 0;
+    mode = FADE_IN;
+    timer = 0;
+    sprite = new C8ParamSprite(0x9E, 1);
 }
 #include "game/types/PlayerData.h"
 #include "game/clFlow.h"
@@ -258,59 +260,70 @@ static const int taRounds[8][2] = {
 {0x1e67, 0x1e69}
 };
 inline void clFlowTaPlease::SetTrackLabels(unsigned int round, int cup) {
-    this->sprite->SetAnimParam(0xA9C,(short)taLabels[cup][round][0]);
-    this->sprite->SetAnimParam(0xA9D,(short)taLabels[cup][round][1]);
-    this->sprite->SetAnimParam(0x1E5B,(short)taRounds[cup][round]);
-    this->sprite->SetAnimParam(0x1AB4,(short)taSymbols[cup][round]);
+    this->sprite->SetAnimParam(0xA9C, (short)taLabels[cup][round][0]);
+    this->sprite->SetAnimParam(0xA9D, (short)taLabels[cup][round][1]);
+    this->sprite->SetAnimParam(0x1E5B, (short)taRounds[cup][round]);
+    this->sprite->SetAnimParam(0x1AB4, (short)taSymbols[cup][round]);
 }
-inline void C8SetDigit(Sprite *s, int value, short *digit) { s->SetAnimParam(*digit,(short)(value+0x1A9A)); }
-clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,5)), box(new C8SpriteBox) {
+inline void C8SetDigit(Sprite *s, int value, short *digit) {
+    s->SetAnimParam(*digit, (short)(value + 0x1A9A));
+}
+clFlowTaPlease::clFlowTaPlease() :
+    prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 5)), box(new C8SpriteBox) {
     SetSyncTarget(FLOW_TA_PLEASE);
-    InputState *input=MenuInput_Get();
-    input->enabled=1; input->held=0; input->edge=0;
-    sprite=new Sprite(0x9F,0,0);
-    leaving=0; frames=0; selection=-1;
+    InputState *input = MenuInput_Get();
+    input->enabled = 1;
+    input->held = 0;
+    input->edge = 0;
+    sprite = new Sprite(0x9F, 0, 0);
+    leaving = 0;
+    frames = 0;
+    selection = -1;
     SetupBgSprites(0);
-    text=new C8Text;
+    text = new C8Text;
     text->SetTexture(Item_GetLocalizedName(0x7D));
-    text->color=0xE02020FF;
-    for(int i=0;i<3;i++) {
-        texts[i]=new C8Text;
-        texts[i]->SetTexture(Item_GetShortDescription(0x7D,i));
+    text->color = 0xE02020FF;
+    for (int i = 0; i < 3; i++) {
+        texts[i] = new C8Text;
+        texts[i]->SetTexture(Item_GetShortDescription(0x7D, i));
     }
-    params[0]=sprite->FindParam(RES_BLANK);
-    params[1]=sprite->FindParam(0x1ECF);
-    params[2]=sprite->FindParam(0x1ED1);
-    params[3]=sprite->FindParam(0x1ED3);
-    *params[1]=0x2901;
-    *params[3]=0x23E5;
-    SetTrackLabels(g_longRoundFlag,g_cupId-1);
-    float time=TaRecord_GetTime_Current(0);
-    short *digit0=sprite->FindParam(0x1A9A);
-    short *digit1=sprite->FindParam(0x1A9B);
-    short *digit2=sprite->FindParam(0x1A9C);
-    short *digit3=sprite->FindParam(0x1A9D);
-    short *digit4=sprite->FindParam(0x1A9E);
-    short *digit5=sprite->FindParam(0x1A9F);
-    C8SetDigit(sprite,Time_GetClockDigit(0,time),digit0);
-    C8SetDigit(sprite,Time_GetClockDigit(1,time),digit1);
-    C8SetDigit(sprite,Time_GetClockDigit(2,time),digit2);
-    C8SetDigit(sprite,Time_GetClockDigit(4,time),digit3);
-    C8SetDigit(sprite,Time_GetClockDigit(5,time),digit4);
-    C8SetDigit(sprite,Time_GetClockDigit(7,time),digit5);
-    sprite->SetAnimParam(0x13B9,0x13DE);
-    sprite->SetAnimParam(0x1E1D,0x1E20);
-    sprite->SetAnimParam(0x17A4,0x17A6);
+    params[0] = sprite->FindParam(RES_BLANK);
+    params[1] = sprite->FindParam(0x1ECF);
+    params[2] = sprite->FindParam(0x1ED1);
+    params[3] = sprite->FindParam(0x1ED3);
+    *params[1] = 0x2901;
+    *params[3] = 0x23E5;
+    SetTrackLabels(g_longRoundFlag, g_cupId - 1);
+    float time = TaRecord_GetTime_Current(0);
+    short *digit0 = sprite->FindParam(0x1A9A);
+    short *digit1 = sprite->FindParam(0x1A9B);
+    short *digit2 = sprite->FindParam(0x1A9C);
+    short *digit3 = sprite->FindParam(0x1A9D);
+    short *digit4 = sprite->FindParam(0x1A9E);
+    short *digit5 = sprite->FindParam(0x1A9F);
+    C8SetDigit(sprite, Time_GetClockDigit(0, time), digit0);
+    C8SetDigit(sprite, Time_GetClockDigit(1, time), digit1);
+    C8SetDigit(sprite, Time_GetClockDigit(2, time), digit2);
+    C8SetDigit(sprite, Time_GetClockDigit(4, time), digit3);
+    C8SetDigit(sprite, Time_GetClockDigit(5, time), digit4);
+    C8SetDigit(sprite, Time_GetClockDigit(7, time), digit5);
+    sprite->SetAnimParam(0x13B9, 0x13DE);
+    sprite->SetAnimParam(0x1E1D, 0x1E20);
+    sprite->SetAnimParam(0x17A4, 0x17A6);
     sprite->Preload();
-    prompt->SetFrontPos(256.0f,454.0f);
-    prompt->SetFrontHandlePos(345.0f,450.0f);
-    if(g_reverseRoundFlag==1) {
-        box->sprite->layer=5;
-        float x=Course_GetRecordCursorX(g_cupId,g_longRoundFlag);
-        box->sprite->x=x;
-        box->sprite->y=45.0f;
-        C8SpriteBox *p=box.get();
-        if(p->enabled!=1 || p->mode!=C8SpriteBox::FADE_IN) { p->enabled=1;p->mode=C8SpriteBox::FADE_IN;p->timer=0; }
+    prompt->SetFrontPos(256.0f, 454.0f);
+    prompt->SetFrontHandlePos(345.0f, 450.0f);
+    if (g_reverseRoundFlag == 1) {
+        box->sprite->layer = 5;
+        float x = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
+        box->sprite->x = x;
+        box->sprite->y = 45.0f;
+        C8SpriteBox *p = box.get();
+        if (p->enabled != 1 || p->mode != C8SpriteBox::FADE_IN) {
+            p->enabled = 1;
+            p->mode = C8SpriteBox::FADE_IN;
+            p->timer = 0;
+        }
     }
     InitRumbleController(1);
 }
@@ -376,8 +389,11 @@ int clFlowTaPlease::Update() {
     if (badge->enabled) {
         if (badge->timer <= 8) {
             float scale;
-            if (badge->mode == C8SpriteBox::FADE_IN) scale = badge->timer / 8.0f;
-            else scale = 1.0f - badge->timer / 8.0f;
+            if (badge->mode == C8SpriteBox::FADE_IN) {
+                scale = badge->timer / 8.0f;
+            } else {
+                scale = 1.0f - badge->timer / 8.0f;
+            }
             badge->sprite->alpha = scale;
             if (badge->timer++ == 8 && badge->mode) {
                 badge->enabled = 0;
@@ -386,7 +402,9 @@ int clFlowTaPlease::Update() {
         }
         ((Sprite *)badge->sprite)->AdvanceAnim(0.0165f);
     }
-    if (this->selection != -1) return this->selection;
+    if (this->selection != -1) {
+        return this->selection;
+    }
     UpdateFade();
     if (this->leaving == 1 && this->frames > 30.0f) {
         EnterRace(RaceSlot_FillRandomCpus(0, g_characterId, 0));
@@ -397,8 +415,7 @@ int clFlowTaPlease::Update() {
 
 static float FadeRatio(clFlowTaPlease *self);
 
-void clFlowTaPlease::Draw()
-{
+void clFlowTaPlease::Draw() {
     void *mgr;
     int i;
 

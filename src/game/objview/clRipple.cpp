@@ -159,44 +159,47 @@ static const RippleJointPair sNightPairs[3] = {
 };
 
 static inline float Clamp(float f) {
-    return f<0.0f ? 0.0f : (f>1.0f ? 1.0f : f);
+    return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
 }
 static inline void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
     int component;
-    float *out=(float *)dst;
-    const float *to=(const float *)a;
-    const float *from=(const float *)b;
-    for (component=0;component<3;component++) {
-        GXDATA_SET_F32(&out[component],blend*(GXDATA_F32(&to[component])-GXDATA_F32(&from[component]))+GXDATA_F32(&from[component]));
+    float *out = (float *)dst;
+    const float *to = (const float *)a;
+    const float *from = (const float *)b;
+    for (component = 0; component < 3; component++) {
+        GXDATA_SET_F32(&out[component], blend * (GXDATA_F32(&to[component]) - GXDATA_F32(&from[component])) +
+                                            GXDATA_F32(&from[component]));
     }
 }
 static inline void MorphBlend(MorphNode *n, int side, float blend) {
     int i;
-    for (i=0;i<n->count;i++) {
-        Vec *a=&n->input[0][n->indices[0][i]];
-        Vec *b=&n->input[1][n->indices[1][i]];
-        Vec *dst=&n->output[side][i];
-        BlendVector(dst,b,a,blend);
+    for (i = 0; i < n->count; i++) {
+        Vec *a = &n->input[0][n->indices[0][i]];
+        Vec *b = &n->input[1][n->indices[1][i]];
+        Vec *dst = &n->output[side][i];
+        BlendVector(dst, b, a, blend);
     }
 }
 static inline void MorphSides(MorphNode *n, float angles[2]) {
     int side;
-    for (side=0;side<2;side++) {
-        float blend,alpha;
+    for (side = 0; side < 2; side++) {
+        float blend, alpha;
         void *material;
-        blend=0.5f*(1.0f+LUT_Sin12Bit(angles[side]));
-        if (angles[side]<90.0f || angles[side]>=270.0f) {
-            alpha=2.0f*blend;
+        blend = 0.5f * (1.0f + LUT_Sin12Bit(angles[side]));
+        if (angles[side] < 90.0f || angles[side] >= 270.0f) {
+            alpha = 2.0f * blend;
         } else {
-            float t=(angles[side]-90.0f)/180.0f;
-            blend=1.0f-0.20000000298023224f*(1.0f-blend);
-            alpha=1.0f-1.5f*t;
+            float t = (angles[side] - 90.0f) / 180.0f;
+            blend = 1.0f - 0.20000000298023224f * (1.0f - blend);
+            alpha = 1.0f - 1.5f * t;
         }
-        blend=Clamp(blend);
-        alpha=Clamp(alpha);
-        material=n->obj[side] ? n->obj[side]->mobj : 0;
-        if (material) SetMObjFlag((HSD_MObj *)material,255.0f*alpha);
-        MorphBlend(n,side,blend);
+        blend = Clamp(blend);
+        alpha = Clamp(alpha);
+        material = n->obj[side] ? n->obj[side]->mobj : 0;
+        if (material) {
+            SetMObjFlag((HSD_MObj *)material, 255.0f * alpha);
+        }
+        MorphBlend(n, side, blend);
     }
 }
 
@@ -210,30 +213,55 @@ clRipple::clRipple() {
     const char *name;
     int count;
     DebugPrintf(" CreateMapEffect : clRipple\n");
-    model=0; head=0; phase=0.0f;
-    name=0; pairs=0; count=0;
+    model = 0;
+    head = 0;
+    phase = 0.0f;
+    name = 0;
+    pairs = 0;
+    count = 0;
     switch (g_cupId) {
     case CUP_MR:
         switch (g_courseVariantIdx) {
-        case 0: name=sDayModel; pairs=sDayPairs; count=3; break;
-        case 1: name=sTwilightModel; pairs=sTwilightPairs; count=3; break;
-        case 2: name=sNightModel; pairs=sNightPairs; count=3; break;
+        case 0:
+            name = sDayModel;
+            pairs = sDayPairs;
+            count = 3;
+            break;
+        case 1:
+            name = sTwilightModel;
+            pairs = sTwilightPairs;
+            count = 3;
+            break;
+        case 2:
+            name = sNightModel;
+            pairs = sNightPairs;
+            count = 3;
+            break;
         }
         break;
-    case CUP_MR_CHALLENGE: name=sDayModel; pairs=sDayPairs; count=3; break;
+    case CUP_MR_CHALLENGE:
+        name = sDayModel;
+        pairs = sDayPairs;
+        count = 3;
+        break;
     }
-    if (!name || !pairs) return;
+    if (!name || !pairs) {
+        return;
+    }
     MObjDefaultClass_Override();
-    model=new clNormal3D(name,0);
+    model = new clNormal3D(name, 0);
     MObjDefaultClass_Restore();
-    cursor=(const char *)pairs;
-    for (int i=0;i<count;cursor+=8,i++) {
-        a=model->ResolveJointByName(((const RippleJointPair *)cursor)->a);
-        b=model->ResolveJointByName(((const RippleJointPair *)cursor)->b);
+    cursor = (const char *)pairs;
+    for (int i = 0; i < count; cursor += 8, i++) {
+        a = model->ResolveJointByName(((const RippleJointPair *)cursor)->a);
+        b = model->ResolveJointByName(((const RippleJointPair *)cursor)->b);
         if (a && b) {
-            MorphNode *n=new MorphNode(a,b);
-            if (head) head->Append(n);
-            else head=n;
+            MorphNode *n = new MorphNode(a, b);
+            if (head) {
+                head->Append(n);
+            } else {
+                head = n;
+            }
         }
     }
 }
@@ -247,7 +275,9 @@ clRipple::~clRipple() {
         n = n->next;
         delete cur;
     }
-    if (model != 0) delete model;
+    if (model != 0) {
+        delete model;
+    }
     model = 0;
     head = 0;
     DebugPrintf(" DeleteMapEffect : clRipple\n");
@@ -257,17 +287,21 @@ void clRipple::Update() {
     MorphNode *n;
     if (model) {
         phase += 0.6666666865348816f;
-        if (phase>=360.0f) phase-=360.0f;
-        for (n=head;n;n=n->next) {
-            float p=phase;
+        if (phase >= 360.0f) {
+            phase -= 360.0f;
+        }
+        for (n = head; n; n = n->next) {
+            float p = phase;
             if (n->obj[0] && n->obj[1]) {
                 float angles[2];
-                angles[0]=p;
-                angles[1]=180.0f+p;
-                if (angles[1]>=360.0f) angles[1]-=360.0f;
-                MorphSides(n,angles);
-                DCFlushRange(n->output[0],n->count*12);
-                DCFlushRange(n->output[1],n->count*12);
+                angles[0] = p;
+                angles[1] = 180.0f + p;
+                if (angles[1] >= 360.0f) {
+                    angles[1] -= 360.0f;
+                }
+                MorphSides(n, angles);
+                DCFlushRange(n->output[0], n->count * 12);
+                DCFlushRange(n->output[1], n->count * 12);
             }
         }
         GXInvalidateVtxCache();
