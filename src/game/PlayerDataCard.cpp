@@ -31,14 +31,9 @@ extern "C" {
 extern const char cardPool[];
 class clRankLog;
 #include "game/types/teSingleton.h"
-class clRankLog;
 #include "game/clGame.h"
 #include "game/CardFieldTags.h"
 }
-
-/* Defined further down. PlayerDataCard.h has the callers' unsigned char view,
- * which this file cannot include beside the definition. */
-struct PlayerData;
 
 /* card_unpack and card_pack test the rank through a byte: with the int
  * result used directly, card_unpack's code changes. */
