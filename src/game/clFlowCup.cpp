@@ -467,28 +467,28 @@ int clFlowCup::Update() {
                     MenuInput_SetEnabled(0);
                 }
                 if (this->round == 0) {
-                    SetCourseParams(7, 0, 0, 0);
+                    SetCourseParams(CUP_YI, 0, 0, 0);
                 }
                 if (this->round == 1) {
-                    SetCourseParams(1, 0, 0, 0);
+                    SetCourseParams(CUP_MR, 0, 0, 0);
                 }
                 if (this->round == 2) {
-                    SetCourseParams(8, 0, 0, 0);
+                    SetCourseParams(CUP_DN, 0, 0, 0);
                 }
                 if (this->round == 3) {
-                    SetCourseParams(2, 0, 0, 0);
+                    SetCourseParams(CUP_DK, 0, 0, 0);
                 }
                 if (this->round == 4) {
-                    SetCourseParams(3, 0, 0, 0);
+                    SetCourseParams(CUP_WC, 0, 0, 0);
                 }
                 if (this->round == 5) {
-                    SetCourseParams(4, 0, 0, 0);
+                    SetCourseParams(CUP_PC, 0, 0, 0);
                 }
                 if (this->round == 6) {
-                    SetCourseParams(5, 0, 0, 0);
+                    SetCourseParams(CUP_KP, 0, 0, 0);
                 }
                 if (this->round == 7) {
-                    SetCourseParams(6, 0, 0, 0);
+                    SetCourseParams(CUP_RB, 0, 0, 0);
                 }
                 StopTimer(this);
             }
@@ -847,14 +847,14 @@ void clFlowCup::RefreshUnlocks(int) {
     unsigned char first;
     int i;
     int offset;
-    if(this->round == 0) SetCourseParams(7,0,0,0);
-    if(this->round == 1) SetCourseParams(1,0,0,0);
-    if(this->round == 2) SetCourseParams(8,0,0,0);
-    if(this->round == 3) SetCourseParams(2,0,0,0);
-    if(this->round == 4) SetCourseParams(3,0,0,0);
-    if(this->round == 5) SetCourseParams(4,0,0,0);
-    if(this->round == 6) SetCourseParams(5,0,0,0);
-    if(this->round == 7) SetCourseParams(6,0,0,0);
+    if(this->round == 0) SetCourseParams(CUP_YI,0,0,0);
+    if(this->round == 1) SetCourseParams(CUP_MR,0,0,0);
+    if(this->round == 2) SetCourseParams(CUP_DN,0,0,0);
+    if(this->round == 3) SetCourseParams(CUP_DK,0,0,0);
+    if(this->round == 4) SetCourseParams(CUP_WC,0,0,0);
+    if(this->round == 5) SetCourseParams(CUP_PC,0,0,0);
+    if(this->round == 6) SetCourseParams(CUP_KP,0,0,0);
+    if(this->round == 7) SetCourseParams(CUP_RB,0,0,0);
     this->unlockedRounds=0;
     first=1;
     offset=this->mode == clFlowCup::PAGE_SECOND ? 4 : 0;
