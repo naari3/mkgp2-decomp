@@ -152,7 +152,7 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
 
 clMnBackTask::~clMnBackTask() {}
 
-extern "C" struct clMnTaskInterface *clMnBackTask_Create(int id) { return new clMnBackTask(id); }
+extern "C" clMnTaskInterface *clMnBackTask_Create(int id) { return new clMnBackTask(id); }
 
 void clMnBackTask::Finish() { delete this; }
 

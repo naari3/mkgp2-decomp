@@ -171,7 +171,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
     }
 }
 
-extern "C" struct clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
+extern "C" clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return new clRsContinueTaskBT(id); }
 
 void clRsContinueTaskBT::Finish() { delete this; }
 

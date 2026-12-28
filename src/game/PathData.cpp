@@ -23,7 +23,7 @@ PathData *g_pathFollowerGlobalAlloc;
  * 0. Empty in this build (a path debug draw). */
 void PathData::Render(int arg) {}
 
-static inline struct clLineManager *GetCourseData(void) {
+static inline clLineManager *GetCourseData(void) {
     return teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance;
 }
 

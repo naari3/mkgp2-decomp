@@ -297,7 +297,7 @@ static inline float groundedTargetSpeed(float angle, float maximum, float minimu
     return range*(45.0f-angle)+minimum;
 }
 /* The singleton accessor keeps its null fallback in the target. */
-static inline struct clLineManager *courseData() {
+static inline clLineManager *courseData() {
     return teSingleton<clLineManager>::GetInstance();
 }
 
@@ -364,7 +364,7 @@ void clEnemyRunInterface::GroundedMovement() {
                 int left=-1, right=-1;
                 float rightDistance=leftDistance;
                 PathFollower *follower=this->path.get();
-                struct clLineManager *course=courseData();
+                clLineManager *course=courseData();
                 Waypoint *path=course->GetPath(follower->GetPath());
                 int count=courseData()->ResolveByKey(path);
                 int index=this->path->GetWaypointIndex()%count;
@@ -984,7 +984,7 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
     original = rotation;
 }
 
-void clEnemyRunInterface::AlignToGround(struct Vec *position, struct PhysicsGroundMatrix *orientation, float yaw) {
+void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orientation, float yaw) {
     airborne = 0;
     unsigned char wasAirborne = spinning;
     float airborneHeight = position->y;

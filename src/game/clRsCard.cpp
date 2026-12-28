@@ -344,7 +344,7 @@ clRsCard::~clRsCard() {
     list->KillAll();
 }
 
-extern "C" struct clSceneInterface *clRsCard_Create() {
+extern "C" clSceneInterface *clRsCard_Create() {
     return new clRsCard;
 }
 

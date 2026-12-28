@@ -280,10 +280,11 @@ unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
     return 0;
 }
 
+class clEnemyThink;
 extern int g_enemyRandRangeCount;
 extern RangeEntry g_enemyRandRangeTable[];
 
-int EnemyParam_RollRandRange(struct clEnemyThink *self) {
+int EnemyParam_RollRandRange(clEnemyThink *self) {
     int i;
 
     for (i = 0; i < g_enemyRandRangeCount; i++) {
@@ -3767,7 +3768,7 @@ static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
     return &g_kartTuningTableNonRace[cup];
 }
 
-struct GPSpeedParams *clEnemyParam::GetKartTuningGPSpeedParams(int cup, int round, int kart) {
+GPSpeedParams *clEnemyParam::GetKartTuningGPSpeedParams(int cup, int round, int kart) {
     return &TuningEntry(cup, round, kart)->gpSpeed;
 }
 
@@ -3775,7 +3776,7 @@ float clEnemyParam::GetKartTuningSpeedFactor(int cup, int round, int kart) {
     return TuningEntry(cup, round, kart)->speedFactor;
 }
 
-struct KartTuningEntry *clEnemyParam::GetKartTuningEntry(int cup, int round, int kart) {
+KartTuningEntry *clEnemyParam::GetKartTuningEntry(int cup, int round, int kart) {
     return TuningEntry(cup, round, kart);
 }
 

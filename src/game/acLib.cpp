@@ -156,7 +156,7 @@ int g_acLibCoinInputDisabled;
 int g_coinHistoryPos;
 }
 
-static inline void CopyMediaRequest(struct MediaRequest *dst, const struct MediaRequest *src) {
+static inline void CopyMediaRequest(MediaRequest *dst, const MediaRequest *src) {
     dst->state = src->state;
     STRUCT_COPY(&dst->params, &src->params);
     dst->len = src->len;

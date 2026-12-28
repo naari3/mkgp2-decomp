@@ -28,7 +28,7 @@ struct clFlashViewer : clJobRunner {
     }
 };
 
-extern "C" struct clJobRunner *clFlashViewer_Create() { return new clFlashViewer; }
+extern "C" clJobRunner *clFlashViewer_Create() { return new clFlashViewer; }
 
 clFlashViewer::~clFlashViewer() { delete sprite; }
 
