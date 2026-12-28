@@ -602,10 +602,7 @@ extern "C" void CoinRows_Draw()
                         float scale = 1.5f - 0.8f * f;
                         float fade = 1.0f - f;
                         float alpha = fade * o->scale;
-                        sc.Identity();
-                        sc.v[0] = scale;
-                        sc.v[5] = scale;
-                        sc.v[10] = scale;
+                        sc.SetScale(scale);
                         m.Identity();
                         m *= sc;
                         m.SetTranslation(pos.x, pos.y, pos.z);

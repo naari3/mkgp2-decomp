@@ -170,7 +170,6 @@ unsigned char clEnemyHitSmall::IsBlocking() { return 0; }
 unsigned char clEnemyHitSmall::IsDone() { return 0; }
 
 void clEnemyHitSmall::Update() {
-    Matrix44 m;
     float x = (float)(30 - timer);
     float f;
     float ang;
@@ -180,9 +179,7 @@ void clEnemyHitSmall::Update() {
         f = (15.0f - (x - 15.0f)) / 15.0f;
     }
     ang = g_enemyHitSmallAngle * f;
-    m.SetRotationX(ang);
-    m *= rot;
-    rot = m;
+    rot.RotateX(ang);
     LiftForRoll(ang);
 }
 
@@ -198,11 +195,8 @@ unsigned char clEnemyHitMedium::IsBlocking() { return 0; }
 unsigned char clEnemyHitMedium::IsDone() { return 0; }
 
 void clEnemyHitMedium::Update() {
-    Matrix44 m;
     float ang = g_enemyHitMediumAngle * ((float)(60 - timer) / 60.0f);
-    m.SetRotationX(ang);
-    m *= rot;
-    rot = m;
+    rot.RotateX(ang);
     LiftForRoll(ang);
 }
 
@@ -218,11 +212,8 @@ unsigned char clEnemyHitLarge::IsBlocking() { return 0; }
 unsigned char clEnemyHitLarge::IsDone() { return 0; }
 
 void clEnemyHitLarge::Update() {
-    Matrix44 m;
     float ang = g_enemyHitLargeAngle * ((float)(90 - timer) / 90.0f);
-    m.SetRotationX(ang);
-    m *= rot;
-    rot = m;
+    rot.RotateX(ang);
     LiftForRoll(ang);
 }
 
@@ -238,14 +229,11 @@ unsigned char clEnemyHitFuttobi::IsBlocking() { return 1; }
 unsigned char clEnemyHitFuttobi::IsDone() { return 0; }
 
 void clEnemyHitFuttobi::Update() {
-    Matrix44 m;
     float angle;
     float f;
     angle = g_enemyHitFuttobiAngle;
     f = (1.0f / 60.0f) * (float)(60 - timer);
-    m.SetRotationX(angle * f);
-    m *= rot;
-    rot = m;
+    rot.RotateX(angle * f);
     {
         float s = sinf(Scaled(f, 3.1415927f));
         trans.SetTranslation(0.0f, Scaled(s, 70.0f), 0.0f);
@@ -271,7 +259,6 @@ void clEnemyHitGaraga::Update() {
     float scale = 1.0f;
     float h;
     float ang = k * ((1.0f / (float)d) * (float)e);
-    Matrix44 m;
     if (e < 0) {
         h = 0.0f;
         scale -= h;
@@ -286,18 +273,8 @@ void clEnemyHitGaraga::Update() {
         ang = 0.0f;
         scale -= 0.8f * (h / 16.0f);
     }
-    m.SetRotationY(ang);
-    m *= rot;
-    rot = m;
-    rot.m[0][0] *= scale;
-    rot.m[0][1] *= scale;
-    rot.m[0][2] *= scale;
-    rot.m[1][0] *= scale;
-    rot.m[1][1] *= scale;
-    rot.m[1][2] *= scale;
-    rot.m[2][0] *= scale;
-    rot.m[2][1] *= scale;
-    rot.m[2][2] *= scale;
+    rot.RotateY(ang);
+    rot.Scale(scale);
     trans.m[3][0] = 0.0f;
     trans.m[3][1] = h;
     trans.m[3][2] = 0.0f;
@@ -365,11 +342,8 @@ unsigned char clEnemyHitSlip::IsBlocking() { return 0; }
 unsigned char clEnemyHitSlip::IsDone() { return 1; }
 
 void clEnemyHitSlip::Update() {
-    Matrix44 m;
     float ang = (1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - timer));
-    m.SetRotationY(ang);
-    m *= rot;
-    rot = m;
+    rot.RotateY(ang);
 }
 
 clEnemyHitTornado::~clEnemyHitTornado() {}

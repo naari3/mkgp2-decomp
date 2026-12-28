@@ -75,6 +75,13 @@ struct Matrix44 {
             v[row * 4 + 2] *= scale;
         }
     }
+    void SetScale(float scale)
+    {
+        Identity();
+        v[0] = scale;
+        v[5] = scale;
+        v[10] = scale;
+    }
     void SetTranslation(float x, float y, float z)
     {
         m[3][0] = x;
