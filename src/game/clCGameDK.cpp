@@ -445,17 +445,13 @@ int clCGameDK::Update() {
             if (NokoNoko_FindNearest(&pos, &target)) {
                 PSVECSubtract(&target, &pos, &target);
                 PSVECNormalize(&target, &target);
-                pos.x = mtx[0][2];
-                pos.y = mtx[1][2];
-                pos.z = mtx[2][2];
+                Mtx_GetAxisZ(&pos, mtx);
                 PSVECNormalize(&pos, &pos);
                 float dot = PSVECDotProduct(&target, &pos);
                 if (dot > 0.5f) {
                     NkGetRender(this)->stageLength = 0.0f;
                 } else if (dot > -0.4f) {
-                    pos.x = mtx[0][0];
-                    pos.y = mtx[1][0];
-                    pos.z = mtx[2][0];
+                    Mtx_GetAxisX(&pos, mtx);
                     PSVECNormalize(&pos, &pos);
                     if (PSVECDotProduct(&target, &pos) > 0.0f) {
                         NkGetRender(this)->stageLength = 1.0f;

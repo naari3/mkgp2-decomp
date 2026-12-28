@@ -14988,6 +14988,8 @@ Sprite were turned after these were known:
 - `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h) for the reads of
   m[0][3], m[1][3], m[2][3]. Where the matrix comes from a call the member
   form stays (clKPTrap, clDKBirdB, CoinSystem: the call is repeated).
+  `Mtx_GetAxisX/Y/Z` in the same header read the other three columns; not in
+  BananaField, ConfettiField, CoinSystem and clDKOstrich.
 - `a = b;` for Vec, member by member before, about 80 places; the compiler makes the
   same float copies. What does not match that way: a Vec3c built from three
   members (car.cpp, clEnemyThink, clItemBox, clEnemyFace), and a local Vec

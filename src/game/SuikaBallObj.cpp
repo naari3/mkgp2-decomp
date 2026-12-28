@@ -76,12 +76,8 @@ void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*kart)[4], Vec *kart_
  old_y = ball->pos.y;
  old_z = ball->pos.z;
  if (kart && kart_velocity) {
-     right.x = kart[0][0];
-     right.y = kart[1][0];
-     right.z = kart[2][0];
-     forward.x = kart[0][2];
-     forward.y = kart[1][2];
-     forward.z = kart[2][2];
+     Mtx_GetAxisX(&right, kart);
+     Mtx_GetAxisZ(&forward, kart);
      Mtx_GetTranslation(&center, kart);
      PSVECSubtract(&ball->pos, &center, &delta);
      if (PSVECMag(&delta) < distance) {

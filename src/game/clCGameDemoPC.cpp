@@ -93,9 +93,7 @@ int clCGameDemoPC::Update() {
     float dist = PSVECMag(&d);
     if (0.0f != dist && time > 0.0f) {
         Vec fwd;
-        fwd.x = matrix[0][2];
-        fwd.y = matrix[1][2];
-        fwd.z = matrix[2][2];
+        Mtx_GetAxisZ(&fwd, matrix);
         PSVECNormalize(&d, &d);
         PSVECNormalize(&fwd, &fwd);
         Vec c;

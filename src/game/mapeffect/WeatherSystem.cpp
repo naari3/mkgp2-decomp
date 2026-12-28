@@ -481,9 +481,7 @@ void RaceSound::Update() {
                             SoundMgr_Stop(0x40000051);
                         }
                     } else {
-                        q.x = this->matrix[nearest][0][2];
-                        q.y = this->matrix[nearest][1][2];
-                        q.z = this->matrix[nearest][2][2];
+                        Mtx_GetAxisZ(&q, this->matrix[nearest]);
                         PSVECNormalize(&q, &q);
                         PSVECNormalize(&delta, &delta);
                         if (PSVECDotProduct(&q, &delta) < 0.98f) {

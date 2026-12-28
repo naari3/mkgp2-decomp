@@ -165,12 +165,8 @@ static inline YukinkoParticle *FindFree(Owner *o) {
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     HSD_JObjGetMtxPtr(j);
     Mtx_GetTranslation(&p->pos, j->mtx);
-    p->xAxis.x = j->mtx[0][0];
-    p->xAxis.y = j->mtx[1][0];
-    p->xAxis.z = j->mtx[2][0];
-    p->yAxis.x = j->mtx[0][1];
-    p->yAxis.y = j->mtx[1][1];
-    p->yAxis.z = j->mtx[2][1];
+    Mtx_GetAxisX(&p->xAxis, j->mtx);
+    Mtx_GetAxisY(&p->yAxis, j->mtx);
     p->zAxis.x = -j->mtx[0][2];
     p->zAxis.y = j->mtx[1][2];
     p->zAxis.z = -j->mtx[2][2];

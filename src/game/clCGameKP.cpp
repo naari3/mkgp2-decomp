@@ -1000,9 +1000,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
         for (i = 0; i < 64; i++) {
             if (this->flames[i].life < 0.0f) {
                 Mtx_GetTranslation(&this->flames[i].pos, mtx);
-                this->flames[i].vel.x = mtx[0][2];
-                this->flames[i].vel.y = mtx[1][2];
-                this->flames[i].vel.z = mtx[2][2];
+                Mtx_GetAxisZ(&this->flames[i].vel, mtx);
                 PSMTXRotRad(m, 'X', 0.017453292f * this->angle);
                 PSMTXMultVec(m, &this->flames[i].vel, &this->flames[i].vel);
                 this->flames[i].scale = g_koopaFlameScaleRange * this->Rand64() + g_koopaFlameScaleMin;
@@ -1016,14 +1014,10 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
                     if (this->first) {
                         this->cooldown = g_koopaFireballCooldown;
                         this->first = 0;
-                        this->dir.x = mtx[0][2];
-                        this->dir.y = mtx[1][2];
-                        this->dir.z = mtx[2][2];
+                        Mtx_GetAxisZ(&this->dir, mtx);
                         PSVECNormalize(&this->dir, &this->dir);
                     } else {
-                        d.x = mtx[0][2];
-                        d.y = mtx[1][2];
-                        d.z = mtx[2][2];
+                        Mtx_GetAxisZ(&d, mtx);
                         PSVECNormalize(&d, &d);
                         dot = PSVECDotProduct(&d, &this->dir);
                         if (dot < 0.0f) {
@@ -1477,12 +1471,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         at.x = eye.x = 0.0f;
         at.y = eye.y = 0.0f;
         at.z = eye.z = 370.0f;
-        side.x = kartMtx[0][1];
-        side.y = kartMtx[1][1];
-        side.z = kartMtx[2][1];
-        fwd.x = kartMtx[0][2];
-        fwd.y = kartMtx[1][2];
-        fwd.z = kartMtx[2][2];
+        Mtx_GetAxisY(&side, kartMtx);
+        Mtx_GetAxisZ(&fwd, kartMtx);
         PSVECNormalize(&side, &side);
         PSVECNormalize(&fwd, &fwd);
         eye.x = eye.x - 40.0f * fwd.x;
