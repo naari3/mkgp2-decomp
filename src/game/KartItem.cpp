@@ -544,10 +544,16 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
     this->swayPhase = 0.0f;
 }
 
+/* Loads everything a racing kart needs: kart (with its middle and far
+ * models unless an original kart), driver, bones, all 49 animations, the
+ * joints, item effects, shadow, the bazooka, tyre effects, the rear-target
+ * picker, and for a local player the HUD parts. The rival CPU kart of the
+ * RB challenge is a gold-kart Mario with its own character entry (the
+ * second one from round 4). */
 int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, int a22C, int kartType) {
     VoiceSystem_BindKartDriver(slot, id, characterId, this);
     int special = -1;
-    if (g_cupId == CUP_RB_CHALLENGE && id == 6) {
+    if (g_cupId == CUP_RB_CHALLENGE && id == RACESLOT_CPU_KART) {
         characterId = CHARA_MARIO;
         special = (g_roundIndex >= 4) ? 1 : 0;
     }
@@ -710,6 +716,8 @@ void KartDriver::BlendRoots(HSD_JObj *to) {
     this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), to, 0.0f, 0);
 }
 
+/* The lighter set for a kart that only shows (menus, demos): one
+ * animation, no far models, bazooka, rear-target picker or HUD parts. */
 int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int kartType) {
     int heap = HeapStats_DumpForTag("driver", 0);
     KartModelFiles *model = GetKartModelNameEntry(characterId, kartType);
