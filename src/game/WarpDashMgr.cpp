@@ -474,40 +474,14 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
     this->state = WARPRUN_DRIVING;
 }
 
-/* The manager must be a local of an inline function that is loaded straight
- * from the table (not through WarpDashMgr_GetInstance or an inline parameter)
- * and declared before `i`: that numbers it between the loop counter and the
- * zone pointer (r5 / r6 / r7). The search loop of WarpZone_FindContainingOBB is
- * written out here for the same reason. regalloc_patterns 50. */
-static inline unsigned char WarpAutoRun_FindZone(clWarpAutoRun *self, float x, float y, float z) {
-    WarpDashMgr *mgr;
-    int i;
-    int zone;
-    mgr = g_warpDashMgrs[self->mgrId != 0];
+unsigned char clWarpAutoRun::CheckEntry(float x, float y, float z) {
+    WarpDashMgr *mgr = WarpDashMgr_GetInstance(mgrId);
     if (mgr == 0) {
         return 0;
     }
-    if (!mgr->enabled) {
-        zone = -1;
-    } else if ((int)mgr->obbs.size() <= 0) {
-        zone = -1;
-    } else {
-        WarpVec p(x, y, z);
-        for (i = 0; i < (int)mgr->obbs.size(); i++) {
-            if (WarpZone_Contains(mgr->obbs[i], p) == true) {
-                zone = i;
-                goto done;
-            }
-        }
-        zone = -1;
-    }
-done:
-    self->zone = zone;
-    return zone != -1;
-}
-
-unsigned char clWarpAutoRun::CheckEntry(float x, float y, float z) {
-    return WarpAutoRun_FindZone(this, x, y, z);
+    int found = WarpZone_FindContainingOBB(mgr, x, y, z);
+    zone = found;
+    return found != -1;
 }
 
 unsigned char clWarpAutoRun::HasZone() {

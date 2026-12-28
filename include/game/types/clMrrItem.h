@@ -38,5 +38,6 @@ struct clMrrItem {
     void Draw(unsigned char);
     void Update();
     void Trigger();
+    void CheckUsed();
 };
 #endif

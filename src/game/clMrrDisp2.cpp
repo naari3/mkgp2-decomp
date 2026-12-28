@@ -238,11 +238,11 @@ void clMrrItem::Update() {
     }
 }
 
-void clMrrItem::Draw(unsigned char visible) {
-    Trigger();
+/* Takes the item off the screen once the driver has used one. */
+inline void clMrrItem::CheckUsed() {
     if (state == STATE_POP || state == STATE_PULSE) {
-        unsigned char changed = 0;
         ItemUseStats *stats = owner->itemStats;
+        unsigned char changed = 0;
         int thrown = stats->GetCountThrown();
         int hammer = stats->GetCountHammer();
         int selfUse = stats->GetCountSelfUse();
@@ -255,7 +255,7 @@ void clMrrItem::Draw(unsigned char visible) {
             break;
         case 2:
         default:
-            goto draw;
+            return;
         case 3:
             if (hammer < lastHammer) {
                 changed = 1;
@@ -275,7 +275,11 @@ void clMrrItem::Draw(unsigned char visible) {
             state = STATE_GONE;
         }
     }
-draw:
+}
+
+void clMrrItem::Draw(unsigned char visible) {
+    Trigger();
+    CheckUsed();
     ResCtrl r;
     int layer = this->layer;
     float scale = this->scale;
