@@ -1761,7 +1761,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     if (this->firstPersonView == 0 || this->isPlayer == 0 || this->camera.get()->IsRenderReady() == 1) {
         if (this->kartSlot == RACESLOT_TA_GHOST) {
-            this->visual.get()->SetSecondaryVisualState(10, 0);
+            this->visual.get()->SetSecondaryVisualState(KARTVIS_INVISIBLE, 0);
         }
         this->visual.get()->DispatchEffectRenderByState();
         this->driver.get()->RenderTimed(KART_RENDER_DRIVER, 1);
