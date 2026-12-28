@@ -909,7 +909,7 @@ config.libs = [
             Object(Matching, "game/clCSSceneAccolade.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clCSSceneCardBrowse.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCSPartsTARanking.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
-            Object(Matching, "game/Cull_SphereInFrustum.cpp", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/Cull_SphereInFrustum.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/CoinSystem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clCGameDK.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCGameKP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),

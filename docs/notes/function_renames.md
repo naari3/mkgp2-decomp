@@ -5168,3 +5168,5 @@ The "badge" of a menu popup is the 184x128 picture beside its text
 
 Saturate and Clamp are in include/game/Clamp.h: `Saturate<float>(v, lo, hi)`,
 `Saturate<int>`, `Clamp<int>`, `Clamp<unsigned char>`. ModelHandle is a typedef.
+
+0x80138A50, `Init__8OccluderFP3VecP3VecP3VecP3Vec` -> `__ct__8OccluderFP3VecP3VecP3VecP3Vec`: Occluder's constructor (it returned `this`).
