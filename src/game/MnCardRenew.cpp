@@ -61,6 +61,14 @@ clMnCardRenew::~clMnCardRenew() {
     }
 }
 
+/* STATE_MAIN: renew (cursor 0) or not (cursor 1), with the 1200-frame
+ * timer shown. Inserted coins restart the timer, and the first time the
+ * credit is complete while the cursor is on not, the cursor moves to renew.
+ * Proceed on renew with enough credit writes the card (STATE_CREATE);
+ * without it, it shows the coin prompt (the first time also restarting the
+ * timer). Not drops the settings, and for a current card the player data
+ * too; the timer running out drops both. Then a current card is ejected in
+ * mode 1, and otherwise the screen finishes. */
 void clMnCardRenew::Select() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     int oldCursor = this->cursor;
