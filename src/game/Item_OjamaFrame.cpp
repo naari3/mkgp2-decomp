@@ -20,11 +20,6 @@
 
 #include "game/types/math_fns.h"
 
-/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
- * keeps Item_Tick_OjamaFrame from auto-inlining this function, which the
- * unit used to get from `#pragma auto_inline off`. */
-#define OJAMAFRAME_ASSERT(cond) ((void)0)
-
 #include "game/ItemObjectManager.h"
 #include "game/DrawEffectSpriteFx.h"
 #include "game/SoundMgr_SE.h"
@@ -253,7 +248,6 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     Vec v;
     float t;
 
-    OJAMAFRAME_ASSERT(self != 0);
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
@@ -263,6 +257,8 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[2] = 60;
         self->step++;
     case ITEM_STEP_RUN:
+        break;
+    default:
         break;
     }
     if (sub->timers[1] == 0) {

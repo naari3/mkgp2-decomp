@@ -32,11 +32,6 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
 
-/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
- * keeps the two tick functions from auto-inlining this one, which the unit
- * used to get from `#pragma auto_inline off`. */
-#define RAKUGAKIPEN_ASSERT(cond) ((void)0)
-
 /* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
 static const Vec sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec sRenderRotation = { 0.0f, 1.570796f, 0.0f };
@@ -521,7 +516,6 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     int i;
     Vec velocity;
 
-    RAKUGAKIPEN_ASSERT(item != 0);
     if (kind != 3) {
         count = 5;
     }
@@ -549,6 +543,8 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
                 break;
             case 2:
                 Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
+                break;
+            default:
                 break;
             }
             Vec3_Copy(&effect->vel, &velocity);

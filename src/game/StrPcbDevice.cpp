@@ -72,11 +72,6 @@ StrPcb *g_strPcbInstance;
 }
 extern "C" {
 
-/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
- * keeps StrPcb::OutputTick from inlining this function, which the unit used to
- * get from `#pragma auto_inline off`. */
-#define STRPCB_ASSERT(cond) ((void)0)
-
 } /* extern "C" */
 
 extern "C" {
@@ -558,7 +553,6 @@ static inline u8 StrPcb_ResponseTimedOut() {
 void StrPcb::InputTick() {
     long count;
 
-    STRPCB_ASSERT(this != 0);
     if (linkState == 4) {
         return;
     }
@@ -568,7 +562,8 @@ void StrPcb::InputTick() {
             while (count-- > 0) {
                 u8 c = AmUart_GetByte(0);
 
-                g_strPcbRespBuf[g_strPcbRespLen++] = g_strPcbRxLog[g_strPcbRxLogPos++] = c;
+                g_strPcbRxLog[g_strPcbRxLogPos++] = c;
+                g_strPcbRespBuf[g_strPcbRespLen++] = c;
                 if (g_strPcbRespLen >= 3) {
                     if (ParseResponse(g_strPcbRespBuf) == 1) {
                         g_strPcbRespLen = 0;
