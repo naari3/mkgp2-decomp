@@ -150,9 +150,6 @@ static inline TaRecord *SelectTaRecord(int reversed, int cup)
 }
 
 #include "game/types/clCarObject.h"
-/* clGameTimeAttack::~clGameTimeAttack (0x800A38F8): deleting destructor of the time-attack mode
- * scene; the time-attack counterpart of ~clGameSingle (ghost kart, ghost
- * buffer and TA HUD instead of the AI and item HUD). */
 
 #include "game/types/clScreenEffect.h"
 #include "game/types/clLineManager.h"
@@ -377,6 +374,9 @@ clGameTimeAttack::clGameTimeAttack() {
     DebugPrintf("---RACE ----------------------------------------\n");
 }
 
+/* clGameTimeAttack::~clGameTimeAttack (0x800A38F8): the time-attack
+ * counterpart of ~clGameSingle (ghost kart, ghost buffer and TA HUD instead
+ * of the AI and item HUD). */
 clGameTimeAttack::~clGameTimeAttack()
 {
 
