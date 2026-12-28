@@ -56,12 +56,6 @@ void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
 unsigned char CardSave_Tick_CaptureAndStart(void);
 unsigned char CardSave_Tick_PollDispenseResult(void);
 
-static const char sScoreReceiptTitleFormat[12] = "  \x11%-11s\x14";
-static const char sScoreReceiptCaptionFormat[] = "             %s %s";
-static const char sScoreReceiptRetryFormat[] = "                    %s";
-static const char sScoreReceiptCountFormat[] = "              %5d";
-static const char sScoreReceiptWinsFormat[] = "  %s %6s%s";
-static const char sScoreReceiptRowFormat[] = " %4s%2s%2s%2s%2s";
 /* The score receipt layout: one format string and its printer line per row. */
 typedef struct ScoreReceiptFormat {
     const char *format;
@@ -69,20 +63,18 @@ typedef struct ScoreReceiptFormat {
     unsigned char reserved[3];
 } ScoreReceiptFormat;
 static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
-    { sScoreReceiptTitleFormat, 0 },
-    { sScoreReceiptCaptionFormat, 0 },
-    { sScoreReceiptRetryFormat, 0 },
-    { sScoreReceiptCountFormat, 0 },
-    { sScoreReceiptWinsFormat, 0 },
+    { "  \x11%-11s\x14", 0 },
+    { "             %s %s", 0 },
+    { "                    %s", 0 },
+    { "              %5d", 0 },
+    { "  %s %6s%s", 0 },
     { "  %s", 3 },
     { "  %s", 3 },
-    { sScoreReceiptRowFormat, 6 },
-    { sScoreReceiptRowFormat, 7 },
+    { " %4s%2s%2s%2s%2s", 6 },
+    { " %4s%2s%2s%2s%2s", 7 },
     { " %s", 9 }
 };
 /* The two titles of g_receiptRetryTitle. */
-extern const char g_receiptRetryTitleJa[] = "使用済";
-extern const char g_receiptRetryTitleEn[] = "[used]";
 /* element type read off the values (all small integers), not from code */
 static const int sReceiptClassedItems[67] = {
     60, 60, 61, 62, 70, 75, 80, 85,
@@ -101,36 +93,6 @@ static const unsigned int sReceiptSpecialItems[12] = {
     ITEM_MEMAI_KIN, ITEM_BANANA, ITEM_JUMBO_BANANA, 0x35,
     0x36, ITEM_TARAI, ITEM_TARU, ITEM_GOROGOR_TAMAGO
 };
-static const char sItemGetJa_Count[28] = "%s%s%s個                 ";
-static const char sItemGetJa_Basic[28] = "%s%s%s個 基本ｱｲﾃﾑｹﾞｯﾄ！  ";
-static const char sItemGetJa_Gold[28] = "%s%s%s個 ｺﾞｰﾙﾄﾞｱｲﾃﾑｹﾞｯﾄ！";
-static const char sItemGetJa_Plus[28] = "%s%s%s個 ﾌﾟﾗｽｱｲﾃﾑｹﾞｯﾄ！  ";
-static const char sItemGetJa_Special[28] = "%s%s%s個 ｽﾍﾟｼｬﾙｱｲﾃﾑｹﾞｯﾄ！";
-static const char sItemGetJa_Left[28] = "%s%s%s個 ☆残り%s個☆    ";
-static const char sItemGetJa_Complete[28] = "１１６個 ★ｱｲﾃﾑｺﾝﾌﾟﾘｰﾄ！ ";
-static const char sItemGetJa_Triple[28] = "%s%s%s個 ﾄﾘﾌﾟﾙｱｲﾃﾑｹﾞｯﾄ！ ";
-static const char sItemGetEn_Count[] = "%s%s%s                   ";
-static const char sItemGetEn_Basic[] = "%s%s%s Basic Item Get!   ";
-static const char sItemGetEn_Gold[] = "%s%s%s Gold Item Get!    ";
-static const char sItemGetEn_Plus[] = "%s%s%s Plus Item Get!    ";
-static const char sItemGetEn_Special[] = "%s%s%s SP Item Get!      ";
-static const char sItemGetEn_Left[] = "%s%s%s %s more left      ";
-static const char sItemGetEn_Complete[28] = "１１６ item complete     ";
-static const char sItemGetEn_Triple[28] = "%s%s%s triple item get   ";
-static const char sReceiptNamco[12] = "ＮＡＭＣＯ";
-static const char sReceiptVsRace[12] = "対戦レース";
-static const char sReceiptTestPrint[12] = "TEST PRINT";
-static const char sReceiptTestPrintJa[24] = "ＴＥＳＴ　ＰＲＩＮＴ";
-/* ItemGet receipt tables (.data 0x803FFDF0): defined before the first function so they precede the switch tables. */
-extern const char *g_receiptDigitGlyphs[10] = {
-"０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
-};
-static const char *sItemGetLinesJa[8] = {
-sItemGetJa_Count, sItemGetJa_Basic, sItemGetJa_Gold, sItemGetJa_Plus, sItemGetJa_Special, sItemGetJa_Left, sItemGetJa_Complete, sItemGetJa_Triple
-};
-static const char *sItemGetLinesEn[8] = {
-sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn_Special, sItemGetEn_Left, sItemGetEn_Complete, sItemGetEn_Triple
-};
 /* .sdata 0x806CF0D0..0x806CF100: the card command settings, in this order. */
 int g_cardCmdSubStep = CARDCMD_DONE;
 unsigned char g_receiptSkipHeader = 1;
@@ -140,8 +102,19 @@ int g_resultsPrintStep = -1;
 int g_cardCmdRetriesLeft = 2;
 int g_receiptPartAtSave = RECEIPT_FULL;
 int g_cardReceiptMode = RECEIPT_FULL;
-const char *g_receiptRetryTitle[2] = { g_receiptRetryTitleJa, g_receiptRetryTitleEn };
+const char *g_receiptRetryTitle[2] = { "使用済", "[used]" };
 int g_cardEjectRetriesLeft[2] = { 5, 0 };
+/* ItemGet receipt tables (.data 0x803FFDF0): before the first function, so they precede the switch tables, and after the
+ * retry title, whose strings come first in .sdata2. */
+extern const char *g_receiptDigitGlyphs[10] = {
+"０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
+};
+static const char *sItemGetLinesJa[8] = {
+"%s%s%s個                 ", "%s%s%s個 基本ｱｲﾃﾑｹﾞｯﾄ！  ", "%s%s%s個 ｺﾞｰﾙﾄﾞｱｲﾃﾑｹﾞｯﾄ！", "%s%s%s個 ﾌﾟﾗｽｱｲﾃﾑｹﾞｯﾄ！  ", "%s%s%s個 ｽﾍﾟｼｬﾙｱｲﾃﾑｹﾞｯﾄ！", "%s%s%s個 ☆残り%s個☆    ", "１１６個 ★ｱｲﾃﾑｺﾝﾌﾟﾘｰﾄ！ ", "%s%s%s個 ﾄﾘﾌﾟﾙｱｲﾃﾑｹﾞｯﾄ！ "
+};
+static const char *sItemGetLinesEn[8] = {
+"%s%s%s                   ", "%s%s%s Basic Item Get!   ", "%s%s%s Gold Item Get!    ", "%s%s%s Plus Item Get!    ", "%s%s%s SP Item Get!      ", "%s%s%s %s more left      ", "１１６ item complete     ", "%s%s%s triple item get   "
+};
 /* The card state the card units share: this unit's .sbss runs from
  * 0x806D1210 to 0x806D1258 in this order. */
 int g_cardPrintErrorCode;
@@ -281,7 +254,7 @@ static inline unsigned char Receipt_Advance(void)
     return 0;
 }
 
-static inline const char *Retry_WinLabel(void) { if (isEnglishVersion() == 0) return sReceiptVsRace; return "VERSUS"; }
+static inline const char *Retry_WinLabel(void) { if (isEnglishVersion() == 0) return "対戦レース"; return "VERSUS"; }
 static inline const char *Retry_Text(int i) { return Sci2Card_GetReceiptStringEntry(i); }
 
 static inline struct clRankLog *Receipt_TitleTracker(void)
@@ -1302,7 +1275,7 @@ int Sci2Card_BuildTestReceiptLine(int line)
     switch (line) {
     case 0:
         memset(scratch, 0, sizeof(scratch));
-        sprintf(output, sScoreReceiptFormats[line].format, sReceiptNamco);
+        sprintf(output, sScoreReceiptFormats[line].format, "ＮＡＭＣＯ");
         if (g_receiptHighlightLine == line) update = 1;
         strcat(output, "\r");
         ++line;
@@ -1356,14 +1329,14 @@ int Sci2Card_BuildTestReceiptLine(int line)
     case 5:
         memset(scratch, 0, sizeof(scratch));
         if (g_receiptHighlightLine == line) update = 1;
-        sprintf(scratch, sScoreReceiptFormats[line].format, sReceiptTestPrint);
+        sprintf(scratch, sScoreReceiptFormats[line].format, "TEST PRINT");
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
     case 6:
         memset(scratch, 0, sizeof(scratch));
         if (g_receiptHighlightLine == line) update = 1;
-        sprintf(scratch, sScoreReceiptFormats[line].format, sReceiptTestPrintJa);
+        sprintf(scratch, sScoreReceiptFormats[line].format, "ＴＥＳＴ　ＰＲＩＮＴ");
         strcat(output, scratch);
         strcat(output, "\r\r");
         ++line;
