@@ -1,5 +1,7 @@
 #ifndef PLAYER_DATA_PROGRESS_PRIVATE_H
 #define PLAYER_DATA_PROGRESS_PRIVATE_H
+/* The course globals and CupRank, the player's rank in a cup and cc class;
+ * a challenge cup (9..16) reads the slot of its cup (1..8). */
 #include "game/GameIds.h"
 extern int g_cupId, g_reverseRoundFlag, g_longRoundFlag;
 extern enum CcClass g_ccClass;

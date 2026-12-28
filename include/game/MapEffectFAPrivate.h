@@ -1,5 +1,7 @@
 #ifndef GAME_MAPEFFECTFAPRIVATE_H
 #define GAME_MAPEFFECTFAPRIVATE_H
+/* MapEffectFA.cpp's data (the Kamek model shared by all of them, the spell
+ * models and their files) and what the unit includes. */
 
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapobject/mapobject.h"

@@ -3,6 +3,7 @@
 extern "C++" { /* includers may wrap this header in extern "C" */
 #include <memory>
 }
+/* A menu row of clFlowGpPlease that shows one item's info panel at (x, 370). */
 namespace nsFlowGpPlease {
 class clItemInfoNode : public nsMenuUtil::clMenuNode {
 public:
