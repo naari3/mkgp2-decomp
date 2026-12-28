@@ -629,7 +629,7 @@ inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kar
  * ahead of the player and within aheadDistance, the "behind" one when behind.
  * Once the ahead timer runs out the kart rests for a quarter of the duration
  * (the timer counts up from minus that). */
-static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
+static float NearPlayerBonus(AIPairRecord *record, int kart) {
     if (record->nearPlayerTimer > 0) {
         GPSpeedParams *params = GetEnemyParam()->GetKartTuningGPSpeedParams(g_cupId, g_roundIndex, kart);
         if (record->rankDifference < 0) {
