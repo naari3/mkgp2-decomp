@@ -21,6 +21,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/SoundMgr_SE.h"
 #include "game/DrawEffectItemFx.h"
+#include "game/types/SpriteSlot.h"
 
 /* ---- Effect_BombRing_Update (0x800C64A8): a column (resource
  * 0x7B) standing on the kart at the height of joint 15; it stretches
@@ -79,7 +80,7 @@ static inline void updateChild(float *row, DrawEffectWork *group, DrawEffect *ef
 struct JointTable { const char *name[4]; };
 
 static inline int Flash_AnimDone(DrawEffect *self) {
-    return self->slot.animDone;
+    return self->slot.state;
 }
 
 void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self);
@@ -847,7 +848,7 @@ void Effect_ThunderUp_FollowItem(DrawEffect *self, Vec pos, float scale, float a
             self->slot.visible = 1;
             self->work.flags[1] = 0;
         }
-        if ((signed char)self->slot.animDone == 1) {
+        if ((signed char)self->slot.state == SPRITE_ANIM_DONE) {
             self->slot.visible = 0;
         }
         if (self->work.flags[0]) {
@@ -1325,7 +1326,7 @@ void Effect_Kansyakudama_Update(DrawEffect *effect) {
         }
         break;
     case 2:
-        if ((signed char)effect->slot.animDone == 1) {
+        if ((signed char)effect->slot.state == SPRITE_ANIM_DONE) {
             effect->Free();
             break;
         }

@@ -18,7 +18,7 @@ enum SpriteAnimState {
     SPRITE_ANIM_WRAP = 2
 };
 struct SpriteSlot {
-    /* 0x000 */ unsigned char flags;
+    /* 0x000 */ unsigned char flags;  /* RegisterDraw: 1 sorted without depth bias, 2 hidden */
     /* 0x001 */ unsigned char mode;  /* 0 = SpriteSlot::InitBillboard, 1 = SpriteSlot::Init; never read */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct clNormal3D *object;  /* the model */

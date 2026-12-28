@@ -340,7 +340,7 @@ extern const Vec g_driftSparkColor;
 
 static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 {
-    return self->slot.animDone;
+    return self->slot.state;
 }
 
 /* rear-wheel joint table {2, 3} */
@@ -543,6 +543,7 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
 #include "game/clDrawManager.h"
 #include "game/DrawEffectKartFx.h"
+#include "game/types/SpriteSlot.h"
 
 static inline void RenderIfUnmasked(VfxSlot *self)
 {
@@ -2758,7 +2759,7 @@ void KartFx_SwingTick(DrawEffect *effect) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
-    if ((int)effect->slot.animDone == 1) {
+    if ((int)effect->slot.state == SPRITE_ANIM_DONE) {
         effect->Free();
         return;
     }
@@ -3061,7 +3062,7 @@ void KartFx_ElecAuraTick(DrawEffect *effect) {
             if (piece) piece->work.driver = effect->work.driver;
             effect->work.timers[0] = Rand_RangeInt(10, 30);
         }
-        if ((int)effect->slot.animDone == 2) {
+        if ((int)effect->slot.state == SPRITE_ANIM_WRAP) {
             if (ItemEffectBus_HasFlag(kartState, ITEMFX_DENGEKI_STICK) == 0 && (kartState->mask & ITEMFX_THUNDER_SHOCK) == 0) effect->work.flags[0] = 0;
         }
     } else {
@@ -4526,7 +4527,7 @@ void DrawEffect_Cb_ChangeSmoke(DrawEffect *self)
         break;
     }
 
-    if ((int)self->slot.animDone == 1) {
+    if ((int)self->slot.state == SPRITE_ANIM_DONE) {
         DrawEffect_HideAndFree(self);
         return;
     }

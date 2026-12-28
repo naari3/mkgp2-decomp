@@ -61,7 +61,7 @@ void VfxSlot::BindResource(int resource) {
 
 /* The state both bind functions leave: shown, unscaled, white, at frame 0. */
 void VfxSlot::StartVisible() {
-    this->scale = 1.0f;
+    this->speed = 1.0f;
     this->visible = 1;
     this->alpha = 1.0f;
     Vec3_Set(&this->color, 1.0f, 1.0f, 1.0f);
@@ -79,22 +79,22 @@ void VfxSlot::TickAnim(int update) {
             }
             break;
         case 1:
-            switch ((signed char)this->animDone) {
-            case 0:
-                this->animFrame += this->scale;
+            switch ((signed char)this->state) {
+            case SPRITE_ANIM_PLAYING:
+                this->animFrame += this->speed;
                 if (g_effectModelTable[(unsigned char)this->resource].lastFrame <= this->animFrame) {
                     this->animFrame = g_effectModelTable[(unsigned char)this->resource].lastFrame;
                     if (g_effectModelTable[(unsigned char)this->resource].loop) {
-                        this->animDone = 2;
+                        this->state = SPRITE_ANIM_WRAP;
                     } else {
-                        this->animDone = 1;
+                        this->state = SPRITE_ANIM_DONE;
                     }
                 }
                 break;
-            case 2:
+            case SPRITE_ANIM_WRAP:
                 SetAnimFrame(0.0f);
                 break;
-            case 1:
+            case SPRITE_ANIM_DONE:
             default:
                 break;
             }
@@ -152,7 +152,7 @@ void VfxSlot::Release() {
 
 void VfxSlot::SetAnimFrame(float frame) {
     if (this->slot != 0) {
-        this->animDone = 0;
+        this->state = SPRITE_ANIM_PLAYING;
         this->animFrame = frame;
     }
 }
@@ -160,7 +160,7 @@ void VfxSlot::SetAnimFrame(float frame) {
 /* VfxSlot animation speed/frame setters; no-ops while the slot is unbound. */
 void VfxSlot::SetAnimSpeed(float speed) {
     if (this->slot != 0) {
-        this->scale = speed;
+        this->speed = speed;
     }
 }
 

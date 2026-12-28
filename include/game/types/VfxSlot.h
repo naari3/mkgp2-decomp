@@ -15,10 +15,10 @@ struct VfxSlot {
     /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot::BindResource acquires */
     /* 0x008 */ signed char resource;
     /* 0x009 */ unsigned char pad_009[0x1];
-    /* 0x00A */ unsigned char animDone;
+    /* 0x00A */ unsigned char state;  /* enum SpriteAnimState, for g_effectModelTable rows of mode 1 */
     /* 0x00B */ unsigned char pad_00B[0x1];
     /* 0x00C */ float animFrame;
-    /* 0x010 */ float scale;
+    /* 0x010 */ float speed;  /* frames per tick (SetAnimSpeed) */
     /* 0x014 */ signed char visible;
     /* 0x015 */ unsigned char pad_015[0x3];
     /* 0x018 */ float alpha;
