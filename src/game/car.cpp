@@ -1635,18 +1635,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 this->audio.p->PlayVoice(0x11);
                 this->audio.p->PlaySE(0x59);
                 this->EndDrift();
-                if (this->losesCoins != 0) {
-                    if (this->kartSlot != RACESLOT_TA_GHOST) {
-                        CoinSystem_RemoveCoins(this->driver.p, 1);
-                    } else {
-                        int n = this->driver.p->coins - 1;
-                        if (n < 0) {
-                            n = 0;
-                        }
-                        this->driver.p->coins = n;
-                    }
-                    this->coinCount = this->driver.p->coins;
-                }
+                this->LoseHitCoin();
                 RaceVoice_MarkAnnounced(this->driver.p);
                 t = teSingleton<clRankLog>::GetInstance();
                 if (t != 0) {
@@ -1748,33 +1737,28 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 
     mtx = this->movement.p->previous.m[0];
     if (GetCourseScene3D() != 0 && GetCourseScene3D()->GetViewMatrix_Cached() != 0) {
-        float *vm;
         KartMovement *mv2;
-        int i;
-        float m[16];
+        Matrix44 m;
 
-        vm = GetCourseScene3D()->GetViewMatrix_Cached()[0];
+        float (*view)[4] = GetCourseScene3D()->GetViewMatrix_Cached();
         mv2 = this->movement.p;
         Vec3c vel(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
-        for (i = 0; i < 16; i++) {
-            m[i] = 0.0f;
-        }
-        m[0] = m[5] = m[10] = m[15] = 1.0f;
-        m[0] = vm[0];
-        m[4] = vm[1];
-        m[8] = vm[2];
-        m[12] = vm[3];
-        m[1] = vm[4];
-        m[5] = vm[5];
-        m[9] = vm[6];
-        m[13] = vm[7];
-        m[2] = vm[8];
-        m[6] = vm[9];
-        m[10] = vm[10];
-        m[14] = vm[11];
+        m.Init();
+        m.m[0][0] = view[0][0];
+        m.m[1][0] = view[0][1];
+        m.m[2][0] = view[0][2];
+        m.m[3][0] = view[0][3];
+        m.m[0][1] = view[1][0];
+        m.m[1][1] = view[1][1];
+        m.m[2][1] = view[1][2];
+        m.m[3][1] = view[1][3];
+        m.m[0][2] = view[2][0];
+        m.m[1][2] = view[2][1];
+        m.m[2][2] = view[2][2];
+        m.m[3][2] = view[2][3];
         float spdJ = vel.Normalize();
         float ratio = spdJ / 220.0f;
-        TickRotate(m, &vel, &vel);
+        TickRotate(m.v, &vel, &vel);
         vel.Scale(ratio);
         this->postFxU = this->postFxU + vel.x;
         this->postFxV = this->postFxV - vel.y;
@@ -2257,12 +2241,10 @@ void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 siz
     }
 }
 unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x680 */
-    ItemEffectBus *bus;  /* r25 */
-    unsigned char ok;
     KartDriver *drv2;
 
-    bus = this->driver->itemBus;
-    ok = IsRaceStarted();
+    ItemEffectBus *bus = this->driver.p->itemBus;
+    unsigned char ok = IsRaceStarted();
     if (ok != 0) {
         if (this->resultSePlayed == 0) {
             if (ItemEffectBus_HasFlag(bus, ITEMFX_REIKONKA) == 1) {
