@@ -1,8 +1,8 @@
 #ifndef GAME_PLAYERDATA_H
 #define GAME_PLAYERDATA_H
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
+/* game/card2.cpp, the player record: the functions other units call and
+ * the card field tables. The class is game/types/PlayerData.h. */
 
 #include "game/types/BitpackEntry.h"
 
