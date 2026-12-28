@@ -5,8 +5,11 @@
 
 struct clNormal3D;
 
+/* Items alive at once: the slot table of g_itemObjectManager. */
+enum { ITEM_OBJECT_SLOTS = 256 };
+
 struct ItemObjectManager {
-    ItemObject slots[256];
+    ItemObject slots[ITEM_OBJECT_SLOTS];
     struct clNormal3D *shadowObj;
     int frame;
 

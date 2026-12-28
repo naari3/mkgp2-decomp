@@ -54,7 +54,7 @@ void ItemObjectManager::TickActiveItems() {
     int i;
     int j;
 
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &this->slots[i];
         if (a->inUse) {
             if (a->tick) {
@@ -69,7 +69,7 @@ void ItemObjectManager::TickActiveItems() {
         }
     }
 
-    for (i = 0; i < 256; i++) {
+    for (i = 0; i < ITEM_OBJECT_SLOTS; i++) {
         a = &this->slots[i];
         if (a->inUse) {
             const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.modelIndex];
@@ -92,7 +92,7 @@ void ItemObjectManager::TickActiveItems() {
         if (!a->inUse || !a->hitPriority || !a->hitState) {
             continue;
         }
-        for (j = i + 1; j < 256; j++) {
+        for (j = i + 1; j < ITEM_OBJECT_SLOTS; j++) {
             b = &this->slots[j];
             if (!b->inUse || !b->hitPriority || !b->hitState) {
                 continue;
@@ -171,7 +171,7 @@ void ItemObjectManager::RenderImpl() {
     float alpha;
     float y;
 
-    for (i = 0; i < 256; i++, slot++) {
+    for (i = 0; i < ITEM_OBJECT_SLOTS; i++, slot++) {
         if (!slot->inUse) {
             continue;
         }
@@ -235,7 +235,7 @@ static inline void DestroySlots(ItemObject *first) {
     ItemObject *slot = first;
     int i;
 
-    for (i = 0; i < 256; ++i, ++slot) {
+    for (i = 0; i < ITEM_OBJECT_SLOTS; ++i, ++slot) {
         ItemPool_Release(slot);
     }
 }
