@@ -2,7 +2,7 @@
 #define GAME_TYPES_REARTARGETPICKER_H
 
 /* KartDriver::targetPicker: picks the kart an item thrown backwards goes
- * for (ItemEffectState.cpp). One of three range tests is chosen by the item
+ * for (RearTargetPicker.cpp). One of three range tests is chosen by the item
  * type and kept as a pointer to member function. C++ only. */
 #include "game/types/RearTarget.h"
 #include "game/types/pmf.h"

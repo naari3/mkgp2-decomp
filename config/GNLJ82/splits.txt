@@ -512,7 +512,7 @@ game/clDrawManager.cpp:
 	.sdata      start:0x806CEF78 end:0x806CEF88
 	.sdata2     start:0x806D2F20 end:0x806D2F40
 
-game/ItemEffectState.cpp:
+game/RearTargetPicker.cpp:
 	extab       start:0x80008620 end:0x80008640
 	extabindex  start:0x80021494 end:0x800214C4
 	.text       start:0x8007ADC0 end:0x8007B798
@@ -1657,7 +1657,7 @@ game/clAreaData.cpp:
 	.sdata      start:0x806CF470 end:0x806CF488
 	.sdata2     start:0x806D6E50 end:0x806D6E58
 
-game/ZoneList_Attract.cpp:
+game/clAttract.cpp:
 	extab       start:0x8000BE44 end:0x8000BE88
 	extabindex  start:0x8002483C end:0x8002486C
 	.text       start:0x80123F34 end:0x801240B4
