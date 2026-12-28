@@ -2344,6 +2344,9 @@ void VoiceSystem_CountCoinStreak(void) {
     }
 }
 
+/* A kart's item hit a wall. If the call on that kart's item use is still
+ * waiting for what the item does (no target yet), the announcer remarks on
+ * the miss (Z083, Z084, X011 or X012) and the call ends. */
 int RaceVoice_OnItemHitWall(KartDriver *kart) {
     int entryIndex;
     if (!g_voiceSystemInitDone) {
@@ -2379,7 +2382,6 @@ int RaceVoice_OnItemHitWall(KartDriver *kart) {
     return 1;
 }
 
-/* Queues one of two or three alternative lines, picked by the voice tick. */
 /* childHit: the item's child made the hit (NebanebaOil's spill); the call
  * then uses lines 0x1ED/0x1EE and RaceVoice_TickChildHitCall. */
 int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bool childHit) {
@@ -2632,6 +2634,10 @@ int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, bo
     return 1;
 }
 
+/* target blocked kart's item. If the call waiting on kart's item is about
+ * target, or has no target yet, the announcer names target's driver and
+ * says Z085 or Z086, and the call ends. A target in a warp zone or
+ * unhittable (ITEMFX_UNHITTABLE) ends the call silently. */
 int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
     int priority;
     int selectedEntry;
