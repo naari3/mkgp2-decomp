@@ -635,9 +635,7 @@ void TripleBladeRing_DrawCb(DrawEffect *self) {
     mag = Vec3_Magnitude(&tmp);
     Vec3_Scale(1.0f / mag, &tmp, &tmp);
     Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
-    if ((mgr = teSingleton<clDrawManager>::ms_instance) == 0) {
-        mgr = 0;
-    }
+    mgr = teSingleton<clDrawManager>::GetInstance();
     mgr->AddSorted_DepthRange((void (*)(void *))TripleBladeRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 

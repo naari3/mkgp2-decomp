@@ -1103,9 +1103,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     if (!movement.get()->TryJump(1.0f)) {
         return 0;
     }
-    if ((tracker = teSingleton<clRankLog>::ms_instance) == 0) {
-        tracker = 0;
-    }
+    tracker = teSingleton<clRankLog>::GetInstance();
     if (tracker) {
         tracker->IncTotalRaces(kartSlot);
     }
@@ -1810,9 +1808,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                     this->coinCount = this->driver.p->coins;
                 }
                 RaceVoice_MarkAnnounced(this->driver.p);
-                if ((t = teSingleton<clRankLog>::ms_instance) == 0) {
-                    t = 0;
-                }
+                t = teSingleton<clRankLog>::GetInstance();
                 if (t != 0) {
                     t->OnPlayerDefeated(this->kartSlot);
                 }
@@ -2092,9 +2088,7 @@ void clCarObject::EndDrift() {
 
     if (this->drifting != 0) {
         if (this->driftTime >= 5.0f) {
-            if ((t = teSingleton<clRankLog>::ms_instance) == 0) {
-                t = 0;
-            }
+            t = teSingleton<clRankLog>::GetInstance();
             if (t != 0) {
                 t->MarkAllCoursesClearedIfDistance(this->kartSlot, this->driftTime);
             }
@@ -2314,9 +2308,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         *oy = rest->previous.m[2][1];
         *oz = rest->previous.m[2][2];
     }
-    if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
-        stats = 0;
-    }
+    stats = teSingleton<clRankLog>::GetInstance();
     if (stats != 0) {
         stats->OnItemBoxHit(kartSlot);
     }
@@ -2324,9 +2316,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         return 1;
     }
     if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
-        if ((stats = teSingleton<clRankLog>::ms_instance) == 0) {
-            stats = 0;
-        }
+        stats = teSingleton<clRankLog>::GetInstance();
         if (stats != 0) {
             stats->IncCurrentRaceScore(kartSlot, 0);
         }
