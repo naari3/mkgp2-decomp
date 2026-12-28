@@ -112,7 +112,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
     visual.reset(new KartVisual(0, driver.p, 0.0f, 0.0f, chara, 0, 0.0f));
     audio.reset(new KartAudioChannel(chara, 0, 1, id, matrix));
-    body.reset(new CollisionObject(1, id));
+    body.reset(new CollisionObject(COLL_BOX, id));
     run.reset(0);
     item.reset(0);
     posture.reset(new HitPostureMgr(driver.p, visual.p));
