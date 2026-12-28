@@ -2170,9 +2170,9 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 d.y = y - mtx.m[3][1];
                 d.z = z - mtx.m[3][2];
                 if (d.x * mtx.v[0] + d.y * mtx.v[1] + d.z * mtx.v[2] > 0.0f) {
-                    this->driver->ReactSide();
+                    this->driver->ReactHitL();
                 } else {
-                    this->driver->ReactFront();
+                    this->driver->ReactHitR();
                 }
             }
         }

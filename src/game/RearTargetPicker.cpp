@@ -258,9 +258,9 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (fabsf(dot) < 0.6f) {
         result->side = 0;
     } else if (dot < 0.0f) {
-        target->SetAnimWallHitA();
+        target->SurpriseA();
     } else {
-        target->SetAnimWallHitB();
+        target->SurpriseB();
     }
     return 1;
 }

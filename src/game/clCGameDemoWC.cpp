@@ -82,10 +82,10 @@ int clCGameDemoWC::Update() {
             driver->ResetHoldPose();
             break;
         case 1:
-            driver->SetAnimWallHitB();
+            driver->SurpriseB();
             break;
         case 2:
-            driver->SetAnimWallHitA();
+            driver->SurpriseA();
             break;
         }
         this->event++;

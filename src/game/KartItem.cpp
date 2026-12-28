@@ -1361,6 +1361,7 @@ static inline void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
     HSD_JObjSetScale(jobj, &scale);
 }
 
+/* Scales the four wheel joints to s (0 before the models are loaded). */
 int KartDriver::SetUniformScale_4Wheels(float s) {
     if (model == 0 || driver == 0) {
         return 0;
@@ -1545,9 +1546,10 @@ void KartDriver::GetJointPosition(int idx, Vec *out) {
     Mtx_GetTranslation(out, mtx);
 }
 
-/* Hit reactions: DAMAGE (from behind), HIT_L (side) and HIT_R (front). None
- * plays while Wario holds his fart or the animation does not loop; the side and
- * front ones only from the plain driving pose. */
+/* Hit reactions: DAMAGE (from behind), HIT_L and HIT_R (from either side;
+ * car.cpp picks by which side of the kart the other one is). None plays
+ * while Wario holds his fart or the animation does not loop; HIT_L and HIT_R
+ * only from the plain driving pose. */
 int KartDriver::ReactRear() {
     if (this->animLoop == 0) {
         return 0;
@@ -1559,7 +1561,8 @@ int KartDriver::ReactRear() {
     return 1;
 }
 
-int KartDriver::ReactSide() {
+/* The side hit KARTANIM_HIT_L. */
+int KartDriver::ReactHitL() {
     if (this->animLoop == 0) {
         return 0;
     }
@@ -1573,7 +1576,8 @@ int KartDriver::ReactSide() {
     return 1;
 }
 
-int KartDriver::ReactFront() {
+/* The side hit KARTANIM_HIT_R. */
+int KartDriver::ReactHitR() {
     if (this->animLoop == 0) {
         return 0;
     }
@@ -1605,9 +1609,11 @@ int KartDriver::SetAnimJump() {
     return 1;
 }
 
-/* SURPRISE from frame 0 (B) or from frame 30 (A), then no new one for 60
- * frames. RearTargetPicker picks A or B by the side an item passes on. */
-int KartDriver::SetAnimWallHitB() {
+/* SURPRISE (for the item held) from frame 0 (B) or from frame 30 (A), then
+ * no new one for 60 frames; only from the driving pose, not while Wario holds
+ * his fart. RearTargetPicker picks A or B by the side the kart behind is
+ * on; clCGameDemoWC plays them in its demo. */
+int KartDriver::SurpriseB() {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
@@ -1631,7 +1637,8 @@ int KartDriver::SetAnimWallHitB() {
     return 1;
 }
 
-int KartDriver::SetAnimWallHitA() {
+/* SurpriseB's pose from frame 30 (see there). */
+int KartDriver::SurpriseA() {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
@@ -1715,6 +1722,8 @@ void KartDriver::ResetOnGoal() {
     }
 }
 
+/* Time ran out: drops the held item and shows the LOSES pose with the sad
+ * head. */
 void KartDriver::ResetOnTimeout() {
     ClearCurrentItem(this);
     this->currentState = KARTANIM_LOSES;
