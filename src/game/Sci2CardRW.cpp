@@ -776,6 +776,7 @@ unsigned char card_is_ejected(void)
     return g_cardEjected != 0;
 }
 
+/* Sends the read (command 0x33 with options 1, 0). */
 unsigned char card_send_read_cmd_start(void)
 {
     Command_Begin();
@@ -787,6 +788,8 @@ unsigned char card_send_read_cmd_start(void)
     return 1;
 }
 
+/* Waits for the read, unpacks the track into g_playerData and sets
+ * g_cardUnpackStatus; the result says whether the card can be played. */
 unsigned char card_read_state_machine(void)
 {
     Sci2Card *card;
@@ -839,6 +842,8 @@ unsigned char card_read_state_machine(void)
     return 0;
 }
 
+/* Sends the read like card_send_read_cmd_start and also drops a queued
+ * name print. */
 unsigned char card_send_read_cmd_init(void)
 {
     Command_Begin();
@@ -852,6 +857,8 @@ unsigned char card_send_read_cmd_init(void)
     return 1;
 }
 
+/* card_read_state_machine; a good read of a card with plays left lets the
+ * name print start again. */
 unsigned char card_read_tick(void)
 {
     if (!CardRw_IsOn()) {
@@ -866,6 +873,7 @@ unsigned char card_read_tick(void)
     return 0;
 }
 
+/* Starts card_rw_state_machine; not while the results print is queued. */
 unsigned char card_rw_kick_state_machine(void)
 {
     if (g_resultsPrintPending == 1) {
