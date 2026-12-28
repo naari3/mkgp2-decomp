@@ -1213,7 +1213,7 @@ void clHidaka_test02::UpdateCamera() {
     OverlayText(2, 0, row++, "target:%f, %f, %f", this->c.x, this->c.y, this->c.z);
     OverlayText(2, 0, row++, " start:%f, %f, %f", this->a.x, this->a.y, this->a.z);
     OverlayText(2, 0, row, "   end:%f, %f, %f", this->b.x, this->b.y, this->b.z);
-    if (Pad0()->IsPressed(0x800)) {
+    if (Pad0()->IsPressed(INPUT_SERVICE)) {
         DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
     }
     this->scene->SetEyePosition(&this->pos);

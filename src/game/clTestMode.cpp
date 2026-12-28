@@ -1316,7 +1316,7 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) self->cursor = 7;
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
-        if (GameSetting_Pressed(pl, 0x800)) {
+        if (GameSetting_Pressed(pl, INPUT_SERVICE)) {
             self->blink = 0x1F;
             if (++self->cursor > 7) self->cursor = 0;
             if (self->data->options.cabinet != 1 && self->cursor == 5) ++self->cursor;
@@ -1325,7 +1325,7 @@ int GameSetting_Page(TestPage *self, int phase, int startCursor)
             self->data->options.cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
             self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
-        if (GameSetting_Pressed(pl, 0x1000)) {
+        if (GameSetting_Pressed(pl, INPUT_TEST)) {
             if (self->cursor == 0) {
                 cs = self->data;
                 if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
@@ -1473,7 +1473,7 @@ int GameSetting_Page_EngA(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) self->cursor = 8;
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
-        if (GameSetting_Pressed(pl, 0x800)) {
+        if (GameSetting_Pressed(pl, INPUT_SERVICE)) {
             self->blink = 0x1F;
             if (++self->cursor > 8) self->cursor = 0;
             if (self->data->options.cabinet != 1 && self->cursor == 1) ++self->cursor;
@@ -1484,7 +1484,7 @@ int GameSetting_Page_EngA(TestPage *self, int phase, int startCursor)
             self->data->options.cardRwAvailable = PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw ? 1 : 0;
             self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
-        if (GameSetting_Pressed(pl, 0x1000)) {
+        if (GameSetting_Pressed(pl, INPUT_TEST)) {
             if (self->cursor == 0) {
                 cs = self->data;
                 if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;
@@ -1654,7 +1654,7 @@ int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_ENTER) self->cursor = 6;
     if (phase == TESTPHASE_INPUT) {
         pl = GetInputManager()->GetPlayer(0);
-        if (GameSetting_Pressed(pl, 0x800)) {
+        if (GameSetting_Pressed(pl, INPUT_SERVICE)) {
             self->blink = 0x1F;
             if (++self->cursor > 6) self->cursor = 0;
             if (self->data->options.cabinet != 1 && self->cursor == 4) ++self->cursor;
@@ -1662,7 +1662,7 @@ int GameSetting_Page_Eng(TestPage *self, int phase, int startCursor)
         if (self->data->options.cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
             self->data->options.vsBonus = PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus ? 1 : 0;
         }
-        if (GameSetting_Pressed(pl, 0x1000)) {
+        if (GameSetting_Pressed(pl, INPUT_TEST)) {
             if (self->cursor == 0) {
                 cs = self->data;
                 if (++cs->options.cabinet > 4) self->data->options.cabinet = 1;

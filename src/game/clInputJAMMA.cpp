@@ -181,10 +181,10 @@ void clInputJAMMA::Read() {
     }
     op = g_jvsOperatorBits[0];
     if (op & 0x4080) {
-        bits |= 0x1000;
+        bits |= INPUT_TEST;
     }
     if ((op & 0x8000) || (g_jvsPlayerButtons[mPort * 4] & 0x40)) {
-        bits |= 0x800;
+        bits |= INPUT_SERVICE;
     }
     if (mAccelerator > 0.7f) {
         bits |= INPUT_ACCEL;
