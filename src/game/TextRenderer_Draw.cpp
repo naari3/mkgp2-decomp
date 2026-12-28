@@ -955,8 +955,7 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
         if (id == 0xFFFF) {
             break;
         }
-        CharEntry *glyph = &sGlyphTable[id];
-        ReleaseResource(glyph->normalResource);
+        ReleaseResource(sGlyphTable[id].normalResource);
     }
     self->glyphs[0] = 0xFFFF;
 }
