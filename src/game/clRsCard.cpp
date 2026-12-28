@@ -50,10 +50,11 @@ typedef nsMenuUtil::clMenuNode FadeObj;
 typedef PrintOwn<Sprite> OwnedSprite;
 #include "game/types/NameEntry.h"
 struct clRsCard : clSceneInterface {
-    /* Steps of the card setup: read the card, then ask whether to save
-     * (clMnCardT01), take a name, renew a card with no plays left
-     * (clMnCardRenew) or print it (clRsCardT1); NOTICE shows a message
-     * (cards off, or no new cards in the dispenser) until it fades. */
+    /* Steps of the card setup: read the card, then with no card ask
+     * whether to buy one (clMnCardT01) and take its name, renew a card with
+     * no plays left (clMnCardRenew), or print it (clRsCardT1); NOTICE shows
+     * a message (cards off, or no new cards in the dispenser) until it
+     * fades. */
     enum State {
         STATE_DONE = -1,
         STATE_INITIAL = 0,
@@ -353,6 +354,10 @@ void clRsCard::Destroy() {
     delete this;
 }
 
+/* Picks the first step from the card in the reader: none, the buy offer
+ * (or a notice when cards are off or the dispenser is empty); a card of an
+ * older version, the rewrite; a card with no plays left, the renew offer
+ * (a notice too when no new card can be given); else the print. */
 void clRsCard::Initial() {
     if (!Sci2Card_IsCardInReader()) {
         if (CardRwOff_Get()) {
@@ -392,6 +397,8 @@ void clRsCard::Initial() {
     }
 }
 
+/* While the buy offer runs, follows its cursor and timer; once it closes,
+ * goes on to the name entry when the player bought a card, else closes. */
 void clRsCard::Select() {
     clMnTaskInterface *task = this->list->Find(TASK_SELECT);
     if (task) {
@@ -422,6 +429,9 @@ void clRsCard::Select() {
     }
 }
 
+/* Runs the name entry; when done, keeps the player record in the backup,
+ * queues the results print (CardSession_PrintResults) and starts the print
+ * screen. */
 void clRsCard::Name() {
     this->name->Update();
     if (this->name->IsDone() == 1) {
@@ -434,6 +444,10 @@ void clRsCard::Name() {
     }
 }
 
+/* While the renew offer runs, follows its cursor and timer; once it
+ * closes: renewed, the print; declined, close, except that a card of an
+ * older version gets its backed-up data (g_playerDataBackup) back and is
+ * printed. */
 void clRsCard::Result() {
     clMnTaskInterface *task = this->list->Find(TASK_RENEW);
     if (task) {
@@ -469,6 +483,8 @@ void clRsCard::Result() {
     }
 }
 
+/* Runs the rewrite of an older card (OldCardRewrite); rewritten, it goes
+ * on as Initial would for a current card (renew or print), else closes. */
 void clRsCard::RewriteOldCard() {
     if (!this->oldCard) {
         this->oldCard = new OldCardRewrite(1);
