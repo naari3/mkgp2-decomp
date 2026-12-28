@@ -5,7 +5,6 @@
 #include "game/types/clNormal3D.h"
 struct CourseSpark {
     unsigned char active;
-    unsigned char pad[3];
     int timer;
     int index;
 };

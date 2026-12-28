@@ -38,7 +38,6 @@ public:
     unsigned char advance;       /* 0x04 step to the next state */
     unsigned char mode;          /* 0x05 GAMEMODE_GP, or GAMEMODE_TA while pad bit 0x400 is held in SELECT (g_gameMode follows it) */
     unsigned char fading;        /* 0x06 */
-    unsigned char pad7;
     int count;                   /* 0x08 sprites still animating */
     int selection;               /* 0x0C cursor: 0..2 */
     int unused10;                /* 0x10: no source names it */
