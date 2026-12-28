@@ -39,153 +39,82 @@ struct KartDriver;
 
 struct DrawEffect;
 
+static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver);
+static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target);
+static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
+void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub);
+
+void NebanebaOilItem_Update(ItemObject *self) {
+    float mtx[4][4];
+    ItemWorkCommon *sub = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        sub->active = 1;
+        self->sprite.InitNonLoop(0x4c); /* it_c_07_neba_oil.dat */
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        sub->u00.matrixEnabled = 1;
+        Item_StartActiveWithPriority(self, 3);
+        /* fallthrough */
+    case ITEM_STATE_ACTIVE:
+        NebanebaOilItem_TickActive(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            NebanebaOilItem_TickHitResolve(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            NebanebaOilItem_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            NebanebaOilItem_TickHitResolve(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            NebanebaOilItem_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            NebanebaOilItem_TickHitResolve(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            NebanebaOilItem_TickHitResolve(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    if (sub->u00.matrixEnabled != 0) {
+        Matrix4_Identity(mtx);
+        Mtx44_Scale_Uniform(self->scale, mtx, mtx);
+        Matrix4_PreMultiplyRotZ(self->rotation.z, mtx, mtx);
+        Matrix4_PreMultiplyRotX(self->rotation.x, mtx, mtx);
+        Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
+        Mtx44_Translate(mtx, mtx, self->position);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, mtx);
+    }
+    if (sub->timers[0] != 0) {
+        sub->timers[0] = sub->timers[0] - 1;
+    }
+    if (sub->timers[1] != 0) {
+        sub->timers[1] = sub->timers[1] - 1;
+    }
+    if (sub->timers[2] != 0) {
+        sub->timers[2] = sub->timers[2] - 1;
+    }
+    if (sub->timers[3] != 0) {
+        sub->timers[3] = sub->timers[3] - 1;
+    }
+}
+
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
-
 static inline void NebanebaOilItem_Fall(float *v, float g) {
     *v = *v + g;
-}
-
-static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
-    int i;
-    DrawEffect *fx;
-
-    for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
-        if (fx != 0) {
-            Vec3_Copy(&fx->pos, &pos);
-            Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-            Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-            Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            fx->variant = 0;
-            fx->work.driver = driver;
-            fx->work.target = 0;
-        }
-    }
-}
-
-/* The same burst, bound to a kart when there is one; only a burst without a
- * kart flies apart. */
-static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
-    int i;
-    DrawEffect *fx;
-
-    for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
-        if (fx != 0) {
-            Vec3_Copy(&fx->pos, &pos);
-            if (target == 0) {
-                Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
-                Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            }
-            fx->variant = 0;
-            fx->work.driver = 0;
-            fx->work.target = target;
-        }
-    }
-}
-
-static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    int code;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-        sub->timers[0] = 0x1e;
-        self->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 3.0f);
-    code = Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f);
-    if (code != 0) {
-        Item_Finish(self);
-    }
-}
-
-static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    int code;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        sub->u14.groundY = 0.0f;
-        sub->u18.tetherScale = self->scale;
-        self->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                       &sub->u14.groundY);
-    if (code != 0) {
-        Item_Finish(self);
-    }
-}
-
-void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
-    float groundY;
-    Vec kartTrans;
-    Vec anchorTrans;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        if (sub->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
-            Vec3_Copy(&sub->vel, &self->velocity);
-            Item_Stop(self);
-        }
-        self->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
-        }
-    }
-    Item_EaseScale(self, 3.0f);
-    switch (self->mode) {
-    case 5:
-        break;
-    case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
-        break;
-    case 9:
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
-        break;
-    case 0:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
-        break;
-    }
-    if (sub->target == 0) {
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
-        }
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
-            self->position.y = self->position.y + (groundY - sub->u14.groundY);
-            sub->u14.groundY = groundY;
-        }
-    } else {
-        NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
-        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&anchorTrans, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
-    }
-    Item_HideInFirstPerson(self, sub->target);
 }
 
 static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub) {
@@ -455,67 +384,144 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-void NebanebaOilItem_Update(ItemObject *self) {
-    float mtx[4][4];
-    ItemWorkCommon *sub = &self->common;
+void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
+    float groundY;
+    Vec kartTrans;
+    Vec anchorTrans;
 
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        sub->active = 1;
-        self->sprite.InitNonLoop(0x4c); /* it_c_07_neba_oil.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        sub->u00.matrixEnabled = 1;
-        Item_StartActiveWithPriority(self, 3);
-        /* fallthrough */
-    case ITEM_STATE_ACTIVE:
-        NebanebaOilItem_TickActive(self, sub);
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            NebanebaOilItem_TickHitResolve(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            NebanebaOilItem_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            NebanebaOilItem_TickHitResolve(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            NebanebaOilItem_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            NebanebaOilItem_TickHitResolve(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            NebanebaOilItem_TickHitResolve(self, sub);
-            break;
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
         }
+        if (sub->target != 0) {
+            Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
+            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
+            Vec3_Copy(&sub->vel, &self->velocity);
+            Item_Stop(self);
+        }
+        self->step++;
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
+    case ITEM_STEP_RUN:
+        break;
     }
-    Item_Move(self);
-    if (sub->u00.matrixEnabled != 0) {
-        Matrix4_Identity(mtx);
-        Mtx44_Scale_Uniform(self->scale, mtx, mtx);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, mtx, mtx);
-        Matrix4_PreMultiplyRotX(self->rotation.x, mtx, mtx);
-        Matrix4_PreMultiplyRotY(self->rotation.y, mtx, mtx);
-        Mtx44_Translate(mtx, mtx, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, mtx);
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
     }
-    if (sub->timers[0] != 0) {
-        sub->timers[0] = sub->timers[0] - 1;
+    Item_EaseScale(self, 3.0f);
+    switch (self->mode) {
+    case 5:
+        break;
+    case 4:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
+        break;
+    case 9:
+        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+        break;
+    case 0:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
+        break;
     }
-    if (sub->timers[1] != 0) {
-        sub->timers[1] = sub->timers[1] - 1;
+    if (sub->target == 0) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
+        }
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0) != 0) {
+            self->position.y = self->position.y + (groundY - sub->u14.groundY);
+            sub->u14.groundY = groundY;
+        }
+    } else {
+        NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&anchorTrans, sub->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
     }
-    if (sub->timers[2] != 0) {
-        sub->timers[2] = sub->timers[2] - 1;
+    Item_HideInFirstPerson(self, sub->target);
+}
+
+static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    int code;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        sub->u14.groundY = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+        break;
+    case ITEM_STEP_RUN:
+        break;
     }
-    if (sub->timers[3] != 0) {
-        sub->timers[3] = sub->timers[3] - 1;
+    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                       &sub->u14.groundY);
+    if (code != 0) {
+        Item_Finish(self);
+    }
+}
+
+static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    int code;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 0x1e;
+        self->step++;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 3.0f);
+    code = Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f);
+    if (code != 0) {
+        Item_Finish(self);
+    }
+}
+
+/* The same burst, bound to a kart when there is one; only a burst without a
+ * kart flies apart. */
+static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
+    int i;
+    DrawEffect *fx;
+
+    for (i = 0; i < 8; i++) {
+        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+        if (fx != 0) {
+            Vec3_Copy(&fx->pos, &pos);
+            if (target == 0) {
+                Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+                Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+                Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            }
+            fx->variant = 0;
+            fx->work.driver = 0;
+            fx->work.target = target;
+        }
+    }
+}
+
+static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
+    int i;
+    DrawEffect *fx;
+
+    for (i = 0; i < 8; i++) {
+        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+        if (fx != 0) {
+            Vec3_Copy(&fx->pos, &pos);
+            Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
+            Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            fx->variant = 0;
+            fx->work.driver = driver;
+            fx->work.target = 0;
+        }
     }
 }

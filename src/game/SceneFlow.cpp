@@ -16,12 +16,10 @@ int g_sceneFlowCleanupTag;
 #include "game/PathManager.h"
 #include "game/SceneFlow.h"
 
-extern "C" int SceneFlow_DefaultGetZero(int unused) {
-    return 0;
-}
-
-void SceneFlow_SetCleanupTag(int tag) {
-    g_sceneFlowCleanupTag = tag;
+/* Set while clCSScenePlayDemo runs its attract race. PathManager then keeps
+ * re-ranking karts that have already reached the goal. */
+extern "C" void SceneFlow_SetPlayDemoActive(unsigned char flag) {
+    g_playDemoActive = flag;
 }
 
 void SceneFlow_InitCleanupList() {
@@ -34,8 +32,10 @@ void SceneFlow_InitCleanupList() {
     last->prev = 0;
 }
 
-/* Set while clCSScenePlayDemo runs its attract race. PathManager then keeps
- * re-ranking karts that have already reached the goal. */
-extern "C" void SceneFlow_SetPlayDemoActive(unsigned char flag) {
-    g_playDemoActive = flag;
+void SceneFlow_SetCleanupTag(int tag) {
+    g_sceneFlowCleanupTag = tag;
+}
+
+extern "C" int SceneFlow_DefaultGetZero(int unused) {
+    return 0;
 }

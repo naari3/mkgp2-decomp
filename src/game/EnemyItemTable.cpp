@@ -170,17 +170,15 @@ EnemyItemReaction g_enemyItemTable[159] = {
     { 1, 300, 60, 0.8f, 0, 3, 13, 29 }
 };
 
-int EnemyItemTable::GetEffectKind(int idx) { return g_enemyItemTable[idx].effectKind; }
-int EnemyItemTable::HasPushBack(int idx) { return g_enemyItemTable[idx].pushBack; }
-int EnemyItemTable::GetDriveType(int idx) { return g_enemyItemTable[idx].driveType; }
-int EnemyItemTable::GetReaction(int idx) { return g_enemyItemTable[idx].reaction; }
-float EnemyItemTable::GetDriveParam(int idx) { return g_enemyItemTable[idx].driveParam; }
-int EnemyItemTable::GetCooldown(int idx) { return g_enemyItemTable[idx].cooldown; }
-int EnemyItemTable::GetPosture(int idx) { return g_enemyItemTable[idx].posture; }
-int EnemyItemTable::GetDuration(int idx) { return g_enemyItemTable[idx].duration; }
-
 #include "game/types/operator_new.h"
 EnemyItemTable *g_enemyItemTableInstance;
+
+EnemyItemTable *EnemyItemTable::Get(void) {
+    if (g_enemyItemTableInstance == 0) {
+        g_enemyItemTableInstance = new EnemyItemTable;
+    }
+    return g_enemyItemTableInstance;
+}
 
 void EnemyItemTable::Release(void) {
     if (g_enemyItemTableInstance != 0) {
@@ -189,10 +187,18 @@ void EnemyItemTable::Release(void) {
     g_enemyItemTableInstance = 0;
 }
 
+int EnemyItemTable::GetDuration(int idx) { return g_enemyItemTable[idx].duration; }
 
-EnemyItemTable *EnemyItemTable::Get(void) {
-    if (g_enemyItemTableInstance == 0) {
-        g_enemyItemTableInstance = new EnemyItemTable;
-    }
-    return g_enemyItemTableInstance;
-}
+int EnemyItemTable::GetPosture(int idx) { return g_enemyItemTable[idx].posture; }
+
+int EnemyItemTable::GetCooldown(int idx) { return g_enemyItemTable[idx].cooldown; }
+
+float EnemyItemTable::GetDriveParam(int idx) { return g_enemyItemTable[idx].driveParam; }
+
+int EnemyItemTable::GetReaction(int idx) { return g_enemyItemTable[idx].reaction; }
+
+int EnemyItemTable::GetDriveType(int idx) { return g_enemyItemTable[idx].driveType; }
+
+int EnemyItemTable::HasPushBack(int idx) { return g_enemyItemTable[idx].pushBack; }
+
+int EnemyItemTable::GetEffectKind(int idx) { return g_enemyItemTable[idx].effectKind; }

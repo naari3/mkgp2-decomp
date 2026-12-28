@@ -31,6 +31,134 @@ struct Vec;
 #include "game/DrawEffectSpriteFx.h"
 #include "game/ItemTicks.h"
 
+void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub);
+void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub);
+
+void Item_Tick_BananaTrain(ItemObject *self) {
+    GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
+    int i;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x95); /* it_k_03_triple_banana.dat */
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+        self->sprite.flags = 4;
+        self->sprite.animated = 0;
+        for (i = 0; i < 3; i++) {
+            sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR, 0xFF);
+            if (sub->items[i] != 0) {
+                sub->items[i]->common.owner = sub->owner;
+                sub->items[i]->common.driver = sub->driver;
+                sub->items[i]->parent = self;
+                sub->items[i]->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
+                sub->items[i]->sprite.flags = 4;
+                sub->items[i]->hitPriority = 3;
+                sub->items[i]->hitState = ITEMHIT_OFF;
+            }
+        }
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            Item_BananaTrain_Held(self, sub);
+            break;
+        case ITEM_STEP_RUN:
+            Item_BananaTrain_Trail(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        break;
+    case ITEM_STATE_DONE:
+        for (i = 0; i < 3; i++) {
+            if (sub->items[i] != 0) {
+                ItemObject_FreeToPool(sub->items[i]);
+            }
+            sub->items[i] = 0;
+        }
+        ItemObject_FreeToPool(self);
+        return;
+    }
+
+    for (i = 0; i < 3; i++) {
+        if (sub->items[i] != 0) {
+            sub->items[i]->sprite.TickAnim();
+        }
+    }
+    if (sub->timers[0] != 0) {
+        sub->timers[0]--;
+    }
+    if (sub->timers[1] != 0) {
+        sub->timers[1]--;
+    }
+    if (sub->timers[2] != 0) {
+        sub->timers[2]--;
+    }
+    if (sub->timers[3] != 0) {
+        sub->timers[3]--;
+    }
+}
+
+void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
+    Mtx44 m;
+    int i;
+
+    switch (self->subStep) {
+    case ITEM_STEP_SETUP:
+        self->sprite.alpha = 0.0f;
+        for (i = 0; i < 3; i++) {
+            if (sub->items[i] != 0) {
+                sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                if (i != 0) {
+                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 1);
+                }
+            }
+        }
+        self->subStep++;
+    case ITEM_STEP_RUN:
+        Item_BuildLocalTransformFromHandJoint(0.0f, 2.9670591f, 1.0f, self, 1);
+        self->sprite.animated = 1;
+        self->sprite.TickAnim();
+        self->sprite.animated = 0;
+        Item_HideInFirstPerson(self, sub->driver);
+        for (i = 0; i < 3; i++) {
+            if (sub->items[i] != 0) {
+                JointByName_GetLocalMatrix4x3(sub->items[i]->sprite.matrix, &self->sprite,
+                                              g_bananaTrainJointNames[i]);
+                Mtx44_GetTranslation_RowMajor(&sub->items[i]->position, sub->items[i]->sprite.matrix);
+                sub->items[i]->sprite.alpha = self->sprite.alpha;
+                sub->items[i]->sprite.animated = self->sprite.animated;
+            }
+        }
+        switch (sub->launch) {
+        case 1:
+            sub->launch = 0;
+            self->rotation.y = Vec3_ToYaw(&sub->launchDir);
+            for (i = 0; i < 3; i++) {
+                if (sub->items[i] != 0) {
+                    sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 0);
+                    sub->items[i]->sprite.alpha = 1.0f;
+                    Mtx_TransposeToMtx44(m, sub->items[i]->sprite.matrix);
+                    sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
+                    sub->items[i]->scale = Mtx44_GetZAxisScale(m);
+                    Item_BendVelocityByGroundProbe(&sub->items[i]->velocity, sub->items[i]->position,
+                                                   self->rotation.y, 5.0f, -0.5235987f);
+                }
+            }
+            Item_NextStep(self);
+            break;
+        case 2:
+            sub->launch = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
+            break;
+        }
+        break;
+    }
+}
+
 static inline void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float len) {
     Vec3_Scale((1.0f / d) * len, out, v);
 }
@@ -204,130 +332,5 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             }
         }
         self->state = ITEM_STATE_DONE;
-    }
-}
-
-void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
-    Mtx44 m;
-    int i;
-
-    switch (self->subStep) {
-    case ITEM_STEP_SETUP:
-        self->sprite.alpha = 0.0f;
-        for (i = 0; i < 3; i++) {
-            if (sub->items[i] != 0) {
-                sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
-                if (i != 0) {
-                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 1);
-                }
-            }
-        }
-        self->subStep++;
-    case ITEM_STEP_RUN:
-        Item_BuildLocalTransformFromHandJoint(0.0f, 2.9670591f, 1.0f, self, 1);
-        self->sprite.animated = 1;
-        self->sprite.TickAnim();
-        self->sprite.animated = 0;
-        Item_HideInFirstPerson(self, sub->driver);
-        for (i = 0; i < 3; i++) {
-            if (sub->items[i] != 0) {
-                JointByName_GetLocalMatrix4x3(sub->items[i]->sprite.matrix, &self->sprite,
-                                              g_bananaTrainJointNames[i]);
-                Mtx44_GetTranslation_RowMajor(&sub->items[i]->position, sub->items[i]->sprite.matrix);
-                sub->items[i]->sprite.alpha = self->sprite.alpha;
-                sub->items[i]->sprite.animated = self->sprite.animated;
-            }
-        }
-        switch (sub->launch) {
-        case 1:
-            sub->launch = 0;
-            self->rotation.y = Vec3_ToYaw(&sub->launchDir);
-            for (i = 0; i < 3; i++) {
-                if (sub->items[i] != 0) {
-                    sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(0);
-                    sub->items[i]->sprite.SetJointVisibilityByName("item_banana_head_joint", JOBJ_HIDDEN, 0);
-                    sub->items[i]->sprite.alpha = 1.0f;
-                    Mtx_TransposeToMtx44(m, sub->items[i]->sprite.matrix);
-                    sub->items[i]->rotation.y = Mtx44_GetYawOfPosZ(m);
-                    sub->items[i]->scale = Mtx44_GetZAxisScale(m);
-                    Item_BendVelocityByGroundProbe(&sub->items[i]->velocity, sub->items[i]->position,
-                                                   self->rotation.y, 5.0f, -0.5235987f);
-                }
-            }
-            Item_NextStep(self);
-            break;
-        case 2:
-            sub->launch = 0;
-            Item_SetState(self, ITEM_STATE_DONE);
-            break;
-        }
-        break;
-    }
-}
-
-void Item_Tick_BananaTrain(ItemObject *self) {
-    GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
-    int i;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x95); /* it_k_03_triple_banana.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
-        self->sprite.flags = 4;
-        self->sprite.animated = 0;
-        for (i = 0; i < 3; i++) {
-            sub->items[i] = ItemObject_SpawnWithAlias(ITEM_BANANA_TRAIN_CAR, 0xFF);
-            if (sub->items[i] != 0) {
-                sub->items[i]->common.owner = sub->owner;
-                sub->items[i]->common.driver = sub->driver;
-                sub->items[i]->parent = self;
-                sub->items[i]->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
-                sub->items[i]->sprite.flags = 4;
-                sub->items[i]->hitPriority = 3;
-                sub->items[i]->hitState = ITEMHIT_OFF;
-            }
-        }
-        Item_SetState(self, ITEM_STATE_ACTIVE);
-        self->subStep = 0;
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            Item_BananaTrain_Held(self, sub);
-            break;
-        case ITEM_STEP_RUN:
-            Item_BananaTrain_Trail(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_REACT:
-        break;
-    case ITEM_STATE_DONE:
-        for (i = 0; i < 3; i++) {
-            if (sub->items[i] != 0) {
-                ItemObject_FreeToPool(sub->items[i]);
-            }
-            sub->items[i] = 0;
-        }
-        ItemObject_FreeToPool(self);
-        return;
-    }
-
-    for (i = 0; i < 3; i++) {
-        if (sub->items[i] != 0) {
-            sub->items[i]->sprite.TickAnim();
-        }
-    }
-    if (sub->timers[0] != 0) {
-        sub->timers[0]--;
-    }
-    if (sub->timers[1] != 0) {
-        sub->timers[1]--;
-    }
-    if (sub->timers[2] != 0) {
-        sub->timers[2]--;
-    }
-    if (sub->timers[3] != 0) {
-        sub->timers[3]--;
     }
 }

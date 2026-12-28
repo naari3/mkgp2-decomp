@@ -45,6 +45,233 @@
  * back; pushed, it circles the pusher. */
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
+static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
+static const Vec sHeldRotation = { 0.785398f, 2.356194f, 0.0f };
+
+static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
+void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+
+void Item_Tick_BossGaraga(ItemObject *self) {
+    ItemWorkCommon *sub = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x6A); /* it_s_05_boss_gyaraga.dat */
+        Item_StartActiveWithPriority(self, 3);
+    case ITEM_STATE_ACTIVE:
+        Item_BossGaraga_HeldThrown(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_BossGaraga_CaptureKart(self, sub);
+            break;
+        case ITEM_REACT_BLOCKED:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_BossGaraga_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_BossGaraga_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_BossGaraga_StickAndFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
+}
+
+void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
+    Vec n;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_NextStep(self);
+    case ITEM_STEP_RUN:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.animated = 1;
+            self->sprite.alpha = 1.0f;
+            self->scale = 0.0f;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 1.6f);
+            Item_HideInFirstPerson(self, sub->driver);
+            switch (sub->launch) {
+            case 1:
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
+                break;
+            case 2:
+                Item_Discard(self, &sub->launch);
+                break;
+            default:
+                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
+                break;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_HitOnWithShadow(self);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+            sub->u14.groundY = self->position.y - sub->u14.groundY;
+            sub->timers[0] = 300;
+            sub->timers[1] = 0;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            break;
+        }
+        Item_AccelForClass(self, 17.0f, 22.0f);
+        RaceVoice_OnItemMove(&self->position);
+        Item_EaseScale(self, 3.0f);
+        switch (ItemCollision_Check(self)) {
+        case ITEMCOLL_HIT:
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
+            ItemHit_Dispatch(self, 0, 0, 0);
+            Item_HitOffKeepTarget(self, &sub->target);
+            Item_React(self, ITEM_REACT_HIT_KART);
+            return;
+        case ITEMCOLL_BLOCKED:
+            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_HitOffKeepTarget(self, &sub->target);
+            Item_PopUp(self, 0.2f);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            Item_React(self, ITEM_REACT_BLOCKED);
+            return;
+        case ITEMCOLL_DEFLECTED:
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
+            break;
+        case ITEMCOLL_HELD:
+            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
+            Item_React(self, ITEM_REACT_TETHER);
+            return;
+        case ITEMCOLL_NO_HIT:
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        }
+        if (sub->timers[1] == 0) {
+            ItemTracker_SetTrackPhase(self, 1);
+        }
+        if (self->hitState == ITEMHIT_HIT) {
+            Item_HitOff(self);
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_KnockUp(self, 0.2f);
+                self->rotation.y = Vec3_ToYaw(&self->velocity);
+                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
+                return;
+            }
+            Item_React(self, ITEM_REACT_PUSHED);
+            return;
+        }
+        if (Item_CheckWallCollision(self, &n, 0)) {
+            Item_BounceOffWall(0.1f, 1.0f, self, n, 0xCB, 2);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
+            Item_HitOffAndReact(self, ITEM_REACT_WALL);
+            return;
+        }
+        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            return;
+        }
+        if (sub->timers[0] == 0) {
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+        }
+        break;
+    }
+}
+
+void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
+    Vec kpos;
+    Vec root;
+    float groundY;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        if (self->mode == ITEM_REACT_TIMEOUT) {
+            self->velocity.y = 0.0f;
+        }
+        if (sub->target) {
+            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
+            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
+            Vec3_Copy(&sub->vel, &self->velocity);
+            Item_Stop(self);
+        }
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (sub->target == 0) {
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            self->velocity.y += -0.1f;
+        }
+        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+            self->position.y = self->position.y + (groundY - sub->u14.groundY);
+            sub->u14.groundY = groundY;
+        }
+    } else {
+        sub->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
+    }
+    switch (self->mode) {
+    case 1:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        break;
+    case 4:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        break;
+    case 7:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
+        break;
+    case 9:
+        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
+        break;
+    }
+    Item_EaseScale(self, 3.0f);
+}
+
 static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
     unsigned char result;
     if ((KART_FLAGS(kart) & ITEMFX_SPIN) == 0) {
@@ -53,35 +280,6 @@ static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
         result = 1;
     }
     return result;
-}
-
-
-static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
-}
-
-static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether)) {
-        Item_Finish(self);
-    }
 }
 
 void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
@@ -216,223 +414,30 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
-    Vec kpos;
-    Vec root;
-    float groundY;
-
+static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
-        if (sub->target) {
-            Mtx44_GetTranslation_RowMajor(&kpos, sub->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
-            Vec3_Copy(&sub->vel, &self->velocity);
-            Item_Stop(self);
-        }
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
-        }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
+        Item_Finish(self);
     }
-    if (sub->target == 0) {
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            self->velocity.y += -0.1f;
-        }
-        if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
-            self->position.y = self->position.y + (groundY - sub->u14.groundY);
-            sub->u14.groundY = groundY;
-        }
-    } else {
-        sub->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&root, sub->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
-    }
-    switch (self->mode) {
-    case 1:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
-        break;
-    case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
-        break;
-    case 7:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
-        break;
-    case 9:
-        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
+}
+
+static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
     }
     Item_EaseScale(self, 3.0f);
-}
-
-static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
-static const Vec sHeldRotation = { 0.785398f, 2.356194f, 0.0f };
-
-void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
-    Vec n;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_NextStep(self);
-    case ITEM_STEP_RUN:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-            self->sprite.animated = 1;
-            self->sprite.alpha = 1.0f;
-            self->scale = 0.0f;
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 1.6f);
-            Item_HideInFirstPerson(self, sub->driver);
-            switch (sub->launch) {
-            case 1:
-                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
-                break;
-            case 2:
-                Item_Discard(self, &sub->launch);
-                break;
-            default:
-                Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xC));
-                break;
-            }
-            break;
-        }
-        break;
-    case 2:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-            sub->u14.groundY = self->position.y - sub->u14.groundY;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            break;
-        }
-        Item_AccelForClass(self, 17.0f, 22.0f);
-        RaceVoice_OnItemMove(&self->position);
-        Item_EaseScale(self, 3.0f);
-        switch (ItemCollision_Check(self)) {
-        case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
-            ItemHit_Dispatch(self, 0, 0, 0);
-            Item_HitOffKeepTarget(self, &sub->target);
-            Item_React(self, ITEM_REACT_HIT_KART);
-            return;
-        case ITEMCOLL_BLOCKED:
-            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_HitOffKeepTarget(self, &sub->target);
-            Item_PopUp(self, 0.2f);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_React(self, ITEM_REACT_BLOCKED);
-            return;
-        case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[1], 5);
-            break;
-        case ITEMCOLL_HELD:
-            Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            Item_React(self, ITEM_REACT_TETHER);
-            return;
-        case ITEMCOLL_NO_HIT:
-            ItemTracker_SetTrackPhase(self, 1);
-            break;
-        }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
-        if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_KnockUp(self, 0.2f);
-                self->rotation.y = Vec3_ToYaw(&self->velocity);
-                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
-            return;
-        }
-        if (Item_CheckWallCollision(self, &n, 0)) {
-            Item_BounceOffWall(0.1f, 1.0f, self, n, 0xCB, 2);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
-            Item_HitOffAndReact(self, ITEM_REACT_WALL);
-            return;
-        }
-        if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY)) {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
-            return;
-        }
-        if (sub->timers[0] == 0) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
-        break;
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
-}
-
-void Item_Tick_BossGaraga(ItemObject *self) {
-    ItemWorkCommon *sub = &self->common;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x6A); /* it_s_05_boss_gyaraga.dat */
-        Item_StartActiveWithPriority(self, 3);
-    case ITEM_STATE_ACTIVE:
-        Item_BossGaraga_HeldThrown(self, sub);
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_BossGaraga_CaptureKart(self, sub);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_BossGaraga_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_BossGaraga_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_BossGaraga_StickAndFade(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
-    }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
 }

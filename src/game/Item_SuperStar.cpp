@@ -29,62 +29,6 @@ float g_superStarRiseAccel = 0.02f;
 float g_superStarFadeHeight = 10.0f;
 float g_superStarOrbitScale = 1.8000001f;
 
-/* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a
- * spark spray around it (Item_Tick_SuperStar). Used (launch 1), it stays at
- * the spot by the kart where it was let go, spins two turns, then rises,
- * dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and easing
- * to g_superStarOrbitScale. The fade test of the rise compares
- * g_superStarFadeHeight with u18.f, which the spin left at 0. launch 2 drops
- * it at once. */
-void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
-    float m[4][4];
-    Vec v;
-    DrawEffect *e;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        sub->u14.height = 0.0f;
-        sub->u18.f = 0.0f;
-        sub->timers[0] = 0;
-        self->step++;
-    case ITEM_STEP_RUN:
-        sub->u18.f += 0.69813156f;
-        if (12.740901f < sub->u18.f) {
-            sub->u18.f = 0.0f;
-            sub->u1C.speed = 0.0f;
-            self->step++;
-        }
-        break;
-    case 2:
-        sub->u1C.speed += g_superStarRiseAccel;
-        sub->u14.height += sub->u1C.speed;
-        if (g_superStarFadeHeight < sub->u18.f) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                Item_Finish(self);
-                return;
-            }
-        }
-        break;
-    }
-    if (sub->timers[0] == 0) {
-        e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
-        if (e) {
-            Vec3_Copy(&e->pos, &self->position);
-            e->work.driver = sub->driver;
-        }
-        sub->timers[0] = 5;
-    }
-    Item_EaseScale(self, g_superStarOrbitScale);
-    if (sub->driver) {
-        Vec3_Copy(&v, &sub->anchor);
-        v.y += sub->u14.height;
-        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
-        Mtx44_TransformVec3(&self->position, m, v);
-        self->rotation.y = BuildOrientationFromYaw(sub->u18.f + (3.141592f + Mtx44_GetYawOfPosZ(m)));
-    }
-}
-
 struct SparkOffsets {
     Vec hand;
     Vec handRot;
@@ -95,6 +39,8 @@ struct SpriteSlot;
 SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
 };
+
+void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 
 static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
     Item_RenderHandheldByCharacter(self, offsets->hand, offsets->handRot, 1, g_superStarHandScale);
@@ -156,4 +102,60 @@ void Item_Tick_SuperStar(ItemObject *self) {
         }
     }
     ItemObject_TickTimers(sub->timers);
+}
+
+/* The super star (ITEM_SUPER_STAR): a microphone held in the hand with a
+ * spark spray around it (Item_Tick_SuperStar). Used (launch 1), it stays at
+ * the spot by the kart where it was let go, spins two turns, then rises,
+ * dropping a spark (Effect_KartOrbitSpark_Update) every 5 frames and easing
+ * to g_superStarOrbitScale. The fade test of the rise compares
+ * g_superStarFadeHeight with u18.f, which the spin left at 0. launch 2 drops
+ * it at once. */
+void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
+    float m[4][4];
+    Vec v;
+    DrawEffect *e;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        sub->u14.height = 0.0f;
+        sub->u18.f = 0.0f;
+        sub->timers[0] = 0;
+        self->step++;
+    case ITEM_STEP_RUN:
+        sub->u18.f += 0.69813156f;
+        if (12.740901f < sub->u18.f) {
+            sub->u18.f = 0.0f;
+            sub->u1C.speed = 0.0f;
+            self->step++;
+        }
+        break;
+    case 2:
+        sub->u1C.speed += g_superStarRiseAccel;
+        sub->u14.height += sub->u1C.speed;
+        if (g_superStarFadeHeight < sub->u18.f) {
+            self->sprite.alpha = self->sprite.alpha - 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                Item_Finish(self);
+                return;
+            }
+        }
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        if (e) {
+            Vec3_Copy(&e->pos, &self->position);
+            e->work.driver = sub->driver;
+        }
+        sub->timers[0] = 5;
+    }
+    Item_EaseScale(self, g_superStarOrbitScale);
+    if (sub->driver) {
+        Vec3_Copy(&v, &sub->anchor);
+        v.y += sub->u14.height;
+        Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());
+        Mtx44_TransformVec3(&self->position, m, v);
+        self->rotation.y = BuildOrientationFromYaw(sub->u18.f + (3.141592f + Mtx44_GetYawOfPosZ(m)));
+    }
 }

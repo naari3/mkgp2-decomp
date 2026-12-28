@@ -59,57 +59,265 @@ static const VecCurve5 sWobbleCurve = {
 };
 static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
 
-void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
-    Vec pos;
-    Vec vel;
-    int i;
-    DrawEffect *e;
-
-    switch (self->kind) {
-    case ITEM_RAI_UN:
-        JointByName_GetWorldPosition(&pos, &self->sprite, "item_raiun_center1_joint");
-        break;
-    case ITEM_YUKI_GUMO:
-        JointByName_GetWorldPosition(&pos, &self->sprite, "item_yukigumo_center1_joint");
-        break;
-    case ITEM_AMA_GUMO:
-        JointByName_GetWorldPosition(&pos, &self->sprite, "item_amagumo_center1_joint");
-        break;
-    }
-    switch (self->kind) {
-    case ITEM_RAI_UN:
-        Vec3_Set(&vel, 0.6f, 0.6f, 0.7f);
-        break;
-    case ITEM_YUKI_GUMO:
-        Vec3_Set(&vel, 1.0f, 1.2f, 1.5f);
-        break;
-    case ITEM_AMA_GUMO:
-        Vec3_Set(&vel, 0.7f, 0.8f, 1.0f);
-        break;
-    }
-    for (i = 0; i < 4; i++) {
-        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
-        if (e) {
-            Vec3_Copy(&e->pos, &pos);
-            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e->work.flags[0] = 1;
-            e->work.flags[1] = 2;
-            e->work.flags[2] = 0;
-            e->work.driver = sub->target;
-            Vec3_Copy(&e->work.offset, &vel);
-            e->work.flags[3] = 1;
-        }
-    }
-    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-}
-
 /* Item_Kumo_FollowKart: held-item tick for the 0x71..0x73 item kinds. Spawns and
  * fades the attached effect, follows the kart toward the camera side, and
  * scales its joints along keyframe curves. */
 
 struct DrawEffect;
+
+void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub);
+static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub);
+static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub);
+void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
+static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub);
+void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
+
+void Item_Tick_Kumo(ItemObject *self) {
+    CloudItemWork *sub = (CloudItemWork *)self->work;
+    Vec jp;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_RAI_UN:
+            self->sprite.InitNonLoop(0x6C); /* it_c_09_thunder_missile.dat */
+            break;
+        case ITEM_YUKI_GUMO:
+            self->sprite.InitNonLoop(0x6D); /* it_c_10_snow_missile.dat */
+            break;
+        case ITEM_AMA_GUMO:
+            self->sprite.InitNonLoop(0x6E); /* it_e_03_rain_missile.dat */
+            break;
+        }
+        self->sprite.flags = 4;
+        Item_StartActiveWithPriority(self, 3);
+    case ITEM_STATE_ACTIVE:
+        Item_Kumo_HeldThrown(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_Kumo_FollowKart(self, sub);
+            break;
+        case ITEM_REACT_BLOCKED:
+            Item_Kumo_Burst(self, sub);
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_Kumo_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_Kumo_Burst(self, sub);
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_Kumo_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            Item_Kumo_Burst(self, sub);
+            Item_Finish(self);
+            break;
+        case ITEM_REACT_FELL:
+            Item_TickFallFade(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_TickFallFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
+    if (sub->fx) {
+        switch (self->kind) {
+        case ITEM_RAI_UN:
+            JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
+            jp.y -= 2.0f;
+            if (self->sprite.animated != 0) {
+                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+            } else {
+                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, 0.0f);
+            }
+            break;
+        case ITEM_YUKI_GUMO:
+            JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
+            jp.y -= 6.0f;
+            if (self->sprite.animated != 0) {
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+            } else {
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
+            }
+            break;
+        case ITEM_AMA_GUMO:
+            JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
+            jp.y -= 5.0f;
+            if (self->sprite.animated != 0) {
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+            } else {
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
+            }
+            break;
+        }
+    }
+    ItemObject_TickTimers(sub->timers);
+}
+
+void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
+    int hit;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_NextStep(self);
+    case ITEM_STEP_RUN:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            Item_StartSpriteAnim(self, 0);
+            Item_BeginFadeIn(self);
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            Item_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
+            Item_HideInFirstPerson(self, sub->driver);
+            switch (sub->launch) {
+            case 1:
+                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->offset);
+                break;
+            case 2:
+                Item_Discard(self, &sub->launch);
+                break;
+            default:
+                Mtx44_GetTranslation_RowMajor(&sub->offset, KartDriver_GetJointByIdx(sub->driver, 0xC));
+                break;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_HitOnWithShadow(self);
+            Item_StartSpriteAnim(self, 1);
+            ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
+            sub->u14.grow = self->position.y - sub->u14.grow;
+            sub->timers[0] = 300;
+            sub->timers[1] = 0;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            if (self->sprite.state == SPRITE_ANIM_DONE) {
+                Item_StartSpriteAnim(self, 2);
+                self->subStep++;
+            }
+            break;
+        case 2:
+            Item_AccelForClass(self, 17.0f, 22.0f);
+            RaceVoice_OnItemMove(&self->position);
+            break;
+        }
+        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
+        Item_EaseScale(self, 3.0f);
+        hit = ItemCollision_Check(self);
+        switch (hit) {
+        case ITEMCOLL_HIT:
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
+                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+            }
+        case ITEMCOLL_HELD:
+            if (hit == ITEMCOLL_HELD) {
+                RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
+            }
+            if (hit == ITEMCOLL_HIT) {
+                ItemHit_Dispatch(self, 0, 0, 0);
+            }
+            Item_HitOffKeepTarget(self, &sub->target);
+            if (hit == ITEMCOLL_HIT) {
+                Item_React(self, ITEM_REACT_HIT_KART);
+            } else if (hit == ITEMCOLL_BLOCKED) {
+                Item_React(self, ITEM_REACT_BLOCKED);
+            } else {
+                Item_React(self, ITEM_REACT_TETHER);
+            }
+            return;
+        case ITEMCOLL_DEFLECTED:
+            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
+            sub->homing = 0;
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
+            Item_FlyFreeFor(self, &sub->timers[1], 5);
+            break;
+        case ITEMCOLL_NO_HIT:
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        }
+        if (sub->timers[1] == 0) {
+            ItemTracker_SetTrackPhase(self, 1);
+        }
+        if (self->hitState == ITEMHIT_HIT) {
+            Item_HitOff(self);
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_Stop(self);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
+                return;
+            }
+            Item_React(self, ITEM_REACT_PUSHED);
+            return;
+        }
+        if (Item_CheckWallCollision(self, 0, 0)) {
+            Item_HitOffAndStop(self);
+            Item_React(self, ITEM_REACT_WALL);
+            return;
+        }
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) && self->subStep == 2) {
+            Item_HitOffAndReact(self, ITEM_REACT_FELL);
+            return;
+        }
+        if (sub->timers[0] == 0 && self->subStep == 2) {
+            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
+        }
+        break;
+    }
+}
+
+static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
+    float gy;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        if (self->mode == ITEM_REACT_TIMEOUT) {
+            self->velocity.y = 0.0f;
+        }
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode != ITEM_REACT_TIMEOUT) {
+        self->velocity.y += -0.1f;
+    }
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        self->position.y = self->position.y + (gy - sub->u14.grow);
+        sub->u14.grow = gy;
+    }
+    Item_EaseScale(self, 3.0f);
+}
 
 static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out) {
     int j;
@@ -127,39 +335,6 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out) {
             float k = (x - c->t[j]) * (1.0f / (c->t[j + 1] - c->t[j]));
             *out = k * (c->v[j + 1] - c->v[j]) + c->v[j];
         }
-    }
-}
-
-static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 2);
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
-        sub->timers[0] = 30;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 3.0f);
-    if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
-}
-
-static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(self, 2);
-        Item_StopNoShadow(self);
-        sub->u14.grow = 0.0f;
-        sub->tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
-        Item_Finish(self);
     }
 }
 
@@ -393,249 +568,81 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 }
 
-static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
-    float gy;
-
+static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        if (self->mode == ITEM_REACT_TIMEOUT) {
-            self->velocity.y = 0.0f;
-        }
+        Item_StartSpriteAnim(self, 2);
+        Item_StopNoShadow(self);
+        sub->u14.grow = 0.0f;
+        sub->tetherScale = self->scale;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
-        }
+    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
+        Item_Finish(self);
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
-    }
-    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.grow);
-        sub->u14.grow = gy;
-    }
-    Item_EaseScale(self, 3.0f);
 }
 
-void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
-    int hit;
-
+static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_NextStep(self);
+        Item_StartSpriteAnim(self, 2);
+        Item_StopNoShadow(self);
+        Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
     case ITEM_STEP_RUN:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-            Item_StartSpriteAnim(self, 0);
-            Item_BeginFadeIn(self);
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            Item_BuildLocalTransformFromHandJoint(0.5f, -0.26179934f, 1.7f, self, 1);
-            Item_HideInFirstPerson(self, sub->driver);
-            switch (sub->launch) {
-            case 1:
-                Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->offset);
-                break;
-            case 2:
-                Item_Discard(self, &sub->launch);
-                break;
-            default:
-                Mtx44_GetTranslation_RowMajor(&sub->offset, KartDriver_GetJointByIdx(sub->driver, 0xC));
-                break;
-            }
-            break;
-        }
         break;
-    case 2:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            Item_HitOnWithShadow(self);
-            Item_StartSpriteAnim(self, 1);
-            ItemObject_GetGroundTypeAt(self->position, &sub->u14.grow, 0);
-            sub->u14.grow = self->position.y - sub->u14.grow;
-            sub->timers[0] = 300;
-            sub->timers[1] = 0;
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            if (self->sprite.state == SPRITE_ANIM_DONE) {
-                Item_StartSpriteAnim(self, 2);
-                self->subStep++;
-            }
-            break;
-        case 2:
-            Item_AccelForClass(self, 17.0f, 22.0f);
-            RaceVoice_OnItemMove(&self->position);
-            break;
-        }
-        Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-        Item_EaseScale(self, 3.0f);
-        hit = ItemCollision_Check(self);
-        switch (hit) {
-        case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
-        case ITEMCOLL_BLOCKED:
-            if (hit == ITEMCOLL_BLOCKED) {
-                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-            }
-        case ITEMCOLL_HELD:
-            if (hit == ITEMCOLL_HELD) {
-                RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
-            }
-            if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, 0, 0);
-            }
-            Item_HitOffKeepTarget(self, &sub->target);
-            if (hit == ITEMCOLL_HIT) {
-                Item_React(self, ITEM_REACT_HIT_KART);
-            } else if (hit == ITEMCOLL_BLOCKED) {
-                Item_React(self, ITEM_REACT_BLOCKED);
-            } else {
-                Item_React(self, ITEM_REACT_TETHER);
-            }
-            return;
-        case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[1], 5);
-            break;
-        case ITEMCOLL_NO_HIT:
-            ItemTracker_SetTrackPhase(self, 1);
-            break;
-        }
-        if (sub->timers[1] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
-        if (self->hitState == ITEMHIT_HIT) {
-            Item_HitOff(self);
-            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
-                Item_Stop(self);
-                Item_React(self, ITEM_REACT_ITEM_HIT);
-                return;
-            }
-            Item_React(self, ITEM_REACT_PUSHED);
-            return;
-        }
-        if (Item_CheckWallCollision(self, 0, 0)) {
-            Item_HitOffAndStop(self);
-            Item_React(self, ITEM_REACT_WALL);
-            return;
-        }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) && self->subStep == 2) {
-            Item_HitOffAndReact(self, ITEM_REACT_FELL);
-            return;
-        }
-        if (sub->timers[0] == 0 && self->subStep == 2) {
-            Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
-        }
-        break;
+    }
+    Item_EaseScale(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
 }
 
-void Item_Tick_Kumo(ItemObject *self) {
-    CloudItemWork *sub = (CloudItemWork *)self->work;
-    Vec jp;
+void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
+    Vec pos;
+    Vec vel;
+    int i;
+    DrawEffect *e;
 
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        switch (self->kind) {
-        case ITEM_RAI_UN:
-            self->sprite.InitNonLoop(0x6C); /* it_c_09_thunder_missile.dat */
-            break;
-        case ITEM_YUKI_GUMO:
-            self->sprite.InitNonLoop(0x6D); /* it_c_10_snow_missile.dat */
-            break;
-        case ITEM_AMA_GUMO:
-            self->sprite.InitNonLoop(0x6E); /* it_e_03_rain_missile.dat */
-            break;
-        }
-        self->sprite.flags = 4;
-        Item_StartActiveWithPriority(self, 3);
-    case ITEM_STATE_ACTIVE:
-        Item_Kumo_HeldThrown(self, sub);
+    switch (self->kind) {
+    case ITEM_RAI_UN:
+        JointByName_GetWorldPosition(&pos, &self->sprite, "item_raiun_center1_joint");
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_Kumo_FollowKart(self, sub);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_Kumo_Burst(self, sub);
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_Kumo_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_Kumo_Burst(self, sub);
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_Kumo_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            Item_Kumo_Burst(self, sub);
-            Item_Finish(self);
-            break;
-        case ITEM_REACT_FELL:
-            Item_TickFallFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_TickFallFade(self, sub);
-            break;
-        }
+    case ITEM_YUKI_GUMO:
+        JointByName_GetWorldPosition(&pos, &self->sprite, "item_yukigumo_center1_joint");
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
+    case ITEM_AMA_GUMO:
+        JointByName_GetWorldPosition(&pos, &self->sprite, "item_amagumo_center1_joint");
+        break;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    self->sprite.TickAnim();
-    if (sub->fx) {
-        switch (self->kind) {
-        case ITEM_RAI_UN:
-            JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
-            jp.y -= 2.0f;
-            if (self->sprite.animated != 0) {
-                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
-            } else {
-                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, 0.0f);
-            }
-            break;
-        case ITEM_YUKI_GUMO:
-            JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
-            jp.y -= 6.0f;
-            if (self->sprite.animated != 0) {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
-            } else {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
-            }
-            break;
-        case ITEM_AMA_GUMO:
-            JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
-            jp.y -= 5.0f;
-            if (self->sprite.animated != 0) {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
-            } else {
-                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
-            }
-            break;
+    switch (self->kind) {
+    case ITEM_RAI_UN:
+        Vec3_Set(&vel, 0.6f, 0.6f, 0.7f);
+        break;
+    case ITEM_YUKI_GUMO:
+        Vec3_Set(&vel, 1.0f, 1.2f, 1.5f);
+        break;
+    case ITEM_AMA_GUMO:
+        Vec3_Set(&vel, 0.7f, 0.8f, 1.0f);
+        break;
+    }
+    for (i = 0; i < 4; i++) {
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
+        if (e) {
+            Vec3_Copy(&e->pos, &pos);
+            Vec3_Set(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->work.flags[0] = 1;
+            e->work.flags[1] = 2;
+            e->work.flags[2] = 0;
+            e->work.driver = sub->target;
+            Vec3_Copy(&e->work.offset, &vel);
+            e->work.flags[3] = 1;
         }
     }
-    ItemObject_TickTimers(sub->timers);
+    SoundMgr_PlaySE_Positional(0x87, self->position, 0);
 }

@@ -42,230 +42,125 @@ union TornadoFlightWork {
 
 #define TORNADO_WORK(item) ((TornadoFlightWork *)(void *)&(item)->common)
 
-/* HoldTick addresses the five joint names relative to the start of this pool. */
+void Tornado_HomingChildTick(ItemObject *self);
+static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub);
+static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub);
+void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work);
+void Tornado_FlightTick(ItemObject *self);
 
-static inline void Tornado_SetBusPosition(float *v, float x, float y, float z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-}
-
-void Tornado_HomingChildTick(ItemObject *self) {
-    Vec kartPos;
-    Vec prev;
-    Vec moved;
-    Vec toTarget;
-    Vec sum;
-    ItemEffectBus *ctrl;
-    TornadoFlightWork *work = TORNADO_WORK(self);
+/* The three funnel sprites orbit the hand joint until the item is launched. */
+void TornadoItem_HoldTick(ItemObject *self) {
+    float handMtx[4][4];
+    float m[4][4];
+    TornadoFlightWork *sub = TORNADO_WORK(self);
+    int i;
+    ItemObject *shot;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        Mtx44_GetTranslation_RowMajor(&kartPos, self->common.driver->GetKartRootMtx());
-        Vec3_Subtract_DestFirst(&self->common.anchor, &kartPos, &work->tornado.children[0]->position);
-        Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
-        work->tornado.finished = 0;
-        self->state = self->state + 1;
+        for (i = 0; i < 3; i++) {
+            sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            if (sub->tornado.children[i] != 0) {
+                sub->tornado.children[i]->sprite.InitNonLoop(0x4f); /* tornado_item.dat */
+                sub->tornado.children[i]->sprite.flags = 4;
+                sub->tornado.children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                switch (i) {
+                case 0:
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
+                                                                              0);
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
+                                                                              1);
+                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
+                                                                              1);
+                    break;
+                case 1:
+                    /* the target really addresses slot 0 here and slot 1 in case 2 */
+                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
+                                                                              1);
+                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
+                                                                              0);
+                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
+                                                                              1);
+                    break;
+                case 2:
+                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
+                                                                              1);
+                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
+                                                                              1);
+                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
+                                                                              0);
+                    break;
+                }
+                TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = 0.0f;
+            }
+        }
+        self->sprite.alpha = 0.0f;
+        self->state = ITEM_STATE_ACTIVE;
         break;
     case ITEM_STATE_ACTIVE:
         break;
     }
-    ctrl = self->common.driver->itemBus;
-    if ((ctrl->mask & ITEMFX_ITEM_HIT) == 0) {
-        work->tornado.finished = 1;
+
+    if (Kart_IsFirstPersonViewer(sub->common.driver) != 0) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
     }
-    Vec3_Copy(&prev, &self->common.anchor);
-    if (Item_AdvanceTrackedHomingState(work->tornado.children[0], &self->common.anchor, 1.0f) != 0) {
-        work->tornado.finished = 1;
-    }
-    Vec3_Subtract_DestFirst(&moved, &self->common.anchor, &prev);
-    Vec3_Subtract_DestFirst(&toTarget, &work->tornado.children[0]->position,
-                            &work->tornado.previousTargetPosition);
-    Vec3_Add_DestFirst(&sum, &moved, &toTarget);
-    Tornado_SetBusPosition(ctrl->position, sum.x, sum.y, sum.z);
-    Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
-    if (work->tornado.finished != 0) {
+
+    if (sub->common.launch != 0) {
+        if (sub->common.launch == 1) {
+            shot = ItemObject_AllocFromPool(Tornado_FlightTick);
+            if (shot != 0) {
+                shot->common.aliased = sub->common.aliased;
+                shot->common.aliasKind = sub->common.aliasKind;
+                Mtx44_GetTranslation_RowMajor(&shot->position,
+                                              KartDriver_GetJointByIdx(sub->common.driver, 12));
+                Vec3_Copy(&shot->common.dir, &sub->common.dir);
+                shot->common.owner = sub->common.owner;
+                shot->common.driver = sub->common.driver;
+                Item_InitLaunchFromKart(1.0f, 0.0f, shot, &sub->common.anchor);
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            ItemObject_FreeToPool(sub->tornado.children[i]);
+            sub->tornado.children[i] = 0;
+        }
+        ItemObject_DecrementCategoryBudget(self);
         ItemObject_FreeToPool(self);
+        return;
     }
-}
 
-static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_Stop(self);
-        sub->common.u14.tether = 0.0f;
-        sub->tornado.scaleStep = self->scale;
-        self->step = self->step + 1;
-        /* fall through */
-    case ITEM_STEP_RUN:
-        if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) !=
-            0) {
-            self->sprite.alpha = 0.0f;
-            sub->common.timers[0] = 0x78;
-            self->step = self->step + 1;
+    Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, 12));
+    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
+    Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
+    i = 0;
+    for (; i < 3; i++) {
+        if (sub->tornado.children[i] == 0) {
+            continue;
         }
-        break;
-    case 2:
-        if (sub->common.timers[0] == 0) {
-            Item_SetState(self, ITEM_STATE_DONE);
-        }
-        break;
-    }
-}
-
-static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        sub->tornado.scaleStep = 0.2f;
-        self->step = self->step + 1;
-        /* fall through */
-    case ITEM_STEP_RUN:
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.alpha = 0.0f;
-            sub->common.timers[0] = 0x78;
-            self->step = self->step + 1;
-            break;
-        }
-        Vec3_Scale(0.9f, &self->velocity, &self->velocity);
-        if (Item_AdvanceFallingDrop(self, 0.0f, 0, 0) != 0) {
-            self->velocity.y += -0.6f;
-        } else {
-            self->velocity.y = 0.0f;
-        }
-        sub->tornado.scaleStep *= 0.8f;
-        sub->tornado.widthScale = sub->tornado.widthScale + sub->tornado.scaleStep;
-        break;
-    case 2:
-        if (sub->common.timers[0] == 0) {
-            Item_SetState(self, ITEM_STATE_DONE);
-        }
-        break;
-    }
-}
-
-void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
-    int landed;
-    float groundY;
-    ItemObject *child;
-
-    switch (self->step) {
-    case 0:
-        self->step = (unsigned char)self->step + 1;
-        self->subStep = 0;
-        /* fall through */
-    case 1:
-        switch (self->subStep) {
+        switch (i) {
         case 0:
-            ItemTracker_AcquireLock(self);
-            ItemTracker_SetTrackPhase(self, 1);
-            self->hitState = ITEMHIT_ACTIVE;
-            work->timers[0] = 300;
-            work->timers[1] = 0;
-            work->timers[2] = 0;
-            self->sprite.alpha = 0.0f;
-            self->scale = 0.1f;
-            self->subStep = self->subStep + 1;
-            /* fall through */
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+                (-0.069813155f) + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
+            break;
         case 1:
-            self->velocity.y += (-0.6f);
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+                0.13962631f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         case 2:
-            Item_EaseScale(self, 1.0f);
-            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-            RaceVoice_OnItemMove(&self->position);
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+                0.20943946f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         }
-        self->sprite.alpha += 0.1f;
-        if (1.0f < self->sprite.alpha) {
-            self->sprite.alpha = 1.0f;
-        }
-        switch (ItemCollision_Check(self)) {
-        case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), 0);
-            ItemHit_Dispatch(self, 0, 0, 0);
-            child = ItemObject_AllocFromPool(Tornado_HomingChildTick);
-            if (child != 0) {
-                TORNADO_WORK(child)->tornado.children[0] = self;
-                child->common.driver = ItemTracker_GetTargetKart(self);
-            }
-            ItemTracker_SetTrackPhase(self, 1);
-            break;
-        case ITEMCOLL_DEFLECTED:
-            RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
-                                            self->velocity);
-            ItemTracker_SetTrackPhase(self, 0);
-            work->timers[2] = 5;
-            break;
-        case 4:
-            RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
-            work->target = ItemTracker_GetTargetKart(self);
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 3;
-            return;
-        case 2:
-            RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
-            /* fall through */
-        case 5:
-            ItemTracker_SetTrackPhase(self, 1);
-            break;
-        }
-        if (work->timers[2] == 0) {
-            ItemTracker_SetTrackPhase(self, 1);
-        }
-        if (self->hitState == ITEMHIT_HIT) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 4;
-            return;
-        }
-        if (Item_CheckWallCollision(self, 0, 0) != 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 7;
-            return;
-        }
-        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY) != 0) {
-            if (landed != 0 || self->subStep == 2) {
-                self->position.y = groundY;
-                self->velocity.y = 0.0f;
-                if (work->timers[1] == 0) {
-                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
-                    DrawEffect_ItemHitFx_Spawn(self->position, self);
-                    work->timers[1] = 3;
-                }
-                if (self->subStep == 1) {
-                    self->subStep = 2;
-                }
-            }
-        } else {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 9;
-            return;
-        }
-        if (work->timers[0] == 0) {
-            ItemTracker_ReleaseLock(self);
-            self->hitState = ITEMHIT_OFF;
-            self->state = ITEM_STATE_REACT;
-            self->step = ITEM_STEP_SETUP;
-            self->mode = 5;
-        }
-        break;
+        Matrix4_Identity(m);
+        Matrix4_PreMultiplyRotY(TORNADO_WORK(sub->tornado.children[i])->common.u14.angle, m, m);
+        Matrix4_Multiply(m, m, handMtx);
+        Mtx_TransposeFromMtx44(sub->tornado.children[i]->sprite.matrix, m);
+        Mtx44_GetTranslation_ColMajor(&sub->tornado.children[i]->position, m);
+        sub->tornado.children[i]->scale = self->scale;
+        sub->tornado.children[i]->sprite.alpha = self->sprite.alpha;
+        sub->tornado.children[i]->sprite.animated = self->sprite.animated;
+        sub->tornado.children[i]->sprite.TickAnim();
     }
 }
 
@@ -421,119 +316,228 @@ void Tornado_FlightTick(ItemObject *self) {
     }
 }
 
-/* The three funnel sprites orbit the hand joint until the item is launched. */
+void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
+    int landed;
+    float groundY;
+    ItemObject *child;
 
-void TornadoItem_HoldTick(ItemObject *self) {
-    float handMtx[4][4];
-    float m[4][4];
-    TornadoFlightWork *sub = TORNADO_WORK(self);
-    int i;
-    ItemObject *shot;
+    switch (self->step) {
+    case 0:
+        self->step = (unsigned char)self->step + 1;
+        self->subStep = 0;
+        /* fall through */
+    case 1:
+        switch (self->subStep) {
+        case 0:
+            ItemTracker_AcquireLock(self);
+            ItemTracker_SetTrackPhase(self, 1);
+            self->hitState = ITEMHIT_ACTIVE;
+            work->timers[0] = 300;
+            work->timers[1] = 0;
+            work->timers[2] = 0;
+            self->sprite.alpha = 0.0f;
+            self->scale = 0.1f;
+            self->subStep = self->subStep + 1;
+            /* fall through */
+        case 1:
+            self->velocity.y += (-0.6f);
+            break;
+        case 2:
+            Item_EaseScale(self, 1.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            RaceVoice_OnItemMove(&self->position);
+            break;
+        }
+        self->sprite.alpha += 0.1f;
+        if (1.0f < self->sprite.alpha) {
+            self->sprite.alpha = 1.0f;
+        }
+        switch (ItemCollision_Check(self)) {
+        case ITEMCOLL_HIT:
+            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
+            ItemHit_Dispatch(self, 0, 0, 0);
+            child = ItemObject_AllocFromPool(Tornado_HomingChildTick);
+            if (child != 0) {
+                TORNADO_WORK(child)->tornado.children[0] = self;
+                child->common.driver = ItemTracker_GetTargetKart(self);
+            }
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        case ITEMCOLL_DEFLECTED:
+            RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
+            ItemTracker_SetTrackPhase(self, 0);
+            work->timers[2] = 5;
+            break;
+        case 4:
+            RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
+            work->target = ItemTracker_GetTargetKart(self);
+            ItemTracker_ReleaseLock(self);
+            self->hitState = ITEMHIT_OFF;
+            self->state = ITEM_STATE_REACT;
+            self->step = ITEM_STEP_SETUP;
+            self->mode = 3;
+            return;
+        case 2:
+            RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
+            /* fall through */
+        case 5:
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        }
+        if (work->timers[2] == 0) {
+            ItemTracker_SetTrackPhase(self, 1);
+        }
+        if (self->hitState == ITEMHIT_HIT) {
+            ItemTracker_ReleaseLock(self);
+            self->hitState = ITEMHIT_OFF;
+            self->state = ITEM_STATE_REACT;
+            self->step = ITEM_STEP_SETUP;
+            self->mode = 4;
+            return;
+        }
+        if (Item_CheckWallCollision(self, 0, 0) != 0) {
+            ItemTracker_ReleaseLock(self);
+            self->hitState = ITEMHIT_OFF;
+            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            self->state = ITEM_STATE_REACT;
+            self->step = ITEM_STEP_SETUP;
+            self->mode = 7;
+            return;
+        }
+        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY) != 0) {
+            if (landed != 0 || self->subStep == 2) {
+                self->position.y = groundY;
+                self->velocity.y = 0.0f;
+                if (work->timers[1] == 0) {
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 3);
+                    DrawEffect_ItemHitFx_Spawn(self->position, self);
+                    work->timers[1] = 3;
+                }
+                if (self->subStep == 1) {
+                    self->subStep = 2;
+                }
+            }
+        } else {
+            ItemTracker_ReleaseLock(self);
+            self->hitState = ITEMHIT_OFF;
+            Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+            self->state = ITEM_STATE_REACT;
+            self->step = ITEM_STEP_SETUP;
+            self->mode = 9;
+            return;
+        }
+        if (work->timers[0] == 0) {
+            ItemTracker_ReleaseLock(self);
+            self->hitState = ITEMHIT_OFF;
+            self->state = ITEM_STATE_REACT;
+            self->step = ITEM_STEP_SETUP;
+            self->mode = 5;
+        }
+        break;
+    }
+}
+
+static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        sub->tornado.scaleStep = 0.2f;
+        self->step = self->step + 1;
+        /* fall through */
+    case ITEM_STEP_RUN:
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.alpha = 0.0f;
+            sub->common.timers[0] = 0x78;
+            self->step = self->step + 1;
+            break;
+        }
+        Vec3_Scale(0.9f, &self->velocity, &self->velocity);
+        if (Item_AdvanceFallingDrop(self, 0.0f, 0, 0) != 0) {
+            self->velocity.y += -0.6f;
+        } else {
+            self->velocity.y = 0.0f;
+        }
+        sub->tornado.scaleStep *= 0.8f;
+        sub->tornado.widthScale = sub->tornado.widthScale + sub->tornado.scaleStep;
+        break;
+    case 2:
+        if (sub->common.timers[0] == 0) {
+            Item_SetState(self, ITEM_STATE_DONE);
+        }
+        break;
+    }
+}
+
+static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_Stop(self);
+        sub->common.u14.tether = 0.0f;
+        sub->tornado.scaleStep = self->scale;
+        self->step = self->step + 1;
+        /* fall through */
+    case ITEM_STEP_RUN:
+        if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) !=
+            0) {
+            self->sprite.alpha = 0.0f;
+            sub->common.timers[0] = 0x78;
+            self->step = self->step + 1;
+        }
+        break;
+    case 2:
+        if (sub->common.timers[0] == 0) {
+            Item_SetState(self, ITEM_STATE_DONE);
+        }
+        break;
+    }
+}
+
+/* HoldTick addresses the five joint names relative to the start of this pool. */
+static inline void Tornado_SetBusPosition(float *v, float x, float y, float z) {
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+
+void Tornado_HomingChildTick(ItemObject *self) {
+    Vec kartPos;
+    Vec prev;
+    Vec moved;
+    Vec toTarget;
+    Vec sum;
+    ItemEffectBus *ctrl;
+    TornadoFlightWork *work = TORNADO_WORK(self);
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        for (i = 0; i < 3; i++) {
-            sub->tornado.children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
-            if (sub->tornado.children[i] != 0) {
-                sub->tornado.children[i]->sprite.InitNonLoop(0x4f); /* tornado_item.dat */
-                sub->tornado.children[i]->sprite.flags = 4;
-                sub->tornado.children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
-                switch (i) {
-                case 0:
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
-                                                                              0);
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
-                                                                              1);
-                    sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
-                                                                              1);
-                    break;
-                case 1:
-                    /* the target really addresses slot 0 here and slot 1 in case 2 */
-                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
-                                                                              1);
-                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
-                                                                              0);
-                    sub->tornado.children[0]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
-                                                                              1);
-                    break;
-                case 2:
-                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,
-                                                                              1);
-                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_trunado_item2_joint", JOBJ_HIDDEN,
-                                                                              1);
-                    sub->tornado.children[1]->sprite.SetJointVisibilityByName("tornado_item_tornado_item3_joint", JOBJ_HIDDEN,
-                                                                              0);
-                    break;
-                }
-                TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = 0.0f;
-            }
-        }
-        self->sprite.alpha = 0.0f;
-        self->state = ITEM_STATE_ACTIVE;
+        Mtx44_GetTranslation_RowMajor(&kartPos, self->common.driver->GetKartRootMtx());
+        Vec3_Subtract_DestFirst(&self->common.anchor, &kartPos, &work->tornado.children[0]->position);
+        Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
+        work->tornado.finished = 0;
+        self->state = self->state + 1;
         break;
     case ITEM_STATE_ACTIVE:
         break;
     }
-
-    if (Kart_IsFirstPersonViewer(sub->common.driver) != 0) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
+    ctrl = self->common.driver->itemBus;
+    if ((ctrl->mask & ITEMFX_ITEM_HIT) == 0) {
+        work->tornado.finished = 1;
     }
-
-    if (sub->common.launch != 0) {
-        if (sub->common.launch == 1) {
-            shot = ItemObject_AllocFromPool(Tornado_FlightTick);
-            if (shot != 0) {
-                shot->common.aliased = sub->common.aliased;
-                shot->common.aliasKind = sub->common.aliasKind;
-                Mtx44_GetTranslation_RowMajor(&shot->position,
-                                              KartDriver_GetJointByIdx(sub->common.driver, 12));
-                Vec3_Copy(&shot->common.dir, &sub->common.dir);
-                shot->common.owner = sub->common.owner;
-                shot->common.driver = sub->common.driver;
-                Item_InitLaunchFromKart(1.0f, 0.0f, shot, &sub->common.anchor);
-            }
-        }
-        for (i = 0; i < 3; i++) {
-            ItemObject_FreeToPool(sub->tornado.children[i]);
-            sub->tornado.children[i] = 0;
-        }
-        ItemObject_DecrementCategoryBudget(self);
+    Vec3_Copy(&prev, &self->common.anchor);
+    if (Item_AdvanceTrackedHomingState(work->tornado.children[0], &self->common.anchor, 1.0f) != 0) {
+        work->tornado.finished = 1;
+    }
+    Vec3_Subtract_DestFirst(&moved, &self->common.anchor, &prev);
+    Vec3_Subtract_DestFirst(&toTarget, &work->tornado.children[0]->position,
+                            &work->tornado.previousTargetPosition);
+    Vec3_Add_DestFirst(&sum, &moved, &toTarget);
+    Tornado_SetBusPosition(ctrl->position, sum.x, sum.y, sum.z);
+    Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
+    if (work->tornado.finished != 0) {
         ItemObject_FreeToPool(self);
-        return;
-    }
-
-    Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, 12));
-    Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
-    Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
-    i = 0;
-    for (; i < 3; i++) {
-        if (sub->tornado.children[i] == 0) {
-            continue;
-        }
-        switch (i) {
-        case 0:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
-                (-0.069813155f) + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
-            break;
-        case 1:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
-                0.13962631f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
-            break;
-        case 2:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
-                0.20943946f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
-            break;
-        }
-        Matrix4_Identity(m);
-        Matrix4_PreMultiplyRotY(TORNADO_WORK(sub->tornado.children[i])->common.u14.angle, m, m);
-        Matrix4_Multiply(m, m, handMtx);
-        Mtx_TransposeFromMtx44(sub->tornado.children[i]->sprite.matrix, m);
-        Mtx44_GetTranslation_ColMajor(&sub->tornado.children[i]->position, m);
-        sub->tornado.children[i]->scale = self->scale;
-        sub->tornado.children[i]->sprite.alpha = self->sprite.alpha;
-        sub->tornado.children[i]->sprite.animated = self->sprite.animated;
-        sub->tornado.children[i]->sprite.TickAnim();
     }
 }

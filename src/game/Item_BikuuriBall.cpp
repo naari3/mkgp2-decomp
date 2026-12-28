@@ -23,38 +23,72 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* The bikuuri ball (ITEM_BIKUURI_BALL, it_t_03_surprise_ball.dat), the
- * surprise ball. Held until used, then tossed and falling for up to 60
- * frames, steering by Item_HomingScanAndSteer (Item_BikuuriBall_HeldThrown).
- * Whatever it meets (a kart, an item, a wall, the ground) or the end of its
- * time make it burst into its cloud (ITEM_BIKUURI_BALL_HIT,
- * Item_Tick_BikuuriBallBurst in Item_Explosion.cpp); a kart that holds it
- * off sends it back; pushed, it circles the pusher. */
-static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
+static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
+void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+
+/* The ball bursts: its cloud takes over the alias, place and owner, and
+ * the ball is done. */
+static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
+    ItemObject *o;
+
+    o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);
+    if (o) {
+        *(unsigned char *)&o->common.aliased =
+            sub->aliased; /* stored as a plain byte: the target reloads after it */
+        o->common.aliasKind = sub->aliasKind;
+        Vec3_Copy(&o->position, &self->position);
+        o->common.owner = sub->owner;
+        o->common.driver = sub->driver;
     }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_Finish(self);
 }
 
-static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
+void Item_Tick_BikuuriBall(ItemObject *self) {
+    int i;
+    ItemWorkCommon *sub = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x74); /* it_t_03_surprise_ball.dat */
+        Item_StartSpriteAnim(self, 3);
+        Item_StartActiveWithPriority(self, 3);
+    case ITEM_STATE_ACTIVE:
+        Item_BikuuriBall_HeldThrown(self, sub);
         break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            BikuuriBall_Burst(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Item_BikuuriBall_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            BikuuriBall_Burst(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_BikuuriBall_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_WALL:
+            BikuuriBall_Burst(self, sub);
+            break;
+        case ITEM_REACT_LANDED:
+            BikuuriBall_Burst(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            BikuuriBall_Burst(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether)) {
-        Item_Finish(self);
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&sub->timers[i]);
     }
 }
 
@@ -163,67 +197,37 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-/* The ball bursts: its cloud takes over the alias, place and owner, and
- * the ball is done. */
-static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub) {
-    ItemObject *o;
-
-    o = ItemObject_SpawnWithAlias(ITEM_BIKUURI_BALL_HIT, 0xFF);
-    if (o) {
-        *(unsigned char *)&o->common.aliased =
-            sub->aliased; /* stored as a plain byte: the target reloads after it */
-        o->common.aliasKind = sub->aliasKind;
-        Vec3_Copy(&o->position, &self->position);
-        o->common.owner = sub->owner;
-        o->common.driver = sub->driver;
+static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
     }
-    Item_Finish(self);
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
+        Item_Finish(self);
+    }
 }
 
-void Item_Tick_BikuuriBall(ItemObject *self) {
-    int i;
-    ItemWorkCommon *sub = &self->common;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x74); /* it_t_03_surprise_ball.dat */
-        Item_StartSpriteAnim(self, 3);
-        Item_StartActiveWithPriority(self, 3);
-    case ITEM_STATE_ACTIVE:
-        Item_BikuuriBall_HeldThrown(self, sub);
+/* The bikuuri ball (ITEM_BIKUURI_BALL, it_t_03_surprise_ball.dat), the
+ * surprise ball. Held until used, then tossed and falling for up to 60
+ * frames, steering by Item_HomingScanAndSteer (Item_BikuuriBall_HeldThrown).
+ * Whatever it meets (a kart, an item, a wall, the ground) or the end of its
+ * time make it burst into its cloud (ITEM_BIKUURI_BALL_HIT,
+ * Item_Tick_BikuuriBallBurst in Item_Explosion.cpp); a kart that holds it
+ * off sends it back; pushed, it circles the pusher. */
+static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            BikuuriBall_Burst(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Item_BikuuriBall_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            BikuuriBall_Burst(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_BikuuriBall_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_WALL:
-            BikuuriBall_Burst(self, sub);
-            break;
-        case ITEM_REACT_LANDED:
-            BikuuriBall_Burst(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            BikuuriBall_Burst(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&sub->timers[i]);
+    Item_EaseScale(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
     }
 }

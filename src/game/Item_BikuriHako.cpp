@@ -30,32 +30,112 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 
-/* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
- * held in the hand, then thrown or dropped. It hovers 8 units above the
- * ground, bobbing. A kart that runs into it is hit and gets the surprise:
- * the rising text and screen burst when that kart draws effects, else the
- * box's shards. A blocking kart or an item shatters it; pushed, it circles
- * the kart that pushed it and goes; it also goes when the hit registry
- * drops it. */
-static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
-    Item_EaseScale(self, 1.0f);
-    self->sprite.alpha = self->sprite.alpha - 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        Item_Finish(self);
+static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub);
+static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub);
+void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
+static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub);
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub);
+
+void Item_Tick_BikuriHako(ItemObject *self) {
+    BobItemWork *sub = (BobItemWork *)self->work;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x90); /* it_w_04_bikkuri.dat */
+        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
+        self->sprite.SetScale(-1.0f);
+        self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);
+        Item_StartActiveWithPriority(self, 2);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            switch (self->subStep) {
+            case ITEM_STEP_SETUP:
+                Item_ShowFadingIn(self);
+                self->subStep++;
+            case ITEM_STEP_RUN:
+                Item_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
+                Item_HideInFirstPerson(self, sub->driver);
+                switch (sub->launch) {
+                case 1:
+                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
+                    break;
+                case 2:
+                    Item_Discard(self, &sub->launch);
+                    break;
+                }
+                break;
+            }
+            break;
+        case ITEM_STEP_RUN:
+            Item_BikuriHako_Fly(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_BikuriHako_HitKart(self, sub);
+            break;
+        case ITEM_REACT_BLOCKED:
+            Item_BikuriHako_Shatter(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Item_BikuriHako_Shatter(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Item_BikuriHako_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Item_BikuriHako_Fade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
 }
 
-static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
+static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
+    DrawEffect *e;
+
+    e = DrawEffect_SpawnDirect(DebrisArray_Update);
+    Vec3_Copy(&e->pos, &self->position);
+    Vec3_Copy(&e->vel, &self->velocity);
+    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
+    Item_Finish(self);
+}
+
+static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
+    Mtx44 m;
+    Mtx44 inv;
+    DrawEffect *e;
+
+    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
+        Mtx44_Inverse_GaussJordan(inv, m);
+        Mtx44_TransformVec3(&sub->anchor, inv, self->position);
+        sub->phase = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        ItemHit_Dispatch(self, 0, &self->position, sub->target);
+        if (sub->target->effectsEnabled != 0) {
+            e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
+            Vec3_Copy(&e->pos, &self->position);
+        } else {
+            e = DrawEffect_SpawnDirect(DebrisArray_Update);
+            Vec3_Copy(&e->pos, &self->position);
+            Vec3_Copy(&e->vel, &self->velocity);
+        }
+        SoundMgr_PlaySE_Positional(0xCE, self->position, 0);
         Item_Finish(self);
+        break;
     }
 }
 
@@ -152,105 +232,31 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     }
 }
 
-static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
-    Mtx44 m;
-    Mtx44 inv;
-    DrawEffect *e;
-
-    Mtx_TransposeToMtx44(m, sub->target->GetKartRootMtx());
+static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Mtx44_Inverse_GaussJordan(inv, m);
-        Mtx44_TransformVec3(&sub->anchor, inv, self->position);
-        sub->phase = 0.0f;
+        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
         self->step++;
     case ITEM_STEP_RUN:
-        ItemHit_Dispatch(self, 0, &self->position, sub->target);
-        if (sub->target->effectsEnabled != 0) {
-            e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
-            Vec3_Copy(&e->pos, &self->position);
-        } else {
-            e = DrawEffect_SpawnDirect(DebrisArray_Update);
-            Vec3_Copy(&e->pos, &self->position);
-            Vec3_Copy(&e->vel, &self->velocity);
-        }
-        SoundMgr_PlaySE_Positional(0xCE, self->position, 0);
+        break;
+    }
+    Item_EaseScale(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         Item_Finish(self);
-        break;
     }
 }
 
-static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
-    DrawEffect *e;
-
-    e = DrawEffect_SpawnDirect(DebrisArray_Update);
-    Vec3_Copy(&e->pos, &self->position);
-    Vec3_Copy(&e->vel, &self->velocity);
-    SoundMgr_PlaySE_Positional(0xBB, self->position, 0);
-    Item_Finish(self);
-}
-
-void Item_Tick_BikuriHako(ItemObject *self) {
-    BobItemWork *sub = (BobItemWork *)self->work;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x90); /* it_w_04_bikkuri.dat */
-        self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
-        self->sprite.SetScale(-1.0f);
-        self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);
-        Item_StartActiveWithPriority(self, 2);
-        self->subStep = 0;
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                Item_ShowFadingIn(self);
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                Item_BuildLocalTransformFromHandJoint(8.0f, 0.0f, 0.5f, self, 1);
-                Item_HideInFirstPerson(self, sub->driver);
-                switch (sub->launch) {
-                case 1:
-                    Item_Throw(self, &sub->launch, 1.0f, 0.0f, 0);
-                    break;
-                case 2:
-                    Item_Discard(self, &sub->launch);
-                    break;
-                }
-                break;
-            }
-            break;
-        case ITEM_STEP_RUN:
-            Item_BikuriHako_Fly(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_BikuriHako_HitKart(self, sub);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Item_BikuriHako_Shatter(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Item_BikuriHako_Shatter(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Item_BikuriHako_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Item_BikuriHako_Fade(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
+/* The bikuri hako (ITEM_BIKURI_HAKO, it_w_04_bikkuri.dat): a surprise box
+ * held in the hand, then thrown or dropped. It hovers 8 units above the
+ * ground, bobbing. A kart that runs into it is hit and gets the surprise:
+ * the rising text and screen burst when that kart draws effects, else the
+ * box's shards. A blocking kart or an item shatters it; pushed, it circles
+ * the kart that pushed it and goes; it also goes when the hit registry
+ * drops it. */
+static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
+    Item_EaseScale(self, 1.0f);
+    self->sprite.alpha = self->sprite.alpha - 0.1f;
+    if (self->sprite.alpha < 0.0f) {
+        Item_Finish(self);
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
 }

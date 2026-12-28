@@ -34,6 +34,40 @@ struct DrawEffect;
 #define BANK (self->work.flags[0])  /* 0 green, 1 red, 2 bio */
 #define ROLE (self->work.flags[1])
 #define SLOT (self->work.flags[2])
+
+void ItemHitFlash_PartTick(DrawEffect *self);
+
+void ItemHitFlash_Spawn(DrawEffect *self) {
+    int bank, role, slot;
+    DrawEffect *child;
+    switch (self->type) {
+    case DRAWFX_HIT_FLASH_GREEN:
+        bank = 0;
+        break;
+    case DRAWFX_HIT_FLASH_RED:
+        bank = 1;
+        break;
+    case DRAWFX_HIT_FLASH_BIO:
+        bank = 2;
+        break;
+    }
+    for (role = 0; role < 3; role++) {
+        for (slot = 0; slot < 3; slot++) {
+            if (g_itemHitFlashResources[bank][role][slot]) {
+                child = DrawEffect_SpawnDirect(ItemHitFlash_PartTick);
+                if (child) {
+                    Vec3_Copy(&child->pos, &self->pos);
+                    child->work.flags[0] = bank;
+                    child->work.flags[1] = role;
+                    child->work.flags[2] = slot;
+                    child->work.driver = self->work.driver;
+                }
+            }
+        }
+    }
+    self->Free();
+}
+
 void ItemHitFlash_PartTick(DrawEffect *self) {
     Vec parent, delta;
     float t0, t1, t2, s0, s1, s2, a0, a1, a2, phase, blend;
@@ -125,35 +159,4 @@ void ItemHitFlash_PartTick(DrawEffect *self) {
         Vec attractor = delta;
         self->slot.SetPositionFromVec(attractor);
     }
-}
-
-void ItemHitFlash_Spawn(DrawEffect *self) {
-    int bank, role, slot;
-    DrawEffect *child;
-    switch (self->type) {
-    case DRAWFX_HIT_FLASH_GREEN:
-        bank = 0;
-        break;
-    case DRAWFX_HIT_FLASH_RED:
-        bank = 1;
-        break;
-    case DRAWFX_HIT_FLASH_BIO:
-        bank = 2;
-        break;
-    }
-    for (role = 0; role < 3; role++) {
-        for (slot = 0; slot < 3; slot++) {
-            if (g_itemHitFlashResources[bank][role][slot]) {
-                child = DrawEffect_SpawnDirect(ItemHitFlash_PartTick);
-                if (child) {
-                    Vec3_Copy(&child->pos, &self->pos);
-                    child->work.flags[0] = bank;
-                    child->work.flags[1] = role;
-                    child->work.flags[2] = slot;
-                    child->work.driver = self->work.driver;
-                }
-            }
-        }
-    }
-    self->Free();
 }

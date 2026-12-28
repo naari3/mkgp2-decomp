@@ -21,6 +21,29 @@
 struct KartDriver;
 struct Vec;
 
+void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
+
+/* HandOverItem_Tick (0x800FD648): the magic hand's tick (g_itemClassTable). */
+void HandOverItem_Tick(ItemObject *self) {
+    HandOverWork *sub = (HandOverWork *)self->work;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x53); /* it_e_01_magic_hand.dat */
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        HandOverItem_HandToHandTick(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+    case ITEM_STATE_DONE:
+        ItemObject_DecrementCategoryBudget(self);
+        sub->driver->noItems = 0;
+        ItemObject_FreeToPool(self);
+        return;
+    }
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(sub->timers);
+}
 
 /* The magic hand (ITEM_MAGIC_HAND), step by step: held at the kart's hand
  * until it is used; then it sways ahead of the kart for 600 frames (780 with
@@ -218,26 +241,4 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         break;
     }
     }
-}
-
-/* HandOverItem_Tick (0x800FD648): the magic hand's tick (g_itemClassTable). */
-void HandOverItem_Tick(ItemObject *self) {
-    HandOverWork *sub = (HandOverWork *)self->work;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x53); /* it_e_01_magic_hand.dat */
-        Item_SetState(self, ITEM_STATE_ACTIVE);
-    case ITEM_STATE_ACTIVE:
-        HandOverItem_HandToHandTick(self, sub);
-        break;
-    case ITEM_STATE_REACT:
-    case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        sub->driver->noItems = 0;
-        ItemObject_FreeToPool(self);
-        return;
-    }
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(sub->timers);
 }

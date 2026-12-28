@@ -6,16 +6,16 @@ extern "C" {
 #include "game/misc3d/Backup_Region.h"
 
 #include "game/Sci2CardRW.h"
+} /* extern "C" */
 
-unsigned char Card_IsCardInReader(void) {
-    return Sci2Card_IsCardInReader();
+int Backup_GetRegion(void) {
+    return g_backupData.region;
 }
 
 unsigned char Backup_IsCardRwAvailable(void) {
     return g_backupData.cardRwAvailable;
 }
 
-int Backup_GetRegion(void) {
-    return g_backupData.region;
+unsigned char Card_IsCardInReader(void) {
+    return Sci2Card_IsCardInReader();
 }
-} /* extern "C" */

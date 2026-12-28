@@ -17,27 +17,27 @@ const int g_cardMenuRetryTimeouts[5] = {
     1200, 1200, 1200, 600, 1200
 };
 
-/* The item roulette (clFlowRoulette): the reels' spin loop, started while
- * the reels drop in and stopped with the first reel, and the click of a reel
- * stopping (clFlowRoulette passes 0; 1 plays the other click). */
-void UI_PlayRouletteStopSE(int other) {
-    if (other == 0) {
-        SoundMgr_Play(0x4E);
-    } else {
-        SoundMgr_Play(0x4F);
+void UiSE_SelectChange(void) { SoundMgr_Play(5); }
+
+void UiSE_CursorMove(void) { SoundMgr_Play(6); }
+
+void UiSE_Decide2(void) { SoundMgr_Play(8); }
+
+void UiSE_KeyPress(void) { SoundMgr_Play(9); }
+
+void UiSE_Decide(void) { SoundMgr_Play(8); }
+
+/* One character erased in the name entry. */
+void UiSE_Backspace(void) { SoundMgr_Play(0xB); }
+
+/* The entered card name is not allowed. */
+void UiSE_NameRejected(void) { SoundMgr_Play(0xC); }
+
+void UiSE_CountdownTick(int time) {
+    if (time == 180 || time == 120 || time == 60) {
+        SoundMgr_Play(3);
     }
 }
-
-void UI_StopRouletteSpinSE(void) { ClSound_Stop(0x4D); }
-
-void UI_PlayRouletteSpinSE(void) { SoundMgr_Play(0x4D); }
-
-/* Hooks with no sound left in them. */
-void UiSE_PanelClose(void) {}
-
-extern "C" void UiSE_PanelOpen(void) {}
-
-extern "C" void UiSE_NamCamDone(void) { SoundMgr_Play(0x16); }
 
 extern "C" void UiSE_TimeVoice(int time) {
     if (time == 300) {
@@ -55,24 +55,24 @@ extern "C" void UiSE_TimeVoice(int time) {
     }
 }
 
-void UiSE_CountdownTick(int time) {
-    if (time == 180 || time == 120 || time == 60) {
-        SoundMgr_Play(3);
+extern "C" void UiSE_NamCamDone(void) { SoundMgr_Play(0x16); }
+
+extern "C" void UiSE_PanelOpen(void) {}
+
+/* Hooks with no sound left in them. */
+void UiSE_PanelClose(void) {}
+
+void UI_PlayRouletteSpinSE(void) { SoundMgr_Play(0x4D); }
+
+void UI_StopRouletteSpinSE(void) { ClSound_Stop(0x4D); }
+
+/* The item roulette (clFlowRoulette): the reels' spin loop, started while
+ * the reels drop in and stopped with the first reel, and the click of a reel
+ * stopping (clFlowRoulette passes 0; 1 plays the other click). */
+void UI_PlayRouletteStopSE(int other) {
+    if (other == 0) {
+        SoundMgr_Play(0x4E);
+    } else {
+        SoundMgr_Play(0x4F);
     }
 }
-
-/* The entered card name is not allowed. */
-void UiSE_NameRejected(void) { SoundMgr_Play(0xC); }
-
-/* One character erased in the name entry. */
-void UiSE_Backspace(void) { SoundMgr_Play(0xB); }
-
-void UiSE_Decide(void) { SoundMgr_Play(8); }
-
-void UiSE_KeyPress(void) { SoundMgr_Play(9); }
-
-void UiSE_Decide2(void) { SoundMgr_Play(8); }
-
-void UiSE_CursorMove(void) { SoundMgr_Play(6); }
-
-void UiSE_SelectChange(void) { SoundMgr_Play(5); }

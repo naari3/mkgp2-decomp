@@ -26,6 +26,208 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 
+static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
+static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
+
+static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state);
+void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state);
+void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state);
+
+static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        {
+            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+        }
+        if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
+        else state->timers[0] = 0;
+        if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
+        item->step++;
+    case ITEM_STEP_RUN:
+    default:
+        break;
+    }
+    if (state->timers[0] == 0) {
+        item->sprite.alpha -= 0.05f;
+        if (item->sprite.alpha < 0.0f) {
+            Item_Finish(item);
+            return;
+        }
+    }
+    if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
+    {
+        float height;
+        Vec pos = item->position;
+        if (ItemObject_GetGroundTypeAt(pos, &height, 0)) {
+            item->position.y += height - state->u14.groundY;
+            state->u14.groundY = height;
+        }
+    }
+    if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
+    Item_EaseScale(item, 3.0f);
+}
+
+void TaraiItem_Dispatch(ItemObject *item)
+{
+    ItemWorkCommon *state = &item->common;
+    switch (item->state) {
+    case ITEM_STATE_SPAWN:
+        if (item->kind == ITEM_TARAI) item->sprite.InitNonLoop(0x3d); /* it_b_03_tarai.dat */
+        else item->sprite.InitNonLoop(0x3e); /* it_b_05_gold_tarai.dat */
+        Item_StartActiveWithPriority(item, 3);
+    case ITEM_STATE_ACTIVE:
+        TaraiItem_TickActive(item, state);
+        break;
+    case ITEM_STATE_REACT:
+        switch (item->mode) {
+        case ITEM_REACT_HIT_KART:
+            TaraiItem_DropOnKart(item, state);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            TaraiItem_FallAndFade(item, state);
+            break;
+        case ITEM_REACT_PUSHED:
+            TaraiItem_OrbitBack(item, state);
+            break;
+        case ITEM_REACT_WALL:
+            TaraiItem_FallAndFade(item, state);
+            break;
+        case ITEM_REACT_FELL:
+            TaraiItem_FallAndFade(item, state);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            TaraiItem_FallAndFade(item, state);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(item);
+        return;
+    }
+    Item_Move(item);
+    {
+        item->sprite.SetTransform(item->position, item->rotation, item->scale);
+    }
+    ItemObject_TickTimers(state->timers);
+}
+
+void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
+{
+    Vec bind;
+    Vec wall;
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        if (item->variant != 0) {
+            float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
+            Item_BendVelocityByGroundProbe(&item->velocity, item->position, item->rotation.y,
+                speed, 0.0f);
+            {
+                KartDriver_TransformWorldToLocalY0(&item->position, item->position, state->driver);
+            }
+            item->scale = 3.0f;
+            item->sprite.alpha = 1.0f;
+            item->sprite.animated = 1;
+            Item_SetStep(item, 2);
+            break;
+        }
+        Item_NextStep(item);
+    case ITEM_STEP_RUN:
+        switch (item->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_ShowFadingIn(item);
+            item->subStep++;
+        case ITEM_STEP_RUN: {
+            if (Kart_IsFirstPersonViewer(state->driver)) item->sprite.animated = 0;
+            else item->sprite.animated = 1;
+            Vec bind = sBindOffset;
+            bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
+            {
+                Item_RenderCharacterScaledFromJoint12(item, bind, sBindRotation, 1, 3.0f);
+            }
+            switch (state->launch) {
+            case 1:
+                Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
+                break;
+            case 2:
+                Item_Discard(item, &state->launch);
+                break;
+            default:
+                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
+                break;
+            }
+            break;
+        }
+        }
+        break;
+    case 2: {
+        switch (item->subStep) {
+        case ITEM_STEP_SETUP:
+            item->hitState = ITEMHIT_ACTIVE;
+            item->sprite.castShadow = 1;
+            {
+                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+            }
+            state->u14.groundY = item->position.y - state->u14.groundY;
+            state->timers[0] = 300;
+            state->u18.lift = 0.0f;
+            item->subStep++;
+            item->mode = 0;
+        case ITEM_STEP_RUN:
+        default:
+            break;
+        }
+        Item_HomingScanAndSteer(item, 0, 0);
+        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        RaceVoice_OnItemMove(&item->position);
+        item->rotation.y = BuildOrientationFromYaw(0.34906578f + item->rotation.y);
+        state->u18.lift = BuildOrientationFromYaw(0.5235987f + state->u18.lift);
+        item->rotation.x = 0.26179934f * (float)sin(state->u18.lift);
+        Item_EaseScale(item, 3.0f);
+        {
+            state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
+                Vec3_ToYaw(&item->velocity), 0.785398f, 30.0f);
+        }
+        if (state->target != 0) {
+            item->hitState = ITEMHIT_OFF;
+            Item_React(item, ITEM_REACT_HIT_KART);
+            break;
+        }
+        if (item->hitState == ITEMHIT_HIT) {
+            item->hitState = ITEMHIT_OFF;
+            if (item->hitSource == ITEMHIT_SRC_ITEM) {
+                Vec pos = item->position;
+                SoundMgr_PlaySE_Positional(0x86, pos, 0);
+                Item_KnockUp(item, 0.1f);
+                Item_React(item, ITEM_REACT_ITEM_HIT);
+            } else {
+                Item_React(item, ITEM_REACT_PUSHED);
+            }
+            break;
+        }
+        Vec wall;
+        if (Item_CheckWallCollision(item, &wall, 0)) {
+            item->hitState = ITEMHIT_OFF;
+            Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
+            item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
+            Item_React(item, ITEM_REACT_WALL);
+            break;
+        }
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
+            item->hitState = ITEMHIT_OFF;
+            Item_React(item, ITEM_REACT_FELL);
+            break;
+        }
+        if (state->timers[0] == 0) {
+            item->hitState = ITEMHIT_OFF;
+            Item_React(item, ITEM_REACT_TIMEOUT);
+        }
+        break;
+    }
+    }
+}
+
 /* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat;
  * ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
  * then thrown (variant != 0: put straight on the road) and homing for 300
@@ -42,25 +244,6 @@ static inline void TaraiItem_BeginRetreat(ItemObject *item, ItemWorkCommon *stat
     Item_SetStep(item, 2);
     state->u00.count = count;
 }
-
-static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
-{
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, &state->anchor, &state->timers[0], 30);
-        item->step++;
-    case ITEM_STEP_RUN:
-    default:
-        break;
-    }
-    Item_EaseScale(item, 3.0f);
-    if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(item);
-    }
-}
-
-static const Vec sBindOffset = { 0.0f, 0.0f, -0.8f };
-static const Vec sBindRotation = { 1.9198618f, 0.0f, 0.0f };
 
 void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 {
@@ -202,197 +385,18 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
-{
-    Vec bind;
-    Vec wall;
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        if (item->variant != 0) {
-            float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
-            Item_BendVelocityByGroundProbe(&item->velocity, item->position, item->rotation.y,
-                speed, 0.0f);
-            {
-                KartDriver_TransformWorldToLocalY0(&item->position, item->position, state->driver);
-            }
-            item->scale = 3.0f;
-            item->sprite.alpha = 1.0f;
-            item->sprite.animated = 1;
-            Item_SetStep(item, 2);
-            break;
-        }
-        Item_NextStep(item);
-    case ITEM_STEP_RUN:
-        switch (item->subStep) {
-        case ITEM_STEP_SETUP:
-            Item_ShowFadingIn(item);
-            item->subStep++;
-        case ITEM_STEP_RUN: {
-            if (Kart_IsFirstPersonViewer(state->driver)) item->sprite.animated = 0;
-            else item->sprite.animated = 1;
-            Vec bind = sBindOffset;
-            bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
-            {
-                Item_RenderCharacterScaledFromJoint12(item, bind, sBindRotation, 1, 3.0f);
-            }
-            switch (state->launch) {
-            case 1:
-                Item_Throw(item, &state->launch, 5.0f, 0.0f, &state->anchor);
-                break;
-            case 2:
-                Item_Discard(item, &state->launch);
-                break;
-            default:
-                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
-                break;
-            }
-            break;
-        }
-        }
-        break;
-    case 2: {
-        switch (item->subStep) {
-        case ITEM_STEP_SETUP:
-            item->hitState = ITEMHIT_ACTIVE;
-            item->sprite.castShadow = 1;
-            {
-                ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
-            }
-            state->u14.groundY = item->position.y - state->u14.groundY;
-            state->timers[0] = 300;
-            state->u18.lift = 0.0f;
-            item->subStep++;
-            item->mode = 0;
-        case ITEM_STEP_RUN:
-        default:
-            break;
-        }
-        Item_HomingScanAndSteer(item, 0, 0);
-        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
-            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-        RaceVoice_OnItemMove(&item->position);
-        item->rotation.y = BuildOrientationFromYaw(0.34906578f + item->rotation.y);
-        state->u18.lift = BuildOrientationFromYaw(0.5235987f + state->u18.lift);
-        item->rotation.x = 0.26179934f * (float)sin(state->u18.lift);
-        Item_EaseScale(item, 3.0f);
-        {
-            state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
-                Vec3_ToYaw(&item->velocity), 0.785398f, 30.0f);
-        }
-        if (state->target != 0) {
-            item->hitState = ITEMHIT_OFF;
-            Item_React(item, ITEM_REACT_HIT_KART);
-            break;
-        }
-        if (item->hitState == ITEMHIT_HIT) {
-            item->hitState = ITEMHIT_OFF;
-            if (item->hitSource == ITEMHIT_SRC_ITEM) {
-                Vec pos = item->position;
-                SoundMgr_PlaySE_Positional(0x86, pos, 0);
-                Item_KnockUp(item, 0.1f);
-                Item_React(item, ITEM_REACT_ITEM_HIT);
-            } else {
-                Item_React(item, ITEM_REACT_PUSHED);
-            }
-            break;
-        }
-        Vec wall;
-        if (Item_CheckWallCollision(item, &wall, 0)) {
-            item->hitState = ITEMHIT_OFF;
-            Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2);
-            item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
-            Item_React(item, ITEM_REACT_WALL);
-            break;
-        }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
-            item->hitState = ITEMHIT_OFF;
-            Item_React(item, ITEM_REACT_FELL);
-            break;
-        }
-        if (state->timers[0] == 0) {
-            item->hitState = ITEMHIT_OFF;
-            Item_React(item, ITEM_REACT_TIMEOUT);
-        }
-        break;
-    }
-    }
-}
-
-static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
+static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        {
-            ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
-        }
-        if (item->mode != ITEM_REACT_TIMEOUT) state->timers[0] = 10;
-        else state->timers[0] = 0;
-        if (item->mode == ITEM_REACT_TIMEOUT) item->velocity.y = 0.0f;
+        Item_BeginOrbitHitterFor(item, &state->anchor, &state->timers[0], 30);
         item->step++;
     case ITEM_STEP_RUN:
     default:
         break;
     }
-    if (state->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
-            Item_Finish(item);
-            return;
-        }
-    }
-    if (item->mode != ITEM_REACT_TIMEOUT) item->velocity.y += -0.1f;
-    {
-        float height;
-        Vec pos = item->position;
-        if (ItemObject_GetGroundTypeAt(pos, &height, 0)) {
-            item->position.y += height - state->u14.groundY;
-            state->u14.groundY = height;
-        }
-    }
-    if (item->mode != ITEM_REACT_TIMEOUT) item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
     Item_EaseScale(item, 3.0f);
-}
-
-void TaraiItem_Dispatch(ItemObject *item)
-{
-    ItemWorkCommon *state = &item->common;
-    switch (item->state) {
-    case ITEM_STATE_SPAWN:
-        if (item->kind == ITEM_TARAI) item->sprite.InitNonLoop(0x3d); /* it_b_03_tarai.dat */
-        else item->sprite.InitNonLoop(0x3e); /* it_b_05_gold_tarai.dat */
-        Item_StartActiveWithPriority(item, 3);
-    case ITEM_STATE_ACTIVE:
-        TaraiItem_TickActive(item, state);
-        break;
-    case ITEM_STATE_REACT:
-        switch (item->mode) {
-        case ITEM_REACT_HIT_KART:
-            TaraiItem_DropOnKart(item, state);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            TaraiItem_FallAndFade(item, state);
-            break;
-        case ITEM_REACT_PUSHED:
-            TaraiItem_OrbitBack(item, state);
-            break;
-        case ITEM_REACT_WALL:
-            TaraiItem_FallAndFade(item, state);
-            break;
-        case ITEM_REACT_FELL:
-            TaraiItem_FallAndFade(item, state);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            TaraiItem_FallAndFade(item, state);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(item);
-        return;
+    if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(item);
     }
-    Item_Move(item);
-    {
-        item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    }
-    ItemObject_TickTimers(state->timers);
 }

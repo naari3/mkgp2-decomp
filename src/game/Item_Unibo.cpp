@@ -14,6 +14,38 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 
+void Item_Tick_Unibo(ItemObject *self) {
+    ItemWorkCommon *w = &self->common;
+    int i;
+    ItemObject *o;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x84); /* it_u_05_uni.dat */
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.alpha = 0.0f;
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        break;
+    }
+    Item_HideInFirstPerson(self, w->driver);
+    if (w->launch) {
+        if (w->launch == 1) {
+            for (i = 0; i < 3; i++) {
+                o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
+                if (o) {
+                    o->variant = i;
+                    o->common.owner = w->owner;
+                    o->common.driver = w->driver;
+                }
+            }
+        }
+        ItemObject_FreeToPool(self);
+    } else {
+        Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
+    }
+}
+
 /* The unibo (ITEM_UNIBO, it_u_05_uni.dat): held in the hand until used
  * (Item_Tick_Unibo); a use (launch 1) spawns three ITEM_UNIBO_HIT spiny
  * balls (Item_Tick_UniboAttached) that circle the kart at 0, 120 and 240
@@ -95,36 +127,4 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     self->scale = 0.8f * w->u14.t;
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
-}
-
-void Item_Tick_Unibo(ItemObject *self) {
-    ItemWorkCommon *w = &self->common;
-    int i;
-    ItemObject *o;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x84); /* it_u_05_uni.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        self->sprite.alpha = 0.0f;
-        self->state = ITEM_STATE_ACTIVE;
-    case ITEM_STATE_ACTIVE:
-        break;
-    }
-    Item_HideInFirstPerson(self, w->driver);
-    if (w->launch) {
-        if (w->launch == 1) {
-            for (i = 0; i < 3; i++) {
-                o = ItemObject_SpawnWithAlias(ITEM_UNIBO_HIT, 0xFF);
-                if (o) {
-                    o->variant = i;
-                    o->common.owner = w->owner;
-                    o->common.driver = w->driver;
-                }
-            }
-        }
-        ItemObject_FreeToPool(self);
-    } else {
-        Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
-    }
 }

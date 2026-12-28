@@ -17,38 +17,37 @@ unsigned char g_cardSessionFinished;
 int g_cardSessionRwError;
 int g_cardSessionEjectError;
 #include "game/Sci2CardRW.h"
-
-void CardSession_Reset(void) {
-    g_cardSessionResultsQueued = 0;
-    g_cardSessionActive = 0;
-    g_cardSessionRwDone = 0;
-    g_cardSessionRwStarted = 0;
-    g_cardSessionFinished = 0;
-    g_cardSessionEjectRequested = 0;
-    g_cardSessionEjectStarted = 0;
-    g_cardSessionRwError = CARDRW_PENDING;
-    g_cardSessionEjectError = CARDRW_PENDING;
-    card_clear_insert_waiting();
 }
 
-int CardSession_GetEjectError(void) {
-    return g_cardSessionEjectError;
+/* Queues the results print once per session; 0 when it was already queued. */
+extern "C" int CardSession_PrintResults(void) {
+    if (g_cardSessionResultsQueued == 1) {
+        return 0;
+    }
+    if (g_playerData.cardState != CARDVER_CURRENT) {
+        return 1;
+    }
+    g_cardSessionResultsQueued = 1;
+    CardPrint_QueueResults();
+    return 1;
 }
 
-int CardSession_GetRwError(void) {
-    return g_cardSessionRwError;
+/* Starts a session when a card is in: a current-format card with plays
+ * left, or any card with force set. */
+extern "C" void CardSession_Start(unsigned char force) {
+    if (Sci2Card_IsCardInReader()) {
+        if (force || (Sci2Card_GetUnpackStatusCode() != CARDREAD_NO_PLAYS &&
+                      g_playerData.cardState == CARDVER_CURRENT)) {
+            g_cardSessionActive = 1;
+        }
+    }
 }
 
-unsigned char CardSession_IsFinished(void) {
-    return g_cardSessionFinished;
-}
-
-unsigned char CardSession_IsRwDone(void) {
-    return g_cardSessionRwDone;
-}
-
-unsigned char CardSession_IsRwStarted(void) {
-    return g_cardSessionRwStarted;
+/* Asks for the eject at the end of the session; only with a card in. */
+extern "C" void CardSession_RequestEject(void) {
+    if (Sci2Card_IsCardInReader()) {
+        g_cardSessionEjectRequested = 1;
+    }
 }
 
 /* Runs each frame while a session is active: writes the card and prints
@@ -56,7 +55,7 @@ unsigned char CardSession_IsRwStarted(void) {
  * result in g_cardSessionRwError; then, once CardSession_RequestEject asked
  * for it, ejects the card (result in g_cardSessionEjectError) and ends the
  * session. */
-void CardSession_Step(void) {
+extern "C" void CardSession_Step(void) {
     if (g_cardSessionActive && g_cardSessionFinished != 1) {
         if (!g_cardSessionRwStarted) {
             if (card_rw_kick_state_machine()) {
@@ -80,34 +79,35 @@ void CardSession_Step(void) {
     }
 }
 
-/* Asks for the eject at the end of the session; only with a card in. */
-void CardSession_RequestEject(void) {
-    if (Sci2Card_IsCardInReader()) {
-        g_cardSessionEjectRequested = 1;
-    }
+extern "C" unsigned char CardSession_IsRwStarted(void) {
+    return g_cardSessionRwStarted;
 }
 
-/* Starts a session when a card is in: a current-format card with plays
- * left, or any card with force set. */
-void CardSession_Start(unsigned char force) {
-    if (Sci2Card_IsCardInReader()) {
-        if (force || (Sci2Card_GetUnpackStatusCode() != CARDREAD_NO_PLAYS &&
-                      g_playerData.cardState == CARDVER_CURRENT)) {
-            g_cardSessionActive = 1;
-        }
-    }
+extern "C" unsigned char CardSession_IsRwDone(void) {
+    return g_cardSessionRwDone;
 }
 
-/* Queues the results print once per session; 0 when it was already queued. */
-int CardSession_PrintResults(void) {
-    if (g_cardSessionResultsQueued == 1) {
-        return 0;
-    }
-    if (g_playerData.cardState != CARDVER_CURRENT) {
-        return 1;
-    }
-    g_cardSessionResultsQueued = 1;
-    CardPrint_QueueResults();
-    return 1;
+extern "C" unsigned char CardSession_IsFinished(void) {
+    return g_cardSessionFinished;
 }
+
+extern "C" int CardSession_GetRwError(void) {
+    return g_cardSessionRwError;
+}
+
+extern "C" int CardSession_GetEjectError(void) {
+    return g_cardSessionEjectError;
+}
+
+extern "C" void CardSession_Reset(void) {
+    g_cardSessionResultsQueued = 0;
+    g_cardSessionActive = 0;
+    g_cardSessionRwDone = 0;
+    g_cardSessionRwStarted = 0;
+    g_cardSessionFinished = 0;
+    g_cardSessionEjectRequested = 0;
+    g_cardSessionEjectStarted = 0;
+    g_cardSessionRwError = CARDRW_PENDING;
+    g_cardSessionEjectError = CARDRW_PENDING;
+    card_clear_insert_waiting();
 }

@@ -15,9 +15,14 @@ struct clAttract : clJobRunner {
     virtual ~clAttract();
 };
 
-void clAttract::Draw() {
+extern "C" struct clJobRunner *clAttract_Create() {
+    return new clAttract;
+}
+
+clAttract::~clAttract() {
     if (task) {
-        task->Draw();
+        task->Destroy();
+        task = 0;
     }
 }
 
@@ -33,14 +38,8 @@ int clAttract::Update() {
     return -2;
 }
 
-clAttract::~clAttract() {
+void clAttract::Draw() {
     if (task) {
-        task->Destroy();
-        task = 0;
+        task->Draw();
     }
 }
-
-extern "C" struct clJobRunner *clAttract_Create() {
-    return new clAttract;
-}
-

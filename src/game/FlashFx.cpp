@@ -3,45 +3,21 @@
  * Show fades it in, FadeOut fades it out, Hide clears it at once. */
 #include "game/FlashFx_rescue.h"
 
-void FlashFx::Restart() {
-    speed = 0.0f;
-    alpha = 0.0f;
-    body->alpha = 0.0f;
-    ring->alpha = 0.0f;
-    if (!(speed > 0.0f) && 1.0f != alpha) {
-        speed = 0.025f;
-        state = 0;
-        ring->SetupAnim(0x4B, 1, 0);
-        ring->SetFlag(0);
-        body->SetupAnim(sFlashBodyRes[g_gameMode], 1, 0);
+extern "C" {
+FlashFx *g_flashFx;
+}
+
+extern "C" FlashFx *FlashFx_GetInstance(void) {
+    if (g_flashFx == 0) {
+        g_flashFx = new FlashFx;
     }
-    alpha = 1.0f;
+    return g_flashFx;
 }
 
-void FlashFx::Hide() {
-    speed = 0.0f;
-    alpha = 0.0f;
-    body->alpha = 0.0f;
-    ring->alpha = 0.0f;
-}
-
-void FlashFx::FadeOut() { speed = -0.025f; }
-
-void FlashFx::Show() {
-    if (speed > 0.0f || 1.0f == alpha) {
-        return;
-    }
-    speed = 0.025f;
-    state = 0;
-    ring->SetupAnim(0x4B, 1, 0);
-    ring->SetFlag(0);
-    body->SetupAnim(sFlashBodyRes[g_gameMode], 1, 0);
-}
-
-void FlashFx::Draw() {
-    if (alpha > 0.0f) {
-        body->Draw();
-        ring->Draw();
+extern "C" void FlashFx_Destroy(void) {
+    if (g_flashFx != 0) {
+        delete g_flashFx;
+        g_flashFx = 0;
     }
 }
 
@@ -68,20 +44,44 @@ void FlashFx::Update() {
     }
 }
 
-extern "C" {
-FlashFx *g_flashFx;
-}
-
-extern "C" void FlashFx_Destroy(void) {
-    if (g_flashFx != 0) {
-        delete g_flashFx;
-        g_flashFx = 0;
+void FlashFx::Draw() {
+    if (alpha > 0.0f) {
+        body->Draw();
+        ring->Draw();
     }
 }
 
-extern "C" FlashFx *FlashFx_GetInstance(void) {
-    if (g_flashFx == 0) {
-        g_flashFx = new FlashFx;
+void FlashFx::Show() {
+    if (speed > 0.0f || 1.0f == alpha) {
+        return;
     }
-    return g_flashFx;
+    speed = 0.025f;
+    state = 0;
+    ring->SetupAnim(0x4B, 1, 0);
+    ring->SetFlag(0);
+    body->SetupAnim(sFlashBodyRes[g_gameMode], 1, 0);
+}
+
+void FlashFx::FadeOut() { speed = -0.025f; }
+
+void FlashFx::Hide() {
+    speed = 0.0f;
+    alpha = 0.0f;
+    body->alpha = 0.0f;
+    ring->alpha = 0.0f;
+}
+
+void FlashFx::Restart() {
+    speed = 0.0f;
+    alpha = 0.0f;
+    body->alpha = 0.0f;
+    ring->alpha = 0.0f;
+    if (!(speed > 0.0f) && 1.0f != alpha) {
+        speed = 0.025f;
+        state = 0;
+        ring->SetupAnim(0x4B, 1, 0);
+        ring->SetFlag(0);
+        body->SetupAnim(sFlashBodyRes[g_gameMode], 1, 0);
+    }
+    alpha = 1.0f;
 }

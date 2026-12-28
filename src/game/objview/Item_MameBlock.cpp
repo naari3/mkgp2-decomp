@@ -30,76 +30,187 @@ struct KartDriver;
 #include "game/ItemObjectManager.h"
 #include "game/ItemStateInline.h"
 
-/* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
- * Item_Tick_MameBlock expands. Their stand-alone copies come first in the
- * object and are dropped by the linker; they are why the float pool starts
- * with 2, 7, 1, 0.1, 0 (Drop), 0.2618 (Orbit) and 0.785, -0.1 (Fade) ahead
- * of HitKart's 11. The split into these three functions is ASSUMED. */
-static void Drop(ItemObject *self, ItemWorkCommon *state) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
-        state->u14.groundY = self->position.y - state->u14.groundY;
-        self->step++;
-    case ITEM_STEP_RUN:
-        Item_EaseScale(self, 2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
-        {
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
-            }
+#include "game/clGame.h"
+#include "game/ItemHitInline.h"
+
+float g_mameBlockHeldScale = 2.0f;
+#include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/ItemTicks.h"
+/* Item.h functions, see the note at the top */
+struct SpriteSlot;
+
+static void Drop(ItemObject *self, ItemWorkCommon *state);
+static void Orbit(ItemObject *self, ItemWorkCommon *state);
+static void Fade(ItemObject *self, ItemWorkCommon *state);
+void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state);
+void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state);
+static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state);
+
+void Item_Tick_MameBlock(ItemObject *self) {
+    ItemWorkCommon *state = &self->common;
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x85);
+        self->hitPriority = 3;
+        self->hitState = ITEMHIT_OFF;
+        self->state = ITEM_STATE_ACTIVE;
+        Item_SetStep(self, 0);
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            Item_MameBlock_Held(self, state);
+            break;
+        case ITEM_STEP_RUN:
+            Item_MameBlock_Seek(self, state);
+            break;
         }
         break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            Item_MameBlock_HitKart(self, state);
+            break;
+        case ITEM_REACT_BLOCKED:
+            Fade(self, state);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Fade(self, state);
+            break;
+        case ITEM_REACT_PUSHED:
+            Orbit(self, state);
+            break;
+        case ITEM_REACT_WALL:
+            Fade(self, state);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Drop(self, state);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
     }
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(state->timers);
 }
 
-static void Orbit(ItemObject *self, ItemWorkCommon *state) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&state->anchor, &self->position, &self->hitBy->position);
-        state->timers[0] = 30;
-        self->step++;
+static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
+    switch (self->subStep) {
+    case 0:
+        Item_ShowFadingIn(self);
+        self->subStep++;
         break;
-    case ITEM_STEP_RUN:
+    case 1:
         break;
     }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+    Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
+    if (Kart_IsFirstPersonViewer(state->driver)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+    switch (state->launch) {
+    case 1:
+        self->sprite.animated = 1;
+        self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+        self->sprite.alpha = 1.0f;
+        state->launch = 0;
+        Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
+        Item_NextStep(self);
+        break;
+    case 2:
+        state->launch = 0;
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         self->step = 0;
-    }
-}
-
-static void Fade(ItemObject *self, ItemWorkCommon *state) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        self->rotation.z = 0.785398f;
-        state->timers[0] = 10;
-        self->step++;
-    case ITEM_STEP_RUN:
-        self->velocity.y += -0.1f;
-        Item_EaseScale(self, 2.0f);
-        if (state->timers[0] == 0) {
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = ITEM_STATE_DONE;
-                self->step = 0;
-            }
-        }
+        break;
+    default:
+        Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
         break;
     }
 }
-/* The block flies over the target, 11 units above its joint 15 plus the
- * character's lift, waits 20 frames and drops on it; at the bottom the
- * hit is applied (voice, sound 0xCB, the ring effect on a hit). It drops
- * three times, unless one misses (ITEMCOLL_NO_HIT); then it falls away,
- * hopping up first after the third, and fades out after 10 frames. */
+
+/* How a flying block ended is ItemObject::mode in ITEM_STATE_REACT
+ * (ItemReaction): it found a kart, was knocked away by another item, timed
+ * out and drops, was pushed by a kart and orbits, or bounced off a wall. */
+void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
+    Vec wall;
+    float maxv;
+    float accel;
+    switch (self->subStep) {
+    case 0:
+        self->hitState = ITEMHIT_ACTIVE;
+        self->sprite.castShadow = 1;
+        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
+        state->u14.groundY = self->position.y - state->u14.groundY;
+        state->timers[0] = 300;
+        state->timers[1] = 0;
+        self->subStep++;
+        break;
+    case 1:
+        break;
+    }
+    maxv = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
+    accel = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
+    Item_AccelClampVelocity(self, accel, maxv);
+    Item_EaseScale(self, 2.0f);
+    state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0,
+                                                         Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
+    if (state->target != 0) {
+        self->hitState = ITEMHIT_OFF;
+        ItemTracker_ReleaseLock(self);
+        self->state = ITEM_STATE_REACT;
+        self->step = 0;
+        self->mode = ITEM_REACT_HIT_KART;
+        return;
+    }
+    if (self->hitState == ITEMHIT_HIT) {
+        Item_HitOff(self);
+        if (self->hitSource == ITEMHIT_SRC_ITEM) {
+            Item_ApplyHitImpulse(self);
+            self->velocity.x *= 0.2f;
+            self->velocity.z *= 0.2f;
+            self->velocity.y = 2.0f;
+            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            self->state = ITEM_STATE_REACT;
+            self->step = 0;
+            self->mode = ITEM_REACT_ITEM_HIT;
+            return;
+        }
+        self->state = ITEM_STATE_REACT;
+        self->step = 0;
+        self->mode = ITEM_REACT_PUSHED;
+        return;
+    }
+    if (Item_CheckWallCollision(self, &wall, 0)) {
+        Item_HitOff(self);
+        Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
+        SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+        self->state = ITEM_STATE_REACT;
+        self->step = 0;
+        self->mode = ITEM_REACT_WALL;
+        return;
+    }
+    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
+        Item_HitOff(self);
+        self->sprite.animated = 0;
+        self->state = ITEM_STATE_DONE;
+        self->step = 0;
+        return;
+    }
+    if (state->timers[0] == 0) {
+        Item_HitOff(self);
+        self->state = ITEM_STATE_REACT;
+        self->step = 0;
+        self->mode = ITEM_REACT_TIMEOUT;
+    }
+}
+
 void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
@@ -231,180 +342,68 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     }
 }
 
+static void Fade(ItemObject *self, ItemWorkCommon *state) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        self->rotation.z = 0.785398f;
+        state->timers[0] = 10;
+        self->step++;
+    case ITEM_STEP_RUN:
+        self->velocity.y += -0.1f;
+        Item_EaseScale(self, 2.0f);
+        if (state->timers[0] == 0) {
+            self->sprite.alpha -= 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                self->state = ITEM_STATE_DONE;
+                self->step = 0;
+            }
+        }
+        break;
+    }
+}
 
-#include "game/clGame.h"
-#include "game/ItemHitInline.h"
+static void Orbit(ItemObject *self, ItemWorkCommon *state) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        Vec3_Subtract_DestFirst(&state->anchor, &self->position, &self->hitBy->position);
+        state->timers[0] = 30;
+        self->step++;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = ITEM_STATE_DONE;
+        self->step = 0;
+    }
+}
 
-/* The thrown block speeds up to the class's cap and follows the ground for
- * up to 300 frames. When a kart other than the thrower is within 30 units
- * and 45 degrees of its heading, it goes on to Item_MameBlock_HitKart.
- * Otherwise how it ends is ItemObject::mode in ITEM_STATE_REACT
- * (ItemReaction): knocked away by another item (Fade), pushed by a kart
- * (Orbit), bounced off a wall (Fade) or timed out (Drop). */
-void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
-    Vec wall;
-    float step;
-    float maxSpeed;
-    switch (self->subStep) {
-    case 0:
-        self->hitState = ITEMHIT_ACTIVE;
-        self->sprite.castShadow = 1;
+/* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
+ * Item_Tick_MameBlock expands. Their stand-alone copies come first in the
+ * object and are dropped by the linker; they are why the float pool starts
+ * with 2, 7, 1, 0.1, 0 (Drop), 0.2618 (Orbit) and 0.785, -0.1 (Fade) ahead
+ * of HitKart's 11. The split into these three functions is ASSUMED. */
+static void Drop(ItemObject *self, ItemWorkCommon *state) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
         state->u14.groundY = self->position.y - state->u14.groundY;
-        state->timers[0] = 300;
-        state->timers[1] = 0;
-        self->subStep++;
-        break;
-    case 1:
-        break;
-    }
-    step = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
-    maxSpeed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
-    Item_AccelClampVelocity(self, maxSpeed, step);
-    Item_EaseScale(self, 2.0f);
-    state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0,
-                                                         Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
-    if (state->target != 0) {
-        self->hitState = ITEMHIT_OFF;
-        ItemTracker_ReleaseLock(self);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = ITEM_REACT_HIT_KART;
-        return;
-    }
-    if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
-        if (self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_ApplyHitImpulse(self);
-            self->velocity.x *= 0.2f;
-            self->velocity.z *= 0.2f;
-            self->velocity.y = 2.0f;
-            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-            self->state = ITEM_STATE_REACT;
-            self->step = 0;
-            self->mode = ITEM_REACT_ITEM_HIT;
-            return;
-        }
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = ITEM_REACT_PUSHED;
-        return;
-    }
-    if (Item_CheckWallCollision(self, &wall, 0)) {
-        Item_HitOff(self);
-        Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
-        SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = ITEM_REACT_WALL;
-        return;
-    }
-    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
-        Item_HitOff(self);
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
-        return;
-    }
-    if (state->timers[0] == 0) {
-        Item_HitOff(self);
-        self->state = ITEM_STATE_REACT;
-        self->step = 0;
-        self->mode = ITEM_REACT_TIMEOUT;
-    }
-}
-
-float g_mameBlockHeldScale = 2.0f;
-#include "game/types/SpriteSlot.h"
-#include "game/JointByName.h"
-#include "game/ItemDispose.h"
-#include "game/ItemSpriteInline.h"
-#include "game/ItemTicks.h"
-struct SpriteSlot;
-static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
-    switch (self->subStep) {
-    case 0:
-        Item_ShowFadingIn(self);
-        self->subStep++;
-        break;
-    case 1:
-        break;
-    }
-    Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
-    if (Kart_IsFirstPersonViewer(state->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
-    switch (state->launch) {
-    case 1:
-        self->sprite.animated = 1;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(0);
-        self->sprite.alpha = 1.0f;
-        state->launch = 0;
-        Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
-        Item_NextStep(self);
-        break;
-    case 2:
-        state->launch = 0;
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = 0;
-        break;
-    default:
-        Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
-        break;
-    }
-}
-
-/* Held, then thrown (Seek); in ITEM_STATE_REACT the mode picks HitKart,
- * Fade, Orbit or Drop. Moves the block by its velocity every frame. */
-void Item_Tick_MameBlock(ItemObject *self) {
-    ItemWorkCommon *state = &self->common;
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x85);
-        self->hitPriority = 3;
-        self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        Item_SetStep(self, 0);
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP:
-            Item_MameBlock_Held(self, state);
-            break;
-        case ITEM_STEP_RUN:
-            Item_MameBlock_Seek(self, state);
-            break;
+        self->step++;
+    case ITEM_STEP_RUN:
+        Item_EaseScale(self, 2.0f);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
+        {
+            self->sprite.alpha -= 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                self->state = ITEM_STATE_DONE;
+                self->step = 0;
+            }
         }
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            Item_MameBlock_HitKart(self, state);
-            break;
-        case ITEM_REACT_BLOCKED:
-            Fade(self, state);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Fade(self, state);
-            break;
-        case ITEM_REACT_PUSHED:
-            Orbit(self, state);
-            break;
-        case ITEM_REACT_WALL:
-            Fade(self, state);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Drop(self, state);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    ItemObject_TickTimers(state->timers);
 }

@@ -11,42 +11,10 @@
 extern "C" {
 RumbleState *g_rumble;
 #include "game/types/operator_new.h"
-
-void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
-    RumbleState *r = g_rumble;
-    if (r == 0) {
-        return;
-    }
-    if (ch >= 2) {
-        return;
-    }
-    if (mode >= RUMBLE_MODE_COUNT) {
-        return;
-    }
-    r->mode[ch] = mode;
-    r->duration[ch] = duration;
-    r->timer[ch] = 0;
-    if (r->mode[ch] == RUMBLE_STEADY) {
-        r->duration[ch] = 0;
-    } else if (r->mode[ch] == RUMBLE_FLASH) {
-        r->duration[ch] = 1;
-    }
 }
 
-void SetRumbleOutput(unsigned int ch, bool on) {
-    RumbleState *r = g_rumble;
-    if (r == 0) {
-        return;
-    }
-    if (ch >= 2) {
-        return;
-    }
-    r->base[ch] = on;
-    r->out[ch] = on;
-    r->mode[ch] = RUMBLE_STEADY;
-    r->duration[ch] = 0;
-    r->timer[ch] = 0;
-}
+inline void RumbleState::operator delete(void *p) {
+    delete p;
 }
 
 static inline void RumbleApply(RumbleState *r) {
@@ -84,8 +52,44 @@ inline RumbleState::~RumbleState() {
     out[1] = base[1];
     RumbleApply(this);
 }
-inline void RumbleState::operator delete(void *p) {
-    delete p;
+
+/*
+ * InitRumbleController @ 0x80169D60 (size 0x90).
+ *
+ * Lazy-init for the global rumble controller state buffer (`g_rumble`,
+ * .sbss). On first call, allocates a 0x20 byte buffer with new, stores
+ * useJvs and clears both channels (the unrolled channel
+ * loop gives the target's mixed byte/word store order). Returns 1 if the
+ * buffer is (now) non-NULL, otherwise 0.
+ */
+int InitRumbleController(int useJvs) {
+    RumbleState *p;
+    int i;
+    if (g_rumble == 0) {
+        p = new RumbleState;
+        if (p != 0) {
+            p->useJvs = useJvs;
+            for (i = 0; i < 2; i++) {
+                p->base[i] = 0;
+                p->out[i] = 0;
+                p->mode[i] = RUMBLE_STEADY;
+                p->duration[i] = 0;
+                p->timer[i] = 0;
+            }
+        }
+        g_rumble = p;
+    }
+    if (g_rumble != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" void DestroyRumbleController(void) {
+    if (g_rumble) {
+        delete g_rumble;
+        g_rumble = 0;
+    }
 }
 
 static inline void Rumble_Tick(RumbleState *r) {
@@ -129,44 +133,38 @@ extern "C" void RumbleUpdate(void) {
     }
 }
 
-extern "C" void DestroyRumbleController(void) {
-    if (g_rumble) {
-        delete g_rumble;
-        g_rumble = 0;
+void SetRumbleOutput(unsigned int ch, bool on) {
+    RumbleState *r = g_rumble;
+    if (r == 0) {
+        return;
     }
+    if (ch >= 2) {
+        return;
+    }
+    r->base[ch] = on;
+    r->out[ch] = on;
+    r->mode[ch] = RUMBLE_STEADY;
+    r->duration[ch] = 0;
+    r->timer[ch] = 0;
 }
 
-extern "C" {
-/*
- * InitRumbleController @ 0x80169D60 (size 0x90).
- *
- * Lazy-init for the global rumble controller state buffer (`g_rumble`,
- * .sbss). On first call, allocates a 0x20 byte buffer with new, stores
- * useJvs and clears both channels (the unrolled channel
- * loop gives the target's mixed byte/word store order). Returns 1 if the
- * buffer is (now) non-NULL, otherwise 0.
- */
-
-int InitRumbleController(int useJvs) {
-    RumbleState *p;
-    int i;
-    if (g_rumble == 0) {
-        p = new RumbleState;
-        if (p != 0) {
-            p->useJvs = useJvs;
-            for (i = 0; i < 2; i++) {
-                p->base[i] = 0;
-                p->out[i] = 0;
-                p->mode[i] = RUMBLE_STEADY;
-                p->duration[i] = 0;
-                p->timer[i] = 0;
-            }
-        }
-        g_rumble = p;
+void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
+    RumbleState *r = g_rumble;
+    if (r == 0) {
+        return;
     }
-    if (g_rumble != 0) {
-        return 1;
+    if (ch >= 2) {
+        return;
     }
-    return 0;
-}
+    if (mode >= RUMBLE_MODE_COUNT) {
+        return;
+    }
+    r->mode[ch] = mode;
+    r->duration[ch] = duration;
+    r->timer[ch] = 0;
+    if (r->mode[ch] == RUMBLE_STEADY) {
+        r->duration[ch] = 0;
+    } else if (r->mode[ch] == RUMBLE_FLASH) {
+        r->duration[ch] = 1;
+    }
 }

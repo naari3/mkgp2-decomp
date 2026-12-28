@@ -27,6 +27,88 @@
 #include "game/ItemTicks.h"
 struct SpriteSlot;
 
+static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
+static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
+
+void Item_Tick_RarryXSmoke(ItemObject *self);
+
+void Item_Tick_RarryX(ItemObject *self) {
+    int i;
+    ItemWorkCommon *w = &self->common;
+    Vec j10;
+    Vec j11;
+    ItemObject *o;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x60); /* it_s_03_rarry_x.dat */
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.animated = 1;
+        self->sprite.alpha = 1.0f;
+        self->scale = 0.0f;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP: {
+            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 0.8f);
+        }
+            Item_HideInFirstPerson(self, w->driver);
+            switch (w->launch) {
+            case 1:
+                self->sprite.animated = 1;
+                w->launch = 0;
+                self->sprite.animated = 0;
+                Item_SetStep(self, 1);
+                break;
+            case 2:
+                Item_Discard(self, &w->launch);
+                break;
+            }
+            break;
+        case ITEM_STEP_RUN:
+            switch (self->subStep) {
+            case ITEM_STEP_SETUP:
+                w->timers[0] = 30;
+                w->u00.directHit = 0;
+                self->subStep++;
+            case ITEM_STEP_RUN:
+                if (w->timers[0] == 0) {
+                    o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
+                    if (o) {
+                        *(unsigned char *)&o->common.aliased =
+                            w->aliased; /* stored as a plain byte: the target reloads after it */
+                        o->common.aliasKind = w->aliasKind;
+                        Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, 10));
+                        Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, 11));
+                        Vec3_Lerp(&o->position, j10, j11, 0.5f);
+                        o->position.y += 4.0f;
+                        o->rotation.y = Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx());
+                        o->common.owner = w->owner;
+                        o->common.driver = w->driver;
+                    }
+                    w->u00.directHit++;
+                    if (w->u00.directHit >= 3) {
+                        Item_SetState(self, ITEM_STATE_DONE);
+                    } else {
+                        w->timers[0] = 30;
+                    }
+                }
+                break;
+            }
+            break;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&w->timers[i]);
+    }
+}
+
 static inline void Item_RarryX_Smoke(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     DrawEffect *e;
@@ -163,84 +245,4 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
     Item_Move(self);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
-}
-
-static const Vec sHeldOffset = { 0.0f, 1.0f, 0.0f };
-static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
-
-void Item_Tick_RarryX(ItemObject *self) {
-    int i;
-    ItemWorkCommon *w = &self->common;
-    Vec j10;
-    Vec j11;
-    ItemObject *o;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x60); /* it_s_03_rarry_x.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        self->sprite.animated = 1;
-        self->sprite.alpha = 1.0f;
-        self->scale = 0.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
-    case ITEM_STATE_ACTIVE:
-        switch (self->step) {
-        case ITEM_STEP_SETUP: {
-            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 0.8f);
-        }
-            Item_HideInFirstPerson(self, w->driver);
-            switch (w->launch) {
-            case 1:
-                self->sprite.animated = 1;
-                w->launch = 0;
-                self->sprite.animated = 0;
-                Item_SetStep(self, 1);
-                break;
-            case 2:
-                Item_Discard(self, &w->launch);
-                break;
-            }
-            break;
-        case ITEM_STEP_RUN:
-            switch (self->subStep) {
-            case ITEM_STEP_SETUP:
-                w->timers[0] = 30;
-                w->u00.directHit = 0;
-                self->subStep++;
-            case ITEM_STEP_RUN:
-                if (w->timers[0] == 0) {
-                    o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
-                    if (o) {
-                        *(unsigned char *)&o->common.aliased =
-                            w->aliased; /* stored as a plain byte: the target reloads after it */
-                        o->common.aliasKind = w->aliasKind;
-                        Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, 10));
-                        Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, 11));
-                        Vec3_Lerp(&o->position, j10, j11, 0.5f);
-                        o->position.y += 4.0f;
-                        o->rotation.y = Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx());
-                        o->common.owner = w->owner;
-                        o->common.driver = w->driver;
-                    }
-                    w->u00.directHit++;
-                    if (w->u00.directHit >= 3) {
-                        Item_SetState(self, ITEM_STATE_DONE);
-                    } else {
-                        w->timers[0] = 30;
-                    }
-                }
-                break;
-            }
-            break;
-        }
-        break;
-    case ITEM_STATE_REACT:
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(self);
-        return;
-    }
-    for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer(&w->timers[i]);
-    }
 }

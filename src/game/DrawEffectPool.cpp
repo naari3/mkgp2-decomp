@@ -35,58 +35,74 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
 };
 #include "game/types/VfxSlot.h"
 #include "game/Cull_SphereInFrustum.h"
-
-/* Callback of an effect that only holds a model for its owner. */
-void DrawEffect_NoopUpdate(DrawEffect *self) {}
-
-void DrawEffect::SetVariant(unsigned char variant) {
-    if (this != 0) {
-        this->variant = variant;
-    }
 }
 
-void DrawEffect::Free() {
-    if (this != 0) {
-        this->slot.Release();
-        this->active = 0;
-    }
+/* Pool shutdown: release every slot, then the model manager. */
+extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
+
+/* The effect camera and the per-frame slot update. */
+extern "C" {
+DrawEffect g_drawEffectSlots[0x200];
 }
 
-DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
-    float m[4][4];
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
+/* Pool start-up: every slot free, a new model manager. */
+extern "C" void VfxSlotMgr_Init() {
+    int i;
+
+    for (i = 0; i < 0x200; i++) {
+        g_drawEffectSlots[i].active = 0;
     }
-    if (e != 0) {
-        Mtx_TransposeToMtx44(m, mtx);
-        Mtx44_GetTranslation_ColMajor(&e->pos, m);
-        Mtx44_GetYawPitchOfPosZ(m, &e->rot.x, &e->rot.y);
-    }
-    return e;
+    g_normal3DWrapMgr = new clNormal3DNodeManager;
+    TireSprite_Load();
 }
 
-DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
-    }
-    if (e != 0) {
-        Vec3_Copy(&e->pos, &pos);
-    }
-    return e;
+static inline void BuildCamera(Vec origin, const Vec &target) {
+    Vec rotation;
+    Vec direction;
+    Vec3_Subtract_DestFirst(&direction, &target, &origin);
+    Vec3_ToYawPitch(&direction, &rotation.x, &rotation.y);
+    rotation.z = 0.0f;
+    Mtx44_FromEulerXYZTrans(g_drawEffectCamera.world, origin, rotation);
+    Mtx44_Inverse_GaussJordan(g_drawEffectCamera.view, g_drawEffectCamera.world);
+    Vec3_Copy(&g_drawEffectCamera.eye, &origin);
+    Vec3_Copy(&g_drawEffectCamera.target, &target);
 }
 
-DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
-    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
-    if (e != 0) {
-        e->type = type;
-    }
-    return e;
+static inline void UpdateSlots(DrawEffect *slot) {
+    int i = 0;
+    do {
+        if (slot->active) {
+            if (slot->callback) {
+                slot->callback(slot);
+            }
+            Vec3_Copy(&slot->cullCenter, &slot->pos);
+            slot->cullRadius = 20.0f * slot->scale;
+            if (slot->cullRadius < 0.0f) {
+                slot->cullRadius = 1.0f;
+            }
+        }
+        ++i;
+        ++slot;
+    } while (i < 512);
 }
 
-DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback) {
-    return DrawEffect_SpawnInline(callback);
+extern "C" void VfxSlotMgr_Update(Vec position,Vec target) {
+    ScopedTimer timer(25);
+    Vec eye=position;
+    Vec lookAt=target;
+    BuildCamera(eye,lookAt);
+    UpdateSlots(g_drawEffectSlots);
+}
+
+extern "C" void VfxSlotMgr_Shutdown() {
+    for(int i=0;i<512;++i) {
+        DrawEffect *slot=&g_drawEffectSlots[i];
+        slot->slot.Release();
+        slot->active=0;
+    }
+    delete g_normal3DWrapMgr;
+    g_normal3DWrapMgr=0;
+    TireSprite_Release();
 }
 
 /* Frustum-cull each live entry, advance its VfxSlot animation and run its
@@ -123,68 +139,56 @@ void DrawEffect_TickAndCull() {
     ScopedTimer timer(26);
     TickDrawEffectPool();
 }
+
+DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback) {
+    return DrawEffect_SpawnInline(callback);
 }
 
-/* Pool shutdown: release every slot, then the model manager. */
-extern "C" { clNormal3DNodeManager *g_normal3DWrapMgr; }
-extern "C" void VfxSlotMgr_Shutdown() {
-    for(int i=0;i<512;++i) {
-        DrawEffect *slot=&g_drawEffectSlots[i];
-        slot->slot.Release();
-        slot->active=0;
+DrawEffect *DrawEffect_SpawnByType(unsigned char type) {
+    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
+    if (e != 0) {
+        e->type = type;
     }
-    delete g_normal3DWrapMgr;
-    g_normal3DWrapMgr=0;
-    TireSprite_Release();
+    return e;
 }
 
-/* The effect camera and the per-frame slot update. */
-extern "C" {
-DrawEffect g_drawEffectSlots[0x200];
-}
-static inline void BuildCamera(Vec origin, const Vec &target) {
-    Vec rotation;
-    Vec direction;
-    Vec3_Subtract_DestFirst(&direction, &target, &origin);
-    Vec3_ToYawPitch(&direction, &rotation.x, &rotation.y);
-    rotation.z = 0.0f;
-    Mtx44_FromEulerXYZTrans(g_drawEffectCamera.world, origin, rotation);
-    Mtx44_Inverse_GaussJordan(g_drawEffectCamera.view, g_drawEffectCamera.world);
-    Vec3_Copy(&g_drawEffectCamera.eye, &origin);
-    Vec3_Copy(&g_drawEffectCamera.target, &target);
-}
-static inline void UpdateSlots(DrawEffect *slot) {
-    int i = 0;
-    do {
-        if (slot->active) {
-            if (slot->callback) {
-                slot->callback(slot);
-            }
-            Vec3_Copy(&slot->cullCenter, &slot->pos);
-            slot->cullRadius = 20.0f * slot->scale;
-            if (slot->cullRadius < 0.0f) {
-                slot->cullRadius = 1.0f;
-            }
-        }
-        ++i;
-        ++slot;
-    } while (i < 512);
-}
-extern "C" void VfxSlotMgr_Update(Vec position,Vec target) {
-    ScopedTimer timer(25);
-    Vec eye=position;
-    Vec lookAt=target;
-    BuildCamera(eye,lookAt);
-    UpdateSlots(g_drawEffectSlots);
-}
-
-/* Pool start-up: every slot free, a new model manager. */
-extern "C" void VfxSlotMgr_Init() {
-    int i;
-
-    for (i = 0; i < 0x200; i++) {
-        g_drawEffectSlots[i].active = 0;
+DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
+    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
+    if (e != 0) {
+        e->type = type;
     }
-    g_normal3DWrapMgr = new clNormal3DNodeManager;
-    TireSprite_Load();
+    if (e != 0) {
+        Vec3_Copy(&e->pos, &pos);
+    }
+    return e;
 }
+
+DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
+    float m[4][4];
+    DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);
+    if (e != 0) {
+        e->type = type;
+    }
+    if (e != 0) {
+        Mtx_TransposeToMtx44(m, mtx);
+        Mtx44_GetTranslation_ColMajor(&e->pos, m);
+        Mtx44_GetYawPitchOfPosZ(m, &e->rot.x, &e->rot.y);
+    }
+    return e;
+}
+
+void DrawEffect::Free() {
+    if (this != 0) {
+        this->slot.Release();
+        this->active = 0;
+    }
+}
+
+void DrawEffect::SetVariant(unsigned char variant) {
+    if (this != 0) {
+        this->variant = variant;
+    }
+}
+
+/* Callback of an effect that only holds a model for its owner. */
+void DrawEffect_NoopUpdate(DrawEffect *self) {}

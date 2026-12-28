@@ -25,6 +25,9 @@ extern void HSD_FogSet(HsdFog *);
 extern HsdFog *HSD_FogLoadDesc(void *);
 extern HsdFog *HSD_FogAlloc(void);
 
+typedef HsdFog::RGBA8 RGBA8;
+} /* extern "C" */
+
 static inline int ref_DEC(HsdFog *o) {
     unsigned char ret = o->ref_count == (unsigned short)-1;
     if (ret) {
@@ -57,9 +60,30 @@ static inline void Holder_Release(void) {
     g_sceneFog = 0;
 }
 
-static inline void Fog_SetEnd(HsdFog *o, float end) {
+void SceneFog_Create(void *desc) {
+    if (g_sceneFog) {
+        Holder_Release();
+    }
+    if (desc) {
+        g_sceneFog = HSD_FogLoadDesc(desc);
+    } else {
+        g_sceneFog = HSD_FogAlloc();
+    }
+}
+
+void SceneFog_Release(void) {
+    Holder_Release();
+}
+
+static inline void Fog_SetType(HsdFog *o, int type) {
     if (o) {
-        o->end = end;
+        o->type = type;
+    }
+}
+
+void SceneFog_SetType(int type) {
+    if (g_sceneFog) {
+        Fog_SetType(g_sceneFog, type);
     }
 }
 
@@ -69,23 +93,23 @@ static inline void Fog_SetStart(HsdFog *o, float start) {
     }
 }
 
-static inline void Fog_SetType(HsdFog *o, int type) {
-    if (o) {
-        o->type = type;
-    }
-}
-
-void SceneFog_Disable(void) {
-    HSD_FogSet(0);
-}
-
-void SceneFog_Apply(void) {
+void SceneFog_SetStart(float start) {
     if (g_sceneFog) {
-        HSD_FogSet(g_sceneFog);
+        Fog_SetStart(g_sceneFog, start);
     }
 }
 
-typedef HsdFog::RGBA8 RGBA8;
+static inline void Fog_SetEnd(HsdFog *o, float end) {
+    if (o) {
+        o->end = end;
+    }
+}
+
+void SceneFog_SetEnd(float end) {
+    if (g_sceneFog) {
+        Fog_SetEnd(g_sceneFog, end);
+    }
+}
 
 static inline void Holder_SetColor(HsdFog *o, RGBA8 c) {
     if (o) {
@@ -108,36 +132,12 @@ void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b) {
     }
 }
 
-void SceneFog_SetEnd(float end) {
+void SceneFog_Apply(void) {
     if (g_sceneFog) {
-        Fog_SetEnd(g_sceneFog, end);
+        HSD_FogSet(g_sceneFog);
     }
 }
 
-void SceneFog_SetStart(float start) {
-    if (g_sceneFog) {
-        Fog_SetStart(g_sceneFog, start);
-    }
+void SceneFog_Disable(void) {
+    HSD_FogSet(0);
 }
-
-void SceneFog_SetType(int type) {
-    if (g_sceneFog) {
-        Fog_SetType(g_sceneFog, type);
-    }
-}
-
-void SceneFog_Release(void) {
-    Holder_Release();
-}
-
-void SceneFog_Create(void *desc) {
-    if (g_sceneFog) {
-        Holder_Release();
-    }
-    if (desc) {
-        g_sceneFog = HSD_FogLoadDesc(desc);
-    } else {
-        g_sceneFog = HSD_FogAlloc();
-    }
-}
-} /* extern "C" */

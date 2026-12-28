@@ -44,48 +44,6 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
     { 0, &g_previewLightDirDesc, 0x0004, 0, { 0x80, 0x80, 0x80, 0xFF },
     0, 0, 0 }, 0
 };
-
-
-void RenderTargetHolder::Deactivate() {
-    if (this->active) {
-        this->active = 0;
-    }
-}
-
-int RenderTargetHolder::Apply() {
-    if (!this->rt) {
-        return 0;
-    }
-    if (this->active) {
-        return 1;
-    }
-    HSD_LObjDeleteCurrentAll(0);
-    HSD_LObjAddCurrent(this->rt);
-    this->active = 1;
-    return 1;
-}
-
-RenderTargetHolder *PreviewLight_Get() {
-    return g_previewLight;
-}
-
-inline void RenderTargetHolder::Free() {
-    if (this) {
-        if (this->rt) {
-            HSD_LObjRemoveAll(this->rt);
-        }
-        delete this;
-    }
-}
-
-void PreviewLight_Release() {
-    if (g_previewLightRefCount != 0) {
-        if (--g_previewLightRefCount == 0) {
-            g_previewLight->Free();
-            g_previewLight = 0;
-        }
-    }
-}
 }
 
 inline RenderTargetHolder::RenderTargetHolder() {
@@ -105,3 +63,43 @@ extern "C" int PreviewLight_Acquire() {
     return 1;
 }
 
+inline void RenderTargetHolder::Free() {
+    if (this) {
+        if (this->rt) {
+            HSD_LObjRemoveAll(this->rt);
+        }
+        delete this;
+    }
+}
+
+void PreviewLight_Release() {
+    if (g_previewLightRefCount != 0) {
+        if (--g_previewLightRefCount == 0) {
+            g_previewLight->Free();
+            g_previewLight = 0;
+        }
+    }
+}
+
+RenderTargetHolder *PreviewLight_Get() {
+    return g_previewLight;
+}
+
+int RenderTargetHolder::Apply() {
+    if (!this->rt) {
+        return 0;
+    }
+    if (this->active) {
+        return 1;
+    }
+    HSD_LObjDeleteCurrentAll(0);
+    HSD_LObjAddCurrent(this->rt);
+    this->active = 1;
+    return 1;
+}
+
+void RenderTargetHolder::Deactivate() {
+    if (this->active) {
+        this->active = 0;
+    }
+}

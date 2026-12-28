@@ -35,92 +35,6 @@
 #include "game/ItemTicks.h"
 struct SpriteSlot;
 
-void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work) {
-    ItemObject *hand = work->hand;
-    float bestDist;
-
-    if (hand == 0) {
-        return;
-    }
-    switch (hand->flowerReturn.state) {
-    case 0:
-        hand->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-        hand->flowerReturn.state++;
-        hand->flowerReturn.step = 0;
-    case 1: {
-        int i;
-
-        switch (hand->flowerReturn.step) {
-        case 0:
-            hand->common.target = 0;
-            hand->flowerReturn.step++;
-        case 1:
-            for (i = 0; i < 0x80; i++) {
-                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
-                if (slot != 0 &&
-                    (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {
-                    float m[4][4];
-                    Vec pos;
-                    float yaw;
-                    float dist;
-                    KartDriver *kart = slot->ownerKart;
-
-                    Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
-                    Mtx44_GetTranslation_ColMajor(&pos, m);
-                    yaw = Mtx44_GetYawOfPosZ(m);
-                    BuildOrientationFromYaw(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
-                    dist = Vec3_HorizontalDistance(&hand->position, &pos);
-                    if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
-                        hand->common.target = kart;
-                        bestDist = dist;
-                    }
-                }
-            }
-            if (hand->common.target != 0) {
-                hand->flowerReturn.state++;
-                hand->flowerReturn.step = 0;
-            }
-            break;
-        }
-        break;
-    }
-    case 2: {
-        Vec target;
-        float dist;
-        float yaw;
-
-        Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
-        dist = Vec3_HorizontalDistance(&hand->position, &target);
-        yaw = Vec3_HorizontalYawTo(&hand->position, &target);
-        switch (hand->flowerReturn.step) {
-        case 0:
-            hand->common.timers[0] = 30;
-            hand->flowerReturn.step++;
-        case 1:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
-            if (dist < 100.0f) {
-                hand->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
-                ItemTracker_SetTrackPhase(hand, 1);
-                SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
-                hand->flowerReturn.step++;
-            } else if (300.0f < dist || hand->common.timers[0] == 0) {
-                hand->flowerReturn.state = 1;
-                hand->flowerReturn.step = 0;
-            }
-            break;
-        case 2:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
-            if (hand->sprite.state == SPRITE_ANIM_DONE) {
-                ItemTracker_SetTrackPhase(hand, 0);
-                hand->flowerReturn.state = 0;
-            }
-            break;
-        }
-        break;
-    }
-    }
-}
-
 /* PakkunFlower_LaunchAndTickStateMachine (0x800FF18C): held, flying and
  * landed states of the pakkun flower item and its partner object. Sub-state 1
  * holds it in the kart's hand until it is thrown, sub-state 2 flies it
@@ -138,33 +52,104 @@ const PaceKey g_pakkunHandPaceKeys = {
 struct KartDriver;
 struct Vec;
 
-static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            w->timers[0] = 10;
-        } else {
-            w->timers[0] = 0;
-        }
+void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work);
+static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w);
+void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w);
+
+/* PakkunFlowerItem_Tick (0x800FFBB8): per-frame tick of the pakkun flower item.
+ * On spawn it allocates its partner object (ITEM_PAKKUN_FLOWER_HIT) and splits the two
+ * blade joints between them. State 1 is held/flying, state 2 fades it out
+ * or tethers it back to the kart. Each frame the partner follows the
+ * item's top joint, scaled by the spin pace. */
+void PakkunFlowerItem_Tick(ItemObject *self) {
+    PakkunFlowerWork *w = &self->pakkunFlower;
+    float m[4][4];
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        w->spawned = 1;
+        self->sprite.InitNonLoop(0x55); /* it_m_03_peach_pakun.dat */
+        self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
+        self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
+        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        w->thrown = 1;
+        self->sprite.flags = 4;
+        self->hitPriority = 4;
+        self->hitState = ITEMHIT_OFF;
+        w->hand = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (w->hand != 0) {
-            w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+            w->hand->pakkunFlower.aliased = w->aliased;
+            w->hand->common.active = 1;
+            w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
+            w->hand->parent = self;
+            w->hand->sprite.InitNonLoop(0x56); /* it_m_03_peach_pakun.dat */
+            w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
+            w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
+            w->hand->common.ownerSlot = w->owner.slot;
+            w->hand->common.driver = w->driver;
+            w->hand->hitPriority = 4;
+            w->hand->hitState = ITEMHIT_OFF;
         }
         w->pace = 1.0f;
-        self->step++;
-    case ITEM_STEP_RUN:
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        PakkunFlower_LaunchAndTickStateMachine(self, w);
         break;
-    }
-    if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_ITEM_HIT:
+            PakkunFlower_FadeOut(self, w);
+            break;
+        case ITEM_REACT_FELL:
+            PakkunFlower_FadeOut(self, w);
+            break;
+        case ITEM_REACT_TETHER:
+            switch (self->step) {
+            case ITEM_STEP_SETUP:
+                Item_StopNoShadow(self);
+                w->tether = 0.0f;
+                w->tetherScale = self->scale;
+                if (w->hand != 0) {
+                    w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+                }
+                w->pace = 1.0f;
+                self->step++;
+            case ITEM_STEP_RUN:
+                break;
+            }
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
+                Item_Finish(self);
+            }
+            break;
+        case ITEM_REACT_TIMEOUT:
+            PakkunFlower_FadeOut(self, w);
+            break;
         }
+        break;
+    case ITEM_STATE_DONE:
+        Item_FreeAndClear(&w->hand);
+        Item_Dispose(self);
+        return;
     }
-    if (self->mode != ITEM_REACT_TIMEOUT) {
-        self->velocity.y += -0.1f;
+    Item_Move(self);
+    if (w->thrown != 0) {
+        Matrix4_Identity(m);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Mtx44_Translate(m, m, self->position);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
     }
-    Item_EaseScale(self, 4.5f);
+    self->sprite.TickAnim();
+    if (w->hand != 0) {
+        JointByName_GetWorldPosition(&w->hand->position, &self->sprite, "item_top_joint");
+        w->hand->scale = self->scale * w->pace;
+        w->hand->sprite.alpha = self->sprite.alpha;
+        w->hand->sprite.animated = self->sprite.animated;
+        w->hand->sprite.SetTransform(w->hand->position, w->hand->rotation, w->hand->scale);
+    }
+    ItemObject_TickTimers(w->timers);
 }
 
 static inline void PaceKey_Eval(PaceKey *k, float x, float *out) {
@@ -419,99 +404,117 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
     }
 }
 
-/* PakkunFlowerItem_Tick (0x800FFBB8): per-frame tick of the pakkun flower item.
- * On spawn it allocates its partner object (ITEM_PAKKUN_FLOWER_HIT) and splits the two
- * blade joints between them. State 1 is held/flying, state 2 fades it out
- * or tethers it back to the kart. Each frame the partner follows the
- * item's top joint, scaled by the spin pace. */
-
-void PakkunFlowerItem_Tick(ItemObject *self) {
-    PakkunFlowerWork *w = &self->pakkunFlower;
-    float m[4][4];
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        w->spawned = 1;
-        self->sprite.InitNonLoop(0x55); /* it_m_03_peach_pakun.dat */
-        self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
-        self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        w->thrown = 1;
-        self->sprite.flags = 4;
-        self->hitPriority = 4;
-        self->hitState = ITEMHIT_OFF;
-        w->hand = ItemObject_AllocFromPool(ItemObject_NullTick);
+static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            w->timers[0] = 10;
+        } else {
+            w->timers[0] = 0;
+        }
         if (w->hand != 0) {
-            w->hand->pakkunFlower.aliased = w->aliased;
-            w->hand->common.active = 1;
-            w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
-            w->hand->parent = self;
-            w->hand->sprite.InitNonLoop(0x56); /* it_m_03_peach_pakun.dat */
-            w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
-            w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
-            w->hand->common.ownerSlot = w->owner.slot;
-            w->hand->common.driver = w->driver;
-            w->hand->hitPriority = 4;
-            w->hand->hitState = ITEMHIT_OFF;
+            w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
         }
         w->pace = 1.0f;
-        Item_SetState(self, ITEM_STATE_ACTIVE);
-    case ITEM_STATE_ACTIVE:
-        PakkunFlower_LaunchAndTickStateMachine(self, w);
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_ITEM_HIT:
-            PakkunFlower_FadeOut(self, w);
-            break;
-        case ITEM_REACT_FELL:
-            PakkunFlower_FadeOut(self, w);
-            break;
-        case ITEM_REACT_TETHER:
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                Item_StopNoShadow(self);
-                w->tether = 0.0f;
-                w->tetherScale = self->scale;
-                if (w->hand != 0) {
-                    w->hand->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
+    }
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode != ITEM_REACT_TIMEOUT) {
+        self->velocity.y += -0.1f;
+    }
+    Item_EaseScale(self, 4.5f);
+}
+
+void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work) {
+    ItemObject *hand = work->hand;
+    float bestDist;
+
+    if (hand == 0) {
+        return;
+    }
+    switch (hand->flowerReturn.state) {
+    case 0:
+        hand->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
+        hand->flowerReturn.state++;
+        hand->flowerReturn.step = 0;
+    case 1: {
+        int i;
+
+        switch (hand->flowerReturn.step) {
+        case 0:
+            hand->common.target = 0;
+            hand->flowerReturn.step++;
+        case 1:
+            for (i = 0; i < 0x80; i++) {
+                RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
+                if (slot != 0 &&
+                    (slot->type == RACESLOT_KART_FIRST || (unsigned int)(slot->type - 1) <= 2 || slot->type == RACESLOT_CPU_KART)) {
+                    float m[4][4];
+                    Vec pos;
+                    float yaw;
+                    float dist;
+                    KartDriver *kart = slot->ownerKart;
+
+                    Mtx_TransposeToMtx44(m, kart->GetKartRootMtx());
+                    Mtx44_GetTranslation_ColMajor(&pos, m);
+                    yaw = Mtx44_GetYawOfPosZ(m);
+                    BuildOrientationFromYaw(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
+                    dist = Vec3_HorizontalDistance(&hand->position, &pos);
+                    if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
+                        hand->common.target = kart;
+                        bestDist = dist;
+                    }
                 }
-                w->pace = 1.0f;
-                self->step++;
-            case ITEM_STEP_RUN:
-                break;
             }
-            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
-                Item_Finish(self);
+            if (hand->common.target != 0) {
+                hand->flowerReturn.state++;
+                hand->flowerReturn.step = 0;
             }
-            break;
-        case ITEM_REACT_TIMEOUT:
-            PakkunFlower_FadeOut(self, w);
             break;
         }
         break;
-    case ITEM_STATE_DONE:
-        Item_FreeAndClear(&w->hand);
-        Item_Dispose(self);
-        return;
     }
-    Item_Move(self);
-    if (w->thrown != 0) {
-        Matrix4_Identity(m);
-        Mtx44_Scale_Uniform(self->scale, m, m);
-        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
-        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
-        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-        Mtx44_Translate(m, m, self->position);
-        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+    case 2: {
+        Vec target;
+        float dist;
+        float yaw;
+
+        Mtx44_GetTranslation_RowMajor(&target, hand->common.target->GetKartRootMtx());
+        dist = Vec3_HorizontalDistance(&hand->position, &target);
+        yaw = Vec3_HorizontalYawTo(&hand->position, &target);
+        switch (hand->flowerReturn.step) {
+        case 0:
+            hand->common.timers[0] = 30;
+            hand->flowerReturn.step++;
+        case 1:
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
+            if (dist < 100.0f) {
+                hand->sprite.SetAnimFrameAndApplyScale(2, 0.0f);
+                ItemTracker_SetTrackPhase(hand, 1);
+                SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
+                hand->flowerReturn.step++;
+            } else if (300.0f < dist || hand->common.timers[0] == 0) {
+                hand->flowerReturn.state = 1;
+                hand->flowerReturn.step = 0;
+            }
+            break;
+        case 2:
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
+            if (hand->sprite.state == SPRITE_ANIM_DONE) {
+                ItemTracker_SetTrackPhase(hand, 0);
+                hand->flowerReturn.state = 0;
+            }
+            break;
+        }
+        break;
     }
-    self->sprite.TickAnim();
-    if (w->hand != 0) {
-        JointByName_GetWorldPosition(&w->hand->position, &self->sprite, "item_top_joint");
-        w->hand->scale = self->scale * w->pace;
-        w->hand->sprite.alpha = self->sprite.alpha;
-        w->hand->sprite.animated = self->sprite.animated;
-        w->hand->sprite.SetTransform(w->hand->position, w->hand->rotation, w->hand->scale);
     }
-    ItemObject_TickTimers(w->timers);
 }

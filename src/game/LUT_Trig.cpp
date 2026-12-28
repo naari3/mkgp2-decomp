@@ -4116,9 +4116,20 @@ static inline int AngleToIndex(float angle, float scale) {
     return (int)(scale * angle + ((angle > 0.0f) ? 0.5f / 65536.0f : -0.5f / 65536.0f));
 }
 
-/* Sine of an angle in degrees: the cosine table read a quarter turn back. */
-float LUTTrig_SinDeg(float angle) {
-    unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
+/* Cosine of an angle in radians. `idx &= g_trigLutIndexMask` as a compound
+ * assignment keeps the AND in the register the mask was loaded to. */
+float LUTTrig_CosRad(float angle) {
+    unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
+    idx &= g_trigLutIndexMask;
+    if ((unsigned short)idx > 0x7FFF) {
+        idx = (0x10000 - idx) & 0xFFFF;
+    }
+    return g_cosineTable[(unsigned short)idx];
+}
+
+/* Sine of an angle in radians. */
+float LUTTrig_SinRad(float angle) {
+    unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
     unsigned int mask = g_trigLutIndexMask;
     idx &= mask;
     idx = (unsigned short)(idx - 0x4000);
@@ -4140,24 +4151,13 @@ float LUTTrig_CosDeg(float angle) {
     return g_cosineTable[(unsigned short)idx];
 }
 
-/* Sine of an angle in radians. */
-float LUTTrig_SinRad(float angle) {
-    unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
+/* Sine of an angle in degrees: the cosine table read a quarter turn back. */
+float LUTTrig_SinDeg(float angle) {
+    unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
     unsigned int mask = g_trigLutIndexMask;
     idx &= mask;
     idx = (unsigned short)(idx - 0x4000);
     idx &= mask;
-    if ((unsigned short)idx > 0x7FFF) {
-        idx = (0x10000 - idx) & 0xFFFF;
-    }
-    return g_cosineTable[(unsigned short)idx];
-}
-
-/* Cosine of an angle in radians. `idx &= g_trigLutIndexMask` as a compound
- * assignment keeps the AND in the register the mask was loaded to. */
-float LUTTrig_CosRad(float angle) {
-    unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
-    idx &= g_trigLutIndexMask;
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }

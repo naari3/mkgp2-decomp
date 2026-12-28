@@ -16,7 +16,6 @@ extern const int g_popupBadgeRes[30];
 #include "game/types/BackupData.h"
 }
 
-/* ---- message tables ---- */
 /* Message strings and pointer tables share the original read-only pool. */
 extern "C" const char *const g_charNameTextJp[11] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ",
@@ -353,46 +352,13 @@ extern "C" const char *const g_popupFallbackText[5] = {
     0,
 };
 
-extern "C" const char *YesNo_GetNoText(int msg, int line) {
-    int checkedLine = line;
-    if (line > 1 || line < 0) {
-        checkedLine = 0;
-    }
-    if (msg <= -1 || msg >= 14) {
-        return g_popupFallbackText[checkedLine];
-    }
-    if (isEnglishVersion() == 0) {
-        return g_noTextJp[msg][checkedLine];
-    }
-    return g_noTextEn[msg][checkedLine];
-}
+/* ---- message tables ---- */
 
-extern "C" const char *YesNo_GetYesText(int msg, int line) {
-    int checkedLine = line;
-    if (line > 1 || line < 0) {
-        checkedLine = 0;
+extern "C" int MsgPopup_GetBadge(int msg) {
+    if (msg <= -1 || msg >= 30) {
+        return 0;
     }
-    if (msg <= -1 || msg >= 14) {
-        return g_popupFallbackText[checkedLine];
-    }
-    if (isEnglishVersion() == 0) {
-        return g_yesTextJp[msg][checkedLine];
-    }
-    return g_yesTextEn[msg][checkedLine];
-}
-
-extern "C" int YesNo_GetNoButtonRes(int msg) {
-    if (msg <= -1 || msg >= 14) {
-        return 0x734;
-    }
-    return g_noButtonRes[msg];
-}
-
-extern "C" int YesNo_GetYesButtonRes(int msg) {
-    if (msg <= -1 || msg >= 14) {
-        return 0x734;
-    }
-    return g_yesButtonRes[msg];
+    return g_popupBadgeRes[msg];
 }
 
 extern "C" const char *MsgPopup_GetText(int msg, int line) {
@@ -409,9 +375,44 @@ extern "C" const char *MsgPopup_GetText(int msg, int line) {
     return ((const char *const (*)[4])g_popupTextEn)[msg][checkedLine];
 }
 
-extern "C" int MsgPopup_GetBadge(int msg) {
-    if (msg <= -1 || msg >= 30) {
-        return 0;
+extern "C" int YesNo_GetYesButtonRes(int msg) {
+    if (msg <= -1 || msg >= 14) {
+        return 0x734;
     }
-    return g_popupBadgeRes[msg];
+    return g_yesButtonRes[msg];
+}
+
+extern "C" int YesNo_GetNoButtonRes(int msg) {
+    if (msg <= -1 || msg >= 14) {
+        return 0x734;
+    }
+    return g_noButtonRes[msg];
+}
+
+extern "C" const char *YesNo_GetYesText(int msg, int line) {
+    int checkedLine = line;
+    if (line > 1 || line < 0) {
+        checkedLine = 0;
+    }
+    if (msg <= -1 || msg >= 14) {
+        return g_popupFallbackText[checkedLine];
+    }
+    if (isEnglishVersion() == 0) {
+        return g_yesTextJp[msg][checkedLine];
+    }
+    return g_yesTextEn[msg][checkedLine];
+}
+
+extern "C" const char *YesNo_GetNoText(int msg, int line) {
+    int checkedLine = line;
+    if (line > 1 || line < 0) {
+        checkedLine = 0;
+    }
+    if (msg <= -1 || msg >= 14) {
+        return g_popupFallbackText[checkedLine];
+    }
+    if (isEnglishVersion() == 0) {
+        return g_noTextJp[msg][checkedLine];
+    }
+    return g_noTextEn[msg][checkedLine];
 }

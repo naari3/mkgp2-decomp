@@ -31,10 +31,6 @@ extern "C" {
 #include "game/types/operator_new.h"
 }
 
-inline clEnemyParam4Player::clEnemyParam4Player() {
-    DebugPrintf("clEnemyParam4Player _ct\n");
-}
-
 extern "C" {
 clEnemyParam *g_clEnemyParam;
 clEnemyParam4Player *g_enemyParam4Player;
@@ -63,259 +59,30 @@ extern "C" {
 extern int g_aiHitCooldownCount;
 extern HitCooldownEntry g_aiHitCooldownTable[];
 
-static inline unsigned char KartCond_Matches(KartCond c, int kart) {
-    if (c.mode != -1 && c.mode != g_gameMode) {
-        return 0;
-    }
-    if (c.cup != -1 && c.cup != g_cupId) {
-        return 0;
-    }
-    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
-        return 0;
-    }
-    if (c.round != -1 && c.round != g_roundIndex) {
-        return 0;
-    }
-    if (c.kart != -1 && kart != -1 && c.kart != kart) {
-        return 0;
-    }
-    return 1;
-}
-
-int AI_GetHitCooldown(int kart) {
-    int i;
-
-    for (i = 0; i < g_aiHitCooldownCount; i++) {
-        if (KartCond_Matches(g_aiHitCooldownTable[i].cond, kart)) {
-            return g_aiHitCooldownTable[i].cooldown;
-        }
-    }
-    return 0;
-}
-
-static inline unsigned char KartCond_MatchesRace(KartCond c) {
-    if (c.mode != -1 && c.mode != g_gameMode) {
-        return 0;
-    }
-    if (c.cup != -1 && c.cup != g_cupId) {
-        return 0;
-    }
-    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
-        return 0;
-    }
-    if (c.round != -1 && c.round != g_roundIndex) {
-        return 0;
-    }
-    return 1;
-}
-
 extern int g_pathRuleCount;
 extern PathVariantEntry g_pathRules[];
-
-int PathRule_GetPath(int idx) {
-    if (idx < 0) {
-        return 0;
-    }
-    return g_pathRules[idx].variantB;
-}
-
-int PathRule_GetKind(int idx) {
-    if (idx < 0) {
-        return -1;
-    }
-    return g_pathRules[idx].variantA;
-}
-
-int PathRule_FindNext(int rank, int prev) {
-    int i;
-
-    if (g_pathRuleCount <= prev + 1) {
-        return -1;
-    }
-    for (i = prev + 1; i < g_pathRuleCount; i++) {
-        if (KartCond_MatchesRace(g_pathRules[i].cond)) {
-            if (g_pathRules[i].rank == -1 || rank == g_pathRules[i].rank) {
-                return i;
-            }
-        }
-    }
-    return -1;
-}
 
 extern int g_PathVariantTableCount;
 extern PathVariantEntry g_PathVariantTable[];
 
-int PathVariant_Select(int rank) {
-    int i;
-
-    for (i = 0; i < g_PathVariantTableCount; i++) {
-        if (KartCond_MatchesRace(g_PathVariantTable[i].cond)) {
-            if (g_PathVariantTable[i].rank == -1 || rank == g_PathVariantTable[i].rank) {
-                if (PseudoRandom_Next() <= 0.5f) {
-                    return g_PathVariantTable[i].variantA;
-                }
-                return g_PathVariantTable[i].variantB;
-            }
-        }
-    }
-    return 0;
-}
-
 extern GroupBonusRule g_groupBonusRules[];
 
-float GroupBonusRule_GetBonus(int idx) {
-    if (idx < 0) {
-        return 0.0f;
-    }
-    return g_groupBonusRules[idx].bonus;
-}
-
-int GroupBonusRule_GetMinCount(int idx) {
-    if (idx < 0) {
-        return 0;
-    }
-    return g_groupBonusRules[idx].minCount;
-}
-
-float GroupBonusRule_GetRadius(int idx) {
-    if (idx < 0) {
-        return 0.0f;
-    }
-    return g_groupBonusRules[idx].radius;
-}
-
 extern int g_groupBonusRuleCount;
-
-static inline unsigned char PathCond_Matches(PathCond c) {
-    if (c.mode != -1 && c.mode != g_gameMode) {
-        return 0;
-    }
-    if (c.cup != -1 && c.cup != g_cupId) {
-        return 0;
-    }
-    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
-        return 0;
-    }
-    if (c.round != -1 && c.round != g_roundIndex) {
-        return 0;
-    }
-    return 1;
-}
-
-int GroupBonusRule_Find(void) {
-    int i;
-
-    for (i = 0; i < g_groupBonusRuleCount; i++) {
-        if (PathCond_Matches(g_groupBonusRules[i].cond)) {
-            return i;
-        }
-    }
-    return -1;
-}
 
 extern int g_distanceSpeedBonusCount;
 extern DistanceBonusEntry g_aiDistanceBonusTable[];
 
-float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
-    int i;
-
-    for (i = 0; i < g_distanceSpeedBonusCount; i++) {
-        if (KartCond_Matches(g_aiDistanceBonusTable[i].cond, kart)) {
-            return g_aiDistanceBonusTable[i].bonus[row][col];
-        }
-    }
-    return 0.0f;
-}
-
 extern int g_itemUseProbCount;
 extern ItemUseProbEntry g_itemUseProbTable[];
 
-unsigned char AI_RollItemUseProbability(int rank) {
-    int i;
-
-    for (i = 0; i < g_itemUseProbCount; i++) {
-        if (KartCond_MatchesRace(g_itemUseProbTable[i].cond)) {
-            if (g_itemUseProbTable[i].rank == -1 || rank == g_itemUseProbTable[i].rank) {
-                if (PseudoRandom_Next() <= g_itemUseProbTable[i].probability) {
-                    return 1;
-                }
-                return 0;
-            }
-        }
-    }
-    return 0;
-}
-
 extern ItemTargeting g_itemTargetingTable[];
-
-unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
-    float diff;
-
-    if (item < 0 || item > 0x115) {
-        return 0;
-    }
-    switch (g_itemTargetingTable[item].mode) {
-    case -1:
-        if (g_itemTargetingTable[item].range < 0.0f) {
-            return 1;
-        }
-        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
-            return 1;
-        }
-        break;
-    case 0:
-    case 1:
-        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
-            if (g_itemTargetingTable[item].mode == 0) {
-                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - heading));
-            } else {
-                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
-            }
-            if (diff < 0.017453289f * g_itemTargetingTable[item].angle) {
-                return 1;
-            }
-        }
-        break;
-    }
-    return 0;
-}
 
 class clEnemyThink;
 extern int g_enemyRandRangeCount;
 extern RangeEntry g_enemyRandRangeTable[];
 
-int EnemyParam_RollRandRange(clEnemyThink *self) {
-    int i;
-
-    for (i = 0; i < g_enemyRandRangeCount; i++) {
-        if (KartCond_MatchesRace(g_enemyRandRangeTable[i].cond)) {
-            float t = PseudoRandom_Next();
-            if (g_gameMode == GAMEMODE_VS) {
-                t = SyncSlot_GetRecv()->randomSeed / 255.0f;
-            }
-            return g_enemyRandRangeTable[i].minValue + t * (g_enemyRandRangeTable[i].maxValue - g_enemyRandRangeTable[i].minValue);
-        }
-    }
-    return 0;
-}
-
 extern int g_itemSuppressionCount;
 extern ItemSuppressionEntry g_itemSuppressionTable[];
-
-unsigned char AI_CheckItemSuppression(int kart, int item, int value) {
-    int i;
-
-    for (i = 0; i < g_itemSuppressionCount; i++) {
-        if (KartCond_Matches(g_itemSuppressionTable[i].cond, kart)) {
-            if (g_itemSuppressionTable[i].item == -1 || item == g_itemSuppressionTable[i].item - 1) {
-                if (g_itemSuppressionTable[i].minValue <= value && value <= g_itemSuppressionTable[i].maxValue) {
-                    return 0;
-                }
-            }
-        }
-    }
-    return 1;
-}
 
 /* Lap speed bonus rules and their shared AI parameter pool. */
 typedef struct AILapRule {
@@ -327,277 +94,19 @@ typedef struct AILapRule {
     float bonus;
 } AILapRule;
 #include "game/AI_CalcLapSpeedBonus_pool.h"
-/* `table` is a const pointer: the array passed for the common rules is then
- * converted at the call, which makes that copy read the bonus through an
- * index with the member offset added (`addi; lfsx`), as the target does. */
-static inline unsigned char FindBonus(signed char cc, const AILapRule *const table, signed char round,
-                                     int kart, signed char laps, int difference, signed char rank, float *bonus) {
-    int i = 0;
-    for (; table[i].cc != -100; ++i) {
-        const AILapRule *p = &table[i];
-        if ((p->cc == -1 || cc == p->cc) &&
-            (p->round == -1 || round == p->round) &&
-            (p->kart == -1 || kart == -1 || kart == p->kart) &&
-            (p->remainingLaps == -1 || laps == p->remainingLaps - 1) &&
-            p->minDifference <= difference && p->maxDifference >= difference &&
-            (p->excludedRank == -1 || rank != p->excludedRank - 1)) {
-            *bonus = table[i].bonus;
-            return 1;
-        }
-    }
-    return 0;
-}
-/* The three rule tables are indexed [variant or cc][course][round or section]
- * (docs/regalloc_patterns.md section 134). `course` is a block local each
- * time: with `cup - 1` written inside the subscript the constant is folded
- * into the load displacement. */
-float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
-    signed char rank = rankArg;
-    signed char laps = lapsArg;
-    int variant;
-    int cup;
-    signed char round;
-    float bonus;
-    round = g_roundIndex;
-    variant = g_aiLapBonusSet;
-    cup = g_cupId;
-    if (g_raceCounter <= 0) variant = 0;
-    if (cup > 9) cup -= 9;
-    bonus = 0.0f;
-    if (g_gameMode == GAMEMODE_GP) {
-        int course = cup - 1;
-        if (!FindBonus(g_ccClass, kAILapBonusRuleTable_RaceCourse[variant][course], round, kart, laps, difference, rank, &bonus)) {
-            int course = cup - 1;
-            FindBonus(g_ccClass, kAILapBonusRuleTable_RaceFallback[variant][course][round], round, kart, laps, difference, rank, &bonus);
-        }
-    } else {
-        if (!FindBonus(g_ccClass, kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
-            int course = cup - 1;
-            FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);
-        }
-    }
-    return bonus;
-}
 
 extern EnemyStartDash g_enemyStartDashes[];
 
-float EnemyStartDash_GetSpeed(int idx) {
-    if (idx < 0) {
-        return 0.0f;
-    }
-    return g_enemyStartDashes[idx].speed;
-}
-
-int EnemyStartDash_GetFrames(int idx) {
-    if (idx < 0) {
-        return 0;
-    }
-    return g_enemyStartDashes[idx].frames;
-}
-
 extern int g_enemyStartDashCount;
-
-int EnemyStartDash_Pick(int kart) {
-    int i;
-
-    for (i = 0; i < g_enemyStartDashCount; i++) {
-        if (KartCond_Matches(g_enemyStartDashes[i].cond, kart)) {
-            if (PseudoRandom_Next() <= g_enemyStartDashes[i].chance) {
-                return i;
-            }
-            return -1;
-        }
-    }
-    return -1;
-}
 
 extern RivalPatternEntry g_rivalPatterns[];
 
-float RivalPattern_GetMagnitude(int idx) {
-    if (idx < 0) {
-        return 0.0f;
-    }
-    return g_rivalPatterns[idx].magnitude;
-}
-
-int RivalPattern_GetAvoidTimer(int idx) {
-    if (idx < 0) {
-        return 0;
-    }
-    return g_rivalPatterns[idx].avoidTimer;
-}
-
-int RivalPattern_GetAvoidMode(int idx) {
-    if (idx < 0) {
-        return -1;
-    }
-    return g_rivalPatterns[idx].avoidMode;
-}
-
 extern int g_rivalPatternCount;
-
-int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance) {
-    int group;
-    int i;
-
-    /* Driver ids 0-3 are the players' slots, 6 the computer karts. */
-    switch (rivalDriver) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-        group = 0;
-        break;
-    case 6:
-        group = 1;
-        break;
-    default:
-        return -1;
-    }
-    for (i = 0; i < g_rivalPatternCount; i++) {
-        if (KartCond_MatchesRace(g_rivalPatterns[i].cond)) {
-            if ((g_rivalPatterns[i].rank == -1 || rank == g_rivalPatterns[i].rank) &&
-                distance < g_rivalPatterns[i].maxDistance &&
-                (g_rivalPatterns[i].rivalGroup == -1 || group == g_rivalPatterns[i].rivalGroup)) {
-                return i;
-            }
-        }
-    }
-    return -1;
-}
 
 extern int g_lateralOffsetCount;
 extern LateralOffsetEntry g_lateralOffsetTable[];
-
-float LateralOffset_GetMagnitude(int rank) {
-    int i;
-
-    for (i = 0; i < g_lateralOffsetCount; i++) {
-        if (PathCond_Matches(g_lateralOffsetTable[i].cond)) {
-            if (g_lateralOffsetTable[i].rank == -1 || rank == g_lateralOffsetTable[i].rank) {
-                return g_lateralOffsetTable[i].magnitude;
-            }
-        }
-    }
-    return 0.0f;
 }
 
-/* clEnemyParam4Player: per-course enemy tuning for GP, indexed by cup, cc
- * class and round. */
-
-static inline int CourseTuning_Index(void) {
-    int cup = g_cupId;
-    int round = g_roundIndex;
-    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
-        return 0;
-    }
-    return (cup - 1) * 0x18 + g_ccClass * 8 + round;
-}
-
-static inline const AICourseTuning *CourseTuning_Get(void) {
-    if (g_gameMode == GAMEMODE_GP) {
-        return &g_aiCourseTuning[CourseTuning_Index()];
-    }
-    return 0;
-}
-
-int clEnemyParam4Player::GetHitPenaltyFrames() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t == 0) {
-        return 0;
-    }
-    if (g_nonFirstFinishFlag) {
-        return t->hitFrames2;
-    }
-    return t->hitFrames;
-}
-
-float clEnemyParam4Player::GetHitPenalty() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t == 0) {
-        return 0.0f;
-    }
-    if (g_nonFirstFinishFlag) {
-        return t->hitPenalty2;
-    }
-    return t->hitPenalty;
-}
-
-int clEnemyParam4Player::GetBonkPenaltyFrames() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t == 0) {
-        return 0;
-    }
-    if (g_nonFirstFinishFlag) {
-        return t->bonkFrames2;
-    }
-    return t->bonkFrames;
-}
-
-float clEnemyParam4Player::GetBonkPenalty() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t == 0) {
-        return 0.0f;
-    }
-    if (g_nonFirstFinishFlag) {
-        return t->bonkPenalty2;
-    }
-    return t->bonkPenalty;
-}
-
-float clEnemyParam4Player::GetTrailGap() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t != 0) {
-        return t->trailGap;
-    }
-    return 0.0f;
-}
-
-float clEnemyParam4Player::GetBrakePenalty() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t != 0) {
-        return t->brakePenalty;
-    }
-    return 0.0f;
-}
-
-float clEnemyParam4Player::GetLeadGap() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t != 0) {
-        return t->leadGap;
-    }
-    return 0.0f;
-}
-
-float clEnemyParam4Player::GetBoostBonus() {
-    const AICourseTuning *t = CourseTuning_Get();
-    if (t != 0) {
-        return t->boostBonus;
-    }
-    return 0.0f;
-}
-}
-
-extern "C" {
-
-inline clEnemyParam4Player::~clEnemyParam4Player() {
-    DebugPrintf("clEnemyParam4Player _dt\n");
-}
-
-void clEnemyParam4Player::Release(void) {
-    if (g_enemyParam4Player != 0) {
-        delete g_enemyParam4Player;
-    }
-    g_enemyParam4Player = 0;
-}
-}
-
-clEnemyParam4Player *clEnemyParam4Player::Get(void) {
-    if (g_enemyParam4Player == 0) {
-        g_enemyParam4Player = new clEnemyParam4Player;
-    }
-    return g_enemyParam4Player;
-}
 
 extern "C" {
 
@@ -605,33 +114,6 @@ extern "C" {
 
 extern int g_enemyItemListCount;
 extern EnemyItemListEntry g_enemyItemListTable[];
-
-static inline int EnemyItemList_Pick(int kart) {
-    int i;
-
-    for (i = 0; i < g_enemyItemListCount; i++) {
-        if (KartCond_Matches(g_enemyItemListTable[i].cond, kart)) {
-            EnemyItemListEntry *e = &g_enemyItemListTable[i];
-            int count = 0;
-            int j;
-            for (j = 0; j < 8; j++) {
-                if (e->listIds[j] != -1) {
-                    count++;
-                }
-            }
-            return e->listIds[PseudoRandom_NextIndex() % count];
-        }
-    }
-    return 0;
-}
-
-void clEnemyParam::FillItemListIds(int mode, int cup, int round) {
-    int kart;
-
-    for (kart = 0; kart < 6; kart++) {
-        g_clEnemyParam->itemListIds[kart] = EnemyItemList_Pick(kart);
-    }
-}
 }
 
 extern "C" {
@@ -3741,111 +3223,8 @@ ItemList g_aiBattleTaItemList20 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 
 ItemList g_aiBattleTaItemList21 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
 ItemList g_aiBattleTaItemList22 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
 ItemList g_aiBattleTaItemList23 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
-
-int *clEnemyParam::GetItemList(int mode, int cup, int round, int kart) {
-    int idx = g_clEnemyParam->itemListIds[kart];
-    if (idx < 0) {
-        return g_aiItemLists[0].ids;
-    }
-    return g_aiItemLists[idx].ids;
 }
 
-static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
-    int mode = g_gameMode;
-    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
-        cup = 0;
-    } else if (mode == 0) {
-        cup = (cup - 1) * 192 + g_ccClass * 64 + round * 8 + kart;
-    } else {
-        cup += g_ccClass * 8;
-        cup -= 1;
-    }
-    if (mode == 0) {
-        return &g_kartTuningTable[cup];
-    }
-    return &g_kartTuningTableNonRace[cup];
-}
-
-GPSpeedParams *clEnemyParam::GetKartTuningGPSpeedParams(int cup, int round, int kart) {
-    return &TuningEntry(cup, round, kart)->gpSpeed;
-}
-
-float clEnemyParam::GetKartTuningSpeedFactor(int cup, int round, int kart) {
-    return TuningEntry(cup, round, kart)->speedFactor;
-}
-
-KartTuningEntry *clEnemyParam::GetKartTuningEntry(int cup, int round, int kart) {
-    return TuningEntry(cup, round, kart);
-}
-
-static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
-    int mode = g_gameMode;
-    const AIBaseSpeed *p;
-    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
-        cup = 0;
-    } else if (mode == 0) {
-        cup = (cup - 1) * 24 + g_ccClass * 8 + round;
-    } else {
-        cup += g_ccClass * 8;
-        cup -= 1;
-    }
-    p = &kAIBaseSpeedTable_BattleTimeAttack.speeds[cup];
-    if (mode == 0) {
-        p = &kAIBaseSpeedTable_Race[cup];
-    }
-    return p;
-}
-
-float clEnemyParam::GetBaseSpeedMax(int cup, int round) {
-    return BaseSpeedEntry(cup, round)->max;
-}
-
-float clEnemyParam::GetBaseSpeedMin(int cup, int round) {
-    return BaseSpeedEntry(cup, round)->min;
-}
-
-/* Gates clEnemyThink's "GRID %d: speed ..." overlay; off in this build. */
-bool clEnemyParam::IsDebugTextOn() {
-    return false;
-}
-}
-
-extern "C" {
-
-inline clEnemyParam::~clEnemyParam() {
-    DebugPrintf("clEnemyParam _dt\n");
-}
-
-void clEnemyParam_Release(void) {
-    if (g_clEnemyParam != 0) {
-        delete g_clEnemyParam;
-    }
-    g_clEnemyParam = 0;
-}
-}
-
-/*
- * GetEnemyParam @ 0x801DE73C (size 0x74).
- *
- * Lazy-init singleton getter for the global clEnemyParam slot table: on
- * first call it creates the 0x18-byte object (six slots, all -1) and
- * stores it in g_clEnemyParam (.sbss); it returns the slot array.
- *
- * The extab entry (a DELETEPOINTER cleanup with operator delete
- * over the constructor) is the compiler's for `new clEnemyParam`.
- */
-
-inline clEnemyParam::clEnemyParam() {
-    DebugPrintf("clEnemyParam _ct\n");
-    for (int k = 0; k < 6; k++) itemListIds[k] = -1;
-}
-
-extern "C" clEnemyParam *GetEnemyParam(void) {
-    if (g_clEnemyParam == 0) {
-        g_clEnemyParam = new clEnemyParam;
-    }
-    return g_clEnemyParam;
-}
 
 /* The AI parameter tables (.data 0x804E21B0..0x804E4828): lateral offsets,
  * rival patterns, run chances, item rules, path variants and rules, hit
@@ -4356,3 +3735,619 @@ EnemyItemListEntry g_enemyItemListTable[48] = {
 };
 int g_enemyItemListCount = sizeof(g_enemyItemListTable) / sizeof(g_enemyItemListTable[0]);
 
+inline clEnemyParam::~clEnemyParam() {
+    DebugPrintf("clEnemyParam _dt\n");
+}
+
+/*
+ * GetEnemyParam @ 0x801DE73C (size 0x74).
+ *
+ * Lazy-init singleton getter for the global clEnemyParam slot table: on
+ * first call it creates the 0x18-byte object (six slots, all -1) and
+ * stores it in g_clEnemyParam (.sbss); it returns the slot array.
+ *
+ * The extab entry (a DELETEPOINTER cleanup with operator delete
+ * over the constructor) is the compiler's for `new clEnemyParam`.
+ */
+inline clEnemyParam::clEnemyParam() {
+    DebugPrintf("clEnemyParam _ct\n");
+    for (int k = 0; k < 6; k++) itemListIds[k] = -1;
+}
+
+extern "C" clEnemyParam *GetEnemyParam(void) {
+    if (g_clEnemyParam == 0) {
+        g_clEnemyParam = new clEnemyParam;
+    }
+    return g_clEnemyParam;
+}
+
+extern "C" void clEnemyParam_Release(void) {
+    if (g_clEnemyParam != 0) {
+        delete g_clEnemyParam;
+    }
+    g_clEnemyParam = 0;
+}
+
+/* Gates clEnemyThink's "GRID %d: speed ..." overlay; off in this build. */
+bool clEnemyParam::IsDebugTextOn() {
+    return false;
+}
+
+static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
+    int mode = g_gameMode;
+    const AIBaseSpeed *p;
+    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
+        cup = 0;
+    } else if (mode == 0) {
+        cup = (cup - 1) * 24 + g_ccClass * 8 + round;
+    } else {
+        cup += g_ccClass * 8;
+        cup -= 1;
+    }
+    p = &kAIBaseSpeedTable_BattleTimeAttack.speeds[cup];
+    if (mode == 0) {
+        p = &kAIBaseSpeedTable_Race[cup];
+    }
+    return p;
+}
+
+float clEnemyParam::GetBaseSpeedMin(int cup, int round) {
+    return BaseSpeedEntry(cup, round)->min;
+}
+
+float clEnemyParam::GetBaseSpeedMax(int cup, int round) {
+    return BaseSpeedEntry(cup, round)->max;
+}
+
+static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
+    int mode = g_gameMode;
+    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
+        cup = 0;
+    } else if (mode == 0) {
+        cup = (cup - 1) * 192 + g_ccClass * 64 + round * 8 + kart;
+    } else {
+        cup += g_ccClass * 8;
+        cup -= 1;
+    }
+    if (mode == 0) {
+        return &g_kartTuningTable[cup];
+    }
+    return &g_kartTuningTableNonRace[cup];
+}
+
+KartTuningEntry *clEnemyParam::GetKartTuningEntry(int cup, int round, int kart) {
+    return TuningEntry(cup, round, kart);
+}
+
+float clEnemyParam::GetKartTuningSpeedFactor(int cup, int round, int kart) {
+    return TuningEntry(cup, round, kart)->speedFactor;
+}
+
+GPSpeedParams *clEnemyParam::GetKartTuningGPSpeedParams(int cup, int round, int kart) {
+    return &TuningEntry(cup, round, kart)->gpSpeed;
+}
+
+int *clEnemyParam::GetItemList(int mode, int cup, int round, int kart) {
+    int idx = g_clEnemyParam->itemListIds[kart];
+    if (idx < 0) {
+        return g_aiItemLists[0].ids;
+    }
+    return g_aiItemLists[idx].ids;
+}
+
+static inline unsigned char KartCond_Matches(KartCond c, int kart) {
+    if (c.mode != -1 && c.mode != g_gameMode) {
+        return 0;
+    }
+    if (c.cup != -1 && c.cup != g_cupId) {
+        return 0;
+    }
+    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
+        return 0;
+    }
+    if (c.round != -1 && c.round != g_roundIndex) {
+        return 0;
+    }
+    if (c.kart != -1 && kart != -1 && c.kart != kart) {
+        return 0;
+    }
+    return 1;
+}
+
+static inline int EnemyItemList_Pick(int kart) {
+    int i;
+
+    for (i = 0; i < g_enemyItemListCount; i++) {
+        if (KartCond_Matches(g_enemyItemListTable[i].cond, kart)) {
+            EnemyItemListEntry *e = &g_enemyItemListTable[i];
+            int count = 0;
+            int j;
+            for (j = 0; j < 8; j++) {
+                if (e->listIds[j] != -1) {
+                    count++;
+                }
+            }
+            return e->listIds[PseudoRandom_NextIndex() % count];
+        }
+    }
+    return 0;
+}
+
+void clEnemyParam::FillItemListIds(int mode, int cup, int round) {
+    int kart;
+
+    for (kart = 0; kart < 6; kart++) {
+        g_clEnemyParam->itemListIds[kart] = EnemyItemList_Pick(kart);
+    }
+}
+
+inline clEnemyParam4Player::clEnemyParam4Player() {
+    DebugPrintf("clEnemyParam4Player _ct\n");
+}
+
+inline clEnemyParam4Player::~clEnemyParam4Player() {
+    DebugPrintf("clEnemyParam4Player _dt\n");
+}
+
+clEnemyParam4Player *clEnemyParam4Player::Get(void) {
+    if (g_enemyParam4Player == 0) {
+        g_enemyParam4Player = new clEnemyParam4Player;
+    }
+    return g_enemyParam4Player;
+}
+
+void clEnemyParam4Player::Release(void) {
+    if (g_enemyParam4Player != 0) {
+        delete g_enemyParam4Player;
+    }
+    g_enemyParam4Player = 0;
+}
+
+/* clEnemyParam4Player: per-course enemy tuning for GP, indexed by cup, cc
+ * class and round. */
+static inline int CourseTuning_Index(void) {
+    int cup = g_cupId;
+    int round = g_roundIndex;
+    if (cup < CUP_MR || cup >= CUP_MR_CHALLENGE) {
+        return 0;
+    }
+    return (cup - 1) * 0x18 + g_ccClass * 8 + round;
+}
+
+static inline const AICourseTuning *CourseTuning_Get(void) {
+    if (g_gameMode == GAMEMODE_GP) {
+        return &g_aiCourseTuning[CourseTuning_Index()];
+    }
+    return 0;
+}
+
+float clEnemyParam4Player::GetBoostBonus() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t != 0) {
+        return t->boostBonus;
+    }
+    return 0.0f;
+}
+
+float clEnemyParam4Player::GetLeadGap() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t != 0) {
+        return t->leadGap;
+    }
+    return 0.0f;
+}
+
+float clEnemyParam4Player::GetBrakePenalty() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t != 0) {
+        return t->brakePenalty;
+    }
+    return 0.0f;
+}
+
+float clEnemyParam4Player::GetTrailGap() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t != 0) {
+        return t->trailGap;
+    }
+    return 0.0f;
+}
+
+float clEnemyParam4Player::GetBonkPenalty() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t == 0) {
+        return 0.0f;
+    }
+    if (g_nonFirstFinishFlag) {
+        return t->bonkPenalty2;
+    }
+    return t->bonkPenalty;
+}
+
+int clEnemyParam4Player::GetBonkPenaltyFrames() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t == 0) {
+        return 0;
+    }
+    if (g_nonFirstFinishFlag) {
+        return t->bonkFrames2;
+    }
+    return t->bonkFrames;
+}
+
+float clEnemyParam4Player::GetHitPenalty() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t == 0) {
+        return 0.0f;
+    }
+    if (g_nonFirstFinishFlag) {
+        return t->hitPenalty2;
+    }
+    return t->hitPenalty;
+}
+
+int clEnemyParam4Player::GetHitPenaltyFrames() {
+    const AICourseTuning *t = CourseTuning_Get();
+    if (t == 0) {
+        return 0;
+    }
+    if (g_nonFirstFinishFlag) {
+        return t->hitFrames2;
+    }
+    return t->hitFrames;
+}
+
+static inline unsigned char PathCond_Matches(PathCond c) {
+    if (c.mode != -1 && c.mode != g_gameMode) {
+        return 0;
+    }
+    if (c.cup != -1 && c.cup != g_cupId) {
+        return 0;
+    }
+    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
+        return 0;
+    }
+    if (c.round != -1 && c.round != g_roundIndex) {
+        return 0;
+    }
+    return 1;
+}
+
+extern "C" float LateralOffset_GetMagnitude(int rank) {
+    int i;
+
+    for (i = 0; i < g_lateralOffsetCount; i++) {
+        if (PathCond_Matches(g_lateralOffsetTable[i].cond)) {
+            if (g_lateralOffsetTable[i].rank == -1 || rank == g_lateralOffsetTable[i].rank) {
+                return g_lateralOffsetTable[i].magnitude;
+            }
+        }
+    }
+    return 0.0f;
+}
+
+static inline unsigned char KartCond_MatchesRace(KartCond c) {
+    if (c.mode != -1 && c.mode != g_gameMode) {
+        return 0;
+    }
+    if (c.cup != -1 && c.cup != g_cupId) {
+        return 0;
+    }
+    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
+        return 0;
+    }
+    if (c.round != -1 && c.round != g_roundIndex) {
+        return 0;
+    }
+    return 1;
+}
+
+extern "C" int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance) {
+    int group;
+    int i;
+
+    /* Driver ids 0-3 are the players' slots, 6 the computer karts. */
+    switch (rivalDriver) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        group = 0;
+        break;
+    case 6:
+        group = 1;
+        break;
+    default:
+        return -1;
+    }
+    for (i = 0; i < g_rivalPatternCount; i++) {
+        if (KartCond_MatchesRace(g_rivalPatterns[i].cond)) {
+            if ((g_rivalPatterns[i].rank == -1 || rank == g_rivalPatterns[i].rank) &&
+                distance < g_rivalPatterns[i].maxDistance &&
+                (g_rivalPatterns[i].rivalGroup == -1 || group == g_rivalPatterns[i].rivalGroup)) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+extern "C" int RivalPattern_GetAvoidMode(int idx) {
+    if (idx < 0) {
+        return -1;
+    }
+    return g_rivalPatterns[idx].avoidMode;
+}
+
+extern "C" int RivalPattern_GetAvoidTimer(int idx) {
+    if (idx < 0) {
+        return 0;
+    }
+    return g_rivalPatterns[idx].avoidTimer;
+}
+
+extern "C" float RivalPattern_GetMagnitude(int idx) {
+    if (idx < 0) {
+        return 0.0f;
+    }
+    return g_rivalPatterns[idx].magnitude;
+}
+
+extern "C" int EnemyStartDash_Pick(int kart) {
+    int i;
+
+    for (i = 0; i < g_enemyStartDashCount; i++) {
+        if (KartCond_Matches(g_enemyStartDashes[i].cond, kart)) {
+            if (PseudoRandom_Next() <= g_enemyStartDashes[i].chance) {
+                return i;
+            }
+            return -1;
+        }
+    }
+    return -1;
+}
+
+extern "C" int EnemyStartDash_GetFrames(int idx) {
+    if (idx < 0) {
+        return 0;
+    }
+    return g_enemyStartDashes[idx].frames;
+}
+
+extern "C" float EnemyStartDash_GetSpeed(int idx) {
+    if (idx < 0) {
+        return 0.0f;
+    }
+    return g_enemyStartDashes[idx].speed;
+}
+
+/* `table` is a const pointer: the array passed for the common rules is then
+ * converted at the call, which makes that copy read the bonus through an
+ * index with the member offset added (`addi; lfsx`), as the target does. */
+static inline unsigned char FindBonus(signed char cc, const AILapRule *const table, signed char round,
+                                     int kart, signed char laps, int difference, signed char rank, float *bonus) {
+    int i = 0;
+    for (; table[i].cc != -100; ++i) {
+        const AILapRule *p = &table[i];
+        if ((p->cc == -1 || cc == p->cc) &&
+            (p->round == -1 || round == p->round) &&
+            (p->kart == -1 || kart == -1 || kart == p->kart) &&
+            (p->remainingLaps == -1 || laps == p->remainingLaps - 1) &&
+            p->minDifference <= difference && p->maxDifference >= difference &&
+            (p->excludedRank == -1 || rank != p->excludedRank - 1)) {
+            *bonus = table[i].bonus;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* The three rule tables are indexed [variant or cc][course][round or section]
+ * (docs/regalloc_patterns.md section 134). `course` is a block local each
+ * time: with `cup - 1` written inside the subscript the constant is folded
+ * into the load displacement. */
+extern "C" float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
+    signed char rank = rankArg;
+    signed char laps = lapsArg;
+    int variant;
+    int cup;
+    signed char round;
+    float bonus;
+    round = g_roundIndex;
+    variant = g_aiLapBonusSet;
+    cup = g_cupId;
+    if (g_raceCounter <= 0) variant = 0;
+    if (cup > 9) cup -= 9;
+    bonus = 0.0f;
+    if (g_gameMode == GAMEMODE_GP) {
+        int course = cup - 1;
+        if (!FindBonus(g_ccClass, kAILapBonusRuleTable_RaceCourse[variant][course], round, kart, laps, difference, rank, &bonus)) {
+            int course = cup - 1;
+            FindBonus(g_ccClass, kAILapBonusRuleTable_RaceFallback[variant][course][round], round, kart, laps, difference, rank, &bonus);
+        }
+    } else {
+        if (!FindBonus(g_ccClass, kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
+            int course = cup - 1;
+            FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);
+        }
+    }
+    return bonus;
+}
+
+extern "C" unsigned char AI_CheckItemSuppression(int kart, int item, int value) {
+    int i;
+
+    for (i = 0; i < g_itemSuppressionCount; i++) {
+        if (KartCond_Matches(g_itemSuppressionTable[i].cond, kart)) {
+            if (g_itemSuppressionTable[i].item == -1 || item == g_itemSuppressionTable[i].item - 1) {
+                if (g_itemSuppressionTable[i].minValue <= value && value <= g_itemSuppressionTable[i].maxValue) {
+                    return 0;
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+extern "C" int EnemyParam_RollRandRange(clEnemyThink *self) {
+    int i;
+
+    for (i = 0; i < g_enemyRandRangeCount; i++) {
+        if (KartCond_MatchesRace(g_enemyRandRangeTable[i].cond)) {
+            float t = PseudoRandom_Next();
+            if (g_gameMode == GAMEMODE_VS) {
+                t = SyncSlot_GetRecv()->randomSeed / 255.0f;
+            }
+            return g_enemyRandRangeTable[i].minValue + t * (g_enemyRandRangeTable[i].maxValue - g_enemyRandRangeTable[i].minValue);
+        }
+    }
+    return 0;
+}
+
+extern "C" unsigned char AI_CheckTargetInRange(int item, Vec from, Vec to, float heading) {
+    float diff;
+
+    if (item < 0 || item > 0x115) {
+        return 0;
+    }
+    switch (g_itemTargetingTable[item].mode) {
+    case -1:
+        if (g_itemTargetingTable[item].range < 0.0f) {
+            return 1;
+        }
+        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
+            return 1;
+        }
+        break;
+    case 0:
+    case 1:
+        if (Vec3_DistanceSqrt(&from, &to) < g_itemTargetingTable[item].range) {
+            if (g_itemTargetingTable[item].mode == 0) {
+                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - heading));
+            } else {
+                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(&from, &to) - (3.141592f + heading)));
+            }
+            if (diff < 0.017453289f * g_itemTargetingTable[item].angle) {
+                return 1;
+            }
+        }
+        break;
+    }
+    return 0;
+}
+
+extern "C" unsigned char AI_RollItemUseProbability(int rank) {
+    int i;
+
+    for (i = 0; i < g_itemUseProbCount; i++) {
+        if (KartCond_MatchesRace(g_itemUseProbTable[i].cond)) {
+            if (g_itemUseProbTable[i].rank == -1 || rank == g_itemUseProbTable[i].rank) {
+                if (PseudoRandom_Next() <= g_itemUseProbTable[i].probability) {
+                    return 1;
+                }
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+
+extern "C" float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
+    int i;
+
+    for (i = 0; i < g_distanceSpeedBonusCount; i++) {
+        if (KartCond_Matches(g_aiDistanceBonusTable[i].cond, kart)) {
+            return g_aiDistanceBonusTable[i].bonus[row][col];
+        }
+    }
+    return 0.0f;
+}
+
+extern "C" int GroupBonusRule_Find(void) {
+    int i;
+
+    for (i = 0; i < g_groupBonusRuleCount; i++) {
+        if (PathCond_Matches(g_groupBonusRules[i].cond)) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+extern "C" float GroupBonusRule_GetRadius(int idx) {
+    if (idx < 0) {
+        return 0.0f;
+    }
+    return g_groupBonusRules[idx].radius;
+}
+
+extern "C" int GroupBonusRule_GetMinCount(int idx) {
+    if (idx < 0) {
+        return 0;
+    }
+    return g_groupBonusRules[idx].minCount;
+}
+
+extern "C" float GroupBonusRule_GetBonus(int idx) {
+    if (idx < 0) {
+        return 0.0f;
+    }
+    return g_groupBonusRules[idx].bonus;
+}
+
+extern "C" int PathVariant_Select(int rank) {
+    int i;
+
+    for (i = 0; i < g_PathVariantTableCount; i++) {
+        if (KartCond_MatchesRace(g_PathVariantTable[i].cond)) {
+            if (g_PathVariantTable[i].rank == -1 || rank == g_PathVariantTable[i].rank) {
+                if (PseudoRandom_Next() <= 0.5f) {
+                    return g_PathVariantTable[i].variantA;
+                }
+                return g_PathVariantTable[i].variantB;
+            }
+        }
+    }
+    return 0;
+}
+
+extern "C" int PathRule_FindNext(int rank, int prev) {
+    int i;
+
+    if (g_pathRuleCount <= prev + 1) {
+        return -1;
+    }
+    for (i = prev + 1; i < g_pathRuleCount; i++) {
+        if (KartCond_MatchesRace(g_pathRules[i].cond)) {
+            if (g_pathRules[i].rank == -1 || rank == g_pathRules[i].rank) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+extern "C" int PathRule_GetKind(int idx) {
+    if (idx < 0) {
+        return -1;
+    }
+    return g_pathRules[idx].variantA;
+}
+
+extern "C" int PathRule_GetPath(int idx) {
+    if (idx < 0) {
+        return 0;
+    }
+    return g_pathRules[idx].variantB;
+}
+
+extern "C" int AI_GetHitCooldown(int kart) {
+    int i;
+
+    for (i = 0; i < g_aiHitCooldownCount; i++) {
+        if (KartCond_Matches(g_aiHitCooldownTable[i].cond, kart)) {
+            return g_aiHitCooldownTable[i].cooldown;
+        }
+    }
+    return 0;
+}

@@ -9,20 +9,106 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectAccess.h"
 
-KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
+/* Item kinds interpret this launch state as armed or pending release. */
+void ItemObject_SetLaunch(ItemObject *item, int value) {
+    if (item == 0) {
+        return;
+    }
+    item->common.launch = value;
+}
+
+void ItemObject_SetDirection(ItemObject *item, Vec direction) {
+    if (item != 0) {
+        Vec3_Copy(&item->common.dir, &direction);
+    }
+}
+
+void ItemObject_WritePositionTo(ItemObject *item, Vec position) {
+    if (item != 0) {
+        Vec3_Copy(&item->position, &position);
+    }
+}
+
+float *ItemObject_GetPositionPtr(ItemObject *item) {
+    if (item != 0) {
+        return &item->position.x;
+    }
+    return 0;
+}
+
+void ItemObject_SetOwner(ItemObject *item, int ownerSlot, KartDriver *owner) {
+    if (item != 0) {
+        item->common.ownerSlot = ownerSlot;
+        item->common.driver = owner;
+    }
+}
+
+void ItemObject_SetHomingTarget(ItemObject *item, KartDriver *target) {
+    if (item != 0) {
+        item->common.homing = target;
+    }
+}
+
+void ItemObject_SetWorkByte(ItemObject *item, int index, unsigned char value) {
+    if (item == 0) {
+        return;
+    }
+    if (index < 0 || index > 3) {
+        return;
+    }
+    item->work[index] = value;
+}
+
+unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
+    if (item == 0) {
+        return 0;
+    }
+    if (index < 0 || index > 3) {
+        return 0;
+    }
+    return item->work[index];
+}
+
+void ItemTracker_AcquireLock(ItemObject *self) {
+    int slot;
+    int phase;
+
+    if (self == 0) {
+        return;
+    }
+    switch (self->kind) {
+    case ITEM_TERESA:
+        self->common.contactSlot =
+            GetRaceContextPtr()->AllocItem(RACESLOT_ID_TERESA, self, self->common.ownerSlot, self->common.driver);
+        break;
+    default:
+        self->common.contactSlot =
+            GetRaceContextPtr()->AllocItem(RACESLOT_ID_TRACKER, self, self->common.ownerSlot, self->common.driver);
+        break;
+    }
+    slot = self->common.contactSlot;
+    if (slot != -1) {
+        phase = RACESLOT_PHASE_NONE;
+        GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
+    }
+    self->common.contactState = 1;
+}
+
+void ItemTracker_ReleaseLock(ItemObject *self) {
     int slot;
 
     if (self == 0) {
-        return 0;
+        return;
     }
     if (self->common.contactState == 0) {
-        return 0;
+        return;
     }
     slot = self->common.contactSlot;
-    if (slot == -1) {
-        return 0;
+    if (slot != -1) {
+        GetRaceContextPtr()->Free(slot);
     }
-    return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
+    self->common.contactSlot = -1;
+    self->common.contactState = 0;
 }
 
 void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
@@ -56,104 +142,18 @@ void ItemTracker_SetTrackPhase(ItemObject *self, int enable) {
     }
 }
 
-void ItemTracker_ReleaseLock(ItemObject *self) {
+KartDriver *ItemTracker_GetTargetKart(ItemObject *self) {
     int slot;
 
     if (self == 0) {
-        return;
+        return 0;
     }
     if (self->common.contactState == 0) {
-        return;
-    }
-    slot = self->common.contactSlot;
-    if (slot != -1) {
-        GetRaceContextPtr()->Free(slot);
-    }
-    self->common.contactSlot = -1;
-    self->common.contactState = 0;
-}
-
-void ItemTracker_AcquireLock(ItemObject *self) {
-    int slot;
-    int phase;
-
-    if (self == 0) {
-        return;
-    }
-    switch (self->kind) {
-    case ITEM_TERESA:
-        self->common.contactSlot =
-            GetRaceContextPtr()->AllocItem(RACESLOT_ID_TERESA, self, self->common.ownerSlot, self->common.driver);
-        break;
-    default:
-        self->common.contactSlot =
-            GetRaceContextPtr()->AllocItem(RACESLOT_ID_TRACKER, self, self->common.ownerSlot, self->common.driver);
-        break;
-    }
-    slot = self->common.contactSlot;
-    if (slot != -1) {
-        phase = RACESLOT_PHASE_NONE;
-        GetRaceContextPtr()->GetIfAlive(slot)->phase = phase;
-    }
-    self->common.contactState = 1;
-}
-
-unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
-    if (item == 0) {
         return 0;
     }
-    if (index < 0 || index > 3) {
+    slot = self->common.contactSlot;
+    if (slot == -1) {
         return 0;
     }
-    return item->work[index];
-}
-
-void ItemObject_SetWorkByte(ItemObject *item, int index, unsigned char value) {
-    if (item == 0) {
-        return;
-    }
-    if (index < 0 || index > 3) {
-        return;
-    }
-    item->work[index] = value;
-}
-
-void ItemObject_SetHomingTarget(ItemObject *item, KartDriver *target) {
-    if (item != 0) {
-        item->common.homing = target;
-    }
-}
-
-void ItemObject_SetOwner(ItemObject *item, int ownerSlot, KartDriver *owner) {
-    if (item != 0) {
-        item->common.ownerSlot = ownerSlot;
-        item->common.driver = owner;
-    }
-}
-
-float *ItemObject_GetPositionPtr(ItemObject *item) {
-    if (item != 0) {
-        return &item->position.x;
-    }
-    return 0;
-}
-
-void ItemObject_WritePositionTo(ItemObject *item, Vec position) {
-    if (item != 0) {
-        Vec3_Copy(&item->position, &position);
-    }
-}
-
-void ItemObject_SetDirection(ItemObject *item, Vec direction) {
-    if (item != 0) {
-        Vec3_Copy(&item->common.dir, &direction);
-    }
-}
-
-/* Item kinds interpret this launch state as armed or pending release. */
-void ItemObject_SetLaunch(ItemObject *item, int value) {
-    if (item == 0) {
-        return;
-    }
-    item->common.launch = value;
+    return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }

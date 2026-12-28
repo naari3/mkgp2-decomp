@@ -55,136 +55,6 @@ int g_coinSparkYIdx;
 void CoinRows_Draw();
 }
 
-/* Puts the coin back on its place in the row, at the start of a state. */
-static void ReturnToRow(Coin *coin)
-{
-    coin->timer = 0.0f;
-    coin->cur.x = coin->pos.x;
-    coin->cur.y = coin->pos.y;
-    coin->cur.z = coin->pos.z;
-    coin->spin = 0.0f;
-}
-
-extern "C" void CoinSystem_RespawnWaitingCoins()
-{
-    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-        if (o->state == COIN_RESPAWN_WAIT) {
-            o->state = COIN_RISE;
-            o->scale = 0.0f;
-            ReturnToRow(o);
-        }
-    }
-}
-
-extern "C" void CoinRows_CollectAll()
-{
-    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-        if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
-            o->state = COIN_IDLE;
-            o->scale = 1.0f;
-            ReturnToRow(o);
-        }
-    }
-}
-
-extern "C" void CoinRows_Draw()
-{
-    Coin *o;
-    int i;
-
-    if (g_coinRowCount == 0) {
-        return;
-    }
-    for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-        Vec v;
-        o->visible = 0;
-        if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_HELD) {
-            continue;
-        }
-        if (o->scale <= 0.0f) {
-            continue;
-        }
-        if (!Cull_SphereVisibleEx(&o->cur, &v, 24.0f)) {
-            continue;
-        }
-        if (v.z > -2000.0f) {
-            Matrix44 m;
-            o->visible = 1;
-            Mtx44Identity(&m);
-            Mtx44RotateY(&m, &m, o->spin);
-            Mtx44SetTranslation(&m, o->cur.x, o->cur.y, o->cur.z);
-            Mtx4x4_TransposeTo4x3(&m, o->mtx);
-        }
-    }
-    {
-        GXChannel ch(g_itemCoinModel->GetFirstChildJObj(0),
-            HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->mode == COIN_KIND_ITEM) {
-                g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
-                ch.PushTransform(o->mtx);
-            }
-        }
-    }
-    {
-        GXChannel ch(g_marioCoinModel->GetFirstChildJObj(0),
-            HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->mode == COIN_KIND_MARIO) {
-                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
-                ch.PushTransform(o->mtx);
-            }
-        }
-    }
-    {
-        HSD_JObj *jobj = HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible && o->mode == COIN_KIND_MARIO) {
-                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
-                ch.PushTransform(o->mtx);
-            }
-        }
-    }
-    {
-        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
-            if (o->visible == 1 && o->state == COIN_COLLECT) {
-                for (i = 0; i < 5; i++) {
-                    CoinSpark *t = &o->sparks[i];
-                    if (t->life >= 0.0f) {
-                        Vec pos;
-                        Matrix44 m;
-                        Matrix44 sc;
-                        float mtx[3][4];
-                        float f = t->life / 10.0f;
-                        PSVECAdd(&o->cur, &t->offset, &pos);
-                        float scale = 1.5f - 0.8f * f;
-                        float fade = 1.0f - f;
-                        float alpha = fade * o->scale;
-                        Mtx44Identity(&sc);
-                        sc.v[0] = scale;
-                        sc.v[5] = scale;
-                        sc.v[10] = scale;
-                        Mtx44Identity(&m);
-                        Mtx44Concat(&m, &m, &sc);
-                        Mtx44SetTranslation(&m, pos.x, pos.y, pos.z);
-                        Mtx4x4_TransposeTo4x3(&m, mtx);
-                        g_coinSparkleModel->SetColorAlphaOnly(alpha, 0);
-                        ch.PushTransform(mtx);
-                    }
-                }
-            }
-        }
-    }
-}
-
-extern "C" void CoinRows_DrawTimed()
-{
-    ScopedTimer t(0x25);
-    CoinRows_Draw();
-}
-
 /* CoinSystem_UpdateAll (0x80139898): per-frame update of the course coins.
  * First every kart in a valid slot picks up the idle coins (state 2) it is
  * close enough to; then each coin runs its state machine:
@@ -194,20 +64,162 @@ extern "C" void CoinRows_DrawTimed()
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
+#include "game/unused_zero.h"
+
+/* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
+/* CoinSystem_Init (0x8013A778): C++ with compiler-emitted exception data
+ * (-Cpp_exceptions on). The three clNormal3D models are `new`ed, so the
+ * extab carries the operator delete cleanups.
+ */
+/* TU-local observed ownership and coin-row layouts. */
+struct clRankLog;
+class clRankLog;
+
+static void ReturnToRow(Coin *coin);
+static void StartCollect(Coin *coin);
+void CoinSystem_UpdateAll();
+
+extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
+{
+    int i;
+    if (g_coinRowCount != 0) CoinSystem_Shutdown();
+    if (mode == COIN_KIND_NONE) goto fail;
+    if (!IsCardPlayAvailable()) mode = COIN_KIND_ITEM;
+    g_coinChallengeBonusPending[0] = 0;
+    for (int k = 0; k < 4; k++) g_coinsCollectedBySlot[k] = 0;
+    g_itemCoinModel = new clNormal3D("item_coin.dat", 1);
+    g_marioCoinModel = new clNormal3D("mario_coin.dat", 1);
+    g_coinSparkleModel = new clNormal3D("k_kira13.dat", 1);
+    if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
+    g_itemCoinModel->SetFlags(0x40000000, 0);
+    g_marioCoinModel->SetFlags(0x40000000, 0);
+    HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), 0x200);
+    if (!table) table = GetCoinSpawnTable();
+    if (!table) goto fail;
+    g_coinRowCount = 0;
+    for (i = 0; !table[i].IsEnd(); i++) g_coinRowCount++;
+    if (g_coinRowCount == 0) goto fail;
+    {
+        struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
+        if (log) log->UpdateTechnicalFlag(g_coinRowCount);
+    }
+    g_coinRows = new Coin[g_coinRowCount];
+    if (!g_coinRows) goto fail;
+    for (i = 0; i < g_coinRowCount; i++) {
+        float height;
+        g_coinRows[i].pos.x = table[i].x;
+        g_coinRows[i].pos.y = table[i].y;
+        g_coinRows[i].pos.z = table[i].z;
+        g_coinRows[i].mode = mode;
+        g_coinRows[i].state = COIN_RESPAWN_WAIT;
+        g_coinRows[i].owner = 0;
+        g_coinRows[i].unused6C = 0;
+        g_coinRows[i].count = -1;
+        g_coinRows[i].timer = 0.0f;
+        g_coinRows[i].scale = 0.0f;
+        if ((table[i].flags & 1) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height, 0, 0)) {
+            g_coinRows[i].pos.y = height;
+        }
+        for (int k = 0; k < 5; k++) {
+            g_coinRows[i].sparks[k].life = -1.0f;
+        }
+    }
+    g_coinSparkDelay = 0;
+    g_coinSparkAngleIdx = 0;
+    g_coinSparkYIdx = 0;
+    {
+        RoundResult *progress = RoundResult_GetInstance();
+        progress->coinGoal = 0;
+        progress->coins = 0;
+        int count = g_coinRowCount;
+        RoundResult_GetInstance()->coinGoal = count;
+    }
+    return 1;
+fail:
+    CoinSystem_Shutdown();
+    return 0;
+}
+
+/*
+ * 0x8013A6F8..0x8013A778: coin system shutdown.
+ */
+extern "C" void CoinSystem_Shutdown()
+{
+    if (g_itemCoinModel) delete g_itemCoinModel;
+    if (g_marioCoinModel) delete g_marioCoinModel;
+    if (g_coinSparkleModel) delete g_coinSparkleModel;
+    if (g_coinRows) delete[] g_coinRows;
+    g_itemCoinModel = 0;
+    g_marioCoinModel = 0;
+    g_coinSparkleModel = 0;
+    g_coinRows = 0;
+    g_coinRowCount = 0;
+}
+
+/* CoinSystem_RemoveCoins (0x8013A5BC): take up to `n` coins away from
+ * `owner`. Coins in state 4 that belong to the owner are counted; every coin
+ * of the owner then loses that many from its counter, and coins whose counter
+ * drops below zero are released (state 5) with staggered timers following the
+ * already released ones. Stores the number of coins the owner still holds in
+ * owner+0x2CC and returns the number removed. */
+int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
+    int removed;
+    int held;
+    float t;
+    Coin *c;
+
+    if (g_coinRowCount == 0) {
+        return 0;
+    }
+    if (owner == 0 || n <= 0) {
+        return 0;
+    }
+    removed = 0;
+    held = 0;
+    t = 0.0f;
+    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
+        if (c->owner == owner) {
+            if (c->state == COIN_HELD) {
+                removed++;
+            } else if (c->state == COIN_DROP_WAIT && c->timer >= t) {
+                t = 5.0f + c->timer;
+            }
+        }
+    }
+    if (removed > n) {
+        removed = n;
+    }
+    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
+        if (c->owner == owner && c->count >= 0) {
+            c->count -= removed;
+            if (c->count < 0) {
+                c->mode = COIN_KIND_ITEM;
+                c->state = COIN_DROP_WAIT;
+                c->timer = t;
+                c->scale = 0.0f;
+                t += 5.0f;
+            } else {
+                held++;
+            }
+        }
+    }
+    owner->coins = held;
+    return removed;
+}
+
+/*
+ * 0x8013A534..0x8013A5BC: timed coin system update.
+ */
+extern "C" void CoinSystem_TimedUpdate()
+{
+    ScopedTimer t(0x25);
+    CoinSystem_UpdateAll();
+}
 
 /* The getter keeps the flags pointer a late temp, so the sparkle pointer in
  * case 3 reuses its saved register. */
 static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart) {
     return kart->itemBus;
-}
-
-/* The coin has reached its kart: the sparkle starts. */
-static void StartCollect(Coin *coin)
-{
-    coin->state = COIN_COLLECT;
-    coin->timer = 0.0f;
-    coin->scale = 1.0f;
-    coin->rot = 0.0f;
 }
 
 /* Brings the spin angle back into one turn. */
@@ -506,154 +518,141 @@ void CoinSystem_UpdateAll() {
     }
 }
 
-/*
- * 0x8013A534..0x8013A5BC: timed coin system update.
- */
+/* The coin has reached its kart: the sparkle starts. */
+static void StartCollect(Coin *coin)
+{
+    coin->state = COIN_COLLECT;
+    coin->timer = 0.0f;
+    coin->scale = 1.0f;
+    coin->rot = 0.0f;
+}
 
-
-
-extern "C" void CoinSystem_TimedUpdate()
+extern "C" void CoinRows_DrawTimed()
 {
     ScopedTimer t(0x25);
-    CoinSystem_UpdateAll();
+    CoinRows_Draw();
 }
 
-/* CoinSystem_RemoveCoins (0x8013A5BC): take up to `n` coins away from
- * `owner`. Coins in state 4 that belong to the owner are counted; every coin
- * of the owner then loses that many from its counter, and coins whose counter
- * drops below zero are released (state 5) with staggered timers following the
- * already released ones. Stores the number of coins the owner still holds in
- * owner+0x2CC and returns the number removed. */
-
-int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
-    int removed;
-    int held;
-    float t;
-    Coin *c;
+extern "C" void CoinRows_Draw()
+{
+    Coin *o;
+    int i;
 
     if (g_coinRowCount == 0) {
-        return 0;
+        return;
     }
-    if (owner == 0 || n <= 0) {
-        return 0;
+    for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        Vec v;
+        o->visible = 0;
+        if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_HELD) {
+            continue;
+        }
+        if (o->scale <= 0.0f) {
+            continue;
+        }
+        if (!Cull_SphereVisibleEx(&o->cur, &v, 24.0f)) {
+            continue;
+        }
+        if (v.z > -2000.0f) {
+            Matrix44 m;
+            o->visible = 1;
+            Mtx44Identity(&m);
+            Mtx44RotateY(&m, &m, o->spin);
+            Mtx44SetTranslation(&m, o->cur.x, o->cur.y, o->cur.z);
+            Mtx4x4_TransposeTo4x3(&m, o->mtx);
+        }
     }
-    removed = 0;
-    held = 0;
-    t = 0.0f;
-    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
-        if (c->owner == owner) {
-            if (c->state == COIN_HELD) {
-                removed++;
-            } else if (c->state == COIN_DROP_WAIT && c->timer >= t) {
-                t = 5.0f + c->timer;
+    {
+        GXChannel ch(g_itemCoinModel->GetFirstChildJObj(0),
+            HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+            if (o->visible && o->mode == COIN_KIND_ITEM) {
+                g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
+                ch.PushTransform(o->mtx);
             }
         }
     }
-    if (removed > n) {
-        removed = n;
-    }
-    for (c = g_coinRows; c < g_coinRows + g_coinRowCount; c++) {
-        if (c->owner == owner && c->count >= 0) {
-            c->count -= removed;
-            if (c->count < 0) {
-                c->mode = COIN_KIND_ITEM;
-                c->state = COIN_DROP_WAIT;
-                c->timer = t;
-                c->scale = 0.0f;
-                t += 5.0f;
-            } else {
-                held++;
+    {
+        GXChannel ch(g_marioCoinModel->GetFirstChildJObj(0),
+            HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+            if (o->visible && o->mode == COIN_KIND_MARIO) {
+                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
+                ch.PushTransform(o->mtx);
             }
         }
     }
-    owner->coins = held;
-    return removed;
-}
-
-/*
- * 0x8013A6F8..0x8013A778: coin system shutdown.
- */
-
-extern "C" void CoinSystem_Shutdown()
-{
-    if (g_itemCoinModel) delete g_itemCoinModel;
-    if (g_marioCoinModel) delete g_marioCoinModel;
-    if (g_coinSparkleModel) delete g_coinSparkleModel;
-    if (g_coinRows) delete[] g_coinRows;
-    g_itemCoinModel = 0;
-    g_marioCoinModel = 0;
-    g_coinSparkleModel = 0;
-    g_coinRows = 0;
-    g_coinRowCount = 0;
-}
-
-/* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
-#include "game/unused_zero.h"
-/* CoinSystem_Init (0x8013A778): C++ with compiler-emitted exception data
- * (-Cpp_exceptions on). The three clNormal3D models are `new`ed, so the
- * extab carries the operator delete cleanups.
- */
-/* TU-local observed ownership and coin-row layouts. */
-struct clRankLog;
-class clRankLog;
-extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
-{
-    int i;
-    if (g_coinRowCount != 0) CoinSystem_Shutdown();
-    if (mode == COIN_KIND_NONE) goto fail;
-    if (!IsCardPlayAvailable()) mode = COIN_KIND_ITEM;
-    g_coinChallengeBonusPending[0] = 0;
-    for (int k = 0; k < 4; k++) g_coinsCollectedBySlot[k] = 0;
-    g_itemCoinModel = new clNormal3D("item_coin.dat", 1);
-    g_marioCoinModel = new clNormal3D("mario_coin.dat", 1);
-    g_coinSparkleModel = new clNormal3D("k_kira13.dat", 1);
-    if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
-    g_itemCoinModel->SetFlags(0x40000000, 0);
-    g_marioCoinModel->SetFlags(0x40000000, 0);
-    HSD_JObjSetFlags(g_coinSparkleModel->GetRootJObj(), 0x200);
-    if (!table) table = GetCoinSpawnTable();
-    if (!table) goto fail;
-    g_coinRowCount = 0;
-    for (i = 0; !table[i].IsEnd(); i++) g_coinRowCount++;
-    if (g_coinRowCount == 0) goto fail;
     {
-        struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
-        if (log) log->UpdateTechnicalFlag(g_coinRowCount);
-    }
-    g_coinRows = new Coin[g_coinRowCount];
-    if (!g_coinRows) goto fail;
-    for (i = 0; i < g_coinRowCount; i++) {
-        float height;
-        g_coinRows[i].pos.x = table[i].x;
-        g_coinRows[i].pos.y = table[i].y;
-        g_coinRows[i].pos.z = table[i].z;
-        g_coinRows[i].mode = mode;
-        g_coinRows[i].state = COIN_RESPAWN_WAIT;
-        g_coinRows[i].owner = 0;
-        g_coinRows[i].unused6C = 0;
-        g_coinRows[i].count = -1;
-        g_coinRows[i].timer = 0.0f;
-        g_coinRows[i].scale = 0.0f;
-        if ((table[i].flags & 1) && Terrain_GetGroundHeight(&g_coinRows[i].pos, &height, 0, 0)) {
-            g_coinRows[i].pos.y = height;
-        }
-        for (int k = 0; k < 5; k++) {
-            g_coinRows[i].sparks[k].life = -1.0f;
+        HSD_JObj *jobj = HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0));
+        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+            if (o->visible && o->mode == COIN_KIND_MARIO) {
+                g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
+                ch.PushTransform(o->mtx);
+            }
         }
     }
-    g_coinSparkDelay = 0;
-    g_coinSparkAngleIdx = 0;
-    g_coinSparkYIdx = 0;
     {
-        RoundResult *progress = RoundResult_GetInstance();
-        progress->coinGoal = 0;
-        progress->coins = 0;
-        int count = g_coinRowCount;
-        RoundResult_GetInstance()->coinGoal = count;
+        GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
+        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+            if (o->visible == 1 && o->state == COIN_COLLECT) {
+                for (i = 0; i < 5; i++) {
+                    CoinSpark *t = &o->sparks[i];
+                    if (t->life >= 0.0f) {
+                        Vec pos;
+                        Matrix44 m;
+                        Matrix44 sc;
+                        float mtx[3][4];
+                        float f = t->life / 10.0f;
+                        PSVECAdd(&o->cur, &t->offset, &pos);
+                        float scale = 1.5f - 0.8f * f;
+                        float fade = 1.0f - f;
+                        float alpha = fade * o->scale;
+                        Mtx44Identity(&sc);
+                        sc.v[0] = scale;
+                        sc.v[5] = scale;
+                        sc.v[10] = scale;
+                        Mtx44Identity(&m);
+                        Mtx44Concat(&m, &m, &sc);
+                        Mtx44SetTranslation(&m, pos.x, pos.y, pos.z);
+                        Mtx4x4_TransposeTo4x3(&m, mtx);
+                        g_coinSparkleModel->SetColorAlphaOnly(alpha, 0);
+                        ch.PushTransform(mtx);
+                    }
+                }
+            }
+        }
     }
-    return 1;
-fail:
-    CoinSystem_Shutdown();
-    return 0;
 }
 
+extern "C" void CoinRows_CollectAll()
+{
+    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
+            o->state = COIN_IDLE;
+            o->scale = 1.0f;
+            ReturnToRow(o);
+        }
+    }
+}
+
+extern "C" void CoinSystem_RespawnWaitingCoins()
+{
+    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        if (o->state == COIN_RESPAWN_WAIT) {
+            o->state = COIN_RISE;
+            o->scale = 0.0f;
+            ReturnToRow(o);
+        }
+    }
+}
+
+/* Puts the coin back on its place in the row, at the start of a state. */
+static void ReturnToRow(Coin *coin)
+{
+    coin->timer = 0.0f;
+    coin->cur.x = coin->pos.x;
+    coin->cur.y = coin->pos.y;
+    coin->cur.z = coin->pos.z;
+    coin->spin = 0.0f;
+}

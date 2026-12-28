@@ -38,99 +38,173 @@
 
 struct SpriteSlot;
 
-static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
+/* ItemObject_Tick_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
+ * with its two child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
+ * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
+ * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
+ * out). Every frame the children follow the parent's null joint, scaled by
+ * a keyframe curve of the parent's animation. */
+
+/* Scale curves of the two child parts (.data). */
+HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
+    { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
+    { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
+};
+
+static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub);
+static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub);
+void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w);
+void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub);
+
+static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
+    float groundY;
+
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Item_StartSpriteAnim(self, 3);
-        Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
-        sub->timers[0] = 30;
+        ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
         self->step++;
     case ITEM_STEP_RUN:
         break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
     }
     Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
-        Item_Finish(self);
+    if (self->mode == ITEM_REACT_TIMEOUT) {
+        return;
     }
-}
-
-static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        Item_StartSpriteAnim(self, 3);
-        sub->groundY = 0.0f;
-        sub->u18.tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
+    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
+        self->position.y = self->position.y + (groundY - sub->groundY);
+        sub->groundY = groundY;
+    }
+    self->velocity.y += -0.1f;
+    switch (self->mode) {
+    case 4:
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) !=
-        0) {
-        Item_Finish(self);
-    }
-}
-
-void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
-    Vec kartPos;
-
-    Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
-    switch (self->step) {
-    case 0:
-        if (w->rebound) {
-            Item_PrepareHitRebound(self, &w->offset, &w->u34.vel, &w->timers[0]);
-            self->step = 1;
-            self->subStep = 0;
-        } else {
-            Vec3_Copy(&w->u34.vel, &self->velocity);
-            Item_Stop(self);
-            Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
-            self->step = 2;
-            self->subStep = 0;
-        }
-        break;
-    case 1: {
-        Vec3_AddNormalizedXZ(self, &w->offset, w->u34.vel);
-        if (w->timers[0] == 0) {
-            self->step = 2;
-            self->subStep = 0;
-        }
-        break;
-    }
-    case 2:
-        switch (self->subStep) {
-        case ITEM_STEP_SETUP:
-            if (w->phase) {
-                ItemHit_Dispatch(self, 0, &self->position, w->target);
-            }
-            w->u34.vel.y = 2.0f;
-            w->u34.vel.x *= 0.02f;
-            w->u34.vel.z *= 0.02f;
-            w->timers[0] = 10;
-            self->subStep++;
-        case ITEM_STEP_RUN:
-            break;
-        }
-        if (w->timers[0] == 0) {
-            self->sprite.alpha -= 0.05f;
-            if (self->sprite.alpha < 0.0f) {
-                Item_Finish(self);
-                return;
-            }
-        }
-        w->u34.vel.y += -0.1f;
-        Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
+    case 9:
         self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;
     }
-    Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
-    Item_EaseScale(self, 1.0f);
-    if (Kart_IsFirstPersonViewer(w->target)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
+}
+
+void ItemObject_Tick_Harisenbon(ItemObject *self) {
+    float m[4][4];
+    float s44[4][4];
+    HarisenbonWork *sub = (HarisenbonWork *)(self->work);
+    HarisenbonScaleKey *k;
+    float s;
+    int i;
+    int j;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x2D); /* it_c_04_harisenbon_A.dat */
+        self->sprite.flags = 4;
+        for (i = 0; i < 2; i++) {
+            sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
+            if (sub->children[i] != 0) {
+                if (i == 0) {
+                    sub->children[i]->sprite.InitNonLoop(0x2E); /* it_c_04_harisenbon_B.dat */
+                } else {
+                    sub->children[i]->sprite.InitNonLoop(0x2F); /* it_c_04_harisenbon_C.dat */
+                }
+                sub->children[i]->sprite.flags = 4;
+                sub->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                sub->children[i]->sprite.animated = 0;
+            }
+        }
+        Item_StartActiveWithPriority(self, 3);
+    case ITEM_STATE_ACTIVE:
+        ItemObject_Harisenbon_Tick_HeldAndHoming(self, sub);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            ItemObject_Harisenbon_BoundToVictimTick(self, sub);
+            break;
+        case ITEM_REACT_TETHER:
+            Harisenbon_TetherToKart(self, sub);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            Harisenbon_FallAndFade(self, sub);
+            break;
+        case ITEM_REACT_PUSHED:
+            Harisenbon_OrbitBack(self, sub);
+            break;
+        case ITEM_REACT_FELL:
+            Harisenbon_FallAndFade(self, sub);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            Harisenbon_FallAndFade(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        for (i = 0; i < 2; i++) {
+            ItemObject_FreeToPool(sub->children[i]);
+            sub->children[i] = 0;
+        }
+        Item_Dispose(self);
+        return;
     }
+
+    Item_Move(self);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    self->sprite.TickAnim();
+    JointByName_GetMatrix4x4Transposed(m, &self->sprite, "item_null_joint_joint");
+    for (i = 0; i < 2; i++) {
+        if (sub->children[i] != 0) {
+            sub->children[i]->sprite.animated = self->sprite.animated;
+            if (sub->children[i]->sprite.animated) {
+                k = &g_harisenbonScaleKeys[i];
+                s = 1.0f;
+                switch (self->sprite.anim) {
+                case 0:
+                case 1:
+                    s = k->v[0];
+                    break;
+                case 2:
+                    if (self->sprite.frame <= k->t[0]) {
+                        s = k->v[0];
+                    } else if (k->t[3] <= self->sprite.frame) {
+                        s = k->v[3];
+                    } else {
+                        for (j = 0; j < 3; j++) {
+                            if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
+                                s = (self->sprite.frame - k->t[j]) *
+                                        ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
+                                    k->v[j];
+                            }
+                        }
+                    }
+                    break;
+                default:
+                    s = k->v[3];
+                    break;
+                }
+                s *= 1.2f;
+                Matrix4_Identity(s44);
+                Mtx44_Scale_Uniform(s, s44, s44);
+                Matrix4_Multiply(s44, s44, m);
+                Mtx_TransposeFromMtx44(sub->children[i]->sprite.matrix, s44);
+                Vec3_Copy(&sub->children[i]->position, &self->position);
+                sub->children[i]->scale = self->scale;
+                sub->children[i]->sprite.alpha = self->sprite.alpha;
+                sub->children[i]->sprite.TickAnim();
+            }
+        }
+    }
+    ItemObject_TickTimers(sub->timers);
 }
 
 /* ItemObject_Harisenbon_Tick_HeldAndHoming (0x800E55E4): harisenbon
@@ -138,7 +212,6 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
  * sub->phase is its phase (0 thrown, 1 lunging, 2 falling, 3 planted with a
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted one ends when its hit entry expires. */
-
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub) {
     Vec normal;
     int landed;
@@ -355,166 +428,97 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
     }
 }
 
-/* ItemObject_Tick_Harisenbon (0x800E5FC0): harisenbon (it_c_04_harisenbon_A)
- * with its two child parts (harisenbon_B and _C). State 1 runs the hold/throw logic
- * (ItemObject_Harisenbon_Tick_HeldAndHoming); state 2 plays the ending picked
- * by the end code in 0xCB (orbit the bound kart, tether back, fall and fade
- * out). Every frame the children follow the parent's null joint, scaled by
- * a keyframe curve of the parent's animation. */
+void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
+    Vec kartPos;
 
-/* Scale curves of the two child parts (.data). */
-HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
-    { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
-    { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
-};
+    Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
+    switch (self->step) {
+    case 0:
+        if (w->rebound) {
+            Item_PrepareHitRebound(self, &w->offset, &w->u34.vel, &w->timers[0]);
+            self->step = 1;
+            self->subStep = 0;
+        } else {
+            Vec3_Copy(&w->u34.vel, &self->velocity);
+            Item_Stop(self);
+            Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
+            self->step = 2;
+            self->subStep = 0;
+        }
+        break;
+    case 1: {
+        Vec3_AddNormalizedXZ(self, &w->offset, w->u34.vel);
+        if (w->timers[0] == 0) {
+            self->step = 2;
+            self->subStep = 0;
+        }
+        break;
+    }
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            if (w->phase) {
+                ItemHit_Dispatch(self, 0, &self->position, w->target);
+            }
+            w->u34.vel.y = 2.0f;
+            w->u34.vel.x *= 0.02f;
+            w->u34.vel.z *= 0.02f;
+            w->timers[0] = 10;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            break;
+        }
+        if (w->timers[0] == 0) {
+            self->sprite.alpha -= 0.05f;
+            if (self->sprite.alpha < 0.0f) {
+                Item_Finish(self);
+                return;
+            }
+        }
+        w->u34.vel.y += -0.1f;
+        Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
+        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
+        break;
+    }
+    Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
+    Item_EaseScale(self, 1.0f);
+    if (Kart_IsFirstPersonViewer(w->target)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+}
 
-static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
-    float groundY;
-
+static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->groundY, 0);
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
+        Item_StopNoShadow(self);
+        Item_StartSpriteAnim(self, 3);
+        sub->groundY = 0.0f;
+        sub->u18.tetherScale = self->scale;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            Item_Finish(self);
-            return;
-        }
-    }
-    Item_EaseScale(self, 1.0f);
-    if (self->mode == ITEM_REACT_TIMEOUT) {
-        return;
-    }
-    if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
-        self->position.y = self->position.y + (groundY - sub->groundY);
-        sub->groundY = groundY;
-    }
-    self->velocity.y += -0.1f;
-    switch (self->mode) {
-    case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
-        break;
-    case 9:
-        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
-        break;
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) !=
+        0) {
+        Item_Finish(self);
     }
 }
 
-void ItemObject_Tick_Harisenbon(ItemObject *self) {
-    float m[4][4];
-    float s44[4][4];
-    HarisenbonWork *sub = (HarisenbonWork *)(self->work);
-    HarisenbonScaleKey *k;
-    float s;
-    int i;
-    int j;
-
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x2D); /* it_c_04_harisenbon_A.dat */
-        self->sprite.flags = 4;
-        for (i = 0; i < 2; i++) {
-            sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
-            if (sub->children[i] != 0) {
-                if (i == 0) {
-                    sub->children[i]->sprite.InitNonLoop(0x2E); /* it_c_04_harisenbon_B.dat */
-                } else {
-                    sub->children[i]->sprite.InitNonLoop(0x2F); /* it_c_04_harisenbon_C.dat */
-                }
-                sub->children[i]->sprite.flags = 4;
-                sub->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
-                sub->children[i]->sprite.animated = 0;
-            }
-        }
-        Item_StartActiveWithPriority(self, 3);
-    case ITEM_STATE_ACTIVE:
-        ItemObject_Harisenbon_Tick_HeldAndHoming(self, sub);
+static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        Item_StartSpriteAnim(self, 3);
+        Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case ITEM_REACT_HIT_KART:
-            ItemObject_Harisenbon_BoundToVictimTick(self, sub);
-            break;
-        case ITEM_REACT_TETHER:
-            Harisenbon_TetherToKart(self, sub);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            Harisenbon_FallAndFade(self, sub);
-            break;
-        case ITEM_REACT_PUSHED:
-            Harisenbon_OrbitBack(self, sub);
-            break;
-        case ITEM_REACT_FELL:
-            Harisenbon_FallAndFade(self, sub);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            Harisenbon_FallAndFade(self, sub);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        for (i = 0; i < 2; i++) {
-            ItemObject_FreeToPool(sub->children[i]);
-            sub->children[i] = 0;
-        }
-        Item_Dispose(self);
-        return;
     }
-
-    Item_Move(self);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    self->sprite.TickAnim();
-    JointByName_GetMatrix4x4Transposed(m, &self->sprite, "item_null_joint_joint");
-    for (i = 0; i < 2; i++) {
-        if (sub->children[i] != 0) {
-            sub->children[i]->sprite.animated = self->sprite.animated;
-            if (sub->children[i]->sprite.animated) {
-                k = &g_harisenbonScaleKeys[i];
-                s = 1.0f;
-                switch (self->sprite.anim) {
-                case 0:
-                case 1:
-                    s = k->v[0];
-                    break;
-                case 2:
-                    if (self->sprite.frame <= k->t[0]) {
-                        s = k->v[0];
-                    } else if (k->t[3] <= self->sprite.frame) {
-                        s = k->v[3];
-                    } else {
-                        for (j = 0; j < 3; j++) {
-                            if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
-                                s = (self->sprite.frame - k->t[j]) *
-                                        ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
-                                    k->v[j];
-                            }
-                        }
-                    }
-                    break;
-                default:
-                    s = k->v[3];
-                    break;
-                }
-                s *= 1.2f;
-                Matrix4_Identity(s44);
-                Mtx44_Scale_Uniform(s, s44, s44);
-                Matrix4_Multiply(s44, s44, m);
-                Mtx_TransposeFromMtx44(sub->children[i]->sprite.matrix, s44);
-                Vec3_Copy(&sub->children[i]->position, &self->position);
-                sub->children[i]->scale = self->scale;
-                sub->children[i]->sprite.alpha = self->sprite.alpha;
-                sub->children[i]->sprite.TickAnim();
-            }
-        }
+    Item_EaseScale(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
+        Item_Finish(self);
     }
-    ItemObject_TickTimers(sub->timers);
 }

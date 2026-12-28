@@ -539,60 +539,60 @@ const int g_charaIconIds[CHARA_COUNT] = {
 
 const char *g_langTextFallback = g_emptyString;
 
-stCSItemData *Item_GetDisplayXform(int item) {
-    if (item > 0 && item < 0x115) {
-        return (stCSItemData *)&CSData_ItemData[item];
+/* g_langTexts by (id, lang); an id past the table gives the fallback, a
+ * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4; was
+ * GetTextureByIdAndLang.c.) */
+extern "C" const char *GetLangText(unsigned int id, int lang) {
+    if (id >= 0xA0) {
+        return g_langTextFallback;
     }
-    return (stCSItemData *)g_itemDisplayXformDefault;
+    if (lang < 0) {
+        lang = isEnglishVersion();
+    }
+    return g_langTexts[id][lang];
 }
 
-ItemClassColor *ItemClass_GetColor(int id) {
-    if (id < 0 || id >= 4) {
-        return 0;
-    }
-    return (ItemClassColor *)&g_itemClassColors[id];
-}
-
-extern "C" int Cup_GetSpriteResource(int course, int kind, int variant) {
-    int idx;
-    if (course <= 0 || course >= CUP_COUNT) {
-        return -1;
-    }
-    if (kind <= -1 || kind >= 2) {
-        return -1;
-    }
-    if (variant < 0 || variant >= 4) {
-        return -1;
-    }
-    if (course >= CUP_MR_CHALLENGE) {
-        idx = course - CUP_MR_CHALLENGE;
-    } else {
-        idx = course - CUP_MR;
-    }
-    return g_cupSpriteResources[idx][kind][variant];
-}
-
-int Cup_GetModelResource(int course, int mode) {
-    int idx;
-    if (course <= 0 || course >= CUP_COUNT) {
-        return -1;
-    }
-    if (mode < 0 || mode >= 2) {
-        return -1;
-    }
-    if (course >= CUP_MR_CHALLENGE) {
-        idx = course - CUP_MR_CHALLENGE;
-    } else {
-        idx = course - CUP_MR;
-    }
-    return g_cupModelResources[idx][mode];
-}
-
-int Chara_GetIconId(int id) {
+const char *Chara_GetName(int id, int lang) {
     if (id < 0 || id >= 0xD) {
-        return -1;
+        return g_langTextFallback;
     }
-    return g_charaIconIds[id];
+    if (lang < 0) {
+        lang = isEnglishVersion();
+    }
+    return g_langTexts[id + 4][lang];
+}
+
+extern "C" const char *Round_GetName(int id, int lang) {
+    if (id < 0 || id >= 8) {
+        return g_langTextFallback;
+    }
+    if (lang < 0) {
+        lang = isEnglishVersion();
+    }
+    return g_langTexts[id + 0x11][lang];
+}
+
+const char *Cup_GetName(int id, int lang) {
+    if (id < 1 || id > 8) {
+        return g_langTextFallback;
+    }
+    if (lang < 0) {
+        lang = isEnglishVersion();
+    }
+    return g_langTexts[id + 0x18][lang];
+}
+
+const char *Course_GetName(int id, int kind, int lang) {
+    if (id < 1 || id > 8) {
+        return g_langTextFallback;
+    }
+    if (kind < 0 || kind >= 2) {
+        return g_langTextFallback;
+    }
+    if (lang < 0) {
+        lang = isEnglishVersion();
+    }
+    return g_langTexts[0x28 + id + kind * 8][lang];
 }
 
 const char *Course_GetChallengeText(int course, int kind, int lang) {
@@ -625,58 +625,58 @@ const char *Course_GetChallengeText(int course, int kind, int lang) {
     return row[idx].lines[kind];
 }
 
-const char *Course_GetName(int id, int kind, int lang) {
-    if (id < 1 || id > 8) {
-        return g_langTextFallback;
-    }
-    if (kind < 0 || kind >= 2) {
-        return g_langTextFallback;
-    }
-    if (lang < 0) {
-        lang = isEnglishVersion();
-    }
-    return g_langTexts[0x28 + id + kind * 8][lang];
-}
-
-const char *Cup_GetName(int id, int lang) {
-    if (id < 1 || id > 8) {
-        return g_langTextFallback;
-    }
-    if (lang < 0) {
-        lang = isEnglishVersion();
-    }
-    return g_langTexts[id + 0x18][lang];
-}
-
-extern "C" const char *Round_GetName(int id, int lang) {
-    if (id < 0 || id >= 8) {
-        return g_langTextFallback;
-    }
-    if (lang < 0) {
-        lang = isEnglishVersion();
-    }
-    return g_langTexts[id + 0x11][lang];
-}
-
-const char *Chara_GetName(int id, int lang) {
+int Chara_GetIconId(int id) {
     if (id < 0 || id >= 0xD) {
-        return g_langTextFallback;
+        return -1;
     }
-    if (lang < 0) {
-        lang = isEnglishVersion();
-    }
-    return g_langTexts[id + 4][lang];
+    return g_charaIconIds[id];
 }
 
-/* g_langTexts by (id, lang); an id past the table gives the fallback, a
- * negative lang the machine's language (0 = JP, 1 = EN). (0x8013C2D4; was
- * GetTextureByIdAndLang.c.) */
-extern "C" const char *GetLangText(unsigned int id, int lang) {
-    if (id >= 0xA0) {
-        return g_langTextFallback;
+int Cup_GetModelResource(int course, int mode) {
+    int idx;
+    if (course <= 0 || course >= CUP_COUNT) {
+        return -1;
     }
-    if (lang < 0) {
-        lang = isEnglishVersion();
+    if (mode < 0 || mode >= 2) {
+        return -1;
     }
-    return g_langTexts[id][lang];
+    if (course >= CUP_MR_CHALLENGE) {
+        idx = course - CUP_MR_CHALLENGE;
+    } else {
+        idx = course - CUP_MR;
+    }
+    return g_cupModelResources[idx][mode];
+}
+
+extern "C" int Cup_GetSpriteResource(int course, int kind, int variant) {
+    int idx;
+    if (course <= 0 || course >= CUP_COUNT) {
+        return -1;
+    }
+    if (kind <= -1 || kind >= 2) {
+        return -1;
+    }
+    if (variant < 0 || variant >= 4) {
+        return -1;
+    }
+    if (course >= CUP_MR_CHALLENGE) {
+        idx = course - CUP_MR_CHALLENGE;
+    } else {
+        idx = course - CUP_MR;
+    }
+    return g_cupSpriteResources[idx][kind][variant];
+}
+
+ItemClassColor *ItemClass_GetColor(int id) {
+    if (id < 0 || id >= 4) {
+        return 0;
+    }
+    return (ItemClassColor *)&g_itemClassColors[id];
+}
+
+stCSItemData *Item_GetDisplayXform(int item) {
+    if (item > 0 && item < 0x115) {
+        return (stCSItemData *)&CSData_ItemData[item];
+    }
+    return (stCSItemData *)g_itemDisplayXformDefault;
 }

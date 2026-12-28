@@ -18,47 +18,13 @@
 #include "game/JointByName.h"
 #include "game/clGame.h"
 #include "game/ItemTicks.h"
-/* The launch tick's tether and fade-out blocks. Plain static functions
- * defined ahead of WanwanItem_TickActive: they are generated (and their
- * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
 
-static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->sprite.castShadow = 0;
-        work->u14.tether = 0.0f;
-        work->u18.tetherScale = self->scale;
-        self->step++;
-        /* fall through */
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &work->u14.tether) != 0) {
-        self->sprite.animated = 0;
-        self->state = ITEM_STATE_DONE;
-        self->step = ITEM_STEP_SETUP;
-    }
-}
-
-static void FadeAlpha(ItemObject *self) {
-    self->sprite.alpha = self->sprite.alpha - 0.05f;
-}
-
-static void Fall(ItemObject *self) {
-    float gravity = -0.2f;
-
-    self->velocity.y = self->velocity.y + gravity;
-}
-
-static float TipForward(float x) {
-    return BuildOrientationFromYaw(x - 0.10471973f);
-}
-
-static void Slow(ItemObject *self) {
-    Item_EaseScale(self, 1.5f);
-}
+static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work);
+static void FadeAlpha(ItemObject *self);
+static void Fall(ItemObject *self);
+static float TipForward(float x);
+static void Slow(ItemObject *self);
+void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work);
 
 static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
@@ -107,6 +73,61 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
         break;
     }
     Slow(self);
+}
+
+void WanwanItem_Tick(ItemObject *self) {
+    ItemWorkCommon *work = &self->common;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->sprite.InitNonLoop(0x4e); /* it_l_05_wanwan.dat */
+        self->hitPriority = 4;
+        self->hitState = ITEMHIT_OFF;
+        self->state = ITEM_STATE_ACTIVE;
+        self->step = ITEM_STEP_SETUP;
+        /* fall through */
+    case ITEM_STATE_ACTIVE:
+        WanwanItem_TickActive(self, work);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case 3:
+            WanwanItem_Tether(self, work);
+            break;
+        case 4:
+            WanwanItem_FadeOut(self, work);
+            break;
+        case 7:
+            WanwanItem_FadeOut(self, work);
+            break;
+        case 9:
+            WanwanItem_FadeOut(self, work);
+            break;
+        case 5:
+            WanwanItem_FadeOut(self, work);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        ItemObject_DecrementCategoryBudget(self);
+        ItemObject_FreeToPool(self);
+        return;
+    }
+
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
+    self->sprite.SetTransform(self->position, self->rotation, self->scale);
+    if (work->timers[0] != 0) {
+        work->timers[0]--;
+    }
+    if (work->timers[1] != 0) {
+        work->timers[1]--;
+    }
+    if (work->timers[2] != 0) {
+        work->timers[2]--;
+    }
+    if (work->timers[3] != 0) {
+        work->timers[3]--;
+    }
 }
 
 /* The chomp (wanwan) while held and once let go. Step 1 holds it at the
@@ -390,57 +411,43 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     }
 }
 
-void WanwanItem_Tick(ItemObject *self) {
-    ItemWorkCommon *work = &self->common;
+static void Slow(ItemObject *self) {
+    Item_EaseScale(self, 1.5f);
+}
 
-    switch (self->state) {
-    case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x4e); /* it_l_05_wanwan.dat */
-        self->hitPriority = 4;
-        self->hitState = ITEMHIT_OFF;
-        self->state = ITEM_STATE_ACTIVE;
-        self->step = ITEM_STEP_SETUP;
+static float TipForward(float x) {
+    return BuildOrientationFromYaw(x - 0.10471973f);
+}
+
+static void Fall(ItemObject *self) {
+    float gravity = -0.2f;
+
+    self->velocity.y = self->velocity.y + gravity;
+}
+
+static void FadeAlpha(ItemObject *self) {
+    self->sprite.alpha = self->sprite.alpha - 0.05f;
+}
+
+/* The launch tick's tether and fade-out blocks. Plain static functions
+ * defined ahead of WanwanItem_TickActive: they are generated (and their
+ * constants pooled) first, then inlined into WanwanItem_Tick and dropped. */
+static void WanwanItem_Tether(ItemObject *self, ItemWorkCommon *work) {
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Vec3_Set(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        work->u14.tether = 0.0f;
+        work->u18.tetherScale = self->scale;
+        self->step++;
         /* fall through */
-    case ITEM_STATE_ACTIVE:
-        WanwanItem_TickActive(self, work);
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_REACT:
-        switch (self->mode) {
-        case 3:
-            WanwanItem_Tether(self, work);
-            break;
-        case 4:
-            WanwanItem_FadeOut(self, work);
-            break;
-        case 7:
-            WanwanItem_FadeOut(self, work);
-            break;
-        case 9:
-            WanwanItem_FadeOut(self, work);
-            break;
-        case 5:
-            WanwanItem_FadeOut(self, work);
-            break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        ItemObject_DecrementCategoryBudget(self);
-        ItemObject_FreeToPool(self);
-        return;
     }
-
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    self->sprite.SetTransform(self->position, self->rotation, self->scale);
-    if (work->timers[0] != 0) {
-        work->timers[0]--;
-    }
-    if (work->timers[1] != 0) {
-        work->timers[1]--;
-    }
-    if (work->timers[2] != 0) {
-        work->timers[2]--;
-    }
-    if (work->timers[3] != 0) {
-        work->timers[3]--;
+    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &work->u14.tether) != 0) {
+        self->sprite.animated = 0;
+        self->state = ITEM_STATE_DONE;
+        self->step = ITEM_STEP_SETUP;
     }
 }

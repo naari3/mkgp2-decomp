@@ -11,6 +11,8 @@ extern "C" {
 #include "game/types/operator_new.h"
 }
 
+clItemboxCheck *g_itemboxCheck;
+
 inline clItemboxCheck::~clItemboxCheck() {
     if (pts) {
         delete[] pts;
@@ -19,25 +21,21 @@ inline clItemboxCheck::~clItemboxCheck() {
     pts = 0;
 }
 
-clItemboxCheck *g_itemboxCheck;
+extern "C" void clItemboxCheck_Create(const SpawnRow *table) {
+    if (g_itemboxCheck == 0) {
+        g_itemboxCheck = new clItemboxCheck(table);
+    }
+}
 
-/* The position is read inside the loop: through a pointer to const the
- * compiler moves the two reads and the two constants in front of it. */
-int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
-    int i;
-    Vec d;
-    if (count == 0) {
-        return -1;
+extern "C" void clItemboxCheck_Destroy(void) {
+    if (g_itemboxCheck) {
+        delete g_itemboxCheck;
+        g_itemboxCheck = 0;
     }
-    for (i = 0; i < count; i++) {
-        d.x = pos->x - pts[i].x;
-        d.y = 0.0f;
-        d.z = pos->z - pts[i].z;
-        if (PSVECSquareMag(&d) < 250000.0f) {
-            return i;
-        }
-    }
-    return -1;
+}
+
+extern "C" clItemboxCheck *clItemboxCheck_Get(void) {
+    return g_itemboxCheck;
 }
 
 /* Keeps each item box position of the spawn list that is not within 500
@@ -96,19 +94,21 @@ clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     return;
 }
 
-extern "C" clItemboxCheck *clItemboxCheck_Get(void) {
-    return g_itemboxCheck;
-}
-
-extern "C" void clItemboxCheck_Destroy(void) {
-    if (g_itemboxCheck) {
-        delete g_itemboxCheck;
-        g_itemboxCheck = 0;
+/* The position is read inside the loop: through a pointer to const the
+ * compiler moves the two reads and the two constants in front of it. */
+int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
+    int i;
+    Vec d;
+    if (count == 0) {
+        return -1;
     }
-}
-
-extern "C" void clItemboxCheck_Create(const SpawnRow *table) {
-    if (g_itemboxCheck == 0) {
-        g_itemboxCheck = new clItemboxCheck(table);
+    for (i = 0; i < count; i++) {
+        d.x = pos->x - pts[i].x;
+        d.y = 0.0f;
+        d.z = pos->z - pts[i].z;
+        if (PSVECSquareMag(&d) < 250000.0f) {
+            return i;
+        }
     }
+    return -1;
 }

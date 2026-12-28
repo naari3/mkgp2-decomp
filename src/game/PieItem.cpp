@@ -40,219 +40,66 @@ struct Vec;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 }
-
-static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
-{
-    Vec velocity;
-    effect->variant=1;
-    Vec3_Copy(&effect->pos,&item->position);
-    Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
-    if(kind==0) {
-        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
-        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
-    } else if(kind==1) {
-        Vec3_Set(&velocity,0.0f,0.0f,0.0f);
-    } else if(kind==2) {
-        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
-        Vec2_RotateY(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(90.0f,270.0f)+angle));
-    } else {
-        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
-        Vec2_RotateX(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(30.0f,90.0f)+item->rotation.x));
-        Vec2_RotateY(&velocity,&velocity,item->rotation.y);
-    }
-    Vec3_Copy(&effect->vel,&velocity);
-    effect->work.driver=context->target;
-    if(kind==1) effect->work.target=item->hitBy;
-}
 /* Tick state dispatch. */
 extern "C" {
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
-
-static inline bool TickDecayLifetime(ItemObject *item, float decay) {
-    item->sprite.alpha -= decay;
-    if (item->sprite.alpha < 0.0f) return true;
-    return false;
-}
-static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
-{
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        context->timers[0] = 10;
-        context->u18.spin = 0.34906578f;
-        item->sprite.castShadow = 0;
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN: break;
-    }
-    if (context->timers[0] == 0) {
-        if (TickDecayLifetime(item, 0.05f)) {
-            Item_Finish(item);
-            return;
-        }
-    }
-    context->u18.spin *= 0.8f;
-    item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 1.570796f, 0.17453289f);
-    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, context->u14.angle, context->u18.spin);
-    Item_EaseScale(item, 2.0f);
-}
-
-static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
-{
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN: break;
-    }
-    Item_EaseScale(item, 2.0f);
-    if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f))
-        Item_Finish(item);
-}
-
-static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
-{
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        context->u14.angle = 0.0f;
-        context->u18.tetherScale = item->scale;
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN: break;
-    }
-    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
-        Item_Finish(item);
-}
-
-void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
-{
-    PieReturnMatrix world;
-    PieReturnMatrix inverse;
-    PieReturnTable radius;
-    Vec hand;
-    float yaw;
-    Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, 15));
-    Mtx44_GetTranslation_ColMajor(&hand, world.m);
-    switch (item->step) {
-    case ITEM_STEP_SETUP: {
-        yaw = Vec3_ToYaw(&item->velocity);
-        for (;;) {
-            if (FAbs_FloatAsDouble(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < 1.570796f)
-                break;
-            Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
-        }
-        Mtx44_Inverse_GaussJordan(inverse.m, world.m);
-        Mtx44_TransformVec3(&context->anchor, inverse.m, item->position);
-        if (context->anchor.y < 0.0f)
-            context->anchor.y = 0.0f;
-        float reciprocal = 1.0f / Vec3_Magnitude(&context->anchor);
-        Vec3_Scale(5.0f * reciprocal, &context->anchor, &context->anchor);
-        Item_Stop(item);
-        context->timers[0] = 30;
-        item->sprite.castShadow = 0;
-        ++item->step;
-        break;
-    }
-    case ITEM_STEP_RUN: break;
-    }
-    radius = g_gabyouReturnRadius;
-    Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
-        radius.value[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
-    if (context->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
-            Item_Finish(item);
-            return;
-        }
-    }
-    Item_EaseScale(item, context->target->GetItemSizeFactor());
-    Mtx44_TransformVec3(&item->position, world.m, context->anchor);
-    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
-        Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
-    item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
-        BuildOrientationFromYaw(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
-    if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
-    else item->sprite.animated = 1;
-}
 }
 
 /* Fall recovery state. */
-extern "C" {
-
-void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
-{
-    Vec initialKartPosition;
-    Vec currentKartPosition;
-    float height;
-    switch (item->step) {
-    case ITEM_STEP_SETUP: {
-        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
-        if ((int)item->mode != ITEM_REACT_TIMEOUT)
-            context->timers[0] = 10;
-        else
-            context->timers[0] = 0;
-        if ((int)item->mode == ITEM_REACT_LANDED)
-            item->velocity.y = 0.0f;
-        if (context->target) {
-            Mtx44_GetTranslation_RowMajor(&initialKartPosition, context->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialKartPosition);
-            Vec3_Copy(&context->vel, &item->velocity);
-            Item_Stop(item);
-        }
-        ++item->step;
-        break;
-    }
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (context->timers[0] == 0) {
-        if (TickDecayLifetime(item, 0.05f)) {
-            Item_Finish(item);
-            return;
-        }
-    }
-    if (!context->target) {
-        if ((int)item->mode != ITEM_REACT_LANDED)
-            item->velocity.y += -0.1f;
-        if (ItemObject_GetGroundTypeAt(item->position, &height, 0) != 0) {
-            item->position.y += height - context->u14.groundY;
-            context->u14.groundY = height;
-        }
-    } else {
-        context->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
-        Mtx44_GetTranslation_RowMajor(&currentKartPosition, context->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&item->position, &currentKartPosition, &context->anchor);
-    }
-    switch ((signed char)item->mode) {
-    case 1:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        break;
-    case 4:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        break;
-    case 9:
-        item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
-        break;
-    case 8:
-    default:
-        break;
-    }
-    Item_EaseScale(item, 2.0f);
-    if (Kart_IsFirstPersonViewer(context->target))
-        item->sprite.animated = 0;
-    else
-        item->sprite.animated = 1;
+#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 }
+
+static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle);
+static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context);
+static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context);
+static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context);
+extern "C" void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context);
+extern "C" void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context);
+extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context);
+
+extern "C" void PieItem_Tick(ItemObject *item) {
+    ItemWorkCommon *context = &item->common;
+    switch (item->state) {
+    case ITEM_STATE_SPAWN:
+        item->sprite.InitNonLoop(0x51); /* it_b_02_pie.dat */
+        Item_StartActiveWithPriority(item, 2);
+    case ITEM_STATE_ACTIVE:
+        PieItem_FlightAndLockOnTick(item, context);
+        break;
+    case ITEM_STATE_REACT:
+        switch (item->mode) {
+        case ITEM_REACT_HIT_KART: PieItem_ReturnToHandTick(item, context); break;
+        case ITEM_REACT_BLOCKED: PieItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_TETHER:
+            PieItem_TetherToKart(item, context);
+            break;
+        case ITEM_REACT_ITEM_HIT: PieItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_PUSHED:
+            PieItem_OrbitBack(item, context);
+            break;
+        case ITEM_REACT_WALL:
+            PieItem_SpinDown(item, context);
+            break;
+        case ITEM_REACT_LANDED: PieItem_FallRecoveryTick(item, context); break;
+        case ITEM_REACT_FELL: PieItem_FallRecoveryTick(item, context); break;
+        default: break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(item);
+        return;
+    }
+    Item_Move(item);
+    item->sprite.SetTransform(item->position, item->rotation, item->scale);
+    ItemObject_TickTimers(context->timers);
 }
 
 static inline void PieItem_React(ItemObject *item, int mode)
 {
     Item_React(item, mode);
 }
-#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
+
 extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
@@ -462,40 +309,201 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
     }
 }
 
-void PieItem_Tick(ItemObject *item) {
-    ItemWorkCommon *context = &item->common;
-    switch (item->state) {
-    case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x51); /* it_b_02_pie.dat */
-        Item_StartActiveWithPriority(item, 2);
-    case ITEM_STATE_ACTIVE:
-        PieItem_FlightAndLockOnTick(item, context);
-        break;
-    case ITEM_STATE_REACT:
-        switch (item->mode) {
-        case ITEM_REACT_HIT_KART: PieItem_ReturnToHandTick(item, context); break;
-        case ITEM_REACT_BLOCKED: PieItem_FallRecoveryTick(item, context); break;
-        case ITEM_REACT_TETHER:
-            PieItem_TetherToKart(item, context);
-            break;
-        case ITEM_REACT_ITEM_HIT: PieItem_FallRecoveryTick(item, context); break;
-        case ITEM_REACT_PUSHED:
-            PieItem_OrbitBack(item, context);
-            break;
-        case ITEM_REACT_WALL:
-            PieItem_SpinDown(item, context);
-            break;
-        case ITEM_REACT_LANDED: PieItem_FallRecoveryTick(item, context); break;
-        case ITEM_REACT_FELL: PieItem_FallRecoveryTick(item, context); break;
-        default: break;
-        }
-        break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(item);
-        return;
-    }
-    Item_Move(item);
-    item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    ItemObject_TickTimers(context->timers);
+static inline bool TickDecayLifetime(ItemObject *item, float decay) {
+    item->sprite.alpha -= decay;
+    if (item->sprite.alpha < 0.0f) return true;
+    return false;
 }
+
+void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
+{
+    Vec initialKartPosition;
+    Vec currentKartPosition;
+    float height;
+    switch (item->step) {
+    case ITEM_STEP_SETUP: {
+        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
+        if ((int)item->mode != ITEM_REACT_TIMEOUT)
+            context->timers[0] = 10;
+        else
+            context->timers[0] = 0;
+        if ((int)item->mode == ITEM_REACT_LANDED)
+            item->velocity.y = 0.0f;
+        if (context->target) {
+            Mtx44_GetTranslation_RowMajor(&initialKartPosition, context->target->GetKartRootMtx());
+            Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialKartPosition);
+            Vec3_Copy(&context->vel, &item->velocity);
+            Item_Stop(item);
+        }
+        ++item->step;
+        break;
+    }
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (context->timers[0] == 0) {
+        if (TickDecayLifetime(item, 0.05f)) {
+            Item_Finish(item);
+            return;
+        }
+    }
+    if (!context->target) {
+        if ((int)item->mode != ITEM_REACT_LANDED)
+            item->velocity.y += -0.1f;
+        if (ItemObject_GetGroundTypeAt(item->position, &height, 0) != 0) {
+            item->position.y += height - context->u14.groundY;
+            context->u14.groundY = height;
+        }
+    } else {
+        context->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
+        Mtx44_GetTranslation_RowMajor(&currentKartPosition, context->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&item->position, &currentKartPosition, &context->anchor);
+    }
+    switch ((signed char)item->mode) {
+    case 1:
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        break;
+    case 4:
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        break;
+    case 9:
+        item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
+        break;
+    case 8:
+    default:
+        break;
+    }
+    Item_EaseScale(item, 2.0f);
+    if (Kart_IsFirstPersonViewer(context->target))
+        item->sprite.animated = 0;
+    else
+        item->sprite.animated = 1;
+}
+
+void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
+{
+    PieReturnMatrix world;
+    PieReturnMatrix inverse;
+    PieReturnTable radius;
+    Vec hand;
+    float yaw;
+    Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, 15));
+    Mtx44_GetTranslation_ColMajor(&hand, world.m);
+    switch (item->step) {
+    case ITEM_STEP_SETUP: {
+        yaw = Vec3_ToYaw(&item->velocity);
+        for (;;) {
+            if (FAbs_FloatAsDouble(Vec3_HorizontalYawTo(&item->position, &hand) - yaw) < 1.570796f)
+                break;
+            Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
+        }
+        Mtx44_Inverse_GaussJordan(inverse.m, world.m);
+        Mtx44_TransformVec3(&context->anchor, inverse.m, item->position);
+        if (context->anchor.y < 0.0f)
+            context->anchor.y = 0.0f;
+        float reciprocal = 1.0f / Vec3_Magnitude(&context->anchor);
+        Vec3_Scale(5.0f * reciprocal, &context->anchor, &context->anchor);
+        Item_Stop(item);
+        context->timers[0] = 30;
+        item->sprite.castShadow = 0;
+        ++item->step;
+        break;
+    }
+    case ITEM_STEP_RUN: break;
+    }
+    radius = g_gabyouReturnRadius;
+    Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
+        radius.value[context->target->GetCharaIndex()], &context->anchor, &context->anchor);
+    if (context->timers[0] == 0) {
+        item->sprite.alpha -= 0.05f;
+        if (item->sprite.alpha < 0.0f) {
+            Item_Finish(item);
+            return;
+        }
+    }
+    Item_EaseScale(item, context->target->GetItemSizeFactor());
+    Mtx44_TransformVec3(&item->position, world.m, context->anchor);
+    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
+        Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
+    item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
+        BuildOrientationFromYaw(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
+    if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
+    else item->sprite.animated = 1;
+}
+
+static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(item);
+        context->u14.angle = 0.0f;
+        context->u18.tetherScale = item->scale;
+        ++item->step;
+        break;
+    case ITEM_STEP_RUN: break;
+    }
+    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
+        Item_Finish(item);
+}
+
+static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
+        ++item->step;
+        break;
+    case ITEM_STEP_RUN: break;
+    }
+    Item_EaseScale(item, 2.0f);
+    if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f))
+        Item_Finish(item);
+}
+
+static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
+{
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        context->timers[0] = 10;
+        context->u18.spin = 0.34906578f;
+        item->sprite.castShadow = 0;
+        ++item->step;
+        break;
+    case ITEM_STEP_RUN: break;
+    }
+    if (context->timers[0] == 0) {
+        if (TickDecayLifetime(item, 0.05f)) {
+            Item_Finish(item);
+            return;
+        }
+    }
+    context->u18.spin *= 0.8f;
+    item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 1.570796f, 0.17453289f);
+    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, context->u14.angle, context->u18.spin);
+    Item_EaseScale(item, 2.0f);
+}
+
+static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
+{
+    Vec velocity;
+    effect->variant=1;
+    Vec3_Copy(&effect->pos,&item->position);
+    Vec3_Set(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
+    if(kind==0) {
+        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
+        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
+    } else if(kind==1) {
+        Vec3_Set(&velocity,0.0f,0.0f,0.0f);
+    } else if(kind==2) {
+        Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-90.0f,-30.0f));
+        Vec2_RotateY(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(90.0f,270.0f)+angle));
+    } else {
+        Vec2_RotateY(&velocity,&velocity,0.017453289f*Rand_RangeFloat(-180.0f,180.0f));
+        Vec2_RotateX(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(30.0f,90.0f)+item->rotation.x));
+        Vec2_RotateY(&velocity,&velocity,item->rotation.y);
+    }
+    Vec3_Copy(&effect->vel,&velocity);
+    effect->work.driver=context->target;
+    if(kind==1) effect->work.target=item->hitBy;
 }

@@ -12,70 +12,9 @@ extern "C" {
 
 #include "game/clNormal3D.h"
 
-/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
-void BananaField::Render() {
-    Banana *b;
-    float yofs;
-
-    if (this->model == 0 || this->items == 0 || this->count == 0) {
-        return;
-    }
-    this->model->SetJObjRotationX(0.0f);
-    this->model->SetJObjRotationZ(0.0f);
-    this->model->SetColorAlphaOnly(1.0f, 0);
-    b = this->items;
-    yofs = -5.0f;
-    for (; b < this->items + this->count; b++) {
-        if (b->state == BANANA_IDLE) {
-            this->model->SetJObjPositionXYZ(b->pos.x, yofs + b->pos.y, b->pos.z);
-            this->model->RenderJObjTree(7);
-        }
-    }
-    for (b = this->items; b < this->items + this->count; b++) {
-        if (b->state == BANANA_HIT) {
-            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
-                                            b->pos.z);
-            this->model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
-            this->model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
-            this->model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
-            this->model->RenderJObjTree(7);
-        }
-    }
-}
-
 #include "game/types/Vec.h"
 #include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
-
-/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
- * and starts its hit animation. */
-void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
-    Banana *b;
-    Vec pos;
-
-    if (this->model == 0 || this->items == 0 || this->count == 0) {
-        return;
-    }
-    this->hit = 0;
-    for (b = this->items; b < this->items + this->count; b++) {
-        if (b->state == BANANA_IDLE) {
-            pos.x = b->pos.x;
-            pos.y = 5.0f + b->pos.y;
-            pos.z = b->pos.z;
-            if (BananaField_TestHitBox(g_characterId, kart, &pos, 5.0f)) {
-                this->hit = 1;
-                b->state = BANANA_HIT;
-                b->timer = 0.0f;
-                b->angle = atan2(kart[0][3] - b->pos.x, kart[2][3] - b->pos.z);
-            }
-        } else if (b->state == BANANA_HIT) {
-            b->timer += 1.0f;
-            if (b->timer > 20.0f) {
-                b->state = BANANA_GONE;
-            }
-        }
-    }
-}
 
 } /* extern "C" */
 extern "C" {
@@ -170,51 +109,10 @@ SpawnRow g_bananaSpawnsCourse1[39] = {
 
 /* .sdata */
 SpawnRow *g_bananaSpawnTables[2] = { g_bananaSpawnsCourse0, g_bananaSpawnsCourse1 };
-
-/* Poses the banana model once (frame 153, turned half round, 2.5 times its
- * size) and places a banana at each point of spawn table course (0 or 1),
- * dropped onto the ground where there is ground below it. */
-BananaField::BananaField(int course) {
-    SpawnRow *spawn;
-    int i;
-    float height;
-
-    model = 0;
-    items = 0;
-    count = 0;
-    hit = 0;
-    model = new clNormal3D("it_a_01_banana.dat", 1);
-    model->SetJObjScaleXYZ(2.5f, 2.5f, 2.5f);
-    model->SetJObjRotationY(3.141592f);
-    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    model->SetAnimFrame(153.0f);
-    model->Exec();
-    spawn = g_bananaSpawnTables[course];
-    count = 0;
-    while (1) {
-        if (spawn[count].IsEnd()) {
-            break;
-        }
-        count++;
-    }
-    if (count <= 0) {
-        count = 0;
-        return;
-    }
-    items = new Banana[count];
-    for (i = 0; i < count; i++) {
-        items[i].state = BANANA_IDLE;
-        items[i].pos.x = spawn[i].x;
-        items[i].pos.y = spawn[i].y;
-        items[i].pos.z = spawn[i].z;
-        if (Terrain_GetGroundHeight(&items[i].pos, &height, 0, 0)) {
-            items[i].pos.y = height;
-        }
-    }
-}
 extern "C" {
 
 #include "game/types/mtx_fns.h"
+} /* extern "C" */
 
 /* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
  * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
@@ -263,4 +161,103 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
     }
     return !(d < -(ext->y * mag));
 }
-} /* extern "C" */
+
+BananaField::BananaField(int course) {
+    SpawnRow *spawn;
+    int i;
+    float height;
+
+    model = 0;
+    items = 0;
+    count = 0;
+    hit = 0;
+    model = new clNormal3D("it_a_01_banana.dat", 1);
+    model->SetJObjScaleXYZ(2.5f, 2.5f, 2.5f);
+    model->SetJObjRotationY(3.141592f);
+    model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    model->SetAnimFrame(153.0f);
+    model->Exec();
+    spawn = g_bananaSpawnTables[course];
+    count = 0;
+    while (1) {
+        if (spawn[count].IsEnd()) {
+            break;
+        }
+        count++;
+    }
+    if (count <= 0) {
+        count = 0;
+        return;
+    }
+    items = new Banana[count];
+    for (i = 0; i < count; i++) {
+        items[i].state = BANANA_IDLE;
+        items[i].pos.x = spawn[i].x;
+        items[i].pos.y = spawn[i].y;
+        items[i].pos.z = spawn[i].z;
+        if (Terrain_GetGroundHeight(&items[i].pos, &height, 0, 0)) {
+            items[i].pos.y = height;
+        }
+    }
+}
+
+/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
+ * and starts its hit animation. */
+void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
+    Banana *b;
+    Vec pos;
+
+    if (this->model == 0 || this->items == 0 || this->count == 0) {
+        return;
+    }
+    this->hit = 0;
+    for (b = this->items; b < this->items + this->count; b++) {
+        if (b->state == BANANA_IDLE) {
+            pos.x = b->pos.x;
+            pos.y = 5.0f + b->pos.y;
+            pos.z = b->pos.z;
+            if (BananaField_TestHitBox(g_characterId, kart, &pos, 5.0f)) {
+                this->hit = 1;
+                b->state = BANANA_HIT;
+                b->timer = 0.0f;
+                b->angle = atan2(kart[0][3] - b->pos.x, kart[2][3] - b->pos.z);
+            }
+        } else if (b->state == BANANA_HIT) {
+            b->timer += 1.0f;
+            if (b->timer > 20.0f) {
+                b->state = BANANA_GONE;
+            }
+        }
+    }
+}
+
+/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
+void BananaField::Render() {
+    Banana *b;
+    float yofs;
+
+    if (this->model == 0 || this->items == 0 || this->count == 0) {
+        return;
+    }
+    this->model->SetJObjRotationX(0.0f);
+    this->model->SetJObjRotationZ(0.0f);
+    this->model->SetColorAlphaOnly(1.0f, 0);
+    b = this->items;
+    yofs = -5.0f;
+    for (; b < this->items + this->count; b++) {
+        if (b->state == BANANA_IDLE) {
+            this->model->SetJObjPositionXYZ(b->pos.x, yofs + b->pos.y, b->pos.z);
+            this->model->RenderJObjTree(7);
+        }
+    }
+    for (b = this->items; b < this->items + this->count; b++) {
+        if (b->state == BANANA_HIT) {
+            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
+                                            b->pos.z);
+            this->model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
+            this->model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
+            this->model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
+            this->model->RenderJObjTree(7);
+        }
+    }
+}

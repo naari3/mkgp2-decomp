@@ -36,224 +36,79 @@
 #include "game/ItemTicks.h"
 struct SpriteSlot;
 
-/* DrawEffectItemFx.h declares these two, but it gives
- * DrawEffect_OnchiSoundWave_FollowItem the pointer form, against this
- * unit's by-value view further down. */
+struct DrawEffect;
 
-static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        Item_StartSpriteAnim(item, 0);
-        Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
-        state->timers[0] = 30;
-        item->step++;
+static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state);
+static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state);
+void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state);
+void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state);
+void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state);
+
+void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
+    ItemWorkCommon *state = &item->common;
+    switch (item->state) {
+    case ITEM_STATE_SPAWN:
+        item->sprite.InitNonLoop(0x40); /* it_j_02_onchi_speaker.dat */
+        item->sprite.flags = 4;
+        Item_StartActiveWithPriority(item, 3);
+    case ITEM_STATE_ACTIVE:
+        OnchiSpeaker_State1_Held(item, state);
         break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(item, 3.0f);
-    if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(item);
-    }
-}
-
-static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        Item_StartSpriteAnim(item, 0);
-        state->u14.height = 0.0f;
-        state->u18.lift = item->scale;
-        item->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(state->u18.lift, 0.087266445f, 0.087266445f, item, &state->u14.height)) {
-        Item_Finish(item);
-    }
-}
-
-static inline float OnchiSpeaker_Blend(float a, float b, float t) {
-    return a * t + b * (1.0f - t);
-}
-
-void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
-    float m[4][4];
-    Vec root;
-    Vec kart;
-    DrawEffect *smoke;
-    ItemEffectBus *input;
-    float yaw;
-
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_NextStep(item);
-    case ITEM_STEP_RUN: {
-        switch (item->subStep) {
-        case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(item, 2);
-            Item_StopNoShadow(item);
-            state->u14.t = 0.0f;
-            state->u18.angle = 0.0f;
-            state->timers[0] = 1800;
-            state->timers[1] = 10;
-            state->timers[2] = 0;
-            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSoundWave_Tick);
-            if (state->effect) {
-                state->effect->work.driver = state->target;
-                state->effect->work.target = item;
-            }
-            item->subStep++;
+    case ITEM_STATE_REACT:
+        switch (item->mode) {
+        case ITEM_REACT_HIT_KART:
+            OnchiSpeaker_HauntHitKart(item, state);
             break;
-        case ITEM_STEP_RUN:
+        case ITEM_REACT_BLOCKED:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
+        case ITEM_REACT_TETHER:
+            OnchiSpeaker_TetherToKart(item, state);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
+        case ITEM_REACT_PUSHED:
+            OnchiSpeaker_OrbitBack(item, state);
+            break;
+        case ITEM_REACT_WALL:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
+        case ITEM_REACT_FELL:
+            OnchiSpeaker_State2_Flight(item, state);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            OnchiSpeaker_State2_Flight(item, state);
             break;
         }
-        if (Kart_IsFirstPersonViewer(state->target)) {
-            item->sprite.animated = 0;
-        } else {
-            item->sprite.animated = 1;
-        }
-        if (state->timers[0] == 0) {
-            item->sprite.alpha -= 0.05f;
-            if (item->sprite.alpha < 0.0f) {
-                item->sprite.animated = 0;
-                DrawEffect_FreeAndClear(&state->effect);
-                Item_SetState(item, ITEM_STATE_DONE);
-                break;
-            }
-        } else if (state->timers[2] == 0) {
-            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KlaxonNote_Tick);
-            if (smoke) {
-                JointByName_GetWorldPosition(&smoke->pos, &item->sprite, "item_speaker2_joint");
-                smoke->work.driver = state->target;
-            }
-            state->timers[2] = 10;
-        }
-        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
-        state->u14.t += 0.05f;
-        if (1.0f < state->u14.t) {
-            state->u14.t = 1.0f;
-        }
-        state->u18.angle = BuildOrientationFromYaw(0.034906577f + state->u18.angle);
-        Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
-        Mtx44_GetTranslation_ColMajor(&root, m);
-        Vec local = { 0.0f, 20.0f, 15.0f };
-        Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->u18.angle));
-        Mtx44_TransformVec3(&local, m, local);
-        yaw = Vec3_HorizontalYawTo(&item->position, &root);
-        Vec3_Lerp(&item->position, local, item->position, state->u14.t);
-        item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
-        item->rotation.y =
-            BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
-        if (state->timers[1] == 0) {
-            input = state->target->itemBus;
-            if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
-                state->timers[0] = 0;
-            }
-            if (input->mask & ITEMFX_ITEM_STRUCK) {
-                DrawEffect_FreeAndClear(&state->effect);
-                Item_SetStep(item, 2);
-            }
-        }
         break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(item);
+        return;
     }
-    case 2: {
-        Vec kart;
-        Mtx44_GetTranslation_RowMajor(&kart, state->target->GetKartRootMtx());
-        switch (item->subStep) {
-        case ITEM_STEP_SETUP:
-            Item_StartSpriteAnim(item, 0);
-            Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
-            Vec3_Set(&state->vel, 0.0f, 2.0f, 0.0f);
-            item->subStep++;
-            break;
-        case ITEM_STEP_RUN:
-            break;
-        }
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
-            Item_Finish(item);
-            break;
-        }
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
-        state->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
-        Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);
-        break;
-    }
-    }
-}
-
-void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state) {
-    Vec initialRoot;
-    Vec root;
-    float height;
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StartSpriteAnim(item, 0);
-        ItemObject_GetGroundTypeAt(item->position, &state->u14.height, 0);
-        if (item->mode != ITEM_REACT_TIMEOUT) {
-            state->timers[0] = 10;
-        } else {
-            state->timers[0] = 0;
-        }
-        if (item->mode == ITEM_REACT_TIMEOUT) {
-            item->velocity.y = 0.0f;
-        }
-        if (state->target) {
-            Mtx44_GetTranslation_RowMajor(&initialRoot, state->target->GetKartRootMtx());
-            Vec3_Subtract_DestFirst(&state->anchor, &item->position, &initialRoot);
-            Vec3_Copy(&state->vel, &item->velocity);
-            Item_Stop(item);
-        }
-        item->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (state->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
-            Item_Finish(item);
-            return;
-        }
-    }
-    Item_EaseScale(item, 3.0f);
-    switch (item->mode) {
-    case ITEM_REACT_BLOCKED:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        break;
-    case ITEM_REACT_ITEM_HIT:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        break;
-    case ITEM_REACT_WALL:
-        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        break;
-    case ITEM_REACT_FELL:
-        item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
-        break;
-    }
-    if (state->target == 0) {
-        if (item->mode != ITEM_REACT_TIMEOUT) {
-            item->velocity.y += -0.1f;
-        }
-        if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
-            item->position.y += height - state->u14.height;
-            state->u14.height = height;
-        }
+    Item_Move(item);
+    item->sprite.SetTransform(item->position, item->rotation, item->scale);
+    item->sprite.TickAnim();
+    if (item->sprite.animated) {
+        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {
-        state->vel.y += -0.1f;
-        Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
-        Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
-        Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
+        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
+    }
+    if (state->timers[0]) {
+        state->timers[0]--;
+    }
+    if (state->timers[1]) {
+        state->timers[1]--;
+    }
+    if (state->timers[2]) {
+        state->timers[2]--;
+    }
+    if (state->timers[3]) {
+        state->timers[3]--;
     }
 }
 
 /* Held/launch/homing state for the Onchi Speaker item. */
-
 static inline void PlayImpactSound(ItemObject *item) {
     SoundMgr_PlaySE_Positional(203, item->position, 0);
 }
@@ -374,67 +229,217 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
-struct DrawEffect;
-void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
-    ItemWorkCommon *state = &item->common;
-    switch (item->state) {
-    case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x40); /* it_j_02_onchi_speaker.dat */
-        item->sprite.flags = 4;
-        Item_StartActiveWithPriority(item, 3);
-    case ITEM_STATE_ACTIVE:
-        OnchiSpeaker_State1_Held(item, state);
+void OnchiSpeaker_State2_Flight(ItemObject *item, ItemWorkCommon *state) {
+    Vec initialRoot;
+    Vec root;
+    float height;
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_StartSpriteAnim(item, 0);
+        ItemObject_GetGroundTypeAt(item->position, &state->u14.height, 0);
+        if (item->mode != ITEM_REACT_TIMEOUT) {
+            state->timers[0] = 10;
+        } else {
+            state->timers[0] = 0;
+        }
+        if (item->mode == ITEM_REACT_TIMEOUT) {
+            item->velocity.y = 0.0f;
+        }
+        if (state->target) {
+            Mtx44_GetTranslation_RowMajor(&initialRoot, state->target->GetKartRootMtx());
+            Vec3_Subtract_DestFirst(&state->anchor, &item->position, &initialRoot);
+            Vec3_Copy(&state->vel, &item->velocity);
+            Item_Stop(item);
+        }
+        item->step++;
         break;
-    case ITEM_STATE_REACT:
-        switch (item->mode) {
-        case ITEM_REACT_HIT_KART:
-            OnchiSpeaker_HauntHitKart(item, state);
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (state->timers[0] == 0) {
+        item->sprite.alpha -= 0.05f;
+        if (item->sprite.alpha < 0.0f) {
+            Item_Finish(item);
+            return;
+        }
+    }
+    Item_EaseScale(item, 3.0f);
+    switch (item->mode) {
+    case ITEM_REACT_BLOCKED:
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        break;
+    case ITEM_REACT_ITEM_HIT:
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        break;
+    case ITEM_REACT_WALL:
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        break;
+    case ITEM_REACT_FELL:
+        item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
+        break;
+    }
+    if (state->target == 0) {
+        if (item->mode != ITEM_REACT_TIMEOUT) {
+            item->velocity.y += -0.1f;
+        }
+        if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
+            item->position.y += height - state->u14.height;
+            state->u14.height = height;
+        }
+    } else {
+        state->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
+        Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
+        Vec3_Add_DestFirst(&item->position, &root, &state->anchor);
+    }
+}
+
+static inline float OnchiSpeaker_Blend(float a, float b, float t) {
+    return a * t + b * (1.0f - t);
+}
+
+void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
+    float m[4][4];
+    Vec root;
+    Vec kart;
+    DrawEffect *smoke;
+    ItemEffectBus *input;
+    float yaw;
+
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_NextStep(item);
+    case ITEM_STEP_RUN: {
+        switch (item->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_StartSpriteAnim(item, 2);
+            Item_StopNoShadow(item);
+            state->u14.t = 0.0f;
+            state->u18.angle = 0.0f;
+            state->timers[0] = 1800;
+            state->timers[1] = 10;
+            state->timers[2] = 0;
+            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSoundWave_Tick);
+            if (state->effect) {
+                state->effect->work.driver = state->target;
+                state->effect->work.target = item;
+            }
+            item->subStep++;
             break;
-        case ITEM_REACT_BLOCKED:
-            OnchiSpeaker_State2_Flight(item, state);
-            break;
-        case ITEM_REACT_TETHER:
-            OnchiSpeaker_TetherToKart(item, state);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            OnchiSpeaker_State2_Flight(item, state);
-            break;
-        case ITEM_REACT_PUSHED:
-            OnchiSpeaker_OrbitBack(item, state);
-            break;
-        case ITEM_REACT_WALL:
-            OnchiSpeaker_State2_Flight(item, state);
-            break;
-        case ITEM_REACT_FELL:
-            OnchiSpeaker_State2_Flight(item, state);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            OnchiSpeaker_State2_Flight(item, state);
+        case ITEM_STEP_RUN:
             break;
         }
+        if (Kart_IsFirstPersonViewer(state->target)) {
+            item->sprite.animated = 0;
+        } else {
+            item->sprite.animated = 1;
+        }
+        if (state->timers[0] == 0) {
+            item->sprite.alpha -= 0.05f;
+            if (item->sprite.alpha < 0.0f) {
+                item->sprite.animated = 0;
+                DrawEffect_FreeAndClear(&state->effect);
+                Item_SetState(item, ITEM_STATE_DONE);
+                break;
+            }
+        } else if (state->timers[2] == 0) {
+            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KlaxonNote_Tick);
+            if (smoke) {
+                JointByName_GetWorldPosition(&smoke->pos, &item->sprite, "item_speaker2_joint");
+                smoke->work.driver = state->target;
+            }
+            state->timers[2] = 10;
+        }
+        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
+        state->u14.t += 0.05f;
+        if (1.0f < state->u14.t) {
+            state->u14.t = 1.0f;
+        }
+        state->u18.angle = BuildOrientationFromYaw(0.034906577f + state->u18.angle);
+        Mtx_TransposeToMtx44(m, state->target->GetKartRootMtx());
+        Mtx44_GetTranslation_ColMajor(&root, m);
+        Vec local = { 0.0f, 20.0f, 15.0f };
+        Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->u18.angle));
+        Mtx44_TransformVec3(&local, m, local);
+        yaw = Vec3_HorizontalYawTo(&item->position, &root);
+        Vec3_Lerp(&item->position, local, item->position, state->u14.t);
+        item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
+        item->rotation.y =
+            BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
+        if (state->timers[1] == 0) {
+            input = state->target->itemBus;
+            if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
+                state->timers[0] = 0;
+            }
+            if (input->mask & ITEMFX_ITEM_STRUCK) {
+                DrawEffect_FreeAndClear(&state->effect);
+                Item_SetStep(item, 2);
+            }
+        }
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(item);
-        return;
     }
-    Item_Move(item);
-    item->sprite.SetTransform(item->position, item->rotation, item->scale);
-    item->sprite.TickAnim();
-    if (item->sprite.animated) {
-        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
-    } else {
-        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
+    case 2: {
+        Vec kart;
+        Mtx44_GetTranslation_RowMajor(&kart, state->target->GetKartRootMtx());
+        switch (item->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_StartSpriteAnim(item, 0);
+            Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
+            Vec3_Set(&state->vel, 0.0f, 2.0f, 0.0f);
+            item->subStep++;
+            break;
+        case ITEM_STEP_RUN:
+            break;
+        }
+        item->sprite.alpha -= 0.05f;
+        if (item->sprite.alpha < 0.0f) {
+            Item_Finish(item);
+            break;
+        }
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        Item_EaseScale(item, 1.5f * state->target->GetItemSizeFactor());
+        state->vel.y += -0.1f;
+        Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
+        Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);
+        break;
     }
-    if (state->timers[0]) {
-        state->timers[0]--;
     }
-    if (state->timers[1]) {
-        state->timers[1]--;
+}
+
+static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(item);
+        Item_StartSpriteAnim(item, 0);
+        state->u14.height = 0.0f;
+        state->u18.lift = item->scale;
+        item->step++;
+        break;
+    case ITEM_STEP_RUN:
+        break;
     }
-    if (state->timers[2]) {
-        state->timers[2]--;
+    if (Item_AdvanceTetherToJoint13(state->u18.lift, 0.087266445f, 0.087266445f, item, &state->u14.height)) {
+        Item_Finish(item);
     }
-    if (state->timers[3]) {
-        state->timers[3]--;
+}
+
+/* DrawEffectItemFx.h declares these two, but it gives
+ * DrawEffect_OnchiSoundWave_FollowItem the pointer form, against this
+ * unit's by-value view further down. */
+static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(item);
+        Item_StartSpriteAnim(item, 0);
+        Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
+        state->timers[0] = 30;
+        item->step++;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(item, 3.0f);
+    if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(item);
     }
 }

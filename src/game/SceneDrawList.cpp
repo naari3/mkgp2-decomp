@@ -18,6 +18,47 @@ unsigned int g_sceneDrawListUnreadLimit = 8; /* set to 8 here and in Init, never
 /* sysdolphin/baselib/archive.h returns void *, which C++ does not convert to this unit's BuiltinSceneDesc * */
 BuiltinSceneDesc* HSD_ArchiveGetPublicAddress(void*, const char*);
 }
+
+/* Set up the 32 transparent-draw slots (stride 0x14): each gets a
+ * `new TDrawEntry`. */
+extern "C" void SceneDrawList_Init() {
+    int i;
+
+    if (g_transparentDrawActive == 1) {
+        return;
+    }
+    for (i = 0; i < 0x20; i++) {
+        if (g_transparentDrawSlots[i].owner != -1) {
+            g_transparentDrawSlots[i].owner = -1;
+            g_transparentDrawSlots[i].state = 5;
+        }
+        g_transparentDrawSlots[i].entry = new TDrawEntry;
+    }
+    g_sceneDrawListUnreadLimit = 8;
+    g_sceneDrawListNextId = 0;
+    g_transparentDrawHead = 0;
+    g_transparentDrawActive = 1;
+}
+
+extern "C" void SceneDrawList_Reset() {
+    if (g_transparentDrawActive) {
+        for (int i = 0; i < 32; i++) {
+            TDrawSlot *slot = &g_transparentDrawSlots[i];
+            if (slot->owner != -1) {
+                slot->owner = -1;
+                slot->state = 5;
+            }
+            if (slot->entry) {
+                delete slot->entry;
+            }
+            slot->entry = 0;
+        }
+        g_sceneDrawListNextId=0;
+        g_transparentDrawHead=0;
+        g_transparentDrawActive=0;
+    }
+}
+
 static inline TDrawSlot *FindSlot() {
     for (int i = 0; i < 32; i++) {
         if (g_transparentDrawSlots[i].owner == -1 && g_transparentDrawSlots[i].entry) {
@@ -26,6 +67,7 @@ static inline TDrawSlot *FindSlot() {
     }
     return 0;
 }
+
 extern "C" int SceneDrawList_RegisterArchive(struct clRom *archive, int mode) {
     if (!archive) return -1;
     BuiltinSceneDesc* desc=HSD_ArchiveGetPublicAddress(archive->GetCurrent(),"scene_data");
@@ -64,43 +106,4 @@ extern "C" int SceneDrawList_RegisterArchive(struct clRom *archive, int mode) {
         }
     }
     return g_sceneDrawListNextId++;
-}
-extern "C" void SceneDrawList_Reset() {
-    if (g_transparentDrawActive) {
-        for (int i = 0; i < 32; i++) {
-            TDrawSlot *slot = &g_transparentDrawSlots[i];
-            if (slot->owner != -1) {
-                slot->owner = -1;
-                slot->state = 5;
-            }
-            if (slot->entry) {
-                delete slot->entry;
-            }
-            slot->entry = 0;
-        }
-        g_sceneDrawListNextId=0;
-        g_transparentDrawHead=0;
-        g_transparentDrawActive=0;
-    }
-}
-
-/* Set up the 32 transparent-draw slots (stride 0x14): each gets a
- * `new TDrawEntry`. */
-extern "C" void SceneDrawList_Init() {
-    int i;
-
-    if (g_transparentDrawActive == 1) {
-        return;
-    }
-    for (i = 0; i < 0x20; i++) {
-        if (g_transparentDrawSlots[i].owner != -1) {
-            g_transparentDrawSlots[i].owner = -1;
-            g_transparentDrawSlots[i].state = 5;
-        }
-        g_transparentDrawSlots[i].entry = new TDrawEntry;
-    }
-    g_sceneDrawListUnreadLimit = 8;
-    g_sceneDrawListNextId = 0;
-    g_transparentDrawHead = 0;
-    g_transparentDrawActive = 1;
 }

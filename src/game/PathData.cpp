@@ -19,9 +19,19 @@ int kDummyOnePointPath[8] = {
  * passes the reverse flag as a third one, so it keeps its own prototype. */
 PathData *g_pathFollowerGlobalAlloc;
 
-/* AISystem::RenderAll calls this after clEnemyThink::Render for each kart, with
- * 0. Empty in this build (a path debug draw). */
-void PathData::Render(int arg) {}
+PathData *PathData::Get(void) {
+    if (g_pathFollowerGlobalAlloc == 0) {
+        g_pathFollowerGlobalAlloc = new PathData;
+    }
+    return g_pathFollowerGlobalAlloc;
+}
+
+void PathData::Release(void) {
+    if (g_pathFollowerGlobalAlloc != 0) {
+        delete g_pathFollowerGlobalAlloc;
+    }
+    g_pathFollowerGlobalAlloc = 0;
+}
 
 static inline clLineManager *GetCourseData(void) {
     return teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance;
@@ -49,16 +59,6 @@ void *PathData::GetByContext(int variant) {
     return GetCourseData()->GetPath(variant);
 }
 
-void PathData::Release(void) {
-    if (g_pathFollowerGlobalAlloc != 0) {
-        delete g_pathFollowerGlobalAlloc;
-    }
-    g_pathFollowerGlobalAlloc = 0;
-}
-
-PathData *PathData::Get(void) {
-    if (g_pathFollowerGlobalAlloc == 0) {
-        g_pathFollowerGlobalAlloc = new PathData;
-    }
-    return g_pathFollowerGlobalAlloc;
-}
+/* AISystem::RenderAll calls this after clEnemyThink::Render for each kart, with
+ * 0. Empty in this build (a path debug draw). */
+void PathData::Render(int arg) {}

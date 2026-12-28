@@ -34,108 +34,81 @@
 #include "game/ItemTicks.h"
 struct KartDriver;
 
-static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
-    ShellPile_Spawn(item, state);
-    SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
+static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
+static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
+
+static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state);
+static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state);
+static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state);
+void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
+void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
+static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state);
+static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state);
+
+void TaruItem_Dispatch(ItemObject *item) {
+    ItemWorkCommon *state = &item->common;
+    float matrix[4][4];
+    switch (item->state) {
+    case ITEM_STATE_SPAWN:
+        item->sprite.InitNonLoop(0x3b); /* it_r_01_taru.dat */
+        item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
+        item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
+        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        state->u00.matrixEnabled = 1;
+        Item_StartActiveWithPriority(item, 4);
+    case ITEM_STATE_ACTIVE:
+        TaruItem_Tick_HeldAndHoming(item, state);
+        break;
+    case ITEM_STATE_REACT:
+        switch (item->mode) {
+        case ITEM_REACT_HIT_KART:
+            TaruItem_ReboundHit(item, state);
+            break;
+        case ITEM_REACT_TETHER:
+            TaruItem_TetherToKart(item, state);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            TaruItem_HitByItem(item, state);
+            break;
+        case ITEM_REACT_WALL:
+            TaruItem_HitWall(item, state);
+            break;
+        case ITEM_REACT_FELL:
+            TaruItem_OnGroundDriftTick(item, state);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            TaruItem_OnGroundDriftTick(item, state);
+            break;
+        case ITEM_REACT_BLOCKED:
+        case 2:
+        case 6:
+        case 8:
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(item);
+        return;
+    }
+    Item_Move(item);
+    if (state->u00.matrixEnabled) {
+        Matrix4_Identity(matrix);
+        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
+        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
+        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
+        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
+        Mtx44_Translate(matrix, matrix, item->position);
+        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
+    }
+    ItemObject_TickTimers(state->timers);
 }
 
-/* Plain static helpers of TaruItem_Dispatch, inlined there: defined here,
- * their constants open the unit's pool. */
-static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->sprite.castShadow = 0;
-        state->u14.tether = 0.0f;
-        state->u18.tetherScale = item->scale;
-        item->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(state->u18.tetherScale, 0.087266445f, 0.087266445f, item,
-                                    &state->u14.tether)) {
-        item->sprite.animated = 0;
-        item->state = ITEM_STATE_DONE;
-        item->step = ITEM_STEP_SETUP;
-    }
+static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state) {
+    TaruItem_Shatter(item, state);
 }
 
-static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
-    Vec base;
-    Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(item, &state->vel, &state->anchor, &state->timers[0]);
-        item->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (state->timers[0] == 0) {
-        if (state->directHit) {
-            ItemHit_Dispatch(item, 0, 0, state->target);
-        }
-        TaruItem_Shatter(item, state);
-    } else {
-        Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
-        Vec3_Add_DestFirst(&item->position, &base, &state->vel);
-        Item_EaseScale(item, 5.0f);
-        item->rotation.x = BuildOrientationFromYaw(0.26179934f + item->rotation.x);
-    }
-}
-
-void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
-    Vec normal;
-    int landed;
-    float groundY;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        if (self->mode != ITEM_REACT_TIMEOUT) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = ITEM_STEP_SETUP;
-            return;
-        }
-    }
-
-    self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
-                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
-    self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
-    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
-    Item_EaseScale(self, 5.0f);
-    if (Item_CheckWallCollision(self, &normal, 0)) {
-        Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
-    }
-    if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) && landed != 0) {
-        self->velocity.y *= -0.2f;
-        self->rotation.z =
-            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
-        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
-            if (0.0f < self->rotation.z) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
-            } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
-            }
-        }
-    }
+static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
+    TaruItem_Shatter(item, state);
 }
 
 /* TaruItem_Tick_HeldAndHoming (0x800EA0E8): the barrel item while held
@@ -145,16 +118,12 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
  * timers[2] track timer, bounces = wall bounces left, rollSeCh = SE 0xbd channel. */
 
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
-
 static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     if (sub->rollSeCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0xbd, sub->rollSeCh);
         sub->rollSeCh = -1;
     }
 }
-
-static const Vec sHeldOffset = { 1.0f, 1.5f, 0.0f };
-static const Vec sHeldRotation = { 0.0f, -0.785398f, 0.0f };
 
 void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
@@ -324,68 +293,106 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
-static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
-    TaruItem_Shatter(item, state);
-}
+void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
+    Vec normal;
+    int landed;
+    float groundY;
 
-static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state) {
-    TaruItem_Shatter(item, state);
-}
-
-void TaruItem_Dispatch(ItemObject *item) {
-    ItemWorkCommon *state = &item->common;
-    float matrix[4][4];
-    switch (item->state) {
-    case ITEM_STATE_SPAWN:
-        item->sprite.InitNonLoop(0x3b); /* it_r_01_taru.dat */
-        item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
-        item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
-        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        state->u00.matrixEnabled = 1;
-        Item_StartActiveWithPriority(item, 4);
-    case ITEM_STATE_ACTIVE:
-        TaruItem_Tick_HeldAndHoming(item, state);
-        break;
-    case ITEM_STATE_REACT:
-        switch (item->mode) {
-        case ITEM_REACT_HIT_KART:
-            TaruItem_ReboundHit(item, state);
-            break;
-        case ITEM_REACT_TETHER:
-            TaruItem_TetherToKart(item, state);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            TaruItem_HitByItem(item, state);
-            break;
-        case ITEM_REACT_WALL:
-            TaruItem_HitWall(item, state);
-            break;
-        case ITEM_REACT_FELL:
-            TaruItem_OnGroundDriftTick(item, state);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            TaruItem_OnGroundDriftTick(item, state);
-            break;
-        case ITEM_REACT_BLOCKED:
-        case 2:
-        case 6:
-        case 8:
-            break;
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
         }
+        self->step++;
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(item);
-        return;
     }
-    Item_Move(item);
-    if (state->u00.matrixEnabled) {
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
-        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
-        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
-        Mtx44_Translate(matrix, matrix, item->position);
-        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
+
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = ITEM_STATE_DONE;
+            self->step = ITEM_STEP_SETUP;
+            return;
+        }
     }
-    ItemObject_TickTimers(state->timers);
+
+    self->velocity.y += -0.2f;
+    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+    self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
+    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
+    Item_EaseScale(self, 5.0f);
+    if (Item_CheckWallCollision(self, &normal, 0)) {
+        Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
+    }
+    if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) && landed != 0) {
+        self->velocity.y *= -0.2f;
+        self->rotation.z =
+            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
+        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+            if (0.0f < self->rotation.z) {
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
+            } else {
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
+            }
+        }
+    }
+}
+
+static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
+    Vec base;
+    Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_PrepareHitRebound(item, &state->vel, &state->anchor, &state->timers[0]);
+        item->step++;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (state->timers[0] == 0) {
+        if (state->directHit) {
+            ItemHit_Dispatch(item, 0, 0, state->target);
+        }
+        TaruItem_Shatter(item, state);
+    } else {
+        Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
+        Vec3_Add_DestFirst(&item->position, &base, &state->vel);
+        Item_EaseScale(item, 5.0f);
+        item->rotation.x = BuildOrientationFromYaw(0.26179934f + item->rotation.x);
+    }
+}
+
+/* Plain static helpers of TaruItem_Dispatch, inlined there: defined here,
+ * their constants open the unit's pool. */
+static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
+        item->sprite.castShadow = 0;
+        state->u14.tether = 0.0f;
+        state->u18.tetherScale = item->scale;
+        item->step++;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(state->u18.tetherScale, 0.087266445f, 0.087266445f, item,
+                                    &state->u14.tether)) {
+        item->sprite.animated = 0;
+        item->state = ITEM_STATE_DONE;
+        item->step = ITEM_STEP_SETUP;
+    }
+}
+
+static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
+    ShellPile_Spawn(item, state);
+    SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
+    item->sprite.animated = 0;
+    item->state = ITEM_STATE_DONE;
+    item->step = ITEM_STEP_SETUP;
 }

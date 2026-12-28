@@ -22,12 +22,34 @@ int *g_autoDrivePathCopy;          /* .sbss 0x806D10EC: the same pointer again *
 #include "game/clGame.h"
 #include "game/clRom.h"
 
-/* ASSUMED to be this file's first function: a global render hook without
- * arguments, empty in this build, that the race scenes call each frame
- * between the collision and item passes; it stands right before
- * AutoDrive_CalcInput (a debug drawing of the target point would fit). The
- * file before it ends with its header functions. No exception table entry. */
-void AutoDrive_DebugDraw(void) {
+/* Load the course auto drive path and count its leading empty 16-byte entries;
+ * without a file the pointers are cleared. Resets the lookahead state. */
+void AutoDrivePath_Load(void) {
+    char *path;
+    int *p;
+
+    path = (char *)GetCourseAutoDrivePath();
+    if (path != 0) {
+        g_autoDrivePath = (int *)DVDFile_LoadSync(path);
+        g_autoDrivePathCopy = g_autoDrivePath;
+        g_autoDrivePathEmptyEntries = 0;
+        for (p = g_autoDrivePath; *p == 0; p += 4) {
+            g_autoDrivePathEmptyEntries = g_autoDrivePathEmptyEntries + 1;
+        }
+    } else {
+        g_autoDrivePath = 0;
+        g_autoDrivePathCopy = 0;
+        g_autoDrivePathEmptyEntries = 0;
+    }
+    g_autoDriveLookahead = 6;
+    g_autoDriveLastSegment = -1;
+    g_autoDriveTarget = 0;
+}
+
+void AutoDrivePath_Free(void) {
+    delete[] g_autoDrivePath;
+    g_autoDrivePath = 0;
+    g_autoDrivePathCopy = 0;
 }
 
 /* The auto drive's input for the kart: steers towards a path point a few
@@ -76,32 +98,10 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
     return steer;
 }
 
-void AutoDrivePath_Free(void) {
-    delete[] g_autoDrivePath;
-    g_autoDrivePath = 0;
-    g_autoDrivePathCopy = 0;
-}
-
-/* Load the course auto drive path and count its leading empty 16-byte entries;
- * without a file the pointers are cleared. Resets the lookahead state. */
-void AutoDrivePath_Load(void) {
-    char *path;
-    int *p;
-
-    path = (char *)GetCourseAutoDrivePath();
-    if (path != 0) {
-        g_autoDrivePath = (int *)DVDFile_LoadSync(path);
-        g_autoDrivePathCopy = g_autoDrivePath;
-        g_autoDrivePathEmptyEntries = 0;
-        for (p = g_autoDrivePath; *p == 0; p += 4) {
-            g_autoDrivePathEmptyEntries = g_autoDrivePathEmptyEntries + 1;
-        }
-    } else {
-        g_autoDrivePath = 0;
-        g_autoDrivePathCopy = 0;
-        g_autoDrivePathEmptyEntries = 0;
-    }
-    g_autoDriveLookahead = 6;
-    g_autoDriveLastSegment = -1;
-    g_autoDriveTarget = 0;
+/* ASSUMED to be this file's first function: a global render hook without
+ * arguments, empty in this build, that the race scenes call each frame
+ * between the collision and item passes; it stands right before
+ * AutoDrive_CalcInput (a debug drawing of the target point would fit). The
+ * file before it ends with its header functions. No exception table entry. */
+void AutoDrive_DebugDraw(void) {
 }

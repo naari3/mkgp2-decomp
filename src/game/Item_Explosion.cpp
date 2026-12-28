@@ -23,43 +23,51 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_BikuuriBallBurst(ItemObject *self) {
+#define EFFECT (w->fx)
+
+void Item_Tick_Explosion(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
-    DrawEffect *e;
-    int hit;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->scale = 40.0f;
-        w->timers[0] = 10;
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
-        if (e) {
-            Vec3_Copy(&e->pos, &self->position);
+        self->sprite.modelIndex = 0x9B; /* no_model */
+        if (self->kind == ITEM_BOMB_EXPLOSION) {
+            self->scale = 65.0f;
+        } else {
+            self->scale = 19.5f;
         }
-        Vec se = self->position;
-        SoundMgr_PlaySE_Positional(0xC4, se, 0);
+        if (self->kind == ITEM_BOMB_EXPLOSION) {
+            w->timers[0] = 1;
+        } else {
+            w->timers[0] = 0;
+        }
+        w->fx = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
+        if (w->fx) {
+            Vec3_Copy(&w->fx->pos, &self->position);
+            if (self->kind == ITEM_BOMB_EXPLOSION) {
+                w->fx->scale = 1.0f;
+            } else {
+                w->fx->scale = 0.3f;
+            }
+            if (self->kind == ITEM_BOMB_EXPLOSION) {
+                w->fx->work.flags[0] = 0;
+            } else {
+                w->fx->work.flags[0] = 1;
+            }
+        }
+        Vec pos = self->position;
+        SoundMgr_PlaySE_Positional(0x60, pos, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
-        hit = ItemCollision_Check(self);
-        switch (hit) {
-        case ITEMCOLL_NONE:
-            break;
-        case ITEMCOLL_HIT:
-        case ITEMCOLL_BLOCKED:
-        case ITEMCOLL_DEFLECTED:
-        case ITEMCOLL_HELD:
-        case ITEMCOLL_NO_HIT:
-            if (hit == ITEMCOLL_HIT) {
-                ItemHit_Dispatch(self, 0, &self->position, 0);
-            }
-            ItemTracker_SetTrackPhase(self, 1);
-            break;
+        if (self->kind == ITEM_BOMB_EXPLOSION && w->timers[0] != 0) {
+            Item_PropagateHitToDriversInRadius(self, 0);
         }
         if (w->timers[0] == 0) {
-            ItemTracker_ReleaseLock(self);
+            if (w->fx) {
+                w->fx->finished = 1;
+            }
+            w->fx = 0;
             ItemObject_FreeToPool(self);
             return;
         }
@@ -67,8 +75,6 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
     }
     ItemObject_TickTimers(w->timers);
 }
-
-#define EFFECT (w->fx)
 
 /* Item classes 101-103, which classes 64, 88 and 81 turn into
  * (g_itemAliasTable): a cloud that spawns the item smoke swarm
@@ -227,49 +233,43 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
-void Item_Tick_Explosion(ItemObject *self) {
+void Item_Tick_BikuuriBallBurst(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
+    DrawEffect *e;
+    int hit;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->sprite.modelIndex = 0x9B; /* no_model */
-        if (self->kind == ITEM_BOMB_EXPLOSION) {
-            self->scale = 65.0f;
-        } else {
-            self->scale = 19.5f;
+        self->scale = 40.0f;
+        w->timers[0] = 10;
+        ItemTracker_AcquireLock(self);
+        ItemTracker_SetTrackPhase(self, 1);
+        e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
+        if (e) {
+            Vec3_Copy(&e->pos, &self->position);
         }
-        if (self->kind == ITEM_BOMB_EXPLOSION) {
-            w->timers[0] = 1;
-        } else {
-            w->timers[0] = 0;
-        }
-        w->fx = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
-        if (w->fx) {
-            Vec3_Copy(&w->fx->pos, &self->position);
-            if (self->kind == ITEM_BOMB_EXPLOSION) {
-                w->fx->scale = 1.0f;
-            } else {
-                w->fx->scale = 0.3f;
-            }
-            if (self->kind == ITEM_BOMB_EXPLOSION) {
-                w->fx->work.flags[0] = 0;
-            } else {
-                w->fx->work.flags[0] = 1;
-            }
-        }
-        Vec pos = self->position;
-        SoundMgr_PlaySE_Positional(0x60, pos, 0);
+        Vec se = self->position;
+        SoundMgr_PlaySE_Positional(0xC4, se, 0);
         Item_SetState(self, ITEM_STATE_ACTIVE);
     }
     case ITEM_STATE_ACTIVE:
-        if (self->kind == ITEM_BOMB_EXPLOSION && w->timers[0] != 0) {
-            Item_PropagateHitToDriversInRadius(self, 0);
+        hit = ItemCollision_Check(self);
+        switch (hit) {
+        case ITEMCOLL_NONE:
+            break;
+        case ITEMCOLL_HIT:
+        case ITEMCOLL_BLOCKED:
+        case ITEMCOLL_DEFLECTED:
+        case ITEMCOLL_HELD:
+        case ITEMCOLL_NO_HIT:
+            if (hit == ITEMCOLL_HIT) {
+                ItemHit_Dispatch(self, 0, &self->position, 0);
+            }
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
         }
         if (w->timers[0] == 0) {
-            if (w->fx) {
-                w->fx->finished = 1;
-            }
-            w->fx = 0;
+            ItemTracker_ReleaseLock(self);
             ItemObject_FreeToPool(self);
             return;
         }

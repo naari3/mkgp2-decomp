@@ -62,20 +62,21 @@ struct clCab : clJobRunner {
     virtual ~clCab();
 };
 
-void clCab::Draw() {
-    const char *const *name;
-    int row;
-    int i;
+extern "C" struct clJobRunner *VolumeCalibration_Ctor()
+{
+    return new clCab;
+}
 
-    OverlayText(2, 1, 0, "Volume caribration");
-    OverlayText(2, 1, 10, "===== Now Setting Parameter");
-    OverlayText(2, 1, 11, "HANDLE NOW    %d", steer / 64);
-    i = 0;
-    name = s_pedalNames;
-    row = 15;
-    for (; i < 2; i++, name++, row += 3) {
-        OverlayText(2, 1, row + 1, "%s NOW %08x", *name, pedalRange[i].max);
-    }
+clCab::~clCab() {
+    clInputJAMMA::SetSteeringCalibration(steer);
+    clInputJAMMA::SetAccelCalibration(pedalRange[0].min);
+    clInputJAMMA::SetBrakeCalibration(pedalRange[1].min);
+    StrPcb_GetInstance()->SetPositionTarget((short)posData);
+    g_backupData.steerCalib = steer;
+    g_backupData.posCalib = posData;
+    g_backupData.accelCalib = pedalRange[0].min;
+    g_backupData.brakeCalib = pedalRange[1].min;
+    Backup_PublishShadowCopy_Inline();
 }
 
 int clCab::Update() {
@@ -100,19 +101,18 @@ int clCab::Update() {
     return -2;
 }
 
-clCab::~clCab() {
-    clInputJAMMA::SetSteeringCalibration(steer);
-    clInputJAMMA::SetAccelCalibration(pedalRange[0].min);
-    clInputJAMMA::SetBrakeCalibration(pedalRange[1].min);
-    StrPcb_GetInstance()->SetPositionTarget((short)posData);
-    g_backupData.steerCalib = steer;
-    g_backupData.posCalib = posData;
-    g_backupData.accelCalib = pedalRange[0].min;
-    g_backupData.brakeCalib = pedalRange[1].min;
-    Backup_PublishShadowCopy_Inline();
-}
+void clCab::Draw() {
+    const char *const *name;
+    int row;
+    int i;
 
-extern "C" struct clJobRunner *VolumeCalibration_Ctor()
-{
-    return new clCab;
+    OverlayText(2, 1, 0, "Volume caribration");
+    OverlayText(2, 1, 10, "===== Now Setting Parameter");
+    OverlayText(2, 1, 11, "HANDLE NOW    %d", steer / 64);
+    i = 0;
+    name = s_pedalNames;
+    row = 15;
+    for (; i < 2; i++, name++, row += 3) {
+        OverlayText(2, 1, row + 1, "%s NOW %08x", *name, pedalRange[i].max);
+    }
 }

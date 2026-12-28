@@ -28,57 +28,81 @@
 #include "game/DrawEffectCallbacks.h"
 #include "game/ShellPile.h"
 struct KartDriver;
-extern "C" {
-static inline bool DecayLifetime(ItemObject *item, float decay)
-{
-    item->sprite.alpha -= decay;
-    if (item->sprite.alpha < 0.0f)
-        return true;
-    return false;
-}
-static inline void ApplyGravityAndTurn(ItemObject *item, float turn) {
-    item->velocity.y += -0.1f;
-    item->rotation.x = BuildOrientationFromYaw(turn + item->rotation.x);
-}
-/* Plain static helpers of BlockItem_Update, inlined there: defined here,
- * in front of BlockItem_TickActive, their constants open the unit's pool. */
-static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale);
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item,
-                                    &context->u14.tether) != 0) {
-        Item_Finish(item);
-    }
-}
-static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        if (reactMode != ITEM_REACT_TIMEOUT) {
-            context->timers[0] = 10;
+
+/* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
+
+static void TetherToKart(ItemObject *item, ItemWorkCommon *context);
+static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode);
+extern "C" void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context);
+static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
+
+/* ---- BlockItem_Shatter and the update ---- */
+
+extern "C" void BlockItem_Update(ItemObject *item) {
+    ItemWorkCommon *context = &item->common;
+    float matrix[4][4];
+    switch (item->state) {
+    case ITEM_STATE_SPAWN:
+        context->active = 1;
+        if (item->kind == ITEM_BLOCK_L) {
+            item->sprite.InitNonLoop(0x47); /* it_l_03_l_block.dat */
         } else {
-            context->timers[0] = 0;
+            item->sprite.InitNonLoop(0x48); /* it_l_03_m_block.dat */
         }
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (context->timers[0] == 0) {
-        if (DecayLifetime(item, 0.05f)) {
-            Item_Finish(item);
-            return;
+        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        context->u00.matrixEnabled = 1;
+        if (item->kind == ITEM_BLOCK_L) {
+            item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);
+            item->sprite.SetJointVisibilityByName("item2_hahen_joint", JOBJ_HIDDEN, 1);
+        } else {
+            item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
+            item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
         }
+        Item_StartActiveWithPriority(item, 4);
+        /* fall through */
+    case ITEM_STATE_ACTIVE:
+        BlockItem_TickActive(item, context);
+        break;
+    case ITEM_STATE_REACT:
+        switch ((signed char)item->mode) {
+        case ITEM_REACT_HIT_KART:
+            BlockItem_Shatter(item, context);
+            break;
+        case ITEM_REACT_TETHER:
+            TetherToKart(item, context);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            BlockItem_Shatter(item, context);
+            break;
+        case ITEM_REACT_FELL:
+            TickExpiry(item, context, (signed char)item->mode);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            TickExpiry(item, context, (signed char)item->mode);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(item);
+        return;
     }
-    Item_EaseScale(item, 3.0f);
-    if ((int)item->mode == ITEM_REACT_FELL) {
-        ApplyGravityAndTurn(item, 0.087266445f);
+    Item_Move(item);
+    if (context->u00.matrixEnabled != 0) {
+        Matrix4_Identity(matrix);
+        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
+        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
+        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
+        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
+        Mtx44_Translate(matrix, matrix, item->position);
+        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
     }
+    ItemObject_TickTimers(context->timers);
+}
+
+static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
+    ShellPile_Spawn(item, context);
+    SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
+    Item_Finish(item);
 }
 
 void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
@@ -218,77 +242,58 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
         break;
     }
 }
+
+static inline bool DecayLifetime(ItemObject *item, float decay)
+{
+    item->sprite.alpha -= decay;
+    if (item->sprite.alpha < 0.0f)
+        return true;
+    return false;
 }
 
-/* ---- BlockItem_Shatter and the update ---- */
-/* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
-extern "C" {
-
-static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
-    ShellPile_Spawn(item, context);
-    SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
-    Item_Finish(item);
+static inline void ApplyGravityAndTurn(ItemObject *item, float turn) {
+    item->velocity.y += -0.1f;
+    item->rotation.x = BuildOrientationFromYaw(turn + item->rotation.x);
 }
 
-void BlockItem_Update(ItemObject *item) {
-    ItemWorkCommon *context = &item->common;
-    float matrix[4][4];
-    switch (item->state) {
-    case ITEM_STATE_SPAWN:
-        context->active = 1;
-        if (item->kind == ITEM_BLOCK_L) {
-            item->sprite.InitNonLoop(0x47); /* it_l_03_l_block.dat */
+static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode) {
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        if (reactMode != ITEM_REACT_TIMEOUT) {
+            context->timers[0] = 10;
         } else {
-            item->sprite.InitNonLoop(0x48); /* it_l_03_m_block.dat */
+            context->timers[0] = 0;
         }
-        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
-        context->u00.matrixEnabled = 1;
-        if (item->kind == ITEM_BLOCK_L) {
-            item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);
-            item->sprite.SetJointVisibilityByName("item2_hahen_joint", JOBJ_HIDDEN, 1);
-        } else {
-            item->sprite.SetJointVisibilityByName("item_m_block_joint", JOBJ_HIDDEN, 0);
-            item->sprite.SetJointVisibilityByName("item_hahen_joint", JOBJ_HIDDEN, 1);
-        }
-        Item_StartActiveWithPriority(item, 4);
-        /* fall through */
-    case ITEM_STATE_ACTIVE:
-        BlockItem_TickActive(item, context);
+        ++item->step;
         break;
-    case ITEM_STATE_REACT:
-        switch ((signed char)item->mode) {
-        case ITEM_REACT_HIT_KART:
-            BlockItem_Shatter(item, context);
-            break;
-        case ITEM_REACT_TETHER:
-            TetherToKart(item, context);
-            break;
-        case ITEM_REACT_ITEM_HIT:
-            BlockItem_Shatter(item, context);
-            break;
-        case ITEM_REACT_FELL:
-            TickExpiry(item, context, (signed char)item->mode);
-            break;
-        case ITEM_REACT_TIMEOUT:
-            TickExpiry(item, context, (signed char)item->mode);
-            break;
-        }
+    case ITEM_STEP_RUN:
         break;
-    case ITEM_STATE_DONE:
-        Item_Dispose(item);
-        return;
     }
-    Item_Move(item);
-    if (context->u00.matrixEnabled != 0) {
-        Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
-        Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
-        Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
-        Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
-        Mtx44_Translate(matrix, matrix, item->position);
-        Mtx_TransposeFromMtx44(item->sprite.matrix, matrix);
+    if (context->timers[0] == 0) {
+        if (DecayLifetime(item, 0.05f)) {
+            Item_Finish(item);
+            return;
+        }
     }
-    ItemObject_TickTimers(context->timers);
-}
+    Item_EaseScale(item, 3.0f);
+    if ((int)item->mode == ITEM_REACT_FELL) {
+        ApplyGravityAndTurn(item, 0.087266445f);
+    }
 }
 
+/* Plain static helpers of BlockItem_Update, inlined there: defined here,
+ * in front of BlockItem_TickActive, their constants open the unit's pool. */
+static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
+    switch (item->step) {
+    case ITEM_STEP_SETUP:
+        Item_BeginReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale);
+        ++item->step;
+        break;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item,
+                                    &context->u14.tether) != 0) {
+        Item_Finish(item);
+    }
+}
