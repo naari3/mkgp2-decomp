@@ -342,11 +342,6 @@ static inline void BiribiriLightUnref(BiribiriLight *obj) {
     }
 }
 
-static inline void BiribiriCameraRelease(clShadow *camera) {
-    if (camera) {
-        delete camera;
-    }
-}
 
 static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
     if (obstacles) {
@@ -373,7 +368,9 @@ clCGamePC::~clCGamePC() {
         SetPlayerCarObject(0);
         delete this->car;
         g_raceCamera = 0;
-        BiribiriCameraRelease(this->shadow);
+        if (this->shadow) {
+            delete this->shadow;
+        }
         if (this->lights) {
             BiribiriLightUnref(this->lights);
         }
