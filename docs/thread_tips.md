@@ -15373,3 +15373,21 @@ old class is still there (identical code), then the type, then the symbols.
   kept in that unit uses it, a dropped function did (SpriteHandle.cpp).
 - A list element with only an assignment operator copies through it when its
   copy constructor is `T(const T &o) { *this = o; }`.
+
+## `static inline` in a source file is a plain `static` function (12-28 20:20Z)
+
+The game units are compiled with `-inline auto`, so a small static function is
+expanded without the keyword, and the linker drops the copy the compiler still
+writes. All `static inline` functions of src/game's own files were tried as
+plain `static`: main.dol stays identical in all but eleven of them. Write new
+helpers without `inline`. The eleven that need it are above the automatic limit
+or are not expanded without it: BuildFaceQuads, Item_KartPart_SpawnPieces,
+LoadTireSpriteResources, DrawCheckpointBands, TaDrawTitle, FrameUpdatePairs,
+UpdateRecord, RankingScreenAnim, RankingCharacterName, RankingNameOffset and
+UpdateRankingTransform.
+
+A helper of one line with one caller was mostly the decomp's: about half of
+them went back into the caller with the same image. The other half (a
+`dynamic_cast` with its own name, `Lerp`-like products, casts to a narrower
+type) is needed: the function's own parameters and return type change the
+order of the loads or the registers.
