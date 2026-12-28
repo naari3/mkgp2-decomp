@@ -15431,3 +15431,15 @@ strings) stays identical, which it also was with the class in the middle, so
   names the type behind __dynamic_cast; that is the dropped function there.
   With `-inline deferred` the same source gives the reverse generation order,
   so this unit is built without it.
+
+## A pointer that needs two definitions to get its register: index the array instead (clEnemyThinkBox, 12-28 20:50Z)
+
+clEnemyThinkBoxVSsvr::Update and VScli::Update carried `base = (AIPairRecord
+*)g_aiStartPhaseFrames`, a second definition that made MWCC load the table's
+address into `base` and copy it into the loop's record. The natural form has no
+`base` at all: every loop over the table, the inner one in the inlined helper
+included, writes `&g_aiPairRecords[i]`. The strength reduction then makes the
+shared address itself, before the loop pointers. All loops have to be changed
+together: with one of them left on a local pointer the registers stay swapped,
+which is why 600 forms of one loop had failed. Look for this wherever a local
+only holds the address of a global array and base and element are swapped.
