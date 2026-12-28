@@ -386,11 +386,11 @@ void EffectHandle::SetPosition(Vec *pos) {
 }
 
 /* Homing-target marker animation. */
-static inline float Interpolate(const float &from, const float &to, float t) {
+static float Interpolate(const float &from, const float &to, float t) {
     return t * (to - from) + from;
 }
 
-static inline float Approach(float from, float to, float t) {
+static float Approach(float from, float to, float t) {
     float delta = to - from;
     return delta * t + from;
 }
@@ -461,12 +461,12 @@ inline void HomingReticleLayer::Blend(float scale, float rotation, const float *
     color[3] = Approach(color[3], alpha, t);
 }
 
-static inline float Clamp(float v) {
+static float Clamp(float v) {
     return ClampRange<float>(v, 0.0f, 1.0f);
 }
 
 /* A triangle wave of period 10: 0 up to 1 at 5 and back down. */
-static inline float Pulse(float v) {
+static float Pulse(float v) {
     v = WrapRange<float>(v, 0.0f, 10.0f);
     if (v >= 5.0f) {
         v = 1.0f - (v - 5.0f) / 5.0f;

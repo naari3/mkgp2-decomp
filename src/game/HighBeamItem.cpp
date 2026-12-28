@@ -196,7 +196,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     }
 }
 
-static inline float HighBeam_Scale(ItemObject *self) {
+static float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
