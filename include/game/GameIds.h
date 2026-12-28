@@ -189,7 +189,8 @@ enum ResultRankSprite {
  * they are shown: the tune-up one also marks an enhanced kart in clFlowKart. */
 enum CoinPrizeSprite {
     RES_COIN_PRIZE_TUNE = 0x1D5C,  /* ItemWnd::ShowKart, MILESTONE_KART_TUNE */
-    RES_COIN_PRIZE_VIEW = 0x1D5D   /* ItemWnd::ShowViewUnlock */
+    RES_COIN_PRIZE_VIEW = 0x1D5D,  /* ItemWnd::ShowViewUnlock */
+    RES_COIN_PRIZE_ITEM = 0x1D5E   /* ItemWnd::ShowItem */
 };
 
 /* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the

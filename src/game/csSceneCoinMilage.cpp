@@ -944,7 +944,7 @@ void ItemWnd::ShowItem() {
         texts[5].color = 0xFFFFFF00;
         texts[6].color = 0xFFFFFF00;
         label.Clear();
-        label.resId = 0x1D5E;
+        label.resId = RES_COIN_PRIZE_ITEM;
         label.Show(200.0f, 260.0f, 1.0f);
         label.SetColor(0xFFFFFF00);
         labelLayer = 5;
