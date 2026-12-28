@@ -16,10 +16,11 @@ struct CupSlot {
     Sprite *sprite;
 };
 
-/* The two sprites of a round marker; roundState picks one. */
+/* The two sprites of a round marker; roundState picks one (0 nextMark,
+ * 1 openMark, -1 neither). */
 struct CupPair {
-    Sprite *a;
-    Sprite *b;
+    Sprite *nextMark; /* the round to unlock next */
+    Sprite *openMark; /* an unlocked round */
 };
 
 /* g_cupIconIds: icon label/sub anim params and the icon position. */
@@ -55,7 +56,7 @@ public:
     int unlockedRounds;   /* rounds open on this page (RefreshUnlocks) */
     int musicSel;
     unsigned char showPageBack; /* pageBack created (frame 40 of the intro) */
-    int roundState[4];    /* per round: 1 open, 0 next to open, -1 locked; picks pairs[i].a/.b */
+    int roundState[4];    /* per round: 1 open, 0 next to open, -1 locked; picks pairs[i]'s mark */
     float timeLeft;
     CupPair pairs[4];
     Sprite *pageTitle;    /* anim 0x184, 0x18E on page 1 */

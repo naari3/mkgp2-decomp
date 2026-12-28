@@ -105,14 +105,14 @@ const CupSide g_cupArrowPositions[8] = {
 extern short g_cupMusicIds[];
 
 inline void clFlowCup::SetPairAlpha(float a) {
-    this->pairs[0].a->alpha = a;
-    this->pairs[0].b->alpha = a;
-    this->pairs[1].a->alpha = a;
-    this->pairs[1].b->alpha = a;
-    this->pairs[2].a->alpha = a;
-    this->pairs[2].b->alpha = a;
-    this->pairs[3].a->alpha = a;
-    this->pairs[3].b->alpha = a;
+    this->pairs[0].nextMark->alpha = a;
+    this->pairs[0].openMark->alpha = a;
+    this->pairs[1].nextMark->alpha = a;
+    this->pairs[1].openMark->alpha = a;
+    this->pairs[2].nextMark->alpha = a;
+    this->pairs[2].openMark->alpha = a;
+    this->pairs[3].nextMark->alpha = a;
+    this->pairs[3].openMark->alpha = a;
     this->message->alpha = a;
     this->pairAlpha = a;
 }
@@ -257,14 +257,14 @@ clFlowCup::clFlowCup() {
     if (!IsCardPlayAvailable()) {
         lastCupOpen = lastCupOpenSecond = 1;
     }
-    pairs[0].a = new Sprite(0x186, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].a = new Sprite(0x187, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].a = new Sprite(0x188, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].a = new Sprite(0x189, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[0].b = new Sprite(0x18A, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].b = new Sprite(0x18B, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].b = new Sprite(0x18C, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].b = new Sprite(0x18D, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].nextMark = new Sprite(0x186, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].nextMark = new Sprite(0x187, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].nextMark = new Sprite(0x188, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].nextMark = new Sprite(0x189, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].openMark = new Sprite(0x18A, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].openMark = new Sprite(0x18B, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].openMark = new Sprite(0x18C, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].openMark = new Sprite(0x18D, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     for (i = 0; i < 4; i++) {
         roundState[i] = -1;
     }
@@ -325,8 +325,8 @@ clFlowCup::~clFlowCup() {
         delete this->icons[i];
     }
     for (j = 0; j < 4; j++) {
-        delete this->pairs[j].a;
-        delete this->pairs[j].b;
+        delete this->pairs[j].nextMark;
+        delete this->pairs[j].openMark;
     }
     SpriteSystem_ReleaseResources();
 }
@@ -627,7 +627,7 @@ int clFlowCup::Update() {
     }
     for (j = 0; j < 4; j++) {
         if (this->roundState[j] != -1) {
-            ((&this->pairs[j].a)[this->roundState[j]])->AdvanceAnim(0.0165f);
+            ((&this->pairs[j].nextMark)[this->roundState[j]])->AdvanceAnim(0.0165f);
         }
     }
     if (this->message != 0) {
@@ -703,7 +703,7 @@ void clFlowCup::Draw() {
     SprSlot_Commit();
     for (j = 0; j < 4; j++) {
         if (this->roundState[j] != -1) {
-            ((&this->pairs[j].a)[this->roundState[j]])->Draw();
+            ((&this->pairs[j].nextMark)[this->roundState[j]])->Draw();
         }
     }
     if (this->message != 0) {
