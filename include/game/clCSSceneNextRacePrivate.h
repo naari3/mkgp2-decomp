@@ -11,11 +11,6 @@ extern "C" {
 #include "game/CreditMgr.h"
 #include "game/types/BackupData.h"
 
-extern const float lbl_806D8880, lbl_806D8884, lbl_806D8888, lbl_806D888C, lbl_806D8890, lbl_806D8894;
-extern const float lbl_806D8898, lbl_806D889C, lbl_806D88A0, lbl_806D88A4;
-extern const char lbl_806D88A8[8];
-extern const float lbl_806D88B0, lbl_806D88B4, lbl_806D88B8, lbl_806D88BC;
-extern const float lbl_806D88C0, lbl_806D88C4, lbl_806D88C8;
 const char *Course_GetName(int id, int kind, int lang);
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
