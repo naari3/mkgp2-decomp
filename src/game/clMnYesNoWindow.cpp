@@ -301,7 +301,7 @@ void YesNo_ShowButtonText(bool show) {
     }
 }
 
-clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
+clMnYesNoInterface::clMnYesNoInterface(int kind_, bool yes, int layer_, int id)
     : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter), x(0.0f), y(-10.0f),
       slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f), scaleY(1.0f), alpha(0xFF), selected(0),
       appear(new clFloatCounter), offX(new clFloatCounter), offY(new clFloatCounter),
@@ -309,14 +309,16 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
       zoomY(new clFloatCounter) {
     PreloadResource(0x72F);
     PreloadResource(0x72E);
-    if (flag) {
-        buttonRes = YesNo_GetButtonRes(kind_);
-        text0 = YesNo_GetText(kind_, 0);
-        text1 = YesNo_GetText(kind_, 1);
+    /* The yes button (clMnSelYes) and the no button (clMnSelNo) each have
+     * their own label and two lines of text per window kind. */
+    if (yes) {
+        buttonRes = YesNo_GetYesButtonRes(kind_);
+        text0 = YesNo_GetYesText(kind_, 0);
+        text1 = YesNo_GetYesText(kind_, 1);
     } else {
-        buttonRes = YesNo_GetButtonResAlt(kind_);
-        text0 = YesNo_GetTextAlt(kind_, 0);
-        text1 = YesNo_GetTextAlt(kind_, 1);
+        buttonRes = YesNo_GetNoButtonRes(kind_);
+        text0 = YesNo_GetNoText(kind_, 0);
+        text1 = YesNo_GetNoText(kind_, 1);
     }
     scale = 0.0f;
     scaleX = scale;

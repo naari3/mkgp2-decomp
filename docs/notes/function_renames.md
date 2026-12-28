@@ -4946,3 +4946,16 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 - 2026-12-28: `Projectile__14ItemStateBlockFiPv` is now `Projectile__14ItemStateBlockFiP10ItemObject` (0x80051A70).
 - 2026-12-28: `BossGrab__12C7ItemOwnersFPC8Matrix44PCvi` is now `BossGrab__12C7ItemOwnersFPC8Matrix44PC10ItemObjecti` (0x80052FB0).
 `RaceVoice_OnItem99Use` is `RaceVoice_OnSuperStarUse` (item 0x99 is ITEM_SUPER_STAR).
+## 2026-12-28 06:00Z: the yes/no window texts are per button (lane 3)
+
+clMnYesNoInterface's bool picks the yes button (clMnSelYes passes 1) or the no
+button (clMnSelNo passes 0); the "Alt" tables are the no button's. Data:
+g_yesNoTextJp/En -> g_yesTextJp/En, g_yesNoAltTextJp/En -> g_noTextJp/En,
+g_yesNoButtonRes -> g_yesButtonRes, g_yesNoButtonResAlt -> g_noButtonRes.
+
+| Address | Old | New |
+|---|---|---|
+| 0x80202D70 | `YesNo_GetText` | `YesNo_GetYesText` |
+| 0x80202CC0 | `YesNo_GetTextAlt` | `YesNo_GetNoText` |
+| 0x80202E4C | `YesNo_GetButtonRes` | `YesNo_GetYesButtonRes` |
+| 0x80202E20 | `YesNo_GetButtonResAlt` | `YesNo_GetNoButtonRes` |
