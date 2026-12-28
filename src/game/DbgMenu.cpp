@@ -451,10 +451,10 @@ public:
                 float s = 0.02f * v->scale;
                 model->SetScale(s, s, s);
             }
-            PreloadResource(0x14E2);
+            PreloadResource(RES_AWARD_PRIZE_WREATH);
         }
         if (flags & 2) {
-            PreloadResource(0x14E2);
+            PreloadResource(RES_AWARD_PRIZE_WREATH);
             PreloadResource(Item_GetIconSprite(item, 0));
         }
     }
@@ -1585,10 +1585,10 @@ clHidaka_test12::~clHidaka_test12() {
     if (flags & 1) {
         delete model;
         PreviewModel_FreeLists();
-        ReleaseResource(0x14E2);
+        ReleaseResource(RES_AWARD_PRIZE_WREATH);
     }
     if (flags & 2) {
-        ReleaseResource(0x14E2);
+        ReleaseResource(RES_AWARD_PRIZE_WREATH);
         ReleaseResource(Item_GetIconSprite(item, 0));
     }
 }
