@@ -31,14 +31,10 @@ extern "C" {
 /* slot table row (0x14 bytes) */
 
 extern unsigned char g_sceneLightsActive;  /* .sbss: the pool is set up (SceneLights_Init) */
-extern SceneLightObj *g_sceneLightsHead;      /* .sbss: head of the current light chain */
+extern HSD_LObj *g_sceneLightsHead;      /* .sbss: head of the current light chain */
 extern SceneLightSlot g_sceneLightSlots[SCENE_LIGHT_SLOTS];  /* .bss: slot table */
 
-/* sysdolphin/baselib/lobj.h returns struct HSD_LObj *; this unit keeps the light as its SceneLightObj view */
-extern SceneLightObj *HSD_LObjLoadDesc(void *);
-/* see HSD_LObjLoadDesc: lobj.h takes void * / struct HSD_LObj *, this unit its SceneLightObj view */
-extern void HSD_LObjDeleteCurrentAll(int);
-extern void HSD_LObjAddCurrent(SceneLightObj *);
+#include "sysdolphin/baselib/lobj.h"
 
 
 /* Light types (HSD LOBJ_TYPE_MASK). */
@@ -72,7 +68,7 @@ int SceneLights_RemoveByOwner(int owner) {
  * states 2..4 nearest the camera on the ground plane (camera space x/z),
  * nearest first, at most 7. 0 when lights are off or no slot heads it. */
 int SceneLights_SelectNearest() {
-    SceneLightObj *chain;
+    HSD_LObj *chain;
     int i;
     float mtx[3][4];
     Vec cam;
@@ -108,12 +104,12 @@ int SceneLights_SelectNearest() {
     GetCourseScene3D()->GetEyePosition(&cam);
 
     for (i = 0; i < SCENE_LIGHT_SLOTS; i++) {
-        SceneLightPos *pos;
+        HSD_WObj *pos;
         if (g_sceneLightSlots[i].owner != -1 &&
-            (pos = g_sceneLightSlots[i].entry->handle->pos) != 0) {
-            v.x = pos->x - cam.x;
+            (pos = g_sceneLightSlots[i].entry->handle->position) != 0) {
+            v.x = pos->pos_x - cam.x;
             v.y = 0.0f;
-            v.z = pos->z - cam.z;
+            v.z = pos->pos_z - cam.z;
             PSMTXMultVec(mtx, &v, &v);
             g_sceneLightSlots[i].dist = v.x * v.x + v.z * v.z;
             g_sceneLightSlots[i].rank = 0;

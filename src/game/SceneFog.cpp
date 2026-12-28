@@ -7,7 +7,7 @@
 extern "C" {
 #include "game/SceneFog.h"
 
-typedef struct HsdFog : HsdRefObj {
+typedef struct HSD_Fog : HsdRefObj {
     int type;
     void *fogAdj;
     float start;
@@ -15,15 +15,15 @@ typedef struct HsdFog : HsdRefObj {
     struct RGBA8 {
         unsigned char r, g, b, a;
     } color;
-} HsdFog;
+} HSD_Fog;
 
-HsdFog *g_sceneFog;
-/* sysdolphin has no fog header here; HsdFog above is this file's view of HSD_Fog */
-extern void HSD_FogSet(HsdFog *);
-extern HsdFog *HSD_FogLoadDesc(void *);
-extern HsdFog *HSD_FogAlloc(void);
+HSD_Fog *g_sceneFog;
+/* sysdolphin has no fog header here; HSD_Fog above has the members this file uses */
+extern void HSD_FogSet(HSD_Fog *);
+extern HSD_Fog *HSD_FogLoadDesc(void *);
+extern HSD_Fog *HSD_FogAlloc(void);
 
-typedef HsdFog::RGBA8 RGBA8;
+typedef HSD_Fog::RGBA8 RGBA8;
 } /* extern "C" */
 
 /* Makes the scene's fog from a fog description, or a default fog without one,
@@ -48,7 +48,7 @@ void SceneFog_Release(void) {
     g_sceneFog = 0;
 }
 
-static void Fog_SetType(HsdFog *o, int type) {
+static void Fog_SetType(HSD_Fog *o, int type) {
     if (o) {
         o->type = type;
     }
@@ -60,7 +60,7 @@ void SceneFog_SetType(int type) {
     }
 }
 
-static void Fog_SetStart(HsdFog *o, float start) {
+static void Fog_SetStart(HSD_Fog *o, float start) {
     if (o) {
         o->start = start;
     }
@@ -72,7 +72,7 @@ void SceneFog_SetStart(float start) {
     }
 }
 
-static void Fog_SetEnd(HsdFog *o, float end) {
+static void Fog_SetEnd(HSD_Fog *o, float end) {
     if (o) {
         o->end = end;
     }
@@ -84,7 +84,7 @@ void SceneFog_SetEnd(float end) {
     }
 }
 
-static void Holder_SetColor(HsdFog *o, RGBA8 c) {
+static void Holder_SetColor(HSD_Fog *o, RGBA8 c) {
     if (o) {
         RGBA8 *dst = &o->color;
         dst->r = c.r;
@@ -97,7 +97,7 @@ static void Holder_SetColor(HsdFog *o, RGBA8 c) {
 /* The fog's colour (alpha 0). The SceneFog_Set* calls do nothing before
  * SceneFog_Create. */
 void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b) {
-    HsdFog *o = g_sceneFog;
+    HSD_Fog *o = g_sceneFog;
     if (o) {
         RGBA8 c = { 0 };
         c.r = r;
