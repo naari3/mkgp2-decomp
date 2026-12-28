@@ -25,7 +25,7 @@ struct InputManager;
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
 }
-static inline float interpolate(float start, float end, int frame, float duration) {
+static float interpolate(float start, float end, int frame, float duration) {
     float step = (end - start) / duration;
     return step * frame + start;
 }
