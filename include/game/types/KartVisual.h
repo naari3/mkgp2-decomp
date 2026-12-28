@@ -17,11 +17,11 @@ struct clNormal3D;
 #include "game/types/Vec3c.h"
 
 /* KartVisual::visualState: the tint DispatchEffectRenderByState adds to the
- * kart (KartItem_RenderCb_Mode<N>). secondaryVisualState takes the last two,
- * which swap the kart's material instead. */
+ * kart (the KartItem_RenderCb_<colour> pairs). secondaryVisualState takes
+ * the last two, which swap the kart's material instead. */
 enum KartVisualState {
     KARTVIS_NONE = 0,
-    KARTVIS_SHOCK_BLINK = 1, /* cyan, every other 4 frames: the electric stick's hit */
+    KARTVIS_SHOCK_BLINK = 1, /* teal, 5 frames in 8: the electric stick's hit */
     KARTVIS_POWER_GLOW = 2,  /* yellow: star, power-ups, shell bodies */
     KARTVIS_GREEN = 3,       /* green; nothing sets it */
     KARTVIS_SLIPPERY = 4,    /* yellow: the slippery mushroom */
