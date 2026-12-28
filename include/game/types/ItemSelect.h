@@ -34,6 +34,7 @@ struct ItemSelect {
     void RollSlot();
     void DrawHud();
     void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
+    void PutGivenItem(int item);
     unsigned char UseItem(clCarObject *car, int slot, float value);
 };
 
