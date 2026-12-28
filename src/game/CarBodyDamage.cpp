@@ -344,7 +344,6 @@ CarDamageActions::~CarDamageActions() {}
 
 /* 0x8005453C: reset the impact effect state. */
 void nsCarBodyDamage::clDamage::Init() {
-
     vel.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
     mtx.Identity();
@@ -487,9 +486,9 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     return 1;
 }
 
-/* 0x80053C70: reset the quake effect and flag the owner's car. */
+/* 0x80053C70: reset the tornado lift and let the car fall (fall speed
+ * limit 35, physics on). */
 void nsCarBodyDamage::clTornadoDamage::Init() {
-
     base.Set(0.0f, 0.0f, 0.0f);
     axis.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
@@ -527,9 +526,8 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     return 1;
 }
 
-/* 0x8005399C: reset the jump effect state. */
+/* 0x8005399C: reset the fly (explosion tumble) effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
-
     vel.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
     mtx.Identity();
@@ -581,7 +579,6 @@ int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose
 
 /* 0x80053168: reset the keyframe buffers and arm the owner's car. */
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
-
     pos.Set(0.0f, 0.0f, 0.0f);
     start.Identity();
     mtx.Identity();
