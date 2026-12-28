@@ -6,7 +6,6 @@
 
 #include "game/types/ZoneVolume.h"
 
-/* The extra zone volumes of the current course (objtable/ZoneTable.cpp). */
 struct ZoneTable {
     ZoneVolume **items;
     int count;
