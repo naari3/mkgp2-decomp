@@ -65,10 +65,6 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
 
 /* libm's double cos and sin; the unit takes no math header */
 
-static inline ItemEffectBus *TE_GetItemBus(const KartVisual *e) {
-    return e->driver->itemBus;
-}
-
 /* The pointers are const themselves, like C++ references: with plain float *
  * parameters the three stores are dropped after inlining. */
 static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, float *const y, float *const z) {
@@ -478,7 +474,7 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     out->m[2][2] *= 1.2f * this->scale.z;
     *out *= *src;
 
-    ItemEffectBus *st = TE_GetItemBus(this);
+    ItemEffectBus *st = this->driver->GetItemBus();
     Matrix44 pose;
     pose.Identity();
     float angle = 0.017453292519943295 * Saturate<float>(this->lean, -10.0f, 10.0f);

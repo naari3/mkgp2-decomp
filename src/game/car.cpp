@@ -587,10 +587,6 @@ inline void ItemSecondaryLane::Clear() {
 }
 
 /* The flag set that the item effects of this kart are kept in. */
-static inline ItemEffectBus *Car_GetItemBus(clCarObject *self) {
-    return self->driver->itemBus;
-}
-
 static inline int ItemEffectTable_GetEffectItemId(ItemEffectTable *table) {
     return table->effectItemId;
 }
@@ -2041,7 +2037,7 @@ int clCarObject::HandleObstacleHit(
     } else {
         return 0;
     }
-    bus = Car_GetItemBus(this);
+    bus = this->driver->GetItemBus();
     if (!(unsigned char)bus->MarkItemStruck(id)) {
         return 0;
     }
@@ -2093,7 +2089,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         }
         return 0;
     }
-    bus = Car_GetItemBus(this);
+    bus = this->driver->GetItemBus();
     if (!(unsigned char)bus->MarkItemStruck(id)) {
         if (this->drifting == 1) {
             if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {

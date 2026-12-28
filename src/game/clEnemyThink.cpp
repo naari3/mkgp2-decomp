@@ -523,8 +523,6 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
  * or without a local) the bus pointer is shared as well, one instruction
  * short; that form was held by `#pragma opt_common_subs off` until 12-24. */
 static inline KartDriver *ThinkDriver(clEnemyThink *think) { return think->driver.p; }
-static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->itemBus; }
-
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;
     ItemEffectBus *status;
@@ -535,13 +533,13 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
         return 0;
     }
     status = other->itemBus;
-    if (HasFlag(DriverItemBus(ThinkDriver(this))->mask, 0x80) == 1) {
+    if (HasFlag(this->driver->GetItemBus()->mask, 0x80) == 1) {
         return 0;
     }
     if (HasFlag(status->mask, ITEMFX_REIKONKA) == 1) {
         return 0;
     }
-    DriverItemBus(ThinkDriver(this))->nextTarget = other;
+    this->driver->GetItemBus()->nextTarget = other;
     m = other->GetKartRootMtx();
     dx = m[0][3] - position.x;
     dy = m[1][3] - position.y;
