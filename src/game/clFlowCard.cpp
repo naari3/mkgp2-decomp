@@ -190,7 +190,7 @@ inline bool CardBuy::RWError() {
         return true;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
-    case 0xFF:
+    case CARDRW_ERR_UNKNOWN:
         this->SetError(CARDERRNO_SYSTEM, CARDERRTEX_SYSTEM);
         return true;
     case CARDRW_ERR_LINK:

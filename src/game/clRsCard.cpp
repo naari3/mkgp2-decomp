@@ -214,7 +214,7 @@ inline void clRsCardT1::SetError(int error) {
         break;
     case CARDRW_ERR_EJECT_JAM:
     case CARDRW_ERR_SYSTEM:
-    case 255:
+    case CARDRW_ERR_UNKNOWN:
         this->error = CARDRW_ERR_SYSTEM;
         this->phase = clRsCardT1::PHASE_ERROR;
         break;

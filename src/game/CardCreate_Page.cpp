@@ -1053,7 +1053,7 @@ static inline unsigned char CardRW_HasFatalError(TestPage *self)
     if (error == CARDRW_CARD_EMPTY) return 1;
     if (error == CARDRW_NO_CARD) return 1;
     if (error == CARDRW_CARD_INSIDE) return 1;
-    if (error == 255) return 1;
+    if (error == CARDRW_ERR_UNKNOWN) return 1;
     return 0;
 }
 
@@ -4896,7 +4896,7 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
         }
         return 1;
     }
-    if (error == 255) {
+    if (error == CARDRW_ERR_UNKNOWN) {
         if (draw) {
             DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : ???");
             if (self->blink <= 30) {
