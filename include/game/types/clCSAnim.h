@@ -17,14 +17,12 @@ struct clCSAnim {
     ResCtrl res; /* 0x18: the sprite this node animates */
     clCSAnim(int res, int a, int b, const void *params, int c);
     ~clCSAnim();
-#ifdef __cplusplus
     void DrawTrack(int layer, int id);
     void update(float x, float y, float alpha);
     void Reset();
     void ResetTrack(int id);
     void PlayTrack(int id);
     void Append(clCSAnim *add);
-#endif
 };
 
 #endif /* GAME_TYPES_CLCSANIM_H */

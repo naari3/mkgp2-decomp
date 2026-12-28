@@ -6,7 +6,6 @@
  * constructor is defined where it is used (clEnemyParam.cpp). */
 typedef struct clEnemyParam clEnemyParam;
 struct clEnemyParam {
-#ifdef __cplusplus
     inline clEnemyParam();
     void FillItemListIds(int mode, int cup, int round);
     int *GetItemList(int mode, int cup, int round, int kart);
@@ -16,7 +15,6 @@ struct clEnemyParam {
     float GetBaseSpeedMax(int cup, int round);
     float GetBaseSpeedMin(int cup, int round);
     bool IsDebugTextOn();
-#endif
     int itemListIds[6];
 };
 

@@ -10,47 +10,22 @@ struct KartDriver;
 struct PathManager;
 struct Waypoint;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int PathManager_UpdateAll(struct PathManager *path);
 struct Waypoint *Path_LookupCheckpointOffset(struct PathManager *path, int kartIndex, int offsetDelta);
 
-#ifdef __cplusplus
 }
-#endif
 
 struct PathEntry;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-
-#ifdef __cplusplus
-}
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern unsigned char g_playDemoActive;
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/PathCursor.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GAME_PATHMANAGER_H */

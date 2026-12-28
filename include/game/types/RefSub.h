@@ -11,7 +11,6 @@ struct RefSub {
     /* 0x008 */ float sy;
     /* 0x00C */ float rot;
     /* 0x010 */ float color[4];
-#ifdef __cplusplus
     /* defined in HomingMarker.cpp, the only user */
     inline void ApproachSize(float size, float t);
     inline void SetScalar(const float &scale, float rotation, float red, float green, float blue, float alpha);
@@ -20,7 +19,6 @@ struct RefSub {
     inline void Fade(float scale, float rotation, const float *rgb, float t);
     inline void SetInterpolated(float scale, float rotation, const float *a, const float *b, float t, float alpha);
     inline void Blend(float scale, float rotation, const float *rgb, float alpha, float t);
-#endif
 };
 
 #endif /* GAME_TYPES_REFSUB_H */

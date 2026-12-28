@@ -4,14 +4,10 @@
 #include "game/types/Vec.h"
 #include "game/Terrain.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags);
 extern int Terrain_FlagsToTypeId(unsigned int flags);
-#ifdef __cplusplus
 }
-#endif
 
 static inline signed char ItemGround_QueryType(Vec *pos, float *height, Vec *normal)
 {

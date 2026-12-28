@@ -252,7 +252,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
-        VfxEffect_UpdateTwoChildSpinAndSound_Helper(sub->fx, wp, self->scale, self->sprite.alpha);
+        Effect_TwoChild_Res8F_FollowItem(sub->fx, wp, self->scale, self->sprite.alpha);
         fx = DrawEffect_SpawnDirect(Effect_Burst_Res8F_Update);
         Vec3_Copy(&fx->pos, &wp);
         Effect_Burst_Res8F_Update(fx);

@@ -29,7 +29,7 @@ void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex); 
 struct SpriteSlot;
 void SpriteSlot_SetTransform(struct SpriteSlot *, Vec, Vec, float); /* with SpriteSlot.h in place of these copies the unit's code changes */
 void SpriteSlot_TickAnim(struct SpriteSlot *slot); /* with SpriteSlot.h in place of these copies the unit's code changes */
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
+void Effect_TwoChild_Res8F_FollowItem(DrawEffect *, Vec, float, float);
 
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
@@ -657,8 +657,8 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
         if (context->effect) {
             if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL) JointByName_GetWorldPosition(&effectPosition, &item->sprite, "bom_small2_effect_joint");
             else JointByName_GetWorldPosition(&effectPosition, &item->sprite, "item_null2_joint");
-            if (item->sprite.animated) VfxEffect_UpdateTwoChildSpinAndSound_Helper(context->effect, effectPosition, item->scale, item->sprite.alpha);
-            else VfxEffect_UpdateTwoChildSpinAndSound_Helper(context->effect, effectPosition, item->scale, 0.0f);
+            if (item->sprite.animated) Effect_TwoChild_Res8F_FollowItem(context->effect, effectPosition, item->scale, item->sprite.alpha);
+            else Effect_TwoChild_Res8F_FollowItem(context->effect, effectPosition, item->scale, 0.0f);
         }
         break;
     }
@@ -682,8 +682,8 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
             magnitude = item->scale * magnitude;
             Vec3_Scale(magnitude, &cameraOffset, &cameraOffset);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
-            if (item->sprite.animated) Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
-            else Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
+            if (item->sprite.animated) Effect_TwoChild_Res3C_3D_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
+            else Effect_TwoChild_Res3C_3D_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
         }
         break;
     }

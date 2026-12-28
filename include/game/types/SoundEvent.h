@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_SOUNDEVENT_H
 #define GAME_TYPES_SOUNDEVENT_H
 
-/* SoundEvent::state in g_soundQueue (ClSound.c). A pushed id waits out its
+/* SoundEvent::state in g_soundQueue (ClSound.cpp). A pushed id waits out its
  * countdown, then counts as active; a removed id keeps its slot for a
  * countdown before the queue closes up over it. */
 enum SoundEventState {

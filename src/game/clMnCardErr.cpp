@@ -54,9 +54,13 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     }
 }
 
-clMnCardErr::~clMnCardErr() { delete[] texts; }
+clMnCardErr::~clMnCardErr() {
+    delete[] texts;
+}
 
-void clMnCardErr::Finish() { delete this; }
+void clMnCardErr::Finish() {
+    delete this;
+}
 
 void clMnCardErr::Update() {
     TextRenderer_Draw(TextRenderer_GetInstance(), &texts[0], 7);

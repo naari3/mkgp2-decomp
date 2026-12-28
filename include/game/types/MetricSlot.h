@@ -3,23 +3,15 @@
 
 enum { METRIC_SLOT_COUNT = 48 };
 
-#ifdef __cplusplus
-#endif
 
 typedef struct MetricSlot {
     float value;
-#ifdef __cplusplus
     MetricSlot() : value(0.0f) {}
     ~MetricSlot() {}
-#endif
 } MetricSlot;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern MetricSlot g_metricsTable[METRIC_SLOT_COUNT];
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TYPES_METRICSLOT_H */

@@ -25,7 +25,6 @@ typedef struct ItemDisplay {
     /* +0x08 */ int styleId;
     /* +0x0C */ int currentItemId;
     /* +0x10 */ int pendingItemId;
-#ifdef __cplusplus
     /* state: Start plays the opening animation, then the item loops until
      * Hide (or a pending Start) plays the closing one */
     enum State {
@@ -39,16 +38,11 @@ typedef struct ItemDisplay {
     void Start(int item);
     void Draw();
     void Update();
-#endif
 } ItemDisplay;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Destroy(void);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMDISPLAY_H */

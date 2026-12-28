@@ -8,9 +8,7 @@ struct Vec;
 
 #include "game/JointByName.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct SpriteSlot;
 void SpriteSlot_InitLoop(struct SpriteSlot *self, unsigned char modelIndex);
@@ -28,16 +26,12 @@ void SpriteSlot_SetTransform(struct SpriteSlot *slot, struct Vec pos, struct Vec
 void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
 void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 
-#ifdef __cplusplus
 }
-#endif
 
 #include "game/types/SpriteSlot.h"
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name);
 void SpriteSlot_RegisterDraw(SpriteSlot *self);
@@ -46,8 +40,6 @@ void SpriteSlot_SetScaleUniform(SpriteSlot *slot, float scale);
 
 struct KartDriver;
 void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_SPRITESLOT_H */

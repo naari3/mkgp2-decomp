@@ -10,18 +10,13 @@
  * KartInfoPanel::SetAlpha / SetPos, SetItem (shows an item; the symbol is
  * KartInfoPanel::SetItem),
  * KartInfoPanel::SetLayer / SetLayerAndSprite and the constructor.
- *
- * KARTINFOPANEL_SPRITE: the type of the sprite member, an owning pointer
- * class in the C++ units (its destructor inlines or not per unit); a plain
- * Sprite * by default.
  */
+extern "C++" {
+#include <memory>
+}
 #include "game/types/Sprite.h"
 
-#ifdef __cplusplus
 typedef wchar_t KartInfoChar;
-#else
-typedef unsigned short KartInfoChar;
-#endif
 
 /* g_kartInfoPanelEntries[kind]: the sprite and the anim nodes of the panel. */
 typedef struct KartInfoEntry {
@@ -41,13 +36,10 @@ typedef struct KartInfoLabel {
     float y;
 } KartInfoLabel;
 
-#ifndef KARTINFOPANEL_SPRITE
-#define KARTINFOPANEL_SPRITE Sprite *
-#endif
 
 typedef struct KartInfoPanel {
     int kind;                     /* 0x000 index into g_kartInfoPanelEntries */
-    KARTINFOPANEL_SPRITE sprite;  /* 0x004 */
+    std::auto_ptr<Sprite> sprite; /* 0x004 */
     int layer;                    /* 0x008 */
     float x;                      /* 0x00C */
     float y;                      /* 0x010 */
@@ -56,17 +48,13 @@ typedef struct KartInfoPanel {
     short params[3];              /* 0x154 anim parameters now set on the sprite */
     char pad15A[2];
     float alpha;                  /* 0x15C */
-#ifdef __cplusplus
     KartInfoPanel(int kind);
-#endif
-#ifdef __cplusplus
     void Draw();
     void SetAlpha(float v);
     void SetPos(float x, float y);
     void SetItem(int item, unsigned char loadText);
     void SetLayer(int v);
     void SetLayerAndSprite(int v);
-#endif
 } KartInfoPanel;
 
 #endif /* GAME_TYPES_KARTINFOPANEL_H */

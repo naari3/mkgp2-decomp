@@ -9,13 +9,9 @@
 #include "game/singleton.h"
 
 struct clRankLog;
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern struct clRankLog *g_rankLog;
-#ifdef __cplusplus
 }
-#endif
 
 static inline struct clRankLog *RankLog_Get(void) {
     return SINGLETON_INSTANCE(g_rankLog);

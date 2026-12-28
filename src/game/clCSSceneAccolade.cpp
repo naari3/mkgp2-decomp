@@ -58,18 +58,6 @@ extern const char *g_accoladeWinnerText[4];
 
 }
 
-#include "game/types/PtrHolder.h"
-
-inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
-    if (self != 0) {
-        delete self->p;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
 /* ObjTrio and ObjPair have the layout of TripleHolder and PairHolder
  * (game/types/ItemHolders.h) but are inline here, with a fixed place and
  * scale; the holders' members are out of line for ItemShowcase.cpp. */
@@ -668,12 +656,12 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         if (winnerIsLocal) {
             PreloadResource(0x14E7);
             PreloadResource(0x14E8);
-            PreloadResource(0x14E2);
+            PreloadResource(RES_AWARD_PRIZE_WREATH);
             PreloadResource(0x14EA);
             PreloadResource(0x14E6);
         } else {
-            PreloadResource(0x14E3);
-            PreloadResource(0x14E4);
+            PreloadResource(RES_AWARD_PRIZE_ITEM_BAR);
+            PreloadResource(RES_AWARD_WREATH_SMALL);
             PreloadResource(0x14E9);
         }
     }
@@ -729,7 +717,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
     Draw2D_SpriteScaledAlpha(0, 420.0f, 394.0f, 10.6f, 1.0f, alpha, 0x14E8, 0);
-    Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, 0x14E2, 0);
+    Draw2D_SpriteAlpha(0, 113.0f, 374.0f, alpha, RES_AWARD_PRIZE_WREATH, 0);
     Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, 0x14EA, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, tierSprite, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, overlaySprite, 0);
@@ -766,8 +754,8 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
 
     ctx = TextRenderer_GetInstance();
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
-    Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, 0x14E3, 0);
-    Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, 0x14E4, 0);
+    Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, RES_AWARD_PRIZE_ITEM_BAR, 0);
+    Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, RES_AWARD_WREATH_SMALL, 0);
     Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
     if (!isEnglishVersion()) {
         if (col != 0) {

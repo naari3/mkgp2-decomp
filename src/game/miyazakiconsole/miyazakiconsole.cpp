@@ -18,9 +18,6 @@ extern int vsprintf(char *buf, const char *fmt, va_list ap);
 /* MSL's <string.h> is not on the game units' include path */
 extern char *strncat(char *, const char *, unsigned long);
 #include "game/Profiler.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "sysdolphin/baselib/memory.h"
 
 /* Under the unit's -inline deferred the functions are generated last
@@ -68,7 +65,9 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
     const char *p = s;
     for (i = 0; i < n; i++) {
         int c = i + x;
-        if (c >= 0 && (unsigned int)c < g_dbgConsoleCols) row[c] = *p;
+        if (c >= 0 && (unsigned int)c < g_dbgConsoleCols) {
+            row[c] = *p;
+        }
         p++;
     }
 }
@@ -77,12 +76,17 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
 void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
     int n;
-    if (g_dbgConsoleBuf == 0) return;
-    if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) return;
+    if (g_dbgConsoleBuf == 0) {
+        return;
+    }
+    if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) {
+        return;
+    }
     va_start(ap, fmt);
     n = vsprintf(g_dbgConsolePrintBuf, fmt, ap);
-    if (n >= 0x100) OSPanic("miyazakiconsole.cpp", 0x4c, "buffer over!!\n");
+    if (n >= 0x100) {
+        OSPanic("miyazakiconsole.cpp", 0x4c, "buffer over!!\n");
+    }
     Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, g_dbgConsolePrintBuf, n);
 }
-
 }

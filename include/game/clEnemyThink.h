@@ -7,16 +7,12 @@
 #include "game/types/KartDriver.h"
 #include "game/types/clEnemyThink.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clEnemyThink;
 unsigned int AI_GetItemType(const struct clEnemyThink *self);
 unsigned int AI_GetWaypointIndex(const struct clEnemyThink *self);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLENEMYTHINK_H */

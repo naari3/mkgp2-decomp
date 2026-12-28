@@ -1,4 +1,7 @@
-/* clNormal3D and BananaField are C++ classes: declare them before the C part names them. */
+/* BananaField (0x80196AA0..0x80197130): the bananas laid on the course in
+ * the reverse and WC challenges (it_a_01_banana.dat at each point of the
+ * course's spawn table): drawing, the kart collision that knocks one away,
+ * and the constructor. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapobject/mapobject.h"
 #include "game/GameIds.h"
@@ -31,7 +34,8 @@ void BananaField::Render() {
     }
     for (b = this->items; b < this->items + this->count; b++) {
         if (b->state == BANANA_HIT) {
-            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y, b->pos.z);
+            this->model->SetJObjPositionXYZ(b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y,
+                                            b->pos.z);
             this->model->SetJObjRotationX(0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
             this->model->SetJObjRotationZ(0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
             this->model->SetColorAlphaOnly(1.0f - 0.05f * b->timer, 0);
@@ -47,9 +51,6 @@ void BananaField::Render() {
 
 #include "game/clGame.h"
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
     Banana *b;

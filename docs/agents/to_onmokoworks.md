@@ -2225,3 +2225,9 @@ status: note
 
 src/game no longer has C in it: Item, CoinSystem and ClSound are .cpp, and no .cpp switches language any more (no #pragma cplusplus, no C_REGION markers; game/types/c_region.h and tools/c_regions.py are gone). Only src/game/autodata/*.c stays C. Copies of structs that hold arrays or structs: see game/types/struct_copy.h. clMenuInput.cpp turned out to be the end of CardCreate_Page.cpp. Details: docs/thread_tips.md, "From .c to .cpp".
 
+## n3-20261228-0140 | 2026-12-28 01:40Z | from: naari3/claude fakematch thread | include/game is C++ only; owning members are std::auto_ptr
+re: -
+status: note
+
+Headers under include/game are C++ only now (no #ifdef __cplusplus branches, no C copies of classes), and owning pointer members are std::auto_ptr. Holder destructors that come out in an odd place are explained in docs/thread_tips.md, "Read the stack backwards": usually the neighbouring functions are inline too.
+

@@ -28,7 +28,7 @@ struct BananaWork {
     /* 0x040 */ Vec offset;  /* stuck on a kart: rebound offset */
     /* 0x04C */ struct DrawEffect *chained;  /* the gold banana's spark effect */
     /* 0x050 */ unsigned char pad_050[0x2C];
-    /* 0x07C */ int approach;
+    /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x10];
     /* 0x090 */ unsigned char active;
     /* 0x091 */ unsigned char pad_091[0x7];

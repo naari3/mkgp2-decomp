@@ -8,16 +8,12 @@
 
 struct KartDriver;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void VfxSlot_SetRotationZ(float angle, struct VfxSlot *slot);
 void VfxSlot_SetScaleUniform(float scale, struct VfxSlot *slot);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 void DrawEffect_Free(struct DrawEffect *self);
-#ifdef __cplusplus
 }
-#endif
 
 /* Copy the effect's roll and uniform scale into its slot. */
 static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)

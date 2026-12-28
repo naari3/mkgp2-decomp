@@ -60,13 +60,9 @@ HSD_JObj *g_podiumPropJointA;
 HSD_JObj *g_podiumPropJointB;
 int g_podiumPropRefs;
 
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "sysdolphin/baselib/jobj.h"
 #include "game/clNormal3D.h"
 #include "game/LUT_Trig.h"
-/* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
 }
 
@@ -144,8 +140,7 @@ static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
 
 /* .rodata 0x803608D0..0x80360C70 (TU-owned). The PoseChar ctor addresses the
  * scale table (+0x164), the joint-name format table (+0x2B4) and the two
- * prop file names (+0x384/+0x394) from the section start, so they are statics.
- * A C ctor draft that is 13 FPR instructions off is in the gave_up notes. */
+ * prop file names (+0x384/+0x394) from the section start, so they are statics. */
 static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
@@ -247,8 +242,7 @@ void clCSPartsPlatform::Start() {
     started = 1;
 }
 
-PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale)
-{
+PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *scale) {
     char nameA[32];
     char nameB[32];
     char nameC[32];
@@ -383,7 +377,9 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     stage = 0;
     cam = 0;
     lights = 0;
-    for (int k = 0; k < 6; k++) chars[k] = 0;
+    for (int k = 0; k < 6; k++) {
+        chars[k] = 0;
+    }
     stage = new clNormal3D("ceremony.dat", 0);
     stage->ClearJObjFlagsAll(0x10);
     stage->SetFlags(0x40000000, 0);
@@ -505,7 +501,8 @@ void clCSPartsPlatform::Update() {
             }
             break;
         case CAM_SWEEP: {
-            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
+            t = 0.5f * LUTTrig_CosDeg(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) +
+                0.5f;
             p0 = g_podiumCamEyeAt[0];
             p1 = g_podiumCamEyeAt[2];
             p2 = g_podiumCamEyeAt[4];
@@ -574,4 +571,3 @@ void clCSPartsPlatform::Render() {
 bool clCSPartsPlatform::IsDone() {
     return state == CAM_DONE;
 }
-

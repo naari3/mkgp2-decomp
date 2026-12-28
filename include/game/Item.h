@@ -7,9 +7,7 @@
 struct ItemObject;
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct KartDriver;
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
@@ -60,8 +58,6 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir);
 
 void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
 int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float targetHeight, float heightStep, float gravity);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEM_H */

@@ -9,9 +9,7 @@
 
 struct Vec;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void NokoNoko_Init(float speed);
 void NokoNoko_Shutdown(void);
@@ -24,8 +22,6 @@ int NokoNoko_CountDefeated(void);
 unsigned char NokoNoko_FindNearest(const Vec *pos, Vec *out);
 unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_NOKONOKO_NOKONOKO_H */

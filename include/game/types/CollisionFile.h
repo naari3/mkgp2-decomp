@@ -9,11 +9,9 @@ typedef struct CollisionFile {
     unsigned long size;
     void *data;
     void *collision;
-#ifdef __cplusplus
     CollisionFile(const char *path);
     ~CollisionFile();
     void Free(); /* returns the buffer to the heap; inline in CollisionFile.cpp */
-#endif
 } CollisionFile;
 
 #endif /* GAME_TYPES_COLLISIONFILE_H */

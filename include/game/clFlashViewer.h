@@ -5,14 +5,10 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clJobRunner *clFlashViewer_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLFLASHVIEWER_H */

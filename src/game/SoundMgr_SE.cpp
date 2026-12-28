@@ -40,7 +40,6 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, Vec pos, int channel)
  * to 0..127.  SE 0xBF is special-cased; ch > 0 tags the id with a channel.
  */
 
-typedef unsigned int u32;
 #include "game/MathLib.h"
 
 #include "game/types/CameraView.h"
@@ -48,7 +47,7 @@ typedef unsigned int u32;
 #include "game/DrawEffectPool.h"
 
 
-void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
+void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch)
 {
     Vec local;
     float volume;

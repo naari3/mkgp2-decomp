@@ -7,9 +7,7 @@
 struct stCSItemData;
 struct ItemClassColor;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int Chara_GetIconId(int chara);
 const char *Chara_GetName(int id, int lang);
@@ -19,23 +17,17 @@ const char *Course_GetChallengeText(int course, int kind, int lang);
 struct ItemClassColor *ItemClass_GetColor(int id);
 struct stCSItemData *Item_GetDisplayXform(int item);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern const char *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
 const char *Course_GetName(int id, int kind, int lang);
 int Cup_GetSpriteResource(int course, int kind, int variant);
 const char *Round_GetName(int id, int lang);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_COURSETABLES_H */

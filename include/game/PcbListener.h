@@ -6,17 +6,13 @@
 
 struct TCPListenState;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int PcbListener_Rearm(TCPListenState* self);
 const char *PcbListener_GetStateName(TCPListenState *self);
 int PcbListener_TakeAcceptedSocket(TCPListenState* self);
 unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_PCBLISTENER_H */

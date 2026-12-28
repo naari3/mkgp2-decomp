@@ -7,15 +7,11 @@
 #ifndef _DOLPHIN_OS_H_
 typedef long long OSTime;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 extern OSTime OSGetTime(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)

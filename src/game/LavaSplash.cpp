@@ -39,7 +39,6 @@ void HSD_JObjSetFlags(void *, int);
 void HSD_JObjClearFlags(void *, int);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 #include "game/Cull_SphereInFrustum.h"
-/* SDK and C library prototypes; see the note above */
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing
@@ -69,7 +68,6 @@ clLavaLake::clLavaLake() {
 }
 clLavaLake::~clLavaLake() {}
 
-
 clLavaSplash::clLavaSplash() {
     int i;
     char name[0x20];
@@ -94,9 +92,15 @@ clLavaSplash::clLavaSplash() {
 }
 
 clLavaSplash::~clLavaSplash() {
-    if (fluidIn) delete fluidIn;
-    if (fluidOut) delete fluidOut;
-    if (drop) delete drop;
+    if (fluidIn) {
+        delete fluidIn;
+    }
+    if (fluidOut) {
+        delete fluidOut;
+    }
+    if (drop) {
+        delete drop;
+    }
     DebugPrintf(" DeleteMapEffect : clLavaSplash\n");
 }
 

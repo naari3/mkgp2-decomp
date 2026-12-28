@@ -47,7 +47,9 @@ clRBSatellite::~clRBSatellite() {}
 void clRBSatellite::Update() {
     HSD_JObj *j;
     angle += 0.005f;
-    if (angle >= 6.2831855f) angle -= 6.2831855f;
+    if (angle >= 6.2831855f) {
+        angle -= 6.2831855f;
+    }
     for (j = JObjChild(root); j != 0; j = JObjNext(j)) {
         HSD_JObjSetRotationY(j, angle);
     }

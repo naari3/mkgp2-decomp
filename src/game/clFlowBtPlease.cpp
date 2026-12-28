@@ -62,7 +62,7 @@ public:
     virtual void Update();
     virtual void Draw();
     const RankingPlacement *placement;
-    RankingSpriteSlot back, front, mark;
+    std::auto_ptr<Sprite> back, front, mark;
     AIOwn<KartDriver> driver;
     float from, to, speed, time, value;
     clCamera *scene;
@@ -198,7 +198,7 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
  * FadeTrack's constructor (0x801D3354, 0x801D3364). */
 
 inline void nsFlowBtPlease::clPlayerPlate::Draw() {
-    back.p->Draw();
+    back->Draw();
     SpriteHandle_DrawAllLayersThunk2();
     SprSlot_ClearAll();
     void *draw = TextRenderer_GetInstance();
@@ -238,26 +238,26 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         ctrl.SetScale(0.6888889f);
         ctrl.DrawOnce(6);
     }
-    front.p->Draw();
+    front->Draw();
     if (hideMark != 1) {
-        mark.p->Draw();
+        mark->Draw();
     }
 }
 
 inline void nsFlowBtPlease::clPlayerPlate::Update() {
     float x = tracks[3].value;
-    back.p->SetPos(x, y);
-    front.p->SetPos(x, y);
-    mark.p->SetPos(72.0f + x, y - 38.0f);
+    back->SetPos(x, y);
+    front->SetPos(x, y);
+    mark->SetPos(72.0f + x, y - 38.0f);
     text0.SetPos(x + labelPos[0][0], y + labelPos[0][1]);
     text2.SetPos(x + labelPos[1][0], y + labelPos[1][1]);
     text1.SetPos(x + labelPos[2][0], y + labelPos[2][1]);
     text0.ApplyAlign();
     text2.ApplyAlign();
     text1.ApplyAlign();
-    back.p->AdvanceAnim(0.0165f);
-    front.p->AdvanceAnim(0.0165f);
-    mark.p->AdvanceAnim(0.0165f);
+    back->AdvanceAnim(0.0165f);
+    front->AdvanceAnim(0.0165f);
+    mark->AdvanceAnim(0.0165f);
     UpdateRankingTransform(this);
 }
 
@@ -273,73 +273,73 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     alternate = 0;
     labelVariant = 0;
     tracks[3].SetAll(fromX, toX, 0.06666667f, 0.0f, fromX);
-    mark.p->SetFlag(1);
-    mark.p->layer = 7;
-    front.p->SetPos(0.0f, 0.0f);
+    mark->SetFlag(1);
+    mark->layer = 7;
+    front->SetPos(0.0f, 0.0f);
     text0.SetTextureW(name);
     SpriteAnimSample pos;
-    front.p->Sample(RES_BLANK, &pos);
+    front->Sample(RES_BLANK, &pos);
     labelPos[0][0] = pos.x;
     labelPos[0][1] = pos.y;
     text0.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.p, RES_BLANK, RES_BLANK);
-    Sprite_SetAnimParam(front.p, 0x1ECF, RES_BLANK);
-    Sprite_SetAnimParam(front.p, 0x1ED1, RES_BLANK);
-    Sprite_SetAnimParam(front.p, 0x1ED3, RES_BLANK);
-    Sprite_SetAnimParam(front.p, 0x1ED5, RES_BLANK);
+    Sprite_SetAnimParam(front.get(), RES_BLANK, RES_BLANK);
+    Sprite_SetAnimParam(front.get(), 0x1ECF, RES_BLANK);
+    Sprite_SetAnimParam(front.get(), 0x1ED1, RES_BLANK);
+    Sprite_SetAnimParam(front.get(), 0x1ED3, RES_BLANK);
+    Sprite_SetAnimParam(front.get(), 0x1ED5, RES_BLANK);
     text2.SetTextureW(detail);
     text2.advance = -2.0f;
-    front.p->Sample(0x1ED7, &pos);
+    front->Sample(0x1ED7, &pos);
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
     text2.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.p, 0x1ED7, RES_BLANK);
+    Sprite_SetAnimParam(front.get(), 0x1ED7, RES_BLANK);
     text1.SetAlign(0);
     text1.SetTexture("%03d", number);
-    front.p->Sample(0x1ED9, &pos);
+    front->Sample(0x1ED9, &pos);
     int dx = RankingNameOffset();
     labelPos[2][0] = pos.x + dx;
     labelPos[2][1] = pos.y;
     text1.SetPos(pos.x, pos.y);
-    Sprite_SetAnimParam(front.p, 0x1ED9, RES_BLANK);
+    Sprite_SetAnimParam(front.get(), 0x1ED9, RES_BLANK);
     text1.SetAlign(2);
-    front.p->Sample(0xC24, &pos);
+    front->Sample(0xC24, &pos);
     labelPos[3][0] = pos.x;
     labelPos[3][1] = pos.y;
     const short (*params)[3] = rankingScreenParams;
-    Sprite_SetAnimParam(back.p, 0x1AF0, params[screen][0]);
-    Sprite_SetAnimParam(front.p, 0x1AF4, params[screen][1]);
+    Sprite_SetAnimParam(back.get(), 0x1AF0, params[screen][0]);
+    Sprite_SetAnimParam(front.get(), 0x1AF4, params[screen][1]);
     if (screen == GetDisplayBufferIndex()) {
-        Sprite_SetAnimParam(front.p, 0x1AFD, (short)(screen + 0x1AFD));
+        Sprite_SetAnimParam(front.get(), 0x1AFD, (short)(screen + 0x1AFD));
     } else {
-        Sprite_SetAnimParam(front.p, 0x1AFD, RES_BLANK);
+        Sprite_SetAnimParam(front.get(), 0x1AFD, RES_BLANK);
     }
     labelA = -1;
     if (label == -1) {
-        Sprite_SetAnimParam(front.p, 0xC32, RES_BLANK);
+        Sprite_SetAnimParam(front.get(), 0xC32, RES_BLANK);
     } else if (label == 0) {
-        Sprite_SetAnimParam(front.p, 0xC32, RES_BLANK);
+        Sprite_SetAnimParam(front.get(), 0xC32, RES_BLANK);
         labelA = rankingLabels[character];
     } else {
-        Sprite_SetAnimParam(front.p, 0xC32, RES_BLANK);
+        Sprite_SetAnimParam(front.get(), 0xC32, RES_BLANK);
         labelA = FaceEffect_GetEmblemId(label - 1);
         labelVariant = 1;
     }
     if (label >= 0) {
         resource = screen + 0x2B00;
-        Sprite_SetAnimParam(front.p, 0xC24, RES_BLANK);
+        Sprite_SetAnimParam(front.get(), 0xC24, RES_BLANK);
         labelB = FaceEffect_GetEmblemRes(screen);
     } else {
         alternate = 1;
         resource = rankingResources[character];
-        Sprite *sprite = front.p;
+        Sprite *sprite = front.get();
         short anim = FaceEffect_GetEmblemRes(screen);
         Sprite_SetAnimParam(sprite, 0xC24, anim);
         labelB = -1;
     }
-    back.p->SetPos(-640.0f, 0.0f);
-    front.p->SetPos(-640.0f, 0.0f);
-    front.p->layer = 7;
+    back->SetPos(-640.0f, 0.0f);
+    front->SetPos(-640.0f, 0.0f);
+    front->layer = 7;
     float initial;
     float destination;
     destination = placement->x;

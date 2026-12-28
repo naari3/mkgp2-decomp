@@ -174,8 +174,8 @@ clLensFlare::~clLensFlare() {
 
 void clLensFlare::Update() {
     clCamera *scene;
-    float (*view)[4];
-    float (*proj)[4];
+    float(*view)[4];
+    float(*proj)[4];
     CameraFrustum *pp;
     Vec v;
     float halfW;
@@ -262,7 +262,8 @@ void clLensFlare::Draw() {
                 } else {
                     t = (float)(i - 1) / (float)(dobjCount - 2);
                 }
-                model->SetJObjPositionXYZ(edgeNeg.x * t + edge.x, edgeNeg.y * t + edge.y, edgeNeg.z * t + edge.z);
+                model->SetJObjPositionXYZ(edgeNeg.x * t + edge.x, edgeNeg.y * t + edge.y,
+                                          edgeNeg.z * t + edge.z);
                 t = scale * (0.01f * (1.5f * ((float)i / (float)dobjCount) + 1.0f));
                 model->SetJObjScaleXYZ(t, t, t);
                 model->RenderJObjTree(7);

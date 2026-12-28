@@ -28,7 +28,7 @@ extern "C" {
 
 #include "game/types/clCounters.h"
 
-/* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
+/* Sprite draw request (ResCtrl). */
 #include "game/types/ResCtrl.h"
 
 extern "C" {

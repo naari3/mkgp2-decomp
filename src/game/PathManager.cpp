@@ -1,6 +1,5 @@
 /* PathManager: the path manager of a race (cursor at 0, eight participants),
- * 0x8003B314..0x8003D2FC. Most of it is still written as C functions on the
- * class layout; the constructor at the end is the class member. */
+ * 0x8003B314..0x8003D2FC. */
 extern "C" {
 #include "game/PathManager.h"
 #include "game/types/clCarObject.h"
@@ -135,10 +134,10 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
 }
 
 /*
- * PathManager_RefreshFinishPositions @ 0x8003B668 (size 0x5C).
+ * PathManager::RefreshFinishPositions @ 0x8003B668 (size 0x5C).
  *
  * For each of the 8 path entries that is on a node (node >= 0), stores
- * KartDriver_RecordRank of its kart as the entry's rank.
+ * KartDriver::RecordRank of its kart as the entry's rank.
  *
  * Singleton dtk reversed-extab group `auto_PathManager_RefreshF_text` — the
  * function has an extab/extabindex entry (Large Frame: Yes / Saved GPR

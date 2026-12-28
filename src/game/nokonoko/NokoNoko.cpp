@@ -91,7 +91,7 @@ float g_nokoNokoSpeedScale = 1.0f;
  * turn back on contact with another NokoNoko, the player or a wall, and keeps
  * it on the ground. */
 
-/* in reverse: the unit was C here, which emits zero data last-defined first */
+/* in reverse: .sbss definitions are emitted last first */
 NokoNoko *g_nokonokoHead;
 int g_nokonokoRandIndex;
 unsigned char g_nokonokoEnable;
@@ -99,12 +99,8 @@ float g_nokonokoHitRadius;
 struct clNormal3D *g_nokonokoModels[4];
 Vec g_nokonokoHitPos;
 
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mtx_fns.h"
 #include "game/Terrain.h"
-/* SDK and C library prototypes; see the note above */
 
 inline void NokoNoko::SetModel(int model) {
     if (this->model != model) {
@@ -145,7 +141,9 @@ void NokoNoko::Draw() {
     if (this->model2 != NOKO_MODEL_NONE) {
         g_nokonokoModels[this->model2]->SetAnimFrame(this->frame2);
         g_nokonokoModels[this->model2]->Exec();
-        g_nokonokoModels[this->model]->BlendOrCopyTimed(g_nokonokoModels[this->model2]->GetRootJObj(), g_nokonokoModels[this->model]->GetRootJObj(), this->blend, g_nokonokoModels[this->model]->GetRootJObj());
+        g_nokonokoModels[this->model]->BlendOrCopyTimed(
+            g_nokonokoModels[this->model2]->GetRootJObj(), g_nokonokoModels[this->model]->GetRootJObj(),
+            this->blend, g_nokonokoModels[this->model]->GetRootJObj());
     }
     if (this->model == NOKO_MODEL_KNOCKED) {
         g_nokonokoModels[this->model]->SetColorAlphaOnly(1.0f - this->frame / 60.0f, 0);
@@ -243,46 +241,46 @@ void NokoNoko::Update() {
         }
     }
     {
-    Quad from = { 0 };
-    from.v[0].x = 8.5f + x0;
-    from.v[0].y = y0;
-    from.v[0].z = z0;
-    from.v[1].x = x0 - 8.5f;
-    from.v[1].y = y0;
-    from.v[1].z = z0;
-    from.v[2].x = x0;
-    from.v[2].y = y0;
-    from.v[2].z = 8.5f + z0;
-    from.v[3].x = x0;
-    from.v[3].y = y0;
-    from.v[3].z = z0 - 8.5f;
-    {
-    Quad to = { 0 };
-    to.v[0].x = 8.5f + this->pos.x;
-    to.v[0].y = this->pos.y;
-    to.v[0].z = this->pos.z;
-    to.v[1].x = this->pos.x - 8.5f;
-    to.v[1].y = this->pos.y;
-    to.v[1].z = this->pos.z;
-    to.v[2].x = this->pos.x;
-    to.v[2].y = this->pos.y;
-    to.v[2].z = 8.5f + this->pos.z;
-    to.v[3].x = this->pos.x;
-    to.v[3].y = this->pos.y;
-    to.v[3].z = this->pos.z - 8.5f;
-    hitWall = 0;
-    for (i = 0; i < 4; i++) {
-        if (Terrain_RaycastWall(&from.v[i], &to.v[i], &fwd, &normal)) {
-            PSVECSubtract(&fwd, &to.v[i], &d);
-            d.y = 0.0f;
-            PSVECAdd(&this->pos, &d, &this->pos);
-            for (j = i; j < 4; j++) {
-                PSVECAdd(&to.v[j], &d, &to.v[j]);
+        Quad from = { 0 };
+        from.v[0].x = 8.5f + x0;
+        from.v[0].y = y0;
+        from.v[0].z = z0;
+        from.v[1].x = x0 - 8.5f;
+        from.v[1].y = y0;
+        from.v[1].z = z0;
+        from.v[2].x = x0;
+        from.v[2].y = y0;
+        from.v[2].z = 8.5f + z0;
+        from.v[3].x = x0;
+        from.v[3].y = y0;
+        from.v[3].z = z0 - 8.5f;
+        {
+            Quad to = { 0 };
+            to.v[0].x = 8.5f + this->pos.x;
+            to.v[0].y = this->pos.y;
+            to.v[0].z = this->pos.z;
+            to.v[1].x = this->pos.x - 8.5f;
+            to.v[1].y = this->pos.y;
+            to.v[1].z = this->pos.z;
+            to.v[2].x = this->pos.x;
+            to.v[2].y = this->pos.y;
+            to.v[2].z = 8.5f + this->pos.z;
+            to.v[3].x = this->pos.x;
+            to.v[3].y = this->pos.y;
+            to.v[3].z = this->pos.z - 8.5f;
+            hitWall = 0;
+            for (i = 0; i < 4; i++) {
+                if (Terrain_RaycastWall(&from.v[i], &to.v[i], &fwd, &normal)) {
+                    PSVECSubtract(&fwd, &to.v[i], &d);
+                    d.y = 0.0f;
+                    PSVECAdd(&this->pos, &d, &this->pos);
+                    for (j = i; j < 4; j++) {
+                        PSVECAdd(&to.v[j], &d, &to.v[j]);
+                    }
+                    hitWall = 1;
+                }
             }
-            hitWall = 1;
         }
-    }
-    }
     }
     if (hitWall && this->state < NOKO_KNOCKED) {
         TurnBack();
@@ -475,7 +473,7 @@ unsigned char NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     if (g_nokonokoEnable == 0 || pos == 0 || radius <= 0.0f) {
 #ifdef __MWERKS__
         return; /* sic: original returns whatever is in r3 */
-#else /* C++ needs a value: r3 still holds pos here (matching_rules 54) */
+#else           /* C++ needs a value: r3 still holds pos here (matching_rules 54) */
         return (unsigned char)(unsigned long)pos;
 #endif
     }
@@ -522,7 +520,6 @@ void NokoNoko_Render(void) {
     }
 }
 
-
 void NokoNoko_StopAllAlive(void) {
     NokoNoko *p;
 
@@ -552,7 +549,6 @@ void NokoNoko_UpdateAll(void) {
     }
 }
 
-/* SDK and C library prototypes; see the note above */
 #include "game/ServiceButtonPrivate.h"
 #include "game/MemoryManager_Alloc.h"
 
@@ -600,7 +596,9 @@ static inline void DestroyNormals() {
     clNormal3D **cursor = g_nokonokoModels;
     int i = 0;
     for (; i < 4; ++i, ++cursor) {
-        if (*cursor) delete *cursor;
+        if (*cursor) {
+            delete *cursor;
+        }
     }
 }
 extern "C" void NokoNoko_Init(float value) {
@@ -644,8 +642,11 @@ extern "C" void NokoNoko_Init(float value) {
         pos.z = row->z;
         NokoNoko *node = new NokoNoko(&pos);
         if (node) {
-            if (tail) tail->next = node;
-            else g_nokonokoHead = node;
+            if (tail) {
+                tail->next = node;
+            } else {
+                g_nokonokoHead = node;
+            }
             tail = node;
         }
     }

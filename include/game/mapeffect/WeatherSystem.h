@@ -8,9 +8,7 @@
  * game/types/RaceSound.h.
  */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct Vec;
 struct RaceSound;
@@ -41,19 +39,13 @@ unsigned char SoundMgr_SetSurround(unsigned int id, unsigned char surround);
 unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch);
 unsigned char SoundMgr_Calc3DParams(unsigned int id, const struct Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 struct RaceSound;
 extern struct RaceSound *g_raceSound;
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_MAPEFFECT_WEATHERSYSTEM_H */

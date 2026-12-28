@@ -22,13 +22,9 @@ typedef struct EffectModelRow {
     int pad10;
 } EffectModelRow;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern ItemModelRow g_itemDescriptorTable[203];
 extern EffectModelRow g_effectModelTable[152];
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMMODELTABLES_H */

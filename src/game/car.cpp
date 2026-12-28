@@ -16,7 +16,6 @@
 #include "game/types/ItemSelect.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
-#include "game/types/CarObject.h"
 #include "game/types/WarpAutoRun.h"
 #include "game/types/TornadoEffect.h"
 #include "game/types/clCarObject.h"
@@ -177,7 +176,6 @@ typedef struct ItemEffectLane {
     inline void Clear(clCarObject *owner, struct EffectSteering *steering, struct SpeedInitOwner *speed);
 } ItemEffectLane;
 
-struct CarObject;
 
 /* The kart's item effects (clCarObject +0x4c): two effect lanes, the
  * steering and speed effects they drive. */

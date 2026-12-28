@@ -49,7 +49,9 @@ clMnCardT02::clMnCardT02(int mode_, int id) : clMnCardT0Interface(id) {
     CreditMgr_SetActiveSlot(slot);
 }
 
-clMnCardT02::~clMnCardT02() { CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME); }
+clMnCardT02::~clMnCardT02() {
+    CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
+}
 
 void clMnCardT02::Select() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
@@ -382,4 +384,6 @@ void clMnCardT02::Update() {
     list->Update();
 }
 
-void clMnCardT02::Draw() { list->Draw(); }
+void clMnCardT02::Draw() {
+    list->Draw();
+}

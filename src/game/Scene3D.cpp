@@ -5,10 +5,7 @@
  * Scene3D.c and clCamera.c), built with -inline deferred: the functions are
  * generated in the reverse of this order, the class's type-info name is
  * written ahead of them (0x802E96C4, right behind the zero vector), and the
- * string literals follow in the order the functions are generated. The
- * class itself is C++ (vtable at 0). GetEyePosition, GetInterest and the two
- * matrix getters keep C names as symbols (CObj_*; json), because C units
- * call them. */
+ * string literals follow in the order the functions are generated. */
 #include "game/types/MtxTypes.h"
 #include "game/types/clCamera.h"
 #include "game/types/Vec.h"

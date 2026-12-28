@@ -257,7 +257,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                 RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
             if ((sub->phase == 0 || sub->phase == 1) && res == ITEMCOLL_DEFLECTED) {
-                sub->approach = 0;
+                sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 Item_FlyFreeFor(self, &sub->timers[1], 5);
                 break;

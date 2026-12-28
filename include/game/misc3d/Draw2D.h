@@ -2,11 +2,9 @@
 #define GAME_MISC3D_DRAW2D_H
 
 /* game/misc3d/Draw2D.cpp: 2D drawing helpers. `layer` is the sprite layer the
- * draw goes to (SpriteHandle_CreateEx stores it as the handle's type). */
+ * draw goes to (ResCtrl::CreateHandleEx stores it as the handle's type). */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 /* Sprites from the sprite manager, by sprite id. */
 void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags);
@@ -58,8 +56,6 @@ int Time_GetClockDigit(unsigned int digit, float t);
 /* A full-screen colour fill. */
 void DrawScreenFill(int layer, float red, float green, float blue, float alpha);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_MISC3D_DRAW2D_H */

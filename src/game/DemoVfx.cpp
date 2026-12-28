@@ -49,7 +49,7 @@ void DemoVfx::Draw() {
     int layer;
     int i;
     clCamera *scene;
-    float (*proj)[4];
+    float(*proj)[4];
     float fov;
     float aspect;
     float tanHalf;
@@ -139,7 +139,6 @@ void DemoVfx::Update() {
         }
     }
 }
-
 }
 
 DemoVfx::~DemoVfx() {

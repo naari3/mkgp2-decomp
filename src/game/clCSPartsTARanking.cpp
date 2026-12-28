@@ -55,7 +55,9 @@ extern const short kTaRankingCourseAnims[][2];
 #include "game/types/Sprite.h"
 
 inline Cursor::Cursor() {
-    on = 0; state = FADE_IN; timer = 0;
+    on = 0;
+    state = FADE_IN;
+    timer = 0;
     sprite = new Sprite(0x9e, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
 }
 #include "game/CSParts.h"
@@ -85,8 +87,7 @@ extern const float kTaRankingSlideX[2][3] = {
 };
 }
 
-static inline void DrawItem(PanelItem *p)
-{
+static inline void DrawItem(PanelItem *p) {
     if (p->active) {
         if (p->sprite) {
             p->sprite->Draw();
@@ -98,8 +99,7 @@ static inline void DrawItem(PanelItem *p)
     }
 }
 
-static inline void PanelItem_Tick(PanelItem *p)
-{
+static inline void PanelItem_Tick(PanelItem *p) {
     if (p->delay > 0) {
         p->delay--;
         return;
@@ -112,11 +112,21 @@ static inline void PanelItem_Tick(PanelItem *p)
     }
     p->Update();
     if (p->sprite) {
-        if (p->tracks[0].active == 1) p->sprite->alpha = p->tracks[0].Get();
-        if (p->tracks[1].active == 1) p->sprite->scaleX = p->tracks[1].Get();
-        if (p->tracks[2].active == 1) p->sprite->scaleY = p->tracks[2].Get();
-        if (p->tracks[3].active == 1) p->sprite->x = p->tracks[3].Get();
-        if (p->tracks[4].active == 1) p->sprite->y = p->tracks[4].Get();
+        if (p->tracks[0].active == 1) {
+            p->sprite->alpha = p->tracks[0].Get();
+        }
+        if (p->tracks[1].active == 1) {
+            p->sprite->scaleX = p->tracks[1].Get();
+        }
+        if (p->tracks[2].active == 1) {
+            p->sprite->scaleY = p->tracks[2].Get();
+        }
+        if (p->tracks[3].active == 1) {
+            p->sprite->x = p->tracks[3].Get();
+        }
+        if (p->tracks[4].active == 1) {
+            p->sprite->y = p->tracks[4].Get();
+        }
         p->sprite->AdvanceAnim(0.0165f);
     }
 }
@@ -198,8 +208,9 @@ void clCSPartsTARanking::Show() {
     int rank;
     clRankLog *mgr;
 
-    if (this->visible == 1)
+    if (this->visible == 1) {
         return;
+    }
     this->visible = 1;
     title = "";
     PanelItem *item = 0;
@@ -216,10 +227,12 @@ void clCSPartsTARanking::Show() {
             this->vec.push_back(new PanelIcon(960.0f + this->xs[2 + part], y, res, 7));
             PreloadResource(res);
         }
-        if (mgr)
+        if (mgr) {
             title = mgr->GetTitleName(entry->title, entry->titleCount, entry->chara, entry->titleName);
-        if (!IsCardValid())
+        }
+        if (!IsCardValid()) {
             title = "";
+        }
         /* title: one label per character (2-byte SJIS or 1-byte ASCII), padded with blanks */
         int pos = 0;
         int n;
@@ -227,21 +240,25 @@ void clCSPartsTARanking::Show() {
             const char *c = title + pos;
             unsigned short ch;
             int wide;
-            if (*c == 0)
+            if (*c == 0) {
                 break;
+            }
             SJIS_WORD_LOAD(ch, c);
             wide = ch & 0x8000;
-            if (wide)
+            if (wide) {
                 pos++;
-            if (!wide)
+            }
+            if (!wide) {
                 ch = *c;
+            }
             pos++;
             res = Glyph_GetNormalResource(ch);
             this->vec.push_back(new PanelIcon(960.0f + this->xs[7 + n], y, res, 7));
             PreloadResource(res);
         }
-        for (; n < 0x16; n++)
+        for (; n < 0x16; n++) {
             this->vec.push_back(new PanelIcon(960.0f + this->xs[7 + n], y, RES_BLANK, 7));
+        }
         for (int d = 0; d < 9; d++) {
             int digit = Time_GetClockDigit(d, time);
             this->vec.push_back(new PanelIcon(960.0f + this->xs[0x1d + d], y, 0x1ce8 + digit, 7));
@@ -312,7 +329,10 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)this->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        (this->vec.at(off + k))->tracks[3].Set(this->xs[k] + kTaRankingSlideX[row][0], this->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
+                        (this->vec.at(off + k))
+                            ->tracks[3]
+                            .Set(this->xs[k] + kTaRankingSlideX[row][0],
+                                 this->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
                     }
                     break;
                 }
@@ -336,7 +356,10 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)this->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        (this->vec.at(off + k))->tracks[3].Set(this->xs[k] + kTaRankingSlideX[row][1], this->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
+                        (this->vec.at(off + k))
+                            ->tracks[3]
+                            .Set(this->xs[k] + kTaRankingSlideX[row][1],
+                                 this->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
                     }
                     break;
                 }

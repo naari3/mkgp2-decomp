@@ -1,11 +1,11 @@
 #ifndef GAME_GETLANGTEXT_H
 #define GAME_GETLANGTEXT_H
 
-/* GetLangText is defined in src/game/CourseTables.c (it reads
+/* GetLangText is defined in src/game/CourseTables.cpp (it reads
  * g_langTexts there); the callers' declaration. */
 
 
-/* Rows of g_langTexts (CourseTables.c) that callers name directly; the
+/* Rows of g_langTexts (CourseTables.cpp) that callers name directly; the
  * comment gives the Japanese text. The card errors are CARDERRTEX_*
  * (CardRwResult.h). */
 enum LangTextId {
@@ -91,14 +91,10 @@ enum LangTextId {
     LANG_CALL_ATTENDANT = 0x99     /* 係員を呼んでください。 */
 };
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 const char *GetLangText(unsigned int id, int lang);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_GETLANGTEXT_H */

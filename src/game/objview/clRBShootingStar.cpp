@@ -1,4 +1,10 @@
-/* clRBShootingStar (0x8018E538..0x8018F088): the RB course's shooting stars. */
+/* clRBShootingStar (0x8018E538..0x8018F088): the shooting stars of the
+ * Rainbow Road course. Every 30 to 60 frames a random child of
+ * RB_road_rb_star_joint that is not already falling launches a star
+ * (shooting_star.dat) that lives 89 frames. From frame 20 to 43 it drops a
+ * star_dust sparkle each frame, two at each of the 12 kShootingStarPoints
+ * (60 sparkles at most), and each sparkle fades in for 10 frames and out over
+ * 30. */
 #include "game/objview/part_render_private.h"
 #include "game/types/clCamera.h"
 #include "game/JObjTree.h"
@@ -30,13 +36,23 @@ const Vec kShootingStarPoints[12] = {
 
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBShootingStar\n");
-    model = 0; billboard = 0; count = 0; matrices = 0; particles = 0;
-    delay = 0; randomIndex = 0; variationIndex = 0;
+    model = 0;
+    billboard = 0;
+    count = 0;
+    matrices = 0;
+    particles = 0;
+    delay = 0;
+    randomIndex = 0;
+    variationIndex = 0;
     HSD_JObj *joint = root->ResolveJointByName("RB_road_rb_star_joint");
     count = 0;
     HSD_JObj *j;
-    for (j = JObjChild(joint); j; j = JObjNext(j)) count++;
-    if (count == 0) return;
+    for (j = JObjChild(joint); j; j = JObjNext(j)) {
+        count++;
+    }
+    if (count == 0) {
+        return;
+    }
     model = new clNormal3D(g_shootingStarModelName, 0);
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
     billboard = new clNormal3D(g_starDustModelName, 1);
@@ -46,16 +62,28 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
         matrices[i].age = -1.0f;
         matrices[i].joint = j;
     }
-    for (i = 0; i < count; i++) matrices[i].age = -1.0f;
+    for (i = 0; i < count; i++) {
+        matrices[i].age = -1.0f;
+    }
     particles = (StarSparkle *)AllocArray(60 * sizeof(StarSparkle));
-    for (i = 0; i < 60; i++) particles[i].age = -1.0f;
+    for (i = 0; i < 60; i++) {
+        particles[i].age = -1.0f;
+    }
 }
 
 clRBShootingStar::~clRBShootingStar() {
-    if (model) delete model;
-    if (billboard) delete billboard;
-    if (matrices) MemoryManager_Free(matrices);
-    if (particles) MemoryManager_Free(particles);
+    if (model) {
+        delete model;
+    }
+    if (billboard) {
+        delete billboard;
+    }
+    if (matrices) {
+        MemoryManager_Free(matrices);
+    }
+    if (particles) {
+        MemoryManager_Free(particles);
+    }
     DebugPrintf(" DeleteMapEffect : clRBShootingStar\n");
 }
 
@@ -64,23 +92,35 @@ extern const Vec kShootingStarPoints[12];
 #include "sysdolphin/baselib/jobj.h"
 }
 static inline float variation(clRBShootingStar *o) {
-    if (o->variationIndex >= 48) o->variationIndex = 0;
+    if (o->variationIndex >= 48) {
+        o->variationIndex = 0;
+    }
     return g_randTable48[o->variationIndex++];
 }
 #include "game/JObjInline.h"
 
 static inline void freeParticle(clRBShootingStar *o, StarSparkle *&out) {
     for (int i = 0; i < 60; i++) {
-        if (o->particles[i].age < 0.0f) { out = &o->particles[i]; return; }
+        if (o->particles[i].age < 0.0f) {
+            out = &o->particles[i];
+            return;
+        }
     }
     out = 0;
 }
 static inline void updateParticle(StarSparkle *q) {
-    if (q->age < 0.0f) return;
+    if (q->age < 0.0f) {
+        return;
+    }
     q->scale += q->speed;
-    if (q->age < 10.0f) q->alpha = q->maxAlpha * (q->age / 10.0f);
-    else q->alpha = q->maxAlpha - q->maxAlpha * ((q->age - 10.0f) / 30.0f);
-    if ((q->age += 1.0f) > 40.0f) q->age = -1.0f;
+    if (q->age < 10.0f) {
+        q->alpha = q->maxAlpha * (q->age / 10.0f);
+    } else {
+        q->alpha = q->maxAlpha - q->maxAlpha * ((q->age - 10.0f) / 30.0f);
+    }
+    if ((q->age += 1.0f) > 40.0f) {
+        q->age = -1.0f;
+    }
 }
 static inline void initializeMatrix(clRBShootingStar *o, clCamera *scene, int index) {
     HSD_JObj *joint;
@@ -100,8 +140,13 @@ static inline void updateMatrices(clRBShootingStar *o, int &i) {
     StarSparkle *q;
     for (i = 0; i < o->count; i++) {
         p = &o->matrices[i];
-        if (p->age < 0.0f) continue;
-        if ((p->age += 1.0f) >= 89.0f) { p->age = -1.0f; continue; }
+        if (p->age < 0.0f) {
+            continue;
+        }
+        if ((p->age += 1.0f) >= 89.0f) {
+            p->age = -1.0f;
+            continue;
+        }
         if (p->age >= 20.0f) {
             point = ((int)(p->age - 20.0f)) >> 1;
             if (point < 12) {
@@ -137,10 +182,15 @@ void clRBShootingStar::Update() {
     int index;
     int matrixIndex;
     clCamera *scene;
-    if (count == 0) return;
-    if (delay > 0) delay--;
-    else {
-        if (randomIndex >= 64) randomIndex = 0;
+    if (count == 0) {
+        return;
+    }
+    if (delay > 0) {
+        delay--;
+    } else {
+        if (randomIndex >= 64) {
+            randomIndex = 0;
+        }
         float random = g_randTable64[randomIndex++];
         index = (int)(count * random);
         if (-1.0f == matrices[index].age) {
@@ -156,9 +206,11 @@ void clRBShootingStar::Draw() {
     int i;
     ShootingStar *p;
     StarSparkle *q;
-    float (*view)[4];
+    float(*view)[4];
     Vec pos;
-    if (count == 0) return;
+    if (count == 0) {
+        return;
+    }
     view = GetCourseScene3D()->GetProjMatrix_Cached();
     for (i = 0; i < count; i++) {
         p = &matrices[i];
@@ -193,4 +245,3 @@ void clRBShootingStar::Draw() {
         }
     }
 }
-

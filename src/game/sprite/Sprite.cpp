@@ -636,7 +636,6 @@ int g_liveSpriteCount;            /* .sbss live-sprite counter */
 int g_sprSlotCount;
 int g_spriteAnimDataRefCount;
 
-/* Linked as Sprite_Destroy. */
 extern "C++" Sprite::~Sprite() {
     void *handle;
     handle = data;
@@ -648,7 +647,6 @@ extern "C++" Sprite::~Sprite() {
     g_liveSpriteCount = g_liveSpriteCount - 1;
 }
 
-/* Linked as Sprite_CreateWithParams. */
 extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha) {
     name = 0;
     data = 0;
@@ -665,7 +663,6 @@ extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, 
     g_liveSpriteCount++;
 }
 
-/* Linked as SpriteAnim_Create. */
 extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
     name = 0;
     data = 0;
@@ -682,7 +679,6 @@ extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
     g_liveSpriteCount++;
 }
 
-/* Linked as Sprite_InitWithAnim. */
 extern "C++" Sprite::Sprite(int anim, unsigned char preload, short *params) {
     name = 0;
     data = 0;
@@ -827,14 +823,16 @@ static inline void SetSlotBlend(int id) {
     g_sprSlotState.rc.blendDst = 5;
 }
 
-void SprSlot_Create(int id, int layer, short a, short b, short c) {
+/* addR, addG, addB: any above 0 makes the slot additive (RESCTRL_TEV_ADD);
+ * the values themselves are not kept. */
+void SprSlot_Create(int id, int layer, short addR, short addG, short addB) {
     ResCtrl *rc;
     if (g_sprSlotCount < 199) {
         g_sprSlotState.id = id;
         rc = &g_sprSlotState.rc;
         rc->Clear();
         rc->resId = id;
-        if (a > 0 || b > 0 || c > 0) {
+        if (addR > 0 || addG > 0 || addB > 0) {
             g_sprSlotState.rc.mode = RESCTRL_TEV_ADD;
         }
         SetSlotBlend(id);

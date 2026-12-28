@@ -86,14 +86,19 @@ clCSPartsYNWindow::clCSPartsYNWindow(int cursor) {
         slots[i].oy = 0.0f;
         slots[i].scx = 0.0f;
         slots[i].scy = 0.0f;
-        if (i == cur) slots[i].sel = 15.0f;
-        else slots[i].sel = 0.0f;
+        if (i == cur) {
+            slots[i].sel = 15.0f;
+        } else {
+            slots[i].sel = 0.0f;
+        }
         slots[i].t = -1.0f;
     }
 }
 
 clCSPartsYNWindow::~clCSPartsYNWindow() {
-    if (cd != 0) cd->Finish();
+    if (cd != 0) {
+        cd->Finish();
+    }
     delete prompts;
     delete arrow;
 }
@@ -145,27 +150,34 @@ int clCSPartsYNWindow::GetCursor() {
     return this->cur;
 }
 
-void clCSPartsYNWindow::DrawSprite(int idx, int id, int flags, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) {
+void clCSPartsYNWindow::DrawSprite(int idx, int id, int flags, float x, float y, float sx, float sy, float c0,
+                                   float c1, float c2, float c3) {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox, y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx, sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green, c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, id, flags);
+    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox,
+                            y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx,
+                            sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green,
+                            c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, id, flags);
 }
 
-void clCSPartsYNWindow::DrawText(int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...) {
+void clCSPartsYNWindow::DrawText(int idx, const char *fmt, float x, float y, float sx, float sy, float c0,
+                                 float c1, float c2, float c3, ...) {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    char buf[256] = {0};
+    char buf[256] = { 0 };
     va_list ap;
     va_start(ap, c3);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    Draw2D_TextF1ScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox, y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx, sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green, c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, buf);
+    Draw2D_TextF1ScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox,
+                            y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx,
+                            sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green,
+                            c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, buf);
 }
 
-void clCSPartsYNWindow::Update()
-{
+void clCSPartsYNWindow::Update() {
     if (this->mode == YNWIN_DONE) {
         return;
     }
@@ -386,14 +398,14 @@ void clCSPartsYNWindow::Update()
     }
 }
 
-void clCSPartsYNWindow::Draw()
-{
+void clCSPartsYNWindow::Draw() {
     if (this->mode == YNWIN_DONE) {
         return;
     }
     for (int i = 0; i < 2; i++) {
         XfSlot *s = &this->slots[i];
-        Draw2D_SpriteScaledRGBA(this->obj, s->ox, s->oy, s->scx, s->scy, s->red, s->green, s->blue, s->alpha, 0x8cc, 0);
+        Draw2D_SpriteScaledRGBA(this->obj, s->ox, s->oy, s->scx, s->scy, s->red, s->green, s->blue, s->alpha,
+                                0x8cc, 0);
         float t = s->t;
         if (t >= 0.0f) {
             float sx, sy;
@@ -426,12 +438,19 @@ void clCSPartsYNWindow::Draw()
             } else {
                 alpha = 0.06666667f * (50.0f - t);
             }
-            Draw2D_SpriteScaledRGBA(this->obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx, s->scy * sy, s->red, s->green, s->blue, s->alpha * alpha, 0x730, 1);
+            Draw2D_SpriteScaledRGBA(this->obj, s->ox - 9.0f * s->scx, 11.0f * s->scy + s->oy, s->scx * sx,
+                                    s->scy * sy, s->red, s->green, s->blue, s->alpha * alpha, 0x730, 1);
         }
     }
     this->DrawExtra();
-    Draw2D_SpriteScaledRGBA(this->obj, this->slots[0].ox - 12.0f * this->slots[0].scx, this->slots[0].oy - 88.0f * this->slots[0].scy, this->slots[0].scx, this->slots[0].scy, this->slots[0].red, this->slots[0].green, this->slots[0].blue, this->slots[0].alpha, 0x8ca, 0);
-    Draw2D_SpriteScaledRGBA(this->obj, this->slots[1].ox - 12.0f * this->slots[1].scx, this->slots[1].oy - 88.0f * this->slots[1].scy, this->slots[1].scx, this->slots[1].scy, this->slots[1].red, this->slots[1].green, this->slots[1].blue, this->slots[1].alpha, 0x8cb, 0);
+    Draw2D_SpriteScaledRGBA(this->obj, this->slots[0].ox - 12.0f * this->slots[0].scx,
+                            this->slots[0].oy - 88.0f * this->slots[0].scy, this->slots[0].scx,
+                            this->slots[0].scy, this->slots[0].red, this->slots[0].green, this->slots[0].blue,
+                            this->slots[0].alpha, 0x8ca, 0);
+    Draw2D_SpriteScaledRGBA(this->obj, this->slots[1].ox - 12.0f * this->slots[1].scx,
+                            this->slots[1].oy - 88.0f * this->slots[1].scy, this->slots[1].scx,
+                            this->slots[1].scy, this->slots[1].red, this->slots[1].green, this->slots[1].blue,
+                            this->slots[1].alpha, 0x8cb, 0);
     if (this->cd && this->cd->CanUpdate()) {
         clMnTimeSprTask_SetTimer(this->cd, this->timer);
         this->cd->Update();
@@ -441,8 +460,7 @@ void clCSPartsYNWindow::Draw()
     this->arrow->Draw();
 }
 
-void clCSPartsYNWindow::Render()
-{
+void clCSPartsYNWindow::Render() {
     this->prompts->Draw();
     if (this->cd) {
         if (this->cd->CanDraw()) {
@@ -451,8 +469,7 @@ void clCSPartsYNWindow::Render()
     }
 }
 
-bool clCSPartsYNWindow::IsReady()
-{
+bool clCSPartsYNWindow::IsReady() {
     if (!CountDown(this)) {
         return 1;
     }

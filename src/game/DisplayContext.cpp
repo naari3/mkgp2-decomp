@@ -1,5 +1,3 @@
-/* Compiled as C++ (the debug text console is a class); the drawing
- * functions keep C names. */
 extern "C" {
 #include "game/DisplayContext.h"
 #include <game/DebugTextPrivate.h>

@@ -8,14 +8,14 @@
 
 inline CardBuy::CardBuy(unsigned char rw)
     : coins(CreditMgr_GetCoinCount(0, -1)), state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()),
-      panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(3)), errTex(""), errCode(0) {
+      panel(new ChoicePanel(0, 0, 5)), credit(new CoinCounter(CREDIT_SLOT_CARD_RENEW)), errTex(""), errCode(0) {
     skip = 0;
     rewrite = rw;
     kicked = 0;
     msg->showBg = 1;
     CreditMgr_SetActiveSlot(CREDIT_SLOT_CARD_RENEW);
     FlowCoinDisplay_Show(-1);
-    FlowCoinDisplay_Show(3);
+    FlowCoinDisplay_Show(CREDIT_SLOT_CARD_RENEW);
     if (CardRwOff_Get()) {
         msg->autoClose = 1;
         msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
@@ -39,7 +39,7 @@ inline void CardBuy::TickChoice() {
     int dir = GetInput()->dir;
     bool press = GetInput()->held == 1;
     if (press == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (this->credit->done == 1) {
         ChoicePanel_Update(this->panel.p, dir, press);

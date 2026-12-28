@@ -372,9 +372,27 @@ struct clMoveTex : clMapEffectParts {
 
 inline ZoneVolume *NewKPZone() {
     static const ZoneSrc sKPZones[3] = {
-        {{{-1420.0f, 0.0f, -2800.0f}, {-1420.0f, 0.0f, -1164.0f}, {-157.0f, 0.0f, -1164.0f}, {-157.0f, 0.0f, -2800.0f}}, 0, 0.0f, 0.0f},
-        {{{607.0f, 0.0f, -3150.0f}, {607.0f, 0.0f, -1981.0f}, {1094.0f, 0.0f, -1981.0f}, {1094.0f, 0.0f, -3150.0f}}, 0, 0.0f, 0.0f},
-        {{{201.0f, 0.0f, 290.0f}, {201.0f, 0.0f, 555.0f}, {1235.0f, 0.0f, 555.0f}, {1235.0f, 0.0f, 290.0f}}, 0, 0.0f, 0.0f},
+        { { { -1420.0f, 0.0f, -2800.0f },
+            { -1420.0f, 0.0f, -1164.0f },
+            { -157.0f, 0.0f, -1164.0f },
+            { -157.0f, 0.0f, -2800.0f } },
+          0,
+          0.0f,
+          0.0f },
+        { { { 607.0f, 0.0f, -3150.0f },
+            { 607.0f, 0.0f, -1981.0f },
+            { 1094.0f, 0.0f, -1981.0f },
+            { 1094.0f, 0.0f, -3150.0f } },
+          0,
+          0.0f,
+          0.0f },
+        { { { 201.0f, 0.0f, 290.0f },
+            { 201.0f, 0.0f, 555.0f },
+            { 1235.0f, 0.0f, 555.0f },
+            { 1235.0f, 0.0f, 290.0f } },
+          0,
+          0.0f,
+          0.0f },
     };
     return new ZoneVolume(sKPZones, 3);
 }
@@ -617,7 +635,8 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int zones) {
             parts->Add(2, 2, new clDKOstrich());
             parts->Add(4, 2, new clDKBirdB());
         } else {
-            parts->Add(0x100, 0, new clDKFallSound(root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint")));
+            parts->Add(0x100, 0,
+                       new clDKFallSound(root->ResolveJointByName("DK_jungle_Ef_M2_02_kiri_joint")));
             parts->Add(0, 0, new clReverbCtrl(sReverbDKLong, 4));
         }
         parts->Add(0x10, 2, new clWater());
@@ -682,10 +701,14 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int zones) {
     if (parts) {
         switch (g_courseVariantIdx) {
         case 0:
-            parts->Add(4, 4, new clLensFlare("halation.dat", root->ResolveJointByName("MR_highway_sun_joint"), 1.0f, 1.0f));
+            parts->Add(4, 4,
+                       new clLensFlare("halation.dat", root->ResolveJointByName("MR_highway_sun_joint"), 1.0f,
+                                       1.0f));
             break;
         case 1:
-            parts->Add(4, 4, new clLensFlare("halation_tw.dat", root->ResolveJointByName("MR_highway_sun_joint"), 1.0f, 1.0f));
+            parts->Add(4, 4,
+                       new clLensFlare("halation_tw.dat", root->ResolveJointByName("MR_highway_sun_joint"),
+                                       1.0f, 1.0f));
             break;
         case 2:
             parts->Add(0x40, 2, new clMRLightHouse());
@@ -1228,8 +1251,7 @@ inline void clMapEffectKPC::Update() {
     }
 }
 
-inline void clMapEffectKPC::Draw(int mask) {
-}
+inline void clMapEffectKPC::Draw(int mask) {}
 
 inline clMapEffectPCC::~clMapEffectPCC() {
     if (SoundMgr_IsActive(0x32)) {
@@ -1248,8 +1270,7 @@ inline void clMapEffectPCC::Update() {
     }
 }
 
-inline void clMapEffectPCC::Draw(int mask) {
-}
+inline void clMapEffectPCC::Draw(int mask) {}
 
 inline clMapEffectDKC::~clMapEffectDKC() {
     SceneFog_Release();
@@ -1328,5 +1349,4 @@ extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int zones) {
     return 0;
 }
 
-inline void clMapEffectDKC::Draw(int mask) {
-}
+inline void clMapEffectDKC::Draw(int mask) {}

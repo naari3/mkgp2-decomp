@@ -73,18 +73,44 @@ RaceSound::RaceSound(unsigned char kind) {
     this->kind = kind;
     volume = ClSound_CardVolumeLevel(-1);
     switch (g_cupId) {
-    case CUP_MR: bgm = kBgmIdList_Cup1; break;
-    case CUP_DK: bgm = kBgmIdList_Cup2; break;
-    case CUP_WC: bgm = kBgmIdList_Cup3; break;
-    case CUP_PC: bgm = kBgmIdList_Cup4; break;
-    case CUP_KP: bgm = kBgmIdList_Cup5; break;
-    case CUP_RB: bgm = kBgmIdList_Cup6; break;
-    case CUP_YI: bgm = kBgmIdList_Cup7; break;
-    case CUP_DN: bgm = kBgmIdList_Cup8; break;
-    case CUP_MR_CHALLENGE: case CUP_DK_CHALLENGE: case CUP_WC_CHALLENGE: case CUP_PC_CHALLENGE: case CUP_KP_CHALLENGE: case CUP_RB_CHALLENGE: case CUP_YI_CHALLENGE: case CUP_DN_CHALLENGE:
-        bgm = kBgmIdList_CupsExtra; break;
+    case CUP_MR:
+        bgm = kBgmIdList_Cup1;
+        break;
+    case CUP_DK:
+        bgm = kBgmIdList_Cup2;
+        break;
+    case CUP_WC:
+        bgm = kBgmIdList_Cup3;
+        break;
+    case CUP_PC:
+        bgm = kBgmIdList_Cup4;
+        break;
+    case CUP_KP:
+        bgm = kBgmIdList_Cup5;
+        break;
+    case CUP_RB:
+        bgm = kBgmIdList_Cup6;
+        break;
+    case CUP_YI:
+        bgm = kBgmIdList_Cup7;
+        break;
+    case CUP_DN:
+        bgm = kBgmIdList_Cup8;
+        break;
+    case CUP_MR_CHALLENGE:
+    case CUP_DK_CHALLENGE:
+    case CUP_WC_CHALLENGE:
+    case CUP_PC_CHALLENGE:
+    case CUP_KP_CHALLENGE:
+    case CUP_RB_CHALLENGE:
+    case CUP_YI_CHALLENGE:
+    case CUP_DN_CHALLENGE:
+        bgm = kBgmIdList_CupsExtra;
+        break;
     }
-    if (bgm == 0) bgm = kBgmIdList_DefaultFallback;
+    if (bgm == 0) {
+        bgm = kBgmIdList_DefaultFallback;
+    }
     mode = RSBGM_NONE;
     phase = 0;
     loopA8On = 0;
@@ -291,7 +317,8 @@ unsigned char SoundMgr_SetPitch(unsigned int id, unsigned short pitch) {
     return ClSound_SetPitch(id, pitch);
 }
 
-unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround) {
+unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsigned char *volume,
+                                    unsigned char *pan, unsigned char *surround) {
     if (g_raceSound == 0) {
         return 0;
     }
@@ -299,7 +326,9 @@ unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsign
 }
 
 void RaceSound::Command(unsigned int cmd, int on) {
-    if (this->bgm == 0) return;
+    if (this->bgm == 0) {
+        return;
+    }
     switch (cmd) {
     case RSCMD_START_RACE:
         this->mode = RSBGM_START;
@@ -330,188 +359,281 @@ void RaceSound::Command(unsigned int cmd, int on) {
         if (on != 0) {
             SoundMgr_PlaySE(0x47);
         } else {
-            if (g_raceSound != 0) ClSound_Stop(0x47);
+            if (g_raceSound != 0) {
+                ClSound_Stop(0x47);
+            }
         }
         break;
     case RSCMD_DUCK_LOOP_A8:
-        if (on != 0) this->loopA8On = 1;
-        else this->loopA8On = 0;
+        if (on != 0) {
+            this->loopA8On = 1;
+        } else {
+            this->loopA8On = 0;
+        }
         break;
     case RSCMD_DUCK_LOOP_CA:
-        if (on != 0) this->loopCAOn = 1;
-        else this->loopCAOn = 0;
+        if (on != 0) {
+            this->loopCAOn = 1;
+        } else {
+            this->loopCAOn = 0;
+        }
         break;
     case RSCMD_DUCK_LOOP_BF:
         if (on != 0) {
             this->level++;
         } else {
             this->level--;
-            if (this->level < 0) this->level = 0;
+            if (this->level < 0) {
+                this->level = 0;
+            }
         }
         break;
     }
 }
 
 static inline void KartPosition(KartDriver *k, Vec *p) {
-    p->x=k->GetKartRootMtx()[0][3];
-    p->y=k->GetKartRootMtx()[1][3];
-    p->z=k->GetKartRootMtx()[2][3];
+    p->x = k->GetKartRootMtx()[0][3];
+    p->y = k->GetKartRootMtx()[1][3];
+    p->z = k->GetKartRootMtx()[2][3];
 }
 void RaceSound::Update() {
     if (g_weatherFirstUpdatePending) {
         int i;
-        g_weatherFirstUpdatePending=0;
-        for (i=0;i<8;++i) {
-            KartDriver *k=RaceSlot_GetDriverPtr(i);
+        g_weatherFirstUpdatePending = 0;
+        for (i = 0; i < 8; ++i) {
+            KartDriver *k = RaceSlot_GetDriverPtr(i);
             if (k) {
-                if (k->localPlayer) this->player=i;
+                if (k->localPlayer) {
+                    this->player = i;
+                }
                 PSMTXCopy(k->GetKartRootMtx(), this->matrix[i]);
             }
         }
     } else {
-        float old=this->duck;
+        float old = this->duck;
         if (!this->muted) {
             if (this->player >= 0) {
                 Vec p, q, delta;
                 int i;
-                int nearest=-1;
+                int nearest = -1;
                 float dist;
-                KartDriver *k=RaceSlot_GetDriverPtr(this->player);
-                KartPosition(k,&p);
-                for (i=0;i<8;++i) {
+                KartDriver *k = RaceSlot_GetDriverPtr(this->player);
+                KartPosition(k, &p);
+                for (i = 0; i < 8; ++i) {
                     if (i != this->player) {
-                        k=RaceSlot_GetDriverPtr(i);
+                        k = RaceSlot_GetDriverPtr(i);
                         if (k) {
                             float d;
-                            KartPosition(k,&q);
-                            PSVECSubtract(&q,&p,&delta);
-                            d=PSVECSquareMag(&delta);
-                            if (nearest < 0) { dist=d; nearest=i; }
-                            else if (d<dist) { nearest=i; dist=d; }
+                            KartPosition(k, &q);
+                            PSVECSubtract(&q, &p, &delta);
+                            d = PSVECSquareMag(&delta);
+                            if (nearest < 0) {
+                                dist = d;
+                                nearest = i;
+                            } else if (d < dist) {
+                                nearest = i;
+                                dist = d;
+                            }
                         }
                     }
                 }
                 if (nearest >= 0) {
                     unsigned short pitch;
                     float speed;
-                    k=RaceSlot_GetDriverPtr(nearest);
-                    KartPosition(k,&p);
-                    q.x=this->matrix[nearest][0][3];
-                    q.y=this->matrix[nearest][1][3];
-                    q.z=this->matrix[nearest][2][3];
-                    PSVECSubtract(&p,&q,&delta);
-                    speed=Saturate_Double(PSVECMag(&delta)/18.0f,0.0f,1.0f);
-                    pitch=(int)(8191.0f*speed)+0x2000;
-                    if (!SoundMgr_IsActive(0x40000050)) { SoundMgr_PlaySE(0x40000050); SoundMgr_SetVolumeScale(0x40000050,0.8f); }
-                    SoundMgr_SetPitch(0x40000050,pitch);
-                    SoundMgr_SetPos(0x40000050,&p);
+                    k = RaceSlot_GetDriverPtr(nearest);
+                    KartPosition(k, &p);
+                    q.x = this->matrix[nearest][0][3];
+                    q.y = this->matrix[nearest][1][3];
+                    q.z = this->matrix[nearest][2][3];
+                    PSVECSubtract(&p, &q, &delta);
+                    speed = Saturate_Double(PSVECMag(&delta) / 18.0f, 0.0f, 1.0f);
+                    pitch = (int)(8191.0f * speed) + 0x2000;
+                    if (!SoundMgr_IsActive(0x40000050)) {
+                        SoundMgr_PlaySE(0x40000050);
+                        SoundMgr_SetVolumeScale(0x40000050, 0.8f);
+                    }
+                    SoundMgr_SetPitch(0x40000050, pitch);
+                    SoundMgr_SetPos(0x40000050, &p);
                     if (speed < 0.2f) {
-                        if (SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
+                        if (SoundMgr_IsActive(0x40000051)) {
+                            SoundMgr_Stop(0x40000051);
+                        }
                     } else {
-                        q.x=this->matrix[nearest][0][2];
-                        q.y=this->matrix[nearest][1][2];
-                        q.z=this->matrix[nearest][2][2];
-                        PSVECNormalize(&q,&q);
-                        PSVECNormalize(&delta,&delta);
-                        if (PSVECDotProduct(&q,&delta) < 0.98f) {
-                            if (!SoundMgr_IsActive(0x40000051)) { SoundMgr_PlaySE(0x40000051); SoundMgr_SetVolumeScale(0x40000051,0.8f); }
-                            SoundMgr_SetPos(0x40000051,&p);
-                        } else if (SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
+                        q.x = this->matrix[nearest][0][2];
+                        q.y = this->matrix[nearest][1][2];
+                        q.z = this->matrix[nearest][2][2];
+                        PSVECNormalize(&q, &q);
+                        PSVECNormalize(&delta, &delta);
+                        if (PSVECDotProduct(&q, &delta) < 0.98f) {
+                            if (!SoundMgr_IsActive(0x40000051)) {
+                                SoundMgr_PlaySE(0x40000051);
+                                SoundMgr_SetVolumeScale(0x40000051, 0.8f);
+                            }
+                            SoundMgr_SetPos(0x40000051, &p);
+                        } else if (SoundMgr_IsActive(0x40000051)) {
+                            SoundMgr_Stop(0x40000051);
+                        }
                     }
                 }
-                for (i=0;i<8;++i) {
-                    k=RaceSlot_GetDriverPtr(i);
-                    if (k) PSMTXCopy(k->GetKartRootMtx(), this->matrix[i]);
+                for (i = 0; i < 8; ++i) {
+                    k = RaceSlot_GetDriverPtr(i);
+                    if (k) {
+                        PSMTXCopy(k->GetKartRootMtx(), this->matrix[i]);
+                    }
                 }
             }
             if (this->loopA8On) {
                 this->loopA8Fade += 0.02f;
-                if (this->loopA8Fade > 1.0f) this->loopA8Fade=1.0f;
-                if (!SoundMgr_IsActive(0xa8)) SoundMgr_PlaySE(0xa8);
-                SoundMgr_SetVolume(0xa8,127.0f*this->loopA8Fade);
+                if (this->loopA8Fade > 1.0f) {
+                    this->loopA8Fade = 1.0f;
+                }
+                if (!SoundMgr_IsActive(0xa8)) {
+                    SoundMgr_PlaySE(0xa8);
+                }
+                SoundMgr_SetVolume(0xa8, 127.0f * this->loopA8Fade);
             } else {
                 this->loopA8Fade -= 0.02f;
-                if (this->loopA8Fade < 0.0f) this->loopA8Fade=0.0f;
+                if (this->loopA8Fade < 0.0f) {
+                    this->loopA8Fade = 0.0f;
+                }
                 if (SoundMgr_IsActive(0xa8)) {
-                    SoundMgr_SetVolume(0xa8,127.0f*this->loopA8Fade);
-                    if (0.0f == this->loopA8Fade) SoundMgr_Stop(0xa8);
+                    SoundMgr_SetVolume(0xa8, 127.0f * this->loopA8Fade);
+                    if (0.0f == this->loopA8Fade) {
+                        SoundMgr_Stop(0xa8);
+                    }
                 }
             }
             if (this->loopCAOn) {
                 this->loopCAFade += 0.02f;
-                if (this->loopCAFade > 1.0f) this->loopCAFade=1.0f;
-                if (!SoundMgr_IsActive(0xca)) SoundMgr_PlaySE(0xca);
+                if (this->loopCAFade > 1.0f) {
+                    this->loopCAFade = 1.0f;
+                }
+                if (!SoundMgr_IsActive(0xca)) {
+                    SoundMgr_PlaySE(0xca);
+                }
             } else {
                 this->loopCAFade -= 0.02f;
-                if (this->loopCAFade < 0.0f) this->loopCAFade=0.0f;
-                if (SoundMgr_IsActive(0xca)) SoundMgr_Stop(0xca);
+                if (this->loopCAFade < 0.0f) {
+                    this->loopCAFade = 0.0f;
+                }
+                if (SoundMgr_IsActive(0xca)) {
+                    SoundMgr_Stop(0xca);
+                }
             }
             if (this->level > 0) {
-                if (!SoundMgr_IsActive(0xbf)) SoundMgr_PlaySE(0xbf);
+                if (!SoundMgr_IsActive(0xbf)) {
+                    SoundMgr_PlaySE(0xbf);
+                }
                 this->loopBFFade += 0.02f;
-                if (this->loopBFFade > 1.0f) this->loopBFFade=1.0f;
+                if (this->loopBFFade > 1.0f) {
+                    this->loopBFFade = 1.0f;
+                }
             } else {
                 this->loopBFFade -= 0.02f;
                 if (this->loopBFFade < 0.0f) {
-                    this->loopBFFade=0.0f;
-                    if (SoundMgr_IsActive(0xbf)) SoundMgr_Stop(0xbf);
+                    this->loopBFFade = 0.0f;
+                    if (SoundMgr_IsActive(0xbf)) {
+                        SoundMgr_Stop(0xbf);
+                    }
                 }
             }
-            if (SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,127.0f*this->loopBFFade);
-            this->duck = 1.0f - Saturate_Double(this->loopBFFade+(this->loopA8Fade+this->loopCAFade),0.0f,1.0f);
+            if (SoundMgr_IsActive(0xbf)) {
+                SoundMgr_SetVolume(0xbf, 127.0f * this->loopBFFade);
+            }
+            this->duck =
+                1.0f - Saturate_Double(this->loopBFFade + (this->loopA8Fade + this->loopCAFade), 0.0f, 1.0f);
         }
         if (old != this->duck) {
-            if (clStream_IsPlaying(this->bgm[0])) clStream_setVolume(this->bgm[0],(float)this->volume*this->duck);
-            if (clStream_IsPlaying(this->bgm[1])) clStream_setVolume(this->bgm[1],(float)this->volume*this->duck);
+            if (clStream_IsPlaying(this->bgm[0])) {
+                clStream_setVolume(this->bgm[0], (float)this->volume * this->duck);
+            }
+            if (clStream_IsPlaying(this->bgm[1])) {
+                clStream_setVolume(this->bgm[1], (float)this->volume * this->duck);
+            }
         }
     }
     if (this->bgm && this->mode) {
         switch (this->mode) {
         case RSBGM_STOP:
-            if (clStream_IsPlaying(this->bgm[0])) clStream_stop(this->bgm[0]);
-            if (clStream_IsPlaying(this->bgm[1])) clStream_stop(this->bgm[1]);
-            this->mode=RSBGM_NONE; this->phase=0;
+            if (clStream_IsPlaying(this->bgm[0])) {
+                clStream_stop(this->bgm[0]);
+            }
+            if (clStream_IsPlaying(this->bgm[1])) {
+                clStream_stop(this->bgm[1]);
+            }
+            this->mode = RSBGM_NONE;
+            this->phase = 0;
             break;
         case RSBGM_START:
-            if (clStream_IsPlaying(this->bgm[0])) clStream_stop(this->bgm[0]);
+            if (clStream_IsPlaying(this->bgm[0])) {
+                clStream_stop(this->bgm[0]);
+            }
             if (this->kind) {
-                if (ClSound_PlayBgmStream(this->bgm[0],0)) {
-                    clStream_setVolume(this->bgm[0],(float)this->volume*this->duck);
-                    this->mode=RSBGM_NONE; this->phase=0;
+                if (ClSound_PlayBgmStream(this->bgm[0], 0)) {
+                    clStream_setVolume(this->bgm[0], (float)this->volume * this->duck);
+                    this->mode = RSBGM_NONE;
+                    this->phase = 0;
                 }
-            } else { this->mode=RSBGM_NONE; this->phase=0; }
+            } else {
+                this->mode = RSBGM_NONE;
+                this->phase = 0;
+            }
             break;
         case RSBGM_LAP:
-            if ((unsigned char)SoundMgr_Play(0x49)) { this->mode=RSBGM_NONE; this->phase=0; }
+            if ((unsigned char)SoundMgr_Play(0x49)) {
+                this->mode = RSBGM_NONE;
+                this->phase = 0;
+            }
             break;
         case RSBGM_FINAL_LAP:
             switch (this->phase) {
             case 0:
                 if (this->kind) {
-                    if (ClSound_PlayBgmStream(this->bgm[1],0)) {
-                        clStream_setVolume(this->bgm[1],(float)this->volume*this->duck);
+                    if (ClSound_PlayBgmStream(this->bgm[1], 0)) {
+                        clStream_setVolume(this->bgm[1], (float)this->volume * this->duck);
                         this->phase++;
                     }
-                } else this->phase++;
+                } else {
+                    this->phase++;
+                }
                 break;
             case 1:
-                if (clStream_IsPlaying(this->bgm[0])) clStream_fade(this->bgm[0],1);
-                this->mode=RSBGM_NONE; this->phase=0;
+                if (clStream_IsPlaying(this->bgm[0])) {
+                    clStream_fade(this->bgm[0], 1);
+                }
+                this->mode = RSBGM_NONE;
+                this->phase = 0;
                 break;
             }
             break;
-        case RSBGM_FINISH: case RSBGM_FINISH_ON:
+        case RSBGM_FINISH:
+        case RSBGM_FINISH_ON:
             switch (this->phase) {
             case 0:
-                if (this->mode==RSBGM_FINISH_ON) { if ((unsigned char)SoundMgr_Play(0x1c)) this->phase++; }
-                else { if ((unsigned char)SoundMgr_Play(0x1e)) this->phase++; }
-                this->muted=1;
-                ClSound_FadeOutGroup(4,2); ClSound_FadeOutGroup(5,2); ClSound_FadeOutGroup(6,2); ClSound_FadeOutGroup(7,2);
+                if (this->mode == RSBGM_FINISH_ON) {
+                    if ((unsigned char)SoundMgr_Play(0x1c)) {
+                        this->phase++;
+                    }
+                } else {
+                    if ((unsigned char)SoundMgr_Play(0x1e)) {
+                        this->phase++;
+                    }
+                }
+                this->muted = 1;
+                ClSound_FadeOutGroup(4, 2);
+                ClSound_FadeOutGroup(5, 2);
+                ClSound_FadeOutGroup(6, 2);
+                ClSound_FadeOutGroup(7, 2);
                 break;
             case 1:
-                if (clStream_IsPlaying(this->bgm[0])) clStream_fade(this->bgm[0],1);
-                if (clStream_IsPlaying(this->bgm[1])) clStream_fade(this->bgm[1],1);
-                this->mode=RSBGM_NONE; this->phase=0;
+                if (clStream_IsPlaying(this->bgm[0])) {
+                    clStream_fade(this->bgm[0], 1);
+                }
+                if (clStream_IsPlaying(this->bgm[1])) {
+                    clStream_fade(this->bgm[1], 1);
+                }
+                this->mode = RSBGM_NONE;
+                this->phase = 0;
                 break;
             }
             break;

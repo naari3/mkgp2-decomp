@@ -202,19 +202,19 @@ clFlowRound::clFlowRound() {
     PreloadResource(s_roundRes[cup][1].a + 9);
     PreloadResource(kCupPanelResIds[cup][0]);
     PreloadResource(kCupPanelResIds[cup][0] + 9);
-    PreloadResource(0x194C);
-    PreloadResource(0x195E);
-    PreloadResource(0x196F);
-    PreloadResource(0x197C);
-    PreloadResource(0x1DEC);
-    PreloadResource(0x195B);
-    PreloadResource(0x196D);
-    PreloadResource(0x1863);
-    PreloadResource(0x18BA);
-    PreloadResource(0x1843);
-    PreloadResource(0x189A);
-    PreloadResource(0x196E);
-    PreloadResource(0x197B);
+    PreloadResource(RES_ROUND_1);
+    PreloadResource(RES_ROUND_1_GLOW);
+    PreloadResource(RES_ROUND_BANNER_YOSHI);
+    PreloadResource(RES_ROUND_BANNER_GLOW);
+    PreloadResource(RES_RING_GLOW);
+    PreloadResource(RES_ROUND_BAR_CYAN);
+    PreloadResource(RES_ROUND_BAR_GLOW);
+    PreloadResource(RES_JOU_PEDALS_0);
+    PreloadResource(RES_JOU_PEDALS_GLOW);
+    PreloadResource(RES_JOU_DIGIT_0 + 1);
+    PreloadResource(RES_JOU_DIGIT_1_GLOW);
+    PreloadResource(RES_ROUND_PANEL);
+    PreloadResource(RES_ROUND_PANEL_GLOW);
     first = 1;
     this->mode = g_roundIndex >= 4;
     this->unlocked = 0;
@@ -275,14 +275,14 @@ clFlowRound::clFlowRound() {
         this->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }
     this->guide = new Sprite(0x1DD, 0, -666.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-    this->guide->SetAnimParam(0x1AD4, 0x1AE4);
+    this->guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
     if (this->mode == clFlowRound::ROUNDS_URA) {
-        PreloadResource(0x15F4);
-        PreloadResource(0x15FE);
+        PreloadResource(RES_CARDINFO_URA_STAR);
+        PreloadResource(RES_CARDINFO_URA_STAR_GLOW);
         spr = this->guide;
         spr->x = -640.0f;
         spr->y = 45.0f;
-        this->modePanel.resId = 0x15F4;
+        this->modePanel.resId = RES_CARDINFO_URA_STAR;
         this->modePanel.flag = 1;
         this->modePanel.x = -612.0f;
         this->modePanel.y = 45.0f;
@@ -474,7 +474,7 @@ int clFlowRound::Update() {
         }
         if (this->phaseTimer == 45) {
             this->guide->SetupAnim(0xC7, 1, 0);
-            this->guide->SetAnimParam(0x1AD4, 0x1AE4);
+            this->guide->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_ROUND_SELECT);
             this->SetTileState(this->round, TILE_LEAVE);
             FlowCaption_Exit();
             if (this->title != 0 && this->titleState == 1) {
@@ -708,16 +708,16 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
     }
     switch (slot->variant) {
     case 0:
-        slot->spr->SetAnimParam(0x1951, pos->id0);
-        slot->spr->SetAnimParam(0x19B0, res->b);
+        slot->spr->SetAnimParam(RES_ROUND_1_SELECTED, pos->id0);
+        slot->spr->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, res->b);
         break;
     case 1:
-        slot->spr->SetAnimParam(0x194C, pos->id1);
-        slot->spr->SetAnimParam(0x19B0, res->b);
+        slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
+        slot->spr->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, res->b);
         break;
     case 2:
-        slot->spr->SetAnimParam(0x194C, pos->id1);
-        slot->spr->SetAnimParam(0x19B0, res->b);
+        slot->spr->SetAnimParam(RES_ROUND_1, pos->id1);
+        slot->spr->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, res->b);
         break;
     }
     slot->spr->SetAnimParam(0x1A1E, res->a);

@@ -8,9 +8,7 @@
 
 struct Vec;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 extern CollisionGlobals g_collisionData;
 
@@ -19,8 +17,6 @@ unsigned char Terrain_GetGroundHeight(struct Vec *pos, float *outHeight, struct 
 unsigned char Terrain_GetGroundHeightWithPenetration(struct Vec *pos, float *outHeight, struct Vec *outNormal, unsigned int *outAttr, float penetration);
 unsigned char Terrain_RaycastWall(const struct Vec *from, const struct Vec *to, struct Vec *outPos, struct Vec *outNormal);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TERRAIN_H */

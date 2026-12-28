@@ -20,10 +20,10 @@ inline FlashFx::FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode], 1, 0)), r
     state = 0;
     alpha = 0.0f;
     speed = 0.0f;
-    body.p->alpha = 0.0f;
-    ring.p->alpha = 0.0f;
-    body.p->layer = 0;
-    ring.p->layer = 0;
+    body->alpha = 0.0f;
+    ring->alpha = 0.0f;
+    body->layer = 0;
+    ring->layer = 0;
 }
 
 #endif

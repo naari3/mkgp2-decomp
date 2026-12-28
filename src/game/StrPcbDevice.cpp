@@ -153,8 +153,8 @@ int Saturate_Int(int v, int lo, int hi);
 
 /*
  * StrPcb serial protocol ticks, 0x80036E7C..0x80037AB0:
- * StrPcb_StateTick, StrPcb_ParseResponse, StrPcb_InputTick,
- * StrPcb_OutputTick, StrPcb_TimerTick.
+ * StrPcb::StateTick, StrPcb::ParseResponse, StrPcb::InputTick,
+ * StrPcb::OutputTick, StrPcb::TimerTick.
  */
 void StrPcb::StateTick() {
     StrPcbChanStatus chanStatus;
@@ -296,7 +296,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
 }
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
- * keeps StrPcb_OutputTick from inlining this function, which the unit used to
+ * keeps StrPcb::OutputTick from inlining this function, which the unit used to
  * get from `#pragma auto_inline off`. */
 #define STRPCB_ASSERT(cond) ((void)0)
 
@@ -496,13 +496,13 @@ void StrPcb::ResetCommandsNeutral(u8 resetValues) {
 }
 
 /*
- * StrPcb_WaitForState1 @ 0x80037CC0 (0x148).
+ * StrPcb::WaitForState1 @ 0x80037CC0 (0x148).
  *
  * Built with GC/1.3: under 1.3.2 the pcb/timeout callee-saved registers
  * come out swapped. The error check compares the code bytes as int
  * (target cmpwi), so the TU keeps its own copy of the header inline.
  */
-/* Built with GC/1.3 (as StrPcb_WaitForState1): the error-code bytes are
+/* Built with GC/1.3 (as StrPcb::WaitForState1): the error-code bytes are
  * compared as int (target cmpwi), so the TU keeps its own inline. */
 int StrPcb::WaitForState1() {
     int timeout;

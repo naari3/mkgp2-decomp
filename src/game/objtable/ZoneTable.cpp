@@ -1,5 +1,7 @@
 /* 0x8019032C..0x80190768: the table of extra zone volumes that some courses
- * add (g_zoneTable). */
+ * add (g_zoneTable), built for the current cup and round. RankLog sets a
+ * zone's bit in g_hazardZonesTouched when a kart is inside it at less than
+ * half its top speed. */
 #include "game/MathInline.h"
 #include "game/GameIds.h"
 

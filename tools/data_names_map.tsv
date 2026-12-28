@@ -8265,3 +8265,11 @@ PlayerData_GrantItem_rodata_8039C718	cardPool
 clCSResultChallenge_rodata_80362778	challengeUnusedVec
 EffectFA_Ctor_rodata_8036D960	sSpeedCurves
 sUnusedDefs_803733D8	sUnusedDefs
+lbl_806DA080	g_defaultNameMario
+lbl_806DA088	g_defaultNameLuigi
+lbl_806DA090	g_defaultNameWario
+lbl_806DA098	g_defaultNamePeach
+lbl_806DA0A0	g_defaultNameKoopa
+lbl_806DA0A8	g_defaultNameDk
+lbl_806DA0B0	g_defaultNamePac
+lbl_806DA0B8	g_defaultNameRed

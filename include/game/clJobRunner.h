@@ -5,15 +5,11 @@
 
 #include "game/types/clJobRunner.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int Scene_Update(struct clJobRunner *scene);
 void Scene_Draw(struct clJobRunner *scene);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLJOBRUNNER_H */

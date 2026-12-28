@@ -23,7 +23,7 @@ struct CloudItemWork {
     /* 0x040 */ unsigned char pad_040[0xC];
     /* 0x04C */ struct DrawEffect *fx;  /* the cloud's effect */
     /* 0x050 */ unsigned char pad_050[0x2C];
-    /* 0x07C */ int approach;
+    /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x18];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;

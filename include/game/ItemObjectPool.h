@@ -4,16 +4,12 @@
 #include "game/types/ItemObjectManager.h"
 #include "game/types/size_t.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern ItemObjectManager g_itemObjectManager;
 extern int g_itemPoolCursor;
 #include "game/types/mem_fns.h"
 void SpriteSlot_Destroy(SpriteSlot *slot);
-#ifdef __cplusplus
 }
-#endif
 
 static inline ItemObject *ItemPool_Alloc(void)
 {

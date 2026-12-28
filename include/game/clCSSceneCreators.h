@@ -7,9 +7,7 @@
 
 struct clSceneInterface;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clSceneInterface *clCSSceneAccolade_Create(void);
 struct clSceneInterface *clCSSceneAttract_Create(void);
@@ -24,8 +22,6 @@ struct clSceneInterface *clCSScenePlayDemo_Create(int demo, int record);
 struct clSceneInterface *clCSSceneTest_Create(unsigned int id, unsigned int value);
 struct clSceneInterface *clRsContinueGP_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLCSSCENECREATORS_H */

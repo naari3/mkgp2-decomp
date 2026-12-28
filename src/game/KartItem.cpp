@@ -1645,7 +1645,7 @@ int KartDriver::SetUniformScale_4Wheels(float s) {
     return 1;
 }
 
-int KartDriver::TriggerSlotC3Action(float value) {
+int KartDriver::AddTireYaw(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
@@ -1844,7 +1844,7 @@ extern "C"{
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 }
-/* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
+/* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
 int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     float neutralFrame;
     if (!this->model || !this->driver) return 0;
@@ -2211,7 +2211,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
 }
 
 
-/* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
+/* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
 int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
     ScopedTimer timer(22);
     return ItemStateMachine(input, steering, spin);
@@ -2222,7 +2222,7 @@ int KartDriver::ItemStateMachine_Timed(int input, float steering, float spin) {
 extern "C" {
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 #include "game/BootDispatcher.h"
-int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h takes float (*)[3][4]; KartDriver::matrixSource and Object_BindMatrixSource here are float (*)[4] */
+int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int); /* game/RaceContext.h takes float (*)[3][4]; KartDriver::matrixSource and clNormal3D::BindMatrixSource here are float (*)[4] */
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
 }
@@ -2528,7 +2528,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     return 1;
 }
 
-/* ---- KartDriver_Dtor (0x80045950) ---- */
+/* ---- KartDriver::~KartDriver (0x80045950) ---- */
 /*
  * KartDriver destructor (0x80045950, 0x200). Releases the kart's scene
  * objects, effect slots and polymorphic helpers, unbinds the race slot and

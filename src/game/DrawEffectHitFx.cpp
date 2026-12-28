@@ -12,16 +12,9 @@ typedef struct { const char *joints[3]; } StarJoints;
 
 #include "game/DrawEffectPool.h"
 
-/* rear-wheel joint table {2, 3} */
-
-/* The item a flash tracks. */
 #include "game/types/ItemObject.h"
 #include "game/Item.h"
 #include "game/VfxSlot.h"
-
-extern void Effect_StarBurst_Update(DrawEffect *self);
-
-extern void Effect_SparkPlain_Update(DrawEffect *self);
 
 static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *group) {
     int index;
@@ -33,10 +26,7 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *grou
 
 void Effect_SparkPlain_Update(DrawEffect *effect);
 void Effect_StarBurst_Update(DrawEffect *effect);
-struct DrawEffect;
-extern "C" void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z);
 
-/* ---- Effect_Cluster16_Update (0x800C6074) ---- */
 /* A trail of sixteen sprites that follow one another. */
 
 void Effect_Cluster16_Update(DrawEffect *effect) {
@@ -119,8 +109,8 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
     }
 }
 
-/* Sets an effect's variant and its colour. */
-extern "C" void VfxEffect_InitVariantAndResetPos(DrawEffect *self, unsigned char variant, float x, float y, float z)
+/* Sets the trail's variant and colour (Item_KartPart, after spawning it). */
+extern "C" void Effect_Cluster16_SetVariantAndColor(DrawEffect *self, unsigned char variant, float x, float y, float z)
 {
     if (self != 0) {
         self->variant = variant;
@@ -128,10 +118,9 @@ extern "C" void VfxEffect_InitVariantAndResetPos(DrawEffect *self, unsigned char
     }
 }
 
-/* ---- DrawEffect_ApplyScaleAndIntensity (0x800C5FBC), VfxEffect_InitVariantAndResetPos (0x800C6040) ---- */
-
-/* Places an effect and sets its size and opacity; hidden at zero opacity. */
-extern "C" void DrawEffect_ApplyScaleAndIntensity(DrawEffect *effect, Vec position, float scale, float intensity) {
+/* Called by Item_KartPart each frame: places the trail and sets its size
+ * and opacity; hidden at zero opacity. */
+extern "C" void Effect_Cluster16_FollowItem(DrawEffect *effect, Vec position, float scale, float intensity) {
     if (effect != 0) {
         Vec3_Copy(&effect->pos, &position);
         effect->scale = scale;

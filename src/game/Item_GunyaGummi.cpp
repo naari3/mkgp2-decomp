@@ -207,7 +207,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         Item_React(self, ITEM_REACT_HIT_KART);
         return;
     case ITEMCOLL_DEFLECTED:
-        w->approach = 0;
+        w->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                         self->position, self->velocity);
         Item_FlyFreeFor(self, &w->timers[1], 5);
@@ -277,7 +277,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         return;
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-        sub->approach = 0;
+        sub->homing = 0;
         Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                         self->position, self->velocity);
         Item_FlyFreeFor(self, &sub->timers[1], 5);

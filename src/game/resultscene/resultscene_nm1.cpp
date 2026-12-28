@@ -33,24 +33,32 @@ clSceneInterface *clCSSceneGetTitle_Create(void) {
 }
 }
 
-void clCSSceneGetTitle::Destroy() { delete this; }
+void clCSSceneGetTitle::Destroy() {
+    delete this;
+}
 
 clCSSceneGetTitle::~clCSSceneGetTitle() {
-        if (sub) sub->Finish();
+    if (sub) {
+        sub->Finish();
     }
+}
 
 void clCSSceneGetTitle::Update() {
-        if (!started) started = 1;
-        sub->Update();
-        if (sub->state == clCSPartsGetTitle::STATE_DONE) done = 1;
+    if (!started) {
+        started = 1;
     }
+    sub->Update();
+    if (sub->state == clCSPartsGetTitle::STATE_DONE) {
+        done = 1;
+    }
+}
 
 void clCSSceneGetTitle::Draw() {
-        if (started) {
-            sub->Draw();
-            HSD_StateInvalidate(-1);
-        }
+    if (started) {
+        sub->Draw();
+        HSD_StateInvalidate(-1);
     }
+}
 
 clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     this->mode = mode;
@@ -68,9 +76,13 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     scale = -1.0f;
     alpha = 0.0f;
     detail = 0;
-    if (!g_playerData.title) hasTitle = 0;
+    if (!g_playerData.title) {
+        hasTitle = 0;
+    }
     clRankLog *tracker = RankLog_Get();
-    if (tracker) tracker->GetTitleResult(&title, &rank, &character);
+    if (tracker) {
+        tracker->GetTitleResult(&title, &rank, &character);
+    }
     InitRumbleController(1);
     PreloadResource(0x1ad9);
     PreloadResource(0x1ada);
@@ -99,8 +111,11 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
     texts[1]->color = 0xFFFFFF00;
     texts[1]->SetAlign(1);
     texts[1]->advance = -1.0f;
-    if (!isEnglishVersion()) texts[1]->SetPos(355.0f, 191.0f);
-    else texts[1]->SetPos(370.0f, 191.0f);
+    if (!isEnglishVersion()) {
+        texts[1]->SetPos(355.0f, 191.0f);
+    } else {
+        texts[1]->SetPos(370.0f, 191.0f);
+    }
     texts[1]->ApplyAlign();
     PreloadResource(0x152c);
     ResCtrl r;
@@ -117,8 +132,12 @@ clCSPartsGetTitle::clCSPartsGetTitle(int mode, int id) : clCTaskInterface(id) {
 
 clCSPartsGetTitle::~clCSPartsGetTitle() {
     int i;
-    if (prompt) delete prompt;
-    if (detail) delete detail;
+    if (prompt) {
+        delete prompt;
+    }
+    if (detail) {
+        delete detail;
+    }
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
             delete anims[i];
@@ -146,10 +165,14 @@ void clCSPartsGetTitle::Update() {
     InputState *in = MenuInput_Get();
     bool pressed = RSInput_Pressed(in);
     int i;
-    if (pressed == 1) SetRumbleMode(0, RUMBLE_FLASH, 1);
+    if (pressed == 1) {
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
+    }
     switch (state) {
     case STATE_OPEN:
-        if (0.0f == timer) prompt->SetFrontHandleActive(1);
+        if (0.0f == timer) {
+            prompt->SetFrontHandleActive(1);
+        }
         {
             float a = timer / 15.0f;
             anims[1]->sprite->alpha = a;
@@ -267,12 +290,19 @@ void clCSPartsGetTitle::Update() {
     }
     timer += 1.0f;
     for (i = 0; i < 3; i++) {
-        if (anims[i]) anims[i]->sprite->AdvanceAnim(0.0165f);
+        if (anims[i]) {
+            anims[i]->sprite->AdvanceAnim(0.0165f);
+        }
     }
-    if (prompt) prompt->Tick();
+    if (prompt) {
+        prompt->Tick();
+    }
     if (detail) {
-        if (state == STATE_ASK) ChoicePanel_Update(detail, in->dir, RSInput_Pressed(in));
-        else ChoicePanel_Update(detail, 0, 0);
+        if (state == STATE_ASK) {
+            ChoicePanel_Update(detail, in->dir, RSInput_Pressed(in));
+        } else {
+            ChoicePanel_Update(detail, 0, 0);
+        }
     }
     SpriteHandle_RecomputeCull(sprite);
     RumbleUpdate();
@@ -290,11 +320,17 @@ int g_titleResultGroup2Id[1] = { 200 };
 
 void clCSPartsGetTitle::Draw() {
     int i;
-    if (state == STATE_DONE) return;
-    for (i = 0; i < 3; i++) {
-        if (anims[i]) anims[i]->sprite->Draw();
+    if (state == STATE_DONE) {
+        return;
     }
-    if (prompt) prompt->Draw();
+    for (i = 0; i < 3; i++) {
+        if (anims[i]) {
+            anims[i]->sprite->Draw();
+        }
+    }
+    if (prompt) {
+        prompt->Draw();
+    }
     if (anims[0]) {
         SpriteAnimSample pos;
         void *mgr;
@@ -302,8 +338,12 @@ void clCSPartsGetTitle::Draw() {
         anims[0]->sprite->Sample(0x23e5, &pos);
         texts[0]->SetPos(pos.x, 12.0f + pos.y);
         mgr = TextRenderer_GetInstance();
-        for (j = 0; j < 2; j++) TextRenderer_Draw(mgr, texts[j], 6);
+        for (j = 0; j < 2; j++) {
+            TextRenderer_Draw(mgr, texts[j], 6);
+        }
     }
-    if (detail) ChoicePanel_Draw(detail);
+    if (detail) {
+        ChoicePanel_Draw(detail);
+    }
     DrawScreenFill(7, 0.0f, 0.0f, 0.0f, alpha);
 }

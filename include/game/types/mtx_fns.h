@@ -14,9 +14,7 @@
  * their SDK declarations from here rather than write them by hand. */
 #include "game/types/Vec.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void PSMTXIdentity(float m[3][4]);
 void PSMTXCopy(const float src[3][4], float dst[3][4]);
@@ -54,8 +52,6 @@ float PSVECMag(const Vec *v);
 float PSVECDotProduct(const Vec *a, const Vec *b);
 float PSVECDistance(const Vec *a, const Vec *b);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TYPES_MTX_FNS_H */

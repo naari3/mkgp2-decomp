@@ -7,8 +7,8 @@
 /* The screen transitions (clScreenEffect, game/types/clScreenEffect.h). */
 struct clScreenEffect;
 
-/* clScreenEffect::mode, the effect TransitionEffect_Start (or, for QUAD,
- * TransitionEffect_SetQuadColor) started last; TransitionEffect_RenderPass
+/* clScreenEffect::mode, the effect clScreenEffect::Start (or, for QUAD,
+ * clScreenEffect::SetQuadColor) started last; clScreenEffect::RenderPass
  * draws the effect its pass names, at that point of the frame. */
 enum ScreenEffectKind {
     SCREENFX_NONE = 0,
@@ -20,24 +20,12 @@ enum ScreenEffectKind {
     SCREENFX_ROULETTE = 6  /* the car roulette overlay */
 };
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clScreenEffect *TransitionEffect_GetOrCreate(void);
 
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 #include "game/types/clScreenEffect.h"
-extern "C" {
-#endif
-/* Methods of clScreenEffect (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GAME_TRANSITIONEFFECT_H */

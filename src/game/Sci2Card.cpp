@@ -3,26 +3,18 @@
  * 0x8007660C..0x80077E24: the constructor, the packet builder, the
  * singleton, Tick (the link state machine; a unit of its own before), then
  * the command senders and the reply tests. The senders and tests were six
- * C units after this one (Sci2Card_SendCmds, card_send_track_data,
- * Sci2Card_GetResponsePayload, Sci2Card_ForceFail, card_eject,
- * Sci2Card_Status) that took the record as their first argument and wrote
- * the inline StartCommand out by hand. Their method names are guesses from
- * the C names, which tools/extab_user_renames.json gives back to the
- * symbols. The file is built -use_lmw_stmw on (SendCmdRegister and
+ * units after this one until they were joined. The method names are guesses.
+ * The file is built -use_lmw_stmw on (SendCmdRegister and
  * SendTrackData save five or more registers with stmw; the other functions
  * save four or fewer and get single stores either way).
  */
 
 extern "C" {
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-void *memcpy(void *dst, const void *src, unsigned int n);
-unsigned int strlen(const char *s);
 #include "game/CardTrack.h"
 }
 
 #include "game/types/Sci2Card.h"
+#include "libc/string.h"
 
 /* The singleton pointer opens this file's .sdata2: it is const (written
  * through a cast, see s_card below). */

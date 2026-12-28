@@ -114,7 +114,7 @@ static inline void DrawSpriteScaled(int layer, int id, float x, float y, float s
 static inline void DrawDigits(int layer, signed char *digits, float x, float y, float alpha) {
     int i;
     for (i = 0; i < 3; i++) {
-        Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + 0x3F7, 0);
+        Draw2D_SpriteAlpha(layer, 64.0f * i + x, y, alpha, digits[i] + RES_GFONT64_DIGIT_0, 0);
     }
 }
 
@@ -210,15 +210,15 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     SetRumbleMode(1, RUMBLE_BLINK_SLOW, -1);
     PreloadResource(0x63f);
     PreloadResource(0x640);
-    PreloadResource(0x642);
+    PreloadResource(RES_CARD_ROW_BGM_VOLUME);
     for (i = 0; i < 5; ++i) {
-        PreloadResource(i + 0x676);
-        PreloadResource(i + 0x671);
+        PreloadResource(i + RES_CARD_VOLUME_0);
+        PreloadResource(i + RES_CARD_VOLUME_0_GREY);
     }
-    PreloadResource(0x67f);
+    PreloadResource(RES_CARD_OPTION_FRAME);
     PreloadResource(0x7cf);
     PreloadResource(Item_GetIconSprite(0, 0));
-    PreloadResource(0x7c5);
+    PreloadResource(RES_CARD_PLUS);
     for (i = 0; i < 60; ++i) {
         itemId = PlayerData_GetUnlockedItemIdByIndex_U8(i);
         extra = Item_GetOverlayIcon(itemId);
@@ -227,36 +227,36 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
             PreloadResource(extra + 0x4f3);
         }
     }
-    PreloadResource(0x641);
+    PreloadResource(RES_CARD_MARIO_KART_LOGO);
     PreloadResource(0x665);
     PreloadResource(0x666);
     PreloadResource(0x667);
     PreloadResource(0x668);
     for (i = 0; i < 7; ++i) {
-        PreloadResource(i + 0x669);
+        PreloadResource(i + RES_CARD_CUP_LABEL_MARIO);
     }
-    PreloadResource(0x670);
+    PreloadResource(RES_CARD_URA_TAG);
     for (i = 0; i < 5; ++i) {
-        PreloadResource(i + 0x65f);
-        PreloadResource(i + 0x65a);
+        PreloadResource(i + RES_CARD_ROUND_1);
+        PreloadResource(i + RES_CARD_ROUND_1_GREY);
     }
-    PreloadResource(0x664);
+    PreloadResource(RES_CARD_CLEAR_STAMP);
     for (i = 0; i < 10; ++i) {
-        PreloadResource(i + 0x3f7);
+        PreloadResource(i + RES_GFONT64_DIGIT_0);
     }
     PreloadResource(0x645);
     PreloadResource(0x644);
     PreloadResource(0x7db);
-    PreloadResource(0x7dc);
-    PreloadResource(0x7f0);
+    PreloadResource(RES_CARD_SLOT);
+    PreloadResource(RES_CARD_NEW_GREEN);
     for (i = 0; i < 6; ++i) {
-        PreloadResource(i + 0x7dd);
+        PreloadResource(i + RES_CARD_SLOT_DIGIT_1);
     }
     for (i = 0; i < 6; ++i) {
-        PreloadResource(i + 0x76c);
+        PreloadResource(i + RES_CARD_STAGE_MARIO);
     }
     for (i = 0; i < 12; ++i) {
-        PreloadResource(i + 0x7e4);
+        PreloadResource(i + RES_CARD_COURSE_NAME_0);
     }
     switch (page) {
     case PAGE_BASIC:
@@ -376,27 +376,27 @@ void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha
     count = count >= 0 ? count : 0;
     Draw2D_TextF1Alpha(layer, nameX, 216.0f + y, alpha, GetLangText(LANG_BROWSE_PLAYS_LEFT, -1), count);
     rowOrigin.x = 435.0f + x;
-    Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f + y, alpha, 0x643, 0);
+    Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f + y, alpha, RES_CARD_ROW_SOLO_PHOTO, 0);
     if (this->camera) {
-        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, 0x67D, 0);
-        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, 0x67C, 0);
+        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES, 0);
+        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO_GREY, 0);
     } else {
-        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, 0x67B, 0);
-        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, 0x67E, 0);
+        Draw2D_SpriteAlpha(layer, 301.0f + x, rowY = 308.0f + y, alpha, RES_CARD_PHOTO_YES_GREY, 0);
+        Draw2D_SpriteAlpha(layer, 444.0f + x, rowY, alpha, RES_CARD_PHOTO_NO, 0);
     }
     this->prompt->SetLayer(layer);
     this->prompt->SetPos(591.0f + x, 305.0f + y);
     this->prompt->alpha = alpha;
     this->prompt->Draw();
     rowY = 356.0f + y;
-    Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, 0x642, 0);
+    Draw2D_SpriteAlpha(layer, rowOrigin.x, rowY, alpha, RES_CARD_ROW_BGM_VOLUME, 0);
     rowOrigin.y = 33.0f + rowY;
     positions = optionPositions;
     for (i = 0; i < 5; i++, positions++) {
         if (this->volume == i) {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, 0x676 + i, 0);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0 + i, 0);
         } else {
-            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, 0x671 + i, 0);
+            Draw2D_SpriteAlpha(layer, rowOrigin.x + *positions, rowOrigin.y, alpha, RES_CARD_VOLUME_0_GREY + i, 0);
         }
     }
     if (this->fade50 < 60.0f) {
@@ -514,7 +514,7 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
     float py;
     float px = 317.0f + x;
     py = 368.0f + y;
-    Draw2D_SpriteAlpha(layer, px, py, alpha, 0x641, 0);
+    Draw2D_SpriteAlpha(layer, px, py, alpha, RES_CARD_MARIO_KART_LOGO, 0);
     if (this->selItem >= 0) {
         float selX;
         float selY;
@@ -570,15 +570,15 @@ void clCSSceneCardBrowse::DrawItemData(int layer, float x, float y, float alpha)
         if (this->player->unlockFlags[this->selItem]) {
             Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(id, 0), 0);
             if (special) {
-                Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, 0x7c5, 0);
+                Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, RES_CARD_PLUS, 0);
             }
             if (this->lastItem == id) {
-                Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7d3, 0);
+                Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, RES_CARD_NEW_RED, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr, 0);
             Draw2D_SpriteAlpha(layer, px - 40.0f, 8.0f + py, alpha, Item_GetIconSprite(id, 0), 0);
             if (special) {
-                Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, 0x7c5, 0);
+                Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, RES_CARD_PLUS, 0);
             }
             if (col) {
                 Draw2D_TextF0RGBA(layer, px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha,
@@ -625,40 +625,40 @@ void clCSSceneCardBrowse::DrawGrandPrixData(int layer, float x, float y, float a
             Draw2D_SpriteAlpha(layer, 300.0f + colX, lineY, alpha, 0x668, 0);
         }
         if (i == 5 && !allSet) {
-            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, 0x66F, 0);
+            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, RES_CARD_CUP_LABEL_UNKNOWN, 0);
         } else {
-            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, i + 0x669, 0);
+            Draw2D_SpriteAlpha(layer, colX - 128.0f, lineY - 9.0f, alpha, i + RES_CARD_CUP_LABEL_MARIO, 0);
             if ((this->rule & 1) == 1) {
-                Draw2D_SpriteAlpha(layer, colX - 92.0f, 4.0f + lineY, alpha, 0x670, 0);
+                Draw2D_SpriteAlpha(layer, colX - 92.0f, 4.0f + lineY, alpha, RES_CARD_URA_TAG, 0);
             }
         }
         float iconY = -4.0f + lineY;
         float markY = -9.0f + lineY;
         for (int j = 0; j < 4; j++) {
             if (i == 5 && !allSet) {
-                Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + 0x65A, 0);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY, 0);
             } else {
                 if (j < 1 || (this->flags[i] & (1 << (j - 1)))) {
-                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + 0x65F, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1, 0);
                 } else {
-                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + 0x65A, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionIconX[j], iconY, alpha, j + RES_CARD_ROUND_1_GREY, 0);
                 }
                 if (this->flags[i] & (1 << j)) {
-                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[j], markY, alpha, 0x664, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[j], markY, alpha, RES_CARD_CLEAR_STAMP, 0);
                 }
             }
         }
         if (this->rule < 2) {
             if ((this->flags[i] & 0xF) == 0xF) {
-                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, 0x663, 0);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE, 0);
                 if (this->flags[i] & 0x10) {
-                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, 0x664, 0);
+                    Draw2D_SpriteAlpha(layer, colX + optionMarkX[4], markY, alpha, RES_CARD_CLEAR_STAMP, 0);
                 }
             } else {
-                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, 0x65E, 0);
+                Draw2D_SpriteAlpha(layer, colX + optionIconX[4], iconY, alpha, RES_CARD_CHALLENGE_GREY, 0);
             }
         } else {
-            Draw2D_SpriteAlpha(layer, 342.0f + colX, lineY, alpha, 0x680, 0);
+            Draw2D_SpriteAlpha(layer, 342.0f + colX, lineY, alpha, RES_CARD_150CC, 0);
         }
     }
 }
@@ -772,8 +772,8 @@ void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float 
         by = 238.0f + y;
         DrawSpriteScaled(layer, 0x7db, px, by, 0.85f, alpha);
         if (this->time[i] > 0.0f) {
-            Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, 0x7dc, 0);
-            Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + 0x7dd, 0);
+            Draw2D_SpriteAlpha(layer, px - 14.0f, by - 52.0f, alpha, RES_CARD_SLOT, 0);
+            Draw2D_SpriteAlpha(layer, 33.0f + px, by - 52.0f, alpha, i + RES_CARD_SLOT_DIGIT_1, 0);
             DrawSpriteScaled(layer, this->course[i] + 0x76c, px - 1.0f, by - 15.0f, 0.5f, alpha);
             if (this->kind[i] == 2) {
                 DrawSpriteScaled(layer, 0x7b0, 30.0f + px, by - 5.0f, 0.4f, alpha);

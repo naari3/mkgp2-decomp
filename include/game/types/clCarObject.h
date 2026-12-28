@@ -3,17 +3,7 @@
 
 /* A race kart (car.cpp). The scenes create it with `new clCarObject`
  * and hold it as clCarObject * (g_carObjects, GetPlayerCarObject).
- * The DK, DN and MR challenge scenes do the same; clCGamePC and
- * clCGameWC build it through BLPlayerCar / RCPlayerCar helpers derived
- * from the view below (their targets read g_characterId before
- * GetDisplayBufferIndex, as a helper's parameter does) and keep it as
- * clCarObject * after one cast.
- *
- * types/CarObject.h is the same object with the same member names and
- * offsets, for C code and for those two construction helpers: C cannot
- * see a class with bases and owning pointers, and a helper derived from
- * this polymorphic class would emit a vtable in its own unit. Keep the two
- * in step. */
+ * The challenge scenes do the same. */
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 #include "game/types/Vec3c.h"

@@ -24,8 +24,6 @@ extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
 extern struct clScreenEffect *g_screenEffect;
 #include "game/RaceClock.h"
-void Jyugemu_Flag_Render(void *);
-void Jyugemu_ReverseFlag_Render(void *);
 void AISystem_RenderAll(void *, int);
 void CollisionMgr_Render(void *);
 void AutoDrive_DebugDraw();
@@ -61,7 +59,6 @@ int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int charId, int pos, float score, float time);
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time);
 #include "game/CObjLineBuffer.h"
-void Jyugemu_Flag_SetKartDriver(void *, void *);
 void CoinSystem_TimedUpdate();
 float Saturate_Double(float, float, float);
 }

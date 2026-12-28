@@ -7,8 +7,7 @@ struct Quat;
 struct Vec;
 
 /* A model loaded from a .dat archive (clNormal3D::Load). 0x5C bytes. The
- * class file is src/game/clNormal3D.cpp; the destructor there is
- * Object_DtorWithGXSync. */
+ * class file is src/game/clNormal3D.cpp. */
 struct clNormal3D {
     unsigned char _pad_00;        /* +0x00 */
     unsigned char quatRotations;  /* +0x01: the joint rotations were converted to
@@ -22,7 +21,7 @@ struct clNormal3D {
     float loopFrame;      /* +0x0c: where the frame goes back to past endFrame */
     float endFrame;       /* +0x10: 0 = no loop */
     float speed;          /* +0x14: added to frame by Exec */
-    float (*mtx)[4];      /* +0x18: copied into boundJoint each frame (Object_BindMatrixSource);
+    float (*mtx)[4];      /* +0x18: copied into boundJoint each frame (clNormal3D::BindMatrixSource);
                            * when set, the getters use it, not the root joint */
     float (*animMtx)[4];  /* +0x1c: the same, set by SetAnimBinding */
     Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */

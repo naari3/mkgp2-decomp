@@ -7,15 +7,11 @@
 struct CoinCounter;
 struct clSceneInterface;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 /* The continue scene's factory; it returns the new scene as the scene interface. */
 struct clSceneInterface *clRsContinue00_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CONTINUESCENE_H */

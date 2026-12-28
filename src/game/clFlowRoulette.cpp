@@ -8,9 +8,9 @@
    group descriptors and then the two RTTI records. Built with GC/2.6
    -RTTI on -rostr -inline deferred,auto, so the compiler emits the vtable,
    base list and RTTI, and generates the functions last to first: they are
-   defined below in reverse address order. The weak FlowChildOwner dtor
-   (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
-   its exception cleanup. */
+   defined below in reverse address order. The weak destructor of
+   std::auto_ptr<SpritePairOwner> is emitted right after the constructor, which
+   needs it for its exception cleanup. */
 #include "game/ItemDisplay.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
@@ -31,10 +31,6 @@
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
 #include "game/types/clFlowRoulette.h"
-inline FlowChildOwner::FlowChildOwner() : payload(new SpritePairOwner(0x74, -1, 0x1875, -1, 5)) {}
-inline FlowChildOwner::~FlowChildOwner() throw() {
-    delete payload;
-}
 struct WeightedEntry { int id, weight; };
 
 #include "game/UISeHelpers.h"
@@ -134,7 +130,8 @@ static inline void StopRoll(RandomState *roll) {
 }
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
-clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f) {
+clFlowRoulette::clFlowRoulette() :
+    timeLeft(-1.0f), child(new SpritePairOwner(0x74, -1, 0x1875, -1, 5)) {
     int i, j, character;
     SetSyncTarget(FLOW_ROULETTE);
     for (i = 0; i < 3; ++i) {
@@ -200,8 +197,8 @@ clFlowRoulette::clFlowRoulette() : timeLeft(-1.0f) {
             unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
         }
     }
-    child.payload->SetFrontPos(346.0f, 454.0f);
-    child.payload->SetFrontHandlePos(400.0f, 450.0f);
+    child->SetFrontPos(346.0f, 454.0f);
+    child->SetFrontHandlePos(400.0f, 450.0f);
     resource.Clear();
     resource.resId = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
@@ -373,7 +370,7 @@ int clFlowRoulette::Update() {
         }
     }
     SpriteHandle_RecomputeCull(this->sprite[0]);
-    this->child.payload->Tick();
+    this->child->Tick();
     if (this->stage <= STAGE_PRESSED) {
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
@@ -407,7 +404,7 @@ void clFlowRoulette::Draw() {
             TextRenderer_Draw(ctx, this->textures[i][j], 5);
         }
     }
-    this->child.payload->Draw();
+    this->child->Draw();
     ItemDisplay_GetOrCreate()->Draw();
 }
 

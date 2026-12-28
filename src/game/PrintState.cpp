@@ -60,7 +60,7 @@ void PrintState::DrawErrorOverlay()
     unsigned char s2;
     unsigned char s1;
 
-    Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &s1, &s2, &s3);
+    Sci2Card_Singleton_Get()->GetResponseStatus(&s1, &s2, &s3);
     CardPrinterChecker_DrawResponseStatusBytes(s1, s2, s3);
     DrawTitle();
 
@@ -109,10 +109,10 @@ bool PrintState::StateCleaningWait()
         return false;
     }
     card = Sci2Card_Singleton_Get();
-    if (!Sci2Card_IsIdleOrExhausted(card)) {
+    if (!card->IsIdleOrExhausted()) {
         return false;
     }
-    if (Sci2Card_IsReplyOk(card) == 1) {
+    if (card->IsReplyOk() == 1) {
         DebugPrintf("cleaning ok\n");
         this->state = PMF_OF(&PrintState::StateCardEjectWait);
         card_eject_init();

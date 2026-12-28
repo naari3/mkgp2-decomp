@@ -52,7 +52,9 @@ clCSPartsWindowArrow::clCSPartsWindowArrow() {
 }
 
 clCSPartsWindowArrow::~clCSPartsWindowArrow() {
-    if (model) { delete model; }
+    if (model) {
+        delete model;
+    }
     model = 0;
 }
 

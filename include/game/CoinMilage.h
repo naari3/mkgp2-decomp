@@ -6,9 +6,7 @@
 
 struct CoinMilestone;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int CalcEarnedCoins(void);
 int CoinMilestone_FindIndex(int);
@@ -16,18 +14,14 @@ struct CoinMilestone *CoinMilestone_Get(int);
 int GetChallengeCoins(void);
 void SetChallengeCoins(int);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/PlayerData.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void AddChallengeCoins(void);
 void CheckEarnedCoinMilestones(PlayerData *pd);
@@ -44,8 +38,6 @@ int GetTaExtraBonus(void);
 int GetPositionBonus(void);
 int GetCoinGoalBonus(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_COINMILAGE_H */

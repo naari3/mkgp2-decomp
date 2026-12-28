@@ -227,6 +227,6 @@ void Item_Tick_Killer2Shot(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
-    VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m);
+    Effect_Res76_MatrixSource_FollowItem(sub->fx, m);
     ItemObject_TickTimers(sub->timers);
 }

@@ -4,9 +4,7 @@
  * require unavailable C library headers in the game compiler profile. */
 #include "game/types/DVDFileInfo.h"
 struct ClStream;
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern int DVDOpen(const char *, DVDFileInfo *);
 extern int DVDReadPrio(DVDFileInfo *, void *, int, int, int);
 extern int DVDClose(DVDFileInfo *);
@@ -45,7 +43,5 @@ extern unsigned char sndFXKeyOff(unsigned int);
 extern unsigned int sndFXStartEx(unsigned short, unsigned int, unsigned char, unsigned char);
 extern void sndFXCtrl(unsigned int, unsigned char, unsigned int);
 extern void sndFXCtrl14(unsigned int, unsigned char, unsigned short);
-#ifdef __cplusplus
 }
-#endif
 #endif

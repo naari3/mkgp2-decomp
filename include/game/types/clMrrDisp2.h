@@ -38,12 +38,10 @@ public:
     virtual void Update();
     virtual void Draw();
     virtual void Start(int delay);
-#ifdef __cplusplus
 public:
     float CalcCenter(int index, const RivalPosition *position);
     void UpdateFaces();
     void SetPath(PathManager *path);
-#endif
 };
 
 #endif /* GAME_TYPES_CLMRRDISP2_H */

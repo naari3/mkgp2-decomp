@@ -165,7 +165,6 @@ void SharedRef::Draw() {
     DrawLayer(fx, &subs[4], 3, 3, x, y, 0, 1);
     G2D_End();
 }
-
 }
 
 /*
@@ -186,13 +185,12 @@ extern "C" {
 
 void EffectHandle::Update() {
     clCamera *scene;
-    Vec screen = {0.0f, 0.0f, 0.0f};
+    Vec screen = { 0.0f, 0.0f, 0.0f };
     float depth;
 
     scene = GetCourseScene3D();
     if (scene) {
-        scene->ProjectPoint(&screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y,
-                          anchor.z);
+        scene->ProjectPoint(&screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y, anchor.z);
     }
     blend += 0.033333335f;
     if (blend > 1.0f) {
@@ -204,7 +202,6 @@ void EffectHandle::Update() {
     ref->SetPos(cur.x, cur.y, cur.z);
     ref->Update();
 }
-
 }
 
 /* Homing-target marker animation. Constants and colors are owned by adjacent TUs. */
@@ -526,7 +523,6 @@ int EffectHandle::Arm() {
     blend = 1.0f;
     return 1;
 }
-
 }
 
 EffectHandle::~EffectHandle() {
@@ -712,5 +708,4 @@ float WrapFloat(float v, float lo, float hi) {
         }
     }
 }
-
 }

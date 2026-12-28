@@ -20,7 +20,6 @@ typedef struct ItemEffectBus {
     float timer48;
     int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while flag 0x08000000_00000000 is set (TornadoEffect) */
     int tornadoCooldown;
-#ifdef __cplusplus
     ItemEffectBus(struct KartDriver *driver);
     /* Copied by value where the face effects test the hit bits
      * (*kart->itemBus). The copy the compiler would make has the same
@@ -47,7 +46,6 @@ typedef struct ItemEffectBus {
         tornadoCooldown = o.tornadoCooldown;
     }
     ~ItemEffectBus();
-#endif
 } ItemEffectBus;
 
 #endif

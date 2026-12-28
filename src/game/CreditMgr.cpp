@@ -31,7 +31,7 @@ void AmCoin_GetConfig(CoinConfig *out);
 
 #include "game/clsound/ClSound.h"
 
-/* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
+/* Sprite draw request (ResCtrl). */
 #include "game/types/ResCtrl.h"
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"

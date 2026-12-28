@@ -10,11 +10,9 @@ struct LObjList {
     /* 0x000 */ struct clRom *archive;
     /* 0x004 */ struct BuiltinSceneDesc *scene;
     /* 0x008 */ struct HSD_LObj *lights[8];
-#ifdef __cplusplus
     LObjList(const char *path, unsigned char chainLights);
     ~LObjList();
     int ApplyForCObj();
-#endif
 };
 
 #endif /* GAME_TYPES_LOBJLIST_H */

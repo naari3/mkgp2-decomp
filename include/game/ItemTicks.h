@@ -1,15 +1,13 @@
 #ifndef GAME_ITEMTICKS_H
 #define GAME_ITEMTICKS_H
 
-/* The tick callbacks g_itemClassTable (ItemClassTable.c) hands out, one per
+/* The tick callbacks g_itemClassTable (ItemClassTable.cpp) hands out, one per
  * item kind. Each is defined in the unit of its item (Item_<Kind>.c,
- * <Kind>Item.c, ItemObject_*.c). */
+ * <Kind>Item.cpp, ItemObject_*.cpp). */
 
 struct ItemObject;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void BananaTriple_Dispatch(struct ItemObject *self);
 void OnaraItem_Tick(struct ItemObject *self);
@@ -90,8 +88,6 @@ void TaruItem_Dispatch(struct ItemObject *self);
 void TornadoItem_HoldTick(struct ItemObject *self);
 void WanwanItem_Tick(struct ItemObject *self);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMTICKS_H */

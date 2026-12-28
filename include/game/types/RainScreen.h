@@ -17,12 +17,10 @@ typedef struct RainScreen {
     float scale;                /* 0x10 */
     struct HSD_DObj *dobjs[1];  /* 0x14: the drop layer */
     unsigned char visible;      /* 0x18 */
-#ifdef __cplusplus
     RainScreen();
     ~RainScreen();
     void Draw();
     void Update(CameraFrustum *frustum, float (*view)[4]);
-#endif
 } RainScreen;
 
 #endif /* GAME_TYPES_RAINSCREEN_H */

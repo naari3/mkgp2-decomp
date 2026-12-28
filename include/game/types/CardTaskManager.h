@@ -2,9 +2,7 @@
 #define GAME_TYPES_CARDTASKMANAGER_H
 
 struct CardTaskEntry;
-#ifdef __cplusplus
 namespace nsWakeup { struct clInterface; }
-#endif
 
 /* g_cardTaskFactories: the boot checks, run in this order. */
 enum BootCheckKind {
@@ -31,14 +29,12 @@ struct CardTaskManager {
     /* 0x008 */ int current;  /* the running check; count once all are done */
     /* 0x00C */ int frame;    /* drives the spinner */
     /* 0x010 */ int linger;   /* frames the results stay up (60) */
-#ifdef __cplusplus
     CardTaskManager(unsigned char handle, unsigned char card, unsigned char camera);
     ~CardTaskManager();
     int Tick();
     void RenderOverlay();
     void Initialize();
     void AddTask(nsWakeup::clInterface *task, int kind);
-#endif
 };
 
 #endif /* GAME_TYPES_CARDTASKMANAGER_H */

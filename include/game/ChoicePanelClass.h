@@ -12,7 +12,6 @@
 #include <vector>
 struct Sprite;
 #include "game/types/TextManager.h"
-#include "game/types/SpriteHolder.h"
-#define CHOICEPANEL_PART SpriteHolder
+#include <memory>
 
 #endif /* GAME_CHOICEPANELCLASS_H */

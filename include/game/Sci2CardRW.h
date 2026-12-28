@@ -11,9 +11,7 @@
 
 #include "game/CardRwResult.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 unsigned char Sci2Card_EjectAndFinalize_Step(void);
 unsigned char Sci2Card_WriteTrackData_PollState(void);
@@ -61,19 +59,13 @@ unsigned char CardPrintJob_TickFontTransfer(void);
 unsigned char CardPrintJob_KickFontTransfer(void);
 unsigned char Sci2Card_PrintReceipt_PollState(void);
 void Sci2Card_FlagReceiptTestEnable(void);
-#ifdef __cplusplus
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char testPrint);
-#endif
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern int g_cardCmdRetriesLeft;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardReceiptTestFlag;
@@ -82,8 +74,6 @@ extern int g_cardRwSubState;
 extern int g_cardSaveStep;
 extern int g_cardCmdSubStep;
 unsigned char card_is_ejected();
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_SCI2CARDRW_H */

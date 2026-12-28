@@ -6,9 +6,7 @@
 
 struct TCPConn;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct TCPConn *PcbConn_Close(struct TCPConn *, short);
 const char *PcbConn_GetStateName(struct TCPConn *self);
@@ -25,8 +23,6 @@ int TCPConn_PollRecvComplete(struct TCPConn *self);
 int TCPConn_PollSend(struct TCPConn *self);
 int TCPConn_Reset(struct TCPConn *conn);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_PCBCONN_H */

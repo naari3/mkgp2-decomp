@@ -7,9 +7,7 @@
 
 struct clJobRunner;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clJobRunner *clEzTop_Create(void);
 struct clJobRunner *clLiveTest_Create(void);
@@ -26,8 +24,6 @@ struct clJobRunner *VolumeCalibration_Ctor(void);
 struct clJobRunner *VSModeIntro_Ctor(void);
 struct clJobRunner *YamanaScene_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_SCENECREATORS_H */

@@ -122,11 +122,17 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
 clCSResultTA::~clCSResultTA() {
     int i;
     StrPcb_GetInstance()->ClearStatusBits(4);
-    if (goal != 0) goal->Finish();
+    if (goal != 0) {
+        goal->Finish();
+    }
     delete banner;
     delete box;
-    if (ghostMsg != 0) delete ghostMsg;
-    for (i = 0; i < 9; i++) delete digits[i];
+    if (ghostMsg != 0) {
+        delete ghostMsg;
+    }
+    for (i = 0; i < 9; i++) {
+        delete digits[i];
+    }
 }
 
 clCSPartsAppearGhost::~clCSPartsAppearGhost() {
@@ -145,7 +151,8 @@ void clCSResultTA::Update() {
             StrPcb_GetInstance()->SetStatusBits(4, 0);
             this->box->FadeIn();
         }
-        if ((this->timer += 1.0f) >= 450.0f || (this->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
+        if ((this->timer += 1.0f) >= 450.0f ||
+            (this->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
             this->box->FadeOut();
             this->timer = 0.0f;
             this->finishState = 1;

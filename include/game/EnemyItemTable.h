@@ -45,9 +45,7 @@ enum EnemyDriveType {
     DRIVE_SPIN = 12         /* DriveBehavior::ShouldSpin */
 };
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 EnemyItemTable *EnemyItemTable_Get(void);
 int EnemyItemTable_GetEffectKind(EnemyItemTable *self, int item);
@@ -60,8 +58,6 @@ int EnemyItemTable_GetPosture(EnemyItemTable *self, int item);
 int EnemyItemTable_GetDuration(EnemyItemTable *self, int item);
 void EnemyItemTable_Release(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ENEMYITEMTABLE_H */

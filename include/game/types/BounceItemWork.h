@@ -24,7 +24,7 @@ struct BounceItemWork {
     /* 0x04C */ unsigned char pad_04C[0x20];
     /* 0x06C */ struct AnimState *anim;  /* AnimStatePool entry while held */
     /* 0x070 */ unsigned char pad_070[0xC];
-    /* 0x07C */ int approach;
+    /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x18];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;

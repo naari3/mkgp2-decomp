@@ -6,7 +6,7 @@
     python3 -I tools/res_rects.py --crop /tmp/res 0x8A2 0x89B
 
 Each line gives the id, the .tpl file, the texture index in it and the
-rectangle (x, y, w, h) from kResourceTableMain in src/game/ResourceTable.c,
+rectangle (x, y, w, h) from kResourceTableMain in src/game/ResourceTable.cpp,
 plus the GameIds.h name if one exists.
 
 --crop OUTDIR copies the .tpl files from the ISO (build/tools/dtk vfs),
@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load_table():
-    s = open(os.path.join(ROOT, 'src/game/ResourceTable.c')).read()
+    s = open(os.path.join(ROOT, 'src/game/ResourceTable.cpp')).read()
     paths = re.findall(r'^\s*"([^"]*)",', s[:s.index('};')], flags=re.M)
     ents = {}
     pat = r'\{ (-?\d+), 0, ([^,]+), ([^,]+), ([^,]+), ([^,]+), (-?\d+), (-?\d+), (-?\d+),'

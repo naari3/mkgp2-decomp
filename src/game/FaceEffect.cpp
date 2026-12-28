@@ -685,7 +685,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             model->DriveAnimMatrix();
             model->RenderJObjTree(7);
         }
-        /* x and y are loaded before ResCtrl_Clear; the locals keep that. */
+        /* x and y are loaded before ResCtrl::Clear; the locals keep that. */
         float px2 = x;
         float py2 = y;
         r.Clear();

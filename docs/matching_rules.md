@@ -24,6 +24,11 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-28 01:45Z: headers under include/game are C++ only. Don't add
+  `#ifdef __cplusplus` branches or a C copy of a class; an owning pointer
+  member is `std::auto_ptr` (the unit needs `MslObject` and
+  `*cflags_msl_cpp` in configure.py). `docs/thread_tips.md`, "Read the stack
+  backwards", for destructors that come out in an odd place.
 - 2026-12-28 01:20Z: the last .c files of src/game (Item, CoinSystem, ClSound)
   are .cpp, and no .cpp there has a C part any more: no `#pragma cplusplus`, no
   C_REGION markers (game/types/c_region.h and tools/c_regions.py are gone, so

@@ -6,14 +6,10 @@
 
 struct clCrsDisp;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clCrsDisp *clCrsDisp_Create(int unused, int layer);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLCRSDISP_H */

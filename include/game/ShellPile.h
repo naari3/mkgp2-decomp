@@ -7,14 +7,10 @@
 struct ItemObject;
 struct ItemWorkCommon;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_SHELLPILE_H */

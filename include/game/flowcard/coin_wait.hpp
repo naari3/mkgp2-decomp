@@ -8,12 +8,12 @@
 
 inline CoinWait::CoinWait()
     : panel(new ChoicePanel(1, 0, 4)), state(STATE_CHOICE), timeLeft(20.0f), coins(CreditMgr_GetCoinCount(0, -1)),
-      errTex(""), errCode(0), credit(new CoinCounter(2)), msg(new FlowPanel()) {
+      errTex(""), errCode(0), credit(new CoinCounter(CREDIT_SLOT_CARD_BUY)), msg(new FlowPanel()) {
     msg->showBg = 1;
     msg.p->SetLayer(5);
     CreditMgr_SetActiveSlot(CREDIT_SLOT_CARD_BUY);
     FlowCoinDisplay_Show(-1);
-    FlowCoinDisplay_Show(2);
+    FlowCoinDisplay_Show(CREDIT_SLOT_CARD_BUY);
     if (CardRwOff_Get()) {
         msg->autoClose = 1;
         msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
@@ -60,7 +60,7 @@ inline void CoinWait::TickChoice() {
     InputStep dir = in->dir;
     ChoicePanel_Update(this->panel.p, dir, press);
     if (press == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (this->coins != coins) {

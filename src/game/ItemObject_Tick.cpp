@@ -847,9 +847,9 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, 2.0f * self->scale, 0.0f);
+                Effect_SparkSprayCompound_FollowItem(sub->fx, v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SPECIAL_COIN_L:
@@ -857,35 +857,35 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
+                Effect_BindRes25_FollowItem(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 2.5f * self->scale, 0.0f);
+                Effect_BindRes25_FollowItem(sub->fx, v, 2.5f * self->scale, 0.0f);
             }
             break;
         case ITEM_FAIRY:
             Vec3_Set(&v, 0.0f, 1.5f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
+                Effect_BindRes25_FollowItem(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 1.3f * self->scale, 0.0f);
+                Effect_BindRes25_FollowItem(sub->fx, v, 1.3f * self->scale, 0.0f);
             }
             break;
         case ITEM_MONSTER_SHIELD:
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, self->scale, self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(sub->fx, v, self->scale, self->sprite.alpha);
             } else {
-                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, self->scale, 0.0f);
+                Effect_SparkSprayCompound_FollowItem(sub->fx, v, self->scale, 0.0f);
             }
             break;
         case ITEM_USO_ALARM:
             JointByName_GetMatrix4x4Transposed(jm, &self->sprite, "item_light_joint");
             if (self->sprite.animated) {
-                Effect_ApplyParentToChildPair_DcDe(sub->fx, jm, self->sprite.alpha);
+                Effect_TwoChild_Res35_36_FollowItem(sub->fx, jm, self->sprite.alpha);
             } else {
-                Effect_ApplyParentToChildPair_DcDe(sub->fx, jm, 0.0f);
+                Effect_TwoChild_Res35_36_FollowItem(sub->fx, jm, 0.0f);
             }
             break;
         }
@@ -1002,33 +1002,33 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
             Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, 0.0f);
+                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
             }
             break;
         case ITEM_SHELL_BODY:
             if (self->sprite.animated) {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, self->position, 2.6f * self->scale, self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(w->fx, self->position, 2.6f * self->scale, self->sprite.alpha);
             } else {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, self->position, 2.6f * self->scale, 0.0f);
+                Effect_SparkSprayCompound_FollowItem(w->fx, self->position, 2.6f * self->scale, 0.0f);
             }
             break;
         case ITEM_TAMAGO_BODY:
             Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
             Mtx44_TransformVec3(&v, m, v);
             if (self->sprite.animated) {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 1.1f * (4.0f * self->scale), self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), self->sprite.alpha);
             } else {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
+                Effect_SparkSprayCompound_FollowItem(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
             }
             break;
         case ITEM_SHIELD:
         case ITEM_HANSYA_SHIELD:
             if (self->sprite.animated) {
-                Effect_ApplyUvScrollAlong_E4(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
+                Effect_BindRes31or34_FollowItem(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
             } else {
-                Effect_ApplyUvScrollAlong_E4(w->fx, self->position, 1.3 * self->scale, 0.0f);
+                Effect_BindRes31or34_FollowItem(w->fx, self->position, 1.3 * self->scale, 0.0f);
             }
             break;
         }
@@ -1187,9 +1187,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&v, &self->sprite, "it_q_00_center_joint");
             if (self->sprite.animated) {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
             } else {
-                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, 0.0f);
+                Effect_SparkSprayCompound_FollowItem(w->fx, v, 2.0f * self->scale, 0.0f);
             }
         }
         break;
@@ -1197,9 +1197,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&itemCenter, &self->sprite, "item_center_joint");
             if (self->sprite.animated) {
-                Effect_BuildYawPitchScaleMtx_48(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
+                Effect_BindRes25_FollowItem(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
             } else {
-                Effect_BuildYawPitchScaleMtx_48(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
+                Effect_BindRes25_FollowItem(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
             }
         }
         break;
@@ -1408,9 +1408,9 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     case ITEM_STAR_BANANA:
     case ITEM_PRINCESS_DRINK:
         if (self->sprite.animated) {
-            Effect_TwoChildPlace_AndForward_E4(w->fx, v, k, self->sprite.alpha);
+            Effect_SparkSprayCompound_FollowItem(w->fx, v, k, self->sprite.alpha);
         } else {
-            Effect_TwoChildPlace_AndForward_E4(w->fx, v, k, 0.0f);
+            Effect_SparkSprayCompound_FollowItem(w->fx, v, k, 0.0f);
         }
         break;
     case ITEM_CAKE:
@@ -1420,9 +1420,9 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     case ITEM_OISII_BANANA:
     case ITEM_NIKU:
         if (self->sprite.animated) {
-            Effect_BuildYawPitchScaleMtx_48(w->fx, v, k, self->sprite.alpha);
+            Effect_BindRes25_FollowItem(w->fx, v, k, self->sprite.alpha);
         } else {
-            Effect_BuildYawPitchScaleMtx_48(w->fx, v, k, 0.0f);
+            Effect_BindRes25_FollowItem(w->fx, v, k, 0.0f);
         }
         break;
     }
@@ -1497,7 +1497,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
             SpriteSlot_SetJointScaleByName(&self->sprite, "item_chn96_joint", 1.5f, 1.6f, 1.0f);
         }
         if (self->kind == ITEM_DENGEKI_STICK) {
-            w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_KartShadow_TwoSlot);
+            w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_DengekiStickGlow_Init);
             w->seCh = -1;
         }
         w->timers[0] = 0;
@@ -1597,9 +1597,9 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
-            DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, self->sprite.alpha);
+            DrawEffect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, self->sprite.alpha);
         } else {
-            DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, 0.0f);
+            DrawEffect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, 0.0f);
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {

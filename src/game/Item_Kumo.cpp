@@ -525,7 +525,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            sub->approach = 0;
+            sub->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
@@ -631,19 +631,19 @@ void Item_Tick_Kumo(ItemObject *self)
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
-                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, jp, self->scale, self->sprite.alpha);
+                Effect_Res5F_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
             } else {
-                VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, jp, self->scale, 0.0f);
+                Effect_Res5F_FollowItem(sub->fx, jp, self->scale, 0.0f);
             }
             break;
         case ITEM_YUKI_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
                                                      self->sprite.alpha);
             } else {
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
                                                      0.0f);
             }
             break;
@@ -651,10 +651,10 @@ void Item_Tick_Kumo(ItemObject *self)
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
                                                      self->sprite.alpha);
             } else {
-                VfxEffect_UpdateChildVisScale_Helper(sub->fx, jp, self->scale,
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
                                                      0.0f);
             }
             break;

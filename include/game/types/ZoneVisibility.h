@@ -7,7 +7,6 @@ struct HSD_JObj;
 struct Zone;
 struct clNormal3D;
 
-#ifdef __cplusplus
 struct ZoneVolume;
 struct ZoneDesc;
 
@@ -26,7 +25,6 @@ struct Zone {
     void Append(Zone *zone);
     unsigned int GetMask() const { return mask; }
 };
-#endif
 
 /* Which named parts of the course model are shown, by the zone the camera
  * is in (ZoneVisibility.cpp builds the zones from the course tables;
@@ -38,11 +36,9 @@ struct ZoneVisibility {
     /* 0x004 */ struct HSD_JObj **joints;
     /* 0x008 */ int count;
     /* 0x00C */ int cur;
-#ifdef __cplusplus
     ZoneVisibility(clNormal3D *model);
     ~ZoneVisibility();
     void Update();
-#endif
 };
 
 #endif /* GAME_TYPES_ZONEVISIBILITY_H */

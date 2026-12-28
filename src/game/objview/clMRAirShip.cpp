@@ -49,7 +49,9 @@ static const Path186Def sShipDefs[2] = {
     {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, sGreenShipPath, 9}
 };
 static inline const Vec *CyclicPoint(AirShipPathState *path, int count, int index) {
-    if (index >= count) index -= count;
+    if (index >= count) {
+        index -= count;
+    }
     return &path->points[index];
 }
 static inline void CopyPoint(Vec *dst, const Vec *src) {
@@ -67,11 +69,19 @@ clMRAirShip::clMRAirShip() {
     phase2 = 0.0f;
     const char *name = 0;
     switch (g_courseVariantIdx) {
-    case 0: name = "MRA_airship_A.dat"; break;
-    case 1: name = "MRA_airship_B.dat"; break;
-    case 2: name = "MRA_airship_C.dat"; break;
+    case 0:
+        name = "MRA_airship_A.dat";
+        break;
+    case 1:
+        name = "MRA_airship_B.dat";
+        break;
+    case 2:
+        name = "MRA_airship_C.dat";
+        break;
     }
-    if (!name) return;
+    if (!name) {
+        return;
+    }
     object = new clNormal3D(name, 0);
     paths = (AirShipPathState *)AllocArray(2 * sizeof(*paths));
     for (i = 0; i < 2; i++) {
@@ -91,36 +101,59 @@ clMRAirShip::clMRAirShip() {
             const Vec *v = CyclicPoint(p, p->count, p->index + control);
             CopyPoint(&p->control[control], v);
         }
-        p->control[0].x = 0.5f * (p->control[0].x+p->control[1].x);
-        p->control[0].y = 0.5f * (p->control[0].y+p->control[1].y);
-        p->control[0].z = 0.5f * (p->control[0].z+p->control[1].z);
-        p->control[2].x = 0.5f * (p->control[1].x+p->control[2].x);
-        p->control[2].y = 0.5f * (p->control[1].y+p->control[2].y);
-        p->control[2].z = 0.5f * (p->control[1].z+p->control[2].z);
+        p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
+        p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
+        p->control[0].z = 0.5f * (p->control[0].z + p->control[1].z);
+        p->control[2].x = 0.5f * (p->control[1].x + p->control[2].x);
+        p->control[2].y = 0.5f * (p->control[1].y + p->control[2].y);
+        p->control[2].z = 0.5f * (p->control[1].z + p->control[2].z);
         CopyPoint(&paths[i].position, &paths[i].control[0]);
         paths[i].yaw = 0.0f;
     }
 }
 
 clMRAirShip::~clMRAirShip() {
-    if (object) delete object;
-    if (paths) MemoryManager_Free(paths);
+    if (object) {
+        delete object;
+    }
+    if (paths) {
+        MemoryManager_Free(paths);
+    }
     DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }
 void clMRAirShip::Update() {
     int i;
     AirShipPathState *p;
-    if (object == 0 || paths == 0) return;
+    if (object == 0 || paths == 0) {
+        return;
+    }
     for (i = 0; i < 2; i++) {
         p = &paths[i];
         p->time += 0.0033333334140479565f;
         if (p->time > 1.0f) {
             p->time -= 1.0f;
             p->index++;
-            if (p->index >= p->count) p->index = 0;
-            { const Vec *v = CyclicPoint(p, p->count, p->index); p->control[0].x = v->x; p->control[0].y = v->y; p->control[0].z = v->z; }
-            { const Vec *v = CyclicPoint(p, p->count, p->index+1); p->control[1].x = v->x; p->control[1].y = v->y; p->control[1].z = v->z; }
-            { const Vec *v = CyclicPoint(p, p->count, p->index+2); p->control[2].x = v->x; p->control[2].y = v->y; p->control[2].z = v->z; }
+            if (p->index >= p->count) {
+                p->index = 0;
+            }
+            {
+                const Vec *v = CyclicPoint(p, p->count, p->index);
+                p->control[0].x = v->x;
+                p->control[0].y = v->y;
+                p->control[0].z = v->z;
+            }
+            {
+                const Vec *v = CyclicPoint(p, p->count, p->index + 1);
+                p->control[1].x = v->x;
+                p->control[1].y = v->y;
+                p->control[1].z = v->z;
+            }
+            {
+                const Vec *v = CyclicPoint(p, p->count, p->index + 2);
+                p->control[2].x = v->x;
+                p->control[2].y = v->y;
+                p->control[2].z = v->z;
+            }
             p->control[0].x = 0.5f * (p->control[0].x + p->control[1].x);
             p->control[0].y = 0.5f * (p->control[0].y + p->control[1].y);
             p->control[0].z = 0.5f * (p->control[0].z + p->control[1].z);
@@ -135,11 +168,17 @@ void clMRAirShip::Update() {
         p->yaw = (float)atan2(delta.x, delta.z);
     }
     rotation += 0.2617993950843811f;
-    if (rotation >= 6.2831854820251465f) rotation -= 6.2831854820251465f;
+    if (rotation >= 6.2831854820251465f) {
+        rotation -= 6.2831854820251465f;
+    }
     phase += 0.002f;
-    if (phase >= 1.0f) phase -= 1.0f;
+    if (phase >= 1.0f) {
+        phase -= 1.0f;
+    }
     phase2 += 0.0002f;
-    if (phase2 >= 1.0f) phase2 -= 1.0f;
+    if (phase2 >= 1.0f) {
+        phase2 -= 1.0f;
+    }
 }
 
 static inline void SwingAirShipPathState(AirShipPathState *p, float swing, float turn) {
@@ -157,7 +196,9 @@ void clMRAirShip::Draw() {
     HSD_JObj *joint;
     Vec probe;
     float swing, turn;
-    if (object == 0 || paths == 0) return;
+    if (object == 0 || paths == 0) {
+        return;
+    }
     swing = 1.0471975803375244f * LUT_Sin12Bit(360.0f * phase);
     turn = 6.2831854820251465f * phase2;
     for (i = 0; i < 2; i++) {
@@ -168,11 +209,17 @@ void clMRAirShip::Draw() {
         if (Cull_SphereVisible(&probe, 400.0f)) {
             SwingAirShipPathState(p, swing, turn);
             joint = p->joint[2];
-            if (joint) HSD_JObjSetRotationZ(joint, rotation);
+            if (joint) {
+                HSD_JObjSetRotationZ(joint, rotation);
+            }
             joint = p->joint[3];
-            if (joint) HSD_JObjSetRotationZ(joint, rotation);
+            if (joint) {
+                HSD_JObjSetRotationZ(joint, rotation);
+            }
             visible[i] = 1;
-        } else visible[i] = 0;
+        } else {
+            visible[i] = 0;
+        }
     }
     for (i = 0; i < 2; i++) {
         if (visible[i]) {

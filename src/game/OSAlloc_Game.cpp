@@ -316,8 +316,8 @@ unsigned int TEXPalette_GetTotalLoadedSize(void)
     return g_texPaletteTotalLoadedSize;
 }
 
-/* The heap state, .sbss 0x806D1200..0x806D1210. A C unit lays its zero data
- * out last definition first, so the definitions stand here in reverse. */
+/* The heap state, .sbss 0x806D1200..0x806D1210. .sbss definitions
+ * are emitted last first, so they stand here in reverse. */
 HeapDesc *HeapArray;
 int NumHeaps;
 void *ArenaStart;

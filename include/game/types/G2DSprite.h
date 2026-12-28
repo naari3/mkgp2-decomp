@@ -8,7 +8,7 @@
  * menu sprites and the attract sprites hold one each. The member functions
  * are G2DLoad.cpp's, 0x801F6C2C..0x801F7198; the constructor is at
  * 0x801F7E98; the destructor does nothing (its one copy is linked
- * as EffectSlot_dtor, 0x80122120). C++ only. */
+ * as G2DSprite::~G2DSprite, 0x80122120). C++ only. */
 
 /* A rectangle in texture pixels. */
 struct G2DRect {

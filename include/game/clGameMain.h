@@ -11,9 +11,7 @@ struct BuiltinLightDesc;
 struct clObjCollChecker;
 struct clJobRunner;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 extern class clCarObject *g_carObjects[];
 extern struct ItemSelect *g_itemSelects[];
@@ -29,8 +27,6 @@ struct KartDriver *CarObjects_FindBySlot(int type, int *outIndex);
 struct clJobRunner *GameMode_DispatchSceneInit(void);
 class clCarObject *GetPlayerCarBySlot(int slot);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLGAMEMAIN_H */

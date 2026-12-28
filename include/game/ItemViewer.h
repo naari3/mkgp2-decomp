@@ -6,14 +6,10 @@
 
 #include "game/types/clSceneInterface.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clSceneInterface *clItemViewer_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ITEMVIEWER_H */

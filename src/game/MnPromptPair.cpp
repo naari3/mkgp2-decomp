@@ -13,7 +13,6 @@ extern "C" {
 extern const float g_handlePromptX, g_handlePromptY;
 extern const float g_pedalPromptX, g_pedalPromptY;
 
-
 void MnPromptPair::CloseHandle() {
     if (this->handle) {
         clMnHandleTask_Close(this->handle);
@@ -50,7 +49,6 @@ void MnPromptPair::ShowPedalAlt() {
     this->pedal = clMnPedalSprTask_Create(1, this->layer, 0);
     this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
-
 }
 
 /*
@@ -60,7 +58,6 @@ void MnPromptPair::ShowPedalAlt() {
  */
 
 extern "C" {
-
 
 void MnPromptPair::Draw() {
     if (this->pedal) {

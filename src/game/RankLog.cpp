@@ -720,7 +720,7 @@ bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
     return 0;
 }
 
-/* get_title_name_global is the five-argument variant expanded in place (both
+/* clRankLog::GetTitleNameGlobal is the five-argument variant expanded in place (both
  * carry the same "Line.719" / "Line.723" messages). */
 
 char *clRankLog::GetTitleNameGlobal() {

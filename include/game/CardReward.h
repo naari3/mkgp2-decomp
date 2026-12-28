@@ -8,9 +8,7 @@
 
 #include "game/CardTrack.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 /* A packed player card (card_pack). */
 typedef unsigned char CardRow[CARD_TRACK_BYTES];
@@ -23,8 +21,6 @@ void CardReward_RollRandomItem(void);
 /* The items every one of the up to four cards has; an entry of 0 is no card. */
 int CardSnapshot_ResolveCommonItems(CardRow **cards);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif

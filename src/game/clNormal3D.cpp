@@ -29,7 +29,7 @@ void EulerToQuat(Vec *, Quat *);
 }
 
 extern "C" {
-/* Object_GetFirstChildJObj: the first child of `target`, or of the
+/* clNormal3D::GetFirstChildJObj: the first child of `target`, or of the
  * model's root joint (at 0x2C of the model object) when target is null. */
 
 HSD_JObj *clNormal3D::GetFirstChildJObj(HSD_JObj *target)
@@ -225,7 +225,7 @@ void JObj_SetScale(void *object, HSD_JObj *jobj, float x, float y, float z) {
     }
 }
 
-/* JObj_Show / JObj_Hide
+/* clNormal3D::ShowJObj / clNormal3D::HideJObj
  *
  * 0x800316B8 (size 0x30) and 0x800316E8 (size 0x30). Conditional tail-call
  * wrappers around HSD_JObj show/hide implementations.
@@ -710,7 +710,7 @@ void clNormal3D::BlendOrCopyTimed(HSD_JObj *source, HSD_JObj *destination, float
 #ifdef __MWERKS__
 #endif
 
-/* ObjectTree_BlendQuatLerp (0x800326D0): blend two JObj transforms into a
+/* clNormal3D::BlendQuatLerp (0x800326D0): blend two JObj transforms into a
  * third one.  Position and scale are linearly interpolated; the rotation is
  * lerped along the shorter arc (src's quaternion is compared against dst's
  * and dst's is negated when the sum is shorter than the difference). */
@@ -783,8 +783,8 @@ int clNormal3D::StartAnim(float frame, float speed, float endFrame)
 }
 
 
-/* ---- clNormal3D_Exec ---- */
-/* clNormal3D_Exec (0x80032AAC): per-frame update of a clNormal3D model.
+/* ---- clNormal3D::Exec ---- */
+/* clNormal3D::Exec (0x80032AAC): per-frame update of a clNormal3D model.
  * Advances and loops the animation frame, then requests and runs the
  * joint/material/shape animation under the profiler timers. When the
  * rotations were converted to quaternions (see clNormal3D::DriveAnimAndSkin),
@@ -862,7 +862,7 @@ static inline void SetRotation(HSD_JObj *j, Quat *q) {
  * the table through a byte offset kept beside the index, inside wrappers
  * whose only job is the nesting depth.
  * natural: `joint = self->table[index];` in one loop per job. 12-27, lane 2:
- * indexing any one of the three loops changes clNormal3D_Exec or
+ * indexing any one of the three loops changes clNormal3D::Exec or
  * DriveAnimAndSkin.
  *
  * The loops over the joint table. Both callers give every value of a loop a
@@ -1379,7 +1379,6 @@ extern "C" {
 
 #include <dolphin/gx/GXManage.h>
 
-/* Linked as Object_DtorWithGXSync. */
 extern "C++" clNormal3D::~clNormal3D() {
     GXDrawDone();
     if (archive != 0 || flag_39 == 1) {

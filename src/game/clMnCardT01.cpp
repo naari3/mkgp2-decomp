@@ -21,7 +21,9 @@ extern "C" {
 }
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
-static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
+static inline void BuyFadeTick(clIntCounter *f) {
+    f->Step();
+}
 inline void clMnCardT01::StepSaveFade(InputState *input) {
     clIntCounter *f = this->fader.get();
     BuyFadeTick(f);
@@ -50,10 +52,10 @@ static inline unsigned char CardCreditReady() {
     return 0;
 }
 
-clMnCardT01::clMnCardT01(int id)
-    : clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0), coins(CreditMgr_GetCoinCount(0, -1)),
-      readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
-      prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
+clMnCardT01::clMnCardT01(int id) :
+    clMnCardT0Interface(id), resumeState(STATE_MAIN), creditReady(0), retries(0),
+    coins(CreditMgr_GetCoinCount(0, -1)), readyShown(0), lightTimer(0), counter(0), window(new FlowPanel),
+    prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 4)) {
     InputState *in;
     int jp;
     in = MenuInput_Get();
@@ -84,13 +86,13 @@ clMnCardT01::clMnCardT01(int id)
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);
     counter = new CoinCounter(2);
-    prompt.p->Reset();
-    prompt.p->SetFrontPos(346.0f, 454.0f);
-    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
-    prompt.p->SetBackPos(193.0f, 450.0f);
-    prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    prompt.p->Tick();
-    prompt.p->FadeIn();
+    prompt->Reset();
+    prompt->SetFrontPos(346.0f, 454.0f);
+    prompt->SetFrontHandlePos(400.0f, 450.0f);
+    prompt->SetBackPos(193.0f, 450.0f);
+    prompt->SetBackHandlePos(244.0f, 450.0f);
+    prompt->Tick();
+    prompt->FadeIn();
     window->showBg = 1;
 }
 
@@ -108,7 +110,9 @@ clMnCardT01::~clMnCardT01() {
 
 extern "C" clMnCardT01 *clMnCardT01_Create(int id) { return new clMnCardT01(id); }
 
-void clMnCardT01::Finish() { delete this; }
+void clMnCardT01::Finish() {
+    delete this;
+}
 void clMnCardT01::Select() {
     InputState *input;
     unsigned char creditReady;
@@ -183,7 +187,7 @@ void clMnCardT01::Select() {
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
-    prompt.p->FadeOut();
+    prompt->FadeOut();
     ChoicePanel_Close(detail);
     UiSE_Decide2();
     state = STATE_SAVE;
@@ -305,7 +309,7 @@ void clMnCardT01::Update() {
         }
         break;
     case STATE_FINISH:
-        prompt.p->FadeOut();
+        prompt->FadeOut();
         TimerDisp_GetOrCreate()->SetTime(-1.0f);
         if (detail->state == 6) {
             state = STATE_DONE;
@@ -330,7 +334,7 @@ void clMnCardT01::Update() {
     }
     counter->Update();
     UpdateKart(window.get());
-    prompt.p->Tick();
+    prompt->Tick();
 }
 
 void clMnCardT01::Draw() {
@@ -341,7 +345,7 @@ void clMnCardT01::Draw() {
         counter->Draw();
     }
     window->Draw();
-    prompt.p->Draw();
+    prompt->Draw();
 }
 
 extern "C" {

@@ -7,14 +7,10 @@
 #include "game/singleton/DrawManager.h"
 #include "game/clDrawManager.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
-#ifdef __cplusplus
 }
-#endif
 
 /* Close the frame and draw what the buckets collected. */
 static inline void DrawManager_FlushFrame(void)

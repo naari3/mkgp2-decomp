@@ -2,7 +2,7 @@
 #define GAME_TYPES_TAENTRY_H
 
 /* One time attack ranking entry (TaRecord_GetEntry_*): the player name,
- * the character and the title shown with it (get_title_name's title,
+ * the character and the title shown with it (clRankLog::GetTitleName's title,
  * count and name arguments). */
 typedef struct TaEntry TaEntry;
 struct TaEntry {

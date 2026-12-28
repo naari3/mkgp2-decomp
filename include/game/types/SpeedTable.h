@@ -7,7 +7,7 @@ typedef struct SpeedPt {
     float speed;
 } SpeedPt;
 
-/* One speed curve of a kart (KartParamSets.c, KartParamSet.speedCurves). */
+/* One speed curve of a kart (KartParamSets.cpp, KartParamSet.speedCurves). */
 typedef struct SpeedTable SpeedTable;
 struct SpeedTable {
     /* 0x000 */ const SpeedPt *pts;

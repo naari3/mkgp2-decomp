@@ -29,7 +29,7 @@ struct HarisenbonWork {
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ struct ItemObject *children[2];  /* the B and C parts */
     /* 0x064 */ unsigned char pad_064[0x18];
-    /* 0x07C */ int approach;
+    /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x18];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;

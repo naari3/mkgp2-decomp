@@ -74,7 +74,7 @@ extern "C" {
 extern "C" {
 
 #include "game/KartMovement.h"
-#include "game/types/CarObject.h"
+#include "game/types/clCarObject.h"
 
 
 #include "game/ChallengeGoalCamera.h"
@@ -133,10 +133,7 @@ extern "C" {
 } 
 
 #include "game/types/CourseEnvironment.h"
-struct RCPlayerCar : CarObject {
-    RCPlayerCar(Vec *pos, int chara)
-        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
-};
+#include "game/PlayerCharacter.h"
 #include "game/types/KartDriver.h"
 #include "game/types/RaceSound.h"
 
@@ -199,7 +196,8 @@ clCGameWC::clCGameWC() {
     shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     RaceGame_StartWithCamera(&shadow);
     Vec3_Set(&pos, 0.0f, 0.0f, 0.0f);
-    car = (clCarObject *)new RCPlayerCar(&pos, g_characterId);
+    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z,
+                          BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();

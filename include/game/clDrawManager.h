@@ -7,25 +7,13 @@
 
 struct clDrawManager;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clDrawManager *DrawManager_GetOrCreate(void);
 void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);
 
-#ifdef __cplusplus
 }
-#endif
 
-#ifdef __cplusplus
 #include "game/types/clDrawManager.h"
-extern "C" {
-#endif
-/* Methods of clDrawManager (C++ calls the members), by the C names their symbols
- * keep: the C units call these. */
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GAME_CLDRAWMANAGER_H */

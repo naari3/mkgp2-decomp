@@ -188,7 +188,7 @@ inline void CardRead::TickPing() {
         }
         break;
     case CARDRW_OK:
-        if (Sci2Card_IsCardInReader() == 1 || Sci2Card_IsCardInside(Sci2Card_Singleton_Get()) == 1) {
+        if (Sci2Card_IsCardInReader() == 1 || Sci2Card_Singleton_Get()->IsCardInside() == 1) {
             ChoicePanel_Choose(this->panel.p, 0, 0);
             this->state = CardRead::STATE_READ;
             Sci2Card_ResetRetryAndStatus();

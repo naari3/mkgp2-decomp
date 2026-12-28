@@ -22,14 +22,19 @@ void BBox::Visible() {
             ShadowEntry *l;
             for (l = head; l; l = l->next) {
                 if (!(l->jobj->flags & 0x10)) {
-                    if (Cull_SphereVisible(&l->pos, l->radius)) l->dobj->flags &= ~1;
-                    else l->dobj->flags |= 1;
+                    if (Cull_SphereVisible(&l->pos, l->radius)) {
+                        l->dobj->flags &= ~1;
+                    } else {
+                        l->dobj->flags |= 1;
+                    }
                 }
             }
         }
         {
             BBox *c;
-            for (c = child; c; c = c->next) c->Visible();
+            for (c = child; c; c = c->next) {
+                c->Visible();
+            }
         }
     } else {
         Hide();
@@ -39,7 +44,9 @@ void BBox::Visible() {
 void BBox::HideList() {
     ShadowEntry *l;
     BBOX_ASSERT(this);
-    for (l = head; l; l = l->next) l->dobj->flags |= 1;
+    for (l = head; l; l = l->next) {
+        l->dobj->flags |= 1;
+    }
 }
 
 void BBox::Hide() {
@@ -47,6 +54,8 @@ void BBox::Hide() {
     HideList();
     {
         BBox *c;
-        for (c = child; c; c = c->next) c->Hide();
+        for (c = child; c; c = c->next) {
+            c->Hide();
+        }
     }
 }

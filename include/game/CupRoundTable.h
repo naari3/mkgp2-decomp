@@ -7,9 +7,7 @@
 
 struct CupRoundTable;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct CupRoundTable *CupRoundTable_GetInstance(void);
 void CupRoundTable_Destroy(void);
@@ -17,8 +15,6 @@ int CupRoundTable_GetCourse(struct CupRoundTable *self, int cup, int roundIndex)
 int CupRoundTable_GetVariant(struct CupRoundTable *self, int cup, int roundIndex);
 int CupRoundTable_GetReverse(struct CupRoundTable *self, int cup, int roundIndex);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CUPROUNDTABLE_H */

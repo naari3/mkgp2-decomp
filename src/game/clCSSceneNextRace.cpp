@@ -215,7 +215,9 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     phase = PHASE_TITLE_IN;
     timer = 0.0f;
     cardRw = 1;
-    if (!CardRwAvailable_Get() || CardRwOff_Get() == 1) cardRw = 0;
+    if (!CardRwAvailable_Get() || CardRwOff_Get() == 1) {
+        cardRw = 0;
+    }
     cup = RoundResult_GetInstance()->nextCup;
     round = RoundResult_GetInstance()->nextRound;
     course = -1;
@@ -236,28 +238,36 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     InitRumbleController(1);
 }
-void clCSSceneNextRace::Destroy() { delete this; }
+void clCSSceneNextRace::Destroy() {
+    delete this;
+}
 clCSPartsYNWindowNR::~clCSPartsYNWindowNR() {
     CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
 }
 clCSSceneNextRace::~clCSSceneNextRace() {
     SpriteHandle_ResetAll();
-    if (panel) delete panel;
+    if (panel) {
+        delete panel;
+    }
     DestroyRumbleController();
 }
 static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
     Draw2D_SpriteAlpha(0, 104.0f, 113.0f, alpha, Cup_GetSpriteResource(s->cup, s->course, s->variant), 0);
-    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1), Course_GetName(s->cup, s->course, -1));
+    Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->round, -1),
+                       Course_GetName(s->cup, s->course, -1));
     if (s->cardRw && s->item != 0) {
         int special = (s->item >= 159) ? 1 : 0;
         int descriptor = Item_GetTier(s->item);
         Item_GetOverlayIcon(s->item);
         ItemClassColor *color = ItemClass_GetColor(descriptor);
         Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item, 0), 0);
-        if (special) Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
+        if (special) {
+            Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
+        }
         Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, (const char *)GetLangText(LANG_WINNERS_PRIZE, -1));
         if (color) {
-            Draw2D_TextF0RGBA(0, 332.0f, 141.0f, color->r, color->g, color->b, color->a * alpha, Item_GetLocalizedName(s->item));
+            Draw2D_TextF0RGBA(0, 332.0f, 141.0f, color->r, color->g, color->b, color->a * alpha,
+                              Item_GetLocalizedName(s->item));
         } else {
             Draw2D_TextF0Alpha(0, 332.0f, 141.0f, alpha, Item_GetLocalizedName(s->item));
         }
@@ -266,18 +276,25 @@ static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
 
 void clCSSceneNextRace::Update() {
     float t;
-    if (done) return;
-    if (phase == PHASE_DONE) { done = 1; return; }
+    if (done) {
+        return;
+    }
+    if (phase == PHASE_DONE) {
+        done = 1;
+        return;
+    }
     switch (phase) {
     case PHASE_TITLE_IN:
         Draw2D_Sprite(0, 640.0f * (1.0f - timer / 30.0f) + 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
-        if (timer >= 30.0f) { phase = PHASE_INFO_IN; timer = 0.0f; }
-        break;
-    case PHASE_INFO_IN:
-        {
-            t = timer / 30.0f;
-            DrawNextRaceInfo(this, t);
+        if (timer >= 30.0f) {
+            phase = PHASE_INFO_IN;
+            timer = 0.0f;
         }
+        break;
+    case PHASE_INFO_IN: {
+        t = timer / 30.0f;
+        DrawNextRaceInfo(this, t);
+    }
         Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (timer >= 30.0f) {
             phase = PHASE_ASK;
@@ -288,28 +305,40 @@ void clCSSceneNextRace::Update() {
             }
         }
         break;
-    case PHASE_ASK:
-        {
-            DrawNextRaceInfo(this, 1.0f);
-        }
+    case PHASE_ASK: {
+        DrawNextRaceInfo(this, 1.0f);
+    }
         Draw2D_Sprite(0, 284.0f, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
         if (panel) {
             panel->Update();
-            if (panel->finished) { phase = PHASE_LEAVE; timer = 0.0f; }
-        } else { phase = PHASE_LEAVE; timer = 0.0f; }
+            if (panel->finished) {
+                phase = PHASE_LEAVE;
+                timer = 0.0f;
+            }
+        } else {
+            phase = PHASE_LEAVE;
+            timer = 0.0f;
+        }
         break;
     case PHASE_LEAVE: {
         t = timer / 30.0f;
         DrawNextRaceInfo(this, 1.0f - t);
         Draw2D_Sprite(0, 284.0f - 640.0f * t, 46.0f, RES_SEL_NEXT_ROUND_QUESTION, 0);
-        if (timer >= 30.0f) { phase = PHASE_DONE; timer = 0.0f; }
+        if (timer >= 30.0f) {
+            phase = PHASE_DONE;
+            timer = 0.0f;
+        }
         break;
     }
     }
-    if (panel) panel->Draw();
+    if (panel) {
+        panel->Draw();
+    }
     RumbleUpdate();
     timer += 1.0f;
-    if (!active) active = 1;
+    if (!active) {
+        active = 1;
+    }
 }
 void clCSSceneNextRace::Draw() {
     int i;

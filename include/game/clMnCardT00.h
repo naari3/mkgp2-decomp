@@ -5,14 +5,10 @@
 
 struct clMnCardT00;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clMnCardT00 *clMnCardT00_Create(int id);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLMNCARDT00_H */

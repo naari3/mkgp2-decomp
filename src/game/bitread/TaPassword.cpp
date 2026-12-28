@@ -186,14 +186,17 @@ static inline void EncodeText(unsigned char *dst) {
 
 static inline void ClearPacked(void) {
     unsigned int i;
-    for (i = 0; i < 25; i++) g_taPasswordBits[i] = 0;
+    for (i = 0; i < 25; i++) {
+        g_taPasswordBits[i] = 0;
+    }
 }
 
 /* Swaps the pairs of one of the six tables. */
 static inline void ShufflePacked(int schedule) {
     for (int n = 0; g_taPasswordSwaps[schedule][n][0] != -1; n++) {
         unsigned char tmp = g_taPasswordBits[g_taPasswordSwaps[schedule][n][0]];
-        g_taPasswordBits[g_taPasswordSwaps[schedule][n][0]] = g_taPasswordBits[g_taPasswordSwaps[schedule][n][1]];
+        g_taPasswordBits[g_taPasswordSwaps[schedule][n][0]] =
+            g_taPasswordBits[g_taPasswordSwaps[schedule][n][1]];
         g_taPasswordBits[g_taPasswordSwaps[schedule][n][1]] = tmp;
     }
 }
@@ -205,10 +208,9 @@ static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
     }
 }
 
-void TaPassword_Build(const unsigned short *name, int chara, int kart,
-                 int ccClass, int cup, int longRound, int reverse, unsigned int coins,
-                 unsigned char title, unsigned char titleParam, unsigned char titleName,
-                 unsigned char saveBackup, float time) {
+void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccClass, int cup, int longRound,
+                      int reverse, unsigned int coins, unsigned char title, unsigned char titleParam,
+                      unsigned char titleName, unsigned char saveBackup, float time) {
     unsigned int seed;
     int i;
     unsigned char rotation;
@@ -218,7 +220,9 @@ void TaPassword_Build(const unsigned short *name, int chara, int kart,
     int encodedKart = kart >= 2 ? kart - 1 : kart;
     seed = (unsigned int)(1000.0f * (float)OSTicksToMilliseconds(OSGetTime()));
     ClearPacked();
-    for (i = 0; i < 5 && i < 5; i++) WriteField(i, EncodeNameChar(name + i));
+    for (i = 0; i < 5 && i < 5; i++) {
+        WriteField(i, EncodeNameChar(name + i));
+    }
     WriteField(5, (unsigned char)chara);
     WriteField(6, (unsigned char)(ccClass - 1));
     WriteField(7, (unsigned char)encodedKart);

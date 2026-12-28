@@ -3,14 +3,10 @@
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern unsigned char g_vsFirstFrameDone;
 extern int g_vsMyPcb;
 extern int g_vsSeedDelay;
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLGAMEBATTLE_H */

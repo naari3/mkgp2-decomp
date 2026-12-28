@@ -6,14 +6,10 @@
 
 class clRecDisp;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clRecDisp *clRecDisp_Create(int mode, int layer);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLRECDISP_H */

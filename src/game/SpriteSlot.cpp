@@ -288,7 +288,7 @@ void SpriteSlot_SetPositionFromVec(SpriteSlot *self, Vec v)
 void SpriteSlot_Destroy(SpriteSlot *self)
 {
     if (self->object != 0) {
-        Object_DtorWithGXSync(self->object, 1);
+        delete self->object;
         self->object = 0;
     }
 }

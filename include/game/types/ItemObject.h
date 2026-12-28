@@ -74,10 +74,8 @@ struct ItemObject {
             float radiusScale;  /* scales both ends of the kart collision cone */
         } kartCollision;
     };
-#ifdef __cplusplus
     void CheckKartCollision(ItemObject *item);
     void CheckPairCollision(ItemObject *b);
-#endif
 };
 
 /* ItemObject::state, as every item's tick dispatches it: 0 binds the sprite
@@ -91,7 +89,7 @@ enum ItemState {
     ITEM_STATE_DONE = 3
 };
 
-/* ItemCollision_Check's result (Item.c): how the item met a kart this
+/* ItemCollision_Check's result (Item.cpp): how the item met a kart this
  * frame. 4 is handled by many items (they tether to the kart) but
  * ItemCollision_Check never returns it. */
 enum ItemCollisionResult {

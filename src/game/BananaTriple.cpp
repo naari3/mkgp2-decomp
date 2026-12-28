@@ -363,7 +363,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w)
             }
             RaceVoice_OnItemHeld(w->driver, ItemTracker_GetTargetKart(self));
             if (self->subStep != 3 && result == ITEMCOLL_DEFLECTED) {
-                w->approach = 0;
+                w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
                 Item_FlyFreeFor(self, &w->timers[2], 5);

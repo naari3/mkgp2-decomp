@@ -125,7 +125,7 @@ inline void clFlowCup::PlayCupMusic(int sel) {
     if (this->music != 0 && this->musicState == 1) {
         this->musicSel = sel;
         this->music->SetupAnim(0x183, 0, 0);
-        this->music->SetAnimParam(0x1744, g_cupMusicIds[this->musicSel]);
+        this->music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[this->musicSel]);
         this->music->Preload();
         this->music->SetFlag(1);
     }
@@ -196,24 +196,24 @@ clFlowCup::clFlowCup() {
     SetSyncTarget(FLOW_CUP);
     PreloadResource(g_cupNames[0].id0);
     PreloadResource(g_cupNames[0].id1);
-    PreloadResource(0x1736);
-    PreloadResource(0x1AE3);
-    PreloadResource(0x1777);
-    PreloadResource(0x178B);
-    PreloadResource(0x194C);
-    PreloadResource(0x195E);
-    PreloadResource(0x196F);
-    PreloadResource(0x197C);
-    PreloadResource(0x1780);
-    PreloadResource(0x1794);
-    PreloadResource(0x1744);
-    PreloadResource(0x175E);
-    PreloadResource(0x1EA2);
-    PreloadResource(0x1EAA);
-    PreloadResource(0x1EB2);
-    PreloadResource(0x1EBA);
-    PreloadResource(0x1863);
-    PreloadResource(0x18BA);
+    PreloadResource(RES_CUPNAME_GLOW);
+    PreloadResource(RES_TITLE_CUP_SELECT);
+    PreloadResource(RES_CUPSEL_ICON_YOSHI);
+    PreloadResource(RES_CUPSEL_ICON_GLOW);
+    PreloadResource(RES_ROUND_1);
+    PreloadResource(RES_ROUND_1_GLOW);
+    PreloadResource(RES_ROUND_BANNER_YOSHI);
+    PreloadResource(RES_ROUND_BANNER_GLOW);
+    PreloadResource(RES_CUPSEL_NAME_YOSHI);
+    PreloadResource(RES_CUPSEL_NAME_GLOW);
+    PreloadResource(RES_CUPSEL_BANNER_YOSHI);
+    PreloadResource(RES_CUPSEL_BANNER_GLOW);
+    PreloadResource(RES_TROPHY_1);
+    PreloadResource(RES_TROPHY_2);
+    PreloadResource(RES_TROPHY_3);
+    PreloadResource(RES_TROPHY_GLOW);
+    PreloadResource(RES_JOU_PEDALS_0);
+    PreloadResource(RES_JOU_PEDALS_GLOW);
     for (i = 0; i < 9; i++) {
         slots[i].state = TILE_NONE;
         slots[i].phase = 0;
@@ -279,7 +279,7 @@ clFlowCup::clFlowCup() {
     this->RefreshUnlocks(round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
-        icons[k]->SetAnimParam(0x1777, g_cupIconIds[k].label);
+        icons[k]->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[k].label);
         Sprite_SetPos(icons[k], 640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
         icons[k]->SetScale(0.7f);
     }
@@ -292,7 +292,7 @@ clFlowCup::clFlowCup() {
     } else {
         pageTitle = new Sprite(0x38, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         pageCaption = new Sprite(0xC8, 0, -26.0f, 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
-        pageCaption->SetAnimParam(0x1AD4, 0x1AE3);
+        pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
     }
     if (MenuInput_Get() != 0) {
         MenuInput_SetEnabled(1);
@@ -381,7 +381,7 @@ int clFlowCup::Update() {
             } else {
                 this->pageTitle->SetupAnim(0x184, 1, 0);
                 this->pageCaption->SetupAnim(0x1DD, 1, 0);
-                this->pageCaption->SetAnimParam(0x1AD4, 0x1AE3);
+                this->pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
             }
         }
         if (this->timer == 40) {
@@ -445,7 +445,7 @@ int clFlowCup::Update() {
                     this->switchBack->SetupAnim(0x185, 1, 0);
                     this->switchTitle->SetupAnim(0x184, 1, 0);
                     this->switchCaption->SetupAnim(0x1DD, 1, 0);
-                    this->switchCaption->SetAnimParam(0x1AD4, 0x1AE3);
+                    this->switchCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
                     this->mode = clFlowCup::PAGE_FIRST;
                     this->round = 7;
                     this->state = clFlowCup::STATE_PAGE_TURN;
@@ -528,7 +528,7 @@ int clFlowCup::Update() {
             if (this->music != 0 && this->musicState == 1) {
                 this->musicState = 2;
                 this->music->SetupAnim(0x35, 0, 0);
-                this->music->SetAnimParam(0x1744, g_cupMusicIds[this->musicSel]);
+                this->music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[this->musicSel]);
                 this->music->Preload();
             }
             this->showPageBack = 0;
@@ -568,7 +568,7 @@ int clFlowCup::Update() {
                 this->pageBack->SetupAnim(0x185, 1, 0);
                 this->pageTitle->SetupAnim(0x184, 1, 0);
                 this->pageCaption->SetupAnim(0x1DD, 0, 0);
-                this->pageCaption->SetAnimParam(0x1AD4, 0x1AE3);
+                this->pageCaption->SetAnimParam(RES_TITLE_CARD_QUESTION, RES_TITLE_CUP_SELECT);
                 this->pageCaption->Preload();
             } else {
                 this->round = 0;
@@ -741,13 +741,13 @@ inline void clFlowCup::ShowTile(CupSlot *slot, int index, int anim, float dy) {
         slot->sprite->SetupAnim(anim, 0, 0);
     }
     if (this->mode == clFlowCup::PAGE_FIRST && index == 7 && this->lastCupOpen == 0) {
-        slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
+        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
     } else if (this->mode == clFlowCup::PAGE_SECOND && index == 7 && this->lastCupOpenSecond == 0) {
-        slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
+        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
     } else {
-        slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index].label);
+        slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index].label);
     }
-    slot->sprite->SetAnimParam(0x1780, g_cupIconIds[index].sub);
+    slot->sprite->SetAnimParam(RES_CUPSEL_NAME_YOSHI, g_cupIconIds[index].sub);
     slot->sprite->Preload();
     slot->sprite->SetPos(g_cupIconIds[index].x, dy + g_cupIconIds[index].y);
 }
@@ -829,13 +829,13 @@ unsigned char clFlowCup::TickSlot(int index) {
                 slot->sprite->SetupAnim(0x181, 0, 0);
             }
             if (this->mode == clFlowCup::PAGE_FIRST && index == 7 && !this->lastCupOpen) {
-                slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
+                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
             } else if (this->mode == clFlowCup::PAGE_SECOND && index == 7 && !this->lastCupOpenSecond) {
-                slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index + 1].label);
+                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index + 1].label);
             } else {
-                slot->sprite->SetAnimParam(0x1777, g_cupIconIds[index].label);
+                slot->sprite->SetAnimParam(RES_CUPSEL_ICON_YOSHI, g_cupIconIds[index].label);
             }
-            slot->sprite->SetAnimParam(0x1780, g_cupIconIds[index].sub);
+            slot->sprite->SetAnimParam(RES_CUPSEL_NAME_YOSHI, g_cupIconIds[index].sub);
             slot->sprite->Preload();
             slot->sprite->SetPos(g_cupIconIds[index].x, 15.0f + g_cupIconIds[index].y);
             slot->sprite->SetScale(1.0f);
@@ -941,7 +941,7 @@ static void CreateMusic(clFlowCup *self) {
         self->musicState = 0;
         self->musicSel = 0;
         self->music = new Sprite(0x36, 0, 0);
-        self->music->SetAnimParam(0x1744, g_cupMusicIds[0]);
+        self->music->SetAnimParam(RES_CUPSEL_BANNER_YOSHI, g_cupMusicIds[0]);
         self->music->Preload();
         Sprite_SetPos(self->music, 320.0f, 370.0f);
     }

@@ -26,12 +26,16 @@ clItemboxCheck *g_itemboxCheck;
 int clItemboxCheck::FindWithinRadiusXZ(const Vec *pos) {
     int i;
     Vec d;
-    if (count == 0) return -1;
+    if (count == 0) {
+        return -1;
+    }
     for (i = 0; i < count; i++) {
         d.x = pos->x - pts[i].x;
         d.y = 0.0f;
         d.z = pos->z - pts[i].z;
-        if (PSVECSquareMag(&d) < 250000.0f) return i;
+        if (PSVECSquareMag(&d) < 250000.0f) {
+            return i;
+        }
     }
     return -1;
 }
@@ -43,27 +47,35 @@ clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     const SpawnRow *cur;
     count = 0;
     pts = 0;
-    if (!spawn) return;
+    if (!spawn) {
+        return;
+    }
     cur = spawn;
     n = 0;
     while (!IsSpawnTableTerminator(cur)) {
         for (j = 0; j < n; ++j) {
-            float dx = points[j].x-cur->x;
-            float dz = points[j].z-cur->z;
+            float dx = points[j].x - cur->x;
+            float dz = points[j].z - cur->z;
             delta.y = 0.0f;
             delta.x = dx;
             delta.z = dz;
-            if (PSVECSquareMag(&delta) < 250000.0f) break;
+            if (PSVECSquareMag(&delta) < 250000.0f) {
+                break;
+            }
         }
         if (j >= n) {
             points[n].x = cur->x;
             points[n].y = 0.0f;
             points[n].z = cur->z;
-            if (++n >= 20) break;
+            if (++n >= 20) {
+                break;
+            }
         }
         ++cur;
     }
-    if (n <= 0) return;
+    if (n <= 0) {
+        return;
+    }
     DebugPrintf(" ****** clItemboxCheck : area %d\n", n);
     count = n;
     pts = (Vec *)AllocArray(count * sizeof(Vec));
@@ -76,7 +88,9 @@ clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
         pts[j] = points[j];
     }
     int k;
-    for (k = 0; k < count; ++k) DebugPrintf(" ****** clItemboxCheck : %f %f %f \n", pts[k].x, pts[k].y, pts[k].z);
+    for (k = 0; k < count; ++k) {
+        DebugPrintf(" ****** clItemboxCheck : %f %f %f \n", pts[k].x, pts[k].y, pts[k].z);
+    }
     return;
 }
 

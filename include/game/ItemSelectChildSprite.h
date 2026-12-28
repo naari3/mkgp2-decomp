@@ -67,13 +67,4 @@ void SpriteHandle_DrawSingleLayer(int);
 
 struct MenuWidget;
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-
-#ifdef __cplusplus
-}
-#endif
-
 #endif

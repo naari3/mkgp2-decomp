@@ -1,7 +1,7 @@
 /* resultscene (0x8015BED4..0x8015F0FC): clCSSceneEnding, the ending scene,
  * and its tasks: the staff roll (clStaffrollTask), the accolade
  * (clAccoladeTask) and the messages (clMessageTask). */
-/* -inline deferred -sym on. ~SpriteHolder (resultscene_shared.h) and the
+/* -inline deferred -sym on. ~auto_ptr<Sprite> and the
  * inline half of clCSSceneEnding::clTaskInterface (types/clCSSceneEnding.h)
  * are generated behind clCSSceneEnding::Update, which names them, and sit
  * in their headers' .text behind this file's. The static initializer
@@ -154,7 +154,7 @@ unsigned char clMessageTask::IsFinished() {
 void clMessageTask::Draw() {
     if (done != 1) {
         message.DrawOnce(3);
-        ((Sprite *)sprite.s)->Draw();
+        sprite->Draw();
     }
 }
 
@@ -168,7 +168,7 @@ void clMessageTask::Update() {
     case 0: {
         float t = (float)timer / 30.0f;
         unsigned int c;
-        ((Sprite *)sprite.s)->alpha = t;
+        sprite->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.SetColor(c);
         if (timer >= 30) {
@@ -186,7 +186,7 @@ void clMessageTask::Update() {
     case 2: {
         float t = 1.0f - (float)timer / 30.0f;
         unsigned int c;
-        ((Sprite *)sprite.s)->alpha = t;
+        sprite->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.SetColor(c);
         if (timer >= 30) {
@@ -198,7 +198,7 @@ void clMessageTask::Update() {
     }
     }
     timer++;
-    ((Sprite *)sprite.s)->AdvanceAnim(0.0165f);
+    sprite->AdvanceAnim(0.0165f);
 }
 
 clMessageTask::~clMessageTask() {
@@ -451,13 +451,13 @@ void clStaffrollTask::Update() {
             fade = 0.0f;
         }
         if (region != 0) {
-            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, 0xfc1, 0);
-            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, 0xfc2, 0);
-            Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, 0x2afc, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG_E, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS_E, 0);
+            Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, RES_ED_YEAR_2007_E, 0);
         } else {
-            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, 0x17a1, 0);
-            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, 0x17a2, 0);
-            Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, 0x2afc, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, RES_ED_PRODUCED_BY_BNG, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, RES_ED_TRADEMARKS, 0);
+            Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, RES_ED_YEAR_2007_E, 0);
         }
     }
     if ((GetInputManager()->GetPlayer(0)->IsPressed(0x2000) ||
@@ -557,15 +557,15 @@ clStaffrollTask::clStaffrollTask(int cup) {
         PreloadResource(i);
     }
     if (region == 2) {
-        PreloadResource(0x358);
-        PreloadResource(0x359);
-        PreloadResource(0x8d9);
+        PreloadResource(RES_ED_PLAY_E);
+        PreloadResource(RES_ED_PRODUCED_BY_E);
+        PreloadResource(RES_ED_COPYRIGHT);
     } else {
-        PreloadResource(0x8d7);
-        PreloadResource(0x8d8);
-        PreloadResource(0x35a);
+        PreloadResource(RES_ED_PLAY);
+        PreloadResource(RES_ED_PRODUCED_BY);
+        PreloadResource(RES_ED_COPYRIGHT_E);
     }
-    PreloadResource(0x50a);
+    PreloadResource(RES_NAMCO_LOGO);
     ClSound_PlayBgmStream(BGM_SYS_END, 0);
     clStream_setVolume(BGM_SYS_END, ClSound_GetBgmVolume());
 }

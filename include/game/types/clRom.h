@@ -4,7 +4,7 @@
 /* A .dat archive loaded from disc, kept in the global clRom list
  * (g_romListHead / g_romListTail) and shared by path (0x18 bytes; the
  * debug overlay prints "clRom %04d"). FileLoader_Open finds or loads one;
- * clRom_Release drops a reference; GetCurrent (Archive_GetCurrent) returns
+ * clRom_Release drops a reference; GetCurrent (clRom::GetCurrent) returns
  * the archive. */
 typedef struct clRom {
     int references;             /* 0x00 */
@@ -13,11 +13,9 @@ typedef struct clRom {
     struct clRom *next;         /* 0x0C */
     void *archive;              /* 0x10 */
     unsigned char rawBlock;     /* 0x14: archive data taken out: HSD_Free it */
-#ifdef __cplusplus
     clRom(const char *path);
     ~clRom();
     void *GetCurrent();
-#endif
 } clRom;
 
 #endif /* GAME_TYPES_CLROM_H */

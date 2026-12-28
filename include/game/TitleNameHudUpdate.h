@@ -6,29 +6,21 @@
 
 struct clTitleDisp2;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clTitleDisp2 *clTitleDisp2_Create(int layer);
 void clTitleDisp2_Load(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void clTitleDisp2_Unload(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TITLENAMEHUDUPDATE_H */

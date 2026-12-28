@@ -6,9 +6,7 @@
 
 #include "game/types/EffectSteering.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 float EffectSpeed_TickAndGet(struct EffectSteering *s);
 unsigned char EffectState_HasContent(struct EffectSteering *s);
@@ -24,8 +22,6 @@ int EffectSteering_InitForViscosity(struct EffectSteering *self, float duration,
 int EffectSteering_InitForViscosity_Uniform(struct EffectSteering *self, float duration, float uniform_value, float value18);
 void EffectSteering_SetInputViscosityTarget(struct EffectSteering *self, float value);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_EFFECTSTEERING_H */

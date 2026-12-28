@@ -142,23 +142,27 @@ inline void CardTaskManager::Initialize() {
         this->entries[i].task = 0;
     }
 }
-CardTaskManager::CardTaskManager(unsigned char handle, unsigned char card, unsigned char camera)
-{
+CardTaskManager::CardTaskManager(unsigned char handle, unsigned char card, unsigned char camera) {
     entries = 0;
     count = 0;
     current = 0;
     frame = 0;
     linger = 60;
     Initialize();
-    if (handle == 1) AddTask(g_cardTaskFactories[BOOTCHECK_HANDLE].create(), BOOTCHECK_HANDLE);
+    if (handle == 1) {
+        AddTask(g_cardTaskFactories[BOOTCHECK_HANDLE].create(), BOOTCHECK_HANDLE);
+    }
     AddTask(g_cardTaskFactories[BOOTCHECK_BUTTON].create(), BOOTCHECK_BUTTON);
-    if (card == 1) AddTask(g_cardTaskFactories[BOOTCHECK_CARD].create(), BOOTCHECK_CARD);
-    if (camera == 1) AddTask(g_cardTaskFactories[BOOTCHECK_CAMERA].create(), BOOTCHECK_CAMERA);
+    if (card == 1) {
+        AddTask(g_cardTaskFactories[BOOTCHECK_CARD].create(), BOOTCHECK_CARD);
+    }
+    if (camera == 1) {
+        AddTask(g_cardTaskFactories[BOOTCHECK_CAMERA].create(), BOOTCHECK_CAMERA);
+    }
     entries[current].task->Init();
 }
 inline nsWakeup::clInterface::~clInterface() {}
-CardTaskManager::~CardTaskManager()
-{
+CardTaskManager::~CardTaskManager() {
     int i;
 
     if (entries != 0) {
@@ -195,15 +199,16 @@ int CardTaskManager::Tick() {
     }
     return BOOTRUN_RUNNING;
 }
-inline unsigned char nsWakeup::clInterface::Ready() { return 0; }
+inline unsigned char nsWakeup::clInterface::Ready() {
+    return 0;
+}
 inline void nsWakeup::clInterface::Draw() {}
 void CardTaskManager::RenderOverlay() {
     static const char spinner[] = "|\\-/";
     if (this->current < this->count) {
         clInterface *t = this->entries[this->current].task;
         if (t != 0) {
-            TexMgr_DrawText_Format_Variant2(1, 612.0f, 444.0f, "%c",
-                                            spinner[(this->frame >> 4) % 4U]);
+            TexMgr_DrawText_Format_Variant2(1, 612.0f, 444.0f, "%c", spinner[(this->frame >> 4) % 4U]);
             if (t->Ready() == 1) {
                 t->Draw();
                 for (int i = 0; i < 8; i++) {

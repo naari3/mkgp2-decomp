@@ -469,8 +469,8 @@ void clFlowClass::Draw() {
 #include "game/FlowScene.h"
 extern "C" {
 int clFlowClass::TickConfirm() {
-    AnimIds selected = {{13, 3, 8}};
-    AnimIds normal = {{10, 0, 5}};
+    AnimIds selected = { { 13, 3, 8 } };
+    AnimIds normal = { { 10, 0, 5 } };
     if (this->result != -1) return this->result;
     this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
@@ -479,31 +479,48 @@ int clFlowClass::TickConfirm() {
         if (MenuInput_Get()) {
             MenuInput_SetEnabled(0);
         }
-        if (this->selection == 0) g_ccClass = CCCLASS_50;
-        if (this->selection == 1) g_ccClass = CCCLASS_100;
-        if (this->selection == 2) g_ccClass = CCCLASS_150;
+        if (this->selection == 0) {
+            g_ccClass = CCCLASS_50;
+        }
+        if (this->selection == 1) {
+            g_ccClass = CCCLASS_100;
+        }
+        if (this->selection == 2) {
+            g_ccClass = CCCLASS_150;
+        }
         if (g_gameMode != GAMEMODE_VS) {
             g_gameMode = this->mode != 0;
             this->result = FLOW_CHARA;
             this->count = 3;
             for (int i = 0; i < 3; i++) {
                 if (this->sprites[i]) {
-                    if (i == this->selection) this->sprites[i]->SetupAnim(selected.values[i], 1, 0);
-                    else this->sprites[i]->SetupAnim(normal.values[i], 1, 0);
+                    if (i == this->selection) {
+                        this->sprites[i]->SetupAnim(selected.values[i], 1, 0);
+                    } else {
+                        this->sprites[i]->SetupAnim(normal.values[i], 1, 0);
+                    }
                 }
             }
         } else {
             this->result = FLOW_CLASS + 1;
             this->state = clFlowClass::STATE_VS_DECIDED;
             for (int i = 0; i < 3; i++) {
-                if (this->sprites[i] && i == this->selection) this->sprites[i]->SetupAnim(selected.values[i], 1, 0);
+                if (this->sprites[i] && i == this->selection) {
+                    this->sprites[i]->SetupAnim(selected.values[i], 1, 0);
+                }
             }
         }
         /* Releases 0x18 and 0x1C as sprite handles, although Update keeps
          * flags there: this tick is from another version of the flow. */
-        if (this->selectedSpecial) SpriteHandle_Destroy(this->selectedSpecial);
-        if (this->indicatorStarted) SpriteHandle_Destroy(this->indicatorStarted);
-        if (this->extra) this->extra->SetupAnim(0x45, 1, 0);
+        if (this->selectedSpecial) {
+            SpriteHandle_Destroy(this->selectedSpecial);
+        }
+        if (this->indicatorStarted) {
+            SpriteHandle_Destroy(this->indicatorStarted);
+        }
+        if (this->extra) {
+            this->extra->SetupAnim(0x45, 1, 0);
+        }
         delete this->indicator;
         this->indicator = 0;
         this->selectedSpecial = 0;

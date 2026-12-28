@@ -1,7 +1,7 @@
 #ifndef GAME_KARTPARAMSETS_H
 #define GAME_KARTPARAMSETS_H
 
-/* The kart parameter sets of KartParamSets.c, which GetKartParamBlock hands
+/* The kart parameter sets of KartParamSets.cpp, which GetKartParamBlock hands
  * out: by character, cc class (50/100/150cc) and kart (normal or gold /
  * original / original enhanced), plus the cc-variant sets. */
 #include "game/types/KartParamSet.h"
@@ -148,12 +148,8 @@ extern const KartParamSet kKartParams_Yoshi_50cc_Normal;
 extern const KartParamSet kKartParams_Yoshi_50cc_Original;
 extern const KartParamSet kKartParams_Yoshi_50cc_Enhanced;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 const KartParamSet *GetKartParamBlock(int charId, int ccClass, int kartVariant, int ccVariant);
-#ifdef __cplusplus
 }
-#endif
 
 #endif

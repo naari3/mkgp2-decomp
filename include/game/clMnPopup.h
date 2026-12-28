@@ -43,9 +43,7 @@ enum PopupMsg {
     POPUP_INSERT_N_YEN = 29         /* "%d00 yen" */
 };
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int MsgPopup_GetCurrent(void);
 int MsgPopup_Close(void);
@@ -56,22 +54,16 @@ void clMnPopupManager_Update(void);
 int MsgPopup_Open(int id);
 void clMnTaskManager_Kill(FlowSceneList *, int);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void clMnPopupManager_Load(int);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLMNPOPUP_H */

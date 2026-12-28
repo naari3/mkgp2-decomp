@@ -150,10 +150,14 @@ extern const MapEffectDef g_magicEffectDefs[6];
 #include "game/mapeffect/WeatherSystem.h"
 
 void MapEffectFA::Update() {
-    if (g_mapEffectFASharedModel == 0) return;
+    if (g_mapEffectFASharedModel == 0) {
+        return;
+    }
     switch (this->state) {
     case STATE_IDLE:
-        if (!this->active) return;
+        if (!this->active) {
+            return;
+        }
         this->state = STATE_APPEAR;
         this->phase = 0.0f;
         this->timer = 0.0f;
@@ -174,7 +178,9 @@ void MapEffectFA::Update() {
         break;
     case STATE_LOOP:
         this->phase += 1.0f;
-        if (this->phase > 160.0f) this->phase = 81.0f;
+        if (this->phase > 160.0f) {
+            this->phase = 81.0f;
+        }
         break;
     case STATE_CAST:
         this->phase += 1.0f;
@@ -198,7 +204,7 @@ void MapEffectFA::Update() {
         break;
     }
     clCamera *scene = GetCourseScene3D();
-    Vec delta = {0.0f, 0.0f, 0.0f};
+    Vec delta = { 0.0f, 0.0f, 0.0f };
     if (scene) {
         Vec camera;
         scene->GetEyePosition(&camera);
@@ -207,7 +213,9 @@ void MapEffectFA::Update() {
     }
     if (this->state == STATE_CAST && this->phase > 30.0f && !this->soundPlayed) {
         if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {
-            if (SoundMgr_PlaySE(0x35)) this->soundPlayed = 1;
+            if (SoundMgr_PlaySE(0x35)) {
+                this->soundPlayed = 1;
+            }
         }
     }
     for (int i = 0; i < 6; i++) {
@@ -256,7 +264,9 @@ extern "C" {
 #include "game/JObjInline.h"
 
 void MapEffectFA::Draw() {
-    if (this->state == STATE_IDLE) return;
+    if (this->state == STATE_IDLE) {
+        return;
+    }
     g_mapEffectFASharedModel->SetJObjPositionVec(&this->position);
     g_mapEffectFASharedModel->SetJObjRotationY(this->yaw);
     g_mapEffectFASharedModel->SetJObjScaleXYZ(this->radius, this->radius, this->radius);
@@ -264,7 +274,7 @@ void MapEffectFA::Draw() {
     g_mapEffectFASharedModel->SetAnimFrame(this->phase);
     g_mapEffectFASharedModel->Exec();
     g_mapEffectFASharedModel->RenderJObjTree(7);
-    float (*matrix)[4] = HSD_JObjGetMtxPtr(g_mapEffectFASharedJoint);
+    float(*matrix)[4] = HSD_JObjGetMtxPtr(g_mapEffectFASharedJoint);
     Vec position;
     Mtx_GetTranslation(&position, matrix);
     for (int i = 0; i < 6; i++) {

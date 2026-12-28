@@ -8,9 +8,7 @@
  * light is hidden. */
 
 #include <dolphin/types.h>
-#ifdef __cplusplus
 #include "game/MemoryManager_Alloc.h"
-#endif
 
 typedef struct ZProbe {
     unsigned char active;
@@ -18,20 +16,14 @@ typedef struct ZProbe {
     unsigned short y;
     u32 z; /* as GXPeekZ writes it */
     struct ZProbe *next;
-#ifdef __cplusplus
     ZProbe();
     ~ZProbe();
     static void operator delete(void *p) { MemoryManager_TimedFree(p); }
-#endif
 } ZProbe;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern ZProbe *g_zProbeList;
 void ZProbe_SampleAll(void);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TYPES_ZPROBE_H */

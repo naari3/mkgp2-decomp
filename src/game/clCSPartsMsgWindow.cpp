@@ -49,20 +49,21 @@ clCSPartsMsgWindow::~clCSPartsMsgWindow() {
     delete prompts;
 }
 
-void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a) {
+void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b,
+                             float a) {
     Draw2D_SpriteScaledRGBA(obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, id, flag);
 }
 
-void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...) {
+void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, float g, float b, float a,
+                               const char *fmt, ...) {
     va_list args;
-    TextBuf buf = {{0}};
+    TextBuf buf = { { 0 } };
     va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     Draw2D_TextF1ScaledRGBA(obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, buf.c);
 }
 
-void clCSPartsMsgWindow::Update()
-{
+void clCSPartsMsgWindow::Update() {
     float k;
 
     if (this->state == STATE_DONE) {
@@ -165,5 +166,4 @@ void clCSPartsMsgWindow::Render() {
     prompts->Draw();
 }
 
-void clCSPartsMsgWindow::DrawMessage() {
-}
+void clCSPartsMsgWindow::DrawMessage() {}

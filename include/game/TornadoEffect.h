@@ -7,9 +7,7 @@
 struct TornadoEffect;
 struct Matrix44;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void TornadoEffect_SetWarpTransit(struct TornadoEffect *e, unsigned char on);
 void TornadoEffect_ResetTireStrength(struct TornadoEffect *t, float a, float b);
@@ -35,22 +33,16 @@ void TornadoEffect_TriggerWheelScaleAnim(struct TornadoEffect *e, float v);
 void TornadoEffect_SetModelMatrix(struct TornadoEffect *e, const float *m);
 void TornadoEffect_SpawnHitEffect(struct TornadoEffect *e, float x, float y, float z, float centerX, float centerY, float centerZ, float scale);
 
-#ifdef __cplusplus
 }
-#endif
 
 struct TornadoEffect;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void TornadoEffect_TriggerShadowArea(struct TornadoEffect *obj);
 
 void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const struct Matrix44 *src, struct Matrix44 *out);
 void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TORNADOEFFECT_H */

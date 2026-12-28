@@ -8,16 +8,12 @@ struct clEnemyFace;
 #include "game/types/KartDriver.h"
 #include "game/types/PathManager.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 clEnemyFace *EnemyFace_Create(PathManager *path, int prio);
 void EnemyFace_Preload(void);
 void EnemyFace_Request(KartDriver *variant, int resource, int value);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CLENEMYFACE_H */

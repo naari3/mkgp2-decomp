@@ -69,7 +69,6 @@ static inline bool HasEnoughCredit() {
     return 0;
 }
 
-#include "game/types/CoinPromptHolder.h"
 #include "game/RankLog.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
@@ -119,7 +118,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     clCSPartsContPlayerBT *waiter;
     CoinCounter *counter;
     ChoicePanel *detail;
-    CoinPromptHolder prompt;
+    std::auto_ptr<SpritePairOwner> prompt;
     std::auto_ptr<CourseBanner> panel;
     clRsContinueTaskBT(int id);
     virtual ~clRsContinueTaskBT();
@@ -149,11 +148,11 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     waiter = new clCSPartsContPlayerBT;
     counter = new CoinCounter(CREDIT_SLOT_NEXT_RACE);
-    prompt.p->SetFrontPos(346.0f, 454.0f);
-    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
-    prompt.p->SetBackPos(193.0f, 450.0f);
-    prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    prompt.p->Reset();
+    prompt->SetFrontPos(346.0f, 454.0f);
+    prompt->SetFrontHandlePos(400.0f, 450.0f);
+    prompt->SetBackPos(193.0f, 450.0f);
+    prompt->SetBackHandlePos(244.0f, 450.0f);
+    prompt->Reset();
 }
 
 clRsContinueTaskBT::~clRsContinueTaskBT() {
@@ -319,7 +318,7 @@ void clRsContinueTaskBT::Update() {
             coins = CreditMgr_GetCoinCount(0, -1);
             creditReady = HasEnoughCredit();
             state = STATE_SELECT;
-            prompt.p->FadeIn();
+            prompt->FadeIn();
         }
         break;
     case STATE_SELECT:
@@ -382,7 +381,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case STATE_CLOSE:
         ChoicePanel_Close(detail);
-        prompt.p->FadeOut();
+        prompt->FadeOut();
         TimerDisp_Get()->Reset();
         ItemDisplay_GetOrCreate()->Hide();
         state = STATE_FINISH;
@@ -400,7 +399,7 @@ void clRsContinueTaskBT::Update() {
     }
     waiter->Update();
     list->Update();
-    prompt.p->Tick();
+    prompt->Tick();
     if (detail) {
         if (state == STATE_COIN_COUNT) {
             ChoicePanel_Update(detail, 0, 0);
@@ -415,7 +414,7 @@ void clRsContinueTaskBT::Update() {
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();
     list->Draw();
-    prompt.p->Draw();
+    prompt->Draw();
     if (detail) {
         ChoicePanel_Draw(detail);
     }

@@ -10,9 +10,7 @@
  * unsigned short. The definitions take a name pointer, byte flags, void *
  * texts and a short buffer, so TaPassword.cpp does not include this header. */
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccClass, int cup,
                       int longRound, int reverse, int coins, int title, int titleParam,
@@ -31,8 +29,6 @@ int TaPassword_GetClass(void);
 int TaPassword_GetChara(void);
 void TaPassword_GetName(unsigned short *dest);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_BITREAD_TAPASSWORD_H */

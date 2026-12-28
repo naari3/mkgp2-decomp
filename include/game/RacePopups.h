@@ -6,9 +6,7 @@
 
 struct clCTaskInterface;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clCTaskInterface *clStartGo_Create(int layer, int id);
 void clStartGo_Load(void);
@@ -17,8 +15,6 @@ struct clCTaskInterface *clStartNum_Create(int kind, int layer, int id);
 void clStartNum_Load(void);
 void clStartNum_Unload(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_RACEPOPUPS_H */

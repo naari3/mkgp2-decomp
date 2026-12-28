@@ -12,7 +12,6 @@ typedef struct CamView {
     float right;
     float top;
     float bottom;
-#ifdef __cplusplus
     CamView();     /* OrthoCam.cpp, inline */
     void Free();   /* OrthoCam.cpp, inline: unref the camera and free */
     float GetFov();
@@ -21,19 +20,14 @@ typedef struct CamView {
     void End();
     void SetupLights();
     unsigned char Begin();
-#endif
 } CamView;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int OrthoCam_Acquire(void);
 CamView *OrthoCam_GetView(void);
 void OrthoCam_Release(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_ORTHOCAM_H */

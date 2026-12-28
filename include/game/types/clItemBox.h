@@ -5,25 +5,10 @@
 #include "game/types/Vec.h"
 
 typedef struct clItemBox clItemBox;
-#ifdef __cplusplus
 #include "game/types/pmf.h"
 PMF_TYPE(clItemBoxStep, clItemBox, int, ());
-#else
-typedef struct clItemBoxStep {
-    int thisDelta;
-    int vtableOffset;
-    union {
-        void *function;
-        int vptrOffset;
-    } target;
-} clItemBoxStep;
-#endif
 
-#ifdef __cplusplus
 #include "game/types/Vec3c.h"
-#else
-typedef Vec Vec3c;
-#endif
 
 /* clItemBox::state, the index of its step function in g_itemBoxStepTable:
  * the box grows in, bobs until a kart hits it and bursts into debris; when
@@ -46,7 +31,6 @@ struct clItemBox {
     float phase;
     float timer;
     float scale;
-#ifdef __cplusplus
     clItemBox(float x, float z);
     clItemBox(float x, float y, float z);
     ~clItemBox();
@@ -57,12 +41,9 @@ struct clItemBox {
     int Bobbing();
     int Debris();
     int Idle();
-#endif
     bool IsPickedUp();
     void ResetTimer();
-#ifdef __cplusplus
     void DrawModel();
-#endif
 };
 
 #endif /* GAME_TYPES_CLITEMBOX_H */

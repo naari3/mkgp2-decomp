@@ -84,8 +84,8 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
     case ITEM_STEP_SETUP:
         o = ItemObject_SpawnWithAlias(0x65, 0xFF);
         if (o != 0) {
-            o->common.aliased = w->shellColor;
-            o->common.aliasKind = w->shellTimer;
+            o->common.aliased = w->aliased;
+            o->common.aliasKind = w->aliasKind;
             Vec3_Copy(&o->position, &self->position);
             Vec3_Copy(&o->velocity, &self->velocity);
             o->common.owner = w->owner;
@@ -182,7 +182,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
-            w->approach = 0;
+            w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);
             break;

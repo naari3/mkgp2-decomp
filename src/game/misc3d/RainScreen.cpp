@@ -1,5 +1,6 @@
-/* rain_l.dat's overlay (0x8018D64C..0x8018D968): draw, update, destructor
- * and the constructor. */
+/* RainScreen (0x8018D64C..0x8018D968): the rain streaks drawn in front of
+ * the camera (rain_l.dat, a billboard), used by clDKRain inside its rain
+ * zones. Draw, Update, the destructor and the constructor, in that order. */
 struct HSD_JObj;
 struct HSD_MObj;
 #include "game/miyazakishare/DListUtil.h"
@@ -26,8 +27,11 @@ void RainScreen::Draw() {
         for (int i = 0; i < 1; i++) {
             if (this->dobjs[i] != 0) {
                 for (int j = 0; j < 1; j++) {
-                    if (j == i) HSD_DObjClearFlags(this->dobjs[j], 1);
-                    else HSD_DObjSetFlags(this->dobjs[j], 1);
+                    if (j == i) {
+                        HSD_DObjClearFlags(this->dobjs[j], 1);
+                    } else {
+                        HSD_DObjSetFlags(this->dobjs[j], 1);
+                    }
                 }
                 this->model->SetJObjPositionXYZ(this->pos.x, this->pos.y, this->pos.z);
                 this->model->SetJObjScaleXYZ(this->scale, this->scale, this->scale);

@@ -7,9 +7,7 @@
 
 struct clCSModel;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void PreviewModel_ClearLists(void);
 void PreviewModel_FreeLists(void);
@@ -18,8 +16,6 @@ void PreviewModel_Queue(struct clCSModel *m, int layer);
 void PreviewModel_RenderAll(void);
 void PreviewModel_RenderLayer(int layer);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_KARTPREVIEW_H */

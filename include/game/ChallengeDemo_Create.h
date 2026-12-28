@@ -7,14 +7,10 @@
 
 struct clJobRunner;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct clJobRunner *ChallengeDemo_Create(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CHALLENGEDEMO_CREATE_H */

@@ -58,11 +58,7 @@ struct PlayerData {
     /* 0x19A */ unsigned char missGp; /* MISS-GP */
     /* 0x19B */ unsigned char title; /* TITLE (decoded by TitleDecode) */
     /* 0x19C */ unsigned char titleParam; /* TITLE-PARAM, default 0xFF */
-#ifdef __cplusplus
     /* 0x19D */ bool camera; /* CAMERA-TAG: NamCam photo on, default 1 */
-#else
-    unsigned char camera; /* the same; C has no bool */
-#endif
     /* 0x19E */ unsigned char live; /* LIVE-TAG: voice stream on, default 1 */
     /* 0x19F */ unsigned char cardUse; /* the game runs with a card (g_cardUse, SetCardUse) */
     /* 0x1A0 */ unsigned char locTestCard; /* set when a version 0 card was read: a location test card (the card texts say so; the test menu shows "THIS CARD IS A SPECIAL CARD"); its data is not saved and the card flows offer a renewal (slot 4) */
@@ -79,7 +75,6 @@ struct PlayerData {
     /* 0x1D8 */ unsigned char lastClearCupUra; /* LAST-CLEAR-CUP-URA-TAG (round >= 4) */
     /* 0x1D9 */ signed char cardState; /* card format version (PlayerData_LoadFromCard: 2 = current, 0/1 = legacy) */
     /* 0x1DA */ signed char streak; /* RANKIN-TAG */
-#ifdef __cplusplus
     void MarkCourseCompleted();
     void MarkCourseVisited();
     void Construct(int character, int count, int clears100, int clears150,
@@ -100,19 +95,14 @@ struct PlayerData {
     unsigned char HasExtraItem();
     int CountItems();
     int GetItemTotal();
-#endif
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];
 
 /* The record of the card in play (clGame.cpp). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern PlayerData g_playerData;
 extern PlayerData g_playerDataBackup; /* a saved copy of g_playerData */
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TYPES_PLAYERDATA_H */

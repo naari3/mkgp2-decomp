@@ -1,6 +1,6 @@
 #ifndef CLSOUND_SPATIAL_PRIVATE_H
 #define CLSOUND_SPATIAL_PRIVATE_H
-/* ClSoundVec stays its own struct: written as Vec, ClSound.c no longer
+/* ClSoundVec stays its own struct: written as Vec, ClSound.cpp no longer
  * builds the same (tried 2026-12-27). */
 #include "dolphin/mtx.h"
 #include "game/types/ClSoundDef.h"

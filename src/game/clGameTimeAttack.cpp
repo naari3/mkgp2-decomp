@@ -3,7 +3,7 @@
  * order (ctor, dtor, FrameUpdate). Deferred codegen runs the class action
  * (vtable + RTTI base list) before the ctor is generated, so the ctor reaches
  * the vtable through the .data section anchor (target: anchor+0x658).
- * Render is BtMode_RenderFrame (own TU). */
+ * Draw is in its own unit, BtMode_RenderFrame.cpp. */
 /* These class names appear in the original RTTI string pool. */
 #include "game/types/KartModelFiles.h"
 #include "game/types/StrPcb.h"

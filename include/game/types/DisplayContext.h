@@ -29,10 +29,8 @@ struct DisplayContext {
     /* 0x094 */ float projection[7];
     /* 0x0B0 */ float viewport[6];
     /* 0x0C8 */ unsigned int scissor[4];
-#ifdef __cplusplus
     DisplayContext();
     ~DisplayContext();
-#endif
 };
 
 #endif /* GAME_TYPES_DISPLAYCONTEXT_H */

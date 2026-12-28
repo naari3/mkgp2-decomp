@@ -17,7 +17,7 @@ static inline void SetButtonPos(ChoicePanel *p, int i, float x, float y) {
 
 inline CardEntry::CardEntry(unsigned char items)
     : state(STATE_OPEN), timeLeft(20.0f), msg(new FlowPanel()), panel(new ChoicePanel(0, 0, 10)),
-      credit(new CoinCounter(3)) {
+      credit(new CoinCounter(CREDIT_SLOT_CARD_RENEW)) {
     withItems = items;
     unused2C = 0;
     ChoicePanel *p = panel.p;
@@ -36,7 +36,7 @@ inline CardEntry::CardEntry(unsigned char items)
     (p->labels.at(3))->SetPos(p->bx + p->offs[3][0], p->by + p->offs[3][1]);
     float cx = p->ax + 0.5f * (p->bx - p->ax);
     float cy = p->ay + 0.5f * (p->by - p->ay);
-    Sprite *c = (Sprite *)p->cursor.s;
+    Sprite *c = p->cursor.get();
     c->x = cx;
     c->y = cy;
     msg->showBg = 1;
@@ -112,7 +112,7 @@ inline void CardEntry::TickChoice() {
     int dir = GetInput()->dir;
     bool press = GetInput()->held == 1;
     if (press == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (this->credit->done == 1) {
         ChoicePanel_Update(this->panel.p, dir, press);

@@ -13,7 +13,6 @@ struct EffectHandle {
     /* 0x004 */ Vec anchor;
     /* 0x010 */ Vec cur;
     /* 0x01C */ float blend;
-#ifdef __cplusplus
     EffectHandle();
     ~EffectHandle();
     void Draw();
@@ -21,7 +20,6 @@ struct EffectHandle {
     void SetPosition(Vec *pos);
     void Reset();
     int Arm();
-#endif
 };
 
 #endif /* GAME_TYPES_EFFECTHANDLE_H */

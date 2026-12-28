@@ -22,7 +22,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         self->sprite.cls = 0x9B;
         w->u14.t = 0.0f;
         w->timers[0] = 1800;
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx4B_StubInit);
+        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_ImpactRingSource_Init);
         if (w->fx != 0) {
             w->fx->work.driver = w->driver;
         }
@@ -43,7 +43,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         Mtx_TransposeFromMtx44(m34, w->mtx);
-        DrawEffect_KartImpactRing_SpawnFromVfx(w->fx, m34);
+        DrawEffect_ImpactRingSource_FollowItem(w->fx, m34);
         Item_PropagateHitToDriversInRadius(self, w->driver);
         if (w->launch) {
             w->timers[0] = 0;

@@ -44,9 +44,7 @@ static inline DrawEffect *DrawEffect_SpawnInline(DrawEffectCallback callback)
     return e;
 }
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 struct DrawEffect;
 void DrawEffect_SetVariant(struct DrawEffect *self, unsigned char variant);
 void DrawEffect_Free(DrawEffect *self);
@@ -58,9 +56,7 @@ DrawEffect *DrawEffect_SpawnDirect(DrawEffectCallback callback);
 void DrawEffect_TickAndCull(void);
 void VfxSlotMgr_Init(void);
 void VfxSlotMgr_Shutdown(void);
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

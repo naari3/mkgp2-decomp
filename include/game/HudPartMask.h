@@ -7,9 +7,7 @@
  * 9 card title, 10 course map, 11 final rank, 12 rival mirror, 16 the
  * task list's slot-0x10 scene. The race scenes load them from memory and
  * combine them into one mask per draw pass. */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern const unsigned int g_hudPartMask0;
 extern const unsigned int g_hudPartMask1;
 extern const unsigned int g_hudPartMask2;
@@ -27,8 +25,6 @@ extern const unsigned int g_hudPartMask13;
 extern const unsigned int g_hudPartMask14;
 extern const unsigned int g_hudPartMask15;
 extern const unsigned int g_hudPartMask16;
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_HUDPARTMASK_H */

@@ -76,7 +76,6 @@ static inline void Fog_SetType(HsdFog *o, int type) {
     }
 }
 
-
 void SceneFog_Disable(void) {
     HSD_FogSet(0);
 }

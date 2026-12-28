@@ -7,14 +7,10 @@
 #include "game/types/ItemObject.h"
 
 struct KartDriver;
-#ifdef __cplusplus
 extern "C" {
-#endif
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, signed char enabled);
-#ifdef __cplusplus
 }
-#endif
 
 /* Start fading the sprite in: transparent now, alpha animated from here. */
 static inline void Item_BeginFadeIn(ItemObject *item)

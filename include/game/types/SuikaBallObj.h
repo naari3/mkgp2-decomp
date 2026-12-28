@@ -26,7 +26,6 @@ struct SuikaBallObj {
     /* 0x070 */ float gravity;
     /* 0x074 */ float airDrag;
     /* 0x078 */ float groundDrag;
-#ifdef __cplusplus
     SuikaBallObj(const char *file);
     ~SuikaBallObj();
     int Render();
@@ -35,7 +34,6 @@ struct SuikaBallObj {
         this->inner = inner; this->outer = outer; this->restitution = restitution;
         this->gravity = gravity; this->airDrag = airDrag; this->groundDrag = groundDrag;
     }
-#endif
 };
 
 #endif /* GAME_TYPES_SUIKABALLOBJ_H */

@@ -6,15 +6,11 @@
 
 #include "game/types/size_t.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int sprintf(char *s, const char *format, ...);
 size_t strlen(const char *s);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_TYPES_STR_FNS_H */

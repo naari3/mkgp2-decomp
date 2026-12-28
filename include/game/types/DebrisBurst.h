@@ -11,7 +11,6 @@ struct DebrisBurst {
     /* 0x000 */ unsigned char active;
     /* 0x001 */ unsigned char pad_001[0x3];
     /* 0x004 */ DebrisParticle particles[15];
-#ifdef __cplusplus
     DebrisBurst()
     {
         active = 0;
@@ -21,7 +20,6 @@ struct DebrisBurst {
     }
     void Burst(const struct Vec *pos, float dx, float dy, float dz);
     void Start(const Vec3c &pos, const struct Vec &direction);
-#endif
 };
 
 #endif /* GAME_TYPES_DEBRISBURST_H */

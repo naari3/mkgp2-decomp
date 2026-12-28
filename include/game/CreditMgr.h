@@ -5,9 +5,7 @@
 
 #include "game/CreditIds.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 extern bool g_creditReadyAtTitle;
 extern bool g_testModeActive;
@@ -26,8 +24,6 @@ int CreditMgr_ResetState(int initialized);
 bool CreditMgr_SetActiveSlot(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_CREDITMGR_H */

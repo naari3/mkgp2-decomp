@@ -11,13 +11,9 @@
 #include "game/types/InputState.h"
 #include "game/singleton.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern InputState *g_pInputState;
-#ifdef __cplusplus
 }
-#endif
 
 static inline InputState *MenuInput_Get(void) {
     return SINGLETON_INSTANCE(g_pInputState);

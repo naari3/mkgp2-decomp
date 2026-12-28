@@ -19,7 +19,7 @@ enum CreditHudImage {
     RES_CREDIT_UNAVAILABLE = 0x1D6D
 };
 
-void CreditHud::Draw() { sprite.p->Draw(); }
+void CreditHud::Draw() { sprite->Draw(); }
 
 extern "C" {
 int g_creditHudMode;
@@ -64,7 +64,7 @@ void CreditHud::Update() {
             *per1 = RES_BLANK;
         }
     }
-    sprite.p->AdvanceAnim(0.0165f);
+    sprite->AdvanceAnim(0.0165f);
 }
 
 extern "C" void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
@@ -72,13 +72,13 @@ extern "C" void CreditHud_SetActiveSlot(int slot) { g_creditHudSlot = slot; }
 CreditHud::~CreditHud() { ReleaseResource(0x46); }
 
 CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
-    sprite.p->layer = 7;
-    sprite.p->SetPos(560.0f, 453.0f);
-    coin10 = sprite.p->FindParam(RES_CREDIT_DIGIT_0);
-    coin1 = sprite.p->FindParam(RES_CREDIT_DIGIT_0 + 1);
-    per10 = sprite.p->FindParam(RES_CREDIT_DIGIT_0 + 2);
-    per1 = sprite.p->FindParam(RES_CREDIT_DIGIT_0 + 3);
-    slash = sprite.p->FindParam(RES_CREDIT_SLASH);
+    sprite->layer = 7;
+    sprite->SetPos(560.0f, 453.0f);
+    coin10 = sprite->FindParam(RES_CREDIT_DIGIT_0);
+    coin1 = sprite->FindParam(RES_CREDIT_DIGIT_0 + 1);
+    per10 = sprite->FindParam(RES_CREDIT_DIGIT_0 + 2);
+    per1 = sprite->FindParam(RES_CREDIT_DIGIT_0 + 3);
+    slash = sprite->FindParam(RES_CREDIT_SLASH);
     int m = mode;
     if (m <= -1 || m >= 4) {
         m = 0;

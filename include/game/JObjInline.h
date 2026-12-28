@@ -14,14 +14,10 @@
 #include "game/types/HSD_JObj.h"
 #include "game/JObjNav.h"
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-#ifdef __cplusplus
 }
-#endif
 /* __assert must be declared before this point: the game's headers declare
  * it with and without const, and the two do not overload. */
 

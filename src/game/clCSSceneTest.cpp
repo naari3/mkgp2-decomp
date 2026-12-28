@@ -69,15 +69,22 @@ struct clCSModel;
 /* Sprite/sound id viewer (scene 3). */
 /* Auto-repeat count of the test pages: counts up while the accelerator is
  * held and down while the brake is, wrapping between 18 and 20. */
-static inline void TickPedalRepeat(int *repeat)
-{
+static inline void TickPedalRepeat(int *repeat) {
     if (GetInputManager()->GetPlayer(0)->GetAccelerator() > 0.7f) {
-        if (*repeat < 0) *repeat = 0;
-        else if (++*repeat > 20) *repeat = 18;
+        if (*repeat < 0) {
+            *repeat = 0;
+        } else if (++*repeat > 20) {
+            *repeat = 18;
+        }
     } else if (GetInputManager()->GetPlayer(0)->GetBrake() > 0.7f) {
-        if (*repeat > 0) *repeat = 0;
-        else if (--*repeat < -20) *repeat = -18;
-    } else *repeat = 0;
+        if (*repeat > 0) {
+            *repeat = 0;
+        } else if (--*repeat < -20) {
+            *repeat = -18;
+        }
+    } else {
+        *repeat = 0;
+    }
 }
 
 class clCSPartsSpriteTest : public clCTaskInterface {
@@ -477,29 +484,50 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         panel = new clCSResultTA(0, 0);
         break;
     case KIND_RESULT_CHALLENGE:
-        if (!value) panel = new clCSResultChallenge(0, 0, 1, 0);
-        else {
-            int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? (int)CUPRANK_URA_CLEARED : (int)CUPRANK_CLEARED;
+        if (!value) {
+            panel = new clCSResultChallenge(0, 0, 1, 0);
+        } else {
+            int count = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1 ? (int)CUPRANK_URA_CLEARED
+                                                                                    : (int)CUPRANK_CLEARED;
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 8; j++) {
-                    if ((unsigned int)j < value) g_playerData.cupRank[i][j] = count;
-                    else g_playerData.cupRank[i][j] = 1;
+                    if ((unsigned int)j < value) {
+                        g_playerData.cupRank[i][j] = count;
+                    } else {
+                        g_playerData.cupRank[i][j] = 1;
+                    }
                 }
             }
         }
         break;
-    case KIND_SPRITE: panel = new clCSPartsSpriteTest; break;
-    case KIND_TITLE: panel = new clCSPartsTitleTest; break;
-    case KIND_GET_ITEM: panel = new clCSPartsGetItemTest; break;
-    case KIND_RANK: panel = new clCSPartsRankTest; break;
+    case KIND_SPRITE:
+        panel = new clCSPartsSpriteTest;
+        break;
+    case KIND_TITLE:
+        panel = new clCSPartsTitleTest;
+        break;
+    case KIND_GET_ITEM:
+        panel = new clCSPartsGetItemTest;
+        break;
+    case KIND_RANK:
+        panel = new clCSPartsRankTest;
+        break;
     case KIND_PARTS_0:
         SetCourseParams(value + 1, 0, 0, 0);
         panel = new clCSPartsTest(0);
         break;
-    case KIND_PARTS_1: panel = new clCSPartsTest(1); break;
-    case KIND_PARTS_2: panel = new clCSPartsTest(2); break;
-    case KIND_PARTS_3: panel = new clCSPartsTest(3); break;
-    case KIND_RESULT_TA_REPEAT: panel = new clCSResultTA(0, 0); break;
+    case KIND_PARTS_1:
+        panel = new clCSPartsTest(1);
+        break;
+    case KIND_PARTS_2:
+        panel = new clCSPartsTest(2);
+        break;
+    case KIND_PARTS_3:
+        panel = new clCSPartsTest(3);
+        break;
+    case KIND_RESULT_TA_REPEAT:
+        panel = new clCSResultTA(0, 0);
+        break;
     default:
         done = 1;
         return;
@@ -514,18 +542,28 @@ clCSSceneTest::~clCSSceneTest() {
 }
 
 void clCSSceneTest::Update() {
-    if (done != 0) return;
-    if (active == 0) active = 1;
+    if (done != 0) {
+        return;
+    }
+    if (active == 0) {
+        active = 1;
+    }
     if (kind == KIND_RESULT_TA_REPEAT) {
-        if (panel == 0) panel = new clCSResultTA(0, 0);
-        if (panel == 0) return;
+        if (panel == 0) {
+            panel = new clCSResultTA(0, 0);
+        }
+        if (panel == 0) {
+            return;
+        }
         if (panel->finishState >= 2) {
             panel->Finish();
             panel = 0;
             SpriteHandle_ResetAll();
             return;
         }
-        if (panel->CanUpdate()) panel->Update();
+        if (panel->CanUpdate()) {
+            panel->Update();
+        }
     } else {
         if (panel == 0) {
             done = 1;
@@ -535,13 +573,19 @@ void clCSSceneTest::Update() {
             done = 1;
             return;
         }
-        if (panel->CanUpdate()) panel->Update();
+        if (panel->CanUpdate()) {
+            panel->Update();
+        }
     }
 }
 
 void clCSSceneTest::Draw() {
-    if (done != 0) return;
-    if (active == 0) return;
+    if (done != 0) {
+        return;
+    }
+    if (active == 0) {
+        return;
+    }
     switch (kind) {
     case KIND_RESULT_GP:
         if (panel->CanDraw()) {

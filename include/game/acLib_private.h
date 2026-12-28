@@ -6,7 +6,6 @@
 #include <dolphin/vi.h>
 #include <dolphin/gx/GXManage.h>
 
-
 struct MediaConfig {
     int busy;
     unsigned char port0;
@@ -55,10 +54,7 @@ int AmSys_IsStarted(void);
 int AmSys_Update(void);
 int acLibUpdateMedia(void);
 int AcLib_PollBoardCoins(int board, int id);
-}
 
-
-extern "C" {
 extern MediaConfig g_mediaConfig;
 extern unsigned int g_coinHistory[8];
 extern unsigned int g_coinPulseTimers[32];

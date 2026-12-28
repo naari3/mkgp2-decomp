@@ -7,16 +7,12 @@
 
 struct clRom;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void SceneDrawList_Init(void);
 int SceneDrawList_RegisterArchive(struct clRom *archive, int mode);
 void SceneDrawList_Reset(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_SCENEDRAWLIST_H */

@@ -323,7 +323,7 @@ void Effect_SparkSprayCompound_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_SparkSprayCompound_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
         Vec3_Copy(&effect->pos, &position);
@@ -360,7 +360,7 @@ void Effect_BindRes25_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_BindRes25_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         float matrix[4][4];
         Vec delta;
@@ -386,7 +386,12 @@ void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, Vec position, float sca
     }
 }
 
-void Effect_SeC2_PositionalUpdate(DrawEffect *effect) {
+/* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps sound effect
+ * 0xC2 playing at its position until it is finished. The item calls
+ * Effect_BossGaraga_FollowItem each frame: model 0x5A held at a frame of
+ * the phase while it is below 1, then model 0x5B playing, on the item's
+ * matrix. */
+void Effect_BossGaraga_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.visible = 0;
@@ -414,7 +419,7 @@ void Effect_SeC2_PositionalUpdate(DrawEffect *effect) {
     }
 }
 
-void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *effect, float matrix[4][4], float phase) {
+void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float phase) {
     if (effect) {
         if (phase < 1.0f) {
             if ((unsigned char)effect->slot.resource != 0x5A) {
@@ -471,7 +476,7 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_TwoChildRotate_FromPhase150(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_TwoChild_Res3C_3D_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
         if (group->flags[0]) {
@@ -518,7 +523,7 @@ void Effect_BindRes31or34_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_BindRes31or34_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     Vec offset;
     float reciprocal;
     if (!effect) return;
@@ -570,7 +575,7 @@ void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_ApplyParentToChildPair_DcDe(DrawEffect *effect, float matrix[4][4], float alpha) {
+void Effect_TwoChild_Res35_36_FollowItem(DrawEffect *effect, float matrix[4][4], float alpha) {
     if (effect) {
         Mtx44_GetTranslation_ColMajor(&effect->pos, matrix);
         if (effect->work.children[0]) {

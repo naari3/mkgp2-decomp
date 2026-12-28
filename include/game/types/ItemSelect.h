@@ -21,11 +21,8 @@ typedef struct ItemSelect {
     unsigned char playSE, pad7d[3]; /* 0x7C: the player's roulette (sound, button lights) */
     int cooldown;             /* 0x80 */
     unsigned char visible;    /* 0x84: blink phase of the lights; set when a drop is cancelled */
-#ifdef __cplusplus
     ItemSelect(int kart, int player);
     ~ItemSelect();
-#endif
-#ifdef __cplusplus
     unsigned char OnDropAllCancel(KartDriver *kart);
     unsigned char GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue);
     int StartRouletteSpin(KartDriver *kart, int unused, int forced);
@@ -36,7 +33,6 @@ typedef struct ItemSelect {
     void RollSlot();
     void DrawUIHelperIfActive();
     void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
-#endif
 } ItemSelect;
 
 #endif /* GAME_TYPES_ITEMSELECT_H */

@@ -6,9 +6,7 @@
 
 struct clCallback;
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 void BootDispatcher(unsigned char *serviceMode);
 void Frame_Begin(void);
@@ -29,22 +27,16 @@ unsigned char CameraOff_Get(void);
 void CameraOff_Set(int);
 int isEnglishVersion(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern unsigned char g_memoryManagerReady;
 void *BootStateStruct_Get(void);
 void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 unsigned char ServiceMenuOpen_Get(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_BOOTDISPATCHER_H */

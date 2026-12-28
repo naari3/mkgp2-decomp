@@ -5,9 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 struct AIItemSlot;
 struct AIItemSlot *AIItemSlot_GetEntry(int idx);
@@ -21,23 +19,17 @@ void AIItemSlot_SetItemUse(int idx, int v);
 void AIItemSlot_ResetAll(void);
 void AIItemSlot_UpdateAll(void);
 
-#ifdef __cplusplus
 }
-#endif
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 
 int GetTableVariant(void);
 void SetTableVariant(int variant);
 
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_AIITEMSLOT_H */
