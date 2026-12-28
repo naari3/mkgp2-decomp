@@ -324,6 +324,10 @@ unsigned char SoundMgr_Calc3DParams(unsigned int id, const Vec *position, unsign
     return ClSound_Calc3DParams(id, position, volume, pan, surround);
 }
 
+/* Takes a race event (RSCMD_*): the start, stop, lap, final lap and finish
+ * events set the BGM step that Update runs next (on: the finish with its own
+ * sound); the reverse warning plays or stops at once; the loops are turned on
+ * or off for Update (the 0xBF loop counts its requests). */
 void RaceSound::Command(unsigned int cmd, int on) {
     if (this->bgm == 0) {
         return;
@@ -423,6 +427,12 @@ void RaceSound::EndMode() {
     this->phase = 0;
 }
 
+/* Once a frame. The first frame finds the local player's kart. After that,
+ * unless muted for the goal: the engine sound of the nearest other kart
+ * (0x40000050, pitched by its speed) and its skid sound (0x40000051, while it
+ * slides off its heading), and the speaker, power-up and 0xBF loops fading in
+ * or out over 50 frames, the BGM ducked while they play. Then one step of the
+ * BGM mode (RSBGM_*). */
 void RaceSound::Update() {
     if (g_raceSoundFirstUpdate) {
         int i;
