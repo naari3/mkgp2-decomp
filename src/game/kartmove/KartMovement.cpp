@@ -606,10 +606,10 @@ void KartMovement::ApplyYaw() {
         q.Set(qx, qy, qz, sw);
         Matrix44 rotation;
         rotation.Identity();
-        x = QuatX(&q);
-        y = QuatY(&q);
-        z = QuatZ(&q);
-        w = QuatW(&q);
+        x = q.X();
+        y = q.Y();
+        z = q.Z();
+        w = q.W();
         xx = x*x;
         yy = y*y;
         zz = z*z;
