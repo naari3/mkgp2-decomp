@@ -1200,7 +1200,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
     {
         Vec *p;
-        if (self->step == 1) {
+        if (self->step == ITEM_STEP_RUN) {
             h += 0.15f;
         } else {
             h -= 0.1f;

@@ -806,7 +806,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
         e->sprite.SetSpeed(1.3000001f);
         e->sprite.animated = 0;
         e->common.u14.f = 0.0f;
-        e->state = 1;
+        e->state = ITEM_STATE_ACTIVE;
     }
     return e;
 }

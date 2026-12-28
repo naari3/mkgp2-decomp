@@ -89,7 +89,7 @@ void BombItem_Update(ItemObject *item) {
         break;
     case ITEM_STATE_DONE:
         if (work->fx) {
-            ((ItemObject *)work->fx)->step = 1;
+            ((ItemObject *)work->fx)->step = ITEM_STEP_RUN;
         }
         work->fx = 0;
         Item_Dispose(item);

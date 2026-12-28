@@ -227,7 +227,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         Item_StartSpriteAnim(self, 1);
         if (sub->target) {
             Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-            self->step = 1;
+            self->step = ITEM_STEP_RUN;
             self->subStep = 0;
         } else {
             self->step = 2;
