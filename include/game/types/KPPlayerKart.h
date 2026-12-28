@@ -19,13 +19,13 @@ struct KPPlayerKart {
     /* 0x008 */ struct clNormal3D *body;    /* the driver: chara->body, drawn after the kart */
     /* 0x00C */ struct clNormal3D *hand;    /* chara->hand, blended onto body */
     /* 0x010 */ struct clNormal3D *effect;  /* chara->effect */
-    /* 0x014 */ struct clNormal3D *parts[49]; /* chara->parts: the animations, indexed by animNext */
+    /* 0x014 */ struct clNormal3D *parts[49]; /* chara->parts: the animations, indexed by a KartAnimId */
     /* 0x0D8 */ int unkD8;                  /* 0 at Clear */
     /* 0x0DC */ Vec vel;
     /* 0x0E8 */ int characterId;
-    /* 0x0EC */ int animCur;
-    /* 0x0F0 */ int animNext;               /* the animation requests set it */
-    /* 0x0F4 */ int animBase;
+    /* 0x0EC */ int animCur;                /* KartAnimId the request blends from */
+    /* 0x0F0 */ int animNext;               /* KartAnimId: the animation requests set it, 0 = steering only */
+    /* 0x0F4 */ int animBase;               /* KartHoldPose: HOLDPOSE_PA while a shell is held */
     /* 0x0F8 */ float steer;
     /* 0x0FC */ float lean;
     /* 0x100 */ float leanBlend;
