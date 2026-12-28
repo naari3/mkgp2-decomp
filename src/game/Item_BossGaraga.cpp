@@ -34,9 +34,18 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
+/* The boss garaga (ITEM_BOSS_GARAGA, it_s_05_boss_gyaraga.dat). Held until
+ * used, then thrown (speed 5) and flying for 300 frames
+ * (Item_BossGaraga_HeldThrown). A kart it hits is captured
+ * (Item_BossGaraga_CaptureKart): the boss flies to 25 units above it with
+ * its tractor beam (Effect_BossGaraga_Update) and holds it while the kart
+ * spins and carries ITEMFX_BOSS_GARAGA, then lets go and fades; an item
+ * striking the kart knocks it off. A blocking kart, an item, a wall, a fall
+ * or the end of its time make it fade; a kart that holds it off sends it
+ * back; pushed, it circles the pusher. */
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
-static inline unsigned char Kart_IsFlag200(KartDriver *kart) {
+static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
     unsigned char result;
     if ((KART_FLAGS(kart) & ITEMFX_SPIN) == 0) {
         result = 0;
@@ -46,8 +55,6 @@ static inline unsigned char Kart_IsFlag200(KartDriver *kart) {
     return result;
 }
 
-/* State 2, mode 0: fly from the anchor to the target kart (lerped by u14),
- * then hand over to the hit; mode 1 is Item_BossGaraga_StickAndFade. */
 
 static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
@@ -77,7 +84,7 @@ static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) 
     }
 }
 
-void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
+void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
     Vec t;
     Vec t2;
@@ -107,7 +114,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f < sub->u14.t) {
                 sub->u14.t = 1.0f;
             }
-            if (1.0f == sub->u14.t && Kart_IsFlag200(sub->target) == 1) {
+            if (1.0f == sub->u14.t && Kart_IsSpinning(sub->target) == 1) {
                 self->subStep++;
             }
             if (!(KART_FLAGS(sub->target) & ITEMFX_BOSS_GARAGA)) {
@@ -144,7 +151,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
             }
             break;
         }
-        if (!Kart_IsFlag200(sub->target)) {
+        if (!Kart_IsSpinning(sub->target)) {
             Mtx44_GetTranslation_RowMajor(&t2, sub->target->GetKartRootMtx());
             t2.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t2);
@@ -396,7 +403,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            Item_BossGaraga_SeekTarget(self, sub);
+            Item_BossGaraga_CaptureKart(self, sub);
             break;
         case ITEM_REACT_BLOCKED:
             Item_BossGaraga_StickAndFade(self, sub);
