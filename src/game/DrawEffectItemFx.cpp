@@ -285,7 +285,8 @@ void DrawEffect_Cb_DossunPressPuff_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* The fire ring item's effect (KartImpactRingItem_Update.cpp): binds
+/* The fire breath flame's effect (HonooNoMotoFlame_Update in
+ * KartImpactRingItem_Update.cpp): binds
  * resource 0x4B [_flame_tip.dat] hidden; the item drives it each frame with
  * DrawEffect_FlameTip_FollowItem, which grows it in and spawns a
  * DrawEffect_Cb_KoopaFire_Tick flame. */

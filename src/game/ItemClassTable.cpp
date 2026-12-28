@@ -77,7 +77,7 @@ ItemClassRow g_itemClassTable[278] = {
     { HeartCompoundItem_Update, 1, 2, 0, 0, -1, { 0, 0, 0 }, "heart", 0, { 0, 0, 0 } },
     { BlockItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "block (L)", 3, { 0, 0, 0 } },
     { BlockItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "block (M)", 3, { 0, 0, 0 } },
-    { KartImpactRingItem_Update, 0, 0, 0, 0, -1, { 0, 0, 0 }, "***", 0, { 0, 0, 0 } },
+    { HonooNoMotoFlame_Update, 0, 0, 0, 0, -1, { 0, 0, 0 }, "***", 0, { 0, 0, 0 } },
     { GabyouTripleParent_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "gabyou", 2, { 0, 0, 0 } },
     { DokuKinokoItem_Update, 1, 5, 1, 0, -1, { 0, 0, 0 }, "doku kinoko", 2, { 0, 0, 0 } },
     { DokuKinokoItem_Update, 1, 6, 0, 0, -1, { 0, 0, 0 }, "genkaku kinoko", 2, { 0, 0, 0 } },

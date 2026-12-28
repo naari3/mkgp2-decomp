@@ -79,7 +79,7 @@ void ItemObject_Tick_Shell(struct ItemObject *self);
 void ItemObject_Tick_Enraku(struct ItemObject *self);
 void ItemObject_Tick_KuppaShell(struct ItemObject *self);
 void ItemObject_Tick_Conga(struct ItemObject *self);
-void KartImpactRingItem_Update(struct ItemObject *self);
+void HonooNoMotoFlame_Update(struct ItemObject *self);
 void TaraiItem_Dispatch(struct ItemObject *self);
 void NebanebaOilItem_Update(struct ItemObject *self);
 void DokuKinokoItem_Update(struct ItemObject *self);
