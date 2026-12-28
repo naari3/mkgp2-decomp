@@ -853,7 +853,7 @@ config.libs = [
             Object(Matching, "game/RenderTargetSingleton.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/CourseTables.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/OrthoCam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/clAreaData.cpp", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/clAreaData.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clAttract.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/LogoAnim.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clCSPartsMsgWindow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
