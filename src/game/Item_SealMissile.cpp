@@ -670,7 +670,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
-            w->approach = 0;
+            w->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             self->position, self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);

@@ -157,7 +157,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             if (hit == ITEMCOLL_DEFLECTED && self->subStep == 1) {
-                w->approach = 0;
+                w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
                 Item_FlyFreeFor(self, &w->timers[1], 5);
                 break;

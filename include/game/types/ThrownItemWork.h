@@ -26,7 +26,7 @@ struct ThrownItemWork {
     /* 0x04C */ struct DrawEffect *fx;   /* DrawEffect following the item */
     /* 0x050 */ struct DrawEffect *fx2;
     /* 0x054 */ unsigned char pad_054[0x28];
-    /* 0x07C */ int approach;
+    /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x18];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;

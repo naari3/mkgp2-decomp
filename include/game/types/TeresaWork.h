@@ -19,7 +19,7 @@ struct TeresaWork {
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec anchor;  /* launch point / offset from the orbited item */
     /* 0x040 */ unsigned char pad_040[0x3C];
-    /* 0x07C */ unsigned int approach;
+    /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x18];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;

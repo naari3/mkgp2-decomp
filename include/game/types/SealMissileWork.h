@@ -29,7 +29,7 @@ struct SealMissileWork {
     /* 0x034 */ Vec anchor;
     /* 0x040 */ Vec motion;
     /* 0x04C */ unsigned char pad_04C[0x30];
-    /* 0x07C */ int approach;
+    /* 0x07C */ struct KartDriver *homing;  /* ItemWorkCommon::homing: kart homed on, cleared when deflected */
     /* 0x080 */ unsigned char pad_080[0x18];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ KartDriver *target;
