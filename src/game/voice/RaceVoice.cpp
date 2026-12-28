@@ -1018,10 +1018,11 @@ extern unsigned char g_voiceLeaderGoalCalled;
 extern unsigned char g_voiceBoostCallPlayed;
 extern signed char g_coinStreakCount;
 
-/* The kart whose item call is waiting to be spoken, and how urgent it is
- * (-1 for none; RaceVoice_SetSpeaker replaces a less urgent one). */
+/* The kart a dimension bomb is stuck to (JigenBakudanItem) and the frames
+ * left on the bomb's timer, -1 for none; RaceVoice_SetSpeaker keeps the
+ * bomb that goes off first. RaceVoice_TickCountdownCall announces it. */
 typedef struct VoiceSpeaker {
-    int priority;
+    int bombTimer;
     KartDriver *kart;
     unsigned char shielded; /* the hit was blocked, deflected or held: no follow-up line */
     unsigned char pad09[7];
@@ -1457,7 +1458,7 @@ int VoiceSystem_Init(void) {
     g_currentRaceEventPlayer = -1;
     g_vsHostVoiceId = -1;
     g_voiceStreamVolume = g_playerData.live ? 255 : 0;
-    g_voiceSpeaker.priority = -1;
+    g_voiceSpeaker.bombTimer = -1;
     g_itemCallAttackerDistance = 0;
     g_itemCallVoiceLength = 0.0f;
     g_voiceTickTime = now;
@@ -1726,7 +1727,7 @@ int Race_PerFrameTickAndAudio(void) {
             }
         }
     }
-    g_voiceSpeaker.priority = -1;
+    g_voiceSpeaker.bombTimer = -1;
     g_voiceSpeaker.kart = 0;
     g_voiceSpeaker.shielded = 0;
     {
@@ -2762,18 +2763,18 @@ int RaceVoice_MarkAnnounced(KartDriver *kart) {
     return 1;
 }
 
-int RaceVoice_SetSpeaker(KartDriver *kart, int priority, unsigned char shielded) {
+int RaceVoice_SetSpeaker(KartDriver *kart, int bombTimer, unsigned char shielded) {
     if (!g_voiceSystemInitDone) {
         return 0;
     }
     if (kart == 0) {
         return 0;
     }
-    if (g_voiceSpeaker.priority != -1 && g_voiceSpeaker.priority < priority) {
+    if (g_voiceSpeaker.bombTimer != -1 && g_voiceSpeaker.bombTimer < bombTimer) {
         return 0;
     }
     g_voiceSpeaker.kart = kart;
-    g_voiceSpeaker.priority = priority;
+    g_voiceSpeaker.bombTimer = bombTimer;
     g_voiceSpeaker.shielded = shielded;
     return 1;
 }
@@ -4342,21 +4343,27 @@ unsigned char RaceAnnouncer_TickAndEnqueue(void) {
     return 0;
 }
 
+/* The dimension bomb countdown (g_voiceSpeaker): when the bomb has 280 to
+ * 300 frames left, Z105, and the count goes on in g_goalFanfareVariant
+ * (borrowed as the frame counter); at 180 frames Z106; at 0 the stuck
+ * kart's driver and Z107, or Z085/Z086 when the bomb was shielded or the
+ * kart is in a warp zone. No bomb, or one with more than 300 frames left,
+ * clears the call. */
 void RaceVoice_TickCountdownCall(void) {
     unsigned char available;
     if ((g_currentVoiceSubId == -1 || g_currentVoiceSubId == 2) && IsRaceStarted()) {
         if (VoiceQueue_CanPush(8, 0)) {
-            if (g_voiceSpeaker.priority == -1 || g_voiceSpeaker.priority > 300) {
+            if (g_voiceSpeaker.bombTimer == -1 || g_voiceSpeaker.bombTimer > 300) {
                 if (g_voiceCallState == VOICECALL_COUNTDOWN) {
                     g_voiceCallState = VOICECALL_NONE;
                 }
                 g_currentVoiceSubId = -1;
             } else if (g_currentVoiceSubId != 2) {
-                if (g_voiceSpeaker.priority >= 280 && g_voiceSpeaker.priority <= 300) {
+                if (g_voiceSpeaker.bombTimer >= 280 && g_voiceSpeaker.bombTimer <= 300) {
                     if (VoiceQueue_Push(VOICE_LIVE_Z105, 8, 1, 1)) {
                         g_voiceCallState = VOICECALL_COUNTDOWN;
                         g_currentVoiceSubId = 2;
-                        g_goalFanfareVariant = g_voiceSpeaker.priority;
+                        g_goalFanfareVariant = g_voiceSpeaker.bombTimer;
                     }
                 }
             } else {

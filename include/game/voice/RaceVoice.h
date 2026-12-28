@@ -40,7 +40,9 @@ int RaceVoice_OnItemDeflected(struct KartDriver *kart, struct KartDriver *target
 int RaceVoice_OnItemHeld(struct KartDriver *kart, struct KartDriver *target);
 
 /* Per-kart announcer state. */
-int RaceVoice_SetSpeaker(struct KartDriver *kart, int priority, unsigned char shielded);
+/* Sets the kart a dimension bomb is stuck to, unless a bomb with fewer
+ * frames left is already set. */
+int RaceVoice_SetSpeaker(struct KartDriver *kart, int bombTimer, unsigned char shielded);
 int RaceVoice_MarkAnnounced(struct KartDriver *kart);
 int RaceVoice_SetRivalPair(struct KartDriver *a, struct KartDriver *b);
 int RaceVoice_SetHomingTarget(int idx, int target);
