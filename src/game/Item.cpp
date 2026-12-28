@@ -1070,7 +1070,7 @@ void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 /* ==== hits passed on to the drivers (0x800daebc) ==== */
 typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
+static inline unsigned char HitEffect_IsUnhittable(const ItemEffectBus *effects)
 {
     unsigned char result;
     if ((effects->mask & ITEMFX_UNHITTABLE) == 0) {
@@ -1083,7 +1083,7 @@ static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 static inline int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
-    if (HitEffect_HasProtected(effects)) {
+    if (HitEffect_IsUnhittable(effects)) {
         return 2;
     }
     if ((effects->mask & ITEMFX_ITEM_HIT) != 0) {
@@ -2044,23 +2044,11 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     return 0;
 }
 
-static inline unsigned char ItemCollision_HasFlag(ItemEffectBus *st, unsigned long long mask)
-{
-    unsigned char r;
-
-    if ((st->mask & mask) == 0) {
-        r = 0;
-    } else {
-        r = 1;
-    }
-    return r;
-}
-
 static inline int ItemCollision_Classify(KartDriver *kart)
 {
     ItemEffectBus *st = kart->itemBus;
 
-    if (ItemCollision_HasFlag(st, ITEMFX_UNHITTABLE)) {
+    if (ItemEffectBus_HasFlag(st, ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
     if (st->mask & ITEMFX_ITEM_HIT) {

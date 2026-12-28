@@ -316,9 +316,6 @@ static inline unsigned char Flags_Test(unsigned long long flags, unsigned long l
     return result;
 }
 
-static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long long mask) {
-    return Flags_Test(bus->mask, mask);
-}
 }
 extern "C" {
 struct clCarObject;
@@ -648,9 +645,6 @@ static inline void OnHit_SubTranslation(float *o, float x, float y, float z, con
     o[0] = x - q[12];
     o[1] = y - q[13];
     o[2] = z - q[14];
-}
-static inline unsigned char OnHit_Test(ItemEffectBus *bus, unsigned long long mask) {
-    return Flags_Test(bus->mask, mask);
 }
 
 /* The lane pointer has to be a later temp than the inlined result flag (lane r5,
@@ -2188,7 +2182,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
             len = 1.0f;
         }
         len *= 0.2f;
-    } else if (ItemBus_TestFlags(this->driver->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
+    } else if (ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
         len = 16.0f - len;
         if (len < 0.0f) {
             len = 1.0f;
@@ -2493,10 +2487,10 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     ok = IsRaceStarted();
     if (ok != 0) {
         if (this->resultSePlayed == 0) {
-            if (OnHit_Test(bus, 0x80ULL) == 1) {
+            if (ItemEffectBus_HasFlag(bus, 0x80ULL) == 1) {
                 return 0;
             }
-            if (OnHit_Test(victim->itemBus, 0x80ULL) == 1) {
+            if (ItemEffectBus_HasFlag(victim->itemBus, 0x80ULL) == 1) {
                 return 0;
             }
         }
@@ -2539,7 +2533,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     }
                 }
             }
-            if (OnHit_Test(this->driver.p->itemBus, 0x10000000ULL) == 1) {
+            if (ItemEffectBus_HasFlag(this->driver.p->itemBus, 0x10000000ULL) == 1) {
                 this->audio.p->PlaySE(0xc6);
             }
             this->kartHitCooldown = 0x3c;

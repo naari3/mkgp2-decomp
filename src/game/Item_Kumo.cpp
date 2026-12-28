@@ -34,6 +34,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
+#include "game/ItemEffectBusInline.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];
@@ -109,13 +110,6 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
  * scales its joints along keyframe curves. */
 
 struct DrawEffect;
-
-static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits) {
-    if ((bus->mask & bits) == 0) {
-        return 0;
-    }
-    return 1;
-}
 
 static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out) {
     int j;
@@ -265,7 +259,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
-        if (ItemBus_Has(bus, ITEMFX_TORNADO)) {
+        if (ItemEffectBus_HasFlag(bus, ITEMFX_TORNADO)) {
             Item_Kumo_Burst(self, sub);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {
@@ -285,17 +279,17 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
         switch (self->kind) {
         case ITEM_RAI_UN:
-            if (!ItemBus_Has(bus, ITEMFX_RAI_UN)) {
+            if (!ItemEffectBus_HasFlag(bus, ITEMFX_RAI_UN)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_YUKI_GUMO:
-            if (!ItemBus_Has(bus, ITEMFX_YUKI_GUMO)) {
+            if (!ItemEffectBus_HasFlag(bus, ITEMFX_YUKI_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_AMA_GUMO:
-            if (!ItemBus_Has(bus, ITEMFX_AMA_GUMO)) {
+            if (!ItemEffectBus_HasFlag(bus, ITEMFX_AMA_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;
