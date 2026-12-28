@@ -71,8 +71,8 @@ struct KartVisual {
     ~KartVisual();
 
     void TriggerShadowArea();
-    void SetPrimaryItemVisual(int item, int flag);
-    void SetSecondaryItemVisual(int item, int flag);
+    void SetPrimaryItemVisual(int item, int restart);
+    void SetSecondaryItemVisual(int item, int restart);
     void ClearItemVisual(int item);
     void SetSecondaryVisualState(int v, unsigned char reset);
     void SetScale(unsigned char now, float x, float y, float z);

@@ -126,11 +126,11 @@ static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, floa
     *z = bus->position[2];
 }
 
-static inline void TE_SetVisualState(KartVisual *e, int r, int flag) {
+static inline void TE_SetVisualState(KartVisual *e, int r, int restart) {
     if (r == 0) {
         return;
     }
-    if ((unsigned char)flag == 1) {
+    if ((unsigned char)restart == 1) {
         e->visualStateFrames = 0;
     }
     e->visualState = r;
@@ -139,11 +139,11 @@ static inline void TE_SetVisualState(KartVisual *e, int r, int flag) {
     }
 }
 
-static inline void TE_SetVisualState2(KartVisual *e, int r, int flag) {
+static inline void TE_SetVisualState2(KartVisual *e, int r, int restart) {
     if (r == 0) {
         return;
     }
-    if ((unsigned char)flag == 1) {
+    if ((unsigned char)restart == 1) {
         e->secondaryVisualStateFrames = 0;
     }
     e->secondaryVisualState = r;
@@ -151,7 +151,7 @@ static inline void TE_SetVisualState2(KartVisual *e, int r, int flag) {
 
 /* KartVisual::SetPrimaryItemVisual's steps, as inlined at the end of
  * KartVisual::ClearItemVisual (the self-call there passes no eq). */
-static inline void TE_ReapplyCompact(KartVisual *e, int item, int flag) {
+static inline void TE_ReapplyCompact(KartVisual *e, int item, int restart) {
     int prev = e->primaryItem;
     unsigned char same = item == prev;
     int r;
@@ -207,10 +207,10 @@ static inline void TE_ReapplyCompact(KartVisual *e, int item, int flag) {
         break;
     }
     if (r != 0) {
-        TE_SetVisualState(e, r, flag);
+        TE_SetVisualState(e, r, restart);
     }
     if (r2 != 0) {
-        TE_SetVisualState2(e, r2, flag);
+        TE_SetVisualState2(e, r2, restart);
     }
 }
 
@@ -219,7 +219,11 @@ void KartVisual::TriggerShadowArea() {
     this->shadowAreaFrames = 2;
 }
 
-void KartVisual::SetPrimaryItemVisual(int item, int flag) {
+/* Shows the item's effect on the kart: the giant mushroom's scale-up, or a
+ * visual state (the render callbacks KartVisual::DispatchEffectRenderByState
+ * picks; 9 and 10, the heavy and invisible mushrooms', in the secondary
+ * state). restart 1 starts the state's frame count again. */
+void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     int prev = this->primaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
@@ -276,14 +280,14 @@ void KartVisual::SetPrimaryItemVisual(int item, int flag) {
         break;
     }
     if (r != 0) {
-        TE_SetVisualState(this, r, flag);
+        TE_SetVisualState(this, r, restart);
     }
     if (r2 != 0) {
-        TE_SetVisualState2(this, r2, flag);
+        TE_SetVisualState2(this, r2, restart);
     }
 }
 
-void KartVisual::SetSecondaryItemVisual(int item, int flag) {
+void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     int prev = this->secondaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
@@ -373,7 +377,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int flag) {
         }
     }
     if (r != 0) {
-        TE_SetVisualState(this, r, flag);
+        TE_SetVisualState(this, r, restart);
     } else if (!same) {
         this->itemCooldown = 0x1E;
     }
