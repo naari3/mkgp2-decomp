@@ -1,5 +1,6 @@
 /* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
  * shot. */
+#include "game/ItemReactInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
@@ -60,7 +61,6 @@ float g_pumpAimCone = 0.26179934f;
 int g_pumpStandModelIndex = 0x98; /* it_w_09_pump_dodai.dat, the stand on the kart */
 extern Vec g_pumpMountOffsets[CHARA_COUNT];
 
-#define KART_FLAGS(k) ((k)->itemBus->mask)
 
 /* The pump's nozzle joint (where shots leave) and its body joint. */
 static const char sNozzleJoint[] = "item_jnt26_1_joint";
@@ -290,7 +290,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
                                                                g_pumpAimRadius);
-            if (sub->target != 0 && (KART_FLAGS(sub->target) & ITEMFX_UNHITTABLE) != 0) {
+            if (sub->target != 0 && sub->target->itemBus->HasFlag(ITEMFX_UNHITTABLE)) {
                 sub->target = 0;
             }
             sub->fire = 1;
@@ -314,7 +314,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     }
 
     Item_HideInFirstPerson(self, sub->driver);
-    if (sub->timers[2] == 0 && (KART_FLAGS(sub->driver) & ITEMFX_PUMP) == 0) {
+    if (sub->timers[2] == 0 && !sub->driver->itemBus->HasFlag(ITEMFX_PUMP)) {
         sub->timers[0] = 0;
     }
 
@@ -600,17 +600,5 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Time is up: drops to the ground and fades. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        self->step++;
-    case ITEM_STEP_RUN:
-        Item_EaseScale(self, 3.0f);
-        Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
-        }
-        break;
-    }
+    Item_DropAndFade(self, &sub->u14.groundY, 3.0f, 15.0f);
 }

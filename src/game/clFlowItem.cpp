@@ -329,13 +329,6 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
 #include "game/types/clMenuInput.h"
 #include "game/singleton/TimerDisp.h"
 
-static inline void TimerDisp_Destroy(void) {
-    if (g_timerDisp != 0) {
-        delete g_timerDisp;
-        g_timerDisp = 0;
-    }
-}
-
 
 /* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
  * the strength-reduced walker of a loop that is the last use of the inline's

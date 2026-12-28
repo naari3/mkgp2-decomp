@@ -13,6 +13,7 @@
  * starts with " ", "" and then the constructor's four constants, ahead of
  * SetPos's, which this order does not give (docs/thread_tips.md). */
 #include "game/FlowPanelMsg.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
@@ -146,7 +147,7 @@ void FlowPanel::Update(bool pressed) {
             state = STATE_OPEN;
             timer = 0;
             frame->Release();
-            icons[0]->resId = 0x1E86;
+            icons[0]->resId = RES_PLATE_BLUE;
             texts[0]->color = -1;
             texts[1]->color = -1;
             texts[2]->color = -1;
@@ -265,7 +266,7 @@ static const FlowPanelEntry sPanelTextsJP[32] = {
     {{-1, 0x1D06}, {" ", "このカードでゲームを", "することはできません。"}, 0, 0},
     {{-1, 0x1D04}, {" ", "データを引継ぎました。", " "}, 0, 0},
     {{-1, 0x1D06}, {" ", "カードを使用せずに", "ゲームをスタートします"}, 0, 0},
-    {{-1, 0x1D08}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
+    {{-1, RES_CARD_IMG_01}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
     {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく保存", "できませんでした。"}, 0, 0},
     {{-1, 0x1D00}, {"係員を呼んでください。", "カードが詰まりました。", " "}, 0, 0},
     {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく印字", "できませんでした。"}, 0, 0},
@@ -299,7 +300,7 @@ static const FlowPanelEntry sPanelTextsEN[32] = {
     {{-1, 0x1D06}, {" ", "This card cannot be used.", " "}, 0, 0},
     {{-1, 0x1D04}, {" ", "Data transferred.", " "}, 0, 0},
     {{-1, 0x1D06}, {" ", "Start game with out", "using card."}, 0, 0},
-    {{-1, 0x1D08}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
+    {{-1, RES_CARD_IMG_01}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
     {{-1, 0x1D00}, {"Please call an attendant.", "Data save failure.", " "}, 0, 0},
     {{-1, 0x1D00}, {"Please call an attendant.", "Card jam.", " "}, 0, 0},
     {{-1, 0x1D00}, {"Please call an attendant.", "Card printing has failed.", " "}, 0, 0},
@@ -399,7 +400,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     icons[1]->resId = entry->resource[1];
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[7];
     PanelShowIcon(icons[1], p);
-    icons[0]->resId = 0x1E86;
+    icons[0]->resId = RES_PLATE_BLUE;
     p = g_flowPanelOffsets[0] + g_flowPanelOffsets[9];
     PanelShowIcon(icons[0], p);
     icons[2]->Clear();

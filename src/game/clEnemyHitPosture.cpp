@@ -754,6 +754,17 @@ void DriveBehavior::QueueItemReaction(int id) {
 
 static inline float DriveWave(float phase) { return sinf(3.1415927f * phase); }
 
+inline float DriveBehavior::Weave(float limit, float step) {
+    float current = yawBias;
+    if (current > limit) {
+        direction = -1;
+    }
+    if (current < -limit) {
+        direction = 1;
+    }
+    return step * direction + yawBias;
+}
+
 void DriveBehavior::ApplyDriveType(int item) {
     float yaw;
     float turnStep;
@@ -764,45 +775,21 @@ void DriveBehavior::ApplyDriveType(int item) {
     limit = g_enemyWeaveLimit;
     step = g_enemyWeaveStep;
     switch (EnemyItemTable::Get()->GetDriveType(item)) {
-    case DRIVE_WEAVE: {
-        float current = yawBias;
-        if (current > limit) {
-            direction = -1;
-        }
-        if (current < -limit) {
-            direction = 1;
-        }
-        yaw = step * direction + yawBias;
+    case DRIVE_WEAVE: 
+        yaw = Weave(limit, step);
         break;
-    }
-    case DRIVE_WEAVE_B: {
-        float current = yawBias;
-        if (current > limit) {
-            direction = -1;
-        }
-        if (current < -limit) {
-            direction = 1;
-        }
-        yaw = step * direction + yawBias;
+    case DRIVE_WEAVE_B: 
+        yaw = Weave(limit, step);
         break;
-    }
     case DRIVE_VEER_20:
         yaw = g_enemyVeer20Yaw;
         break;
     case DRIVE_VEER_40:
         yaw = g_enemyVeer40Yaw;
         break;
-    case DRIVE_WEAVE_KEEP: {
-        float current = yawBias;
-        if (current > limit) {
-            direction = -1;
-        }
-        if (current < -limit) {
-            direction = 1;
-        }
-        yaw = step * direction + yawBias;
+    case DRIVE_WEAVE_KEEP: 
+        yaw = Weave(limit, step);
         break;
-    }
     case DRIVE_ITEM_LOCK:
         itemLocked = 1;
         break;

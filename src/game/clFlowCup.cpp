@@ -15,6 +15,7 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/clMenuInput.h"
@@ -305,9 +306,7 @@ clFlowCup::~clFlowCup() {
 
     DestroyRumbleController();
     g_roundIndex = GetRound();
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     ReleaseResource(g_cupNames[0].id1);
     ReleaseResource(g_cupNames[0].id0);
@@ -461,9 +460,7 @@ int clFlowCup::Update() {
             GetInputManager()->GetPlayer(0);
             if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
                 SetRumbleMode(0, RUMBLE_FLASH, 1);
-                if (teSingleton<clMenuInput>::GetInstance() != 0) {
-                    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-                }
+                MenuInput_Disable();
                 if (this->round == 0) {
                     SetCourseParams(CUP_YI, 0, 0, 0);
                 }

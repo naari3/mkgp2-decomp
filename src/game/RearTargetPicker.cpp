@@ -21,6 +21,7 @@
 
 #include "game/PathCursor.h"
 #include "game/clGame.h"
+#include "game/FlatAxes.h"
 
 
 /* 0x8007B74C: the constructor. */
@@ -106,20 +107,6 @@ RearTarget *RearTargetPicker::GetTarget() {
         return 0;
     }
     return &this->cur;
-}
-
-/* The kart's right and forward axes in the ground plane and the direction
- * `delta`, all of length one. */
-static inline void GetFlatAxes(float (*matrix)[4], Vec &delta, Vec &right, Vec &forward) {
-    right.x = matrix[0][0];
-    right.y = 0.0f;
-    right.z = matrix[2][0];
-    forward.x = matrix[0][2];
-    forward.y = 0.0f;
-    forward.z = matrix[2][2];
-    PSVECNormalize(&delta, &delta);
-    PSVECNormalize(&right, &right);
-    PSVECNormalize(&forward, &forward);
 }
 
 /* Where the kart is seen: 0 within `limit` of straight behind, 1 to the

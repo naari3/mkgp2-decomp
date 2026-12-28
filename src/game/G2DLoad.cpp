@@ -837,7 +837,5 @@ void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char f
         v1 = top;
         v0 = bottom;
     }
-    PSMTXScale(matrix, u1 - u0, v0 - v1, 1.0f);
-    PSMTXTransApply(matrix, matrix, u0, v1, 0.0f);
-    GXLoadTexMtxImm(matrix, GX_TEXMTX0, GX_MTX2x4);
+    LoadMatrix();
 }

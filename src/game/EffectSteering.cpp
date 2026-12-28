@@ -84,9 +84,7 @@ struct clActionDelay : clAction {
     clActionDelay(clEffectSteering *p, int n) : owner(p), ring(n) {}
     virtual ~clActionDelay() {}
     virtual void Reset() {
-        clEffectSteering *s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
         ring.writeIndex = 0;
         ring.readIndex = 0;
         ring.remaining = 0;
@@ -110,9 +108,7 @@ struct clActionScale : clAction {
     clActionScale(clEffectSteering *p) : owner(p) {}
     virtual ~clActionScale() {}
     virtual void Reset() {
-        clEffectSteering *s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
     }
     virtual void Step() {
         owner->steer = scale * owner->KartSteer();
@@ -125,9 +121,7 @@ struct clActionInputViscosity : clAction {
     clActionInputViscosity(clEffectSteering *p) : owner(p) {}
     virtual ~clActionInputViscosity() {}
     virtual void Reset() {
-        clEffectSteering *s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
     }
     virtual void Step() {
         value = Saturate<float>(value + (target > value ? 0.01f : -0.01f), lo, hi);
@@ -144,14 +138,11 @@ struct clActionShake : clAction {
     clActionShake(clEffectSteering *p) : owner(p) {}
     virtual ~clActionShake() {}
     virtual void Reset() {
-        clEffectSteering *s;
         /* The shared zero literal can be loaded in the function prologue. */
         amp = 0.0f;
         period = 0;
         accum = 0.0f;
-        s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
     }
     virtual void Step() {
         if (!counter.Tick()) {
@@ -176,9 +167,7 @@ struct clActionSplit : clAction {
     clActionSplit(clEffectSteering *p) : owner(p) {}
     virtual ~clActionSplit() {}
     virtual void Reset() {
-        clEffectSteering *s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
         value = 0;
         timer = 0;
     }
@@ -204,9 +193,7 @@ struct clActionSplit : clAction {
             timer--;
             if (timer <= 0) {
                 timer = 0;
-                s = owner;
-                s->owner->ResetWheel();
-                s->force = 0.0f;
+                owner->ResetWheel();
                 owner->SetForce(0.7f);
                 owner->SetDamper(1.0f);
             }
@@ -228,9 +215,7 @@ struct clActionViscosity : clAction {
     clActionViscosity(clEffectSteering *p) : owner(p) {}
     virtual ~clActionViscosity() {}
     virtual void Reset() {
-        clEffectSteering *s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
     }
     virtual void Step() {
         float v = value + vel;
@@ -257,9 +242,7 @@ struct clActionVibrate : clAction {
     clActionVibrate(clEffectSteering *p) : owner(p) {}
     virtual ~clActionVibrate() {}
     virtual void Reset() {
-        clEffectSteering *s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
     }
     virtual void Step() {
         if (!counter.Tick()) {
@@ -282,9 +265,7 @@ struct clActionLock : clAction {
     clActionLock(clEffectSteering *p) : owner(p) {}
     virtual ~clActionLock() {}
     virtual void Reset() {
-        clEffectSteering *s = owner;
-        s->owner->ResetWheel();
-        s->force = 0.0f;
+        owner->ResetWheel();
     }
     virtual void Step() {
         owner->steer = owner->owner->steerInput - offset;
@@ -298,6 +279,11 @@ struct clActionLock : clAction {
 using namespace nsEffectSteering;
 
 inline nsEffectSteering::clAction::~clAction() {}
+
+inline void clEffectSteering::ResetWheel() {
+    owner->ResetWheel();
+    force = 0.0f;
+}
 
 inline float clEffectSteering::KartSteer() {
     return owner->steerInput;

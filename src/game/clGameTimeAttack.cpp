@@ -210,6 +210,10 @@ static inline void ApplyTimeAttackRaceParams() {
     g_lapBonusTimeDelta = table[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
 }
 
+/* Builds a time trial: one kart for the player's character at the course
+ * start, its path, items, coins and shadow camera, and at 150cc, once the
+ * player has completed this course there, the record ghost kart replaying
+ * its recorded file. */
 clGameTimeAttack::clGameTimeAttack() {
     float startX, startY;
     HSD_RandSeedPtr = &g_taRandSeed;

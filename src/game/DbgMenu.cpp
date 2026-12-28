@@ -192,7 +192,6 @@ static const char *s_testCourseJointNames[10] = {
     "test_course_coconut_joint",
 };
 
-#define Pad0() GetInputManager()->GetPlayer(0)
 
 class clHidaka_test00 : public clHidaka_base {
 public:
@@ -771,7 +770,7 @@ extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
  * to the next or previous g_sprMng2TestResStops entry) and shows the
  * current one in the middle of the screen. */
 unsigned char clHidaka_test00::Update() {
-    InputPlayer *pad = Pad0();
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
     int prev;
 
     if (pad->IsPressed(0x400) == 1) {
@@ -834,7 +833,7 @@ clHidaka_test00::~clHidaka_test00() {
 
 /* "01:SprMng2 Test": shows the prize and laurel sprites side by side. */
 unsigned char clHidaka_test01::Update() {
-    if (Pad0()->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
         return 1;
     }
     ResCtrl r;
@@ -902,7 +901,7 @@ void clHidaka_test02::PollInput() {
     this->pitchN = 0.0f;
     this->zoomP = 0.0f;
     this->zoomN = 0.0f;
-    pad = Pad0();
+    pad = GetInputManager()->GetPlayer(0);
     x = pad->GetSteering();
     y = pad->GetBrake();
     z = pad->GetAccelerator();
@@ -1213,7 +1212,7 @@ void clHidaka_test02::UpdateCamera() {
     OverlayText(2, 0, row++, "target:%f, %f, %f", this->c.x, this->c.y, this->c.z);
     OverlayText(2, 0, row++, " start:%f, %f, %f", this->a.x, this->a.y, this->a.z);
     OverlayText(2, 0, row, "   end:%f, %f, %f", this->b.x, this->b.y, this->b.z);
-    if (Pad0()->IsPressed(INPUT_SERVICE)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_SERVICE)) {
         DebugPrintf("\t%f, %f, %f, %f\n\n", this->c.x, this->c.z, this->a.x, this->a.z);
     }
     this->scene->SetEyePosition(&this->pos);
@@ -1276,7 +1275,7 @@ clHidaka_test02::~clHidaka_test02() {
 }
 
 unsigned char clHidaka_test03::Update() {
-    return Pad0()->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
 }
 
 /* "03:TPL Test": a white screen and textured quads drawn straight
@@ -1374,7 +1373,7 @@ clHidaka_test04::clHidaka_test04() {
 unsigned char clHidaka_test04::Update() {
     int h;
 
-    if (Pad0()->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
         return 1;
     }
     h = Particle_Spawn(g_dbgParticleResTree);
@@ -1393,7 +1392,7 @@ clHidaka_test04::~clHidaka_test04() {
 }
 
 unsigned char clHidaka_test05::Update() {
-    return Pad0()->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
 }
 
 void clHidaka_test05::Draw() {
@@ -1407,7 +1406,7 @@ void clHidaka_test05::Draw() {
 clHidaka_test05::~clHidaka_test05() {}
 
 unsigned char clHidaka_test06::Update() {
-    if (Pad0()->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
         return 1;
     }
     OverlayText(1, 0, 1, "fwp:%d", 0xF8);
@@ -1421,7 +1420,7 @@ void clHidaka_test06::Draw() {
 clHidaka_test06::~clHidaka_test06() {}
 
 unsigned char clHidaka_test07::Update() {
-    return Pad0()->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
 }
 
 void clHidaka_test07::Draw() {
@@ -1440,7 +1439,7 @@ clHidaka_test07::~clHidaka_test07() {}
  * the NAM-CAM pages, the play demos, how to play) and plays it with
  * clCSSceneAttract. */
 unsigned char clHidaka_test08::Update() {
-    InputPlayer *pad = Pad0();
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
 
     if (pad->IsPressed(0x400) == 1) {
         return 1;
@@ -1497,7 +1496,7 @@ clHidaka_test08::~clHidaka_test08() {
 unsigned char clHidaka_test09::Update() {
     int i;
 
-    if (Pad0()->IsPressed(0x400) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1) {
         return 1;
     }
     SprSlot_ClearAll();
@@ -1524,7 +1523,7 @@ clHidaka_test09::~clHidaka_test09() {
 }
 
 unsigned char clHidaka_test10::Update() {
-    return Pad0()->IsPressed(0x400) == 1;
+    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) == 1;
 }
 
 void clHidaka_test10::Draw() {}
@@ -1541,7 +1540,7 @@ unsigned char clHidaka_test11::Update() {
         g_scrollListInit = 1;
         g_scrollListY = -0.2f;
     }
-    pad = Pad0();
+    pad = GetInputManager()->GetPlayer(0);
     if (pad->IsPressed(0x400) == 1) {
         return 1;
     }
@@ -1570,7 +1569,7 @@ clHidaka_test11::~clHidaka_test11() {}
 /* "12:Prz Test": the prize wreath with the prize model (flags bit 0) or an
  * item icon (bit 1). */
 unsigned char clHidaka_test12::Update() {
-    if (Pad0()->IsPressed(1) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
         return 1;
     }
     if (flags & 1) {
@@ -1608,7 +1607,7 @@ clHidaka_test12::~clHidaka_test12() {
 }
 
 unsigned char clHidaka_test13::Update() {
-    if (Pad0()->IsPressed(1) == 1) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(1) == 1) {
         return 1;
     }
     /* tested as the int Update returns */
@@ -1720,7 +1719,7 @@ extern "C" clJobRunner *clHidaka_Create()
  * runs it is updated until it returns 1. */
 int clHidaka::Update() {
     if (scene == 0) {
-        InputPlayer *pad = Pad0();
+        InputPlayer *pad = GetInputManager()->GetPlayer(0);
         int i;
 
         if (pad->IsPressed(0x400) == 1) {

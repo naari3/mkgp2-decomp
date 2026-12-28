@@ -13,7 +13,7 @@
 #include "game/clMnPopup.h"
 #include "game/clMnYesNoWindow.h"
 /* clMnCdAllow's start position, and the x / y offsets of the two button
- * sprites (0x72F, then 0x72E): named objects, the head of the .sdata2 pool
+ * sprites (RES_SEL3_SHADOW, then RES_SEL3_WINDOW): named objects, the head of the .sdata2 pool
  * (0x806DAAF8..0x806DAB10). */
 const YesNoPos g_yesNoArrowStartPos = { 314.0f, 242.0f };
 const float g_yesNoButtonSpriteX[2] = { 10.0f, 0.0f };
@@ -69,11 +69,6 @@ inline void clMnYesNoInterface::PlaceButton(ResCtrl &c, unsigned int col, float 
     c.Show(px, py, 1.0f);
 }
 
-#define PUT_BUTTON(c, res, col, ox, oy, lay) \
-    c.Clear(); \
-    c.resId = res; \
-    PlaceButton(c, col, ox, oy); \
-    c.DrawOnce(lay)
 
 inline float clMnYesNoInterface::SpriteX(float offset) const {
     return offset * scaleX + (x + slideX);
@@ -99,11 +94,11 @@ inline void clMnSelNo::DrawButtonSprites() {
     unsigned int col = Color();
     float f = fade->Value();
     c.Clear();
-    c.resId = 0x72F;
+    c.resId = RES_SEL3_SHADOW;
     PlaceButtonSprite(c, col, g_yesNoButtonSpriteX[0], g_yesNoButtonSpriteY[0]);
     c.DrawOnce(lay);
     c.Clear();
-    c.resId = 0x72E;
+    c.resId = RES_SEL3_WINDOW;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(g_yesNoButtonSpriteX[1] + f);
@@ -128,7 +123,7 @@ inline void clMnSelYes::DrawBackground() {
     unsigned int col = Color();
     float f = -fade->Value();
     c.Clear();
-    c.resId = 0x72F;
+    c.resId = RES_SEL3_SHADOW;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
     float px = SpriteX(g_yesNoButtonSpriteX[0]);
@@ -136,7 +131,7 @@ inline void clMnSelYes::DrawBackground() {
     c.Show(px, py, 1.0f);
     c.DrawOnce(lay);
     c.Clear();
-    c.resId = 0x72E;
+    c.resId = RES_SEL3_WINDOW;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
     float px2 = SlidingX(g_yesNoButtonSpriteX[1], f);
@@ -185,7 +180,7 @@ void clMnYesNoManager_Load(int layer) {
         g_yesNoTasks = new clMnTaskManager;
     }
     g_yesNoLayer = layer;
-    PreloadResource(0x72E);
+    PreloadResource(RES_SEL3_WINDOW);
     PreloadResource(RES_SEL_HAVE_IT);
 }
 
@@ -195,7 +190,7 @@ void clMnYesNoManager_Free(void) {
         g_yesNoTasks = 0;
     }
     g_yesNoLayer = 0;
-    ReleaseResource(0x72E);
+    ReleaseResource(RES_SEL3_WINDOW);
     ReleaseResource(RES_SEL_HAVE_IT);
     DebugPrintf("clMnYesNoManager::free()\n");
 }
@@ -307,8 +302,8 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool yes, int layer_, int id)
       appear(new clFloatCounter), offX(new clFloatCounter), offY(new clFloatCounter),
       alphaF(new clIntCounter), pulse(new clFloatCounter), zoomX(new clFloatCounter),
       zoomY(new clFloatCounter) {
-    PreloadResource(0x72F);
-    PreloadResource(0x72E);
+    PreloadResource(RES_SEL3_SHADOW);
+    PreloadResource(RES_SEL3_WINDOW);
     /* The yes button (clMnSelYes) and the no button (clMnSelNo) each have
      * their own label and two lines of text per window kind. */
     if (yes) {
@@ -646,7 +641,10 @@ void clMnSelNo::DrawLabel() {
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
         PutAbs(c, RES_SEL3_NO, col, px, py, lay);
     }
-    PUT_BUTTON(c, buttonRes, col, kNoLabelOffsetX[1] + f, kNoLabelOffsetY[1] + oy, lay);
+    c.Clear();
+    c.resId = buttonRes;
+    PlaceButton(c, col, kNoLabelOffsetX[1] + f, kNoLabelOffsetY[1] + oy);
+    c.DrawOnce(lay);
     if (showText) {
         tx = kNoLabelOffsetX[2] + f;
         oy = kNoLabelOffsetY[2] + oy;

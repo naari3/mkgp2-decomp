@@ -66,7 +66,7 @@ inline void KartVisual::SetVisualState(int r, int restart) {
         visualStateFrames = 0;
     }
     visualState = r;
-    if (visualState == 6) {
+    if (visualState == KARTVIS_HIT) {
         drawSpecialEffect = 1;
     }
 }
@@ -98,12 +98,12 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
-            scaleMode = 2;
+            scaleMode = KARTSCALE_UNIFORM;
             targetScale.Set(1.5f, 1.5f, 1.5f);
         }
         break;
     case ITEM_NURUNURU_KINOKO:
-        r = 4;
+        r = KARTVIS_SLIPPERY;
         break;
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
@@ -114,7 +114,7 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
     case ITEM_TAMAGO_BODY:
     case ITEM_STAR:
     case ITEM_MONSTER_SHIELD:
-        r = 2;
+        r = KARTVIS_POWER_GLOW;
         break;
     case ITEM_CAKE:
     case ITEM_NINNIKU:
@@ -126,15 +126,15 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
     case ITEM_SPECIAL_COIN_L:
     case ITEM_SPECIAL_COIN_M:
     case ITEM_FAIRY:
-        r = 5;
+        r = KARTVIS_WHITE_GLOW;
         break;
     case ITEM_HEAVY_KINOKO:
-        r2 = 9;
+        r2 = KARTVIS_HEAVY;
         g_kartVisualSecondaryCount++;
         break;
     case ITEM_TOUMEI_KINOKO:
     case ITEM_REIKONKA:
-        r2 = 10;
+        r2 = KARTVIS_INVISIBLE;
         g_kartVisualSecondaryCount++;
         break;
     }
@@ -152,9 +152,9 @@ void KartVisual::TriggerShadowArea() {
 }
 
 /* Shows the item's effect on the kart: the giant mushroom's scale-up, or a
- * visual state (the render callbacks KartVisual::DispatchEffectRenderByState
- * picks; 9 and 10, the heavy and invisible mushrooms', in the secondary
- * state). restart 1 starts the state's frame count again. */
+ * KartVisualState (KARTVIS_HEAVY and KARTVIS_INVISIBLE, the heavy and
+ * invisible mushrooms', in the secondary state). restart 1 starts the
+ * state's frame count again. */
 void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     int prev = this->primaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
@@ -171,12 +171,12 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
-            this->scaleMode = 2;
+            this->scaleMode = KARTSCALE_UNIFORM;
             this->targetScale.Set(1.5f, 1.5f, 1.5f);
         }
         break;
     case ITEM_NURUNURU_KINOKO:
-        r = 4;
+        r = KARTVIS_SLIPPERY;
         break;
     case ITEM_POWER_ESA:
     case ITEM_STAR_BANANA:
@@ -187,7 +187,7 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     case ITEM_TAMAGO_BODY:
     case ITEM_STAR:
     case ITEM_MONSTER_SHIELD:
-        r = 2;
+        r = KARTVIS_POWER_GLOW;
         break;
     case ITEM_CAKE:
     case ITEM_NINNIKU:
@@ -199,15 +199,15 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     case ITEM_SPECIAL_COIN_L:
     case ITEM_SPECIAL_COIN_M:
     case ITEM_FAIRY:
-        r = 5;
+        r = KARTVIS_WHITE_GLOW;
         break;
     case ITEM_HEAVY_KINOKO:
-        r2 = 9;
+        r2 = KARTVIS_HEAVY;
         g_kartVisualSecondaryCount++;
         break;
     case ITEM_TOUMEI_KINOKO:
     case ITEM_REIKONKA:
-        r2 = 10;
+        r2 = KARTVIS_INVISIBLE;
         g_kartVisualSecondaryCount++;
         break;
     }
@@ -220,10 +220,10 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
 }
 
 /* SetPrimaryItemVisual for the item that hit the kart: most hits give
- * visual state 6, the electric stick's (and its kin's) the blinking state 1,
- * the high beam's 5; the shrinking potion and Boss Galaga shrink the kart,
- * the tornado fades its model for 60 frames. A hit without a visual state
- * gives 30 frames of the damage blink instead. */
+ * KARTVIS_HIT, the electric stick's (and its kin's) KARTVIS_SHOCK_BLINK, the
+ * high beam's KARTVIS_WHITE_GLOW; the shrinking potion and Boss Galaga shrink
+ * the kart, the tornado fades its model for 60 frames. A hit without a visual
+ * state gives 30 frames of the damage blink instead. */
 void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     int prev = this->secondaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
@@ -241,7 +241,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     case 0x11E:
     case 0x11F:
     case 0x121:
-        r = 6;
+        r = KARTVIS_HIT;
         break;
     case 0x120:
         break;
@@ -249,27 +249,27 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     if (r == 0) {
         switch (item) {
         case ITEM_DEKATIBI_TIYA:
-            if (this->mode == 0 && !same) {
-                this->wheelScaleMode = 2;
+            if (this->isRaceKart == 0 && !same) {
+                this->wheelScaleMode = WHEELSCALE_PULSE;
                 this->wheelScaleStep = 0.1f;
             }
-            r = 6;
+            r = KARTVIS_HIT;
             break;
         case ITEM_KAKUKAKU_TIYA:
             if (!same) {
                 this->wheelScale = 1.2f;
             }
-            r = 6;
+            r = KARTVIS_HIT;
             break;
         case ITEM_ONARA:
         case ITEM_ONARA_HIT:
         case 0x117:
         case 0x119:
         case 0x11D:
-            r = 6;
+            r = KARTVIS_HIT;
             break;
         case ITEM_HIGH_BEAM_HIT:
-            r = 5;
+            r = KARTVIS_WHITE_GLOW;
             break;
         case ITEM_TERESA:
         case ITEM_HARISENBON:
@@ -279,17 +279,17 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
         case ITEM_NEBANEBA_OIL:
         case ITEM_NEBANEBA_OIL_HIT:
         case ITEM_ONBORO_HANDLE:
-            r = 6;
+            r = KARTVIS_HIT;
             break;
         case ITEM_DENGEKI_STICK:
         case 0x116:
         case 0x118:
         case 0x11C:
-            r = 1;
+            r = KARTVIS_SHOCK_BLINK;
             break;
         case ITEM_TIBIKKO_GUSURI:
             if (!same) {
-                this->scaleMode = 2;
+                this->scaleMode = KARTSCALE_UNIFORM;
                 this->targetScale.Set(0.75f, 0.75f, 0.75f);
             }
             break;
@@ -305,7 +305,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             break;
         case ITEM_BOSS_GARAGA:
             if (!same) {
-                this->scaleMode = 2;
+                this->scaleMode = KARTSCALE_UNIFORM;
                 this->targetScale.Set(0.2f, 0.2f, 0.2f);
             }
             break;
@@ -334,7 +334,7 @@ void KartVisual::ClearItemVisual(int item) {
     case 0x11E:
     case 0x11F:
     case 0x121:
-        r = 6;
+        r = KARTVIS_HIT;
         break;
     case 0x120:
         break;
@@ -346,15 +346,15 @@ void KartVisual::ClearItemVisual(int item) {
         case 0x117:
         case 0x119:
         case 0x11D:
-            r = 6;
+            r = KARTVIS_HIT;
             break;
         case ITEM_KYODAIKA_KINOKO:
         case ITEM_TIBIKKO_GUSURI:
-            this->scaleMode = 2;
+            this->scaleMode = KARTSCALE_UNIFORM;
             this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         case ITEM_GUNYA_GUMMI:
-            this->scaleMode = 3;
+            this->scaleMode = KARTSCALE_PER_AXIS;
             this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         case ITEM_POWER_ESA:
@@ -366,7 +366,7 @@ void KartVisual::ClearItemVisual(int item) {
         case ITEM_TAMAGO_BODY:
         case ITEM_STAR:
         case ITEM_MONSTER_SHIELD:
-            r = 2;
+            r = KARTVIS_POWER_GLOW;
             break;
         case ITEM_CAKE:
         case ITEM_NINNIKU:
@@ -378,10 +378,10 @@ void KartVisual::ClearItemVisual(int item) {
         case ITEM_SPECIAL_COIN_L:
         case ITEM_SPECIAL_COIN_M:
         case ITEM_FAIRY:
-            r = 5;
+            r = KARTVIS_WHITE_GLOW;
             break;
         case ITEM_NURUNURU_KINOKO:
-            r = 4;
+            r = KARTVIS_SLIPPERY;
             break;
         case ITEM_TERESA:
         case ITEM_HARISENBON:
@@ -393,34 +393,34 @@ void KartVisual::ClearItemVisual(int item) {
         case ITEM_ONBORO_HANDLE:
         case ITEM_DEKATIBI_TIYA:
         case ITEM_KAKUKAKU_TIYA:
-            r = 6;
+            r = KARTVIS_HIT;
             break;
         case ITEM_HIGH_BEAM_HIT:
-            r = 5;
+            r = KARTVIS_WHITE_GLOW;
             break;
         case ITEM_DENGEKI_STICK:
         case 0x116:
         case 0x118:
         case 0x11C:
-            r = 1;
+            r = KARTVIS_SHOCK_BLINK;
             break;
         case ITEM_HEAVY_KINOKO:
-            r2 = 9;
+            r2 = KARTVIS_HEAVY;
             break;
         case ITEM_TOUMEI_KINOKO:
         case ITEM_REIKONKA:
-            r2 = 10;
+            r2 = KARTVIS_INVISIBLE;
             break;
         case ITEM_BOSS_GARAGA:
-            this->scaleMode = 2;
+            this->scaleMode = KARTSCALE_UNIFORM;
             this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         }
     }
     if (r != 0) {
-        if (r == 6) {
-            if (this->mode == 0) {
-                this->wheelScaleMode = 0;
+        if (r == KARTVIS_HIT) {
+            if (this->isRaceKart == 0) {
+                this->wheelScaleMode = WHEELSCALE_NORMAL;
             }
             TriggerWheelScaleAnim(1.0f);
             this->drawSpecialEffect = 0;
@@ -493,14 +493,14 @@ void KartVisual::SetScale(unsigned char now, float x, float y, float z) {
         this->scale.Set(x, y, z);
         this->targetScale.Set(x, y, z);
     } else {
-        this->scaleMode = 3;
+        this->scaleMode = KARTSCALE_PER_AXIS;
         this->targetScale.Set(x, y, z);
     }
 }
 
 /* 0x80057A18 size:0x34 */
 void KartVisual::TriggerWheelScaleAnim(float v) {
-    this->wheelScaleMode = 1;
+    this->wheelScaleMode = WHEELSCALE_TARGET;
     this->targetWheelScale = v;
     if (this->targetWheelScale > this->wheelScale) {
         this->wheelScaleStep = 0.1f;
@@ -522,7 +522,7 @@ float KartVisual::GetSpinAngle() {
 
 /* 0x800579D8 size:0x28 */
 void KartVisual::SetSquashY(float y) {
-    this->scaleMode = 1;
+    this->scaleMode = KARTSCALE_UNSQUASH;
     this->targetScale.Set(1.0f, y, 1.0f);
     this->scale.Set(1.0f, y, 1.0f);
 }
@@ -653,7 +653,7 @@ void KartVisual::Tick(int display) {
 
     old = this->wheelScale;
     switch (this->wheelScaleMode) {
-    case 0:
+    case WHEELSCALE_NORMAL:
         if (old > 1.0f) {
             this->wheelScale = old - 0.1f;
             if (this->wheelScale < 1.0f) {
@@ -669,7 +669,7 @@ void KartVisual::Tick(int display) {
             }
         }
         break;
-    case 1:
+    case WHEELSCALE_TARGET:
         if (old > this->targetWheelScale) {
             this->wheelScale = old - 0.1f;
             if (this->wheelScale < this->targetWheelScale) {
@@ -685,7 +685,7 @@ void KartVisual::Tick(int display) {
             }
         }
         break;
-    case 2: {
+    case WHEELSCALE_PULSE: {
         float d = this->wheelScaleStep;
         float v = old + d;
         if (v > 1.25f || v < 0.75f) {
@@ -796,37 +796,37 @@ void KartVisual::Tick(int display) {
         this->effect->SetDrawSpecialEffect(0);
     }
 
-    if (this->scaleMode == 0) {
+    if (this->scaleMode == KARTSCALE_NONE) {
         return;
     }
     switch (this->scaleMode) {
-    case 1:
+    case KARTSCALE_UNSQUASH:
         this->scale.y += 0.016666668f;
         if (this->scale.y > 1.0f) {
             this->scale.y = 1.0f;
-            this->scaleMode = 0;
+            this->scaleMode = KARTSCALE_NONE;
         }
         break;
-    case 2: {
+    case KARTSCALE_UNIFORM: {
         float t = this->targetScale.y;
         float c = this->scale.y;
         if (c < t) {
             c += 0.026f;
             if (c > t) {
-                this->scaleMode = 0;
+                this->scaleMode = KARTSCALE_NONE;
                 c = t;
             }
         } else if (c > t) {
             c -= 0.028f;
             if (c < t) {
-                this->scaleMode = 0;
+                this->scaleMode = KARTSCALE_NONE;
                 c = t;
             }
         }
         this->scale.Set(c, c, c);
         break;
     }
-    case 3: {
+    case KARTSCALE_PER_AXIS: {
         float *tgt[3] = { &this->targetScale.x, &this->targetScale.y, &this->targetScale.z };
         float *cur[3] = { &this->scale.x, &this->scale.y, &this->scale.z };
         int done;
@@ -857,7 +857,7 @@ void KartVisual::Tick(int display) {
             cp++;
         }
         if (done >= 3) {
-            this->scaleMode = 0;
+            this->scaleMode = KARTSCALE_NONE;
         }
         break;
     }
@@ -884,9 +884,9 @@ void KartVisual_RenderCallback(void *e) {
 /* KartVisual::KartVisual @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c::~Vec3c), which gives the exception
  * table its destroy-member actions. */
-KartVisual::KartVisual(unsigned char kind, KartDriver *drv, float x, float y, int character,
+KartVisual::KartVisual(unsigned char raceKart, KartDriver *drv, float x, float y, int character,
                              unsigned char tireEffects, float z) {
-    mode = kind;
+    isRaceKart = raceKart;
     characterId = character;
     tireEffectsEnabled = tireEffects;
     driver = drv;
@@ -919,12 +919,12 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->flagD1 = 0;
     this->dashFx = 0;
     this->dashFxFrames = 0;
-    this->scaleMode = 0;
+    this->scaleMode = KARTSCALE_NONE;
     this->scale.Set(1.0f, 1.0f, 1.0f);
     this->targetScale.Set(1.0f, 1.0f, 1.0f);
     this->flagF8 = 0;
     this->valueFC = 0.0f;
-    this->wheelScaleMode = 0;
+    this->wheelScaleMode = WHEELSCALE_NORMAL;
     this->wheelScale = 1.0f;
     this->wheelScaleStep = 0.1f;
     this->previousSpinAngle = 0.0f;

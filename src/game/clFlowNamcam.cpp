@@ -18,6 +18,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
@@ -205,9 +206,7 @@ clFlowNamcam::~clFlowNamcam() {
     int i;
 
     EndScreenFade(1);
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
     delete prompt;

@@ -22,6 +22,7 @@
 #include "game/clGame.h"
 #include "game/ChoicePanelInline.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
@@ -75,9 +76,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     if (icon != 0) {
         icon->SetAnimParam(g_entryBTPeerAnimIds[peerCount], 6936);
     }

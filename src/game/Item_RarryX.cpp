@@ -4,6 +4,7 @@
 #include "game/GameIds.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -38,6 +39,9 @@ static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
 
 void Item_Tick_RarryXSmoke(ItemObject *self);
 
+/* The Rally-X car's tick: held, then on use it lays three smoke screens
+ * (Item_Tick_RarryXSmoke), one every 30 frames between the kart's joints 10
+ * and 11, and ends. u00.directHit counts the smoke screens here. */
 void Item_Tick_RarryX(ItemObject *self) {
     int i;
     ItemWorkCommon *w = &self->common;
@@ -115,6 +119,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     }
 }
 
+/* Puffs the Rally-X smoke with sound 0x87, then shrinks away. */
 static inline void Item_RarryX_Smoke(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     DrawEffect *e;
@@ -212,32 +217,13 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
             Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_TETHER:
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
-                self->step++;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.0f, 0.0f, self, &w->u14.tether)) {
-                Item_Finish(self);
-            }
+            Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, 0.0f, 0.0f);
             break;
         case ITEM_REACT_ITEM_HIT:
             Item_RarryX_Smoke(self);
             break;
         case ITEM_REACT_PUSHED:
-            switch (self->step) {
-            case ITEM_STEP_SETUP:
-                Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
-                self->step++;
-            case ITEM_STEP_RUN:
-                break;
-            }
-            Item_EaseScale(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.0f, 0.0f)) {
-                Item_Finish(self);
-            }
+            Item_OrbitHitter(self, &w->anchor, &w->timers[0], 2.0f, 0.0f, 0.0f);
             break;
         case ITEM_REACT_TIMEOUT:
             Item_RarryX_Smoke(self);

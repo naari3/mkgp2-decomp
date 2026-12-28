@@ -54,7 +54,7 @@ static int specialRows[4] = {
 static int specialCols[4] = {
     2, 1, 3, 1
 };
-/* Drawn from instead of the round items from round 5 on (g_roundIndex >= 4). */
+/* Drawn from instead of the round items from round 5 on (g_roundIndex >= ROUND_INDEX_URA_FIRST). */
 int g_cardRewardLateRoundItems[14] = {
     ITEM_TRIPLE_SHELL, ITEM_TRIPLE_BANANA, ITEM_TRIPLE_TARAI, ITEM_TRIPLE_ENMAKU,
     ITEM_TRIPLE_TERESA, ITEM_TRIPLE_PIE, ITEM_TRIPLE_GABYOU, ITEM_TRIPLE_KAKUKAKU_TIYA,
@@ -259,7 +259,7 @@ int CardSnapshot_ResolveCommonItems(CardRow **cards) {
     if (valid <= 0) {
         return -1;
     }
-    int category = g_roundIndex >= 4 ? 1 : 0;
+    int category = g_roundIndex >= ROUND_INDEX_URA_FIRST ? 1 : 0;
     int n = g_rewardItemLists[category].count;
     int *ids = new int[n];
     Shuffle(ids, g_rewardItemLists[category].items, n);

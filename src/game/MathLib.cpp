@@ -109,12 +109,11 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
     *pitch = atan2f(ny, h);
 }
 
-#define SWAPF(a, b) \
-    {               \
-        float t = a; \
-        a = b;      \
-        b = t;      \
-    }
+static inline void Swap(float &a, float &b) {
+    float t = a;
+    a = b;
+    b = t;
+}
 
 static inline float Lerp1(float a, float b, float t) {
     return a * t + b * (1.0f - t);
@@ -432,8 +431,8 @@ void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
         }
         if (swp != i) {
             for (k = 0; k < 4; k++) {
-                SWAPF(gjm[i][k], gjm[swp][k]);
-                SWAPF(inv[i][k], inv[swp][k]);
+                Swap(gjm[i][k], gjm[swp][k]);
+                Swap(inv[i][k], inv[swp][k]);
             }
         }
         w = 1.0f / gjm[i][i];

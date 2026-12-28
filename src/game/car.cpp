@@ -868,12 +868,7 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8 */
     this->secondary->Clear();
     this->driver.p->itemBus->ClearMask(0xFFFFFFFFFFFFFFFFULL);
     this->driver.p->itemBus->OrMask(ITEMFX_REIKONKA);
-    if (this->isPlayer) {
-        StrPcb_GetInstance()->SetForceLevel(0x28);
-        StrPcb_GetInstance()->SetDamperLevel(0x1e);
-        StrPcb_GetInstance()->SetPositionOffset(0);
-        StrPcb_GetInstance()->SetVibrationLevel(0);
-    }
+    this->ResetWheel();
 }
 
 /* Forwards its own argument to KartMovement::SetRotation (r4 is left alone). */
@@ -1129,12 +1124,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
             StrPcb_GetInstance()->ForceRunNeutral();
             StrPcb_GetInstance()->ResetCommandsNeutral(1);
         }
-        if (isPlayer != 0) {
-            StrPcb_GetInstance()->SetForceLevel(0x28);
-            StrPcb_GetInstance()->SetDamperLevel(0x1e);
-            StrPcb_GetInstance()->SetPositionOffset(0);
-            StrPcb_GetInstance()->SetVibrationLevel(0);
-        }
+        ResetWheel();
     }
     driver.p->hitReaction = this;
     if (clCollPlayer::GetInstance() == 0) {
@@ -1171,11 +1161,8 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
  * no vibration (unless keepWheelState); the last kart deletes clCollPlayer. */
 clCarObject::~clCarObject() {
     g_playerCarObject = 0;
-    if (isPlayer == 1 && keepWheelState == 0 && isPlayer != 0) {
-        StrPcb_GetInstance()->SetForceLevel(0x28);
-        StrPcb_GetInstance()->SetDamperLevel(0x1e);
-        StrPcb_GetInstance()->SetPositionOffset(0);
-        StrPcb_GetInstance()->SetVibrationLevel(0);
+    if (isPlayer == 1 && keepWheelState == 0) {
+        ResetWheel();
     }
     {
         clCarObject *const me = this;
@@ -1427,12 +1414,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     bus = this->driver->itemBus;
     if (this->fellOff == 1) {
         bus->OrMask(ITEMFX_REIKONKA);
-        if (this->isPlayer) {
-            StrPcb_GetInstance()->SetForceLevel(0x28);
-            StrPcb_GetInstance()->SetDamperLevel(0x1e);
-            StrPcb_GetInstance()->SetPositionOffset(0);
-            StrPcb_GetInstance()->SetVibrationLevel(0);
-        }
+        this->ResetWheel();
     }
     this->movement->wallDamping = 0.7f;
     bonus = Saturate<float>(0.026666667f * (float)this->coinCount, 0.0f, 0.4f);
@@ -1779,7 +1761,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
 void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0 */
     if (this->firstPersonView == 0 || this->isPlayer == 0 || this->camera.get()->IsRenderReady() == 1) {
         if (this->kartSlot == RACESLOT_TA_GHOST) {
-            this->visual.get()->SetSecondaryVisualState(10, 0);
+            this->visual.get()->SetSecondaryVisualState(KARTVIS_INVISIBLE, 0);
         }
         this->visual.get()->DispatchEffectRenderByState();
         this->driver.get()->RenderTimed(KART_RENDER_DRIVER, 1);

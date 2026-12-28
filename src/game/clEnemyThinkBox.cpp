@@ -912,8 +912,15 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
         }
     }
 }
+/* ClassifyRecord's result: whether the kart gets the group bonus this frame.
+ * It does when it has just come within range or already had it. */
+enum GroupBonusState {
+    GROUP_OUT = 0,     /* out of range (or no kart) */
+    GROUP_NO_BONUS = 1,
+    GROUP_BONUS = 2
+};
 static inline void ClassifyRecord(AIPairRecord *record, float range, int *count, int *result) {
-    *result = 0;
+    *result = GROUP_OUT;
     if (record && record->driver) {
         unsigned char active = record->inSpeedRange;
         float previous = record->speedBonus;
@@ -922,10 +929,10 @@ static inline void ClassifyRecord(AIPairRecord *record, float range, int *count,
         if (record->playerDistance < range) {
             ++*count;
             if (!active)
-                *result = 2;
+                *result = GROUP_BONUS;
             else
-                *result = 1;
-            if (0.0f != previous) *result = 2;
+                *result = GROUP_NO_BONUS;
+            if (0.0f != previous) *result = GROUP_BONUS;
             record->inSpeedRange = 1;
         }
     }
@@ -978,7 +985,7 @@ void clEnemyThinkBoxVSsvr::Update() {
             if (count > GroupBonusRule_GetMinCount(setting)) {
                 float bonus = GroupBonusRule_GetBonus(setting);
                 for (i = 0; i < 8; ++base, ++i) {
-                    if (base && states[i] == 2) base->speedBonus = bonus;
+                    if (base && states[i] == GROUP_BONUS) base->speedBonus = bonus;
                 }
             }
         } else {

@@ -3,6 +3,7 @@
  * kart, and the bounce of a dropped item. */
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemSpriteAnim.h"
@@ -52,6 +53,9 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w);
 
+/* The jump seal missile's and the cans' tick: held and launched, then
+ * their reaction (clamp on the kart they hit, circle back when pushed, else
+ * bounce and settle); moves and places the sprite. */
 void Item_Tick_SealMissile(ItemObject *self) {
     SealMissileWork *w = (SealMissileWork *)self->work;
 
@@ -107,6 +111,9 @@ void Item_Tick_SealMissile(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+/* In the hand until thrown or discarded; then it homes (speed 17 at 50cc,
+ * else 22) nose along its velocity for up to 300 frames and reacts like the
+ * other thrown items. */
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     Vec n;
 
@@ -490,6 +497,9 @@ void Item_SealMissile_ClampOnJump(ItemObject *self, SealMissileWork *w) {
     Item_EaseScale(self, 2.0f * w->target->GetItemSizeFactor());
 }
 
+/* The cans on the kart they hit: drawn onto the clamp point, then held
+ * there, sparking from the coloured joints and playing sound 0x96 while
+ * they last, then dropped and faded out. Sized by the kart's item size. */
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
     float m[4][4];
     Vec pts[3];
@@ -729,16 +739,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
 }
 
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */

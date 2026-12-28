@@ -225,11 +225,11 @@ clFlowCCDate::clFlowCCDate() : camera(1), live(1), brakeLatched(0), flashTimer(0
     SpriteGroup_CreateOrInit(&grp[4], kDateGrp4, 0, kDateGrpPos[4].x, kDateGrpPos[4].y);
     SpriteGroup_CreateOrInit(&grp[5], kDateGrp5, 0, kDateGrpPos[5].x, kDateGrpPos[5].y);
     if (live == 1) {
-        grp[5]->SetAnimParamCached(0x15F9, 0x15F7);
-        grp[5]->SetAnimParamCached(0x15D2, RES_BLANK);
+        grp[5]->SetAnimParamCached(RES_CARDINFO_NASHI_ON, RES_CARDINFO_NASHI);
+        grp[5]->SetAnimParamCached(RES_CARDINFO_CHOICE_FRAME, RES_BLANK);
     } else {
-        grp[4]->SetAnimParamCached(0x15F8, 0x15F6);
-        grp[4]->SetAnimParamCached(0x15D2, RES_BLANK);
+        grp[4]->SetAnimParamCached(RES_CARDINFO_ARI_ON, RES_CARDINFO_ARI);
+        grp[4]->SetAnimParamCached(RES_CARDINFO_CHOICE_FRAME, RES_BLANK);
     }
     for (i = 0; i < 12; i++) {
         text[i] = new TextManager();
@@ -295,8 +295,8 @@ clFlowCCDate::~clFlowCCDate() {
         delete indicator;
         indicator = 0;
     }
-    ReleaseResource(0x15F7);
-    ReleaseResource(0x15F6);
+    ReleaseResource(RES_CARDINFO_NASHI);
+    ReleaseResource(RES_CARDINFO_ARI);
     ReleaseResource(RES_BLANK);
 }
 
@@ -336,17 +336,17 @@ int clFlowCCDate::Update() {
         if (delta < 0 && live == 0) {
             live = 1;
             pageChanged = 1;
-            grp[4]->SetAnimParamCached(0x15F6, 0x15F8);
-            grp[5]->SetAnimParamCached(0x15F9, 0x15F7);
-            grp[4]->SetAnimParamCached(RES_BLANK, 0x15D2);
-            grp[5]->SetAnimParamCached(0x15D2, RES_BLANK);
+            grp[4]->SetAnimParamCached(RES_CARDINFO_ARI, RES_CARDINFO_ARI_ON);
+            grp[5]->SetAnimParamCached(RES_CARDINFO_NASHI_ON, RES_CARDINFO_NASHI);
+            grp[4]->SetAnimParamCached(RES_BLANK, RES_CARDINFO_CHOICE_FRAME);
+            grp[5]->SetAnimParamCached(RES_CARDINFO_CHOICE_FRAME, RES_BLANK);
         } else if (delta > 0 && live == 1) {
             live = 0;
             pageChanged = 1;
-            grp[4]->SetAnimParamCached(0x15F8, 0x15F6);
-            grp[5]->SetAnimParamCached(0x15F7, 0x15F9);
-            grp[4]->SetAnimParamCached(0x15D2, RES_BLANK);
-            grp[5]->SetAnimParamCached(RES_BLANK, 0x15D2);
+            grp[4]->SetAnimParamCached(RES_CARDINFO_ARI_ON, RES_CARDINFO_ARI);
+            grp[5]->SetAnimParamCached(RES_CARDINFO_NASHI, RES_CARDINFO_NASHI_ON);
+            grp[4]->SetAnimParamCached(RES_CARDINFO_CHOICE_FRAME, RES_BLANK);
+            grp[5]->SetAnimParamCached(RES_BLANK, RES_CARDINFO_CHOICE_FRAME);
         }
         if (pageChanged) {
             UiSE_SelectChange();
@@ -1050,7 +1050,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
                 grp[idx]->SetAnimParamCached(kGPRankParams[j][1], 0x15EB);
             }
             if (rank >= 4) {
-                grp[idx]->SetAnimParamCached(0x15C8, 0x15FD);
+                grp[idx]->SetAnimParamCached(RES_CARDINFO_ROUND_STARS, RES_CARDINFO_ROUND_STARS_ON);
                 grp[idx]->SetAnimParamCached(kGPCupAnim[i], kGPCupAnim[i] + 1);
             }
         }
@@ -1058,7 +1058,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     handles[1] = -1;
     {
         ResCtrl rc;
-        rc.resId = 0x1599;
+        rc.resId = RES_CARDINFO_WINDOW;
         rc.Show(kGPHandlePos[0].x, kGPHandlePos[0].y, 1.0f);
         handles[0] = rc.CreateHandle(4);
     }
@@ -1112,7 +1112,7 @@ clFlowCCGP::~clFlowCCGP() {
             ReleaseResource(RES_CARDINFO_URA_STAR);
         }
     }
-    ReleaseResource(0x15FD);
+    ReleaseResource(RES_CARDINFO_ROUND_STARS_ON);
     ReleaseResource(0x15D7);
     ReleaseResource(0x15DB);
     for (int i = 0; i < 9; i++) {

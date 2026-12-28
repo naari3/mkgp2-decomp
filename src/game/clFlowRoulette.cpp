@@ -16,6 +16,7 @@
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -268,9 +269,7 @@ clFlowRoulette::~clFlowRoulette() {
             }
         }
     }
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     g_roundItemChoices[0] = selected[0];
     g_roundItemChoices[1] = selected[1];
     g_roundItemChoices[2] = selected[2];

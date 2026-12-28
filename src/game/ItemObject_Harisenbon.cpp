@@ -45,6 +45,9 @@ static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub);
 void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w);
 void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub);
 
+/* Fades out once the fade delay is up; unless it timed out, it falls,
+ * follows the ground and tumbles (backwards when hit by an item, forwards
+ * when it fell). */
 static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     float groundY;
 

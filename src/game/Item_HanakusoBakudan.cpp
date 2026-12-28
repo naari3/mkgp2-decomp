@@ -2,6 +2,7 @@
  * it_o_01_hanakuso_bom.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
@@ -31,6 +32,8 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* The nose bomb's tick: held and thrown, then its reaction (circle back
+ * when pushed, else stick and fade); moves and places the sprite. */
 void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -75,6 +78,9 @@ void Item_Tick_HanakusoBakudan(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Hidden in the hand until thrown (from joint 12, speed 10) or discarded;
+ * then it falls in an arc and reacts to a kart, a block, an item, a push, a
+ * wall, landing or a fall. */
 void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int collision;
@@ -182,6 +188,8 @@ void Item_HanakusoBakudan_HeldAndThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Sticks to the kart it hit, 6 out from its centre on the ground plane (or
+ * falls on its own), and fades out after 10 frames. */
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     float m1[4][4];
     float inv[4][4];
@@ -228,29 +236,10 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.0f, 0.0f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, 0.0f, 0.0f);
 }

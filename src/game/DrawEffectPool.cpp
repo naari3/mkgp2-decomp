@@ -68,6 +68,8 @@ static inline void BuildCamera(Vec origin, const Vec &target) {
     Vec3_Copy(&g_drawEffectCamera.target, &target);
 }
 
+/* Runs each active effect's callback and sets its culling sphere (radius
+ * 20 times its scale). */
 static inline void UpdateSlots(DrawEffect *slot) {
     int i = 0;
     do {
@@ -163,6 +165,8 @@ DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, Vec pos) {
     return e;
 }
 
+/* Spawns an effect of `type` at the matrix's position, facing along its z
+ * axis. */
 DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]) {
     float m[4][4];
     DrawEffect *e = DrawEffect_SpawnInline(g_drawEffectTypeCallbacks[type]);

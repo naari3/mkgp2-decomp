@@ -7,6 +7,7 @@
  * RaceVoice_FindEntryByPlayer, ...) are expanded. In a function whose expanded
  * size passes the total limit it leaves them as calls. */
 #include "game/VoiceIds.h"
+#include "game/FlatAxes.h"
 #include "game/types/math_fns.h"
 extern "C" {
 static short g_charGoalVoices[14] = {
@@ -5292,15 +5293,7 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     if (PSVECMag(&v) > 500.0f) {
         return -1.0f;
     }
-    side.x = m[0][0];
-    side.y = 0.0f;
-    side.z = m[2][0];
-    fwd.x = m[0][2];
-    fwd.y = 0.0f;
-    fwd.z = m[2][2];
-    PSVECNormalize(&v, &v);
-    PSVECNormalize(&side, &side);
-    PSVECNormalize(&fwd, &fwd);
+    GetFlatAxes(m, v, side, fwd);
     sideDot = PSVECDotProduct(&side, &v);
     fwdDot = PSVECDotProduct(&fwd, &v);
     if (fwdDot > 0.0f) {
@@ -5343,15 +5336,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     if (PSVECMag(&v) > 900.0f) {
         return -1.0f;
     }
-    side.x = m[0][0];
-    side.y = 0.0f;
-    side.z = m[2][0];
-    fwd.x = m[0][2];
-    fwd.y = 0.0f;
-    fwd.z = m[2][2];
-    PSVECNormalize(&v, &v);
-    PSVECNormalize(&side, &side);
-    PSVECNormalize(&fwd, &fwd);
+    GetFlatAxes(m, v, side, fwd);
     sideDot = PSVECDotProduct(&side, &v);
     fwdDot = PSVECDotProduct(&fwd, &v);
     if (fwdDot < 0.0f) {

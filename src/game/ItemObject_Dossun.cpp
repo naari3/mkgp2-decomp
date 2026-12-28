@@ -2,6 +2,7 @@
  * it_n_05_dosn.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
@@ -443,16 +444,5 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
 /* A plain static helper of ItemObject_Tick_Dossun, inlined there:
  * defined here, its constants open the unit's pool. */
 static void Dossun_TetherToKart(ItemObject *self, DossunWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        w->groundY = 0.0f;
-        w->u18.tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->groundY) != 0) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &w->groundY, &w->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

@@ -258,7 +258,7 @@ static inline int NameResOf(int chara, int slot, unsigned char useSlotWins) {
         return res;
     }
     if (g_cupId == CUP_RB_CHALLENGE) {
-        if (g_roundIndex < 4) {
+        if (g_roundIndex < ROUND_INDEX_URA_FIRST) {
             chara = 13;
         } else {
             chara = 14;
@@ -291,7 +291,7 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlotWins) {
         return res;
     }
     if (g_cupId == CUP_RB_CHALLENGE) {
-        if (g_roundIndex < 4) {
+        if (g_roundIndex < ROUND_INDEX_URA_FIRST) {
             chara = 13;
         } else {
             chara = 14;

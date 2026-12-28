@@ -141,6 +141,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+/* The value at x of the four-key piecewise linear curve, held at the ends. */
 inline void PaceKey::Eval(float x, float *out) {
     int j;
 
@@ -399,6 +400,8 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
     }
 }
 
+/* Stops the hand's animation and fades out once the fade delay is up,
+ * falling unless it timed out, at 4.5 times its size. */
 static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

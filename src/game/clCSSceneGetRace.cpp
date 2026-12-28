@@ -26,8 +26,8 @@ clCSSceneGetRace::clCSSceneGetRace() {
     spr[0] = 0;
     obj = new SpritePairOwner(-1, -1, -1, -1, 5);
     bool show = false;
-    if (g_gameMode == GAMEMODE_GP && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 &&
-        g_roundIndex != 7) {
+    if (g_gameMode == GAMEMODE_GP && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != ROUND_INDEX_LAST_NORMAL &&
+        g_roundIndex != ROUND_INDEX_LAST) {
         show = true;
     }
     if (RoundResult_GetInstance()->ending >= 0) {

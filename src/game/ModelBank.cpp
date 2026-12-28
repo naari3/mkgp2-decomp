@@ -1,6 +1,7 @@
 /* Frees the global model bank and every model pair it holds. */
 #include "game/types/clNormal3D.h"
 #include "game/types/ModelBank.h"
+#include "game/GameIds.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/shared_data.h"
 #include "game/types/ObjEntry.h"
@@ -9,9 +10,9 @@
 #include "game/types/operator_new.h"
 #include "game/speed_curves.h"
 
-static const char *const characterNames[13] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
-static const char *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
-static const char *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
+static const char *const characterNames[CHARA_COUNT] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
+static const char *const demoModels[CHARA_COUNT] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
+static const char *const selectModels[CHARA_COUNT] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
 
 extern "C" {
 #include "game/Debug.h"
@@ -191,13 +192,13 @@ inline ModelPair::ModelPair(int n) : id(n) {
         if (!models[i]) {
             switch (i) {
             case 0:
-                if (!(index > -1 && index < 13)) {
+                if (!(index > -1 && index < CHARA_COUNT)) {
                     index = 0;
                 }
                 desc = demoModels[index];
                 break;
             case 1:
-                if (!(index > -1 && index < 13)) {
+                if (!(index > -1 && index < CHARA_COUNT)) {
                     index = 0;
                 }
                 desc = selectModels[index];
@@ -212,7 +213,7 @@ inline ModelPair::ModelPair(int n) : id(n) {
 
 inline ModelBank::ModelBank() {
     DebugPrintf("clCharSelTank _ct\n");
-    for (int i = 0; i < 13; i++) {
+    for (int i = 0; i < CHARA_COUNT; i++) {
         pairs[i] = new ModelPair(i);
     }
 }

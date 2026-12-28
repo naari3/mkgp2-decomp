@@ -55,7 +55,10 @@ static const float kParTime[8][2] = {
     { 114.0f, 116.0f }, { 126.0f, 117.0f }, { 117.0f, 142.0f }, { 125.0f, 150.0f },
     { 130.0f, 157.0f }, { 137.0f, 144.0f }, { 135.0f, 132.0f }, { 144.0f, 142.0f },
 };
-extern const int g_coinMilestoneCharas[13] = { 0, 3, 6, 9, 11, 7, 4, 12, 8, 10, 2, 5, 1 };
+extern const int g_coinMilestoneCharas[CHARA_COUNT] = {
+    CHARA_MARIO, CHARA_PEACH, CHARA_DK, CHARA_MSPACMAN, CHARA_WALUIGI, CHARA_YOSHI, CHARA_BOWSER,
+    CHARA_MAMETCH, CHARA_PACMAN, CHARA_BLINKY, CHARA_WARIO, CHARA_TOAD, CHARA_LUIGI
+};
 extern const int g_coinMilestoneTickets[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 extern const int g_coinTicketAnimIds[10] = { 0xC44, 0xC40, 0xC3F, 0xC41, 0xC42, 0xC45, 0xC47, 0xC43, 0xC48, 0xC46 };
 /* Ticket label per kind, [i][isEnglishVersion()]. */

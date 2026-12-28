@@ -61,7 +61,7 @@ struct clMnCardT0 : clMnTaskInterface {
     void Close();
     clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(STATE_OPEN), result(0) {
         PreloadResource(RES_BLANK);
-        PreloadResource(0x72F);
+        PreloadResource(RES_SEL3_SHADOW);
         PreloadResource(RES_SEL_CARD_MARIO);
         PreloadResource(RES_SEL3_GLOW);
         fade->Set(0, 0, 1);
@@ -83,7 +83,7 @@ void clMnCardT0::Finish() {
 }
 clMnCardT0::~clMnCardT0() {
     seq->KillAll();
-    ReleaseResource(0x72F);
+    ReleaseResource(RES_SEL3_SHADOW);
     ReleaseResource(RES_SEL_CARD_MARIO);
     ReleaseResource(RES_SEL3_GLOW);
 }

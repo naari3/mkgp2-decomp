@@ -227,6 +227,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     }
 }
 
+/* Drops its smoke, falls tumbling, and fades out after 10 frames. */
 static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -244,6 +245,8 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     }
 }
 
+/* Leaves the swarm cloud (ITEM_ENRAKU_HIT) in its place, drops its smoke,
+ * slows and fades out. */
 static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
     ItemObject *o;
 

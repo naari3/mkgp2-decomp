@@ -192,6 +192,7 @@ unsigned char PreloadResource(int id);
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/types/clMenuInput.h"
 }
 
@@ -360,9 +361,7 @@ enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     if (g_gameMode == GAMEMODE_VS) {
         g_syncCupId = selected;
@@ -914,6 +913,14 @@ void clFlowCourse::Draw() {
         }
     }
 }
+/* Puts the course's picture, map and name into the row sprite. */
+static inline void SetRowPictures(CourseSlot *row, course_rows::RowLayout *layout) {
+    row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
+    row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
+    row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
+    row->sprite->Preload();
+}
+
 int clFlowCourse::SetRowState(int index, int state) {
     using course_rows::RowAnimation;
     using course_rows::RowLayout;
@@ -942,10 +949,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[1].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[1].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         break;
@@ -958,10 +962,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[2].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         row->sprite->SetLoop(1);
@@ -975,10 +976,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[3].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[3].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         break;
@@ -991,10 +989,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[4].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[4].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         break;
@@ -1007,10 +1002,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[5].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
@@ -1024,10 +1016,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[6].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[6].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
@@ -1041,10 +1030,7 @@ int clFlowCourse::SetRowState(int index, int state) {
         } else {
             row->sprite->SetupAnim(animations[7].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[7].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         break;
@@ -1075,10 +1061,7 @@ int clFlowCourse::AdvanceRow(int index) {
         } else {
             row->sprite->SetupAnim(animations[5].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[5].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->y);
         row->sprite->SetLoop(1);
@@ -1094,10 +1077,7 @@ int clFlowCourse::AdvanceRow(int index) {
         } else {
             row->sprite->SetupAnim(animations[2].resource, 0, 0);
         }
-        row->sprite->SetAnimParam(RES_COURSE_THUMB_MARIO_BEACH, layout->a);
-        row->sprite->SetAnimParam(RES_COURSE_MAP_MARIO_BEACH, layout->b);
-        row->sprite->SetAnimParam(RES_COURSE_NAME_MARIO_BEACH, layout->c);
-        row->sprite->Preload();
+        SetRowPictures(row, layout);
         SetRowScale(row->sprite, animations[2].scale);
         row->sprite->SetPos(layout->x + scrollX, layout->alternateY);
         row->sprite->SetLoop(1);

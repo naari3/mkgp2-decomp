@@ -87,13 +87,13 @@ public:
 /* Character names for the ranking board, katakana and full-width roman, by
  * character; RankingCharacterName shows the katakana row when
  * isEnglishVersion() returns 0. */
-static const char *characterNamesKana[13] = {
+static const char *characterNamesKana[CHARA_COUNT] = {
     "マリオ", "ルイージ", "ワリオ", "ピーチ",
     "クッパ", "キノピオ", "ドンキー", "ヨッシー",
     "パックマン", "ミズパック", "アカベイ", "ワルイージ",
     "まめっち"
 };
-static const char *characterNamesRoman[13] = {
+static const char *characterNamesRoman[CHARA_COUNT] = {
     "ＭＡＲＩＯ", "ＬＵＩＧＩ", "ＷＡＲＩＯ", "ＰＥＡＣＨ",
     "ＫＩＮＧ", "ＴＯＡＤ", "ＤＫ", "ＹＯＳＨＩ",
     "ＰＡＣ", "Ｍｓ．Ｐ", "ＲＥＤ", "ＷＡＬＵ",

@@ -35,6 +35,8 @@ static float TipForward(float x);
 static void Slow(ItemObject *self);
 void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work);
 
+/* Falls and follows the ground, tipping over (hit by an item or a wall) or
+ * pitching with its motion, slowing, and fades out once its delay is up. */
 static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     float groundY;
 
@@ -78,6 +80,8 @@ static inline void WanwanItem_FadeOut(ItemObject *self, ItemWorkCommon *work) {
     Slow(self);
 }
 
+/* The chomp's tick: its run, then its reaction (fade out on an item, a wall,
+ * a fall or the time-out). */
 void WanwanItem_Tick(ItemObject *self) {
     ItemWorkCommon *work = &self->common;
 
@@ -148,18 +152,18 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     float mag;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_NextStep(self);
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
             /* fall through */
-        case 1:
+        case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint((-2.0f), 0.5235987f, 0.2f, self, 1);
             Item_HideInFirstPerson(self, work->driver);
             switch (work->launch) {
@@ -182,7 +186,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
             self->sprite.SetAnim(1, 0.0f);
             self->sprite.SetSpeed(0.5f);
@@ -194,7 +198,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             work->u18.f = 0.0f; /* blend toward the probed heading */
             self->subStep++;
             /* fall through */
-        case 1:
+        case ITEM_STEP_RUN:
             if (work->timers[0] == 0) {
                 work->timers[0] = 180;
                 self->subStep++;

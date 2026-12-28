@@ -3,6 +3,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
@@ -45,6 +46,9 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub);
 static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub);
 
+/* The surprise box's tick: in the hand, then dropped on the course; its
+ * reaction to a kart opens it, to a block or an item shatters it, a push
+ * makes it circle back, its time-out fades it. */
 void Item_Tick_BikuriHako(ItemObject *self) {
     BobItemWork *sub = (BobItemWork *)self->work;
 
@@ -120,6 +124,8 @@ static void Item_BikuriHako_Shatter(ItemObject *self, BobItemWork *sub) {
     Item_Finish(self);
 }
 
+/* Hits the kart, bursts (text and burst, or just debris for a kart with
+ * effects off) with sound 0xCE, and ends. */
 static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     Mtx44 m;
     Mtx44 inv;
@@ -148,6 +154,9 @@ static void Item_BikuriHako_HitKart(ItemObject *self, BobItemWork *sub) {
     }
 }
 
+/* On the course for up to 900 frames (counted in the item-hit registry),
+ * sliding to a stop after 10 frames, and reacting to karts, blocks and
+ * items. */
 void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     float groundY;
     Vec wallN;
@@ -243,22 +252,10 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 1.0f, 0.26179934f, 0.26179934f);
 }
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
     Item_EaseScale(self, 1.0f);
-    if (Item_FadeStep(self, 0.1f)) {
-        Item_Finish(self);
-    }
+    Item_FadeOut(self, 0.1f);
 }

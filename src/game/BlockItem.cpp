@@ -5,6 +5,7 @@
  * and one that drops off the course falls on while it fades. */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -38,6 +39,8 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
 extern "C" void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context);
 static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context);
 
+/* The block's tick: held and thrown, then its reaction (shatter on a kart
+ * or item, else fade). */
 extern "C" void BlockItem_Update(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     float matrix[4][4];
@@ -105,6 +108,9 @@ static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     Item_Finish(item);
 }
 
+/* In the hand until thrown or discarded; then it homes for up to 900
+ * frames (counted in the item-hit registry) and reacts to karts, items,
+ * walls and falls. */
 void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
     Vec jointPosition;
     Vec wallNormal;
@@ -252,6 +258,8 @@ static inline void ApplyGravityAndTurn(ItemObject *item, float turn) {
     item->rotation.x = Angle_Wrap(turn + item->rotation.x);
 }
 
+/* Fades out (after 10 frames unless it timed out) at three times its size,
+ * tumbling down when it fell off the course. */
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -280,16 +288,5 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
 /* Plain static helpers of BlockItem_Update, inlined there: defined here,
  * in front of BlockItem_TickActive, their constants open the unit's pool. */
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale);
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item,
-                                    &context->u14.tether) != 0) {
-        Item_Finish(item);
-    }
+    Item_ReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

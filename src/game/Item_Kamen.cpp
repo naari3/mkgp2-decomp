@@ -1,6 +1,7 @@
 /* 0x8011AD98..0x8011BE4C: the mask (ITEM_KAMEN, it_w_00_mask_*.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
@@ -339,9 +340,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
         Item_EaseScale(self, 2.0f);
         if (sub->timers[0] == 0) {
-            if (Item_FadeStep(self, 0.1f)) {
-                Item_Finish(self);
-            }
+            Item_FadeOut(self, 0.1f);
         }
         break;
     }
@@ -349,32 +348,10 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
 }
 
 /* Out of time: drops to the ground and fades. */
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        ItemObject_GetGroundTypeAt(self->position, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        self->step++;
-    case ITEM_STEP_RUN:
-        Item_EaseScale(self, 2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
-        }
-        break;
-    }
+    Item_DropAndFade(self, &sub->u14.groundY, 2.0f, 7.0f);
 }

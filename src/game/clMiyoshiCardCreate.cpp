@@ -80,11 +80,6 @@ public:
 extern "C" {
 #include "game/DisplayContext.h"
 }
-static inline void Miyoshi_EnsureContext() {
-    if (g_displayContext == 0) {
-        g_displayContext = new DisplayContext;
-    }
-}
 #include "game/types/clInputInterface.h"
 extern "C" {
 #include "game/CardSave_Tick.h"
@@ -224,10 +219,10 @@ inline void DisplayContext::Miyoshi_DrawMenu() {
     if (state->counter < 24) {
         DrawText(this, 14, y, 7, 1.0f, "*");
     }
-    Miyoshi_EnsureContext();
+    DisplayContext_Ensure();
     g_displayContext->Flush();
 }
 void clMiyoshi::Draw() {
-    Miyoshi_EnsureContext();
+    DisplayContext_Ensure();
     g_displayContext->Miyoshi_DrawMenu();
 }

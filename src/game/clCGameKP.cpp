@@ -2,6 +2,7 @@
  * (CUP_KP_CHALLENGE): the coin game, boss Koopa and his fireballs, the coin
  * shells and the coin particles. */
 #include "game/Clamp.h"
+#include "game/MenuInputReset.h"
 #include "game/TerrainFlags.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartModelFiles.h"
@@ -912,11 +913,7 @@ clCGameKP::clCGameKP() {
     }
     InitRumbleController(0);
     SetResourceLoadingFlag(1);
-    if (teSingleton<clMenuInput>::GetInstance() == 0) {
-        new clMenuInput;
-    }
-    StrPcb_GetInstance()->ForceRunNeutral();
-    StrPcb_GetInstance()->ResetCommandsNeutral(1);
+    MenuInput_CreateNeutral();
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 
@@ -1351,13 +1348,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 Mtx_GetTranslation(&shellPos, shell.active->mtx);
                 hit = debris->TriggerNear(&shellPos, 5.0f);
                 if (hit >= 0) {
-                    ss = blackShell;
-                    if (ss->state == BlackShell::SHELL_ROLLING) {
-                        ss->state = BlackShell::SHELL_FADING;
-                        ss->t = 0.0f;
-                        ss->alpha = 1.0f;
-                        SoundMgr_PlaySE(0xC9);
-                    }
+                    blackShell->EndFlight();
                     if (hit == 0 || hit == 3) {
                         koopa->reqState = BossKoopa::KOOPA_DAMAGE_L;
                     }

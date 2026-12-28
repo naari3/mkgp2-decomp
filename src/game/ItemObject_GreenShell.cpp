@@ -1,6 +1,7 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
@@ -340,6 +341,8 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     }
 }
 
+/* Spins on the ground (falling unless it timed out) and fades out once its
+ * fade delay is up. */
 static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     float gy;
 
@@ -370,6 +373,9 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     GreenShell_Spin(self, w);
 }
 
+/* Ends the shell: the green and gold ones burst into 15 shards, the black
+ * one sets off a bomb explosion (owned by its thrower; copyTimer passes its
+ * alias kind on). */
 static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
     DrawEffect *e;
     ItemObject *o;
@@ -411,6 +417,8 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
     Item_Finish(self);
 }
 
+/* Bounces off the kart it struck; when the rebound ends the hit lands
+ * (if the shell had bounced) and the shell shatters. */
 static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
     Vec root;
 
@@ -437,34 +445,12 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's joint 13, and the target gets the item. */
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        w->groundY = 0.0f;
-        w->spin = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->spin, 0.087266445f, 0.087266445f, self, &w->groundY)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &w->groundY, &w->spin, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &w->launchPos);
-        w->timers[0] = 30;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 1.75f);
-    if (Item_OrbitAnchorKart(self, &w->launchPos, w->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &w->launchPos, &w->timers[0], 1.75f, 0.26179934f, 0.26179934f);
 }
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *w) {

@@ -8,6 +8,7 @@
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/HSD_JObj.h"
@@ -170,11 +171,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             }
             Item_HitOffKeepTarget(self, &sub->target);
             sub->StopRollSE();
-            if (collision == ITEMCOLL_HIT) {
-                sub->u00.directHit = 1;
-            } else {
-                sub->u00.directHit = 0;
-            }
+            Item_NoteDirectHit(&sub->u00.directHit, collision);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -340,18 +337,5 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
 /* Plain static helpers of EggItem_Dispatch, inlined there: defined
  * here, their constants open the unit's pool. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    int code;
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step = (unsigned char)self->step + 1;
-        /* fallthrough */
-    case ITEM_STEP_RUN:
-        break;
-    }
-    code =
-        Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether);
-    if (code != 0) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }

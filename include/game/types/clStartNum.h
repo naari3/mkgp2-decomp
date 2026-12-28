@@ -4,7 +4,8 @@
 /* The countdown sprites: number n (1..3) is RES_START_NUMBER_0 + n. */
 enum StartNumResource {
     RES_START_NUMBER_0 = 0x13A2,
-    RES_START_GO = 0x13A6
+    RES_START_GO = 0x13A6,
+    RES_START_GO_GLOW = 0x13AF   /* "GO!" in white (tpl2_goal_a.tpl): clStartGo releases it but never loads it */
 };
 
 struct clStartGo : clCTaskInterface {

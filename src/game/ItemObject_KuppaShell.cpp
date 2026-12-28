@@ -3,6 +3,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
@@ -240,6 +241,8 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
     }
 }
 
+/* Rolls on, spinning, bouncing off walls and turning down slopes, and
+ * fades out once the fade delay is up. */
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int landed;
@@ -283,16 +286,5 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
 /* Plain static helpers of ItemObject_Tick_KuppaShell, inlined there:
  * defined here, their constants open the unit's pool. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        w->tether = 0.0f;
-        w->tetherScale = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &w->tether, &w->tetherScale, 0.087266445f, 0.087266445f);
 }

@@ -162,6 +162,9 @@ inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float a
     shadowObj->RenderJObjTree(7);
 }
 
+/* Draws each item in use that is on screen (or always drawn), with its own
+ * draw callback if it has one, and its ground shadow, smaller and fainter
+ * the higher it is (none past 200). */
 void ItemObjectManager::RenderImpl() {
     ItemObject *slot = this->slots;
     int i;
@@ -280,6 +283,8 @@ static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     return obj;
 }
 
+/* Creates an item of id (an alias id becomes its source item, the item
+ * marked as aliased), keeping aliasKind. */
 static inline ItemObject *ItemObject_CreateAliased(int id, int aliasKind) {
     ItemObject *obj;
     signed char found;

@@ -147,6 +147,8 @@ void HighBeamItem_Tick(ItemObject *self) {
     ItemObject_TickTimers(self->common.timers);
 }
 
+/* Sets up the high beam's beam effect and its three glows (hidden, the
+ * item now counted as ITEM_HIGH_BEAM_HIT), and frees them all when let go. */
 void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     BombWork *work = (BombWork *)self->work;
     int i;
@@ -404,6 +406,8 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     }
 }
 
+/* Wario's gas: on use the gas effect and sound 0xB7, then 10 frames later
+ * the gas cloud (ITEM_ONARA_HIT) behind the kart; then the item goes. */
 void OnaraItem_Tick(ItemObject *self) {
     DrawEffect *glow;
     ItemObject *cloud;

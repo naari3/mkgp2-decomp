@@ -9,6 +9,7 @@
  * FAKEMATCH: clDroppedScene at the end of the file (see there).
  */
 #include "game/ItemDisplay.h"
+#include "game/MenuInputReset.h"
 #include "game/GameIds.h"
 #include "game/FlowPanelMsg.h"
 #include "game/Rumble.h"
@@ -107,7 +108,7 @@ inline clRsCardT1::clRsCardT1() :
     clMnTaskInterface(3), list(new clMnTaskManager), fader(new clIntCounter), message(new FlowPanel),
     phase(PHASE_WAIT_START) {
     PreloadResource(RES_BLANK);
-    PreloadResource(0x72F);
+    PreloadResource(RES_SEL3_SHADOW);
     PreloadResource(RES_SEL_CARD_MARIO);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     message->showBg = 1;
@@ -347,9 +348,7 @@ clRsCard::clRsCard() :
 }
 
 clRsCard::~clRsCard() {
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     delete name;
     list->KillAll();
 }

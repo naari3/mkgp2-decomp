@@ -9,6 +9,7 @@
  */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemSpriteInline.h"
@@ -371,6 +372,11 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* A tack after its reaction: stuck to the kart it hit (kept at its offset,
+ * which falls), or on its own falling and following the ground; it tumbles
+ * (forwards when it hit something, backwards when it fell), grows to 1.5,
+ * and fades out once its delay is up. Hidden from the struck kart's
+ * first-person view. */
 void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
     Vec kartPos2;
@@ -432,21 +438,13 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Flies back to the holder's joint 13 and ends there (the ITEMCOLL_HELD
+ * reaction, which never happens). */
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
-        self->step = self->step + 1;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                    &sub->u14.tether) != 0) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
+/* Pushed away: circles the kart that pushed it for 30 frames, then ends. */
 static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

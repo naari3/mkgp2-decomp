@@ -10,6 +10,7 @@
 
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/MathLib.h"
@@ -206,11 +207,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (collision == ITEMCOLL_HIT) {
-                sub->u00.directHit = 1;
-            } else {
-                sub->u00.directHit = 0;
-            }
+            Item_NoteDirectHit(&sub->u00.directHit, collision);
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_DEFLECTED:
@@ -372,41 +369,10 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's joint 13, and the target gets the item. */
 static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
-    int code;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        sub->u14.groundY = 0.0f;
-        sub->u18.tetherScale = self->scale;
-        self->step = (unsigned char)self->step + 1;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
-                                       &sub->u14.groundY);
-    if (code != 0) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &sub->u14.groundY, &sub->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
-    int code;
-
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &sub->anchor);
-        sub->timers[0] = 0x1e;
-        self->step = (unsigned char)self->step + 1;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 2.0f);
-    code = Item_OrbitAnchorKart(self, &sub->anchor, (int)sub->timers[0], 0.26179934f, 0.26179934f);
-    if (code != 0) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &sub->anchor, &sub->timers[0], 2.0f, 0.26179934f, 0.26179934f);
 }

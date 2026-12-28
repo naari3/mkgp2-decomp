@@ -5,6 +5,7 @@
 #include "game/types/clResultType01.h"
 #include "game/RaceHudMethodsPrivate.h"
 #include "game/types/clMenuInput.h"
+#include "game/singleton/TimerDisp.h"
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {
         CreateHudInput();
@@ -20,10 +21,7 @@ clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     g_timerDisp ? g_timerDisp : (g_timerDisp = new clTimerDisp);
 }
 clResultInterface::~clResultInterface() {
-    if (g_timerDisp) {
-        delete g_timerDisp;
-        g_timerDisp = 0;
-    }
+    TimerDisp_Destroy();
     SpriteHandle_TeardownHook();
     clButtonLamp::GetInstance()->SetStatus(0);
     clButtonLamp::Destroy();

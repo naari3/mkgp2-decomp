@@ -35,6 +35,8 @@ struct Vec;
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub);
 void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub);
 
+/* The banana train's tick: spawns its three cars (ITEM_BANANA_TRAIN_CAR,
+ * linked to it as parent), held, then trailing; frees the cars at the end. */
 void Item_Tick_BananaTrain(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     int i;
@@ -91,6 +93,8 @@ void Item_Tick_BananaTrain(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand: each car rides its sway joint of the train model (only the
+ * first shows the head); on release the cars go free. */
 void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub) {
     Mtx44 m;
     int i;
@@ -153,6 +157,11 @@ static inline void BananaTrain_SetLength(Vec *out, const Vec *v, float d, float 
     Vec3_Scale((1.0f / d) * len, out, v);
 }
 
+/* Released: the cars trail behind the kart on the ground, the first kept
+ * within 25 of a point 3 behind it and each other within 25 of the car
+ * ahead, for up to 600 frames or until the kart loses ITEMFX_BANANA_TRAIN;
+ * then (or when a car hits) they scatter and the kart gets
+ * ITEMFX_BANANA_TRAIN_DONE. */
 void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
     int landed;
     Vec tgt;

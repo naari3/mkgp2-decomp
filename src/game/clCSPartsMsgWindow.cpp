@@ -27,7 +27,10 @@ struct clCSPartsMsgWindow;
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/SpriteHandle.h"
 
-#define LERP(a, b, t) ((a) + ((b) - (a)) * (t))
+static inline float Lerp(float a, float b, float t) {
+    float d = b - a;
+    return a + d * t;
+}
 
 clCSPartsMsgWindow::clCSPartsMsgWindow() {
     state = STATE_OPEN;
@@ -83,20 +86,20 @@ void clCSPartsMsgWindow::Update() {
             this->py2 = 20.0f * k;
             this->px = 0.0f;
             this->py = 0.0f;
-            this->sx2 = LERP(1.1f, 2.0f, k);
-            this->sy2 = LERP(0.35f, 0.63f, k);
-            this->sx = LERP(0.4f, 1.1f, k);
-            this->sy = LERP(0.4f, 1.1f, k);
+            this->sx2 = Lerp(1.1f, 2.0f, k);
+            this->sy2 = Lerp(0.35f, 0.63f, k);
+            this->sx = Lerp(0.4f, 1.1f, k);
+            this->sy = Lerp(0.4f, 1.1f, k);
         } else {
             k = 0.2f * (this->t - 10.0f);
             this->px2 = 20.0f - 20.0f * k;
             this->py2 = 20.0f - 20.0f * k;
             this->px = 0.0f;
             this->py = 0.0f;
-            this->sx2 = LERP(2.0f, 1.8f, k);
-            this->sy2 = LERP(0.63f, 0.57f, k);
-            this->sx = LERP(1.1f, 1.0f, k);
-            this->sy = LERP(1.1f, 1.0f, k);
+            this->sx2 = Lerp(2.0f, 1.8f, k);
+            this->sy2 = Lerp(0.63f, 0.57f, k);
+            this->sx = Lerp(1.1f, 1.0f, k);
+            this->sy = Lerp(1.1f, 1.0f, k);
         }
         this->fade = 1.0f;
         if (this->t >= 15.0f) {
@@ -130,20 +133,20 @@ void clCSPartsMsgWindow::Update() {
             this->py2 = 20.0f * k;
             this->px = 0.0f;
             this->py = 0.0f;
-            this->sx2 = LERP(1.8f, 2.0f, k);
-            this->sy2 = LERP(0.57f, 0.63f, k);
-            this->sx = LERP(1.0f, 1.1f, k);
-            this->sy = LERP(1.0f, 1.1f, k);
+            this->sx2 = Lerp(1.8f, 2.0f, k);
+            this->sy2 = Lerp(0.57f, 0.63f, k);
+            this->sx = Lerp(1.0f, 1.1f, k);
+            this->sy = Lerp(1.0f, 1.1f, k);
         } else {
             k = 0.1f * (this->t - 5.0f);
             this->px2 = 20.0f - 20.0f * k;
             this->py2 = 20.0f - 20.0f * k;
             this->px = 0.0f;
             this->py = 0.0f;
-            this->sx2 = LERP(2.0f, 0.0f, k);
-            this->sy2 = LERP(0.63f, 0.0f, k);
-            this->sx = LERP(1.1f, 0.0f, k);
-            this->sy = LERP(1.1f, 0.0f, k);
+            this->sx2 = Lerp(2.0f, 0.0f, k);
+            this->sy2 = Lerp(0.63f, 0.0f, k);
+            this->sx = Lerp(1.1f, 0.0f, k);
+            this->sy = Lerp(1.1f, 0.0f, k);
         }
         this->fade = 1.0f - (1.0f / 15.0f) * this->t;
         if (this->t >= 15.0f) {

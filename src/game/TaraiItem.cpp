@@ -1,6 +1,7 @@
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/GameIds.h"
@@ -385,16 +386,5 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
 
 static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, &state->anchor, &state->timers[0], 30);
-        item->step++;
-    case ITEM_STEP_RUN:
-    default:
-        break;
-    }
-    Item_EaseScale(item, 3.0f);
-    if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(item);
-    }
+    Item_OrbitHitter(item, &state->anchor, &state->timers[0], 3.0f, 0.26179934f, 0.26179934f);
 }

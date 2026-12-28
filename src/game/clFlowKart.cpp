@@ -25,6 +25,7 @@
 #include "game/types/clFlowKart.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/types/Sprite.h"
 #include "game/types/ResCtrl.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
@@ -59,7 +60,7 @@ inline void clFlowKart::ApplyInput(clMenuInput *state) { selection += state->dir
 struct FKParams { int v[5]; };
 
 extern "C" {
-signed char g_kartSelectStatTable[3][13][3] = {
+signed char g_kartSelectStatTable[3][CHARA_COUNT][3] = {
     { /* level 0 */
         { 3, 3, 3 }, /* CHARA_MARIO */
         { 3, 3, 3 }, /* CHARA_LUIGI */
@@ -168,9 +169,7 @@ clFlowKart::clFlowKart() {
 
 clFlowKart::~clFlowKart() {
     DestroyRumbleController();
-    if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     FlowTimer_Set(-1.0f);
     delete sprites[0];
     delete sprites[1];

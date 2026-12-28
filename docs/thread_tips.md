@@ -15132,8 +15132,36 @@ one inline function and build. What decided whether it matched:
   RaceSound_Destroy, Draw2D's SetDrawFlags, clTestMode's ResetCardTest,
   RearTargetPicker's GetFlatAxes and SetSide, clEzTopForText::StepItem,
   clEFacePolyEffect::FadeInAndHold.
-- Not matched in any form tried: Draw2D's clock digits, the card reader status
-  of clTestMode, the end of the demo scenes' Update, the child slots of
+- The locals of an inline function get their stack slots after the caller's own
+  locals and after the caller's temporaries, and in the opposite order. So the
+  same declarations need reversing when they move into the inline function
+  (clTestMode's ShowCardRwStatus: status1, status2, status3 there, 3, 2, 1
+  when written out). It also proves some blocks really were written out: in the
+  demo scenes' Update the locals of the repeated blocks lie above the copies
+  made for VfxSlotMgr_Update's by-value parameters.
+- The same slots test a guess: an inline function that copies a struct (a Vec
+  passed by value) puts the copy after the caller's own copies. Moving an item
+  with the ground (`if (ItemObject_GetGroundTypeAt(self->position, &y, 0)) ..`)
+  as an inline function matches in the 9 files with one such copy and swaps
+  the slots in the 10 files with two, so that block was written out; the
+  height above the ground at a reaction's start likewise (23 files).
+  Item_OrbitHitter and Item_ReturnToOwner (ItemReactInline.h) match in all 40.
+- Look for the body of an existing function written out elsewhere before
+  inventing a new helper: clCarObject::ResetWheel, clEffectSteering's wheel
+  reset, PathFollower::ResetFollower, BlackShell::EndFlight and
+  G2DSprite::LoadMatrix all stood beside copies of themselves, and the call
+  gives the same code.
+- An inline function added to a header changes units that never call it (a
+  static member in clMenuInput.h moved another unit's code). Put it in its
+  own header and build main.dol, not only the objects that use it.
+- The parameter type's const matters: `const RowLayout *` swaps the load of
+  the value and the `li` of the id before it (SetRowPictures).
+- Matching only with a reference to a pointer (`clCSModel *const &model`) says
+  that the member is read again at each call, which is what written-out text
+  does; the display pose of an item model (5 files) is left written out for
+  that reason. Pass the object that owns the pointer instead where there is
+  one (SetRowPictures takes the CourseSlot).
+- Not matched in any form tried: Draw2D's clock digits, the child slots of
   DrawEffectFollowFx, KartDriver's steering wheel blocks.
 ## Naming numbered steps with enums (12-28 15:55Z, lane 2)
 

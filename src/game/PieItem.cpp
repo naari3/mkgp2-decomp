@@ -7,6 +7,7 @@
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
@@ -47,7 +48,6 @@ extern "C" {
 }
 
 /* Fall recovery state. */
-#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 }
 
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle);
@@ -58,6 +58,9 @@ extern "C" void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *conte
 extern "C" void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context);
 extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context);
 
+/* The pie's tick: thrown and locking on, then its reaction (back to the
+ * hand after a hit, spin down at a wall, circle back when pushed, else fall
+ * and recover). */
 extern "C" void PieItem_Tick(ItemObject *item) {
     ItemWorkCommon *context = &item->common;
     switch (item->state) {
@@ -180,7 +183,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             context->target=ItemTracker_GetTargetKart(item);
             Item_HitOff(item);
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
-            PARTICLES(0,0.0f)
+            for (i = 0; i < 8; ++i) {
+                DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                if (effect) {
+                    InitializeParticle(effect, item, context, 0, 0.0f);
+                }
+            }
             Mtx44_GetTranslation_RowMajor(&hand,KartDriver_GetJointByIdx(context->target,15));
             if(Vec3_DistanceSqrt(&item->position,&hand)<20.0f) {PieItem_React(item, ITEM_REACT_HIT_KART); return;}
             Item_PopUp(item, 0.2f);
@@ -217,7 +225,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             item->hitState=ITEMHIT_OFF;
             if(item->hitSource==1) {
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
-                PARTICLES(0,0.0f)
+                for (i = 0; i < 8; ++i) {
+                    DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                    if (effect) {
+                        InitializeParticle(effect, item, context, 0, 0.0f);
+                    }
+                }
                 Vec3_Add_DestFirst(&item->velocity,&item->velocity,&item->hitImpulse);
                 Item_PopUp(item, 0.1f);
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
@@ -234,7 +247,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 context->u14.groundY=Vec3_ToYaw(&wall);
                 SoundMgr_PlaySE_Positional(0x84,item->position,0);
                 angle=context->u14.groundY;
-                PARTICLES(2,angle)
+                for (i = 0; i < 8; ++i) {
+                    DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                    if (effect) {
+                        InitializeParticle(effect, item, context, 2, angle);
+                    }
+                }
                 PieItem_React(item, ITEM_REACT_WALL);
                 return;
             }
@@ -268,7 +286,12 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 groundPitch=Angle_Wrap(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,item->position.y-height));
                 item->rotation.x=AngleStepForward_OrSnap(item->rotation.x,groundPitch,0.17453289f);
                 if(item->rotation.x==groundPitch) {
-                    PARTICLES(3,0.0f)
+                    for (i = 0; i < 8; ++i) {
+                        DrawEffect *effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
+                        if (effect) {
+                            InitializeParticle(effect, item, context, 3, 0.0f);
+                        }
+                    }
                     Vec3_Set(&item->velocity,0.0f,0.0f,0.6f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
                     ++item->subStep;
@@ -417,31 +440,12 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
 
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        context->u14.angle = 0.0f;
-        context->u18.tetherScale = item->scale;
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN: break;
-    }
-    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
-        Item_Finish(item);
+    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, &context->anchor, &context->timers[0], 30);
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN: break;
-    }
-    Item_EaseScale(item, 2.0f);
-    if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f))
-        Item_Finish(item);
+    Item_OrbitHitter(item, &context->anchor, &context->timers[0], 2.0f, 0.26179934f, 0.26179934f);
 }
 
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)

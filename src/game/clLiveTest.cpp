@@ -22,7 +22,7 @@ struct clLiveTest : clJobRunner {
     clLiveTest() {
         Frame_SetClearColor(0,0,0,0);
         VoiceSystem_Init();
-        if (g_displayContext == 0) g_displayContext = new DisplayContext;
+        DisplayContext_Ensure();
         context = g_displayContext;
         selection = 0;
         fraction = 0.0f;

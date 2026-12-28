@@ -32,10 +32,10 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
     fade->Set(1.0f, 1.0f, 1);
     ResCtrl rc;
     rc.Clear();
-    rc.resId = 0xb4f;
+    rc.resId = RES_CP_ITEM_SHINE_1;
     handles[0] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
-    rc.resId = 0xb50;
+    rc.resId = RES_CP_ITEM_SHINE_2;
     handles[1] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[1], 0);
 }
@@ -67,9 +67,9 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     handle = -1;
     x = 0.0f;
     baseY = 0.0f;
-    PreloadResource(0xb4e);
-    PreloadResource(0xb4f);
-    PreloadResource(0xb50);
+    PreloadResource(RES_CP_ITEM_FRAME);
+    PreloadResource(RES_CP_ITEM_SHINE_1);
+    PreloadResource(RES_CP_ITEM_SHINE_2);
     for (int i = 0; i < 3; ++i) {
         PreloadResource(Item_GetIconSprite(g_roundItemChoices[i], 0));
     }
@@ -81,7 +81,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     effect = new ItemSelectChildEffect;
     ResCtrl rc;
     rc.Clear();
-    rc.resId = 0xb4e;
+    rc.resId = RES_CP_ITEM_FRAME;
     handle = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handle, 0);
     SpriteHandle_RecomputeCull(handle);

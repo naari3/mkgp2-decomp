@@ -15,6 +15,9 @@
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
 
+/* The flame of the fire source: grows out from the kart's joint 16 to 75
+ * ahead over 20 frames, burns every kart it reaches, and keeps its flame
+ * effect on it, for up to 1800 frames or until let go. */
 void HonooNoMotoFlame_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {

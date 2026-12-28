@@ -12,6 +12,7 @@ int g_figurePeerAnimIds[5] = {0x1B18, 0x1B19, 0x1B1A, 0x1B1B, 0x1EC2};
 #include "game/os_time.h"
 #include "game/types/Sprite.h"
 #include "game/types/clMenuInput.h"
+#include "game/MenuInputReset.h"
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 #include "game/types/clFlowFigure.h"
@@ -30,7 +31,7 @@ clFlowFigure::clFlowFigure() {
     SetSyncTarget(FLOW_FIGURE);
     SetLocalPcbRole(0);
     PreloadResource(RES_VS_ENTRY_OPEN);
-    PreloadResource(0x1E86);
+    PreloadResource(RES_PLATE_BLUE);
     sprites[0] = new Sprite(0x1E2, 1, 0);
     sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
@@ -52,14 +53,12 @@ clFlowFigure::clFlowFigure() {
 }
 
 clFlowFigure::~clFlowFigure() {
-    if (teSingleton<clMenuInput>::GetInstance()) {
-        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
-    }
+    MenuInput_Disable();
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
     ReleaseResource(RES_VS_ENTRY_OPEN);
-    ReleaseResource(0x1E86);
+    ReleaseResource(RES_PLATE_BLUE);
     sprites[1]->SetAnimParam(g_figurePeerAnimIds[peerCount], 6936);
     delete sprites[0];
     delete sprites[1];
@@ -111,14 +110,14 @@ void clFlowFigure::Draw() {
     if (sprites[3] != 0) {
         sprites[3]->Draw();
     } else {
-        SprSlot_Create(0x1E86, 4, 0, 0, 0);
+        SprSlot_Create(RES_PLATE_BLUE, 4, 0, 0, 0);
         SprSlot_SetPos(320.0f, 223.0f);
         SprSlot_Commit();
-        SprSlot_Create(0x1B4C, 4, 0, 0, 0);
+        SprSlot_Create(RES_VS_ENTRY_OPEN, 4, 0, 0, 0);
         SprSlot_SetPos(320.0f, 226.0f);
         SprSlot_Commit();
         if (sprites[4] != 0) {
-            SprSlot_Create(0x1597, 4, 0, 0, 0);
+            SprSlot_Create(RES_VS_SKIP_ENTRY_HINT, 4, 0, 0, 0);
             SprSlot_SetPos(160.0f, 403.0f);
             SprSlot_Commit();
             sprites[4]->Draw();

@@ -33,6 +33,9 @@
  * (ITEM_BIKUURI_BALL_HIT, 10 frames). */
 #define EFFECT (w->fx)
 
+/* An explosion (sound 0x60 and its effect): the bomb's (ITEM_BOMB_EXPLOSION,
+ * radius 65) hits every kart in reach for one frame; the smaller one (19.5)
+ * only shows the effect. */
 void Item_Tick_Explosion(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
 
@@ -238,6 +241,8 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
     ItemObject_TickTimers(w->timers);
 }
 
+/* The surprise ball's burst (radius 40, sound 0xC4): for 10 frames it hits
+ * the karts it touches. */
 void Item_Tick_BikuuriBallBurst(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     DrawEffect *e;

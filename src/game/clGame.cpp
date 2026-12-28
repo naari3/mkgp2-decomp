@@ -4444,6 +4444,10 @@ extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 }
 
 
+/* The game's reset at boot: display context banks filled once, the default
+ * course at 50cc with seven CPU karts and Mario in slot 7 holding a Boo, a
+ * pufferfish and a banana as the three item choices, GP mode, no link, the
+ * flow's player data, the title tracker, and whether credits are ready. */
 clGame::clGame() {
     bool creditReady;
 
@@ -4461,13 +4465,13 @@ clGame::clGame() {
     SetDefaultCourseParams();
 
     g_ccClass = CCCLASS_50;
-    RaceSlot_InitSlot(0, 6, CHARA_LUIGI, 1, 0);
-    RaceSlot_InitSlot(1, 6, CHARA_WARIO, 1, 0);
-    RaceSlot_InitSlot(2, 6, CHARA_PEACH, 1, 0);
-    RaceSlot_InitSlot(3, 6, CHARA_BOWSER, 1, 0);
-    RaceSlot_InitSlot(4, 6, CHARA_TOAD, 1, 0);
-    RaceSlot_InitSlot(5, 6, CHARA_DK, 1, 0);
-    RaceSlot_InitSlot(6, 6, CHARA_YOSHI, 1, 0);
+    RaceSlot_InitSlot(0, RACESLOT_CPU_KART, CHARA_LUIGI, 1, 0);
+    RaceSlot_InitSlot(1, RACESLOT_CPU_KART, CHARA_WARIO, 1, 0);
+    RaceSlot_InitSlot(2, RACESLOT_CPU_KART, CHARA_PEACH, 1, 0);
+    RaceSlot_InitSlot(3, RACESLOT_CPU_KART, CHARA_BOWSER, 1, 0);
+    RaceSlot_InitSlot(4, RACESLOT_CPU_KART, CHARA_TOAD, 1, 0);
+    RaceSlot_InitSlot(5, RACESLOT_CPU_KART, CHARA_DK, 1, 0);
+    RaceSlot_InitSlot(6, RACESLOT_CPU_KART, CHARA_YOSHI, 1, 0);
     RaceSlot_InitSlot(7, 0, CHARA_MARIO, 1, 0);
     RaceSlot_SetItemSlotByte(7, 0, ITEM_TERESA);
     RaceSlot_SetItemSlotByte(7, 1, ITEM_HARISENBON);

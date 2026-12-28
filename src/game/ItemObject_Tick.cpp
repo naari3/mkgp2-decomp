@@ -1129,6 +1129,8 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 }
 
+/* With sound 0xAB, spins up off the kart (rising more slowly each frame),
+ * then fades out; kept at its offset from the kart. */
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
 
@@ -1248,12 +1250,12 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
         break;
     case 2: /* Children have been spawned; continue the orbit below. */
         break;
-    case 0:
+    case ITEM_STEP_SETUP:
         w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
         SoundMgr_PlaySE_Positional(0xC3, self->position, 0);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         if (w->u14.angle < 3.141592f) {
             int i;
             for (i = 0; i < 3; i++) {

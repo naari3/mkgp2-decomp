@@ -45,8 +45,8 @@ extern "C" {
 #include "game/speed_curves.h"
 #include "game/kart_bounds.h"
 
-/* Sprite ids: [0..8] item faces, [9] 0xC28, [10] 0xC49, [11] 0xC32. */
-static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI, RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, 0xC32, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+/* Sprite ids: [0..8] item faces, [9] the crown (rank 1), [10] RES_CP_FACE_MARIO, [11] RES_CP_MARIO_CAP. */
+static const int sFaceSprites[24] = {RES_FACEFX_PIE, RES_FACEFX_PUMP, RES_FACEFX_PEN, RES_FACEFX_PENCIL, RES_FACEFX_MASK_1, RES_FACEFX_MASK_3, RES_FACEFX_MASK_2, RES_FACEFX_WALUIGI, RES_FACEFX_WARIO, RES_CP_CROWN, RES_CP_FACE_MARIO, RES_CP_MARIO_CAP, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
 /* Quads: two rows of four corners each (upper half, lower half). */
 static const Vec sQuadNormal[16] = {
     {-31.0f, 0.0f, 0.0f},
@@ -228,7 +228,7 @@ void clEFacePolyEffect::Start(int item) {
         type = TYPE_PIE;
         break;
     case ITEM_PUMP:
-    case 0x9E: /* no name in g_itemClassTable */
+    case ITEM_PUMP_HIT:
         type = TYPE_PUMP;
         break;
     case ITEM_RAKUGAKI_PEN:
@@ -829,7 +829,7 @@ clEFacePoly::clEFacePoly(KartDriver *o, int name, int photo, int emblem) {
     models[1] = new clNormal3D("it_v_02_pencil.dat", 0);
     PreloadResource(RES_CP_CROWN);
     PreloadResource(RES_CP_FACE_MARIO);
-    PreloadResource(0xC32);
+    PreloadResource(RES_CP_MARIO_CAP);
     PreloadResource(nameRes);
     PreloadResource(photoRes);
     hasPal = FaceEffect_IsEmblemId(nameRes);

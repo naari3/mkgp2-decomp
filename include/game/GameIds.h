@@ -48,6 +48,15 @@ enum CupId {
     CUP_COUNT = 17
 };
 
+/* g_roundIndex: rounds 0-3 of a cup and its reverse (URA) rounds as 4-7
+ * (PlayerData_IsUraUnlocked opens them). */
+enum RoundIndex {
+    ROUND_INDEX_FIRST = 0,
+    ROUND_INDEX_LAST_NORMAL = 3,
+    ROUND_INDEX_URA_FIRST = 4,
+    ROUND_INDEX_LAST = 7
+};
+
 /* Character ids (g_characterId, KartDriver::chara, ...), in the order of the
  * card-create debug page's name table ("MARIO" .. "MAMETCH") and of the
  * driver model names (mario, luigi, wario, peach, koopa, kinopio, donkey,
@@ -165,7 +174,10 @@ enum ChallengeCounterSprite {
 enum YesNoSprite {
     RES_SEL3_YES = 0x729,         /* "Yes" */
     RES_SEL3_NO = 0x72A,          /* "No" */
+    RES_SEL3_WINDOW = 0x72E,      /* the white dotted window */
+    RES_SEL3_SHADOW = 0x72F,      /* its soft shadow, drawn first */
     RES_SEL3_GLOW = 0x730,        /* the glow behind the chosen button */
+    RES_SEL3_WINDOW_WIDE = 0x731, /* the wide window (clMnPopup) */
     RES_SEL3_CARD_INSERT = 0x735  /* a hand putting a card in */
 };
 
@@ -249,6 +261,22 @@ enum GameSprite {
     RES_CP_LAP_1 = 0xB3C,     /* the current lap's digits 1..9 follow LAP: RES_CP_LAP + lap */
     RES_CP_LAP_TOTAL_0 = 0xB44, /* the lap count's digits: RES_CP_LAP_TOTAL_0 + laps */
     RES_CP_COINS = 0xB73,
+    RES_CP_ITEM_FRAME = 0xB4E,     /* the frame of the held item (ItemSelectChildSprite) */
+    RES_CP_ITEM_SHINE_1 = 0xB4F,   /* the two light bars over it */
+    RES_CP_ITEM_SHINE_2 = 0xB50,
+    RES_CP_COIN_DIGIT_0 = 0xB69,   /* the yellow coin count digits 0..9 */
+    RES_CP_COIN_PANEL = 0xBD4,     /* tpl2_cp_002.tpl: the versus coin panel */
+    RES_CP_COIN_PANEL_END = 0xBD5,
+    /* clRecDisp's lap time panel; the TA_ ones are time trial's. */
+    RES_CP_REC_TOTAL_TIME = 0xB51,
+    RES_CP_REC_LAP_TIME = 0xB52,
+    RES_CP_REC_DIGIT_0 = 0xB53,    /* digits 0..9 */
+    RES_CP_REC_SEPARATOR = 0xB5D,  /* the minute / second marks */
+    RES_CP_REC_PANEL = 0xBD3,
+    RES_CP_REC_TA_DIGIT_0 = 0xBE5,
+    RES_CP_REC_TA_SEPARATOR = 0xBEF,
+    RES_CP_REC_TA_TOTAL_TIME = 0xBF0,
+    RES_CP_REC_TA_PANEL = 0xBF1,
     RES_CP_COIN_ICON = 0xB74,
     RES_CP_DEMO_PRIZE = 0xBFF,
     /* tpl2_cp_namCAM01.tpl: frames and marks around the players' faces. */
@@ -262,6 +290,7 @@ enum GameSprite {
     RES_CP_SWIRL = 0xC2F,
     RES_CP_SPLASH = 0xC30,
     RES_CP_DROP = 0xC31,
+    RES_CP_MARIO_CAP = 0xC32,  /* Mario's cap and moustache (0xC33 is Luigi's) */
     /* tpl2_cp_namCAM_CPU.tpl */
     RES_CP_FACE_MARIO = 0xC49,
     /* tpl2_cp_namCAM_ef_*.tpl: what an item paints over a player's camera
@@ -323,8 +352,28 @@ enum GameSprite {
     RES_HEAD_BOWSER = 0x1D2F,
     /* Item effects and course maps. */
     RES_NAM_EXPLOSION = 0x1CD3,
+    RES_MISSILE_TARGET = 0x1CB6, /* tpl2_missile_target.tpl: clMslDisp's lock-on mark */
+    RES_DROP_POINT = 0xC6F,      /* tpl2_drop_point.tpl: clFAllDisp's landing mark */
+    /* The course maps of clCrsDisp (tpl2_cp_MAP_*.tpl; 01 the short and 02
+     * the long round of each cup; each has an *_a picture after it). */
+    RES_CP_MAP_DC01 = 0xC00,
+    RES_CP_MAP_DC02 = 0xC02,
+    RES_CP_MAP_DK01 = 0xC04,
+    RES_CP_MAP_DK02 = 0xC06,
+    RES_CP_MAP_KC01 = 0xC08,
+    RES_CP_MAP_KC02 = 0xC0A,
+    RES_CP_MAP_MH01 = 0xC0C,
+    RES_CP_MAP_MH02 = 0xC0E,
+    RES_CP_MAP_PL01 = 0xC10,
+    RES_CP_MAP_PL02_1 = 0xC12,
     RES_CP_MAP_PL02_2 = 0xC14,
-    RES_CP_MAP_RR00 = 0xC16
+    RES_CP_MAP_RR00 = 0xC16,
+    RES_CP_MAP_RR01 = 0xC18,
+    RES_CP_MAP_RR02 = 0xC1A,
+    RES_CP_MAP_WS01 = 0xC1C,
+    RES_CP_MAP_WS02 = 0xC1E,
+    RES_CP_MAP_YP01 = 0xC20,
+    RES_CP_MAP_YP02 = 0xC22
 };
 
 /* Sprites of the cup, course and round selection screens and the flow's
@@ -388,10 +437,27 @@ enum FlowSprite {
     RES_ROUND_BANNER_GLOW = 0x197C,
     RES_CARDINFO_URA_STAR = 0x15F4, /* a star reading "ウラ" */
     RES_CARDINFO_URA_STAR_GLOW = 0x15FE,
+    RES_CARDINFO_WINDOW = 0x1599,      /* the card info page's frame */
+    RES_PLATE_GREEN = 0x192A,          /* tpl2_JP_sp_plate02.tpl */
+    RES_PLATE_BLUE = 0x1E86,           /* tpl2_sp_plate03.tpl */
+    RES_PLATE_BLUE_LARGE = 0x1E88,     /* tpl2_sp_plate04.tpl */
+    RES_CARD_IMG_01 = 0x1D08,          /* tpl2_sp_card_img01.tpl: Mario and Pac-Man karts */
+    RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
+    RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
+    RES_CARDINFO_CHOICE_FRAME = 0x15D2,
+    RES_CARDINFO_ARI = 0x15F6,         /* "あり" */
+    RES_CARDINFO_NASHI = 0x15F7,       /* "なし" */
+    RES_CARDINFO_ARI_ON = 0x15F8,      /* "あり" in red: the one chosen */
+    RES_CARDINFO_NASHI_ON = 0x15F9,
+    RES_VS_SKIP_ENTRY_HINT = 0x1597,   /* "対戦キャンセルボタンを押しながらコインをいれると対戦エントリーをスキップできます。" */
+    RES_SOLO_PLAY_QUESTION = 0x1AEA,   /* "ひとりで遊びますか？" */
+    RES_DN_DISTANCE_PANEL = 0x1B72,    /* "目標 / 現在の飛距離 / 合計" */
+    RES_DN_DISTANCE_DIGIT_0 = 0x1B73,  /* digits 0..9 */
     /* Versus and the rest of the flow. */
     RES_VS_ID_ICON_1 = 0x1EC5, /* .. 3 = 0x1EC8: the cabinet numbers 1 .. 4 */
     RES_VS_ID_ICON_GLOW = 0x1EC9,
     RES_VS_WAIT_BAR = 0x1B12,
+    RES_VS_WAIT_TEXT = 0x1B13, /* "・・・他のプレイヤーを待っています・・・" */
     RES_VS_WAIT_BAR_GLOW = 0x1B14,
     RES_RING_GLOW = 0x1DEC, /* tpl2_sp_ef_ring_add.tpl */
     RES_CREDITS = 0x1D62, /* "CREDIT(S)  /" */

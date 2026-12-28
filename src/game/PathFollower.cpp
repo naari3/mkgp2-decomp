@@ -41,16 +41,7 @@ PathFollower::PathFollower(KartDriver *owner, int id) {
     index = id;
     rank = driver->rank;
     path = PathVariant_Select(rank);
-    void *pathData = PathData::Get()->GetByContext(path);
-    if (cursor.get()) {
-        cursor.get()->ResetToPath((Waypoint *)pathData);
-    } else {
-        cursor.reset(new FollowerCursor(pathData));
-    }
-    Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
-    FollowerLocate(cursor.get(), &position);
-    cursor->Advance();
+    ResetFollower();
     mode = RULE_NONE;
     cooldown = 0;
     requested = -1;

@@ -46,12 +46,12 @@ clCoinDisp::clCoinDisp(int layer_)
     if (g_gameMode == GAMEMODE_VS) {
         {
             ResCtrl a;
-            a.resId = 0xBD4;
+            a.resId = RES_CP_COIN_PANEL;
             sprites[4] = a.CreateHandle(layer);
         }
         {
             ResCtrl b;
-            b.resId = 0xBD5;
+            b.resId = RES_CP_COIN_PANEL_END;
             sprites[5] = b.CreateHandle(layer);
         }
     } else {
@@ -70,7 +70,7 @@ clCoinDisp::clCoinDisp(int layer_)
     }
     {
         ResCtrl e;
-        e.resId = 0xB69;
+        e.resId = RES_CP_COIN_DIGIT_0;
         sprites[2] = e.CreateHandle(layer);
         sprites[3] = e.CreateHandle(layer);
     }
@@ -91,7 +91,7 @@ extern "C" clCoinDisp *clCoinDisp_Create(int layer) { return new clCoinDisp(laye
 extern "C" void clCoinDisp_Load(void) {
     PreloadResource(RES_CP_COIN_ICON);
     PreloadResource(RES_CP_COINS);
-    PreloadResource(0xBD4);
+    PreloadResource(RES_CP_COIN_PANEL);
 }
 
 void clCoinDisp::SetCoins(int v) {
@@ -135,7 +135,7 @@ void clCoinDisp::Update() {
             state = STATE_HIDDEN;
             ReleaseResource(RES_CP_COIN_ICON);
             ReleaseResource(RES_CP_COINS);
-            ReleaseResource(0xBD4);
+            ReleaseResource(RES_CP_COIN_PANEL);
             for (int i = 0; i < 6; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
                 SpriteHandle_RecomputeCull(sprites[i]);
@@ -162,8 +162,8 @@ void clCoinDisp::Update() {
     if (g_gameMode == GAMEMODE_VS) {
         big = 1;
     }
-    SpriteLayer_SetResource(sprites[2], Fraction_GetDigit(coins, 1) + 0xB69);
-    SpriteLayer_SetResource(sprites[3], Fraction_GetDigit(coins, 0) + 0xB69);
+    SpriteLayer_SetResource(sprites[2], Fraction_GetDigit(coins, 1) + RES_CP_COIN_DIGIT_0);
+    SpriteLayer_SetResource(sprites[3], Fraction_GetDigit(coins, 0) + RES_CP_COIN_DIGIT_0);
     for (int i = 0; i < 6; i++) {
         const CountPos *p = &countPos[big][i];
         float x = p->x - off;

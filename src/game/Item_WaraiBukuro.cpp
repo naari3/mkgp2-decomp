@@ -63,6 +63,10 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 
+/* The laughing bag's tick: held and thrown, then its reaction (clings to a
+ * kart it hits, circles back when pushed, else settles on the ground);
+ * moves it, scales its chain joint from the key table while animation 1
+ * plays, and keeps its laughing effect at the effect joint. */
 void Item_Tick_WaraiBukuro(ItemObject *self) {
     StickyItemWork *w = (StickyItemWork *)self->work;
     WaraiBukuroScaleKeys *key;
@@ -149,6 +153,9 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
     }
 }
 
+/* In the hand until thrown or discarded; then it homes along the ground
+ * (speed 17 at 50cc, else 22) for up to 300 frames and reacts to a kart,
+ * a block, an item, a push, a wall or a fall. */
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     Vec n;
 
@@ -328,6 +335,11 @@ static inline float LerpF(float a, float b, float t) {
     return t;
 }
 
+/* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
+ * there laughing (sounds 0xA5 / 0xA6, faster swings while the kart loses a
+ * place or bonks) for 480 frames (660 for the long one), and fades out. An
+ * item that strikes the kart knocks it off; it then falls away and fades
+ * after 10 frames. */
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec home = { 0.0f, 12.0f, 15.0f };
     float m[4][4];

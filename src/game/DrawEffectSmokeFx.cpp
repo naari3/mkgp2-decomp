@@ -257,11 +257,11 @@ void Effect_HeartCompound_Update(DrawEffect *effect) {
  * and fades, moving with the kart. */
 void Effect_HeartChild_Update(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(FXMODEL_HEART, 0);
         effect->slot.visible = 0;
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (effect->finished) {
             Vec3_Subtract_DestFirst(&effect->vel, &effect->work.origin, &effect->work.offset);
             if (effect->work.driver) {
@@ -516,11 +516,11 @@ void Effect_Kira2_Tick(DrawEffect *self) {
     float s;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KIRA2, 0);
         self->state++;
         self->step = 0;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 0;
@@ -579,7 +579,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
     int dirty = 0;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_OIL_BASE);
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.visible = 1;
@@ -590,7 +590,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
         SoundMgr_PlaySE_Positional(0x8F, self->pos, 0);
         self->state++;
         dirty = 1;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->pos.x != self->work.offset.x || self->pos.y != self->work.offset.y ||
             self->pos.z != self->work.offset.z) {
             ItemObject_GetGroundTypeAt(self->pos, &self->pos.y, 0);
@@ -668,13 +668,13 @@ void Effect_OilPool_Tick(DrawEffect *self) {
 
 void Effect_RakugakiInk_Tick(DrawEffect *self) {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_IT_J_00_RAKUGAKI_PEN_INK);
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->vel.y += -0.05f;
         self->vel.x *= 0.99f;
         self->vel.z *= 0.99f;

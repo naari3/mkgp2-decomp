@@ -27,6 +27,7 @@ public:
     unsigned char IsItemLocked();
     unsigned char IsNoSpin();
     float GetYawBias();
+    inline float Weave(float limit, float step); /* the next yaw of a run from side to side */
     float GetTurnStep();
     float GetSpeedFactor();
     unsigned char ShouldSpin();

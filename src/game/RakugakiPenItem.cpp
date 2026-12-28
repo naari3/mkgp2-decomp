@@ -4,6 +4,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteAnim.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemTracker.h"
@@ -449,32 +450,12 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's joint 13, and the target gets the item. */
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale);
-        item->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item,
-                                    &work->u14.tether)) {
-        Item_Finish(item);
-    }
+    Item_ReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitterFor(item, &work->anchor, &work->timers[0], 30);
-        item->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(item, 1.0f);
-    if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.5235987f, 0.26179934f)) {
-        Item_Finish(item);
-    }
+    Item_OrbitHitter(item, &work->anchor, &work->timers[0], 1.0f, 0.5235987f, 0.26179934f);
 }
 
 /* Pushed by a kart or against a wall: turns toward its bounce angle, tips

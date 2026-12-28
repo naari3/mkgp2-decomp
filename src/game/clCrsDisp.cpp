@@ -7,7 +7,7 @@
 #include "game/types/math_fns.h"
 #include "game/CounterPop.h"
 
-/* Minimap markers. The map images themselves (0xC00.., one per course and
+/* Minimap markers. The map images themselves (RES_CP_MAP_*, one per course and
  * round length) are picked in the constructor. */
 enum CrsDispResource {
     RES_MARKER_SELF = 0xBCC,      /* the local player's kart */
@@ -21,42 +21,42 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
       rotation(0.0f), blink(new clIntCounter), slide(new clFloatCounter), zoom(new clFloatCounter) {
     zoom->Set(1.0f, 1.0f, 1);
     order = new int[8];
-    resId = 0xC0C;
+    resId = RES_CP_MAP_MH01;
     int cup = CupIndex();
     int longRound = g_longRoundFlag;
     switch (cup) {
     case CUP_MR:
-        resId = longRound == 0 ? 0xC0C : 0xC0E;
+        resId = longRound == 0 ? RES_CP_MAP_MH01 : RES_CP_MAP_MH02;
         break;
     case CUP_DK:
-        resId = longRound == 0 ? 0xC04 : 0xC06;
+        resId = longRound == 0 ? RES_CP_MAP_DK01 : RES_CP_MAP_DK02;
         break;
     case CUP_WC:
-        resId = longRound == 0 ? 0xC00 : 0xC02;
+        resId = longRound == 0 ? RES_CP_MAP_DC01 : RES_CP_MAP_DC02;
         break;
     case CUP_PC:
-        resId = longRound == 0 ? 0xC10 : 0xC12;
-        if (resId == 0xC12) {
+        resId = longRound == 0 ? RES_CP_MAP_PL01 : RES_CP_MAP_PL02_1;
+        if (resId == RES_CP_MAP_PL02_1) {
             PreloadResource(RES_CP_MAP_PL02_2);
         }
         break;
     case CUP_KP:
-        resId = longRound == 0 ? 0xC08 : 0xC0A;
+        resId = longRound == 0 ? RES_CP_MAP_KC01 : RES_CP_MAP_KC02;
         break;
     case CUP_RB:
         PreloadResource(RES_CP_MAP_RR00);
-        resId = longRound == 0 ? 0xC18 : 0xC1A;
+        resId = longRound == 0 ? RES_CP_MAP_RR01 : RES_CP_MAP_RR02;
         PreloadResource(resId);
         resId = RES_CP_MAP_RR00;
         break;
     case CUP_YI:
-        resId = longRound == 0 ? 0xC20 : 0xC22;
+        resId = longRound == 0 ? RES_CP_MAP_YP01 : RES_CP_MAP_YP02;
         break;
     case CUP_DN:
-        resId = longRound == 0 ? 0xC1C : 0xC1E;
+        resId = longRound == 0 ? RES_CP_MAP_WS01 : RES_CP_MAP_WS02;
         break;
     default:
-        resId = longRound == 0 ? 0xC0C : 0xC0E;
+        resId = longRound == 0 ? RES_CP_MAP_MH01 : RES_CP_MAP_MH02;
         break;
     }
     PreloadResource(resId);
@@ -341,7 +341,7 @@ void clCrsDisp::Update() {
             if (longRound == 1) {
                 if (self->lapSegment == 0) {
                     variant = 1;
-                    resId = 0xC12;
+                    resId = RES_CP_MAP_PL02_1;
                 } else {
                     variant = 2;
                     resId = RES_CP_MAP_PL02_2;
@@ -353,10 +353,10 @@ void clCrsDisp::Update() {
                 resId = RES_CP_MAP_RR00;
             } else if (longRound == 0) {
                 variant = 1;
-                resId = 0xC18;
+                resId = RES_CP_MAP_RR01;
             } else {
                 variant = 2;
-                resId = 0xC1A;
+                resId = RES_CP_MAP_RR02;
             }
         }
     }

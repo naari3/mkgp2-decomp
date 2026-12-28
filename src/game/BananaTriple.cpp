@@ -2,6 +2,7 @@
  * ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the banana cannon shots' hit
  * forms): held, thrown, on the road and stuck on a kart. */
 #include "game/ItemTimer.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
 #include "game/ItemMotionInline.h"
@@ -551,19 +552,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's joint 13, and the target gets the item. */
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        state->height = 0.0f;
-        state->u18.lift = item->scale;
-        item->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(state->u18.lift, 0.087266445f, 0.087266445f, item, &state->height)) {
-        Item_Finish(item);
-    }
+    Item_ReturnToOwner(item, &state->height, &state->u18.lift, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
