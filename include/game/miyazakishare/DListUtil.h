@@ -63,8 +63,19 @@ unsigned char DList_GetPObjWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *po
  * matrix): each GX_QUADS quad, and each run of four vertices of a triangle
  * strip, put in quad order. Returns how many it wrote. */
 int DList_GetWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuadInfo *out, int capacity);
+/* Up to capacity triangles and quads of pobj's display list (a strip
+ * gives one for each vertex after its second) in world space, with the
+ * winding reversed.
+ * Returns how many it wrote. */
 int DList_GetWorldFaces(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct SpecialFaceSource *faces, int capacity);
+/* How many vertices pobj's display list sends; 0 without a pobj or a
+ * vertex layout it can read. */
 int DList_CountVertices(struct HSD_PObj *pobj);
+/* The index of attribute attr (a GXAttr: 9 position, 13 texture 0) of each
+ * vertex of the list, in order: GetIndices copies them out, SetIndices
+ * writes them back, SetSequentialIndices numbers them 0, 1, 2 and so on.
+ * 1 on success; 0 when the layout has no attr, or Get/SetIndices meets
+ * more than count vertices (the ones before it are already done). */
 unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
 int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
 unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr);

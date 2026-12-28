@@ -1327,6 +1327,9 @@ unsigned char JObjTree_GetBounds(HSD_JObj *root, Vec *min, Vec *max) {
     return 1;
 }
 
+/* Grows lo / hi by every vertex of d's polygon objects, in world space
+ * when j is given. 0 without d, lo, hi or polygons, or when a vertex
+ * layout cannot be read; 1 otherwise. */
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi) {
     HSD_PObj *pobj;
     unsigned int n;
