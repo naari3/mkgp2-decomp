@@ -152,14 +152,14 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             work->timers[1] = 0;
             item->subStep++;
         }
-        case ITEM_STEP_RUN:
+        case ITEM_CHASE_WIND_UP:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
                 item->sprite.SetAnim(2, 0.0f);
                 item->sprite.SetSpeed(2.0f);
                 item->subStep++;
             }
             break;
-        case 2:
+        case ITEM_CHASE_RUN:
             Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&item->position);
@@ -246,11 +246,11 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Item_React(item, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
-        if (work->timers[0] == 0 && item->subStep == 2) {
+        if (work->timers[0] == 0 && item->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
         }
         break;
@@ -329,6 +329,14 @@ static inline float RakugakiPenItem_Add(float a, float b) {
     return a + b;
 }
 
+/* The sub steps of the pen on the kart it hit (0 is ITEM_STEP_SETUP). */
+enum RakugakiBoundSubStep {
+    RAKUGAKI_MOVE_ON = 1,  /* slides onto the kart's joint 15 */
+    RAKUGAKI_BEGIN = 2,    /* animation 4 */
+    RAKUGAKI_SCRIBBLE = 3, /* animation 5, with hit flashes */
+    RAKUGAKI_FINISH = 4    /* animation 6, then fades after 20 frames */
+};
+
 /* On the kart it hit: rides at the kart's joint 15 playing its scribble
  * animations, with hit flashes, then fades; it is knocked off when the
  * kart is struck by another item. */
@@ -360,7 +368,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             work->timers[2] = 10;
             item->subStep++;
         }
-        case ITEM_STEP_RUN: {
+        case RAKUGAKI_MOVE_ON: {
             yaw = Vec3_ToYaw(&work->anchor);
             Vec2_RotateY(&work->anchor, &work->anchor, -yaw);
             Vec rotatedPosition = work->anchor;
@@ -376,20 +384,20 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             }
             break;
         }
-        case 2:
+        case RAKUGAKI_BEGIN:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(item, 5);
                 item->subStep++;
             }
             break;
-        case 3:
+        case RAKUGAKI_SCRIBBLE:
             if (item->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(item, 6);
                 work->timers[0] = 20;
                 item->subStep++;
             }
             break;
-        case 4:
+        case RAKUGAKI_FINISH:
             if (work->timers[0] == 0) {
                 if (Item_FadeStep(item, 0.05f)) {
                     Item_Finish(item);
@@ -405,7 +413,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         item->rotation.y =
             Angle_Wrap(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
         Item_EaseScale(item, 0.8f * work->target->GetItemSizeFactor());
-        if (item->subStep == 3 && work->timers[1] == 0) {
+        if (item->subStep == RAKUGAKI_SCRIBBLE && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timers[1] = 10;
         }
@@ -424,13 +432,13 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             Mtx44_GetTranslation_RowMajor(&root, work->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &root);
             Vec3_Set(&work->vel, 0.0f, 2.0f, 0.0f);
-            item->step = 2;
-            item->subStep = 0;
+            item->step = ITEM_CLING_KNOCKED_OFF;
+            item->subStep = ITEM_STEP_SETUP;
             return;
         }
         break;
     }
-    case 2: {
+    case ITEM_CLING_KNOCKED_OFF: {
         if (Item_FadeStep(item, 0.05f)) {
             Item_Finish(item);
             return;
@@ -458,6 +466,12 @@ static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     Item_OrbitHitter(item, &work->anchor, &work->timers[0], 1.0f, 0.5235987f, 0.26179934f);
 }
 
+/* The steps of the pen's spin-down (0 is ITEM_STEP_SETUP). */
+enum RakugakiSpinStep {
+    RAKUGAKI_TURN = 1,    /* 10 frames turning toward its bounce angle */
+    RAKUGAKI_TIP_OVER = 2 /* tips over, fading after 20 frames */
+};
+
 /* Pushed by a kart or against a wall: turns toward its bounce angle, tips
  * over and fades. */
 static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work) {
@@ -466,13 +480,13 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
         work->timers[0] = 10;
         work->u18.spin = 0.0f;
         item->step++;
-    case ITEM_STEP_RUN:
+    case RAKUGAKI_TURN:
         if (work->timers[0] == 0) {
             work->timers[0] = 20;
             item->step++;
         }
         break;
-    case 2:
+    case RAKUGAKI_TIP_OVER:
         work->u18.spin -= 0.0026179934f;
         if (work->timers[0] == 0) {
             if (Item_FadeStep(item, 0.1f)) {

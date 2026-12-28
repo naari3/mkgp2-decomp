@@ -213,6 +213,13 @@ void GabyouTripleChild_Update(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* The sub steps of a thrown tack (0 is ITEM_STEP_SETUP). */
+enum GabyouSubStep {
+    GABYOU_FALL = 1,     /* spins down to the ground */
+    GABYOU_SETTLE = 2,   /* rolls level with the ground */
+    GABYOU_STUCK = 3     /* stuck in the ground, sparkling */
+};
+
 /*
  * The empty `case 2: break;` in the state_ca switch gives the target's
  * second (dead) `b` after the compare tree. The hit callback is one call
@@ -250,11 +257,11 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
             ItemHitRegistry_AddEntry(self);
             /* fall through */
-        case ITEM_STEP_RUN:
+        case GABYOU_FALL:
             self->velocity.y += -0.1f;
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
-        case 2:
+        case GABYOU_SETTLE:
             break;
         }
         Item_EaseScale(self, 1.5f);
@@ -262,11 +269,11 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), !!(self->subStep == 3 ? 1 : 0));
+                                    ItemAlias_HitRemapLookup(self->kind), !!(self->subStep == GABYOU_STUCK ? 1 : 0));
             /* fall through */
         case ITEMCOLL_BLOCKED:
         case ITEMCOLL_DEFLECTED:
-            if (self->subStep != 3 && hit == ITEMCOLL_DEFLECTED) {
+            if (self->subStep != GABYOU_STUCK && hit == ITEMCOLL_DEFLECTED) {
                 sub->counter = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -304,7 +311,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != 3) {
+        if (self->subStep != GABYOU_STUCK) {
             if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
                 Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -313,7 +320,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
             switch (self->subStep) {
-            case 1:
+            case GABYOU_FALL:
                 self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
                 if (sum.y < groundY) {
                     self->position.y = groundY;
@@ -322,7 +329,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     self->subStep = self->subStep + 1;
                 }
                 break;
-            case 2:
+            case GABYOU_SETTLE:
                 if (sub->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
                     sub->timers[1] = 3;
@@ -348,7 +355,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     self->subStep = self->subStep + 1;
                 }
                 break;
-            case 3:
+            case GABYOU_STUCK:
                 self->position.y = groundY;
                 dpitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
                 self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, dpitch, 0.087266445f);

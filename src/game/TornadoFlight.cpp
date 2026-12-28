@@ -53,6 +53,17 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub);
 void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work);
 void Tornado_FlightTick(ItemObject *self);
 
+/* The sub steps of the tornado's flight, and the steps of its two endings
+ * (0 is ITEM_STEP_SETUP in both). */
+enum TornadoFlightSubStep {
+    TORNADO_DROP = 1,     /* falls to the ground */
+    TORNADO_ON_GROUND = 2 /* grows and runs at its target */
+};
+enum TornadoEndStep {
+    TORNADO_SHRINK = 1, /* fades out, or shrinks into the kart's joint 13 */
+    TORNADO_HIDDEN = 2  /* invisible, done 120 frames later */
+};
+
 /* The three funnel sprites orbit the hand joint until the item is launched. */
 void TornadoItem_HoldTick(ItemObject *self) {
     float handMtx[4][4];
@@ -329,10 +340,10 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             self->scale = 0.1f;
             self->subStep = self->subStep + 1;
             /* fall through */
-        case ITEM_STEP_RUN:
+        case TORNADO_DROP:
             self->velocity.y += (-0.6f);
             break;
-        case 2:
+        case TORNADO_ON_GROUND:
             Item_EaseScale(self, 1.0f);
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
@@ -396,7 +407,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY) != 0) {
-            if (landed != 0 || self->subStep == 2) {
+            if (landed != 0 || self->subStep == TORNADO_ON_GROUND) {
                 self->position.y = groundY;
                 self->velocity.y = 0.0f;
                 if (work->timers[1] == 0) {
@@ -404,8 +415,8 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
                     DrawEffect_ItemHitFx_Spawn(self->position, self);
                     work->timers[1] = 3;
                 }
-                if (self->subStep == 1) {
-                    self->subStep = 2;
+                if (self->subStep == TORNADO_DROP) {
+                    self->subStep = TORNADO_ON_GROUND;
                 }
             }
         } else {
@@ -434,7 +445,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
         sub->tornado.scaleStep = 0.2f;
         self->step = self->step + 1;
         /* fall through */
-    case ITEM_STEP_RUN:
+    case TORNADO_SHRINK:
         if (Item_FadeStep(self, 0.05f)) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
@@ -450,7 +461,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
         sub->tornado.scaleStep *= 0.8f;
         sub->tornado.widthScale = sub->tornado.widthScale + sub->tornado.scaleStep;
         break;
-    case 2:
+    case TORNADO_HIDDEN:
         if (sub->common.timers[0] == 0) {
             Item_SetState(self, ITEM_STATE_DONE);
         }
@@ -468,7 +479,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         sub->tornado.scaleStep = self->scale;
         self->step = self->step + 1;
         /* fall through */
-    case ITEM_STEP_RUN:
+    case TORNADO_SHRINK:
         if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) !=
             0) {
             self->sprite.alpha = 0.0f;
@@ -476,7 +487,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
             self->step = self->step + 1;
         }
         break;
-    case 2:
+    case TORNADO_HIDDEN:
         if (sub->common.timers[0] == 0) {
             Item_SetState(self, ITEM_STATE_DONE);
         }

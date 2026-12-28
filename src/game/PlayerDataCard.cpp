@@ -66,10 +66,8 @@ unsigned char card_unpack(PlayerData *self, void *pack, unsigned char publish);
 
 /* The functions, written last first: with -inline deferred the compiler
  * emits them in reverse order, and inlines the ones defined further down
- * (PlayerData_HasReachedRound into card_unpack and card_pack).
- * RoundIsUnlocked and PlayerData_IsCurrentCupStageCleared keep the test
- * written out: as calls of PlayerData_HasReachedRound, their registers
- * come out in another order. */
+ * (PlayerData_HasReachedRound into its callers). IsCupCleared150 keeps the
+ * test written out: as a call of it, registers differ (12 lines). */
 
 extern "C" {
 /* ura: the reverse (URA) side of the cup, rounds 4-7. */
@@ -112,54 +110,14 @@ unsigned char PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int rou
 
 extern "C" {
 unsigned char RoundIsUnlocked(PlayerData *p, int round) {
-    int need;
-    int cc = g_ccClass;
-    int cup = g_cupId;
-    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
-        return 0;
-    }
-    if (cup < CUP_MR || cup >= CUP_COUNT) {
-        return 0;
-    }
-    ToCupRankColumn(cup);
-    need = (unsigned char)(round + 1);
-    if (round >= 4) {
-        need++;
-    }
-    if (p->cupRank[cc][cup] >= need) {
-        return 1;
-    }
-    return 0;
+    return PlayerData_HasReachedRound(p, g_ccClass, g_cupId, round);
 }
 
 }
 
 extern "C" {
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
-    int need;
-    int cc;
-    int cup;
-    int round = 3;
-    if (g_roundIndex >= 4) {
-        round = 7;
-    }
-    cc = g_ccClass;
-    cup = g_cupId;
-    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
-        return 0;
-    }
-    if (cup < CUP_MR || cup >= CUP_COUNT) {
-        return 0;
-    }
-    ToCupRankColumn(cup);
-    need = (unsigned char)(round + 1);
-    if (round >= 4) {
-        need++;
-    }
-    if (p->cupRank[cc][cup] >= need) {
-        return 1;
-    }
-    return 0;
+    return PlayerData_HasReachedRound(p, g_ccClass, g_cupId, g_roundIndex >= 4 ? 7 : 3);
 }
 
 }

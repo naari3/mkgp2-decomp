@@ -40,6 +40,13 @@ const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]);
 void HighBeamItem_InitOrDestroyBeam(ItemObject *self);
 
+/* The sub steps of the used high beam (0 is ITEM_STEP_SETUP). */
+enum HighBeamSubStep {
+    HIGHBEAM_MOUNT = 1, /* moves to the front of the kart, then the beam starts */
+    HIGHBEAM_SHINE = 2, /* 600 frames (900 aliased), or until the effect ends */
+    HIGHBEAM_FADE = 3
+};
+
 /* HighBeamItem_Tick (0x800FC854): the high beam (ITEM_HIGH_BEAM,
  * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
  * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
@@ -91,7 +98,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                 }
                 SoundMgr_PlaySE_Positional(0x83, self->position, 0);
                 self->subStep++;
-            case ITEM_STEP_RUN:
+            case HIGHBEAM_MOUNT:
                 self->common.u14.tether += 0.1f;
                 if (1.0f < self->common.u14.tether) {
                     self->common.u14.tether = 1.0f;
@@ -104,7 +111,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                     self->subStep++;
                 }
                 break;
-            case 2:
+            case HIGHBEAM_SHINE:
                 if (!self->common.driver->itemBus->HasFlag(ITEMFX_HIGH_BEAM)) {
                     self->common.timers[0] = 0;
                 }
@@ -117,7 +124,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                     self->subStep++;
                 }
                 break;
-            case 3:
+            case HIGHBEAM_FADE:
                 Item_FadeOut(self, 0.1f);
                 break;
             }

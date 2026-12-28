@@ -150,11 +150,11 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
             w->timers[1] = 0;
             self->subStep++;
             ItemHitRegistry_AddEntry(self);
-        case ITEM_STEP_RUN:
+        case ITEM_TOSS_FLY:
             self->velocity.y += -0.1f;
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
-        case 2:
+        case ITEM_TOSS_LANDED:
             break;
         }
         Item_EaseScale(self, 2.0f);
@@ -171,7 +171,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
             if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == ITEMCOLL_DEFLECTED && self->subStep == 1) {
+            if (hit == ITEMCOLL_DEFLECTED && self->subStep == ITEM_TOSS_FLY) {
                 w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -203,7 +203,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep == 1) {
+        if (self->subStep == ITEM_TOSS_FLY) {
             if (Item_CheckWallCollision(self, &n, 0)) {
                 Item_BounceOffWall(0.2f, 0.0f, self, n, 0xCB, 2);
                 self->rotation.y = Vec3_ToYaw(&self->velocity);
@@ -213,8 +213,8 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     Item_Stop(self);
                     self->sprite.SetAnim(2, 0.0f);
-                    if (self->subStep == 1) {
-                        self->subStep = 2;
+                    if (self->subStep == ITEM_TOSS_FLY) {
+                        self->subStep = ITEM_TOSS_LANDED;
                     }
                 }
             } else {

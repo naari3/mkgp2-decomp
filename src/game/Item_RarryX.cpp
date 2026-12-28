@@ -68,7 +68,7 @@ void Item_Tick_RarryX(ItemObject *self) {
                 self->sprite.animated = 1;
                 w->launch = 0;
                 self->sprite.animated = 0;
-                Item_SetStep(self, 1);
+                Item_SetStep(self, ITEM_STEP_RUN);
                 break;
             case 2:
                 Item_Discard(self, &w->launch);

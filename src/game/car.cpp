@@ -176,6 +176,9 @@ struct ItemEffectLane {
     int mode;                          /* +0x10 */
     float blend;                       /* +0x14 */
     inline void Clear(clCarObject *owner, struct clEffectSteering *steering, struct clEffectSpeed *speed);
+    inline void Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
+                      struct clEffectSpeed *speedEffect, const struct ItemEffectDesc *desc, int itemId,
+                      ItemObject *itemObj, int duration, float intensity);
     inline int Tick(); /* returns an ItemLaneState */
     inline void ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
                              struct clEffectSpeed *speed, unsigned char kind, int isPrimary);
@@ -232,7 +235,7 @@ typedef int (*EffectDispatchFn)(void *obj, void *args, int mode);
 /* 58-entry x 0x64 item effect descriptor table (.rodata sItemEffectDescs) */
 struct ItemEffectDesc;
 
-/* per-desc apply hook at +0x50, invoked indirectly by ItemEffect_Dispatch
+/* per-desc apply hook at +0x50, invoked by ItemEffectLane::Start
  * (isPrimary=1) and TickLanes__15ItemEffectTableFv (isPrimary=0) */
 typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
                                   void *steering, void *speedEffect, ItemObject *itemObj,
@@ -321,7 +324,6 @@ static inline unsigned char Flags_Test(unsigned long long flags, unsigned long l
 extern "C" {
 struct clCarObject;
 /* defined further down in this unit */
-void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct clEffectSteering *steering, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary);

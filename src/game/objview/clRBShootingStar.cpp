@@ -227,11 +227,8 @@ void clRBShootingStar::Draw() {
     GXChannel ch(billboard->GetRootJObj(), HSD_JObjGetDObj(billboard->GetRootJObj()), 0x40000000, 1);
     Mtx m;
     for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
-        q = &particles[i];
-        /* regalloc_patterns 73: the age test spells the element out again, so
-         * the address becomes a CSE temp that is coloured before the split
-         * temp of the shared counter (q r30, i r29). */
-        if (!(particles[i].age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
+        q = Particle(i);
+        if (!(Particle(i)->age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, view, m);
             m[0][3] = q->pos.x;

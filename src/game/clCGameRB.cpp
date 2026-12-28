@@ -850,8 +850,8 @@ clCGameRB::~clCGameRB() {
 /* The routes of a lane (g_rivalRoutes, two per lane; a warp zone moves the
  * rival on to the next).
  *
- * RRPathFollower::Update's two helpers below (RR_FindNearest, Follow,
- * 0x80135EFC size:0x24C with them) are inlines in the original too: the search keeps
+ * RRPathFollower::Update's helpers below (RR_FindNearest, RR_Direction,
+ * Follow; 0x80135EFC size:0x24C with them) are inlines in the original too: the search keeps
  * `li r28,0 ... mr r29,r28` for `best = 0` / `i = 0`, and value numbering
  * only merges two `li` when the destinations are compiler temporaries, which
  * is what the locals of an inlined function are (regalloc_patterns).
@@ -860,42 +860,42 @@ static inline const RRPathRoute *RR_Routes(int lane) {
     return g_rivalRoutes[lane];
 }
 
-/* One step of the search below. As an inline of its own its running minimum is
- * created after the position in both searches of CalcDistance, which gives it
- * the target's register (docs/thread_tips.md, "The step an inline value is
- * created in"). */
-static inline float RR_KeepNearer(int i, float dist, int &best, float bestDist) {
-    if (i == 0 || dist < bestDist) {
-        best = i;
-        bestDist = dist;
-    }
-    return bestDist;
-}
-
-/* RR_FindNearest once more: the position is declared z, y, x here and x, y, z
- * there (16 and 8 lines differ with one order for both). */
-static inline int RR_FindNearestTo(const Vec *pts, int count, const Vec *pos) {
-    float pz, py, px;
+/* The index of the route point nearest pos. */
+static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     int best = 0;
-    int i;
     float bestDist = 0.0f;
-
-    px = pos->x;
-    py = pos->y;
-    pz = pos->z;
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         Vec d;
-        d.x = pts[i].x - px;
-        d.y = pts[i].y - py;
-        d.z = pts[i].z - pz;
-        bestDist = RR_KeepNearer(i, PSVECSquareMag(&d), best, bestDist);
+        d.x = pts[i].x - pos->x;
+        d.y = pts[i].y - pos->y;
+        d.z = pts[i].z - pos->z;
+        float dist = PSVECSquareMag(&d);
+        if (i == 0 || dist < bestDist) {
+            best = i;
+            bestDist = dist;
+        }
     }
     return best;
 }
 
+/* The direction the route runs in at point i (level, unit length): towards the
+ * next point, or from the one before at the last. */
+static inline void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
+    if (i == last) {
+        dir->x = pts[i].x - pts[i - 1].x;
+        dir->y = 0.0f;
+        dir->z = pts[i].z - pts[i - 1].z;
+    } else {
+        dir->x = pts[i + 1].x - pts[i].x;
+        dir->y = 0.0f;
+        dir->z = pts[i + 1].z - pts[i].z;
+    }
+    PSVECNormalize(dir, dir);
+}
+
 /* The distance from to to from along the current route: positive when
  * from is ahead. */
-float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
+float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
     const Vec *pts = RR_Routes(this->lane)[this->route].pts;
     int count = RR_Routes(this->lane)[this->route].count;
     Vec rel;
@@ -906,8 +906,8 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     int i;
 
     dist = 0.0f;
-    a = RR_FindNearestTo(pts, count, from);
-    b = RR_FindNearestTo(pts, count, to);
+    a = RR_FindNearest(pts, count, from);
+    b = RR_FindNearest(pts, count, to);
     if (a != b) {
         if (a > b) {
             for (i = b; i < a; i++) {
@@ -927,29 +927,11 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     }
     rel = pts[a];
     PSVECSubtract(from, &rel, &rel);
-    if (a == count - 1) {
-        dir.x = pts[a].x - pts[a - 1].x;
-        dir.y = 0.0f;
-        dir.z = pts[a].z - pts[a - 1].z;
-    } else {
-        dir.x = pts[a + 1].x - pts[a].x;
-        dir.y = 0.0f;
-        dir.z = pts[a + 1].z - pts[a].z;
-    }
-    PSVECNormalize(&dir, &dir);
+    RR_Direction(pts, count - 1, a, &dir);
     dist += PSVECDotProduct(&rel, &dir);
     rel = pts[b];
     PSVECSubtract(to, &rel, &rel);
-    if (b == count - 1) {
-        dir.x = pts[b].x - pts[b - 1].x;
-        dir.y = 0.0f;
-        dir.z = pts[b].z - pts[b - 1].z;
-    } else {
-        dir.x = pts[b + 1].x - pts[b].x;
-        dir.y = 0.0f;
-        dir.z = pts[b + 1].z - pts[b].z;
-    }
-    PSVECNormalize(&dir, &dir);
+    RR_Direction(pts, count - 1, b, &dir);
     dist -= PSVECDotProduct(&rel, &dir);
     return dist;
 }
@@ -1134,34 +1116,6 @@ void RIRival::Tactics() {
     }
 }
 
-/* The index of the route point nearest pos. */
-static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
-    const Vec *p;
-    int best;
-    int i;
-    float bestDist;
-    float px, py, pz;
-
-    bestDist = 0.0f;
-    best = 0;
-    px = pos->x;
-    py = pos->y;
-    pz = pos->z;
-    for (i = 0, p = pts; i < count; p++, i++) {
-        Vec d;
-        float m;
-        d.x = p->x - px;
-        d.y = p->y - py;
-        d.z = p->z - pz;
-        m = PSVECSquareMag(&d);
-        if (i == 0 || m < bestDist) {
-            best = i;
-            bestDist = m;
-        }
-    }
-    return best;
-}
-
 /* Moves the target on to the next point once pos is within 150 of it, and
  * past the route's end point by the speed (endDist). */
 inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec *relp) {
@@ -1174,18 +1128,7 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
         target.x = pts[seg].x;
         target.y = 0.0f;
         target.z = pts[seg].z;
-        if (seg == last) {
-            const Vec *c = &pts[seg];
-            dir.x = c[0].x - c[-1].x;
-            dir.y = 0.0f;
-            dir.z = c[0].z - c[-1].z;
-        } else {
-            const Vec *c = &pts[seg];
-            dir.x = c[1].x - c[0].x;
-            dir.y = 0.0f;
-            dir.z = c[1].z - c[0].z;
-        }
-        PSVECNormalize(&dir, &dir);
+        RR_Direction(pts, last, seg, &dir);
         relp->x = target.x - pos->x;
         relp->y = 0.0f;
         relp->z = target.z - pos->z;

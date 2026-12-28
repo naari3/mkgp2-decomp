@@ -115,6 +115,14 @@ inline void ItemWorkCommon::DropChildren() {
     Item_FreeAndClear(&child);
 }
 
+/* The sub steps of a thrown oil blob (0 is ITEM_STEP_SETUP). */
+enum NebanebaSubStep {
+    NEBANEBA_FALL = 1,   /* spins down to the ground, where its pool appears */
+    NEBANEBA_SETTLE = 2, /* rolls level with the ground */
+    NEBANEBA_SLIDE = 3,  /* slides on until it stops */
+    NEBANEBA_POOL = 4    /* at rest */
+};
+
 /* In the hand until thrown or dropped, then flies at its target, bouncing
  * off walls (sound 0x8E), and turns into the reaction its collision gives. */
 void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
@@ -167,12 +175,12 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
             ItemHitRegistry_AddEntry(self);
             /* fall through */
-        case ITEM_STEP_RUN:
+        case NEBANEBA_FALL:
             NebanebaOilItem_Fall(&self->velocity.y, -0.1f);
             self->rotation.x = Angle_Wrap(0.34906578f + self->rotation.x);
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
-        case 2:
+        case NEBANEBA_SETTLE:
             break;
         }
         Item_EaseScale(self, 3.0f);
@@ -191,7 +199,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (self->subStep != 4 && hit == ITEMCOLL_DEFLECTED) {
+            if (self->subStep != NEBANEBA_POOL && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -275,14 +283,14 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
+        if (self->subStep != NEBANEBA_POOL && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
             Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0x8e, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
             switch (self->subStep) {
-            case 1:
+            case NEBANEBA_FALL:
                 if (sum.y < 1.2f * self->scale + groundY) {
                     SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
                     self->position.y = 1.2f * self->scale + groundY;
@@ -303,10 +311,10 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                         ItemTracker_SetTrackPhase(sub->child, 1);
                         sub->child->scale = 25.0f;
                     }
-                    self->subStep = 2;
+                    self->subStep = NEBANEBA_SETTLE;
                 }
                 break;
-            case 2:
+            case NEBANEBA_SETTLE:
                 if (sub->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
                     sub->timers[1] = 3;
@@ -320,10 +328,10 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
                 self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
                 if (FAbs_FloatAsDouble(Angle_Wrap(self->rotation.x - pitch)) < 0.017453289f) {
-                    self->subStep = 3;
+                    self->subStep = NEBANEBA_SLIDE;
                 }
                 break;
-            case 3:
+            case NEBANEBA_SLIDE:
                 if (sub->timers[1] == 0) {
                     DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
                     sub->timers[1] = 3;
@@ -341,7 +349,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                                &self->velocity);
                 } else {
                     Item_Stop(self);
-                    self->subStep = 4;
+                    self->subStep = NEBANEBA_POOL;
                 }
                 break;
             }

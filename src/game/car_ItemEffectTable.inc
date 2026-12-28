@@ -235,7 +235,7 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
         lane->blend = 1.0f;
     }
     this->intensity10 *= -1.0f;
-    ItemEffect_Dispatch(lane, this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, duration, this->intensity10);
+    lane->Start(this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, duration, this->intensity10);
     if (this->hitGuardFrames < desc->hitGuardFrames) {
         this->hitGuardFrames = desc->hitGuardFrames;
     }
@@ -243,43 +243,43 @@ inline int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, ItemOb
     return 0;
 }
 
-inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, struct clEffectSteering *steering, struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId, ItemObject *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
-    ItemEffectLane *lane = lane_;
-
-    lane->itemId = itemId;
-    lane->itemObj = itemObj;
-    lane->desc = desc;
+inline void ItemEffectLane::Start(clCarObject *owner, unsigned char kind, struct clEffectSteering *steering,
+                                  struct clEffectSpeed *speedEffect, const ItemEffectDesc *desc, int itemId,
+                                  ItemObject *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
+    this->itemId = itemId;
+    this->itemObj = itemObj;
+    this->desc = desc;
     if (duration < 0) {
-        lane->timer = lane->desc->defaultDuration;
+        timer = this->desc->defaultDuration;
     } else {
-        lane->timer = duration;
+        timer = duration;
     }
-    if (lane->desc->bySide == 1) {
-        if (lane->itemObj != 0) {
-            ItemObject *o = lane->itemObj;
+    if (this->desc->bySide == 1) {
+        if (this->itemObj != 0) {
+            ItemObject *o = this->itemObj;
             Matrix44 mtx;
             mtx.Set(owner->movement->orientation);
             Vec3c d(o->position.x - mtx.m[3][0], o->position.y - mtx.m[3][1], o->position.z - mtx.m[3][2]);
             Vec3c dir(mtx.m[0][0], mtx.m[0][1], mtx.m[0][2]);
             if (d.Dot(dir) < 0.0f) {
-                lane->blend = -1.0f;
+                blend = -1.0f;
             } else {
-                lane->blend = 1.0f;
+                blend = 1.0f;
             }
         } else {
-            lane->blend = intensity;
+            blend = intensity;
         }
-        if (lane->blend > 0.0f) {
-            lane->mode = 1;
+        if (blend > 0.0f) {
+            mode = 1;
         } else {
-            lane->mode = 2;
+            mode = 2;
         }
     } else {
-        lane->mode = 0;
-        lane->blend = 1.0f;
+        mode = 0;
+        blend = 1.0f;
     }
 
-    if (lane->desc->slowsKart == 1) {
+    if (this->desc->slowsKart == 1) {
         KartMovement *mov;
 
         owner->ShakeWheel();
@@ -295,13 +295,13 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
         }
     }
 
-    if (lane->timer >= 0 && lane->itemId >= 0) {
+    if (timer >= 0 && this->itemId >= 0) {
         const ItemEffectDesc *d2;
         float blendv;
         int steer;
 
-        d2 = lane->desc;
-        blendv = lane->blend;
+        d2 = this->desc;
+        blendv = blend;
         steer = d2->steerKind;
         if (steer != 0 && kind != 0) {
             float scale = d2->steerScale;
@@ -336,7 +336,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
                 break;
             }
         }
-        d2 = lane->desc;
+        d2 = this->desc;
         if (d2->speedKind != 0) {
             switch (d2->speedKind) {
             case ITEMSPEED_SPEED:
@@ -348,7 +348,7 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
             }
         }
         {
-            const ItemEffectDesc *d4 = lane->desc;
+            const ItemEffectDesc *d4 = this->desc;
             int camk = d4->camKind;
             if (camk != 0 && kind != 0) {
                 float fxTime = d4->camDuration;
@@ -367,8 +367,8 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
             }
         }
         {
-            const ItemEffectDesc *d5 = lane->desc;
-            ItemObject *io = lane->itemObj;
+            const ItemEffectDesc *d5 = this->desc;
+            ItemObject *io = this->itemObj;
             ItemEffectApplyFn fnp = d5->onApply;
             if (fnp != 0) {
                 fnp(d5, owner, steering, speedEffect, io, kind, 1);
@@ -376,8 +376,8 @@ inline void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsig
         }
     }
     {
-        const ItemEffectDesc *d6 = lane->desc;
-        ItemObject *io2 = lane->itemObj;
+        const ItemEffectDesc *d6 = this->desc;
+        ItemObject *io2 = this->itemObj;
         if (d6->impactKind != 0 && io2 != 0) {
             switch (d6->impactKind) {
             case ITEMIMPACT_STOP: {
@@ -411,7 +411,7 @@ inline int ItemEffectLane::Tick() {
 
 /* Start what the lane's descriptor does to the kart: steering, speed, camera
  * and its own function. isPrimary is 0 when the lane starts again because the
- * lane above it ended. ItemEffect_Dispatch has the same statements written out:
+ * lane above it ended. Start has the same statements written out:
  * with this call in it, two registers of the steering part swap (23 lines). */
 inline void ItemEffectLane::ApplyEffects(clCarObject *owner, struct clEffectSteering *steering,
                                          struct clEffectSpeed *speed, unsigned char kind, int isPrimary) {

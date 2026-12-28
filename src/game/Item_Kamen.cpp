@@ -249,6 +249,13 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
 
+/* The steps of the mask on the kart it hit (0 is ITEM_STEP_SETUP). */
+enum KamenStep {
+    KAMEN_MOVE_IN = 1, /* moves to (0, 20, 10) in kart space */
+    KAMEN_SHOW = 2,    /* plays its animation for 20 frames */
+    KAMEN_HIT = 3      /* pushes in for 5 frames, then hits the kart in a puff */
+};
+
 /* On the kart it hit: slides over 10 frames to (0, 20, 10) in kart space,
  * in front of the driver, plays its animation for 20 frames, then after 5
  * more hits the kart in a puff of smoke and is gone. */
@@ -271,7 +278,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         Mtx44_Inverse_GaussJordan(m, m);
         Mtx44_TransformVec3(&sub->anchor, m, self->position);
         self->step++;
-    case ITEM_STEP_RUN:
+    case KAMEN_MOVE_IN:
         sub->u14.t += 0.1f;
         l1 = sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
         l2 = sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
@@ -291,14 +298,14 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
             self->step++;
         }
         break;
-    case 2:
+    case KAMEN_SHOW:
         if (sub->timers[0] == 0) {
             sub->timers[0] = 5;
             self->sprite.SetAnim(0, 0.0f);
             self->step++;
         }
         break;
-    case 3:
+    case KAMEN_HIT:
         sub->anchor.z = sub->anchor.z - 2.0f;
         sub->anchor.y = sub->anchor.y - 1.0f;
         if (sub->timers[0] == 0) {

@@ -351,6 +351,12 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     }
 }
 
+/* The steps of the Dossun's reaction (0 is ITEM_STEP_SETUP). */
+enum DossunDropStep {
+    DOSSUN_DROP_FALL = 1,
+    DOSSUN_DROP_FADE = 2
+};
+
 /* The Dossun's reaction (the ItemReaction in mode): step 0 finds the ground
  * (60 below for ITEM_REACT_FELL), step 1 waits until the item has fallen to
  * it (or, after a kart hit or the time-out, risen 60 above it), step 2 fades
@@ -364,7 +370,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
             w->groundY = self->position.y - 60.0f;
         }
         self->step++;
-    case ITEM_STEP_RUN:
+    case DOSSUN_DROP_FALL:
         switch (self->mode) {
         case ITEM_REACT_ITEM_HIT:
             Item_NextStep(self);
@@ -382,9 +388,9 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
             break;
         }
         break;
-    case 2:
+    case DOSSUN_DROP_FADE:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             if (self->mode == ITEM_REACT_ITEM_HIT) {
                 if (1.570796f < FAbs_FloatAsDouble(Angle_Wrap(Vec3_ToYaw(&self->velocity) -
                                                                            self->rotation.y))) {
@@ -409,7 +415,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
             }
             self->subStep++;
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         if (w->timers[0] == 0) {

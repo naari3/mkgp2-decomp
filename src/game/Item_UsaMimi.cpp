@@ -255,6 +255,13 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
+/* The steps of the rabbit ears' drop (0 is ITEM_STEP_SETUP). */
+enum UsaMimiDropStep {
+    USAMIMI_DROP_FALL = 1,
+    USAMIMI_DROP_SPIN = 2,     /* on the ground: spins, fading after 10 frames */
+    USAMIMI_DROP_FALL_OFF = 3  /* no ground: fades as it falls */
+};
+
 /* Blocked, hit by an item, against a wall or out of time: drops to the
  * ground, spins there and fades after 10 frames; with no ground under it it
  * fades as it falls. */
@@ -264,7 +271,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->step++;
-    case ITEM_STEP_RUN:
+    case USAMIMI_DROP_FALL:
         self->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             if (self->position.y - 3.0f * self->scale < groundY) {
@@ -274,10 +281,10 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
                 self->step++;
             }
         } else {
-            self->step = 3;
+            self->step = USAMIMI_DROP_FALL_OFF;
         }
         break;
-    case 2:
+    case USAMIMI_DROP_SPIN:
         self->rotation.y = Angle_Wrap(0.34906578f + self->rotation.y);
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.1f;
@@ -289,7 +296,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
             }
         }
         break;
-    case 3:
+    case USAMIMI_DROP_FALL_OFF:
         self->velocity.y += -0.1f;
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {

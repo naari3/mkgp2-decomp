@@ -416,11 +416,9 @@ inline ResCtrl KeyLabel::MakeResCtrl() const {
  * (ShowLabels<KeyLabel>) behind every ordinary and inline function
  * and behind the class tables, in front of the MSL vector instances. */
 template <class T> void ShowLabels(const T *list, int n, int layer) {
-    const T *p = list;
     for (int i = 0; i < n; i++) {
-        ResCtrl r = p->MakeResCtrl();
+        ResCtrl r = list[i].MakeResCtrl();
         r.DrawOnce(layer);
-        p++;
     }
 }
 

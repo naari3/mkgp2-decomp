@@ -316,15 +316,11 @@ int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
     return WARPRUN_DRIVING;
 }
 
-/* `index` is a char: the constructor is scheduled as if the bool went through
- * one (assigned directly, or through an int or unsigned char, the first
- * stores come in another order). */
 clWarpAutoRun::clWarpAutoRun(bool id) {
-    char index = id;
     state = WARPRUN_IDLE;
     zone = -1;
     timer = 0.0f;
-    mgrId = index;
+    mgrId = id;
     vel.x = 0.0f;
     vel.y = 0.0f;
     vel.z = 0.0f;

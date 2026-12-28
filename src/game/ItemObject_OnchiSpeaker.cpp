@@ -361,12 +361,12 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             }
             if (input->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FreeAndClear(&state->effect);
-                Item_SetStep(item, 2);
+                Item_SetStep(item, ITEM_CLING_KNOCKED_OFF);
             }
         }
         break;
     }
-    case 2: {
+    case ITEM_CLING_KNOCKED_OFF: {
         Vec kart;
         Mtx44_GetTranslation_RowMajor(&kart, state->target->GetKartRootMtx());
         switch (item->subStep) {

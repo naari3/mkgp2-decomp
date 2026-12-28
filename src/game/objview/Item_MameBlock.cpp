@@ -58,7 +58,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->state = ITEM_STATE_ACTIVE;
-        Item_SetStep(self, 0);
+        Item_SetStep(self, ITEM_STEP_SETUP);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
@@ -124,7 +124,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
         state->launch = 0;
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         break;
     default:
         Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
@@ -165,7 +165,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         self->hitState = ITEMHIT_OFF;
         ItemTracker_ReleaseLock(self);
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = ITEM_REACT_HIT_KART;
         return;
     }
@@ -178,12 +178,12 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = ITEM_REACT_ITEM_HIT;
             return;
         }
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = ITEM_REACT_PUSHED;
         return;
     }
@@ -192,7 +192,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = ITEM_REACT_WALL;
         return;
     }
@@ -200,16 +200,26 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         Item_HitOff(self);
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         return;
     }
     if (state->timers[0] == 0) {
         Item_HitOff(self);
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = ITEM_REACT_TIMEOUT;
     }
 }
+
+/* The block's step after ITEM_STEP_RUN, and the sub steps of that one (0 is
+ * ITEM_STEP_SETUP in both). */
+enum MameBlockStep {
+    MAME_FALL_OFF = 2 /* falls away and fades */
+};
+enum MameBlockDropSubStep {
+    MAME_HOVER = 1, /* 20 frames over the head */
+    MAME_DROP = 2   /* drops onto it */
+};
 
 /* The block flies over the target, 11 units above its joint 15 plus the
  * character's lift, waits 20 frames and drops on it; at the bottom the
@@ -230,7 +240,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         Item_NextStep(self);
     case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 2:
+        case MAME_DROP:
             break;
         case ITEM_STEP_SETUP:
             state->u14.t = 0.0f;
@@ -238,7 +248,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             state->timers[0] = 20;
             state->u1C.gravity = 0.0f;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case MAME_HOVER:
             if (state->timers[0] == 0) {
                 self->subStep++;
             }
@@ -294,7 +304,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 break;
             case ITEMCOLL_NO_HIT:
-                Item_SetStep(self, 2);
+                Item_SetStep(self, MAME_FALL_OFF);
                 state->u00.count = 1;
                 state->u14.vy = state->u1C.gravity;
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
@@ -304,16 +314,16 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 state->u00.count--;
             }
             if (state->u00.count != 0) {
-                self->subStep = 0;
+                self->subStep = ITEM_STEP_SETUP;
             } else {
-                Item_SetStep(self, 2);
+                Item_SetStep(self, MAME_FALL_OFF);
                 state->u00.count = 0;
                 Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
             }
         }
         break;
-    case 2:
+    case MAME_FALL_OFF:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             if (state->u00.count == 0) {
@@ -330,7 +340,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
         }
@@ -357,7 +367,7 @@ static void Fade(ItemObject *self, ItemWorkCommon *state) {
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
             }
         }
         break;
@@ -378,7 +388,7 @@ static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -401,7 +411,7 @@ static void Drop(ItemObject *self, ItemWorkCommon *state) {
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
             }
         }
         break;

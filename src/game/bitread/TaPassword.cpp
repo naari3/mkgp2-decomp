@@ -237,9 +237,8 @@ extern "C" void TaPassword_ClearSavedText(void) {
 extern "C" void TaPassword_GetName(unsigned short *dest) {
     if (g_taPasswordValid) {
         int i;
-        unsigned short *out = dest;
         for (i = 0; i < 5 && i < 5; i++) {
-            out[i] = CardChar_ToGlyphCode(ReadBits(g_taPasswordFieldStart[i], g_taPasswordFieldBits[i]));
+            dest[i] = CardChar_ToGlyphCode(ReadBits(g_taPasswordFieldStart[i], g_taPasswordFieldBits[i]));
         }
     }
 }

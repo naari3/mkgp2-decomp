@@ -213,13 +213,13 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }
             break;
-        case 2:
+        case ITEM_CHASE_RUN:
             Item_AccelForClass(self, 17.0f, 22.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
@@ -280,11 +280,11 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) && self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == 2) {
+        if (sub->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
@@ -343,6 +343,13 @@ inline void ScalarCurve4::Eval(float x, float *out) {
     }
 }
 
+/* The steps of a cloud over the kart it hit (0 is ITEM_STEP_SETUP). */
+enum KumoStep {
+    KUMO_GROW = 1,  /* grows to full size, then starts its weather */
+    KUMO_RAIN = 2,  /* for 1800 frames (thunder every 60) */
+    KUMO_FADE = 3
+};
+
 /* Over the kart it hit for up to 1800 frames: the thunder cloud shocks it
  * (ITEMFX_THUNDER_SHOCK, sound 0x93), the snow and rain clouds start their
  * weather effect, with their looping sounds; it leaves when the kart's
@@ -367,7 +374,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         sub->seLoop = 0;
         sub->seCh = -1;
         self->step++;
-    case ITEM_STEP_RUN:
+    case KUMO_GROW:
         sub->u14.grow += 0.05f;
         if (1.0f < sub->u14.grow) {
             sub->u14.grow = 1.0f;
@@ -394,7 +401,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             self->step++;
         }
         break;
-    case 2:
+    case KUMO_RAIN:
         if (self->kind == ITEM_RAI_UN && sub->timers[1] == 0) {
             if (sub->target->itemBus != 0) {
                 sub->target->itemBus->OrMask(ITEMFX_THUNDER_SHOCK);
@@ -426,7 +433,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             self->step++;
         }
         break;
-    case 3:
+    case KUMO_FADE:
         if (Item_FadeStep(self, 0.05f)) {
             DrawEffect_FreeAndClear(&sub->fx);
             Item_Finish(self);

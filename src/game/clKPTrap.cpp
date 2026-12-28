@@ -43,11 +43,16 @@ static inline HSD_PObj *GetPObj(HSD_DObj *d) {
 static inline HSD_PObj *GetJointPObj(HSD_JObj *j) {
     return GetPObj(HSD_JObjGetDObj(j));
 }
-static inline Vec *GetPosition(HSD_JObj *j) {
-    if (!j) {
+/* jobj.h's HSD_JObjGetTranslation with its asserts as statements (JObjInline.h
+ * has them as expressions). The test of `translate` keeps the copy in memory. */
+static inline void GetTranslation(HSD_JObj *jobj, Vec *translate) {
+    if (!jobj) {
         __assert("jobj.h", 0x3E4, "jobj");
     }
-    return &j->translate;
+    if (!translate) {
+        __assert("jobj.h", 0x3E5, "translate");
+    }
+    *translate = jobj->translate;
 }
 
 extern "C" {
@@ -136,14 +141,10 @@ clKPTrap::clKPTrap() {
                     e->faceCount = n;
                 }
             }
-            /* Through a pointer the copy stays in memory across the
-             * allocation; as a plain local it is kept in registers. */
-            Vec *pp = GetPosition(e->jobj);
             Vec pos;
-            Vec *ppos = &pos;
-            *ppos = *pp;
+            GetTranslation(e->jobj, &pos);
             e->sub = new MapEffectFA;
-            e->sub->position = *ppos;
+            e->sub->position = pos;
             e->sub->radius = 2.0f;
             if (++used >= count) {
                 break;

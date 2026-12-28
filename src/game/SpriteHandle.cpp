@@ -107,14 +107,45 @@ extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
+/* The ends of a chain of nodes. */
+struct SpriteChain {
+    SpriteNode *head;
+    SpriteNode *tail;
+
+    void Unlink(SpriteNode *n) {
+        if (n->prev != 0) {
+            n->prev->next = n->next;
+        }
+        if (n->next != 0) {
+            n->next->prev = n->prev;
+        }
+        if (head == n) {
+            head = n->next;
+        }
+        if (tail == n) {
+            tail = n->prev;
+        }
+        n->prev = 0;
+        n->next = 0;
+    }
+    void Append(SpriteNode *n) {
+        if (tail != 0) {
+            tail->next = n;
+        }
+        n->prev = tail;
+        if (head == 0) {
+            head = n;
+        }
+        tail = n;
+    }
+};
+
 struct SpriteList {
     int capacity;
     int count;
     SpriteNode *nodes;
-    SpriteNode *freeHead;
-    SpriteNode *freeTail;
-    SpriteNode *head;
-    SpriteNode *tail;
+    SpriteChain unused;
+    SpriteChain live;
 
     inline SpriteList(int n) {
         int i;
@@ -124,8 +155,8 @@ struct SpriteList {
             nodes[i].index = i;
         }
         count = 0;
-        freeHead = nodes;
-        freeTail = &nodes[capacity - 1];
+        unused.head = nodes;
+        unused.tail = &nodes[capacity - 1];
         for (i = 0; i < capacity; i++) {
             if (i == 0) {
                 nodes[i].prev = 0;
@@ -138,8 +169,8 @@ struct SpriteList {
                 nodes[i].next = &nodes[i + 1];
             }
         }
-        head = 0;
-        tail = 0;
+        live.head = 0;
+        live.tail = 0;
     }
     SpriteNode * Alloc();
     void Clear();
@@ -309,34 +340,14 @@ ResCtrl::ResCtrl() {
 
 /* Unlinks node n from the live list and puts it on the free list. */
 inline void SpriteList::Release(SpriteNode *n) {
-    if (n->prev != 0) {
-        n->prev->next = n->next;
-    }
-    if (n->next != 0) {
-        n->next->prev = n->prev;
-    }
-    if (this->head == n) {
-        this->head = n->next;
-    }
-    if (this->tail == n) {
-        this->tail = n->prev;
-    }
-    n->prev = 0;
-    n->next = 0;
-    if (this->freeTail != 0) {
-        this->freeTail->next = n;
-    }
-    n->prev = this->freeTail;
-    if (this->freeHead == 0) {
-        this->freeHead = n;
-    }
-    this->freeTail = n;
-    this->count--;
+    live.Unlink(n);
+    unused.Append(n);
+    count--;
 }
 
 inline void SpriteList::Clear() {
     if (this->count != 0) {
-        SpriteNode *n = this->head;
+        SpriteNode *n = live.head;
         while (n != 0) {
             SpriteNode *next = n->next;
             Release(n);
@@ -505,7 +516,7 @@ extern "C" void SpriteHandle_ResetAll(void) {
 /* After a frame: frees the handles that are not kept and marks the kept
  * ones drawable again. */
 extern "C" void SpriteHandlePool_GC(void) {
-    SpriteNode *n = g_spriteList->head;
+    SpriteNode *n = g_spriteList->live.head;
     while (n != 0) {
         SpriteNode *next = n->next;
         g_SpriteHandlePool[n->index].released = 0;
@@ -612,33 +623,13 @@ static inline ResourceSlot *FindSlot(int group)
 /* Moves a node from the free list to the end of the live list, or 0 when
  * all are in use. */
 inline SpriteNode *SpriteList::Alloc() {
-    if (this->capacity <= this->count) {
+    if (capacity <= count) {
         return 0;
     }
-    SpriteNode *n = this->freeHead;
-    if (n->prev != 0) {
-        n->prev->next = n->next;
-    }
-    if (n->next != 0) {
-        n->next->prev = n->prev;
-    }
-    if (this->freeHead == n) {
-        this->freeHead = n->next;
-    }
-    if (this->freeTail == n) {
-        this->freeTail = n->prev;
-    }
-    n->prev = 0;
-    n->next = 0;
-    if (this->tail != 0) {
-        this->tail->next = n;
-    }
-    n->prev = this->tail;
-    if (this->head == 0) {
-        this->head = n;
-    }
-    this->tail = n;
-    this->count++;
+    SpriteNode *n = unused.head;
+    unused.Unlink(n);
+    live.Append(n);
+    count++;
     return n;
 }
 
@@ -1210,7 +1201,7 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
     SpriteNode *next;
     SpriteHandle *h;
 
-    for (node = g_spriteList->head; node; node = next) {
+    for (node = g_spriteList->live.head; node; node = next) {
         next = node->next;
         h = &g_SpriteHandlePool[node->index];
         if (type == h->type) {

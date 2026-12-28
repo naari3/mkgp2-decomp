@@ -1158,10 +1158,17 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     Item_HideInFirstPerson(self, sub->driver);
 }
 
-/* ItemObject_Tick_Fairy (0x800E0DE4): the fairy (ITEM_FAIRY) once
- * released circles the kart for two turns, spiralling outward and then back in, with a bob
- * that dips lower on the last turn. It spawns an orbit spark at the start,
- * then fades out. */
+/* The fairy's steps (0 is ITEM_STEP_SETUP). */
+enum FairyStep {
+    FAIRY_SPIRAL_OUT = 1, /* first turn */
+    FAIRY_SPIRAL_IN = 2,  /* second turn */
+    FAIRY_FADE_OUT = 3
+};
+
+/* ItemObject_Tick_Fairy (0x800E0DE4): the fairy (ITEM_FAIRY) once released
+ * circles the kart for two turns, spiralling outward and then back in, with
+ * a bob that dips on both turns and rises as it fades out. It leaves an
+ * orbit spark every other frame. */
 void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
     Vec v;
@@ -1174,18 +1181,18 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
         sub->u14.angle = 0.0f;
         sub->timers[0] = 0;
         self->step++;
-    case ITEM_STEP_RUN:
+    case FAIRY_SPIRAL_OUT:
         if (6.283184f < sub->u14.angle) {
             sub->u14.angle -= 6.283184f;
             self->step++;
         }
         break;
-    case 2:
+    case FAIRY_SPIRAL_IN:
         if (6.283184f < sub->u14.angle) {
             self->step++;
         }
         break;
-    case 3:
+    case FAIRY_FADE_OUT:
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
@@ -1198,7 +1205,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
     {
         Vec *p;
-        if (self->step == ITEM_STEP_RUN) {
+        if (self->step == FAIRY_SPIRAL_OUT) {
             h += 0.15f;
         } else {
             h -= 0.1f;
@@ -1210,7 +1217,7 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     sub->u14.angle += 0.17453289f;
     if (sub->driver != 0) {
         Vec3_Copy(&v, &sub->offset);
-        if (self->step != 3) {
+        if (self->step != FAIRY_FADE_OUT) {
             v.y = -10.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f) + v.y;
         } else {
             v.y = 5.0f * (FAbs_FloatAsDouble(Angle_Wrap(sub->u14.angle)) / 3.141592f) + v.y;
@@ -1235,6 +1242,12 @@ void ItemObject_Tick_Fairy(ItemObject *self, HandheldItemWork *sub) {
     Item_HideInFirstPerson(self, sub->driver);
 }
 
+/* The monster shield's steps (0 is ITEM_STEP_SETUP). */
+enum MonsterShieldStep {
+    MSHIELD_HALF_TURN = 1,
+    MSHIELD_GHOSTS_OUT = 2 /* the three ghosts are spawned */
+};
+
 /* ItemObject_Tick_MonsterShield (0x800E0B10): the monster shield
  * (ITEM_MONSTER_SHIELD) once released swings its offset around the kart; after half a turn it spawns
  * the three ghosts, and it retires itself after a full turn. The
@@ -1248,14 +1261,14 @@ void ItemObject_Tick_MonsterShield(ItemObject *self, HandheldItemWork *w) {
     switch (self->step) {
     default:
         break;
-    case 2: /* Children have been spawned; continue the orbit below. */
+    case MSHIELD_GHOSTS_OUT: /* Children have been spawned; continue the orbit below. */
         break;
     case ITEM_STEP_SETUP:
         w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
         SoundMgr_PlaySE_Positional(0xC3, self->position, 0);
         self->step++;
-    case ITEM_STEP_RUN:
+    case MSHIELD_HALF_TURN:
         if (w->u14.angle < 3.141592f) {
             int i;
             for (i = 0; i < 3; i++) {
@@ -1397,6 +1410,13 @@ static inline void Vec_SetUniform(Vec *out, float value) {
     out->z = value;
 }
 
+/* The fake alarm's steps (0 is ITEM_STEP_SETUP). */
+enum UsoAlarmStep {
+    USOALARM_RING = 1,   /* its first animation */
+    USOALARM_LIGHTS = 2, /* 180 frames of the second, with the lights */
+    USOALARM_FADE_OUT = 3
+};
+
 /* ItemObject_Tick_UsoAlarm: the fake alarm (ITEM_USO_ALARM) once released,
  * attached over the kart. It hits all drivers, then on the trigger flag
  * switches to its second animation for 180 frames with a child effect, and
@@ -1419,7 +1439,7 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
         sub->applyTransform = 0;
         Item_PropagateHitToAllDrivers(self, sub->driver);
         self->step++;
-    case ITEM_STEP_RUN:
+    case USOALARM_RING:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             sub->timers[0] = 180;
             Item_StartSpriteAnim(self, 2);
@@ -1428,12 +1448,12 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
             self->step++;
         }
         break;
-    case 2:
+    case USOALARM_LIGHTS:
         if (sub->timers[0] == 0) {
             self->step++;
         }
         break;
-    case 3:
+    case USOALARM_FADE_OUT:
         if (Item_FadeStep(self, 0.1f)) {
             if (sub->fx != 0) {
                 sub->fx->finished = 1;
@@ -1478,9 +1498,19 @@ void ItemObject_Tick_UsoAlarm(ItemObject *self, HandheldItemWork *sub) {
     Item_HideInFirstPerson(self, sub->driver);
 }
 
+/* The conga's steps, and the sub steps of both. */
+enum CongaStep {
+    CONGA_IN_HAND = 0,
+    CONGA_BEAT = 1 /* the ring over the kart */
+};
+enum CongaSubStep {
+    CONGA_FADE_IN = 0,
+    CONGA_FADE_OUT = 1
+};
+
 /* The conga (ITEM_CONGA, it_r_05_conga.dat), a drum whose beat hits karts
- * around the holder. Phase 0 shows the conga in the character's hand and
- * fades it in, starting its SE once it is triggered. Phase 1 grows the ring
+ * around the holder. CONGA_IN_HAND shows the conga in the character's hand and
+ * fades it in, starting its SE once it is triggered. CONGA_BEAT grows the ring
  * over the kart (scaled by the Kinopio boost bonus) and hits drivers in
  * range every 30 frames, then fades out. */
 void ItemObject_Tick_Conga(ItemObject *self) {
@@ -1498,12 +1528,12 @@ void ItemObject_Tick_Conga(ItemObject *self) {
         w->timers[0] = 0;
         w->sePlaying = 0;
         Item_SetState(self, ITEM_STATE_ACTIVE);
-        self->subStep = 0;
+        self->subStep = CONGA_FADE_IN;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
+        case CONGA_IN_HAND:
             switch (self->subStep) {
-            case 0:
+            case CONGA_FADE_IN:
                 self->sprite.alpha += 0.1f;
                 if (1.0f < self->sprite.alpha) {
                     self->sprite.alpha = 1.0f;
@@ -1513,14 +1543,14 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                         SoundMgr_PlaySE_Positional(0xBF, self->position, 0);
                         w->sePlaying = 1;
                     }
-                    self->subStep = 1;
+                    self->subStep = CONGA_FADE_OUT;
                 }
                 break;
-            case 1:
+            case CONGA_FADE_OUT:
                 if (Item_FadeStep(self, 0.1f)) {
                     self->sprite.alpha = 0.0f;
                     if (w->blast != 0) {
-                        Item_SetStep(self, 1);
+                        Item_SetStep(self, CONGA_BEAT);
                     } else {
                         if (w->sePlaying != 0) {
                             SoundMgr_StopSE_OrSpecial(0xBF, 0);
@@ -1535,9 +1565,9 @@ void ItemObject_Tick_Conga(ItemObject *self) {
             }
             Item_RenderHandheldByCharacter(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
             break;
-        case ITEM_STEP_RUN:
+        case CONGA_BEAT:
             switch (self->subStep) {
-            case 0:
+            case CONGA_FADE_IN:
                 self->sprite.alpha += 0.1f;
                 if (1.0f < self->sprite.alpha) {
                     self->sprite.alpha = 1.0f;
@@ -1553,10 +1583,10 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                     w->timers[0] = 30;
                 }
                 if (w->launch) {
-                    self->subStep = 1;
+                    self->subStep = CONGA_FADE_OUT;
                 }
                 break;
-            case 1:
+            case CONGA_FADE_OUT:
                 if (Item_FadeStep(self, 0.1f)) {
                     if (w->sePlaying != 0) {
                         SoundMgr_StopSE_OrSpecial(0xBF, 0);

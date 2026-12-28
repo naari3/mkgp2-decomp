@@ -15193,6 +15193,64 @@ RANGE and NORMAL of PathManager, PCB_IS_JOINED, REPEAT of the debug menu,
 Clamp01 of clKPThunder, CLAMP_U8 of model.cpp, WITHIN_SPAN and the voice queue
 calls of RaceVoice, DRAW_CARD_ERROR of clFlowCard, CHECK_WORD of clGame.
 
+## Element accessors, null tests and loops by index (12-28 17:10Z)
+
+Four more plain forms that replace a pointer kept only for its register:
+
+- **Element through an accessor.** `ray.End(1).x` with `const Vec3c &End(int i)
+  const { return endpoints[i]; }` replaced a pointer moved over the array, and
+  `StarSparkle *Particle(int i) { return &particles[i]; }`, used for the pointer
+  *and* for the test, an element spelled out again (clPlaneHitManager Raycast,
+  clRBShootingStar Draw). An accessor returning the float itself, or both
+  through references, gives other registers there.
+- **Loop by index.** `while (count-- > 0) { v = &vertices[count]; ...
+  edges[count] ... }` gives the one descending pointer with two displacements;
+  the byte cast from the vertex to the edge was the strength reduction
+  written out by hand (SpecialFaceNative::RaycastSegment).
+- **Null test in the inline.** `void Pop(float *out) { if (out && ...) }` called
+  with `&local`: the test folds away, but it splits the block and the local
+  stays in memory. It replaced `float *p = &local` (ESRing::Pop, clKPTrap).
+- **The step in an inline.** `NextWaypointIndex(path, i)` as an inline, count
+  included, replaced a `long` copy (clMrrDisp2 CalcCenter); with only the `%`
+  in the inline, or no inline, two registers swap.
+
+- **const on the parameter of the caller.** A value read through a pointer
+  inside a loop (`pts[i].x - pos->x`) is moved in front of the loop only when
+  the pointer is to const, and after inlining it is the *caller's* pointer that
+  counts. With `CalcDistance(const Vec *, const Vec *)` one RR_FindNearest
+  serves both functions of clCGameRB; with `Vec *` there it took a second copy
+  with the position in locals in another order and a helper for the minimum.
+  The direction of the route, written out three times, is one inline too
+  (indexed; with a `const Vec *c = &pts[i]` inside it does not match).
+
+Also check whether an old local or an old note is still true: `char index = id`
+in clWarpAutoRun's constructor and copies of a parameter in Collide,
+TaPassword_GetName and ShowLabels were not needed, and "registers come out in
+another order" about calling PlayerData_HasReachedRound was right for one of
+three functions only (IsCupCleared150). A free function that starts with
+`T *x = x_;` may be a member: ItemEffect_Dispatch was ItemEffectLane::Start.
+The copy does matter in PreviewModel_Queue, LandingGrid::DrawDigit,
+AnimState::Init, Console_PutRow and Path_CountWaypointsAndSnapGround, and
+TexMgr_Apply and TextDraw_Release*Glyphs do not match as members, with or
+without a glyph getter (16 forms). ItemEffectLane::Start calling ApplyEffects:
+14 forms of its head, best 35 lines.
+
+`tools/helpers/shared_bodies.py` lists the functions of one file that share a
+run of statements. From its list: SpriteList's Release and Alloc are Unlink and
+Append of two chains {head, tail}. Left: clFlowCourse's rows (6 forms of a
+PlayRow, all longer), CreditMgr's free-slot test (8 forms), clFlowCup's round to
+cup selection (fits in Update, not in RefreshUnlocks, so it stays written out).
+
+Tried with these and left (best line count): KartFx_ShieldTick with null tests
+(614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
+clMnCardT0::Start's const locals (13, 23), clEnemyRunInterface `previous.x` as a
+float (5, 15) and the const pointer to `candidate` (4), CourseEnvironment slot by
+reference (4, 22), Terrain_GetSlipFactor's long (4, 14), BootDispatcher's
+calibration cast (6), clKPTrap's and csSceneCoinMilage's shared counters.
+car.cpp's CameraArg: every mix of .p, get(), -> and &* leaves the camera loaded
+last (60 forms, 4); ItemEffectTable's constructor with the parts as parameters
+in every order (90 forms, 4: isPlayer is loaded first).
+
 ## Naming numbered steps with enums (12-28 15:55Z, lane 2)
 
 - A `case N:` label, `state = N;` and `state == N` take an enum constant

@@ -153,13 +153,13 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             sub->timers[0] = 300;
             sub->timers[1] = 0;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 1);
                 self->subStep++;
             }
             break;
-        case 2:
+        case ITEM_CHASE_RUN:
             Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
                                     (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
@@ -213,11 +213,11 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == 2) {
+        if (Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.groundY) == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == 2) {
+        if (sub->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
@@ -241,6 +241,12 @@ static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     }
 }
 
+/* The steps of a Boo on the kart it hit (0 is ITEM_STEP_SETUP). */
+enum TeresaBoundStep {
+    TERESA_BOUND_LAUGH = 1, /* laughs for up to 1800 frames */
+    TERESA_BOUND_FADE = 2   /* 40 frames, then fades out */
+};
+
 /* ItemObject_Teresa_BoundToVictimTick: Teresa (Boo) item that flies to the
  * target kart's joint 13 and follows it. It plays its laugh animations, then
  * fades out. If the target becomes invincible (status flag 0x10000) it
@@ -261,7 +267,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         sub->u14.groundY = 0.0f;
         SoundMgr_PlaySE_Positional(0x88, self->position, 0);
         self->step++;
-    case ITEM_STEP_RUN:
+    case TERESA_BOUND_LAUGH:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 3);
         }
@@ -272,7 +278,7 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
             self->step++;
         }
         break;
-    case 2:
+    case TERESA_BOUND_FADE:
         if (sub->timers[1] == 0) {
             if (Item_FadeStep(self, 0.05f)) {
                 Item_Finish(self);

@@ -46,6 +46,7 @@ struct FaceRaySegment {
     Vec3c endpoints[2];
     Vec delta;
     FaceRaySegment() {}
+    const Vec3c &End(int i) const { return endpoints[i]; }
     ~FaceRaySegment();
 };
 struct FaceRayBounds { float minZ, maxZ, minX, maxX; };
@@ -120,20 +121,17 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     if (da < 0.0f && db < 0.0f) {
         return 0;
     }
-    const Vec *vertex;
     int count = this->source.count;
-    vertex = this->source.vertices + count;
-    while (--vertex, count-- > 0) {
+    while (count-- > 0) {
+        const Vec *vertex = &this->source.vertices[count];
         float originY, originZ, dirX, dirZ, dirY;
         dirZ = ray->delta.z;
         dirX = ray->delta.x;
         dirY = ray->delta.y;
         originZ = ray->endpoints[0].z;
         originY = ray->endpoints[0].y;
-        const Vec3c *edge =
-            (const Vec3c *)((const char *)vertex + sizeof(SpecialFaceSource) + sizeof(Vec3c) + sizeof(float));
         Vec3c cross;
-        CrossRayEdge(cross, *edge, dirX, dirY, dirZ);
+        CrossRayEdge(cross, this->edges[count], dirX, dirY, dirZ);
         Vec3c relative;
         relative.Set(ray->endpoints[0].x, originY, originZ);
         relative.x -= vertex->x;
@@ -235,14 +233,8 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     float minX, minZ, firstX, maxZ, maxX;
     maxZ = endZ;
     SortBounds(startZ, minZ, maxZ);
-    /* The X bounds come from the segment through a pointer that moves on:
-     * read as endpoints[0].x and endpoints[1].x, firstX is folded into its
-     * three uses and trades registers with minX (docs/thread_tips.md, "A
-     * cursor that is advanced by hand"). */
-    const Vec3c *end = ray.endpoints;
-    firstX = end->x;
-    ++end;
-    maxX = end->x;
+    firstX = ray.End(0).x;
+    maxX = ray.End(1).x;
     SortBounds(firstX, minX, maxX);
 
     FaceRayBounds bounds;

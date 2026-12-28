@@ -162,7 +162,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             sub->u14.groundY = self->position.y - sub->u14.groundY;
             sub->timers[0] = 300;
             sub->timers[1] = 0;
-            self->subStep = 1;
+            self->subStep = ITEM_STEP_RUN;
             /* fallthrough */
         case ITEM_STEP_RUN:
             break;
@@ -336,7 +336,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
         break;
     case ITEM_REBOUND_FADE:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             if (sub->u00.directHit != 0) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
             }
@@ -347,7 +347,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[0] = 10;
             self->subStep = (unsigned char)self->subStep + 1;
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         DokuKinokoItem_Fall(&sub->anchor.y, -0.1f);

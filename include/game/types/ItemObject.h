@@ -165,4 +165,25 @@ enum ItemDroppedSubStep {
     ITEM_DROPPED_SETTLED = 2
 };
 
+/* The sub steps of a thrown item that plays its start animation before it
+ * runs at its target (falling off or the time-out end it only then). */
+enum ItemChaseSubStep {
+    ITEM_CHASE_WIND_UP = 1,
+    ITEM_CHASE_RUN = 2
+};
+
+/* The sub steps of a thrown item that lies where it lands until its hit
+ * registry entry (900 frames) runs out. */
+enum ItemTossSubStep {
+    ITEM_TOSS_FLY = 1,
+    ITEM_TOSS_LANDED = 2
+};
+
+/* The step after ITEM_STEP_RUN of an item riding the kart it hit: an item
+ * striking that kart (ITEMFX_ITEM_STRUCK) knocks it off, and it falls away
+ * and fades. */
+enum ItemClingStep {
+    ITEM_CLING_KNOCKED_OFF = 2
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

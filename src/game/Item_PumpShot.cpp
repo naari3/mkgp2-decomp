@@ -236,6 +236,15 @@ static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *
                                      b->GetTotalScaleZ());
 }
 
+/* The sub steps of the mounted pump (0 is ITEM_STEP_SETUP). */
+enum PumpMountSubStep {
+    PUMP_MOUNT = 1,     /* moves from where it was onto the kart */
+    PUMP_RELOAD = 2,    /* restarts the swing animation */
+    PUMP_SWING = 3,     /* swings and aims; fires after 10 frames */
+    PUMP_FIRE_ANIM = 4, /* until the firing animation ends */
+    PUMP_FADE_OUT = 5
+};
+
 /* The pump mounted on the kart for 600 frames (or until ITEMFX_PUMP
  * ends): swings left and right, and every cycle fires a shot (ITEM_PUMP_HIT)
  * at the nearest kart in the cone, with the nozzle splash and sound 0xD0;
@@ -259,18 +268,18 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         sub->fire = 0;
         sub->timers[2] = 60;
         self->subStep++;
-    case ITEM_STEP_RUN:
+    case PUMP_MOUNT:
         sub->mount += 0.1f;
         if (1.0f < sub->mount) {
             sub->mount = 1.0f;
             self->subStep++;
         }
         break;
-    case 2:
+    case PUMP_RELOAD:
         sub->timers[1] = 10;
         self->sprite.SetAnim(0, 0.0f);
         self->subStep++;
-    case 3:
+    case PUMP_SWING:
         if (sub->swingRight) {
             sub->swing += g_pumpSwingStep;
             if (g_pumpSwingMax < sub->swing) {
@@ -297,15 +306,15 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             self->sprite.SetAnim(1, 0.0f);
             self->subStep++;
         } else if (sub->timers[0] == 0) {
-            self->subStep = 5;
+            self->subStep = PUMP_FADE_OUT;
         }
         break;
-    case 4:
+    case PUMP_FIRE_ANIM:
         if (self->sprite.state == SPRITE_ANIM_DONE) {
-            self->subStep = 2;
+            self->subStep = PUMP_RELOAD;
         }
         break;
-    case 5:
+    case PUMP_FADE_OUT:
         if (Item_FadeStep(self, 0.1f)) {
             Item_Finish(self);
             return;
@@ -323,7 +332,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     Matrix4_PreMultiplyRotY(1.570796f, m, m);
     Mtx44_Translate(m, m, g_pumpMountOffsets[sub->driver->GetCharaIndex()]);
     Matrix4_Multiply(m, m, joint);
-    if (self->subStep == 1) {
+    if (self->subStep == PUMP_MOUNT) {
         if (sub->child != 0) {
             Mtx_TransposeToMtx44(prev, sub->child->sprite.matrix);
         } else {
