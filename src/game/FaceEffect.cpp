@@ -472,7 +472,7 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     } else if (st->mask & ITEMFX_PUMP_HIT) {
         mode = FACEMARK_PUMP;
     } else if (st->mask & ITEMFX_KAMEN) {
-        int n = kart->GetHitFaceVariant();
+        int n = kart->GetMaskVariant();
         if (n < 0) {
             mode = FACEMARK_MASK;
         } else {

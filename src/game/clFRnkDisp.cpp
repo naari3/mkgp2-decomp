@@ -290,7 +290,7 @@ void clFRnkDisp::UpdateReaction() {
     } else if (status->mask & ITEMFX_DODEKA_ENPITU) {
         reaction = clFaceEffect::FACEMARK_PENCIL;
     } else if (status->mask & ITEMFX_KAMEN) {
-        int n = render->GetHitFaceVariant();
+        int n = render->GetMaskVariant();
         if (n < 0) {
             reaction = clFaceEffect::FACEMARK_MASK;
         } else {

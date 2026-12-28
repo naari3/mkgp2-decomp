@@ -5239,3 +5239,14 @@ get them from the header.
 The per-file copies of jobj.h's inlines (JObjSetMtxDirty, JObjGetMtxPtr,
 JObjSetTranslate and the like, and game/JObjMtxDirty.h, removed) are the ones of game/JObjInline.h now, with the
 HSD_ names.
+## KartDriver::GetMaskVariant (lane 3)
+
+RecordItemHit(item, modelIndex) keeps the hitting item's model per kart slot;
+for ITEM_KAMEN it also keeps modelIndex - 0x8A, which of the three masks the
+face mark shows (FACEMARK_MASK + n). It is no general "hit face variant".
+
+| Address | Old | New |
+|---|---|---|
+| 0x8023D1B4 | GetHitFaceVariant__10KartDriverFv | GetMaskVariant__10KartDriverFv |
+| 0x804EE5D8 | g_kartSlotLastHitValue | g_kartSlotLastHitModel |
+| 0x804EE5F8 | g_kartSlotHitFace | g_kartSlotMaskVariant |

@@ -244,8 +244,8 @@ struct KartDriver {
     float GetHeldItemScale() const;
     int GetCharaIndex() const;
     int GetItemCollision();
-    int GetHitFaceVariant();
-    void RecordItemHit(int resource, int value);
+    int GetMaskVariant();
+    void RecordItemHit(int item, int modelIndex);
     void TickStage(float hit, float rearm);
     void FindSpecialJoints(int characterId, int kartType);
     void FindModelJoints(int characterId);
