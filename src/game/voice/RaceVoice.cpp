@@ -1371,6 +1371,9 @@ static inline RaceEntry *TickFindLeader(RaceEntry *entries) {
     }
     return 0;
 }
+/* Starts the goal fanfare (mutes the queue) when the fanfare player
+ * finishes (variant 0) or, in versus, when the leader finishes while that
+ * player is not first (variant 1). Returns 1 once muted, else 0. */
 static inline unsigned char TickFanfare(RaceEntry *entries) {
     RaceEntry *array;
     if (g_voiceQueueMuted) {
@@ -5306,6 +5309,10 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     return dist;
 }
 
+/* The ground distance from self to other when other is ahead of self
+ * within 900 units and inside the cone of about 53 degrees either side of
+ * self's heading (|side| <= 0.8); -1.0f otherwise, also for self itself
+ * and for an invisible kart. */
 float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     float(*m)[4];
     float dist;
