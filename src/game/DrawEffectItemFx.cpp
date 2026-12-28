@@ -292,7 +292,11 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self)
+/* The impact ring item's effect (KartImpactRingItem_Update.cpp): binds
+ * resource 0x4B hidden; the item drives it each frame with
+ * DrawEffect_ImpactRingSource_FollowItem, which grows it in and spawns a
+ * DrawEffect_Cb_KartImpactRing_Tick ring piece. */
+void DrawEffect_Cb_ImpactRingSource_Init(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -306,7 +310,7 @@ void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self)
     }
 }
 
-void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, float (*mtx)[4])
+void DrawEffect_ImpactRingSource_FollowItem(DrawEffect *self, float (*mtx)[4])
 {
     Vec pos;
     DrawEffect *e;
