@@ -87,6 +87,9 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
 
 void Effect_HeartChild_Update(DrawEffect *effect);
 
+/* The surprise ball's burst (Item_Explosion.cpp): two flashes, a circle
+ * and a sphere (FXMODEL_SURPRISEBALL_*) growing and fading on their own
+ * timings. */
 void Effect_SurpriseBall_Update(DrawEffect *self) {
     Vec delta;
     int i;
@@ -135,6 +138,8 @@ void Effect_SurpriseBall_Update(DrawEffect *self) {
     }
 }
 
+/* A ring of stars (FXMODEL_STAR1) turning round the harisenbon's victim
+ * (ItemObject_Harisenbon.cpp) until finished. */
 void Effect_StarRing_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
@@ -177,6 +182,8 @@ void Effect_StarRing_Update(DrawEffect *effect) {
     }
 }
 
+/* Wario's gas (FXMODEL_WARIO_GAS) behind and above the kart, once through
+ * its animation at half speed. */
 void Effect_WarioGas_Update(DrawEffect *effect) {
     float matrix[4][4];
     switch (effect->state) {
@@ -207,6 +214,8 @@ void Effect_WarioGas_Update(DrawEffect *effect) {
     DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
+/* The heart item's hearts (HeartCompoundItem.cpp): spawns the hearts and
+ * lets them go to the driver when finished. */
 void Effect_HeartCompound_Update(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
@@ -244,6 +253,8 @@ void Effect_HeartCompound_Update(DrawEffect *effect) {
     }
 }
 
+/* One heart (FXMODEL_HEART): waits until finished, then drifts up, grows
+ * and fades, moving with the kart. */
 void Effect_HeartChild_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
@@ -449,6 +460,8 @@ void Effect_SmokeCloud_Update(DrawEffect *e) {
     }
 }
 
+/* Moves the enraku smoke cloud (ItemObject_Enraku.cpp) to pos facing dir
+ * and shows its live puffs at alpha. */
 void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha) {
     Vec anchor;
     Vec d;
@@ -696,6 +709,8 @@ void Effect_RakugakiInk_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* The kakukaku tyre's smoke and glow (FXMODEL_KAKUKAKU_SMOKE / _GLOW) at
+ * one rear wheel, hidden until the owner places them. */
 void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     int i;
