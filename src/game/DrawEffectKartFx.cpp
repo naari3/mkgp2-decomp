@@ -337,34 +337,6 @@ void KartFx_TireMarkTick(DrawEffect *self);
  * check, colour = flags[0..3]) through &self->target. */
 
 
-static inline int Chain_GetColorIndex(KartDriver *kart)
-{
-    int ch;
-    int v;
-
-    if (kart == 0) {
-        return -1;
-    }
-    ch = kart->slot;
-    if (ch < 0 || ch > 3) {
-        return -1;
-    }
-    if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(ch)->info.classes.bytes.kart < KART_ORIGINAL) {
-            return -1;
-        }
-    } else if (g_kartVariant < KART_ORIGINAL) {
-        return -1;
-    } else if (g_cupId >= CUP_MR_CHALLENGE) {
-        return -1;
-    }
-    v = kart->chara;
-    if (v < 0 || v >= 15) {
-        return -1;
-    }
-    return v;
-}
-
 static inline void Chain_BuildMatrix(DrawEffect *e, float m[4][4])
 {
     if (e != 0) {
@@ -1498,7 +1470,7 @@ void KartFx_TireMarkTick(DrawEffect *self)
                 }
             }
         }
-        idx = Chain_GetColorIndex(c->driver);
+        idx = KartFx_GetCharacter(c->driver);
         if (idx < 0) {
             c->flags[3] = 2;
         } else {
