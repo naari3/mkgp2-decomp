@@ -359,7 +359,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
@@ -367,10 +367,10 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
-        case 2:
+        case ITEMCOLL_BLOCKED:
             RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
             /* fall through */
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

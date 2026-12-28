@@ -283,15 +283,15 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
         }
         hit = ItemCollision_Check(self);
         switch (hit) {
-        case 1:
+        case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
                                     ItemAlias_HitRemapLookup(self->kind), 0);
             /* fall through */
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(work->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
@@ -300,7 +300,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 work->timers[1] = 30;
             }
             break;
-        case 3:
+        case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
             work->homing = 0;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
@@ -311,7 +311,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             RaceVoice_OnItemHeld(work->driver, ItemTracker_GetTargetKart(self));
             work->target = ItemTracker_GetTargetKart(self);
             Item_HitOff(self);
@@ -319,7 +319,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
             self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

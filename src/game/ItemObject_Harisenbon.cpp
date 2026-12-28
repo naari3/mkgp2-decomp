@@ -402,7 +402,7 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
                     }
                 }
             }
-            if (res == 0 && sub->phase != 0) {
+            if (res == ITEMCOLL_NONE && sub->phase != 0) {
                 Item_HitOffAndReact(self, ITEM_REACT_FELL);
                 return;
             }

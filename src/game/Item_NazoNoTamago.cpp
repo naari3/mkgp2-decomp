@@ -200,19 +200,19 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             alias = ItemAlias_HitRemapLookup(self->kind);
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), alias, !!last);
         }
-        case 2:
-            if (hit == 2) {
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 3:
-            if (hit == 3) {
+        case ITEMCOLL_DEFLECTED:
+            if (hit == ITEMCOLL_DEFLECTED) {
                 RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             }
-        case 4:
-            if (hit == 4) {
+        case ITEMCOLL_HELD:
+            if (hit == ITEMCOLL_HELD) {
                 RaceVoice_OnItemHeld(sub->driver, ItemTracker_GetTargetKart(self));
             }
-            if (hit == 3 && self->subStep == 1) {
+            if (hit == ITEMCOLL_DEFLECTED && self->subStep == 1) {
                 sub->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -220,18 +220,18 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
                 break;
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            if (hit == 1) {
+            if (hit == ITEMCOLL_HIT) {
                 sub->directHit = 1;
             } else {
                 sub->directHit = 0;
             }
-            if (hit != 4) {
+            if (hit != ITEMCOLL_HELD) {
                 Item_React(self, ITEM_REACT_HIT_KART);
             } else {
                 Item_React(self, ITEM_REACT_TETHER);
             }
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(self, 1);
             break;
         }

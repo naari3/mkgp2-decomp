@@ -413,7 +413,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
                                                 self->position.y - groundY);
             self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, roll, 0.087266445f);
         }
-        if (result == 0) {
+        if (result == ITEMCOLL_NONE) {
             Item_HitOff(self);
             BananaTriple_SetIdleAnim(self);
             Item_React(self, ITEM_REACT_FELL);

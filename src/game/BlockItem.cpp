@@ -198,11 +198,11 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
                 Item_React(item, ITEM_REACT_HIT_KART);
                 return;
             }
-        case 4:
+        case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(item, &context->driver, &context->target);
             Item_React(item, ITEM_REACT_TETHER);
             return;
-        case 5:
+        case ITEMCOLL_NO_HIT:
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }

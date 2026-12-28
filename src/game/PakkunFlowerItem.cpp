@@ -310,19 +310,19 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, 0.052359864f);
         Item_EaseScale(self, 4.5f);
         switch (hit = ItemCollision_Check(self)) {
-        case 0:
+        case ITEMCOLL_NONE:
             break;
-        case 1:
-        case 2:
-        case 3:
-        case 5:
-            if (hit == 1) {
+        case ITEMCOLL_HIT:
+        case ITEMCOLL_BLOCKED:
+        case ITEMCOLL_DEFLECTED:
+        case ITEMCOLL_NO_HIT:
+            if (hit == ITEMCOLL_HIT) {
                 ItemTracker_GetTargetKart(self)->CancelItem();
                 ItemHit_Dispatch(self, 0, 0, 0);
             }
             ItemTracker_SetTrackPhase(self, 1);
             break;
-        case 4:
+        case ITEMCOLL_HELD:
             Item_HitOffKeepTarget(self, &w->target);
             if (w->hand != 0) {
                 ItemTracker_ReleaseLock(w->hand);
@@ -335,13 +335,13 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
         }
         if (w->hand != 0) {
             switch (hit = ItemCollision_Check(w->hand)) {
-            case 0:
+            case ITEMCOLL_NONE:
                 break;
-            case 1:
-            case 2:
-            case 3:
-            case 5:
-                if (hit == 1) {
+            case ITEMCOLL_HIT:
+            case ITEMCOLL_BLOCKED:
+            case ITEMCOLL_DEFLECTED:
+            case ITEMCOLL_NO_HIT:
+                if (hit == ITEMCOLL_HIT) {
                     ItemTracker_GetTargetKart(w->hand)->CancelItem();
                     ItemHit_Dispatch(w->hand, 0, 0, 0);
                     w->hits++;
@@ -351,7 +351,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
                 }
                 ItemTracker_SetTrackPhase(w->hand, 0);
                 break;
-            case 4:
+            case ITEMCOLL_HELD:
                 w->target = ItemTracker_GetTargetKart(w->hand);
                 Item_HitOff(self);
                 ItemTracker_ReleaseLock(w->hand);
