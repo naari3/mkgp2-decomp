@@ -1104,7 +1104,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
     unsigned char highlight = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveRewrite == 0) card->SendCmdLedSet(12, 1);
+        if (g_cardSaveRewrite == 0) card->SendCmdErase(12, 1);
         return line + 1;
     }
     memset(output, 0, sizeof(output));
@@ -1283,7 +1283,7 @@ int Sci2Card_BuildTestReceiptLine(int line)
     unsigned char update = 0;
     Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
-        if (g_cardSaveRewrite == 0) card->SendCmdLedSet(12, 1);
+        if (g_cardSaveRewrite == 0) card->SendCmdErase(12, 1);
         return line + 1;
     }
     memset(output, 0, sizeof(output));

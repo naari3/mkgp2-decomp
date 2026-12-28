@@ -267,7 +267,7 @@ unsigned char Sci2Card::SendCmdClean()
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdLedSet(int last, int first)
+unsigned char Sci2Card::SendCmdErase(int last, int first)
 {
     unsigned char data[2];
 
@@ -285,7 +285,7 @@ unsigned char Sci2Card::SendCmdLedSet(int last, int first)
     }
     data[0] = first;
     data[1] = last;
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_LED, data, 2) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_ERASE, data, 2) == 1) {
         StartCommand();
         return 1;
     }

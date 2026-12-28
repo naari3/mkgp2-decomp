@@ -4807,3 +4807,8 @@ CleanCard__11clMnCardT00Fv	InsertCard__11clMnCardT00Fv
 2026-12-28 (fable thread): DbgScene_InitAnimSlotArray.cpp is part of
 DbgMenu.cpp (game/), clMnCardFadeLength.cpp is part of clMnCardT02.cpp; each held
 only that file's static initializer and the objects it builds.
+
+Command 0x7D clears printed lines (the receipt code sends lines 1 to 12
+before a full print; the debug command list of clMiyoshiCardCreate has
+ERASE): `SendCmdLedSet__8Sci2CardFii` (0x80077484) is
+`SendCmdErase__8Sci2CardFii`, and `SCI2CMD_LED` is `SCI2CMD_ERASE`.
