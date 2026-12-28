@@ -385,6 +385,9 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
 }
 
+/* Shuts every system down and reboots with 1 in the boot region (the last
+ * 256 bytes of the arena), which BootDispatcher reads back as a wake into
+ * test mode. */
 extern "C" void Game_Shutdown(void)
 {
     GXDrawDone();

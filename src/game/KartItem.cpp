@@ -1675,6 +1675,8 @@ int KartDriver::Cheer(int) {
     return 1;
 }
 
+/* Lets go of the kart's current item: its item slot stops, no item or
+ * target, and the accessory, homing marker and item displays are hidden. */
 static inline void ClearCurrentItem(KartDriver *kart)
 {
     if (kart->iseActive == 1) {
