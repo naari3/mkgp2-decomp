@@ -1272,7 +1272,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int cc,
     airTime(0.0f), airTimeLimit(1.0f), wallHitCooldown(0x3c), kartHitCooldown(0), coinCount(0),
     coinBonusSmoothed(0.0f), itemHitCooldown(0), physicsOn(1), rocketStart(0), startFrames(0), boosting(0),
     boostBlend(0), rumbleSign(1.0f), shownSteering(0.0f), unkEC(0), prevRank(-1), inWarpZone(0),
-    rumbleCooldown(0), fellOff(0), coinSePending(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
+    rumbleCooldown(0), fellOff(0), losesCoins(1), coinBonusEnabled(1), firstPersonView(0), unk100(0),
     autoDrive(autoRunMode(pathId)), resultSePlayed(0), engineVolume(0.78f), postFxU(0.0f), postFxV(0.0f) {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (g_ezTopUseMenuSystem == 0) {
@@ -1715,7 +1715,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 this->audio.p->PlayVoice(0x11);
                 this->audio.p->PlaySE(0x59);
                 this->EndDrift();
-                if (this->coinSePending != 0) {
+                if (this->losesCoins != 0) {
                     if (this->kartSlot != RACESLOT_TA_GHOST) {
                         CoinSystem_RemoveCoins(this->driver.p, 1);
                     } else {
@@ -2186,9 +2186,10 @@ int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
     return ret;
 }
 
-/* A hit costs one coin while coinSePending is set. */
+/* A hit costs one coin while losesCoins is set (from the start until the
+ * result voice plays; never in clCGameYI). */
 void clCarObject::LoseHitCoin() {
-    if (this->coinSePending != 0) {
+    if (this->losesCoins != 0) {
         if (this->kartSlot != RACESLOT_TA_GHOST) {
             CoinSystem_RemoveCoins(this->driver.get(), 1);
         } else {
@@ -2479,7 +2480,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         bus->nextTarget = victim;
         if (fresh == 1) {
-            if (this->coinSePending != 0) {
+            if (this->losesCoins != 0) {
                 if (this->kartSlot != RACESLOT_TA_GHOST) {
                     CoinSystem_RemoveCoins(this->driver.p, 1);
                 } else {
@@ -2625,7 +2626,7 @@ void clCarObject::PlayCoinResultSE(int result) { /* PlayCoinResultSE__11clCarObj
     }
     this->audio.get()->PlayVoice(se);
     this->resultSePlayed = 1;
-    this->coinSePending = 0;
+    this->losesCoins = 0;
 }
 void clCarObject::SetReverse(int v) { /* SetReverse__11clCarObjectFi */
     this->movement->SetReverse(v);
