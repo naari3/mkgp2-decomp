@@ -119,11 +119,6 @@ extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* Kart
 #include "game/Tachometer.h"
 extern void TornadoEffect_ComposeRenderMatrix(const struct TornadoEffect *e, const float *src, float *out); /* src, out: TornadoEffect.c's TEMtx (float[16]) */
 extern void TornadoEffect_SetScale(TornadoEffect *e, unsigned char now, float x, float y, float z);
-/* the runtime's __unexpected (no game header) and CollisionObject's
- * constructor and destructor by their link names */
-extern void __unexpected();
-extern void __dt__15CollisionObjectFv(void *, int);
-extern void __ct__15CollisionObjectFii(void *, int, int);
 #include "libc/string.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/tobj.h"
@@ -510,7 +505,6 @@ static const unsigned int sNoReflectItems[4] = {
     ITEM_BANANA_TRAIN, ITEM_UNIBO, ITEM_PUMP, ITEM_MAGNET,
 };
 
-void *Quat_Dtor(void *self, short flag); /* CmuQuat's out-of-line destructor (game/types/CmuQuat.h) by its link name */
 }
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 

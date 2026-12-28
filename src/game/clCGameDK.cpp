@@ -67,7 +67,6 @@ struct RaceSound; extern RaceSound *g_raceSound;
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern void __dt__5Vec3cFv(); /* the out-of-line Vec3c destructor (see the note further down) */
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/Terrain.h"
 
@@ -100,7 +99,6 @@ static const IconPos s_iconPos[8] = {
  * challenge. Same frame shape as clCGameYI::Update; adds the
  * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
  * counter icons and the nearest-shell arrow. */
-/* empty out-of-line dtor is __dt__5Vec3cFv (renamed in extab_user_renames.json) */
 #include "game/types/Vec3c.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/HSD_JObj.h"
