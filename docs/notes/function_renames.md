@@ -4840,3 +4840,10 @@ it and then tests IsCardInside / IsNoCard): `SendCmdSpace__8Sci2CardFv`
 clRsCardT1::Finish is inline in types/clRsCardT1.h (was in clRsContinue.cpp);
 clRsCard.cpp takes its key pages from game/flowcard/name_tables.h (its own
 g_nameKeys* objects are gone from the source; symbols.txt keeps the names).
+Commands 0x7A and 0x7C had each other's names: 0x7A carries one page of the
+receipt font (the font transfer sends page and glyphs) and 0x7C one receipt
+line (text, line number, last-line and highlight flags).
+`SendCmdPrint__8Sci2CardFiPCv` (0x800772D0) is `SendCmdRegisterFont__8Sci2CardFiPCv`,
+`SendCmdRegister__8Sci2CardFPCcUcUcUc` (0x80077574) is
+`SendCmdPrintLine__8Sci2CardFPCcUcUcUc`, `SCI2CMD_PRINT` is
+`SCI2CMD_REGISTER_FONT` and `SCI2CMD_REGISTER` is `SCI2CMD_PRINT_LINE`.

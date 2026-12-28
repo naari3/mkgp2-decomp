@@ -1270,7 +1270,7 @@ int Sci2Card_BuildScoreReceiptLine(int line)
     default:
         return line;
     }
-    card->SendCmdRegister(output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
+    card->SendCmdPrintLine(output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
     return line;
 }
 
@@ -1399,7 +1399,7 @@ int Sci2Card_BuildTestReceiptLine(int line)
     }
     default: return line;
     }
-    card->SendCmdRegister(output,
+    card->SendCmdPrintLine(output,
         (unsigned char)(sScoreReceiptFormats[line - 1].line + 1),
         finish, update);
     return line;
@@ -1516,7 +1516,7 @@ unsigned char CardPrintJob_TickFontTransfer(void)
             return 1;
         }
         g_cardFontTransferStartTick.m_start = OSGetTick();
-        card->SendCmdPrint(g_printFontPage + 1, payload);
+        card->SendCmdRegisterFont(g_printFontPage + 1, payload);
         g_cardCmdStep++;
         break;
     case 3:
