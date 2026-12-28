@@ -48,7 +48,7 @@ extern "C" void QuadFrame_UnusedVector(float *frame) {
     *(Vec *)frame = side;
 }
 
-static inline QuadVector midpoint(const QuadVector *p, const QuadVector *q, float half) {
+static QuadVector midpoint(const QuadVector *p, const QuadVector *q, float half) {
     const QuadVector &a = *p;
     const QuadVector &b = *q;
     return QuadVector(half * a.x + half * b.x, half * a.y + half * b.y, half * a.z + half * b.z);

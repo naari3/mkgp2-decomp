@@ -141,7 +141,7 @@ inline unsigned char RaceContextSlot::IsAlive() {
     return type != RACESLOT_FREE;
 }
 
-static inline void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
+static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id, float (*srcMtx)[3][4],
                                    KartDriver *ownerKart, int driverIndex) {
     RaceContextSlot *slot = &slots[index];
     if (slot->IsAlive() != 1) {
@@ -174,7 +174,7 @@ int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartD
 
 /* ---- item slots, the per-frame pass ---- */
 
-static inline void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject *item,
+static void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject *item,
                                  int ownerIndex, KartDriver *ownerKart) {
     Vec *position = (Vec *)ItemObject_GetPositionPtr(item);
     RaceContextSlot *slot = &slots[index];
@@ -219,7 +219,7 @@ int RaceContextArray::Free(int index) {
     return -1;
 }
 
-static inline float Vec_Distance(Vec *a, Vec *b) {
+static float Vec_Distance(Vec *a, Vec *b) {
     float dy = b->y - a->y;
     float dx = b->x - a->x;
     float dz = b->z - a->z;

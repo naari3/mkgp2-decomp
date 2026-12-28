@@ -394,7 +394,7 @@ void RaceSound::Command(unsigned int cmd, int on) {
     }
 }
 
-static inline void KartPosition(KartDriver *k, Vec *p) {
+static void KartPosition(KartDriver *k, Vec *p) {
     p->x = k->GetKartRootMtx()[0][3];
     p->y = k->GetKartRootMtx()[1][3];
     p->z = k->GetKartRootMtx()[2][3];
