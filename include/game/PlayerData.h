@@ -10,10 +10,10 @@ struct PlayerData;
 
 extern "C" {
 
-int GetCoinMilage(struct PlayerData *playerData);
+int GetCoinMilage(struct PlayerData *p);
 void AddCoinMilage(struct PlayerData *p, int coins); /* capped at 99999 */
-unsigned char PlayerData_HasItem(struct PlayerData *pd, int id, unsigned char aliases);
-int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *pd, int idx);
+unsigned char PlayerData_HasItem(struct PlayerData *self, int id, unsigned char aliases);
+int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *self, int idx);
 void PlayerData_SetLastKart(struct PlayerData *p, int kart); /* lastKart, 0 outside 0..3 */
 
 /* The card record schemas: the version header and the 0x49 fields of the
