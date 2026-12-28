@@ -390,29 +390,6 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     out->z = z;
 }
 
-static inline float LengthSquared(float x, float y, float z) {
-    // Preserve the rounded component products before summing X + Y, then Z.
-    float yy = y * y;
-    float xx = x * x;
-    float zz = z * z;
-    return zz + (xx + yy);
-}
-
-// Scalar length arguments preserve the matrix-row evaluation boundary.
-static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
-    float squared = LengthSquared(src->x, src->y, src->z);
-    *v = *src;
-    float length = sqrtf(squared);
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / length;
-        v->Scale(inv);
-    }
-}
-
 // Axis normalization uses zero consistently for the degenerate-vector checks.
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
@@ -464,19 +441,20 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
     self->timer=timer;
     Vec3c up;
-    ArmNormalizeCopy(&up,(Vec3c*)&self->start.m[1][0]);
+    up.Set(self->start.m[1][0], self->start.m[1][1], self->start.m[1][2]);
+    up.Normalize();
     const Vec3c* p=&self->vel;
     float dx=up.x*p->x, dy=up.y*p->y, dz=up.z*p->z;
     float dot=dz+(dx+dy);
-    up.x*=dot; up.y*=dot; up.z*=dot;
-    self->vel.x-=up.x; self->vel.y-=up.y; self->vel.z-=up.z;
+    up.Scale(dot);
+    self->vel.Sub(up);
     Vec3c v;
     v = self->vel;
     Car_Vec3Normalize(&v);
     Vec3c axis;
     CopyVector(&axis,&up);
     CrossVector(&axis,&v,&axis);
-    float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
+    float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
         Car_Vec3Normalize(&axis);
         self->axis = axis;
@@ -615,40 +593,6 @@ void nsCarBodyDamage::clFlyDamage::Init() {
     owner->kart->SetMaxFallSpeed(35.0f);
 }
 
-static inline void NormalizeCopy(Vec3c *v, const Vec3c *src) {
-    float z = src->z;
-    float y = src->y;
-    *v = *src;
-    float length = sqrtf(LengthSquared(src->x, y, z));
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / length;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
-
-static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
-    float z = row[2];
-    float y = row[1];
-    v->Set(row[0], y, z);
-    float length = sqrtf(LengthSquared(row[0], y, z));
-    if (length <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inverse = 1.0f / length;
-        v->x *= inverse;
-        v->y *= inverse;
-        v->z *= inverse;
-    }
-}
-
 static inline float HalfCos() {
     float half = 0.08975979f;
     return cosf(half);
@@ -693,16 +637,18 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
     self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
     Vec3c v;
-    NormalizeCopy(&v,velocity);
+    v.Set(velocity->x, velocity->y, velocity->z);
+    v.Normalize();
     Vec3c up;
-    NormalizeRow(&up, self->start.m[1]);
+    up.Set(self->start.m[1][0], self->start.m[1][1], self->start.m[1][2]);
+    up.Normalize();
     {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); up.Scale(dot);}
     v.Sub(up);
     Car_Vec3Normalize(&v);
     Vec3c axis;
     CopyVector(&axis, &v);
     CrossVector(&axis, &up, &axis);
-    float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
+    float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
         Car_Vec3Normalize(&axis);
         self->spin = axis;
