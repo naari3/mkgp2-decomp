@@ -52,6 +52,8 @@ static inline void HSDObj_Release(HsdFog *o) {
     }
 }
 
+/* Makes the scene's fog from a fog description, or a default fog without one,
+ * in place of any fog already made. */
 void SceneFog_Create(void *desc) {
     if (g_sceneFog) {
         SceneFog_Release();
@@ -63,6 +65,7 @@ void SceneFog_Create(void *desc) {
     }
 }
 
+/* Turns the fog off and drops the scene's fog object. */
 void SceneFog_Release(void) {
     if (g_sceneFog) {
         HSD_FogSet(0);
@@ -117,6 +120,8 @@ static inline void Holder_SetColor(HsdFog *o, RGBA8 c) {
     }
 }
 
+/* The fog's colour (alpha 0). The SceneFog_Set* calls do nothing before
+ * SceneFog_Create. */
 void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b) {
     HsdFog *o = g_sceneFog;
     if (o) {
