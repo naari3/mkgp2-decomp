@@ -920,7 +920,7 @@ int clGameBattle::Update()
         Vec b = {0.0f, 0.0f, 0.0f};
         b.x = cp1->x;
         b.z = cp1->z;
-        if (g_playerRenderObj->IsForwardDotBelowThreshold(&a, &b) == 1) {
+        if (g_playerRenderObj->IsBehind(&a, &b) == 1) {
             reverseFlag->SetReversing(1);
             stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
@@ -945,7 +945,7 @@ int clGameBattle::Update()
                     Vec q = {0.0f, 0.0f, 0.0f};
                     q.x = c1->x;
                     q.z = c1->z;
-                    if (render->IsForwardDotBelowThreshold(&p, &q) == 1) {
+                    if (render->IsBehind(&p, &q) == 1) {
                         RaceVoice_TickOvertakeTimer(render->raceSlot);
                     } else {
                         RaceVoice_ResetOvertakeCountdown(render->raceSlot);

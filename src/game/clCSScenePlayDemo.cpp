@@ -382,7 +382,7 @@ unsigned char DemoRace::Tick() {
         Vec w = {0.0f, 0.0f, 0.0f};
         w.x = b->x;
         w.z = b->z;
-        if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&v, &w) == 1)
+        if (g_carObjects[0]->GetDriver()->IsBehind(&v, &w) == 1)
             this->reverseFlag->SetReversing(1);
         else this->reverseFlag->SetReversing(0);
     }

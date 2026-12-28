@@ -172,7 +172,7 @@ struct KartDriver {
     int AddTireSpin(float value);
     unsigned char IsHidden();
     int Render(int mode, int context);
-    int SetEulerY_4Joints_LastMirrored(float y);
+    int SetSteerYaw(float y);
     int AddTireYaw(float value);
     int SetWheel0TranslateY(float y);
     int SetWheel1TranslateY(float y);
@@ -181,7 +181,7 @@ struct KartDriver {
     int SetTireYaw(float value);
     int SetTirePitchAndPropeller(float pitch);
     int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode);
-    unsigned char IsForwardDotBelowThreshold(struct Vec *from, struct Vec *to);
+    unsigned char IsBehind(struct Vec *from, struct Vec *to);
     int ShowCannonAmmo(int ammo);
     int UpdateEquipped();
     int TickKlaxon(int buttons);

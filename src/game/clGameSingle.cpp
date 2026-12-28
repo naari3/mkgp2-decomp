@@ -628,7 +628,7 @@ int clGameSingle::Update() {
         Vec b = { 0.0f, 0.0f, 0.0f };
         b.x = cp1->x;
         b.z = cp1->z;
-        if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&a, &b) == 1) {
+        if (g_carObjects[0]->GetDriver()->IsBehind(&a, &b) == 1) {
             this->jyugemuReverse->SetReversing(1);
             RaceVoice_TickOvertakeTimer(g_carObjects[0]->GetDriver()->raceSlot);
             clRankLog *stats = teSingleton<clRankLog>::GetInstance();

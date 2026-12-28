@@ -41,9 +41,10 @@ extern "C" {
 #include "game/PathCursor.h"
 
 
-/* 0x8003DCD4: true if the XZ angle between the object's forward axis and
- * from->to is wider than the (-0.4f) cosine threshold. */
-unsigned char KartDriver::IsForwardDotBelowThreshold(Vec *from, Vec *to) {
+/* 0x8003DCD4: true if from->to points behind the kart: its XZ cosine
+ * with the kart's forward axis is below -0.4 (more than about 114 degrees
+ * apart). */
+unsigned char KartDriver::IsBehind(Vec *from, Vec *to) {
     float *m;
     Vec fwd;
     Vec dir;
@@ -1588,7 +1589,10 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
     }
 }
 
-int KartDriver::SetEulerY_4Joints_LastMirrored(float y) {
+/* Turns wheels 0 and 1 (the steered pair) and the Waluigi suspension to the
+ * steering yaw;
+ * the Monster kart's wing turns the other way. */
+int KartDriver::SetSteerYaw(float y) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }
@@ -2058,7 +2062,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     steering = swayY + this->bodyRestY;
     HSD_JObjSetTranslateY(this->body, steering);
     if (this->model && this->driver && this->tireFX) this->tireFX->AddSpinBoth(spin);
-    this->SetEulerY_4Joints_LastMirrored(0.6f * this->steering);
+    this->SetSteerYaw(0.6f * this->steering);
     signed char itemType = ItemClass_LookupBounded(this->currentItemId)->targetPick;
     if (this->currentItemId == ITEM_BANANA_HOU_2)
         itemType = ITEMTARGET_RANGED;
