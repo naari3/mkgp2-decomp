@@ -44,6 +44,8 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
 
+/* The rabbit ears' states: held, then thrown (speed 10) and homing; by the
+ * reaction its flight ends in. */
 void Item_Tick_UsaMimi(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -110,6 +112,8 @@ void Item_Tick_UsaMimi(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Hops at its target, bouncing off walls (sound 0xCB), and turns into the
+ * reaction its collision gives. */
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int collision;
@@ -201,6 +205,8 @@ static inline void SetForward(Vec *p, float z) {
     Vec3_Set(p, 0.0f, 0.0f, z);
 }
 
+/* After a kart hit: rides along with that kart for the rebound, then hits
+ * it (sound 0x87, a puff of smoke) and fades. */
 void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec root;
     Vec head;
@@ -252,6 +258,9 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
+/* Blocked, hit by an item, against a wall or out of time: drops to the
+ * ground, spins there and fades after 10 frames; with no ground under it it
+ * fades as it falls. */
 void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
 
