@@ -1099,7 +1099,7 @@ void ItemWnd::ShowKart() {
         } else {
             texts[0].SetTexture(GetLangText(LANG_KART_TUNED_1, -1), name);
             texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2, -1));
-            label.resId = 0x1D5C;
+            label.resId = RES_COIN_PRIZE_TUNE;
             if (spr[1] != 0) {
                 delete spr[1];
                 spr[1] = 0;
@@ -1199,7 +1199,7 @@ void ItemWnd::ShowViewUnlock() {
     switch (sub) {
     case 0:
         label.Clear();
-        label.resId = 0x1D5D;
+        label.resId = RES_COIN_PRIZE_VIEW;
         label.SetColor(0xFFFFFF00);
         label.Show(320.0f, 260.0f, 1.0f);
         labelLayer = 5;

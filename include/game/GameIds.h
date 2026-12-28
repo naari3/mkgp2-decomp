@@ -185,6 +185,13 @@ enum ResultRankSprite {
     RES_RESULT_LAUREL = 0x1E91
 };
 
+/* The coin mileage prize pictures (tpl2_sp_Coin_prize.tpl), named by where
+ * they are shown: the tune-up one also marks an enhanced kart in clFlowKart. */
+enum CoinPrizeSprite {
+    RES_COIN_PRIZE_TUNE = 0x1D5C,  /* ItemWnd::ShowKart, MILESTONE_KART_TUNE */
+    RES_COIN_PRIZE_VIEW = 0x1D5D   /* ItemWnd::ShowViewUnlock */
+};
+
 /* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the
  * select screens: the steering wheel and pedal animations, the time-limit
  * counter, the button captions and the arrows. Names describe what the

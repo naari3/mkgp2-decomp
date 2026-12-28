@@ -34,7 +34,7 @@ public:
     Vec position;
     Sprite* sprites[6];
     TextManager* classText;  /* the character's weight class (sCharacterWeightClass) */
-    ResCtrl enhancedMark;    /* sprite 0x1D5C, dimmed below the second enhancement mileage */
+    ResCtrl enhancedMark;    /* RES_COIN_PRIZE_TUNE, dimmed below the second enhancement mileage */
     clFlowKart();
     void UpdateDisplay(int);
     void SetupDrivers(int character);

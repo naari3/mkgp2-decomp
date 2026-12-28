@@ -156,7 +156,7 @@ clFlowKart::clFlowKart() {
     classText->SetTexture(GetLangText(sCharacterWeightClass[g_characterId] + LANG_KART_CLASS, -1));
     classText->SetPos(80.0f, 347.0f);
     classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
-    enhancedMark.resId = 0x1d5c;
+    enhancedMark.resId = RES_COIN_PRIZE_TUNE;
     enhancedMark.scaleX = 0.7f;
     enhancedMark.scaleY = 0.7f;
     enhancedMark.flag = 1;
