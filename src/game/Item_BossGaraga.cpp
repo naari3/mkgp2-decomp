@@ -274,7 +274,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 3.0f);
 }
 
-static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
+static unsigned char Kart_IsSpinning(KartDriver *kart) {
     unsigned char result;
     if ((kart->itemBus->mask & ITEMFX_SPIN) == 0) {
         result = 0;
