@@ -313,13 +313,14 @@ void clMnPopup::UpdatePicture() {
     ResCtrl unused;
     float s = scale.get()->Value();
     int b = picture;
-    if (msgId != 0x18) {
+    if (msgId != POPUP_SAVING) {
         if (b != 0) {
             ctrls[3].resId = b;
             ctrls[3].SetScale(s);
             ctrls[3].Show(134.0f * s + x, y, 1.0f);
         }
     } else {
+        /* POPUP_SAVING: the picture is a four-frame animation */
         int res;
         int c = counter;
         if (c >= 0 && c < 12) {
