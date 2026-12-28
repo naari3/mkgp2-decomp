@@ -256,7 +256,6 @@ typedef struct BurstParticle {
     signed char delay; /* 0x1C */
     signed char dead;  /* 0x1D */
 } BurstParticle;
-#define PARTICLES(self) ((BurstParticle *)(self)->work.target)  /* the effect keeps its particle array there */
 #include "sysdolphin/baselib/displayfunc.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/singleton/DrawManager.h"
@@ -446,15 +445,15 @@ void ParticleBurst_Update(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.active = 1;
-        self->work.target = (unsigned char *)AllocArray(36 * sizeof(BurstParticle));
+        self->work.particles = (BurstParticle *)AllocArray(36 * sizeof(BurstParticle));
         for (i = 0; i < 36; i++) {
             late = i >= 36 / 2 ? BURST_FAR : BURST_NEAR;
-            PARTICLES(self)[i].x = 320.0f;
-            PARTICLES(self)[i].y = 240.0f;
+            self->work.particles[i].x = 320.0f;
+            self->work.particles[i].y = 240.0f;
             if (!late) {
-                PARTICLES(self)[i].z = 0.1f;
+                self->work.particles[i].z = 0.1f;
             } else {
-                PARTICLES(self)[i].z = -0.1f;
+                self->work.particles[i].z = -0.1f;
             }
             if (late) {
                 speed = Rand_RangeFloat(8.0f, 12.0f);
@@ -462,19 +461,19 @@ void ParticleBurst_Update(DrawEffect *self)
                 speed = Rand_RangeFloat(8.0f, 15.0f);
             }
             angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
-            PARTICLES(self)[i].vx = speed * BurstSin(angle);
-            PARTICLES(self)[i].vy = speed * BurstCos(angle);
-            PARTICLES(self)[i].rot = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(360.0f));
-            PARTICLES(self)[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
-            if (0.0f < PARTICLES(self)[i].vx) {
-                PARTICLES(self)[i].vrot *= -1.0f;
+            self->work.particles[i].vx = speed * BurstSin(angle);
+            self->work.particles[i].vy = speed * BurstCos(angle);
+            self->work.particles[i].rot = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(360.0f));
+            self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
+            if (0.0f < self->work.particles[i].vx) {
+                self->work.particles[i].vrot *= -1.0f;
             }
             if (!late) {
-                PARTICLES(self)[i].delay = 0;
+                self->work.particles[i].delay = 0;
             } else {
-                PARTICLES(self)[i].delay = i % 10;
+                self->work.particles[i].delay = i % 10;
             }
-            PARTICLES(self)[i].dead = 0;
+            self->work.particles[i].dead = 0;
         }
         self->slot.draw = (void (*)(VfxSlot *))ParticleBurst_DrawCb;
         self->slot.drawArg = self;
@@ -482,34 +481,34 @@ void ParticleBurst_Update(DrawEffect *self)
     case DRAWEFFECT_STATE_RUN:
         edge = 50.0f;
         for (i = 0; i < 36; i++) {
-            if (PARTICLES(self)[i].dead == 0) {
-                if (PARTICLES(self)[i].delay != 0) {
-                    PARTICLES(self)[i].delay--;
+            if (self->work.particles[i].dead == 0) {
+                if (self->work.particles[i].delay != 0) {
+                    self->work.particles[i].delay--;
                 } else {
-                    PARTICLES(self)[i].vy += 0.1f;
-                    PARTICLES(self)[i].x += PARTICLES(self)[i].vx;
-                    PARTICLES(self)[i].y += PARTICLES(self)[i].vy;
-                    PARTICLES(self)[i].rot = BuildOrientationFromYaw(PARTICLES(self)[i].rot + PARTICLES(self)[i].vrot);
-                    if (PARTICLES(self)[i].x < -edge) {
-                        PARTICLES(self)[i].dead = 1;
+                    self->work.particles[i].vy += 0.1f;
+                    self->work.particles[i].x += self->work.particles[i].vx;
+                    self->work.particles[i].y += self->work.particles[i].vy;
+                    self->work.particles[i].rot = BuildOrientationFromYaw(self->work.particles[i].rot + self->work.particles[i].vrot);
+                    if (self->work.particles[i].x < -edge) {
+                        self->work.particles[i].dead = 1;
                     }
-                    if (690.0f < PARTICLES(self)[i].x) {
-                        PARTICLES(self)[i].dead = 1;
+                    if (690.0f < self->work.particles[i].x) {
+                        self->work.particles[i].dead = 1;
                     }
-                    if (PARTICLES(self)[i].y < -edge) {
-                        PARTICLES(self)[i].dead = 1;
+                    if (self->work.particles[i].y < -edge) {
+                        self->work.particles[i].dead = 1;
                     }
-                    if (530.0f < PARTICLES(self)[i].y) {
-                        PARTICLES(self)[i].dead = 1;
+                    if (530.0f < self->work.particles[i].y) {
+                        self->work.particles[i].dead = 1;
                     }
                 }
             }
-            if (PARTICLES(self)[i].dead == 0) {
+            if (self->work.particles[i].dead == 0) {
                 allDead = 0;
             }
         }
         if (allDead) {
-            MemoryManager_Free(PARTICLES(self));
+            MemoryManager_Free(self->work.particles);
             DrawEffect_Free(self);
         }
         break;
@@ -544,7 +543,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
     n = 0.02f;
     n = -n;
     for (i = 0; i < 36; i++) {
-        p = &PARTICLES(self)[i];
+        p = &self->work.particles[i];
         if (p->dead == 0 && p->delay == 0) {
             x = 0.0021f * (p->x - 320.0f);
             y = (-0.0021f) * (p->y - 240.0f);
@@ -554,7 +553,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
             g = c[1];
             b = c[2];
             Matrix4_Identity(m);
-            Matrix4_PreMultiplyRotZ(PARTICLES(self)[i].rot, m, m);
+            Matrix4_PreMultiplyRotZ(self->work.particles[i].rot, m, m);
             Matrix4_PreMultiplyTranslation(x, y, z, m, m);
             Mtx_TransposeFromMtx44(m34, m);
             GXLoadPosMtxImm(m34, GX_PNMTX0);

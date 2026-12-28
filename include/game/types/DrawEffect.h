@@ -9,6 +9,7 @@ struct KartDriver;
 struct AnimState;
 struct ItemObject;
 struct DebrisResponder;
+struct BurstParticle;
 
 /* An effect: one entry of the DrawEffect pool (0x200 entries of 0x1CC
  * bytes at g_drawEffectSlots, DrawEffectPool.h). The callback runs once a
@@ -26,6 +27,7 @@ typedef struct DrawEffectWork {
         unsigned char *target;  /* object the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
         struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
+        struct BurstParticle *particles;  /* ParticleBurst_Update's 36 particles */
         struct AnimState *animations[2];
     };
     /* 0x08 */ unsigned char pad_08[0x8];
