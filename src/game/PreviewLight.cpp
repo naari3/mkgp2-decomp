@@ -7,7 +7,7 @@
 #include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
 
-#include "game/types/RenderTargetHolder.h"
+#include "game/types/PreviewLight.h"
 #include "game/PreviewLight.h"
 
 #include "game/types/CharacterData.h"
@@ -23,7 +23,7 @@
 extern "C" {
 /* Written in the reverse of their .sbss order: C++ places them backwards. */
 unsigned int g_previewLightRefCount;
-RenderTargetHolder *g_previewLight;
+PreviewLight *g_previewLight;
 /* The preview light HSD_LObjLoadDesc builds (.data): a point position, a
  * directional light, and the ambient light that heads the list; then the
  * shininess the directional light points at (.sdata). */
@@ -40,20 +40,20 @@ struct BuiltinLightDescPad {
     BuiltinLightDesc desc;
     unsigned int pad1C;
 };
-BuiltinLightDescPad g_renderTargetLightDesc = {
+BuiltinLightDescPad g_previewLightAmbientDesc = {
     { 0, &g_previewLightDirDesc, 0x0004, 0, { 0x80, 0x80, 0x80, 0xFF },
     0, 0, 0 }, 0
 };
 }
 
-inline RenderTargetHolder::RenderTargetHolder() {
+inline PreviewLight::PreviewLight() {
     active = 0;
-    rt = HSD_LObjLoadDesc(&g_renderTargetLightDesc);
+    lobj = HSD_LObjLoadDesc(&g_previewLightAmbientDesc);
 }
 
 extern "C" int PreviewLight_Acquire() {
     if (g_previewLightRefCount == 0) {
-        RenderTargetHolder *h = new RenderTargetHolder;
+        PreviewLight *h = new PreviewLight;
         g_previewLight = h;
         if (h == 0) {
             return 0;
@@ -63,10 +63,10 @@ extern "C" int PreviewLight_Acquire() {
     return 1;
 }
 
-inline void RenderTargetHolder::Free() {
+inline void PreviewLight::Free() {
     if (this) {
-        if (this->rt) {
-            HSD_LObjRemoveAll(this->rt);
+        if (this->lobj) {
+            HSD_LObjRemoveAll(this->lobj);
         }
         delete this;
     }
@@ -81,24 +81,24 @@ void PreviewLight_Release() {
     }
 }
 
-RenderTargetHolder *PreviewLight_Get() {
+PreviewLight *PreviewLight_Get() {
     return g_previewLight;
 }
 
-int RenderTargetHolder::Apply() {
-    if (!this->rt) {
+int PreviewLight::Apply() {
+    if (!this->lobj) {
         return 0;
     }
     if (this->active) {
         return 1;
     }
     HSD_LObjDeleteCurrentAll(0);
-    HSD_LObjAddCurrent(this->rt);
+    HSD_LObjAddCurrent(this->lobj);
     this->active = 1;
     return 1;
 }
 
-void RenderTargetHolder::Deactivate() {
+void PreviewLight::Deactivate() {
     if (this->active) {
         this->active = 0;
     }

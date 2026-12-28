@@ -1833,7 +1833,7 @@ game/CourseTables.cpp:
 	.sdata      start:0x806CF640 end:0x806CF648
 	.sdata2     start:0x806D74C0 end:0x806D7670
 
-game/RenderTargetSingleton.cpp:
+game/PreviewLight.cpp:
 	extab       start:0x8000D3D8 end:0x8000D400
 	extabindex  start:0x80024DA0 end:0x80024DC4
 	.text       start:0x8013C334 end:0x8013C4A4

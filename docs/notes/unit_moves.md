@@ -84,6 +84,7 @@ src/game/StrPcb_988.c	src/game/TerrainStepperDtor.c
 src/game/mapeffect/WeatherSystem.cpp	src/game/RaceSound.cpp
 src/game/CardTaskManager_RenderOverlay.cpp	src/game/BootCheckManager.cpp
 src/game/CardCreate_Page.cpp	src/game/clTestMode.cpp
+src/game/RenderTargetSingleton.cpp	src/game/PreviewLight.cpp
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)

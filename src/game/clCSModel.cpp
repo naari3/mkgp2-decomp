@@ -13,7 +13,7 @@
  * path as the C entry points.
  */
 #include "game/types/size_t.h"
-#include "game/types/RenderTargetHolder.h"
+#include "game/types/PreviewLight.h"
 /* Declarations both parts use, in the one form that fits both. */
 #include "game/OrthoCam.h"
 #include "game/clNormal3D.h"
@@ -275,7 +275,7 @@ void clCSModel::SetAlpha(float a) {
 /*
  * Kart/driver preview model shown on the select screens
  * (0x8013C4A4..0x8013D4B0): model wrapper setters, render, anim, dtor
- * and ctor. The render target singleton lives in RenderTargetSingleton.cpp.
+ * and ctor. The preview light set lives in PreviewLight.cpp.
  *
  * The model setters and the render function start with
  * `if (kart == 0 || driver == 0) return;`, which is what produces the
@@ -292,7 +292,6 @@ void clCSModel::SetAlpha(float a) {
 
 #include "game/types/CharacterData.h"
 
-#include "game/RenderTargetSingleton.h"
 
 #include "sysdolphin/baselib/lobj.h"
 #include "sysdolphin/baselib/debug.h"
