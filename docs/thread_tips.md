@@ -11954,6 +11954,9 @@ between a formatting commit and a code change, keep the side with the code
 change (`git checkout --theirs` for your own commit being replayed onto a
 formatted main, `--ours` when you replay a formatting commit onto main's
 change) and run the tool on that file again.
+It also reformats the arguments of a macro that stringizes them (`#cond`),
+so the string in .rodata changes: OSAlloc_Game.cpp's ASSERTREPORT calls do
+that, and lane 1 left that file unformatted on 12-28.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
