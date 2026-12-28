@@ -26,8 +26,9 @@ int g_cardMenuStep;
 }
 struct clMnCardT0 : clMnTaskInterface {
     /* Steps of the card menu: open, show a notice (cards off, or no new
-     * cards in the dispenser) or fade in, then run the read (clMnCardT00), save (clMnCardT01)
-     * or renew (clMnCardT02) screen until it removes itself. */
+     * cards in the dispenser) or fade in, then run the read (clMnCardT00),
+     * buy (clMnCardT01) or renew (clMnCardT02) screen until it removes
+     * itself. */
     enum State {
         STATE_DONE = -1,
         STATE_OPEN = 0,
