@@ -5266,3 +5266,8 @@ teSingleton<T>::ms_instance;` followed by the clearing store is
 0x8009927C, `Sci2Card_GetPrintErrorCode` -> `Sci2Card_GetJobResult`, and g_cardPrintErrorCode -> g_cardJobResult: the result (CardRwResult) of every card reader job (eject, insert, read, write, clean, print), not of printing only.
 
 0x80072074 / 0x8007270C, `GameSetting_Page_VariantA` / `_VariantB` -> `GameSetting_Page_Eng` / `GameSetting_Page_EngA`: UI_PageDispatcher runs GameSetting_Page for region 0 (JPN), _EngA for 1 ("ENG(A)") and _Eng for 2 ("ENG"); TestPage / clTestMode `variant` is `region`.
+## clCoinDisp's setter (lane 3, 12-28)
+
+| Address | Old | New |
+|---|---|---|
+| 0x80215D8C | SetValue__10clCoinDispFi | SetCoins__10clCoinDispFi |

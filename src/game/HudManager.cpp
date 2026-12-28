@@ -204,13 +204,13 @@ void HudManager::SetRacePosition(int newPosition) {
 }
 
 /*
- * HUD manager: forward a value to the clCDispInterface part (slot 8)
+ * HUD manager: pass the coin count to the coin counter (slot 8)
  * @ 0x80253E18..0x80253E68.
  */
 
 void HudManager::SetCoinCount(int value) {
     if (parts[HUD_COIN]) {
-        dynamic_cast<clCoinDisp *>(parts[HUD_COIN])->SetValue(value);
+        dynamic_cast<clCoinDisp *>(parts[HUD_COIN])->SetCoins(value);
     }
 }
 
