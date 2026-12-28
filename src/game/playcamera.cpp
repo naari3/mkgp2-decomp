@@ -596,6 +596,13 @@ float clPlayCamera::FadedDistance(float lo, float hi) {
     return hi;
 }
 
+/* Four small functions whose constants stand between those of SetHoldMode
+ * and of Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f, 90.0f).
+ * Mtx44S_RotY180 and SB_FadeAngle are used above.
+ * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
+ * generated at these two places, but the functions that did it are gone from
+ * the binary; using these two in the constructor and in Tick changes the
+ * code there, so the originals looked different. */
 float SB_FadeAngle(float t) {
     return 90.0f * t;
 }
@@ -608,14 +615,6 @@ void Mtx44S_RotY180(Matrix44 *m) {
     Mtx44S_RotY(m, 180.0f);
 }
 
-/* Four more functions that only leave their constants behind, between the
- * ones of SetHoldMode and of
- * Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
- * 90.0f). Mtx44S_RotY180 and SB_FadeAngle are used below.
- * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
- * generated at these two places, but the functions that did it are gone from
- * the binary; using these two in the constructor and in Tick changes the
- * code there, so the originals looked different. */
 float SB_YawFlipped(float yaw) {
     return 180.0f + yaw;
 }
