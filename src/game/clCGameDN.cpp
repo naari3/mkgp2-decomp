@@ -173,7 +173,8 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     }
 }
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
 
@@ -358,7 +359,7 @@ clCGameDN::~clCGameDN() {
         delete shadow;
     }
     if (lights != 0) {
-        ObjUnref(lights);
+        HsdRef_Unref(lights);
     }
     delete env;
     delete gauge;
