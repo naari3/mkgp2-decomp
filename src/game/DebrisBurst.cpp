@@ -1,7 +1,11 @@
 /*
- * 0x8016DA30..0x8016E1C0: debris burst effect (four spawn groups of JObj
- * particles that fall and despawn below the course): draw, update, spawn,
- * group queries, destructor and constructor. The TU owns .rodata
+ * 0x8016DA30..0x8016E1C0: CastleDebris, the four castle pieces of the Bowser
+ * challenge (KP_challenge_ashi.dat, joints KP_castle_hontaiNN). A shell that
+ * lands near one (clCGameKP calls TriggerNear) hides the piece and throws
+ * its fragments (KP_castle_hahen_NN_MM) out at random; they fall and splash
+ * into the lava (clLavaSplash) below y -110. CountActive and AllActive tell
+ * the challenge how many pieces are broken. Draw, Update, TriggerNear, the
+ * two counts, the destructor and the constructor, in that order. The TU owns .rodata
  * 0x8036D690..0x8036D728 (spawn table and names), which CW addresses
  * through one hoisted base.
  */
