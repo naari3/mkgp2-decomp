@@ -13945,6 +13945,15 @@ could. Declare each local where it is first needed (`unsigned int edges = ...`
 after the null test) and pass the argument directly (`sample->triangle`), not
 through a local of the caller.
 
+### A loop written out beside a helper with the same body (12-28)
+
+clNormal3D::SetAnimLoop had three loops of its own (two request loops and
+`Animate()` written out with a hand cursor) because replacing one of them by the
+unit's helper changed 14 to 23 lines. Replacing all three at once
+(`RequestJoints`, `RequestJoints`, `AnimateJoints`, as DriveAnimAndSkin next to
+it calls them) matches. A form that is wrong alone can be right together with
+the others: before keeping a written-out body, try the whole set.
+
 ### Which gotos are real (12-28)
 
 - `goto advance` in front of `jobj = next` at the end of a loop body is

@@ -798,20 +798,6 @@ static inline void Attach(clNormal3D *self, AnimRow *row) {
     HSD_JObjAddAnimAll(self->root, (struct HSD_AnimJoint *)joint, (struct HSD_MatAnimJoint *)material,
                        (struct HSD_ShapeAnimJoint *)shape);
 }
-static inline void Request(clNormal3D *self, clNormal3D *source) {
-    int count;
-    int i;
-    HSD_JObj **cursor;
-    float frame;
-    cursor = self->table;
-    frame = source->frame;
-    count = self->count;
-    if (cursor != 0) {
-        for (i = 0; i < count; ++cursor, ++i)
-            HSD_JObjReqAnimByFlags(*cursor, 0x7FF, frame);
-    }
-}
-static inline bool HasDObj(HSD_JObj *node) { return !(node->flags & (JOBJ_PTCL | JOBJ_SPLINE)); }
 extern "C" {
 #include "game/types/operator_new.h"
 }
@@ -994,20 +980,6 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
 
 extern "C" {
 typedef void (*AnimCallback)(void);
-static inline void RequestSelf(clNormal3D *self) {
-    HSD_JObj **cursor;
-    float frame;
-    int i;
-    int count;
-    cursor = self->table;
-    frame = self->frame;
-    count = self->count;
-    if (cursor != 0) {
-        for (i = 0; i < count; ++cursor, ++i)
-            HSD_JObjReqAnimByFlags(*cursor, 0x7FF, frame);
-    }
-}
-static inline int HasDObjScale(HSD_JObj *node) { if (node->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0; return 1; }
 int clNormal3D::SetAnimLoop(float frame,
     clNormal3D *source, float speed, float loopFrame, float endFrame)
 {
@@ -1026,7 +998,7 @@ int clNormal3D::SetAnimLoop(float frame,
             }
             {
                 ScopedTimer timer(11);
-                RequestSelf(this);
+                RequestJoints(this, this->frame);
             }
             this->animated = 1;
             updated = 1;
@@ -1040,7 +1012,7 @@ int clNormal3D::SetAnimLoop(float frame,
             }
             {
                 ScopedTimer timer(11);
-                Request(this, source);
+                RequestJoints(this, source->frame);
             }
             this->animated = 1;
             updated = 1;
@@ -1048,30 +1020,7 @@ int clNormal3D::SetAnimLoop(float frame,
     }
     if (updated == 1) {
         ScopedTimer timer(7);
-        /* Animate() written out: cursor has to be a named local declared
-           after table and count so that it is coloured last (opens r27). */
-        HSD_JObj *node;
-        int i;
-        HSD_JObj **table;
-        int count;
-        HSD_JObj **cursor;
-        table = this->table;
-        count = this->count;
-        if (table != 0) {
-            HSD_AObjInitEndCallBack();
-            if (table != 0) {
-                cursor = table;
-                for (i = 0; i < count; ++cursor, ++i) {
-                    node = *cursor;
-                    if (node != 0) {
-                        HSD_AObjInterpretAnim(node->aobj, node, node->class_info->animate);
-                        if (HasDObjScale(node)) HSD_DObjAnimAll(node->dobj);
-                    }
-                }
-                HSD_JObjCheckDepend(*table);
-            }
-            HSD_AObjInvokeCallBacks();
-        }
+        AnimateJoints(this);
     }
     return 1;
 }
