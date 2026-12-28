@@ -94,7 +94,6 @@ clRubStar::~clRubStar() {
     }
 }
 
-static void StarRestart(clRubStar *self);
 
 /* The "super star" alert is put on hold while the player carries a
  * bump-to-pass item, and comes back when the hold times out (154 frames) or
@@ -120,11 +119,11 @@ void clRubStar::OnItem(int id, KartDriver *k) {
         }
         if (hold == 1) {
             if (timer == 0) {
-                StarRestart(this);
+                Restart();
             }
             if (pl) {
                 if (!pl->itemBus->HasFlag(ITEMFX_KIN_STUCK)) {
-                    StarRestart(this);
+                    Restart();
                 }
             }
         }
@@ -133,9 +132,9 @@ void clRubStar::OnItem(int id, KartDriver *k) {
 
 /* A plain static function, defined after OnItem: under -inline deferred it is
  * generated before OnItem and its string pools in front of "Stop". */
-static void StarRestart(clRubStar *self) {
-    self->hold = 0;
-    self->kart = 0;
+void clRubStar::Restart() {
+    hold = 0;
+    kart = 0;
     DebugPrintf("Super Star Restart\n");
 }
 

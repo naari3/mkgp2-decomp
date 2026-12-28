@@ -5467,3 +5467,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 lane 2 (data): the 45 compiled-out format strings of card2.cpp, lbl_8039E068..lbl_8039E498 -> sCard* names from their text (sCardBadNameString ... sCardDumpGhost; the dump lines are sCardDump<Field>). Old and new names side by side: `git show` of this commit's symbols.txt hunk.
 
 - 2026-12-28 fakematch thread: `SetScreenSize` -> `clLensFlare::SetScreenSize` (?, LensFlare.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `StarRestart` -> `clRubStar::Restart` (?, clRubStar.cpp): member instead of a free function taking the object.
