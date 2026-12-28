@@ -72,15 +72,13 @@ extern "C" int clMnLabel_Add(int cur) {
     return 1;
 }
 
-static inline clMnLabel *CastMnLabel(clMnTaskInterface *task) { return dynamic_cast<clMnLabel *>(task); }
-
 extern "C" int clMnLabel_Select(int sel) {
     if (g_labelTasks == 0) {
         return 0;
     }
     clMnTaskInterface *t = g_labelTasks->Find(0);
     if (t) {
-        clMnLabel *c = CastMnLabel(t);
+        clMnLabel *c = dynamic_cast<clMnLabel *>(t);
         int next = 0;
         int old = c->cur;
         if (old > -1 && old < 22) {
