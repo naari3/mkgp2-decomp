@@ -5301,6 +5301,7 @@ AngleSin/AngleCos, Mtx44Sin/Mtx44Cos, NamCam_sinf/cosf and CardSinF are the
 - 2026-12-28 lane 2: KartPreview is KPPlayerKart: only clCGameKP makes one, from g_characterId and the kart matrix; it is the player's kart and driver in the Koopa challenge, which hold and throw the shells on the item button. All 12 `__11KartPreview` symbols are `__12KPPlayerKart`; clCGameKP::rival is playerKart; unit `game/KartPreview.cpp` -> `game/KPPlayerKart.cpp`, header types/KartPreview.h -> types/KPPlayerKart.h. No mkgp2-pc patch involved.
 
 - 2026-12-28 lane 2: clCGameKP.cpp: struct CoinShell (inline only, no symbols) is BlackShell, the it_a_03_black_shell the player's kart picks up and throws at Koopa (not a shell Koopa throws); clCGameKP::shellSet is blackShell.
+
 ## One Matrix44 class (12-28)
 
 The enemy run code's matrix types (EnemyRunMatrix, WallCollisionMatrix,
@@ -5310,14 +5311,6 @@ PhysicsGroundMatrix), Mtx44f (HitPostureMgr) and DriveMtx (DriveBehavior) are
 | Address | Old | New |
 |---|---|---|
 | 0x801ED798 | AlignToGround__19clEnemyRunInterfaceFP3VecP19PhysicsGroundMatrixf | AlignToGround__19clEnemyRunInterfaceFP3VecP8Matrix44f |
-
-- 2026-12-28 lane 2: `Item_Tick_SwarmCloud` (Item_Explosion.cpp) -> `Item_Tick_SmokeCloud`: the hit form of the smoke screen, mushroom powder and fart items, a smoke cloud.
-
-- 2026-12-28 lane 2: `Item_SealMissile_ClampOn59__FP10ItemObjectP15SealMissileWork` -> `Item_SealMissile_ClampOnJump__...`: the clamp of ITEM_JUMP_FUUIN_MISILE (0x59).
-
-- 2026-12-28 lane 2: `SoundMgr_CountActiveSEInstances` -> `SoundMgr_FindFreeSEChannel`: it returns the first of the 8 channels the SE is not playing on (-1 when none), which the callers keep as their seCh.
-
-- 2026-12-28 lane 2: unit `game/DrawEffectCoinFx.cpp` -> `game/DrawEffectFollowFx.cpp` (header game/DrawEffectCoinFx.h -> game/DrawEffectFollowFx.h): it has no coin effect; it holds the effects that follow an item or a kart (magnet rings, klaxon wave, star rings, shield spheres, ink splats). No mkgp2-pc patch involved.
 | 0x8019E9C0 | Car_Vec3CrossInPlace | Cross__5Vec3cFRC3Vec |
 | 0x8019EA08 | Car_Vec3Length | Length__5Vec3cCFv |
 | 0x8019EA8C | Car_Vec3Normalize | Normalize__5Vec3cFv |
@@ -5327,3 +5320,11 @@ PhysicsGroundMatrix), Mtx44f (HitPostureMgr) and DriveMtx (DriveBehavior) are
 The last five are members of Vec3c and Matrix44 that KartMovement::PhysicsStep
 calls instead of expanding. game/kartmove/KartMatrix.h and game/types/Quatc.h
 are gone: the quaternion class is in game/types/Matrix44.h.
+
+- 2026-12-28 lane 2: `Item_Tick_SwarmCloud` (Item_Explosion.cpp) -> `Item_Tick_SmokeCloud`: the hit form of the smoke screen, mushroom powder and fart items, a smoke cloud.
+
+- 2026-12-28 lane 2: `Item_SealMissile_ClampOn59__FP10ItemObjectP15SealMissileWork` -> `Item_SealMissile_ClampOnJump__...`: the clamp of ITEM_JUMP_FUUIN_MISILE (0x59).
+
+- 2026-12-28 lane 2: `SoundMgr_CountActiveSEInstances` -> `SoundMgr_FindFreeSEChannel`: it returns the first of the 8 channels the SE is not playing on (-1 when none), which the callers keep as their seCh.
+
+- 2026-12-28 lane 2: unit `game/DrawEffectCoinFx.cpp` -> `game/DrawEffectFollowFx.cpp` (header game/DrawEffectCoinFx.h -> game/DrawEffectFollowFx.h): it has no coin effect; it holds the effects that follow an item or a kart (magnet rings, klaxon wave, star rings, shield spheres, ink splats). No mkgp2-pc patch involved.
