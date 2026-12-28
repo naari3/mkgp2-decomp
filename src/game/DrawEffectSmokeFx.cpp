@@ -589,7 +589,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
 
     switch (self->state) {
     case 0:
-        self->slot.BindResource(0x4E);
+        self->slot.BindResource(0x4E); /* oil_base.dat */
         self->slot.SetMatrixSourceEnabled(1);
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
@@ -678,7 +678,7 @@ void Effect_OilPool_Tick(DrawEffect *self) {
 void Effect_RakugakiInk_Tick(DrawEffect *self) {
     switch (self->state) {
     case 0:
-        self->slot.BindResource(0x82);
+        self->slot.BindResource(0x82); /* it_j_00_rakugaki_pen_ink.dat */
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
         self->scale = 0.0f;
@@ -847,7 +847,7 @@ void DrawEffect_Kakukaku_Update(DrawEffect *self, Vec pos, float scale, float al
 void Effect_PeachFeather_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x88);
+        self->slot.BindResource(0x88); /* peach_feather.dat */
         self->scale = 0.8f;
         if (self->work.driver == 0) {
             self->work.timers[0] = 120;

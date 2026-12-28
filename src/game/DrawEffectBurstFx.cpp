@@ -77,7 +77,7 @@ void DrawEffect_WaterRing_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResource(0x86);
+        self->slot.BindResource(0x86); /* eff_plate_waterring.dat */
         self->slot.alpha = 1.0f;
         self->scale = 0.2f;
         self->work.timers[0] = 0xA;
@@ -237,9 +237,9 @@ void DrawEffect_Cb_Feather_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
-            self->slot.BindResource(0x87);
+            self->slot.BindResource(0x87); /* eff_feather_yellow.dat */
         } else {
-            self->slot.BindResource(0x88);
+            self->slot.BindResource(0x88); /* peach_feather.dat */
         }
         self->scale = 0.2f;
         self->work.timers[0] = 0x78;

@@ -572,8 +572,8 @@ void MagnetRing_Update(DrawEffect *self) {
     if (self->state == DRAWEFFECT_STATE_SETUP) {
         self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->ring.slotA->slot.BindResource(0x90);
-        self->ring.slotB->slot.BindResource(0x91);
+        self->ring.slotA->slot.BindResource(0x90); /* ef_magnet_glow.dat */
+        self->ring.slotB->slot.BindResource(0x91); /* ef_magnet_ring.dat */
         self->ring.slotA->slot.visible = 0;
         self->ring.slotB->slot.visible = 0;
         self->ring.masterPhase = 0.0f;
@@ -1334,7 +1334,7 @@ void PompInkDrip_Update(DrawEffect *self) {
         self->slot.active = 1;
         self->work.children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->work.children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->work.children[1]->slot.BindResource(0x94);
+        self->work.children[1]->slot.BindResource(0x94); /* ef_pomp_ink_tare.dat */
         self->work.children[0]->slot.visible = 0;
         self->work.children[1]->slot.visible = 0;
         self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);

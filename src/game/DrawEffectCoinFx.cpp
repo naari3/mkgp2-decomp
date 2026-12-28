@@ -180,7 +180,7 @@ void Effect_KlaxonWave_Update(DrawEffect *effect) {
     Mtx_TransposeToMtx44(root, effect->work.driver->GetKartRootMtx());
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        effect->slot.BindResource(0x3A);
+        effect->slot.BindResource(0x3A); /* klaxon_wave.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         Mtx44_Inverse_GaussJordan(inverse, root);
         Mtx44_TransformVec3(&effect->work.offset, inverse, effect->pos);
@@ -417,7 +417,7 @@ void Effect_MutekiRings_FollowItem(DrawEffect *effect, Vec position, float scale
 void Effect_RefreshStandby_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResource(0x25);
+        effect->slot.BindResource(0x25); /* ef_refresh_standby.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         effect->work.turn.yaw = 0.0f;
         effect->slot.visible = 0;
@@ -496,7 +496,7 @@ void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float 
         if (phase < 1.0f) {
             if ((unsigned char)effect->slot.resource != 0x5A) {
                 effect->slot.Release();
-                effect->slot.BindResource(0x5A);
+                effect->slot.BindResource(0x5A); /* ef_tractorbeam_updown.dat */
                 effect->slot.SetMatrixSourceEnabled(1);
             }
             effect->slot.SetAnimFrame(60.0f * phase);
@@ -504,7 +504,7 @@ void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float 
         } else {
             if ((unsigned char)effect->slot.resource != 0x5B) {
                 effect->slot.Release();
-                effect->slot.BindResource(0x5B);
+                effect->slot.BindResource(0x5B); /* ef_tractorbeam_loop.dat */
                 effect->slot.SetMatrixSourceEnabled(1);
                 effect->slot.SetAnimSpeed(1.0f);
             }
@@ -650,7 +650,7 @@ void Effect_UsoAlarmLights_Init(DrawEffect *effect) {
             group->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (group->children[i]) {
                 if (i == 0) {
-                    group->children[i]->slot.BindResource(0x35);
+                    group->children[i]->slot.BindResource(0x35); /* it_e_04_uso_alarm_light1.dat */
                 } else {
                     group->children[i]->slot.BindResourceEx(0x36, 0); /* it_e_04_uso_alarm_light2.dat */
                 }
