@@ -71,7 +71,7 @@ extern "C" int CardErr_CheckInsert(int code, unsigned char retry) {
     case CARDRW_NO_CARD:
     default:
         if (retry == 1) {
-            DebugPrintf("%s %d\n", "MnCardSys.cpp", 0x6D);
+            DebugPrintf("%s %d\n", __FILE__, 0x6D);
             card_send_insert_cmd_init();
         }
         g_cardErrorAction = CARDACT_RETRY;
@@ -125,7 +125,7 @@ extern "C" int CardErr_CheckRead(int code) {
     case CARDRW_CARD_EMPTY:
     case CARDRW_NO_CARD:
     default:
-        DebugPrintf("%s %d\n", "MnCardSys.cpp", 0xD7);
+        DebugPrintf("%s %d\n", __FILE__, 0xD7);
         card_send_read_cmd_init();
         g_cardErrorAction = CARDACT_RETRY;
         break;
