@@ -135,6 +135,7 @@ PcbSyncSnapshot g_pcbHostSnapshots[2]; /* [0] received, [1] the host's own */
  * first packet is taken. */
 unsigned char g_pcbSequenceAdvance = 1;
 
+/* Defined below. */
 void PCBComm_BuildBroadcastSlot(void);
 int PCBCheck_ProcessLinks(void);
 int PCBCheck_RecvLinkData(unsigned char advanceRead);

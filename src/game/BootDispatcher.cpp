@@ -23,14 +23,14 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/Profiler.h"
 #include "game/types/BootCheckManager.h"
-void BootStateStruct_RefreshIfDue();
+void BootStateStruct_RefreshIfDue(); /* defined below */
 #include "dolphin/base/PPCArch.h"
 #include "triforce/amboot.h"
-int AcLib_Init(int, int, BootError *);
-unsigned int AmJvs_GetBaseStatus();
+int AcLib_Init(int, int, BootError *); /* acLib.cpp takes three ints; the third is this error record */
+unsigned int AmJvs_GetBaseStatus(); /* triforce/amjvs.h returns unsigned char, and with it the code changes */
 const GXRenderModeObj* AmBoot_GetRenderMode(unsigned long i); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
-int AmSys_IsStarted();
+int AmSys_IsStarted(); /* triforce/amsys.c; triforce/amsys.h leaves it out */
 #include "game/acLib.h"
 #include "game/SceneFlow.h"
 #include "dolphin/os/OSAlloc.h"
@@ -50,7 +50,7 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include "game/types/ZProbe.h"
 #include "game/Sci2Card.h"
 #include "game/CreditMgr.h"
-unsigned char ServiceButton_Handler();
+unsigned char ServiceButton_Handler(); /* defined below */
 #include "game/Sci2Card_Status.h"
 #include "game/clGame.h"
 #include "game/types/clGame.h"
@@ -136,7 +136,7 @@ extern "C" {
 #include "game/OSAlloc_Game.h"
 }
 
-extern "C" void CameraAvailable_Set(unsigned char enable);
+extern "C" void CameraAvailable_Set(unsigned char enable); /* also in game/types/nsWakeup.h, which this unit does not include */
 
 /* ASSUMED: a memory report nothing calls (the linker drops it); only its
  * three format strings are left in the target. */
