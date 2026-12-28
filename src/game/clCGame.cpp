@@ -459,9 +459,6 @@ static inline int course_index() {
     return course;
 }
 
-static inline int round_half() {
-    return g_roundIndex > 3 ? 1 : 0;
-}
 }
 
 /* clCGame: the mini-game base class (coin challenges, rival run, ...). Its
@@ -545,7 +542,7 @@ extern "C" {
  * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
-    int half = round_half();
+    int half = g_roundIndex > 3 ? 1 : 0;
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
@@ -560,7 +557,7 @@ const void *MiniGame_GetCourseData() {
 
 union CoinTable *NokoNokoChallenge_GetCoinDivisor() {
     int course = course_index();
-    int half = round_half();
+    int half = g_roundIndex > 3 ? 1 : 0;
     int cc = g_ccClass;
 
     if (course < 0 || half < 0 || cc < 0) {
