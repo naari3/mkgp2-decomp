@@ -287,31 +287,52 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
 };
 #include "game/PlayStats.h"
 static inline int ExcludePairsFlags(PlayerData *p, int n) {
-    if (p->unlockFlags[0x3D] == 1 && p->unlockFlags[0x3E] == 1) n--;
-    if (p->unlockFlags[0x3F] == 1 && p->unlockFlags[0x40] == 1) n--;
-    if (p->unlockFlags[0x41] == 1 && p->unlockFlags[0x42] == 1) n--;
-    if (p->unlockFlags[0x43] == 1 && p->unlockFlags[0x44] == 1) n--;
-    if (p->unlockFlags[0x64] == 1 && p->unlockFlags[0x65] == 1) n--;
+    if (p->unlockFlags[0x3D] == 1 && p->unlockFlags[0x3E] == 1) {
+        n--;
+    }
+    if (p->unlockFlags[0x3F] == 1 && p->unlockFlags[0x40] == 1) {
+        n--;
+    }
+    if (p->unlockFlags[0x41] == 1 && p->unlockFlags[0x42] == 1) {
+        n--;
+    }
+    if (p->unlockFlags[0x43] == 1 && p->unlockFlags[0x44] == 1) {
+        n--;
+    }
+    if (p->unlockFlags[0x64] == 1 && p->unlockFlags[0x65] == 1) {
+        n--;
+    }
     return n;
 }
 static inline int CountUnlocked(PlayerData *p) {
     int n = 0, i;
-    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) if (p->unlockFlags[i] == 1) n++;
+    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
+        if (p->unlockFlags[i] == 1) {
+            n++;
+        }
+    }
     return ExcludePairsFlags(p, n);
 }
 static inline int CheckRemap(PlayerData *p, const UnlockRemap *r, int id) {
-    if (r->baseId == id && p->extraFlags[r->flagIdx] == 1) return r->resultId;
+    if (r->baseId == id && p->extraFlags[r->flagIdx] == 1) {
+        return r->resultId;
+    }
     return -1;
 }
 static inline int Resolve(PlayerData *p, int idx) {
     const UnlockRemap *remap;
     int id, i, r;
-    if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) return 0;
+    if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) {
+        return 0;
+    }
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
         r = CheckRemap(p, remap, id);
-        if (r >= 0) { id = r; break; }
+        if (r >= 0) {
+            id = r;
+            break;
+        }
     }
     return id;
 }
@@ -338,31 +359,52 @@ static inline int CompletionStage(void) {
     int i;
     for (i = 0; i < 8; i++) {
         int rank = g_playerData.cupRank[g_ccClass][i];
-        if (rank >= 4) count++;
+        if (rank >= 4) {
+            count++;
+        }
     }
-    if (count == 8) stage = 1;
+    if (count == 8) {
+        stage = 1;
+    }
     count = 0;
     for (i = 0; i < 8; i++) {
         int rank = g_playerData.cupRank[g_ccClass][i];
-        if (rank >= 9) count++;
+        if (rank >= 9) {
+            count++;
+        }
     }
-    if (count == 8) stage = 2;
+    if (count == 8) {
+        stage = 2;
+    }
     return stage;
 }
 static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     int rank;
-    if (cc < CCCLASS_50 || cc > CCCLASS_150) return 0;
-    if (cup < CUP_MR || cup >= CUP_COUNT) return 0;
-    if (cup >= CUP_MR_CHALLENGE) cup -= CUP_MR_CHALLENGE; else cup -= CUP_MR;
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
+        return 0;
+    }
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
+        return 0;
+    }
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
+    } else {
+        cup -= CUP_MR;
+    }
     rank = p->cupRank[(unsigned int)cc][cup];
-    if (rank >= 4) return 1;
+    if (rank >= 4) {
+        return 1;
+    }
     return 0;
 }
 static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     unsigned char all = 1;
     int cup;
     for (cup = CUP_MR; cup <= CUP_DN; cup++) {
-        if (cup != CUP_RB && RankReached(self, cc, cup) == 0) { all = 0; break; }
+        if (cup != CUP_RB && RankReached(self, cc, cup) == 0) {
+            all = 0;
+            break;
+        }
     }
     return all;
 }
@@ -370,18 +412,33 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
 /* Same test as RankReached above without the unsigned index of the class
  * row; the two readers were compiled from different spellings. */
 static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
-    if (cc < CCCLASS_50 || cc > CCCLASS_150) return 0;
-    if (cup < CUP_MR || cup >= CUP_COUNT) return 0;
-    if (cup >= CUP_MR_CHALLENGE) cup -= CUP_MR_CHALLENGE; else cup -= CUP_MR;
-    { int rank = p->cupRank[cc][cup];
-    if (rank >= 4) return 1; }
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
+        return 0;
+    }
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
+        return 0;
+    }
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
+    } else {
+        cup -= CUP_MR;
+    }
+    {
+        int rank = p->cupRank[cc][cup];
+        if (rank >= 4) {
+            return 1;
+        }
+    }
     return 0;
 }
 static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
     unsigned char all = 1;
     int cup;
     for (cup = CUP_MR; cup <= CUP_DN; cup++) {
-        if (cup != CUP_RB && RankReachedSigned(self, cc, cup) == 0) { all = 0; break; }
+        if (cup != CUP_RB && RankReachedSigned(self, cc, cup) == 0) {
+            all = 0;
+            break;
+        }
     }
     return all;
 }
@@ -452,9 +509,15 @@ static inline int RollRareItem(void) {
 void PlayerData::Reset(unsigned char updateCardUse) {
     int i;
     int j;
-    for (i = 0; i < 6; i++) this->name[i] = 0;
-    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) this->unlockFlags[i] = 0;
-    for (j = 0; j < PLAYERDATA_EXTRA_COUNT; j++) this->extraFlags[j] = 0;
+    for (i = 0; i < 6; i++) {
+        this->name[i] = 0;
+    }
+    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
+        this->unlockFlags[i] = 0;
+    }
+    for (j = 0; j < PLAYERDATA_EXTRA_COUNT; j++) {
+        this->extraFlags[j] = 0;
+    }
     this->selected[0] = -1;
     this->selected[1] = -1;
     this->selected[2] = -1;
@@ -473,19 +536,25 @@ void PlayerData::Reset(unsigned char updateCardUse) {
     this->cardState = CARDVER_CURRENT;
     this->streak = 0;
     unsigned char *flag = this->unlockFlags;
-    for (i = 0; i < 14; i++) *flag++ = 1;
+    for (i = 0; i < 14; i++) {
+        *flag++ = 1;
+    }
     this->lastGetItem = PLAYERDATA_NO_LAST_ITEM;
     this->title = 0;
     this->titleParam = 255;
     this->titleName = 0;
     this->cardUse = 0;
-    if (updateCardUse == 1) SetCardUse(this->cardUse);
+    if (updateCardUse == 1) {
+        SetCardUse(this->cardUse);
+    }
     for (int cc = 0; cc < 3; cc++) {
         for (int cup = 0; cup < 8; cup++) {
             this->cupRank[cc][cup] = 0;
         }
     }
-    for (i = 0; i < 3; i++) g_allCupsComplete[i] = 0;
+    for (i = 0; i < 3; i++) {
+        g_allCupsComplete[i] = 0;
+    }
     this->playCount = 0;
     this->allItems = 0;
     this->writeLocTest = 0;
@@ -499,15 +568,19 @@ void PlayerData::Reset(unsigned char updateCardUse) {
  * other registers). used: no plays left; gold: all three gold items, else
  * each by chance; locTest: a location test card (no plays, no rewards);
  * mileage: the coin mileage, granting its milestone items. */
-void PlayerData::Construct(int character, int count, int clears100, int clears150,
-    unsigned char used, unsigned char gold, unsigned char locTest,
-    int wins, int mileage, unsigned char allItems) {
+void PlayerData::Construct(int character, int count, int clears100, int clears150, unsigned char used,
+                           unsigned char gold, unsigned char locTest, int wins, int mileage,
+                           unsigned char allItems) {
     strcpy((char *)this->name, g_defaultPlayerNames[character][isEnglishVersion()]);
     this->wins = wins;
     this->coinMilage = mileage;
     this->writeLocTest = locTest;
-    if (used == 1) this->playsLeft = 0;
-    if (locTest == 1) this->playsLeft = 0;
+    if (used == 1) {
+        this->playsLeft = 0;
+    }
+    if (locTest == 1) {
+        this->playsLeft = 0;
+    }
     if (this->writeLocTest != 1) {
         int modes[3] = { count, clears100, clears150 };
         int cc;
@@ -524,20 +597,27 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
                         g_cupId = cup;
                         for (round = 0; round < 4; round++) {
                             int r = round;
-                            if (pass == 1) r = round + 4;
+                            if (pass == 1) {
+                                r = round + 4;
+                            }
                             g_roundIndex = r;
                             CardReward_RollRandomItem();
                             CardReward_Pick(cup, round);
                             GrantItem(CardReward_GetItem(), 1);
                         }
-                        this->cupRank[cc][cup - CUP_MR] = pass == 0 ? (int)CUPRANK_CLEARED : (int)CUPRANK_URA_CLEARED;
+                        this->cupRank[cc][cup - CUP_MR] =
+                            pass == 0 ? (int)CUPRANK_CLEARED : (int)CUPRANK_URA_CLEARED;
                     }
                 }
             }
         }
         if (allItems == 1) {
-            for (i = 14; i <= 59; i++) this->unlockFlags[i] = 1;
-            for (i = 3; i <= 48; i++) this->extraFlags[i] = 1;
+            for (i = 14; i <= 59; i++) {
+                this->unlockFlags[i] = 1;
+            }
+            for (i = 3; i <= 48; i++) {
+                this->extraFlags[i] = 1;
+            }
         }
         if (gold == 1) {
             this->extraFlags[0] = 1;
@@ -583,20 +663,34 @@ unsigned char PlayerData_HasItem(PlayerData *self, int id, unsigned char aliases
             int item = PlayerData_ResolveUnlockedIdByIndex(self, i);
             unsigned char found = 0;
             if (aliases == 0) {
-                if (id == item) found = 1;
+                if (id == item) {
+                    found = 1;
+                }
             } else {
                 signed char itemAlias = 0;
                 int itemSource = ItemAlias_DestToSource((unsigned char)item, &itemAlias);
                 if (itemSource == source) {
-                    if (itemAlias == 1 && idAlias == 0) found = 1;
-                    else if (itemAlias == 0 && idAlias == 0) found = 1;
-                    else if (itemAlias == 1 && idAlias == 1) found = 1;
+                    if (itemAlias == 1 && idAlias == 0) {
+                        found = 1;
+                    } else if (itemAlias == 0 && idAlias == 0) {
+                        found = 1;
+                    } else if (itemAlias == 1 && idAlias == 1) {
+                        found = 1;
+                    }
                 }
-                if (id == ITEM_GOLD_KOURA && itemSource == ITEM_MIDORI_KOURA) found = 1;
-                if (id == ITEM_GOLD_TARAI && itemSource == ITEM_TARAI) found = 1;
-                if (id == ITEM_GOLD_BANANA && itemSource == ITEM_BANANA) found = 1;
+                if (id == ITEM_GOLD_KOURA && itemSource == ITEM_MIDORI_KOURA) {
+                    found = 1;
+                }
+                if (id == ITEM_GOLD_TARAI && itemSource == ITEM_TARAI) {
+                    found = 1;
+                }
+                if (id == ITEM_GOLD_BANANA && itemSource == ITEM_BANANA) {
+                    found = 1;
+                }
             }
-            if (found == 1) return 1;
+            if (found == 1) {
+                return 1;
+            }
         }
     }
     return 0;
@@ -605,7 +699,9 @@ unsigned char PlayerData_HasItem(PlayerData *self, int id, unsigned char aliases
 void PlayerData::RefreshAllCupsComplete() {
     int cc;
     for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
-        if (AllCupsCompleteSigned(this, cc) == 1) g_allCupsComplete[cc] = 1;
+        if (AllCupsCompleteSigned(this, cc) == 1) {
+            g_allCupsComplete[cc] = 1;
+        }
     }
 }
 
@@ -616,37 +712,58 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
         int award = -1;
         int cc = g_ccClass;
         if (round <= 3) {
-            if (this->cupRank[cc][cup] < round + 1) this->cupRank[cc][cup] = round + 1;
+            if (this->cupRank[cc][cup] < round + 1) {
+                this->cupRank[cc][cup] = round + 1;
+            }
         } else {
-            if (this->cupRank[cc][cup] < round + 2) this->cupRank[cc][cup] = round + 2;
+            if (this->cupRank[cc][cup] < round + 2) {
+                this->cupRank[cc][cup] = round + 2;
+            }
         }
         if (old.cupRank[cc][cup] != this->cupRank[cc][cup]) {
             RoundResult *status = RoundResult_GetInstance();
             status->rankImproved = 1;
-            if (cc == CCCLASS_100) award = 2;
-            else if (cc == CCCLASS_150) award = 4;
-            else award = 0;
+            if (cc == CCCLASS_100) {
+                award = 2;
+            } else if (cc == CCCLASS_150) {
+                award = 4;
+            } else {
+                award = 0;
+            }
             if ((signed char)g_backupData.region == 2 ||
                 ((signed char)g_backupData.region == 1 && g_backupData.cardRw == 0)) {
                 if (round == 3) {
-                    if (CompletionStage() == 1) PlayStats_IncAllCupsCleared3rdMilestone();
+                    if (CompletionStage() == 1) {
+                        PlayStats_IncAllCupsCleared3rdMilestone();
+                    }
                 } else if (round == 7) {
                     award++;
-                    if (CompletionStage() == 2) PlayStats_IncAllCupsClearedFinalMilestone();
-                } else award = -1;
+                    if (CompletionStage() == 2) {
+                        PlayStats_IncAllCupsClearedFinalMilestone();
+                    }
+                } else {
+                    award = -1;
+                }
             } else if (cup + 1 == 6) {
-                if (round == 3) PlayStats_IncAllCupsCleared3rdMilestone();
-                else if (round == 7) {
+                if (round == 3) {
+                    PlayStats_IncAllCupsCleared3rdMilestone();
+                } else if (round == 7) {
                     PlayStats_IncAllCupsClearedFinalMilestone();
                     award++;
-                } else award = -1;
-            } else award = -1;
+                } else {
+                    award = -1;
+                }
+            } else {
+                award = -1;
+            }
         }
         if (award >= 0) {
             g_pendingEnding = award;
             RoundResult_GetInstance()->ending = award;
         }
-        if (AllCupsComplete(this, cc) == 1) g_allCupsComplete[cc] = 1;
+        if (AllCupsComplete(this, cc) == 1) {
+            g_allCupsComplete[cc] = 1;
+        }
         this->lastClearCupClass = cc;
         this->lastClearCupUra = round >= 4;
     }
@@ -663,7 +780,9 @@ void PlayerData::SetMissGp() {
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
-    if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
+    if (cc <= CCCLASS_50 || cc > CCCLASS_150) {
+        return;
+    }
     int row = cc - 1;
     if (completed[row][0][index] == 0) {
         RoundResult *result = RoundResult_GetInstance();
@@ -675,7 +794,9 @@ void PlayerData::MarkCourseCompleted() {
 void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
-    if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
+    if (cc <= CCCLASS_50 || cc > CCCLASS_150) {
+        return;
+    }
     int row = cc - 1;
     if (visited[row][0][index] == 0) {
         visited[row][0][index] = 1;
@@ -691,22 +812,31 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
         PlayerData old = *self;
         int normalized = cup;
         int cc = g_ccClass;
-        if (cup >= CUP_MR_CHALLENGE && cup <= CUP_DN_CHALLENGE) normalized = cup - 8;
+        if (cup >= CUP_MR_CHALLENGE && cup <= CUP_DN_CHALLENGE) {
+            normalized = cup - 8;
+        }
         if (mode == 0) {
             if (CupRank(&old, cc, normalized) < CUPRANK_CLEARED) {
-                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
+                RoundResult *p = RoundResult_GetInstance();
+                p->rankImproved = 1;
             }
-            if (self->cupRank[cc][normalized - 1] < CUPRANK_CLEARED) self->cupRank[cc][normalized - 1] = CUPRANK_CLEARED;
+            if (self->cupRank[cc][normalized - 1] < CUPRANK_CLEARED) {
+                self->cupRank[cc][normalized - 1] = CUPRANK_CLEARED;
+            }
         } else {
             if (CupRank(&old, cc, normalized) < CUPRANK_URA_CLEARED) {
-                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
+                RoundResult *p = RoundResult_GetInstance();
+                p->rankImproved = 1;
             }
-            if (self->cupRank[cc][normalized - 1] < CUPRANK_URA_CLEARED) self->cupRank[cc][normalized - 1] = CUPRANK_URA_CLEARED;
+            if (self->cupRank[cc][normalized - 1] < CUPRANK_URA_CLEARED) {
+                self->cupRank[cc][normalized - 1] = CUPRANK_URA_CLEARED;
+            }
         }
     }
 }
 
-void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana, int unused) {
+void PlayerData::GrantSpecialItems(unsigned char goldTarai, unsigned char goldKoura, unsigned char goldBanana,
+                                   int unused) {
     if (goldTarai == 1) {
         GrantItem(ITEM_GOLD_TARAI, 1);
     }
@@ -758,15 +888,22 @@ void PlayerData::GrantItem(int id, unsigned char select) {
         const UnlockGrant *grant = &kItemUnlockGrants[i];
         if (id == grant->id) {
             flagIdx = grant->flagIdx;
-            if (flagIdx >= 0) this->unlockFlags[flagIdx] = 1;
+            if (flagIdx >= 0) {
+                this->unlockFlags[flagIdx] = 1;
+            }
             flagIdx = grant->extraIdx;
-            if (flagIdx >= 0) this->extraFlags[flagIdx] = 1;
+            if (flagIdx >= 0) {
+                this->extraFlags[flagIdx] = 1;
+            }
         }
     }
     if (select == 1) {
         int after;
         for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-            if (id == Resolve(this, i)) { this->lastGetItem = i; break; }
+            if (id == Resolve(this, i)) {
+                this->lastGetItem = i;
+                break;
+            }
         }
         after = CountUnlocked(this);
         if (before != after && after == ExcludePairsFlags(this, PLAYERDATA_ITEM_COUNT)) {

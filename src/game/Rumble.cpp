@@ -12,7 +12,6 @@ extern "C" {
 RumbleState *g_rumble;
 #include "game/MemoryManager_Alloc.h"
 
-
 void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
     RumbleState *r = g_rumble;
     if (r == 0) {
@@ -48,7 +47,6 @@ void SetRumbleOutput(unsigned int ch, bool on) {
     r->duration[ch] = 0;
     r->timer[ch] = 0;
 }
-
 }
 
 static inline void RumbleApply(RumbleState *r) {
@@ -168,7 +166,9 @@ int InitRumbleController(int useJvs) {
         }
         g_rumble = p;
     }
-    if (g_rumble != 0) return 1;
+    if (g_rumble != 0) {
+        return 1;
+    }
     return 0;
 }
 }

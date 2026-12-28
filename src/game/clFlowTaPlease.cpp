@@ -362,7 +362,9 @@ static inline void EnterRace(int seed) {
 inline void clFlowTaPlease::UpdateFade() {
     bool pressed = MenuInput_Get()->held == 1;
     this->frames++;
-    if (this->frames == 100) SetRumbleOutput(0, 1);
+    if (this->frames == 100) {
+        SetRumbleOutput(0, 1);
+    }
     if ((this->frames >= 240 || (pressed && this->frames >= 120)) && !this->leaving) {
         this->leaving = 1;
         this->frames = 0;
