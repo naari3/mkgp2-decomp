@@ -179,7 +179,7 @@ void Item_Tick_BikuuriBall(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x74);
+        self->sprite.InitNonLoop(0x74); /* it_t_03_surprise_ball.dat */
         Item_StartSpriteAnim(self, 3);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:

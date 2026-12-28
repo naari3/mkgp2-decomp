@@ -546,7 +546,7 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
             for (int i = 0; i < 2; ++i) {
                 context->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
                 if (context->children[i]) {
-                    context->children[i]->sprite.InitNonLoop(0x31);
+                    context->children[i]->sprite.InitNonLoop(0x31); /* it_d_00_time_bomb_s_time.dat */
                     context->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
                     context->children[i]->sprite.flags = 4;
                 }
@@ -555,7 +555,7 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
         case ITEM_HANDLE_KIN:
             context->children[0] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (context->children[0]) {
-                context->children[0]->sprite.InitNonLoop(0x35);
+                context->children[0]->sprite.InitNonLoop(0x35); /* it_d_02_handle_virus_handole.dat */
                 context->children[0]->sprite.SetMatrixSourceEnabled_WithReseed(1);
                 context->children[0]->sprite.flags = 4;
             }

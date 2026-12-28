@@ -276,13 +276,13 @@ void Item_Tick_Kamen(ItemObject *self) {
         }
         switch (self->variant) {
         case 0:
-            self->sprite.InitNonLoop(0x8A);
+            self->sprite.InitNonLoop(0x8A); /* it_w_00_mask_01.dat */
             break;
         case 1:
-            self->sprite.InitNonLoop(0x8B);
+            self->sprite.InitNonLoop(0x8B); /* it_w_00_mask_02.dat */
             break;
         case 2:
-            self->sprite.InitNonLoop(0x8C);
+            self->sprite.InitNonLoop(0x8C); /* it_w_00_mask_03.dat */
             break;
         }
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);

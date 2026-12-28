@@ -257,7 +257,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x8D);
+        self->sprite.InitNonLoop(0x8D); /* it_w_01_ojama.dat */
         sub->fx = DrawEffect_SpawnDirect(KartShellRibbon_Update);
         if (sub->fx != 0) {
             sub->fx->work.driver = sub->driver;

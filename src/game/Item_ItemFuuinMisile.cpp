@@ -258,7 +258,7 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x6F);
+        self->sprite.InitNonLoop(0x6F); /* it_e_00_item_seal.dat */
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_ItemFuuinMisile_HeldThrown(self, sub);

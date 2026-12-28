@@ -253,7 +253,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x69);
+        self->sprite.InitNonLoop(0x69); /* it_t_01_petit_monster.dat */
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->rotation.y = 0.0f;

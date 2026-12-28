@@ -370,7 +370,7 @@ void RisingTextSprite_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitLoop(0x91);
+        self->sprite.InitLoop(0x91); /* it_w_04_effect.dat */
         self->sprite.flags = 1;
         self->sprite.SetAnimFrameAndApplyScale(3, 0.0f);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
@@ -915,7 +915,7 @@ void KartPair3ArmUpdate(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
-        self->sprite.InitNonLoop(0x8D);
+        self->sprite.InitNonLoop(0x8D); /* it_w_01_ojama.dat */
         self->sprite.flags = 1;
         self->draw = (void (*)(void *))CarrotItemEffect_AddDraw;
         self->drawArg = self;
@@ -1158,7 +1158,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x8E);
+        self->sprite.InitNonLoop(0x8E); /* it_w_02_rabbit_jump.dat */
         self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
@@ -1469,7 +1469,7 @@ void KartAttachedSpin_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x96);
+        self->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
         Vec3_Set(&self->velocity, 0.0f, 0.0f, Rand_RangeFloat(1.5f, 2.0f));
         Vec2_RotateX(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-45.0f)));
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
@@ -1509,7 +1509,7 @@ void CourseInteractMover_Update(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x96);
+        self->sprite.InitNonLoop(0x96); /* it_k_03_triple_banana_model.dat */
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         self->state++;
         break;
@@ -1554,7 +1554,7 @@ void CharaPop_Part_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         int i;
 
-        self->sprite.InitNonLoop(0x9A);
+        self->sprite.InitNonLoop(0x9A); /* AT_demo_cut10.dat */
         self->scale = 1.0f;
         self->sprite.SetTransform(self->position, self->rotation, self->scale);
         self->sprite.TickAnim();

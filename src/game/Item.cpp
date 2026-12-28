@@ -1519,7 +1519,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
     if (e != 0) {
-        e->sprite.InitNonLoop(0x9C);
+        e->sprite.InitNonLoop(0x9C); /* item_set_pa.dat */
         e->sprite.flags = 4;
         e->sprite.SetMatrixSourceEnabled_WithReseed(1);
         if (e->variant == 0) {

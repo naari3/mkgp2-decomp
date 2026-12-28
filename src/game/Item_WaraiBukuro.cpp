@@ -459,7 +459,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitNonLoop(0x5D);
+        self->sprite.InitNonLoop(0x5D); /* it_j_01_waraibukuro.dat */
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
