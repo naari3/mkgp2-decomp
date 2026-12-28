@@ -30,37 +30,6 @@ inline void Car_Mtx44TransformPoint(const Matrix44 *a, Vec *out, const Vec *v) {
     out->z = vx * a->m[0][2] + vy * a->m[1][2] + vz * a->m[2][2] + a->m[3][2];
 }
 
-/* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
-static inline void Mtx44S_Mul(Matrix44 *out, const Matrix44 *a, const Matrix44 *b) {
-    float tmp[16];
-    float *m;
-    int k;
-    int i;
-    int j;
-
-    if (out == a || out == b) {
-        m = tmp;
-    } else {
-        m = out->v;
-    }
-    k = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            float sum = a->v[k + 0] * b->v[0 * 4 + j];
-            sum += a->v[k + 1] * b->v[1 * 4 + j];
-            sum += a->v[k + 2] * b->v[2 * 4 + j];
-            sum += a->v[k + 3] * b->v[3 * 4 + j];
-            m[k + j] = sum;
-        }
-        k += 4;
-    }
-    if (out == a || out == b) {
-        for (i = 0; i < 16; i++) {
-            out->v[i] = tmp[i];
-        }
-    }
-}
-
 inline void Car_Mtx44PreRotateY(Matrix44 *a, float angle) {
     a->RotateY(angle);
 }

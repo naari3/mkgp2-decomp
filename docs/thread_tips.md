@@ -15046,8 +15046,9 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
   `column` before its output pointer and calls RowTimesColumn; SetRotationY
   takes `cos` where SetRotationX takes `cosf`; Transform reads x, y, z first.
   Gone: EnemyRunMatrix, WallCollisionMatrix, PhysicsGroundMatrix, Mtx44f,
-  DriveMtx, CollisionMatrix, most of Matrix44Inline.h.
+  DriveMtx, CollisionMatrix, Mtx44S, most of Matrix44Inline.h.
 - Still separate: two products in clEnemyThink::Update (KCMatrix::multiply;
   the class is otherwise a Matrix44), KartMovement's MultiplyOrientation (the
   row pointer starts at the kart, not at the member), Mtx44Concat in
-  CarBodyDamage, playcamera's Mtx44S.
+  CarBodyDamage. playcamera's rotations use Init, not Identity, in front of
+  the same steps as SetRotationX/Y and keep them written out.

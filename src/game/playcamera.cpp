@@ -193,24 +193,19 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
 /* The deleting destructor: the view matrix buffer is a PlayCamMtxBuf. */
 clPlayCamera::~clPlayCamera() {}
 
-/* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
 static inline void Mtx44S_RotY(Matrix44 *dst, float deg) {
     Matrix44 rot;
     float c;
     float s;
-    int i;
 
-    for (i = 0; i < 16; i++) {
-        rot.v[i] = 0.0f;
-    }
-    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
+    rot.Init();
     c = cosf(0.017453292519943295 * deg);
     s = sinf(0.017453292519943295 * deg);
     rot.v[0] = c;
     rot.v[8] = s;
     rot.v[10] = c;
     rot.v[2] = -s;
-    Mtx44S_Mul(&rot, &rot, dst);
+    rot *= *dst;
     *dst = rot;
 }
 
@@ -368,7 +363,7 @@ static inline void Mtx44S_RotX(Matrix44 *dst, float deg) {
     rot.v[6] = s;
     rot.v[5] = c;
     rot.v[9] = -s;
-    Mtx44S_Mul(&rot, &rot, dst);
+    rot *= *dst;
     *dst = rot;
 }
 
