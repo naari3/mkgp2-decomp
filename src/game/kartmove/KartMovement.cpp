@@ -271,6 +271,15 @@ inline void KartMovement::ApplyDisplacement(Vec &displacement, float scale) {
     Add(posXYZ, displacement);
 }
 
+/* One frame of the kart's physics. steering, throttle and brake are the
+ * player's or the driver AI's inputs (brake lowers grip); with active 0 the
+ * kart is not driven. Counts the wheels off the ground (all four: airborne),
+ * turns the steering (dead zone 0.1) into a yaw turn, pulls the velocity
+ * toward the speed curve's speed along the heading within the grip limit
+ * (sliding past it), adds the boost of a jump, turns the yaw by the speed and
+ * steering, adds lift and gravity, moves the kart, then runs the wall
+ * collision, ground contact, suspension and the orientation from the four
+ * wheels. */
 void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsigned char active) {
     float force;
     float yawTurn;
@@ -647,6 +656,11 @@ static inline void TransformCorner(Vec *dst, Matrix44 *m, Vec *v) {
     dst->z = m->m[3][2] + (z*m->m[2][2] + (x*m->m[0][2] + y*m->m[1][2]));
 }
 
+/* Reads the ground under the kart (terrain traction and slip, the kart slows
+ * when it drives onto rougher ground) and under each of its four wheels:
+ * suspension compression up to its limit, whether each wheel touches, and the
+ * average ground normal (the kart's own up when no wheel touches). An upside-
+ * down kart is lifted clear of the ground. */
 void KartMovement::UpdateGroundContact() {
     Vec3c up;
     Vec normal;
@@ -779,6 +793,7 @@ unsigned char KartMovement_ProbeGround(Vec *pos, float *height, Vec *normal, uns
     return Terrain_GetGroundHeightWithPenetration(pos, height, normal, terrain, 10.0f);
 }
 
+/* The orientation and height from the four wheel points. */
 void KartMovement::OrientFromCorners() {
     Vec3c c[4];
     Vec3c axes[3];
@@ -825,6 +840,10 @@ static inline void RemoveNormal(Vec& v, const Vec& n) {
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
 }
 
+/* Pushes the kart out of the walls: first the path from last frame's
+ * position, then each corner of its box, up to 16 times. A front corner turns
+ * the kart off the wall, bounces and slows it (a short wall at speed launches
+ * it like a jump); a rear corner only sets rearHit. */
 void KartMovement::CollisionUpdate() {
     Vec3c previous(this->prevPos.x, this->prevPos.y, this->prevPos.z);
     Vec point, normal;
@@ -957,6 +976,7 @@ static inline void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
     v.z += 0.001f * (n->z * dot);
 }
 
+/* Adds input, flattened, to the frame's impulse, which is capped at 1000. */
 void KartMovement::AddHorizontalImpulse(const Vec *input) {
     Vec v;
     SetVector(v, input->x, input->y, input->z);
@@ -1001,6 +1021,8 @@ static inline void RemoveComponent(Vec *v, Vec *n) {
     v->z -= n->z * d;
 }
 
+/* Starts a jump of strength f while at least two wheels touch and no jump is
+ * under way. Returns 1 when it jumped. */
 unsigned char KartMovement::TryJump(float f) {
     int n;
     float zero;
@@ -1086,6 +1108,8 @@ void KartMovement::SetMatrix(float *m) {
     UpdateYaw();
 }
 
+/* Moves the kart to pos; with flag 1 also last frame's position, so that the
+ * wall test does not see the move. */
 void KartMovement::SetPosition(Vec *pos, u8 flag) {
     float z, y, x;
 
@@ -1125,6 +1149,8 @@ static inline void RotateYaw(Matrix44 *transform, float angle) {
     *transform = rotation;
 }
 
+/* Turns the kart, its velocity and impulse by angle degrees about the
+ * vertical. */
 void KartMovement::RotateByYaw(float angle) {
     Matrix44 transform;
     this->yaw += angle;
