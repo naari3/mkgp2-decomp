@@ -9,8 +9,8 @@ struct HSD_DObj;
 struct HSD_AObj;
 struct HSD_RObj;
 
-/* Merged from 38 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* sysdolphin's joint object; members and offsets as in doldecomp/melee's
+ * baselib/jobj.h (libs/melee). */
 typedef struct HSD_JObj HSD_JObj;
 
 /* HSD_JObj::flags, with the sysdolphin library's names. Bits 9-11 hold the
@@ -64,7 +64,8 @@ typedef struct HSD_JObjInfo {
 
 struct HSD_JObj {
     /* 0x000 */ HSD_JObjInfo *class_info;
-    /* 0x004 */ unsigned char pad_004[0x4];
+    /* 0x004 */ unsigned short ref_count;            /* HSD_Obj's two counts (melee's names) */
+    /* 0x006 */ unsigned short ref_count_individual;
     /* 0x008 */ struct HSD_JObj *next;
     /* 0x00C */ struct HSD_JObj *parent;
     /* 0x010 */ struct HSD_JObj *child;
@@ -78,7 +79,7 @@ struct HSD_JObj {
     /* 0x078 */ void *envelopemtx;
     /* 0x07C */ struct HSD_AObj *aobj;
     /* 0x080 */ struct HSD_RObj *robj;
-    /* 0x084 */ void *desc;
+    /* 0x084 */ void *id; /* HSD_IDKey: the HSD_Joint it was loaded from (jobj.c) */
 };
 
 #endif /* GAME_TYPES_HSD_JOBJ_H */
