@@ -10,15 +10,6 @@ struct Word5 {
     Word2 b;
     unsigned int c;
 
-    /* Its own assignment makes BootState's implicit one memberwise. */
-    Word5 &operator=(const Word5 &o)
-    {
-        Word5 *d = this;
-        d->a = o.a;
-        d->b = o.b;
-        d->c = o.c;
-        return *this;
-    }
 };
 
 struct BootState {
@@ -38,28 +29,6 @@ struct BootState {
     Word5 netSerial;           /* 0x48 */
     unsigned int pad5C;        /* first word of AmInfo pad5C */
 
-    /* Written out: with the implicit one the compiler emits
-     * ServiceButton_Handler and Frame_UpdatePerFrameState after the
-     * functions that follow them. */
-    BootState &operator=(const BootState &o)
-    {
-        region = o.region;
-        jvsVer = o.jvsVer;
-        jvsCmdVer = o.jvsCmdVer;
-        mbVer = o.mbVer;
-        gameId = o.gameId;
-        commVer = o.commVer;
-        pad11 = o.pad11;
-        boardId = o.boardId;
-        netVer.word = o.netVer.word;
-        pad16 = o.pad16;
-        serial = o.serial;
-        mbSerial = o.mbSerial;
-        date = o.date;
-        netSerial = o.netSerial;
-        pad5C = o.pad5C;
-        return *this;
-    }
 };
 
 #include "game/types/BootTimer.h"
