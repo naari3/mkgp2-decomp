@@ -234,6 +234,22 @@ struct ItemWnd {
         STATE_SHOW = 2,     /* ShowItem / ShowTicket / ShowViewUnlock / ShowKart */
         STATE_CLOSE = 3
     };
+    /* sub: the steps of Open, of the show steps and of the close */
+    enum OpenSub { OPEN_DIM = 0, OPEN_GROW = 1 };
+    enum ShowSub {          /* ShowItem, ShowTicket, ShowViewUnlock */
+        SHOW_SETUP = 0,
+        SHOW_FADE_IN = 1,   /* 15 frames */
+        SHOW_HOLD = 2,      /* 200 frames or the pedal */
+        SHOW_FADE_OUT = 3   /* 10 frames, then STATE_CLOSE */
+    };
+    enum KartShowSub {      /* ShowKart: the label fades in after the kart */
+        KARTSHOW_SETUP = 0,
+        KARTSHOW_FADE_IN = 1,
+        KARTSHOW_LABEL_IN = 2,
+        KARTSHOW_HOLD = 3,
+        KARTSHOW_FADE_OUT = 4
+    };
+    enum CloseSub { CLOSE_START = 0, CLOSE_SHRINK = 1 };
     int coins;
     int state;
     int timer;
@@ -820,7 +836,7 @@ inline void ItemWnd::SetGotItemText() {
 
 void ItemWnd::Open() {
     switch (sub) {
-    case 0: {
+    case OPEN_DIM: {
         int a = (int)(144.0f * (timer / 10.0f));
         fade.SetColor((unsigned char)a);
         if (timer >= 10) {
@@ -832,7 +848,7 @@ void ItemWnd::Open() {
         }
         return;
     }
-    case 1: {
+    case OPEN_GROW: {
         float f = timer / 15.0f;
         float c = 1.0f - cosf(0.017453292f * (90.0f * f));
         c = c * c;
@@ -903,7 +919,7 @@ void ItemWnd::ShowItem() {
     float f = 0.0f;
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0: {
+    case SHOW_SETUP: {
         int a = Item_GetTier(itemId);
         int b = Item_GetOverlayIcon(itemId);
         short ra = a >= 0 ? a + 0x17A3 : -1;
@@ -951,7 +967,7 @@ void ItemWnd::ShowItem() {
         timer = 0;
         break;
     }
-    case 1: {
+    case SHOW_FADE_IN: {
         /* const, so that both colours start as copies of one register */
         const unsigned int white = 0xFFFFFF00;
         unsigned int textColor = white;
@@ -975,14 +991,14 @@ void ItemWnd::ShowItem() {
         }
         break;
     }
-    case 2:
+    case SHOW_HOLD:
         f = 1.0f;
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 3: {
+    case SHOW_FADE_OUT: {
         const unsigned int white = 0xFFFFFF00;
         unsigned int textColor = white;
         unsigned int labelColor = white;
@@ -1022,7 +1038,7 @@ void ItemWnd::ShowItem() {
 void ItemWnd::ShowTicket() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0: {
+    case SHOW_SETUP: {
         if (spr[1] != 0) {
             delete spr[1];
             spr[1] = 0;
@@ -1040,7 +1056,7 @@ void ItemWnd::ShowTicket() {
         timer = 0;
         break;
     }
-    case 1: {
+    case SHOW_FADE_IN: {
         float f = timer / 15.0f;
         spr[1]->alpha = f;
         spr[2]->alpha = f;
@@ -1054,13 +1070,13 @@ void ItemWnd::ShowTicket() {
         }
         break;
     }
-    case 2:
+    case SHOW_HOLD:
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 3: {
+    case SHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[1]->alpha = f;
         spr[2]->alpha = f;
@@ -1085,7 +1101,7 @@ void ItemWnd::ShowTicket() {
 void ItemWnd::ShowKart() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0: {
+    case KARTSHOW_SETUP: {
         if (spr[1] != 0) {
             delete spr[1];
             spr[1] = 0;
@@ -1121,7 +1137,7 @@ void ItemWnd::ShowKart() {
         timer = 0;
         break;
     }
-    case 1: {
+    case KARTSHOW_FADE_IN: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
         if (kartModel != 0) {
@@ -1138,7 +1154,7 @@ void ItemWnd::ShowKart() {
         }
         break;
     }
-    case 2: {
+    case KARTSHOW_LABEL_IN: {
         float s = 1.0f;
         float f = timer / 15.0f;
         if (entry->type == MILESTONE_KART_TUNE) {
@@ -1155,13 +1171,13 @@ void ItemWnd::ShowKart() {
         }
         break;
     }
-    case 3:
+    case KARTSHOW_HOLD:
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 4: {
+    case KARTSHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
@@ -1197,7 +1213,7 @@ void ItemWnd::ShowKart() {
 void ItemWnd::ShowViewUnlock() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
-    case 0:
+    case SHOW_SETUP:
         label.Clear();
         label.resId = RES_COIN_PRIZE_VIEW;
         label.SetColor(0xFFFFFF00);
@@ -1210,7 +1226,7 @@ void ItemWnd::ShowViewUnlock() {
         sub++;
         timer = 0;
         break;
-    case 1: {
+    case SHOW_FADE_IN: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
@@ -1224,13 +1240,13 @@ void ItemWnd::ShowViewUnlock() {
         }
         break;
     }
-    case 2:
+    case SHOW_HOLD:
         if (timer >= 200 || pressed) {
             sub++;
             timer = 0;
         }
         break;
-    case 3: {
+    case SHOW_FADE_OUT: {
         float f = 1.0f - timer / 10.0f;
         spr[2]->alpha = f;
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
@@ -1275,7 +1291,7 @@ void ItemWnd::Update() {
         break;
     case STATE_CLOSE:
         switch (sub) {
-        case 0:
+        case CLOSE_START:
             sub++;
             timer = 0;
             if (spr[2] != 0) {
@@ -1283,7 +1299,7 @@ void ItemWnd::Update() {
                 spr[2] = 0;
             }
             break;
-        case 1: {
+        case CLOSE_SHRINK: {
             float f = 1.0f - timer / 20.0f;
             float a = 144.0f * (f * f);
             fade.SetColor((unsigned char)(int)a);
