@@ -63,6 +63,14 @@ struct clFlowRound : clFlowProcess {
     virtual void Draw();
     int SetTileState(int index, int state);
     void SetTitle(int idx);
+private:
+    /* Ordinary functions that automatic inlining expands into their only
+     * callers (clFlowRound.cpp, "ASSUMED function boundaries"). */
+    void PlaceArrows();
+    void CreateTitle();
+    int CheckDecide();
+    void UpdateTile(int j);
+    void CreateTile(int j, int base, float dy, float scale);
 };
 
 #endif

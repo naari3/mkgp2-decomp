@@ -138,11 +138,6 @@ struct InputManager;
  * expanded into its only callers by automatic inlining, and its own copy was
  * dropped by the linker. CreateTile has no literal of its own; it is the body
  * SetTileState and UpdateTile share. The names are ours. */
-static void PlaceArrows(clFlowRound *self);
-static void CreateTitle(clFlowRound *self);
-static int CheckDecide(clFlowRound *self);
-static void UpdateTile(clFlowRound *self, int j);
-static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale);
 
 inline void clFlowRound::SetTitle(int idx) {
     if (this->title != 0 && this->titleState == 1) {
@@ -295,7 +290,7 @@ clFlowRound::clFlowRound() {
     FlowCaption_Decide(0);
     InitBGM();
     SetupBgSprites(1);
-    CreateTitle(this);
+    CreateTitle();
     DebugPrintf("after_constructer\n");
     InitRumbleController(1);
 }
@@ -384,7 +379,7 @@ int clFlowRound::Update() {
             FlowTimer_Set(this->timeLeft);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
-            PlaceArrows(this);
+            PlaceArrows();
             this->timerOn = 1;
             this->nextPhase = 1;
             SetRumbleOutput(0, 1);
@@ -410,7 +405,7 @@ int clFlowRound::Update() {
         if (prev != this->round) {
             this->SetTileState(prev, TILE_UNSELECTED);
             this->SetTileState(this->round, TILE_SELECTED);
-            PlaceArrows(this);
+            PlaceArrows();
             SetTitle(this->round);
             PlaySelectChangeSE();
             flag = this->modeFlag;
@@ -424,7 +419,7 @@ int clFlowRound::Update() {
                 }
             }
         }
-        next = CheckDecide(this);
+        next = CheckDecide();
         if (next != -1) {
             for (int i = 0; i < 4; i++) {
                 if (i == this->round) {
@@ -537,7 +532,7 @@ int clFlowRound::Update() {
         this->spr28->AdvanceAnim(0.0165f);
     }
     for (int j = 0; j < 4; j++) {
-        UpdateTile(this, j);
+        UpdateTile(j);
     }
     if (this->title != 0 && this->title->AdvanceAnim(0.0165f) == 0) {
         if (this->titleState == 0) {
@@ -611,23 +606,23 @@ void clFlowRound::Draw() {
     }
 }
 
-static int CheckDecide(clFlowRound *self) {
+int clFlowRound::CheckDecide() {
     int round;
-    int next = self->nextScene;
+    int next = this->nextScene;
 
     switch (next) {
     case -1:
-        self->timeLeft -= 0.016666668f;
+        this->timeLeft -= 0.016666668f;
         GetInputManager()->GetPlayer(0);
-        if (teSingleton<clMenuInput>::GetInstance()->held == 1 || self->timeLeft < 0.0f) {
+        if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
             MenuInput_Disable();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             {
-                int r = self->round;
+                int r = this->round;
                 int base = 0;
                 CupCourseEntry *p;
 
-                if (self->mode == clFlowRound::ROUNDS_URA) {
+                if (this->mode == clFlowRound::ROUNDS_URA) {
                     base = 4;
                 }
                 round = r + base;
@@ -636,17 +631,17 @@ static int CheckDecide(clFlowRound *self) {
                 SetCourseParams(g_cupId, p->longRound, p->variant, p->reverse);
             }
             if (IsItemSelectAllowed()) {
-                self->nextScene = FLOW_ITEM;
+                this->nextScene = FLOW_ITEM;
             } else {
-                self->nextScene = FLOW_GP_PLEASE;
+                this->nextScene = FLOW_GP_PLEASE;
             }
-            self->timeLeft = -1.0f;
+            this->timeLeft = -1.0f;
             PlayDecideSE();
-            self->showArrowLeft = 0;
-            self->showArrowRight = 0;
+            this->showArrowLeft = 0;
+            this->showArrowRight = 0;
         }
-        FlowTimer_Set(self->timeLeft);
-        next = self->nextScene;
+        FlowTimer_Set(this->timeLeft);
+        next = this->nextScene;
         break;
     }
     return next;
@@ -663,32 +658,32 @@ int clFlowRound::SetTileState(int index, int state) {
     slot->frame = 0;
     switch (state) {
     case TILE_APPEAR:
-        CreateTile(this, index, 0, 0.0f, 0.7f);
+        CreateTile(index, 0, 0.0f, 0.7f);
         break;
     case TILE_UNSELECTED:
-        CreateTile(this, index, 15, 0.0f, 0.7f);
+        CreateTile(index, 15, 0.0f, 0.7f);
         slot->spr->SetLoop(1);
         break;
     case TILE_DISMISS:
-        CreateTile(this, index, 12, 0.0f, 0.7f);
+        CreateTile(index, 12, 0.0f, 0.7f);
         break;
     case TILE_SELECTED:
-        CreateTile(this, index, 9, 10.0f, 1.0f);
+        CreateTile(index, 9, 10.0f, 1.0f);
         slot->spr->SetLoop(1);
         break;
     case TILE_CHOSEN:
-        CreateTile(this, index, 6, 10.0f, 1.0f);
+        CreateTile(index, 6, 10.0f, 1.0f);
         break;
     case TILE_LEAVE:
-        CreateTile(this, index, 3, 0.0f, 0.7f);
+        CreateTile(index, 3, 0.0f, 0.7f);
         break;
     }
     return 1;
 }
 }
 
-static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale) {
-    RoundSlot *slot = &self->slots[j];
+void clFlowRound::CreateTile(int j, int base, float dy, float scale) {
+    RoundSlot *slot = &this->slots[j];
     RoundPos *pos = &g_roundTilePos[j];
     RoundResPair *res = &s_roundRes[g_cupRoundResRow[g_cupId]][j];
     int anim = s_roundAnim[base + slot->variant];
@@ -721,8 +716,8 @@ static void CreateTile(clFlowRound *self, int j, int base, float dy, float scale
     slot->spr->SetScale(scale, scale);
 }
 
-static void UpdateTile(clFlowRound *self, int j) {
-    RoundSlot *slot = &self->slots[j];
+void clFlowRound::UpdateTile(int j) {
+    RoundSlot *slot = &this->slots[j];
 
     if (slot->spr != 0 && slot->spr->AdvanceAnim(0.0165f) != 1) {
         switch (slot->state) {
@@ -737,7 +732,7 @@ static void UpdateTile(clFlowRound *self, int j) {
             }
             break;
         case TILE_CHOSEN:
-            CreateTile(self, j, 0, 15.0f, 1.0f);
+            CreateTile(j, 0, 15.0f, 1.0f);
             slot->spr->SetLoop(1);
             break;
         case TILE_DISMISS:
@@ -750,32 +745,32 @@ static void UpdateTile(clFlowRound *self, int j) {
     }
 }
 
-static void CreateTitle(clFlowRound *self) {
-    if (self->title == 0) {
-        self->titleState = 0;
-        self->titleIndex = 0;
-        self->title = new Sprite(0x84, 0, 0);
-        self->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
-        self->title->Preload();
-        self->title->SetPos(320.0f, 388.0f);
+void clFlowRound::CreateTitle() {
+    if (this->title == 0) {
+        this->titleState = 0;
+        this->titleIndex = 0;
+        this->title = new Sprite(0x84, 0, 0);
+        this->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
+        this->title->Preload();
+        this->title->SetPos(320.0f, 388.0f);
     }
 }
 
-static void PlaceArrows(clFlowRound *self) {
-    self->showArrowLeft = 0;
-    if (self->arrowLeft != 0) {
-        self->arrowLeft->SetPos(kRoundArrows[self->round].lx, kRoundArrows[self->round].ly);
-        self->arrowLeft->rot = 0.017453292519943295 * kRoundArrows[self->round].lrot;
-        if (self->round != 0) {
-            self->showArrowLeft = 1;
+void clFlowRound::PlaceArrows() {
+    this->showArrowLeft = 0;
+    if (this->arrowLeft != 0) {
+        this->arrowLeft->SetPos(kRoundArrows[this->round].lx, kRoundArrows[this->round].ly);
+        this->arrowLeft->rot = 0.017453292519943295 * kRoundArrows[this->round].lrot;
+        if (this->round != 0) {
+            this->showArrowLeft = 1;
         }
     }
-    self->showArrowRight = 0;
-    if (self->arrowRight != 0) {
-        self->arrowRight->SetPos(kRoundArrows[self->round].rx, kRoundArrows[self->round].ry);
-        self->arrowRight->rot = 0.017453292519943295 * kRoundArrows[self->round].rrot;
-        if (self->round != 3 && self->round < self->unlocked - 1) {
-            self->showArrowRight = 1;
+    this->showArrowRight = 0;
+    if (this->arrowRight != 0) {
+        this->arrowRight->SetPos(kRoundArrows[this->round].rx, kRoundArrows[this->round].ry);
+        this->arrowRight->rot = 0.017453292519943295 * kRoundArrows[this->round].rrot;
+        if (this->round != 3 && this->round < this->unlocked - 1) {
+            this->showArrowRight = 1;
         }
     }
 }
