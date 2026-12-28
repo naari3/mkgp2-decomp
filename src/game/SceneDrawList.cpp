@@ -82,7 +82,7 @@ extern "C" int SceneLights_RegisterArchive(struct clRom *archive, int mode) {
     if (!desc->lights) return -1;
     int count = 0;
     for (int i = 0; desc->lights[i]; i++) {
-        for (BuiltinLightDesc *node = desc->lights[i]->desc; node; node = node->next) {
+        for (HSD_LightDesc *node = desc->lights[i]->desc; node; node = node->next) {
             int selected;
             if (mode == 4) {
                 if (!(node->flags & 3)) {

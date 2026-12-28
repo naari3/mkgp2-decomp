@@ -13,7 +13,7 @@ int SceneLights_RemoveByOwner(int owner);
 
 }
 
-struct BuiltinLightDesc;
+struct HSD_LightDesc;
 
 extern "C" {
 

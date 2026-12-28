@@ -258,8 +258,8 @@ The game defines a few HSD descriptors as static data and hands them to
 `HSD_LObjLoadDesc` / `HSD_CObjLoadDesc`. Written as arrays of words
 (`(void *)0xD0000, (void *)0x7F7F7F00` for `u16 flags = 0x000D; u16 attnflags
 = 0; GXColor = {7F,7F,7F,00}`) they read wrongly on a little-endian host.
-They are now structs from `include/game/types/hsd_desc.h` (`BuiltinWObjDesc`,
-`BuiltinLightDesc`, `BuiltinCObjDesc`; melee's layouts, plain C types):
+They are now structs from `include/game/types/hsd_desc.h` (`HSD_WObjDesc`,
+`HSD_LightDesc`, `HSD_CObjDesc`; melee's types under their own names, plain C types; called Builtin*Desc until 12-28):
 
 - `g_courseDataInstance` and its position (autodata/data_8040E780.c)
 - the two-light chain behind `SceneModel_Init_data_803FDFF8`

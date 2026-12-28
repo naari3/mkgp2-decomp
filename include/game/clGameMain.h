@@ -7,7 +7,7 @@
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations), and declarations of its functions that other
  * units call (tools/owner_header.py, from the callers' own declarations). */
-struct BuiltinLightDesc;
+struct HSD_LightDesc;
 struct clObjCollChecker;
 struct clJobRunner;
 
@@ -25,7 +25,7 @@ extern struct clObjCollChecker *g_objCollChecker;
 extern int g_carPathIds[];
 
 struct Waypoint *CourseData_GetDefaultPathKey_Safe();
-BuiltinLightDesc *GetCourseLightDesc();
+HSD_LightDesc *GetCourseLightDesc();
 void RaceScene_ClearPlayerSlotPointers();
 KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId);
 struct clJobRunner *GameMode_DispatchSceneInit();

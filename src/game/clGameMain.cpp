@@ -69,10 +69,10 @@ struct clObjCollChecker *g_objCollChecker;
  * libs/melee/src/sysdolphin/baselib/wobj.h and lobj.h). flags 0x000D with
  * attnflags 0; the union member is the pointer to the shininess float. */
 float g_courseLightShininess = 16.0f;
-BuiltinWObjDesc g_courseLightWObj = {
+HSD_WObjDesc g_courseLightWObj = {
     0, { 0.0f, 10000.0f, 0.0f }, 0
 };
-BuiltinLightDesc g_courseLightDesc = {
+HSD_LightDesc g_courseLightDesc = {
     0,
     0,
     0x000D,
@@ -121,7 +121,7 @@ ItemSelect *g_itemSelects[CAR_SLOTS];
 int g_carPathIds[CAR_SLOTS];
 }
 
-extern "C" BuiltinLightDesc *GetCourseLightDesc() {
+extern "C" HSD_LightDesc *GetCourseLightDesc() {
     return &g_courseLightDesc;
 }
 

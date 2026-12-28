@@ -27,16 +27,16 @@ PreviewLight *g_previewLight;
  * directional light, and the ambient light that heads the list; then the
  * shininess the directional light points at (.sdata). */
 float g_previewLightShininess = 16.0f;
-BuiltinWObjDesc g_previewLightPosDesc = {
+HSD_WObjDesc g_previewLightPosDesc = {
     0, { 0.0f, 0.0f, 1.0f }, 0
 };
-BuiltinLightDesc g_previewLightDirDesc = {
+HSD_LightDesc g_previewLightDirDesc = {
     0, 0, 0x000D, 0, { 0xFF, 0xFF, 0xFF, 0xFF },
     &g_previewLightPosDesc, 0, &g_previewLightShininess
 };
 /* a light descriptor followed by one zero word */
 struct BuiltinLightDescPad {
-    BuiltinLightDesc desc;
+    HSD_LightDesc desc;
     unsigned int pad1C;
 };
 BuiltinLightDescPad g_previewLightAmbientDesc = {

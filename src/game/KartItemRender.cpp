@@ -23,18 +23,18 @@ extern "C" {
  * .data start on a 32-byte boundary (0x803F7780). */
 extern unsigned char g_kartItemFlashImage[] __attribute__((aligned(32)));
 /* The flash material: a 128x128 CMPR image and its HSD descriptors. */
-BuiltinImageDesc g_kartItemFlashImageDesc
+HSD_ImageDesc g_kartItemFlashImageDesc
     __attribute__((aligned(32))) = { g_kartItemFlashImage, 128, 128, 0xE, 0, 0.0f, 0.0f };
-BuiltinTObjDesc g_kartItemFlashTObjDesc = {
+HSD_TObjDesc g_kartItemFlashTObjDesc = {
     0, 0, 0, 4,
     { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f },
     0, 0, 1, 1, { 0, 0 }, 0x30081, 1.0f, 1,
     &g_kartItemFlashImageDesc, 0, 0, 0
 };
-BuiltinMaterial g_kartItemFlashMaterial = {
+HSD_Material g_kartItemFlashMaterial = {
     { 0x80, 0x80, 0x80, 0xFF }, { 0xB3, 0xB3, 0xB3, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF }, 1.0f, 50.0f
 };
-BuiltinMObjDesc g_kartItemFlashMObjDesc = {
+HSD_MObjDesc g_kartItemFlashMObjDesc = {
     0, 0x201D, &g_kartItemFlashTObjDesc, &g_kartItemFlashMaterial, 0, 0
 };
 unsigned char g_kartItemFlashImage[0x2000] __attribute__((aligned(32))) = {
@@ -521,10 +521,10 @@ unsigned char g_kartItemFlashImage[0x2000] __attribute__((aligned(32))) = {
     0x08, 0x41, 0x08, 0x61, 0xAA, 0xAA, 0xAA, 0xAA, 0x10, 0x82, 0x08, 0x41, 0xFF, 0xFF, 0xFF, 0xFF, 0x10,
     0x82, 0x08, 0x41, 0xFF, 0xFF, 0xFF, 0xFF, 0x10, 0x82, 0x08, 0x41, 0xFF, 0xFF, 0xFF, 0xBE
 };
-BuiltinMaterial g_kartItemFadeMaterial = {
+HSD_Material g_kartItemFadeMaterial = {
     { 0x80, 0x80, 0x80, 0xFF }, { 0xB3, 0xB3, 0xB3, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF }, 0.5f, 50.0f
 };
-BuiltinMObjDesc g_kartItemFadeMObjDesc = {
+HSD_MObjDesc g_kartItemFadeMObjDesc = {
     0, 0x4000200D, 0, &g_kartItemFadeMaterial, 0, 0
 };
 /*

@@ -196,7 +196,7 @@ SceneLightEntry::~SceneLightEntry() {
 /* Copies desc (and its position, interest and the infinite / point / spot
  * parameters) into the entry and loads the light from the copy. 0 when the
  * entry has a light already. */
-int SceneLightEntry::Init(BuiltinLightDesc *desc) {
+int SceneLightEntry::Init(HSD_LightDesc *desc) {
     if (handle != 0) {
         return 0;
     }
