@@ -15696,6 +15696,12 @@ at a time and then all together. What is left as a private helper:
   `(BackupData *)&g_backupData` were there to keep a value in a register of its
   own; `const int cup = g_cupId;` and `BackupData *const calibration =
   &g_backupData;` do the same and say so.
+- **Locals declared where they get their first value.** `KartMovement *mv; ...
+  mv = movement.get();` and `int i; for (i = 0; ...)` came from the time when
+  each function was matched as C. `tools/helpers/decl_at_use.py` moves the
+  declarations down one at a time and keeps what leaves the object identical:
+  about three of four. A declaration still at the top of its block was tried
+  and is there for the register order, or has a goto below it.
 - Locals loaded in a chosen order (`z = ..; y = ..; x = ..; pos.Set(x, y, z);`)
   are often just `pos.Set(m[3][0], m[3][1], m[3][2]);`.
 
