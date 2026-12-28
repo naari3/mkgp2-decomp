@@ -461,8 +461,6 @@ unsigned char TCPConn::PollConnect()
 
 /* ---- receive ---- */
 
-static inline unsigned char TCPConn_Readable(int socket) { return TCPConn_SelectReady(socket, 0); }
-
 /* Moves the unread bytes to the front of the buffer and starts a receive
  * into the rest when the socket has data (180 frames without any cut the
  * connection). */
@@ -478,7 +476,7 @@ int TCPConn::PollRecv()
            recvWritePosition - readPosition);
     recvWritePosition -= readPosition;
     readPosition = 0;
-    if (TCPConn_Readable(socket) == 0) {
+    if ((TCPConn_SelectReady(socket, 0)) == 0) {
         if (++recvRetries >= 180) state = PCBCONN_CUTTING;
         return 0;
     }
