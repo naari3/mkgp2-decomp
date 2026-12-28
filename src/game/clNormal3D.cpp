@@ -133,7 +133,7 @@ clNormal3D::~clNormal3D() {
     delete[] table;
 }
 
-static inline void* FirstAnimation(void** list)
+static void* FirstAnimation(void** list)
 {
     if (list == 0) return 0;
     return list[0];
@@ -243,7 +243,7 @@ int clNormal3D::SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj)
 
 /* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
  * source binding, JObj display, and the per-frame matrix drive (timed). */
-static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
+static void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 {
     if (jobj == 0) {
         __assert("jobj.h", 0x4AF, "jobj");
@@ -308,31 +308,31 @@ inline void clNormal3D::Attach(AnimRow *row) {
                        (struct HSD_ShapeAnimJoint *)shape);
 }
 
-static inline void RequestJoints(HSD_JObj **table, int count, float frame) {
+static void RequestJoints(HSD_JObj **table, int count, float frame) {
     for (int index = 0; index < count; ++index) {
         HSD_JObjReqAnimByFlags(table[index], 0x7FF, frame);
     }
 }
 
-static inline void RequestJoints(clNormal3D *self, float frame) {
+static void RequestJoints(clNormal3D *self, float frame) {
     HSD_JObj **table = self->table;
     int count = self->count;
     if (table) RequestJoints(table, count, frame);
 }
 
-static inline int HasDObjList(HSD_JObj *joint) {
+static int HasDObjList(HSD_JObj *joint) {
     if (joint->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0;
     return 1;
 }
 
-static inline void AnimateJoint(HSD_JObj *joint) {
+static void AnimateJoint(HSD_JObj *joint) {
     if (joint != 0) {
         HSD_AObjInterpretAnim(joint->aobj, joint, joint->class_info->animate);
         if (HasDObjList(joint)) HSD_DObjAnimAll(joint->dobj);
     }
 }
 
-static inline void AnimateJoints(HSD_JObj **table, int count) {
+static void AnimateJoints(HSD_JObj **table, int count) {
     if (table != 0) {
         for (int index = 0; index < count; ++index) {
             AnimateJoint(table[index]);
@@ -341,7 +341,7 @@ static inline void AnimateJoints(HSD_JObj **table, int count) {
     }
 }
 
-static inline void AnimateJoints(clNormal3D *self) {
+static void AnimateJoints(clNormal3D *self) {
     int count;
     HSD_JObj **table;
     table = self->table;
@@ -416,7 +416,7 @@ inline void clNormal3D::RestoreRotations() {
     }
 }
 
-static inline void ConvertRotation(HSD_JObj *joint) {
+static void ConvertRotation(HSD_JObj *joint) {
     if (joint) {
         Vec angles;
         Quat rotation;

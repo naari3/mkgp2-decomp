@@ -11,10 +11,10 @@
 /* The C++ library's sqrt for a float: a call of sqrtf. The tests use it and
  * Col_Normalize uses sqrtf: the compiler hands out the spill slots by the depth
  * of the inline calls, which tells the two apart. */
-static inline float Sqrt(float x) { return sqrtf(x); }
+static float Sqrt(float x) { return sqrtf(x); }
 
 /* Makes v unit length (a zero vector stays zero). */
-static inline void Col_Normalize(Vec *v) {
+static void Col_Normalize(Vec *v) {
     float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (0.0f != len) {
         float inv = 1.0f / len;
@@ -56,7 +56,7 @@ inline void CollisionObject::BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row) 
     out->z = PSVECDotProduct(&row, dir);
 }
 
-static inline int Col_GetType(const CollisionObject *o) { return o->type; }
+static int Col_GetType(const CollisionObject *o) { return o->type; }
 
 inline void CollisionObject::Support(Vec *dir, Vec *out, float margin) {
     Vec ext;

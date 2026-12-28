@@ -87,7 +87,7 @@ void clRom::TakeArchiveData() {
     this->archive = data;
 }
 
-static inline clRom *FileLoader_Find(const char *name) {
+static clRom *FileLoader_Find(const char *name) {
     clRom *p;
 
     for (p = g_romListHead; p != 0; p = p->next) {
