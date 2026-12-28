@@ -93,7 +93,7 @@ void TextRow::Layout() {
     }
 }
 
-static inline unsigned int PackColorB(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+static unsigned int PackColorB(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     return Color_PackRGBA(r, g, b, a);
 }
 
