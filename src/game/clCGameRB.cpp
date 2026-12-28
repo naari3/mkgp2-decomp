@@ -922,10 +922,6 @@ static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     return best;
 }
 
-/* RIRival's constructor still reads the pool's zero through its label (see
- * the mark there), so the pool stays in autodata (sdata2_806D7380.c). */
-extern const float lbl_806D738C;
-
 static inline void RR_Follow(RRPathFollower *pf, const Vec *pts, int last, const Vec *pos, Vec *relp) {
     /* The position and the two constants are read inside the loop: the
      * compiler moves all four in front of it, in the target's order (x,
@@ -1428,46 +1424,9 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
         }
     }
     if (info != 0) {
-        /* fakematch (permuter): CW reads the incoming speed between the hold
-         * load and store, then reads the zero constant for the comparison.
-         * natural: copy the two timers and test course speed against zero.
-         * Retried 2026-12-04 under GC/2.6: the natural form loads the speed
-         * after the hold store, as before.
-         * Measured 12-24 (mwtrace SNODE/SPICK): the hold load and the speed
-         * load are both critical with the same height, so the one that
-         * comes first in the block is issued first; the target has the hold
-         * load first and its store after the speed load. A local for the
-         * hold value, const or not, is folded into the store statement, so
-         * with the speed read ahead of it the speed load leads (6 lines),
-         * and with the speed read after it the load waits behind the store
-         * (5 lines). Wanted: a form that reads the hold value, then the
-         * speed, then stores, without the volatile read.
-         * 12-24, the zero: as a literal (`speed > 0.0f`, or `zero = 0.0f`)
-         * its load is issued before the hold store and the compare before
-         * the reload of `info` (4 lines); the target has both after. With
-         * the literal and no volatile, plain statements give hold, zero,
-         * store, ..., speed, compare; an inline taking (hold, boost) or
-         * (boost, hold) loads the speed first.
-         * 12-25 (lane 1): tools/helpers/formclimb.py over 1867 forms (hold,
-         * speed and zero as locals, const references, `const unsigned int &`,
-         * const pointers; statement orders; `fast` as if / bool / ternary /
-         * helpers): best 6 lines. The zero as an extern, a static, a const
-         * or a literal, all with plain statements: 6 as well, so who owns
-         * the constant is not what decides it.
-         * 12-25: with the hold value added to a zero, its read needs no
-         * volatile (docs/thread_tips.md, a local assigned twice); the store
-         * and the zero still do. With all three plain, the zero's load and
-         * the compare come before the reload of `info` (4 lines), however
-         * the comparison, the cooldown copy and the zero are written (about
-         * 1450 forms). */
-        float zero, speed;
-        int hold = 0;
-        hold += info->holdFrames;
-        speed = course->driftBoost;
-        *(volatile int *)&holdFrames = hold;
-        zero = *(const volatile float *)&lbl_806D738C;
+        holdFrames = info->holdFrames;
         itemCooldown = info->itemCooldown;
-        if (speed > zero) {
+        if (course->driftBoost > 0.0f) {
             fast = 1;
         } else {
             fast = 0;
