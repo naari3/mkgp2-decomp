@@ -409,7 +409,6 @@ void UpdateRemoteIcons(clFlowCourse *self, float &pageX);
 
 }
 #include "game/clFlowCourseBanner.h"
-void TickDecision(clFlowCourse *self);
 /* One frame of the course select (16 courses on two pages of 8, only the
  * first page while firstHalfOnly): STATE_INTRO brings the rows in;
  * STATE_SELECT moves the choice with the wheel (the page scrolls between the
@@ -558,7 +557,7 @@ int clFlowCourse::Update() {
         int next = this->nextFlow;
         switch (next) {
         case -1: {
-            TickDecision(this);
+            TickDecision();
             next = this->nextFlow;
             break;
         }
@@ -817,7 +816,7 @@ int clFlowCourse::Update() {
  * defined behind Update: its literals (1/60, -1) are numbered ahead of
  * Update's, as in the target; inlined into Update, the copy is dropped by
  * the linker. ASSUMED name. */
-void TickDecision(clFlowCourse *self) {
+void clFlowCourse::TickDecision() {
     using course_update::CourseLayout;
     using course_update::g_playerData;
     using course_update::g_flowHintVariant;
@@ -837,30 +836,30 @@ void TickDecision(clFlowCourse *self) {
     using course_update::PulseAlpha;
     using course_update::SetupExitSprites;
     using course_update::UpdateRemoteIcons;
-    self->timeLeft -= 0.016666668f;
+    this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || self->timeLeft < 0.0f) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (teSingleton<clMenuInput>::GetInstance()) {
             clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
             input->SetEnabled(0);
         }
-        CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
-        g_syncCupId = self->selection;
-        SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
-        g_roundIndex = self->selection % 2 + (!self->reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
+        CourseSelectEntry *params = GetCourseSelectEntry(this->selection);
+        g_syncCupId = this->selection;
+        SetCourseParams(params->cup, params->longRound, params->variant, this->reverse);
+        g_roundIndex = this->selection % 2 + (!this->reverse ? ROUND_BASE_NORMAL : ROUND_BASE_REVERSE);
         if (g_gameMode == GAMEMODE_TA) {
-            self->nextFlow = FLOW_TA_PLEASE;
+            this->nextFlow = FLOW_TA_PLEASE;
         } else {
-            self->decided = 1;
+            this->decided = 1;
         }
-        self->timeLeft = -1.0f;
+        this->timeLeft = -1.0f;
         PlayDecideSE();
         g_flowHintFade = -1;
-        self->prevArrowShown = 0;
-        self->nextArrowShown = 0;
+        this->prevArrowShown = 0;
+        this->nextArrowShown = 0;
     }
-    FlowTimer_Set(self->timeLeft);
+    FlowTimer_Set(this->timeLeft);
 }
 
 void clFlowCourse::Draw() {
