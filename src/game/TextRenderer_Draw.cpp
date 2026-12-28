@@ -967,8 +967,7 @@ extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
         if (id == 0xFFFF) {
             break;
         }
-        CharEntry *glyph = &sGlyphTable[id];
-        ReleaseResource(glyph->largeResource);
+        ReleaseResource(sGlyphTable[id].largeResource);
     }
     self->glyphs[0] = 0xFFFF;
 }
