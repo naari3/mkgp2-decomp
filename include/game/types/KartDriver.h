@@ -113,7 +113,7 @@ struct KartDriver {
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
-    /* 0x2A4 */ int hitDir;
+    /* 0x2A4 */ int holdPose;  /* how the held item is held, an offset into the KartAnimId groups: 0 empty hands, 1 open hand (PA, items with throwType 0), 2 fist (GOO), 3 the FART poses (Wario fart, DK jumbo banana, Yoshi tongue), 4 the PICK poses (Wario nose bomb) */
     /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
     /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
@@ -131,7 +131,7 @@ struct KartDriver {
     /* 0x2CC */ int coins;  /* also: section */
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, RaceSound: player */
     /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: KartDriver::ItemStateMachine */
-    /* 0x2D8 */ int turnBank;    /* 5 at Init */
+    /* 0x2D8 */ int turnBank;  /* the steering pose group last drawn: KARTANIM_TAMB_CEN (Init), _TAMB_L, _TAMB_R or HANDLE */
     /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */

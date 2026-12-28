@@ -292,9 +292,9 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     }
     prev = self->currentState;
     if (prev == KARTANIM_HANDLE) {
-        self->previousState = prev + self->hitDir;
+        self->previousState = prev + self->holdPose;
     } else if (prev == KARTANIM_NONE) {
-        self->previousState = prev + self->hitDir;
+        self->previousState = prev + self->holdPose;
     } else {
         self->previousState = prev;
     }
@@ -356,7 +356,7 @@ int KartDriver::TickKlaxon(int buttons) {
     }
     if ((this->klaxonTime -= 1.0f) < 0.0f) {
         ClearCurrentItem(this);
-        this->hitDir = 0;
+        this->holdPose = 0;
     }
     return 1;
 }
@@ -754,12 +754,12 @@ static inline void CancelCurrentItem(KartDriver *kart) {
         ClearCurrentItem(kart);
     }
     SetAnimState(kart, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
-    kart->hitDir = 0;
+    kart->holdPose = 0;
 }
 
 
 int KartDriver::CancelAndQueueDefault() {
-    if (this->hitDir == 0) {
+    if (this->holdPose == 0) {
         return 0;
     }
     CancelCurrentItem(this);
@@ -955,7 +955,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         if (this->currentState == KARTANIM_PICK_JUMP) {
             return 0;
         }
-        if (this->hitDir == 0) {
+        if (this->holdPose == 0) {
             return 0;
         }
         if (this->currentISESlot == -1) {
@@ -1050,7 +1050,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         }
         this->itemResult = 0x2716;
     } else {
-        this->hitDir = 0;
+        this->holdPose = 0;
     }
     if (this->currentItemId == ITEM_HAMMER_L) {
         this->itemResult = 20;
@@ -1152,7 +1152,7 @@ unsigned char KartDriver::EquipItem(int item) {
     }
     if (slot >= 10) {
         SetAnimState(this, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
-        this->hitDir = 0;
+        this->holdPose = 0;
         return 0;
     }
     effect = ItemClass_LookupBounded(item)->targetPick;
@@ -1178,22 +1178,22 @@ unsigned char KartDriver::EquipItem(int item) {
     this->seSlots[slot]->Init(this, this->slot, this->contextSlot, item);
     SetAnimState(this, KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
     if (this->chara == CHARA_WARIO && this->currentItemId == ITEM_ONARA) {
-        this->hitDir = 3;
+        this->holdPose = 3;
         this->face = 0;
     } else if (this->chara == CHARA_WARIO && this->currentItemId == ITEM_HANAKUSO_BAKUDAN) {
-        this->hitDir = 4;
+        this->holdPose = 4;
         this->face = 2;
     } else if (this->chara == CHARA_DK && this->currentItemId == ITEM_JUMBO_BANANA) {
-        this->hitDir = 3;
+        this->holdPose = 3;
         this->face = 1;
     } else if (this->chara == CHARA_YOSHI && this->currentItemId == ITEM_BERO) {
-        this->hitDir = 3;
+        this->holdPose = 3;
         this->face = 0;
     } else if (ItemClass_LookupBounded(this->currentItemId)->throwType == 0) {
-        this->hitDir = 1;
+        this->holdPose = 1;
         this->face = 1;
     } else {
-        this->hitDir = 2;
+        this->holdPose = 2;
         this->face = 0;
     }
     if (GetItemCategory(this->currentItemId) == ITEMCAT_CANNON) {
@@ -1240,7 +1240,7 @@ int KartDriver::CancelIfNotForced() {
         return -1;
     }
     item = this->currentItemId;
-    if (this->hitDir != 0) {
+    if (this->holdPose != 0) {
         CancelCurrentItem(this);
     }
     return item;
@@ -1290,7 +1290,7 @@ int KartDriver::KnockDown(int) {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (this->hitDir != 0) {
+    if (this->holdPose != 0) {
         return 0;
     }
     SetAnimState(this, KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
@@ -1306,11 +1306,11 @@ int KartDriver::SetAnimWallHitA() {
     if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    if (this->hitDir == 0) {
+    if (this->holdPose == 0) {
         SetAnimState(this, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
-    } else if (this->hitDir == 3) {
+    } else if (this->holdPose == 3) {
         SetAnimState(this, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (this->hitDir == 4) {
+    } else if (this->holdPose == 4) {
         SetAnimState(this, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
         SetAnimState(this, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
@@ -1329,11 +1329,11 @@ int KartDriver::SetAnimWallHitB() {
     if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    if (this->hitDir == 0) {
+    if (this->holdPose == 0) {
         SetAnimState(this, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (this->hitDir == 3) {
+    } else if (this->holdPose == 3) {
         SetAnimState(this, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (this->hitDir == 4) {
+    } else if (this->holdPose == 4) {
         SetAnimState(this, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
         SetAnimState(this, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
@@ -1346,11 +1346,11 @@ int KartDriver::SetAnimSpin() {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (this->hitDir == 0) {
+    if (this->holdPose == 0) {
         SetAnimState(this, KARTANIM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (this->hitDir == 3) {
+    } else if (this->holdPose == 3) {
         SetAnimState(this, KARTANIM_FART_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (this->hitDir == 4) {
+    } else if (this->holdPose == 4) {
         SetAnimState(this, KARTANIM_PICK_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     } else {
         SetAnimState(this, KARTANIM_ITEM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
@@ -1892,7 +1892,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             if ((this->animFrame += this->dt) >= end) this->animFrame = 0.0f;
         } else if (this->currentState == KARTANIM_ITEM_HANDLE) {
             ScopedTimer timer(24);
-            this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->hitDir]);
+            this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->holdPose]);
             if (this->localPlayer) {
                 this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[0]);
                 { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj()); };
@@ -1925,7 +1925,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 }
             } else {
                 ScopedTimer timer(24);
-                this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->turnBank + this->hitDir]);
+                this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->turnBank + this->holdPose]);
                 if (this->localPlayer) {
                     this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->currentState]);
                     { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj()); };
@@ -1940,14 +1940,14 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             }
         } else {
             if (-0.26f < this->turnBlend && this->turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
-                this->turnBank = 5;
+                this->turnBank = KARTANIM_TAMB_CEN;
                 if ((this->animFrame += this->animStep) > 60.0f) this->animFrame = 0.0f;
                 ScopedTimer timer(24);
-                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[5 + this->hitDir]);
+                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[KARTANIM_TAMB_CEN + this->holdPose]);
                 if (this->turnTransition < 1.0f) {
                     ScopedTimer blendTimer(24);
                     if (this->localPlayer) {
-                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->hitDir]);
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->holdPose]);
                         { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
                         { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
@@ -1961,14 +1961,14 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 }
             } else if (0.9f < this->turnBlend) {
-                this->turnBank = 10;
+                this->turnBank = KARTANIM_TAMB_L;
                 if ((this->animFrame += this->animStep) > 60.0f) this->animFrame = 0.0f;
                 ScopedTimer timer(24);
-                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[10 + this->hitDir]);
+                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[KARTANIM_TAMB_L + this->holdPose]);
                 if (this->turnTransition < 1.0f) {
                     ScopedTimer blendTimer(24);
                     if (this->localPlayer) {
-                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->hitDir]);
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->holdPose]);
                         { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
                         { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
@@ -1982,14 +1982,14 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
                 }
             } else if (this->turnBlend < (-0.9f)) {
-                this->turnBank = 15;
+                this->turnBank = KARTANIM_TAMB_R;
                 if ((this->animFrame += this->animStep) > 60.0f) this->animFrame = 0.0f;
                 ScopedTimer timer(24);
-                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[15 + this->hitDir]);
+                this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, this->parts[KARTANIM_TAMB_R + this->holdPose]);
                 if (this->turnTransition < 1.0f) {
                     ScopedTimer blendTimer(24);
                     if (this->localPlayer) {
-                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->hitDir]);
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->holdPose]);
                         { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
                         { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
@@ -2004,11 +2004,11 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 }
             } else {
                 ScopedTimer timer(24);
-                this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->hitDir]);
+                this->animation->DriveAnimAndSkin(neutralFrame, 0.0f, this->parts[this->holdPose]);
                 if (this->turnTransition > 0.0f) {
                     ScopedTimer blendTimer(24);
                     if (this->localPlayer) {
-                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->turnBank + this->hitDir]);
+                        this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->turnBank + this->holdPose]);
                         { this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), 1.0f - this->turnTransition, this->driver->GetRootJObj()); };
                     } else {
                         { this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0); };
@@ -2017,7 +2017,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     this->turnTransition = value;
                     if (value <= 0.0f) {
                         this->turnTransition = 0.0f;
-                        this->turnBank = 0;
+                        this->turnBank = KARTANIM_HANDLE;
                     }
                 } else {
                     ScopedTimer copyTimer(24);
@@ -2051,7 +2051,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         }
         this->lastFace = this->face;
     }
-    if (this->currentState != KARTANIM_WIN && this->currentState != KARTANIM_LOSES && this->hitDir == 0) this->face = 0;
+    if (this->currentState != KARTANIM_WIN && this->currentState != KARTANIM_LOSES && this->holdPose == 0) this->face = 0;
     this->swayPhase += 98.67f;
     float swayY = this->sway * LUT_Sin12Bit(this->swayPhase);
     swayY = 0.2f * swayY;
@@ -2626,7 +2626,7 @@ void KartDriver::Init()
     frameEnd = 60.0f;
     currentState = KARTANIM_HANDLE;
     animLoop = 1;
-    hitDir = 0;
+    holdPose = 0;
     face = 0;
     lastFace = -1;
     previousState = currentState;
@@ -2652,7 +2652,7 @@ void KartDriver::Init()
     coins = 0;
     localPlayer = 0;
     turnTransition = 1.0f;
-    turnBank = 5;
+    turnBank = KARTANIM_TAMB_CEN;
     velocity[0] = 0.0f;
     velocity[1] = 0.0f;
     velocity[2] = 0.0f;
