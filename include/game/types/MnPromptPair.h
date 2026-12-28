@@ -9,7 +9,6 @@
 struct clMnPedalSprTask;
 struct clMnHandleTask;
 
-/* A pair of menu prompts that open and close together (MnPromptPair.cpp). */
 struct MnPromptPair {
     int layer;
     clMnPedalSprTask *pedal;
