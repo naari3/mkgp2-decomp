@@ -12,7 +12,7 @@ extern "C" {
 
 int GetCoinMilage(struct PlayerData *playerData);
 void AddCoinMilage(struct PlayerData *p, int coins); /* capped at 99999 */
-unsigned char PlayerData_HasItem(struct PlayerData *pd, int id, int aliases);
+unsigned char PlayerData_HasItem(struct PlayerData *pd, int id, unsigned char aliases);
 int PlayerData_ResolveUnlockedIdByIndex(struct PlayerData *pd, int idx);
 void PlayerData_SetLastKart(struct PlayerData *p, int kart); /* lastKart, 0 outside 0..3 */
 
