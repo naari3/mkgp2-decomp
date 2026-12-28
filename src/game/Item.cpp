@@ -51,9 +51,9 @@ static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver
         driver->GetKartRootMtx());
     return Vec3_HorizontalYawTo(origin, &targetPosition);
 }
-static inline void *ItemHoming_FindTarget(Vec scanOrigin, void *owner, float currentYaw)
+static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
-    void *bestDriver;
+    KartDriver *bestDriver;
     int index;
     struct KartDriver *driver;
     float bestAngle;
@@ -101,7 +101,7 @@ static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, f
             return BuildOrientationFromYaw(targetYaw - currentYaw);
         }
     } else if (scanEnabled != 0) {
-        item->common.homing = (KartDriver *)ItemHoming_FindTarget(*origin, item->common.driver, currentYaw);
+        item->common.homing = ItemHoming_FindTarget(*origin, item->common.driver, currentYaw);
     }
     if (item->common.homing != 0) {
         int index;
@@ -1180,7 +1180,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 }
 
 /* ==== ItemObject_TargetFirstHomingMatch (0x800db2b0) ==== */
-static inline ItemObject *find_homing(ItemObject *self, void *target) {
+static inline ItemObject *find_homing(ItemObject *self, KartDriver *target) {
     int i;
     for (i = 0; i < 0x100; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
@@ -1197,7 +1197,7 @@ static inline ItemObject *find_homing(ItemObject *self, void *target) {
     }
     return 0;
 }
-void ItemObject_TargetFirstHomingMatch(ItemObject *self, void *target) {
+void ItemObject_TargetFirstHomingMatch(ItemObject *self, KartDriver *target) {
     ItemObject *item = find_homing(self, target);
     if (item != 0) {
         item->common.launch = 1;

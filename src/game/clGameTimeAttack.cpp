@@ -19,9 +19,6 @@
 
 static inline void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
 
-static inline int RegisterGhost(float *matrix, void *render) {
-    return g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
-}
 
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
@@ -273,7 +270,8 @@ clGameTimeAttack::clGameTimeAttack() {
             : *(const TaGhostSource *)&taReverseRecords[cup][g_longRoundFlag];
         g_taGhostCar = new clCarObject(4, ghost.character, startX, startY, GetCourseStartYaw(), 2, 3, 0, -1, 0, 0);
         float *matrix = g_taGhostCar->GetTransformMatrix();
-        g_taGhostHandle = RegisterGhost(matrix, g_taGhostCar->GetDriver());
+        g_taGhostHandle = g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar,
+                                                             g_taGhostCar->GetDriver(), 1);
         g_taGhostItemUses = 3;
         g_taGhostFileData = DVDFile_LoadSync(ghost.file);
         g_taGhostCursor = (TaGhostFrame *)g_taGhostFileData;
