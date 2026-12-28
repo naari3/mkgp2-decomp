@@ -115,6 +115,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 
+/* The pump: the pump and its stand (child), in the driver's hand until it
+ * is used, then mounted on the kart and firing. */
 void Item_Tick_Pump(ItemObject *self) {
     LauncherItemWork *sub = (LauncherItemWork *)self->work;
 
@@ -160,6 +162,8 @@ void Item_Tick_Pump(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* The pump in the driver's hand: shows it when the driver uses it
+ * (launch 1) and goes on to mounting, or drops it (launch 2). */
 void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
     float m0[4][4];
     float m1[4][4];
@@ -232,6 +236,10 @@ static inline void ScaleJointsByAnim(ItemObject *self, AnimState *a, AnimState *
                                      b->GetTotalScaleZ());
 }
 
+/* The pump mounted on the kart for 600 frames (or until ITEMFX_PUMP
+ * ends): swings left and right, and every cycle fires a shot (ITEM_PUMP_HIT)
+ * at the nearest kart in the cone, with the nozzle splash and sound 0xD0;
+ * then fades out. */
 void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     float joint[4][4];
     float m[4][4];
@@ -382,6 +390,9 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
     }
 }
 
+/* One pump shot (ITEM_PUMP_HIT, it_w_09_pump_ball.dat): homes in, and
+ * splashes on a kart or an item, bounces round the kart that pushed it,
+ * bursts on a wall or sinks when its time is up. */
 void Item_Tick_PumpShot(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -423,6 +434,8 @@ void Item_Tick_PumpShot(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Flies at the target for 300 frames; a hit kart gets the ink drip
+ * (PompInkDrip_Update). */
 void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
@@ -514,6 +527,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
+/* Five ink blots flung up from the hit, then the shot is gone. */
 static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
@@ -532,6 +546,7 @@ static void Item_PumpShot_InkSplat(ItemObject *self, ItemWorkCommon *sub) {
     self->state = ITEM_STATE_DONE;
 }
 
+/* Pushed by a kart: splashes and circles that kart for 30 frames. */
 static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP: {
@@ -557,6 +572,8 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* On a wall: five ink blots flung back from it and an ink mark on the
+ * wall (Effect_RakugakiInk_Tick). */
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
@@ -581,6 +598,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     self->state = ITEM_STATE_DONE;
 }
 
+/* Time is up: drops to the ground and fades. */
 static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
