@@ -927,6 +927,12 @@ unsigned char CommBroadcast_GetKartLap(int kart)
     return CommBroadcast_CurrentEntry()->lap[kart];
 }
 
+/* The entry wait of the cabinets with role 1: counts down the shared
+ * 15-second entry timer (g_pcbSyncPhaseTimers[0]) into the sync table of
+ * each of them, cut to whole seconds when one presses entry and restarted
+ * when a credit changes. Once all of them wait at FLOW_ENTRY + 1 it puts
+ * them in one group (roles = first cabinet + 2), or in none (0) when only
+ * one cabinet entered. */
 int PCBComm_UpdateSyncPhase1(void)
 {
     int roleCount = 0;
@@ -938,7 +944,7 @@ int PCBComm_UpdateSyncPhase1(void)
     int i;
 
     for (i = 0; i < LINK_PCBS; ++i) {
-        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 8) ++sceneCount;
+        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_ENTRY + 1) ++sceneCount;
         if (g_pcbLinkSlots[i].hdr.bytes.head.role == 1) {
             if (first == -1) first = i;
             g_pcbSyncPhasePerPcb[i] = 1;
@@ -956,7 +962,7 @@ int PCBComm_UpdateSyncPhase1(void)
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
-            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 6) g_pcbSyncPhasePerPcb[i] = 1;
+            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_FIGURE) g_pcbSyncPhasePerPcb[i] = 1;
         }
     }
     if (sceneCount > 0 && roleCount == sceneCount) {
@@ -984,6 +990,9 @@ int PCBComm_UpdateSyncPhase1(void)
     return 1;
 }
 
+/* PCBComm_UpdateSyncPhase1 for the cabinets with role 5 (the linked
+ * entry, FLOW_ENTRY_BT): a 20-second timer (g_pcbSyncPhaseTimers[1]),
+ * which starts a second after the last group was formed. */
 int PCBComm_UpdateSyncPhase5(void)
 {
     int roleCount = 0;
@@ -1000,7 +1009,7 @@ int PCBComm_UpdateSyncPhase5(void)
         return 1;
     }
     for (i = 0; i < LINK_PCBS; ++i) {
-        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 50) ++sceneCount;
+        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_ENTRY_BT + 1) ++sceneCount;
         if (g_pcbLinkSlots[i].hdr.bytes.head.role == 5) {
             if (first == -1) first = i;
             g_pcbSyncPhasePerPcb[i] = 5;
@@ -1018,7 +1027,7 @@ int PCBComm_UpdateSyncPhase5(void)
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
-            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 48) g_pcbSyncPhasePerPcb[i] = 5;
+            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_FIGURE_BT) g_pcbSyncPhasePerPcb[i] = 5;
         }
     }
     if (sceneCount > 0 && roleCount == sceneCount) {
