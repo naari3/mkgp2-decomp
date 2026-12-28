@@ -169,7 +169,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     body.p = 0;
     run.p = 0;
     item.p = 0;
-    steering.p = 0;
+    posture.p = 0;
     drive.p = 0;
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
     tornado.reset(new TornadoEffect(0, driver.p, 0.0f, 0.0f, chara, 0, 0.0f));
@@ -177,7 +177,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     body.reset(new CollisionObject(1, id));
     run.reset(0);
     item.reset(0);
-    steering.reset(new SteerMgr(driver.p, tornado.p));
+    posture.reset(new HitPostureMgr(driver.p, tornado.p));
     drive.reset(new DriveBehavior(driver.p, tornado.p));
     path = g_pathSystem;
     pathId = -1;
@@ -290,20 +290,20 @@ void clEnemyThink::Update() {
     this->previous.x = this->position.x;
     this->previous.y = this->position.y;
     this->previous.z = this->position.z;
-    if (this->steering->IsBlocking()) {
+    if (this->posture->IsBlocking()) {
         this->run->SetAccel(0);
     } else {
         this->run->SetAccel(1);
     }
-    if (this->steering->IsDone()) {
+    if (this->posture->IsDone()) {
         this->run->SetBrake(0);
     } else {
         this->run->SetBrake(1);
     }
     DriveBehavior *drive = this->drive.p;
-    float steeringScale = this->steering->GetScale();
+    float postureScale = this->posture->GetScale();
     float driveScale = drive->GetSpeedFactor();
-    float scale = driveScale * steeringScale;
+    float scale = driveScale * postureScale;
     if (scale < 1.0f) {
         this->run->SetSpeedImmediate(this->minSpeed * scale, this->maxSpeed * scale);
     } else {
@@ -314,7 +314,7 @@ void clEnemyThink::Update() {
     physics = this->run.p;
     physics->SetTurnStep(this->drive->GetTurnStep());
     unsigned char grounded = 0;
-    if (this->steering->GetState() == 0 && !this->drive->IsNoSpin()) {
+    if (this->posture->GetState() == 0 && !this->drive->IsNoSpin()) {
         grounded = 1;
     }
     this->run->SetGrounded(grounded);
@@ -334,10 +334,10 @@ void clEnemyThink::Update() {
     }
     this->run->UpdateSmoothing();
     physics = this->run.p;
-    physics->AddPush(this->steering->GetPush());
-    SteerMgr *steering = this->steering.p;
-    steering->SetHold(this->run->IsColliding());
-    this->steering->Update();
+    physics->AddPush(this->posture->GetPush());
+    HitPostureMgr *posture = this->posture.p;
+    posture->SetHold(this->run->IsColliding());
+    this->posture->Update();
     this->drive->Update();
     if (this->drive->ShouldSpin()) {
         this->run->StartSpin();
@@ -349,7 +349,7 @@ void clEnemyThink::Update() {
     KCMatrix *world = &mat;
     const float *baseRow = world->m[0];
     {
-        KCMatrix *rhs = (KCMatrix *)this->steering->GetRotMatrix();
+        KCMatrix *rhs = (KCMatrix *)this->posture->GetRotMatrix();
         const float *row = world->m[0];
         world->multiply<const float *&>(*rhs, row);
     }
@@ -360,7 +360,7 @@ void clEnemyThink::Update() {
     this->position.y = pos->y;
     this->position.z = pos->z;
     mat.setTranslation(this->position);
-    world->multiply<const float *&>(*(KCMatrix *)this->steering->GetTransMatrix(), baseRow);
+    world->multiply<const float *&>(*(KCMatrix *)this->posture->GetTransMatrix(), baseRow);
     KCMatrix scaled;
     for (int i = 0; i < 3; ++i) {
         scaled.m[i][i] = 1.2f;
@@ -592,7 +592,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         ItemDegu(this)->Cancel();
         break;
     }
-    steering->ApplyItemHit(item, itemObj);
+    posture->ApplyItemHit(item, itemObj);
     drive->QueueItemReaction(item);
     audio.p->PlaySEByItemId(item);
     return 1;
@@ -644,7 +644,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     position.y += dy;
     position.z += dz;
     if (((status->mask & ITEMFX_INVINCIBLE) != 0)) {
-        steering->ForcePosture(2);
+        posture->ForcePosture(2);
     }
     return 1;
 }
@@ -788,7 +788,7 @@ void clEnemyThink::UpdateItemEffects() {
             this->run->SetItemBoost(1);
             break;
         case EFFECT_SPECIAL_COIN:
-            this->steering->ClearItem();
+            this->posture->ClearItem();
             this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_SPECIAL_COIN_M);
             this->tornado.p->SetPrimaryItemVisual(ITEM_SPECIAL_COIN_M, 1);

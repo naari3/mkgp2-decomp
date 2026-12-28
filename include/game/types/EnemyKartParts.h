@@ -13,7 +13,7 @@
 #include "game/types/TornadoEffect.h"
 #include "game/types/KartAudioChannel.h"
 #include "game/types/CollisionObject.h"
-#include "game/types/SteerMgr.h"
+#include "game/types/HitPostureMgr.h"
 #include "game/types/clEnemyRunInterface.h"
 
 /* The kart's waypoint behaviour (types/DriveBehavior.h, needs the MSL C++

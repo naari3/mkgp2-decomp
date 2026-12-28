@@ -23,7 +23,7 @@ public:
 };
 
 /* EnemyItemTable::GetPosture: the hit posture an item puts a computer kart
- * in, the index of SteerMgr::actions (clEnemyHitPosture.cpp creates
+ * in, the index of HitPostureMgr::actions (clEnemyHitPosture.cpp creates
  * clEnemyHitNormal .. clEnemyHitJump in this order). */
 enum EnemyPosture {
     POSTURE_NORMAL = 0,

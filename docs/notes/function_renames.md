@@ -5111,3 +5111,13 @@ restoreItem/restoreTimer are now pendingItem/pendingTimer.
 | Address | Old | New |
 |---|---|---|
 | 0x801E6C10 | SetItemRestore__12clEnemyThinkFi | SetPendingItem__12clEnemyThinkFi |
+
+## SteerMgr is HitPostureMgr (lane 3)
+
+The class has no RTTI name; it does not steer. It owns one of each
+clEnemyHit* posture and plays the one an item hit asks for (ApplyItemHit,
+ForcePosture). Header include/game/types/HitPostureMgr.h; clEnemyThink's
+member steering is now posture. All 15 symbols change only in the class
+part: `__8SteerMgr` -> `__13HitPostureMgr`, and
+`__dt__16AIOwn<8SteerMgr>Fv` -> `__dt__22AIOwn<13HitPostureMgr>Fv`
+(0x801DEF94..0x801DF5xx, clEnemyHitPosture.cpp).

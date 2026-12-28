@@ -22,7 +22,7 @@
 #include "game/types/ItemObject.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
-#include "game/types/SteerMgr.h"
+#include "game/types/HitPostureMgr.h"
 #include "game/types/DriveBehavior.h"
 #include "game/DegToRad.h"
 
@@ -453,7 +453,7 @@ void clEnemyHitJump::Update() {
     trans.SetTrans(0.0f, Scaled(s, 5.0f), 0.0f);
 }
 
-SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
+HitPostureMgr::HitPostureMgr(KartDriver *kart, TornadoEffect *effect) {
     int i;
     EnemyItemTable::Get();
     this->kart = kart;
@@ -500,9 +500,9 @@ SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
     push[2] = 0.0f;
 }
 
-SteerMgr::~SteerMgr() { EnemyItemTable::Release(); }
+HitPostureMgr::~HitPostureMgr() { EnemyItemTable::Release(); }
 
-void SteerMgr::Update() {
+void HitPostureMgr::Update() {
     clEnemyHitPostureInterface *a;
     rot.Identity();
     trans.Identity();
@@ -543,20 +543,20 @@ void SteerMgr::Update() {
     push[2] = 0.0f;
 }
 
-Mtx44f *SteerMgr::GetRotMatrix() { return &rot; }
+Mtx44f *HitPostureMgr::GetRotMatrix() { return &rot; }
 
-Mtx44f *SteerMgr::GetTransMatrix() { return &trans; }
+Mtx44f *HitPostureMgr::GetTransMatrix() { return &trans; }
 
-int SteerMgr::GetState() { return state; }
+int HitPostureMgr::GetState() { return state; }
 
-unsigned char SteerMgr::IsBlocking() const {
+unsigned char HitPostureMgr::IsBlocking() const {
     if (cur) {
         return cur->IsBlocking();
     }
     return 0;
 }
 
-unsigned char SteerMgr::IsDone() const {
+unsigned char HitPostureMgr::IsDone() const {
     clEnemyHitPostureInterface *a = cur;
     if (a) {
         return a->IsDone();
@@ -564,11 +564,11 @@ unsigned char SteerMgr::IsDone() const {
     return 0;
 }
 
-float SteerMgr::GetScale() { return scale; }
+float HitPostureMgr::GetScale() { return scale; }
 
-float *SteerMgr::GetPush() { return push; }
+float *HitPostureMgr::GetPush() { return push; }
 
-static inline void ForceAction(SteerMgr *self, int state) {
+static inline void ForceAction(HitPostureMgr *self, int state) {
     ItemEffectBus *bus;
     int t;
     if (self->item == 0) {
@@ -585,14 +585,14 @@ static inline void ForceAction(SteerMgr *self, int state) {
     }
 }
 
-void SteerMgr::ForcePosture(int state) {
+void HitPostureMgr::ForcePosture(int state) {
     if (state <= POSTURE_NORMAL || state >= POSTURE_COUNT || state == POSTURE_AIR) {
         return;
     }
     ForceAction(this, state);
 }
 
-void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
+void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
     ItemEffectBus *bus;
     EnemyItemTable *tbl;
     int st;
@@ -645,9 +645,9 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
     }
 }
 
-void SteerMgr::SetHold(int hold) { this->hold = hold; }
+void HitPostureMgr::SetHold(int hold) { this->hold = hold; }
 
-void SteerMgr::ClearItem() {
+void HitPostureMgr::ClearItem() {
     ItemEffectBus *bus = kart->itemBus;
     bus->ApplyItemEventClear(item);
     effect->ClearItemVisual(item);

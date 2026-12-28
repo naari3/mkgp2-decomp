@@ -15,7 +15,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 struct PathManager;
 class clEnemyItemInterface;
 class clEnemyRunInterface;
-class SteerMgr;
+class HitPostureMgr;
 struct KartAudioChannel;
 struct CollisionObject;
 struct TornadoEffect;
@@ -59,7 +59,7 @@ public:
     AIOwn<CollisionObject> body;                  /* 0x1C */
     AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
-    AIOwn<SteerMgr> steering;           /* 0x28 */
+    AIOwn<HitPostureMgr> posture;           /* 0x28 */
     AIOwn<DriveBehavior> drive;            /* 0x2C */
     Vec3c position;                  /* 0x30 */
     Vec3c previous;                  /* 0x3C */
