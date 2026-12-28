@@ -185,15 +185,16 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     }
 }
 
-/* HighBeamItem_UpdateBeam (0x800FBD88): places the high beam's light
- * (ITEM_HIGH_BEAM_HIT). It hits drivers in two growing radii around the beam matrix,
- * then four effects are laid out along the beam's reach: the flash at the
- * centre, a wall splash where a wall cuts the reach short, and two ground
- * shockwave rings, each tilted to the ground and faded with the distance. */
 static inline float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
+/* HighBeamItem_UpdateBeam: places the high beam's light
+ * (ITEM_HIGH_BEAM_HIT). It hits drivers in two growing radii around the beam
+ * matrix, then four effects are laid out along the beam's reach: the flash
+ * at the centre, a wall splash where a wall cuts the reach short, and two
+ * ground shockwave rings, each tilted to the ground and faded with the
+ * distance. */
 void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];

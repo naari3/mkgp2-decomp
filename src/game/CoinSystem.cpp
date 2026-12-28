@@ -67,10 +67,6 @@ int g_coinsCollectedBySlot[4];
 #include "game/unused_zero.h"
 
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
-/* CoinSystem_Init (0x8013A778): C++ with compiler-emitted exception data
- * (-Cpp_exceptions on). The three clNormal3D models are `new`ed, so the
- * extab carries the operator delete cleanups.
- */
 /* TU-local observed ownership and coin-row layouts. */
 struct clRankLog;
 class clRankLog;
@@ -79,6 +75,9 @@ static void ReturnToRow(Coin *coin);
 static void StartCollect(Coin *coin);
 void CoinSystem_UpdateAll();
 
+/* CoinSystem_Init: sets up the course coins. The three clNormal3D models
+ * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
+ * delete cleanups. */
 extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
 {
     int i;

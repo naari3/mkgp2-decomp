@@ -25,11 +25,6 @@
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
 
-/* BombItem_TickActive (0x800F6F54): held and flying states of the bomb
- * item. Sub-state 1 holds it in the character's hand until it is thrown,
- * sub-state 2 flies it forward with homing, bounces it off walls and
- * leaves the flying state on a kart hit, a landing or a timeout. */
-
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 struct SpriteSlot;
@@ -106,6 +101,10 @@ void BombItem_Update(ItemObject *item) {
     ItemObject_TickTimers(work->timers);
 }
 
+/* BombItem_TickActive: held and flying states of the bomb item. Sub-state 1
+ * holds it in the character's hand until it is thrown, sub-state 2 flies it
+ * forward with homing, bounces it off walls and leaves the flying state on a
+ * kart hit, a landing or a timeout. */
 void BombItem_TickActive(ItemObject *self, BombWork *w) {
     int hit;
     int landed;

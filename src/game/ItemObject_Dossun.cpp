@@ -11,12 +11,6 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 
-/* Dossun_State2_Drop (0x800ED010): drop state of the Dossun (Thwomp)
- * item. Sub-state 0 finds the ground under the item, sub-state 1 waits
- * until the item has fallen to it, sub-state 2 arms the landing timer and
- * fades the item out once it runs down. The kind (0xCB) picks the spin and
- * the drift of the falling item. */
-
 #include "game/ItemFinish.h"
 #include "game/Item.h"
 #include "game/SoundMgr_SE.h"
@@ -30,13 +24,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-
-/* Dossun_State1And2_HeldOrFly (0x800ED3C0): held / flying states of the
- * Dossun (Thwomp) item. Sub-state 1 holds it in the kart's hand until it
- * is thrown, sub-state 2 flies it forward along the ground, and sub-state
- * 3 is the stomp: it slams down, bounces back up and repeats until its
- * hit registry entry is gone. A kart hit while airborne kicks the item
- * back into the drop state. */
 
 struct Vec;
 
@@ -106,6 +93,12 @@ static inline float Dossun_ClampPitch(float p) {
     return p;
 }
 
+/* Dossun_State1And2_HeldOrFly: held / flying states of the Dossun (Thwomp)
+ * item. Sub-state 1 holds it in the kart's hand until it is thrown,
+ * sub-state 2 flies it forward along the ground, and sub-state 3 is the
+ * stomp: it slams down, bounces back up and repeats until its hit registry
+ * entry is gone. A kart hit while airborne kicks the item back into the drop
+ * state. */
 void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     Vec n;
     Vec p;
@@ -343,6 +336,11 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
     }
 }
 
+/* Dossun_State2_Drop: drop state of the Dossun (Thwomp) item. Sub-state 0
+ * finds the ground under the item, sub-state 1 waits until the item has
+ * fallen to it, sub-state 2 arms the landing timer and fades the item out
+ * once it runs down. The kind (0xCB) picks the spin and the drift of the
+ * falling item. */
 void Dossun_State2_Drop(ItemObject *self, DossunWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

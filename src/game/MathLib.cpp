@@ -109,11 +109,6 @@ static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
     *pitch = atan2(ny, h);
 }
 
-/* Mtx44_Inverse_GaussJordan (0x800D4B0C): 4x4 matrix inverse by
- * Gauss-Jordan elimination with partial pivoting (same algorithm as the
- * SDK's C_MTX44Inverse, but dst-first and without a return value). Leaves
- * dst partially reduced if src is singular. */
-
 #define SWAPF(a, b) \
     {               \
         float t = a; \
@@ -407,6 +402,10 @@ void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]) {
     Mtx44_Scale_PerAxis(dst, src, s, s, s);
 }
 
+/* Mtx44_Inverse_GaussJordan: 4x4 matrix inverse by Gauss-Jordan elimination
+ * with partial pivoting (same algorithm as the SDK's C_MTX44Inverse, but
+ * dst-first and without a return value). Leaves dst partially reduced if src
+ * is singular. */
 void Mtx44_Inverse_GaussJordan(Mtx44 inv, Mtx44 src) {
     Mtx44 gjm;
     int i;
