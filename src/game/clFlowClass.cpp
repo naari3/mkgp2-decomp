@@ -475,6 +475,11 @@ void clFlowClass::Draw() {
 /* ---- clFlowClass::TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/FlowScene.h"
 extern "C" {
+/* Counts the time left down; a press (clMenuInput::held) or the time
+ * running out picks the class under the cursor (g_ccClass). A solo game
+ * then sets g_gameMode from the mode and goes on to the character select;
+ * versus waits for the other cabinets (STATE_VS_DECIDED). Returns the next
+ * flow once picked, else -1. */
 int clFlowClass::TickConfirm() {
     AnimIds selected = { { 13, 3, 8 } };
     AnimIds normal = { { 10, 0, 5 } };
