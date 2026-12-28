@@ -214,7 +214,7 @@ clFlowChara::clFlowChara() {
 
     SpriteSystem_EnsureInit();
     SetSyncTarget(FLOW_CHARA);
-    SetCourseParams(7, 0, 0, 0);
+    SetCourseParams(CUP_YI, 0, 0, 0);
     PreloadResource(RES_CHARA_NAME);
     PreloadResource(0x169b);
     PreloadResource(0x16ac);
