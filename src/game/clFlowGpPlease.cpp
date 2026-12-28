@@ -126,13 +126,11 @@ int clFlowGpPlease::Update() {
     return Poll();
 }
 
-static inline void DrawNodes(GpNodeList::iterator it, GpNodeList::iterator end) {
-    for (; it != end; ++it) {
+void clFlowGpPlease::Draw() {
+    GpNodeList::iterator end = list.end();
+    for (GpNodeList::iterator it = list.begin(); it != end; ++it) {
         (*it)->Render();
     }
-}
-void clFlowGpPlease::Draw() {
-    DrawNodes(list.begin(), list.end());
 }
 
 /* After 300 frames (180 with a press) fades the panel out over 30 frames,
