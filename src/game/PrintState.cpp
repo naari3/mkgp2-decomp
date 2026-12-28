@@ -1,6 +1,6 @@
 /*
  * PrintState, the card printer's cleaning job, 0x8008F074..0x8008F5D4: the
- * state handlers and error overlay, the state-call thunk, the destructor,
+ * state handlers and cleaning screen, the state-call thunk, the destructor,
  * the cleaning start and the constructor, in source order.
  * Was five units (CardPrinterChecker_States.c,
  * CardTaskPrintJob_IsRunning_Thunk.cpp, CardTaskPrintJob_IsSuccess.c,
@@ -56,7 +56,9 @@ bool PrintState::Step()
     return PMF_CALL(this, this->state)();
 }
 
-void PrintState::DrawErrorOverlay()
+/* The screen of the reader cleaning at boot: the reader's three status
+ * bytes, "CLEANING START" and the text of the stage. */
+void PrintState::DrawCleaningScreen()
 {
     unsigned char s3;
     unsigned char s2;
@@ -161,9 +163,9 @@ inline bool PrintState::Fail()
     return true;
 }
 
-/* The overlay title. A plain function defined first (global, so the linker drops its copy): it is generated
+/* The cleaning screen's title. A plain function defined first (global, so the linker drops its copy): it is generated
  * (title string, 28.0 and the int-to-float constant pooled) before the
- * state handlers, then inlined into DrawErrorOverlay. */
+ * state handlers, then inlined into DrawCleaningScreen. */
 void DrawTitle(void)
 {
     TexMgr_DrawText_Format_Variant3(1, 236 - (isEnglishVersion() == 1 ? 40 : 0), 28.0f, "CLEANING START");

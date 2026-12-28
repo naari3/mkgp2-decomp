@@ -8,8 +8,8 @@
  * nsWakeup's clCardPrinterChecker owns one through
  * std::auto_ptr<PrintState>.
  *
- * Members, from their uses: `stage` picks the overlay's text in
- * DrawErrorOverlay (CleaningStage); `errorCode` is the
+ * Members, from their uses: `stage` picks the text of the cleaning screen
+ * (DrawCleaningScreen, CleaningStage); `errorCode` is the
  * Sci2Card status code of a failed job and 0 after a good one (IsSuccess).
  * The method names are guesses that follow the names the functions had as C
  * functions (Step was IsRunning, the opposite of what it returns). The
@@ -44,7 +44,7 @@ public:
     bool StateCardEjectWait();
     bool StateCleaningWait();
     bool StateCardResetWait();
-    void DrawErrorOverlay();
+    void DrawCleaningScreen();
     bool Step();
     unsigned char IsSuccess();
     void StartCleaning();
