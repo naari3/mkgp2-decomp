@@ -56,7 +56,7 @@ namespace nsFlowBtPlease {
 class clPlayerPlate : public nsMenuUtil::clMenuNode {
 public:
     clPlayerPlate(int frames, float fromX, float toX, float panelY,
-                  int position, int screen, int character, unsigned char variant,
+                  int position, int screen, int character, unsigned char specialKart,
                   int unused, const char *name, int number, const char *detail, int label,
                   clCamera *scene_, LObjList *lights_);
     virtual void Update();
@@ -136,7 +136,9 @@ static inline int RankingNameOffset(void) {
     return -6;
 }
 
-enum RankingDriverMode { RankingDriverNormal, RankingDriverAlternate = 2 };
+/* KartDriver's model set: 0 cart_*.dat, 1 gold_*.dat, 2 sp_cart_*.dat (the
+ * special kart, without the mid and low models). */
+enum PlateKartModel { PlateKartNormal, PlateKartSpecial = 2 };
 
 static inline void SetTrack(FadeTrack *t, float from, float to, float speed) { t->SetAll(from, to, speed, 0.0f, from); }
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
@@ -242,13 +244,13 @@ inline void nsFlowBtPlease::clPlayerPlate::Update() {
 }
 
 nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX, float panelY,
-        int position, int screen, int character, unsigned char variant, int unused,
+        int position, int screen, int character, unsigned char specialKart, int unused,
         const char *name, int number, const char *detail, int label, clCamera *scene_, LObjList *lights_)
     : nsMenuUtil::clMenuNode(0, frames),
       placement(&rankingPlacements[position]),
       back(new Sprite(0x1E1, 1, 0)), front(new Sprite(0x1E0, 1, 0)),
       mark(new Sprite(0xCA, 1, 0)),
-      driver(new KartDriver(6, character, matrix, 0, 0, variant == 1 ? RankingDriverAlternate : RankingDriverNormal)),
+      driver(new KartDriver(6, character, matrix, 0, 0, specialKart == 1 ? PlateKartSpecial : PlateKartNormal)),
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     alternate = 0;
     labelVariant = 0;
