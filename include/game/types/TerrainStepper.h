@@ -6,9 +6,8 @@
 
 /* Walks a position across the collision grid (Terrain_RaycastWall):
  * two samples, the current one at index. A wall hit leaves the wall's
- * normal and the hit point in normal / pos (Terrain_WallSegmentTest). */
+ * normal and the hit point in normal / pos (WallSegmentTest). */
 typedef struct TerrainStepper TerrainStepper;
-extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *, float, float, float);
 struct TerrainStepper {
     TerrainSample samples[2];
     Vec normal;
@@ -27,7 +26,7 @@ struct TerrainStepper {
             samples[i].cell = 0;
             samples[i].triangle = 0;
         }
-        samples[index].onTriangle = Terrain_FindTriangleAtPosition(this, x, y, z);
+        samples[index].onTriangle = FindTriangleAtPosition(x, y, z);
     }
 
     void Advance(float x, float y, float z)
@@ -37,10 +36,16 @@ struct TerrainStepper {
         samples[index].x = x;
         samples[index].y = y;
         samples[index].z = z;
-        samples[index].onTriangle = Terrain_FindTriangleAtPosition(this, x, y, z);
+        samples[index].onTriangle = FindTriangleAtPosition(x, y, z);
     }
 
     ~TerrainStepper();
+    unsigned char FindTriangleAtPosition(float x, float y, float z);
+    unsigned char SegmentIntersection2D(float ax, float az, float bx, float bz, float cx, float cz, float dx,
+                                        float dz, float *out);
+    unsigned char WallSegmentTest(struct TerrainCell *list, struct TerrainSegment *seg);
+    unsigned char StepAndResolve();
+    unsigned char WallEdgeTest();
 };
 
 #endif /* GAME_TYPES_TERRAINSTEPPER_H */

@@ -23,11 +23,6 @@ struct clPlaneHitManager;
 extern "C" {
 #include "game/clPlaneHitManager.h"
 
-unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float ax, float az, float bx, float bz, float cx,
-                                         float cz, float dx, float dz, float *out);
-unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, TerrainSegment *seg);
-unsigned char Terrain_StepAndResolve(TerrainStepper *stepper);
-unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper);
 
 /* The course's collision data. An aggregate initialised with zeros, which
  * is why it lies in .sdata (0x806CED58) and not in .sbss. */
@@ -62,9 +57,9 @@ static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z
 
 /* The edge cursor advances through the triangle's object representation.
  * The starting edge and its successor use the same vertex array. */
-extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
+unsigned char TerrainStepper::WallEdgeTest()
 {
-    int other = (stepper->index + 1) & 1;
+    int other = (index + 1) & 1;
     TerrainSegment seg = { 0.0f, 0.0f, 0.0f, 0.0f };
     int e;
     unsigned int edges;
@@ -74,12 +69,12 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
     TerrainSample *sample;
     unsigned char hit;
 
-    seg.ax = stepper->samples[other].x;
-    seg.az = stepper->samples[other].z;
-    seg.bx = stepper->samples[stepper->index].x;
-    seg.bz = stepper->samples[stepper->index].z;
+    seg.ax = samples[other].x;
+    seg.az = samples[other].z;
+    seg.bx = samples[index].x;
+    seg.bz = samples[index].z;
     for (k = 0; k < 2; k++) {
-        sample = &stepper->samples[(1 + k + stepper->index) & 1];
+        sample = &samples[(1 + k + index) & 1];
         tri = sample->triangle;
         if (tri == 0) {
             hit = 0;
@@ -95,22 +90,22 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                         const TerrainVertex *current =
                             (const TerrainVertex *)(vertexCursor + offsetof(TerrainTri, verts));
 
-                        if (Math_SegmentIntersection2D(stepper, seg.ax, seg.az, seg.bx, seg.bz, current->x,
+                        if (SegmentIntersection2D(seg.ax, seg.az, seg.bx, seg.bz, current->x,
                                                        current->z, tri->verts[next].x, tri->verts[next].z,
-                                                       &stepper->pos.x) == 1) {
+                                                       &pos.x) == 1) {
                             float len;
                             float inv;
 
-                            stepper->normal.x = -(tri->verts[next].z - tri->verts[e].z);
-                            stepper->normal.y = 0.0f;
-                            stepper->normal.z = tri->verts[next].x - tri->verts[e].x;
-                            len = MathInline_sqrtf(stepper->normal.x * stepper->normal.x +
-                                                   stepper->normal.y * stepper->normal.y +
-                                                   stepper->normal.z * stepper->normal.z);
+                            normal.x = -(tri->verts[next].z - tri->verts[e].z);
+                            normal.y = 0.0f;
+                            normal.z = tri->verts[next].x - tri->verts[e].x;
+                            len = MathInline_sqrtf(normal.x * normal.x +
+                                                   normal.y * normal.y +
+                                                   normal.z * normal.z);
                             inv = 1.0f / len;
-                            stepper->normal.x *= inv;
-                            stepper->normal.y *= inv;
-                            stepper->normal.z *= inv;
+                            normal.x *= inv;
+                            normal.y *= inv;
+                            normal.z *= inv;
                             hit = 1;
                             goto tested;
                         }
@@ -123,7 +118,7 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
         if (hit == 1) {
             return 1;
         }
-        if (Terrain_WallSegmentTest(stepper, sample->cell, &seg) == 1) {
+        if (WallSegmentTest(sample->cell, &seg) == 1) {
             return 1;
         }
     }
@@ -131,11 +126,11 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
 }
 
 /* Two-sample position stepping against the course terrain. */
-extern "C" unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
+unsigned char TerrainStepper::StepAndResolve()
 {
-    int prev = (stepper->index + 1) & 1;
-    TerrainSample *from = &stepper->samples[prev];
-    TerrainSample *to = &stepper->samples[stepper->index];
+    int prev = (index + 1) & 1;
+    TerrainSample *from = &samples[prev];
+    TerrainSample *to = &samples[index];
     float dx = from->x - to->x;
     float dz = from->z - to->z;
     float lenSq = dx * dx + dz * dz;
@@ -143,37 +138,37 @@ extern "C" unsigned char Terrain_StepAndResolve(TerrainStepper *stepper)
     unsigned char hit;
 
     if (lenSq <= 0.0f) {
-        stepper->pos.x = 0.0f;
-        stepper->pos.z = 0.0f;
-        stepper->delta[0] = 0.0f;
-        stepper->delta[1] = 0.0f;
-        stepper->delta[2] = 0.0f;
+        pos.x = 0.0f;
+        pos.z = 0.0f;
+        delta[0] = 0.0f;
+        delta[1] = 0.0f;
+        delta[2] = 0.0f;
         return 0;
     }
     inv = 1.0f / MathInline_sqrtf(lenSq);
     dx *= inv;
     dz *= inv;
-    stepper->pos.x += 2.0f * dx;
-    stepper->pos.z += 2.0f * dz;
-    stepper->delta[0] = stepper->pos.x - stepper->samples[stepper->index].x;
-    stepper->delta[1] = 0.0f;
-    stepper->delta[2] = stepper->pos.z - stepper->samples[stepper->index].z;
-    stepper->samples[stepper->index].x = stepper->pos.x;
-    stepper->samples[stepper->index].z = stepper->pos.z;
-    hit = Terrain_FindTriangleAtPosition(stepper, stepper->samples[stepper->index].x,
-                                         stepper->samples[stepper->index].y, stepper->samples[stepper->index].z);
+    pos.x += 2.0f * dx;
+    pos.z += 2.0f * dz;
+    delta[0] = pos.x - samples[index].x;
+    delta[1] = 0.0f;
+    delta[2] = pos.z - samples[index].z;
+    samples[index].x = pos.x;
+    samples[index].z = pos.z;
+    hit = FindTriangleAtPosition(samples[index].x,
+                                         samples[index].y, samples[index].z);
     if (!hit) {
-        stepper->samples[stepper->index].x = from->x;
-        stepper->samples[stepper->index].y = stepper->samples[prev].y;
-        stepper->samples[stepper->index].z = from->z;
-        stepper->delta[0] = 0.0f;
-        stepper->delta[1] = 0.0f;
-        stepper->delta[2] = 0.0f;
-        hit = Terrain_FindTriangleAtPosition(stepper, stepper->samples[stepper->index].x,
-                                             stepper->samples[stepper->index].y,
-                                             stepper->samples[stepper->index].z);
+        samples[index].x = from->x;
+        samples[index].y = samples[prev].y;
+        samples[index].z = from->z;
+        delta[0] = 0.0f;
+        delta[1] = 0.0f;
+        delta[2] = 0.0f;
+        hit = FindTriangleAtPosition(samples[index].x,
+                                             samples[index].y,
+                                             samples[index].z);
     }
-    stepper->samples[stepper->index].onTriangle = hit;
+    samples[index].onTriangle = hit;
     return hit;
 }
 
@@ -183,7 +178,7 @@ extern "C" void Collision_SetGlobalData(void *grid, int arg) { /* arg: every cal
 }
 
 /* Wall list vs. XZ segment test. */
-extern "C" unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, TerrainSegment *seg)
+unsigned char TerrainStepper::WallSegmentTest(TerrainCell *list, TerrainSegment *seg)
 {
     float loZ;
     float loX;
@@ -215,20 +210,20 @@ extern "C" unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCel
         TerrainWall *wall = &list->walls[i];
 
         if (loZ <= wall->maxZ && hiZ >= wall->minZ && loX <= wall->maxX && hiX >= wall->minX) {
-            if (Math_SegmentIntersection2D(hit, seg->ax, seg->az, seg->bx, seg->bz, wall->x0, wall->z0,
-                                           wall->x1, wall->z1, &hit->pos.x) == 1) {
+            if (SegmentIntersection2D(seg->ax, seg->az, seg->bx, seg->bz, wall->x0, wall->z0,
+                                           wall->x1, wall->z1, &pos.x) == 1) {
                 float len;
                 float inv;
 
-                hit->normal.x = -(wall->z1 - wall->z0);
-                hit->normal.y = 0.0f;
-                hit->normal.z = wall->x1 - wall->x0;
-                len = MathInline_sqrtf(hit->normal.x * hit->normal.x + hit->normal.y * hit->normal.y +
-                                       hit->normal.z * hit->normal.z);
+                normal.x = -(wall->z1 - wall->z0);
+                normal.y = 0.0f;
+                normal.z = wall->x1 - wall->x0;
+                len = MathInline_sqrtf(normal.x * normal.x + normal.y * normal.y +
+                                       normal.z * normal.z);
                 inv = 1.0f / len;
-                hit->normal.x *= inv;
-                hit->normal.y *= inv;
-                hit->normal.z *= inv;
+                normal.x *= inv;
+                normal.y *= inv;
+                normal.z *= inv;
                 return 1;
             }
         }
@@ -237,8 +232,8 @@ extern "C" unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCel
 }
 
 /* 2D (XZ) segment intersection. */
-extern "C" unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float ax, float az, float bx, float bz, float cx, float cz, float dx,
-                               float dz, float *out)
+unsigned char TerrainStepper::SegmentIntersection2D(float ax, float az, float bx, float bz, float cx, float cz,
+                                                    float dx, float dz, float *out)
 {
     float abx = bx - ax;
     float abz = bz - az;
@@ -277,7 +272,7 @@ extern "C" unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float 
 
 /* The triangle of the grid under a position. The three-edge countdown loop
  * keeps the original's zero reload and floating-point temporaries. */
-extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, float y, float z)
+unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
 {
     int col = (x + g_collisionData.grid->offsetX) / g_collisionData.grid->cellWidth;
     int row = (z + g_collisionData.grid->offsetZ) / g_collisionData.grid->cellDepth;
@@ -286,12 +281,12 @@ extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper,
     int count;
     int i;
 
-    stepper->samples[stepper->index].cell = 0;
-    stepper->samples[stepper->index].triangle = 0;
+    samples[index].cell = 0;
+    samples[index].triangle = 0;
     if (col < 0 || row < 0 || col >= g_collisionData.grid->width || row >= g_collisionData.grid->height) {
         return 0;
     }
-    stepper->samples[stepper->index].cell = &g_collisionData.grid->cells[row * g_collisionData.grid->width + col];
+    samples[index].cell = &g_collisionData.grid->cells[row * g_collisionData.grid->width + col];
     triangles = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].tris;
     count = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].triCount;
     for (i = 0; i < count; i++) {
@@ -307,16 +302,16 @@ extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper,
                 {
                     float h = inv * (tri->plane[3] + (tri->plane[2] * z + (tri->plane[0] * x + b * y)));
 
-                    stepper->samples[stepper->index].x = x;
-                    stepper->samples[stepper->index].y = y - h;
+                    samples[index].x = x;
+                    samples[index].y = y - h;
                 }
-                stepper->samples[stepper->index].z = z;
-                stepper->samples[stepper->index].triangle = tri;
+                samples[index].z = z;
+                samples[index].triangle = tri;
                 return 1;
             }
         }
     }
-    stepper->samples[stepper->index].triangle = 0;
+    samples[index].triangle = 0;
     return 0;
 }
 
@@ -353,10 +348,10 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec *from, const Vec *to, Vec
         if (st.samples[st.index].onTriangle == 1) {
             return 0;
         }
-        if (!Terrain_WallEdgeTest(&st)) {
+        if (!st.WallEdgeTest()) {
             return 0;
         }
-        if (!Terrain_StepAndResolve(&st)) {
+        if (!st.StepAndResolve()) {
             return 0;
         }
         *outPos = st.pos;

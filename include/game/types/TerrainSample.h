@@ -3,7 +3,7 @@
 
 #include "game/types/TerrainCell.h"
 
-/* A position on the collision grid and what Terrain_FindTriangleAtPosition
+/* A position on the collision grid and what TerrainStepper::FindTriangleAtPosition
  * found there. */
 typedef struct TerrainSample {
     TerrainCell *cell;
