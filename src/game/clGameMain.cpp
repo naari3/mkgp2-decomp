@@ -88,7 +88,7 @@ public:
         HSD_FObjForceLinearInterp(1);
         DrawManager_GetOrCreate();
         PlayStats_AccumulateCcClassPlay();
-        PlayStats_AccumulatePlayTime(0);
+        PlayStats_CountCardPlay(0);
         Backup_PublishShadowCopy_Inline();
         ZoneTable_Create();
         g_tamagoPickCursor = 0;

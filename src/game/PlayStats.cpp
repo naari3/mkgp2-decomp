@@ -22,7 +22,7 @@
 
 PlayStats g_playStats;
 unsigned char g_playStatsEnabled = 1;
-int g_playStatsFinishRank = -1;
+int g_playStatsPlayKind = -1; /* the play the session counts per character: 0 card bought, 1 no card, -1 none yet */
 void *g_playStatsClock; /* daily clock */
 unsigned char g_playSessionActive; /* session active */
 unsigned char g_allCups3rdCounted0;
@@ -34,7 +34,7 @@ unsigned char g_allCupsFinalCounted2;
 int g_playStatsSinglePlayJoins;
 int g_playSessionStartSeconds; /* session start seconds */
 
-void PlayStats_AccumulateFinishByRank();
+void PlayStats_CountCharacterPlay();
 
 void PlayStats_LoadOrInitForBoot() {
     g_playStats = g_backupData.stats;
@@ -66,6 +66,8 @@ void PlayStats_PublishCoinCreditShadow() {
     Backup_PublishShadowCopy_Inline();
 }
 
+/* A play starts (credit, figure flow): note the clock and reset the per-play
+ * flags. */
 int PlayStats_BeginPlaySession() {
     if (g_playSessionActive == 1) {
         return 0;
@@ -73,7 +75,7 @@ int PlayStats_BeginPlaySession() {
     g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
     g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 1;
-    g_playStatsFinishRank = -1;
+    g_playStatsPlayKind = -1;
     g_allCups3rdCounted0 = 0;
     g_allCupsFinalCounted0 = 0;
     g_allCups3rdCounted1 = 0;
@@ -83,13 +85,15 @@ int PlayStats_BeginPlaySession() {
     return 1;
 }
 
+/* Game over: count the character play and add the session's seconds to the
+ * play time (and to the GP time in GP). */
 int PlayStats_EndPlaySession() {
     int delta;
 
     if (g_playSessionActive == 0) {
         return 0;
     }
-    PlayStats_AccumulateFinishByRank();
+    PlayStats_CountCharacterPlay();
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;
     if (g_gameMode == GAMEMODE_GP) {
@@ -102,6 +106,8 @@ int PlayStats_EndPlaySession() {
     return 1;
 }
 
+/* After a race result: add the seconds since the last call and restart the
+ * session clock from now. */
 int PlayStats_TickActiveSessionSeconds() {
     int delta;
 
@@ -156,7 +162,7 @@ void PlayStats_IncCardBuy() {
         return;
     }
     PlayStats_Count(&g_playStats.cardBuys);
-    g_playStatsFinishRank = 0;
+    g_playStatsPlayKind = 0;
 }
 
 void PlayStats_IncCardOut() {
@@ -219,6 +225,8 @@ void PlayStats_OnMissionResult_Stub() {
     }
 }
 
+/* Count the first time in a play that every cup of the class is cleared to
+ * round 3 (NO cup complete) or round 7 (SP cup complete), per cc class. */
 void PlayStats_IncAllCupsCleared3rdMilestone() {
     if (g_playStatsEnabled == 0) {
         return;
@@ -269,6 +277,8 @@ void PlayStats_OnAllItemsUnlocked_Stub() {
     }
 }
 
+/* In a linked versus (role above 1), count the race by the number of
+ * cabinets. */
 void PlayStats_IncVsPeerCount() {
     int peers;
 
@@ -296,6 +306,8 @@ static inline void PlayStats_Count6(unsigned int *counter) {
     }
 }
 
+/* This and the next two count a race of the current course (short/long,
+ * reverse) by cup: versus plays, time attack plays, time attack records. */
 void PlayStats_IncVsPlay() {
     int course;
 
@@ -374,48 +386,51 @@ extern "C" void PlayStats_IncTaBestRecord() {
     }
 }
 
-void PlayStats_AccumulateFinishByRank() {
-    int rank;
+/* Count the play for the chosen character by g_playStatsPlayKind (card
+ * bought or no card); a no-card play is also counted in nonCardPlays. */
+void PlayStats_CountCharacterPlay() {
+    int kind;
 
     if (g_playStatsEnabled == 0) {
         return;
     }
-    rank = g_playStatsFinishRank;
-    if (rank == -1) {
+    kind = g_playStatsPlayKind;
+    if (kind == -1) {
         return;
     }
-    if (rank == 1) {
+    if (kind == 1) {
         PlayStats_Count6(&g_playStats.nonCardPlays);
     }
     if (g_characterId == CHARA_MARIO) {
-        PlayStats_Count6(&g_playStats.charMario.plays[rank]);
+        PlayStats_Count6(&g_playStats.charMario.plays[kind]);
     } else if (g_characterId == CHARA_LUIGI) {
-        PlayStats_Count6(&g_playStats.charLuigi.plays[rank]);
+        PlayStats_Count6(&g_playStats.charLuigi.plays[kind]);
     } else if (g_characterId == CHARA_PEACH) {
-        PlayStats_Count6(&g_playStats.charPeach.plays[rank]);
+        PlayStats_Count6(&g_playStats.charPeach.plays[kind]);
     } else if (g_characterId == CHARA_BOWSER) {
-        PlayStats_Count6(&g_playStats.charBowser.plays[rank]);
+        PlayStats_Count6(&g_playStats.charBowser.plays[kind]);
     } else if (g_characterId == CHARA_TOAD) {
-        PlayStats_Count6(&g_playStats.charToad.plays[rank]);
+        PlayStats_Count6(&g_playStats.charToad.plays[kind]);
     } else if (g_characterId == CHARA_WARIO) {
-        PlayStats_Count6(&g_playStats.charWario.plays[rank]);
+        PlayStats_Count6(&g_playStats.charWario.plays[kind]);
     } else if (g_characterId == CHARA_DK) {
-        PlayStats_Count6(&g_playStats.charDk.plays[rank]);
+        PlayStats_Count6(&g_playStats.charDk.plays[kind]);
     } else if (g_characterId == CHARA_YOSHI) {
-        PlayStats_Count6(&g_playStats.charYoshi.plays[rank]);
+        PlayStats_Count6(&g_playStats.charYoshi.plays[kind]);
     } else if (g_characterId == CHARA_PACMAN) {
-        PlayStats_Count6(&g_playStats.charPacman.plays[rank]);
+        PlayStats_Count6(&g_playStats.charPacman.plays[kind]);
     } else if (g_characterId == CHARA_MSPACMAN) {
-        PlayStats_Count6(&g_playStats.charMsPacman.plays[rank]);
+        PlayStats_Count6(&g_playStats.charMsPacman.plays[kind]);
     } else if (g_characterId == CHARA_BLINKY) {
-        PlayStats_Count6(&g_playStats.charBlinky.plays[rank]);
+        PlayStats_Count6(&g_playStats.charBlinky.plays[kind]);
     } else if (g_characterId == CHARA_MAMETCH) {
-        PlayStats_Count6(&g_playStats.charMametch.plays[rank]);
+        PlayStats_Count6(&g_playStats.charMametch.plays[kind]);
     } else if (g_characterId == CHARA_WALUIGI) {
-        PlayStats_Count6(&g_playStats.charWaluigi.plays[rank]);
+        PlayStats_Count6(&g_playStats.charWaluigi.plays[kind]);
     }
 }
 
+/* Count the play by mode and cc class (MODE RATIO page). */
 void PlayStats_AccumulateCcClassPlay() {
     if (g_gameMode == GAMEMODE_GP) {
         if (g_playStatsEnabled == 0) {
@@ -451,12 +466,16 @@ void PlayStats_AccumulateCcClassPlay() {
     }
 }
 
-void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
+/* A race starts with a card (clGameMain) or a card is entered later
+ * (clRsCard, catchUp: also count the plays joined before it): count card plays
+ * in total and per mode. Without a card (or in region 2) only mark the play
+ * as a no-card play. */
+void PlayStats_CountCardPlay(unsigned char catchUp) {
     int n;
     int i;
 
     if ((int)g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
-        g_playStatsFinishRank = 1;
+        g_playStatsPlayKind = 1;
         return;
     }
     n = 1;

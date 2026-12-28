@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void PlayStats_AccumulatePlayTime(unsigned char catchUp);
+void PlayStats_CountCardPlay(unsigned char catchUp);
 int PlayStats_BeginPlaySession();
 void PlayStats_IncCardRewrite();
 void PlayStats_IncPlayCount();

@@ -6778,7 +6778,7 @@ lbl_806CEFF0	data_803FE480_data_806CEFF0
 lbl_806CEFF8	data_803FE480_data_806CEFF8
 lbl_806CF000	data_803FE480_data_806CF000
 lbl_806CF008	g_playStatsEnabled
-lbl_806CF00C	g_playStatsFinishRank
+lbl_806CF00C	g_playStatsPlayKind
 lbl_806CF018	g_kartSteerStep
 lbl_806CF01C	g_kartAnimFireballHitSpeed
 lbl_806CF020	g_kartAnimFireballHitBlendIn
