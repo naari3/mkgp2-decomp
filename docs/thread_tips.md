@@ -15534,5 +15534,8 @@ of the owner's header, then main.dol is compared. What came up on the way:
 - dolphin/mtx.h cannot come into every game header: units that read
   sysdolphin/baselib/debug.h first already have MSL's `__va_list`. So Quat
   (game/types/Quat.h) stays apart from the SDK's Quaternion.
+- MSL's own headers are not on the game units' include path; `include/libc/`
+  has the few calls they use (string.h, stdio.h, stdlib.h, and since 12-28
+  wchar.h: 16 bit characters are `unsigned short` there for C++ units).
 - One unit may need `volatile` or another width where the others do not. Then
   keep the unit's own line and say in the comment which statement needs it.
