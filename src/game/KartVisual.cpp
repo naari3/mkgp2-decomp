@@ -166,9 +166,7 @@ static inline void TE_ReapplyCompact(KartVisual *e, int item, int flag) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
             e->scaleMode = 2;
-            e->targetScale.x = 1.5f;
-            e->targetScale.y = 1.5f;
-            e->targetScale.z = 1.5f;
+            e->targetScale.Set(1.5f, 1.5f, 1.5f);
         }
         break;
     case ITEM_NURUNURU_KINOKO:
@@ -237,9 +235,7 @@ void KartVisual::SetPrimaryItemVisual(int item, int flag) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
             this->scaleMode = 2;
-            this->targetScale.x = 1.5f;
-            this->targetScale.y = 1.5f;
-            this->targetScale.z = 1.5f;
+            this->targetScale.Set(1.5f, 1.5f, 1.5f);
         }
         break;
     case ITEM_NURUNURU_KINOKO:
@@ -350,9 +346,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int flag) {
         case ITEM_TIBIKKO_GUSURI:
             if (!same) {
                 this->scaleMode = 2;
-                this->targetScale.x = 0.75f;
-                this->targetScale.y = 0.75f;
-                this->targetScale.z = 0.75f;
+                this->targetScale.Set(0.75f, 0.75f, 0.75f);
             }
             break;
         case ITEM_TATUMAKI_HIT:
@@ -368,9 +362,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int flag) {
         case ITEM_BOSS_GARAGA:
             if (!same) {
                 this->scaleMode = 2;
-                this->targetScale.x = 0.2f;
-                this->targetScale.y = 0.2f;
-                this->targetScale.z = 0.2f;
+                this->targetScale.Set(0.2f, 0.2f, 0.2f);
             }
             break;
         case ITEM_PIE:
@@ -415,15 +407,11 @@ void KartVisual::ClearItemVisual(int item) {
         case ITEM_KYODAIKA_KINOKO:
         case ITEM_TIBIKKO_GUSURI:
             this->scaleMode = 2;
-            this->targetScale.x = 1.0f;
-            this->targetScale.y = 1.0f;
-            this->targetScale.z = 1.0f;
+            this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         case ITEM_GUNYA_GUMMI:
             this->scaleMode = 3;
-            this->targetScale.x = 1.0f;
-            this->targetScale.y = 1.0f;
-            this->targetScale.z = 1.0f;
+            this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         case ITEM_POWER_ESA:
         case ITEM_STAR_BANANA:
@@ -481,9 +469,7 @@ void KartVisual::ClearItemVisual(int item) {
             break;
         case ITEM_BOSS_GARAGA:
             this->scaleMode = 2;
-            this->targetScale.x = 1.0f;
-            this->targetScale.y = 1.0f;
-            this->targetScale.z = 1.0f;
+            this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         }
     }
@@ -572,17 +558,11 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
 /* 0x80057A4C size:0x40 */
 void KartVisual::SetScale(unsigned char now, float x, float y, float z) {
     if (now == 1) {
-        this->scale.x = x;
-        this->scale.y = y;
-        this->scale.z = z;
-        this->targetScale.x = x;
-        this->targetScale.y = y;
-        this->targetScale.z = z;
+        this->scale.Set(x, y, z);
+        this->targetScale.Set(x, y, z);
     } else {
         this->scaleMode = 3;
-        this->targetScale.x = x;
-        this->targetScale.y = y;
-        this->targetScale.z = z;
+        this->targetScale.Set(x, y, z);
     }
 }
 
@@ -611,12 +591,8 @@ float KartVisual::GetSpinAngle() {
 /* 0x800579D8 size:0x28 */
 void KartVisual::SetSquashY(float y) {
     this->scaleMode = 1;
-    this->targetScale.x = 1.0f;
-    this->targetScale.y = y;
-    this->targetScale.z = 1.0f;
-    this->scale.x = 1.0f;
-    this->scale.y = y;
-    this->scale.z = 1.0f;
+    this->targetScale.Set(1.0f, y, 1.0f);
+    this->scale.Set(1.0f, y, 1.0f);
 }
 
 /* 0x80057960 size:0x78 */
@@ -646,9 +622,7 @@ void KartVisual::SetSteer(float v) {
 
 /* 0x800578C4 size:0x10 */
 void KartVisual::SetMatrixRow(float x, float y, float z) {
-    this->matrixRow.x = x;
-    this->matrixRow.y = y;
-    this->matrixRow.z = z;
+    this->matrixRow.Set(x, y, z);
 }
 
 /* 0x8005785C size:0x68 */
@@ -915,9 +889,7 @@ void KartVisual::Tick(int display) {
                 c = t;
             }
         }
-        this->scale.x = c;
-        this->scale.y = c;
-        this->scale.z = c;
+        this->scale.Set(c, c, c);
         break;
     }
     case 3: {
@@ -1020,12 +992,8 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->dashFx = 0;
     this->dashFxFrames = 0;
     this->scaleMode = 0;
-    this->scale.x = 1.0f;
-    this->scale.y = 1.0f;
-    this->scale.z = 1.0f;
-    this->targetScale.x = 1.0f;
-    this->targetScale.y = 1.0f;
-    this->targetScale.z = 1.0f;
+    this->scale.Set(1.0f, 1.0f, 1.0f);
+    this->targetScale.Set(1.0f, 1.0f, 1.0f);
     this->flagF8 = 0;
     this->valueFC = 0.0f;
     this->wheelScaleMode = 0;

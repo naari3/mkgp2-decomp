@@ -555,9 +555,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     float x = itemObj->velocity.x;
     float z = itemObj->velocity.z;
     Vec3c velocity;
-    velocity.x = x;
-    velocity.y = y;
-    velocity.z = z;
+    velocity.Set(x, y, z);
     Vec3c direction(velocity.x, velocity.y, velocity.z);
     float length = MathInline_sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
                    (float)direction.z * (float)direction.z);

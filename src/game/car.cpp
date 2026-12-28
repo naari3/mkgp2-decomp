@@ -738,9 +738,7 @@ static inline void TickRotate(const float *m, Vec3c *out, const Vec3c *v) {
     float vz = v->z;
     float vy = v->y;
     float vx = v->x;
-    out->x = m[0] * vx + vy * m[4] + vz * m[8];
-    out->y = m[1] * vx + vy * m[5] + vz * m[9];
-    out->z = vx * m[2] + vy * m[6] + vz * m[10];
+    out->Set(m[0] * vx + vy * m[4] + vz * m[8], m[1] * vx + vy * m[5] + vz * m[9], vx * m[2] + vy * m[6] + vz * m[10]);
 }
 /* The source is a const pointer parameter: as a plain pointer (or with the
  * members read directly) the three loads are forwarded from v_vb's stores
@@ -1510,12 +1508,8 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C */
     if (dash == WARPRUN_DRIVING) {
         float vx, vy, vz, yaw;
         KartMovement *m = this->movement.get();
-        m->velocity.x = 0.0f;
-        m->velocity.y = 0.0f;
-        m->velocity.z = 0.0f;
-        m->fallVelocity.x = 0.0f;
-        m->fallVelocity.y = 0.0f;
-        m->fallVelocity.z = 0.0f;
+        m->velocity.Set(0.0f, 0.0f, 0.0f);
+        m->fallVelocity.Set(0.0f, 0.0f, 0.0f);
         m->movementOffset.x = 0.0f;
         m->movementOffset.y = 0.0f;
         m->movementOffset.z = 0.0f;
@@ -1764,9 +1758,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
         pz = this->movement.p->orientation.m[3][2];
         py = this->movement.p->orientation.m[3][1];
         px = this->movement.p->orientation.m[3][0];
-        this->position.x = px;
-        this->position.y = py;
-        this->position.z = pz;
+        this->position.Set(px, py, pz);
     }
     this->visual.p->SetSpinAngle(this->movement.p->driveWheelSpin);
     this->visual.p->ComposeRenderMatrix(&this->movement.p->previous, &mtxC);
@@ -1851,15 +1843,11 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         float k0 = 0.0f;
         float rx, ry, rz;
 
-        row.x = k0;
-        row.y = vy;
-        row.z = k0;
+        row.Set(k0, vy, k0);
         rx = mtx[0] * k0 + vy * mtx[4] + k0 * mtx[8] + mtx[12];
         ry = mtx[1] * k0 + vy * mtx[5] + k0 * mtx[9] + mtx[13];
         rz = k0 * mtx[2] + vy * mtx[6] + k0 * mtx[10] + mtx[14];
-        row.x = rx;
-        row.y = ry;
-        row.z = rz;
+        row.Set(rx, ry, rz);
         this->visual.p->SetMatrixRow(rx, ry, rz);
     }
     this->visual.p->SetModelMatrix(mtx);
