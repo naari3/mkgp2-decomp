@@ -256,6 +256,9 @@ extern void DrawEffect_Cb_SmokePiece_Spawner(DrawEffect *effect);
 typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
 
 
+/* The character of a kart that drives its character's own kart (KART_ORIGINAL
+ * or later; not in a challenge cup), whose shield looks like that kart's;
+ * -1 otherwise. */
 static inline int ShieldCharacter(KartDriver *kart) {
     int c;
     if (!kart) return -1;
@@ -271,6 +274,7 @@ static inline int ShieldCharacter(KartDriver *kart) {
     return c;
 }
 
+/* The same test, for the character's own flame. */
 static inline int CharacterIndex(KartDriver *kart) {
     int index;
     if (!kart) return -1;
@@ -337,6 +341,8 @@ inline void FlameCurve::Segment(int i, float t, float *out) {
     }
 }
 
+/* The curve's value at t: piecewise linear through its five keys, held
+ * after the last. */
 inline float FlameCurve::Evaluate(float t) {
     float height;
 
@@ -527,6 +533,8 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 #include "game/DrawEffectKartFx.h"
 #include "game/types/SpriteSlot.h"
 
+/* Queues the slot for sorted drawing at its position unless it is masked
+ * (flag 2) or invisible. */
 inline void VfxSlot::RenderIfUnmasked() {
     switch (flags & 2) {
     case 0: {

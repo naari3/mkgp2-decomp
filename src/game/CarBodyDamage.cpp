@@ -416,6 +416,9 @@ static inline void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {
     m->m[2][2] = 1.0f - 2.0f * (xx + yy);
 }
 
+/* Starts a hit's body wobble from pose: the velocity flattened onto the
+ * body's ground plane, tilting about the axis across it (the body's x axis
+ * when there is none), for `timer` frames. */
 extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer) {
     self->Init();
     self->vel=*velocity;
@@ -537,6 +540,9 @@ void nsCarBodyDamage::clFlyDamage::Init() {
     owner->kart->SetMaxFallSpeed(35.0f);
 }
 
+/* Starts an explosion's tumble from pose: spinning 0.18 rad a frame about
+ * the axis across the blast direction on the body's ground plane (its x
+ * axis when there is none). vel takes `position`. */
 extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose) {
     self->Init();
     self->vel=*position;
