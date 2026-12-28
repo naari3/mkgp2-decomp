@@ -288,7 +288,7 @@ cflags_msl = [
     "-common off",
     "-char signed",
     "-func_align 4",
-    "-inline deferred,auto",
+    "-inline deferred",
     "-DMSL_USE_INLINES=1",
     "-i include/MSL_C",
 ]
