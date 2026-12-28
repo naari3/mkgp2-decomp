@@ -25,11 +25,12 @@ int g_tlutNameIds[16] = {
 
 #include "game/types/ResourceSlot.h"
 
-extern unsigned char IsValidResourceId(int id); /* ResourceTable.cpp; not in game/ResourceTable.h */
-extern int ResourceTable_GetSlotIndex(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
+/* ResourceTable.cpp; not in game/ResourceTable.h */
+extern unsigned char IsValidResourceId(int id);
+extern int ResourceTable_GetSlotIndex(int id);
 #include "game/ResourceTable.h"
-extern int ResourceTable_GetGroupKey(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
-extern int ResourceTable_GetChainNextId(int id); /* the definition returns short; with the definitions' types for these four the unit's code changes */
+extern int ResourceTable_GetGroupKey(int id);
+extern int ResourceTable_GetChainNextId(int id);
 #include "game/texPalette.h"
 
 extern ResourceSlot g_spriteResSlots[600];
@@ -202,7 +203,9 @@ void SpriteHandle_DrawLayer(int type);
 extern unsigned int g_spriteCachedTexSlots[];
 extern int g_spriteResRefCounts[600];
 #include "game/LUT_Trig.h"
-signed char ResourceTable_GetFlagsByte(int id); /* the definition returns unsigned char; with the definitions' types for the four ResourceTable_* the unit's code changes */
+/* The definition returns unsigned char; declared as such the unit's code
+ * changes. */
+signed char ResourceTable_GetFlagsByte(int id);
 /* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 }
 struct SpriteListHolder {
