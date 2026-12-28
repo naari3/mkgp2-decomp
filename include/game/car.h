@@ -14,7 +14,9 @@ extern "C" {
 
 struct clCarObject;
 float KartItem_GetMaxSpeedWithBonus(struct clCarObject *self);
-/* The kart constructor (clCarObject::clCarObject), parameters in its order. */
+/* The kart constructor (clCarObject::clCarObject), parameters in its order,
+ * under a C name for clCGameYI.cpp's CICar; that unit's key in
+ * tools/extab_user_renames.json links it to the constructor. */
 void CarObject_Init(struct CICar*,int,int,float,float,float,int,int,unsigned char,int,int,unsigned char);
 
 #ifdef __cplusplus

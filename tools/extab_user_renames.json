@@ -313,7 +313,7 @@
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
-    "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
+    "__ct__9CarObjectFiifffiiUciUcUc": "__ct__11clCarObjectFiifffiiUciUcUc",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -459,7 +459,6 @@
     "__dt__13TornadoEffectFv": "TornadoEffect_Dtor",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__16KartAudioChannelFv": "KartAudioChannel_Dtor",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__ct__16KartAudioChannelFiUcUciPf": "KartAudioChannel_Init",
     "__nw__FUlPCci": "MemoryManager_AllocTagged",
     "SetViewport__8clShadowFffffff": "SceneRender_SetViewportRect",
@@ -496,7 +495,6 @@
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "ResetCursorForKart__11PathManagerFi": "Path_ResetCursorForKart",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -652,8 +650,7 @@
     "Tick__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Tick",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
     "Draw__12clGameBattleFv": "RaceScene_RenderFrame",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowKart.cpp": {
     "ResetOnGoal__10KartDriverFv": "KartMovement_ResetOnGoal",
@@ -1319,7 +1316,6 @@
     "Clear__7ResCtrlFv": "ResCtrl_Clear",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init"
@@ -1780,7 +1776,6 @@
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "s_iconPos": "NkIconPositions",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nw__FUl": "Alloc"
   },
@@ -1843,7 +1838,6 @@
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__15clCGameCoinBase": "extern:__vt__15clCGameCoinBase",
@@ -2762,7 +2756,6 @@
     "__vt__11clGameWorld": "extern:__vt__11clGameWorld",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "Draw__16clGameTimeAttackFv": "BtMode_RenderFrame",
     "__RTTI__11clGameWorld": "GameModeBase_RTTI_806CF1A0"
   },
@@ -3036,7 +3029,6 @@
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__RTTI__11clGameWorld": "clGameWorld_RTTI_806CF188"
   },
   "src/game/clCGameWC.cpp": {
@@ -3050,7 +3042,7 @@
     "GetKartRootMtx__10KartDriverFv": "KartDriver_GetKartRootMtx",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
-    "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
+    "__ct__9CarObjectFiifffiiUciUcUc": "__ct__11clCarObjectFiifffiiUciUcUc",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -3151,8 +3143,7 @@
     "SetKartDriver__11JyugemuFlagFP10KartDriver": "Jyugemu_Flag_SetKartDriver",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
     "GetInterest__8clCameraFPv": "CObj_GetInterest",
-    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
-    "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init"
+    "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor"
   },
   "src/game/clEnemyItemDegu.cpp": {
     "UseItem__10KartDriverFUcUc": "RenderObj_UseItem",
@@ -3833,6 +3824,7 @@
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
   },
   "src/game/clCGameYI.cpp": {
+    "CarObject_Init": "__ct__11clCarObjectFiifffiiUciUcUc",
     "Tick__14clScreenEffectFv": "TransitionEffect_Tick",
     "RenderPass__14clScreenEffectFi": "TransitionEffect_RenderPass",
     "SetMaxClipZ__13clDrawManagerFf": "clDrawMan_SetMaxClipZ",

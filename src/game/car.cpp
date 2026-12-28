@@ -998,10 +998,9 @@ static inline const float *CmuMtxCopyPrevious(CmuMtx *m, const KartMovement *mov
  * their destructor directly, since MWCC destructors test `this` themselves.
  * The owned classes' deleting destructors are renamed in
  * tools/extab_user_renames.json (__dt__13clWarpAutoRunFv, ...). */
-/* CarObject_Init: native C++ constructor (exceptions on). Members are
- * owned-pointer holders built from tagged new-expressions; the compiler
- * extab destroys the built members/bases when a later ctor throws.
- * Mangled names are bridged in tools/extab_user_renames.json. */
+/* The constructor (exceptions on). Members are owned-pointer holders built
+ * from tagged new-expressions; the compiler's extab destroys the built
+ * members and bases when a later constructor throws. */
 /* g_carObjectList is teSingleton<clCollPlayer>::ms_instance; every read
  * maps a null instance to 0 (the singleton's accessor, written out). */
 
