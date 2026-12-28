@@ -53,7 +53,7 @@ public:
     float view[3][4];
     Vec eye; /* of the camera */
     CollisionFile *collision;
-    int archiveRegistration;
+    int lightsOwner;   /* the scene light pool owner of the archive's lights (SceneLights_RegisterArchive) */
     clRom *archive;
     CourseZone *zones;
     CourseZoneSlot slots[32];

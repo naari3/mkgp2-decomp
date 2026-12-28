@@ -408,10 +408,9 @@ extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/clGame.h"
 #include "game/TransparentDraw.h"
+#include "game/SceneDrawList.h"
 #include "game/clPlaneHitManager.h"
 void WarpDashMgr_Cleanup(void); /* game/WarpDashMgr.h does not declare it, and this unit does not compile with that header ("illegal struct/union/enum/class definition": it brings <vector> and WarpZone) */
-const char **GetJointNameTable(void);
-int SceneLights_RegisterArchive(clRom *archive, int mode);
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *, const char *);
 #include "game/Terrain.h"
@@ -510,7 +509,7 @@ CourseEnvironment::~CourseEnvironment() {
         }
     }
     ProcessSystemTick(0);
-    SceneLights_RemoveByOwner(this->archiveRegistration);
+    SceneLights_RemoveByOwner(this->lightsOwner);
     delete this->archive;
     this->archive = 0;
     teSingleton<clPlaneHitManager>::DeleteInstance();
@@ -627,7 +626,7 @@ int CourseEnvironment::Load(int course) {
     }
     ProcessSystemTick(0);
     this->archive = new clRom(GetCollisionBinFilename());
-    this->archiveRegistration = SceneLights_RegisterArchive(this->archive, 4);
+    this->lightsOwner = SceneLights_RegisterArchive(this->archive, 4);
     if (g_cupId == CUP_PC) {
         this->objects = GetCourseObjectTable();
     } else if (g_cupId == CUP_RB) {
