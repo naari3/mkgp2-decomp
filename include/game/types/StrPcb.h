@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 
 extern "C++" {
-void operator delete(void *ptr);
+#include "game/types/operator_new.h"
 struct StrPcbBuffer {
     int *p;
 

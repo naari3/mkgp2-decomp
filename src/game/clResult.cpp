@@ -2,7 +2,7 @@
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/types/clResult.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/clMnLabel.h"
 #include "game/sprite/Sprite.h"
 extern "C" {
@@ -34,8 +34,8 @@ clResult::~clResult() {
     RoundResult_Destroy();
     PreviewLight_Release();
     CardName_ReleaseTexture();
-    delete g_pInputState;
-    g_pInputState = 0;
+    delete teSingleton<clMenuInput>::ms_instance;
+    teSingleton<clMenuInput>::ms_instance = 0;
     TaPassword_ClearSavedText();
     delete display;
     if (g_continueChosen == 1) {

@@ -322,7 +322,7 @@ extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper,
 }
 
 static inline struct clPlaneHitManager *clPlaneHitManager_Get(void) {
-    struct clPlaneHitManager *m = g_specialFaceMesh;
+    struct clPlaneHitManager *m = teSingleton<clPlaneHitManager>::ms_instance;
     if (m == 0) {
         return 0;
     }

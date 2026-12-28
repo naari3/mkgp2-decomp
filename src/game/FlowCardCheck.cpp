@@ -295,7 +295,7 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     text[2]->SetTextureW(pd->name);
     text[3]->SetTexture(GetLangText(LANG_CHECK_PLAYS, -1), pd->playsLeft);
     text[4]->SetTexture(GetLangText(LANG_CHECK_COIN_COUNT, -1), GetCoinMilage(pd));
-    text[5]->SetTexture(SINGLETON_INSTANCE(g_rankLog)->GetTitleNameGlobal());
+    text[5]->SetTexture(teSingleton<clRankLog>::GetInstance()->GetTitleNameGlobal());
     text[6]->SetTexture(GetLangText(LANG_CHECK_PAGE, -1));
     text[7]->SetTexture(GetLangText(LANG_CHECK_NAME, -1));
     text[8]->SetTexture(GetLangText(LANG_CHECK_CARD_LIFE, -1));
@@ -898,7 +898,7 @@ int clFlowCCCharaItem::Update() {
             cursorSlot = -1;
             Select(1);
         }
-        InputState *in = SINGLETON_INSTANCE(g_pInputState);
+        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
         int old = cursorGroup;
         Select(in->dir);
         if (old != cursorGroup) {
@@ -1410,7 +1410,7 @@ clFlowCardCheck::clFlowCardCheck() :
     }
     SetSyncTarget(FLOW_CARD);
     if (input_state()) {
-        InputState *in = input_state();
+        clMenuInput *in = input_state();
         in->enabled = 1;
         in->held = 0;
         in->edge = 0;
@@ -1463,7 +1463,7 @@ static inline void ClearPage(clFlowCCInterface **pages, const int &index) {
 }
 
 int clFlowCardCheck::Update() {
-    InputState *in = input_state();
+    clMenuInput *in = input_state();
     switch (state) {
     case STATE_START:
         state = STATE_OPEN;

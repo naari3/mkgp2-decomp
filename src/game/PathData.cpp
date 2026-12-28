@@ -1,7 +1,7 @@
 /*
  * The course path data singleton @ 0x801DC510..0x801DC630: the empty path
  * debug draw, the path lookup for the current round, and the release and
- * lazy getter of the singleton (an Alloc(1) handle) that the lookup takes
+ * lazy getter of the singleton (an operator new(1) handle) that the lookup takes
  * as its owner.
  */
 #include "game/clGame.h"
@@ -14,7 +14,7 @@ int kDummyOnePointPath[8] = {
 };
 /* CourseData_GetPath (clLineManager.cpp) takes two arguments; this caller
  * passes the reverse flag as a third one, so it keeps its own prototype. */
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/PathData.h"
 PathData *g_pathFollowerGlobalAlloc;
 
@@ -23,7 +23,7 @@ PathData *g_pathFollowerGlobalAlloc;
 void PathData::Render(int arg) {}
 
 static inline struct clLineManager *GetCourseData(void) {
-    return g_courseData == 0 ? 0 : g_courseData;
+    return teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance;
 }
 
 void *PathData::GetByContext(int variant) {
@@ -50,7 +50,7 @@ void *PathData::GetByContext(int variant) {
 
 static inline void FreeIfSet(void *p) {
     if (p != 0) {
-        MemoryManager_TimedFree(p);
+        delete p;
     }
 }
 
@@ -64,7 +64,7 @@ void PathData::Release(void) {
 
 PathData *PathData::Get(void) {
     if (g_pathFollowerGlobalAlloc == 0) {
-        g_pathFollowerGlobalAlloc = (PathData *)Alloc(1);
+        g_pathFollowerGlobalAlloc = new PathData;
     }
     return g_pathFollowerGlobalAlloc;
 }

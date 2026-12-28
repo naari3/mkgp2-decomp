@@ -37,7 +37,8 @@ extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 extern unsigned char g_continueAfterGpClear;
 #include "game/clGame.h"
-extern clRankLog *g_rankLog;
+#include "game/types/teSingleton.h"
+class clRankLog;
 extern PlayerData g_playerData;
 extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"
@@ -61,7 +62,7 @@ unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup,
 
 #include "game/singleton/TimerDisp.h"
 
-#include "game/singleton/RankLog.h"
+class clRankLog;
 
 #include "game/CreditIds.h"
 /* Free play, or no more coins needed for one more race. */

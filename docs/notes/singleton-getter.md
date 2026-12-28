@@ -40,7 +40,13 @@ static T* GetInstance() { if (ms_pInstance == 0) return 0; return ms_pInstance; 
 `p == 0 ? 0 : p` gives the same code. The opposite polarity `p ? p : 0` gives `beq; b; li 0` instead. The identical shape across 100+ sites therefore points to one defensive accessor per manager class in the original source.
 
 ## Rule
-- Write the read as `SINGLETON_INSTANCE(global)` from `include/game/singleton.h`.
+- The accessor is `teSingleton<T>::GetInstance()` (game/types/teSingleton.h),
+  the instance `teSingleton<T>::ms_instance` (2026-12-28; the C names g_drawManager,
+  g_rankLog and so on in the text above are those statics). Write that.
+- `SINGLETON_INSTANCE(p)` stays for pointers that are no teSingleton's, and
+  where the first use in a unit is in an inline function: MWCC expands
+  `GetInstance()` inside another inline function only when an earlier function
+  of the unit has already used it (clCSPartsExplain in clCSSceneAttract.cpp).
 - Do not hand-write ad-hoc null re-tests at call sites.
 - Other no-op null checks remain rejected.
 

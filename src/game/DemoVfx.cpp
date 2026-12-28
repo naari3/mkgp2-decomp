@@ -26,7 +26,7 @@ double tan(double);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 static inline float Rand64(int *idx) {

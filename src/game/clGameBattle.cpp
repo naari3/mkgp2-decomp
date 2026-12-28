@@ -180,7 +180,7 @@ extern PathManager* g_vsPathManager;
 #include "game/PreloadItemResources.h"
 #include "game/SpriteHandle.h"
 #include "game/clEnemyParam.h"
-#include "game/singleton/RankLog.h"
+class clRankLog;
 #include "game/os_time.h"
 
 /* Small getters: their results are inline temps, numbered above every optimizer
@@ -226,7 +226,7 @@ void VSMode_Init(void* self_)
             table[g_vsMyPcb].hdr.bytes.head.role)
             ++peers;
     if (peers == 4 && g_isCommHost == 1)
-        RankLog_Get()->OnRaceStart();
+        teSingleton<clRankLog>::GetInstance()->OnRaceStart();
     ProcessSystemTick("OK master or slave");
     DebugPrintf("MY_PCB %d master %d ENEMY MAX %d\n", g_vsMyPcb, g_vsMasterPcb, peers);
     signed char* packet = (signed char*)SyncSlot_GetRecv();
@@ -518,17 +518,17 @@ clGameBattle::~clGameBattle() {
         this->scene = 0;
         this->environment = 0;
         SetPlayerCarObject(0);
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
+        delete teSingleton<clItemBoxManager>::ms_instance;
+        teSingleton<clItemBoxManager>::ms_instance = 0;
         CoinSystem_Shutdown();
         g_raceCamera = 0;
-        delete g_screenEffect;
-        g_screenEffect = 0;
+        delete teSingleton<clScreenEffect>::ms_instance;
+        teSingleton<clScreenEffect>::ms_instance = 0;
         AutoDrivePath_Free();
         SceneDrawList_Reset();
         ProcessSystemTick("effect autorun light free!");
-        delete g_courseData;
-        g_courseData = 0;
+        delete teSingleton<clLineManager>::ms_instance;
+        teSingleton<clLineManager>::ms_instance = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         SetCourseScene3D(0);
@@ -578,8 +578,8 @@ struct InputManager;
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-#include "game/singleton/ScreenEffect.h"
-#include "game/singleton/ItemBoxManager.h"
+class clScreenEffect;
+class clItemBoxManager;
 #include "game/QuantizeInput.h"
 }
 
@@ -726,7 +726,7 @@ int clGameBattle::Update()
     if (g_currentSceneState == SYNC_RACE_EXIT) {
         if (IsSyncReached()) {
             DebugPrintf("---RANKING -------------------------------------\n");
-            stats = RankLog_Get();
+            stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 int pos = g_finalRacePosition;
                 if (!g_raceEnded) {
@@ -925,13 +925,13 @@ int clGameBattle::Update()
         b.z = cp1->z;
         if (g_playerRenderObj->IsForwardDotBelowThreshold(&a, &b) == 1) {
             reverseFlag->SetReversing(1);
-            stats = RankLog_Get();
+            stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->AccumDistanceCounter(GetDisplayBufferIndex(), 1);
             }
         } else {
             reverseFlag->SetReversing(0);
-            stats = RankLog_Get();
+            stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->AccumDistanceCounter(GetDisplayBufferIndex(), 0);
             }
@@ -1048,7 +1048,7 @@ int clGameBattle::Update()
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount(g_playerRenderObj->coins);
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         hud->ShowFinalLap();
@@ -1081,7 +1081,7 @@ int clGameBattle::Update()
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_vsFramesSinceFinish++;
-            stats = RankLog_Get();
+            stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
             }
@@ -1091,7 +1091,7 @@ int clGameBattle::Update()
             } else {
                 RaceSound_OnLap();
             }
-            stats = RankLog_Get();
+            stats = teSingleton<clRankLog>::GetInstance();
             if (stats != 0) {
                 stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             }
@@ -1102,7 +1102,7 @@ int clGameBattle::Update()
     }
 
     hud->FrameUpdate();
-    clItemBoxManager_Update(ItemBoxManager_Get());
+    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
     CoinSystem_TimedUpdate();
     if (g_raceSound != 0) {
         g_raceSound->Update();

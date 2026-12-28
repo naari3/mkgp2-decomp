@@ -51,7 +51,7 @@ struct ItemGridState {
 };
 #include "game/types/ResCtrl.h"
 #include "game/types/PlayerData.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/clTimerDisp.h"
 
 extern "C" {
@@ -328,7 +328,8 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
 
 #include "game/types/clFlowItem.h"
 #include "game/clFlow.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/singleton/TimerDisp.h"
 
 static inline void TimerDisp_Destroy(void) {
@@ -339,8 +340,8 @@ static inline void TimerDisp_Destroy(void) {
 }
 
 
-static inline InputState *GetInput(void) {
-    return MenuInput_Get();
+static inline clMenuInput *GetInput(void) {
+    return teSingleton<clMenuInput>::GetInstance();
 }
 
 /* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
@@ -485,7 +486,7 @@ void RefillChoice::Update() {
         }
         phase = 0;
     } else {
-        InputState *input = GetInput();
+        clMenuInput *input = GetInput();
         horizontal = input->dir;
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(this);
@@ -627,7 +628,7 @@ ItemGridState::ItemGridState() {
 }
 
 extern "C" void ItemGrid_Update(ItemGridState *self) {
-    InputState *input = GetInput();
+    clMenuInput *input = GetInput();
     switch (self->phase) {
     case ItemGridState::PHASE_IDLE: break;
     case ItemGridState::PHASE_OPEN:
@@ -851,7 +852,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
     int m;
     int q;
     if (self->doneFlag == 1) return;
-    InputState *input = GetInput();
+    clMenuInput *input = GetInput();
     PlayerData *playerData = &g_playerData;
     switch (self->phase) {
     case ItemSelectState::PHASE_IDLE: break;
@@ -1051,7 +1052,7 @@ clFlowItem::clFlowItem() {
     this->itemGrid = new ItemGridState;
     SetSyncTarget(FLOW_ITEM + 1);
     if (GetInput() != 0) {
-        InputState *in = GetInput();
+        clMenuInput *in = GetInput();
         in->enabled = 1;
         in->held = 0;
         in->edge = 0;

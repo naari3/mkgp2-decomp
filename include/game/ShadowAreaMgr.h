@@ -11,7 +11,8 @@ unsigned char ShadowAreaMgr_QueryPoint(const class clShadowManager *mgr, float x
 int ShadowAreaMgr_Destroy(void);
 /* teSingleton<clShadowManager>::ms_instance under its symbol name
  * (clShadowManager.cpp defines it through the singleton template). */
-extern class clShadowManager *g_shadowAreaMgr;
+#include "game/types/teSingleton.h"
+class clShadowManager;
 
 }
 

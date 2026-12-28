@@ -179,12 +179,10 @@ static inline float sinf(float x)
     return sin(x);
 }
 
-#include "game/singleton/ScreenEffect.h"
+class clScreenEffect;
 
 #include "game/TransitionEffect.h"
 
-
-static inline clScreenEffect *PresentOrNull(clScreenEffect *p) { if (!p) p = 0; return p; }
 
 static inline unsigned char SparkFlag(ItemEffectBus *s) {
     unsigned char b;
@@ -193,7 +191,7 @@ static inline unsigned char SparkFlag(ItemEffectBus *s) {
 }
 
 static inline void ResetShadow(DrawEffect *e) {
-    if (e->work.flags[1]) PresentOrNull(g_screenEffect)->SetQuadColor(SCREENFX_QUAD,
+    if (e->work.flags[1]) teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD,
         0.0f, 0.0f, 0.0f, 0.0f);
     e->work.flags[1] = 0;
 }
@@ -580,7 +578,8 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
 
 #include "game/cLNormal3DWrap.h"
 #include "game/SoundMgr_SE.h"
-#include "game/singleton/DrawManager.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -595,7 +594,7 @@ static inline void RenderIfUnmasked(VfxSlot *self)
         clDrawManager *manager;
         if (self->alpha <= 0.0f) return;
         self->slot->GetPosition(&position.x);
-        manager = DrawManager_Get();
+        manager = teSingleton<clDrawManager>::GetInstance();
         manager->AddSorted_DepthRange((void (*)(void *))EffectVfx_KartChild_SetRotQuatAndRender,
                                        self, position.x, position.y, position.z, 0.0f);
         break;
@@ -3808,7 +3807,7 @@ void KartFx_DriftSparkTick(DrawEffect *e) {
         e->slot.alpha = e->work.tint.alpha;
         if (e->work.driver->effectsEnabled == 0) ResetShadow(e);
         else {
-            PresentOrNull(g_screenEffect)->SetQuadColor(SCREENFX_QUAD, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
+            teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
             e->work.flags[1] = 1;
         }
         break;

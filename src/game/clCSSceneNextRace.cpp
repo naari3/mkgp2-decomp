@@ -13,7 +13,7 @@
 #include "game/types/teSingleton.h"
 #include "game/types/InputManager.h"
 #include "game/types/clRankLog.h"
-#include "game/MenuInput.h"
+#include "game/types/clMenuInput.h"
 #include "game/CupRoundTable.h"
 #include "game/Rumble.h"
 #include "game/types/clSceneInterface.h"
@@ -24,7 +24,7 @@
 
 #include "game/speed_curves.h"
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 extern "C" {
 class clRankLog;
@@ -40,7 +40,7 @@ class clRankLog;
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
 #include "game/types/clCSPartsYNWindow.h"
-#include "game/singleton/RankLog.h"
+class clRankLog;
 
 struct clCSPartsYNWindowNR;
 static inline unsigned char IsCreditReady(const clCSPartsYNWindowNR *panel);
@@ -77,7 +77,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     unsigned char creditReady = IsCreditReady(this);
     int state = 0;
     unsigned char pressed = 0;
-    if (MenuInput_Get()) state = MenuInput_Get()->dir;
+    if (teSingleton<clMenuInput>::GetInstance()) state = teSingleton<clMenuInput>::GetInstance()->dir;
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
         GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) pressed = 1;
     if (!TickTimer()) {
@@ -117,7 +117,7 @@ finish:
     if (GetCursor() == 0) {
         if (coinsNeeded <= 0 && CreditMgr_TryConfirmPlay(1)) {
             g_continueChosen = 1;
-            clRankLog *t = RankLog_Get();
+            clRankLog *t = teSingleton<clRankLog>::GetInstance();
             if (t) {
                 t->ResetRaceStagingState();
                 t->OnRoundComplete();

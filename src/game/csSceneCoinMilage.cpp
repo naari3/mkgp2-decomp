@@ -26,7 +26,7 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 
@@ -62,7 +62,8 @@ struct Int5 {
 #include "game/ItemDisplay.h"
 
 extern "C" {
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/FlashFx.h"
 /* SDK and C library functions: their headers need MSL's <stdarg.h>, which game units do not see (docs/open_work.md). */
 #include "libc/stdlib.h"
@@ -139,12 +140,12 @@ static const float kDigitPositions[3][4] = {
 };
 
 
-static inline InputState *GetInput() {
-    return g_pInputState == 0 ? (InputState *)0 : g_pInputState;
+static inline clMenuInput *GetInput() {
+    return teSingleton<clMenuInput>::ms_instance == 0 ? (clMenuInput *)0 : teSingleton<clMenuInput>::ms_instance;
 }
 
 static inline void SetInput(unsigned char en) {
-    InputState *in = GetInput();
+    clMenuInput *in = GetInput();
     in->enabled = en;
     in->held = 0;
     in->edge = 0;
@@ -900,7 +901,7 @@ static inline unsigned int WithAlpha(unsigned int color, int alpha) {
 }
 void ItemWnd::ShowItem() {
     float f = 0.0f;
-    bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0: {
         int a = Item_GetTier(itemId);
@@ -1108,7 +1109,7 @@ void ItemWnd::ShowTicket() {
     }
 }
 void ItemWnd::ShowOther() {
-    bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0: {
         if (spr[1] != 0) {
@@ -1641,7 +1642,7 @@ clGetSumLine::clGetSumLine(int n, unsigned char p, float y)
     }
 }
 void clCSSceneCoinMilage::StateLines() {
-    bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0:
         if (timer == 10) {
@@ -1716,7 +1717,7 @@ void clCSSceneCoinMilage::StateLines() {
         }
         return;
     }
-    if (SINGLETON_INSTANCE(g_pInputState)->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         if (lines[0] == 0) {
             lines[0] = new clGetCoinLine(GetLangText(LANG_COINS_RECEIVED, -1), earned, kLineY[0], model);
             nodes.push_back((FadeObj *&)lines[0]);

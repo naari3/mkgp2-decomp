@@ -20,16 +20,16 @@
 #include "game/types/operator_new.h"
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clTPLLoad.h"
 }
 
 #include "game/types/clScreenEffect.h"
 inline clScreenEffect *clScreenEffect::Create() {
-    if (SINGLETON_INSTANCE(ms_instance) == 0) {
+    if (GetInstance() == 0) {
         new clScreenEffect;
     }
-    return SINGLETON_INSTANCE(ms_instance);
+    return GetInstance();
 }
 
 #include "game/types/ScopedTimer.h"

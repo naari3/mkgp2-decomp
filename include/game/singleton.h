@@ -13,7 +13,9 @@
  * sites across many TUs indicates one defensive GetInstance()-style accessor
  * per manager class in the original source.
  *
- * Use this macro for that read and nothing else; do not hand-write ad-hoc null
+ * That accessor is teSingleton<T>::GetInstance() (game/types/teSingleton.h):
+ * use it. This macro is only for the places where MWCC leaves the accessor a
+ * call and for pointers that are not a teSingleton's; do not hand-write ad-hoc null
  * re-tests at call sites. Approved by the repo owner (2026-11-07).
  * Details: docs/notes/singleton-getter.md
  */

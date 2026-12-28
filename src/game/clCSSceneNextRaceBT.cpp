@@ -46,8 +46,8 @@ NetJoinPopup::NetJoinPopup() {
     for (int i = 0; i < 3; i++) {
         boxes[i]->Cull();
     }
-    if (RankLog_Get()) {
-        (RankLog_Get())->ResetRaceStagingState();
+    if (teSingleton<clRankLog>::GetInstance()) {
+        (teSingleton<clRankLog>::GetInstance())->ResetRaceStagingState();
     }
     ButtonLamp_SetMode1(LAMP_OFF);
 }
@@ -70,7 +70,7 @@ NetJoinPopup::~NetJoinPopup() {
 }
 
 void NetJoinPopup::Update() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = in->held == 1;
     switch (state) {
     case STATE_OPEN:
@@ -260,9 +260,9 @@ void clCSSceneNextRaceBT::Update() {
         }
     }
     bool pressed;
-    InputState *in;
+    clMenuInput *in;
     float t = PcbSyncTable_LookupValueByState(g_localPcbRole);
-    in = MenuInput_Get();
+    in = teSingleton<clMenuInput>::GetInstance();
     pressed = in->held == 1;
     if (state >= STATE_WAIT) {
         if (pressed == 1) {
@@ -365,7 +365,7 @@ void clCSSceneNextRaceBT::Update() {
                 g_continueAsBattleGuest = 0;
             }
             waiter->BeginClose();
-            clRankLog *log = RankLog_Get();
+            clRankLog *log = teSingleton<clRankLog>::GetInstance();
             if (log) {
                 log->OnRoundComplete();
                 log->ResetRaceStagingState();

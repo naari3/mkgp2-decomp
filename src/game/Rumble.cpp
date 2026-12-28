@@ -10,7 +10,7 @@
 
 extern "C" {
 RumbleState *g_rumble;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
     RumbleState *r = g_rumble;
@@ -85,7 +85,7 @@ inline RumbleState::~RumbleState() {
     RumbleApply(this);
 }
 inline void RumbleState::operator delete(void *p) {
-    MemoryManager_TimedFree(p);
+    delete p;
 }
 
 static inline void Rumble_Tick(RumbleState *r) {
@@ -143,7 +143,7 @@ extern "C" {
  * InitRumbleController @ 0x80169D60 (size 0x90).
  *
  * Lazy-init for the global rumble controller state buffer (`g_rumble`,
- * .sbss). On first call, allocates a 0x20 byte buffer via Alloc(), stores
+ * .sbss). On first call, allocates a 0x20 byte buffer with new, stores
  * useJvs and clears both channels (the unrolled channel
  * loop gives the target's mixed byte/word store order). Returns 1 if the
  * buffer is (now) non-NULL, otherwise 0.
@@ -153,7 +153,7 @@ int InitRumbleController(int useJvs) {
     RumbleState *p;
     int i;
     if (g_rumble == 0) {
-        p = (RumbleState *)Alloc(sizeof(RumbleState));
+        p = new RumbleState;
         if (p != 0) {
             p->useJvs = useJvs;
             for (i = 0; i < 2; i++) {

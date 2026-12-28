@@ -11,7 +11,7 @@
 #include "game/types/AnimIds.h"
 #include "game/singleton.h"
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/speed_curves.h"
 
 extern "C" {
@@ -29,7 +29,8 @@ static inline float interpolate(float start, float end, int frame, float duratio
 #include "game/SpritePosInline.h"
 extern "C" {
 #include "game/SpriteHandle.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 }
 
@@ -78,7 +79,7 @@ clFlowClass::clFlowClass() {
     if (extra != 0) {
         Sprite_SetPos(extra, 320.0f, 374.0f);
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     InitBGM();
@@ -95,7 +96,7 @@ clFlowClass::clFlowClass() {
 
 clFlowClass::~clFlowClass() {
     EndScreenFade(1);
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
@@ -208,9 +209,9 @@ int clFlowClass::Update() {
                 this->mode = GAMEMODE_GP;
             }
         }
-        if (MenuInput_Get()) {
+        if (teSingleton<clMenuInput>::GetInstance()) {
             int old = this->selection;
-            InputState *in = MenuInput_Get();
+            clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
             this->selection += in->dir;
             if (this->mode) {
                 if (this->selection > 2) {
@@ -474,9 +475,9 @@ int clFlowClass::TickConfirm() {
     if (this->result != -1) return this->result;
     this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    if (MenuInput_Get()->held == 1 || this->timeLeft < 0.0f) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
-        if (MenuInput_Get()) {
+        if (teSingleton<clMenuInput>::GetInstance()) {
             MenuInput_SetEnabled(0);
         }
         if (this->selection == 0) {

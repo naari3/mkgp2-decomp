@@ -3,7 +3,7 @@
 #include "game/types/clPlayCamera.h"
 #include "game/TornadoEffect.h"
 #include "game/TransitionEffect.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 extern "C" {
 #include "game/types/clScreenEffect.h"
@@ -61,7 +61,7 @@ static inline void kart_set_level(KartMovement *kart, int level, float minTimer)
 }
 
 static inline struct clScreenEffect *camera_effect(void) {
-    struct clScreenEffect *mgr = g_screenEffect;
+    struct clScreenEffect *mgr = teSingleton<clScreenEffect>::ms_instance;
 
     if (mgr == 0) {
         return 0;

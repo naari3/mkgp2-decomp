@@ -236,7 +236,7 @@ void clAccoladeTask::Update() {
             soundStarted = 1;
         }
     }
-    bool pressed = MenuInput_Get()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (stage) {
     case STAGE_FADE_IN: {
         unsigned int c = (unsigned char)(int)(255.0f * (1.0f - timer / 30.0f));

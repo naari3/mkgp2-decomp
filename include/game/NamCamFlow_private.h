@@ -11,7 +11,7 @@ extern "C" const float lbl_806DA59C, lbl_806DA5C4, lbl_806DA5C8;
 extern "C" unsigned char PreloadResource(int id);
 
 /* Private views of the camera capture flow, inferred from target accesses. */
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 extern "C" int NamCam_End(void);
 
 /* The owners of this header are not std::auto_ptr. Under -sym on the inline
@@ -38,11 +38,11 @@ struct NamCamImage {
 };
 struct NamCamBuffers {
     int size;
-    void *pixels;
+    char *pixels;
     char descriptor[0xC];
     NamCamBuffers();
     ~NamCamBuffers() {
-        if (pixels) { MemoryManager_Free(pixels); pixels = 0; }
+        if (pixels) { delete[] pixels; pixels = 0; }
     }
 };
 /* The clEzNamCam2 camera session: image and buffer owners plus the pixel
@@ -61,9 +61,9 @@ struct NamCamSession {
     } buffers;
     unsigned char ready;
     char pad09[3];
-    void *pixels;
+    char *pixels;
     NamCamSession();
-    ~NamCamSession() { NamCam_End(); MemoryManager_Free(pixels); }
+    ~NamCamSession() { NamCam_End(); delete[] pixels; }
 };
 struct NamCamSessionHolder {
     NamCamSession *p;
@@ -85,7 +85,7 @@ struct NamCamFlow {
     unsigned char camera;
     char pad1D[3];
     int state;
-    clYTaskManager<clMnTaskInterface> *list;
+    clMnTaskManager *list;
     TextManager *text;
 };
 

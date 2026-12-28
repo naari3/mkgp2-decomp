@@ -10,7 +10,7 @@
 extern "C" {
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 }
 #include "game/types/clMRAirShip.h"
@@ -83,7 +83,7 @@ clMRAirShip::clMRAirShip() {
         return;
     }
     object = new clNormal3D(name, 0);
-    paths = (AirShipPathState *)AllocArray(2 * sizeof(*paths));
+    paths = new AirShipPathState[2];
     for (i = 0; i < 2; i++) {
         const Path186Def *def = &sShipDefs[i];
         /* fakematch (unrolled): a loop over the four joints changes the code.
@@ -117,7 +117,7 @@ clMRAirShip::~clMRAirShip() {
         delete object;
     }
     if (paths) {
-        MemoryManager_Free(paths);
+        delete[] paths;
     }
     DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }

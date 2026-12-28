@@ -45,7 +45,7 @@ struct MiyoshiCardCmd sMiyCardCmds[4] = {
 struct MiyoshiState;
 extern "C" {
 MiyoshiState *g_miyoshiState;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 struct MiyoshiState {
     /* The menu rows, in the order DrawMenu lists them. */
@@ -104,7 +104,7 @@ struct InputManager;
 }
 extern "C" struct clJobRunner *clMiyoshi_Create() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
-    MemoryManager_TimedFree(g_miyoshiState);
+    delete g_miyoshiState;
     g_miyoshiState = 0;
     /* `== 0` as in the target: a slip in the original, which so deletes only
      * a null pointer and never frees the context here. */

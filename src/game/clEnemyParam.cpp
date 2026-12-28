@@ -12,7 +12,7 @@
 
 extern "C" {
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 inline clEnemyParam4Player::clEnemyParam4Player() {
@@ -569,7 +569,7 @@ extern "C" {
 static inline void Delete4PlayerSingleton(void *p) {
     if (p != 0) {
         DebugPrintf("clEnemyParam4Player _dt\n");
-        MemoryManager_TimedFree(p);
+        delete p;
     }
 }
 
@@ -3804,7 +3804,7 @@ extern "C" {
 static inline void DeleteEnemyParamSingleton(void *p) {
     if (p != 0) {
         DebugPrintf("clEnemyParam _dt\n");
-        MemoryManager_TimedFree(p);
+        delete p;
     }
 }
 
@@ -3823,9 +3823,8 @@ void clEnemyParam_Release(void) {
  * first call it creates the 0x18-byte object (six slots, all -1) and
  * stores it in g_clEnemyParam (.sbss); it returns the slot array.
  *
- * The extab entry (a DELETEPOINTER cleanup with MemoryManager_TimedFree
- * over the constructor) is the compiler's for `new clEnemyParam` (global
- * operator new/delete are Alloc and MemoryManager_TimedFree).
+ * The extab entry (a DELETEPOINTER cleanup with operator delete
+ * over the constructor) is the compiler's for `new clEnemyParam`.
  */
 
 inline clEnemyParam::clEnemyParam() {

@@ -6,7 +6,7 @@
  * single variable of a unit does (the main singleton's slot comes right
  * before it and belongs to the previous unit).
  */
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 void *g_enemyParamAux;
 
 /* Constant getters of the enemy parameters. The slip scale (60, a percent)
@@ -22,14 +22,14 @@ int PathFollower_GetCooldownSeconds(void) { return 5; }
 
 void EnemyParam_ReleaseAux(void) {
     if (g_enemyParamAux != 0) {
-        MemoryManager_TimedFree(g_enemyParamAux);
+        delete g_enemyParamAux;
     }
     g_enemyParamAux = 0;
 }
 
 void *EnemyParam_GetAux(void) {
     if (g_enemyParamAux == 0) {
-        g_enemyParamAux = Alloc(1);
+        g_enemyParamAux = operator new(1);
     }
     return g_enemyParamAux;
 }

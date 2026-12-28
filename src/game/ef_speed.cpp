@@ -1,7 +1,7 @@
 #include <memory>
 #include "game/types/size_t.h"
 #include "game/ItemEffectBus.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/ef_speed.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
@@ -14,9 +14,6 @@ extern "C" {
 
 extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";
 
-inline void *operator new(size_t n, const char *file, int line) {
-    return MemoryManager_AllocTagged(n, file, line);
-}
 
 namespace nsEffectSpeed {
 class clAction;

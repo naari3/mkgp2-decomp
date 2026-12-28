@@ -19,7 +19,7 @@
 #include "game/TexMgr.h"
 #include "game/TextRenderer.h"
 #include "game/types/PopupInfo.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/ResCtrl.h"
 #include "game/types/ChoicePanel.h"
 #include "game/types/BackupData.h"
@@ -28,7 +28,8 @@
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[];
 extern PopupInfo *g_popupInfoByLang[2];
-extern InputState *g_pInputState;
+#include "game/types/teSingleton.h"
+class clMenuInput;
 extern BackupData g_backupData;
 #include "game/BootDispatcher.h"
 extern void UiSE_Decide2(void);
@@ -60,7 +61,7 @@ static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
 }
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
-#include "game/MenuInput.h"
+#include "game/types/clMenuInput.h"
 static inline int Popup_CountIdle(ChoicePanel *o) {
     int cnt = 0;
     void **it;
@@ -332,8 +333,8 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
                 o->sprites.at(0)->SetupAnim(g_titlePopupAnims[info->a].pad4, 1, 0);
                 o->sprites.at(0)->SetFlag(1);
             }
-            if (MenuInput_Get()) {
-                InputState *input = MenuInput_Get();
+            if (teSingleton<clMenuInput>::GetInstance()) {
+                clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
                 input->enabled = 1;
                 input->held = 0;
                 input->edge = 0;
@@ -401,8 +402,8 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             o->cursor->SetupAnim(0x9c, 1, 0);
             o->cursor->SetFlag(1);
             o->state = 1;
-            if (MenuInput_Get()) {
-                InputState *input = MenuInput_Get();
+            if (teSingleton<clMenuInput>::GetInstance()) {
+                clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
                 input->enabled = 1;
                 input->held = 0;
                 input->edge = 0;
@@ -414,8 +415,8 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
         if (!confirm) o->changed = 0;
         if (confirm == 1 && !o->changed) {
             o->state = 2;
-            if (MenuInput_Get()) {
-                InputState *input = MenuInput_Get();
+            if (teSingleton<clMenuInput>::GetInstance()) {
+                clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
                 input->enabled = 0;
                 input->held = 0;
                 input->edge = 0;

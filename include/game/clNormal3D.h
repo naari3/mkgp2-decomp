@@ -14,7 +14,6 @@ struct clNormal3D;
 extern "C" {
 /* Methods of clNormal3D (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 void JObj_SetScale(void *object, struct HSD_JObj *jobj, float x, float y, float z);
 }
 

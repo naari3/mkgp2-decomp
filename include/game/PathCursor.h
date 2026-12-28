@@ -62,9 +62,8 @@ static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float 
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
-extern "C" {
-extern struct clLineManager *g_courseData;
-}
+#include "game/types/teSingleton.h"
+class clLineManager;
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

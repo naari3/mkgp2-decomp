@@ -21,11 +21,11 @@
 
 #include "game/types/clCardErrCheck.h"
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 extern "C" {
 extern int g_cardMode;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clMnSetting.h"
 #include "game/SpriteHandle.h"
 void SpriteHandle_TeardownHook(void);
@@ -37,7 +37,7 @@ void ServiceMode_UpdateScheduleGate(void);
 #include "game/Backup.h"
 clSceneInterface *clCSSceneAttract_Create(void);
 clMnSystem01 *clMnSystem01_Create(void);
-void CGameCoin_ProcessInput(InputState *s);
+void CGameCoin_ProcessInput(clMenuInput *s);
 void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);
 }

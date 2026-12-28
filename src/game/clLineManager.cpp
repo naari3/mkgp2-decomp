@@ -2,7 +2,7 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/mem_fns.h"
 #include "game/Debug.h"
 struct Waypoint;
@@ -74,8 +74,8 @@ extern "C" int CourseData_ResolveByKey(clLineManager *p, const Waypoint *path) {
 }
 
 clLineManager::~clLineManager() {
-    MemoryManager_Free(values);
-    MemoryManager_Free(keys);
+    delete[] values;
+    delete[] keys;
 }
 
 
@@ -103,7 +103,7 @@ static inline void LoadFileTable(clLineManager *self, int course, int variant, i
 static inline void LoadFileData(clLineManager *self, const char *file, unsigned long &size) {
     if (file) {
         size = (DVDLoad_GetFileLength(file) + 31) & ~31;
-        self->keys = AllocArray(size);
+        self->keys = new char[size];
         DebugPrintf("line data load file is %s size %d\n", file, size);
         DVDLoad_ReadFileTimed(file, self->keys, size, 0, 0);
         self->SetupLines();
@@ -127,7 +127,7 @@ static inline unsigned char LoadMemoryTable(clLineManager *self, int course, int
 
 inline unsigned char clLineManager::LoadMemory(const void *source, unsigned long size, const char *pool) {
     if (!source) return 0;
-    keys = AllocArray(size);
+    keys = new char[size];
     memcpy(keys, source, size);
     DebugPrintf("line data raw is %s size %d\n", source, size);
     SetupLines();
@@ -142,7 +142,7 @@ void clLineManager::SetupLines() {
         ++count;
     }
     DebugPrintf("------------------------------------------- line data member %d\n", count);
-    values = (int *)AllocArray(count * sizeof(int));
+    values = new int[count];
     for (int i = 0; i < count; ++i) {
         base[i] = (unsigned long)base + base[i];
         values[i] = Path_CountWaypointsAndSnapGround((Waypoint *)base[i]);

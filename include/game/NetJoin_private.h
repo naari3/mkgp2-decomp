@@ -60,10 +60,11 @@ void SpriteLayer_SetResource(int sprite, int id);
 
 #include "game/singleton/TimerDisp.h"
 
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 
 static inline void SetInput(unsigned char en) {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     in->enabled = en;
     in->held = 0;
     in->edge = 0;
@@ -115,7 +116,7 @@ struct clCSSceneNextRaceBT : clSceneInterface {
     OSTime t0;
     unsigned char timing;
     int count;
-    FlowSceneList *list;
+    clMnTaskManager *list;
     clCSPartsContPlayerBT *waiter;
     FlowPanel *panel;
     SpriteBox *box;

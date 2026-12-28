@@ -9,11 +9,10 @@
 #include "game/types/size_t.h"
 #include "game/types/ResCtrl.h"
 extern "C++" {
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 }
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/Sprite.h"
 
@@ -22,7 +21,8 @@ void operator delete(void *p) throw();
 #include "game/types/RoundResult.h"
 
 extern "C" {
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/clGame.h"
 #include "game/CreditMgr.h"
 #include "game/types/SpriteResourceId.h"
@@ -37,7 +37,6 @@ static inline void DeleteSprite(Sprite *&s) {
     }
 }
 
-#include "game/MenuInput.h"
 
 #include "game/types/clSceneInterface.h"
 

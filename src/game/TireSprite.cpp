@@ -53,8 +53,8 @@ void TireSprite_Load() {
             return;
         }
         n = (*palettes)->numDescriptors;
-        *textures = (GXTexObj *)AllocArray(n * sizeof(GXTexObj));
-        *tluts = (GXTlutObj *)AllocArray(n * sizeof(GXTlutObj));
+        *textures = new GXTexObj[n];
+        *tluts = new GXTlutObj[n];
         for (k = 0; k < n; k++) {
             if (TEXGetPaletteEntry(*palettes, k)->clut) {
                 TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);
@@ -75,11 +75,11 @@ void TireSprite_Release() {
             g_tireSpritePalettes[i] = 0;
         }
         if (g_tireSpriteTextures[i]) {
-            MemoryManager_Free(g_tireSpriteTextures[i]);
+            delete[] g_tireSpriteTextures[i];
             g_tireSpriteTextures[i] = 0;
         }
         if (g_tireSpriteTluts[i]) {
-            MemoryManager_Free(g_tireSpriteTluts[i]);
+            delete[] g_tireSpriteTluts[i];
             g_tireSpriteTluts[i] = 0;
         }
     }
@@ -87,11 +87,11 @@ void TireSprite_Release() {
 
 
 
-void TireSprite_Draw__FP10TireSprite(TireSprite *s);
+void TireSprite_Draw(TireSprite *s);
 
 void TireSprite_Queue(TireSprite *s) {
     if (s && s->visible && !(s->alpha <= 0.0f)) {
-        DrawManager_Get()->AddSorted_DepthRange((DrawCallback)TireSprite_Draw__FP10TireSprite, s, s->px, s->py - 1.0f, s->pz, 0.0f);
+        teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((DrawCallback)TireSprite_Draw, s, s->px, s->py - 1.0f, s->pz, 0.0f);
     }
 }
 
@@ -115,8 +115,8 @@ static inline void LoadTireSpriteResources() {
         TEXLoadPalette_Retry(palettes, path);
         if (*palettes == 0) return;
         unsigned int count = (*palettes)->numDescriptors;
-        *textures = (GXTexObj *)AllocArray(count * sizeof(GXTexObj));
-        *tluts = (GXTlutObj *)AllocArray(count * sizeof(GXTlutObj));
+        *textures = new GXTexObj[count];
+        *tluts = new GXTlutObj[count];
         for (unsigned int k = 0; k < count; ++k) {
             if (TEXGetPaletteEntry(*palettes, k)->clut) {
                 TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);
@@ -152,7 +152,7 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
     }
 }
 
-void TireSprite_Draw__FP10TireSprite(TireSprite *s) {
+void TireSprite_Draw(TireSprite *s) {
     Mtx m;
 
     if (g_tireSpriteTextures[0] == 0) {

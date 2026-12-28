@@ -1758,7 +1758,7 @@ inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
 
-int KartDriver::Render(int mode) {
+int KartDriver::Render(int mode, int context) {
     Vec pos;
     Vec camPos;
     float dist;
@@ -1829,21 +1829,12 @@ int KartDriver::Render(int mode) {
 
 } /* extern "C" */
 
-extern "C"{
-int KartDriver_Render_p26(KartDriver *driver, int mode, int context); /* link name of KartDriver::Render (tools/extab_user_renames.json): the target also passes context in r5, which the member call does not */
-}
 #include "game/types/ScopedTimer.h"
 void KartDriver::RenderTimed(int mode, int context) {
     ScopedTimer timer(23);
-    KartDriver_Render_p26(this, mode, context);
+    this->Render(mode, context);
 }
 
-extern "C"{
-/* _p27/_p28 below: both are defined in this merged unit; called by their own
- * names the compiler would inline them, which the original separate TUs
- * could not. tools/extab_user_renames.json links them to the real symbols. */
-void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
-}
 /* ScopedTimer: the class of the KartDriver::RenderTimed section (one weak destructor per unit) */
 int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     float neutralFrame;
@@ -2073,7 +2064,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     steering = swayY + this->bodyRestY;
     HSD_JObjSetTranslateY(this->body, steering);
     if (this->model && this->driver && this->tireFX) this->tireFX->AddSpinBoth(spin);
-    KartDriver_SetEulerY_4Joints_LastMirrored_p27(this, 0.6f * this->steering);
+    this->SetEulerY_4Joints_LastMirrored(0.6f * this->steering);
     signed char itemType = ItemClass_LookupBounded(this->currentItemId)->targetPick;
     if (this->currentItemId == ITEM_BANANA_HOU_2)
         itemType = ITEMTARGET_RANGED;
@@ -2539,7 +2530,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
 
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 }
 

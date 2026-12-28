@@ -1000,7 +1000,7 @@ struct CardCreateState {
 };
 extern "C"{
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/WrapInRange.h"
 
 #include "game/CardSave_Tick.h"
@@ -1262,7 +1262,8 @@ void ServiceMenuOpen_Set(unsigned char value); /* BootDispatcher.cpp; types/nsWa
 #include "game/types/DisplayContext.h"
 #include "game/types/Sprite.h"
 #include "game/types/clTestMode.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 
 
 /* clTestMode: the service menu (TEST button), RTTI "clTestMode : clJobRunner". */
@@ -1329,8 +1330,8 @@ clTestMode::clTestMode(int pageId_)
         this->openedByExtra = 1;
         UI_PageDispatcher((TestPage *)this, TESTPHASE_ENTER);
         Backup_PublishShadowCopy_Inline();
-        delete g_pInputState;
-        g_pInputState = 0;
+        delete teSingleton<clMenuInput>::ms_instance;
+        teSingleton<clMenuInput>::ms_instance = 0;
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
     SpriteSystem_EnsureInit();
@@ -3707,7 +3708,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
     int coins;
     int y;
     if (phase == TESTPHASE_ENTER) {
-        st = (CardCreateState *)Alloc(sizeof(CardCreateState));
+        st = new CardCreateState;
         if (st != 0) {
             st->character = 0;
             st->cc[0] = 0;
@@ -3797,7 +3798,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
         }
         st->timer++;
         if (st->phase == 3) {
-            MemoryManager_TimedFree(self->createState);
+            delete self->createState;
             self->next = TESTPAGE_CARD_TEST;
             CardRW_TestTopMenu_Page(self, 0, 10);
         }

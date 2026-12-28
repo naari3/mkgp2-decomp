@@ -184,11 +184,10 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
 }
 
 #include "game/OSAlloc_Game.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 }
-/* The destructor frees the entry table and the font buffer; `delete` is
- * MemoryManager_TimedFree. */
+/* The destructor frees the entry table and the font buffer. */
 DisplayContext::~DisplayContext() {
     if (this->entries != 0) {
         OSFreeToHeap(__OSCurrHeap, this->entries);

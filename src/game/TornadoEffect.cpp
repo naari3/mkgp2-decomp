@@ -42,7 +42,8 @@ void TornadoEffect_RenderCallback(void *e);
 /* counts the second visuals set (heavy mushroom, invisibility); nothing reads it */
 extern unsigned int g_tornadoSecondaryVisualCount;
 #include "game/types/clDrawManager.h"
-extern clDrawManager *g_drawManager;
+#include "game/types/teSingleton.h"
+class clDrawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
 #include "game/KartItem.h"
 
@@ -971,7 +972,7 @@ void TornadoEffect_SubmitRender(TornadoEffect *self) {
 
     if (FinalLapCoinJump_CheckActiveForObject(self->driver) == 0 && self->renderFrames > 0) {
         self->model->GetJObjPositionVec(&pos);
-        (g_drawManager == 0 ? 0 : g_drawManager)
+        (teSingleton<clDrawManager>::ms_instance == 0 ? 0 : teSingleton<clDrawManager>::ms_instance)
             ->AddSorted(TornadoEffect_RenderCallback, self->model, pos.x, pos.y, pos.z, 30.0f);
     }
 }
@@ -1070,4 +1071,3 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, 
 /* .sbss 0x806D10A8..0x806D10B0, last definition first. The draw
  * manager pointer stands in this file's data, 4 bytes behind the counter. */
 unsigned int g_tornadoSecondaryVisualCount;
-clDrawManager *g_drawManager;

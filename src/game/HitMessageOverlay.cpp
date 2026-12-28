@@ -23,7 +23,7 @@
 #include "game/types/KartDriver.h"
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 #include "game/types/clCounters.h"

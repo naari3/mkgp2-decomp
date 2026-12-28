@@ -3,7 +3,7 @@
 
 /* clLineManager (RTTI, a teSingleton<clLineManager>): the course path
  * tables (*_line.bin per cup, length and direction). Defined in
- * clLineManager.cpp; g_courseData is the instance (CourseData_GetOrCreate). */
+ * clLineManager.cpp; teSingleton<clLineManager>::ms_instance is the instance (CourseData_GetOrCreate). */
 
 #include "game/types/teSingleton.h"
 

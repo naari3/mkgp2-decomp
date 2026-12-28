@@ -18,7 +18,7 @@ int *g_autoDrivePathCopy;          /* .sbss 0x806D10EC: the same pointer again *
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clGame.h"
 #include "game/clRom.h"
 
@@ -77,7 +77,7 @@ float AutoDrive_CalcInput(struct KartDriver *kart, struct PathManager *path, flo
 }
 
 void AutoDrivePath_Free(void) {
-    MemoryManager_Free(g_autoDrivePath);
+    delete[] g_autoDrivePath;
     g_autoDrivePath = 0;
     g_autoDrivePathCopy = 0;
 }

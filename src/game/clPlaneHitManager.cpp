@@ -41,7 +41,7 @@ extern "C" void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *, const Specia
 
 
 #include "game/types/clPlaneHitManager.h"
-/* The instance pointer (g_specialFaceMesh) is in this unit's .sbss. */
+/* The instance pointer (teSingleton<clPlaneHitManager>::ms_instance) is in this unit's .sbss. */
 template <> clPlaneHitManager *teSingleton<clPlaneHitManager>::ms_instance;
 
 struct FaceRaySegment {
@@ -54,7 +54,7 @@ struct FaceRayBounds { float minZ, maxZ, minX, maxX; };
 
 
 extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
-    clPlaneHitManager *mesh = SINGLETON_INSTANCE(teSingleton<clPlaneHitManager>::ms_instance);
+    clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (!mesh) new clPlaneHitManager(src, extra);
 }
 

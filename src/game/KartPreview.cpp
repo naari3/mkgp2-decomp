@@ -24,7 +24,7 @@ extern "C" {
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 #include "game/types/operator_new.h"

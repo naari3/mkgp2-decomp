@@ -28,7 +28,8 @@ extern "C" {
 #include "game/FlowGpPleaseItemInfo.h"
 #include "game/SpriteHandle.h"
 #include "game/clFlow.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
@@ -148,7 +149,7 @@ int clFlowGpPlease::Poll() {
     if (next != -1) {
         return next;
     }
-    InputState *input = MenuInput_Get();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     unsigned char pressed = input->held == 1;
     ++timer;
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {

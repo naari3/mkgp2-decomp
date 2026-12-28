@@ -4433,3 +4433,42 @@ Same day, sources:
 | 0x801E9840 | `AI_DecideAndUseItem_PairTracking` | `DecideAndUseItem__24clEnemyThinkBoxInterfaceFi` |
 | 0x801EA2FC | `AI_UpdateItemUseLogic` | `UpdateItemUseLogic__24clEnemyThinkBoxInterfaceFi` |
 | 0x801EA500 | `AI_CalcItemSpeedBonus` | `CalcItemSpeedBonus__24clEnemyThinkBoxGrandPrixFiff` |
+
+## 2026-12-28: new/delete, singletons, TCPConn
+
+- `Alloc` is `__nw__FUl`, `AllocArray` `__nwa__FUl`, `MemoryManager_TimedFree`
+  `__dl__FPv`, `MemoryManager_Free` `__dla__FPv` (`new`, `new[]`, `delete`,
+  `delete[]`). `game/MemoryManager_Alloc.h` is gone;
+  `game/types/operator_new.h` declares all five operators.
+- The singletons' C names are gone. Each is `teSingleton<X>::ms_instance`, read
+  with `teSingleton<X>::GetInstance()`: `g_pInputState` clMenuInput,
+  `g_shadowAreaMgr` clShadowManager, `g_drawManager` clDrawManager,
+  `g_courseData` clLineManager, `g_screenEffect` clScreenEffect,
+  `g_specialFaceMesh` clPlaneHitManager, `g_clGameInstance` clGame,
+  `g_rankLog` clRankLog, `g_itemBoxManager` clItemBoxManager.
+  `game/singleton/*.h` (DrawManager, RankLog, ScreenEffect, ItemBoxManager),
+  `game/MenuInput.h` and `game/types/InputState.h` are gone; the class is
+  `clMenuInput` (game/types/clMenuInput.h), not `InputState`.
+- `PcbConn_*` are members of `TCPConn` (PcbConn.cpp, types/PcbLinkSlot.h);
+  `PcbConn_Close` is its destructor. `game/PcbConn.h` is gone.
+- `FlowSceneList` is `clMnTaskManager`; `clMnTaskManager_Kill(x)` is
+  `x->Kill()`. `types/FlowSceneList.h` is gone.
+- `TransparentDraw_DestroyEntry` is `TDrawEntry::~TDrawEntry`.
+- `ResolveJointByName`, `TireSprite_*`, `EnemyFace_*` and `clMiyazaki_Create`
+  have C++ names now (same words, mangled); `EnemyFace_Request` takes two
+  arguments.
+- 42 functions had an outdated mangled name in symbols.txt; it is now what the
+  sources generate (`tools/symbols_from_elf.py`).
+- RTTI records whose name carried an address (`clJobRunner_RTTI_806CF174` and
+  20 more) have the compiler's name, `__RTTI__11clJobRunner`, scope local, as
+  many times as there are units with a copy.
+- File-scope and function-local tables have the source's name in symbols.txt:
+  `kCup0LineBinTable` is `pathFiles`, `NkIconPositions` `s_iconPos`,
+  `suikaJointSets` `s_jointSets`, `g_frameUnlockThresholds_*` `partialThresholds` /
+  `fullThresholds`, `g_tierTextureIdTable` `textureIds`, `g_orgKartCharaNames`
+  `drivers`, `g_titleNameGlyphs` `sGlyphTable`.
+- `KartDriver::Render` takes `(int mode, int context)`; `KartDriver_Render_p26`,
+  `KartDriver_SetEulerY_4Joints_LastMirrored_p27` and `YnSelectSound` are gone
+  (they were second names of functions the callers can name directly).
+- `kVoiceMidRaceCheckpointByTotalLaps` and `kVoiceFinalLap...` are local arrays of
+  `VoiceSystem_SetCheckpointsForTotalLaps`.

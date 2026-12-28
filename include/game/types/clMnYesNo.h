@@ -201,7 +201,7 @@ struct clMnCdAllowDraw : clMnTaskInterface {
 };
 
 struct clMnCdAllow : clMnTaskInterface {
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> timer;
     int layer;
     float x;
@@ -220,7 +220,7 @@ struct clMnCdAllow : clMnTaskInterface {
 };
 
 struct clMnYesNoWindow : clMnTaskInterface {
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     int layer;
     int kind;
     int choice;

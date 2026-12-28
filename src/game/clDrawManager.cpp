@@ -7,8 +7,6 @@
  * buckets and runs them back to front. 0x80079B24..0x8007ADC0. */
 
 #include "game/types/operator_new.h"
-void *operator new[](size_t);
-void operator delete[](void *);
 
 extern "C" {
 #include "game/Debug.h"

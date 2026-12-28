@@ -185,7 +185,7 @@ unsigned char g_taAutoAccel;
 unsigned long long g_taIdleSince;
 HSD_LObj *g_taShadowLight;
 int g_taRandSeed;
-extern clLineManager *g_courseData;
+class clLineManager;
 extern class clShadow *g_raceCamera;
 
 #include "game/ItemShowcase.h"
@@ -198,7 +198,7 @@ extern class clShadow *g_raceCamera;
 #include "game/CalcSoundDirection.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
 }
@@ -378,7 +378,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     Frame_SetHook(0, 0);
     delete g_taGhostCar;
-    MemoryManager_Free(g_taGhostFileData);
+    delete[] g_taGhostFileData;
     g_taGhostCar = 0;
     g_taGhostFileData = 0;
     ProcessSystemTick("OK ghost!");
@@ -416,16 +416,16 @@ clGameTimeAttack::~clGameTimeAttack()
     environment = 0;
     g_taSound = 0;
     SetPlayerCarObject(0);
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
+    delete teSingleton<clItemBoxManager>::ms_instance;
+    teSingleton<clItemBoxManager>::ms_instance = 0;
     CoinSystem_Shutdown();
     g_raceCamera = 0;
     AutoDrivePath_Free();
     SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
-    delete g_courseData;
-    g_courseData = 0;
+    delete teSingleton<clScreenEffect>::ms_instance;
+    teSingleton<clScreenEffect>::ms_instance = 0;
+    delete teSingleton<clLineManager>::ms_instance;
+    teSingleton<clLineManager>::ms_instance = 0;
     ProcessSystemTick("effect autorun light free!");
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
@@ -437,7 +437,7 @@ int clGameTimeAttack::Update()
     clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (g_sceneTransitionTimer > 0 && --g_sceneTransitionTimer == 0) {
         SetSyncTarget(SYNC_RACE_EXIT);
-        clRankLog *stats = RankLog_Get();
+        clRankLog *stats = teSingleton<clRankLog>::GetInstance();
         if (stats) stats->FinalizeRacePlayCountThenTitle();
         return 13;
     }
@@ -474,7 +474,7 @@ int clGameTimeAttack::Update()
             if (render->GetCurrentItemId() != -1) {
                 if (!(g_carObjects[0])->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && render->UseItem(0, 0)) {
-                        clRankLog *stats = RankLog_Get();
+                        clRankLog *stats = teSingleton<clRankLog>::GetInstance();
                         if (stats) stats->OnPlayerVictory(GetDisplayBufferIndex(), 0);
                         (g_carObjects[0])->ApplyBoost(5, 3.0f);
                         --g_taBoostItemsLeft;
@@ -605,7 +605,7 @@ int clGameTimeAttack::Update()
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount((g_carObjects[0])->GetDriver()->coins);
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
         hud->ShowFinalLap();
@@ -632,7 +632,7 @@ int clGameTimeAttack::Update()
                     }
                 }
             } else if (g_ccClass == CCCLASS_100 && rank < 3) g_playerData.IncStreak();
-            clRankLog *stats = RankLog_Get();
+            clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats) {
                 stats->SetRaceResult(GetDisplayBufferIndex(), g_finalRacePosition, (int)g_raceTimeRemaining);
                 stats->CaptureRoundContext(rank, g_totalRaceTime);
@@ -650,7 +650,7 @@ int clGameTimeAttack::Update()
                 RaceSound_OnFinalLap();
                 lapBanner->TriggerBannerAnim();
             } else RaceSound_OnLap();
-            clRankLog *stats = RankLog_Get();
+            clRankLog *stats = teSingleton<clRankLog>::GetInstance();
             if (stats) stats->ResetPerRound(GetDisplayBufferIndex(), g_currentLap - 1);
             g_lapChangePending = 0;
         }
@@ -662,7 +662,7 @@ int clGameTimeAttack::Update()
         }
     }
     hud->FrameUpdate();
-    clItemBoxManager_Update(ItemBoxManager_Get());
+    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
     if (g_raceSound) g_raceSound->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;

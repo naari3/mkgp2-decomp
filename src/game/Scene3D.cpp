@@ -42,7 +42,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
 #include "game/clRom.h"
 #include "sysdolphin/baselib/archive.h"
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 #include "game/HsdRefInline.h"
 static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };

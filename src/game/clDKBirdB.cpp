@@ -44,7 +44,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Debug.h"
 }
 
@@ -68,7 +68,7 @@ clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D(sModelName, 0);
     model->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    markers = (DKBirdMarker *)AllocArray(sizeof(DKBirdMarker) * 3);
+    markers = new DKBirdMarker[3];
     markers[0].state = DKBIRD_WAIT;
     markers[1].state = DKBIRD_WAIT;
     markers[2].state = DKBIRD_WAIT;
@@ -76,7 +76,7 @@ clDKBirdB::clDKBirdB() {
 
 clDKBirdB::~clDKBirdB() {
     delete model;
-    MemoryManager_Free(markers);
+    delete[] markers;
     DebugPrintf(" DeleteMapEffect : clDKBirdB\n");
 }
 

@@ -1947,20 +1947,9 @@ int KartItem_QueryEffectStateFromIse(KartDriver *self)
 /* The item hit code passes the position by value; the C parts above pass
  * the address of their own copy. Same call. */
 
-extern "C" {
-struct clRankLog;
+class clRankLog;
 #include "game/RankLog.h"
-extern struct clRankLog *g_rankLog;
-}
-
-static inline struct clRankLog *RankLog_Get(void)
-{
-    struct clRankLog *log = g_rankLog;
-    if (log == 0) {
-        log = 0;
-    }
-    return log;
-}
+#include "game/types/teSingleton.h"
 
 extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int mode)
 {
@@ -1998,7 +1987,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
             owner->KnockDown(target->raceSlot);
         }
         item->common.driver->hitReaction->PlayHitSE(target, item->kind);
-        log = RankLog_Get();
+        log = teSingleton<clRankLog>::GetInstance();
         if (log != 0 && team >= 0 && team <= 3) {
             ownerTeam = item->common.driver->slot;
             log->OnOpponentDefeated(ownerTeam, ItemClass_GetCategory(item->kind));
@@ -2095,10 +2084,10 @@ static inline int ItemCollision_Classify(KartDriver *kart)
 
 static inline struct clRankLog *RankLog_GetReloaded(void)
 {
-    if (g_rankLog == 0) {
+    if (teSingleton<clRankLog>::ms_instance == 0) {
         return 0;
     }
-    return g_rankLog;
+    return teSingleton<clRankLog>::ms_instance;
 }
 
 static inline int ItemCollision_GetTeam(KartDriver *kart)

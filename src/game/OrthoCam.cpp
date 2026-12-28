@@ -30,7 +30,7 @@ CamView *g_orthoCamView;
 #include "sysdolphin/baselib/cobj.h"
 #include "game/types/math_fns.h"
 #include "sysdolphin/baselib/lobj.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 float CamView::GetFov() {
     if (this->cobj == 0) {
@@ -96,7 +96,7 @@ inline void CamView::Free() {
         if (this->cobj) {
             HsdRef_Unref((HsdRefObj *)this->cobj);
         }
-        MemoryManager_TimedFree(this);
+        delete this;
     }
 }
 

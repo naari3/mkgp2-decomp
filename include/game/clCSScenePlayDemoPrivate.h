@@ -23,7 +23,8 @@
 extern "C" {
 extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
-extern struct clScreenEffect *g_screenEffect;
+#include "game/types/teSingleton.h"
+class clScreenEffect;
 #include "game/RaceClock.h"
 void CollisionMgr_Render(void *);
 void AutoDrive_DebugDraw();
@@ -34,8 +35,8 @@ void CoinRows_DrawTimed();
 #include "sysdolphin/baselib/lobj.h"
 }
 
-#include "game/singleton/ItemBoxManager.h"
-#include "game/singleton/ScreenEffect.h"
+class clItemBoxManager;
+class clScreenEffect;
 
 #include "game/types/PathCursor.h"
 
@@ -90,7 +91,7 @@ void EnemyItemDegu_ResetItemCycle();
 void srand(unsigned int seed);
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 void *memset(void *, int, size_t);
 void *memcpy(void *, const void *, size_t);
 int DVDOpen(const char *, DVDFileInfo *);

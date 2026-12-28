@@ -43,7 +43,7 @@
 #include "game/Backup.h"
 
 #include "libc/stdio.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/clMnSystem.h"
 #include "game/clMnLabel.h"
 #include "game/SpriteHandle.h"
@@ -140,8 +140,8 @@ clMiyazaki::clMiyazaki() {
         menu->AddItem("ModelViewer");
         menu->AddItem("ConsoleTest");
         menu->AddItem("Exit");
-        if (MenuInput_Get()==0) new clMenuInput;
-        if (MenuInput_Get()!=0) {
+        if (teSingleton<clMenuInput>::GetInstance()==0) new clMenuInput;
+        if (teSingleton<clMenuInput>::GetInstance()!=0) {
             MenuInput_SetEnabled(1);
         }
         clButtonLamp_GetInstance()->SetEnabled(1);
@@ -164,7 +164,7 @@ clMiyazaki::~clMiyazaki() {
 int clMiyazaki::Update() {
 
     DbgConsole_Clear();
-    if (MenuInput_Get() != 0) CGameCoin_ProcessInput(MenuInput_Get());
+    if (teSingleton<clMenuInput>::GetInstance() != 0) CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());
     if (g_miyazakiScene != 0) {
         unsigned char close = 0;
         if (GetInputManager()->GetPlayer(0)->IsHeld(0x400)) {

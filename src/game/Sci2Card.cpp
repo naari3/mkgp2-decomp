@@ -34,11 +34,11 @@ Sci2Card::Sci2Card()
     m_txBuf = 0;
     m_rxBuf = 0;
     m_retry = 8;
-    MemoryManager_Free(m_txBuf);
-    m_txBuf = (unsigned char *)AllocArray(0x102);
+    delete[] m_txBuf;
+    m_txBuf = new unsigned char[0x102];
     memset(m_txBuf, 0, 0x102);
-    MemoryManager_Free(m_rxBuf);
-    m_rxBuf = (unsigned char *)AllocArray(0x102);
+    delete[] m_rxBuf;
+    m_rxBuf = new unsigned char[0x102];
     memset(m_rxBuf, 0, 0x102);
     m_rxLen = 0;
     m_state = SCI2CARD_IDLE;
@@ -106,9 +106,9 @@ extern "C" void Sci2Card_Shutdown(void)
         if (s_card != 0) {
             delete s_card->m_port;
             s_card->m_port = 0;
-            MemoryManager_Free(s_card->m_txBuf);
+            delete[] s_card->m_txBuf;
             s_card->m_txBuf = 0;
-            MemoryManager_Free(s_card->m_rxBuf);
+            delete[] s_card->m_rxBuf;
             s_card->m_rxBuf = 0;
             operator delete(s_card);
         }
@@ -245,16 +245,16 @@ unsigned char Sci2Card::SendCmdPrint(int len, const void *text)
     if (len < 1 || len > 150) {
         return 0;
     }
-    buf = (unsigned char *)AllocArray(0x49);
+    buf = new unsigned char[0x49];
     memset(buf, 0, 0x49);
     buf[0] = len;
     memcpy(buf + 1, text, 0x48);
     if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PRINT, buf, 0x49) == 1) {
         StartCommand();
-        MemoryManager_Free(buf);
+        delete[] buf;
         return 1;
     }
-    MemoryManager_Free(buf);
+    delete[] buf;
     return 0;
 }
 
@@ -306,7 +306,7 @@ unsigned char Sci2Card::SendCmdRegister(const char *name, unsigned char kind, un
     if (len > 0xF6) {
         return 0;
     }
-    buf = (unsigned char *)AllocArray(len + 1);
+    buf = new unsigned char[len + 1];
     memset(buf, 0, len + 1);
     if (flagA == 1) {
         buf[0] = '0';
@@ -321,7 +321,7 @@ unsigned char Sci2Card::SendCmdRegister(const char *name, unsigned char kind, un
     buf[2] = kind;
     memcpy(buf + 3, name, strlen(name));
     ok = BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_REGISTER, buf, len);
-    MemoryManager_Free(buf);
+    delete[] buf;
     if (ok == 1) {
         StartCommand();
     }
@@ -343,7 +343,7 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
     if (data == 0) {
         return 0;
     }
-    pkt = (unsigned char *)AllocArray(0x48);
+    pkt = new unsigned char[0x48];
     memset(pkt, 0, 0x48);
     pkt[0] = '0';
     if (track == 1) {
@@ -355,10 +355,10 @@ int Sci2Card::SendTrackData(const void *data, int len, unsigned char track)
     memcpy(pkt + 3, data, len);
     if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_TRACK_WRITE, pkt, 0x48) == 1) {
         StartCommand();
-        MemoryManager_Free(pkt);
+        delete[] pkt;
         return 1;
     }
-    MemoryManager_Free(pkt);
+    delete[] pkt;
     return 0;
 }
 

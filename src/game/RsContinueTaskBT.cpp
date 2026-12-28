@@ -87,7 +87,8 @@ inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
 }
 
 #include "game/ChoicePanelInline.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 #include "game/types/clRankLog.h"
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
@@ -177,7 +178,7 @@ extern "C" struct clMnTaskInterface *clRsContinueTaskBT_Create(int id) { return 
 void clRsContinueTaskBT::Finish() { delete this; }
 
 void clRsContinueTaskBT::Select() {
-    InputState *in;
+    clMenuInput *in;
     bool ready;
     bool active;
     int mode;
@@ -186,7 +187,7 @@ void clRsContinueTaskBT::Select() {
     if (confirmed == 1) {
         return;
     }
-    in = MenuInput_Get();
+    in = teSingleton<clMenuInput>::GetInstance();
     mode = detail->Choice();
     active = mode != 0;
     cursor += in->dir;
@@ -242,7 +243,7 @@ void clRsContinueTaskBT::Select() {
             state = STATE_CLOSE;
             cursor = 1;
             {
-                clRankLog *log = RankLog_Get();
+                clRankLog *log = teSingleton<clRankLog>::GetInstance();
                 if (log) {
                     log->ResetRaceStagingState();
                 }
@@ -259,7 +260,7 @@ void clRsContinueTaskBT::Select() {
         ChoicePanel_Close(detail);
         state = STATE_CLOSE;
         {
-            clRankLog *log = RankLog_Get();
+            clRankLog *log = teSingleton<clRankLog>::GetInstance();
             if (log) {
                 log->ResetRaceStagingState();
             }
@@ -305,7 +306,7 @@ void clRsContinueTaskBT::Confirm() {
 }
 
 void clRsContinueTaskBT::Update() {
-    InputState *in = MenuInput_Get();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     if (in->held == 1) {
         ButtonLamp_SetMode(LAMP_FLICKER);
     } else {
@@ -351,7 +352,7 @@ void clRsContinueTaskBT::Update() {
                     state = STATE_DECIDED;
                     waitStart = OSGetTime();
                     {
-                        clRankLog *log = RankLog_Get();
+                        clRankLog *log = teSingleton<clRankLog>::GetInstance();
                         if (log) {
                             log->OnRoundComplete();
                             log->ResetRaceStagingState();

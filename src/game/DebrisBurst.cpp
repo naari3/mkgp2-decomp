@@ -45,7 +45,7 @@ void __assert(char *, int, char *);
 #include "game/clNormal3D.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 /* SDK and C library prototypes; see the note above */
 int sprintf(char *, const char *, ...);
 }
@@ -162,9 +162,9 @@ CastleDebris::~CastleDebris() {
     unsigned int g;
 
     for (g = 0; g < 4; g++) {
-        MemoryManager_Free(groups[g].items);
+        delete[] groups[g].items;
     }
-    MemoryManager_Free(groups);
+    delete[] groups;
     delete model;
     delete splash;
 }
@@ -175,12 +175,12 @@ CastleDebris::CastleDebris() {
     char name[0x100];
 
     model = new clNormal3D(sDebrisModel, 0);
-    groups = (DebrisGroup *)AllocArray(sizeof(DebrisGroup) * 4);
+    groups = new DebrisGroup[4];
     for (g = 0; g < 4; g++) {
         sprintf(name, sDebrisGroupJoint, g + 1);
         groups[g].root = model->ResolveJointByName(name);
         groups[g].active = 0;
-        groups[g].items = (Debris *)AllocArray(sDebrisSpawn[g].count * sizeof(Debris));
+        groups[g].items = new Debris[sDebrisSpawn[g].count];
         for (i = 0; i < sDebrisSpawn[g].count; i++) {
             sprintf(name, sDebrisItemJoint, g + 1, i);
             groups[g].items[i].jobj = model->ResolveJointByName(name);

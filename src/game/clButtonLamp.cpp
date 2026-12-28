@@ -5,7 +5,7 @@
  * the unit.
  */
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Debug.h"
 }
 
@@ -101,7 +101,7 @@ static inline void DeleteButtonLamp(void *p) {
             StrPcb_GetInstance()->ClearStatusBits(s_lamp0StatusBit | s_lamp1StatusBit);
         }
         DebugPrintf("clButtonLamp _dt\n");
-        MemoryManager_TimedFree(p);
+        delete p;
     }
 }
 

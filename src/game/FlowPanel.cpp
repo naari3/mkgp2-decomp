@@ -70,7 +70,7 @@ FlowPanel::FlowPanel() {
 
 static inline void FreeBuffer(void *p) {
     if (p != 0) {
-        MemoryManager_TimedFree(p);
+        delete p;
     }
 }
 

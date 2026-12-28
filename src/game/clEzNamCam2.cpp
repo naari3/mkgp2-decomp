@@ -23,7 +23,7 @@ float g_namCamFrameScale = 1.0f;
 
 #include "game/types/GXStateSaver.h"
 
-static inline void NamCamAddCountdown(clYTaskManager<clMnTaskInterface> *list, int id, int number) {
+static inline void NamCamAddCountdown(clMnTaskManager *list, int id, int number) {
     list->Add(new clEzNamCamCount(id, number), 0);
 }
 
@@ -542,11 +542,11 @@ NamCamImage::NamCamImage() : ready(0),
     display((unsigned char *)new GXStateSaver), scratch(new unsigned char) {}
 
 NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
-    pixels = AllocArray(size);
+    pixels = new char[size];
 }
 
 NamCamSession::NamCamSession() : image(new NamCamImage), buffers(new NamCamBuffers),
-    ready(0), pixels(AllocArray(0x4B000)) { NamCam_Init(); }
+    ready(0), pixels(new char[0x4B000]) { NamCam_Init(); }
 
 clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamSession),
     player(whichPlayer), fade(new clIntCounter), color(0) {

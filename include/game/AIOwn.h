@@ -4,7 +4,7 @@
  * clEnemyThink). Under -sym on the weak destructors are this header's
  * .text, after the unit's own. */
 extern "C++" { /* includers may wrap this header in extern "C" */
-void operator delete(void *) throw();
+#include "game/types/operator_new.h"
 template<class T> struct AIOwn {
     T *p;
     AIOwn() {}

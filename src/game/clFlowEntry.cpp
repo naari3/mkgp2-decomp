@@ -30,7 +30,8 @@ struct InputManager;
 #include "game/clGame.h"
 unsigned char PCBComm_ConfirmHostLobby();
 #include "game/types/BackupData.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 #include "game/BootDispatcher.h"
 }
@@ -54,7 +55,7 @@ clFlowEntry::clFlowEntry() {
     } else if (!g_backupData.cardRwAvailable || !g_backupData.cardRw) {
         clean = 0;
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     SetupBgSprites(1);
@@ -72,7 +73,7 @@ clFlowEntry::~clFlowEntry() {
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);
     DestroyRumbleController();
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     if (sprite) sprite->SetAnimParam((short)g_entryPeerAnimIds[peers], 0x1B18);
@@ -112,7 +113,7 @@ int clFlowEntry::Update() {
                 ChoicePanel_Close(this->choice);
                 this->cardDone = 1;
             } else {
-                InputState *input = MenuInput_Get();
+                clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
                 if (input) {
                     dir = input->dir;
                     held = input->Decided();

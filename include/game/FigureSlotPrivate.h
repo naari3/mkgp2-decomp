@@ -5,8 +5,7 @@
 #include "game/types/size_t.h"
 /* TickSlot: one cup icon of clFlowCup. */
 extern "C++" {
-void* operator new(size_t);
-void operator delete(void*) throw();
+#include "game/types/operator_new.h"
 }
 #include "game/types/Sprite.h"
 #include "game/types/clFlowCup.h"

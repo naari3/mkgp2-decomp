@@ -15,7 +15,7 @@ int KartSlot_GetHitFaceVariant(KartDriver *kart) {
     return 0;
 }
 void KartSlot_RecordItemHit(KartDriver *variant, int resource, int value) {
-    EnemyFace_Request(variant, resource, value);
+    EnemyFace_Request(variant, resource);
     for (int i = 0; i < 8; ++i) {
         if (RaceSlot_GetDriverPtr(i) == variant) {
             g_kartSlotLastHitValue[i] = value;

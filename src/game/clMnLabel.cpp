@@ -22,7 +22,7 @@ int g_labelLayer;
 
 /* The title label task (vtable __vt__9clMnLabel). */
 struct clMnLabel : clMnTaskInterface {
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     int cur;
     int prev;
     int layer;

@@ -82,7 +82,7 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
 
 } /* extern "C" */
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
@@ -201,7 +201,7 @@ BananaField::BananaField(int course) {
         count = 0;
         return;
     }
-    items = (Banana *)AllocArray(count * sizeof(Banana));
+    items = new Banana[count];
     for (i = 0; i < count; i++) {
         items[i].state = BANANA_IDLE;
         items[i].pos.x = spawn[i].x;

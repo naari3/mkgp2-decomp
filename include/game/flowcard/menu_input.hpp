@@ -3,14 +3,14 @@
 
 /* Small helpers of the card flow and the name entry: the menu input, a colour
  * and the countdown display. Used by clFlowCard.cpp and
- * clCSSceneAccoladeTA.cpp; the includer declares g_pInputState and
+ * clCSSceneAccoladeTA.cpp; the includer declares teSingleton<clMenuInput>::ms_instance and
  * g_timerDisp first. */
 #include "game/singleton.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/clTimerDisp.h"
 
-static inline InputState *GetInput() {
-    InputState *p = g_pInputState;
+static inline clMenuInput *GetInput() {
+    clMenuInput *p = teSingleton<clMenuInput>::ms_instance;
     return SINGLETON_INSTANCE(p);
 }
 
@@ -26,7 +26,7 @@ static inline int InputHeld() {
 }
 
 static inline void SetInput(unsigned char en) {
-    InputState *in = GetInput();
+    clMenuInput *in = GetInput();
     in->enabled = en;
     in->held = 0;
     in->edge = 0;

@@ -14,14 +14,15 @@
 #include "game/ItemDisplay.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/clFlow.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/SpriteAnimSample.h"
 
 #include "game/types/operator_new.h"
@@ -148,7 +149,7 @@ clFlowRoulette::clFlowRoulette() :
         textures[i][2]->advance = -1.0f;
         textures[i][3]->advance = -1.0f;
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     InitBGM();
@@ -269,7 +270,7 @@ clFlowRoulette::~clFlowRoulette() {
             }
         }
     }
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     g_roundItemChoices[0] = selected[0];
@@ -417,7 +418,7 @@ int clFlowRoulette::Decide() {
     if (this->intro <= 15) {
         return -1;
     }
-    InputState *input = MenuInput_Get();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     unsigned char automatic = 0;
     if (this->timeLeft <= 0.0f && this->stage < STAGE_STOP1) {
         automatic = 1;

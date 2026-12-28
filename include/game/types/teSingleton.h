@@ -19,8 +19,18 @@ public:
 #else
     virtual ~teSingleton() {}
 #endif
+    /* The instance, or null. The comparison and the two results are in the
+     * target's code at every use (docs/notes/singleton-getter.md). When the first use
+     * in a unit is in an inline function, MWCC leaves it a call there. */
+    static T *GetInstance() { return ms_instance == 0 ? 0 : ms_instance; }
     static T *ms_instance;
 };
+
+/* Every unit that uses the instance has a weak copy and the linker keeps the
+ * first. Six instances are defined strong instead, by an explicit
+ * specialization in the unit whose .sbss they are in (clMenuInput, clGame,
+ * clShadowManager, clItemBoxManager, clPlaneHitManager, clCollPlayer). */
+template <class T> T *teSingleton<T>::ms_instance;
 }
 
 #endif

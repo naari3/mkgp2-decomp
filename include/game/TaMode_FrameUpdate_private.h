@@ -18,7 +18,8 @@
 
 extern "C" {
 extern int g_sceneTransitionTimer;
-extern struct clScreenEffect *g_screenEffect;
+#include "game/types/teSingleton.h"
+class clScreenEffect;
 extern clCarObject *g_carObjects[];
 #include "game/RaceClock.h"
 extern int g_raceResultCode;
@@ -35,11 +36,11 @@ long long OSGetTime(void);
 #include "game/TransitionEffect.h"
 }
 
-#include "game/singleton/RankLog.h"
+class clRankLog;
 
-#include "game/singleton/ScreenEffect.h"
+class clScreenEffect;
 
-#include "game/singleton/ItemBoxManager.h"
+class clItemBoxManager;
 
 #include "game/QuantizeInput.h"
 

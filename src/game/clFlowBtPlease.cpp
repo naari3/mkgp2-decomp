@@ -141,7 +141,8 @@ static const char *characterNamesRoman[13] = {
 };
 
 #include "game/SpriteHandle.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 static inline const char *RankingCharacterName(int character) {
     if (isEnglishVersion() == 0) {
         return characterNamesKana[character];
@@ -417,7 +418,7 @@ clFlowBtPlease::clFlowBtPlease() {
                 name = (const char *)slot->info.name;
             }
             int number = slot->info.wins;
-            clRankLog *titleSource = RankLog_Get();
+            clRankLog *titleSource = teSingleton<clRankLog>::GetInstance();
             const char *title = titleSource->GetTitleName(slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
             if (!IsCardValid()) {
                 title = "\201@";

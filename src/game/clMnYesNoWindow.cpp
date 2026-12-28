@@ -38,7 +38,7 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) { return dyna
 
 /* Not called, but it names clMnCdAllowDraw's constructor: without it the
  * unit's string pool loses three entries. */
-static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, float y, unsigned char flag) {
+static inline void SpawnSpark(clMnTaskManager *l, int id, int layer, float x, float y, unsigned char flag) {
     l->Add(new clMnCdAllowDraw(id, layer, x, y, flag), 0);
 }
 
@@ -176,7 +176,7 @@ static inline void CloseButton(clMnYesNoInterface *b) {
 #include "game/clMnYesNoWindow.h"
 
 extern "C" {
-FlowSceneList *g_yesNoTasks;
+clMnTaskManager *g_yesNoTasks;
 int g_yesNoLayer;
 
 }
@@ -715,7 +715,7 @@ void clMnCdAllow::Update() {
     int t = timer->Value();
     if (t % 15 == 0) {
         int id = (t / 15) * 2;
-        FlowSceneList *l;
+        clMnTaskManager *l;
         bool f;
         int lay;
         float px;
@@ -758,16 +758,16 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1),
       promptActive(0) {
     {
-        FlowSceneList *l = list.get();
+        clMnTaskManager *l = list.get();
         l->Add(new clMnSelYes(kind_, layer_), 0);
     }
     {
-        FlowSceneList *l = list.get();
+        clMnTaskManager *l = list.get();
         l->Add(new clMnSelNo(kind_, layer_), 0);
     }
     InitButtons(kind_);
     {
-        FlowSceneList *l = list.get();
+        clMnTaskManager *l = list.get();
         l->Add(new clMnCdAllow(layer_), 0x14);
     }
     clMnTaskInterface *c = list->Find(0xA);

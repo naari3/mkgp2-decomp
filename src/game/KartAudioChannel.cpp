@@ -6,7 +6,7 @@
 #include "game/StrPcbDevice.h"
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/ItemAlias.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 /* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item
  * and voice sounds of one kart (eight split units joined). The file's tables stand at its top, in

@@ -46,15 +46,16 @@ extern "C" {
 
 static inline struct clDrawManager *DrawMan(void)
 {
-    if (g_drawManager == 0) {
+    if (teSingleton<clDrawManager>::ms_instance == 0) {
         return 0;
     }
-    return g_drawManager;
+    return teSingleton<clDrawManager>::ms_instance;
 }
 
-#include "game/singleton/ItemBoxManager.h"
+class clItemBoxManager;
 
-#include "game/singleton/ScreenEffect.h"
+#include "game/types/teSingleton.h"
+class clScreenEffect;
 
 #include "game/SceneDrawInline.h"
 #include "game/types/JyugemuFlag.h"
@@ -101,12 +102,12 @@ void clGameBattle::Draw()
             }
             g_carObjects[g_vsMyPcb]->Render(0);
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(ItemBoxManager_Get());
+            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
             environment->RenderSubsystemPass4_Timed();
-            ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
-            ScreenEffect_Get()->RenderPass(SCREENFX_FLASH);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
             if (IsRaceStarted() == 1) {
                 hud->DrawMasked(g_hudPartMask0);
             }
@@ -117,13 +118,13 @@ void clGameBattle::Draw()
             hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
             hud->DrawMasked(g_hudPartMask12);
-            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
-            ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
-        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
         if (finalObject != 0) {
             finalObject->Draw();
         }

@@ -208,7 +208,7 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     back = new SpriteBox(&rc, 5);
 }
 inline void RecordBanner::Update() {
-    InputState *in = GetInput();
+    clMenuInput *in = GetInput();
     switch (state) {
     case 0: {
         int a = 128.0f * (timer / 6.0f);

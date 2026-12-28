@@ -43,7 +43,7 @@ inline CoinContinue::CoinContinue()
 }
 inline void CoinContinue::Select() {
     int dir = GetInput()->dir;
-    InputState *in = GetInput();
+    clMenuInput *in = GetInput();
     ChoicePanel_Update(detail.get(), dir, in->held == 1);
     timer -= 0.016666668f;
     if (timer < 0.0f) {

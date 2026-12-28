@@ -14,17 +14,14 @@
  */
 
 extern "C++" { /* includers may wrap this header in extern "C" */
-void *operator new(size_t size);
-void operator delete(void *p) throw();
-void *operator new[](size_t size);
-void operator delete[](void *p) throw();
+#include "game/types/operator_new.h"
 }
 
 #include "game/types/VObject.h"
 
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 
-#include "game/MenuInput.h"
 
 /* Owning pointer whose dtor deletes through the virtual dtor. */
 extern "C++" { /* includers may wrap this header in extern "C" */
@@ -43,7 +40,7 @@ extern "C" {
 #include "game/CreditMgr.h"
 }
 
-#include "game/types/FlowSceneList.h"
+#include "game/types/clMnTaskManager.h"
 
 /* clMnTaskManager: the menus' task list. */
 #include "game/types/clMnTaskManager.h"
@@ -55,7 +52,7 @@ extern "C" {
  * in game/clMnCardT0Interface.cpp. */
 struct clMnCardT0Interface : clMnTaskInterface {
     virtual ~clMnCardT0Interface();
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     std::auto_ptr<clIntCounter> fader;
     int state;
     int subState;

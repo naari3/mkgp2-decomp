@@ -26,8 +26,8 @@
 #include "game/clstream/ClStream.h"
 #include "game/G2DLoad.h"
 #include "game/DrawManagerFrame.h"
-#include "game/types/clItemBoxManager.h"
 #include "game/clItemBoxManager.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/StrPcbDevice.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Backup_Region.h"
@@ -90,11 +90,12 @@ struct ListPos {
 #include "game/types/TPLHolder.h"
 #include "game/types/VObj.h"
 #include "game/types/clDrawManager.h"
-#include "game/singleton/DrawManager.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 #include "game/SpriteGroupCreate.h"
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/BootDispatcher.h"
 #include "game/DrawEffectPoolFns.h"
 #include "game/clDrawManager.h"
@@ -134,7 +135,7 @@ struct clACamera *SceneCache_AcquireACamera(class SprScene *set, int id);
 #include "game/texPalette.h"
 class clRankLog;
 #include "game/RankLog.h"
-#include "game/singleton/RankLog.h"
+class clRankLog;
 extern const float g_attractFadeFrames;
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
@@ -1251,13 +1252,15 @@ inline clCSPartsNamcam::~clCSPartsNamcam() {
 inline void clCSPartsNamcam::Release() {
     delete this;
 }
+/* The item boxes are read with the macro here: the unit has no earlier use of
+ * teSingleton<clItemBoxManager>::GetInstance(), so it would stay a call. */
 inline void clCSPartsExplain::Draw() {
     if (this->active && this->cam != 0) {
     if (this->cam->Ready()) {
         int j;
         this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         this->stage->RenderJObjTree(7);
         for (j = 0; j < 2; j++) {
             if (this->jobjs[j] != 0) {
@@ -1272,7 +1275,7 @@ inline void clCSPartsExplain::Draw() {
         this->scene->RenderJObjTree(7);
         Scene_DrawItemsAndFlush();
         if (this->t < 300.0f) {
-            clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
+            clItemBoxManager_Draw(SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance));
         }
         if (this->t >= 600.0f) {
             CoinRows_DrawTimed();
@@ -1503,7 +1506,7 @@ inline void clCSPartsExplain::Update() {
     }
 
     if (this->t < 300.0f) {
-        clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
+        clItemBoxManager_Update(SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance));
     }
     if (this->t >= 600.0f) {
         CoinSystem_TimedUpdate();
@@ -1547,11 +1550,11 @@ inline clCSPartsExplain::~clCSPartsExplain() {
         delete this->stage;
     }
     delete this->cache;
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
+    delete teSingleton<clItemBoxManager>::ms_instance;
+    teSingleton<clItemBoxManager>::ms_instance = 0;
     CoinSystem_Shutdown();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -1574,7 +1577,7 @@ inline void clCSPartsSales::Draw() {
         int j;
         this->lobjs->ApplyForCObj();
         this->cam->DebugFlush();
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         this->stage->RenderJObjTree(7);
         for (j = 0; j < 6; j++) {
             if (this->jobjs[j] != 0) {
@@ -1873,7 +1876,7 @@ inline void SprScene::FreeScenes() {
                 delete (LObjList *)obj;
                 break;
             default:
-                MemoryManager_TimedFree(obj);
+                delete obj;
                 break;
             }
         }
@@ -1913,8 +1916,8 @@ inline clCSPartsSales::~clCSPartsSales() {
     delete this->list;
     delete[] this->arr;
     this->arr = 0;
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -1927,7 +1930,7 @@ inline void clCSPartsSales::Release() {
  * (zero-filled in place, as in the target); the delete in the constructors
  * asks for them. */
 #include "game/types/clMenuInput.h"
-#include "game/MenuInput.h"
+#include "game/types/clMenuInput.h"
 inline void clCSPartsNintendo::Draw() {
     float proj[4][4];
     float view[3][4];
@@ -2122,7 +2125,7 @@ inline void clCSPartsRanking::Update() {
         return;
     }
     course = cup - 1;
-    db = SINGLETON_INSTANCE(g_rankLog);
+    db = teSingleton<clRankLog>::GetInstance();
     slideL = 0.0f;
     slideR = slideL;
     if (t < 30.0f) {
@@ -2243,8 +2246,8 @@ inline void clCSPartsRanking::Update() {
     }
 }
 inline clCSPartsRanking::~clCSPartsRanking() {
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
 }
@@ -2743,7 +2746,7 @@ void clCSPartsSales2::Draw() {
         SetCourseScene3D((clCamera *)this->objs[this->mode]);
         if (this->objs[this->mode]->Begin()) {
             unsigned char wave;
-            DrawManager_Get()->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             this->lists[this->mode]->ApplyForCObj();
             if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
@@ -2904,8 +2907,8 @@ clCSPartsSales2::~clCSPartsSales2() {
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     SetResourceLoadingFlag(0);
@@ -3307,9 +3310,9 @@ clCSSceneAttract::clCSSceneAttract() {
         StrPcb_GetInstance()->ResetCommandsZero(1);
         StrPcb_GetInstance()->ResetCommandsNeutralDefault();
     }
-    if (SINGLETON_INSTANCE(g_pInputState) != 0) {
-        delete g_pInputState;
-        g_pInputState = 0;
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
+        delete teSingleton<clMenuInput>::ms_instance;
+        teSingleton<clMenuInput>::ms_instance = 0;
     }
     InitRumbleController(1);
     SetRumbleOutput(0, rumble);
@@ -3426,7 +3429,7 @@ void clCSSceneAttract::Update() {
             if (g_attractStatusEntries[index].kind >= 15) {
                 index = 1;
                 firstLoop = 0;
-                clRankLog *db = SINGLETON_INSTANCE(g_rankLog);
+                clRankLog *db = teSingleton<clRankLog>::GetInstance();
                 if (db != 0) {
                     db->OnAttract();
                 }
@@ -3832,9 +3835,9 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *variant)
     demoIndex = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
-    if (SINGLETON_INSTANCE(g_pInputState) != 0) {
-        delete g_pInputState;
-        g_pInputState = 0;
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
+        delete teSingleton<clMenuInput>::ms_instance;
+        teSingleton<clMenuInput>::ms_instance = 0;
     }
     SetSyncTarget(4);
     SetLocalPcbRole(0);

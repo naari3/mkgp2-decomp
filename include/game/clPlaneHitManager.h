@@ -22,7 +22,8 @@ void clPlaneHitManager_Create(struct FaceSourceGroup *src, int extra);
  * users' own declarations). */
 extern "C" {
 struct clPlaneHitManager;
-extern struct clPlaneHitManager *g_specialFaceMesh;
+#include "game/types/teSingleton.h"
+class clPlaneHitManager;
 }
 
 #endif /* GAME_CLPLANEHITMANAGER_H */

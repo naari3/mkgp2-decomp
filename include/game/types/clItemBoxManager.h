@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLITEMBOXMANAGER_H
 
 /* clItemBoxManager (clItemBoxManager.cpp), the teSingleton that owns the
- * course's item boxes; g_itemBoxManager is its instance (teSingleton's
+ * course's item boxes; teSingleton<clItemBoxManager>::ms_instance is its instance (teSingleton's
  * ms_instance). C++ only. */
 
 #include <list>
@@ -24,6 +24,6 @@ public:
     void Update_Inner();
 };
 
-extern "C" clItemBoxManager *g_itemBoxManager;
+class clItemBoxManager;
 
 #endif /* GAME_TYPES_CLITEMBOXMANAGER_H */

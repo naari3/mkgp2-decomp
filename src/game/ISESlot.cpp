@@ -7,7 +7,7 @@
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/types/KartDriver.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/clCarObject.h"
 
 extern "C" {
@@ -211,7 +211,7 @@ int ISESlot::Deactivate() {
  *   ISESlot::~ISESlot @ 0x80049E40 (size 0x84) -- deleting-dtor shaped
  *       teardown: same disarm sequence as ISESlot::Deactivate (notify
  *       the bound ItemObject with byte 2 unless type 0x51), then
- *       optionally MemoryManager_TimedFree(self) when the short flag
+ *       optionally operator delete(self) when the short flag
  *       is > 0. Returns self in r3.
  *   ISESlot::ISESlot @ 0x80049EC4 (size 0x18) -- zero the pointer/flag
  *       fields (no extab entry, hence #pragma exceptions off).

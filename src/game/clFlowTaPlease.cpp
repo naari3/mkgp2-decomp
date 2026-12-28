@@ -22,7 +22,8 @@ extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 #include "game/types/SpriteAnimSample.h"
 extern "C" {
 #include "game/SpriteHandle.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/MenuInputEnable.h"
 #include "game/PCBCheck.h"
 }
@@ -259,7 +260,7 @@ inline void C8SetDigit(Sprite *s, int value, short *digit) {
 clFlowTaPlease::clFlowTaPlease() :
     prompt(new SpritePairOwner(0x74, -1, 0x1872, -1, 5)), reverseMark(new ReverseMark) {
     SetSyncTarget(FLOW_TA_PLEASE);
-    InputState *input = MenuInput_Get();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     input->enabled = 1;
     input->held = 0;
     input->edge = 0;
@@ -345,7 +346,7 @@ static inline void EnterRace(int seed) {
     FlowCoinDisplay_Show(-1);
 }
 inline void clFlowTaPlease::UpdateFade() {
-    bool pressed = MenuInput_Get()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     this->frames++;
     if (this->frames == 100) {
         SetRumbleOutput(0, 1);

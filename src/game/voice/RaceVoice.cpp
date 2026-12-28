@@ -1010,8 +1010,6 @@ extern int g_goalFanfarePlayerId;
 extern OSTime g_goalFanfarePhaseTime, g_goalCloseCallTime;
 
 extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
-const int kVoiceFinalLapCheckpointByTotalLaps[8] = {-1, -1, -1, 1, 2, 3, 4, 4};
-const int kVoiceMidRaceCheckpointByTotalLaps[8] = {-1, -1, 0, 1, 2, -1, 3, 4};
 extern OSTime g_voiceTickTime;
 extern OSTime g_voiceRivalNearWindowStart;
 extern signed char g_voiceRivalNearCount;
@@ -1070,14 +1068,7 @@ extern short g_itemCallItem;
 
 extern OSTime g_coinStreakLastTime;
 
-typedef struct LapTable {
-    int v[8];
-} LapTable;
 extern int g_voiceTotalLaps;
-/* the two checkpoint tables defined above, through the LapTable view;
- * tools/extab_user_renames.json joins the names */
-extern LapTable kVoiceMidRaceCheckpointByTotalLaps_p37;
-extern LapTable kVoiceFinalLapCheckpointByTotalLaps_p37;
 
 extern int g_voiceStreamVolume;
 
@@ -2320,16 +2311,17 @@ bool RaceVoice_IsSilent(void) {
 }
 
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps) {
-    LapTable fin = kVoiceFinalLapCheckpointByTotalLaps_p37;
-    LapTable mid = kVoiceMidRaceCheckpointByTotalLaps_p37;
+    /* by number of laps, -1: no line */
+    int finalLapCheckpoint[8] = { -1, -1, -1, 1, 2, 3, 4, 4 };
+    int midRaceCheckpoint[8] = { -1, -1, 0, 1, 2, -1, 3, 4 };
     if (g_voiceSystemInitDone) {
         g_voiceTotalLaps = totalLaps;
         if (totalLaps > 7) {
             totalLaps = 7;
         }
         g_goalTriggerCheckpoint = g_voiceTotalLaps - 1;
-        g_voiceFinalLapCheckpoint = fin.v[totalLaps];
-        g_voiceMidRaceCheckpoint = mid.v[totalLaps];
+        g_voiceFinalLapCheckpoint = finalLapCheckpoint[totalLaps];
+        g_voiceMidRaceCheckpoint = midRaceCheckpoint[totalLaps];
     }
 }
 

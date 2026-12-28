@@ -69,7 +69,7 @@ typedef struct ShadowAreaSrc {
 } ShadowAreaSrc;
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 struct HSD_JObj;
 #include "game/clNormal3D.h"
 

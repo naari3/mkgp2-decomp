@@ -8,12 +8,12 @@
 extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 inline clItemboxCheck::~clItemboxCheck() {
     if (pts) {
-        MemoryManager_Free(pts);
+        delete[] pts;
     }
     count = 0;
     pts = 0;
@@ -78,7 +78,7 @@ clItemboxCheck::clItemboxCheck(const SpawnRow *spawn) {
     }
     DebugPrintf(" ****** clItemboxCheck : area %d\n", n);
     count = n;
-    pts = (Vec *)AllocArray(count * sizeof(Vec));
+    pts = new Vec[count];
     if (!pts) {
         count = 0;
         pts = 0;

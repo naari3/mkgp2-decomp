@@ -425,7 +425,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
  * the item button lights of the cabinet are cleared through the StrPcb. */
 #include "game/types/BackupData.h"
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 int ItemSelect::GetSlotItemId(int idx) {
     int maxSlot;

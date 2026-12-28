@@ -44,10 +44,10 @@ struct clCSPartsAppearGhost : clCSPartsMsgWindow {
 #include "game/types/TaEntry.h"
 
 inline clRankLog *StrTitle_GetInstance() {
-    if (g_rankLog == 0) {
+    if (teSingleton<clRankLog>::ms_instance == 0) {
         return 0;
     }
-    return g_rankLog;
+    return teSingleton<clRankLog>::ms_instance;
 }
 
 inline unsigned char clCSResultTA_Pressed(int mask) {

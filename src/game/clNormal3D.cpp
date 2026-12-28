@@ -826,7 +826,7 @@ static inline void Animate(HSD_JObj **table, int count) {
     }
 }
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 static inline unsigned char Dirty(HSD_JObj *j) {
     unsigned char result=0;
@@ -1051,7 +1051,7 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
     if (!this->root) return 0;
     if (!this->savedRotation) {
         this->jointCount = CountJObjs(this->root, 0);
-        this->savedRotation = (Quat *)AllocArray(this->jointCount * sizeof(Quat));
+        this->savedRotation = new Quat[this->jointCount];
         SaveRotations(this);
     } else {
         ClearRotationFlags(this);
@@ -1360,7 +1360,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
         this->root = HSD_JObjLoadJoint((struct HSD_Joint *)this->row->descriptor);
     }
     this->count = CountJObjs(this->root, 0);
-    this->table = (HSD_JObj**)AllocArray(this->count * 4);
+    this->table = new HSD_JObj*[this->count];
     flattened = clNormal3D_FlattenJObjTree(this->root, this->table, 0);
     if (flattened != this->count) {
         DebugPrintf("clNormal3D::load::lGetJObjList is over member\n");
@@ -1392,9 +1392,9 @@ extern "C++" clNormal3D::~clNormal3D() {
         }
     }
     if (savedRotation != 0) {
-        MemoryManager_Free(savedRotation);
+        delete[] savedRotation;
     }
-    MemoryManager_Free(table);
+    delete[] table;
 }
 }
 

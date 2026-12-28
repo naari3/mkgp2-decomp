@@ -7,7 +7,7 @@
 #include "game/types/Vec.h"
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 /* The eight corner directions of a box (.data). */
 Vec g_bboxOctantDirs[8] = {
@@ -134,7 +134,7 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
         }
     }
     if (!this->head) {
-        ShadowEntry *entry = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
+        ShadowEntry *entry = new ShadowEntry;
         if (entry) {
             g_bboxEntryCount++;
             entry->next = 0;
@@ -151,7 +151,7 @@ void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec *pos, float radius) {
         while (l->next) {
             l = l->next;
         }
-        ShadowEntry *entry = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
+        ShadowEntry *entry = new ShadowEntry;
         if (entry) {
             g_bboxEntryCount++;
             entry->next = 0;
@@ -172,7 +172,7 @@ void BBox::FreeEntries() {
         ShadowEntry *next = l->next;
         if (l != 0) {
             g_bboxEntryCount--;
-            MemoryManager_TimedFree(l);
+            delete l;
         }
         l = next;
     }

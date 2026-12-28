@@ -8,8 +8,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/DListQuadInfo.h"
 extern "C++" {
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 }
 #include "game/types/clNormal3D.h"
 #include "game/types/HSD_DObj.h"

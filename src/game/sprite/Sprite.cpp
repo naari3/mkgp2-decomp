@@ -597,8 +597,7 @@ extern "C++" unsigned char Sprite::Load(int id, unsigned char preload, short *pa
  *      unconditionally on non-NULL `self`, even when the inner branch
  *      was skipped.
  *   4. If the delete-flag (short, sign-extended via `extsh.`) is > 0,
- *      release the allocation via `MemoryManager_TimedFree` (=
- *      MemoryManager_TimedFree). Otherwise leave storage alive (caller
+ *      release the allocation with operator delete. Otherwise leave storage alive (caller
  *      owns it, e.g. embedded sprite member of another object).
  *   5. Return `self` in r3 (preserves the C++ ABI deleting-dtor
  *      convention so callers can chain `bl <Sprite_Destroy>`).
@@ -852,7 +851,7 @@ void SprSlot_ClearAll(void) {
 }
 
 extern int g_spriteSystemInited;
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 static inline void ReleaseParams(SpriteAnimData *d) {
     int i;
@@ -868,7 +867,7 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
         return 0;
     }
     ReleaseParams(d);
-    MemoryManager_Free(d);
+    delete[] d;
     if (--g_spriteAnimDataRefCount == 0) {
         int i;
         for (i = 0; i < 200; i++) {

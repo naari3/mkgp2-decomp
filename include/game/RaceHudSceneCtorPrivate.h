@@ -8,7 +8,7 @@ struct FlowSceneHost {
     virtual ~FlowSceneHost();
     virtual void HostUpdate()=0;
     virtual void HostDraw()=0;
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     FlowSceneHost();
 };
 struct RaceHudScene : clSceneInterface, FlowSceneHost {
@@ -16,10 +16,10 @@ struct RaceHudScene : clSceneInterface, FlowSceneHost {
     RaceHudScene();
     virtual ~RaceHudScene();
 };
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/clTimerDisp.h"
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 struct FlashFx;
 struct FlashFx *FlashFx_GetInstance(void);
 

@@ -33,7 +33,7 @@
 #include "game/types/KartDriver.h"
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/SpriteHandle.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
@@ -52,7 +52,8 @@ float Saturate_Double(float v, float lo, float hi);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
 class clRankLog;
 void wcscpy(void *dst, const short *src);
-extern clRankLog *g_rankLog;
+#include "game/types/teSingleton.h"
+class clRankLog;
 int TaRecord_GetLastInsertedRank(void);
 #include "game/RaceClock.h"
 void clCSResultGP_Load(void);

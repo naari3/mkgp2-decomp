@@ -141,7 +141,7 @@ int clCGameDemoYI::Update() {
 
 void clCGameDemoYI::Draw() {
     if (scene->Ready() == 1) {
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         CameraFrustum frustum = *CObj_GetFrustum(scene);

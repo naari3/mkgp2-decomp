@@ -491,7 +491,7 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
  * Keep usage queries as call arguments for right-to-left evaluation. */
 extern "C" {
 void *memcpy(void *, const void *, unsigned long);
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 #include "game/types/operator_new.h"
 
@@ -536,7 +536,7 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
                 bitpack_get_used_bits(pack), 0x228 - bitpack_get_used_bits(pack));
     /* The original overflow path returns before releasing pack. */
     if (bitpack_get_used_bytes(pack) > CARD_TRACK_BYTES) return 0;
-    MemoryManager_TimedFree(pack);
+    delete pack;
     if (publish == 1 && result == 1) {
         dest->cardUse = 1;
         g_cardHasUra = dest->ura >= 1;

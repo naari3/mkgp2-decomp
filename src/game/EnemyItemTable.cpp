@@ -179,12 +179,12 @@ int EnemyItemTable::GetCooldown(int idx) { return g_enemyItemTable[idx].cooldown
 int EnemyItemTable::GetPosture(int idx) { return g_enemyItemTable[idx].posture; }
 int EnemyItemTable::GetDuration(int idx) { return g_enemyItemTable[idx].duration; }
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 EnemyItemTable *g_enemyItemTableInstance;
 
 void EnemyItemTable::Release(void) {
     if (g_enemyItemTableInstance != 0) {
-        MemoryManager_TimedFree(g_enemyItemTableInstance);
+        delete g_enemyItemTableInstance;
     }
     g_enemyItemTableInstance = 0;
 }
@@ -192,7 +192,7 @@ void EnemyItemTable::Release(void) {
 
 EnemyItemTable *EnemyItemTable::Get(void) {
     if (g_enemyItemTableInstance == 0) {
-        g_enemyItemTableInstance = (EnemyItemTable *)Alloc(1);
+        g_enemyItemTableInstance = new EnemyItemTable;
     }
     return g_enemyItemTableInstance;
 }

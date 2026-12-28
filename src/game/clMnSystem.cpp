@@ -44,7 +44,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         } else {
             state = 3;
             g_cardMode = SelectCardMode(cfg);
-            if (MenuInput_Get() == 0) {
+            if (teSingleton<clMenuInput>::GetInstance() == 0) {
                 CreateInputState();
             }
             if (!clStream_IsPlaying(BGM_SYS_SLT)) {
@@ -72,8 +72,8 @@ clMnSystem::~clMnSystem() {
     }
     SpriteHandle_ResetAll();
     clButtonLamp_Destroy();
-    delete g_pInputState;
-    g_pInputState = 0;
+    delete teSingleton<clMenuInput>::ms_instance;
+    teSingleton<clMenuInput>::ms_instance = 0;
 }
 
 extern "C" clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
@@ -81,8 +81,8 @@ extern "C" clSceneInterface *clMnSystem_Create(void) { return new clMnSystem; }
 void clMnSystem::Destroy() { delete this; }
 
 void clMnSystem::Update() {
-    if (MenuInput_Get()) {
-        InputState *in = g_pInputState;
+    if (teSingleton<clMenuInput>::GetInstance()) {
+        clMenuInput *in = teSingleton<clMenuInput>::ms_instance;
         CGameCoin_ProcessInput(SINGLETON_INSTANCE(in));
     }
     if (task == 0) {
@@ -141,7 +141,7 @@ void clMnSystem::StartTask(int st) {
             DemoFlow_ResetTwoFlags();
             break;
         case 3:
-            if (MenuInput_Get()) {
+            if (teSingleton<clMenuInput>::GetInstance()) {
                 MenuInput_SetEnabled(1);
             }
             task = clMnSystem01_Create();
@@ -173,7 +173,7 @@ void clMnSystem::OnTaskDone(int st) {
         case 0:
             CreditHud_Load();
             ServiceMode_UpdateScheduleGate();
-            if (MenuInput_Get() == 0) {
+            if (teSingleton<clMenuInput>::GetInstance() == 0) {
                 CreateInputState();
             }
             if (clMnSetting_GetInstance()->standalone) {
@@ -295,7 +295,7 @@ void clMnSystem01::Draw() {
 
 #include "game/types/clMnSystem01Single.h"
 
-static inline void AddInitialTask(FlowSceneList *l) { l->Add(clMnBackTask_Create(0), 2); }
+static inline void AddInitialTask(clMnTaskManager *l) { l->Add(clMnBackTask_Create(0), 2); }
 
 clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);
@@ -413,7 +413,7 @@ void clMnSystem01Single::Update() {
     list->Update();
     if (task == 0) {
         if (state == -1 && fade->Value() == 0xFF) {
-            clMnTaskManager_Kill(list.get(), 0);
+            list->Kill(0);
             done = true;
         } else {
             int id = state;
@@ -458,7 +458,7 @@ void clMnSystem01Single::Draw() {
 clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);
     clMnLabel_Add(0);
-    if (MenuInput_Get() == 0) {
+    if (teSingleton<clMenuInput>::GetInstance() == 0) {
         CreateInputState();
     }
     if (CardRwAvailable_Get() && !CardRwOff_Get()) {
@@ -556,7 +556,7 @@ void clMnSystem01Battle::Update() {
     list.p->Update();
     if (task == 0) {
         if (state == -1 && fade->Value() == 0xFF) {
-            clMnTaskManager_Kill(list.p, 0);
+            list.p->Kill(0);
             done = true;
         } else {
             Factory();

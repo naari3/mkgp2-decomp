@@ -16,14 +16,15 @@
  * the namcam pointer in r30 as in the target.
  */
 #include "game/sprite/Sprite.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 #include "game/types/clFlowProcess.h"
 
 
@@ -44,7 +45,7 @@ void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short 
 /* MSL's <stdlib.h> is not on the game units' include path */
 int rand(void);
 #include "game/SpriteGroupCreate.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
@@ -162,7 +163,7 @@ clFlowNamcam::clFlowNamcam() {
     namcam = new NamCamCapture;
     next = -1;
     namcam->Start();
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
     SetupBgSprites(0);
@@ -198,7 +199,7 @@ clFlowNamcam::~clFlowNamcam() {
     int i;
 
     EndScreenFade(1);
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     SetRumbleOutput(0, 0);
@@ -229,7 +230,7 @@ int clFlowNamcam::Update() {
     int i;
     int prev;
     int n;
-    InputState *input;
+    clMenuInput *input;
 
     RumbleUpdate();
     if (ticks != 0) {
@@ -264,10 +265,10 @@ int clFlowNamcam::Update() {
     }
     background->AdvanceAnim(0.0165f);
     namcam->Pump();
-    input = MenuInput_Get();
+    input = teSingleton<clMenuInput>::GetInstance();
     if (input != 0) {
         prev = selection;
-        if (MenuInput_Get()->dir > 0) {
+        if (teSingleton<clMenuInput>::GetInstance()->dir > 0) {
             for (n = 0xb; n != 0; n--) {
                 if (++selection >= 0xb) {
                     selection = 0;
@@ -276,7 +277,7 @@ int clFlowNamcam::Update() {
                     break;
                 }
             }
-        } else if (MenuInput_Get()->dir < 0) {
+        } else if (teSingleton<clMenuInput>::GetInstance()->dir < 0) {
             for (n = 0xb; n != 0; n--) {
                 if (--selection < 0) {
                     selection = 0xa;

@@ -11,7 +11,7 @@
 #include "game/ItemTables.h"
 #include "game/clGame.h"
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Scene3D.h"
 #include "game/SpriteHandle.h"
 #include "game/ItemObjectManager.h"
@@ -67,7 +67,7 @@ struct InputManager;
 #include "game/BootDispatcher.h"
 #include "game/clDrawManager.h"
 #include "game/types/clDrawManager.h"
-#include "game/singleton/DrawManager.h"
+class clDrawManager;
 #include "game/SceneDrawList.h"
 #include "sound/SoundChannels.h"
 #include "game/DrawEffectPoolFns.h"
@@ -212,7 +212,8 @@ class clItemBoxManager {
 public:
     virtual ~clItemBoxManager();
 };
-extern clItemBoxManager *g_itemBoxManager;
+#include "game/types/teSingleton.h"
+class clItemBoxManager;
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/clItemBoxManager.h"
 }
@@ -332,8 +333,8 @@ inline void PaletteSet::NextColor(void) {
     if (set.pal != 0) {                                                                                      \
         int i, rgbOffset, ciOffset;                                                                          \
         set.count = set.pal->numDescriptors;                                                                 \
-        set.rgb = (unsigned char *)AllocArray(set.count << 5);                                               \
-        set.ci = (unsigned char *)AllocArray(set.count * 0xC);                                               \
+        set.rgb = new unsigned char[set.count << 5];                                                         \
+        set.ci = new unsigned char[set.count * 0xC];                                                         \
         for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count; ciOffset += 0xC, rgbOffset += 0x20, i++) {   \
             if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                                 \
                 set.NextColor();                                                                             \
@@ -1236,11 +1237,11 @@ void clHidaka_test02::UpdateCamera() {
     this->scene->SetEyePosition(&this->pos);
     this->scene->SetInterest(&this->target);
     SetCourseScene3D(this->scene);
-    clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
+    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
     this->env->UpdateAndCullZones_Timed();
     if (this->quit) {
-        delete g_itemBoxManager;
-        g_itemBoxManager = 0;
+        delete teSingleton<clItemBoxManager>::ms_instance;
+        teSingleton<clItemBoxManager>::ms_instance = 0;
         delete this->env;
         this->env = 0;
         delete this->scene;
@@ -1254,11 +1255,11 @@ void clHidaka_test02::UpdateCamera() {
 
 void clHidaka_test02::Draw() {
     if (scene != 0 && env != 0 && scene->Ready()) {
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         scene->DebugFlush();
         env->RenderObjects_Timed();
         env->RenderSubsystemPass2_Timed();
-        clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
+        clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
         obj->SetJObjFlagsAll(0x800);
         obj->SetJObjPositionVec(&target);
         obj->SetJObjScaleXYZ(1.0f, 1.0f, 1.0f);
@@ -1266,8 +1267,8 @@ void clHidaka_test02::Draw() {
         obj->Exec();
         obj->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, 1.0f);
         obj->RenderJObjTree(7);
-        clDrawMan_EndFrame_NoOp(DrawManager_Get());
-        DrawManager_Get()->Dispatch();
+        clDrawMan_EndFrame_NoOp(teSingleton<clDrawManager>::GetInstance());
+        teSingleton<clDrawManager>::GetInstance()->Dispatch();
         scene->Render();
     }
 }
@@ -1282,14 +1283,14 @@ clHidaka_test02::~clHidaka_test02() {
     if (obj != 0) {
         delete obj;
     }
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
+    delete teSingleton<clItemBoxManager>::ms_instance;
+    teSingleton<clItemBoxManager>::ms_instance = 0;
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     SpriteHandle_ResetAll();
 }
 

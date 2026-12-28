@@ -54,7 +54,7 @@ int clFlowFigureBT::Step() {
     go = 0;
     if (wait != 0) {
         wait--;
-    } else if (MenuInput_Get()->held == 1) {
+    } else if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         go = 1;
     }
     if (!g_creditReadyAtTitle) {
@@ -167,7 +167,7 @@ int clFlowFigureBT::Update() {
 }
 
 clFlowFigureBT::~clFlowFigureBT() {
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(0);
     }
     SetRumbleOutput(0, 0);
@@ -204,7 +204,7 @@ clFlowFigureBT::clFlowFigureBT() {
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
     sprites[1]->SetAnimParam(0x1B18, g_figureBTPeerAnimIds[peerCount]);
-    if (MenuInput_Get()) {
+    if (teSingleton<clMenuInput>::GetInstance()) {
         MenuInput_SetEnabled(1);
     }
 }

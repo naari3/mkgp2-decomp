@@ -26,7 +26,7 @@ unsigned char g_resourceLoadingFlag;
 /* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 int strcmp(const char *a, const char *b);
 #include "game/DVDLoad.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/Debug.h"
 #include "game/Profiler.h"
 /* sysdolphin/baselib/archive.h takes a struct Archive *; this unit passes void * */
@@ -115,7 +115,7 @@ clRom::clRom(const char *name) {
 
 extern "C" void *DVDFile_LoadSync(const char *path) {
     int size = (DVDLoad_GetFileLength(path) + 0x1F) & ~0x1F;
-    void *buf = AllocArray(size);
+    void *buf = new char[size];
 
     DVDLoad_ReadFileTimed(path, buf, size, 0, 0);
     return buf;
@@ -204,7 +204,7 @@ extern "C" void clRom_TakeArchiveData(clRom *p)
 }
 
 static inline clPlaneHitManager *clPlaneHitManager_Get(void) {
-    clPlaneHitManager *m = g_specialFaceMesh;
+    clPlaneHitManager *m = teSingleton<clPlaneHitManager>::ms_instance;
     if (m == 0) {
         return 0;
     }

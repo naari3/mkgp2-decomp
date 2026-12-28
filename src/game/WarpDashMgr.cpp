@@ -16,7 +16,7 @@
 
 extern "C" {
 #include "game/Debug.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
 
 

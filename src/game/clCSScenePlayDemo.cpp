@@ -179,7 +179,7 @@ DemoRace::DemoRace(int demo, int record) {
     recording = record;
     ProcessSystemTick(0);
     DebugPrintf("PLAYDEMO    logsize:%d\n", 43200);
-    inputs = (DemoInput *)AllocArray(43200);
+    inputs = (DemoInput *)operator new[](43200);
     memset(inputs, 0, 43200);
     if (!recording) {
         DVDFileInfo file;
@@ -412,7 +412,7 @@ unsigned char DemoRace::Tick() {
             }
         }
     }
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) g_finalLapBannerShown = 1;
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
@@ -443,7 +443,7 @@ unsigned char DemoRace::Tick() {
             g_lapChangePending = 0;
         }
     }
-    clItemBoxManager_Update(ItemBoxManager_Get());
+    clItemBoxManager_Update(teSingleton<clItemBoxManager>::GetInstance());
     CoinSystem_TimedUpdate();
     if (g_raceSound) g_raceSound->Update();
     if (this->time > 0.0f) this->time -= 1.0f;
@@ -463,7 +463,7 @@ unsigned char DemoRace::Tick() {
 void DemoRace::Draw() {
     if (this->done != 1 && this->ready) {
         if (this->scene->Ready() == 1) {
-            DrawManager_Get()->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&this->scene);
             clCamera_DebugDraw(this->scene);
             Object_RenderJObjIfWithinRange(this->lakitu);
@@ -486,19 +486,19 @@ void DemoRace::Draw() {
             }
             g_carObjects[0]->Render(0);
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(ItemBoxManager_Get());
+            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
             DrawManager_FlushFrame();
             this->environment->RenderSubsystemPass4_Timed();
-            ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
-            ScreenEffect_Get()->RenderPass(SCREENFX_FLASH);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
             if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawUIHelperIfActive();
-            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
-            ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             this->scene->Render();
             HSD_LObjDeleteCurrentAll(0);
         }
-        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
         if (this->fade > 0.0f) {
             DebugDraw_ScreenFill(this->scene, 0, 0, 0, 255.0f * this->fade, 0, 1.0f);
         }
@@ -515,7 +515,7 @@ DemoRace::~DemoRace() {
         }
         DebugPrintf("//====================================================\n");
     }
-    MemoryManager_Free(inputs);
+    delete[] inputs;
     ProcessSystemTick(0);
     Frame_SetHook(0, 0);
     delete ai;
@@ -552,25 +552,25 @@ DemoRace::~DemoRace() {
     scene = 0;
     environment = 0;
     SetPlayerCarObject(0);
-    delete g_itemBoxManager;
-    g_itemBoxManager = 0;
+    delete teSingleton<clItemBoxManager>::ms_instance;
+    teSingleton<clItemBoxManager>::ms_instance = 0;
     CoinSystem_Shutdown();
     g_raceCamera = 0;
     ProcessSystemTick(0);
     AutoDrivePath_Free();
     SceneDrawList_Reset();
-    delete g_screenEffect;
-    g_screenEffect = 0;
-    delete g_courseData;
-    g_courseData = 0;
+    delete teSingleton<clScreenEffect>::ms_instance;
+    teSingleton<clScreenEffect>::ms_instance = 0;
+    delete teSingleton<clLineManager>::ms_instance;
+    teSingleton<clLineManager>::ms_instance = 0;
     ProcessSystemTick(0);
     SetResourceLoadingFlag(0);
     HSD_FObjForceLinearInterp(0);
     HSD_RandSeedPtr = (unsigned int *)seed;
     RandSeedDebug_SetEnable(random);
     ProcessSystemTick(0);
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     ProcessSystemTick(0);

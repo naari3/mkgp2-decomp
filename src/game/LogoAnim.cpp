@@ -24,7 +24,7 @@ extern "C" {
 
 /* The first user of the task interfaces in link order: it emits their weak
  * tables and destructors, and clCTaskInterface frees through
- * MemoryManager_TimedFree. */
+ * the game's operator delete. */
 #include "game/types/clCSPartsGoal.h"
 
 extern "C" void clCSPartsGoal_Load(void) {

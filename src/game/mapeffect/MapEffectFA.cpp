@@ -120,7 +120,7 @@ MapEffectFA::MapEffectFA() {
 
 extern "C" {
 #include "game/clNormal3D.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 
 static inline void Release(void) {

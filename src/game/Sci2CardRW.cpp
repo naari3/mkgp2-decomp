@@ -40,7 +40,8 @@ extern "C" {
 #include "game/Sci2Card_ReceiptTables.h"
 #include "game/GameIds.h"
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 #include "game/PlayerData.h"
 #include "game/RankLog.h"
 #include "game/PlayerDataCard.h"
@@ -281,7 +282,7 @@ static inline const char *Retry_Text(int i) { return Sci2Card_GetReceiptStringEn
 
 static inline struct clRankLog *Receipt_TitleTracker(void)
 {
-    struct clRankLog *tracker = g_rankLog;
+    struct clRankLog *tracker = teSingleton<clRankLog>::ms_instance;
     if (tracker == 0) return 0;
     return tracker;
 }

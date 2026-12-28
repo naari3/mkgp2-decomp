@@ -228,7 +228,7 @@ void clEnemyFace::Start(int delay) {
     }
 }
 
-void EnemyFace_Request(KartDriver *kart, int arg) {
+void EnemyFace_Request(KartDriver *kart, int resource) {
     if (kart == 0) {
         return;
     }
@@ -238,7 +238,7 @@ void EnemyFace_Request(KartDriver *kart, int arg) {
     for (int i = 0; i < 4; i++) {
         if (g_enemyFaceRequests[i].kart == 0) {
             g_enemyFaceRequests[i].kart = kart;
-            g_enemyFaceRequests[i].arg = arg;
+            g_enemyFaceRequests[i].arg = resource;
             return;
         }
     }

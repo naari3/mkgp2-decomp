@@ -5,14 +5,15 @@
  */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 
 #include "game/types/size_t.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 
@@ -36,7 +37,7 @@ extern "C" {
 #include "game/PlayerDataCard.h"
 #include "game/clGame.h"
 #include "game/CourseUiTables.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/MenuInputEnable.h"
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
@@ -109,7 +110,7 @@ const RoundArrow kRoundArrows[4] = {
 }
 
 static inline void input_reset(void) {
-    if (MenuInput_Get() != 0) {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
         MenuInput_SetEnabled(0);
     }
 }
@@ -297,7 +298,7 @@ clFlowRound::clFlowRound() {
     if (this->mode == clFlowRound::ROUNDS_URA) {
         this->modeFlag = new SprFlag;
     }
-    if (MenuInput_Get() != 0) {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
         MenuInput_SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
@@ -330,7 +331,7 @@ clFlowRound::~clFlowRound() {
 
         if (owned != 0) {
             delete owned->spr;
-            MemoryManager_TimedFree(owned);
+            delete owned;
         }
     }
     for (i = 0; i < 4; i++) {
@@ -403,8 +404,8 @@ int clFlowRound::Update() {
         break;
     case PHASE_SELECT:
         prev = this->round;
-        if (MenuInput_Get() != 0) {
-            { InputState *st = MenuInput_Get(); this->round += st->dir; }
+        if (teSingleton<clMenuInput>::GetInstance() != 0) {
+            { clMenuInput *st = teSingleton<clMenuInput>::GetInstance(); this->round += st->dir; }
             if (this->round > this->unlocked - 1) {
                 this->round = this->unlocked - 1;
             }
@@ -624,7 +625,7 @@ static int CheckDecide(clFlowRound *self) {
     case -1:
         self->timeLeft -= 0.016666668f;
         GetInputManager()->GetPlayer(0);
-        if (MenuInput_Get()->held == 1 || self->timeLeft < 0.0f) {
+        if (teSingleton<clMenuInput>::GetInstance()->held == 1 || self->timeLeft < 0.0f) {
             input_reset();
             SetRumbleMode(0, RUMBLE_FLASH, 1);
             {

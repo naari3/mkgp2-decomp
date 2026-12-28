@@ -3,9 +3,8 @@
 
 #include "game/types/size_t.h"
 extern "C++" {
-void operator delete(void *);
 }
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 /* clCSPartsGoal (game/LogoAnim.cpp): the "goal" logo (resource 0x139F) the
  * result screens show. */

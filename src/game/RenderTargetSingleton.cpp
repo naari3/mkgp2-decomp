@@ -39,7 +39,7 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
 };
 
 #include "sysdolphin/baselib/lobj.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/OrthoCam.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -73,7 +73,7 @@ inline void RenderTargetHolder::Free() {
         if (this->rt) {
             HSD_LObjRemoveAll(this->rt);
         }
-        MemoryManager_TimedFree(this);
+        delete this;
     }
 }
 

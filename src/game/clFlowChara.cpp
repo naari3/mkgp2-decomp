@@ -125,7 +125,7 @@ float g_charaArrowPos[13][2] = {
 }
 
 #include "game/types/Sprite.h"
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 extern "C" {
 struct InputManager;
 #include "game/InputMgr.h"
@@ -146,7 +146,7 @@ extern "C" {
 #include "game/types/LObjList.h"
 
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 #include "game/types/clFlowChara.h"
 #include "game/types/clNormal3D.h"
@@ -179,7 +179,8 @@ static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
 }
 
 #include "game/types/VObj.h"
-#include "game/MenuInput.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
 
 /* -inline deferred: the definitions below come in reverse address order. */
 extern "C" {
@@ -290,10 +291,10 @@ clFlowChara::clFlowChara() {
     resCtrl.y = 276.0f;
     resCtrl.z = 1.0f;
     {
-        InputState *in = MenuInput_Get();
+        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
 
         if (in != 0) {
-            in = MenuInput_Get();
+            in = teSingleton<clMenuInput>::GetInstance();
             in->enabled = 1;
             in->held = 0;
             in->edge = 0;
@@ -308,9 +309,9 @@ clFlowChara::clFlowChara() {
 clFlowChara::~clFlowChara() {
     int i;
 
-    if (MenuInput_Get() != 0) {
-        InputState *in;
-        if ((in = g_pInputState) == 0) {
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
+        clMenuInput *in;
+        if ((in = teSingleton<clMenuInput>::ms_instance) == 0) {
             in = 0;
         }
         in->enabled = 0;
@@ -328,7 +329,7 @@ clFlowChara::~clFlowChara() {
     delete stats[1];
     delete stats[2];
     if (texMgr != 0) {
-        MemoryManager_TimedFree(texMgr);
+        operator delete(texMgr);
     }
     for (i = 0; i < CHARA_COUNT; i++) {
         delete normals[i];
@@ -477,9 +478,9 @@ int clFlowChara::Update() {
         }
         break;
     case STATE_SELECT:
-        if (MenuInput_Get()) {
+        if (teSingleton<clMenuInput>::GetInstance()) {
             int previous = this->selection;
-            InputState *in = MenuInput_Get();
+            clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
             this->selection += in->dir;
             if (this->selection > 12) {
                 this->selection = 0;
@@ -737,7 +738,7 @@ void clFlowChara::Draw() {
 
 /* The confirm press: picks the next flow state. */
 int clFlowChara::HandleConfirm() {
-    InputState *input;
+    clMenuInput *input;
     PlayerData *pd;
     unsigned char toNamcam;
 
@@ -746,7 +747,7 @@ int clFlowChara::HandleConfirm() {
     }
     this->timeLeft -= 0.016666668f;
     GetInputManager()->GetPlayer(0);
-    if ((input = g_pInputState) == 0) {
+    if ((input = teSingleton<clMenuInput>::ms_instance) == 0) {
         input = 0;
     }
     if (input->held == 1 || this->timeLeft < 0.0f) {

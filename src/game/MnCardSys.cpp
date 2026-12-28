@@ -34,10 +34,10 @@ void clCardErrCheck::UpdateScenes() {
         if (g_cardErrorAction == CARDACT_ERROR_DEVICE) {
             card_eject_init();
             g_playerData.Reset(1);
-            FlowSceneList *owner = list.get();
+            clMnTaskManager *owner = list.get();
             owner->Add(new clMnCardErr(100), 0);
         } else if (g_cardErrorAction == CARDACT_ERROR_LINK || g_cardErrorAction == CARDACT_CARD_EMPTY) {
-            FlowSceneList *owner = list.get();
+            clMnTaskManager *owner = list.get();
             owner->Add(new clMnCardErr(100), 0);
         }
     }

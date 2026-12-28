@@ -749,7 +749,7 @@ void clMnTimeLightsSpr::Draw() {}
 clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), x(586.0f), y(55.0f), fade(new clIntCounter),
       timer(0), unused28(0) {
-    FlowSceneList *l;
+    clMnTaskManager *l;
     int lay;
     int i;
     PreloadResource(RES_SEL_TIMER_RING);
@@ -807,7 +807,7 @@ void clMnTimeSprTask::Update() {
             }
         }
         if (frac == 0) {
-            FlowSceneList *list;
+            clMnTaskManager *list;
             int secs = timer / 60;
             int id = secs + 10000;
             if (this->list->Find(id) == 0) {

@@ -550,7 +550,7 @@ void NokoNoko_UpdateAll(void) {
 }
 
 #include "game/ServiceButtonPrivate.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 void NokoNoko_Shutdown(void) {
     int i;
@@ -560,7 +560,7 @@ void NokoNoko_Shutdown(void) {
             NokoNoko *n = g_nokonokoHead;
             g_nokonokoHead = n->next;
             if (n != 0) {
-                MemoryManager_TimedFree(n);
+                operator delete(n);
             }
         }
         for (i = 0; i < 4; i++) {

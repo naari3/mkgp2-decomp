@@ -104,7 +104,7 @@ char g_titleTextBuf[0x200];
 #include "game/BootDispatcher.h"
 #include "game/types/str_fns.h"
 #include "game/types/mem_fns.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 typedef struct TitleEntry {
     int type;
@@ -473,7 +473,7 @@ template <> teSingleton<clRankLog>::~teSingleton();
 #include "game/types/clRankLog.h"
 
 static inline clRankLog *tracker(void) {
-    return SINGLETON_INSTANCE(teSingleton<clRankLog>::ms_instance);
+    return teSingleton<clRankLog>::GetInstance();
 }
 
 extern "C" {

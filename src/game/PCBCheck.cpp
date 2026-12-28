@@ -37,11 +37,10 @@
 #include "game/QuantizeInput.h"
 #include "game/PlayerData_AllCupsCleared3rd.h"
 #include "game/TCPListenPoll.h"
-#include "game/PcbConn.h"
 #include "game/PcbListener.h"
 #include "game/types/mem_fns.h"
 #include "game/os_time.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/PlayerDataCard.h"
@@ -180,8 +179,8 @@ static inline void PCBCheck_InitSlot(PcbLinkSlot *slot, int i)
         slot->flags.byte.local = 0;
         slot->primary = g_pcbOutgoingConns[id - 1];
         slot->secondary = 0;
-        TCPConn_Close(slot->primary);
-        TCPConn_Init(slot->primary, i + 1, -1, TCPCONN_SEND);
+        slot->primary->Close();
+        slot->primary->Init(i + 1, -1, TCPCONN_SEND);
     }
     PCBCheck_ClearSlotData(slot, i);
 }
@@ -226,10 +225,10 @@ int PcbComm_Shutdown(void)
     int i;
     if (g_pcbCommEnabled == 0) return 0;
     for (i = 0; i < 4; ++i) {
-        if (g_pcbLinkSlots[i].primary != 0) TCPConn_Close(g_pcbLinkSlots[i].primary);
-        if (g_pcbLinkSlots[i].secondary != 0) TCPConn_Close(g_pcbLinkSlots[i].secondary);
-        PcbConn_Close(g_pcbOutgoingConns[i], 1);
-        PcbConn_Close(g_pcbIncomingConns[i], 1);
+        if (g_pcbLinkSlots[i].primary != 0) g_pcbLinkSlots[i].primary->Close();
+        if (g_pcbLinkSlots[i].secondary != 0) g_pcbLinkSlots[i].secondary->Close();
+        delete g_pcbOutgoingConns[i];
+        delete g_pcbIncomingConns[i];
         g_pcbLinkSlots[i].primary = 0;
         g_pcbLinkSlots[i].secondary = 0;
         g_pcbOutgoingConns[i] = 0;
@@ -253,17 +252,17 @@ static inline void PCBComm_Accept(void)
     address = g_pcbListener->acceptedAddress;
     for (i = 0; i < 4; ++i) {
         if (g_pcbLinkSlots[i].flags.byte.local != 1 && address == PcbIdToIp_GetCached(PCB_FLAGS16_ID(g_pcbLinkSlots[i].flags.value))) {
-            if (g_pcbLinkSlots[i].secondary != 0) TCPConn_Close(g_pcbLinkSlots[i].secondary);
+            if (g_pcbLinkSlots[i].secondary != 0) g_pcbLinkSlots[i].secondary->Close();
             g_pcbLinkSlots[i].secondary = g_pcbIncomingConns[i];
             int socket = PcbListener_TakeAcceptedSocket(g_pcbListener);
-            TCPConn_Init(g_pcbLinkSlots[i].secondary, PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half), socket, TCPCONN_RECV);
+            g_pcbLinkSlots[i].secondary->Init(PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half), socket, TCPCONN_RECV);
             accepted = 1;
             break;
         }
     }
     if (accepted) {
         for (int j = 0; j < 4; ++j) {
-            if (g_pcbLinkSlots[j].primary != 0) PcbConn_RecycleIfOver(g_pcbLinkSlots[j].primary);
+            if (g_pcbLinkSlots[j].primary != 0) g_pcbLinkSlots[j].primary->RecycleIfOver();
         }
     }
     PcbListener_Rearm(g_pcbListener);
@@ -398,14 +397,14 @@ void DebugOverlay_DumpPcbState(void)
             if (primary != 0 && (secondary = g_pcbLinkSlots[i].secondary) != 0) {
                 closeCount = PcbConn_GetCloseCount(primary);
                 portCycle = PcbConn_GetPortCycle(primary);
-                secondaryName = PcbConn_GetStateName(secondary);
+                secondaryName = secondary->GetStateName();
                 OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%d) %s %d:%02d (%02d) E%+04d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
-                            PcbConn_GetStateName(g_pcbLinkSlots[i].primary), portCycle, closeCount,
+                            g_pcbLinkSlots[i].primary->GetStateName(), portCycle, closeCount,
                             secondaryName, g_pcbLinkSlots[i].hdr.bytes.head.role,
                             PCB_SLOT_SCENE(&g_pcbLinkSlots[i]), pending, secondary->recvRetries);
             } else {
                 OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%02d) NO recv socket %d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
-                            PcbConn_GetStateName(primary), primary->portCycle,
+                            primary->GetStateName(), primary->portCycle,
                             primary->closeCount, g_pcbLinkSlots[i].secondary);
             }
         }
@@ -1211,29 +1210,29 @@ int PCBComm_SendToAllPeers(void)
             }
         }
         if (peer->flags.byte.sendUp != 1) continue;
-        PcbConn_TryReceiveAck(peer->primary);
+        peer->primary->TryReceiveAck();
         peer->flags.byte.received = 0;
         if (g_pcbSyncReady == 1)
-            TCPConn_EnqueueMessage(peer->primary, 5, sizeof(g_pcbSyncTable), &g_pcbSyncTable);
+            peer->primary->EnqueueMessage(5, sizeof(g_pcbSyncTable), &g_pcbSyncTable);
         if (g_isCommHost == 1 && peer->hdr.bytes.head.role == g_localPcbRole) {
-            TCPConn_EnqueueMessage(peer->primary, 1, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
-            TCPConn_EnqueueMessage(peer->primary, 2, sizeof(g_ringBufferBase[0]), &g_ringBufferBase[0]);
-            TCPConn_EnqueueMessage(peer->primary, 4, sizeof(g_pcbHostSnapshots[1]), &g_pcbHostSnapshots[1]);
+            peer->primary->EnqueueMessage(1, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
+            peer->primary->EnqueueMessage(2, sizeof(g_ringBufferBase[0]), &g_ringBufferBase[0]);
+            peer->primary->EnqueueMessage(4, sizeof(g_pcbHostSnapshots[1]), &g_pcbHostSnapshots[1]);
         } else {
-            TCPConn_EnqueueMessage(peer->primary, 1, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
+            peer->primary->EnqueueMessage(1, sizeof(g_pcbBroadcastSlot), &g_pcbBroadcastSlot);
         }
         if (peer->flags.byte.blocks != 0) {
             int index = peer->flags.byte.blocks - 1;
             g_pcbBlockMessage.index = index;
             memcpy(g_pcbBlockMessage.data, g_localDisplayContext + index * 0x200, 0x200);
-            TCPConn_EnqueueMessage(peer->primary, 3, sizeof(g_pcbBlockMessage), &g_pcbBlockMessage);
+            peer->primary->EnqueueMessage(3, sizeof(g_pcbBlockMessage), &g_pcbBlockMessage);
             peer->flags.byte.blocks = peer->flags.byte.blocks - 1;
         }
         if (peer->flags.byte.cardPending != 0) {
-            TCPConn_EnqueueMessage(peer->primary, 6, sizeof(g_pcbCardSnapshots[0]), g_pcbCardSnapshots[g_myPcbId - 1]);
+            peer->primary->EnqueueMessage(6, sizeof(g_pcbCardSnapshots[0]), g_pcbCardSnapshots[g_myPcbId - 1]);
             peer->flags.byte.cardPending = 0;
         }
-        TCPConn_PollSend(peer->primary);
+        peer->primary->PollSend();
     }
     return 1;
 }
@@ -1249,7 +1248,7 @@ static inline void PCBCheck_HandleMessages(int i)
     if (slot->secondary == 0) return;
     slot->flags.byte.received = 1;
     do {
-        if (TCPConn_PeekRxMessage(slot->secondary, &type, &payload) != 0) {
+        if (slot->secondary->PeekRxMessage(&type, &payload) != 0) {
             if (type == 1) {
                 PcbBroadcast *packet = (PcbBroadcast *)payload;
                 memcpy(slot, packet, 0x2C);
@@ -1275,7 +1274,7 @@ static inline void PCBCheck_HandleMessages(int i)
                 memcpy(g_pcbCardSnapshots[i], payload, 0x45);
             }
         }
-    } while (TCPConn_ConsumeRxMessage(slot->secondary) == 1);
+    } while (slot->secondary->ConsumeRxMessage() == 1);
 }
 
 static inline int PCBCheck_NewestSample(int distance, int start)
@@ -1303,7 +1302,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
         }
         if (slot->secondary != 0) {
             if ((slot->flags.byte.recvUp = 1) != 0) {
-                if (TCPConn_PollRecvComplete(slot->secondary) > 0) {
+                if (slot->secondary->PollRecvComplete() > 0) {
                     PCBCheck_HandleMessages(i);
                 }
                 {
@@ -1326,7 +1325,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                     }
                     memcpy(&g_ringBufferBase[0].karts[i], slot->samples[slot->readIndex], 0x28);
                 }
-                TCPConn_PollRecv(slot->secondary);
+                slot->secondary->PollRecv();
             }
         }
     }
@@ -1348,13 +1347,13 @@ static inline void PCBCheck_ResetLinks(int requested)
     while (count != 0) {
         PcbLinkSlot *slot = &g_pcbLinkSlots[index];
         if (requested != -1) {
-            TCPConn_Reset(slot->primary);
-            if (slot->secondary != 0) TCPConn_Close(slot->secondary);
+            slot->primary->Reset();
+            if (slot->secondary != 0) slot->secondary->Close();
             slot->secondary = 0;
         } else {
-            if (slot->primary != 0) TCPConn_Close(slot->primary);
+            if (slot->primary != 0) slot->primary->Close();
             /* The game closes primary a second time here, not secondary. */
-            if (slot->secondary != 0) TCPConn_Close(slot->primary);
+            if (slot->secondary != 0) slot->primary->Close();
             slot->primary = 0;
             slot->secondary = 0;
         }
@@ -1378,12 +1377,12 @@ int PCBCheck_ProcessLinks(void)
         PcbLinkSlot *slot = &g_pcbLinkSlots[i];
         unsigned char recover = 0;
         if (slot->primary != 0) {
-            if (TCPConn_Poll(slot->primary, 1) == 1) slot->flags.byte.sendUp = 1;
+            if (slot->primary->Poll(1) == 1) slot->flags.byte.sendUp = 1;
             else slot->flags.byte.sendUp = 0;
             if (slot->primary->state == PCBCONN_CUTTING) recover = 1;
         }
         if (slot->secondary != 0) {
-            if (TCPConn_Poll(slot->secondary, 1) == 1) slot->flags.byte.recvUp = 1;
+            if (slot->secondary->Poll(1) == 1) slot->flags.byte.recvUp = 1;
             else slot->flags.byte.recvUp = 0;
             if (slot->secondary->state == PCBCONN_CUTTING) recover = 1;
             slot->timeout = 0;

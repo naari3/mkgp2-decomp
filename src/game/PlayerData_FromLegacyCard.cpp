@@ -6,11 +6,12 @@ class clRankLog;
 extern "C" {
 #include "game/CardSaveData_Parser.h"
 #include "game/ItemAlias.h"
-#include "game/singleton/RankLog.h"
+#include "game/types/teSingleton.h"
+class clRankLog;
 #include "game/RankLog.h"
 }
 static inline clRankLog *GetSnapshotRankLog() {
-    return SINGLETON_INSTANCE(g_rankLog);
+    return teSingleton<clRankLog>::GetInstance();
 }
 unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     if (card == 0) {

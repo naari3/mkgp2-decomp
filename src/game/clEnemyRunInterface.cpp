@@ -300,7 +300,7 @@ static inline float groundedTargetSpeed(float angle, float maximum, float minimu
 }
 /* The singleton accessor keeps its null fallback in the target. */
 static inline struct clLineManager *courseData() {
-    return SINGLETON_INSTANCE(g_courseData);
+    return teSingleton<clLineManager>::GetInstance();
 }
 
 void clEnemyRunInterface::GroundedMovement() {

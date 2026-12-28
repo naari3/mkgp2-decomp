@@ -5,12 +5,12 @@
  * original: with -sym on the destructor (~PCMtxBuf, 0x80064CD4) goes to
  * this header's .text, after playcamera.cpp's own functions and after
  * Mtx34Orthonormalize.h's. */
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 struct PCMtxBuf {
     float *m;
     PCMtxBuf(float *p) : m(p) {}
-    ~PCMtxBuf() { MemoryManager_TimedFree(m); }
+    ~PCMtxBuf() { delete m; }
 };
 
 #endif /* GAME_TYPES_PCMTXBUF_H */

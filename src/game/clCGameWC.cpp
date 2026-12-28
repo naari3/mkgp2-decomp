@@ -21,7 +21,7 @@
 #include "game/types/clCGame.h"
 extern "C" {
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/RaceContext.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
@@ -178,8 +178,9 @@ struct RCQuadEdges {
 
 #include "game/types/clCGameWC.h"
 #include "game/BootDispatcher.h"
-#include "game/singleton/ScreenEffect.h"
-#include "game/singleton/DrawManager.h"
+class clScreenEffect;
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 #include "game/RaceGameSetup.h"
 
@@ -366,7 +367,7 @@ int clCGameWC::Update() {
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (finished) {
         if (resultFrame == 0) {
             int t;
@@ -410,7 +411,7 @@ int clCGameWC::Update() {
 void clCGameWC::Draw() {
     if (started) {
         if (scene->Ready() == 1) {
-            DrawManager_Get()->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
@@ -422,14 +423,14 @@ void clCGameWC::Draw() {
             DrawEffect_TickAndCull();
             DrawManager_FlushFrame();
             environment->RenderSubsystemPass4_Timed();
-            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7f);
     }
 }
@@ -455,11 +456,11 @@ clCGameWC::~clCGameWC() {
     delete environment;
     delete hud;
     if (dirLine) {
-        MemoryManager_TimedFree(dirLine);
+        delete dirLine;
     }
     RaceGame_ReleaseManagers();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
 }

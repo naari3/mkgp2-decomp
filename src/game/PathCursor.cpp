@@ -236,9 +236,10 @@ int PathCursor::FindNearest(float *outDist, float x, float y, float z, float max
     return best;
 }
 
-struct clLineManager *g_courseData;
+#include "game/types/teSingleton.h"
+class clLineManager;
 #include "game/clLineManager.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 } /* extern "C" */
 
 #include "game/types/PathCursor.h"
@@ -249,7 +250,7 @@ void PathCursor::ResetToPath(Waypoint *path) {
     cursor = -1;
     points = path;
     if (path != 0) {
-        count = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, path);
+        count = CourseData_ResolveByKey(teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance, path);
     }
 }
 
@@ -261,7 +262,7 @@ PathCursor::PathCursor(Waypoint *path) {
     cursor = -1;
     points = path;
     if (path != 0) {
-        count = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, path);
+        count = CourseData_ResolveByKey(teSingleton<clLineManager>::ms_instance == 0 ? 0 : teSingleton<clLineManager>::ms_instance, path);
     }
     progress = 0;
 }

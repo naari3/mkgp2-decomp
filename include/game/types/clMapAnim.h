@@ -5,7 +5,7 @@
 
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
 HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjReqAnim(HSD_JObj *, float);
@@ -19,8 +19,6 @@ void HSD_JObjAnim(HSD_JObj *);
 }
 
 extern "C++" {
-void *operator new(size_t);
-void operator delete(void *);
 }
 
 // The canonical JObj header leaves the transform portion opaque.

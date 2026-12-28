@@ -67,7 +67,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
 
 /* clMnTimeSprTask host (vtable __vt__15clMnTimeSprTask). */
 struct clMnTimeSprTask : clMnTaskInterface {
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clMnTaskManager> list;
     int layer;
     float x;
     float y;

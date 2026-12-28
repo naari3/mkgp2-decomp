@@ -3,7 +3,8 @@
 #include <memory>
 #include <dolphin/gx.h>
 
-#include "game/singleton/DrawManager.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 // Shared class definitions for the converted EnemyFace methods and face destructor.
 // The remaining renderer units retain their existing private views.
@@ -11,8 +12,6 @@
 #include "game/types/size_t.h"
 #include "game/Scene3D.h"
 extern "C++" {
-void *operator new(size_t size);
-void operator delete(void *p) throw();
 }
 
 #include "game/types/MtxTypes.h"
@@ -44,7 +43,7 @@ extern int g_gameMode;
 extern KartDriver *g_playerRenderObj;
 void DebugPrintf(const char *fmt, ...);
 const char *ResourceTable_GetFilePathPtr(int id);
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 void HSD_StateInvalidate(int state);
 #include "sysdolphin/baselib/cobj.h"
 struct clCamera;

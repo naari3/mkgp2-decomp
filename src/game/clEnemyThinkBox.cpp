@@ -85,7 +85,7 @@ AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 struct clEnemyThink *g_enemyThinks[8];
 #include "game/clGame.h"
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
     car = 0;

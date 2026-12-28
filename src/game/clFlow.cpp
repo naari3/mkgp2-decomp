@@ -230,7 +230,7 @@ void FlowCoinDisplay_Show(int);
 }
 
 inline void CourseEnsureInput() {
-    if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
+    if (((teSingleton<clMenuInput>::ms_instance) == 0 ? 0 : (teSingleton<clMenuInput>::ms_instance)) == 0) {
         new clMenuInput;
     }
     StrPcb_GetInstance()->ForceRunNeutral();
@@ -238,8 +238,8 @@ inline void CourseEnsureInput() {
 }
 clFlow::clFlow() {
     Frame_SetClearColor(0, 0, 0, 0);
-    delete g_pInputState;
-    g_pInputState = 0;
+    delete teSingleton<clMenuInput>::ms_instance;
+    teSingleton<clMenuInput>::ms_instance = 0;
     clButtonLamp_Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -376,8 +376,8 @@ clFlow::~clFlow() {
         delete g_flowTimerRingSprites[j];
         g_flowTimerRingSprites[j] = 0;
     }
-    delete g_pInputState;
-    g_pInputState = 0;
+    delete teSingleton<clMenuInput>::ms_instance;
+    teSingleton<clMenuInput>::ms_instance = 0;
     clButtonLamp_Destroy();
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
@@ -391,7 +391,7 @@ extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 }
 extern "C"{
 /* types/CoinInput.h defines it inline; the flow calls it out of line */
-void CGameCoin_ProcessInput(InputState *s);
+void CGameCoin_ProcessInput(clMenuInput *s);
 #include "game/CardSession.h"
 #include <dolphin/gx/GXManage.h>
 
@@ -404,7 +404,7 @@ extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, 
 
 int clFlow::Update() {
     if (finished) return 4;
-    if (MenuInput_Get()) CGameCoin_ProcessInput(MenuInput_Get());
+    if (teSingleton<clMenuInput>::GetInstance()) CGameCoin_ProcessInput(teSingleton<clMenuInput>::GetInstance());
     SprSlot_ClearAll();
     CardSession_Step();
     StatusOutput_Update(clButtonLamp_GetInstance());
@@ -742,7 +742,7 @@ extern "C" int FlowGuide_Open(int value) {
 
 /* ==== FlowGuide_SetText (0x801B8874) ==== */
 extern "C" {
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 int FlowGuide_SetText(int value) {
     struct Sprite *sprite = g_flowGuideSprite;
     if (sprite == 0) {

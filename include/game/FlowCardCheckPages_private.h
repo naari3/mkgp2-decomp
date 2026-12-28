@@ -11,8 +11,7 @@
  * (once shared by the scene-update and page units, now one file). */
 
 extern "C++" {
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 }
 
 #include "game/types/Vec2.h"
@@ -27,14 +26,14 @@ void operator delete(void *p) throw();
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
-#include "game/types/InputState.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/types/ResCtrl.h"
 
 #include "game/types/SpritePairOwner.h"
 
 extern "C" {
-#include "game/MenuInput.h"
+#include "game/types/clMenuInput.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
@@ -65,7 +64,8 @@ extern "C" const Vec2 g_cardCheckTitlePos;
 extern "C" {
 
 class clRankLog;
-extern clRankLog *g_rankLog;
+#include "game/types/teSingleton.h"
+class clRankLog;
 }
 
 class clFlowCCBattle;
@@ -175,8 +175,8 @@ public:
 
 #include "game/singleton.h"
 
-static inline InputState *input_state() {
-    return SINGLETON_INSTANCE(g_pInputState);
+static inline clMenuInput *input_state() {
+    return teSingleton<clMenuInput>::GetInstance();
 }
 
 static inline PlayerData *GetPlayerData() {

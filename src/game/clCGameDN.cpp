@@ -412,8 +412,8 @@ clCGameDN::~clCGameDN() {
     SpriteHandle_ResetAll();
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
 }
 
 #include "game/types/Vec3c.h"
@@ -601,7 +601,7 @@ extern "C" {
 }
 
 #include "game/MathInline.h"
-#include "game/singleton/ScreenEffect.h"
+class clScreenEffect;
 
 static inline float Wave(const JDCamera *c) { return LUTTrig_CosRad(0.017453292f * c->t); }
 
@@ -736,7 +736,7 @@ int clCGameDN::Update() {
     hud->FrameUpdate();
     UpdateTimer(timer);
     RumbleUpdate();
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
         if (endDelay > 0) {
             endDelay--;
@@ -787,8 +787,9 @@ struct ItemBoxManager;
 extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/CourseEnvironment.h"
-#include "game/singleton/ItemBoxManager.h"
-#include "game/singleton/DrawManager.h"
+class clItemBoxManager;
+#include "game/types/teSingleton.h"
+class clDrawManager;
 #include "sysdolphin/baselib/state.h"
 }
 
@@ -813,19 +814,19 @@ static inline void DrawDigit(LandingGrid *d, GridCell *g) {
 void clCGameDN::Draw() {
     if (ready) {
         if (scene->Ready() == 1) {
-            DrawManager_Get()->ResetBuckets();
-            DrawManager_Get()->SetMaxClipZ(2000.0f);
+            teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
+            teSingleton<clDrawManager>::GetInstance()->SetMaxClipZ(2000.0f);
             Scene_DrawTransparentAndFog(&scene);
             car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             env->RenderObjects_Timed();
             itemSlot->Draw();
-            clItemBoxManager_Draw(ItemBoxManager_Get());
+            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
             env->RenderSubsystemPass2_Timed();
             Scene_DrawItemsAndFlush();
             env->RenderSubsystemPass4_Timed();
-            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
@@ -843,7 +844,7 @@ void clCGameDN::Draw() {
         }
         hud->DrawMasked(g_hudPartMask16);
         hud->DrawAll();
-        ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
         HSD_StateInvalidate(0x7F);
     }
 }

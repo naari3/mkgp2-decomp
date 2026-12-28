@@ -3,8 +3,7 @@
 #include "game/types/size_t.h"
 #include "game/mapobject/mapobject.h"
 extern "C++" {
-void *operator new(size_t);
-void operator delete(void *);
+#include "game/types/operator_new.h"
 }
 #include "game/types/LakituStart.h"
 extern "C" {

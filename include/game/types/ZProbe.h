@@ -8,7 +8,7 @@
  * light is hidden. */
 
 #include <dolphin/types.h>
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 /* Screen points whose depth is read back after each frame
  * (zprobe/ZProbe.cpp). */
@@ -20,7 +20,6 @@ typedef struct ZProbe {
     struct ZProbe *next;
     ZProbe();
     ~ZProbe();
-    static void operator delete(void *p) { MemoryManager_TimedFree(p); }
 } ZProbe;
 
 extern "C" {

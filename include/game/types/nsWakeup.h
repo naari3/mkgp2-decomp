@@ -80,7 +80,7 @@ int NamCam_End(void);
 int NamCam_PollImage(char **outData, unsigned int *outSize);
 int NamCam_LoadImage(void *imageData, void *dst, void *info);
 int NamCam_PollEnd();
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 int OSDisableInterrupts();
 void OSRestoreInterrupts(int);
 int vsprintf(char *, const char *, va_list);

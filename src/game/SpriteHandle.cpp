@@ -137,7 +137,7 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
 
 #include "game/types/ResourceSlot.h"
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 
 extern unsigned char g_spriteCachedPosMode;
 extern unsigned char g_spriteCachedTevMode;
@@ -157,9 +157,9 @@ void ResEntry_Release(ResourceSlot *slot) {
     if (slot->palette && SpriteResId_Resolve(slot->id) < 0x2B00) {
         TEXReleasePalette(&slot->palette);
     }
-    MemoryManager_Free(slot->texObjs);
-    MemoryManager_Free(slot->tlutObjs);
-    MemoryManager_Free(slot->tlutNames);
+    delete[] slot->texObjs;
+    delete[] slot->tlutObjs;
+    delete[] slot->tlutNames;
     slot->id = 0;
     slot->group = -1;
     slot->palette = 0;
@@ -230,9 +230,9 @@ unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
     slot->group = group;
     slot->id = id;
     slot->count = slot->palette->numDescriptors;
-    slot->texObjs = (GXTexObj *)AllocArray(slot->count * sizeof(GXTexObj));
-    slot->tlutObjs = (GXTlutObj *)AllocArray(slot->count * sizeof(GXTlutObj));
-    slot->tlutNames = (unsigned char *)AllocArray(slot->count);
+    slot->texObjs = new GXTexObj[slot->count];
+    slot->tlutObjs = new GXTlutObj[slot->count];
+    slot->tlutNames = new unsigned char[slot->count];
     for (i = 0; i < slot->count; i++) {
         if (TEXGetPaletteEntry(slot->palette, i)->clut) {
             slot->tlutNames[i] = g_nextTlutName;
@@ -288,7 +288,6 @@ extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
 
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
-void *operator new[](size_t size);
 
 struct SpriteList {
     int capacity;
@@ -1314,9 +1313,9 @@ extern "C" void ResEntry_ReleaseAll(void) {
         if (e->palette != 0 && e->id < 0x2B00) {
             TEXReleasePalette(&e->palette);
         }
-        MemoryManager_Free(e->texObjs);
-        MemoryManager_Free(e->tlutObjs);
-        MemoryManager_Free(e->tlutNames);
+        delete[] e->texObjs;
+        delete[] e->tlutObjs;
+        delete[] e->tlutNames;
         e->id = 0;
         e->group = -1;
         e->palette = 0;

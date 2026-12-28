@@ -14372,3 +14372,14 @@ for a header switch that hides the inline destructor from some units.
   a local first: `float markX = ...; reverseMark->sprite->x = markX;`.
 - A `__declspec(weak)` function is still inlined, so the clamp functions that
   only StrippedHeaderFunction.h keeps cannot be explained by it.
+- A template's static member may be defined in the header
+  (`template <class T> T *teSingleton<T>::ms_instance;`): every unit gets a weak
+  copy and the linker keeps the first in link order. An explicit
+  specialization is strong. When .sbss moves, look at which of the two the
+  target has: an address inside a later unit's section means a strong one there.
+- MWCC expands a template's member function inside another inline function only
+  if an earlier function of the unit has already instantiated it. Otherwise a
+  call stays (8 or 12 bytes short per use). Moving the caller behind a function
+  that uses it helps; adding a function just for that does not count.
+- After taking keys out of tools/extab_user_renames.json the old objects keep
+  the renames: delete build/GNLJ82/src, main.dol and ok, then build.

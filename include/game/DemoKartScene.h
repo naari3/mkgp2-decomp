@@ -17,8 +17,7 @@
  */
 
 extern "C++" {
-void *operator new(size_t size);
-void operator delete(void *p) throw();
+#include "game/types/operator_new.h"
 }
 
 #include "game/types/MtxTypes.h"
@@ -56,7 +55,8 @@ struct DemoBase : DemoRoot {
 };
 
 #include "game/types/clDrawManager.h"
-#include "game/singleton/DrawManager.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
 
 #include "game/types/InputPlayer.h"
 
@@ -117,8 +117,8 @@ static inline void DemoScene_ReleaseManagers(void)
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();
     SceneDrawList_Reset();
-    delete g_drawManager;
-    g_drawManager = 0;
+    delete teSingleton<clDrawManager>::ms_instance;
+    teSingleton<clDrawManager>::ms_instance = 0;
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }
@@ -129,7 +129,7 @@ static inline void DemoScene_ReleaseManagers(void)
  * member after the two calls. */
 static inline void DemoScene_BeginDraw(clACamera **scene)
 {
-    DrawManager_Get()->ResetBuckets();
+    teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
     TransparentDraw_SortAndDispatch();
     (*scene)->DebugFlush();
     SceneFog_Apply();

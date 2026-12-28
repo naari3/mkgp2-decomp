@@ -22,7 +22,6 @@
  * functions the linker dropped. They would stand at the top of this file.
  * They are not reconstructed; their bytes stay in the auto-generated data.
  */
-#include "game/MemoryManager_Alloc.h"
 #include "libc/stddef.h"
 #include "game/types/ScopedTimer.h"
 
@@ -133,7 +132,7 @@ void operator delete[](void *ptr) throw() {
     OSFreeToHeap(__OSCurrHeap, ptr);
 }
 
-void *operator new(size_t size, char *tag) {
+void *operator new(size_t size, const char *tag, int) {
     ScopedTimer timer(0x13);
     char buf[0x200];
     void *ptr;

@@ -18,7 +18,7 @@
  *     game/TextRenderer.h);
  *   - the MSL headers (MslObject in configure.py);
  *   - the confirm flag of ChoicePanel_Update passed as a bool
- *     (InputState::Decided());
+ *     (clMenuInput::Decided());
  *   - the container names of tools/extab_user_renames.json (copy them from
  *     clFlowEntry.cpp's entry).
  */

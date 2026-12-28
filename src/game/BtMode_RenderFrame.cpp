@@ -23,8 +23,9 @@ extern "C" {
 
 extern "C" {
 #include "game/TaMode_FrameUpdate.h"
-#include "game/singleton/DrawManager.h"
-#include "game/singleton/ScreenEffect.h"
+#include "game/types/teSingleton.h"
+class clDrawManager;
+class clScreenEffect;
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
@@ -46,13 +47,13 @@ extern "C" {
 
 static inline struct clDrawManager *DrawMan(void)
 {
-    if (g_drawManager == 0) {
+    if (teSingleton<clDrawManager>::ms_instance == 0) {
         return 0;
     }
-    return g_drawManager;
+    return teSingleton<clDrawManager>::ms_instance;
 }
 
-#include "game/singleton/ItemBoxManager.h"
+class clItemBoxManager;
 
 
 #include "game/SceneDrawInline.h"
@@ -92,11 +93,11 @@ void clGameTimeAttack::Draw()
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();
-            clItemBoxManager_Draw(ItemBoxManager_Get());
+            clItemBoxManager_Draw(teSingleton<clItemBoxManager>::GetInstance());
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
             environment->RenderSubsystemPass4_Timed();
-            ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {
                 g_taSound->Draw();
@@ -110,9 +111,9 @@ void clGameTimeAttack::Draw()
                     kart->DrawHomingMarker();
                 }
             }
-            ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-            ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
-            ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
+            teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             scene->Render();
         }
         ((HudManager *)hud)->DrawAll();

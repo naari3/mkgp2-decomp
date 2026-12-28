@@ -148,8 +148,9 @@ struct clCGame;
 
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-#include "game/singleton/ScreenEffect.h"
-#include "game/singleton/DrawManager.h"
+class clScreenEffect;
+#include "game/types/teSingleton.h"
+class clDrawManager;
 #include "game/RaceClock.h"
 Vec g_biribiriCamEye;
 Vec g_biribiriCamInterest;
@@ -291,7 +292,7 @@ void clCGamePC::Draw() {
         return;
     }
     if (this->scene->Ready() == 1) {
-        DrawManager_Get()->ResetBuckets();
+        teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         this->car->Render(0);
         Object_RenderJObjIfWithinRange(this->lakitu);
@@ -300,13 +301,13 @@ void clCGamePC::Draw() {
         BiribiriDrawObstacles(this->obstacles);
         Scene_DrawItemsAndFlush();
         this->environment->RenderSubsystemPass4_Timed();
-        ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
-        ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
+        teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
         this->scene->Render();
     }
     this->hud->DrawMasked(g_hudPartMask16);
     this->hud->DrawAll();
-    ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
+    teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FADE);
     HSD_StateInvalidate(0x7f);
 }
 int clCGamePC::Update() {
@@ -383,7 +384,7 @@ int clCGamePC::Update() {
     this->hud->SetSpeedPercent(100.0f * this->car->GetSpeedRatio());
     this->hud->SetKartSpeed(this->car->GetCurrentSpeed());
     this->hud->FrameUpdate();
-    ScreenEffect_Get()->Tick();
+    teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (this->finished) {
         if (this->resultTimer == 0) {
             int time;
@@ -425,7 +426,7 @@ extern "C" {
 
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
 
-#include "game/MemoryManager_Alloc.h"
+#include "game/types/operator_new.h"
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
@@ -468,7 +469,7 @@ static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
         for (i = 0; i < 7; i++) {
             delete obstacles->model[i];
         }
-        MemoryManager_TimedFree(obstacles);
+        delete obstacles;
     }
 }
 
@@ -495,13 +496,13 @@ clCGamePC::~clCGamePC() {
         delete this->hud;
         BiribiriDestroyObstacles(this->obstacles);
         if (this->goal) {
-            MemoryManager_TimedFree(this->goal);
+            delete this->goal;
         }
         RaceGame_ReleaseManagers();
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete g_drawManager;
-        g_drawManager = 0;
+        delete teSingleton<clDrawManager>::ms_instance;
+        teSingleton<clDrawManager>::ms_instance = 0;
     }
 }
 
