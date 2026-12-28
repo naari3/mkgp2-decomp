@@ -316,8 +316,7 @@ void clEnemyThink::Update() {
     }
     *world *= *(KCMatrix *)this->drive->GetMatrix();
     *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
-    Vec3c *pos = this->run->GetPositionPtr();
-    this->position = *pos;
+    this->position = *this->run->GetPositionPtr();
     mat.SetTranslation(this->position.x, this->position.y, this->position.z);
     world->multiply<const float *&>(*(KCMatrix *)this->posture->GetTransMatrix(), baseRow);
     KCMatrix scaled;
