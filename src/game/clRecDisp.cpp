@@ -300,6 +300,8 @@ clRecDisp::~clRecDisp() {
 
 extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
 
+/* Sets the running time of lap (clamped to 0-599.999); a new lap is pushed
+ * to the front of lapTimes and gets its own panel (up to 5). */
 void clRecDisp::SetLapTime(int lap, float input) {
     float value = input;
     if (lap >= g_totalLaps) {
@@ -348,6 +350,10 @@ inline void clRecDisp::ShowHudSprites(int variant) {
         SpriteHandle_SetPos(sprites[renderIndex], x, y);
     }
 }
+/* The race time panel: the total of lapTimes and a panel per lap. Panel i
+ * shows the i-th newest time, so the top row is always the current lap.
+ * Note: STATE_HIDDEN does not return, so the four label sprites are made
+ * active again every frame at the slid-out position. */
 void clRecDisp::Update() {
     int cullIndex;
     switch (state) {
