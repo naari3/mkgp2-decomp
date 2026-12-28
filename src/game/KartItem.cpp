@@ -59,21 +59,15 @@ extern "C" {
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
 
-/* KartDriver::TickKlaxon @ 0x8003E540: per-frame handler while the kart holds the
- * klaxon: each item-button press sounds it again until klaxonTime runs
- * out, then the held item is cleared. */
-
-
-/* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
- * with five the state machine no longer auto-inlines this handler. The
- * state machine is big, so its inline limit is halved to 256
- * (tools/inltrace.py): with the assertions this handler's estimate is 257,
+/* ASSUMED: compiled-out assertions in KartDriver::TickKlaxon (the
+ * conditions cannot be recovered); with five the state machine no longer
+ * auto-inlines it. The state machine is big, so its inline limit is halved
+ * to 256 (tools/inltrace.py): with the assertions TickKlaxon's estimate is 257,
  * ClearCurrentItem (162) included. Four were enough while the HomingMarker
  * calls in ClearCurrentItem were free functions (a member call weighs one
  * node less). The original probably had a few real statements or calls
  * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
-
 
 #include "game/car.h"
 
@@ -423,7 +417,7 @@ void KartDriver::Init()
     frameEnd = 60.0f;
     currentState = KARTANIM_HANDLE;
     animLoop = 1;
-    holdPose = 0;
+    holdPose = HOLDPOSE_EMPTY;
     face = 0;
     lastFace = -1;
     previousState = currentState;
@@ -1052,7 +1046,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         }
         this->lastFace = this->face;
     }
-    if (this->currentState != KARTANIM_WIN && this->currentState != KARTANIM_LOSES && this->holdPose == 0) this->face = 0;
+    if (this->currentState != KARTANIM_WIN && this->currentState != KARTANIM_LOSES && this->holdPose == HOLDPOSE_EMPTY) this->face = 0;
     this->swayPhase += 98.67f;
     float swayY = this->sway * LUT_Sin12Bit(this->swayPhase);
     swayY = 0.2f * swayY;
@@ -1321,6 +1315,9 @@ int KartDriver::SetRightTireStage(int value) {
     return 1;
 }
 
+/* The tire spin setters below pass on to KartTireFX; this one also turns the
+ * propeller joint (when the kart has one) to its rest angle plus `pitch`. Each
+ * returns 0 while the kart or driver model is not loaded. */
 int KartDriver::SetFrontTireSpinAndPropeller(float pitch) {
     HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
@@ -1539,6 +1536,8 @@ float (*KartDriver_GetJointByIdx(KartDriver *driver, int idx))[4] {
     return 0;
 }
 
+/* The rotation of joint `idx` (KartDriver_GetJointByIdx) transposed, with the
+ * translation column moved to the bottom row of a 4x4 matrix. */
 void KartDriver::GetJointMatrixTransposed(int idx, float out[4][4]) {
     float(*m)[4] = KartDriver_GetJointByIdx(this, idx);
     PSMTX44Identity(out);
@@ -1566,6 +1565,9 @@ void KartDriver::GetJointPosition(int idx, Vec *out) {
     Mtx_GetTranslation(out, mtx);
 }
 
+/* Hit reactions: DAMAGE (from behind), HIT_L (side) and HIT_R (front). None
+ * plays while Wario holds his fart or the animation does not loop; the side and
+ * front ones only from the plain driving pose. */
 int KartDriver::ReactRear() {
     if (this->animLoop == 0) {
         return 0;
@@ -1605,15 +1607,17 @@ int KartDriver::ReactFront() {
     return 1;
 }
 
-int KartDriver::SetAnimSpin() {
+/* The hop (car.cpp, clEnemyRunInterface, clCGameDemoPC): the jump pose of the
+ * current hold pose, from the driving pose only. */
+int KartDriver::SetAnimJump() {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (this->holdPose == 0) {
+    if (this->holdPose == HOLDPOSE_EMPTY) {
         SetAnimState(this, KARTANIM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (this->holdPose == 3) {
+    } else if (this->holdPose == HOLDPOSE_FART) {
         SetAnimState(this, KARTANIM_FART_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
-    } else if (this->holdPose == 4) {
+    } else if (this->holdPose == HOLDPOSE_PICK) {
         SetAnimState(this, KARTANIM_PICK_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
     } else {
         SetAnimState(this, KARTANIM_ITEM_JUMP, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight);
@@ -1621,6 +1625,8 @@ int KartDriver::SetAnimSpin() {
     return 1;
 }
 
+/* SURPRISE from frame 0 (B) or from frame 30 (A), then no new one for 60
+ * frames. RearTargetPicker picks A or B by the side an item passes on. */
 int KartDriver::SetAnimWallHitB() {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
@@ -1631,11 +1637,11 @@ int KartDriver::SetAnimWallHitB() {
     if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    if (this->holdPose == 0) {
+    if (this->holdPose == HOLDPOSE_EMPTY) {
         SetAnimState(this, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (this->holdPose == 3) {
+    } else if (this->holdPose == HOLDPOSE_FART) {
         SetAnimState(this, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (this->holdPose == 4) {
+    } else if (this->holdPose == HOLDPOSE_PICK) {
         SetAnimState(this, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
         SetAnimState(this, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
@@ -1655,11 +1661,11 @@ int KartDriver::SetAnimWallHitA() {
     if (this->currentItemId == ITEM_ONARA) {
         return 0;
     }
-    if (this->holdPose == 0) {
+    if (this->holdPose == HOLDPOSE_EMPTY) {
         SetAnimState(this, KARTANIM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
-    } else if (this->holdPose == 3) {
+    } else if (this->holdPose == HOLDPOSE_FART) {
         SetAnimState(this, KARTANIM_FART_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
-    } else if (this->holdPose == 4) {
+    } else if (this->holdPose == HOLDPOSE_PICK) {
         SetAnimState(this, KARTANIM_PICK_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, g_kartAnimSurpriseWeight);
     } else {
         SetAnimState(this, KARTANIM_ITEM_SURPRISE, 0, 1, g_kartAnimSurpriseSpeed, g_kartAnimSurpriseBlendIn, g_kartAnimSurpriseBlendOut, 30.0f + g_kartAnimSurpriseWeight);
@@ -1669,11 +1675,13 @@ int KartDriver::SetAnimWallHitA() {
     return 1;
 }
 
-int KartDriver::KnockDown(int) {
+/* The JOY pose, from the driving pose with empty hands (Item.cpp: this
+ * driver's item hit another kart). */
+int KartDriver::Cheer(int) {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
-    if (this->holdPose != 0) {
+    if (this->holdPose != HOLDPOSE_EMPTY) {
         return 0;
     }
     SetAnimState(this, KARTANIM_JOY, 0, 1, g_kartAnimJoySpeed, g_kartAnimJoyBlendIn, g_kartAnimJoyBlendOut, g_kartAnimJoyWeight);
@@ -1706,6 +1714,8 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->homingMarker->Stop();
 }
 
+/* Drop the held item and end the race pose: WIN with the happy head at the
+ * goal, LOSES with the sad head when time runs out. */
 void KartDriver::ResetOnGoal() {
     ClearCurrentItem(this);
     this->currentState = KARTANIM_WIN;
@@ -1755,7 +1765,7 @@ static inline void CancelCurrentItem(KartDriver *kart) {
         ClearCurrentItem(kart);
     }
     SetAnimState(kart, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
-    kart->holdPose = 0;
+    kart->holdPose = HOLDPOSE_EMPTY;
 }
 
 /* Returns the held item's id (-1: none, or still being equipped) and, when
@@ -1769,7 +1779,7 @@ int KartDriver::CancelHeldItem() {
         return -1;
     }
     item = this->currentItemId;
-    if (this->holdPose != 0) {
+    if (this->holdPose != HOLDPOSE_EMPTY) {
         CancelCurrentItem(this);
     }
     return item;
@@ -1811,7 +1821,7 @@ unsigned char KartDriver::EquipItem(int item) {
     }
     if (slot >= 10) {
         SetAnimState(this, KARTANIM_NONE, 0, 1, 1.0f, 1.0f, 0.1f, -1.0f);
-        this->holdPose = 0;
+        this->holdPose = HOLDPOSE_EMPTY;
         return 0;
     }
     effect = ItemClass_LookupBounded(item)->targetPick;
@@ -1837,22 +1847,22 @@ unsigned char KartDriver::EquipItem(int item) {
     this->seSlots[slot]->Init(this, this->slot, this->contextSlot, item);
     SetAnimState(this, KARTANIM_ITEM_HANDLE, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
     if (this->chara == CHARA_WARIO && this->currentItemId == ITEM_ONARA) {
-        this->holdPose = 3;
+        this->holdPose = HOLDPOSE_FART;
         this->face = 0;
     } else if (this->chara == CHARA_WARIO && this->currentItemId == ITEM_HANAKUSO_BAKUDAN) {
-        this->holdPose = 4;
+        this->holdPose = HOLDPOSE_PICK;
         this->face = 2;
     } else if (this->chara == CHARA_DK && this->currentItemId == ITEM_JUMBO_BANANA) {
-        this->holdPose = 3;
+        this->holdPose = HOLDPOSE_FART;
         this->face = 1;
     } else if (this->chara == CHARA_YOSHI && this->currentItemId == ITEM_BERO) {
-        this->holdPose = 3;
+        this->holdPose = HOLDPOSE_FART;
         this->face = 0;
     } else if (ItemClass_LookupBounded(this->currentItemId)->throwType == 0) {
-        this->holdPose = 1;
+        this->holdPose = HOLDPOSE_PA;
         this->face = 1;
     } else {
-        this->holdPose = 2;
+        this->holdPose = HOLDPOSE_GOO;
         this->face = 0;
     }
     if (GetItemCategory(this->currentItemId) == ITEMCAT_CANNON) {
@@ -1910,7 +1920,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         if (this->currentState == KARTANIM_PICK_JUMP) {
             return 0;
         }
-        if (this->holdPose == 0) {
+        if (this->holdPose == HOLDPOSE_EMPTY) {
             return 0;
         }
         if (this->currentISESlot == -1) {
@@ -2005,7 +2015,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
         }
         this->itemResult = 0x2716;
     } else {
-        this->holdPose = 0;
+        this->holdPose = HOLDPOSE_EMPTY;
     }
     if (this->currentItemId == ITEM_HAMMER_L) {
         this->itemResult = 20;
@@ -2079,7 +2089,7 @@ unsigned char KartDriver::UseItem(unsigned char force, unsigned char throwBack) 
 /* Drops the held item and its pose (back to KARTANIM_NONE) when the hands
  * hold one; 0 when they are empty. */
 int KartDriver::ResetHoldPose() {
-    if (this->holdPose == 0) {
+    if (this->holdPose == HOLDPOSE_EMPTY) {
         return 0;
     }
     CancelCurrentItem(this);
@@ -2419,6 +2429,9 @@ int KartDriver::TickBeroAttack() {
     return 1;
 }
 
+/* 0x8003E540: per-frame handler while the kart holds the klaxon: each
+ * item-button press sounds it again, the sound stops when itemResult counts
+ * down to 10000, and the item is dropped once klaxonTime runs out. */
 int KartDriver::TickKlaxon(int buttons) {
     KARTITEM_ASSERT(this != 0);
     KARTITEM_ASSERT(buttons != 0);
@@ -2438,7 +2451,7 @@ int KartDriver::TickKlaxon(int buttons) {
     }
     if ((this->klaxonTime -= 1.0f) < 0.0f) {
         ClearCurrentItem(this);
-        this->holdPose = 0;
+        this->holdPose = HOLDPOSE_EMPTY;
     }
     return 1;
 }

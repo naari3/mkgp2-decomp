@@ -1131,7 +1131,7 @@ void clEnemyRunInterface::StartSpin() {
         }
         if (!busy) {
             this->spinning = 1;
-            this->owner->SetAnimSpin();
+            this->owner->SetAnimJump();
             this->vectorA8.y = 2.5f;
             this->vectorB4.Set(0.0f, 0.0f, 0.0f);
         }

@@ -897,7 +897,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     }
     audio.get()->PlaySE(0x56);
     if (spin == 1) {
-        driver.get()->SetAnimSpin();
+        driver.get()->SetAnimJump();
         visual.get()->SuppressTireEffect();
         hopping = 1;
     }
@@ -1328,7 +1328,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
                         t->IncJumpCount(this->kartSlot);
                     }
                     this->audio.p->PlaySE(0x56);
-                    this->driver.p->SetAnimSpin();
+                    this->driver.p->SetAnimJump();
                     this->visual.p->SuppressTireEffect();
                     this->hopping = 1;
                 }

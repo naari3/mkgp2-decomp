@@ -113,7 +113,7 @@ struct KartDriver {
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
-    /* 0x2A4 */ int holdPose;  /* how the held item is held, an offset into the KartAnimId groups: 0 empty hands, 1 open hand (PA, items with throwType 0), 2 fist (GOO), 3 the FART poses (Wario fart, DK jumbo banana, Yoshi tongue), 4 the PICK poses (Wario nose bomb) */
+    /* 0x2A4 */ int holdPose;  /* enum KartHoldPose (KartAnimId.h): how the held item is held, an offset into the KartAnimId groups */
     /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
     /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
@@ -215,10 +215,10 @@ struct KartDriver {
     int GetCurrentItemId();
     void ResetOnTimeout();
     void ResetOnGoal();
-    int KnockDown(int hitSlot); /* the slot of the kart that hit; unused */
+    int Cheer(int victimSlot); /* JOY pose when this driver's item hits another kart (Item.cpp); victimSlot is unused */
     int SetAnimWallHitA();
     int SetAnimWallHitB();
-    int SetAnimSpin();
+    int SetAnimJump();
     int ReactFront();
     int ReactSide();
     int ReactRear();
