@@ -513,12 +513,17 @@ inline void Coin::StartCollect() {
     rot = 0.0f;
 }
 
+/* CoinRows_Draw under the coin timer (METRIC_COIN). */
 extern "C" void CoinRows_DrawTimed()
 {
     ScopedTimer t(METRIC_COIN);
     CoinRows_Draw();
 }
 
+/* Draws the course's coins: each one in view and nearer than 2000 gets its
+ * spin and position, then the item coins, the Mario coins (two parts) and
+ * the sparks of coins being collected are drawn, each model in one batch,
+ * faded by the coin's scale. */
 extern "C" void CoinRows_Draw()
 {
     Coin *o;
