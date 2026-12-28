@@ -365,11 +365,11 @@ class clScreenEffect;
 
 /* Last in .text (0x802151C8), so first under -inline deferred. */
 CoinIcons::CoinIcons(int n) {
-    PreloadResource(0x14B9);
-    PreloadResource(0x14C4);
+    PreloadResource(RES_CH_COUNTER_PLATE);
+    PreloadResource(RES_CH_COUNTER_SLASH);
     PreloadResource(RES_CHALLENGE_COIN);
     ResCtrl rc;
-    rc.resId = 0x14B9;
+    rc.resId = RES_CH_COUNTER_PLATE;
     rc.Show(g_coinChallengeHudPos[0], g_coinChallengeHudPos[1], 1.0f);
     icons[0] = rc.CreateHandle(0);
     rc.Clear();
@@ -377,11 +377,11 @@ CoinIcons::CoinIcons(int n) {
     rc.Show(g_coinChallengeHudPos[2], g_coinChallengeHudPos[3], 1.0f);
     icons[1] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = 0x14C8;
+    rc.resId = RES_CH_COUNTER_COIN_CAPTION;
     rc.Show(g_coinChallengeHudPos[4], g_coinChallengeHudPos[5], 1.0f);
     icons[2] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = 0x14C5;
+    rc.resId = RES_CH_COUNTER_TIMES;
     rc.Show(g_coinChallengeHudPos[6], g_coinChallengeHudPos[7], 1.0f);
     icons[3] = rc.CreateHandle(0);
     rc.Clear();
@@ -393,7 +393,7 @@ CoinIcons::CoinIcons(int n) {
     rc.Show(g_coinChallengeHudPos[10], g_coinChallengeHudPos[11], 1.0f);
     icons[5] = rc.CreateHandle(0);
     rc.Clear();
-    rc.resId = 0x14C4;
+    rc.resId = RES_CH_COUNTER_SLASH;
     float s = 0.8f;
     rc.Show(g_coinChallengeHudPos[12], g_coinChallengeHudPos[13], 1.0f);
     rc.SetScale(s);

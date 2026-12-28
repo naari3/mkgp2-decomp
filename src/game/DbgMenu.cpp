@@ -200,8 +200,8 @@ public:
     virtual void Draw();
     virtual ~clHidaka_test00();
     clHidaka_test00() {
-        g_dbgSprMng2TestResId = 0x2AFA; /* the TIME UP logo (RES_TIMEUP_LOGO, clTimeupDisp.cpp) */
-        PreloadResource(0x2AFA);
+        g_dbgSprMng2TestResId = RES_TIMEUP_LOGO;
+        PreloadResource(RES_TIMEUP_LOGO);
     }
 };
 
