@@ -31,12 +31,12 @@
 #include "game/types/GXStateSaver.h"
 #include "game/types/TEXDescriptor.h"
 #include "game/texPalette.h"
+#include "game/types/math_fns.h"
 #include "game/types/operator_new.h"
 
 extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "dolphin/mtx.h"
-#include "game/types/math_fns.h"
 #include "game/clTPLLoad.h"
 #include "sysdolphin/baselib/state.h"
 }
