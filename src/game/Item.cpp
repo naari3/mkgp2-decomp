@@ -902,10 +902,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
 }
 
-/* Item_BendVelocityByGroundProbe (0x800dbd48): a velocity of `speed`
- * along yaw that follows the ground: aimed at the point 20 ahead at the
- * same height over the ground as pos (when there is ground under both),
- * then tilted by pitch. */
+/* Tilts vel by pitch about its own heading (returned in *yaw). */
 static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
 {
     *yaw = Vec3_ToYaw(vel);
@@ -914,6 +911,9 @@ static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
     Vec2_RotateY(vel, vel, *yaw);
 }
 
+/* A velocity of `speed` along yaw that follows the ground: aimed at the
+ * point 20 ahead at the same height over the ground as pos (when there is
+ * ground under both), then tilted by pitch. */
 void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, float pitch)
 {
     Vec probe;
