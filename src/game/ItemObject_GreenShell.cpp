@@ -293,7 +293,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
         }
         if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
-            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 Item_KnockUp(self, 0.1f);
                 w->StopRollSE();
                 Item_React(self, ITEM_REACT_ITEM_HIT);

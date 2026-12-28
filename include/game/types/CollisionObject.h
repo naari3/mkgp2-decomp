@@ -30,7 +30,7 @@ struct CollisionObject {
     void SetBox(const Vec *pos, const Vec *rot, float hx, float hy, float hz);
     void SetPosAndBounds(const Vec *pos, const Vec *rot, float hx, float hy, float hz);
     void BoxSupport(Vec *ext, Vec *dir, Vec *out, Vec &row);
-    void Support(Vec *dir, Vec *out);
+    void Support(Vec *dir, Vec *out, float margin = 0.0f);
     void GetSupport(Vec *dir, Vec *out);
     float SphereSphere(CollisionObject *b);
     void ClearHit();

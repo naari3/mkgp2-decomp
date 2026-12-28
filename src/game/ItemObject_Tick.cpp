@@ -720,7 +720,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    ItemObject_TickTimers((unsigned int *)w->timers);
+    ItemObject_TickTimers(w->timers);
 }
 
 /* ItemObject_Tick_KartGear (0x800E1E70): the kart bodies and
@@ -1538,7 +1538,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                 if (1.0f < self->sprite.alpha) {
                     self->sprite.alpha = 1.0f;
                 }
-                if (w->blast | (unsigned char)(w->launch == ITEM_LAUNCH_RELEASE)) {
+                if (w->blast | (w->launch == ITEM_LAUNCH_RELEASE)) {
                     if (w->sePlaying == 0) {
                         SoundMgr_PlaySE_Positional(0xBF, self->position, 0);
                         w->sePlaying = 1;

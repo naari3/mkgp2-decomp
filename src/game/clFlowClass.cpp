@@ -119,7 +119,7 @@ clFlowClass::~clFlowClass() {
     delete this->indicator;
     SpriteSystem_ReleaseResources();
     if (g_gameMode == GAMEMODE_VS) {
-        g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode;
+        g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.cc;
     }
 }
 
@@ -361,7 +361,7 @@ int clFlowClass::Update() {
         if (g_currentSceneState == FLOW_CLASS + 1) {
             SetSyncTarget(FLOW_CLASS + 1);
             if (IsSyncReached()) {
-                g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.mode;
+                g_ccClass = (CcClass)SyncSlot_GetRecv()->choice.bytes.cc;
                 this->result = FLOW_CHARA;
             }
             if (this->result != FLOW_CLASS + 1) {

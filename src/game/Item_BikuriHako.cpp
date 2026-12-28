@@ -218,9 +218,9 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub) {
     if (sub->timers[1] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
-    if ((int)self->hitState == ITEMHIT_HIT) {
+    if (self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
-        if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+        if (self->hitSource == ITEMHIT_SRC_ITEM) {
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }

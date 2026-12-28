@@ -152,7 +152,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             }
             break;
         }
-        if ((char)self->sprite.state == SPRITE_ANIM_DONE) {
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
             Item_StartSpriteAnim(self, 2);
         }
         sub->blend += 0.06666667f;
@@ -213,7 +213,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
                 self->mode++;
             case 1:
                 Vec3_Copy(&self->position, &pa);
-                if ((char)self->sprite.state == SPRITE_ANIM_DONE) {
+                if (self->sprite.state == SPRITE_ANIM_DONE) {
                     self->subStep++;
                     self->mode = 0;
                 }
@@ -246,7 +246,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             }
             break;
         }
-        if ((char)self->subStep != HANDOVER_FADE_OUT) {
+        if (self->subStep != HANDOVER_FADE_OUT) {
             sub->blend += 0.1f;
             if (1.0f < sub->blend) {
                 sub->blend = 1.0f;

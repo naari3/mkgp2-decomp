@@ -373,13 +373,13 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         if (sub->timers[1] == 0) {
             ItemTracker_SetTrackPhase(self, 1);
         }
-        if ((int)self->hitState == ITEMHIT_HIT) {
+        if (self->hitState == ITEMHIT_HIT) {
             Item_HitOff(self);
             if (sub->smoke != 0) {
                 sub->smoke->finished = 1;
             }
             sub->smoke = 0;
-            if ((int)self->hitSource == ITEMHIT_SRC_ITEM) {
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 Item_KnockUp(self, 0.2f);
                 Item_React(self, ITEM_REACT_ITEM_HIT);

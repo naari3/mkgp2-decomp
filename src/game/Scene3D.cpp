@@ -279,7 +279,7 @@ void clCamera::UnprojectPoint(float x, float y, float z, float *outX, float *out
     if (this->archive == 0) {
         source = 0;
     } else {
-        source = (MtxPtr)HSD_CObjGetViewingMtxPtr(this->cobj);
+        source = HSD_CObjGetViewingMtxPtr(this->cobj);
     }
     PSMTXCopy(source, matrix);
     vector.x = x;

@@ -211,7 +211,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
         if (context->timers[1] == 0) {
             ItemTracker_SetTrackPhase(item, 1);
         }
-        if ((int)item->hitState == ITEMHIT_HIT) {
+        if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Item_KnockUp(item, 0.2f);
             Item_React(item, ITEM_REACT_ITEM_HIT);
@@ -280,7 +280,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int reactMode)
         }
     }
     Item_EaseScale(item, 3.0f);
-    if ((int)item->mode == ITEM_REACT_FELL) {
+    if (item->mode == ITEM_REACT_FELL) {
         ApplyGravityAndTurn(item, 0.087266445f);
     }
 }

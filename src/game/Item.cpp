@@ -89,6 +89,8 @@ static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver
     return Vec3_HorizontalYawTo(origin, &targetPosition);
 }
 
+/* The kart (not owner) nearest in angle to currentYaw within 45 degrees
+ * and 300 units of scanOrigin, or 0. */
 static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
     KartDriver *bestDriver;
@@ -900,10 +902,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
     JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
 }
 
-/* Item_BendVelocityByGroundProbe (0x800dbd48): a velocity of `speed`
- * along yaw that follows the ground: aimed at the point 20 ahead at the
- * same height over the ground as pos (when there is ground under both),
- * then tilted by pitch. */
+/* Tilts vel by pitch about its own heading (returned in *yaw). */
 static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
 {
     *yaw = Vec3_ToYaw(vel);
@@ -912,6 +911,9 @@ static inline void BendInYawFrame(Vec *vel, float pitch, float *yaw)
     Vec2_RotateY(vel, vel, *yaw);
 }
 
+/* A velocity of `speed` along yaw that follows the ground: aimed at the
+ * point 20 ahead at the same height over the ground as pos (when there is
+ * ground under both), then tilted by pitch. */
 void Item_BendVelocityByGroundProbe(Vec *vel, Vec pos, float yaw, float speed, float pitch)
 {
     Vec probe;
@@ -1088,6 +1090,10 @@ inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
     Vec2_RotateY(&velocity, &velocity, firstHeight);
 }
 
+/* The blast of an item fired from the kart: turns the item along its
+ * direction on the ground, throws six smoke pieces in random directions,
+ * starts the bazooka blast effect where it is (relative to its driver's
+ * kart) and plays sound 0x62 there. */
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)
 {
     float inverseMatrix[4][4];
@@ -1154,27 +1160,36 @@ void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
     }
 }
 
+/* What an item that reaches a kart does to it (HitDriver_Classify). */
+enum HitDriverClass {
+    HITDRV_HIT = 1,      /* the item hits */
+    HITDRV_BLOCKED = 2,  /* unhittable, already hit or shielded: nothing but ITEMFX_HIT_BLOCKED */
+    HITDRV_REFLECT = 3,  /* ITEMFX_HANSYA_SHIELD (the callers below do nothing) */
+    HITDRV_REIKONKA = 5  /* ITEMFX_REIKONKA (the same) */
+};
 static inline int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
     if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
-        return 2;
+        return HITDRV_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_ITEM_HIT)) {
-        return 2;
+        return HITDRV_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_SHIELD)) {
-        return 2;
+        return HITDRV_BLOCKED;
     }
     if (effects->HasFlag(ITEMFX_HANSYA_SHIELD)) {
-        return 3;
+        return HITDRV_REFLECT;
     }
     if (effects->HasFlag(ITEMFX_REIKONKA)) {
-        return 5;
+        return HITDRV_REIKONKA;
     }
-    return 1;
+    return HITDRV_HIT;
 }
 
+/* Hits every kart (but excluded) whose centre, 5 units above its root, is
+ * within the item's radius + 5. */
 void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 {
     int i;
@@ -1203,15 +1218,15 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
                 classification = HitDriver_Classify(driver);
                 switch (classification) {
-                case 1:
+                case HITDRV_HIT:
                     ItemHit_Dispatch(item, 0, &position, driver);
                     break;
-                case 2:
+                case HITDRV_BLOCKED:
                     if (driver->itemBus != 0) {
                         driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                     }
                     break;
-                case 3:
+                case HITDRV_REFLECT:
                     break;
                 default:
                     break;
@@ -1221,6 +1236,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
     }
 }
 
+/* Item_PropagateHitToDriversInRadius without the distance check. */
 extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excluded)
 {
     int i;
@@ -1238,15 +1254,15 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             }
             classification = HitDriver_Classify(driver);
             switch (classification) {
-            case 1:
+            case HITDRV_HIT:
                 ItemHit_Dispatch(item, 0, &item->position, driver);
                 break;
-            case 2:
+            case HITDRV_BLOCKED:
                 if (driver->itemBus != 0) {
                     driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                 }
                 break;
-            case 3:
+            case HITDRV_REFLECT:
                 break;
             default:
                 break;
@@ -1267,6 +1283,9 @@ inline void ItemObject::FadeIn(float rate) {
     if (1.0f < sprite.alpha) sprite.alpha = 1.0f;
 }
 
+/* Places a held item at its driver's hand (joint 12): scaled by scale and
+ * the character's hand scale, raised by height (scaled) plus the
+ * character's hand height, turned by yaw. Mode 1 also fades it in. */
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
     float root[4][4];
@@ -1446,6 +1465,10 @@ float matrix[4][4], float inverse[4][4]) {
     Mtx44_TransformVec3(&this->position, matrix, localPosition);
 }
 
+/* Starts an item thrown from its driver's kart: turned along its
+ * direction, its velocity bent to land distance ahead (plus how far the
+ * hand, joint 12, is in front of origin), its position kept clear of the
+ * kart. */
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
     float inverse[4][4];
@@ -1565,6 +1588,12 @@ Vec *outHitPosition)
     return 0;
 }
 
+/* An item hitting a wall: plays sound and draws the hit dots, puts its
+ * velocity in the wall's plane at the same length
+ * (Vec3_OrthoProjectThenScaleByLen), scales the horizontal part by
+ * horizontalScale, sets the vertical one to verticalVelocity, and turns it
+ * back by what its heading is more than 60 degrees off the normal's
+ * reverse yaw. */
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect)
 {
     float wallYaw;
@@ -1592,6 +1621,10 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
     }
 }
 
+/* Bends the item's velocity to follow the ground: aims it, at the same
+ * speed, at the point *height above the ground under its next position,
+ * with *height easing towards targetHeight by heightStep a frame. 0 (the
+ * velocity unchanged) in a warp zone or with no ground ahead. */
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height)
 {
     Vec nextPosition;
@@ -1634,6 +1667,10 @@ int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObjec
     return 0;
 }
 
+/* Stops a falling item clearance (times its scale) above the ground: when
+ * this frame's fall would take it lower it is put there and *landed is 1.
+ * 1 over ground (with its height in *outGroundY), 0 in a warp zone or with
+ * no ground under it. */
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY)
 {
     float groundY;
@@ -1753,7 +1790,11 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dY
     return 0;
 }
 
-int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchStep, ItemObject *item, float *progress)
+/* Pulls the item into joint 13 of the kart common.target, *progress
+ * rising by 0.02 a frame: it moves that part of the way, shrinks from
+ * tetherScale and spins by spinX / spinY. At the end the kart is given the
+ * item (its hit alias) and the result is 1, as it is with no item. */
+int Item_AdvanceTetherToJoint13(float tetherScale, float spinX, float spinY, ItemObject *item, float *progress)
 {
     Vec jointPosition;
     if (item == 0) {
@@ -1774,8 +1815,8 @@ int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchSte
     Vec3_Subtract_DestFirst(&item->velocity, &jointPosition, &item->position);
     Vec3_Scale(*progress, &item->velocity, &item->velocity);
     item->scale = tetherScale * (1.0f - *progress);
-    item->rotation.x = Angle_Wrap(item->rotation.x + yawStep);
-    item->rotation.y = Angle_Wrap(item->rotation.y + pitchStep);
+    item->rotation.x = Angle_Wrap(item->rotation.x + spinX);
+    item->rotation.y = Angle_Wrap(item->rotation.y + spinY);
     return 0;
 }
 
@@ -1857,6 +1898,9 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
     Vec3_Add_DestFirst(pos, pos, &step);
 }
 
+/* The point 15 units (Wario x1.1, Bowser and DK x1.2) from the driver's
+ * kart towards target on the ground plane, at target's height; straight
+ * along world z when target is right above or below. */
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;

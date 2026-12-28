@@ -113,7 +113,7 @@ void clMnCardRenew::Select() {
             UiSE_Decide2();
             clMnSetting_Destroy();
             g_cardRenewSaving = 0;
-            if ((int)g_playerData.cardState == CARDVER_CURRENT) {
+            if (g_playerData.cardState == CARDVER_CURRENT) {
                 PlayerData_ResetForFlow();
                 this->state = this->mode == 1 ? STATE_EJECT : STATE_FINISH;
             } else {
@@ -142,7 +142,7 @@ void clMnCardRenew::Select() {
             this->subState = SUB_EJECT_START;
         } else {
             UiSE_Decide2();
-            if ((int)g_playerData.cardState == CARDVER_CURRENT) {
+            if (g_playerData.cardState == CARDVER_CURRENT) {
                 this->state = this->mode == 1 ? STATE_EJECT : STATE_FINISH;
                 this->subState = SUB_EJECT_START;
             } else {
@@ -161,7 +161,7 @@ void clMnCardRenew::Select() {
  * screen goes back to resumeState with the cursor on YES. ChooseNo is the
  * same for NO. */
 void clMnCardRenew::ChooseYes() {
-    ChoicePanel_Choose(this->choice, 0, 0);
+    this->choice->Choose(0, 0);
     this->fader->Step();
     if (this->fader->Done()) {
         this->cursor = 0;
@@ -171,7 +171,7 @@ void clMnCardRenew::ChooseYes() {
 }
 
 void clMnCardRenew::ChooseNo() {
-    ChoicePanel_Choose(this->choice, 1, 0);
+    this->choice->Choose(1, 0);
     this->fader->Step();
     if (this->fader->Done()) {
         this->cursor = 1;
@@ -187,7 +187,7 @@ void clMnCardRenew::Eject() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     switch (this->subState) {
     case SUB_EJECT_START:
-        if ((unsigned char)(this->text->state == FlowPanel::STATE_CLOSED) == 1) {
+        if (this->text->IsClosed() == 1) {
             this->text->autoClose = 0;
             this->subState = SUB_EJECTING;
             this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);
@@ -211,7 +211,7 @@ void clMnCardRenew::Eject() {
             case CARDACT_ERROR_LINK:
             case CARDACT_ERROR_DEVICE:
                 this->text->Close();
-                ChoicePanel_Close(this->choice);
+                this->choice->Close();
                 this->state = STATE_DONE;
                 break;
             }
@@ -268,13 +268,13 @@ void clMnCardRenew::Create() {
             case CARDACT_ERROR_DEVICE:
                 this->text->Close();
                 if (this->choice) {
-                    ChoicePanel_Close(this->choice);
+                    this->choice->Close();
                 }
                 this->state = STATE_DONE;
                 break;
             }
         } else if (card_rw_get_substate() == CARDCMD_EJECT_START && this->mode == 1) {
-            if ((unsigned char)(this->text->state == FlowPanel::STATE_CLOSED) == 1) {
+            if (this->text->IsClosed() == 1) {
                 this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             }
         } else if (card_rw_get_substate() == CARDCMD_EJECT) {
@@ -450,7 +450,7 @@ void clMnCardRenew::Update() {
     case STATE_FINISH:
         DebugPrintf("%s SCN_FINISH\n", "MnCardRenew.cpp");
         if (this->choice) {
-            ChoicePanel_Close(this->choice);
+            this->choice->Close();
         }
         this->state = STATE_CLOSE;
         break;
@@ -480,9 +480,9 @@ void clMnCardRenew::Update() {
     }
     if (this->choice) {
         if (this->state == STATE_MAIN) {
-            ChoicePanel_Update(this->choice, in->dir, pressed);
+            this->choice->Update(in->dir, pressed);
         } else {
-            ChoicePanel_Update(this->choice, 0, 0);
+            this->choice->Update(0, 0);
         }
     }
     this->mark->Tick();
@@ -491,7 +491,7 @@ void clMnCardRenew::Update() {
 void clMnCardRenew::Draw() {
     this->list->Draw();
     if (this->choice) {
-        ChoicePanel_Draw(this->choice);
+        this->choice->Draw();
     }
     if (this->text) {
         this->text->Draw();

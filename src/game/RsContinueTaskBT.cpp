@@ -194,8 +194,8 @@ void clRsContinueTaskBT::Select() {
                 g_pcbCreditChanged = 1;
             }
             if (coins == CreditMgr_GetCoinsPerCredit(-1) - 1) {
-                ChoicePanel_Update(detail, 0, 0);
-                ChoicePanel_Choose(detail, 0, 0);
+                detail->Update(0, 0);
+                detail->Choose(0, 0);
                 CreditMgr_TryConfirmPlay(1);
                 goto confirmed_;
             }
@@ -224,7 +224,7 @@ void clRsContinueTaskBT::Select() {
                 counter->Show();
                 state = STATE_COIN_COUNT;
                 if (!active) {
-                    ChoicePanel_Choose(detail, 0, 0);
+                    detail->Choose(0, 0);
                 }
             }
         } else {
@@ -246,9 +246,9 @@ void clRsContinueTaskBT::Select() {
         g_continueChosen = 0;
         SetLocalPcbRole(0);
         SetSyncTarget(SYNC_PLAY_END);
-        ChoicePanel_Choose(detail, 1, 0);
-        ChoicePanel_Update(detail, 0, 0);
-        ChoicePanel_Close(detail);
+        detail->Choose(1, 0);
+        detail->Update(0, 0);
+        detail->Close();
         state = STATE_CLOSE;
         {
             clRankLog *log = teSingleton<clRankLog>::GetInstance();
@@ -262,7 +262,7 @@ void clRsContinueTaskBT::Select() {
 
 confirmed_:
     cursor = 0;
-    ChoicePanel_Choose(detail, 0, 1);
+    detail->Choose(0, 1);
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
     {
         CourseBanner *p = panel.get();
@@ -277,7 +277,7 @@ confirmed_:
 }
 
 void clRsContinueTaskBT::Cancel() {
-    ChoicePanel_Choose(detail, 0, 0);
+    detail->Choose(0, 0);
     fader->Step();
     if (fader->Done()) {
         cursor = 0;
@@ -286,8 +286,8 @@ void clRsContinueTaskBT::Cancel() {
 }
 
 void clRsContinueTaskBT::Confirm() {
-    ChoicePanel_Choose(detail, 1, 0);
-    ChoicePanel_Close(detail);
+    detail->Choose(1, 0);
+    detail->Close();
     SetLocalPcbRole(0);
     fader->Step();
     if (fader->Done()) {
@@ -377,7 +377,7 @@ void clRsContinueTaskBT::Update() {
         }
         break;
     case STATE_CLOSE:
-        ChoicePanel_Close(detail);
+        detail->Close();
         prompt->FadeOut();
         TimerDisp_GetOrCreate()->Reset();
         ItemDisplay_GetOrCreate()->Hide();
@@ -399,9 +399,9 @@ void clRsContinueTaskBT::Update() {
     prompt->Tick();
     if (detail) {
         if (state == STATE_COIN_COUNT) {
-            ChoicePanel_Update(detail, 0, 0);
+            detail->Update(0, 0);
         } else {
-            ChoicePanel_Update(detail, in->dir, 0);
+            detail->Update(in->dir, 0);
         }
     }
     counter->Update();
@@ -413,7 +413,7 @@ void clRsContinueTaskBT::Draw() {
     list->Draw();
     prompt->Draw();
     if (detail) {
-        ChoicePanel_Draw(detail);
+        detail->Draw();
     }
     if (counter) {
         counter->Draw();

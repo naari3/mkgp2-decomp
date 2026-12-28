@@ -65,15 +65,23 @@ extern "C" const char g_emptyLabel[];
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }
 
-/* Runs flow table `table` from row start (-4: the debug sequence menu
- * first), counts its rows and clears the frame-time statistics. */
+/* What a scene's Update returns besides the flow entry to go to. */
+enum FlowJump {
+    FLOWJUMP_NEXT = -1, /* the next entry with a scene */
+    FLOWJUMP_STAY = -2,
+    FLOWJUMP_END = -3,  /* end the application */
+    FLOWJUMP_MENU = -4  /* the debug sequence menu */
+};
+
+/* Runs flow table `table` from row start (FLOWJUMP_MENU: the debug
+ * sequence menu first), counts its rows and clears the frame-time statistics. */
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     entries = table;
     currentIndex = start;
     DebugPrintf(s_applicationLabel);
     HeapStats_DumpForTag(g_emptyLabel, 0);
     menu = new clMenu((MenuEntry *)entries);
-    if (start == -4) {
+    if (start == FLOWJUMP_MENU) {
         current = menu;
     } else {
         current = entries[currentIndex].create();
@@ -105,7 +113,7 @@ extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int sta
 }
 
 /* The game's main loop. Each frame draws and then updates the current
- * scene (Scene_Update returns -2 to stay, -3 to end the application, else
+ * scene (Scene_Update returns enum FlowJump or
  * the flow entry to go to), runs the PCB link and the per-frame state, and
  * with the debug display option on lets player 0 page through the debug
  * overlays. It leaves for test mode on the service button; on a link or
@@ -132,8 +140,8 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 ScopedTimer update(METRIC_NOWJOB);
                 int next = Scene_Update(self->current);
                 if (!self) DebugPrintf("run after 0\n");
-                if (next != -2) {
-                    if (next == -3) {
+                if (next != FLOWJUMP_STAY) {
+                    if (next == FLOWJUMP_END) {
                         DebugPrintf("end of application\n");
                         break;
                     }
@@ -341,9 +349,12 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     }
 }
 
+/* Leaves the current scene (freeing its sprites and cleanup list) and
+ * starts flow entry index, the next entry with a scene, or the debug menu
+ * (enum FlowJump), printing the heap use around its construction. */
 extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 {
-    if (self->currentIndex != -4) {
+    if (self->currentIndex != FLOWJUMP_MENU) {
         if (self->current) {
             delete self->current;
         }
@@ -354,12 +365,12 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
     SceneFlow_InitCleanupList();
     ++self->cleanupTag;
     SceneFlow_SetCleanupTag(self->cleanupTag);
-    if (index == -4) {
+    if (index == FLOWJUMP_MENU) {
         DebugPrintf("return main menu\n");
-        self->currentIndex = -4;
+        self->currentIndex = FLOWJUMP_MENU;
         self->current = self->menu;
     } else {
-        if (index == -1) {
+        if (index == FLOWJUMP_NEXT) {
             int next = self->currentIndex + 1;
             int count = self->count;
             const FlowEntry *entries = self->entries;

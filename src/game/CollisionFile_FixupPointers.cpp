@@ -24,7 +24,7 @@ static inline CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
         return (CollisionFileCell *)(size_t)file->cellsAddress;
     }
     /* Recover the table offset before adding the full host pointer. */
-    return (CollisionFileCell *)((unsigned char *)file + (file->cellsAddress - (unsigned int)(size_t)file));
+    return (CollisionFileCell *)(file + (file->cellsAddress - (unsigned int)(size_t)file));
 }
 
 /* Adds the file's address to the cell table offset and to each cell's

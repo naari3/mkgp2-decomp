@@ -208,6 +208,15 @@ static void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 
+/* The boot sequence before the main loop: the AM libraries, memory, HSD and
+ * video, then waits for the system to start, loads the backup and play
+ * statistics, sets up input, the steering board (calibration, power, the
+ * cabinet number on its outputs) and sound. When the boot was a wake into
+ * test mode it stops there with *serviceMode = 1.
+ * Otherwise it runs the device checks (steering, card reader, camera;
+ * skipped when the JVS base status says so), waits for the network, finds
+ * the other cabinets (BootPCBCheck) and shows the boot notice unless the
+ * debug display is on. */
 extern "C" void BootDispatcher(unsigned char *serviceMode)
 {
     g_dvdLoadCallback=BootStateStruct_RefreshIfDue;
@@ -284,7 +293,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     ClSound_InitSoundSystem();
     clSound_setSystemVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
     ClSound_SetGameVolume((unsigned char)((g_backupData.sound.volume<<7)/15));
-    clSound_setAttractVolume((unsigned char)((g_backupData.sound.effectsVolume<<7)/15));
+    clSound_setAttractVolume((unsigned char)((g_backupData.sound.attractVolume<<7)/15));
     ClStream_SetBus0Volume(g_backupData.sound.soundMode);
     ClStream_SetBus1Volume(g_backupData.sound.soundOption);
     Sci2Card_Singleton_GetOrCreate(0);
@@ -299,7 +308,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
     TextRenderer_GetInstance();
     int effect=g_backupData.options.cabinet-1;
-    StrPcb_GetInstance()->BeginEffect(effect);
+    StrPcb_GetInstance()->BeginCabinetIdOutput(effect);
     StrPcb_GetInstance()->DrainInputBuffer();
     if (service==1) {
         *serviceMode=1;
@@ -376,6 +385,9 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     }
 }
 
+/* Shuts every system down and reboots with 1 in the boot region (the last
+ * 256 bytes of the arena), which BootDispatcher reads back as a wake into
+ * test mode. */
 extern "C" void Game_Shutdown(void)
 {
     GXDrawDone();
@@ -408,6 +420,8 @@ extern "C" void Frame_Begin(void)
     HSD_StartRender(0);
 }
 
+/* Ends the frame's 3D drawing, runs the end-of-frame hook and, when
+ * enabled, copies the 640 x 480 frame into g_backupBufferTexture (RGB565). */
 extern "C" void Frame_PostDraw_BackupBuffer(void)
 {
     HSD_EndRender();

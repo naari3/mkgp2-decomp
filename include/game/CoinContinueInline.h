@@ -44,14 +44,14 @@ inline CoinContinue::CoinContinue()
 inline void CoinContinue::Select() {
     int dir = GetInput()->dir;
     clMenuInput *in = GetInput();
-    ChoicePanel_Update(detail.get(), dir, in->held == 1);
+    detail.get()->Update(dir, in->held == 1);
     timer -= 0.016666668f;
     if (timer < 0.0f) {
         timer = 0.0f;
     }
     if (timer <= 0.0f) {
-        ChoicePanel_Choose(detail.get(), 1, 0);
-        ChoicePanel_Close(detail.get());
+        detail.get()->Choose(1, 0);
+        detail.get()->Close();
         state = 2;
     }
     if (detail->Choice() == 1) {
@@ -91,7 +91,7 @@ inline void CoinContinue::Update() {
     }
     GetFader()->SetTime(timer);
     if (state != 1) {
-        ChoicePanel_Update(detail.get(), 0, 0);
+        detail.get()->Update(0, 0);
     }
     prompt->Tick();
     for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
@@ -103,7 +103,7 @@ inline void CoinContinue::Draw() {
         (*it)->Render();
     }
     prompt->Draw();
-    ChoicePanel_Draw(detail.get());
+    detail.get()->Draw();
 }
 inline CoinContinue::~CoinContinue() {
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);

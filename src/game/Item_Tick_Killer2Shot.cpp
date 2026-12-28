@@ -191,7 +191,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[1] == 0 && self->hitState == ITEMHIT_OFF) {
         self->hitState = ITEMHIT_ACTIVE;
     }
-    if ((int)self->hitState == ITEMHIT_HIT) {
+    if (self->hitState == ITEMHIT_HIT) {
         Item_HitOffAndStop(self);
         Item_React(self, ITEM_REACT_ITEM_HIT);
         return;

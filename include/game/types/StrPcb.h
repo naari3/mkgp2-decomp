@@ -50,7 +50,7 @@ public:
     u8 pad_19[7];
     int linkState;             /* 0 board ready (C01 / E00: the gain ramps), 1 after C06 (position held),
                                 * 3 ForceRun or gain ramped down to 0, 4 error: nothing more is sent */
-    u8 status;                 /* the JVS output byte (StateTick): 0x80 run, enum StrPcbLamp */
+    u8 status;                 /* the JVS output byte (StateTick): 0x80 run, enum StrPcbLamp, 0x70 cabinet number */
     u8 statusSent;
     u8 commError;              /* the JVS output failed or counted 10 errors */
     u8 positionAck;            /* an H response came since the last output; else position falls back */
@@ -75,10 +75,10 @@ public:
     u8 pad_5B;
     u8 stickyError;            /* an error was seen; GetErrorCodeString gives errorCode or "E20" */
     u8 pad_5D[3];
-    int effectState;
-    float effectTimer;
+    int cabinetIdState;        /* BeginCabinetIdOutput: 1 start, 2 wait 20 s, 3 bits on, wait 20 s, 4 done */
+    float cabinetIdTimer;
     StrPcbBuffer buffer;
-    u8 effectId;
+    u8 cabinetIdBits;
 
     StrPcb(int target);
     ~StrPcb();
@@ -108,10 +108,10 @@ public:
     void SetPositionOffset(int value);
     int GetReceivedPosData();
     void SetPositionTarget(short target);
-    u8 IsInErrorState();
+    u8 IsCabinetIdOutputDone();
     float GetIntensityScale();
     void SetIntensityMode(int mode);
-    void BeginEffect(int effect);
+    void BeginCabinetIdOutput(int cabinet);
     void DrainInputBuffer();
     /* inline, defined with their users in StrPcbDevice.cpp and its headers */
     void ClearTransient();

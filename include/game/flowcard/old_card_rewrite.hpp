@@ -88,14 +88,14 @@ inline OldCardRewrite::OldCardRewrite(unsigned char items)
 inline void OldCardRewrite::TickPanelOpen() {
     if (this->panel->IsOpen() == 1) {
         if (Sci2Card_IsDispenserEmpty() == 1 && Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-            ChoicePanel_Choose(this->panel.p, 1, 0);
+            this->panel.p->Choose(1, 0);
             this->msg->autoClose = 1;
             this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
             this->state = OldCardRewrite::STATE_NOTICE;
             this->timeLeft = -1.0f;
             this->ok = 0;
         } else if (CardRwOff_Get()) {
-            ChoicePanel_Choose(this->panel.p, 1, 0);
+            this->panel.p->Choose(1, 0);
             this->msg->autoClose = 1;
             this->msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
             this->state = OldCardRewrite::STATE_NOTICE;
@@ -115,17 +115,17 @@ inline void OldCardRewrite::TickChoice() {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (this->credit->done == 1) {
-        ChoicePanel_Update(this->panel.p, dir, press);
+        this->panel.p->Update(dir, press);
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = -1.0f;
         }
     } else {
-        ChoicePanel_Update(this->panel.p, 0, 0);
+        this->panel.p->Update(0, 0);
     }
     if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
         PlayerData_ResetForFlow();
-        ChoicePanel_Choose(this->panel.p, 1, 1);
+        this->panel.p->Choose(1, 1);
         this->state = OldCardRewrite::STATE_EJECT;
         card_eject_init();
         this->msg.p->SetLayout(FLOWMSG_TAKE_CARD);
@@ -152,7 +152,7 @@ inline void OldCardRewrite::TickAccepted() {
 }
 
 inline void OldCardRewrite::Finish() {
-    ChoicePanel_Close(this->panel.p);
+    this->panel.p->Close();
     this->msg.p->Close();
     if (this->withItems == 0) {
         FlowGuide_Close();
@@ -232,7 +232,7 @@ inline void OldCardRewrite::Update() {
         break;
     }
     if (this->state != OldCardRewrite::STATE_CHOICE) {
-        ChoicePanel_Update(this->panel.p, 0, 0);
+        this->panel.p->Update(0, 0);
     }
     this->msg.p->Update(GetInput()->held == 1);
     this->credit.p->Update();
@@ -269,7 +269,7 @@ inline void OldCardRewrite::Draw() {
     if (this->state == OldCardRewrite::STATE_ERROR) {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
-        ChoicePanel_Draw(this->panel.p);
+        this->panel.p->Draw();
         this->msg.p->Draw();
         this->credit.p->Draw();
         for (std::vector<FadeObj *>::iterator it = this->nodes.begin(); it != this->nodes.end(); it++) {

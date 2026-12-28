@@ -37,8 +37,8 @@ inline void NewCardBuy::ShowNoNewCards() {
     this->timeLeft = -1.0f;
     this->msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
     this->msg->autoClose = 1;
-    ChoicePanel_Choose(this->panel.p, 1, 0);
-    ChoicePanel_Close(this->panel.p);
+    this->panel.p->Choose(1, 0);
+    this->panel.p->Close();
 }
 
 inline void NewCardBuy::TickPanelOpen() {
@@ -59,7 +59,7 @@ inline void NewCardBuy::TickChoice() {
     GetInputManager()->GetPlayer(0);
     bool press = in->Decided();
     InputStep dir = in->dir;
-    ChoicePanel_Update(this->panel.p, dir, press);
+    this->panel.p->Update(dir, press);
     if (press == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
@@ -98,7 +98,7 @@ inline void NewCardBuy::TickChoice() {
     }
     FlowTimer_Set(this->timeLeft);
     if (this->timeLeft <= 0.0f) {
-        ChoicePanel_Choose(this->panel.p, 1, 1);
+        this->panel.p->Choose(1, 1);
         Finish();
     }
 }
@@ -131,7 +131,7 @@ inline void NewCardBuy::TickCardSave() {
 
 inline void NewCardBuy::Finish() {
     this->state = NewCardBuy::STATE_CLOSE;
-    ChoicePanel_Close(this->panel.p);
+    this->panel.p->Close();
     if (this->msg->state != 0) {
         this->msg.p->Close();
     }
@@ -179,7 +179,7 @@ inline void NewCardBuy::Update() {
         break;
     }
     if (this->state != NewCardBuy::STATE_CHOICE) {
-        ChoicePanel_Update(this->panel.p, 0, 0);
+        this->panel.p->Update(0, 0);
     }
     this->msg.p->Update(0);
     this->credit.p->Update();
@@ -194,7 +194,7 @@ inline void NewCardBuy::Draw() {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
         if (this->state != NewCardBuy::STATE_NOTICE) {
-            ChoicePanel_Draw(this->panel.p);
+            this->panel.p->Draw();
         }
         this->msg.p->Draw();
         this->credit.p->Draw();

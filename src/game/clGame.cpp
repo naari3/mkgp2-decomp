@@ -4426,7 +4426,7 @@ extern "C" clGame *clGame_GetOrCreate(void)
     if (instance == 0) {
         new clGame;
     }
-    return (clGame *)teSingleton<clGame>::GetInstance();
+    return teSingleton<clGame>::GetInstance();
 }
 
 extern "C" {
@@ -4635,7 +4635,6 @@ void PlayerData_ApplyItemUnlockById(int id)
 
 
 }
-#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
  *
@@ -4708,11 +4707,14 @@ static inline void SetDefaultCourseParams(void)
     }
 }
 
+/* Sets the course of the next race (cup, short or long round, variant,
+ * reverse) and clears the race slots; the first time also the rank tables.
+ * 0 for a cup or round length out of range. */
 int SetCourseParams(int cup, int longRound, int variant, int reverse)
 {
     int i;
 
-    if (cup < 0 || cup >= 17) {
+    if (cup < 0 || cup >= CUP_COUNT) {
         return 0;
     }
     if (longRound < 0 || longRound >= 2) {
@@ -4748,7 +4750,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 
 }
 
-#undef g_raceSlotCounters
 extern "C" {
 
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
@@ -5894,11 +5895,10 @@ static const NameCharacterSets sCharacterSets[10] = {
 };
 
 
-#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
-int SetCourseParams_data_806CF10C = -1;
+int SetCourseParams_data_806CF10C = -1; /* only written (0 by SetCourseParams and the cold init) */
 int g_itemChoiceMode = ITEMCHOICE_THREE;
 int g_currentSceneState = 2;
 int g_kartVariant = -1;
@@ -6049,6 +6049,8 @@ int IsTimerModeEnabled(void)
     return g_timerModeEnabled;
 }
 
+/* Empties the race kart slots: no driver or character, the default items
+ * (star, coins L and M) and counters 0. */
 void RaceSlot_ResetAll(void)
 {
     int i;
@@ -6062,13 +6064,13 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].driver = 0;
 #ifdef __MWERKS__
-        g_raceSlotCounters[i] = 0;
+        ((int *)g_raceSlotCounters)[i] = 0;
 #else
         {
             /* Only four counters exist: this eight-word clear runs on into
              * the first four words of the rank table that follows them. */
             unsigned char *counter = i < 4
-                ? (unsigned char *)g_raceSlotCounters + 4 * i
+                ? g_raceSlotCounters + 4 * i
                 : (unsigned char *)g_rankSlots + 4 * (i - 4);
             for (int byte = 0; byte < 4; ++byte) {
                 counter[byte] = 0;
@@ -6322,6 +6324,8 @@ struct SpawnRow *GetCourseItemBoxes(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].itemBoxes[g_courseVariantIdx];
 }
 
+/* The coin layout of this course and round (g_courseCoinTables); the time
+ * trial has its own for 150cc. 0 for the test course. */
 SpawnRow *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;
@@ -6408,6 +6412,9 @@ RaceContextArray *GetRaceContextPtr(void)
     return &g_raceContexts;
 }
 
+/* Puts a result into the five best times of this round length, in time
+ * order (an empty entry has time 0). Its place 0..4, or -1 when it is
+ * slower than all five. */
 int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
 {
     int round = g_longRoundFlag;
@@ -6471,7 +6478,6 @@ void *GetDisplayContext(int i)
     return g_displayContextBanks + (i << 15);
 }
 
-#undef g_raceSlotCounters
 
 #include "libc/stdlib.h"
 

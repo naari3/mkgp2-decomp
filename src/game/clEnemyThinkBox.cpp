@@ -376,9 +376,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
             p->distanceSquared *= p->distanceSquared;
             p->distanceSquared *= 3.0f;
             Vec pos;
-            pos.x = x;
-            pos.y = y;
-            pos.z = z;
+            SetVec(&pos, x, y, z);
             for (int j = 0; j < 8; ++j) {
                 AIPairRecord *other = &g_aiPairRecords[j];
                 if (p != other && other->driver) {
@@ -928,9 +926,7 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
         record->distanceSquared = 1000000.0f;
         record->distanceSquared *= record->distanceSquared;
         record->distanceSquared *= 3.0f;
-        from.x = x;
-        from.y = y;
-        from.z = z;
+        SetVec(&from, x, y, z);
         for (i = 0, other = base; i < 8; ++i, ++other) {
             if (record != other && other->driver) {
                 float (*n)[4] = other->driver->GetKartRootMtx();
@@ -1003,6 +999,10 @@ void clEnemyThinkBoxVSsvr::Update() {
     AIPairRecord *base;
     AIPairRecord *record;
     int i;
+    /* fakematch (cast): the frame limit borrows base's register. natural: `int
+     * maxFrames = g_aiStartPhaseFrames;` as in the GP box's Update, 5 lines
+     * off, base and record change registers. 12-28: all orders of the four
+     * locals. */
     base = (AIPairRecord *)g_aiStartPhaseFrames;
     ++this->frame;
     if ((int)base < this->frame) this->frame = (int)base;
@@ -1204,14 +1204,12 @@ static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, con
     AIPairRecord *other;
     int j;
     float (*m)[4];
-    j = 0;
     record->nearestKart = -1;
-    record->nearestDriver = (KartDriver *)j;
+    record->nearestDriver = 0;
     record->distanceSquared = 1000000.0f;
     record->distanceSquared *= record->distanceSquared;
     record->distanceSquared *= 3.0f;
-    other = base;
-    for (; j < 8; ++j, ++other) {
+    for (j = 0, other = base; j < 8; ++j, ++other) {
         if (record != other && other->driver) {
             float d;
             float px, py, pz;
@@ -1239,6 +1237,9 @@ void clEnemyThinkBoxVScli::Update() {
     int i;
     AIVec p;
     AIVec pos;
+    /* fakematch (cast): as in clEnemyThinkBoxVSsvr::Update. natural: 4 lines
+     * off, base and the loop's record change registers. 12-28: 600 forms of
+     * the locals, the loop and the position. */
     base = (AIPairRecord *)g_aiStartPhaseFrames;
     this->frame++;
     if ((int)base < this->frame) this->frame = (int)base;
@@ -1251,9 +1252,7 @@ void clEnemyThinkBoxVScli::Update() {
             float y = m[1][3];
             float z = m[2][3];
             record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
-            pos.x = x;
-            pos.y = y;
-            pos.z = z;
+            SetVec(&pos, x, y, z);
             FindNearestKart(record, base, &pos, &p);
         }
     }

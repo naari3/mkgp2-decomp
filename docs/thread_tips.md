@@ -15275,6 +15275,17 @@ Left: KartDriver::BlendRoots (4 lines), G2DSprite::SetCenter through SetPos
 (10), NokoNoko::SpawnHitEffect in TryHit (58), Mtx44_Translate through
 Matrix4_PreMultiplyTranslation (144).
 
+- **Spill slots tell how deep an inline call was.** The volatile `y` of sqrtf
+  gets a stack slot per expansion, and the slots are handed out by the depth of
+  the inline call, deepest first, then in the order of the code. Where only
+  those slots change places, one of the calls goes through one more function.
+  In clObjCollChecker the tests call `Sqrt(float)` (the C++ library's sqrt for
+  a float, which calls sqrtf) and Col_Normalize calls sqrtf itself; until 12-28
+  the root was written out by hand in Col_Normalize for the same effect.
+- **An inline over the size limit stays a call** (COL_RESOLVE as a member:
+  GetSupport inside makes it too big), so such a macro is code the original
+  wrote twice, or a macro of its own.
+
 Tried with these and left (best line count): KartFx_ShieldTick with null tests
 (614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
 clMnCardT0::Start's const locals (13, 23), clEnemyRunInterface `previous.x` as a

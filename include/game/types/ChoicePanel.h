@@ -64,6 +64,22 @@ struct ChoicePanel {
     /* Move both buttons, their labels and the cursor
      * (game/ChoicePanelInline.h). */
     void SetRect(float x0, float y0, float x1, float y1);
+
+    /* One frame: step moves the cursor (-1 / 1), confirm is the button. */
+    void Update(int step, bool confirm);
+    void Draw();
+    /* Select a button and refresh; 0 while the panel is still opening. */
+    int Choose(int button, bool unused);
+    /* Confirm the selected button from outside. */
+    void Close();
+
+    void StartConfirm();   /* state 2: play the press */
+    void TickConfirm();    /* state 3: the other button leaves */
+    void TickHide();       /* state 4: the chosen one leaves once both stand */
+    void UpdateCredits();  /* the coins still needed, or the real question */
+    void RefreshLayout();  /* positions, sizes and colours by the selection */
+    void PlaceTexts();     /* the labels follow their joints in the buttons */
+    int CountIdle();       /* how many of the button sprites stand still */
 };
 
 #endif /* GAME_TYPES_CHOICEPANEL_H */

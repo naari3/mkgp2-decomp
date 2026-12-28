@@ -338,6 +338,7 @@ void PlayStats_IncVsPlay() {
     }
 }
 
+/* Counts a time trial play of this course and round (short, long, reverse). */
 extern "C" void PlayStats_IncTaPlay() {
     int course;
 
@@ -364,6 +365,9 @@ extern "C" void PlayStats_IncTaPlay() {
     }
 }
 
+/* Counts, for this course and round, a 150cc time trial without the ghost
+ * that beat the course record (clGameTimeAttack; the bookkeeping shows it
+ * as STAFF GHOST PLAY NUMBER). */
 extern "C" void PlayStats_IncTaBestRecord() {
     int course;
 
@@ -478,7 +482,7 @@ void PlayStats_CountCardPlay(unsigned char catchUp) {
     int n;
     int i;
 
-    if ((int)g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
+    if (g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
         g_playStatsPlayKind = PLAYKIND_NO_CARD;
         return;
     }

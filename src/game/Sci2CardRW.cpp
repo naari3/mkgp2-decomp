@@ -517,7 +517,7 @@ int Sci2Card_GetCommandRunning(void)
     if (card->IsIdleOrExhausted() == 1) {
         return 0;
     }
-    return -(unsigned char)(card->GetResponseStatus(&status1, &status2, &status3) == 0) + 2;
+    return card->GetResponseStatus(&status1, &status2, &status3) == 0 ? 1 : 2;
 }
 
 unsigned char Sci2Card_IsCardInReader(void)

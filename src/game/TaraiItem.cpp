@@ -43,6 +43,9 @@ static void TaraiItem_OrbitBack(ItemObject *item, ItemWorkCommon *state);
 void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state);
 void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state);
 
+/* The tub's end: it falls and tips over (unless it timed out, then it
+ * stays put), following the ground's height, its scale easing to 3,
+ * and after 10 frames fades out. */
 static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
@@ -77,6 +80,9 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
     Item_EaseScale(item, 3.0f);
 }
 
+/* The tub's (and gold tub's) frame: TickActive while it is active; on a
+ * kart it drops onto it, pushed it orbits back, anything else makes it
+ * fall and fade. */
 void TaraiItem_Dispatch(ItemObject *item)
 {
     ItemWorkCommon *state = &item->common;

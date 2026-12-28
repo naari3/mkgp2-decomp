@@ -342,11 +342,11 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
-        if ((int)item->mode != ITEM_REACT_TIMEOUT)
+        if (item->mode != ITEM_REACT_TIMEOUT)
             context->timers[0] = 10;
         else
             context->timers[0] = 0;
-        if ((int)item->mode == ITEM_REACT_LANDED)
+        if (item->mode == ITEM_REACT_LANDED)
             item->velocity.y = 0.0f;
         if (context->target) {
             Mtx44_GetTranslation_RowMajor(&initialKartPosition, context->target->GetKartRootMtx());
@@ -367,7 +367,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         }
     }
     if (!context->target) {
-        if ((int)item->mode != ITEM_REACT_LANDED)
+        if (item->mode != ITEM_REACT_LANDED)
             item->velocity.y += -0.1f;
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0) != 0) {
             item->position.y += height - context->u14.groundY;
@@ -464,6 +464,8 @@ static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
     Item_OrbitHitter(item, &context->anchor, &context->timers[0], 2.0f, 0.26179934f, 0.26179934f);
 }
 
+/* The pie's end: it tips onto its side and turns towards u14.angle more
+ * and more slowly, its scale easing to 2, and fades after 10 frames. */
 static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
@@ -487,6 +489,9 @@ static void PieItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     Item_EaseScale(item, 2.0f);
 }
 
+/* One splash particle of the pie at its position: kind 0 thrown up in a
+ * random direction, 1 still (work.target: the item that hit the pie), 2
+ * thrown back from `angle` and then turned with the pie. */
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
 {
     Vec velocity;

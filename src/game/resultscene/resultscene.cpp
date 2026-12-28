@@ -265,7 +265,7 @@ void clAccoladeTask::Update() {
         }
         break;
     case STAGE_SHOW:
-        if (timer >= 60.0f || (unsigned char)pressed == 1) {
+        if (timer >= 60.0f || pressed == 1) {
             timer = 0.0f;
             stage = STAGE_FADE_OUT;
         }

@@ -457,7 +457,7 @@ int Backup_LoadFromMemoryOrInit(void)
 
     g_backupData.sound.b2B = 0x60;
     g_backupData.sound.volume = 0x0C;
-    g_backupData.sound.effectsVolume = 0x08;
+    g_backupData.sound.attractVolume = 0x08;
     g_backupData.sound.soundMode = 0x78;
     g_backupData.sound.seGain = 0x55;
     g_backupData.sound.soundOption = 0x3F;

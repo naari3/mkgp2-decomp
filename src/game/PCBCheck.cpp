@@ -187,6 +187,9 @@ inline void PcbLinkSlot::InitSlot(int i) {
     ClearSlotData(i);
 }
 
+/* Starts the link once: this cabinet's id is its cabinet number, a listener
+ * and a send and receive connection for each other cabinet, fresh link
+ * slots, entry timers and sync table. 0 when it already runs. */
 int PCBComm_Init(void)
 {
     if (g_pcbCommEnabled == 1) return 0;
@@ -296,6 +299,10 @@ static inline void PCBComm_UpdateSync(void)
     }
 }
 
+/* The link's frame: every frame in a versus race, else at most every
+ * 15 ms, it accepts connections, polls the links, runs the sync, fills the
+ * sync snapshot and (with send) sends to every cabinet; every frame it
+ * takes the others' input. Nothing after a link error. */
 int PCBComm_Process(unsigned char receive, unsigned char send)
 {
     if (g_pcbCommEnabled == 0) return 0;
@@ -329,6 +336,8 @@ int PCBComm_Process(unsigned char receive, unsigned char send)
     return 1;
 }
 
+/* After a link error: "Please call an attendant" / "Link error occurred"
+ * (in Japanese unless the English version). 0 without an error. */
 int DrawLinkErrorOverlay(void)
 {
     if (g_pcbLinkError == 0) {
@@ -366,6 +375,8 @@ static inline int PcbConn_GetCloseCount(const TCPConn *conn)
     return conn->closeCount;
 }
 
+/* Debug overlay: the link listener's state; per cabinet its connections,
+ * role, step and queued input frames; and the disc read times. */
 void DebugOverlay_DumpPcbState(void)
 {
     PcbListener *listener;
@@ -415,10 +426,10 @@ void DebugOverlay_DumpPcbState(void)
     OverlayText(1, 0, 8, "ROM READ MAX  : %f sec", DVDLoad_GetMaxReadSec());
 }
 
-/* Takes the host's course choice (message 4). */
+/* Takes the host's course choice (PCBMSG_HOST_SNAPSHOT). */
 int SyncSlot_ApplyCourseChoice(void) {
     CourseSelectEntry *entry = GetCourseSelectEntry(PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value));
-    SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.option);
+    SetCourseParams(entry->cup, entry->longRound, entry->variant, g_pcbHostSnapshots[0].choice.bytes.reverse);
     g_syncCupId = PCB_CHOICE_TRACK(g_pcbHostSnapshots[0].choice.value);
     return 1;
 }
@@ -814,6 +825,9 @@ int BootPCBCheck_Exit(void) {
     return 1;
 }
 
+/* The boot link check's frame: 1 while it goes on, until every cabinet is
+ * linked, its time runs out, or ITEM and CANCEL are held together (then
+ * 0); 0 at once when the check is not shown. */
 unsigned char BootPCBCheck_Poll(void)
 {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
@@ -843,6 +857,8 @@ unsigned char BootPCBCheck_Poll(void)
     return 1;
 }
 
+/* The boot link check's screen: "PCB ID : n OK" or "CHECKING..." for
+ * each cabinet and the seconds left. */
 int BootPCBCheck_Display(void)
 {
     int i;
@@ -927,6 +943,12 @@ unsigned char CommBroadcast_GetKartLap(int kart)
     return CommBroadcast_CurrentEntry()->lap[kart];
 }
 
+/* The entry wait of the cabinets with role 1: counts down the shared
+ * 15-second entry timer (g_pcbSyncPhaseTimers[0]) into the sync table of
+ * each of them, cut to whole seconds when one presses entry and restarted
+ * when a credit changes. Once all of them wait at FLOW_ENTRY + 1 it puts
+ * them in one group (roles = first cabinet + 2), or in none (0) when only
+ * one cabinet entered. */
 int PCBComm_UpdateSyncPhase1(void)
 {
     int roleCount = 0;
@@ -938,7 +960,7 @@ int PCBComm_UpdateSyncPhase1(void)
     int i;
 
     for (i = 0; i < LINK_PCBS; ++i) {
-        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 8) ++sceneCount;
+        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_ENTRY + 1) ++sceneCount;
         if (g_pcbLinkSlots[i].hdr.bytes.head.role == 1) {
             if (first == -1) first = i;
             g_pcbSyncPhasePerPcb[i] = 1;
@@ -956,7 +978,7 @@ int PCBComm_UpdateSyncPhase1(void)
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
-            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 6) g_pcbSyncPhasePerPcb[i] = 1;
+            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_FIGURE) g_pcbSyncPhasePerPcb[i] = 1;
         }
     }
     if (sceneCount > 0 && roleCount == sceneCount) {
@@ -984,6 +1006,9 @@ int PCBComm_UpdateSyncPhase1(void)
     return 1;
 }
 
+/* PCBComm_UpdateSyncPhase1 for the cabinets with role 5 (the linked
+ * entry, FLOW_ENTRY_BT): a 20-second timer (g_pcbSyncPhaseTimers[1]),
+ * which starts a second after the last group was formed. */
 int PCBComm_UpdateSyncPhase5(void)
 {
     int roleCount = 0;
@@ -1000,7 +1025,7 @@ int PCBComm_UpdateSyncPhase5(void)
         return 1;
     }
     for (i = 0; i < LINK_PCBS; ++i) {
-        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 50) ++sceneCount;
+        if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_ENTRY_BT + 1) ++sceneCount;
         if (g_pcbLinkSlots[i].hdr.bytes.head.role == 5) {
             if (first == -1) first = i;
             g_pcbSyncPhasePerPcb[i] = 5;
@@ -1018,7 +1043,7 @@ int PCBComm_UpdateSyncPhase5(void)
                 g_pcbLinkSlots[i].hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
-            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == 48) g_pcbSyncPhasePerPcb[i] = 5;
+            if (PCB_HDR_SCENE(g_pcbLinkSlots[i].hdr.word) == FLOW_FIGURE_BT) g_pcbSyncPhasePerPcb[i] = 5;
         }
     }
     if (sceneCount > 0 && roleCount == sceneCount) {
@@ -1059,7 +1084,7 @@ static inline void PCBComm_PeersReady(int role, unsigned char *ready)
     }
 }
 
-static inline void CountModeVotes(PcbLinkSlot *peer, int *votes, int role)
+static inline void CountClassVotes(PcbLinkSlot *peer, int *votes, int role)
 {
     int i;
     for (i = 0; i < 3; ++i) votes[i] = 0;
@@ -1077,7 +1102,7 @@ static inline void CountTrackVotes(PcbLinkSlot *peer, int *votes, int role)
             ++votes[peer->info.round.round];
 }
 
-static inline void CountOptionVotes(PcbLinkSlot *peer, int *votes, int role)
+static inline void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
 {
     int i;
     for (i = 0; i < 2; ++i) votes[i] = 0;
@@ -1104,11 +1129,18 @@ static inline void MarkUsedCharacters(PcbLinkSlot *peer, unsigned char *used, in
             used[peer->info.display.character] = 1;
 }
 
+/* The host's (or, with role 0 and no host slot, the local) sync snapshot
+ * for the step the linked cabinets are at, once all peers are ready: after
+ * the class select the class most voted for, after the character select a
+ * random seed, after the VS course select the course and reverse votes,
+ * the common item of the players' cards, a random start position for each
+ * cabinet of this role and two characters nobody chose. 0 when there is no
+ * snapshot to fill. */
 int PCBComm_ComputeSyncState(void)
 {
     int trackVotes[16];
-    int modeVotes[3];
-    int optionVotes[2];
+    int classVotes[3];
+    int reverseVotes[2];
     unsigned char usedPositions[LINK_PCBS];
     int positionCount;
     int characterCount;
@@ -1126,33 +1158,33 @@ int PCBComm_ComputeSyncState(void)
     PCBComm_PeersReady(g_localPcbRole, &ready);
     if (ready == 1) out->scene = g_currentSceneState;
 
-    if ((int)out->scene == 12) {
-        CountModeVotes(g_pcbLinkSlots, modeVotes, g_localPcbRole);
+    if ((int)out->scene == FLOW_CLASS + 1) {
+        CountClassVotes(g_pcbLinkSlots, classVotes, g_localPcbRole);
         winner = 0;
         for (i = 1; i < 3; ++i)
-            if (modeVotes[i] > modeVotes[winner]) winner = i;
-        out->choice.bytes.mode = winner;
+            if (classVotes[i] > classVotes[winner]) winner = i;
+        out->choice.bytes.cc = winner;
         out->commonItem = -1;
     }
-    if ((int)out->scene == 14) {
+    if ((int)out->scene == FLOW_CHARA + 1) {
         out->randomSeed = rand() % 100;
         out->commonItem = -1;
     }
-    if ((int)out->scene == 26) {
+    if ((int)out->scene == FLOW_COURSE_BT + 1) {
         int winner = 0;
         CountTrackVotes(g_pcbLinkSlots, trackVotes, g_localPcbRole);
         for (i = 0; i < 16; ++i)
             if (trackVotes[i] > trackVotes[winner]) winner = i;
         PCB_CHOICE_SET_TRACK(out->choice, winner);
     }
-    if ((int)out->scene == 26) {
+    if ((int)out->scene == FLOW_COURSE_BT + 1) {
         int winner = 0;
-        CountOptionVotes(g_pcbLinkSlots, optionVotes, g_localPcbRole);
+        CountReverseVotes(g_pcbLinkSlots, reverseVotes, g_localPcbRole);
         for (i = 0; i < 2; ++i)
-            if (optionVotes[i] > optionVotes[winner]) winner = i;
-        out->choice.bytes.option = winner;
+            if (reverseVotes[i] > reverseVotes[winner]) winner = i;
+        out->choice.bytes.reverse = winner;
     }
-    if ((int)out->scene == 26 && out->commonItem == -1) {
+    if ((int)out->scene == FLOW_COURSE_BT + 1 && out->commonItem == -1) {
         CardPointers cards = { 0, 0, 0, 0 };
         unsigned char usedCharacters[CHARA_COUNT];
         CardRow *card = g_pcbCardSnapshots;
@@ -1191,6 +1223,12 @@ int PCBComm_ComputeSyncState(void)
     return 1;
 }
 
+/* Builds this frame's broadcast and queues the messages for every linked
+ * cabinet whose send connection is up: the sync table, the broadcast (the
+ * host adds the race frame and its snapshot for the cabinets of its role),
+ * one waiting display block and a waiting card record. Outside the entry
+ * steps it waits for the peer's last message first, except during the
+ * race for the cabinets it plays with. */
 int PCBComm_SendToAllPeers(void)
 {
     int scene;
@@ -1201,8 +1239,8 @@ int PCBComm_SendToAllPeers(void)
     for (i = 0; i < LINK_PCBS; i++) {
         PcbLinkSlot *peer = &g_pcbLinkSlots[i];
         if (peer->primary == 0) continue;
-        if (scene != 6 && scene != 7 && scene != 8 &&
-            scene != 48 && scene != 49 && scene != 50) {
+        if (scene != FLOW_FIGURE && scene != FLOW_ENTRY && scene != FLOW_ENTRY + 1 &&
+            scene != FLOW_FIGURE_BT && scene != FLOW_ENTRY_BT && scene != FLOW_ENTRY_BT + 1) {
             if (g_localPcbRole <= 1 || peer->hdr.bytes.head.role != g_localPcbRole) {
                 if (peer->flags.byte.received == 0) continue;
             } else {
@@ -1285,6 +1323,11 @@ static inline int PCBCheck_NewestSample(int distance, int start)
     return (distance - 1) % 64;
 }
 
+/* Takes this frame's input of every linked cabinet: the local one's own
+ * broadcast, the others' messages from their connections. The host copies
+ * each cabinet's newest input into the race frame (g_ringBufferBase[0]),
+ * skipping ahead when more than 3 frames are queued. With advanceRead the
+ * others step their read index of the race frames. */
 int PCBCheck_RecvLinkData(unsigned char advanceRead)
 {
     int i;
@@ -1370,6 +1413,11 @@ static inline void PCBCheck_ResetLinks(int requested)
     g_pcbListener->Rearm();
 }
 
+/* Polls both connections of every cabinet. A connection being cut, or no
+ * receive connection for 3 seconds while sending works, resets the link:
+ * all links with a link error when the cabinet plays with this one, else
+ * only its own. This cabinet sends the sync table (g_pcbSyncReady) when no
+ * linked cabinet before it in id order has both connections up. */
 int PCBCheck_ProcessLinks(void)
 {
     int candidate = -1;
@@ -1413,13 +1461,17 @@ int PCBCheck_ProcessLinks(void)
     return 1;
 }
 
+/* Fills this cabinet's broadcast to the others (g_pcbBroadcastSlot): its
+ * role and step, the player's choices (character, course, class, kart,
+ * items) and card record (wins, title, name), this frame's wheel, pedals
+ * and buttons, and how many of its input frames are queued. */
 void PCBComm_BuildBroadcastSlot(void)
 {
     PcbBroadcast *slot = &g_pcbBroadcastSlot;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
-    int card = 1;
+    int camera = 1;
     int confirmed = 1;
-    if (g_playerData.camera == 0) card = 0;
+    if (g_playerData.camera == 0) camera = 0;
     if (!CameraAvailable_Get() || CameraOff_Get() == 1) confirmed = 0;
     if (g_confirmFlag == 0) confirmed = 0;
     slot->hdr.bytes.head.active = 1;
@@ -1434,7 +1486,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.state.creditChanged = g_pcbCreditChanged;
     slot->hdr.bytes.state.flag0 = g_pcbSendStateFlag0;
     slot->hdr.bytes.status.cardUse = g_cardUse;
-    slot->hdr.bytes.status.camera = card;
+    slot->hdr.bytes.status.camera = camera;
     slot->hdr.bytes.status.confirmed = confirmed;
     slot->hdr.bytes.status.cardRw = g_backupData.options.cardRwAvailable;
     slot->hdr.bytes.status.flag2 = g_pcbSendStatusFlag2;

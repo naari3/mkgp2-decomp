@@ -20,6 +20,7 @@
 
 #include "game/PlayStats.h"
 
+/* The demo scene of this challenge cup, or 0 for another cup. */
 extern "C" struct clJobRunner *ChallengeDemo_Create()
 {
     PlayStats_OnMissionSceneInit_Stub();

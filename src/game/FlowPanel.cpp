@@ -231,7 +231,7 @@ void FlowPanel::Draw() {
     }
     for (i = 0; i < 3; i++) {
         ResCtrl *icon = icons[i];
-        if (icon != 0 && state == STATE_OPEN && (int)icon->resId != -1) {
+        if (icon != 0 && state == STATE_OPEN && icon->resId != -1) {
             icon->DrawOnce(layer);
         }
     }

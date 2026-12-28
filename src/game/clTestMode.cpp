@@ -907,8 +907,15 @@ inline void TestPage::DrawHMS(int y, unsigned int secs) {
 typedef long long OSTime;
 
 
+/* CardCreateState::phase. */
+enum CardCreatePhase {
+    CARDCREATE_EDIT = 0,  /* choosing the card's contents */
+    CARDCREATE_SAVE = 1,  /* card_save_trigger, then CardSave_Tick until it is done */
+    CARDCREATE_WRITE = 2, /* card_rw_state_machine until it is done */
+    CARDCREATE_DONE = 3
+};
 struct CardCreateState {
-    int phase;
+    int phase; /* enum CardCreatePhase */
     int cursor;
     int timer;
     int character;
@@ -1253,6 +1260,10 @@ void clTestMode::Draw()
 }
 extern "C" {
 
+/* Test mode: the top menu. SERVICE moves down the eleven entries (the card
+ * entry is skipped when the reader is not fitted or is off, region 2 skips
+ * the three card entries), TEST opens page pageCursor + 1, the last entry
+ * leaves test mode. */
 int GameTestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *player;
@@ -1806,6 +1817,12 @@ extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: wheel and pedal calibration. It first lets the steering board
+ * centre the wheel ("HANDLE INITIALIZE WAIT", BeginTimedNeutral and
+ * TimerTick; status 2 shows PCB INITIALIZE ERROR), then shows the wheel
+ * and pedals against the values taken on entry. SERVICE saves the present
+ * readings and the wheel position as the new neutral and goes on to the
+ * switch test. */
 extern "C" int HandleInitialize_Page(TestPage *self, int phase, int startCursor)
 {
     int steer;
@@ -1971,6 +1988,8 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Test mode: the item and cancel button lamps; TEST turns the chosen one on
+ * or off, EXIT turns both off and goes back to the I/O test. */
 extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -2035,6 +2054,12 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the camera picture. Until the cabinet number is on the
+ * outputs it shows "CAMERA IP INITIALIZE WAIT"; then it starts a capture
+ * and draws each new image, ITEM switches between MIRROR (live) and PHOTO
+ * (held). TEST on V or H POSITION edits it, SERVICE then moves the picture
+ * (namCamOffsetY -12..12, namCamOffsetX -16..16); EXIT saves and goes back
+ * to the I/O test. */
 extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 {
     NamCamCapture *img;
@@ -2046,7 +2071,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         DestroyImage();
     }
     if (phase == TESTPHASE_INPUT) {
-        if (!StrPcb_GetInstance()->IsInErrorState()) {
+        if (!StrPcb_GetInstance()->IsCabinetIdOutputDone()) {
             return 1;
         }
         img = g_cameraTestImage;
@@ -2128,7 +2153,7 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
         }
     }
     if (phase == TESTPHASE_DRAW && self->text != 0) {
-        if (!StrPcb_GetInstance()->IsInErrorState()) {
+        if (!StrPcb_GetInstance()->IsCabinetIdOutputDone()) {
             if (self->blink <= 0x1E) {
                 DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, "CAMERA IP INITIALIZE WAIT");
             }
@@ -2216,6 +2241,8 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the monitor test menu; TEST shows the chosen pattern
+ * (clAdjustment) until TEST again, the last entry goes back. */
 extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -2264,6 +2291,12 @@ extern "C" int MonitorTest_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the sound page. TEST steps the GAME and ATTRACT volumes
+ * (0..15, the defaults 12 and 8 drawn green) and saves on EXIT. REQUEST:
+ * SERVICE picks a test sound (0 none, 1 the speaker check, played as
+ * RIGHT / LEFT / LEFT+RIGHT for 3 seconds, 2 and 3 a game or attract
+ * stream for 10 seconds) and TEST plays it with the volumes set; TEST again
+ * stops it. */
 extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
 {
     int streams[2] = {5, 0};
@@ -2292,8 +2325,8 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
                     }
                 }
                 if (self->cursor == 1) {
-                    if (++self->data->sound.effectsVolume > 15) {
-                        self->data->sound.effectsVolume = 0;
+                    if (++self->data->sound.attractVolume > 15) {
+                        self->data->sound.attractVolume = 0;
                     }
                 }
                 if (self->cursor == 6) {
@@ -2315,7 +2348,7 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
                 if (self->sub != 0) {
                     clSound_setSystemVolume((self->data->sound.volume << 7) / 15);
                     ClSound_SetGameVolume((self->data->sound.volume << 7) / 15);
-                    clSound_setAttractVolume((self->data->sound.effectsVolume << 7) / 15);
+                    clSound_setAttractVolume((self->data->sound.attractVolume << 7) / 15);
                     ClStream_SetBus0Volume(self->data->sound.soundMode);
                     ClStream_SetBus1Volume(self->data->sound.soundOption);
                     if (self->sub == 3) {
@@ -2361,10 +2394,10 @@ extern "C" int SpeakerTest_Page(TestPage *self, int phase, int startCursor)
             } else {
                 DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, "%d", self->data->sound.volume);
             }
-            if (self->data->sound.effectsVolume == 8) {
-                DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "%d", self->data->sound.effectsVolume);
+            if (self->data->sound.attractVolume == 8) {
+                DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "%d", self->data->sound.attractVolume);
             } else {
-                DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, "%d", self->data->sound.effectsVolume);
+                DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, "%d", self->data->sound.attractVolume);
             }
             DrawText(self->text, 0x2A, 0x108, 7, 1.0f, "REQUEST");
             if (self->cursor != 6 || self->timer != -1) {
@@ -2422,6 +2455,10 @@ static inline void StepCursor(TestPage *self, InputPlayer *input, int last) {
 }
 extern "C" {
 
+/* Test mode: the card reader menu. On entry it sends the print font to the
+ * reader once (g_printFontSent) and asks its status; a card left inside is
+ * ejected first (g_cardRwTopSteps from step 5). TEST opens test page
+ * cursor + 15, the last entry goes back to the top menu. */
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2553,6 +2590,7 @@ static inline void ResetCardTest(TestPage *self) {
     self->error = CARDRW_OK;
 }
 
+/* Card test: runs the reader's cleaning with a cleaning card (g_cleaningTestSteps). */
 extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2622,6 +2660,8 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
     return 1;
 }
 
+/* Card test: writes and reads back a card (g_readWriteTestSteps); the
+ * backup's card record is put back afterwards. */
 extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2696,6 +2736,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
     return 1;
 }
 
+/* Card test: dispenses a new card and ejects it (g_dispenseTestSteps). */
 extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2757,6 +2798,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
     return 1;
 }
 
+/* Card test: prints a test card (g_printTestSteps). */
 extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -2825,6 +2867,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Card test: reads a card and says whether it is a game card, a special card or no longer valid (g_cardCheckSteps). */
 extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -2948,6 +2991,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Card test: reads a card, writes its data back and prints its face again (g_cardTransferSteps). */
 extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3087,6 +3131,9 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Card test: writes the copy of the last card kept in the backup
+ * (card.captured, saved at card.savedAt) back to a card
+ * (g_dataRepairSteps). */
 extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3199,6 +3246,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
     return 1;
 }
 
+/* Card test: prints a card's surface again (g_reprintSteps). */
 extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3282,6 +3330,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
     return 1;
 }
 
+/* Card test: initializes the reader and shows its error, if any. */
 extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3383,6 +3432,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
     return 1;
 }
 
+/* Card test: reads a card, ejects it, and writes its data to a newly dispensed card (g_renewSteps). */
 extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) {
@@ -3486,6 +3536,9 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Card test (debug): makes a card with the chosen character, classes,
+ * flags, rank and coins (PlayerData::Construct), then saves and writes it
+ * (enum CardCreatePhase). */
 extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
 {
 
@@ -3510,7 +3563,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
             st->coins = 0;
             st->cursor = 0;
             st->extra = 0;
-            st->phase = 0;
+            st->phase = CARDCREATE_EDIT;
             st->timer = 0;
         }
         self->createState = st;
@@ -3526,7 +3579,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
             ok = 1;
         }
         st = self->createState;
-        if (st->phase == TESTPHASE_ENTER) {
+        if (st->phase == CARDCREATE_EDIT) {
             if (up == 1) {
                 st->cursor = WrapInRange(st->cursor + 1, 0, 10);
             } else if (ok == 1) {
@@ -3571,22 +3624,22 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
                         st->flag[0], st->flag[1], st->flag[2], sDebugCardWins[st->rank],
                         coins, st->extra);
                     card_save_trigger(0);
-                    st->phase = 1;
+                    st->phase = CARDCREATE_SAVE;
                     break;
                 }
             }
-        } else if (st->phase == TESTPHASE_INPUT) {
+        } else if (st->phase == CARDCREATE_SAVE) {
             if (CardSave_Tick() == 1) {
-                st->phase = 2;
+                st->phase = CARDCREATE_WRITE;
                 card_rw_kick_state_machine();
             }
-        } else if (st->phase == TESTPHASE_DRAW) {
+        } else if (st->phase == CARDCREATE_WRITE) {
             if (card_rw_state_machine() == 1) {
-                st->phase = 3;
+                st->phase = CARDCREATE_DONE;
             }
         }
         st->timer++;
-        if (st->phase == 3) {
+        if (st->phase == CARDCREATE_DONE) {
             delete self->createState;
             self->next = TESTPAGE_CARD_TEST;
             CardRW_TestTopMenu_Page(self, 0, 10);
@@ -3628,6 +3681,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: whether buying and renewing a card are free (freeCard.buy, freeCard.renew). */
 extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3686,6 +3740,11 @@ extern "C" int CardCostSetting_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: the closing time of each weekday (schedule.day, hour 0 =
+ * OFF, 1..24, minutes in steps of 15), shown with the window of 10 minutes
+ * either side and the clock. TEST on a day edits its hour, then its
+ * minutes (sub 1, 2; an hour of 0 skips the minutes); SERVICE steps the
+ * value. EXIT saves. */
 extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
 {
     OSCalendarTime t;
@@ -3788,6 +3847,10 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Bookkeeping, page 1: operating time, plays, coins and service credits. TEST on NEXT goes to the card
+ * page, on EXIT to the top menu; the other bookkeeping pages follow in turn
+ * (card, Grand Prix, versus, time trial, staff ghost, character, then back
+ * here). */
 extern "C" int OperationTime_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3844,6 +3907,8 @@ extern "C" int OperationTime_Page(TestPage *self, int phase, int startCursor)
 }
 extern "C" {
 
+/* Bookkeeping: card plays and the share of plays by mode and class (see
+ * OperationTime_Page for the page order). */
 int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
 {
     if (phase == TESTPHASE_ENTER) self->cursor = 0;
@@ -3901,6 +3966,8 @@ int Bookkeeping_CardPage(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Bookkeeping: Grand Prix plays, the share with a card, and the all-cups
+ * results by class (see OperationTime_Page). */
 extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -3955,6 +4022,7 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int startCur
 }
 extern "C" {
 
+/* Bookkeeping: versus plays and their share by course (see OperationTime_Page). */
 int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & sDebugCard50ccNames);
@@ -4041,6 +4109,7 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Bookkeeping: time trial plays and their share by course (see OperationTime_Page). */
 extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 {
     char *tables = (*(char(*)[]) & sDebugCard50ccNames);
@@ -4125,6 +4194,9 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 }
 extern "C" {
 
+/* Bookkeeping: "STAFF GHOST PLAY NUMBER" for each course (short, long and
+ * their reverses), the counts of PlayStats_IncTaBestRecord (see
+ * OperationTime_Page). */
 int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
 {
     PlayStats *s;
@@ -4177,6 +4249,8 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
 }
 extern "C" {
 
+/* Bookkeeping: each character's share of plays without a card and of new
+ * cards (see OperationTime_Page). */
 int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 {
     char *tables = (*(char(*)[]) & sDebugCard50ccNames);
@@ -4253,6 +4327,9 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Test mode: clears the high scores, the bookkeeping or the whole backup
+ * after a NO / YES question (sub 1 NO, 2 YES, then COMPLETE! shown for
+ * 1.5 seconds), and saves. */
 extern "C" int BackupMemoryInitialize_Page(TestPage *self, int phase, int startCursor)
 {
     InputPlayer *pl;
@@ -4442,6 +4519,8 @@ extern "C" int SystemInfo_UI(TestPage *self, int phase, int startCursor)
 }
 
 
+/* Runs the test mode page self->next (enum TestPage) for this phase; the
+ * game options page has a version for each region. 0 for an unknown page. */
 int UI_PageDispatcher(TestPage *self, int phase)
 {
     switch (((unsigned int)self->next)) {

@@ -223,7 +223,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         right.DrawOnce(0); }
         break;
     }
-    case 6: job->DrawErrorOverlay(); break;
+    case 6: job->DrawCleaningScreen(); break;
     }
     if (Ready()==1) CardDrawFrame();
 }

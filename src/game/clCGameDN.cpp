@@ -1219,7 +1219,5 @@ void clCGameDN::PredictLanding() {
     }
     cam = jumpCam;
     cam->pos = tgt;
-    cam->vel.x = camX;
-    cam->vel.y = camY;
-    cam->vel.z = camZ;
+    SetVec(&cam->vel, camX, camY, camZ);
 }

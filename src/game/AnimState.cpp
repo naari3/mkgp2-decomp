@@ -72,7 +72,7 @@ AnimState::AnimState(AnimEntry *entries) {
         value[i] = 1.0f;
     }
     SetSpeed(1.0f);
-    Init((AnimEntry *)entries);
+    Init(entries);
 }
 
 /* As the constructor, for a state that is reused. */
@@ -93,7 +93,7 @@ void AnimState::Reset(AnimEntry *entries) {
         this->value[i] = 1.0f;
     }
     this->SetSpeed(1.0f);
-    Init((AnimEntry *)entries);
+    Init(entries);
 }
 
 /* Reads the track list up to ANIMTRACK_END: each ANIMTRACK_KEYS entry
@@ -244,7 +244,7 @@ int AnimState::Step() {
         valueCount = 0;
         res = -1;
         while (e->type != ANIMTRACK_END) {
-            if ((signed char)e->type == ANIMTRACK_KEYS) {
+            if (e->type == ANIMTRACK_KEYS) {
                 switch (this->timerOn[i]) {
                 case ANIMTIMER_OFF:
                     t = 0.0f;
@@ -324,8 +324,8 @@ int AnimState::Step() {
                     valueCount++;
                     break;
                 }
-            } else if ((signed char)e->type != ANIMTRACK_VALUE4) {
-                if ((signed char)e->type == ANIMTRACK_CURRENT) {
+            } else if (e->type != ANIMTRACK_VALUE4) {
+                if (e->type == ANIMTRACK_CURRENT) {
                     this->current = e->ints[key];
                 } else {
                     Apply(e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);

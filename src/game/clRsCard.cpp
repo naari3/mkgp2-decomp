@@ -384,7 +384,7 @@ void clRsCard::Initial() {
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = STATE_SELECT;
         }
-    } else if ((int)g_playerData.cardState != CARDVER_CURRENT) {
+    } else if (g_playerData.cardState != CARDVER_CURRENT) {
         this->state = STATE_OLD_CARD;
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
         if (Sci2Card_IsDispenserEmpty()) {
@@ -478,7 +478,7 @@ void clRsCard::Result() {
             clMnTaskManager *list = this->list.get();
             list->Add(new clRsCardT1, 0);
             this->state = STATE_PRINT;
-        } else if ((int)g_playerData.cardState == CARDVER_CURRENT) {
+        } else if (g_playerData.cardState == CARDVER_CURRENT) {
             this->state = STATE_CLOSE;
         } else {
             PlayerData *player = &g_playerData;

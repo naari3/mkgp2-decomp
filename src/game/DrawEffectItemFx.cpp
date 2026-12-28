@@ -1129,7 +1129,7 @@ void Effect_ExplosionDrops_Update(DrawEffect *effect) {
     }
     oldJoint = effect->work.flags[0];
     effect->work.flags[0] = (signed char)(14.0f * effect->work.ramp.t);
-    if ((unsigned int)effect->work.flags[0] >= 15U) {
+    if (effect->work.flags[0] >= 15U) {
         effect->work.flags[0] = 14;
     }
     if (oldJoint != effect->work.flags[0]) {

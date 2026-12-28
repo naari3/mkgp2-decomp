@@ -140,8 +140,8 @@ int clFlowEntryBT::Update() {
                     }
                 } else if (sync < 1.5f) {
                     if (dialog != 0) {
-                        ChoicePanel_Choose(dialog, 1, 0);
-                        ChoicePanel_Close(dialog);
+                        dialog->Choose(1, 0);
+                        dialog->Close();
                     }
                     finished = 1;
                 } else {
@@ -156,13 +156,13 @@ int clFlowEntryBT::Update() {
                     }
                 }
                 if (dialog != 0) {
-                    ChoicePanel_Update(dialog, dir, edge);
+                    dialog->Update(dir, edge);
                     if (!finished) {
                         if (dialog->Choice() == 1) {
-                            ChoicePanel_Close(dialog);
+                            dialog->Close();
                             finished = 1;
                         } else if (dialog->Choice() == 0) {
-                            ChoicePanel_Close(dialog);
+                            dialog->Close();
                             finished = 1;
                             g_gameMode = GAMEMODE_GP;
                             SetTimerModeEnabled(0);
@@ -182,7 +182,7 @@ int clFlowEntryBT::Update() {
             if (dialog->state == 6) {
                 return st;
             }
-            ChoicePanel_Update(dialog, 0, 0);
+            dialog->Update(0, 0);
         } else {
             return st;
         }
@@ -202,7 +202,7 @@ void clFlowEntryBT::Draw() {
         fade->Draw();
     }
     if (dialog != 0) {
-        ChoicePanel_Draw(dialog);
+        dialog->Draw();
     }
 }
 

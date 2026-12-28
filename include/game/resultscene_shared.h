@@ -222,38 +222,29 @@ inline clCSSceneGetTitle::clCSSceneGetTitle() {
 extern "C" {
 
 #include "game/types/operator_new.h"
-extern void ChoicePanel_Update(ChoicePanel *o, int n, bool confirm);
-extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 
-int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused);
 
-void ChoicePanel_Close(ChoicePanel *o);
 
 clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
-extern void ChoicePanel_Draw(ChoicePanel *p);
+
+
 
 extern PopupInfo *g_popupInfoByLang[2];
 #include "game/BootDispatcher.h"
-extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
 #include "game/PopupInline.h"
-void ChoicePanel_TickHide(ChoicePanel *o) ;
 
-void ChoicePanel_StartConfirm(ChoicePanel *o) ;
 
 extern void UiSE_Decide2(void);
 
-void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
-extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
 #define POPUP_SPR(o, i) ((o)->sprites.at(i))
 #define POPUP_TXT(o, i) ((o)->labels.at(i))
 
-void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
 }
 
@@ -336,17 +327,14 @@ class clRankLog;
 
 unsigned char has_title_changed();
 
-void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 
 #include "game/CreditMgr.h"
 #include "game/types/clMenuInput.h"
 
 
-void ChoicePanel_UpdateCredits(ChoicePanel *o) ;
 
 extern void UiSE_SelectChange(void);
 
-void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
 
 extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
@@ -382,9 +370,7 @@ static inline void RSSub_DeletePrompt(clCSPartsGetTitle *s) {
     }
 }
 
-void ChoicePanel_Close(ChoicePanel *o) ;
 
-int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused) ;
 
 extern int rand(void);
 

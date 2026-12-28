@@ -130,14 +130,16 @@ inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
     d = -(n.x * a->x + n.y * a->y + n.z * a->z);
 }
 
-extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, float zfar, float znear)
+/* The view-space frustum of a camera with vertical field of view fovy
+ * (radians): the clip distances and the four side planes through the eye. */
+extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, float znear, float zfar)
 {
     Vec origin;
     Vec b;
     Vec c;
     if (frustum != 0) {
-        frustum->nearZ = -zfar;
-        frustum->farZ = -znear;
+        frustum->nearZ = -znear;
+        frustum->farZ = -zfar;
         float t = tanf(0.5f * fovy);
         float w = t * aspect;
         origin.x = 0.0f;
@@ -177,6 +179,8 @@ extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, 
 #include "game/DObjNav.h"
 #include "game/PObjNav.h"
 
+/* Adds an occluder for every quad of the model tree under root (not
+ * descending into instances) to g_occluders. */
 extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
     Vec v[4];
@@ -238,6 +242,11 @@ extern "C" void Occluder_FreeAll()
     g_activeOccluders = 0;
 }
 
+/* Moves an occluder quad into view space for this frame: its nearest z
+ * (zmax) and five planes, its own and one through the eye and each edge,
+ * oriented by the sign of its own plane's d. 1 when the corners had to be
+ * taken in reverse order for that, else 0; Cull_BeginFrame uses only the
+ * occluders that give 1. */
 extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
 {
     Vec v0;
@@ -312,6 +321,8 @@ static inline unsigned char SphereInViewFrustum(Vec *p, Vec *v, float r) {
     return 1;
 }
 
+/* This frame's view matrix and frustum, and the list of occluders in view
+ * that can hide something (g_activeOccluders). */
 extern "C" void Cull_BeginFrame(float (*m)[4], CameraFrustum *frustum)
 {
     Occluder *o;

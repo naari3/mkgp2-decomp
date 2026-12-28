@@ -51,7 +51,6 @@ extern const int g_nextRaceCountdownFrames;
 #include "game/PlayStats.h"
 #include "game/GetLangText.h"
 #include "game/UISeHelpers.h"
-void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
 #include "game/SpriteHandle.h"
 void SpriteLayer_SetResource(int sprite, int id);
 }

@@ -96,7 +96,7 @@ void clResultType00::Leave(unsigned int state) {
                 g_flashFx->FadeOut();
                 self->state = RESULT_GET_RACE;
             }
-            if ((unsigned char)(RoundResult_GetInstance()->ending >= 0) == 1) {
+            if (RoundResult_GetInstance()->HasEnding() == 1) {
                 if (clStream_IsPlaying(BGM_SYS_SLT)) {
                     clStream_stop(BGM_SYS_SLT);
                 }
