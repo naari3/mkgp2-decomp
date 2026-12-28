@@ -1,0 +1,1648 @@
+/* ---- ItemObject_Tick.c ---- */
+#include "game/voice/RaceVoice.h"
+#include "game/ItemSpriteAnim.h"
+#include "game/ItemSpriteInline.h"
+#include "game/JointByName.h"
+#include "game/types/HSD_JObj.h"
+#include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
+#include "game/GameIds.h"
+#include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
+#include "game/types/HornWork.h"
+#include "game/types/Vec.h"
+#include "game/types/FloatTriple.h"
+#include "game/types/HandheldItemWork.h"
+#include "game/types/ScaleCurve.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/DrawEffectAccess.h"
+#include "game/types/HandheldPose.h"
+#include "game/types/HeldPropWork.h"
+#include "game/types/CameraView.h"
+#include "game/types/EffectAnchor.h"
+#include "game/types/ShellHoldWork.h"
+#include "game/types/ShellPose.h"
+#include "game/ItemTracker.h"
+/* The shared speed curve table opens the unit's .rodata (0x8032E060); the
+ * file is built with read-only strings (-rostr). The scale pulse of the
+ * giant mushroom and the three rest vectors follow in .rodata in this
+ * order, ahead of the joint names. */
+#include "game/speed_curves.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemDispose.h"
+
+typedef struct PulseKey {
+    float t[9];
+    float v[9];
+} PulseKey;
+
+typedef struct {
+    PulseKey axis[3];
+} PulseTable;
+
+static const PulseTable s_pulseTable = { {
+    { { 0.0f, 8.0f, 17.0f, 45.0f, 73.0f, 101.0f, 150.0f, 178.0f, 200.0f },
+      { 1.0f, 2.6036f, 1.5072f, 1.8807f, 1.6317f, 1.706f, 1.706f, 0.9572f, 1.0f } },
+    { { 0.0f, 11.0f, 20.0f, 48.0f, 76.0f, 101.0f, 150.0f, 182.0f, 200.0f },
+      { 1.0f, 2.4396f, 1.381f, 1.7734f, 1.6317f, 1.6995f, 1.6995f, 0.8798f, 1.0f } },
+    { { 0.0f, 10.0f, 19.0f, 47.0f, 75.0f, 101.0f, 150.0f, 185.0f, 200.0f },
+      { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.8881f, 1.0f } },
+} };
+static const Vec s_lightAttachmentRestOffset = { 0.0f, 15.0f, 10.0f };
+static const Vec s_congaHeldOffset = { 0.0f, 0.4f, 0.0f };
+static const Vec s_congaHeldRotations = { 0.0f, 2.6179934f, 0.0f };
+
+/* Held-item and shell poses (.data 0x80420808..0x80420F28). */
+ShellPose g_shellPoses[13] = {
+    { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 1, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 2, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f }, { 0, 0, 0, 3, 0, 0, 0, 0xCB, 0, 0, 0, 0 }, { 1.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f }, { 0, 0, 0, 4, 0, 0, 0, 0xC0, 0, 0, 0, 0 }, { 0.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f }, { 0, 0, 0, 5, 0, 0, 0, 0xC0, 0, 0, 0, 0 }, { 0.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f }, { 0, 0, 0, 6, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -2.5f, 0.5f, 0.5f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f }, { 0, 0, 0, 7, 0, 0, 0, 0xBB, 0, 0, 0, 0 }, { -2.5f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f }, { 0, 0, 0, 9, 0, 0, 0, 0xBB, 0, 0, 0, 0 }, { -0.5f, 0.0f, 0.4f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f }, { 0, 0, 0, 0xA, 0, 0, 0, 0x85, 0, 0, 0, 0 }, { -1.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f }, { 0, 0, 0, 8, 0, 0, 0, 0x90, 0, 0, 0, 0 }, { -2.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f }, { 0, 0, 0, 0xB, 0, 0, 0, 0xCB, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f }, { 0, 0, 0, 0x81, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 0x86, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }
+};
+Vec g_shellLerpEnds[2] = {
+    { -1.0f, 0.0f, 2.5f },
+    { -1.0f, 0.0f, 0.0f }
+};
+/* decl: HandheldPose */
+HandheldPose g_handheldItemPoses[10] = {
+    { 0, { 0 }, 1.3f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 0.0f } },
+    { 0, { 0 }, 0.5f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 120.0f, 0.0f } },
+    { 0, { 0 }, 1.1f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.2f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 1, { 0 }, 1.0f, { -1.5f, 1.0f, 0.0f }, { -90.0f, 0.0f, -100.0f } },
+    { 0, { 0 }, 0.4f, { 0.0f, 4.0f, 0.0f }, { 0.0f, -50.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
+};
+EffectAnchor g_effectAnchorsKind0C[10] = {
+    { 1.0f, 2.0f },
+    { 3.0f, 4.5f },
+    { 0.0f, 1.5f },
+    { 0.0f, 1.8f },
+    { 4.5f, 2.5f },
+    { 2.5f, 2.5f },
+    { 0.0f, 1.5f },
+    { 2.5f, 1.5f },
+    { 3.0f, 7.0f },
+    { 3.0f, 2.0f }
+};
+HandheldPose g_handheldPosesKind1E[6] = {
+    { 0, { 0 }, 1.0f, { 0.0f, 2.0f, 0.0f }, { 20.0f, 125.0f, 0.0f } },
+    { 0, { 0 }, 0.9f, { 0.0f, 3.5f, 0.0f }, { 20.0f, 150.0f, 0.0f } },
+    { 0, { 0 }, 0.5f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
+    { 0, { 0 }, 2.5f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } }
+};
+HandheldPose g_handheldPosesKind24[6] = {
+    { 0, { 0 }, 0.9f, { 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.9f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 90.0f, 0.0f } },
+    { 0, { 0 }, 2.2f, { 0.0f, 0.7f, 0.0f }, { 0.0f, 180.0f, 0.0f } },
+    { 0, { 0 }, 1.0f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
+};
+ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
+
+/* ItemObject_Tick_Kind2a_Conga (0x800DFF34): the conga (item 0x2A,
+ * it_r_05_conga.dat), a drum whose beat hits karts around the holder.
+ * Phase 0 shows the conga in the character's hand and fades it in, starting
+ * its SE once it is triggered. Phase 1 grows the ring over the kart
+ * (scaled by the Kinopio boost bonus) and hits drivers in range every 30
+ * frames, then fades out. */
+
+extern "C" void SpriteSlot_InitNonLoop(struct SpriteSlot *self, unsigned char modelIndex);
+struct SpriteSlot;
+#include "game/SoundMgr_SE.h"
+#include "game/Item.h"
+#include "game/types/mem_fns.h"
+#include "game/ItemTicks.h"
+struct KartDriver;
+
+void ItemObject_Tick_Kind2a_Conga(ItemObject *self)
+{
+    int i;
+    HornWork *w = (HornWork *)self->work;
+    ItemObject hit;
+    float root[4][4];
+    float m[4][4];
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x2A);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.alpha = 0.0f;
+        w->timers[0] = 0;
+        w->sePlaying = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+        self->subStep = 0;
+    case ITEM_STATE_ACTIVE:
+        switch (self->step) {
+        case ITEM_STEP_SETUP:
+            switch (self->subStep) {
+            case 0:
+                self->sprite.alpha += 0.1f;
+                if (1.0f < self->sprite.alpha) {
+                    self->sprite.alpha = 1.0f;
+                }
+                if (w->blast | (unsigned char)(w->launch == 1)) {
+                    if (w->sePlaying == 0) {
+                        SoundMgr_PlaySE_Positional(0xBF, self->position, 0);
+                        w->sePlaying = 1;
+                    }
+                    self->subStep = 1;
+                }
+                break;
+            case 1:
+                self->sprite.alpha -= 0.1f;
+                if (self->sprite.alpha < 0.0f) {
+                    self->sprite.alpha = 0.0f;
+                    if (w->blast != 0) {
+                        Item_SetStep(self, 1);
+                    } else {
+                        if (w->sePlaying != 0) {
+                            SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                            w->sePlaying = 0;
+                        }
+                        self->sprite.animated = 0;
+                        Item_Dispose(self);
+                        return;
+                    }
+                }
+                break;
+            }
+            Item_RenderHandheldByCharacter(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
+            break;
+        case ITEM_STEP_RUN:
+            switch (self->subStep) {
+            case 0:
+                self->sprite.alpha += 0.1f;
+                if (1.0f < self->sprite.alpha) {
+                    self->sprite.alpha = 1.0f;
+                }
+                if (w->timers[0] == 0) {
+                    memcpy(&hit, self, sizeof(ItemObject));
+                    hit.kind = ITEM_CONGA;
+                    hit.sprite.cls = 0x9B;
+                    ((HornWork *)hit.work)->aliased = w->aliased;
+                    Vec3_Copy(&hit.position, &self->position);
+                    hit.scale = 200.0f;
+                    Item_PropagateHitToDriversInRadius(&hit, w->driver);
+                    w->timers[0] = 30;
+                }
+                if (w->launch) {
+                    self->subStep = 1;
+                }
+                break;
+            case 1:
+                self->sprite.alpha -= 0.1f;
+                if (self->sprite.alpha < 0.0f) {
+                    if (w->sePlaying != 0) {
+                        SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                        w->sePlaying = 0;
+                    }
+                    self->sprite.alpha = 0.0f;
+                    self->sprite.animated = 0;
+                    Item_Dispose(self);
+                    return;
+                }
+                break;
+            }
+            self->scale = 1.5f * KartCharacterParam_GetHeldItemScale(w->driver);
+            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
+            Matrix4_Identity(m);
+            Matrix4_PreMultiplyRotY(3.141592f, m, m);
+            Matrix4_PreMultiplyTranslation(0.0f, 8.0f, -8.0f, m, m);
+            Matrix4_Multiply(root, m, root);
+            Matrix4_Identity(m);
+            Mtx44_Scale_Uniform(self->scale, m, m);
+            Matrix4_Multiply(root, m, root);
+            Mtx_TransposeFromMtx44(self->sprite.matrix, root);
+            Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+            break;
+        }
+        if (w->launch == 2) {
+            w->launch = 0;
+            if (w->sePlaying != 0) {
+                SoundMgr_StopSE_OrSpecial(0xBF, 0);
+                w->sePlaying = 0;
+            }
+            self->sprite.animated = 0;
+            Item_Dispose(self);
+            return;
+        }
+        break;
+    }
+
+    Item_HideDuringCoinJump(self, w->driver);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+    }
+}
+
+/* ItemObject_Tick_Kind29_LightAttachment (0x800E03E4): light (lightning)
+ * item effect attached over the kart. It hits all drivers, then on the
+ * trigger flag switches to its second animation for 180 frames with a
+ * child effect, and fades out. Its offset eases toward a rest point and
+ * its scale pulses along a 4-segment keyframe curve. */
+
+extern "C" void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
+#include "game/DrawEffectCoinFx.h"
+/* by-value call sites; the parameter is laid out like the argument copy */
+extern "C" void SpriteSlot_SetPositionFromVec(struct SpriteSlot *self, Vec v);
+extern "C" void SpriteSlot_SetRotationQuatFromVec(struct SpriteSlot *slot, Vec rot);
+extern "C" void SpriteSlot_SetScaleXYZ(struct SpriteSlot *slot, float x, float y, float z);
+
+/* Keep both terms when this general interpolation is inlined at a zero target. */
+static inline float LerpScalar(float a, float b, float t)
+{
+    return a * t + b * (1.0f - t);
+}
+
+static inline void Vec_SetUniform(Vec *out, float value)
+{
+    out->x = value;
+    out->y = value;
+    out->z = value;
+}
+
+void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub)
+{
+    float root[4][4];
+    Vec scale;
+    float t;
+    Vec *sp;
+    ScaleCurve *c;
+    float f;
+    int i;
+    int off;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        sub->u14.angle = 0.0f;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 2.0f);
+        sub->applyTransform = 0;
+        Item_PropagateHitToAllDrivers(self, sub->driver);
+        self->step++;
+    case ITEM_STEP_RUN:
+        if (self->sprite.state == SPRITE_ANIM_DONE) {
+            sub->timers[0] = 180;
+            Item_StartSpriteAnim(self, 2);
+            sub->applyTransform = 1;
+            sub->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res35_36_Init);
+            self->step++;
+        }
+        break;
+    case 2:
+        if (sub->timers[0] == 0) {
+            self->step++;
+        }
+        break;
+    case 3:
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            if (sub->fx != 0) {
+                sub->fx->finished = 1;
+            }
+            sub->fx = 0;
+            self->sprite.animated = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
+            return;
+        }
+        break;
+    }
+
+    sub->u14.angle = 0.05f;
+    if (1.0f < sub->u14.angle) {
+        sub->u14.angle = 1.0f;
+    }
+    Vec3_Lerp(&sub->offset, s_lightAttachmentRestOffset, sub->offset, sub->u14.angle);
+    t = sub->u14.angle;
+    self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
+    if (sub->driver != 0) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx44_TransformVec3(&self->position, root, sub->offset);
+    }
+    if (sub->applyTransform == 0) {
+        SpriteSlot_SetPositionFromVec(&self->sprite, self->position);
+        SpriteSlot_SetRotationQuatFromVec(&self->sprite, self->rotation);
+        t = 80.0f + self->sprite.frame;
+        sp = &scale;
+        Vec_SetUniform(sp, self->scale);
+        c = &g_lightAttachmentScaleCurve;
+        off = 0;
+        for (i = 0; i < 4; i++, off += 4) {
+            if (c->t[i] <= t && t <= c->t[i + 1]) {
+                /* View all three channels at the same key offset. */
+                ScaleCurve *segment = (ScaleCurve *)((unsigned long)c + off);
+                f = (1.0f / (c->t[i + 1] - c->t[i])) * (t - c->t[i]);
+                sp->x = sp->x * (f * (segment->x[1] - segment->x[0]) + segment->x[0]);
+                sp->y = sp->y * (f * (segment->y[1] - segment->y[0]) + segment->y[0]);
+                sp->z = sp->z * (f * (segment->z[1] - segment->z[0]) + segment->z[0]);
+            }
+        }
+        SpriteSlot_SetScaleXYZ(&self->sprite, sp->x, sp->y, sp->z);
+    }
+    Item_HideDuringCoinJump(self, sub->driver);
+}
+
+/* ItemObject_Tick_Kind28_BananaTrioChild (0x800E076C): one of the three
+ * bananas orbiting a kart. The variant picks the slot: it hides that banana's
+ * joint and offsets the orbit start by 120 degrees per slot. It circles
+ * the kart, faces it, and fades out once the driver's trio flag drops or
+ * its 600-frame life ends. */
+
+extern "C" void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *self, const char *name, int flag, signed char hide);
+extern "C" void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale); /* with SpriteSlot.h in place of the local copies the unit's code changes */
+
+void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
+{
+    HandheldItemWork *w = (HandheldItemWork *)self->work;
+    float root[4][4];
+    Vec scaled;
+    Vec kart;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        SpriteSlot_InitNonLoop(&self->sprite, 0x28);
+        switch (self->variant) {
+        case 0:
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            break;
+        case 1:
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            break;
+        case 2:
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 0);
+            break;
+        }
+        self->sprite.alpha = 0.0f;
+        Vec3_Set(&w->offset, 0.0f, 3.0f, 5.0f);
+        if (self->variant == 1) {
+            Vec2_RotateY(&w->offset, &w->offset, 2.0943947f);
+        }
+        if (self->variant == 2) {
+            Vec2_RotateY(&w->offset, &w->offset, 4.1887894f);
+        }
+        w->timers[0] = 600;
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        self->scale = 2.0f * KartFxParam_GetConst1p5(w->driver);
+        Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
+        if (w->driver != 0) {
+            Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(w->driver));
+            Vec3_Scale(KartFxParam_GetConst1p5(w->driver), &scaled, &w->offset);
+            Mtx44_TransformVec3(&self->position, root, scaled);
+        }
+        if (w->driver != 0) {
+            Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(w->driver));
+            self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
+        }
+        if (!(w->driver->itemBus->mask & 0x20000000ULL)) {
+            w->timers[0] = 0;
+        }
+        if (w->timers[0] != 0) {
+            self->sprite.alpha += 0.1f;
+            if (1.0f < self->sprite.alpha) {
+                self->sprite.alpha = 1.0f;
+            }
+        } else {
+            self->sprite.alpha -= 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                ItemObject_FreeToPool(self);
+                return;
+            }
+        }
+        break;
+    }
+
+    Item_HideDuringCoinJump(self, w->driver);
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    ItemObject_TickTimers(w->timers);
+}
+
+/* ItemObject_Tick_Kind28_BananaTrioSpawner (0x800E0B10): the triple-banana
+ * spawner swings its offset around the kart; after half a turn it spawns
+ * the three child bananas, and it retires itself after a full turn. The
+ * offset radius and height blend toward kart-scaled targets as it turns. */
+
+
+void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w)
+{
+    float len;
+    float u;
+    float t;
+    float radius;
+
+    switch (self->step) {
+    default:
+        break;
+    case 2: /* Children have been spawned; continue the orbit below. */
+        break;
+    case 0:
+        w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
+        w->angleStart = w->u14.angle;
+        SoundMgr_PlaySE_Positional(0xC3, self->position, 0);
+        self->step++;
+    case 1:
+        if (w->u14.angle < 3.141592f) {
+            int i;
+            for (i = 0; i < 3; i++) {
+                ItemObject *child = ItemObject_AllocFromPool(ItemObject_Tick_Kind28_BananaTrioChild);
+                if (child != 0) {
+                    child->variant = (unsigned char)i;
+                    child->common.driver = w->driver;
+                }
+            }
+            self->step++;
+        }
+        break;
+    }
+
+    Vec2_RotateY(&w->offset, &w->offset, 0.20943946f);
+    w->u14.angle -= 0.20943946f;
+    if (w->u14.angle < 0.0f) {
+        self->sprite.animated = 0;
+        Item_SetState(self, ITEM_STATE_DONE);
+        return;
+    }
+    self->sprite.alpha = w->u14.angle / 3.141592f;
+    if (self->sprite.alpha < 0.0f) {
+        self->sprite.alpha = 0.0f;
+    }
+    {
+        float span = w->angleStart - 3.141592f;
+        t = (span - (w->u14.angle - 3.141592f)) / span;
+    }
+    if (1.0f < t) {
+        t = 1.0f;
+    }
+    {
+        radius = 5.0f * KartFxParam_GetConst1p5(w->driver);
+        len = Vec3_HorizontalMagnitude(&w->offset);
+        Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
+        u = 1.0f - t;
+        Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
+        radius = 3.0f * KartFxParam_GetConst1p5(w->driver);
+        w->offset.y = radius * t + w->offset.y * u;
+    }
+    if (w->driver != 0) {
+        float m[4][4];
+        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(w->driver));
+        Mtx44_TransformVec3(&self->position, m, w->offset);
+    }
+    if (w->driver != 0) {
+        self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
+    }
+    Item_HideDuringCoinJump(self, w->driver);
+}
+
+/* ItemObject_Tick_Kind27_TimedDrop (0x800E0DE4): item that circles the
+ * kart for two turns, spiralling outward and then back in, with a bob
+ * that dips lower on the last turn. It spawns an orbit spark at the start,
+ * then fades out. */
+
+#include "game/DrawEffectHitFx.h"
+#include "game/ItemFinish.h"
+
+void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
+{
+    float root[4][4];
+    Vec v;
+    float h;
+    DrawEffect *e;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StartSpriteAnim(self, 1);
+        sub->u14.angle = 0.0f;
+        sub->timers[0] = 0;
+        self->step++;
+    case ITEM_STEP_RUN:
+        if (6.283184f < sub->u14.angle) {
+            sub->u14.angle -= 6.283184f;
+            self->step++;
+        }
+        break;
+    case 2:
+        if (6.283184f < sub->u14.angle) {
+            self->step++;
+        }
+        break;
+    case 3:
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+        break;
+    }
+
+    sub->offset.y += 0.15f;
+    h = Vec3_HorizontalMagnitude(&sub->offset);
+    Vec3_ScaleXZ(&sub->offset, &sub->offset, 1.0f / h);
+    {
+        Vec *p;
+        if (self->step == 1) {
+            h += 0.15f;
+        } else {
+            h -= 0.1f;
+        }
+        p = &sub->offset;
+        Vec3_ScaleXZ(p, p, h);
+    }
+    Vec2_RotateY(&sub->offset, &sub->offset, 0.17453289f);
+    sub->u14.angle += 0.17453289f;
+    if (sub->driver != 0) {
+        Vec3_Copy(&v, &sub->offset);
+        if (self->step != 3) {
+            v.y = -10.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
+        } else {
+            v.y = 5.0f * (FAbs_FloatAsDouble(BuildOrientationFromYaw(sub->u14.angle)) / 3.141592f) + v.y;
+        }
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx44_TransformVec3(&self->position, root, v);
+    }
+    if (sub->driver != 0) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, BuildOrientationFromYaw(1.570796f + (sub->u14.angle + Mtx44_GetYawOfPosZ(root))), 1.570796f);
+    }
+    if (sub->timers[0] == 0) {
+        e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        if (e != 0) {
+            Vec3_Copy(&e->pos, &self->position);
+            e->work.driver = sub->driver;
+        }
+        sub->timers[0] = 2;
+    }
+    Item_HideDuringCoinJump(self, sub->driver);
+}
+
+static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
+{
+    float root[4][4];
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        sub->u14.angle = 2.0f;
+        SoundMgr_PlaySE_Positional(0xAB, self->position, 0);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    sub->u14.angle -= 0.2f;
+    if (sub->u14.angle < 0.0f) {
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    sub->offset.y += sub->u14.angle;
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    if (sub->driver != 0) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx44_TransformVec3(&self->position, root, sub->offset);
+    }
+    Item_HideDuringCoinJump(self, sub->driver);
+}
+
+/* ItemObject_Tick_Kind2426_FastDrop (0x800E10E8): DrawEffect tick for the
+ * fast-dropping item kinds 0x24/0x26. Falls with decaying speed, follows the
+ * owner kart's root matrix, and drops an orbit spark every 5 frames. */
+
+void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
+{
+    float m[4][4];
+    DrawEffect *spark;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        work->u14.speed = 2.0f;
+        work->timers[0] = 0x14;
+        work->timers[1] = 0;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+
+    if (work->timers[0] == 0) {
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
+            return;
+        }
+    }
+
+    work->u14.speed -= 0.5f;
+    if (work->u14.speed < 0.0f) {
+        work->u14.speed = 0.0f;
+    }
+    work->offset.y += work->u14.speed;
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+
+    if (work->driver != 0) {
+        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(work->driver));
+        Mtx44_TransformVec3(&self->position, m, work->offset);
+    }
+
+    if (FinalLapCoinJump_CheckActiveForObject(work->driver)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+
+    if (work->timers[1] == 0) {
+        spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        if (spark != 0) {
+            Vec3_Copy(&spark->pos, &self->position);
+            spark->work.driver = work->driver;
+        }
+        work->timers[1] = 5;
+    }
+}
+
+/* ItemObject_Tick_Dispatch24To29 (0x800E1298): item kinds 0x24..0x29
+ * (handheld fast drop, two spinning drops, timed drop, banana trio spawner
+ * and light attachment). Holds the item in the character's hand with a
+ * per-kind offset/rotation, launches or drops it on the hold flag, then runs
+ * the kind's own tick. A child effect follows the item each frame. */
+
+extern "C" void SpriteSlot_TickAnim(struct SpriteSlot *slot);
+#include "game/types/math_fns.h"
+#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectCoinFx.h"
+
+static inline float sinf(float x)
+{
+    return sin(x);
+}
+
+void ItemObject_Tick_Dispatch24To29(ItemObject *self)
+{
+    float inv[4][4];
+    float m[4][4];
+    float jm[4][4];
+    Vec ofs;
+    Vec rot;
+    Vec v;
+    HandheldItemWork *sub = (HandheldItemWork *)self->work;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_STAR:
+            self->variant = 0;
+            break;
+        case ITEM_SPECIAL_COIN_L:
+            self->variant = 1;
+            break;
+        case ITEM_SPECIAL_COIN_M:
+            self->variant = 2;
+            break;
+        case ITEM_FAIRY:
+            self->variant = 3;
+            break;
+        case ITEM_MONSTER_SHIELD:
+            self->variant = 4;
+            break;
+        case ITEM_USO_ALARM:
+            self->variant = 5;
+            break;
+        }
+        switch (self->kind) {
+        case ITEM_STAR:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x24);
+            break;
+        case ITEM_SPECIAL_COIN_L:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x25);
+            break;
+        case ITEM_SPECIAL_COIN_M:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x26);
+            break;
+        case ITEM_FAIRY:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x27);
+            break;
+        case ITEM_MONSTER_SHIELD:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x28);
+            break;
+        case ITEM_USO_ALARM:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x29);
+            break;
+        }
+        self->sprite.flags = 4;
+        self->sprite.alpha = 0.0f;
+        sub->applyTransform = 1;
+        sub->u14.angle = 0.0f;
+        switch (self->kind) {
+        case ITEM_STAR:
+            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            break;
+        case ITEM_SPECIAL_COIN_L:
+        case ITEM_SPECIAL_COIN_M:
+            sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            break;
+        case ITEM_FAIRY:
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            sub->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            break;
+        case ITEM_MONSTER_SHIELD:
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_pink_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_orange_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
+            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            break;
+        case ITEM_USO_ALARM:
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+            break;
+        }
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        self->sprite.alpha += 0.1f;
+        if (1.0f < self->sprite.alpha) {
+            self->sprite.alpha = 1.0f;
+        }
+        Vec3_Copy(&ofs, &g_handheldPosesKind24[self->variant].ofs);
+        rot.x = 0.017453289f * g_handheldPosesKind24[self->variant].rot.x;
+        rot.y = 0.017453289f * g_handheldPosesKind24[self->variant].rot.y;
+        rot.z = 0.017453289f * g_handheldPosesKind24[self->variant].rot.z;
+        if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L || self->kind == ITEM_SPECIAL_COIN_M) {
+            sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
+            rot.y = BuildOrientationFromYaw(rot.y + sub->u14.angle);
+            ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
+        }
+        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_handheldPosesKind24[self->variant].scale);
+        Item_HideDuringCoinJump(self, sub->driver);
+        switch (sub->launch) {
+        case 1:
+            sub->launch = 0;
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+            if (sub->fx != 0) {
+                sub->fx->finished = 1;
+            }
+            sub->fx = 0;
+            self->sprite.alpha = 1.0f;
+            if (sub->driver != 0) {
+                Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(sub->driver));
+                Mtx44_Inverse_GaussJordan(inv, inv);
+                Mtx44_TransformVec3(&sub->offset, inv, self->position);
+            }
+            Item_SetState(self, ITEM_STATE_REACT);
+            break;
+        case 2:
+            sub->launch = 0;
+            if (sub->fx != 0) {
+                sub->fx->finished = 1;
+            }
+            sub->fx = 0;
+            Item_SetState(self, ITEM_STATE_DONE);
+            return;
+        }
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->kind) {
+        case ITEM_STAR:
+            ItemObject_Tick_Kind2426_FastDrop(self, sub);
+            break;
+        case ITEM_SPECIAL_COIN_L:
+            SpinDrop_Tick(self, sub);
+            break;
+        case ITEM_SPECIAL_COIN_M:
+            SpinDrop_Tick(self, sub);
+            break;
+        case ITEM_FAIRY:
+            ItemObject_Tick_Kind27_TimedDrop(self, sub);
+            break;
+        case ITEM_MONSTER_SHIELD:
+            ItemObject_Tick_Kind28_BananaTrioSpawner(self, sub);
+            break;
+        case ITEM_USO_ALARM:
+            ItemObject_Tick_Kind29_LightAttachment(self, sub);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_Dispose(self);
+        return;
+    }
+
+    if (sub->applyTransform != 0) {
+        SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    }
+    SpriteSlot_TickAnim(&self->sprite);
+    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    if (sub->fx != 0) {
+        switch (self->kind) {
+        case ITEM_STAR:
+            Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
+            Mtx44_TransformVec3(&v, m, v);
+            if (self->sprite.animated) {
+                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, 2.0f * self->scale, self->sprite.alpha);
+            } else {
+                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, 2.0f * self->scale, 0.0f);
+            }
+            break;
+        case ITEM_SPECIAL_COIN_L:
+        case ITEM_SPECIAL_COIN_M:
+            Vec3_Set(&v, 0.0f, 2.5f, 0.0f);
+            Mtx44_TransformVec3(&v, m, v);
+            if (self->sprite.animated) {
+                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 2.5f * self->scale, self->sprite.alpha);
+            } else {
+                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 2.5f * self->scale, 0.0f);
+            }
+            break;
+        case ITEM_FAIRY:
+            Vec3_Set(&v, 0.0f, 1.5f, 0.0f);
+            Mtx44_TransformVec3(&v, m, v);
+            if (self->sprite.animated) {
+                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 1.3f * self->scale, self->sprite.alpha);
+            } else {
+                Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 1.3f * self->scale, 0.0f);
+            }
+            break;
+        case ITEM_MONSTER_SHIELD:
+            Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
+            Mtx44_TransformVec3(&v, m, v);
+            if (self->sprite.animated) {
+                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, self->scale, self->sprite.alpha);
+            } else {
+                Effect_TwoChildPlace_AndForward_E4(sub->fx, v, self->scale, 0.0f);
+            }
+            break;
+        case ITEM_USO_ALARM:
+            JointByName_GetMatrix4x4Transposed(jm, &self->sprite, "item_light_joint");
+            if (self->sprite.animated) {
+                Effect_ApplyParentToChildPair_DcDe(sub->fx, jm, self->sprite.alpha);
+            } else {
+                Effect_ApplyParentToChildPair_DcDe(sub->fx, jm, 0.0f);
+            }
+            break;
+        }
+    }
+    ItemObject_TickTimers(sub->timers);
+}
+
+/* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds
+ * 0x1E..0x23. The item stays in the character's hand with a per-kind
+ * offset/rotation (kind 0x21 spins) until the release flag is set, and a
+ * child effect follows it each frame. */
+
+extern "C" void SpriteSlot_InitLoop(struct SpriteSlot *self, unsigned char modelIndex);
+
+void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
+{
+    HeldPropWork *w = (HeldPropWork *)self->work;
+    float m[4][4];
+    Vec rot;
+    Vec v;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_WARIO_CAR:
+            self->variant = 0;
+            break;
+        case ITEM_SHELL_BODY:
+            self->variant = 1;
+            break;
+        case ITEM_TAMAGO_BODY:
+            self->variant = 2;
+            break;
+        case ITEM_REIKONKA:
+            self->variant = 3;
+            break;
+        case ITEM_SHIELD:
+            self->variant = 4;
+            break;
+        case ITEM_HANSYA_SHIELD:
+            self->variant = 5;
+            break;
+        }
+        switch (self->kind) {
+        case ITEM_WARIO_CAR:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1E);
+            break;
+        case ITEM_SHELL_BODY:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1F);
+            break;
+        case ITEM_TAMAGO_BODY:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x20);
+            break;
+        case ITEM_REIKONKA:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x21);
+            break;
+        case ITEM_SHIELD:
+            SpriteSlot_InitLoop(&self->sprite, 0x22);
+            break;
+        case ITEM_HANSYA_SHIELD:
+            SpriteSlot_InitLoop(&self->sprite, 0x23);
+            break;
+        }
+        self->sprite.flags = 4;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.alpha = 0.0f;
+        w->u14.spin = 0.0f;
+        switch (self->kind) {
+        case ITEM_WARIO_CAR:
+        case ITEM_SHELL_BODY:
+        case ITEM_TAMAGO_BODY:
+            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            break;
+        case ITEM_REIKONKA:
+            break;
+        case ITEM_SHIELD:
+        case ITEM_HANSYA_SHIELD:
+            w->fx = DrawEffect_SpawnDirect(Effect_BindRes31or34_Init);
+            if (w->fx != 0 && self->kind == ITEM_HANSYA_SHIELD) {
+                w->fx->variant = 1;
+            }
+            break;
+        }
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        break;
+    }
+
+    if (w->release) {
+        if (w->fx != 0) {
+            w->fx->finished = 1;
+        }
+        w->fx = 0;
+        Item_Dispose(self);
+        return;
+    }
+    self->sprite.alpha += 0.1f;
+    if (1.0f < self->sprite.alpha) {
+        self->sprite.alpha = 1.0f;
+    }
+    rot.x = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.x;
+    rot.y = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.y;
+    rot.z = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.z;
+    if (self->kind == ITEM_REIKONKA) {
+        w->u14.spin = BuildOrientationFromYaw(0.087266445f + w->u14.spin);
+        rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
+    }
+    Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0, g_handheldPosesKind1E[self->variant].scale);
+    Item_HideDuringCoinJump(self, w->driver);
+    SpriteSlot_TickAnim(&self->sprite);
+    Mtx_TransposeToMtx44(m, self->sprite.matrix);
+    if (w->fx != 0) {
+        switch (self->kind) {
+        case ITEM_WARIO_CAR:
+            Vec3_Set(&v, 0.0f, 1.0f, 0.0f);
+            Mtx44_TransformVec3(&v, m, v);
+            if (self->sprite.animated) {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+            } else {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, 0.0f);
+            }
+            break;
+        case ITEM_SHELL_BODY:
+            if (self->sprite.animated) {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, self->position, 2.6f * self->scale, self->sprite.alpha);
+            } else {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, self->position, 2.6f * self->scale, 0.0f);
+            }
+            break;
+        case ITEM_TAMAGO_BODY:
+            Vec3_Set(&v, 0.0f, 4.0f, 0.0f);
+            Mtx44_TransformVec3(&v, m, v);
+            if (self->sprite.animated) {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 1.1f * (4.0f * self->scale), self->sprite.alpha);
+            } else {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
+            }
+            break;
+        case ITEM_SHIELD:
+        case ITEM_HANSYA_SHIELD:
+            if (self->sprite.animated) {
+                Effect_ApplyUvScrollAlong_E4(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
+            } else {
+                Effect_ApplyUvScrollAlong_E4(w->fx, self->position, 1.3 * self->scale, 0.0f);
+            }
+            break;
+        }
+    }
+}
+
+/* ItemObject_Tick_Dispatch16To1d (0x800E246C): handheld item kinds
+ * 0x16..0x1D held by the character until the release flag is set. Kind
+ * 0x19 pulses its scale along per-axis keyframe curves, kind 0x1B keeps a
+ * second sprite nudged toward the camera, kind 0x1C flickers, and the
+ * others drive a child effect from a named joint. */
+
+
+#include "game/DrawEffectPool.h"
+#include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
+extern "C" void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy); /* with SpriteSlot.h in place of the local copies the unit's code changes */
+
+void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
+{
+    HeldPropWork *w = (HeldPropWork *)self->work;
+    PulseTable tbl;
+    float m[4][4];
+    float sm[4][4];
+    float tm[4][4];
+    Vec s;
+    Vec v;
+    Vec itemCenter;
+    Vec f01Center;
+    Vec d;
+    PulseKey *k;
+    float *out;
+    int i;
+    int j;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_MIRACLE_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x16);
+            break;
+        case ITEM_DASH_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x17);
+            break;
+        case ITEM_GENKI_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x18);
+            break;
+        case ITEM_KYODAIKA_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x19);
+            break;
+        case ITEM_KYUUSYUU_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1A);
+            break;
+        case ITEM_NURUNURU_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1B);
+            break;
+        case ITEM_TOUMEI_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1C);
+            break;
+        case ITEM_HEAVY_KINOKO:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x1D);
+            break;
+        }
+        self->sprite.flags = 4;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.alpha = 0.0f;
+        w->u14.fade = 0.0f;
+        w->phase = 0.0f;
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+        switch (self->kind) {
+        case ITEM_MIRACLE_KINOKO:
+            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            break;
+        case ITEM_DASH_KINOKO:
+            break;
+        case ITEM_GENKI_KINOKO:
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+            w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            break;
+        case ITEM_KYODAIKA_KINOKO:
+            break;
+        case ITEM_KYUUSYUU_KINOKO:
+            w->fx = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
+            break;
+        case ITEM_NURUNURU_KINOKO:
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
+            w->child = ItemObject_AllocFromPool(ItemObject_NullTick);
+            if (w->child != 0) {
+                SpriteSlot_InitNonLoop(&w->child->sprite, 0x1B);
+                SpriteSlot_SetTranslateDxDy(&w->child->sprite, 0.0f, -0.008333334f);
+                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, "item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
+                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, "item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&w->child->sprite, 1);
+            }
+            break;
+        }
+        w->timers[0] = 0;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        break;
+    }
+
+    if (w->release) {
+        Item_FreeAndClear(&w->child);
+        if (w->fx != 0) {
+            w->fx->finished = 1;
+        }
+        w->fx = 0;
+        Item_Dispose(self);
+        return;
+    }
+    if (self->kind == ITEM_MIRACLE_KINOKO) {
+        Item_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
+    } else {
+        Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
+    }
+    if (self->kind == ITEM_KYODAIKA_KINOKO) {
+        tbl = s_pulseTable;
+        k = tbl.axis;
+        out = &s.x;
+        for (i = 0; i < 3; i++) {
+            if (w->phase <= k->t[0]) {
+                *out = k->v[1];
+            } else if (k->t[8] <= w->phase) {
+                *out = k->v[8];
+            } else {
+                for (j = 0; j < 8; j++) {
+                    if (k->t[j] <= w->phase && w->phase < k->t[j + 1]) {
+                        *out = (w->phase - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
+                    }
+                }
+            }
+            *out = 0.5f * *out + 0.5f;
+            k++;
+            out++;
+        }
+        Mtx_TransposeToMtx44(m, self->sprite.matrix);
+        Matrix4_Identity(sm);
+        Mtx44_Scale_PerAxis(sm, sm, s.x, s.y, s.z);
+        Matrix4_Multiply(m, sm, m);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+        w->phase += 1.0f;
+        if (101.0f <= w->phase) {
+            w->phase = 101.0f;
+        }
+    }
+    SpriteSlot_TickAnim(&self->sprite);
+    w->u14.fade += 0.1f;
+    if (1.0f < w->u14.fade) {
+        w->u14.fade = 1.0f;
+    }
+    self->sprite.alpha = w->u14.fade;
+    Item_HideDuringCoinJump(self, w->driver);
+    switch (self->kind) {
+    case ITEM_MIRACLE_KINOKO:
+        if (w->fx != 0) {
+            JointByName_GetWorldPosition(&v, &self->sprite, "it_q_00_center_joint");
+            if (self->sprite.animated) {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, self->sprite.alpha);
+            } else {
+                Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, 0.0f);
+            }
+        }
+        break;
+    case ITEM_GENKI_KINOKO:
+        if (w->fx != 0) {
+            JointByName_GetWorldPosition(&itemCenter, &self->sprite, "item_center_joint");
+            if (self->sprite.animated) {
+                Effect_BuildYawPitchScaleMtx_48(w->fx, itemCenter, 2.5f * self->scale, self->sprite.alpha);
+            } else {
+                Effect_BuildYawPitchScaleMtx_48(w->fx, itemCenter, 2.5f * self->scale, 0.0f);
+            }
+        }
+        break;
+    case ITEM_KYUUSYUU_KINOKO:
+        if (w->fx != 0) {
+            JointByName_GetWorldPosition(&f01Center, &self->sprite, "it_f_01_center_joint");
+            if (self->sprite.animated) {
+                CoinJumpFx_UpdateParticleGrid(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
+            } else {
+                CoinJumpFx_UpdateParticleGrid(w->fx, f01Center, 0.7f * self->scale, 0.0f);
+            }
+        }
+        break;
+    case ITEM_NURUNURU_KINOKO:
+        if (w->child != 0) {
+            Mtx_Copy(w->child->sprite.matrix, self->sprite.matrix);
+            Vec3_Copy(&w->child->position, &self->position);
+            Vec3_Copy(&w->child->rotation, &self->rotation);
+            w->child->scale = self->scale;
+            if (self->sprite.animated) {
+                w->child->sprite.alpha = self->sprite.alpha;
+            } else {
+                w->child->sprite.alpha = 0.0f;
+            }
+            Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &w->child->position);
+            Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
+            Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
+            Mtx44_Translate(tm, tm, d);
+            Mtx_TransposeFromMtx44(w->child->sprite.matrix, tm);
+        }
+        if (w->timers[0] == 0) {
+            w->timers[0] = 60;
+        }
+        break;
+    case ITEM_TOUMEI_KINOKO:
+        w->phase = BuildOrientationFromYaw(0.034906577f + w->phase);
+        self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
+        break;
+    }
+    ItemObject_TickTimers((unsigned int *)w->timers);
+}
+
+/* ItemObject_Tick_DispatchcTo15 (0x800E2CF0): handheld item kinds
+ * 0x0C..0x15. Each kind is held either by the character's hand or by the
+ * kart's joint 12 with a per-kind offset/rotation, scaled by the driver's
+ * boost bonus, and drives a child effect until the release flag is set
+ * (kinds 0x14/0x15 play an SE when dropped). */
+
+extern "C" void KartDriver_BuildJoint12EulerTransform(struct SpriteSlot *slot, struct KartDriver *driver, Vec offset, Vec euler, float scale);
+
+void ItemObject_Tick_DispatchcTo15(ItemObject *self)
+{
+    HeldPropWork *w = (HeldPropWork *)self->work;
+    float m[4][4];
+    Vec ofs;
+    Vec rot;
+    Vec rot2;
+    Vec v;
+    float k;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_CAKE:
+            self->variant = 0;
+            break;
+        case ITEM_NINNIKU:
+            self->variant = 1;
+            break;
+        case ITEM_POWER_ESA:
+            self->variant = 2;
+            break;
+        case ITEM_MONSTER_ESA:
+            self->variant = 3;
+            break;
+        case ITEM_STAR_BANANA:
+            self->variant = 4;
+            break;
+        case ITEM_MELON:
+            self->variant = 5;
+            break;
+        case ITEM_HONOO_NO_MOTO:
+            self->variant = 6;
+            break;
+        case ITEM_OISII_BANANA:
+            self->variant = 7;
+            break;
+        case ITEM_NIKU:
+            self->variant = 8;
+            break;
+        case ITEM_PRINCESS_DRINK:
+            self->variant = 9;
+            break;
+        }
+        switch (self->kind) {
+        case ITEM_CAKE:
+            SpriteSlot_InitNonLoop(&self->sprite, 0xC);
+            break;
+        case ITEM_NINNIKU:
+            SpriteSlot_InitNonLoop(&self->sprite, 0xD);
+            break;
+        case ITEM_POWER_ESA:
+            SpriteSlot_InitLoop(&self->sprite, 0xE);
+            break;
+        case ITEM_MONSTER_ESA:
+            SpriteSlot_InitLoop(&self->sprite, 0xF);
+            break;
+        case ITEM_STAR_BANANA:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x10);
+            break;
+        case ITEM_MELON:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x11);
+            break;
+        case ITEM_HONOO_NO_MOTO:
+            SpriteSlot_InitLoop(&self->sprite, 0x12);
+            break;
+        case ITEM_OISII_BANANA:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x13);
+            break;
+        case ITEM_NIKU:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x14);
+            break;
+        case ITEM_PRINCESS_DRINK:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x15);
+            break;
+        }
+        self->sprite.flags = 4;
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.alpha = 0.0f;
+        switch (self->kind) {
+        case ITEM_POWER_ESA:
+        case ITEM_STAR_BANANA:
+        case ITEM_PRINCESS_DRINK:
+            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            break;
+        case ITEM_CAKE:
+        case ITEM_NINNIKU:
+        case ITEM_MONSTER_ESA:
+        case ITEM_MELON:
+        case ITEM_OISII_BANANA:
+        case ITEM_NIKU:
+            w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+            break;
+        }
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        break;
+    }
+
+    if (w->release) {
+        switch (self->kind) {
+        case ITEM_OISII_BANANA:
+            break;
+        case ITEM_NIKU:
+            SoundMgr_PlaySE_Positional(0xB4, self->position, 0);
+            break;
+        case ITEM_PRINCESS_DRINK:
+            SoundMgr_PlaySE_Positional(0xB0, self->position, 0);
+            break;
+        }
+        if (w->fx != 0) {
+            w->fx->finished = 1;
+        }
+        w->fx = 0;
+        Item_Dispose(self);
+        return;
+    }
+    self->sprite.alpha += 0.1f;
+    if (1.0f < self->sprite.alpha) {
+        self->sprite.alpha = 1.0f;
+    }
+    self->scale = g_handheldItemPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetHeldItemScale(w->driver);
+    if (g_handheldItemPoses[self->variant].onKart) {
+        Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+        Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
+        rot.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
+        rot.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
+        rot.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
+        KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, ofs, rot, self->scale);
+    } else {
+        rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
+        rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
+        rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
+        Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0, g_handheldItemPoses[self->variant].scale);
+    }
+    Item_HideDuringCoinJump(self, w->driver);
+    SpriteSlot_TickAnim(&self->sprite);
+    switch (self->kind) {
+    case ITEM_OISII_BANANA:
+        JointByName_GetWorldPosition(&v, &self->sprite, "item_center_joint");
+        break;
+    case ITEM_STAR_BANANA:
+        JointByName_GetWorldPosition(&v, &self->sprite, "item_center_joint");
+        break;
+    case ITEM_CAKE:
+        JointByName_GetWorldPosition(&v, &self->sprite, "item_center_joint");
+        break;
+    default:
+        Vec3_Set(&v, 0.0f, g_effectAnchorsKind0C[self->variant].y, 0.0f);
+        Mtx_TransposeToMtx44(m, self->sprite.matrix);
+        Mtx44_TransformVec3(&v, m, v);
+        break;
+    }
+    k = self->scale * g_effectAnchorsKind0C[self->variant].scale;
+    switch (self->kind) {
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+        if (self->sprite.animated) {
+            Effect_TwoChildPlace_AndForward_E4(w->fx, v, k, self->sprite.alpha);
+        } else {
+            Effect_TwoChildPlace_AndForward_E4(w->fx, v, k, 0.0f);
+        }
+        break;
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+        if (self->sprite.animated) {
+            Effect_BuildYawPitchScaleMtx_48(w->fx, v, k, self->sprite.alpha);
+        } else {
+            Effect_BuildYawPitchScaleMtx_48(w->fx, v, k, 0.0f);
+        }
+        break;
+    }
+    ItemObject_TickTimers(w->timers);
+}
+
+/* ItemObject_Tick_DispatchShellGroup (0x800E33C4): shell-type items held
+ * on the kart (kinds 1..0xB, 0x89, 0x8F). The item is attached to the
+ * kart's joint 12, grows in with a sine pulse after being fired, hits the
+ * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
+ * drives a trail effect with a looping SE, kind 0xB animates its chain. */
+
+extern "C" void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
+#include "game/DrawEffectItemFx.h"
+
+void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
+{
+    ShellHoldWork *w = (ShellHoldWork *)self->work;
+    Vec lp;
+    Vec rot;
+    int done = 0;
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_HAMMER_L:
+            self->variant = 0;
+            break;
+        case ITEM_HAMMER_M:
+            self->variant = 1;
+            break;
+        case ITEM_KINOKO_HAMMER:
+            self->variant = 2;
+            break;
+        case ITEM_PIKOPIKO_HAMMER:
+            self->variant = 3;
+            break;
+        case ITEM_PIKOPIKO_HAMMER_W:
+            self->variant = 4;
+            break;
+        case ITEM_10T_HAMMER:
+            self->variant = 5;
+            break;
+        case ITEM_MONSTER_HAMMER:
+            self->variant = 6;
+            break;
+        case ITEM_HARISEN:
+            self->variant = 7;
+            break;
+        case ITEM_FRYING_PAN:
+            self->variant = 8;
+            break;
+        case ITEM_DENGEKI_STICK:
+            self->variant = 9;
+            break;
+        case ITEM_BIYOYON_PUNCH:
+            self->variant = 10;
+            break;
+        case ITEM_SPANNER:
+            self->variant = 11;
+            break;
+        case ITEM_DODEKA_ENPITU:
+            self->variant = 12;
+            break;
+        }
+        SpriteSlot_InitNonLoop(&self->sprite, g_shellPoses[self->variant].anim);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->sprite.alpha = 0.0f;
+        ItemTracker_AcquireLock(self);
+        ItemTracker_SetTrackPhase(self, 0);
+        w->grow = 1.0f;
+        if (self->kind == ITEM_BIYOYON_PUNCH) {
+            SpriteSlot_SetJointScaleByName(&self->sprite, "item_chn96_joint", 1.5f, 1.6f, 1.0f);
+        }
+        if (self->kind == ITEM_DENGEKI_STICK) {
+            w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_KartShadow_TwoSlot);
+            w->seCh = -1;
+        }
+        w->timers[0] = 0;
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        break;
+    }
+
+    if (ItemCollision_Check(self) == 1) {
+        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+        if (w->driver != ItemTracker_GetTargetKart(self)) {
+            ItemHit_Dispatch(self, 0, 0, 0);
+            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant].se, self->position, 0);
+        }
+    }
+    if (w->grow < 1.0f) {
+        ItemTracker_SetTrackPhase(self, 1);
+    } else {
+        ItemTracker_SetTrackPhase(self, 0);
+    }
+    switch (w->release) {
+    case 0:
+        self->sprite.alpha += 0.1f;
+        if (1.0f < self->sprite.alpha) {
+            self->sprite.alpha = 1.0f;
+        }
+        break;
+    case 1:
+        self->sprite.alpha -= 0.02f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.alpha = 0.0f;
+            done = 1;
+        }
+        break;
+    case 2:
+        done = 1;
+        break;
+    }
+    if (done) {
+        if (self->kind == ITEM_DENGEKI_STICK) {
+            if (w->trail != 0) {
+                w->trail->finished = 1;
+            }
+            w->trail = 0;
+            if (w->seCh >= 0) {
+                SoundMgr_StopSE_OrSpecial(0x91, w->seCh);
+                w->seCh = -1;
+            }
+        }
+        ItemTracker_ReleaseLock(self);
+        Item_Dispose(self);
+        return;
+    }
+    if (w->fired != 0) {
+        w->grow = 0.0f;
+        if (self->kind == ITEM_BIYOYON_PUNCH) {
+            SoundMgr_PlaySE_Positional(0xB6, self->position, 0);
+            w->timers[0] = 0;
+        } else if (self->kind != ITEM_PIKOPIKO_HAMMER && self->kind != ITEM_PIKOPIKO_HAMMER_W) {
+            SoundMgr_PlaySE_Positional(0x67, self->position, 0);
+        }
+        w->fired = 0;
+    }
+    if (self->kind == ITEM_BIYOYON_PUNCH) {
+        if (w->timers[0] == 0) {
+            w->grow += 0.05f;
+        }
+    } else {
+        w->grow += 0.045454547f;
+    }
+    if (1.0f < w->grow) {
+        w->grow = 1.0f;
+    }
+    if (w->grow < 1.0f) {
+        self->sprite.animated = 1;
+    } else if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+    self->scale = g_shellPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetHeldItemScale(w->driver);
+    if (w->grow < 1.0f) {
+        self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
+    }
+    Vec3_Lerp(&lp, g_shellPoses[self->variant].far, g_shellPoses[self->variant].near, sinf(3.141592f * w->grow));
+    if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
+        Vec3_Lerp(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
+    }
+    rot.x = 0.017453289f * g_shellPoses[self->variant].rot.x;
+    rot.y = 0.017453289f * g_shellPoses[self->variant].rot.y;
+    rot.z = 0.017453289f * g_shellPoses[self->variant].rot.z;
+    KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, lp, rot, self->scale);
+    Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
+    if (self->kind == ITEM_BIYOYON_PUNCH) {
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 20.0f * w->grow);
+        SpriteSlot_SetScale(&self->sprite, 0.0f);
+    }
+    if (self->kind == ITEM_DENGEKI_STICK) {
+        if (self->sprite.animated) {
+            DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, self->sprite.alpha);
+        } else {
+            DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, 0.0f);
+        }
+        if (w->driver->localPlayer != 0) {
+            if (w->seCh < 0) {
+                w->seCh = SoundMgr_CountActiveSEInstances(0x91);
+                if (w->seCh >= 0) {
+                    SoundMgr_PlaySE_Positional(0x91, self->position, w->seCh);
+                }
+            } else {
+                SoundMgr_PlaySE_WithChannel(0x91, self->position, w->seCh);
+            }
+        }
+    }
+    ItemObject_TickTimers(w->timers);
+}
+
+/* ---- ItemObject_Tick_AwaitInitThenFree ---- */
+/* A placeholder item: it waits for the launch request, then frees itself. */
+
+void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)
+{
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
+        if (self->common.launch) {
+            self->common.launch = 0;
+            ItemObject_FreeToPool(self);
+        }
+        break;
+    }
+}

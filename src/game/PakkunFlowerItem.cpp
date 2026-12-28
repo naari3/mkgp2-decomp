@@ -1,0 +1,522 @@
+#include "game/types/PakkunFlowerWork.h"
+#include "game/ItemMotionInline.h"
+#include "game/ItemOrbitInline.h"
+#include "game/JointByName.h"
+#include "game/types/HSD_JObj.h"
+#include "game/MathLib.h"
+#include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
+#include "game/types/RaceContextSlot.h"
+#include "game/types/Vec.h"
+#include "game/types/PaceKey.h"
+
+/* PakkunFlower_ReturnAndAcquireTargetTick (0x800FEE8C): pakkun flower homing
+ * state machine. State 1 picks the nearest racer within 300 units, state 2
+ * turns toward it (5 deg/frame) until within 100 units or 30 frames, then
+ * swings back (10 deg/frame) until the tracker reports the return. */
+
+#include "game/clGame.h"
+#include "game/RaceContext.h"
+struct SpriteSlot;
+#include "game/SpriteSlot.h"
+#include "game/ItemTracker.h"
+#include "game/SoundMgr_SE.h"
+#include "game/KartItem.h"
+
+void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work)
+{
+    ItemObject *hand = work->hand;
+    float bestDist;
+
+    if (hand == 0) {
+        return;
+    }
+    switch (hand->flowerReturn.state) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 1, 0.0f);
+        hand->flowerReturn.state++;
+        hand->flowerReturn.step = 0;
+    case 1: {
+        int i;
+
+        switch (hand->flowerReturn.step) {
+        case 0:
+            hand->common.target = 0;
+            hand->flowerReturn.step++;
+        case 1:
+            for (i = 0; i < 0x80; i++) {
+                RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
+                if (slot != 0 && (slot->type == 0 || (unsigned int)(slot->type - 1) <= 2 || slot->type == 6)) {
+                    float m[4][4];
+                    Vec pos;
+                    float yaw;
+                    float dist;
+                    KartDriver *kart = slot->ownerKart;
+
+                    Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(kart));
+                    Mtx44_GetTranslation_ColMajor(&pos, m);
+                    yaw = Mtx44_GetYawOfPosZ(m);
+                    BuildOrientationFromYaw(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
+                    dist = Vec3_HorizontalDistance(&hand->position, &pos);
+                    if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
+                        hand->common.target = kart;
+                        bestDist = dist;
+                    }
+                }
+            }
+            if (hand->common.target != 0) {
+                hand->flowerReturn.state++;
+                hand->flowerReturn.step = 0;
+            }
+            break;
+        }
+        break;
+    }
+    case 2: {
+        Vec target;
+        float dist;
+        float yaw;
+
+        Mtx44_GetTranslation_RowMajor(&target, KartDriver_GetKartRootMtx(hand->common.target));
+        dist = Vec3_HorizontalDistance(&hand->position, &target);
+        yaw = Vec3_HorizontalYawTo(&hand->position, &target);
+        switch (hand->flowerReturn.step) {
+        case 0:
+            hand->common.timers[0] = 30;
+            hand->flowerReturn.step++;
+        case 1:
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
+            if (dist < 100.0f) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 2, 0.0f);
+                ItemTracker_SetTrackPhase(hand, 1);
+                SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
+                hand->flowerReturn.step++;
+            } else if (300.0f < dist || hand->common.timers[0] == 0) {
+                hand->flowerReturn.state = 1;
+                hand->flowerReturn.step = 0;
+            }
+            break;
+        case 2:
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
+            if (hand->sprite.state == SPRITE_ANIM_DONE) {
+                ItemTracker_SetTrackPhase(hand, 0);
+                hand->flowerReturn.state = 0;
+            }
+            break;
+        }
+        break;
+    }
+    }
+}
+
+/* PakkunFlower_LaunchAndTickStateMachine (0x800FF18C): held, flying and
+ * landed states of the pakkun flower item and its partner object. Sub-state 1
+ * holds it in the kart's hand until it is thrown, sub-state 2 flies it
+ * until it lands, and sub-state 3 lets the partner spin on the ground,
+ * pacing its animation along a keyframe curve, until its timer runs out
+ * and the return flight starts. A kart hit or a kick on either object ends
+ * the flight. */
+
+/* The pakkun flower tick addresses its joints relative to this table. */
+#include "game/speed_curves.h"
+#include "game/ItemObjectManager.h"
+
+const PaceKey g_pakkunHandPaceKeys = {
+    { 0.0f, 25.0f, 40.0f, 60.0f },
+    { 1.0f, 0.8f, 1.2f, 1.0f }
+};
+#include "game/Item.h"
+struct KartDriver;
+struct Vec;
+#include "game/ItemHitRegistry.h"
+#include "game/DrawEffectCallbacks.h"
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemSpriteInline.h"
+
+static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w)
+{
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            w->timers[0] = 10;
+        } else {
+            w->timers[0] = 0;
+        }
+        if (w->hand != 0) {
+            SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 0, 0.0f);
+        }
+        w->pace = 1.0f;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode != ITEM_REACT_TIMEOUT) {
+        self->velocity.y += -0.1f;
+    }
+    Item_EaseScale(self, 4.5f);
+}
+
+static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
+{
+    int j;
+
+    if (x <= k->t[0]) {
+        *out = k->v[0];
+    } else if (k->t[3] <= x) {
+        *out = k->v[3];
+    } else {
+        for (j = 0; j < 3; j++) {
+            if (k->t[j] < x && x <= k->t[j + 1]) {
+                *out = (x - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
+            }
+        }
+    }
+}
+
+void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w)
+{
+    PaceKey k;
+    Vec n;
+    int kicked;
+    int hit;
+    int landed;
+    float x;
+    float p;
+    float p2;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_NextStep(self);
+    case ITEM_STEP_RUN:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            w->thrown = 0;
+            if (w->hand != 0) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 0, 0.0f);
+            }
+            Item_BeginFadeIn(self);
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
+            self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
+            if (w->hand != 0) {
+                w->hand->rotation.y = self->rotation.y;
+            }
+            Item_HideDuringCoinJump(self, w->driver);
+            switch (w->launch) {
+            case 1:
+                self->sprite.animated = 1;
+                w->launch = 0;
+                w->thrown = 1;
+                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
+                if (w->hand != 0) {
+                    w->hand->rotation.y = 3.141592f + self->rotation.y;
+                }
+                Item_NextStep(self);
+                break;
+            case 2:
+                Item_Discard(self, &w->launch);
+                break;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            self->hitState = ITEMHIT_ACTIVE;
+            if (w->hand != 0) {
+                w->hand->hitState = ITEMHIT_ACTIVE;
+            }
+            self->sprite.castShadow = 1;
+            self->subStep++;
+            ItemHitRegistry_AddEntry(self);
+        case ITEM_STEP_RUN:
+            self->velocity.y += -0.1f;
+            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            Item_EaseScale(self, 4.5f);
+            kicked = 0;
+            if (self->hitState == ITEMHIT_HIT) {
+                kicked = 1;
+            }
+            if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
+                Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
+                kicked = 1;
+            }
+            if (kicked) {
+                self->hitState = ITEMHIT_OFF;
+                if (w->hand != 0) {
+                    w->hand->hitState = ITEMHIT_OFF;
+                }
+                SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+                Item_ApplyHitImpulse(self);
+                self->velocity.y = 1.0f;
+                self->velocity.x *= 0.1f;
+                self->velocity.z *= 0.1f;
+                Item_React(self, ITEM_REACT_ITEM_HIT);
+                break;
+            }
+            if (Item_CheckWallCollision(self, &n, 0)) {
+                Item_BounceOffWall(0.2f, 0.0f, self, n, 0xAA, 1);
+            }
+            if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
+                if (landed != 0) {
+                    SoundMgr_PlaySE_Positional(0xAA, self->position, 0);
+                    DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 1);
+                    Item_Stop(self);
+                    Item_NextStep(self);
+                }
+            } else {
+                self->hitState = ITEMHIT_OFF;
+                if (w->hand != 0) {
+                    w->hand->hitState = ITEMHIT_OFF;
+                }
+                Item_React(self, ITEM_REACT_FELL);
+            }
+            break;
+        }
+        break;
+    case 3:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            ItemTracker_AcquireLock(self);
+            ItemTracker_SetTrackPhase(self, 1);
+            if (w->hand != 0) {
+                ItemTracker_AcquireLock(w->hand);
+                ItemTracker_SetTrackPhase(w->hand, 0);
+            }
+            w->timers[0] = 120;
+            if (w->hand != 0) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 3, 0.0f);
+            }
+            self->subStep++;
+            self->mode = 0;
+        case ITEM_STEP_RUN:
+            if (w->hand != 0) {
+                x = w->hand->sprite.frame;
+                k = g_pakkunHandPaceKeys;
+                PaceKey_Eval(&k, x, &w->pace);
+                if (w->hand->sprite.state == SPRITE_ANIM_DONE) {
+                    w->timers[0] = 0;
+                }
+            }
+            if (w->timers[0] == 0) {
+                w->timers[0] = 900;
+                w->pace = 1.0f;
+                if (w->hand != 0) {
+                    SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 1, 0.0f);
+                }
+                w->hits = 0;
+                self->subStep++;
+            }
+            break;
+        case 2:
+            PakkunFlower_ReturnAndAcquireTargetTick(self, w);
+            break;
+        }
+        p = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, p, 0.052359864f);
+        p2 = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, p2, 0.052359864f);
+        Item_EaseScale(self, 4.5f);
+        switch (hit = ItemCollision_Check(self)) {
+        case 0:
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 5:
+            if (hit == 1) {
+                KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
+                ItemHit_Dispatch(self, 0, 0, 0);
+            }
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        case 4:
+            Item_HitOffKeepTarget(self, &w->target);
+            if (w->hand != 0) {
+                ItemTracker_ReleaseLock(w->hand);
+            }
+            if (w->hand != 0) {
+                w->hand->hitState = ITEMHIT_OFF;
+            }
+            Item_React(self, ITEM_REACT_TETHER);
+            return;
+        }
+        if (w->hand != 0) {
+            switch (hit = ItemCollision_Check(w->hand)) {
+            case 0:
+                break;
+            case 1:
+            case 2:
+            case 3:
+            case 5:
+                if (hit == 1) {
+                    KartDriver_CancelItem(ItemTracker_GetTargetKart(w->hand));
+                    ItemHit_Dispatch(w->hand, 0, 0, 0);
+                    w->hits++;
+                    if (w->hits >= 3) {
+                        w->timers[0] = 0;
+                    }
+                }
+                ItemTracker_SetTrackPhase(w->hand, 0);
+                break;
+            case 4:
+                w->target = ItemTracker_GetTargetKart(w->hand);
+                Item_HitOff(self);
+                ItemTracker_ReleaseLock(w->hand);
+                w->hand->hitState = ITEMHIT_OFF;
+                Item_React(self, ITEM_REACT_TETHER);
+                return;
+            }
+        }
+        kicked = 0;
+        if (self->hitState == ITEMHIT_HIT) {
+            kicked = 1;
+        }
+        if (w->hand != 0 && w->hand->hitState == ITEMHIT_HIT) {
+            Vec3_Copy(&self->hitImpulse, &w->hand->hitImpulse);
+            kicked = 1;
+        }
+        if (kicked) {
+            Item_HitOff(self);
+            if (w->hand != 0) {
+                ItemTracker_ReleaseLock(w->hand);
+            }
+            if (w->hand != 0) {
+                w->hand->hitState = ITEMHIT_OFF;
+            }
+            SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
+            Item_ApplyHitImpulse(self);
+            self->velocity.y = 1.0f;
+            self->velocity.x *= 0.1f;
+            self->velocity.z *= 0.1f;
+            Item_React(self, ITEM_REACT_ITEM_HIT);
+            return;
+        }
+        if (self->subStep == 2 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+            Item_HitOff(self);
+            if (w->hand != 0) {
+                ItemTracker_ReleaseLock(w->hand);
+            }
+            if (w->hand != 0) {
+                w->hand->hitState = ITEMHIT_OFF;
+            }
+            Item_FreeAndClear(&w->hand);
+            ItemObject_FreeToPool(self);
+        }
+        break;
+    }
+}
+
+/* PakkunFlowerItem_Tick (0x800FFBB8): per-frame tick of the pakkun flower item.
+ * On spawn it allocates its partner object (kind 0x57) and splits the two
+ * blade joints between them. State 1 is held/flying, state 2 fades it out
+ * or tethers it back to the kart. Each frame the partner follows the
+ * item's top joint, scaled by the spin pace. */
+
+#include "game/ItemAlias.h"
+#include "game/ItemDispose.h"
+#include "game/ItemTicks.h"
+
+void PakkunFlowerItem_Tick(ItemObject *self)
+{
+    PakkunFlowerWork *w = &self->pakkunFlower;
+    float m[4][4];
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        w->spawned = 1;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x55);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hati_joint", JOBJ_HIDDEN, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_flower_joint", JOBJ_HIDDEN, 1);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        w->thrown = 1;
+        self->sprite.flags = 4;
+        self->hitPriority = 4;
+        self->hitState = ITEMHIT_OFF;
+        w->hand = ItemObject_AllocFromPool(ItemObject_NullTick);
+        if (w->hand != 0) {
+            w->hand->pakkunFlower.shellColor = w->shellColor;
+            w->hand->common.active = 1;
+            w->hand->kind = 0x57;
+            w->hand->parent = self;
+            SpriteSlot_InitNonLoop(&w->hand->sprite, 0x56);
+            SpriteSlot_SetJointVisibilityByName(&w->hand->sprite, "item_hati_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&w->hand->sprite, "item_flower_joint", JOBJ_HIDDEN, 0);
+            w->hand->common.ownerSlot = w->owner.slot;
+            w->hand->common.driver = w->driver;
+            w->hand->hitPriority = 4;
+            w->hand->hitState = ITEMHIT_OFF;
+        }
+        w->pace = 1.0f;
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        PakkunFlower_LaunchAndTickStateMachine(self, w);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_ITEM_HIT:
+            PakkunFlower_FadeOut(self, w);
+            break;
+        case ITEM_REACT_FELL:
+            PakkunFlower_FadeOut(self, w);
+            break;
+        case ITEM_REACT_TETHER:
+            switch (self->step) {
+            case ITEM_STEP_SETUP:
+                Item_StopNoShadow(self);
+                w->tether = 0.0f;
+                w->tetherScale = self->scale;
+                if (w->hand != 0) {
+                    SpriteSlot_SetAnimFrameAndApplyScale(&w->hand->sprite, 0, 0.0f);
+                }
+                w->pace = 1.0f;
+                self->step++;
+            case ITEM_STEP_RUN:
+                break;
+            }
+            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
+                Item_Finish(self);
+            }
+            break;
+        case ITEM_REACT_TIMEOUT:
+            PakkunFlower_FadeOut(self, w);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        Item_FreeAndClear(&w->hand);
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    if (w->thrown != 0) {
+        Matrix4_Identity(m);
+        Mtx44_Scale_Uniform(self->scale, m, m);
+        Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
+        Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
+        Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
+        Mtx44_Translate(m, m, self->position);
+        Mtx_TransposeFromMtx44(self->sprite.matrix, m);
+    }
+    SpriteSlot_TickAnim(&self->sprite);
+    if (w->hand != 0) {
+        JointByName_GetWorldPosition(&w->hand->position, &self->sprite, "item_top_joint");
+        w->hand->scale = self->scale * w->pace;
+        w->hand->sprite.alpha = self->sprite.alpha;
+        w->hand->sprite.animated = self->sprite.animated;
+        SpriteSlot_SetTransform(&w->hand->sprite, w->hand->position, w->hand->rotation, w->hand->scale);
+    }
+    ItemObject_TickTimers(w->timers);
+}
+

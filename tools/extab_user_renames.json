@@ -252,7 +252,7 @@
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
-  "src/game/Tachometer.c": {
+  "src/game/Tachometer.cpp": {
     "CreateHandle__7ResCtrlFi": "SpriteHandle_CreateDefault",
     "extab_Tachometer_UpdateDisplaySpeed": "@etb_8000A074",
     "extabindex_Tachometer_UpdateDisplaySpeed": "@eti_80022730",
@@ -272,12 +272,12 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/HeartCompoundItem.c": {
-    "extab_HeartCompoundItem_TickReleasePhase": "@etb_8000B674",
-    "extab_HeartCompoundItem_TickCarryPhase": "@etb_8000B67C",
+  "src/game/HeartCompoundItem.cpp": {
+    "extab_HeartCompoundItem_TickReleasePhase__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B674",
+    "extab_HeartCompoundItem_TickCarryPhase__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B67C",
     "extab_HeartCompoundItem_Update": "@etb_8000B684",
-    "extabindex_HeartCompoundItem_TickReleasePhase": "@eti_80023EC4",
-    "extabindex_HeartCompoundItem_TickCarryPhase": "@eti_80023ED0",
+    "extabindex_HeartCompoundItem_TickReleasePhase__FP10ItemObjectP14ItemWorkCommon": "@eti_80023EC4",
+    "extabindex_HeartCompoundItem_TickCarryPhase__FP10ItemObjectP14ItemWorkCommon": "@eti_80023ED0",
     "extabindex_HeartCompoundItem_Update": "@eti_80023EDC"
   },
   "src/game/TransparentDraw.cpp": {
@@ -500,21 +500,21 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/EggItem.c": {
-    "extab_EggItem_OnGroundDriftTick": "@etb_8000B5DC",
-    "extabindex_EggItem_OnGroundDriftTick": "@eti_80023DE0",
-    "extab_EggItem_Tick_HeldAndHoming": "@etb_8000B5E4",
-    "extabindex_EggItem_Tick_HeldAndHoming": "@eti_80023DEC",
+  "src/game/EggItem.cpp": {
+    "extab_EggItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5DC",
+    "extabindex_EggItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DE0",
+    "extab_EggItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5E4",
+    "extabindex_EggItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DEC",
     "extab_EggItem_Dispatch": "@etb_8000B5EC",
     "extabindex_EggItem_Dispatch": "@eti_80023DF8"
   },
-  "src/game/TaruItem.c": {
-    "extab_TaruItem_OnGroundDriftTick": "@etb_8000B5C4",
-    "extabindex_TaruItem_OnGroundDriftTick": "@eti_80023DBC",
+  "src/game/TaruItem.cpp": {
+    "extab_TaruItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5C4",
+    "extabindex_TaruItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DBC",
     "extab_TaruItem_Dispatch": "@etb_8000B5D4",
     "extabindex_TaruItem_Dispatch": "@eti_80023DD4",
-    "extab_TaruItem_Tick_HeldAndHoming": "@etb_8000B5CC",
-    "extabindex_TaruItem_Tick_HeldAndHoming": "@eti_80023DC8"
+    "extab_TaruItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5CC",
+    "extabindex_TaruItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DC8"
   },
   "src/game/ItemObject_OnchiSpeaker.c": {
     "extab_OnchiSpeaker_State2_Active": "@etb_8000B624",
@@ -524,11 +524,11 @@
     "extab_OnchiSpeaker_State2_Flight": "@etb_8000B62C",
     "extabindex_OnchiSpeaker_State2_Flight": "@eti_80023E58"
   },
-  "src/game/BananaTriple.c": {
-    "extab_BananaTriple_StuckOnDriverTick": "@etb_8000B5A4",
-    "extabindex_BananaTriple_StuckOnDriverTick": "@eti_80023D8C",
-    "extab_BananaTriple_OnImpactTick": "@etb_8000B5AC",
-    "extabindex_BananaTriple_OnImpactTick": "@eti_80023D98",
+  "src/game/BananaTriple.cpp": {
+    "extab_BananaTriple_StuckOnDriverTick__FP10ItemObjectP10BananaWork": "@etb_8000B5A4",
+    "extabindex_BananaTriple_StuckOnDriverTick__FP10ItemObjectP10BananaWork": "@eti_80023D8C",
+    "extab_BananaTriple_OnImpactTick__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5AC",
+    "extabindex_BananaTriple_OnImpactTick__FP10ItemObjectP14ItemWorkCommon": "@eti_80023D98",
     "extab_BananaTriple_Tick_HeldAndHoming": "@etb_8000B5B4",
     "extabindex_BananaTriple_Tick_HeldAndHoming": "@eti_80023DA4",
     "extab_BananaTriple_Dispatch": "@etb_8000B5BC",
@@ -589,13 +589,13 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/HighBeamItem.c": {
+  "src/game/HighBeamItem.cpp": {
     "extab_HighBeamItem_Tick": "@etb_8000B774",
     "extabindex_HighBeamItem_Tick": "@eti_80024044"
   },
-  "src/game/BombItem_Active.c": {
-    "extab_BombItem_TickActive": "@etb_8000B6FC",
-    "extabindex_BombItem_TickActive": "@eti_80023F90",
+  "src/game/BombItem_Active.cpp": {
+    "extab_BombItem_TickActive__FP10ItemObjectP8BombWork": "@etb_8000B6FC",
+    "extabindex_BombItem_TickActive__FP10ItemObjectP8BombWork": "@eti_80023F90",
     "extab_BombItem_Update": "@etb_8000B704",
     "extabindex_BombItem_Update": "@eti_80023F9C"
   },
@@ -3689,7 +3689,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/LapBanner.c": {
+  "src/game/LapBanner.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -3885,7 +3885,7 @@
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/SoundMgr_SE.c": {
+  "src/game/SoundMgr_SE.cpp": {
     "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
     "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60",
     "@eti_80023C6C": "@etb_8000B4E4"
@@ -4045,7 +4045,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF788"
   },
-  "src/game/Scene3D.c": {
+  "src/game/Scene3D.cpp": {
     "GetViewMatrix_Cached__8clCameraFv": "CObj_GetViewMatrix_Cached",
     "GetProjMatrix_Cached__8clCameraFv": "CObj_GetProjMatrix_Cached",
     "GetEyePosition__8clCameraFPv": "CObj_GetEyePosition",
@@ -4077,7 +4077,7 @@
     "Render__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Render",
     "Render__11JyugemuFlagFv": "Jyugemu_Flag_Render"
   },
-  "src/game/DisplayContext.c": {
+  "src/game/DisplayContext.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowTitle_PollEntry.cpp": {

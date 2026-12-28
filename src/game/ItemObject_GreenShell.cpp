@@ -1,0 +1,481 @@
+#include "game/voice/RaceVoice.h"
+#include "game/ItemOrbitInline.h"
+#include "game/ItemMotionInline.h"
+#include "game/types/DrawEffect.h"
+#include "game/GameIds.h"
+#include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
+#include "game/types/GreenShellWork.h"
+#include "game/types/Vec.h"
+#include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
+#include "game/clGame.h"
+
+/* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
+ * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
+ * kart's hand until it is thrown, sub-state 2 rolls it along the ground
+ * with a spin, bouncing off walls a few times and leaving the flying
+ * state on a kart hit, a wall stop, a fall or a timeout. */
+
+struct Vec;
+#include "game/Item.h"
+struct KartDriver;
+struct SpriteSlot;
+#include "game/DrawEffectHitFx.h"
+#include "game/DrawEffectSpawn.h"
+#include "game/types/math_fns.h"
+#include "game/ItemAlias.h"
+#include "game/SoundMgr_SE.h"
+extern "C" int Item_AdvanceProjectileGravity(ItemObject *self, float *groundY, float targetHeight, float heightStep, float gravity);
+
+static inline float sinf(float x)
+{
+    return sin(x);
+}
+
+static inline void GreenShell_StopRollSE(GreenShellWork *w)
+{
+    if (w->seCh >= 0) {
+        SoundMgr_StopSE_OrSpecial(0x80, w->seCh);
+        w->seCh = -1;
+    }
+}
+
+
+#include "game/DrawEffectCoinFx.h"
+extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
+#include "game/ItemFinish.h"
+#include "game/ItemStateInline.h"
+#include "game/ItemHitInline.h"
+#include "game/ItemDispose.h"
+#include "game/ItemSpriteInline.h"
+#include "game/DrawEffectHitFx.h"
+#include "game/SpriteSlot.h"
+#include "game/ItemTicks.h"
+
+static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
+{
+    self->rotation.y = BuildOrientationFromYaw(self->rotation.y + w->spin);
+    w->phase = BuildOrientationFromYaw(0.5235987f + w->phase);
+    self->rotation.x = 0.785398f * sinf(w->phase);
+    Item_EaseScale(self, 1.75f);
+}
+
+static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer)
+{
+    DrawEffect *e;
+    ItemObject *o;
+    int i;
+    Vec v;
+    Vec s;
+
+    switch (self->kind) {
+    case ITEM_MIDORI_KOURA:
+    case ITEM_GOLD_KOURA:
+        for (i = 0; i < 15; i++) {
+            e = DrawEffect_SpawnDirect(Effect_SpinBurst_Update);
+            if (e != 0) {
+                e->variant = self->kind;
+                Vec3_Copy(&e->pos, &self->position);
+                Vec3_Set(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
+                Vec2_RotateX(&v, &v, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+                Vec2_RotateY(&v, &v, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                Vec3_Scale(0.2f, &s, &self->velocity);
+                Vec3_Lerp(&e->vel, v, s, 0.5f);
+                e->scale = 0.4f * self->scale;
+                e->work.driver = w->target;
+            }
+        }
+        break;
+    case ITEM_BLACK_KOURA:
+        o = ItemObject_SpawnWithAlias(0x63, 0xFF);
+        if (o != 0) {
+            o->common.aliased = w->shellColor;
+            if (copyTimer) {
+                o->common.aliasKind = w->shellTimer;
+            }
+            Vec3_Copy(&o->position, &self->position);
+            o->common.owner = w->owner;
+            o->common.driver = w->driver;
+        }
+        break;
+    }
+    Item_Finish(self);
+}
+
+static void GreenShell_Break(ItemObject *self, GreenShellWork *w)
+{
+    GreenShell_Shatter(self, w, 0);
+}
+
+static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
+{
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        Vec3_Subtract_DestFirst(&w->launchPos, &self->position, &self->hitBy->position);
+        w->timers[0] = 30;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    Item_EaseScale(self, 1.75f);
+    if (Item_OrbitAnchorKart(self, &w->launchPos, w->timers[0], 0.26179934f, 0.26179934f)) {
+        Item_Finish(self);
+    }
+}
+
+static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
+{
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_StopNoShadow(self);
+        w->groundY = 0.0f;
+        w->spin = self->scale;
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->spin, 0.087266445f, 0.087266445f, self, &w->groundY)) {
+        Item_Finish(self);
+    }
+}
+
+static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w)
+{
+    Vec root;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        Item_PrepareHitRebound(self, &w->rebound, &w->launchPos, &w->timers[0]);
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (w->timers[0] == 0) {
+        if (w->bounces != 0) {
+            ItemHit_Dispatch(self, 0, &self->position, w->target);
+        }
+        GreenShell_Shatter(self, w, 1);
+        return;
+    }
+    Vec3_AddNormalizedXZ(self, &w->rebound, w->launchPos);
+    Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(w->target));
+    Vec3_Add_DestFirst(&self->position, &root, &w->rebound);
+    GreenShell_Spin(self, w);
+}
+
+static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w)
+{
+    float gy;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+        if (self->mode != ITEM_REACT_TIMEOUT) {
+            w->timers[0] = 10;
+        } else {
+            w->timers[0] = 0;
+        }
+        if (self->mode == ITEM_REACT_TIMEOUT) {
+            self->velocity.y = 0.0f;
+        }
+        self->step++;
+    case ITEM_STEP_RUN:
+        break;
+    }
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            Item_Finish(self);
+            return;
+        }
+    }
+    if (self->mode != ITEM_REACT_TIMEOUT) {
+        self->velocity.y += -0.2f;
+    }
+    if (ItemObject_GetGroundTypeAt(self->position, &gy, 0)) {
+        self->position.y += gy - w->groundY;
+        w->groundY = gy;
+    }
+    GreenShell_Spin(self, w);
+}
+
+void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
+{
+    Vec n;
+    int hit;
+
+    switch (self->step) {
+    case ITEM_STEP_SETUP:
+        if (self->variant != 0) {
+            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
+            KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
+            self->scale = 1.75f;
+            self->sprite.alpha = 1.0f;
+            self->sprite.animated = 1;
+            Item_SetStep(self, 2);
+            break;
+        }
+        Item_NextStep(self);
+    case ITEM_STEP_RUN:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+            w->setEffect = ItemObject_AllocItemSetEffect();
+            Item_BeginFadeIn(self);
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            Item_RenderFlyingFromKart(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
+            Item_HideDuringCoinJump(self, w->driver);
+            switch (w->launch) {
+            case 1:
+                self->sprite.animated = 1;
+                w->launch = 0;
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
+                Item_FreeAndClear(&w->setEffect);
+                Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);
+                Item_NextStep(self);
+                break;
+            case 2:
+                w->launch = 0;
+                Item_FreeAndClear(&w->setEffect);
+                Item_Finish(self);
+                break;
+            default:
+                Mtx44_GetTranslation_RowMajor(&w->launchPos, KartDriver_GetJointByIdx(w->driver, 12));
+                break;
+            }
+            break;
+        }
+        break;
+    case 2:
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_HitOnWithShadow(self);
+            ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
+            w->groundY = self->position.y - w->groundY;
+            if (self->kind != ITEM_BLACK_KOURA) {
+                w->bounces = 8;
+            } else {
+                w->bounces = 1;
+            }
+            w->spin = 0.087266445f;
+            w->phase = 0.0f;
+            w->timers[0] = 300;
+            w->timers[1] = 0;
+            w->eff = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
+            if (w->eff != 0) {
+                switch (self->kind) {
+                case ITEM_MIDORI_KOURA:
+                    w->eff->variant = 0;
+                    break;
+                case ITEM_BLACK_KOURA:
+                    w->eff->variant = 1;
+                    break;
+                case ITEM_GOLD_KOURA:
+                    w->eff->variant = 0;
+                    break;
+                }
+                switch (self->kind) {
+                case ITEM_MIDORI_KOURA:
+                    Vec3_Set(&w->eff->slot.color, 0.0f, 1.0f, 0.0f);
+                    break;
+                case ITEM_BLACK_KOURA:
+                    Vec3_Set(&w->eff->slot.color, 0.2f, 0.0f, 1.0f);
+                    break;
+                case ITEM_GOLD_KOURA:
+                    Vec3_Set(&w->eff->slot.color, 1.0f, 1.0f, 0.0f);
+                    break;
+                }
+            }
+            w->seCh = -1;
+            self->subStep++;
+        case ITEM_STEP_RUN:
+            break;
+        }
+        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        RaceVoice_OnItemMove(&self->position);
+        w->spin += 0.034906577f;
+        if (1.0471973f < w->spin) {
+            w->spin = 1.0471973f;
+        }
+        GreenShell_Spin(self, w);
+        hit = ItemCollision_Check(self);
+        switch (hit) {
+        case ITEMCOLL_HIT:
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+        case ITEMCOLL_BLOCKED:
+            if (hit == ITEMCOLL_BLOCKED) {
+                RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
+            }
+            Item_HitOffKeepTarget(self, &w->target);
+            if (hit == ITEMCOLL_HIT) {
+                w->bounces = 1;
+            } else {
+                w->bounces = 0;
+            }
+            GreenShell_StopRollSE(w);
+            Item_React(self, ITEM_REACT_HIT_KART);
+            return;
+        case ITEMCOLL_DEFLECTED:
+            RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            ItemTracker_SetTrackPhase(self, 0);
+            w->timers[1] = 5;
+            break;
+        case ITEMCOLL_HELD:
+            Item_ReportHitKeepTarget(self, &w->driver, &w->target);
+            GreenShell_StopRollSE(w);
+            Item_React(self, ITEM_REACT_TETHER);
+            return;
+        case ITEMCOLL_NO_HIT:
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        }
+        if (w->timers[1] == 0) {
+            ItemTracker_SetTrackPhase(self, 1);
+        }
+        if (self->hitState == ITEMHIT_HIT) {
+            Item_HitOff(self);
+            if ((signed char)self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_KnockUp(self, 0.1f);
+                GreenShell_StopRollSE(w);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
+                return;
+            }
+            GreenShell_StopRollSE(w);
+            Item_React(self, ITEM_REACT_PUSHED);
+            return;
+        }
+        if (Item_CheckWallCollision(self, &n, 0)) {
+            if (w->bounces != 0) {
+                w->bounces--;
+            }
+            if (w->bounces != 0) {
+                Item_BounceOffWall(0.8f, 0.0f, self, n, 0xCB, 2);
+            } else {
+                Item_HitOff(self);
+                Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
+                GreenShell_StopRollSE(w);
+                Item_React(self, ITEM_REACT_WALL);
+                return;
+            }
+        }
+        if (!Item_AdvanceProjectileGravity(self, &w->groundY, 7.0f, 1.0f, -0.2f)) {
+            Item_HitOff(self);
+            GreenShell_StopRollSE(w);
+            Item_React(self, ITEM_REACT_FELL);
+            return;
+        }
+        if (w->timers[0] == 0) {
+            Item_HitOff(self);
+            GreenShell_StopRollSE(w);
+            Item_React(self, ITEM_REACT_TIMEOUT);
+            return;
+        }
+        if (w->seCh < 0) {
+            w->seCh = SoundMgr_CountActiveSEInstances(0x80);
+            if (w->seCh >= 0) {
+                SoundMgr_PlaySE_Positional(0x80, self->position, w->seCh);
+            }
+        } else {
+            SoundMgr_PlaySE_WithChannel(0x80, self->position, w->seCh);
+        }
+        break;
+    }
+}
+
+/* ItemObject_Tick_Kind3dTo3f_GreenShell (0x800EFC84): per-frame tick of
+ * the green shell items (kinds 0x3D..0x3F). State 1 is held/flying, state 2
+ * dispatches on how the shell left the flying state: hit rebound, tether
+ * back to the kart, shatter, orbit, or a fade on the ground. Kind 0x3F
+ * also drives a spark spray, and the shell's trail effect follows it. */
+
+void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
+{
+    int i;
+    GreenShellWork *w = (GreenShellWork *)(self->work);
+
+    switch (self->state) {
+    case ITEM_STATE_SPAWN:
+        switch (self->kind) {
+        case ITEM_MIDORI_KOURA:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x41);
+            break;
+        case ITEM_BLACK_KOURA:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x42);
+            break;
+        case ITEM_GOLD_KOURA:
+            SpriteSlot_InitNonLoop(&self->sprite, 0x43);
+            break;
+        }
+        self->hitPriority = 3;
+        self->hitState = ITEMHIT_OFF;
+        if (self->kind == ITEM_GOLD_KOURA) {
+            w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        }
+        Item_SetState(self, ITEM_STATE_ACTIVE);
+    case ITEM_STATE_ACTIVE:
+        GreenShell_State1_Held(self, w);
+        break;
+    case ITEM_STATE_REACT:
+        switch (self->mode) {
+        case ITEM_REACT_HIT_KART:
+            GreenShell_Rebound(self, w);
+            break;
+        case ITEM_REACT_TETHER:
+            GreenShell_TetherToKart(self, w);
+            break;
+        case ITEM_REACT_ITEM_HIT:
+            GreenShell_Break(self, w);
+            break;
+        case ITEM_REACT_PUSHED:
+            GreenShell_OrbitBack(self, w);
+            break;
+        case ITEM_REACT_WALL:
+            GreenShell_Break(self, w);
+            break;
+        case ITEM_REACT_FELL:
+            GreenShell_FadeOnGround(self, w);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            GreenShell_FadeOnGround(self, w);
+            break;
+        }
+        break;
+    case ITEM_STATE_DONE:
+        if (w->eff != 0) {
+            w->eff->finished = 1;
+        }
+        if (w->spark != 0) {
+            w->spark->finished = 1;
+        }
+        w->eff = 0;
+        w->spark = 0;
+        Item_Dispose(self);
+        return;
+    }
+    Item_Move(self);
+    if (w->eff != 0) {
+        Vec3_Copy(&w->eff->pos, &self->position);
+        w->eff->scale = 0.7f * self->scale;
+        w->eff->slot.alpha = self->sprite.alpha;
+        *(unsigned char *)&w->eff->slot.visible = self->sprite.animated; /* stored as a plain byte: the target reloads after it */
+    }
+    if (w->spark != 0) {
+        if (self->sprite.animated) {
+            Effect_SparkSpray_PlaceChildren(w->spark, self->position, 3.0f * self->scale, self->sprite.alpha);
+        } else {
+            Effect_SparkSpray_PlaceChildren(w->spark, self->position, 3.0f * self->scale, 0.0f);
+        }
+    }
+    SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&w->timers[i]);
+    }
+}
+

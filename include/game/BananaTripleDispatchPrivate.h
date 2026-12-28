@@ -7,7 +7,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/BananaWork.h"
 extern unsigned char g_bananaTripleSpriteAnims[6];
-extern char g_bananaTripleJointNames[][3][0x40];
 extern const char g_bananaHitJointName[];
 struct DrawEffect;
 #include "game/DrawEffectSpawn.h"

@@ -14249,3 +14249,20 @@ So when a frame is 0x10 too big, change every Vec assignment of the function
 into an initialisation first. The order of the constants tells the rest: as
 C++ a header's inline functions put their constants in .sdata2 where the
 header is included (here types/Mtx34Orthonormalize.h, after LerpView).
+
+## From .c to .cpp (2026-12-28)
+
+The game was C++; the `.c` files under src/game are a leftover of matching
+function by function. 83 of 136 matched as C++ with nothing changed but the
+file name. What to look at when converting one:
+
+- Functions other units call need `extern "C"`: include the header that
+  declares them before their definition, with the same parameter types.
+- Local functions get mangled names: rename the symbol in symbols.txt.
+- Zero data (.bss, .sbss) is laid out in the order of the definitions in C++,
+  in reverse in C: turn the block around.
+- A file-scope `const` is internal in C++: write `extern const` in the
+  definition when another unit uses it.
+- When a function changes, look for Vec assignments (next to this section,
+  "zero vectors and const Vec copies") and hand-written reference counting
+  (game/HsdRefInline.h matches as C++).
