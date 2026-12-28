@@ -185,19 +185,17 @@ static inline unsigned char BootState_IsDue(void)
  * to 0 behind an init guard, and the word stands before the guard, which is
  * the layout of a scalar with a non-constant initialiser (an object with a
  * constructor puts the guard first). Nothing reads the word. */
+static void RefreshBootState();
+
 extern "C" void BootStateStruct_RefreshIfDue(void)
 {
     static int count = 0;
     if (BootState_IsDue() == 1) {
-        BootTimer *timer;
-        AcLib_Update();
-        g_bootState = *AmSys_GetInfo();
-        timer = g_bootTimer;
-        timer->lastTick = OSGetTick();
+        RefreshBootState();
     }
 }
 
-static inline void RefreshBootState() {
+static void RefreshBootState() {
     AcLib_Update();
     AmInfo *src=AmSys_GetInfo();
     BootTimer *timer=g_bootTimer;
@@ -205,7 +203,7 @@ static inline void RefreshBootState() {
     timer->lastTick=OSGetTick();
 }
 
-static inline void SetBootColor(BootColor color) {
+static void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 
@@ -435,7 +433,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
     }
 }
 
-static inline void PostDrawOverlay()
+static void PostDrawOverlay()
 {
     if (g_bootStatsOverlay==1) {
         OverlayText(1,12,28,"MAIN  BD ID %s",g_bootState.serial);
@@ -455,7 +453,7 @@ extern "C" void Frame_PostDrawOverlay(void)
     PostDrawOverlay();
 }
 
-static inline void UpdatePerFrameState()
+static void UpdatePerFrameState()
 {
     struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
