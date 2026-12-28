@@ -73,11 +73,6 @@ extern "C" {
 
 #include "game/speed_curves.h"
 
-/* ---- KartDriver::InitFull (0x8003F77C) ---- */
-/* 31 TUs merged by tools/merge_tus.py, .text 0x8003f77c..0x80045950.
- * Each section is the preprocessed original TU with its names suffixed _pN
- * (tools/extab_user_renames.json maps the symbols back). */
-/* ==== pool (tools/data2c.py) ==== */
 /* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
  * (tools/data2c.py). The functions reach them through the unit's .rodata
  * anchor. */
@@ -270,27 +265,14 @@ extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_j
 #include "game/types/clShadow.h"
 }
 
-/*
- * KartDriver destructor (0x80045950, 0x200). Releases the kart's scene
- * objects, effect slots and polymorphic helpers, unbinds the race slot and
- * frees the driver when called as a deleting destructor (flags > 0).
- * Compiled as C++ (the helpers are deleted through their virtual dtor).
- */
-
-
-
-extern "C" {
-#include "game/types/operator_new.h"
-
-}
-
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 
 extern "C" void SetAnimState(void *obj, int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);
 
-/* ---- KartDriver::~KartDriver (0x80045950) ---- */
-
+/* The item-use counters (was ItemUseStats.c after this file: its .data, the
+ * two switch tables of the inline category steps, starts four-byte aligned
+ * right behind this file's .data). */
 void ItemUseStats::RegisterUse()
 {
     used = 1;
@@ -348,29 +330,25 @@ void ItemUseStats::Decrement(int category)
     DecrementCategory(category);
 }
 
-/* The item-use counters (was ItemUseStats.c after this file: its .data, the
- * two switch tables of the inline category steps, starts four-byte aligned
- * right behind this file's .data). */
 extern "C" ItemClassRow *GetItemDataEntry_Bounded(int id)
 {
     return ItemClass_LookupBounded(id);
 }
 
+/* The two constructors (empty and full). The full one then builds the models
+ * and parts in KartDriver::InitFull. */
 KartDriver::KartDriver()
 {
     Init();
 }
 
-/* The two constructors (full and empty). The
- * full one then builds the models and parts in KartDriver::InitFull. */
 KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int kartType)
 {
     Init();
     InitFull(disp, chara, (float (*)[4])start, slot, a22C, kartType);
 }
 
-/* ---- KartDriver::Init (0x80045B50) ---- */
-/* Clears the members; both constructors below run it first. */
+/* 0x80045B50: clears the members; both constructors above run it first. */
 void KartDriver::Init()
 {
     int i;
@@ -479,6 +457,8 @@ inline void KartDriver::DetachModel()
     }
 }
 
+/* 0x80045950: releases the kart's scene objects, effect slots and helpers
+ * (deleted through their virtual destructors) and unbinds the race slot. */
 KartDriver::~KartDriver()
 {
     int i;
