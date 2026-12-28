@@ -25,7 +25,7 @@ unsigned char Sci2Card_IsCardInReader(void);
 /* 0 while the card R/W is off, idle, halted or out of retries, else 2 (a
  * command is under way). 1 would mean no status bytes, which cannot happen
  * with the pointers it passes. */
-int Sci2Card_PollResponseStatusTri(void);
+int Sci2Card_GetCommandRunning(void);
 void Sci2Card_ResetRetryAndStatus(void);
 unsigned char card_insert_state_machine(void);
 unsigned char card_eject_init(void);

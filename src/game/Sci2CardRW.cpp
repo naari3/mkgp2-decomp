@@ -531,8 +531,8 @@ int Sci2Card_GetPrintErrorCode(void)
     return g_cardPrintErrorCode;
 }
 
-/* 0: no command running, 1: no reply yet, 2: a reply came in. */
-int Sci2Card_PollResponseStatusTri(void)
+/* 2 while a card command is under way, else 0 (see Sci2CardRW.h). */
+int Sci2Card_GetCommandRunning(void)
 {
     Sci2Card *card;
     unsigned char status1;

@@ -4873,3 +4873,4 @@ prints them and then queues the name lines 0-1, which `CardPrint_QueueName`
 `g_abortReceiptPending`/`Step` are `g_resultsPrintPending`/`Step`,
 `g_registerReceiptPending`/`Step` are `g_namePrintPending`/`Step`, and
 `g_cardRegisterWaitRw` is `g_namePrintWaitWrite`.
+`Sci2Card_PollResponseStatusTri` is `Sci2Card_GetCommandRunning`: 2 while a card command is under way, else 0 (the 1 it could return never happens).

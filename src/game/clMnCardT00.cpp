@@ -373,7 +373,8 @@ void clMnCardT00::Update() {
     if (this->state >= STATE_INSERT && timer > 0 && !reading) {
         timer--;
     }
-    if (timer <= 0 && Sci2Card_PollResponseStatusTri() == 2) {
+    /* the countdown does not run out while a card command is under way */
+    if (timer <= 0 && Sci2Card_GetCommandRunning() == 2) {
         timer = 1;
     }
     UiSE_CountdownTick(timer);
