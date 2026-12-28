@@ -5377,3 +5377,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `clCSPartsSales2_ApplyScriptPart` -> `clCSPartsSales2::ApplyScriptPart` (0x8015061C, clCSSceneAttract.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `clCSPartsSales2_LoadModeModel` -> `clCSPartsSales2::LoadModeModel` (0x801502AC, clCSSceneAttract.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `SpeedCurve_LookupFromProgress` -> `SpeedCurve::LookupFromProgress` (0x8019F114, SpeedCurve.h): member instead of a free function taking the object.

@@ -6,7 +6,6 @@
 #include "game/types/SpeedCurve.h"
 
 extern "C" {
-float SpeedCurve_LookupFromProgress(SpeedCurve *s, float t);
 float SpeedCurve_LookupFromSpeed(SpeedCurve *s, float t);
 inline void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
     float throttle = s->throttle;
@@ -40,13 +39,13 @@ inline void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
             if (s->progress > target) s->progress = target;
         }
         if (s->progress > maxSpeed) s->progress = maxSpeed;
-        s->driveSpeed = SpeedCurve_LookupFromProgress(s, s->progress);
+        s->driveSpeed = s->LookupFromProgress(s->progress);
     }
 }
 
-inline float SpeedCurve_LookupFromProgress(SpeedCurve *s, float t) {
+inline float SpeedCurve::LookupFromProgress(float t) {
     float out;
-    Curve_EvalCatmullRomInverse((CurveKeyKV *)(CurveKey *)s->speedTable[s->speedClass].pts, s->speedTable[s->speedClass].count, t, &out);
+    Curve_EvalCatmullRomInverse((CurveKeyKV *)(CurveKey *)speedTable[speedClass].pts, speedTable[speedClass].count, t, &out);
     return out;
 }
 
