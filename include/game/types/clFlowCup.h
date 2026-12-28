@@ -43,7 +43,7 @@ public:
         STATE_CLOSE = 3,
         STATE_PAGE_TURN = 4  /* switch between the two cup pages, then STATE_SELECT */
     };
-    int round;
+    int cursor; /* the highlighted cup tile of the page, 0..7 */
     int nextScene;
     int state;
     unsigned char advance;
