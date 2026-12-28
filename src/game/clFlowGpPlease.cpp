@@ -143,6 +143,10 @@ void clFlowGpPlease::Draw() {
     DrawNodes(list.begin(), list.end());
 }
 
+/* After 300 frames (180 with a press) fades the panel out over 30 frames,
+ * then sets up the race: CPUs in the other slots, the player's slot with
+ * the round's three chosen items, the timer on, and the character kept as
+ * the card's last one. Returns FLOW_FINISHED from then on, else -1. */
 int clFlowGpPlease::Poll() {
     int character;
     int slot;
