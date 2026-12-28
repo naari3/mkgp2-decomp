@@ -228,7 +228,7 @@ void clEFacePolyEffect::Start(int item) {
         type = TYPE_PIE;
         break;
     case ITEM_PUMP:
-    case 0x9E: /* no name in g_itemClassTable */
+    case ITEM_PUMP_HIT:
         type = TYPE_PUMP;
         break;
     case ITEM_RAKUGAKI_PEN:
