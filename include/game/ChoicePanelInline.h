@@ -12,6 +12,7 @@
  */
 
 #include "game/Clamp.h"
+#include "game/types/SpriteAnimSample.h"
 #ifndef GAME_RESULTSCENE_SHARED_H
 /* What the bodies name, for the units that do not include
  * game/resultscene_shared.h (which declares the same things). */
@@ -50,8 +51,6 @@ void ChoicePanel_UpdateCredits(ChoicePanel *o);
 }
 extern "C" {
 #include "game/PopupInline.h"
-#define POPUP_SPR(o, i) ((o)->sprites.at(i))
-#define POPUP_TXT(o, i) ((o)->labels.at(i))
 #include "game/types/clMenuInput.h"
 }
 #endif
@@ -291,46 +290,46 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
 extern "C" inline void ChoicePanel_PlaceTexts(ChoicePanel *o) {
     float offset = 0.0f;
     float scale = 1.0f;
-    float pos[12];
+    SpriteAnimSample joint;
     if (isEnglishVersion()) {
         offset = 12.0f;
         scale = 0.8f;
     }
-    o->sprites.at(0)->Sample(0x23e5, (SpriteAnimSample *)pos);
-    o->labels.at(0)->SetPos((12.0f + pos[0]) + offset, 12.0f + pos[1]);
-    o->labels.at(0)->SetScale(pos[2] * scale, pos[3] * scale);
-    o->labels.at(0)->SetAngle(pos[4]);
+    o->sprites.at(0)->Sample(0x23e5, &joint);
+    o->labels.at(0)->SetPos((12.0f + joint.x) + offset, 12.0f + joint.y);
+    o->labels.at(0)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
+    o->labels.at(0)->SetAngle(joint.rotation);
     {
-        unsigned int c = POPUP_TXT(o, 0)->color;
-        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
-        POPUP_TXT(o, 0)->color = c;
+        unsigned int c = o->labels.at(0)->color;
+        c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
+        o->labels.at(0)->color = c;
     }
-    o->sprites.at(0)->Sample(0x1ecd, (SpriteAnimSample *)pos);
-    o->labels.at(1)->SetPos(pos[0] + offset, pos[1]);
-    o->labels.at(1)->SetScale(pos[2] * scale, pos[3] * scale);
-    o->labels.at(1)->SetAngle(pos[4]);
+    o->sprites.at(0)->Sample(0x1ecd, &joint);
+    o->labels.at(1)->SetPos(joint.x + offset, joint.y);
+    o->labels.at(1)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
+    o->labels.at(1)->SetAngle(joint.rotation);
     {
-        unsigned int c = POPUP_TXT(o, 1)->color;
-        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
-        POPUP_TXT(o, 1)->color = c;
+        unsigned int c = o->labels.at(1)->color;
+        c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
+        o->labels.at(1)->color = c;
     }
-    o->sprites.at(1)->Sample(0x23e5, (SpriteAnimSample *)pos);
-    o->labels.at(2)->SetPos((12.0f + pos[0]) + offset, 12.0f + pos[1]);
-    o->labels.at(2)->SetScale(pos[2] * scale, pos[3] * scale);
-    o->labels.at(2)->SetAngle(pos[4]);
+    o->sprites.at(1)->Sample(0x23e5, &joint);
+    o->labels.at(2)->SetPos((12.0f + joint.x) + offset, 12.0f + joint.y);
+    o->labels.at(2)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
+    o->labels.at(2)->SetAngle(joint.rotation);
     {
-        unsigned int c = POPUP_TXT(o, 2)->color;
-        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
-        POPUP_TXT(o, 2)->color = c;
+        unsigned int c = o->labels.at(2)->color;
+        c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
+        o->labels.at(2)->color = c;
     }
-    o->sprites.at(1)->Sample(0x1ecd, (SpriteAnimSample *)pos);
-    o->labels.at(3)->SetPos(pos[0] + offset, pos[1]);
-    o->labels.at(3)->SetScale(pos[2] * scale, pos[3] * scale);
-    o->labels.at(3)->SetAngle(pos[4]);
+    o->sprites.at(1)->Sample(0x1ecd, &joint);
+    o->labels.at(3)->SetPos(joint.x + offset, joint.y);
+    o->labels.at(3)->SetScale(joint.scaleX * scale, joint.scaleY * scale);
+    o->labels.at(3)->SetAngle(joint.rotation);
     {
-        unsigned int c = POPUP_TXT(o, 3)->color;
-        c = ((int)(255.0f * pos[8]) & 0xFF) | (c & 0xFFFFFF00);
-        POPUP_TXT(o, 3)->color = c;
+        unsigned int c = o->labels.at(3)->color;
+        c = ((int)(255.0f * joint.alpha) & 0xFF) | (c & 0xFFFFFF00);
+        o->labels.at(3)->color = c;
     }
 }
 
