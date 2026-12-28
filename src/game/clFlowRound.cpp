@@ -329,6 +329,13 @@ clFlowRound::~clFlowRound() {
     SpriteSystem_ReleaseResources();
 }
 
+/* One frame of the round select: PHASE_OPEN slides the cup and mode panels in
+ * over 12 frames and fades in the rest, and at frame 30 starts the timer and
+ * the lamp; PHASE_SELECT moves the choice with the wheel over the unlocked
+ * rounds (the ura flag shows on the first two ura rounds) until CheckDecide
+ * gives the next scene; PHASE_DECIDED fades the panels out and at 45 shows
+ * the round's title; PHASE_CLOSE fades the rest and returns the next scene at
+ * frame 45. Returns -1 until then. */
 int clFlowRound::Update() {
     int prev;
     int next;
