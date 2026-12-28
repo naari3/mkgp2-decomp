@@ -832,6 +832,7 @@ clRankLog *TitleTracker_GetOrCreateSingleton(void) {
     return teSingleton<clRankLog>::GetInstance();
 }
 
+/* The title this play earned (decided on the first call): false when none. */
 bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
     if (g_titleResultDetermined == 0) {
         DetermineTitle(1);
@@ -848,13 +849,14 @@ bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
     return 0;
 }
 
-/* clRankLog::GetTitleNameGlobal is the five-argument variant expanded in place (both
- * carry the same "Line.719" / "Line.723" messages). */
-
+/* The player's own title text: GetTitleName expanded in place (both carry the
+ * same "Line.719" / "Line.723" messages). */
 char *clRankLog::GetTitleNameGlobal() {
     return GetTitleName(g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
+/* A title's text in g_titleTextBuf, by the entry's type: 0 title + name word,
+ * 1 title alone, 2 count + title + name word. */
 char *clRankLog::GetTitleName(int title, unsigned char count, int unused, int name) {
     const TitleEntry *entry;
     const char *tstr;
@@ -978,6 +980,9 @@ void clRankLog::FinalizeRacePlayCountThenTitle() {
     DetermineTitle(0);
 }
 
+/* A versus race ended (clGameBattle): `result` is the finishing position, 0
+ * first. Count a win or a loss (up to 999) and the win streak, note the
+ * winning time and pick the title again. */
 void clRankLog::HandleRaceResult(int result, int running) {
     PlayerData *pd = &g_playerData;
 
