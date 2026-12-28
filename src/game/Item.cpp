@@ -1,3 +1,8 @@
+/* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
+ * collision with karts and the hit dispatch (ItemCollision_Check,
+ * ItemHit_Dispatch), the held item's size and attach transform per character,
+ * ground probes, launch and flight steps, wall bounces, hits spread to the
+ * karts around, and the hit registry (ItemHitRegistry_*). */
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
 #include "game/types/MtxTypes.h"
