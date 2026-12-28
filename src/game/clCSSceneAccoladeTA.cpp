@@ -268,6 +268,9 @@ inline void RecordBanner::Update() {
     timer++;
 }
 
+/* The result, then the banners earned (staff ghost), the name entry for a
+ * course record, the record list, a fade out; after that the next unlock is
+ * revealed (title or coins) before the scene finishes. */
 void clCSSceneAccoladeTA::Update() {
     if (done) {
         return;
