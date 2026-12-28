@@ -35,7 +35,7 @@ struct KartDriver;
 struct Vec;
 
 /* Defined below. */
-extern void BombItem_TickActive(ItemObject *, BombWork *);
+extern void Item_Bomb_TickActive(ItemObject *, BombWork *);
 
 static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work);
@@ -67,7 +67,7 @@ void Item_Tick_Bomb(ItemObject *item) {
         Item_StartActiveWithPriority(item, 3);
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        BombItem_TickActive(item, (BombWork *)work);
+        Item_Bomb_TickActive(item, (BombWork *)work);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
@@ -107,11 +107,11 @@ void Item_Tick_Bomb(ItemObject *item) {
     ItemObject_TickTimers(work->timers);
 }
 
-/* BombItem_TickActive: held and flying states of the bomb item. Sub-state 1
+/* Item_Bomb_TickActive: held and flying states of the bomb item. Sub-state 1
  * holds it in the character's hand until it is thrown, sub-state 2 flies it
  * forward with homing, bounces it off walls and leaves the flying state on a
  * kart hit, a landing or a timeout. */
-void BombItem_TickActive(ItemObject *self, BombWork *w) {
+void Item_Bomb_TickActive(ItemObject *self, BombWork *w) {
     int hit;
     int landed;
     float groundY;

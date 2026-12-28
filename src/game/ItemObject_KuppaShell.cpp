@@ -37,7 +37,7 @@ struct Vec;
 /* Defined below. */
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w);
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w);
-void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
+void Item_KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 
 /* Item_Tick_KuppaShell (0x800F1F84): per-frame tick of the
  * Kuppa (Bowser) shell. State 1 is held/flying, state 2 dispatches on how
@@ -53,7 +53,7 @@ void Item_Tick_KuppaShell(ItemObject *self) {
         self->sprite.SetJointVisibilityByName("it_n_01_koware_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:
-        KuppaShell_State1_Held(self, w);
+        Item_KuppaShell_State1_Held(self, w);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -61,11 +61,11 @@ void Item_Tick_KuppaShell(ItemObject *self) {
             KuppaShell_TetherToKart(self, w);
             break;
         case ITEM_REACT_ITEM_HIT:
-            ShellPile_Spawn(self, (ItemWorkCommon *)w);
+            Item_ShellPile_Spawn(self, (ItemWorkCommon *)w);
             Item_Finish(self);
             break;
         case ITEM_REACT_WALL:
-            ShellPile_Spawn(self, (ItemWorkCommon *)w);
+            Item_ShellPile_Spawn(self, (ItemWorkCommon *)w);
             Item_Finish(self);
             break;
         case ITEM_REACT_FELL:
@@ -92,12 +92,12 @@ inline void KuppaShellWork::StopRollSE() {
     }
 }
 
-/* KuppaShell_State1_Held: held and flying states of the Kuppa (Bowser)
+/* Item_KuppaShell_State1_Held: held and flying states of the Kuppa (Bowser)
  * shell. Sub-state 1 holds it in the kart's hand until it is thrown,
  * sub-state 2 rolls it forward, bouncing off walls a few times and hopping
  * along the ground, until a kart hit, a wall stop, a fall or a timeout ends
  * the flight. */
-void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
+void Item_KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int hit;
     int landed;

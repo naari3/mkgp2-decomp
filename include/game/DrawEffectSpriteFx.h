@@ -11,15 +11,15 @@ extern "C" {
 
 struct KartDriver;
 struct ItemObject;
-void OjamaScreen_BindKarts(ItemObject *o, KartDriver *thrower, KartDriver *victim);
-void OjamaScreen_Update(ItemObject *self);
+void Item_OjamaScreen_BindKarts(ItemObject *o, KartDriver *thrower, KartDriver *victim);
+void Item_OjamaScreen_Update(ItemObject *self);
 
-void UsaMimiEars_Update(ItemObject *self);
+void Item_UsaMimiEars_Update(ItemObject *self);
 void Effect_ToonSmoke_SpawnAll(DrawEffect *parent);
 void Effect_CharaPop_SpawnParts(DrawEffect *effect);
-void BananaTrainOrbit_Update(ItemObject *self);
+void Item_BananaTrainOrbit_Update(ItemObject *self);
 void Effect_DebrisArray_Update(DrawEffect *self);
-void BananaTrainScatter_Update(ItemObject *self);
+void Item_BananaTrainScatter_Update(ItemObject *self);
 void Effect_PompSplat_Spawn(DrawEffect *self);
 void Effect_OjamaFrameBoard_Update(DrawEffect *self);
 void Effect_RisingTextAndBurst_Spawn(DrawEffect *effect);

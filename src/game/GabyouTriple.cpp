@@ -3,7 +3,7 @@
  * (it_c_06_gabyou.dat) held over the kart and thrown in a spread, each an
  * ITEM_GABYOU (Item_Tick_GabyouTriple at the end of the text).
  *
- * The thrown tack (GabyouTripleChild_Update): per-frame state machines for the homing
+ * The thrown tack (Item_GabyouTripleChild_Update): per-frame state machines for the homing
  * phase (TickActive), the post-hit / anchored-follow resolve (TickHitResolve)
  * and the master dispatch (Update). The work area is GabyouTripleWork.
  */
@@ -51,12 +51,12 @@ struct DrawEffect;
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
-void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub);
+void Item_GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub);
 static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 
-void GabyouTripleChild_Update(ItemObject *self);
-void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
+void Item_GabyouTripleChild_Update(ItemObject *self);
+void Item_GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 
 static ItemWorkCommon *Work(ItemObject *o) {
     return (ItemWorkCommon *)o->work;
@@ -110,7 +110,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
         if (sub->launch) {
             if (sub->launch == ITEM_LAUNCH_RELEASE) {
                 for (i = 0; i < TRIPLE_ITEMS; i++) {
-                    c = ItemObject_AllocFromPool(GabyouTripleChild_Update);
+                    c = ItemObject_AllocFromPool(Item_GabyouTripleChild_Update);
                     if (c != 0) {
                         c->variant = i;
                         Work(c)->aliased = sub->aliased;
@@ -145,7 +145,7 @@ void Item_Tick_GabyouTriple(ItemObject *self) {
 /* Where a flying shell's trail ends, in its own space (after the parent's
  * launch tables: deferred inlining emits those first). */
 
-void GabyouTripleChild_Update(ItemObject *self) {
+void Item_GabyouTripleChild_Update(ItemObject *self) {
     ItemWorkCommon *sub;
     Mtx44 m44;
     Mtx44 m44b;
@@ -161,27 +161,27 @@ void GabyouTripleChild_Update(ItemObject *self) {
         Item_StartActiveWithPriority(self, 2);
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        GabyouTripleChild_TickActive(self, sub);
+        Item_GabyouTripleChild_TickActive(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case ITEM_REACT_HIT_KART:
-            GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TETHER:
             GabyouTriple_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_PUSHED:
             GabyouTriple_OrbitBack(self, sub);
             break;
         case ITEM_REACT_FELL:
-            GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_TickHitResolve(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            GabyouTripleChild_TickHitResolve(self, sub);
+            Item_GabyouTripleChild_TickHitResolve(self, sub);
             break;
         }
         break;
@@ -225,7 +225,7 @@ enum GabyouSubStep {
  * with the args evaluated right to left (flag, remap, kart), which gives
  * hit/remap their target registers; `!!` makes the bool flag.
  */
-void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
+void Item_GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     float groundY;
     float slope;
@@ -385,7 +385,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
  * (forwards when it hit something, backwards when it fell), grows to 1.5,
  * and fades out once its delay is up. Hidden from the struck kart's
  * first-person view. */
-void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
+void Item_GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
     Vec kartPos2;
     float groundY;

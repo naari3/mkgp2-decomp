@@ -36,7 +36,7 @@ struct KartDriver;
 struct SpriteSlot;
 
 /* Defined below. */
-extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
+extern void Item_GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *w);
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w);
@@ -74,7 +74,7 @@ void Item_Tick_Shell(ItemObject *self) {
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        GreenShell_State1_Held(self, w);
+        Item_GreenShell_State1_Held(self, w);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -148,12 +148,12 @@ static void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     Item_EaseScale(self, 1.75f);
 }
 
-/* GreenShell_State1_Held: held and flying states of the thrown shells
+/* Item_GreenShell_State1_Held: held and flying states of the thrown shells
  * (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). Sub-state 1 holds
  * the shell in the kart's hand until it is thrown, sub-state 2 rolls it
  * along the ground with a spin, bouncing off walls a few times and leaving
  * the flying state on a kart hit, a wall stop, a fall or a timeout. */
-void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
+void Item_GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     Vec n;
     int hit;
 

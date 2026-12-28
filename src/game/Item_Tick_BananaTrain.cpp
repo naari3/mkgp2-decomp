@@ -18,8 +18,8 @@ char g_bananaTrainJointNames[3][64] = { "item_banana_yura3_joint", "item_banana_
  * bananas (ITEM_BANANA_TRAIN_CAR) on strings, held in the hand
  * (Item_BananaTrain_Held), then dragged behind the kart for up to 600 frames,
  * each kept within 25 units of the one in front (Item_BananaTrain_Trail).
- * When one hits or is hit, all three come loose (BananaTrainScatter_Update,
- * or BananaTrainOrbit_Update around the kart that hit them) and the kart
+ * When one hits or is hit, all three come loose (Item_BananaTrainScatter_Update,
+ * or Item_BananaTrainOrbit_Update around the kart that hit them) and the kart
  * gets ITEMFX_BANANA_TRAIN_DONE; at the end of the time, or once the kart
  * loses ITEMFX_BANANA_TRAIN, they just scatter. */
 struct ItemObject;
@@ -213,7 +213,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             ItemHit_Dispatch(sub->items[i], 0, 0, 0);
             for (j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
-                    n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
+                    n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
                         Vec3_Copy(&n->position, &sub->items[j]->position);
                         Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
@@ -249,14 +249,14 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
             for (j = 0; j < TRIPLE_ITEMS; j++) {
                 if (sub->items[j] != 0) {
                     if (sub->items[i]->hitSource == ITEMHIT_SRC_ITEM) {
-                        n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
+                        n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                         if (n != 0) {
                             Vec3_Copy(&n->position, &sub->items[j]->position);
                             Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
                             n->scale = sub->items[j]->scale;
                         }
                     } else {
-                        n = ItemObject_AllocFromPool(BananaTrainOrbit_Update);
+                        n = ItemObject_AllocFromPool(Item_BananaTrainOrbit_Update);
                         if (n != 0) {
                             Vec3_Copy(&n->position, &sub->items[j]->position);
                             Vec3_Copy(&n->rotation, &sub->items[j]->rotation);
@@ -318,7 +318,7 @@ void Item_BananaTrain_Trail(ItemObject *self, GabyouTripleWork *sub) {
         for (j = 0; j < TRIPLE_ITEMS; j++) {
             if (sub->items[j] != 0) {
                 if (!Kart_IsFirstPersonViewer(sub->driver)) {
-                    n = ItemObject_AllocFromPool(BananaTrainScatter_Update);
+                    n = ItemObject_AllocFromPool(Item_BananaTrainScatter_Update);
                     if (n != 0) {
                         Vec3_Copy(&n->position, &sub->items[j]->position);
                         Vec3_Copy(&n->rotation, &sub->items[j]->rotation);

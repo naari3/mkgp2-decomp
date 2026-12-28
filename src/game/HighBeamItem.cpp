@@ -38,8 +38,8 @@
 const Vec g_onaraCloudOffset = { 0.0f, 10.0f, -10.0f };
 
 /* Defined below. */
-void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]);
-void HighBeamItem_InitOrDestroyBeam(ItemObject *self);
+void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]);
+void Item_HighBeam_InitOrDestroyBeam(ItemObject *self);
 
 /* The sub steps of the used high beam (0 is ITEM_STEP_SETUP). */
 enum HighBeamSubStep {
@@ -52,7 +52,7 @@ enum HighBeamSubStep {
  * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
  * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
  * starts the timer (900 or 600 frames by team) and phase 1 grows it in and
- * spawns the beam (HighBeamItem_InitOrDestroyBeam), phase 2 ends it when
+ * spawns the beam (Item_HighBeam_InitOrDestroyBeam), phase 2 ends it when
  * the timer runs out or the kart loses the item flag, and phase 3 fades it
  * out. While thrown it rides in front of the
  * kart, lerped from the hand matrix. State 3 frees the item. */
@@ -103,7 +103,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 self->common.u14.tether += 0.1f;
                 if (1.0f < self->common.u14.tether) {
                     self->common.u14.tether = 1.0f;
-                    self->common.child = ItemObject_AllocFromPool(HighBeamItem_InitOrDestroyBeam);
+                    self->common.child = ItemObject_AllocFromPool(Item_HighBeam_InitOrDestroyBeam);
                     if (self->common.child != 0) {
                         self->common.child->common.aliased = self->common.aliased;
                         self->common.child->common.driver = self->common.driver;
@@ -119,7 +119,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
                 if (self->common.timers[0] == 0) {
                     if (self->common.child != 0) {
                         self->common.child->common.launch = ITEM_LAUNCH_RELEASE;
-                        HighBeamItem_InitOrDestroyBeam(self->common.child);
+                        Item_HighBeam_InitOrDestroyBeam(self->common.child);
                         self->common.child = 0;
                     }
                     self->subStep++;
@@ -142,7 +142,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
             Mtx_Lerp(self->sprite.matrix, m34, self->sprite.matrix, self->common.u14.tether);
             Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
             self->scale = 1.5f * self->common.driver->GetItemSizeFactor();
-            HighBeamItem_UpdateBeam(self->common.child, self->sprite.matrix);
+            Item_HighBeam_UpdateBeam(self->common.child, self->sprite.matrix);
             break;
         }
         break;
@@ -157,7 +157,7 @@ void Item_Tick_HighBeam(ItemObject *self) {
 
 /* Sets up the high beam's beam effect and its three glows (hidden, the
  * item now counted as ITEM_HIGH_BEAM_HIT), and frees them all when let go. */
-void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
+void Item_HighBeam_InitOrDestroyBeam(ItemObject *self) {
     BombWork *work = (BombWork *)self->work;
     int i;
 
@@ -200,13 +200,13 @@ static float HighBeam_Scale(ItemObject *self) {
     return 1.5f * (((BombWork *)self->work)->driver)->GetItemSizeFactor();
 }
 
-/* HighBeamItem_UpdateBeam: places the high beam's light
+/* Item_HighBeam_UpdateBeam: places the high beam's light
  * (ITEM_HIGH_BEAM_HIT). It hits drivers in two growing radii around the beam
  * matrix, then four effects are laid out along the beam's reach: the flash
  * at the centre, a wall splash where a wall cuts the reach short, and two
  * ground shockwave rings, each tilted to the ground and faded with the
  * distance. */
-void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
+void Item_HighBeam_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
     BombWork *w = (BombWork *)self->work;
     float m[4][4];
     float splashMtx[4][4];

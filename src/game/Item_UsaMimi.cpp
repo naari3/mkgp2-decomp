@@ -36,7 +36,7 @@
  * Held in the hand until used, then thrown (speed 10) and flying for 300
  * frames, steering by Item_HomingScanAndSteer (Item_UsaMimi_Homing). On a
  * kart it rides along it; when the rebound ends it gives the hit and puts
- * the rabbit ears on the driver's head (UsaMimiEars_Update) if it struck
+ * the rabbit ears on the driver's head (Item_UsaMimiEars_Update) if it struck
  * directly, puffs smoke at the head and fades (Item_UsaMimi_HitRebound). A
  * blocking kart, an item, a wall or its time running out make it drop and
  * fade; pushed, it circles the pusher. */
@@ -220,7 +220,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[0] == 0) {
             if (sub->u00.directHit) {
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                ears = ItemObject_AllocFromPool(UsaMimiEars_Update);
+                ears = ItemObject_AllocFromPool(Item_UsaMimiEars_Update);
                 ears->common.target = sub->target;
             }
             Mtx44_GetTranslation_RowMajor(&head, KartDriver_GetJointByIdx(sub->target, KARTJOINT_HEAD));

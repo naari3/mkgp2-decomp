@@ -74,9 +74,9 @@ char g_bananaTripleJointNames[5][3][0x40] = {
 /* Defined below. */
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state);
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state);
-void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state);
-void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state);
-extern "C" void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w);
+void Item_BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state);
+void Item_BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state);
+extern "C" void Item_BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w);
 
 /* The bananas (ITEM_BANANA, ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the
  * banana cannon's two shots): set up, then run the state, then place the
@@ -129,27 +129,27 @@ void Item_Tick_BananaTriple(ItemObject *item) {
         }
         Item_SetState(item, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        BananaTriple_Tick_HeldAndHoming(item, state);
+        Item_BananaTriple_Tick_HeldAndHoming(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            BananaTriple_StuckOnDriverTick(item, state);
+            Item_BananaTriple_StuckOnDriverTick(item, state);
             break;
         case ITEM_REACT_TETHER:
             BananaTriple_TetherToKart(item, state);
             break;
         case ITEM_REACT_ITEM_HIT:
-            BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state);
+            Item_BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state);
             break;
         case ITEM_REACT_PUSHED:
             BananaTriple_OrbitBack(item, state);
             break;
         case ITEM_REACT_FELL:
-            BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state);
+            Item_BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state);
             break;
         case ITEM_REACT_TIMEOUT:
-            BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state);
+            Item_BananaTriple_OnImpactTick(item, (ItemWorkCommon *)state);
             break;
         }
         break;
@@ -206,12 +206,12 @@ enum BananaThrownSubStep {
     BANANA_ON_GROUND = 3 /* lies there for 900 frames */
 };
 
-/* BananaTriple_Tick_HeldAndHoming: banana variants 0x32..0x36 while held on
+/* Item_BananaTriple_Tick_HeldAndHoming: banana variants 0x32..0x36 while held on
  * the kart (ITEM_STEP_HELD) and while thrown/homing or lying on the ground
  * (ITEM_STEP_THROWN). w is the item's work area (BananaWork). The hit call's last parameter
  * is a bool, so the int ternary argument is normalised (neg/or/srwi) at the
  * call. */
-void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
+void Item_BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
     Vec n;
     int landed;
     float groundY;
@@ -451,7 +451,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
 
 /* Hit by an item, off the course or out of time: falls (not on a time-out),
  * tumbling, and fades after 10 frames (at once on a time-out). */
-void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
+void Item_BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -498,7 +498,7 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
 
 /* After a kart hit: rides along with that kart (for the rebound when it
  * bounced off), then hits it if it struck directly, pops up and fades. */
-void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
+void Item_BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
     switch (item->step) {

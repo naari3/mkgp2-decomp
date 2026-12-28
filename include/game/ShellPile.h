@@ -9,7 +9,7 @@ struct ItemWorkCommon;
 
 extern "C" {
 
-void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
+void Item_ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner);
 
 }
 

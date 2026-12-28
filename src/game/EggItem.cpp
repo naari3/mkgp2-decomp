@@ -2,7 +2,7 @@
  * it_p_01_goro_egg.dat), a twin of the barrel and shell items. Held, then
  * thrown and rolling for 600 frames with its rolling sound (rollSeCh). A
  * kart hit rides along with the kart, hits it and breaks the egg into its
- * pieces (ShellPile_Spawn); an item or a wall break it at once; a fall or
+ * pieces (Item_ShellPile_Spawn); an item or a wall break it at once; a fall or
  * the end of its time make it tumble on and fade. */
 
 #include "game/ItemTimer.h"
@@ -40,8 +40,8 @@ struct ItemWorkCommon;
 /* Defined below. */
 static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub);
-void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
-void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
+void Item_Egg_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
+void Item_Egg_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 
 /* The egg's states, by the reaction its roll ends in. */
 void Item_Tick_Egg(ItemObject *self) {
@@ -55,7 +55,7 @@ void Item_Tick_Egg(ItemObject *self) {
         Item_StartActiveWithPriority(self, 4);
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
-        EggItem_Tick_HeldAndHoming(self, sub);
+        Item_Egg_Tick_HeldAndHoming(self, sub);
         break;
     case ITEM_STATE_REACT:
         switch (self->mode) {
@@ -66,18 +66,18 @@ void Item_Tick_Egg(ItemObject *self) {
             EggItem_TetherToKart(self, sub);
             break;
         case ITEM_REACT_ITEM_HIT:
-            ShellPile_Spawn(self, sub);
+            Item_ShellPile_Spawn(self, sub);
             Item_Finish(self);
             break;
         case ITEM_REACT_WALL:
-            ShellPile_Spawn(self, sub);
+            Item_ShellPile_Spawn(self, sub);
             Item_Finish(self);
             break;
         case ITEM_REACT_FELL:
-            EggItem_OnGroundDriftTick(self, sub);
+            Item_Egg_OnGroundDriftTick(self, sub);
             break;
         case ITEM_REACT_TIMEOUT:
-            EggItem_OnGroundDriftTick(self, sub);
+            Item_Egg_OnGroundDriftTick(self, sub);
             break;
         }
         break;
@@ -100,7 +100,7 @@ inline void ItemWorkCommon::StopRollSE() {
 /* In the hand until thrown or dropped, then rolls at its target, bouncing
  * off walls (sound 0xCB), and turns into the reaction its collision gives;
  * the rolling sound stops when it does. */
-void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Egg_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -258,7 +258,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
 
 /* Off the course or out of time: rolls on, tumbling and turning down
  * slopes, and fades after 10 frames (at once on a time-out). */
-void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
+void Item_Egg_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -323,7 +323,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->u00.directHit != 0) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
-        ShellPile_Spawn(self, sub);
+        Item_ShellPile_Spawn(self, sub);
         Item_Finish(self);
     } else {
         Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);

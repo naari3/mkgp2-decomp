@@ -12,8 +12,8 @@ struct ShellPilePieceDef {
     /* 0x050 */ unsigned char pad_050[0x8];
 };
 
-/* How a shell-type item breaks into pieces (ShellPile_Spawn,
- * ShellPilePiece_Tick); one per item kind in ShellPile.cpp (sPile37...). */
+/* How a shell-type item breaks into pieces (Item_ShellPile_Spawn,
+ * Item_ShellPilePiece_Tick); one per item kind in ShellPile.cpp (sPile37...). */
 typedef struct ShellPileConfig ShellPileConfig;
 struct ShellPileConfig {
     /* 0x000 */ unsigned char modelIndex;  /* g_itemDescriptorTable row of the whole item */

@@ -133,7 +133,7 @@ const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 
 
 /* Defined below. */
 void Effect_ToonSmoke_Update(DrawEffect *e);
-void CharaPop_Part_Update(ItemObject *self);
+void Item_CharaPop_Part_Update(ItemObject *self);
 /*
  * PompInkDrip @ 0x800B1670..0x800B1C88.
  *
@@ -295,13 +295,13 @@ void PompInkDrip_Render(void *arg);
 void PompInkDrip_AddDraw(VfxSlot *self);
 void Effect_PompSquash_Update(DrawEffect *self);
 void Effect_InkTip_Update(DrawEffect *self);
-void OjamaScreen_Render(ItemObject *self);
-void OjamaScreen_AddDraw(ItemObject *self);
+void Item_OjamaScreen_Render(ItemObject *self);
+void Item_OjamaScreen_AddDraw(ItemObject *self);
 void Effect_OjamaFrameBoard_Draw(DrawEffect *self);
 void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self);
 void Effect_ParticleBurst_DrawCb(DrawEffect *self);
 void Effect_ParticleBurst_Update(DrawEffect *self);
-void RisingTextSprite_Update(ItemObject *self);
+void Item_RisingTextSprite_Update(ItemObject *self);
 void Effect_DebrisArray_DrawCb(DrawEffect *self);
 
 /* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
@@ -343,18 +343,18 @@ void Effect_DebrisArray_DrawForward(DrawEffect *self) {
  * at the box and the screen burst, then this one-shot effect frees itself. */
 void Effect_RisingTextAndBurst_Spawn(DrawEffect *effect) {
     Vec3_Copy(
-        &(ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
+        &(ItemObject_AllocFromPool((void (*)(ItemObject *))Item_RisingTextSprite_Update))->position,
         &effect->pos);
     DrawEffect_SpawnDirect(Effect_ParticleBurst_Update);
     effect->Free();
 }
 
-/* RisingTextSprite_Update (0x800B4804): screen-space text sprite (model
+/* Item_RisingTextSprite_Update (0x800B4804): screen-space text sprite (model
  * 0x91, it_w_04_effect.dat) that rises from the screen centre while growing, then is freed once it
  * leaves the top of the 640x480 view. Speed and growth come from the
  * tunable globals in .sdata. Screen coords are unprojected through the
  * course scene's cached projection matrix. */
-void RisingTextSprite_Update(ItemObject *self) {
+void Item_RisingTextSprite_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -678,7 +678,7 @@ void Effect_MagnetRing_Draw(DrawEffect *self) {
 
 /* Picks the name sprite and the voice-line sprite of a kart's driver and
  * preloads them: ids[0] the name, ids[1] the line. Shared by the carrots of
- * OjamaScreen_Update and the ojama frame's board, so its table is emitted
+ * Item_OjamaScreen_Update and the ojama frame's board, so its table is emitted
  * once. */
 static void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
@@ -876,19 +876,19 @@ void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
     }
 }
 
-/* OjamaScreen_Update's karts: the thrower and the kart it hit. */
-void OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDriver *victim) {
+/* Item_OjamaScreen_Update's karts: the thrower and the kart it hit. */
+void Item_OjamaScreen_BindKarts(ItemObject *self, KartDriver *thrower, KartDriver *victim) {
     Carrots *c = (Carrots *)self->work;
     c->thrower = thrower;
     c->victim = victim;
 }
 
-/* OjamaScreen_Update (0x800B2AF8): what ITEM_OJAMA_FRAME puts on the screen
+/* Item_OjamaScreen_Update (0x800B2AF8): what ITEM_OJAMA_FRAME puts on the screen
  * of the kart it hits (Item_OjamaFrame spawns it; model 0x8D,
  * it_w_01_ojama.dat). Three carrots wander around the screen, bouncing off
  * its edges, while the horn SE loops; once the timer runs out they leave the
  * screen and the effect frees itself. Picks the character voice lines on its first frame. */
-void OjamaScreen_Update(ItemObject *self) {
+void Item_OjamaScreen_Update(ItemObject *self) {
     Carrots *c = (Carrots *)self->work;
     int i;
 
@@ -896,7 +896,7 @@ void OjamaScreen_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN: {
         self->sprite.Init(ITEMMODEL_IT_W_01_OJAMA);
         self->sprite.flags = 1;
-        self->draw = (void (*)(void *))OjamaScreen_AddDraw;
+        self->draw = (void (*)(void *))Item_OjamaScreen_AddDraw;
         self->drawArg = self;
         NameSprites_Select(c->names, c->thrower);
         c->timer = 600;
@@ -1039,22 +1039,22 @@ void OjamaScreen_Update(ItemObject *self) {
     }
 }
 
-/* OjamaScreen_AddDraw: queue OjamaScreen_Render in the sorted draw
+/* Item_OjamaScreen_AddDraw: queue Item_OjamaScreen_Render in the sorted draw
  * list at the camera-transformed anchor (same shape as
  * PompInkDrip_AddDraw). */
-void OjamaScreen_AddDraw(ItemObject *self) {
+void Item_OjamaScreen_AddDraw(ItemObject *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(
-        (void (*)(void *))OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
+        (void (*)(void *))Item_OjamaScreen_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
-/* OjamaScreen_Render (0x800B23CC): draws OjamaScreen_Update's three
+/* Item_OjamaScreen_Render (0x800B23CC): draws Item_OjamaScreen_Update's three
  * carrots. The models are placed at their screen points projected through
  * the course camera and rendered, then the thrower's two sprites (names[])
  * are drawn as quads through each carrot's matrix. Its tables are initialized locals, whose
  * templates the compiler reads from the first static object of .rodata. */
-void OjamaScreen_Render(ItemObject *self) {
+void Item_OjamaScreen_Render(ItemObject *self) {
     int i;
     int k;
     int j;
@@ -1124,13 +1124,13 @@ void OjamaScreen_Render(ItemObject *self) {
     }
 }
 
-/* UsaMimiEars_Update (0x800B2164): the rabbit ears a kart hit by the usa
+/* Item_UsaMimiEars_Update (0x800B2164): the rabbit ears a kart hit by the usa
  * mimi wears on its driver's head (it_w_02_rabbit_jump.dat with the carrot
  * hidden), for 600 frames. They go early once the kart loses ITEMFX_USA_MIMI,
  * or when an item strikes it (ITEMFX_ITEM_STRUCK, from the third frame on),
  * which also clears ITEMFX_USA_MIMI. While visible they follow joint 15 of
  * the kart, scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
-void UsaMimiEars_Update(ItemObject *self) {
+void Item_UsaMimiEars_Update(ItemObject *self) {
     ItemEffectBus *bus;
     float joint[4][4];
     float m[4][4];
@@ -1426,12 +1426,12 @@ void PompInkDrip_Render(void *arg) {
     }
 }
 
-/* BananaTrainScatter_Update (0x800B1444): a car of the banana train
+/* Item_BananaTrainScatter_Update (0x800B1444): a car of the banana train
  * (model 0x96, it_k_03_triple_banana_model.dat) thrown off when the train
  * hits a kart (Item_Tick_BananaTrain), launched in a random direction from
  * the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
-void BananaTrainScatter_Update(ItemObject *self) {
+void Item_BananaTrainScatter_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -1469,11 +1469,11 @@ void BananaTrainScatter_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-/* BananaTrainOrbit_Update (0x800B1300): a car of the banana train that
+/* Item_BananaTrainOrbit_Update (0x800B1300): a car of the banana train that
  * stays with the kart the train hit (Item_Tick_BananaTrain): it circles that
  * kart around the offset it had when it was hit, and is freed when the
  * orbit ends. */
-void BananaTrainOrbit_Update(ItemObject *self) {
+void Item_BananaTrainOrbit_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
@@ -1512,12 +1512,12 @@ const char *g_charaPopJointNames[15] = {
     0
 };
 
-/* CharaPop_Part_Update (0x800B1014): one of the twelve parts of the
+/* Item_CharaPop_Part_Update (0x800B1014): one of the twelve parts of the
  * character "pop" model (sprite 0x9A, joints g_charaPopJointNames) flying
  * off: the other joints are
  * hidden, the part keeps its offset from the model origin and is flung
  * outward with a spin for 55 frames. */
-void CharaPop_Part_Update(ItemObject *self) {
+void Item_CharaPop_Part_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
@@ -1577,10 +1577,10 @@ void Effect_CharaPop_SpawnParts(DrawEffect *effect) {
     int i;
 
     for (i = 0; i < 12; i++) {
-        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))CharaPop_Part_Update);
+        ItemObject *obj = ItemObject_AllocFromPool((void (*)(ItemObject *))Item_CharaPop_Part_Update);
         if (obj != 0) {
             obj->variant = i;
-            CharaPop_Part_Update(obj);
+            Item_CharaPop_Part_Update(obj);
         }
     }
     effect->Free();
