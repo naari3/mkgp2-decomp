@@ -170,7 +170,6 @@ static inline int RC_PastGoal(Vec *p, RCDirLine *goal)
     return PSVECDotProduct(&v, &goal->normal) > 0.0f;
 }
 
-struct RCQuadPts { float p[4][2]; };
 struct RCQuadEdges {
     float e[4][2];
     RCQuadEdges() {

@@ -31,11 +31,6 @@ typedef clInputInterface InputPlayer;
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:
  * with -sym on its members go to that file's .text after this one's). */
 
-class DbgModel {
-public:
-    virtual ~DbgModel();
-};
-
 #include "game/types/DbgMenuEntry.h"
 
 #include "game/types/clJobRunner.h"
@@ -144,12 +139,6 @@ signed char g_scrollListInit;
 }
 
 #include "game/types/JointTable.h"
-
-typedef struct SceneJoint {
-    void *vt;
-    DbgModel *view;
-    int sel;
-} SceneJoint;
 
 #include "game/types/Vec.h"
 
