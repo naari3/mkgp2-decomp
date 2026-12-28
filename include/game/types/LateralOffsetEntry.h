@@ -5,7 +5,7 @@
 
 typedef struct LateralOffsetEntry {
     PathCond cond;
-    int kart;
+    int rank;           /* the kart's race position, -1: any */
     float magnitude;
     int pad_10;
 } LateralOffsetEntry;
