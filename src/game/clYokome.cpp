@@ -83,6 +83,9 @@ public:
     virtual ~clYokome();
 };
 
+/* The scene for a g_yokomeJobs type. Only "Item Setting" (6) and "Result
+ * Disp" (15) have their own; every other entry opens the menu system, so
+ * most of the list's tests no longer exist in this build. */
 static inline clSceneInterface *CreateJob(int type) {
     switch (type) {
     case 6:
@@ -113,6 +116,9 @@ extern "C" clJobRunner *clYokome_Create(void) { return new clYokome; }
 
 clYokome::~clYokome() {}
 
+/* The debug job list ("Select ID Number"): button 1 starts the selected job,
+ * cancel leaves (-4), bits 0x80/0x40 move down/up. A finished job is
+ * destroyed and the ROM cache purged. Times itself for Draw's readout. */
 int clYokome::Update() {
     InputPlayer *in;
 
