@@ -43,7 +43,7 @@ public:
     bool StateFinished();
     bool StateCardEjectWait();
     bool StateCleaningWait();
-    bool StateCardResetWait();
+    bool StateCardInsertWait();
     void DrawCleaningScreen();
     bool Step();
     unsigned char IsSuccess();

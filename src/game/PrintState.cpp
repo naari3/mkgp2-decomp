@@ -35,7 +35,7 @@ PrintState::PrintState()
 void PrintState::StartCleaning()
 {
     DebugPrintf("exec cleaning\n");
-    this->state = PMF_OF(&PrintState::StateCardResetWait);
+    this->state = PMF_OF(&PrintState::StateCardInsertWait);
     this->stage = CLEANSTAGE_INSERT;
     card_send_insert_cmd_init();
 }
@@ -84,7 +84,9 @@ void PrintState::DrawCleaningScreen()
     }
 }
 
-bool PrintState::StateCardResetWait()
+/* Waits for the cleaning card to go in (asking again while there is
+ * none), then starts the cleaning. */
+bool PrintState::StateCardInsertWait()
 {
     int code;
 
@@ -105,6 +107,8 @@ bool PrintState::StateCardResetWait()
     return false;
 }
 
+/* Waits for the cleaning to end; on success ejects the card and clears the
+ * backup's print count. */
 bool PrintState::StateCleaningWait()
 {
     struct Sci2Card *card;
