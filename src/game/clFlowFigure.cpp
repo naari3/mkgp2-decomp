@@ -38,7 +38,7 @@ clFlowFigure::clFlowFigure() {
     sprites[4] = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     peerCount = CountPeersWithRole(1);
     next = -1;
-    syncValue = PcbSyncTable_GetMyValue();
+    timeLeft = PcbSyncTable_GetMyValue();
     coins = CreditMgr_GetCoinCount(0, -1);
     startTime = OSGetTime();
     inputDelay = 2;
@@ -96,10 +96,10 @@ int clFlowFigure::Update() {
         }
         peerCount = peers;
     }
-    syncValue = PcbSyncTable_GetMyValue();
-    FlowTimer_Set(syncValue);
-    if (syncValue < 6.0f && sprites[2] != 0) {
-        sprites[2]->SetAnimTime(6.0f - syncValue);
+    timeLeft = PcbSyncTable_GetMyValue();
+    FlowTimer_Set(timeLeft);
+    if (timeLeft < 6.0f && sprites[2] != 0) {
+        sprites[2]->SetAnimTime(6.0f - timeLeft);
     }
     return PollJoin();
 }
@@ -127,7 +127,7 @@ void clFlowFigure::Draw() {
     if (sprites[1] != 0) {
         sprites[1]->Draw();
     }
-    if (syncValue < 6.0f && sprites[2] != 0) {
+    if (timeLeft < 6.0f && sprites[2] != 0) {
         sprites[2]->Draw();
     }
 }
@@ -156,7 +156,7 @@ int clFlowFigure::PollJoin() {
             pressed = 1;
         }
     }
-    if (syncValue <= 0.0f || CountPeersWithRole(1) == 0) {
+    if (timeLeft <= 0.0f || CountPeersWithRole(1) == 0) {
         next = FLOW_TITLE;
     } else if (pressed) {
         unsigned char confirmed = 0;
@@ -169,7 +169,7 @@ int clFlowFigure::PollJoin() {
         }
         if (confirmed) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
-            if (syncValue <= 0.5f || player->GetHeld(0x400) != 0) {
+            if (timeLeft <= 0.5f || player->GetHeld(0x400) != 0) {
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
                 next = FLOW_CARD;
