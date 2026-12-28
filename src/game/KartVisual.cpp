@@ -247,6 +247,8 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     r = 0;
     switch (item) {
     case ITEM_DOKU_BANANA_HOU_2_HIT:
+    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
+     * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x11E:
     case 0x11F:
     case 0x121:

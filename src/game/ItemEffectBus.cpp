@@ -276,6 +276,8 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
         add = ITEMFX_GUNYA_GUMMI;
         break;
     case ITEM_DENGEKI_STICK:
+    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
+     * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x11C:
         add = (ITEMFX_DENGEKI_STICK | ITEMFX_ITEM_HIT);
         break;

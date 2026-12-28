@@ -1847,6 +1847,8 @@ void clCarObject::EndDrift() {
         case ITEM_SPECIAL_COIN_M:
         case ITEM_FAIRY:
         case ITEM_MONSTER_SHIELD:
+        /* Ids past ITEM_NO_EQUIP: their g_itemClassTable rows are empty and
+         * no name is known for them. */
         case 0xd5:
         case 0xd6:
         case 0xdc:
