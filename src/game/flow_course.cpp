@@ -4,6 +4,7 @@
  * 0x8039B990..0x8039BF88 and the RTTI .sdata. The constructor addresses
  * the row table and the vtable off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
+#include "game/InputButtons.h"
 #include "game/clFlow.h"
 #include "game/InputMgr.h"
 #include "game/types/ResCtrl.h"
@@ -539,7 +540,7 @@ int clFlowCourse::Update() {
             PlaySelectChangeSE();
             g_syncCupId = this->selection;
         }
-        if (GetInputManager()->GetPlayer(0)->GetHeld(0x400)) {
+        if (GetInputManager()->GetPlayer(0)->GetHeld(INPUT_CANCEL)) {
             this->reverse = 1;
             ShowPulse(this->pulse);
         } else {

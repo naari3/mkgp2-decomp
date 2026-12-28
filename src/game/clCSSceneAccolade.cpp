@@ -5,6 +5,7 @@
  * coins), with the pump models it stands on (ObjTrio / ObjPair and their
  * holders). The unit owns the pooled .rodata 0x80362D90..0x80363D30.
  */
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"
 #include "game/TextRenderer_Draw.h"
@@ -761,7 +762,7 @@ void clCSSceneAccolade::Update() {
         return;
     }
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
-        GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
+        GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         hit = 1;
     }

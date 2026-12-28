@@ -4,6 +4,7 @@
  * (clCSPartsAppearGhost). The unit emits the class's RTTI and vtable.
  * Deferred definitions are in reverse address order. px2/py2/sx2/sy2 are
  * animated but nothing draws with them. */
+#include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/Rumble.h"
 
@@ -119,7 +120,7 @@ void clCSPartsMsgWindow::Update() {
         this->sy = 1.0f;
         this->fade = 1.0f;
         if (this->t >= 180.0f || GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
-            GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) {
+            GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) {
             this->state = STATE_CLOSE;
             this->t = 0.0f;
             this->prompts->ClosePedal();

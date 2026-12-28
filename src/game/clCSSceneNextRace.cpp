@@ -10,6 +10,7 @@
  * is why the label strings follow "clCSPartsYNWindow" in `.rodata` and the
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
+#include "game/InputButtons.h"
 #include "game/types/teSingleton.h"
 #include "game/types/InputManager.h"
 #include "game/types/clRankLog.h"
@@ -83,7 +84,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     unsigned char pressed = 0;
     if (teSingleton<clMenuInput>::GetInstance()) state = teSingleton<clMenuInput>::GetInstance()->dir;
     if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL) ||
-        GetInputManager()->GetPlayer(0)->IsPressed(0x2000)) pressed = 1;
+        GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM)) pressed = 1;
     if (!TickTimer()) {
         SetCursor(1);
     } else {

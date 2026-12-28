@@ -78,10 +78,10 @@ int clLiveTest::Update() {
         fraction = 0.0f;
     }
     VoiceStream_Poll();
-    if (input->IsPressed(0x2000)) {
+    if (input->IsPressed(INPUT_ITEM)) {
         VoiceStream_Play(VoiceClip_WrapId(selection));
     }
-    if (input->IsPressed(0x400)) {
+    if (input->IsPressed(INPUT_CANCEL)) {
         RaceVoice_LiveTestButton();
     }
     return -2;

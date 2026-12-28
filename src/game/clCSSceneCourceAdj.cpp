@@ -6,6 +6,7 @@
  * times larger. Deferred generation emits
  * the definitions below in reverse source order. */
 
+#include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/Vec.h"
@@ -162,7 +163,7 @@ void clCSSceneCourceAdj::Update() {
         g_adjModelZ = 0.0f;
         return;
     }
-    if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
+    if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
         if (++g_adjAxis >= 3) {
             g_adjAxis = 0;
         }
@@ -193,7 +194,7 @@ void clCSSceneCourceAdj::Update() {
         const float *steps = viewerSteps;
         step = -steps[g_adjAxis];
     }
-    if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) {
+    if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
         step *= 10.0f;
     }
     if (0.0f != step) {

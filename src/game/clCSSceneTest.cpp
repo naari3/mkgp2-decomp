@@ -11,6 +11,7 @@
  * right after it, which gives the original's name/vtable/code interleaving
  * one page at a time (docs/notes/rtti_classes.md, "the test-mode scene").
  */
+#include "game/InputButtons.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
@@ -99,11 +100,11 @@ public:
         TickPedalRepeat(&repeat);
         int step = 0;
         if (repeat == 1 || repeat == 20) {
-            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step = 10;
+            if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) step = 10;
             else step = 1;
         }
         if (repeat == -1 || repeat == -20) {
-            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step = -10;
+            if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) step = -10;
             else step = -1;
         }
         int old = soundId;
@@ -242,7 +243,7 @@ public:
         ItemClassColor *params;
         if (quit == 1) { finishState = 1; return; }
         TickPedalRepeat(&repeat);
-        if (GetInputManager()->GetPlayer(0)->IsPressed(0x400)) {
+        if (GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL)) {
             if (++cursor >= 7) cursor = 0;
             editRepeat = 0;
         } else {
@@ -268,7 +269,7 @@ public:
         }
         p = &table[item];
         float step = 0.05f;
-        if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) step = 1.0f;
+        if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) step = 1.0f;
         if (editRepeat == 1 || editRepeat == 20) {
             switch (cursor) {
             case 0: p->pos.x += step; break;
@@ -365,14 +366,14 @@ public:
         }
         TickPedalRepeat(&repeat);
         if (repeat == 1 || repeat == 20) {
-            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) {
+            if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
                 titleId += 10;
             } else {
                 titleId += 1;
             }
         }
         if (repeat == -1 || repeat == -20) {
-            if (GetInputManager()->GetPlayer(0)->IsHeld(0x2000)) {
+            if (GetInputManager()->GetPlayer(0)->IsHeld(INPUT_ITEM)) {
                 titleId -= 10;
             } else {
                 titleId -= 1;

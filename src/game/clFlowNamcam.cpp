@@ -15,6 +15,7 @@
  * Update: the NamCam capture pump is an inline NamCamCapture member, which puts
  * the namcam pointer in r30 as in the target.
  */
+#include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
@@ -426,7 +427,7 @@ int clFlowNamcam::Confirm() {
         }
     }
     if (namcam->ready != 0) {
-        if (player->GetPressed(0x2000) != 0) {
+        if (player->GetPressed(INPUT_ITEM) != 0) {
             confirmed = 1;
         }
     }

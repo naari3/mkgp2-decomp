@@ -1,6 +1,7 @@
 /* clCSResultTA, the time attack result board (0x80149D90..0x8014ADB4):
  * the race time in clock digits and the rank it took in the time attack
  * records (TaRecord_GetLastInsertedRank), with that record's entry. */
+#include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include "game/types/RaceHud_support.h"
 #include "game/GameIds.h"
@@ -153,7 +154,7 @@ void clCSResultTA::Update() {
             this->box->FadeIn();
         }
         if ((this->timer += 1.0f) >= 450.0f ||
-            (this->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
+            (this->timer > 145.0f && (clCSResultTA_Pressed(INPUT_ACCEL) || clCSResultTA_Pressed(INPUT_ITEM)))) {
             this->box->FadeOut();
             this->timer = 0.0f;
             this->finishState = 1;
@@ -259,7 +260,7 @@ void clCSResultTA::Update() {
             ReleaseResource(0x8AE);
         }
         DrawScreenFill(this->layer, 0.0f, 0.0f, 0.0f, 0.5f);
-        if ((this->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)) {
+        if ((this->timer += 1.0f) >= 600.0f || clCSResultTA_Pressed(INPUT_ACCEL) || clCSResultTA_Pressed(INPUT_ITEM)) {
             this->finishState = 1;
             this->timer = 0.0f;
             this->state = STATE_DONE;
