@@ -1,5 +1,9 @@
-/* clKPTrap: draw, update, destructor and constructor (0x801706C8..0x80170EE0).
- * Deferred code generation emits these definitions in reverse source order. */
+/* clKPTrap (0x801706C8..0x80170EE0): the walls that spring up on the
+ * Bowser cup's course (KP_jkabe.dat). Each waits until a kart still racing
+ * enters its trigger zone; once its sub-effect lets go, the wall's faces
+ * join the special face mesh (they become solid) and it grows up with an
+ * overshoot. Draw, update, destructor and constructor: deferred code
+ * generation emits the definitions in reverse source order. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
 #include "game/singleton.h"
@@ -44,7 +48,6 @@ static inline Vec *GetPosition(HSD_JObj *j) {
 }
 
 extern "C" {
-/* a .sbss word no source file defines yet (symbols.txt only); its users declare it */
 #include "game/RaceClock.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
