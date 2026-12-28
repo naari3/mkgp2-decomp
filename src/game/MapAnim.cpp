@@ -606,7 +606,7 @@ void clMapAnim::Draw() {
     }
 }
 
-static inline int TrackLength(const TrackKey *keys) {
+static int TrackLength(const TrackKey *keys) {
     const TrackKey *cursor = keys;
     int count = 0;
     int length;
@@ -622,7 +622,7 @@ static inline int TrackLength(const TrackKey *keys) {
 }
 
 /* Moves a track to frame (taken modulo its length). */
-static inline void SeekTrack(const TrackKey *keys, TrackState *state, int frame) {
+static void SeekTrack(const TrackKey *keys, TrackState *state, int frame) {
     if (keys) {
         int i;
         int key = 0;
@@ -643,7 +643,7 @@ static inline void SeekTrack(const TrackKey *keys, TrackState *state, int frame)
     }
 }
 
-static inline const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tracks->channels[channel]; }
+static const TrackKey *GetTrack(const TrackSet *tracks, int channel) { return tracks->channels[channel]; }
 
 void clMapAnim::Seek(int frame) {
     SeekTrack(GetTrack(tracks, 0), &state[0], frame);

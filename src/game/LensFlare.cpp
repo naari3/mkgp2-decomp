@@ -47,11 +47,11 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 #include "game/JObjInline.h"
 }
 
-static inline HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
+static HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
     return dobj ? dobj->mobj : 0;
 }
 
-static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
+static HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     if (dobj != 0) {
         return dobj->next;
     }
