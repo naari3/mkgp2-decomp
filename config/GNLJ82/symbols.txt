@@ -10409,7 +10409,7 @@ KartFx_DispatchGroupB_AuxStarBurst__FP10DrawEffectP11KartFxStateP13ItemEffectBus
 EffectVfx_KartChildAttached_RenderHook__FP7VfxSlot = .text:0x800C26EC; // type:function size:0x9C
 EffectVfx_KartChild_SetRotQuatAndRender__FP7VfxSlot = .text:0x800C2788; // type:function size:0x4C
 Effect_PeachFeather_Tick = .text:0x800C27D4; // type:function size:0x2D8
-DrawEffect_KartWheel_TripleChildUpdate = .text:0x800C2AAC; // type:function size:0x384
+DrawEffect_Kakukaku_Update = .text:0x800C2AAC; // type:function size:0x384
 DrawEffect_Kakukaku_SpawnChildren = .text:0x800C2E30; // type:function size:0x118
 Effect_RakugakiInk_Tick = .text:0x800C2F48; // type:function size:0x1DC
 Effect_OilPool_Tick = .text:0x800C3124; // type:function size:0x3D4

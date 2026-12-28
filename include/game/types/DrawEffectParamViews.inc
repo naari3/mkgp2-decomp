@@ -44,4 +44,4 @@
         struct DrawEffectParams_tint tint;
         struct DrawEffectParams_fadeOut fadeOut;
         struct DrawEffectParams_starTrail starTrail;
-        struct DrawEffectParams_wheelPair wheelPair;
+        struct DrawEffectParams_kakukaku kakukaku;

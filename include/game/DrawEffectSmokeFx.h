@@ -10,7 +10,7 @@ struct Vec;
 extern "C" {
 
 void DrawEffect_Kakukaku_SpawnChildren(DrawEffect *);
-void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec pos, float scale, float alpha);
+void DrawEffect_Kakukaku_Update(DrawEffect *child, Vec pos, float scale, float alpha);
 
 void Effect_RakugakiInk_Tick(DrawEffect *);
 

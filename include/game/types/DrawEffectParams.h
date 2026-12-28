@@ -49,7 +49,7 @@ struct DrawEffectParams_kyuusyuu {
 struct DrawEffectParams_twoChild {
     float fade;  /* 0 to 1: the children's alpha factor */
     float turn;  /* 0 to 1: rotation phase of the children */
-};  /* resources 0x3C / 0x3D (Effect_TwoChild*) */
+};  /* the guru swirl, resources 0x3C / 0x3D (Effect_GuruSwirl_*) */
 struct DrawEffectParams_pulse {
     float size;
     float t;       /* 0 to 1; the scale is size times a half sine of it */
@@ -205,9 +205,9 @@ struct DrawEffectParams_starTrail {
     float size;
     float reach;  /* how far it may trail behind; grows by 2 a frame */
 };  /* star power sparkle A */
-struct DrawEffectParams_wheelPair {
+struct DrawEffectParams_kakukaku {
     float angle;  /* wobble phase, turned by speed each frame */
     float speed;  /* picked again every 30 to 60 frames */
-};  /* rear-wheel pair (DrawEffect::Cb_KartWheel_DualSpawn) */
+};  /* the kakukaku tyre pair (DrawEffect_Cb_Kakukaku_Spawner) */
 
 #endif

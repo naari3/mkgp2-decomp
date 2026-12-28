@@ -468,9 +468,9 @@ void Item_Tick_KartPart(ItemObject *self) {
             }
         }
         if (self->sprite.animated) {
-            DrawEffect_KartWheel_TripleChildUpdate(w->fx, jp, self->scale, self->sprite.alpha);
+            DrawEffect_Kakukaku_Update(w->fx, jp, self->scale, self->sprite.alpha);
         } else {
-            DrawEffect_KartWheel_TripleChildUpdate(w->fx, jp, self->scale, 0.0f);
+            DrawEffect_Kakukaku_Update(w->fx, jp, self->scale, 0.0f);
         }
     }
     Effect_GlowTrail_FollowItem(w->fx2, jp, self->scale, self->sprite.alpha);
