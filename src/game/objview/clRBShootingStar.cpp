@@ -160,6 +160,9 @@ static inline void updateMatrices(clRBShootingStar *o, int &i) {
         }
     }
 }
+/* When the delay has run out, picks a random emitter each frame until it
+ * finds one with no star falling, launches it and waits 30 to 60 frames
+ * again. Then ages the stars (they drop their sparkles) and the sparkles. */
 void clRBShootingStar::Update() {
     int index;
     int i;

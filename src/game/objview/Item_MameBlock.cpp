@@ -357,6 +357,8 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     }
 }
 
+/* Held, then thrown (Seek); in ITEM_STATE_REACT the mode picks HitKart,
+ * Fade, Orbit or Drop. Moves the block by its velocity every frame. */
 void Item_Tick_MameBlock(ItemObject *self) {
     ItemWorkCommon *state = &self->common;
     switch (self->state) {
