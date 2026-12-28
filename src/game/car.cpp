@@ -487,6 +487,7 @@ static const unsigned int sNoReflectItems[4] = {
 
 }
 
+/* Defined in car_BoostVisualBlend.inc, which is included further down. */
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* ---- clCarObject and its parts ---- */

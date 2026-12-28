@@ -50,7 +50,6 @@ void HSD_InitComponent(GXRenderModeObj *); /* initialize.c */
 #include "game/types/ZProbe.h"
 #include "game/Sci2Card.h"
 #include "game/CreditMgr.h"
-unsigned char ServiceButton_Handler(); /* defined below */
 #include "game/Sci2Card_Status.h"
 #include "game/clGame.h"
 #include "game/types/clGame.h"

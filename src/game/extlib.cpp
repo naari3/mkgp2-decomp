@@ -33,7 +33,7 @@ enum PObjSetupFlag {
 /* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
 extern const int g_lightingSetupFlags;
 
-extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping);
+extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping); /* tobj.c; no header declares it */
 struct TECnst;
 void GXChannel_PushChannelColors(struct TECnst *clist);
 }
@@ -56,7 +56,7 @@ GXTevKColorID g_tevKColorIds[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLO
 static const GXTevRegID kTevColorRegs[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };
 }
 
-extern "C" void HSD_ClearVtxDesc();
+extern "C" void HSD_ClearVtxDesc(); /* pobj.c; no header declares it */
 
 static void SetupArrayDesc(HSD_VtxDescList *list);
 static void SetupVtxDesc(HSD_PObj *pobj);

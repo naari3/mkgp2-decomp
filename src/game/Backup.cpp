@@ -12,7 +12,7 @@ extern "C" {
 #include "game/os_time.h"
 #include "game/types/BackupData.h"
 #include "game/types/OSCalendarTime.h"
-extern void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td);
+extern void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime *td); /* dolphin/os.h clashes with game/os_time.h */
 #include "game/types/CoinCounters.h"
 #include "game/types/HiScoreName.h"
 #include "game/types/OperationClockState.h"

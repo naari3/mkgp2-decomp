@@ -64,6 +64,7 @@ struct ESRing {
         }
     }
 };
+/* A call to MSL's abs (arith.c), not libc/stdlib.h's inline __abs. */
 extern "C" int abs(int v);
 
 inline void clEffectSteering::SetForce(float v) {

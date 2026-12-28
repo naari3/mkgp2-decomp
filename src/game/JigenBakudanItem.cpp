@@ -30,8 +30,8 @@ extern "C" {
 #include "game/ItemAlias.h"
 #include "game/DrawEffectFollowFx.h"
 struct SpriteSlot;
-void Effect_TipSparkPair_FollowItem(DrawEffect *, Vec, float, float);
 }
+#include "game/DrawEffectItemFx.h"
 
 extern "C" {
 #include "game/KartItem.h"

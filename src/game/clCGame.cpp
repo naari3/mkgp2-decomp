@@ -31,6 +31,7 @@
 #include "game/types/teSingleton.h"
 #include "game/PlayStats.h"
 #include "game/RankLog.h"
+#include "game/clEnemyParam.h"
 
 #include "game/clGame.h"
 #include "game/SpriteGroupCreate.h"
@@ -40,7 +41,6 @@
 extern "C" {
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
-void clEnemyParam_Release();
 
 /* The four end markers (.sdata2 0x806D6E18..0x806D6E38). Copying one into the
  * last element of a table is not a constant initializer in this compiler, so
@@ -585,7 +585,7 @@ struct clRankLog;
 
 class clRankLog;
 struct PlayerData;
-extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update);
+extern "C" void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update); /* card2.cpp; no header declares it */
 
 int clCGame::TransitionToResult() { /* TransitionToResult__7clCGameFv */
     SetSyncTarget(SYNC_PLAY_END);
