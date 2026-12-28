@@ -14,7 +14,7 @@ extern const TriggerBox g_dnFlashTriggerBoxes[4] = {
 };
 
 /* The cell of a 3 x 3 grid over the course that (x, z) is in, or -1. */
-static inline int SpawnArea(const float *xLimits, const float *zLimits, float x, float z) {
+static int SpawnArea(const float *xLimits, const float *zLimits, float x, float z) {
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {

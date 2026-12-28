@@ -28,7 +28,7 @@ extern "C" {
 #include <dolphin/gx/GXEnum.h>
 }
 
-static inline int PromptRes() { return IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E; }
+static int PromptRes() { return IsCardPlayAvailable() == 1 ? RES_POP_FINISH : RES_POP_SUCCESS_E; }
 
 /* Card logo bouncing in (vtable __vt__11clCpopFail1). */
 struct clCpopFail1 : clCTaskInterface {
