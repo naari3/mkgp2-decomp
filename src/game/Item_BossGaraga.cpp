@@ -283,6 +283,13 @@ static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
     return result;
 }
 
+/* The sub steps of the capture (0 is ITEM_STEP_SETUP). */
+enum GaragaCaptureSubStep {
+    GARAGA_RISE = 1, /* moves 25 above the kart until it spins */
+    GARAGA_BEAM = 2, /* beams it while ITEMFX_SPIN lasts */
+    GARAGA_LET_GO = 3 /* winds the beam down and fades */
+};
+
 /* On the kart it hit: rises above it, beams it up and holds it while it
  * spins under ITEMFX_BOSS_GARAGA; lets go and fades when that ends or an
  * item strikes the kart (ITEMFX_ITEM_STRUCK). */
@@ -310,7 +317,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
             t.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t);
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case GARAGA_RISE:
             sub->u14.t += 0.05f;
             if (1.0f < sub->u14.t) {
                 sub->u14.t = 1.0f;
@@ -319,10 +326,10 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
                 self->subStep++;
             }
             if (!sub->target->itemBus->HasFlag(ITEMFX_BOSS_GARAGA)) {
-                self->subStep = 3;
+                self->subStep = GARAGA_LET_GO;
             }
             break;
-        case 2:
+        case GARAGA_BEAM:
             sub->u18.animSpeed += 0.016666668f;
             if (1.0f < sub->u18.animSpeed) {
                 sub->u18.animSpeed = 1.0f;
@@ -332,7 +339,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
                 self->subStep++;
             }
             break;
-        case 3:
+        case GARAGA_LET_GO:
             sub->u14.t += 0.05f;
             if (1.0f < sub->u14.t) {
                 sub->u14.t = 1.0f;
