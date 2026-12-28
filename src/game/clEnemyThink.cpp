@@ -48,7 +48,7 @@ static inline void ResetEffects(clEnemyThink *self, int effectItem) {
     self->heavyTimer = 0;
     self->kyuusyuuTimer = 0;
     self->shieldTimer = 0;
-    self->speedTimer = 0;
+    self->kyodaikaTimer = 0;
     self->toumeiTimer = 0;
     self->rakugakiTimer = 0;
     self->hanakusoTimer = 0;
@@ -192,8 +192,8 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     cooldown = 0;
     shieldTimer = 0;
     highBeamTimer = 0;
-    speedTimer = 0;
-    fa4 = 1.0f;
+    kyodaikaTimer = 0;
+    kartScale = 1.0f;
     nurunuruTimer = 0;
     heavyTimer = 0;
     kyuusyuuTimer = 0;
@@ -372,7 +372,7 @@ void clEnemyThink::Update() {
     PSMTXMultVec((const float(*)[4])this->driver->GetKartRootMtx(), &sKartCentreOffset, &center);
     PSVECAdd(&center, &velocity, &center);
     bounds = sKartBounds;
-    PSVECScale(&bounds, &bounds, this->fa4);
+    PSVECScale(&bounds, &bounds, this->kartScale);
     float z = this->driver->GetJObjRootIfReady()->GetJObjRotationZ();
     float heading = this->run->GetHeading();
     rotation.x = this->driver->GetJObjRootIfReady()->GetJObjRotationX();
@@ -732,93 +732,93 @@ void clEnemyThink::UpdateItemEffects() {
     effectItem = ItemDegu(this)->GetGrantedItem();
     if (this->effectItem != effectItem) {
         switch (EnemyItemTable::Get()->GetEffectKind(effectItem)) {
-        case 14:
+        case EFFECT_HIGH_BEAM:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->highBeamTimer, catalog->GetDuration(effectItem),
                               ITEM_HIGH_BEAM);
             break;
-        case 15:
+        case EFFECT_NURUNURU:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->nurunuruTimer, catalog->GetDuration(effectItem),
                               ITEM_NURUNURU_KINOKO);
             break;
-        case 16:
+        case EFFECT_HANSYA_SHIELD:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->hansyaShieldTimer, catalog->GetDuration(effectItem),
                               ITEM_HANSYA_SHIELD);
             break;
-        case 17:
+        case EFFECT_HEAVY:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->heavyTimer, catalog->GetDuration(effectItem),
                               ITEM_HEAVY_KINOKO);
             break;
-        case 18:
+        case EFFECT_TOUMEI:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->toumeiTimer, catalog->GetDuration(effectItem),
                               ITEM_TOUMEI_KINOKO);
             break;
-        case 19:
+        case EFFECT_KYUUSYUU:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->kyuusyuuTimer, catalog->GetDuration(effectItem),
                               ITEM_KYUUSYUU_KINOKO);
             break;
-        case 20:
+        case EFFECT_SHIELD:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->shieldTimer, catalog->GetDuration(effectItem), ITEM_SHIELD);
             break;
-        case 21:
+        case EFFECT_RAKUGAKI:
             ResetEffects(this, effectItem);
             EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(effectItem),
                               ITEM_RAKUGAKI_PEN);
             break;
-        case 22:
+        case EFFECT_HANAKUSO:
             ResetEffects(this, effectItem);
             /* The pen's timer, as in the target: hanakusoTimer is never started. */
             EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(effectItem),
                               ITEM_HANAKUSO_BAKUDAN);
             break;
-        case 23:
+        case EFFECT_KYODAIKA:
             ResetEffects(this, effectItem);
-            this->speedTimer = catalog->GetDuration(effectItem);
+            this->kyodaikaTimer = catalog->GetDuration(effectItem);
             break;
-        case 1:
+        case EFFECT_DASH:
             ResetEffects(this, -1);
             bus->ApplyItemConfirm(ITEM_DASH_KINOKO);
             this->tornado.p->SetPrimaryItemVisual(ITEM_DASH_KINOKO, 1);
             this->run->SetItemBoost(1);
             break;
-        case 24:
+        case EFFECT_SPECIAL_COIN:
             this->steering->ClearItem();
             this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_SPECIAL_COIN_M);
             this->tornado.p->SetPrimaryItemVisual(ITEM_SPECIAL_COIN_M, 1);
             this->specialCoinTimer = 30;
             break;
-        case 25:
+        case EFFECT_SUPER_STAR:
             this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_SUPER_STAR);
             this->tornado.p->SetPrimaryItemVisual(ITEM_SUPER_STAR, 1);
             this->starTimer = 600;
             break;
-        case 26:
+        case EFFECT_MAGNET:
             this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_MAGNET);
             this->tornado.p->SetPrimaryItemVisual(ITEM_MAGNET, 1);
             this->magnetTimer = 600;
             break;
-        case 27:
+        case EFFECT_UNIBO:
             this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_UNIBO);
             this->tornado.p->SetPrimaryItemVisual(ITEM_UNIBO, 1);
             this->uniboTimer = 300;
             break;
-        case 28:
+        case EFFECT_BANANA_TRAIN:
             this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_BANANA_TRAIN);
             this->tornado.p->SetPrimaryItemVisual(ITEM_BANANA_TRAIN, 1);
             this->bananaTrainTimer = 600;
             break;
-        case 29:
+        case EFFECT_PUMP:
             this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_PUMP);
             this->tornado.p->SetPrimaryItemVisual(ITEM_PUMP, 1);
@@ -835,15 +835,15 @@ void clEnemyThink::UpdateItemEffects() {
     EffectTimer_Expire(this, bus, this->shieldTimer, ITEM_SHIELD);
     EffectTimer_Expire(this, bus, this->rakugakiTimer, ITEM_RAKUGAKI_PEN);
     EffectTimer_Expire(this, bus, this->hanakusoTimer, ITEM_HANAKUSO_BAKUDAN);
-    if (this->speedTimer > 0) {
-        --this->speedTimer;
-        if (this->speedTimer > 0) {
-            this->fa4 = 2.0f;
+    if (this->kyodaikaTimer > 0) {
+        --this->kyodaikaTimer;
+        if (this->kyodaikaTimer > 0) {
+            this->kartScale = 2.0f;
         } else {
-            this->fa4 = 1.0f;
+            this->kartScale = 1.0f;
             this->effectItem = -1;
         }
-        this->run->SetScale(this->fa4);
+        this->run->SetScale(this->kartScale);
     }
     EffectTimer_Expire(this, bus, this->specialCoinTimer, ITEM_SPECIAL_COIN_M);
     EffectTimer_Expire(this, bus, this->starTimer, ITEM_SUPER_STAR);
