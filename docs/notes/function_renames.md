@@ -5391,3 +5391,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `MainGameLoop` -> `FlowDispatcher::MainLoop` (0x8002C5E8, FlowDispatcher.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `ItemObject_TryAcquireTarget` -> `RaceContextSlot::TryAcquireTarget` (0x800A4F64, RaceContext.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `ISE_ScaleColumnDirectionByMagnitude` -> `RaceContextSlot::ScaleColumnDirectionByMagnitude` (0x800A4ED8, RaceContext.cpp): member instead of a free function taking the object.

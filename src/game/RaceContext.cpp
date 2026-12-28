@@ -90,9 +90,8 @@ int RaceContextSlot::TryAcquireTarget(float maxDist, float halfAngle, int selfIn
     return 1;
 }
 
-int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target, Vec *out,
-                                        float scale) {
-    const float(*matrix)[4] = *slot->srcMtx;
+int RaceContextSlot::ScaleColumnDirectionByMagnitude(RaceContextSlot *target, Vec *out, float scale) {
+    const float(*matrix)[4] = *srcMtx;
     Vec dir;
 
     dir.x = matrix[0][2];

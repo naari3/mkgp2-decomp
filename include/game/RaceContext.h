@@ -11,7 +11,6 @@ struct RaceContextSlot;
 extern "C" {
 
 struct Vec;
-int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target, Vec *out, float scale);
 
 }
 

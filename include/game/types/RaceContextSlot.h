@@ -77,6 +77,8 @@ struct RaceContextSlot {
     void TryLock(int index, RaceContextSlot *other, float radius);
 
     int TryAcquireTarget(float maxDist, float halfAngle, int selfIndex, int targetIndex, RaceContextSlot *target);
+
+    int ScaleColumnDirectionByMagnitude(RaceContextSlot *target, Vec *out, float scale);
 };
 
 #endif /* GAME_TYPES_RACECONTEXTSLOT_H */
