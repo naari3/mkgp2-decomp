@@ -225,12 +225,8 @@ extern "C" char *TaPassword_GetSavedText(void) {
     return 0;
 }
 
-static inline void ClearBytes(unsigned char *p, int n) {
-    FillBytes(p, 0, n);
-}
-
 extern "C" void TaPassword_ClearSavedText(void) {
-    ClearBytes(g_taPasswordSavedText, 0x1a);
+    FillBytes(g_taPasswordSavedText, 0, 0x1a);
     g_taPasswordSaved = 0;
 }
 
