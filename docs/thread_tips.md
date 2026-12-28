@@ -11957,6 +11957,9 @@ change) and run the tool on that file again.
 It also reformats the arguments of a macro that stringizes them (`#cond`),
 so the string in .rodata changes: OSAlloc_Game.cpp's ASSERTREPORT calls do
 that, and lane 1 left that file unformatted on 12-28.
+Since 12-28 03:07Z the tool leaves preprocessor lines and calls of a macro
+that stringifies an argument as written (it finds such macros in the file
+and in include/ and src/ headers), so those strings no longer change.
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
