@@ -49,18 +49,18 @@ clCSPartsMsgWindow::~clCSPartsMsgWindow() {
     delete prompts;
 }
 
-void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b,
-                             float a) {
-    Draw2D_SpriteScaledRGBA(obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, id, flag);
+void clCSPartsMsgWindow::Put(int id, int flags, float x, float y, float scaleX, float scaleY, float red, float green, float blue,
+                             float alpha) {
+    Draw2D_SpriteScaledRGBA(obj, x * sx + px, y * sy + py, scaleX * sy, scaleY * sy, red, green, blue, alpha * fade, id, flags);
 }
 
-void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, float g, float b, float a,
+void clCSPartsMsgWindow::Print(float x, float y, float scaleX, float scaleY, float red, float green, float blue, float alpha,
                                const char *fmt, ...) {
     va_list args;
     TextBuf buf = { { 0 } };
     va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
-    Draw2D_TextF1ScaledRGBA(obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, buf.c);
+    Draw2D_TextF1ScaledRGBA(obj, x * sx + px, y * sy + py, scaleX * sy, scaleY * sy, red, green, blue, alpha * fade, buf.c);
 }
 
 /* Opens in 15 frames (to 1.1 times size by frame 10, then back to 1) and
