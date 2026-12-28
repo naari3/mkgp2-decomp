@@ -396,10 +396,10 @@ void ItemObject_Tick_Food(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_O_04_GARLIC_BALL);
             break;
         case ITEM_POWER_ESA:
-            self->sprite.InitBillboard(0xE); /* it_s_00_power_esa.dat */
+            self->sprite.InitBillboard(ITEMMODEL_IT_S_00_POWER_ESA);
             break;
         case ITEM_MONSTER_ESA:
-            self->sprite.InitBillboard(0xF); /* it_t_04_monster_esa.dat */
+            self->sprite.InitBillboard(ITEMMODEL_IT_T_04_MONSTER_ESA);
             break;
         case ITEM_STAR_BANANA:
             self->sprite.Init(ITEMMODEL_IT_R_00_STAR_BANANA);
@@ -408,7 +408,7 @@ void ItemObject_Tick_Food(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_P_04_MELON);
             break;
         case ITEM_HONOO_NO_MOTO:
-            self->sprite.InitBillboard(0x12); /* it_n_02_base_fire.dat */
+            self->sprite.InitBillboard(ITEMMODEL_IT_N_02_BASE_FIRE);
             break;
         case ITEM_OISII_BANANA:
             self->sprite.Init(ITEMMODEL_IT_R_04_DELICIOUS_BANANA);
@@ -773,10 +773,10 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
             self->sprite.Init(ITEMMODEL_IT_T_05_REIKONKA);
             break;
         case ITEM_SHIELD:
-            self->sprite.InitBillboard(0x22); /* it_g_00_shield.dat */
+            self->sprite.InitBillboard(ITEMMODEL_IT_G_00_SHIELD);
             break;
         case ITEM_HANSYA_SHIELD:
-            self->sprite.InitBillboard(0x23); /* it_g_01_reflect_shield.dat */
+            self->sprite.InitBillboard(ITEMMODEL_IT_G_01_REFLECT_SHIELD);
             break;
         }
         self->sprite.flags = 4;

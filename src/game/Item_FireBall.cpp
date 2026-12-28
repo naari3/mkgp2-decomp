@@ -46,6 +46,8 @@ static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w);
 static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w);
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 
+/* Bursts into sparks fitting how it ended (blocked, hit by an item, or a
+ * wall, facing away from it) and is gone. */
 static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
@@ -61,6 +63,8 @@ static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     Item_Finish(self);
 }
 
+/* After a kart hit: bounces off that kart, hits it (when it had bounces
+ * left) and bursts. */
 static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
     Vec tp;
 
@@ -84,6 +88,9 @@ static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
     Item_EaseScale(self, 1.2f);
 }
 
+/* A fire ball (billboard fireball_mario / fireball_luigi.dat): held and
+ * thrown, bouncing along the ground; its reaction decides how it ends. It
+ * pulses in size, and its glow trail follows it. */
 void Item_Tick_FireBall(ItemObject *self) {
     int i;
     ThrownItemWork *w = (ThrownItemWork *)self->work;
@@ -94,9 +101,9 @@ void Item_Tick_FireBall(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->kind == ITEM_FIRE_BALL_M) {
-            self->sprite.InitBillboard(0x5E); /* fireball_mario.dat */
+            self->sprite.InitBillboard(ITEMMODEL_FIREBALL_MARIO);
         } else {
-            self->sprite.InitBillboard(0x5F); /* fireball_luigi.dat */
+            self->sprite.InitBillboard(ITEMMODEL_FIREBALL_LUIGI);
         }
         w->applyTransform = 0;
         self->sprite.SetAnim(6, 0.0f);
@@ -171,6 +178,9 @@ void Item_Tick_FireBall(ItemObject *self) {
     }
 }
 
+/* In the hand until thrown (launch 1) or dropped (launch 2); thrown, it
+ * bounces on the ground and off walls up to 8 times within 300 frames,
+ * with sparks at each bounce and sound 0xA9. */
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     Vec n;
     int landed;
@@ -352,6 +362,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     }
 }
 
+/* Off the course or out of time: keeps bouncing and fades. */
 static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     int landed;
     float gy;
@@ -390,6 +401,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     Item_EaseScale(self, 1.2f);
 }
 
+/* Caught: pulled to the catching kart's joint 13 and gone. */
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -405,6 +417,7 @@ static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     }
 }
 
+/* Pushed by a kart: sparks and circles it for 30 frames. */
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -420,6 +433,11 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     }
 }
 
+/* Eight sparks in the ball's colour (Effect_HitSplash_Update), sprayed up
+ * and round (types 0, 2, 3, 4), back from a wall at yaw (1, 5) or held on
+ * the kart that pushed it (6). type says what happened: 0 throw, 1 wall
+ * bounce, 2 ground bounce, 3 blocked or rebound, 4 item hit, 5 wall,
+ * 6 pushed; 3, 4 and 5 are the end bursts. */
 void Item_FireBall_SpawnHitSplash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
     int i;

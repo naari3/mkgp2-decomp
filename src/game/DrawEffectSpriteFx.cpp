@@ -375,7 +375,7 @@ void RisingTextSprite_Update(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.InitBillboard(0x91); /* it_w_04_effect.dat */
+        self->sprite.InitBillboard(ITEMMODEL_IT_W_04_EFFECT);
         self->sprite.flags = 1;
         self->sprite.SetAnim(3, 0.0f);
         Vec3_Set(&self->position, 320.0f, 240.0f, 0.0f);
