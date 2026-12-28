@@ -420,7 +420,7 @@ void clFlowTaPlease::Draw() {
     this->sprite->Draw();
     this->prompt->Draw();
     if (this->box->enabled) {
-        ((Sprite *)this->box->sprite)->Draw();
+        this->box->sprite->Draw();
     }
     mgr = TextRenderer_GetInstance();
     TextRenderer_Draw(mgr, this->text, 5);

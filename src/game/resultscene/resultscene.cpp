@@ -570,11 +570,6 @@ clStaffrollTask::clStaffrollTask(int cup) {
     clStream_setVolume(BGM_SYS_END, ClSound_GetBgmVolume());
 }
 
-/* The message task's sprite (resource 0x99). */
-struct ResultParamsSprite {
-    char data[0x30];
-    ResultParamsSprite();
-};
 extern "C" {
 #include "game/clGame.h"
 
@@ -583,13 +578,12 @@ unsigned char IsCardValid(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int)
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();
 }
-inline ResultParamsSprite::ResultParamsSprite() {
-    float size = 1.0f;
-    float alpha = 0.0f;
-    Sprite_CreateWithParams((Sprite *)this, 0x99, 1, 320.0f, 240.0f, size, size, alpha, alpha);
+inline Sprite::Sprite(int anim, int loop, float x, float y) {
+    float scale = 1.0f;
+    Sprite_CreateWithParams(this, anim, loop, x, y, scale, scale, 0.0f, 0.0f);
 }
 inline clMessageTask::clMessageTask(int i) :
-    idx(i), timer(0), phase(0), done(0), sprite(new ResultParamsSprite) {
+    idx(i), timer(0), phase(0), done(0), sprite(new Sprite(0x99, 1, 320.0f, 240.0f)) {
     message.Show(320.0f, 240.0f, 1.0f);
     if (idx % 2 == 0) {
         message.resId = 0x179f;
