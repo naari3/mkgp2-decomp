@@ -40,7 +40,7 @@ extern "C" {
 
 /* The item object of a computer kart is always a clEnemyItemDegu; the
  * interface does not have its non-virtual helpers. */
-static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.get(); }
+static clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.get(); }
 
 /* Clears every item effect timer; effectItem becomes the given item. */
 inline void clEnemyThink::ResetEffects(int effectItem) {
@@ -91,7 +91,7 @@ extern "C" {
  * the TU (0x801E8C7C) back to its start (0x801E5A84). */
 
 /* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
-static inline float Tuned(float v) { return v; }
+static float Tuned(float v) { return v; }
 extern "C" {
 float clEnemyThink_bss_806D1910 = Tuned(1000000.0f);
 float clEnemyThink_bss_806D1914 = DegToRad(6.5f);
@@ -186,14 +186,14 @@ static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 }
 
-static inline void TransformOffset(const Matrix44 *matrix, Vec *offset) {
+static void TransformOffset(const Matrix44 *matrix, Vec *offset) {
     float mtx[3][4];
     Mtx4x4_TransposeTo4x3(matrix, mtx);
     PSMTXMultVec(mtx, offset, offset);
 }
 /* The point (x, y, z) times the row-vector matrix, written out through a
  * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
-static inline void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
+static void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
     float *dst = &out.x;
     *dst++ = mat.m[3][0] + (z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]));
     *dst++ = mat.m[3][1] + (z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]));
