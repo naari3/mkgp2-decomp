@@ -115,6 +115,11 @@ inline float clWCBlossom::PhaseRandom(float scale, float base) {
     return scale * g_randTable48[this->phaseRandom++] + base;
 }
 
+/* Each emitter within 3000 units of the camera, with the camera on its
+ * downwind side, releases a petal every 7 to 10 frames, sent along the
+ * wind turned by up to half a radian. The 70 petals drift, spin and sway;
+ * their age grows by their speed, they fade in to age 30 and out from age
+ * 300 to 360, and then are free again. */
 void clWCBlossom::Update() {
     clCamera *scene = GetCourseScene3D();
     if (scene == 0) {
