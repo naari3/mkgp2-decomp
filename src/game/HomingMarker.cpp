@@ -286,6 +286,10 @@ static inline float Pulse(float v) {
     }
     return v;
 }
+/* One frame of the reticle (phases in HomingReticle::Phase): sets each
+ * layer's size, rotation and colour (cyan while searching, turning red
+ * while it locks on) and steps the phase when its time is up: APPEAR 15
+ * frames, SEARCH 30, LOCKING 30, LOCKED loops every 60. */
 void HomingReticle::Update() {
     if (id == PHASE_OFF) {
         return;
