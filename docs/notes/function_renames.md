@@ -5365,3 +5365,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `SpecialFace_BuildPlaneAndEdges` -> `SpecialFaceNative::BuildPlaneAndEdges` (0x8007BB08, clPlaneHitManager.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `ItemBoxDebris_Draw` -> `DebrisBurst::Draw` (0x8005DB3C, clItemBox.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `BiribiriLand_UpdateObstacles` -> `BiribiriObstacles::Update` (0x80134A8C, clCGamePC.cpp): member instead of a free function taking the object.
