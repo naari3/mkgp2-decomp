@@ -204,10 +204,9 @@ extern class clShadow *g_raceCamera;
 
 
 static inline void ApplyTimeAttackRaceParams() {
-    const RaceParams (*table)[3][2] = BATTLE.params;
-    g_totalLaps = table[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
-    g_raceTimeRemaining = table[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
-    g_lapBonusTimeDelta = table[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
+    g_totalLaps = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
+    g_raceTimeRemaining = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].timeLimit;
+    g_lapBonusTimeDelta = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].lapBonus;
 }
 
 /* Builds a time trial: one kart for the player's character at the course

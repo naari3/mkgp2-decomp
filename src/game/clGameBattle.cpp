@@ -182,10 +182,6 @@ class clRankLog;
 #include "game/os_time.h"
 #include "game/RaceSelection.h"
 
-/* An inline's result is numbered above every optimizer temporary, so it gets
- * its register first (row keeps r4). */
-static inline VSRaceRow (*VS_row(int cup))[3][2] { return VS_MODE + cup; }
-
 void VSMode_Init(void* self_)
 {
     clGameBattle* self = (clGameBattle*)self_;
@@ -368,7 +364,6 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK sprite item!");
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(self->scene);
-    VSRaceRow (*row)[3][2] = VS_row(g_cupId);
     g_raceEnded = 0;
     g_finalRacePosition = 0;
     g_bestLapTime = 0.0f;
@@ -383,9 +378,9 @@ void VSMode_Init(void* self_)
     g_vsFirstFinishPending = 1;
     g_vsFirstFrameDone = 0;
     g_vsFramesSinceFinish = 0;
-    g_totalLaps = row[-1][g_ccClass][g_longRoundFlag].laps;
-    g_raceTimeRemaining = row[-1][g_ccClass][g_longRoundFlag].remaining;
-    g_lapBonusTimeDelta = row[-1][g_ccClass][g_longRoundFlag].bonus;
+    g_totalLaps = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].laps;
+    g_raceTimeRemaining = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].remaining;
+    g_lapBonusTimeDelta = VS_MODE[GetCupId() - 1][GetCcClass()][GetLongRound()].bonus;
     ProcessSystemTick("OK TIME setting!");
     self->hud->SetTotalLaps(g_totalLaps);
     AutoDrivePath_Load();
