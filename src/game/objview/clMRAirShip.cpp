@@ -14,7 +14,7 @@ extern "C" {
 #include "game/clNormal3D.h"
 }
 #include "game/types/clMRAirShip.h"
-struct Path186Def {
+struct AirShipPathDef {
     const char *joint[4];
     const Vec *points;
     int count;
@@ -44,7 +44,7 @@ static const Vec sGreenShipPath[9] = {
     {1297.0f, 485.0f, -4623.0f},
     {-440.0f, 485.0f, -4200.0f},
 };
-static const Path186Def sShipDefs[2] = {
+static const AirShipPathDef sShipDefs[2] = {
     {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, sRedShipPath, 12},
     {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, sGreenShipPath, 9}
 };
@@ -85,7 +85,7 @@ clMRAirShip::clMRAirShip() {
     object = new clNormal3D(name, 0);
     paths = new AirShipPathState[2];
     for (i = 0; i < 2; i++) {
-        const Path186Def *def = &sShipDefs[i];
+        const AirShipPathDef *def = &sShipDefs[i];
         /* fakematch (unrolled): a loop over the four joints changes the code.
          * natural: `for (k = 0; k < 4; k++) paths[i].joint[k] = ResolveJointByName(object, def->joint[k]);` */
         paths[i].joint[0] = object->ResolveJointByName(def->joint[0]);
