@@ -472,7 +472,7 @@ int clGameTimeAttack::Update()
                 if (!(g_carObjects[0])->IsInWarpZone()) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && render->UseItem(0, 0)) {
                         clRankLog *stats = teSingleton<clRankLog>::GetInstance();
-                        if (stats) stats->OnPlayerVictory(GetDisplayBufferIndex(), 0);
+                        if (stats) stats->OnItemUsed(GetDisplayBufferIndex(), 0);
                         (g_carObjects[0])->ApplyBoost(5, 3.0f);
                         --g_taBoostItemsLeft;
                         if (g_taSound) {

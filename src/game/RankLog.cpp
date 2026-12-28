@@ -51,26 +51,27 @@ unsigned char g_longDriftDone; /* a drift of 5 s or more this race (OnDriftEnd) 
 int g_technicalSection;
 int g_rankLogPrevSection;
 int g_totalDistance;
-int g_matchCount;
-int g_undefeatedStreak;
-int g_defeatCount;
+/* Per-race title statistics of the local kart, cleared by initStartRace. */
+int g_kartBumps; /* bumps into another kart (OnKartBump) */
+int g_ladyBumps; /* of those, by a kart not CHARA_PEACH / CHARA_MSPACMAN into one that is */
+int g_wallHits; /* wall hits (OnWallHit) */
 int g_titleRoundCup;
 int g_titleRoundLong;
 int g_titleRoundReverse;
-int g_gpWinCount;
-int g_gpLossCount;
-int g_specificDefeatCount;
-int g_ghostDefeatCount;
+int g_throwItemsUsed; /* ITEMCAT_THROW items used (OnItemUsed) */
+int g_throwItemHits; /* hits on other karts with ITEMCAT_THROW items (OnItemHitKart) */
+int g_kartGearHits; /* ... with ITEMCAT_KART_GEAR items */
+int g_hammerHits; /* ... with ITEMCAT_HAMMER items */
 unsigned char g_itemboxHitPending;
 int g_itemboxesHitCount;
 unsigned int g_itemboxesHitMask;
-int g_currentRaceScore;
-int g_prevRaceScore;
-int g_opponentDefeatCount;
-int g_perfectCount;
+int g_boxItems; /* item roulettes started by an item box (OnBoxItem) */
+int g_itemsUsed; /* items used (OnItemUsed) */
+int g_itemHits; /* hits on other karts with any item (OnItemHitKart) */
+int g_shieldBlocks; /* items a shield took while drifting (OnShieldBlock) */
 int g_roundCount;
 int g_consecutiveWins;
-int g_hitCount;
+int g_timesHit; /* times this kart was hit by an item (OnHit) */
 unsigned char g_titleStagingFlag0;
 unsigned char g_titleStagingFlag1;
 unsigned char g_rankLogRaceFlag;
@@ -904,9 +905,9 @@ extern "C++" void clRankLog::initStartRace()
     g_rankLogPrevSection = 0;
     g_technicalTitleGrade = -1;
     g_totalDistance = 0;
-    g_matchCount = 0;
-    g_undefeatedStreak = 0;
-    g_defeatCount = 0;
+    g_kartBumps = 0;
+    g_ladyBumps = 0;
+    g_wallHits = 0;
     g_titleRoundRank = -1;
     g_titleRoundTime = -1.0f;
     g_titleRoundCup = 0;
@@ -915,14 +916,14 @@ extern "C++" void clRankLog::initStartRace()
     g_itemboxHitPending = 0;
     g_itemboxesHitCount = 0;
     g_itemboxesHitMask = 0;
-    g_currentRaceScore = 0;
-    g_prevRaceScore = 0;
-    g_opponentDefeatCount = 0;
-    g_perfectCount = 0;
-    g_gpWinCount = 0;
-    g_gpLossCount = 0;
-    g_specificDefeatCount = 0;
-    g_ghostDefeatCount = 0;
+    g_boxItems = 0;
+    g_itemsUsed = 0;
+    g_itemHits = 0;
+    g_shieldBlocks = 0;
+    g_throwItemsUsed = 0;
+    g_throwItemHits = 0;
+    g_kartGearHits = 0;
+    g_hammerHits = 0;
     g_rankLogPrevZone = -1;
     g_hazardZonesTouched = 0;
     g_hazardPassCount = 0;
@@ -930,7 +931,7 @@ extern "C++" void clRankLog::initStartRace()
     g_maxCoins = -1;
     g_scoreThreshold = -1;
     g_rankLogRaceFlag = 0;
-    g_hitCount = 0;
+    g_timesHit = 0;
     g_playerDataAtRaceStart = g_playerData;
 }
 
@@ -1044,69 +1045,69 @@ extern "C++" void clRankLog::OnItemBoxHit(int slot)
     }
 }
 
-extern "C++" void clRankLog::IncCurrentRaceScore(int slot, int)
+extern "C++" void clRankLog::OnBoxItem(int slot, int)
 {
     if (IsLocalSlot(slot) == 1) {
-        g_currentRaceScore++;
+        g_boxItems++;
     }
 }
 
-extern "C++" void clRankLog::OnPlayerVictory(int slot, int kind)
+extern "C++" void clRankLog::OnItemUsed(int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
-        g_prevRaceScore++;
+        g_itemsUsed++;
         if (kind == ITEMCAT_THROW) {
-            g_gpWinCount++;
+            g_throwItemsUsed++;
         }
     }
 }
 
-extern "C++" void clRankLog::OnOpponentDefeated(int slot, int kind)
+extern "C++" void clRankLog::OnItemHitKart(int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
-        g_opponentDefeatCount++;
+        g_itemHits++;
         if (kind == ITEMCAT_THROW) {
-            g_gpLossCount++;
+            g_throwItemHits++;
         } else if (kind == ITEMCAT_KART_GEAR) {
-            g_specificDefeatCount++;
+            g_kartGearHits++;
         } else if (kind == ITEMCAT_HAMMER) {
-            g_ghostDefeatCount++;
+            g_hammerHits++;
         }
     }
 }
 
-extern "C++" void clRankLog::IncPerfectCount(int slot, int)
+extern "C++" void clRankLog::OnShieldBlock(int slot, int)
 {
     if (IsLocalSlot(slot) == 1) {
-        g_perfectCount++;
+        g_shieldBlocks++;
     }
 }
 
 extern "C++" void clRankLog::OnHit(int slot)
 {
     if (IsLocalSlot(slot) == 1) {
-        g_hitCount++;
+        g_timesHit++;
     }
 }
 
-extern "C++" void clRankLog::OnMatchEnd(int slot, const KartDriver *a, const KartDriver *b)
+extern "C++" void clRankLog::OnKartBump(int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {
         int ka;
         int kb;
-        g_matchCount++;
+        g_kartBumps++;
         ka = a->chara;
         kb = b->chara;
-        if (ka != 3 && ka != 9 && (kb == 3 || kb == 9)) {
-            g_undefeatedStreak++;
+        if (ka != CHARA_PEACH && ka != CHARA_MSPACMAN && (kb == CHARA_PEACH || kb == CHARA_MSPACMAN)) {
+            g_ladyBumps++;
         }
     }
 }
 
-extern "C++" void clRankLog::OnPlayerDefeated(int slot)
+extern "C++" void clRankLog::OnWallHit(int slot)
 {
     if (IsLocalSlot(slot) == 1) {
-        g_defeatCount++;
+        g_wallHits++;
     }
 }
 
@@ -1164,12 +1165,12 @@ void clRankLog::OnRaceStart() {}
 extern "C" {
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
-    TitleCheck_FirstPlayEver, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone, TitleCheck_UndefeatedStreak15,
-    TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects, TitleCheck_HazardPasses, TitleCheck_LongDrift,
-    TitleCheck_SecondPlay, TitleCheck_FiftyJumps, TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats,
-    TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900, TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats,
-    TitleCheck_HeavyLossWithWin, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ScoreUpLowRank,
-    TitleCheck_SevenHits, TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
+    TitleCheck_FirstPlayEver, TitleCheck_CoinMilage, TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps,
+    TitleCheck_ResultRightAfterJump, TitleCheck_ThreeShieldBlocks, TitleCheck_HazardPasses, TitleCheck_LongDrift,
+    TitleCheck_SecondPlay, TitleCheck_FiftyJumps, TitleCheck_NoItemUsed, TitleCheck_SixKartGearHits,
+    TitleCheck_NoBumpsNoWalls, TitleCheck_Distance900, TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits,
+    TitleCheck_NineThrowHits, TitleCheck_Coins180, TitleCheck_WinAfterNonWin, TitleCheck_ItemsLeftLowRank,
+    TitleCheck_HitSevenTimes, TitleCheck_FewBoxItems, TitleCheck_TechGrade0, TitleCheck_TechGrade1,
     TitleCheck_TechGradeMax_NoLoss, TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition,
     TitleCheck_SundayThirdRound, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };
@@ -1182,12 +1183,12 @@ TitleCheckFn RankLog_TaTitleChecks[16] = {
 TitleCheckFn RankLog_BtTitleChecks[40] = {
     TitleCheck_FirstPlayEver, TitleCheck_ThreeWinsNoLoss, TitleCheck_NewLossWithTitle2E, TitleCheck_WinsMilestone,
     TitleCheck_ConsecutiveWins, TitleCheck_WinAfterTwoNonWins, TitleCheck_TotalPlaysMilestone, TitleCheck_CoinMilage,
-    TitleCheck_RoundCountMilestone, TitleCheck_UndefeatedStreak15, TitleCheck_ResultRightAfterJump, TitleCheck_ThreePerfects,
+    TitleCheck_RoundCountMilestone, TitleCheck_FifteenLadyBumps, TitleCheck_ResultRightAfterJump, TitleCheck_ThreeShieldBlocks,
     TitleCheck_HazardPasses, TitleCheck_LongDrift, TitleCheck_SecondPlay, TitleCheck_FiftyJumps,
-    TitleCheck_PrevScoreZero, TitleCheck_SixSpecificDefeats, TitleCheck_NoMatchesNoDefeats, TitleCheck_Distance900,
-    TitleCheck_TenGpWinsNoLoss, TitleCheck_SixGhostDefeats, TitleCheck_HeavyLossWithWin, TitleCheck_Coins180,
-    TitleCheck_WinAfterNonWin, TitleCheck_UpgradedKartVsWin, TitleCheck_ScoreUpLowRank, TitleCheck_SevenHits,
-    TitleCheck_ScoreOverQuarterTarget, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
+    TitleCheck_NoItemUsed, TitleCheck_SixKartGearHits, TitleCheck_NoBumpsNoWalls, TitleCheck_Distance900,
+    TitleCheck_TenThrowsNoHit, TitleCheck_SixHammerHits, TitleCheck_NineThrowHits, TitleCheck_Coins180,
+    TitleCheck_WinAfterNonWin, TitleCheck_UpgradedKartVsWin, TitleCheck_ItemsLeftLowRank, TitleCheck_HitSevenTimes,
+    TitleCheck_FewBoxItems, TitleCheck_TechGrade0, TitleCheck_TechGrade1, TitleCheck_TechGradeMax_NoLoss,
     TitleCheck_CoinsOneShort, TitleCheck_ConsecutiveWinsTier, TitleCheck_RankingPosition, TitleCheck_SundayThirdRound,
     TitleCheck_FirstResult, TitleCheck_MidpointMilestone, TitleCheck_CupCleared, TitleCheck_AlwaysFalse
 };

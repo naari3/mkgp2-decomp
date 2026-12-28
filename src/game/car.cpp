@@ -1730,7 +1730,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 RaceVoice_MarkAnnounced(this->driver.p);
                 t = teSingleton<clRankLog>::GetInstance();
                 if (t != 0) {
-                    t->OnPlayerDefeated(this->kartSlot);
+                    t->OnWallHit(this->kartSlot);
                 }
                 this->driver.p->itemBus->RegisterBonkPosition(v_pos.x, v_pos.y, v_pos.z);
             }
@@ -2253,7 +2253,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
         stats = teSingleton<clRankLog>::GetInstance();
         if (stats != 0) {
-            stats->IncCurrentRaceScore(kartSlot, 0);
+            stats->OnBoxItem(kartSlot, 0);
         }
     }
     RaceVoice_SilenceEntry(GetKartStartSlot(kartSlot));
@@ -2346,7 +2346,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
             if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {
                 stats = rank_log();
                 if (stats != 0 && id < 0x115) {
-                    stats->IncPerfectCount(this->kartSlot, (signed char)ItemClass_GetCategory(id));
+                    stats->OnShieldBlock(this->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
         }
@@ -2468,7 +2468,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                     fresh = 1;
                     rank = teSingleton<clRankLog>::GetInstance();
                     if (rank != 0) {
-                        rank->OnMatchEnd(this->kartSlot, this->driver.p, victim);
+                        rank->OnKartBump(this->kartSlot, this->driver.p, victim);
                     }
                 }
             }
@@ -2584,7 +2584,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        log->OnPlayerVictory(this->kartSlot, (signed char)ItemClass_GetCategory(item));
+        log->OnItemUsed(this->kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
 }

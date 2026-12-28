@@ -264,7 +264,7 @@ static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 
     if (log != 0 && team >= 0 && team <= 3) {
         int t = w->driver->slot;
-        log->OnOpponentDefeated(t, ItemClass_GetCategory(self->kind));
+        log->OnItemHitKart(t, ItemClass_GetCategory(self->kind));
     }
 }
 
@@ -384,7 +384,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         log = teSingleton<clRankLog>::GetInstance();
         if (log != 0 && team >= 0 && team <= 3) {
             ownerTeam = item->common.driver->slot;
-            log->OnOpponentDefeated(ownerTeam, ItemClass_GetCategory(item->kind));
+            log->OnItemHitKart(ownerTeam, ItemClass_GetCategory(item->kind));
         }
         break;
     }
