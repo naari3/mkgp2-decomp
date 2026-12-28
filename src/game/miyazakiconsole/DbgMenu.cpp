@@ -320,7 +320,7 @@ void Menu::Draw(int x, int y, unsigned char dim) {
     }
 }
 
-extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag) {
+extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char atCursor) {
     if (g_dbgMenuRoot == 0) {
         return 0;
     }
@@ -329,7 +329,7 @@ extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag) {
         g_dbgMenuPopup = 0;
     }
     g_dbgMenuPopup = new Menu(name);
-    g_dbgMenuPopupAtCursor = flag;
+    g_dbgMenuPopupAtCursor = atCursor;
     return g_dbgMenuPopup;
 }
 
