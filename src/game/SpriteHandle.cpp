@@ -97,7 +97,6 @@ extern float g_spriteProfileTimes[];
 
 #include "game/types/SpriteHandle.h"
 extern "C" SpriteHandle g_SpriteHandlePool[]; /* defined further down in this file */
-#define POOL_ENTRY(i) (&g_SpriteHandlePool[i])
 
 extern "C" {
 extern int g_spriteHandleTypeCounts[]; /* defined further down in this file */
@@ -1213,7 +1212,7 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
 
     for (node = g_spriteList->head; node; node = next) {
         next = node->next;
-        h = POOL_ENTRY(node->index);
+        h = &g_SpriteHandlePool[node->index];
         if (type == h->type) {
             h->Draw();
         }
@@ -1402,7 +1401,7 @@ void SpriteHandle::Draw() {
             g_spriteHandleTypeCounts[this->type]--;
         }
         if (this->next != -1) {
-            (POOL_ENTRY(this->next))->Draw();
+            g_SpriteHandlePool[this->next].Draw();
         }
     }
 }

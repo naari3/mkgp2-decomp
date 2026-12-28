@@ -69,11 +69,6 @@ inline void clMnYesNoInterface::PlaceButton(ResCtrl &c, unsigned int col, float 
     c.Show(px, py, 1.0f);
 }
 
-#define PUT_BUTTON(c, res, col, ox, oy, lay) \
-    c.Clear(); \
-    c.resId = res; \
-    PlaceButton(c, col, ox, oy); \
-    c.DrawOnce(lay)
 
 inline float clMnYesNoInterface::SpriteX(float offset) const {
     return offset * scaleX + (x + slideX);
@@ -646,7 +641,10 @@ void clMnSelNo::DrawLabel() {
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
         PutAbs(c, RES_SEL3_NO, col, px, py, lay);
     }
-    PUT_BUTTON(c, buttonRes, col, kNoLabelOffsetX[1] + f, kNoLabelOffsetY[1] + oy, lay);
+    c.Clear();
+    c.resId = buttonRes;
+    PlaceButton(c, col, kNoLabelOffsetX[1] + f, kNoLabelOffsetY[1] + oy);
+    c.DrawOnce(lay);
     if (showText) {
         tx = kNoLabelOffsetX[2] + f;
         oy = kNoLabelOffsetY[2] + oy;

@@ -532,13 +532,6 @@ static inline clMnTimeNumSpr *CastCountdownDigit(clMnTaskInterface *task) {
     return dynamic_cast<clMnTimeNumSpr *>(task);
 }
 
-#define LOOKUP_BANNER_RES()                         \
-    for (i = 0; i < 14; i++) {                      \
-        if (count < kPedalAnimSteps[i].threshold) {    \
-            break;                                  \
-        }                                           \
-        res = kPedalAnimSteps[i].resId;                \
-    }
 
 /* Deferred definitions follow reverse target address order. */
 void clMnPedalSprTask::Finish() { delete this; }
@@ -560,18 +553,38 @@ void clMnPedalSprTask::Update() {
     int i;
     switch (type) {
     case 0:
-        LOOKUP_BANNER_RES();
+        for (i = 0; i < 14; i++) {
+            if (count < kPedalAnimSteps[i].threshold) {
+                break;
+            }
+            res = kPedalAnimSteps[i].resId;
+        }
         break;
     case 3:
     case 4:
     case 5:
-        LOOKUP_BANNER_RES();
+        for (i = 0; i < 14; i++) {
+            if (count < kPedalAnimSteps[i].threshold) {
+                break;
+            }
+            res = kPedalAnimSteps[i].resId;
+        }
         break;
     case 1:
-        LOOKUP_BANNER_RES();
+        for (i = 0; i < 14; i++) {
+            if (count < kPedalAnimSteps[i].threshold) {
+                break;
+            }
+            res = kPedalAnimSteps[i].resId;
+        }
         break;
     case 2:
-        LOOKUP_BANNER_RES();
+        for (i = 0; i < 14; i++) {
+            if (count < kPedalAnimSteps[i].threshold) {
+                break;
+            }
+            res = kPedalAnimSteps[i].resId;
+        }
         break;
     }
     {
