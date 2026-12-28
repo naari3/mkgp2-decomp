@@ -672,6 +672,8 @@ CommCpuSlot *RingBuffer_GetRankSlot(int kartIdx) {
     return &g_ringBufferBase[g_ringReadIdx].cpus[kartIdx];
 }
 
+/* Clears the slot's 64 sample rows and resets its read and write indexes
+ * (write 2 for the local cabinet, 1 for a peer). */
 inline void PcbLinkSlot::ResetScratchSlot(int index) {
     int row;
     if (index < 0 || index >= LINK_PCBS) return;
@@ -730,6 +732,8 @@ unsigned char *PcbSyncTable_Ptr(void)
     return (unsigned char *)&g_pcbSyncTable;
 }
 
+/* Marks this cabinet's display context to be sent again in whole to the
+ * slots of its role; 0 when not linked. */
 int PCBComm_ResendDisplayContext(void) {
     int role;
     PcbLinkSlot *port;

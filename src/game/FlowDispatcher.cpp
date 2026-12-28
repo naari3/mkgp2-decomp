@@ -68,6 +68,8 @@ extern "C" const char g_emptyLabel[];
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }
 
+/* Runs flow table `table` from row start (-4: the debug sequence menu
+ * first), counts its rows and clears the frame-time statistics. */
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     entries = table;
     currentIndex = start;
