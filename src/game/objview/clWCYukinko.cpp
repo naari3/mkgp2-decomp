@@ -219,9 +219,7 @@ void clWCYukinko::Update() {
             distance = PSVECSquareMag(&diff);
             if (nearestDist < 0.0f || distance < nearestDist) {
                 nearestDist = distance;
-                nearest.x = pos.x;
-                nearest.y = pos.y;
-                nearest.z = pos.z;
+                nearest = pos;
             }
             if (entry->scrollJoint != 0) {
                 JObjTree_TranslateTObjs(entry->scrollJoint, 0.0f, 0.1f);

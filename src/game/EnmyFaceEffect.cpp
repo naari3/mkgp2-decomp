@@ -753,16 +753,12 @@ void clEFacePolyEffect::UpdSlide() {
             timer = 0;
             if (type == TYPE_RAKUGAKI_PEN) {
                 mode = PEN_RAKUGAKI;
-                pos2.x = sPosA.x;
-                pos2.y = sPosA.y;
-                pos2.z = sPosA.z;
+                pos2 = sPosA;
                 scale2 = 1.5f;
                 sub = 1;
             } else {
                 mode = PEN_PENCIL;
-                pos2.x = sPosB.x;
-                pos2.y = sPosB.y;
-                pos2.z = sPosB.z;
+                pos2 = sPosB;
                 scale2 = 1.5f;
                 sub = 2;
             }

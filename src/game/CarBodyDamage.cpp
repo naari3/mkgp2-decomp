@@ -509,9 +509,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     up.x*=dot; up.y*=dot; up.z*=dot;
     self->vel.x-=up.x; self->vel.y-=up.y; self->vel.z-=up.z;
     Vec3c v;
-    v.x = self->vel.x;
-    v.y = self->vel.y;
-    v.z = self->vel.z;
+    v = self->vel;
     Normalize(&v);
     Vec3c axis;
     CopyVector(&axis,&up);

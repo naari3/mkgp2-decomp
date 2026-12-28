@@ -2205,9 +2205,7 @@ void KartFx_DriftSparkTick(DrawEffect *self)
             self->work.flags[0] = 0;
         }
         if (KartFx_GetCharacter(self->work.driver) >= 0) {
-            self->slot.color.x = g_driftSparkColor.x;
-            self->slot.color.y = g_driftSparkColor.y;
-            self->slot.color.z = g_driftSparkColor.z;
+            self->slot.color = g_driftSparkColor;
         }
         self->work.streak.t = 0.0f;
         self->work.streak.height = 0.5f * self->scale + 0.5f;
@@ -2296,9 +2294,7 @@ void KartFx_DriftGlowTick(DrawEffect *self)
         self->work.trail.scroll = 0.0f;
         if (KartFx_GetCharacter(self->work.driver) >= 0) {
             const Vec *color = &g_driftSparkColor;
-            self->slot.color.x = color->x;
-            self->slot.color.y = color->y;
-            self->slot.color.z = color->z;
+            self->slot.color = *color;
         }
         self->state++;
         self->work.flags[0] = 0;

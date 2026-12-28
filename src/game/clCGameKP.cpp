@@ -1037,9 +1037,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
                         } else {
                             this->cooldown = 0;
                         }
-                        this->dir.x = d.x;
-                        this->dir.y = d.y;
-                        this->dir.z = d.z;
+                        this->dir = d;
                     }
                 }
                 break;

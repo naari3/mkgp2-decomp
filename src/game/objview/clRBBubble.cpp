@@ -213,9 +213,7 @@ void clRBBubble::Update() {
         dist = PSVECSquareMag(&delta);
         if (best < 0.0f || dist < best) {
             best = dist;
-            nearest.x = pos.x;
-            nearest.y = pos.y;
-            nearest.z = pos.z;
+            nearest = pos;
         }
         if (e->delay) {
             e->delay--;
@@ -232,9 +230,7 @@ void clRBBubble::Update() {
             rand64 = 0;
         }
         r = 0.2f * g_randTable64[rand64] - 0.1f;
-        p->pos.x = pos.x;
-        p->pos.y = pos.y;
-        p->pos.z = pos.z;
+        p->pos = pos;
         if (++rand48 >= 48) {
             rand48 = 0;
         }

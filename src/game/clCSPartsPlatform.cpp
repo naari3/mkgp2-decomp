@@ -213,12 +213,8 @@ PoseChar::PoseChar(int kind, int place, const Vec *pos, const Vec *rot, float *s
     PodiumProps_Acquire();
     this->kind = kind;
     this->place = place;
-    this->pos.x = pos->x;
-    this->pos.y = pos->y;
-    this->pos.z = pos->z;
-    this->rot.x = rot->x;
-    this->rot.y = rot->y;
-    this->rot.z = rot->z;
+    this->pos = *pos;
+    this->rot = *rot;
     model = 0;
     head = 0;
     propJointB = 0;
@@ -352,13 +348,9 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     lights = new LObjList("ceremony.dat", 1);
     if (setCam == 1) {
         Vec v;
-        v.x = g_podiumCamEyeAt[0].x;
-        v.y = g_podiumCamEyeAt[0].y;
-        v.z = g_podiumCamEyeAt[0].z;
+        v = g_podiumCamEyeAt[0];
         cam->SetEyePosition(&v);
-        v.x = g_podiumCamEyeAt[1].x;
-        v.y = g_podiumCamEyeAt[1].y;
-        v.z = g_podiumCamEyeAt[1].z;
+        v = g_podiumCamEyeAt[1];
         cam->SetInterest(&v);
     }
 }

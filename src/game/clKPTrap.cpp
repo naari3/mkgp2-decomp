@@ -142,9 +142,7 @@ clKPTrap::clKPTrap() {
             Vec *pp = GetPosition(e->jobj);
             Vec pos;
             Vec *ppos = &pos;
-            ppos->x = pp->x;
-            ppos->y = pp->y;
-            ppos->z = pp->z;
+            *ppos = *pp;
             e->sub = new MapEffectFA;
             e->sub->position = *ppos;
             e->sub->radius = 2.0f;

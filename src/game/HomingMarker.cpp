@@ -312,9 +312,7 @@ void HomingMarker::Update() {
         break;
     case HomingReticle::PHASE_LOCKING:
     case HomingReticle::PHASE_LOCKED:
-        this->cur.x = this->target.x;
-        this->cur.y = this->target.y;
-        this->cur.z = this->target.z;
+        this->cur = this->target;
         break;
     }
     this->reticle->SetPos(this->cur.x, this->cur.y, this->cur.z);
@@ -373,9 +371,7 @@ void EffectHandle::Reset() {
 /* Move the effect's anchor; the blend toward it starts again. */
 void EffectHandle::SetPosition(Vec *pos) {
     if (anchor.x != pos->x || anchor.y != pos->y || anchor.z != pos->z) {
-        anchor.x = pos->x;
-        anchor.y = pos->y;
-        anchor.z = pos->z;
+        anchor = *pos;
         blend = 0.0f;
     }
 }

@@ -97,20 +97,12 @@ struct Hinoko {
         }
     }
     void SetPos(const Vec *p) {
-        pos[0].x = p[0].x;
-        pos[0].y = p[0].y;
-        pos[0].z = p[0].z;
-        pos[1].x = p[1].x;
-        pos[1].y = p[1].y;
-        pos[1].z = p[1].z;
+        pos[0] = p[0];
+        pos[1] = p[1];
     }
     void SetDir(const Vec *d) {
-        dir[0].x = d[0].x;
-        dir[0].y = d[0].y;
-        dir[0].z = d[0].z;
-        dir[1].x = d[1].x;
-        dir[1].y = d[1].y;
-        dir[1].z = d[1].z;
+        dir[0] = d[0];
+        dir[1] = d[1];
     }
     float Rand() {
         if (++rnd >= 64) {

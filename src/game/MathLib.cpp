@@ -676,9 +676,7 @@ void Vec3_OrthoProjectThenScaleByLen(Vec *out, Vec dir, Vec normal) {
     Vec3_Subtract_DestFirst(&r, &r, &neg);
     Vec3_NormalizeInline(&r, r);
     Vec3_Scale(len, &r, &r);
-    out->x = r.x;
-    out->y = r.y;
-    out->z = r.z;
+    *out = r;
 }
 
 /* The two 3x4 / 4x4 transposes, the first functions in .text (were units of

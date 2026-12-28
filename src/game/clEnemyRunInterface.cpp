@@ -981,9 +981,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
         corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
         Vec query = {0.0f, 0.0f, 0.0f};
-        query.x = corners[corner].x;
-        query.y = corners[corner].y;
-        query.z = corners[corner].z;
+        query = corners[corner];
         if (Terrain_GetGroundHeightWithPenetration(&query, &height, 0, 0, penetration)) {
             corners[corner].y = height;
         } else if (Terrain_GetGroundHeightWithPenetration(&query, &height, 0, 0, fallbackPenetration)) {
@@ -1176,9 +1174,7 @@ static inline float RelativeHitYaw(float yaw, float heading)
 
 static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3c &previous, float scale)
 {
-    movement.x = position.x;
-    movement.y = position.y;
-    movement.z = position.z;
+    movement = position;
     subtract_vector(movement, previous);
     ScaleTransit(movement, scale);
     position.x = previous.x + movement.x;

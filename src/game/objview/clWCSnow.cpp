@@ -158,9 +158,7 @@ void clWCSnow::Update() {
         Vec delta;
         Vec direction;
         enabled = table->Contains(&position);
-        oldPosition.x = position.x;
-        oldPosition.y = position.y;
-        oldPosition.z = position.z;
+        oldPosition = position;
         scene->GetEyePosition(&position);
         scene->GetInterest(&eye);
         PSVECSubtract(&position, &oldPosition, &delta);

@@ -180,9 +180,7 @@ void clPacnflower::Draw() {
     }
     for (i = 0; i < count; i++) {
         const Vec *src = &pos[i];
-        p.x = src->x;
-        p.y = src->y;
-        p.z = src->z;
+        p = *src;
         p.y = p.y + yoff;
         if (Cull_SphereVisible(&p, radius)) {
             model->SetAnimFrame(frames[i].time);

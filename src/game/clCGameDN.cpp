@@ -1194,9 +1194,7 @@ void clCGameDN::PredictLanding() {
             break;
         }
     }
-    land.x = sim->posXYZ.x;
-    land.y = sim->posXYZ.y;
-    land.z = sim->posXYZ.z;
+    land = sim->posXYZ;
     m = car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&root, m);
     PSVECSubtract(&land, &root, &dir);
@@ -1222,9 +1220,7 @@ void clCGameDN::PredictLanding() {
         camZ = 0.1f * (land.z - tgt.z);
     }
     cam = jumpCam;
-    cam->pos.x = tgt.x;
-    cam->pos.y = tgt.y;
-    cam->pos.z = tgt.z;
+    cam->pos = tgt;
     cam->vel.x = camX;
     cam->vel.y = camY;
     cam->vel.z = camZ;

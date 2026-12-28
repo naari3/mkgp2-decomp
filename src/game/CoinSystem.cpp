@@ -651,8 +651,6 @@ extern "C" void CoinSystem_RespawnWaitingCoins()
 static void ReturnToRow(Coin *coin)
 {
     coin->timer = 0.0f;
-    coin->cur.x = coin->pos.x;
-    coin->cur.y = coin->pos.y;
-    coin->cur.z = coin->pos.z;
+    coin->cur = coin->pos;
     coin->spin = 0.0f;
 }

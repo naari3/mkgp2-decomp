@@ -60,9 +60,7 @@ clMRPukupuku::~clMRPukupuku() {
 }
 
 static inline void Vec3Copy(Vec *d, const Vec *s) {
-    d->x = s->x;
-    d->y = s->y;
-    d->z = s->z;
+    *d = *s;
 }
 
 void clMRPukupuku::Update() {

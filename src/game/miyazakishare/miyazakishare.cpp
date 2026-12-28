@@ -1068,12 +1068,8 @@ int DList_GetWorldFaces(HSD_JObj *jobj, struct HSD_PObj *pobj, SpecialFaceSource
                         parity = 0;
                     }
                     collected = 2;
-                    v[0].x = v[1].x;
-                    v[0].y = v[1].y;
-                    v[0].z = v[1].z;
-                    v[1].x = v[2].x;
-                    v[1].y = v[2].y;
-                    v[1].z = v[2].z;
+                    v[0] = v[1];
+                    v[1] = v[2];
                     break;
                 case GX_QUADS:
                     PSMTXMultVec(HSD_JObjGetMtxPtr(jobj), &v[0], &face->vertices[3]);
@@ -1437,9 +1433,7 @@ unsigned char DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, Vec *out, float *
         r = PSVECMag(&lo);
     }
     if (out) {
-        out->x = center.x;
-        out->y = center.y;
-        out->z = center.z;
+        *out = center;
     }
     if (radius) {
         *radius = r;

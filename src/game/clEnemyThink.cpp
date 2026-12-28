@@ -287,9 +287,7 @@ void clEnemyThink::Update() {
     if (!this->path) {
         return;
     }
-    this->previous.x = this->position.x;
-    this->previous.y = this->position.y;
-    this->previous.z = this->position.z;
+    this->previous = this->position;
     if (this->posture->IsBlocking()) {
         this->run->SetAccel(0);
     } else {
@@ -356,9 +354,7 @@ void clEnemyThink::Update() {
     *world *= *(KCMatrix *)this->drive->GetMatrix();
     *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
     Vec3c *pos = this->run->GetPositionPtr();
-    this->position.x = pos->x;
-    this->position.y = pos->y;
-    this->position.z = pos->z;
+    this->position = *pos;
     mat.setTranslation(this->position);
     world->multiply<const float *&>(*(KCMatrix *)this->posture->GetTransMatrix(), baseRow);
     KCMatrix scaled;
@@ -387,9 +383,7 @@ void clEnemyThink::Update() {
     Vec offset;
     KartVisual *visual = UpdateTerrainColors(this, mat);
     const Vec *offsetData = &sKartAttachOffset;
-    offset.x = offsetData->x;
-    offset.y = offsetData->y;
-    offset.z = offsetData->z;
+    offset = *offsetData;
     TransformOffset(&mat, &offset);
     visual->SetMatrixRow(offset.x, offset.y, offset.z);
     visual->SetModelMatrix(&mat.m[0][0]);

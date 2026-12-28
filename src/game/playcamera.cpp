@@ -334,9 +334,7 @@ void clPlayCamera::StepSimple(clCamera *lineCam, clCamera *worldObj) {
                 camPos.y = 20.0f + pos.y;
                 {
                     Vec at = ZeroVec();
-                    at.x = camPos.x;
-                    at.y = camPos.y;
-                    at.z = camPos.z;
+                    at = camPos;
                     lineCam->SetEyePosition(&at);
                 }
             } else if (mode == CAMHOLD_FIXED) {
@@ -700,9 +698,7 @@ void clPlayCamera::SetHeightOffset(float value)
 /* Matrix blend toward a target, 0x8006181C..0x80061918. */
 static inline void CopyPosition(Vec *dst, const Vec *src)
 {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+    *dst = *src;
 }
 
 static inline void LerpRow(clPlayCamera *camera, const float *target, float t, float scale, int row)

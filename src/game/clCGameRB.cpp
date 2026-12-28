@@ -915,9 +915,7 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
             }
         }
     }
-    rel.x = pts[a].x;
-    rel.y = pts[a].y;
-    rel.z = pts[a].z;
+    rel = pts[a];
     PSVECSubtract(from, &rel, &rel);
     if (a == count - 1) {
         dir.x = pts[a].x - pts[a - 1].x;
@@ -930,9 +928,7 @@ float RRPathFollower::CalcDistance(Vec *from, Vec *to) {
     }
     PSVECNormalize(&dir, &dir);
     dist += PSVECDotProduct(&rel, &dir);
-    rel.x = pts[b].x;
-    rel.y = pts[b].y;
-    rel.z = pts[b].z;
+    rel = pts[b];
     PSVECSubtract(to, &rel, &rel);
     if (b == count - 1) {
         dir.x = pts[b].x - pts[b - 1].x;
@@ -953,9 +949,7 @@ static inline int RR_Lap(KartDriver *driver) {
 }
 
 static inline void RivalRun_CopyVec(Vec *dst, Vec *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+    *dst = *src;
 }
 
 /* The follower comes in untyped: the conversion makes a copy of the pointer,
@@ -1124,9 +1118,7 @@ void RIRival::Tactics() {
             this->aimFrames = 0;
         } else if (this->item != ITEM_BANANA && dist > 50.0f) {
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
-                this->aim.x = other.x;
-                this->aim.y = other.y;
-                this->aim.z = other.z;
+                this->aim = other;
             }
         }
     } else if (this->car->GetDriver()->UseItem(0, 0)) {

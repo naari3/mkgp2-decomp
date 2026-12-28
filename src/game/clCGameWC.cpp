@@ -299,15 +299,11 @@ int clCGameWC::Update() {
         float(*m)[4] = (float(*)[4])car->GetDriver()->GetKartRootMtx();
         Mtx_GetTranslation(&cur, m);
         PSVECSubtract(&cur, &prevPos, &delta);
-        prevPos.x = cur.x;
-        prevPos.y = cur.y;
-        prevPos.z = cur.z;
+        prevPos = cur;
         banana->CheckCollision(m, &delta);
         if (banana->hit) {
             memset(&info, 0, sizeof(info));
-            info.position.x = cur.x;
-            info.position.y = cur.y;
-            info.position.z = cur.z;
+            info.position = cur;
             info.kind = ITEM_BANANA;
             car->HandleObstacleHit(
                 &info);

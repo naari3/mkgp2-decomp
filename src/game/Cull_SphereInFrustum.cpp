@@ -76,9 +76,7 @@ static inline void OccVecMin(OccVec *m, Vec *p) {
 }
 
 static inline void OccVecSet(Vec *dst, Vec *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
+    *dst = *src;
 }
 
 /* Occluder from four corner points: stores the quad and a bounding sphere

@@ -220,12 +220,8 @@ struct GoalSegment {
         Set(a, b);
     }
     void Set(Vec a, Vec b) {
-        p0.x = a.x;
-        p0.y = a.y;
-        p0.z = a.z;
-        p1.x = b.x;
-        p1.y = b.y;
-        p1.z = b.z;
+        p0 = a;
+        p1 = b;
         PSVECSubtract(&p1, &p0, &dir);
         PSVECNormalize(&dir, &dir);
         normal.x = -dir.z;
@@ -555,9 +551,7 @@ int clCGameMR::Update() {
     mtx = (float(*)[4])this->car->GetDriver()->GetKartRootMtx();
     Mtx_GetTranslation(&pos, mtx);
     PSVECSubtract(&pos, &this->prevPos, &delta);
-    this->prevPos.x = pos.x;
-    this->prevPos.y = pos.y;
-    this->prevPos.z = pos.z;
+    this->prevPos = pos;
     SuikaBallObj_UpdatePhysics(this->suikaBall, mtx, &delta, 12.0f);
     if (this->suikaBall->hit) {
         this->car->GetDriver()->ReactRear();
@@ -580,9 +574,7 @@ int clCGameMR::Update() {
         mtx = (float(*)[4])this->car->GetDriver()->GetKartRootMtx();
         kx = mtx[0][3];
         kz = mtx[2][3];
-        pos.x = this->suikaBall->pos.x;
-        pos.y = this->suikaBall->pos.y;
-        pos.z = this->suikaBall->pos.z;
+        pos = this->suikaBall->pos;
         if (Gate_Side(this->goalLine, &pos) > 0.0f) {
             this->suikaBall->goal = 1;
             this->goalReached = 1;

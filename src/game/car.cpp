@@ -778,9 +778,7 @@ static inline void PfsVecNormalize(Vec3c *v) {
 }
 
 static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
-    m->velocity.x = v.x;
-    m->velocity.y = v.y;
-    m->velocity.z = v.z;
+    m->velocity = v;
 }
 /* clCarObject::MainUpdate: the quaternion has a constructor and an empty
  * destructor, which is why its four zero stores and its stack slot
@@ -1070,9 +1068,7 @@ void clCarObject::SetVelocity(Vec *v) { /* 0x8004F540 size:0x20 */
 void clCarObject::GetVelocity(Vec *out) { /* 0x8004F50C size:0x34 */
     KartMovement *mv = this->movement.get();
     Vec3c v(mv->velocity.x, mv->velocity.y, mv->velocity.z);
-    out->x = v.x;
-    out->y = v.y;
-    out->z = v.z;
+    *out = v;
 }
 
 void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC */
