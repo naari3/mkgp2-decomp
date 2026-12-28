@@ -19,11 +19,6 @@
 #include "game/types/KartDriver.h"
 extern "C" {
 #include "game/KartItem.h"
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-/* SDK prototypes written here, not game/types/mtx_fns.h: PSMTXCopy is fed
- * KartDriver::GetKartRootMtx, which returns float * (tried 2026-12-27). */
 #include "game/StrPcbDevice.h"
 
 #include "game/clGame.h"
