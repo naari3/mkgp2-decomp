@@ -1023,7 +1023,7 @@ void TextManager::SetScale(float sx, float sy) {
 
 void TextManager::SetAngle(float angle) { this->angle = angle; }
 
-static inline unsigned short LookupWide(const char *cursor) {
+static unsigned short LookupWide(const char *cursor) {
     int glyph = 0;
     int i;
     for (i = 0; i < 654; ++i) {
@@ -1035,7 +1035,7 @@ static inline unsigned short LookupWide(const char *cursor) {
     return glyph;
 }
 
-static inline unsigned short LookupNarrow(const char *cursor) {
+static unsigned short LookupNarrow(const char *cursor) {
     int glyph = 654;
     int i;
     for (i = 654; i < 739; ++i) {
