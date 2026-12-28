@@ -105,7 +105,7 @@ clFlowGpPlease::clFlowGpPlease() {
     list.push_back(panel);
     if (g_roundIndex >= 4) {
         panel->tracks[3].SetAll(350.0f, 350.0f, 1.0e39f, 0.0f, 350.0f);
-        panel = new nsMenuUtil::clSpriteNode(220.0f, 90.0f, 0x15f4, 7, 20);
+        panel = new nsMenuUtil::clSpriteNode(220.0f, 90.0f, RES_CARDINFO_URA_STAR, 7, 20);
         FadeNodeIn(panel);
         list.push_back(panel);
     }

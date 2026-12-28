@@ -1099,7 +1099,7 @@ clFlowCCGP::~clFlowCCGP() {
         PlayerData *pd = &g_playerData;
         if (PlayerData_AllCupsCleared3rd(pd, 0) == 1 || PlayerData_AllCupsCleared3rd(pd, 1) == 1 ||
             PlayerData_AllCupsCleared3rd(pd, 2) == 1) {
-            ReleaseResource(0x15F4);
+            ReleaseResource(RES_CARDINFO_URA_STAR);
         }
     }
     ReleaseResource(0x15FD);
@@ -1172,7 +1172,7 @@ void clFlowCCGP::Draw() {
         TextRenderer_Draw(list, text[i], 4);
     }
     ResCtrl rc;
-    rc.resId = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? 0x15F4 : RES_BLANK;
+    rc.resId = PlayerData_AllCupsCleared3rd(&g_playerData, cc) == 1 ? RES_CARDINFO_URA_STAR : RES_BLANK;
     rc.Show(kGPHandlePos[1].x + slide, kGPHandlePos[1].y, 1.0f);
     rc.DrawOnce(4);
 }
