@@ -106,7 +106,7 @@ const RayColors g_boostRayBaseColors = { {
     { 0.8f, 0.6f, 0.0f },
 } };
 
-const float g_chainIndicatorScales[15] = { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 0.0f, 0.0f };
+const float g_tireMarkScales[15] = { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 0.0f, 0.0f };
 extern const char *g_mutekiStarJointNames[3];
 
 /* .data: the curves and scales of the kart effects below, then the star
@@ -130,13 +130,13 @@ static inline void KartFx_Release(DrawEffect **effect, int finished)
     *effect = 0;
 }
 
-/* Releases the chain indicator slots as three pairs: each slot of the
- * flat chain array with the one two slots on. */
+/* Releases the tyre mark slots as three pairs: each slot of the
+ * flat tireMark array with the one two slots on. */
 static inline void ReleaseTrailGroup(KartFxState *fx)
 {
     int i;
     for (i = 0; i < 3; i++) {
-        DrawEffect **pair = &fx->chain[0][i];
+        DrawEffect **pair = &fx->tireMark[0][i];
         if (pair[0] != 0) {
             pair[0]->finished = 2;
         }
@@ -375,7 +375,7 @@ struct Vec;
 #include "game/types/mtx_fns.h"
 
 
-void EffectItemChainIndicator_Tick(DrawEffect *self);
+void KartFx_TireMarkTick(DrawEffect *self);
 
 /* The chain reaches its children, kart and flags (type, variant, visibility
  * check, colour = flags[0..3]) through &self->target. */
@@ -457,7 +457,7 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
 }
 
 /* KartFx_DispatchByTerrain: the kart effect controller (KartFxState)
- * spawns the smoke, chain indicator, boost spark, star and drift effects for
+ * spawns the smoke, tyre marks, boost spark, star and drift effects for
  * the terrain under the wheels (KartFxState::terrain). Aggregate resources remain external and are copied
  * once per loop iteration.
  */
@@ -468,7 +468,7 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
 
 void KartFx_SmokeTick(DrawEffect *);
 
-void EffectItemChainIndicator_Tick(DrawEffect *);
+void KartFx_TireMarkTick(DrawEffect *);
 
 void KartFx_SideWaterPairTick(DrawEffect *);
 
@@ -609,7 +609,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self);
 void KartFx_WaterRingWakeTick(DrawEffect *self);
 void KartFx_SideWaterTick(DrawEffect *self);
 void KartFx_SideWaterPairTick(DrawEffect *self);
-void EffectItemChainIndicator_Tick(DrawEffect *self);
+void KartFx_TireMarkTick(DrawEffect *self);
 void KartFx_SmokeTick(DrawEffect *self);
 void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_WaterRingTick(DrawEffect *self);
@@ -1262,20 +1262,20 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
                 payload->kart->effectsEnabled &&
                 (kind != 0 || 0.1f <= payload->tireStrength) &&
                 payload->tireStrength < 0.5f) {
-                if (!payload->chain[kind][side]) {
-                    payload->chain[kind][side] = DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
-                    if (payload->chain[kind][side]) {
-                        payload->chain[kind][side]->work.driver = payload->kart;
-                        Vec3_Copy(&payload->chain[kind][side]->vel, &payload->travel);
-                        payload->chain[kind][side]->variant = (unsigned char)side;
-                        payload->chain[kind][side]->work.flags[1] = payload->terrain[side];
+                if (!payload->tireMark[kind][side]) {
+                    payload->tireMark[kind][side] = DrawEffect_SpawnDirect(KartFx_TireMarkTick);
+                    if (payload->tireMark[kind][side]) {
+                        payload->tireMark[kind][side]->work.driver = payload->kart;
+                        Vec3_Copy(&payload->tireMark[kind][side]->vel, &payload->travel);
+                        payload->tireMark[kind][side]->variant = (unsigned char)side;
+                        payload->tireMark[kind][side]->work.flags[1] = payload->terrain[side];
                     }
                 }
-            } else if (payload->chain[kind][side]) {
+            } else if (payload->tireMark[kind][side]) {
                 if (payload->terrain[side] != kinds[kind])
-                    payload->chain[kind][side]->finished = 1;
-                else payload->chain[kind][side]->finished = 2;
-                payload->chain[kind][side] = 0;
+                    payload->tireMark[kind][side]->finished = 1;
+                else payload->tireMark[kind][side]->finished = 2;
+                payload->tireMark[kind][side] = 0;
             }
         } }
     } }
@@ -1481,8 +1481,9 @@ void KartFx_SmokeTick(DrawEffect *self)
     self->slot.SetScaleUniform(self->scale);
 }
 
-/* EffectItemChainIndicator_Tick (0x800BF5B0): a chain of six ribbon
- * segments that trails a kart joint. The head effect (index 0) follows
+/* KartFx_TireMarkTick (0x800BF5B0): a tyre mark, a chain of six
+ * ribbon segments (drawn with TireSprite_Queue, the texture picked by the
+ * terrain in flags[1]) that trails a wheel. The head effect (index 0) follows
  * the joint, spawns five child segments and, whenever it has moved far
  * enough, shifts every segment's pose one link down the chain; each
  * segment rebuilds its billboard matrix and the two end points the
@@ -1490,7 +1491,7 @@ void KartFx_SmokeTick(DrawEffect *self)
  * fades the chain out.
  */
 
-void EffectItemChainIndicator_Tick(DrawEffect *self)
+void KartFx_TireMarkTick(DrawEffect *self)
 {
     DrawEffectWork *c = &self->work;
     float m[4][4];
@@ -1553,7 +1554,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (c->flags[0] == 0) {
             Vec3_Copy(&c->offset, &pos);
             for (i = 0; i < 5; i++) {
-                c->children[i] = DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
+                c->children[i] = DrawEffect_SpawnDirect(KartFx_TireMarkTick);
                 if (c->children[i] != 0) {
                     c->children[i]->work.flags[0] = i + 1;
                     c->children[i]->work.flags[1] = c->flags[1];
@@ -1565,7 +1566,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (idx < 0) {
             c->flags[3] = 2;
         } else {
-            c->flags[3] = (int)g_chainIndicatorScales[idx];
+            c->flags[3] = (int)g_tireMarkScales[idx];
         }
         self->state++;
     }
@@ -4879,7 +4880,7 @@ void KartFx_KyuusyuuTick(DrawEffect *self)
 
 /* DrawEffect::ReleaseCallbackResources (0x800B542C): flags every child
  * effect held by a kart effect controller as finished (1, or 2 for the
- * chain indicator slots) and frees the controller. */
+ * tyre mark slots) and frees the controller. */
 
 void DrawEffect::ReleaseCallbackResources()
 {

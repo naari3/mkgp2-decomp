@@ -59,7 +59,7 @@ struct KartFxState {
     /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while ITEMFX_HANSYA_SHIELD */
     /* 0x094 */ unsigned char smokeCooldown;
     /* 0x095 */ unsigned char pad_095[0x3];
-    /* 0x098 */ DrawEffect *chain[3][2];
+    /* 0x098 */ DrawEffect *tireMark[3][2];  /* KartFx_TireMarkTick per mark kind (terrain 1, 3, 2) and wheel */
     /* 0x0B0 */ DrawEffect *sideWater;
     /* 0x0B4 */ unsigned char hitCooldown;
     /* 0x0B5 */ unsigned char mushroomCooldown;
