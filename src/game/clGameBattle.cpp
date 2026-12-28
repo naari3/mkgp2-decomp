@@ -461,6 +461,10 @@ extern "C" {
 #include "game/ClRomTable_PurgeAll.h"
 
 }
+/* Ends a versus race: stops the voices and, unless the next race follows at
+ * once (SYNC_RACE_ENTER), frees everything the race built (sound, karts,
+ * HUD, scene, path, items, effects, lights, lines) in the order of the
+ * ProcessSystemTick marks. */
 clGameBattle::~clGameBattle() {
     VoiceSystem_Shutdown();
     g_battleLoadDone = 0;
