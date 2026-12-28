@@ -157,12 +157,8 @@ clFlowKart::clFlowKart() {
     classText->SetPos(80.0f, 347.0f);
     classText->advance = !isEnglishVersion() ? -2.0f : -2.5f;
     enhancedMark.resId = RES_COIN_PRIZE_TUNE;
-    enhancedMark.scaleX = 0.7f;
-    enhancedMark.scaleY = 0.7f;
-    enhancedMark.flag = 1;
-    enhancedMark.x = 330.0f;
-    enhancedMark.y = 192.0f;
-    enhancedMark.z = 1.0f;
+    enhancedMark.SetScale(0.7f);
+    enhancedMark.Show(330.0f, 192.0f, 1.0f);
     character = g_characterId;
     if (GetCoinMilage(&g_playerData) < sKartSecondLevelMileage[character]) {
         enhancedMark.SetColor(-256);

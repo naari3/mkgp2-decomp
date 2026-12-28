@@ -359,10 +359,7 @@ public:
         ResCtrl r;
         r.Clear();
         r.resId = RES_SEL_SPARKLE;
-        r.flag = 1;
-        r.x = 320.0f;
-        r.y = 240.0f;
-        r.z = 1.0f;
+        r.Show(320.0f, 240.0f, 1.0f);
         r.CreateHandle(0);
     }
 };
@@ -810,10 +807,7 @@ unsigned char clHidaka_test00::Update() {
     ResCtrl r;
     r.Clear();
     r.resId = g_dbgSprMng2TestResId;
-    r.flag = 1;
-    r.x = 320.0f;
-    r.y = 240.0f;
-    r.z = 1.0f;
+    r.Show(320.0f, 240.0f, 1.0f);
     r.DrawOnce(1);
     return 0;
 }
@@ -833,17 +827,11 @@ unsigned char clHidaka_test01::Update() {
     ResCtrl r;
     r.Clear();
     r.resId = RES_CP_DEMO_PRIZE;
-    r.flag = 1;
-    r.x = 150.0f;
-    r.y = 240.0f;
-    r.z = 1.0f;
+    r.Show(150.0f, 240.0f, 1.0f);
     r.DrawOnce(0);
     r.Clear();
     r.resId = RES_RESULT_LAUREL;
-    r.flag = 1;
-    r.x = 300.0f;
-    r.y = 240.0f;
-    r.z = 1.0f;
+    r.Show(300.0f, 240.0f, 1.0f);
     r.DrawOnce(0);
     return 0;
 }
@@ -1283,8 +1271,7 @@ void clHidaka_test03::Draw() {
         r.x = 0.0f;
         r.y = 0.0f;
         r.z = 1.0f;
-        r.width = 640.0f;
-        r.height = 480.0f;
+        r.SetSize(640.0f, 480.0f);
         for (int k = 0; k < 4; k++) {
             r.colors[k] = -1;
         }
@@ -1385,10 +1372,7 @@ void clHidaka_test05::Draw() {
     DbgScene_Setup2D();
     ResCtrl r;
     r.Clear();
-    r.flag = 1;
-    r.x = 0.0f;
-    r.y = 0.0f;
-    r.z = 1.0f;
+    r.Show(0.0f, 0.0f, 1.0f);
     DbgScene_DrawTexturedQuad(&g_dbgJoutyuuPalette[0], &r, 0);
 }
 
@@ -1532,10 +1516,7 @@ unsigned char clHidaka_test11::Update() {
             ResCtrl r;
             r.Clear();
             r.resId = g_scrollListEntries[i].id;
-            r.flag = 1;
-            r.x = g_scrollListEntries[i].x;
-            r.y = g_scrollListY + g_scrollListEntries[i].y;
-            r.z = 1.0f;
+            r.Show(g_scrollListEntries[i].x, g_scrollListY + g_scrollListEntries[i].y, 1.0f);
             r.rotation = g_scrollListEntries[i].w;
             r.DrawOnce(7);
         }

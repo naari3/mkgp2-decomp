@@ -141,8 +141,7 @@ void clMnLabel::Finish() { delete this; }
 static void DimBackground(clFloatCounter *c) { c->Set(1.0f, 0.6f, 60); }
 
 static inline void SetScaleXY(ResCtrl &c, float sx, float sy) {
-    c.scaleX = sx;
-    c.scaleY = sy;
+    c.SetScaleXY(sx, sy);
 }
 
 void clMnLabel::Update() {

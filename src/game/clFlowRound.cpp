@@ -266,10 +266,7 @@ clFlowRound::clFlowRound() {
         level = 2;
     }
     this->cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
-    this->cupPanel.flag = 1;
-    this->cupPanel.x = 1212.0f;
-    this->cupPanel.y = 187.0f;
-    this->cupPanel.z = 1.0f;
+    this->cupPanel.Show(1212.0f, 187.0f, 1.0f);
     this->cupPanel.SetColor(-1);
     if (RoundIsUnlocked(&g_playerData, this->mode == clFlowRound::ROUNDS_URA ? 7 : 3) == 1) {
         this->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
@@ -282,10 +279,7 @@ clFlowRound::clFlowRound() {
         spr = this->guide;
         spr->SetPos(-640.0f, 45.0f);
         this->modePanel.resId = RES_CARDINFO_URA_STAR;
-        this->modePanel.flag = 1;
-        this->modePanel.x = -612.0f;
-        this->modePanel.y = 45.0f;
-        this->modePanel.z = 1.0f;
+        this->modePanel.Show(-612.0f, 45.0f, 1.0f);
     } else {
         this->modePanel.resId = RES_BLANK;
     }

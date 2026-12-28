@@ -102,8 +102,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
                 }
                 s = *ps;
                 rc.resId = sGlyphTable[code].largeResource;
-                rc.scaleX = s;
-                rc.scaleY = s;
+                rc.SetScale(s);
                 xs[j] = x;
                 x += *pw;
                 sprites[i] = rc.CreateHandle(layer);

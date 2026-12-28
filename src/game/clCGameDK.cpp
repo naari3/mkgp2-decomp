@@ -110,12 +110,9 @@ struct IconSet {
         icons[5].resId = RES_CH_COUNTER_SLASH;
         icons[6].resId = count / 10 + RES_COIN_DIGIT_0;
         icons[7].resId = count % 10 + RES_COIN_DIGIT_0;
-        icons[5].scaleX = 0.8f;
-        icons[5].scaleY = 0.8f;
-        icons[6].scaleX = 0.6f;
-        icons[6].scaleY = 0.6f;
-        icons[7].scaleX = 0.6f;
-        icons[7].scaleY = 0.6f;
+        icons[5].SetScale(0.8f);
+        icons[6].SetScale(0.6f);
+        icons[7].SetScale(0.6f);
         for (int i = 0; i < 8; i++) {
             icons[i].Show(pos[i].x, pos[i].y, 1.0f);
         }

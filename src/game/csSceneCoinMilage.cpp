@@ -185,12 +185,10 @@ struct clCoinPerfect : FadeObj {
         tracks[0].Set(0.0f, 1.0f, 0.2f);
         r[0].resId = (short)(n % 10 + RES_COIN_DIGIT_0);
         r[0].Show(584.5f, 138.0f, 1.0f);
-        r[0].scaleX = 0.6f;
-        r[0].scaleY = 0.6f;
+        r[0].SetScale(0.6f);
         r[2].resId = 0x14C9;
         r[2].Show(560.5f, 138.0f, 1.0f);
-        r[2].scaleX = 0.4f;
-        r[2].scaleY = 0.4f;
+        r[2].SetScale(0.4f);
         text.SetTexture("%s ", GetLangText(LANG_PERFECT, -1));
         text.font = 1;
         text.SetScale(0.833f, 0.833f);
@@ -498,8 +496,7 @@ void clGetCoinSum::Layout() {
     for (int i = 0; i < 5; i++) {
         digits[i].Clear();
         digits[i].Show(x, y, 1.0f);
-        digits[i].scaleX = 1.1f;
-        digits[i].scaleY = 1.1f;
+        digits[i].SetScale(1.1f);
         digits[i].resId = i >= n ? RES_BLANK : d[i] + RES_COIN_DIGIT_0;
         x -= 42.0f;
     }
@@ -630,8 +627,7 @@ ItemWnd::ItemWnd()
     spr[0]->alpha = 0.0f;
     label.resId = RES_BLANK;
     fade.mode = RESCTRL_TEV_COLOR;
-    fade.width = 640.0f;
-    fade.height = 480.0f;
+    fade.SetSize(640.0f, 480.0f);
     fade.Show(320.0f, 240.0f, 1.0f);
     fade.SetColor(0);
     for (int i = 0; i < 3; i++) {
@@ -1751,8 +1747,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
         r[1].resId = 0x16D8;
     } else {
         r[1].resId = 0x1924;
-        r[1].scaleX = 0.8f;
-        r[1].scaleY = 0.8f;
+        r[1].SetScale(0.8f);
     }
     text.SetTexture("Total MARIO  COIN");
     text.font = 1;

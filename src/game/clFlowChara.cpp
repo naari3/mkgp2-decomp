@@ -260,12 +260,8 @@ clFlowChara::clFlowChara() {
     tm.SetTexture(GetLangText(sCharacterWeightClass[CharacterAtSlot(selection)] + LANG_KART_CLASS, -1));
     TexMgr_Apply(&tm);
     resCtrl.resId = 0x1d5c;
-    resCtrl.scaleX = 0.5f;
-    resCtrl.scaleY = 0.5f;
-    resCtrl.flag = 1;
-    resCtrl.x = 330.0f;
-    resCtrl.y = 276.0f;
-    resCtrl.z = 1.0f;
+    resCtrl.SetScale(0.5f);
+    resCtrl.Show(330.0f, 276.0f, 1.0f);
     {
         clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
 

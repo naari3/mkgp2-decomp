@@ -18,10 +18,7 @@ void clAdjustment::Update() {
     ResCtrl rc;
 
     rc.resId = (int)resourceIds[arg];
-    rc.flag = 1;
-    rc.x = 320.0f;
-    rc.y = 240.0f;
-    rc.z = 1.0f;
+    rc.Show(320.0f, 240.0f, 1.0f);
     rc.DrawOnce(0);
 }
 

@@ -316,10 +316,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     alpha = (int)(255.0f * fade);
     ResCtrl rc;
     rc.resId = g_resultCupSpriteRes[cup - 1];
-    rc.flag = 1;
-    rc.x = 320.0f;
-    rc.y = 238.0f;
-    rc.z = 1.0f;
+    rc.Show(320.0f, 238.0f, 1.0f);
     rc.SetColor((unsigned char)alpha | 0xFFFFFF00);
     rc.DrawOnce(5);
     TextManager t0;

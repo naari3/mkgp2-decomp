@@ -208,12 +208,8 @@ void FlowPanel::Draw() {
         ResCtrl rc;
         unsigned int color;
         rc.mode = RESCTRL_TEV_COLOR;
-        rc.width = 640.0f;
-        rc.height = 480.0f;
-        rc.flag = 1;
-        rc.x = 320.0f;
-        rc.y = 240.0f;
-        rc.z = 1.0f;
+        rc.SetSize(640.0f, 480.0f);
+        rc.Show(320.0f, 240.0f, 1.0f);
         color = (unsigned char)alpha;
         for (int k = 0; k < 4; k++) {
             rc.colors[k] = color;

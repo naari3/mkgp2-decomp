@@ -34,10 +34,7 @@ extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int 
     }
     ResCtrl r;
     r.resId = id;
-    r.flag = 1;
-    r.x = x;
-    r.y = y;
-    r.z = 1.0f;
+    r.Show(x, y, 1.0f);
     if (flags & 1) {
         r.blendMode = 1; /* GX_BM_BLEND */
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */
@@ -55,12 +52,8 @@ extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float
     }
     ResCtrl r;
     r.resId = id;
-    r.flag = 1;
-    r.x = x;
-    r.y = y;
-    r.z = 1.0f;
-    r.scaleX = sx;
-    r.scaleY = sy;
+    r.Show(x, y, 1.0f);
+    r.SetScaleXY(sx, sy);
     if (flags & 1) {
         r.blendMode = 1; /* GX_BM_BLEND */
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */
@@ -78,10 +71,7 @@ extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float rotation
     }
     ResCtrl r;
     r.resId = id;
-    r.flag = 1;
-    r.x = x;
-    r.y = y;
-    r.z = 1.0f;
+    r.Show(x, y, 1.0f);
     r.rotation = rotation;
     if (flags & 1) {
         r.blendMode = 1; /* GX_BM_BLEND */

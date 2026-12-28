@@ -119,8 +119,7 @@ static inline int HudColor_SetAlpha(int c, int a) {
 
 static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
     for (int i = 0; i < 3; i++) {
-        o->tail.res[i].scaleX = sx;
-        o->tail.res[i].scaleY = sy;
+        o->tail.res[i].SetScaleXY(sx, sy);
     }
 }
 
@@ -187,12 +186,9 @@ inline HudResSet::HudResSet(int coins, int score, int ly) : HudResState(ly) {
     tail.res[0].Show(156.5f, 360.0f, 1.0f);
     tail.res[1].Show(412.5f, 360.0f, 1.0f);
     tail.res[2].Show(576.0f, 360.0f, 1.0f);
-    tail.res[0].scaleX = 1.0f;
-    tail.res[0].scaleY = 0.0f;
-    tail.res[1].scaleX = 1.0f;
-    tail.res[1].scaleY = 0.0f;
-    tail.res[2].scaleX = 1.0f;
-    tail.res[2].scaleY = 0.0f;
+    tail.res[0].SetScaleXY(1.0f, 0.0f);
+    tail.res[1].SetScaleXY(1.0f, 0.0f);
+    tail.res[2].SetScaleXY(1.0f, 0.0f);
     res[0].resId = 0x16D8;
     res[0].Show(535.0f, 380.0f, 1.0f);
     v = coins / 10 + RES_COIN_DIGIT_0;

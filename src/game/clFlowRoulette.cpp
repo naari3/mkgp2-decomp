@@ -184,10 +184,7 @@ clFlowRoulette::clFlowRoulette() :
     ResCtrl local;
     local.Clear();
     local.resId = 0x17AB;
-    local.flag = 1;
-    local.x = 320.0f;
-    local.y = 360.0f;
-    local.z = 1.0f;
+    local.Show(320.0f, 360.0f, 1.0f);
     sprite[0] = local.CreateHandle(5);
     if ((character = g_characterId) < 0 || character >= CHARA_COUNT) {
         character = 0;
