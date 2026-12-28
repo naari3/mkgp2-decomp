@@ -192,6 +192,8 @@ int CardReward_Pick(int cup, int round) {
     return result;
 }
 
+/* The item the last CardReward pick chose, 0 when the card system is not
+ * usable. */
 int CardReward_GetItem(void) {
     if (!CardOK()) {
         return 0;
@@ -212,6 +214,7 @@ inline bool PlayerData::HasAllItems() {
     return true;
 }
 
+/* How many of the loaded cards own item. */
 static inline int CountOwners(PlayerData **snaps, int item) {
     int count = 0;
     for (int j = 0; j < 4; j++) {
@@ -287,6 +290,8 @@ int CardSnapshot_ResolveCommonItems(CardRow **cards) {
     return result;
 }
 
+/* A new array with table's count items in random order; the caller deletes
+ * it. */
 static inline int *MakeShuffledItems(int *table, int count) {
     int *items = new int[count];
     bool *used = new bool[count];
