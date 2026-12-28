@@ -376,9 +376,7 @@ static inline void FrameUpdatePairs(int &i, KartDriver *player, float px, float 
             p->distanceSquared *= p->distanceSquared;
             p->distanceSquared *= 3.0f;
             Vec pos;
-            pos.x = x;
-            pos.y = y;
-            pos.z = z;
+            SetVec(&pos, x, y, z);
             for (int j = 0; j < 8; ++j) {
                 AIPairRecord *other = &g_aiPairRecords[j];
                 if (p != other && other->driver) {
@@ -928,9 +926,7 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
         record->distanceSquared = 1000000.0f;
         record->distanceSquared *= record->distanceSquared;
         record->distanceSquared *= 3.0f;
-        from.x = x;
-        from.y = y;
-        from.z = z;
+        SetVec(&from, x, y, z);
         for (i = 0, other = base; i < 8; ++i, ++other) {
             if (record != other && other->driver) {
                 float (*n)[4] = other->driver->GetKartRootMtx();
@@ -1251,9 +1247,7 @@ void clEnemyThinkBoxVScli::Update() {
             float y = m[1][3];
             float z = m[2][3];
             record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
-            pos.x = x;
-            pos.y = y;
-            pos.z = z;
+            SetVec(&pos, x, y, z);
             FindNearestKart(record, base, &pos, &p);
         }
     }
