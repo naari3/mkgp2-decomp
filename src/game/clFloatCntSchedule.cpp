@@ -1,39 +1,34 @@
 /*
- * clFloatCntSchedule.cpp, 0x801FE8B8..0x801FEBD8: the destructors of
- * clFloatCntSchedule and clFloatCntScheduler, in address order (this unit
- * does not defer code generation). clFloatCntSchedule's is its key
- * function, so the table and record are here.
+ * clFloatCntSchedule.cpp, 0x801FE8B8..0x801FEBD8: a file whose own functions
+ * the linker dropped. What is left is what they made the compiler write:
+ * the inline destructors of clFloatCntSchedule, clFloatCntScheduler, their two
+ * interfaces and the two auto_ptrs, and three tables with their records. This
+ * unit is the first in the link that needs them, so its weak copies are kept.
  *
- * The two interfaces have inline destructors (clCntScheduleInterface.h).
- * This unit is the first in the link that needs them, so the linker keeps
- * its weak copies of both destructors, tables and records: that is why
- * they sit here although no source file defines them. The class data
- * comes out as the target has it (clCntSchedulerInterface,
- * clCntScheduleInterface, clFloatCntSchedule: last named, first emitted).
+ * It is not the end of clMnSetting.cpp: the destructors come after
+ * clMnCardInfo's in .text and in extab, which asks for the owner at the top of
+ * that file, and then the tables come in front of clMnCardInfo's.
  *
- * Built with -sym on like the original: every file's functions get a .text
- * section of their own, so the interface destructors (their header) follow
- * this file's functions and VHolder's follow those.
+ * -sym on gives every file's functions a .text section of their own, so
+ * the interface destructors (their header) follow the two classes' and
+ * VHolder's follow those.
  *
- * The weak ~std::auto_ptr<clFloatCntScheduler> / ~std::auto_ptr<clFloatCntSchedule>
- * need a user in this unit that the linker later dead-stripped (nothing
- * outside references it, so it is not in the DOL). ScheduleOwner below is
- * the smallest such user; it is a reconstruction, not recovered code.
+ * ASSUMED: ScheduleOwner, the smallest user that gives this order of tables and
+ * destructors (the constructor written in front of the destructor, deferred).
  */
 
 #include "game/types/clFloatCntScheduler.h"
-
-clFloatCntSchedule::~clFloatCntSchedule() {}
-
-clFloatCntScheduler::~clFloatCntScheduler() {}
 
 struct ScheduleOwner {
     std::auto_ptr<clFloatCntSchedule> key;
     std::auto_ptr<clFloatCntScheduler> seq;
     ScheduleOwner(int dur, float from, float to, bool loop);
+    ~ScheduleOwner();
 };
 
 ScheduleOwner::ScheduleOwner(int dur, float from, float to, bool loop) {
     key.reset(new clFloatCntSchedule(dur, from, to));
     seq.reset(new clFloatCntScheduler(key.get(), loop));
 }
+
+ScheduleOwner::~ScheduleOwner() {}

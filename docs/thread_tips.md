@@ -14830,11 +14830,10 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (5, 12-28 11:20Z): CardSaveData_Parser,
-clFloatCntSchedule, DVDLoad, clNormal3D, MnCardSys. clFloatCntSchedule is probably no
-file at all: its destructors are weak copies that a dropped function of the
-file in front (clMnSetting) left; put there, the code agrees and only the
-order of the five tables does not.
+Still in address order (4, 12-28 11:20Z): CardSaveData_Parser, DVDLoad,
+clNormal3D, MnCardSys. clFloatCntSchedule was one, with its two destructors as
+strong functions; both are inline, and its own functions (a constructor and a
+destructor of an owner) are dropped.
 clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
 BlendQuatLerp and BlendQuatLerp stays a call; it is 13 statements short of that
 (3 with HSD_JObjGetRotation written out twice).
