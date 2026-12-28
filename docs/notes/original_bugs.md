@@ -83,3 +83,4 @@ last section.
 | `clMnLabel::Update` | clMnLabel.cpp | The slide in jumps from -20 straight to -2 for its last step. Maybe meant. | reading |
 | `acLibUpdateMedia` | acLib.cpp | Both arms of the `kind == 3` test reset the same way. | asm |
 | `TaPassword_Build` | bitread/TaPassword.cpp | Fields 25-29 look meant as filler from the clock, but the masks leave them 0. | asm |
+| `AmCoin_GetCreditString` | triforce/amcoin.c | Builds the text with `sprintf(StrBuf, "%s...", StrBuf)`, reading and writing the same buffer (undefined in C, works with this library). | asm |
