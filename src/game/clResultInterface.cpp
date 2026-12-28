@@ -1,11 +1,11 @@
 /* Deferred generation: definitions are in reverse target-address order. */
-#include "game/singleton/TimerDisp.h"
 #include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
 #include "game/RaceHudMethodsPrivate.h"
 #include "game/types/clMenuInput.h"
+#include "game/singleton/TimerDisp.h"
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {
         CreateHudInput();
