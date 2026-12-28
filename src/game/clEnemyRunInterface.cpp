@@ -130,7 +130,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     yaw=matrixYaw;
     roll=0.0f;
     world.Init();
-    world.RotateYInit(matrixYaw);
+    world.RotateY(matrixYaw);
     cooldown=400;
     lateralWander=0.0f;
     lateralPosition=0.0f;
