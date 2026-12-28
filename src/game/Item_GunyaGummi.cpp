@@ -66,6 +66,8 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub);
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w);
 
+/* The gummy's states: thrown, then bouncing; it rebounds off the kart it
+ * hits, circles a kart that pushes it, and else tips over flat and fades. */
 void Item_Tick_GunyaGummi(ItemObject *self) {
     BounceItemWork *sub = (BounceItemWork *)self->work;
 
@@ -177,6 +179,8 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 12));
 }
 
+/* Flies at its target, bouncing off walls (sound 0xCB), and turns into the
+ * reaction its collision gives. */
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Vec wallResult;
     int collision;
@@ -256,6 +260,8 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub) {
     Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
 }
 
+/* Bounces, wobbling in size, until it touches the ground (ITEM_REACT_LANDED,
+ * leaving at speed 1.5 upwards) or there is none (ITEM_REACT_FELL). */
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     Vec n;
     float y;
@@ -329,6 +335,8 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w) {
     }
 }
 
+/* After a kart hit: hits that kart (sound 0x87, a puff of smoke), bounces
+ * off it and fades. */
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     Vec root;
     Vec kpos;
@@ -382,6 +390,8 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub) {
     }
 }
 
+/* Tips over flat as it falls; on the ground it squashes and fades, with
+ * no ground under it it fades as it falls. */
 void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
     float m[4][4];
     float groundY;
