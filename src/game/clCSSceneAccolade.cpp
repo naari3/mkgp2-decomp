@@ -484,7 +484,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     item = CardReward_GetItem();
                     if (item <= 0 || item >= 0x115) {
                         item = 0;
-                    } else if (PlayerData_HasItem(&g_playerData, item, 1)) {
+                    } else if (g_playerData.HasItem(item, 1)) {
                         item = 0;
                     }
                     if (item != 0) {

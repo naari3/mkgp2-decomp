@@ -703,7 +703,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         CalcEarnedCoins();
     }
     CheckEarnedCoinMilestones(&g_playerData);
-    AddCoinMilage(&g_playerData, GetEarnedCoins());
+    g_playerData.AddCoinMilage(GetEarnedCoins());
     teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     ItemDisplay_GetOrCreate();
     {

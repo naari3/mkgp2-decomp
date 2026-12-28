@@ -376,7 +376,7 @@ inline unsigned char PlayerData::AllCupsCompleteSigned(int cc) {
 
 #include "game/types/UnlockRemap.h"
 
-/* defined further down; -inline deferred inlines it into PlayerData_HasItem */
+/* defined further down; -inline deferred inlines it into PlayerData::HasItem */
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx);
 
 #include "game/ItemAlias.h"
@@ -580,13 +580,13 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
 /* 1 when one of self's unlocked items is id. With aliases another form of
  * the same item counts too (ItemAlias_DestToSource), and the gold shell,
  * tub and banana count as owned with the plain one. */
-unsigned char PlayerData_HasItem(PlayerData *self, int id, unsigned char aliases) {
+unsigned char PlayerData::HasItem(int id, unsigned char aliases) {
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;
     for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
-        if (self->unlockFlags[i] == 1) {
-            int item = PlayerData_ResolveUnlockedIdByIndex(self, i);
+        if (this->unlockFlags[i] == 1) {
+            int item = PlayerData_ResolveUnlockedIdByIndex(this, i);
             unsigned char found = 0;
             if (aliases == 0) {
                 if (id == item) {
@@ -900,17 +900,17 @@ void PlayerData::SetLastCharacter(int character) {
     this->lastCharacter = character;
 }
 
-void PlayerData_SetLastKart(PlayerData *p, int kart) {
+void PlayerData::SetLastKart(int kart) {
     if (kart < 0 || kart >= 4) {
         kart = 0;
     }
-    p->lastKart = kart;
+    this->lastKart = kart;
 }
 
-void AddCoinMilage(PlayerData *p, int coins) {
-    p->coinMilage += coins;
-    if (p->coinMilage >= 99999) {
-        p->coinMilage = 99999;
+void PlayerData::AddCoinMilage(int coins) {
+    this->coinMilage += coins;
+    if (this->coinMilage >= 99999) {
+        this->coinMilage = 99999;
     }
 }
 
