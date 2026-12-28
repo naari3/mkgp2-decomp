@@ -311,9 +311,9 @@ unsigned char TitleCheck_HazardPasses(void)
     return 0;
 }
 
-unsigned char TitleCheck_AllCoursesCleared(void)
+unsigned char TitleCheck_LongDrift(void)
 {
-    if (g_allCoursesCleared == 1) {
+    if (g_longDriftDone == 1) {
         SetTitle(0x4B, 0);
         return 1;
     }

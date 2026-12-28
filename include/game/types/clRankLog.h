@@ -14,7 +14,7 @@ public:
     void ResetRaceStagingState();
     void CaptureRoundContext(int v, float f);
     void IncJumpCount(int slot);
-    void MarkAllCoursesClearedIfDistance(int slot, float dist);
+    void OnDriftEnd(int slot, float seconds);
     void OnItemBoxHit(int slot);
     void IncCurrentRaceScore(int slot, int unused); /* callers pass 0 */
     void OnPlayerVictory(int slot, int kind);

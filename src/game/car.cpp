@@ -2010,7 +2010,7 @@ void clCarObject::EndDrift() {
         if (this->driftTime >= 5.0f) {
             t = teSingleton<clRankLog>::GetInstance();
             if (t != 0) {
-                t->MarkAllCoursesClearedIfDistance(this->kartSlot, this->driftTime);
+                t->OnDriftEnd(this->kartSlot, this->driftTime);
             }
         }
     }
