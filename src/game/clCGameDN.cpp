@@ -1129,7 +1129,9 @@ static inline float DistXZ(const Vec *a, const Vec *b) {
 
 /* Expanded in both places of UpdateGameplay that call it; the
  * stand-alone copy is still emitted (it numbers the sqrt doubles, 3.6f and 100.0f
- * in the float pool before the caller's 6.0f) and dropped by the linker. */
+ * in the float pool before the caller's 6.0f) and dropped by the linker.
+ * Adds this frame's ground distance (3.6 / 100 per unit) and pays the next
+ * coin step of the table once it is reached; 1 when it did. */
 static unsigned char AddDistance(clCGameDN *self) {
     float (*mtx)[4] = self->car->GetDriver()->GetKartRootMtx();
     Vec pos;
