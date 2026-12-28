@@ -738,6 +738,10 @@ static inline void SoundQueue_Stop(unsigned int id) {
     }
 }
 
+/* Once a frame, interrupts off: steps the fades, keys off the stopping
+ * voices, starts the voices still waiting to start, starts a
+ * looping sound that ended once more, and sends each voice's dirty
+ * settings. */
 void ClSound_UpdateVoices(void) {
     int interrupts;
     int i;
