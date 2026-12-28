@@ -710,7 +710,7 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
     }
 }
 
-/* EffectVfx72_ItemStarAura_Tick (0x800C2124): star aura (resource 0x72) at
+/* EffectVfx72_ItemStarAura_Tick (0x800C2124): star aura (resource 0x72 [eff_tip_fire.dat]) at
  * a kart hand joint; its size comes from a per-character table and it
  * fades out once its timer runs out. */
 
@@ -1167,7 +1167,7 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *self)
 }
 
 /* EffectVfx84_85_BoostChargeRing_Tick (0x800C0C7C): boost-charge spark
- * (resource 0x84/0x85) placed behind the kart around yaw +0x150, thrown
+ * (resource 0x84 [eff_tip_water1.dat]/0x85) placed behind the kart around yaw +0x150, thrown
  * upward/backward in kart space; it rides with the kart, sinks and fades
  * after 10 frames. */
 
@@ -1415,7 +1415,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
     }
 }
 
-/* EffectVfx6D_KartSmokeSpark_Tick (0x800C0004): smoke spark (resource 0x6D)
+/* EffectVfx6D_KartSmokeSpark_Tick (0x800C0004): smoke spark (resource 0x6D [eff_smoke_normal_w.dat])
  * spawned at a jittered point behind the kart; it fades in, follows the
  * kart with growing slack, then grows and fades out. */
 
@@ -1733,7 +1733,7 @@ void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx29_30_Item4SubFlame_Tick (0x800BF174): flame jet (resource 0x1D
+/* EffectVfx29_30_Item4SubFlame_Tick (0x800BF174): flame jet (resource 0x1D [sidewater_in.dat]
  * or 0x1E) on the kart root while the linked item is in state 4. Its height
  * follows a 5-key piecewise-linear curve over the frame counter.
  * The segment loop is unrolled by the compiler and the curve is passed as an
@@ -1816,7 +1816,7 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
     }
 }
 
-/* EffectVfx134_KartHitBurst_Tick (0x800BEF18): smoke burst (resource 0x86)
+/* EffectVfx134_KartHitBurst_Tick (0x800BEF18): smoke burst (resource 0x86 [eff_plate_waterring.dat])
  * thrown backward in kart space; it grows by a random rate while it fades
  * and is drawn through an explicit model matrix offset 5 units up. */
 
@@ -2008,7 +2008,7 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
 }
 
 /* EffectVfx13or14_MushroomDust_Tick (0x800BE5A0): mushroom boost dust puff
- * (resource 0x13 or 0x14) spinning around one of the kart's rear joints. */
+ * (resource 0x13 [doro_l.dat] or 0x14) spinning around one of the kart's rear joints. */
 
 void EffectVfx13or14_MushroomDust_Tick(DrawEffect *self)
 {
@@ -3974,7 +3974,7 @@ void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *self)
     self->Free();
 }
 
-/* DrawEffect::Cb_KartItem_Bind6E_3Phase (0x800B7864): puff (resource 0x6E)
+/* DrawEffect::Cb_KartItem_Bind6E_3Phase (0x800B7864): puff (resource 0x6E [eff_smoke_curse_purple.dat])
  * thrown off one rear wheel (self->variant picks the side), drifting in the
  * kart's local frame. Phase 1 fades it in, phase 2 fades it out. */
 
@@ -4053,7 +4053,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
     }
 }
 
-/* DrawEffect::Cb_WheelSpark_Bind4D (0x800B75B8): wheel spark (resource 0x4D)
+/* DrawEffect::Cb_WheelSpark_Bind4D (0x800B75B8): wheel spark (resource 0x4D [oil_hane.dat])
  * shot out behind a rear wheel joint (2 or 3 by variant) in kart space,
  * with a little random drift; it sinks and fades out after 10 frames.
  *
@@ -4120,9 +4120,9 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->work.children[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
+        self->work.children[0] = DrawEffect_SpawnDirect(Effect_GuruSwirl_Init);
         if (self->work.child != 0) {
-            Effect_TwoChild_Res3C_3D_Init((DrawEffect *)self->work.child);
+            Effect_GuruSwirl_Init((DrawEffect *)self->work.child);
         }
         self->work.flags[0] = -1;
         self->state++;
@@ -4164,9 +4164,9 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
         Vec3_Add_DestFirst(&pos, &pos, &d);
         size = self->work.driver->GetFxSizeFactor();
         if (self->slot.visible) {
-            Effect_TwoChild_Res3C_3D_FollowItem(self->work.children[0], pos, size, 1.0f);
+            Effect_GuruSwirl_FollowItem(self->work.children[0], pos, size, 1.0f);
         } else {
-            Effect_TwoChild_Res3C_3D_FollowItem(self->work.children[0], pos, size, 0.0f);
+            Effect_GuruSwirl_FollowItem(self->work.children[0], pos, size, 0.0f);
         }
         Vec3_Copy(&self->pos, &pos);
     }

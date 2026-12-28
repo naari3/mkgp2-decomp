@@ -32,7 +32,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
         self->sprite.InitNonLoop((unsigned char)g_eiyoDrinkSpriteClass);
         self->sprite.SetMatrixSourceEnabled_WithReseed(1);
         self->sprite.alpha = 0.0f;
-        w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
+        w->fx = DrawEffect_SpawnDirect(Effect_RefreshStandby_Init);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         break;
@@ -45,9 +45,9 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
-            Effect_BindRes25_FollowItem(w->fx, pos, self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
+            Effect_RefreshStandby_FollowItem(w->fx, pos, self->scale * g_eiyoDrinkFxScale, self->sprite.alpha);
         } else {
-            Effect_BindRes25_FollowItem(w->fx, pos, self->scale * g_eiyoDrinkFxScale, 0.0f);
+            Effect_RefreshStandby_FollowItem(w->fx, pos, self->scale * g_eiyoDrinkFxScale, 0.0f);
         }
     }
     if (w->launch) {

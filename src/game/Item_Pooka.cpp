@@ -245,7 +245,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 
 static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
-    e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
+    e = DrawEffect_SpawnDirect(Effect_PookaBalloon_Update);
     if (e != 0) {
         JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
         e->scale = self->scale;

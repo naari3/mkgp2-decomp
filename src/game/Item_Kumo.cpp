@@ -195,18 +195,18 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
             sub->u14.grow = 1.0f;
             switch (self->kind) {
             case ITEM_RAI_UN:
-                sub->fx = DrawEffect_SpawnDirect(Effect_Res5F_Init);
+                sub->fx = DrawEffect_SpawnDirect(Effect_ThunderUp_Init);
                 sub->seLoop = 1;
                 break;
             case ITEM_YUKI_GUMO:
-                sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
+                sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
                 if (sub->fx != 0) {
                     sub->fx->work.flags[0] = 1;
                     sub->fx->variant = 1;
                 }
                 break;
             case ITEM_AMA_GUMO:
-                sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
+                sub->fx = DrawEffect_SpawnDirect(Effect_RainOrSnow_Init);
                 if (sub->fx != 0) {
                     sub->fx->work.flags[0] = 1;
                 }
@@ -618,27 +618,27 @@ void Item_Tick_Kumo(ItemObject *self) {
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
-                Effect_Res5F_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_Res5F_FollowItem(sub->fx, jp, self->scale, 0.0f);
+                Effect_ThunderUp_FollowItem(sub->fx, jp, self->scale, 0.0f);
             }
             break;
         case ITEM_YUKI_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, 0.0f);
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
             }
             break;
         case ITEM_AMA_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, 0.0f);
+                Effect_RainOrSnow_FollowItem(sub->fx, jp, self->scale, 0.0f);
             }
             break;
         }

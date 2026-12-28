@@ -107,11 +107,11 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self) {
         Vec3_Copy(&hit.position, &pos);
         hit.scale = 200.0f;
         Item_PropagateHitToDriversInRadius(&hit, w->driver);
-        e = DrawEffect_SpawnDirect(Effect_KartTrailRes3A_Update);
+        e = DrawEffect_SpawnDirect(Effect_KlaxonWave_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &pos);
             e->work.driver = w->driver;
-            Effect_KartTrailRes3A_Update(e);
+            Effect_KlaxonWave_Update(e);
         }
         SoundMgr_PlaySE_Positional(0x8D, self->position, 0);
         w->blast = 0;

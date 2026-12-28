@@ -172,7 +172,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec position, float scale
     }
 }
 
-void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
+void Effect_KlaxonWave_Update(DrawEffect *effect) {
     float root[4][4];
     float inverse[4][4];
     float matrix[4][4];
@@ -222,7 +222,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
     DrawEffect_TickTimers(effect->work.timers);
 }
 
-void Effect_FourSpark_Res65_68_Update(DrawEffect *effect) {
+void Effect_PookaBalloon_Update(DrawEffect *effect) {
     int i;
     DrawEffectWork *group = &effect->work;
     Vec root;
@@ -413,7 +413,7 @@ void Effect_SparkSprayCompound_FollowItem(DrawEffect *effect, Vec position, floa
     }
 }
 
-void Effect_BindRes25_Init(DrawEffect *effect) {
+void Effect_RefreshStandby_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResource(0x25);
@@ -430,7 +430,7 @@ void Effect_BindRes25_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_BindRes25_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_RefreshStandby_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         float matrix[4][4];
         Vec delta;
@@ -458,8 +458,8 @@ void Effect_BindRes25_FollowItem(DrawEffect *effect, Vec position, float scale, 
 
 /* The Boss Galaga item's effect (Item_BossGaraga.cpp): keeps sound effect
  * 0xC2 playing at its position until it is finished. The item calls
- * Effect_BossGaraga_FollowItem each frame: model 0x5A held at a frame of
- * the phase while it is below 1, then model 0x5B playing, on the item's
+ * Effect_BossGaraga_FollowItem each frame: model 0x5A [ef_tractorbeam_updown.dat] held at a frame of
+ * the phase while it is below 1, then model 0x5B [ef_tractorbeam_loop.dat] playing, on the item's
  * matrix. */
 void Effect_BossGaraga_Update(DrawEffect *effect) {
     switch (effect->state) {
@@ -519,7 +519,7 @@ void Effect_BossGaraga_FollowItem(DrawEffect *effect, float matrix[4][4], float 
     }
 }
 
-void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
+void Effect_GuruSwirl_Init(DrawEffect *effect) {
     DrawEffectWork *group = &effect->work;
     int i;
     switch (effect->state) {
@@ -552,7 +552,7 @@ void Effect_TwoChild_Res3C_3D_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_TwoChild_Res3C_3D_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_GuruSwirl_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     if (effect) {
         DrawEffectWork *group = &effect->work;
         if (group->flags[0]) {
@@ -592,7 +592,7 @@ void Effect_TwoChild_Res3C_3D_FollowItem(DrawEffect *effect, Vec position, float
     }
 }
 
-void Effect_BindRes31or34_Init(DrawEffect *effect) {
+void Effect_ShieldSphere_Init(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (effect->variant == 0) {
@@ -611,7 +611,7 @@ void Effect_BindRes31or34_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_BindRes31or34_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
+void Effect_ShieldSphere_FollowItem(DrawEffect *effect, Vec position, float scale, float alpha) {
     Vec offset;
     float reciprocal;
     if (!effect) {
@@ -640,7 +640,7 @@ void Effect_BindRes31or34_FollowItem(DrawEffect *effect, Vec position, float sca
     effect->slot.SetScaleUniform(effect->scale);
 }
 
-void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
+void Effect_UsoAlarmLights_Init(DrawEffect *effect) {
     int i;
     DrawEffectWork *group = &effect->work;
     switch (effect->state) {
@@ -672,7 +672,7 @@ void Effect_TwoChild_Res35_36_Init(DrawEffect *effect) {
     }
 }
 
-void Effect_TwoChild_Res35_36_FollowItem(DrawEffect *effect, float matrix[4][4], float alpha) {
+void Effect_UsoAlarmLights_FollowItem(DrawEffect *effect, float matrix[4][4], float alpha) {
     if (effect) {
         Mtx44_GetTranslation_ColMajor(&effect->pos, matrix);
         if (effect->work.children[0]) {

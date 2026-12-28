@@ -26,7 +26,7 @@ extern "C" {
 #include "game/ItemAlias.h"
 #include "game/DrawEffectCoinFx.h"
 struct SpriteSlot;
-void Effect_TwoChild_Res8F_FollowItem(DrawEffect *, Vec, float, float);
+void Effect_TipSparkPair_FollowItem(DrawEffect *, Vec, float, float);
 
 static void JigenBakudanItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
@@ -387,7 +387,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             }
             context->timers[1] = 10;
             if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                context->effect = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
+                context->effect = DrawEffect_SpawnDirect(Effect_TipSparkPair_Update);
             SoundMgr_PlaySE_Positional(0x98, item->position, 0);
             ++item->subStep;
             item->mode = 0;
@@ -561,8 +561,8 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
             }
             break;
         case ITEM_MEMAI_KIN:
-            context->effect = DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
-            if (context->effect) Effect_TwoChild_Res3C_3D_Init(context->effect);
+            context->effect = DrawEffect_SpawnDirect(Effect_GuruSwirl_Init);
+            if (context->effect) Effect_GuruSwirl_Init(context->effect);
             break;
         }
         Item_StartActiveWithPriority(item, 3);
@@ -651,8 +651,8 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
         if (context->effect) {
             if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL) JointByName_GetWorldPosition(&effectPosition, &item->sprite, "bom_small2_effect_joint");
             else JointByName_GetWorldPosition(&effectPosition, &item->sprite, "item_null2_joint");
-            if (item->sprite.animated) Effect_TwoChild_Res8F_FollowItem(context->effect, effectPosition, item->scale, item->sprite.alpha);
-            else Effect_TwoChild_Res8F_FollowItem(context->effect, effectPosition, item->scale, 0.0f);
+            if (item->sprite.animated) Effect_TipSparkPair_FollowItem(context->effect, effectPosition, item->scale, item->sprite.alpha);
+            else Effect_TipSparkPair_FollowItem(context->effect, effectPosition, item->scale, 0.0f);
         }
         break;
     }
@@ -676,8 +676,8 @@ void JigenBakudanItem_Dispatch(ItemObject *item)
             magnitude = item->scale * magnitude;
             Vec3_Scale(magnitude, &cameraOffset, &cameraOffset);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
-            if (item->sprite.animated) Effect_TwoChild_Res3C_3D_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
-            else Effect_TwoChild_Res3C_3D_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
+            if (item->sprite.animated) Effect_GuruSwirl_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, item->sprite.alpha);
+            else Effect_GuruSwirl_FollowItem(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
         }
         break;
     }

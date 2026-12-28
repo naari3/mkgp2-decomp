@@ -82,7 +82,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 0;
         sub->timers[1] = 3;
-        sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
+        sub->fx = DrawEffect_SpawnDirect(Effect_KillerFire_Init);
         self->step++;
     case ITEM_STEP_RUN:
         break;
@@ -222,6 +222,6 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     self->sprite.TickAnim();
     JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
-    Effect_Res76_MatrixSource_FollowItem(sub->fx, m);
+    Effect_KillerFire_FollowItem(sub->fx, m);
     ItemObject_TickTimers(sub->timers);
 }
