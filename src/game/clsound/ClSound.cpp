@@ -970,6 +970,11 @@ void ClSound_SetAttractMode(unsigned char on) {
     }
 }
 
+/* 0x80192F04..0x801933D0, from here down to ClSound_Calc3DParams (highest
+ * address first): the course-camera listener update, the volume level, the
+ * reverb and listener-relative volume/pan. The unit owns the listener
+ * vectors (.data 0x80495F20..0x80495F48). */
+
 /* Puts the 3D sound listener on the course camera, 50 units in front of the
  * eye. */
 void ClSound_UpdateListenerFromCourseCamera(void) {
@@ -1031,10 +1036,6 @@ void ClSound_SetReverb(unsigned char on) {
         }
     }
 }
-
-/* 0x80192F04..0x801933D0: listener-relative volume/pan, the per-voice attribute
- * refresh, the reverb, the volume level and the course-camera listener update. The
- * unit owns the listener vectors (.data 0x80495F20..0x80495F48). */
 
 /* The volume, pan and surround of sound id heard from position: the volume
  * is 127 within the def's near distance and falls to 0 at its far distance;
