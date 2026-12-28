@@ -126,6 +126,11 @@ static inline void UpdateParticle(clWCSnow *o, SnowParticle *q, float motion) {
     }
 }
 
+/* Follows the camera: snow is on while the last frame's eye position is
+ * inside a zone. Turning on scatters 25 flakes over the screen; after that
+ * one flake starts at the top every 3-7 frames. The camera's forward motion
+ * (along its view) is passed to each flake, scaled by 0.05 inside a zone
+ * and 0.3 outside. */
 void clWCSnow::Update() {
     int i;
     SnowParticle *p;
