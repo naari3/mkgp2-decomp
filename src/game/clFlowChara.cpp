@@ -12,7 +12,7 @@
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 
-/* Character selection constant pool, 8039AA40..8039B1F4. */
+/* .rodata 0x8039AA40..0x8039B1F4: the speed curve copy, then the tables below. */
 #include "game/speed_curves.h"
 static const int partialThresholds[13] = { 30, 1470, 1230, 150, 750, 1350, 270, 630, 990, 390, 1110, 510, 870 };
 static const int fullThresholds[13] = { 1590, 3030, 2790, 1710, 2310, 2910, 1830, 2190, 2550, 1950, 2670, 2070, 2430 };

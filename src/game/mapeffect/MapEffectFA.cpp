@@ -15,7 +15,6 @@ clNormal3D *g_mapEffectFASharedModel;
 HSD_JObj *g_mapEffectFASharedJoint;
 int g_mapEffectFARefCount;
 }
-/* --- owned .rodata 0x8036D960..0x8036DD8C (tools/own_data.py) --- */
 #include "game/speed_curves.h"
 extern "C" const char *g_magicEffectFiles[3] = { "magic_stick.dat", "magic_pink.dat", "magic_white.dat" };
 extern "C" clNormal3D *g_mapEffectFAModels[3] = { 0, 0, 0 };
