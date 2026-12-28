@@ -30,7 +30,6 @@ clRom *g_romListTail;
 int g_romActiveCount;     /* live count */
 int g_romActiveCountPeak; /* peak count */
 unsigned char g_resourceLoadingFlag;
-/* libc/string.h needs MSL's <stddef.h>, which is not on the game units' include path */
 }
 
 /* Hands every course collision triangle with attribute bit 31 to the
