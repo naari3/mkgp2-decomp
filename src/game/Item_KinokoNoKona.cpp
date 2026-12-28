@@ -23,13 +23,12 @@
 #include "game/ItemTicks.h"
 
 /* The kinoko no kona (ITEM_KINOKO_NO_KONA, it_q_03_kinoko_powder.dat):
- * mushroom powder. Held over the kart's item-set effect, then tossed
- * (launch 1; launch 2 drops it) and falling while it spins, steering by
+ * mushroom powder. Held over the kart's item-set effect, then tossed (launch
+ * 1; launch 2 drops it) and falling while it spins, steering by
  * Item_HomingScanAndSteer (Item_KinokoNoKona_HeldThrown). Whatever it meets
  * (a kart, an item, a wall, the ground) or its time running out turns it
- * into its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and it
- * fades; a kart that holds it off sends it back; pushed, it circles the
- * pusher; off the course it falls and fades. */
+ * into its powder cloud (ITEM_KINOKO_NO_KONA_HIT) where it is, and it fades;
+ * pushed, it circles the pusher; off the course it falls and fades. */
 struct SpriteSlot;
 
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w);

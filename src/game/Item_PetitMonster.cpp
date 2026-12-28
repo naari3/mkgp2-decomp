@@ -28,14 +28,14 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a
- * small ghost that blinks (two eye joints, every 30 frames). Held until
- * used, then thrown (speed 5); it spins along for 300 frames at the height
- * it started at over the ground (Item_PetitMonster_HeldThrown). On a kart
- * it rides along it and, when the rebound ends, delivers the hit if it
- * struck directly, then pops up and fades (Item_PetitMonster_HitRebound). A
- * kart that holds it off sends it back; pushed, it circles the pusher; an
- * item, a wall, a fall or its time running out make it drop and fade. */
+/* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a small
+ * ghost that blinks (two eye joints, every 30 frames). Held until used, then
+ * thrown (speed 5); it spins along for 300 frames at the height it started
+ * at over the ground (Item_PetitMonster_HeldThrown). On a kart it rides
+ * along it and, when the rebound ends, delivers the hit if it struck
+ * directly, then pops up and fades (Item_PetitMonster_HitRebound). Pushed,
+ * it circles the pusher; an item, a wall, a fall or its time running out
+ * make it drop and fade. */
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);

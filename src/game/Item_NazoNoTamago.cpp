@@ -35,9 +35,8 @@
  * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
  * kart or an item it opens (Item_ResolveHit): a kart it struck directly
  * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or
- * an explosion (ITEM_BOMB_EXPLOSION). A kart that holds it off sends it
- * back; pushed, it circles the pusher; a fall or the hit registry dropping
- * it make it fall and fade. */
+ * an explosion (ITEM_BOMB_EXPLOSION). Pushed, it circles the pusher; a fall
+ * or the hit registry dropping it make it fall and fade. */
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
