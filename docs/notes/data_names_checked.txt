@@ -1489,7 +1489,7 @@ g_coursePathTableData
 g_demoWCEventFrames
 g_demoWCEventActions
 g_drawEffectTypeCallbacks
-g_carrotEffectOffsets
+g_usaMimiEarsOffsets
 g_twinOverlayAnimA_track0
 g_twinOverlayAnimA_track8
 g_twinOverlayAnimA_track9

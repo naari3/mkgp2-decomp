@@ -61,9 +61,9 @@
 #include "game/types/operator_new.h"
 #include "game/clItemBox.h"
 
-/* .data: the carrot offsets per character, the two AnimState descriptions
+/* .data: the rabbit ears offsets per character, the two AnimState descriptions
  * of PompInkDrip and the chara pop joint names. */
-Vec g_carrotEffectOffsets[CHARA_COUNT] = {
+Vec g_usaMimiEarsOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 4.5f, 0.0f },
     { 0.0f, 2.0f, 0.0f },
@@ -1148,12 +1148,13 @@ void OjamaScreen_Render(ItemObject *self) {
     }
 }
 
-/* CarrotItemEffect_Update (0x800B2164): the carrot worn on the driver's head.
- * The first tick sets up the sprite and the 600-frame life; the effect ends
- * early once its bus bit is gone (or, after 3 frames, when bit 16 is set it
- * clears bit 49).  While visible the sprite follows joint 15 of the kart,
- * scaled by 2 and offset per character. */
-void CarrotItemEffect_Update(ItemObject *self) {
+/* UsaMimiEars_Update (0x800B2164): the rabbit ears a kart hit by the usa
+ * mimi wears on its driver's head (it_w_02_rabbit_jump.dat with the carrot
+ * hidden), for 600 frames. They go early once the kart loses ITEMFX_USA_MIMI,
+ * or when an item strikes it (ITEMFX_ITEM_STRUCK, from the third frame on),
+ * which also clears ITEMFX_USA_MIMI. While visible they follow joint 15 of
+ * the kart, scaled by 2 and offset per character (g_usaMimiEarsOffsets). */
+void UsaMimiEars_Update(ItemObject *self) {
     ItemEffectBus *bus;
     float joint[4][4];
     float m[4][4];
@@ -1194,7 +1195,7 @@ void CarrotItemEffect_Update(ItemObject *self) {
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->common.target, 15));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
-        Mtx44_Translate(m, m, g_carrotEffectOffsets[self->common.target->GetCharaIndex()]);
+        Mtx44_Translate(m, m, g_usaMimiEarsOffsets[self->common.target->GetCharaIndex()]);
         Matrix4_Multiply(m, m, joint);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
         Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
