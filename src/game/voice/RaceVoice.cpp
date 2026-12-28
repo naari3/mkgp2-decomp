@@ -924,7 +924,8 @@ typedef struct RaceEntry {
     unsigned char silent; /* 0x01 */
     unsigned char unused02[0x2]; /* cleared with the entry, never read */
     int lastItem; /* 0x04: the item the kart used last (RaceVoice_OnItemUse), -1 none */
-    int itemClass; /* 0x08: the class of the item last used: 1 thrown, 2 pie, 3 other */
+    int itemClass; /* 0x08: the class of the item last used: 1 thrown, 2 pie or dropped, 3 a swung
+                    * item (hammers, the pan, the stick, the punch ...), 5 anything else */
     int state; /* 0x0C: enum RaceVoiceEvent, the kart's last item event */
     struct KartDriver *driver; /* 0x10 */
     unsigned char pad14[0x14];
