@@ -20,6 +20,7 @@
 #include "game/SpriteHandle.h"
 #include "game/PreviewModel.h"
 #include "game/ItemTables.h"
+#include "game/ColorPack.h"
 
 extern "C" {
 #pragma push
@@ -194,8 +195,7 @@ void clItemViewer::Draw() {
     rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
-    c = ((unsigned char)(int)(255.0f * color[0]) << 24) | ((unsigned char)(int)(255.0f * color[1]) << 16) |
-        ((unsigned char)(int)(255.0f * color[2]) << 8) | 0xFF;
+    c = Color_PackRGBA((int)(255.0f * color[0]), (int)(255.0f * color[1]), (int)(255.0f * color[2]), 0xFF);
     rc.SetColor(c);
     rc.DrawOnce(0);
     SpriteHandle_DrawSingleLayer(0);

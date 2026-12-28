@@ -33,6 +33,7 @@
 #include "game/texPalette.h"
 #include "game/types/math_fns.h"
 #include "game/types/operator_new.h"
+#include "game/ColorPack.h"
 
 extern "C" {
 #include "sysdolphin/baselib/debug.h"
@@ -751,9 +752,7 @@ void G2DSprite::SetScale(float sx, float sy) {
 }
 
 void G2DSprite::SetRGBA(int r, int g, int b, int a) {
-    unsigned int color =
-        ((unsigned char)r << 24) | ((unsigned char)g << 16) | ((unsigned char)b << 8) | (unsigned char)a;
-    SetColor(color);
+    SetColor(Color_PackRGBA(r, g, b, a));
 }
 
 void G2DSprite::SetColor(unsigned int color) {

@@ -15016,6 +15016,9 @@ Sprite were turned after these were known:
 - `ScaleCounter_ContinuePop(scale)` (game/CounterPop.h): the 1.2-and-back pop
   of seven HUD displays; it takes the auto_ptr by reference, so the pointer is
   read again after each call as in the target.
+- `Color_PackRGBA(r, g, b, a)` (game/ColorPack.h) for the written-out shifts;
+  csSceneCoinMilage, clCpop, two uses in clEzMenu and Draw2D's
+  float-to-colour function keep their own.
 - Challenge and demo scenes: `ChallengeGame_WidenView`,
   `ChallengeGame_CreateHud` (game/ChallengeSetup.h) and `DemoScene_DrawFade`
   (game/DemoKartScene.h). The order of the two floats declared in WidenView

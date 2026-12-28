@@ -9,6 +9,7 @@
 #include "game/types/ItemInfoPanel.h"
 #include "game/FlowKartDraw_private.h"
 #include "game/ItemTables.h"
+#include "game/ColorPack.h"
 
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
@@ -132,7 +133,7 @@ static inline void DrawLabel(ItemInfoPanel *self, ItemInfoLabel *part, unsigned 
     t.SetPos(x, y);
     unsigned char a = (int)(255.0f * self->alpha);
     t.advance = -1.0f;
-    t.color = (r << 24) | (g << 16) | (b << 8) | a;
+    t.color = Color_PackRGBA(r, g, b, a);
     TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
 }
 

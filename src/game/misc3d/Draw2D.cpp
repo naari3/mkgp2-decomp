@@ -7,6 +7,7 @@
 #include "game/types/TextManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowScene.h"
+#include "game/ColorPack.h"
 
 
 extern "C" {
@@ -25,7 +26,7 @@ int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
 
 /* RGBA colour word from four channel values. */
 static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
-    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
+    return Color_PackRGBA(r, g, b, a);
 }
 
 extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags) {
@@ -107,7 +108,7 @@ void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, floa
     ResCtrl r;
     r.resId = id;
     r.Show(x, y, 1.0f);
-    r.SetColor(((unsigned char)(255.0f * red) << 24) | ((unsigned char)(255.0f * green) << 16) | ((unsigned char)(255.0f * blue) << 8) | (unsigned char)(255.0f * alpha));
+    r.SetColor(Color_PackRGBA((int)(255.0f * red), (int)(255.0f * green), (int)(255.0f * blue), (int)(255.0f * alpha)));
     if (flags & 1) {
         r.blendMode = 1; /* GX_BM_BLEND */
         r.blendSrc = 4;  /* GX_BL_SRCALPHA */

@@ -17,6 +17,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clMrrCaution.h"
 #include "game/MathInline.h"
+#include "game/ColorPack.h"
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
 struct clMrrItemEffect {
@@ -73,7 +74,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     c.blendSrc = GX_BL_ONE;
     c.blendDst = GX_BL_ONE;
     unsigned int color = (unsigned char)alpha->Value();
-    c.SetColor((color << 24) | (color << 16) | (color << 8) | 255);
+    c.SetColor(Color_PackRGBA(color, color, color, 255));
     if (draw) {
         c.DrawOnce(layer);
     }

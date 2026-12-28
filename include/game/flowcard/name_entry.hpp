@@ -598,7 +598,7 @@ inline void NameEntry::DrawKeys() {
                 rc.blendSrc = GX_BL_SRCALPHA;
                 rc.blendDst = GX_BL_ONE;
                 unsigned char al = (int)(255.0f * a);
-                rc.SetColor(PackColor(255, 255, 255, al));
+                rc.SetColor(Color_PackRGBA(255, 255, 255, al));
                 rc.DrawOnce(7);
             }
             rc.Clear();
