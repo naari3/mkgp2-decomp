@@ -123,10 +123,6 @@ extern "C" {
 extern int g_cardMenuStep;
 #include "game/clMnCardT01.h"
 }
-static inline int IsAsciiKeyboard() {
-    return isEnglishVersion() == 0 ? 1 : 0;
-}
-
 #include "game/TextRenderer_Draw.h"
 #include "game/GetLangText.h"
 #include "game/types/clMnTimeSprTask.h"
@@ -336,7 +332,7 @@ clRsCard::clRsCard() :
         teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
-    name = new NameEntry(IsAsciiKeyboard());
+    name = new NameEntry(isEnglishVersion() == 0 ? 1 : 0);
     message->showBg = 1;
     message->autoClose = 0;
 }
