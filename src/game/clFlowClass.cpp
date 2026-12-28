@@ -1,5 +1,6 @@
-/* clFlowClass (0x801C1F88..0x801C3470): deferred original unit, definitions
- * follow reverse text order. */
+/* clFlowClass (0x801C1F88..0x801C3470): the cc class select step of the
+ * game flow (50/100/150 cc, or the extra/mirror pair). Built with deferred
+ * inlining, so the definitions follow reverse address order. */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
@@ -24,9 +25,6 @@ struct InputManager;
 static inline float interpolate(float start, float end, int frame, float duration) {
     float step = (end - start) / duration;
     return step * frame + start;
-}
-static inline int selection(const clFlowClass *self) {
-    return self->selection;
 }
 #include "game/SpritePosInline.h"
 extern "C" {
