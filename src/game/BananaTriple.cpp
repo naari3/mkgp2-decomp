@@ -42,11 +42,11 @@ struct KartDriver;
 struct SpriteSlot;
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleModelIndex[] = { /* by variant */
-    0x37, /* it_a_01_banana.dat */
-    0x38, /* it_a_06_banana_gold.dat */
-    0x39, /* it_r_03_jumbo_banana.dat */
-    0x37, /* it_a_01_banana.dat */
-    0x3A, /* it_a_04_doku_banana_hou.dat */
+    ITEMMODEL_IT_A_01_BANANA,
+    ITEMMODEL_IT_A_06_BANANA_GOLD,
+    ITEMMODEL_IT_R_03_JUMBO_BANANA,
+    ITEMMODEL_IT_A_01_BANANA,
+    ITEMMODEL_IT_A_04_DOKU_BANANA_HOU,
     0
 };
 
