@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check item handler names against the items they really handle.
 
-g_itemClassTable (src/game/ItemClassTable.c) is indexed by the ITEM_ id
+g_itemClassTable (src/game/ItemClassTable.cpp) is indexed by the ITEM_ id
 (include/game/GameIds.h) and holds each item's handler and debug name.
 For each handler this prints the item ids and names it serves, the file
 that defines it, and the models that file loads with SpriteSlot_Init*
-(their g_itemDescriptorTable rows in src/game/ItemModelTables.c).
+(their g_itemDescriptorTable rows in src/game/ItemModelTables.cpp).
 
 A handler or unit named after another item (StarItem_Tick serving the
 rakugaki pen, MukadeItem serving the tarai, hex suffixes naming other
@@ -34,11 +34,11 @@ def rows(path, start):
 def main():
     want = sys.argv[1].lower() if len(sys.argv) > 1 else ''
     models = []
-    for line in rows('src/game/ItemModelTables.c', 'g_itemDescriptorTable['):
+    for line in rows('src/game/ItemModelTables.cpp', 'g_itemDescriptorTable['):
         names = re.findall(r'"([^"]*)"', line)
         models.append(names[0] if names else '?')
     handlers = {}
-    for i, line in enumerate(rows('src/game/ItemClassTable.c', 'g_itemClassTable[')):
+    for i, line in enumerate(rows('src/game/ItemClassTable.cpp', 'g_itemClassTable[')):
         m = re.match(r'\s*\{\s*(\w+),.*?"([^"]*)"', line)
         if m and m.group(1) != '0':
             handlers.setdefault(m.group(1), []).append((i, m.group(2)))

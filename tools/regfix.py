@@ -43,8 +43,8 @@ the Python model; both give identical colourings (checked on every dump).
 Usage (repo root, after a build and `python3 tools/mwccdbg_install.py`; on
 Windows the debugger runs mwcceppc.exe natively under a 32-bit gdb, see
 tools/mwccdbg.py):
-    python3 -I tools/regfix.py diag game/Sci2Card_BuildItemGetReceiptLine Sci2Card_BuildItemGetReceiptLine
-    python3 -I tools/regfix.py fix  game/Sci2Card_BuildItemGetReceiptLine Sci2Card_BuildItemGetReceiptLine [--start F] [--search]
+    python3 -I tools/regfix.py diag game/Sci2CardRW Sci2Card_BuildItemGetCardFaceLine
+    python3 -I tools/regfix.py fix  game/Sci2CardRW Sci2Card_BuildItemGetCardFaceLine [--start F] [--search]
 `diag` only explains; `fix` also tries rewrites. Nothing is written to src/.
 """
 from __future__ import annotations

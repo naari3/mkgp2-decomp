@@ -2,7 +2,7 @@
 """Give a unit its own part of the .sdata2 float pool.
 
     python3 -I tools/own_pool.py --list                 # units that qualify
-    python3 -I tools/own_pool.py game/Terrain.c ...     # convert these units
+    python3 -I tools/own_pool.py game/Terrain.cpp ...     # convert these units
     python3 -I tools/own_pool.py --all [--skip REGEX] [--max N]
     python3 -I tools/own_pool.py game/clFlow.cpp --lo 0x806D9880   # pool opens below the first named literal
     OWN_POOL_EXTEND=1 python3 -I tools/own_pool.py game/clCGameDK.cpp  # the unit owns the pool's start already

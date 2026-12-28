@@ -8,7 +8,7 @@
     --min-users=1 (with survey / plan / write): every name another file declares by hand, not only repeated ones
                                                             # (--loose: also those that differ only in pointer types)
 
-OWNER is a source path (src/game/Item.c). A function counts when symbols.txt
+OWNER is a source path (src/game/Item.cpp). A function counts when symbols.txt
 places it in OWNER's .text and at least two other source files declare it
 locally (whole-line prototypes at file scope, as tools/dup_decls.py reads
 them). The header gets, per name, the declaration most users wrote (types

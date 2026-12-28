@@ -2038,7 +2038,7 @@ static inline void RSSub_DeletePrompt(ResultSub *s) {
     }
 }
 
-/* ResultSub::Update (__vt__9clCGameKP slot of __vt__17clCSPartsGetTitle). NonMatching: only the
+/* ResultSub::Update (vtable slot of __vt__17clCSPartsGetTitle). NonMatching: only the
  * input pointer (r29) and the ItemMsgWnd singleton temp (r30) are swapped. */
 void result_screen_update(ResultSub *s) {
     PopupInputState *in = PopupInput_Get();

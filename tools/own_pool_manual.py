@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Give a unit its part of the .sdata2 pool after its literals were restored by hand.
 
-    python3 -I tools/own_pool_manual.py game/DrawNamCamImage.c 0x806D2F80 0x806D2FB0
+    python3 -I tools/own_pool_manual.py game/DrawNamCamImage.cpp 0x806D2F80 0x806D2FB0
 
 tools/own_pool.py rewrites the labels itself and gives up when the literal
 form is not the mechanical one (a constant that has to be a local, a static
