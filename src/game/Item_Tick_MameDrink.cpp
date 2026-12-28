@@ -22,6 +22,7 @@ float g_mameDrinkFxHeight = 2.0f;
 float g_mameDrinkFxScale = 2.0f;
 float g_mameDrinkHandHeight;
 
+/* The drink in the hand with its refresh effect above it, until used. */
 void Item_Tick_MameDrink(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];

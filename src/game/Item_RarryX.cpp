@@ -39,6 +39,9 @@ static const Vec sHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
 
 void Item_Tick_RarryXSmoke(ItemObject *self);
 
+/* The Rally-X car's tick: held, then on use it lays three smoke screens
+ * (Item_Tick_RarryXSmoke), one every 30 frames between the kart's joints 10
+ * and 11, and ends. u00.directHit counts the smoke screens here. */
 void Item_Tick_RarryX(ItemObject *self) {
     int i;
     ItemWorkCommon *w = &self->common;
@@ -116,6 +119,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     }
 }
 
+/* Puffs the Rally-X smoke with sound 0x87, then shrinks away. */
 static inline void Item_RarryX_Smoke(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     DrawEffect *e;

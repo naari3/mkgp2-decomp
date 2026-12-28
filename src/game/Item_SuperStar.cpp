@@ -44,6 +44,8 @@ SparkOffsets g_superStarHandOffsets = {
 
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 
+/* In the hand until used (then it circles the kart, kept at its offset) or
+ * discarded. */
 static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
     Item_RenderHandheldByCharacter(self, offsets->hand, offsets->handRot, 1, g_superStarHandScale);
     switch (sub->launch) {
@@ -66,6 +68,8 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
     }
 }
 
+/* The star's tick: in the hand, then circling the kart; keeps its spark
+ * spray on it. */
 void Item_Tick_SuperStar(ItemObject *self) {
     SparkOffsets *offsets = &g_superStarHandOffsets;
     ItemWorkCommon *sub = &self->common;
