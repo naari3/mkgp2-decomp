@@ -203,6 +203,9 @@ static inline void MorphSides(MorphNode *n, float angles[2]) {
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
+/* Loads the ripple model of the Mario stage's time of day (day, twilight or
+ * night; the challenge game uses the day one) and links a MorphNode for every
+ * joint pair the model has. Other stages get no model. */
 clRipple::clRipple() {
     const char *cursor;
     HSD_JObj *b;
@@ -281,6 +284,10 @@ clRipple::~clRipple() {
     DebugPrintf(" DeleteMapEffect : clRipple\n");
 }
 
+/* Turns the phase 2/3 degree a frame (a 540-frame cycle). The two halves
+ * of each pair run half a turn apart: each blends its mesh between the two
+ * copies by the sine of its angle and fades in while the sine rises, then
+ * stays near the second copy and fades out while it falls (MorphSides). */
 void clRipple::Update() {
     MorphNode *n;
     if (model) {
