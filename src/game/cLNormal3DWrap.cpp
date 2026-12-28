@@ -291,7 +291,8 @@ extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount()
  * original build had both is not known. With `-inline deferred,auto` and no
  * pragma only the one-line members of ModelHandle are in the way: they are
  * expanded, where the image calls them (12-25; nothing else in the file
- * decides between auto and noauto). A ModelHandle.cpp of its own does not fit
+ * decides between auto and noauto); up to five compiled-out assertions in
+ * each of them do not stop that (12-28). A ModelHandle.cpp of its own does not fit
  * either: its code lies between this file's functions and the map members.
  * Also possible (12-27): the default settings, not deferred, with the functions
  * in address order. ModelHandle's members then follow their callers and are
