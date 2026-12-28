@@ -23,8 +23,6 @@ struct HSD_JObj;
 extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
-/* miyazakishare.cpp's; it takes its own Vec view of the corners */
-unsigned char JObjTree_GetBounds(struct HSD_JObj *root, Vec *min, Vec *max);
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
