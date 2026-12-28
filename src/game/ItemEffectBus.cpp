@@ -229,7 +229,7 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     case ITEM_BANANA:
     case ITEM_GOLD_BANANA:
     case ITEM_JUMBO_BANANA:
-    case 0x35:
+    case ITEM_BANANA_HOU_2_HIT:
     case ITEM_TARU:
     case ITEM_GOROGOR_TAMAGO:
     case ITEM_MIDORI_KOURA:
@@ -241,7 +241,7 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     case ITEM_FIRE_BALL_M:
     case ITEM_FIRE_BALL_L:
     case ITEM_RARRY_X:
-    case ITEM_TEST_HIT:
+    case ITEM_BOMB_EXPLOSION:
     case ITEM_PETIT_MONSTER:
     case ITEM_KILLER_2_HIT:
     case ITEM_POOKA:
@@ -439,7 +439,7 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case ITEM_BANANA:
     case ITEM_GOLD_BANANA:
     case ITEM_JUMBO_BANANA:
-    case 0x35:
+    case ITEM_BANANA_HOU_2_HIT:
     case ITEM_TARU:
     case ITEM_GOROGOR_TAMAGO:
     case ITEM_MIDORI_KOURA:
@@ -448,7 +448,7 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case ITEM_WANWAN:
     case ITEM_TATUMAKI_HIT:
     case ITEM_RARRY_X:
-    case ITEM_TEST_HIT:
+    case ITEM_BOMB_EXPLOSION:
     case ITEM_PETIT_MONSTER:
     case ITEM_POOKA:
     case ITEM_SPANNER:

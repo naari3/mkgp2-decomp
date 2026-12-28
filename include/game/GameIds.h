@@ -513,6 +513,8 @@ enum ItemId {
     ITEM_BANANA = 0x32,
     ITEM_GOLD_BANANA = 0x33,
     ITEM_JUMBO_BANANA = 0x34,
+    ITEM_BANANA_HOU_2_HIT = 0x35, /* ITEM_BANANA_HOU_2's hit form (g_itemAliasTable) */
+    ITEM_DOKU_BANANA_HOU_2_HIT = 0x36, /* ITEM_DOKU_BANANA_HOU_2's hit form (g_itemAliasTable) */
     ITEM_TARU = 0x37,
     ITEM_GOROGOR_TAMAGO = 0x38,
     ITEM_TARAI = 0x39,
@@ -531,6 +533,7 @@ enum ItemId {
     ITEM_GABYOU = 0x46,
     ITEM_DOKU_KINOKO = 0x47,
     ITEM_GENKAKU_KINOKO = 0x48,
+    ITEM_KINOKO_HOU_2_HIT = 0x49, /* ITEM_KINOKO_HOU_2's hit form (g_itemAliasTable) */
     ITEM_NEBANEBA_OIL = 0x4A,
     ITEM_NEBANEBA_OIL_HIT = 0x4B, /* ITEM_NEBANEBA_OIL's hit form (g_itemAliasTable) */
     ITEM_BOM_HEI = 0x4C,
@@ -544,6 +547,7 @@ enum ItemId {
     ITEM_MAGIC_HAND = 0x54,
     ITEM_RAKUGAKI_PEN = 0x55,
     ITEM_PAKKUN_FLOWER = 0x56,
+    ITEM_PAKKUN_FLOWER_HIT = 0x57, /* ITEM_PAKKUN_FLOWER's hit form (g_itemAliasTable) */
     ITEM_KINOKO_NO_KONA = 0x58,
     ITEM_JUMP_FUUIN_MISILE = 0x59,
     ITEM_AKIKAN = 0x5A,
@@ -554,7 +558,8 @@ enum ItemId {
     ITEM_FIRE_BALL_M = 0x5F,
     ITEM_FIRE_BALL_L = 0x60,
     ITEM_RARRY_X = 0x61,
-    ITEM_TEST_HIT = 0x63, /* ITEM_TEST's hit form (g_itemAliasTable) */
+    ITEM_RARRY_X_HIT = 0x62, /* ITEM_RARRY_X's hit form (g_itemAliasTable) */
+    ITEM_BOMB_EXPLOSION = 0x63, /* the bomb's explosion: BombItem_Active spawns it, Item_Tick_Explosion runs it; g_itemAliasTable lists it as ITEM_TEST's hit form */
     ITEM_ENRAKU_HIT = 0x65, /* ITEM_ENRAKU's hit form (g_itemAliasTable), a swarm cloud */
     ITEM_KINOKO_NO_KONA_HIT = 0x66, /* ITEM_KINOKO_NO_KONA's hit form (g_itemAliasTable), a swarm cloud */
     ITEM_ONARA_HIT = 0x67, /* ITEM_ONARA's hit form (g_itemAliasTable), a swarm cloud */

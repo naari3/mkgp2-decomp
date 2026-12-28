@@ -238,7 +238,7 @@ void BombItem_Update(ItemObject *item) {
     case ITEM_STATE_REACT:
         switch (item->mode) {
         case ITEM_REACT_HIT_KART:
-            spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
+            spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (spawn) {
                 spawn->common.aliased = work->aliased;
                 spawn->common.aliasKind = work->aliasKind;
@@ -252,7 +252,7 @@ void BombItem_Update(ItemObject *item) {
             BombItem_TetherToKart(item, work);
             break;
         case ITEM_REACT_ITEM_HIT:
-            spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
+            spawn = ItemObject_SpawnWithAlias(ITEM_BOMB_EXPLOSION, 0xFF);
             if (spawn) {
                 spawn->common.aliased = work->aliased;
                 spawn->common.aliasKind = work->aliasKind;

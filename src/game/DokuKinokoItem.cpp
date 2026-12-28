@@ -189,7 +189,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->kind == 0x49) {
+        if (self->kind == ITEM_KINOKO_HOU_2_HIT) {
             Item_SpawnGroundExplosionAndFX(self);
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
@@ -255,7 +255,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             Item_AccelForClass(self, 12.0f, 17.0f);
             break;
-        case 0x49:
+        case ITEM_KINOKO_HOU_2_HIT:
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             speedCap = 1.0f / Vec3_HorizontalMagnitude(&self->velocity);
             scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
@@ -356,7 +356,7 @@ void DokuKinokoItem_Update(ItemObject *self) {
         case ITEM_GENKAKU_KINOKO:
             self->sprite.InitNonLoop(0x4b);
             break;
-        case 0x49:
+        case ITEM_KINOKO_HOU_2_HIT:
             self->sprite.InitNonLoop(0x17);
             break;
         }
@@ -391,7 +391,7 @@ void DokuKinokoItem_Update(ItemObject *self) {
         }
         break;
     case ITEM_STATE_DONE:
-        if (self->kind != 0x49) {
+        if (self->kind != ITEM_KINOKO_HOU_2_HIT) {
             ItemObject_DecrementCategoryBudget(self);
         }
         ItemObject_FreeToPool(self);

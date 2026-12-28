@@ -162,7 +162,7 @@ static inline ItemObject *ItemObject_Create(void (*tick)(ItemObject *)) {
 static inline ItemObject *ItemObject_CreateSpecial(int id, int aliasKind) {
     ItemObject *obj = 0;
 
-    if (id == 0x10E || (id == 0x45 && aliasKind == 0x10E)) {
+    if (id == 0x10E || (id == ITEM_HONOO_NO_MOTO_HIT && aliasKind == 0x10E)) {
         obj = ItemObject_Create(g_itemClassTable[0x45].tick);
         obj->kind = 0x45;
         obj->common.aliased = 1;

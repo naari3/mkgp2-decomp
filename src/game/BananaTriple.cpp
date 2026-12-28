@@ -231,8 +231,8 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        if (self->kind == 0x35 || self->kind == 0x36 || self->variant != 0) {
-            if (self->kind == 0x35 || self->kind == 0x36) {
+        if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT || self->variant != 0) {
+            if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 Item_SpawnGroundExplosionAndFX(self);
             } else {
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, 1.0f, 0.0f);
@@ -292,7 +292,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
             w->timers[2] = 0;
-            if (self->kind == 0x35 || self->kind == 0x36) {
+            if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 Item_StartSpriteAnim(self, 1);
                 w->timers[0] = 300;
                 w->timers[1] = 60;
@@ -404,7 +404,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         }
         if (self->subStep == 0 || self->subStep == 1) {
             result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY);
-            if (self->kind == 0x35 || self->kind == 0x36) {
+            if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->rotation.x = BuildOrientationFromYaw(1.570796f + Vec3_ToPitch(&self->velocity));
             } else {
                 self->rotation.x = Vec3_ToPitch(&self->velocity);
@@ -449,7 +449,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 chained->finished = 1;
             }
             w->chained = 0;
-            if (self->kind != 0x35 && self->kind != 0x36) {
+            if (self->kind != ITEM_BANANA_HOU_2_HIT && self->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {
                 ItemObject_DecrementCategoryBudget(self);
             }
             ItemObject_FreeToPool(self);
@@ -480,10 +480,10 @@ void BananaTriple_Dispatch(ItemObject *item) {
         case ITEM_JUMBO_BANANA:
             state->variant = 2;
             break;
-        case 0x35:
+        case ITEM_BANANA_HOU_2_HIT:
             state->variant = 3;
             break;
-        case 0x36:
+        case ITEM_DOKU_BANANA_HOU_2_HIT:
             state->variant = 4;
             break;
         }
@@ -496,12 +496,12 @@ void BananaTriple_Dispatch(ItemObject *item) {
         switch (item->kind) {
         case ITEM_BANANA:
         case ITEM_GOLD_BANANA:
-        case 0x35:
+        case ITEM_BANANA_HOU_2_HIT:
             item->hitPriority = 2;
             item->hitState = ITEMHIT_OFF;
             break;
         case ITEM_JUMBO_BANANA:
-        case 0x36:
+        case ITEM_DOKU_BANANA_HOU_2_HIT:
             item->hitPriority = 3;
             item->hitState = ITEMHIT_OFF;
             break;
@@ -542,7 +542,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
             }
             state->chained = 0;
         }
-        if (item->kind != 0x35 && item->kind != 0x36) {
+        if (item->kind != ITEM_BANANA_HOU_2_HIT && item->kind != ITEM_DOKU_BANANA_HOU_2_HIT) {
             ItemObject_DecrementCategoryBudget(item);
         }
         ItemObject_FreeToPool(item);

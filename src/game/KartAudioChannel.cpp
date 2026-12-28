@@ -345,7 +345,7 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
         break;
     case ITEM_BLACK_KOURA:
     case ITEM_TATUMAKI_HIT:
-    case ITEM_TEST_HIT:
+    case ITEM_BOMB_EXPLOSION:
         PlayVoice(0xF);
         break;
     case ITEM_TARAI:
@@ -355,7 +355,7 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     case ITEM_HIGH_BEAM_HIT:
         break;
     case ITEM_ONCHI_SPEAKER:
-    case 0x49:
+    case ITEM_KINOKO_HOU_2_HIT:
     case ITEM_BOM_HEI:
     default:
         PlayVoice(0xE);

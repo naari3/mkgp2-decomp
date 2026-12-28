@@ -295,7 +295,7 @@ void TornadoEffect::SetSecondaryItemVisual(int item, int flag) {
     this->secondaryItem = item;
     r = 0;
     switch (item) {
-    case 0x36:
+    case ITEM_DOKU_BANANA_HOU_2_HIT:
     case 0x11E:
     case 0x11F:
     case 0x121:
@@ -331,7 +331,7 @@ void TornadoEffect::SetSecondaryItemVisual(int item, int flag) {
             break;
         case ITEM_TERESA:
         case ITEM_HARISENBON:
-        case 0x36:
+        case ITEM_DOKU_BANANA_HOU_2_HIT:
         case ITEM_GABYOU:
         case ITEM_DOKU_KINOKO:
         case ITEM_NEBANEBA_OIL:
@@ -392,7 +392,7 @@ void TornadoEffect::ClearItemVisual(int item) {
     int prev;
 
     switch (item) {
-    case 0x36:
+    case ITEM_DOKU_BANANA_HOU_2_HIT:
     case 0x11E:
     case 0x11F:
     case 0x121:
@@ -451,7 +451,7 @@ void TornadoEffect::ClearItemVisual(int item) {
             break;
         case ITEM_TERESA:
         case ITEM_HARISENBON:
-        case 0x36:
+        case ITEM_DOKU_BANANA_HOU_2_HIT:
         case ITEM_GABYOU:
         case ITEM_DOKU_KINOKO:
         case ITEM_NEBANEBA_OIL:

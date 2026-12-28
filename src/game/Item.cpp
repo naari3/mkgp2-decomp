@@ -234,7 +234,7 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
                 if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal++;
                 }
-            } else if (item->kind == 0x62) {
+            } else if (item->kind == ITEM_RARRY_X_HIT) {
                 g_itemHitKind62Count++;
                 if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal++;
@@ -276,7 +276,7 @@ void ItemHitRegistry_PruneStale(void) {
                 if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal--;
                 }
-            } else if (it->kind == 0x62) {
+            } else if (it->kind == ITEM_RARRY_X_HIT) {
                 g_itemHitKind62Count--;
                 if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal--;
@@ -1776,7 +1776,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         hit = target->hitReaction->ApplyIncomingItem(self, -1);
     } else {
         alias = ItemAlias_SourceToDest((unsigned char)ItemAlias_HitRemapLookup(self->kind));
-        if (self->kind == 0x63) {
+        if (self->kind == ITEM_BOMB_EXPLOSION) {
             alias = 0x14;
         }
         memcpy(&copy, self, sizeof(copy));
@@ -1789,7 +1789,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
     if (hit) {
         flag = 1;
-        if (self->kind == ITEM_HIGH_BEAM || self->kind == 0x53) {
+        if (self->kind == ITEM_HIGH_BEAM || self->kind == ITEM_HIGH_BEAM_HIT) {
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);
