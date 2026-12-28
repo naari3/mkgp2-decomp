@@ -366,49 +366,9 @@ static void CrossVector(Vec *out, const Vec *a, const Vec *b) {
     out->z = z;
 }
 
-// Axis normalization uses zero consistently for the degenerate-vector checks.
-// The axis components are locals of this inline (declared z,x,y): they are coloured before the
-// matrix products and take f31/f30/f29 first.
-static void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
-    float az, ax, ay;
-    az = axis->z;
-    ay = axis->y;
-    ax = axis->x;
-    float half = 0.1256637f;
-    float sine = sinf(half);
-    q->x = ax * sine;
-    q->y = ay * sine;
-    q->z = az * sine;
-}
-
-/* Finish the quaternion q (axis already scaled by the sine) with
- * w = cos(0.1256637), a 0.2513 rad (14.4 degree) turn, and write its rotation
- * into the 3x3 part of m. */
-// The cosine is a local of the same inline as the products, declared after yy and xx, so that it
-// is coloured before them (w f29, xx f30, yy f31).
-static void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {
-    float yy, xx, w, zz, xy, xz, yz, wx, wy, wz;
-    float half = 0.1256637f;
-    w = (float)cos(half);
-    q->w = w;
-    xx = q->x * q->x;
-    yy = q->y * q->y;
-    zz = q->z * q->z;
-    xy = q->x * q->y;
-    xz = q->x * q->z;
-    yz = q->y * q->z;
-    wx = w * q->x;
-    wy = w * q->y;
-    wz = w * q->z;
-    m->m[0][0] = 1.0f - 2.0f * (yy + zz);
-    m->m[1][0] = 2.0f * (xy - wz);
-    m->m[2][0] = 2.0f * (xz + wy);
-    m->m[0][1] = 2.0f * (xy + wz);
-    m->m[1][1] = 1.0f - 2.0f * (xx + zz);
-    m->m[2][1] = 2.0f * (yz - wx);
-    m->m[0][2] = 2.0f * (xz - wy);
-    m->m[1][2] = 2.0f * (yz + wx);
-    m->m[2][2] = 1.0f - 2.0f * (xx + yy);
+/* One frame's turn of the wobble: 0.2513 rad (14.4 degrees) about axis. */
+static void SetWobbleTurn(Quatc &q, const Vec &axis) {
+    q.SetAxisAngle(axis, 0.2513274f);
 }
 
 /* Starts a hit's body wobble from pose: the velocity flattened onto the
@@ -439,8 +399,8 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
         this->axis.Set(start.m[0][0], start.m[0][1], start.m[0][2]);
     }
     Quatc q;
-    ArmAxisAngle(&q, &this->axis);
-    ArmHalfAngleMatrix(&rot,&q);
+    SetWobbleTurn(q, this->axis);
+    rot.SetRotation(q);
     angle=0.0f;
     count=0;
     vel.Scale(60.0f);
