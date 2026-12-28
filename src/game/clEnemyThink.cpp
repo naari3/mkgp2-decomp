@@ -538,7 +538,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         direction.z *= scale;
     }
     if (item == ITEM_NAZO_NO_TAMAGO) {
-        int variants[3] = { 73, 43, 62 };
+        int variants[3] = { ITEM_KINOKO_HOU_2_HIT, ITEM_TERESA, ITEM_BLACK_KOURA }; /* what the egg hatched into */
         item = variants[ItemObject_GetWorkByte(itemObj, 0)];
     }
     cooldown = EnemyItemTable::Get()->GetCooldown(item);
