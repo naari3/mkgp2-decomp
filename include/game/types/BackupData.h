@@ -34,7 +34,7 @@ typedef struct BackupData {
     /* 0x000 */ unsigned char version;
     unsigned char pad001[3];
     /* 0x004 */ int listenSocket; /* PcbListener's open socket, kept from its destructor to the next constructor; -1 for none */
-    /* 0x008 */ int w08; /* set to 0 with the defaults; only the backup copies read it */
+    /* 0x008 */ int w08; /* set to 0 with the defaults; boot reinitialises the backup when it is not 0 */
     /* 0x00C */ unsigned int coinsSeen;
     /* 0x010 */ unsigned int creditsSeen;
     unsigned char pad014[4];
