@@ -5,9 +5,9 @@
 
 struct clNormal3D;
 
-/* The demo's screen-space particle layer (0x898 bytes): three model
- * layers and 60 particles placed in view space from normalized screen
- * coordinates (DemoVfx.cpp). */
+/* One ember: its normalized screen position, view-space depth, which of
+ * the three model layers it uses, its scale and alpha, and the phase (and
+ * its per-frame step) that sways it and pulses its alpha. */
 struct ScreenParticle {
     unsigned char active;
     char pad01[0x3];
@@ -21,7 +21,8 @@ struct ScreenParticle {
     float dphase;
 };
 
-/* The embers in front of the camera in the Bowser castle race (DemoVfx.cpp). */
+/* The embers in front of the camera in the Bowser castle race (0x898
+ * bytes, DemoVfx.cpp). */
 struct DemoVfx {
     clNormal3D *model;
     HSD_JObj *roots[3];
