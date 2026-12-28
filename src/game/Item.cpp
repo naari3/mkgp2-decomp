@@ -60,7 +60,7 @@ int g_registeredRallyXHitCount;
 int g_registeredKannsyakuDamaCount;
 
 /* DrawEffectCallbacks.cpp reads no second argument (void *unused); this file passes the velocity */
-extern "C" void DrawEffect_TrailDot_Spawn(Vec position, Vec velocity,
+extern "C" void DrawEffect_WallHitFlash_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
 void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart);
 
@@ -1597,7 +1597,7 @@ Vec *outHitPosition)
     return 0;
 }
 
-/* An item hitting a wall: plays sound and draws the hit dots, puts its
+/* An item hitting a wall: plays its sound and the hit flash, puts its
  * velocity in the wall's plane at the same length
  * (Vec3_OrthoProjectThenScaleByLen), scales the horizontal part by
  * horizontalScale, sets the vertical one to verticalVelocity, and turns it
@@ -1611,7 +1611,7 @@ void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObjec
         return;
     }
     SoundMgr_PlaySE_Positional(sound, item->position, 0);
-    DrawEffect_TrailDot_Spawn(item->position, item->velocity, effect,
+    DrawEffect_WallHitFlash_Spawn(item->position, item->velocity, effect,
         normal);
     Vec3_OrthoProjectThenScaleByLen(&item->velocity, item->velocity,
         normal);
