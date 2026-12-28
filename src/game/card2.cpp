@@ -615,6 +615,9 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
     }
 }
 
+/* 1 when one of self's unlocked items is id. With aliases another form of
+ * the same item counts too (ItemAlias_DestToSource), and the gold shell,
+ * tub and banana count as owned with the plain one. */
 unsigned char PlayerData_HasItem(PlayerData *self, int id, unsigned char aliases) {
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
@@ -856,6 +859,9 @@ int PlayerData_ResolveUnlockedIdByIndex(PlayerData *self, int idx) {
     return id;
 }
 
+/* Sets the unlock and extra flags of every kItemUnlockGrants entry for id.
+ * With select 1 it also becomes lastGetItem, and when the grant unlocked
+ * the last missing item, allItems is set. */
 void PlayerData::GrantItem(int id, unsigned char select) {
     int before = CountUnlocked(this);
     int flagIdx;
