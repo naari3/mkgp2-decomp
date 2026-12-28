@@ -27,6 +27,7 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/types/SpriteSlot.h"
 
+/* These four and the five callbacks below are defined further down. */
 extern void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect);
 
 extern void Effect_ExplosionRing_Update(DrawEffect *effect);
