@@ -821,19 +821,6 @@ clCGameRB::~clCGameRB() {
     }
 }
 
-/* The routes of a lane (g_rivalRoutes, two per lane; a warp zone moves the
- * rival on to the next).
- *
- * RRPathFollower::Update's helpers below (RR_FindNearest, RR_Direction,
- * Follow; 0x80135EFC size:0x24C with them) are inlines in the original too: the search keeps
- * `li r28,0 ... mr r29,r28` for `best = 0` / `i = 0`, and value numbering
- * only merges two `li` when the destinations are compiler temporaries, which
- * is what the locals of an inlined function are (regalloc_patterns).
- */
-static inline const RRPathRoute *RR_Routes(int lane) {
-    return g_rivalRoutes[lane];
-}
-
 /* The index of the route point nearest pos. */
 static inline int RR_FindNearest(const Vec *pts, int count, const Vec *pos) {
     int best = 0;
@@ -870,8 +857,8 @@ static inline void RR_Direction(const Vec *pts, int last, int i, Vec *dir) {
 /* The distance from to to from along the current route: positive when
  * from is ahead. */
 float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
-    const Vec *pts = RR_Routes(this->lane)[this->route].pts;
-    int count = RR_Routes(this->lane)[this->route].count;
+    const Vec *pts = (g_rivalRoutes[this->lane])[this->route].pts;
+    int count = (g_rivalRoutes[this->lane])[this->route].count;
     Vec rel;
     Vec dir;
     float dist;
@@ -1124,8 +1111,8 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
 }
 
 void RRPathFollower::Update(const Vec *pos) {
-    const Vec *pts = RR_Routes(this->lane)[this->route].pts;
-    int count = RR_Routes(this->lane)[this->route].count;
+    const Vec *pts = (g_rivalRoutes[this->lane])[this->route].pts;
+    int count = (g_rivalRoutes[this->lane])[this->route].count;
     Vec rel;
 
     if (this->needsSearch) {
