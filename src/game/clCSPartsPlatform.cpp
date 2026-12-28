@@ -337,6 +337,9 @@ void PoseChar::Draw() {
     }
 }
 
+/* Draw for Mametchi: like Draw, but the trophy (first place) and the
+ * flowers are drawn at 0.7 of their size with the world scale of the prop
+ * joints taken out. */
 void PoseChar::DrawScaled() {
     Mtx a;
     Mtx b;
