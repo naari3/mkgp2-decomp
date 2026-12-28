@@ -30,7 +30,7 @@ int OperationClockState::StartTick() {
     return 1;
 }
 
-static inline unsigned int SecondsOfDay() {
+static unsigned int SecondsOfDay() {
     OSCalendarTime t;
 
     OSTicksToCalendarTime(OSGetTime(), &t);

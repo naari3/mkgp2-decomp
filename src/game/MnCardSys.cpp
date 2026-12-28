@@ -23,7 +23,7 @@ extern int g_cardErrorAction;
  * g_cardErrorAction (a link error or a jam: CARDACT_ERROR_LINK; a write,
  * printer or system error: CARDACT_ERROR_DEVICE) and returns 1; 0 for any
  * other code. */
-static inline int MapCommonCardError(int code) {
+static int MapCommonCardError(int code) {
     int handled;
     switch (code) {
     case CARDRW_ERR_LINK:

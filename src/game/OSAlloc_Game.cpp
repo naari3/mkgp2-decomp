@@ -40,7 +40,7 @@ volatile int __OSCurrHeap = -1;
 #define ASSERTREPORT(line, cond) \
     if (!(cond)) { DebugPrintf("OSCheckHeap: Failed " #cond " in %d", line); return -1; }
 
-static inline Cell *DLAddFront(Cell *list, Cell *cell)
+static Cell *DLAddFront(Cell *list, Cell *cell)
 {
     cell->next = list;
     cell->prev = 0;
@@ -50,7 +50,7 @@ static inline Cell *DLAddFront(Cell *list, Cell *cell)
     return cell;
 }
 
-static inline Cell *DLExtract(Cell *list, Cell *cell)
+static Cell *DLExtract(Cell *list, Cell *cell)
 {
     if (cell->next) {
         cell->next->prev = cell->prev;
@@ -62,7 +62,7 @@ static inline Cell *DLExtract(Cell *list, Cell *cell)
     return list;
 }
 
-static inline Cell *DLInsert(Cell *list, Cell *cell)
+static Cell *DLInsert(Cell *list, Cell *cell)
 {
     Cell *prev;
     Cell *next;
