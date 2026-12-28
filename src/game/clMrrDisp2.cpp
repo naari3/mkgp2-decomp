@@ -663,16 +663,15 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
     float c = cosf(angle);
     return atan2f(x * c - z * s, x * s + z * c);
 }
+/* The waypoint behind `index`; the path is a ring. */
+static inline int NextWaypointIndex(PathManager *path, int index) {
+    return (index + 1) % path->cursor.GetTotalCount();
+}
 float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
     PathManager *path = this->GetPath();
-    int total = path->cursor.GetTotalCount();
-    /* `long`: the advanced index becomes its own temp numbered above `position`
-       (regalloc_patterns 95); with `int` it stays the parameter and r28/r29 swap. */
-    long i = index;
-    long old = i;
-    i = (i + 1) % total;
-    Waypoint *a = path->cursor.GetWaypointPtr(old);
-    Waypoint *b = path->cursor.GetWaypointPtr(i);
+    int next = NextWaypointIndex(path, index);
+    Waypoint *a = path->cursor.GetWaypointPtr(index);
+    Waypoint *b = path->cursor.GetWaypointPtr(next);
     if (!a || !b) {
         DebugPrintf("clMrrDisp2::calcCenter error.\n");
         return 0.0f;
