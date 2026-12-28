@@ -464,7 +464,7 @@ extern "C" void ObjectTree_BlendOrCopy(clNormal3D *object, HSD_JObj *src, HSD_JO
 
 void clNormal3D::BlendOrCopyTimed(HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend)
 {
-    ScopedTimer timer(9);
+    ScopedTimer timer(METRIC_HIDAKA);
     ObjectTree_BlendOrCopy(this, source, destination, blend, weight);
     if (blend != 0 && !(blend->flags & JOBJ_MTX_INDEPEND_SRT)) {
         HSD_JObjSetMtxDirty(blend);
@@ -656,14 +656,14 @@ int clNormal3D::Exec()
     AnimRow *row=this->row;
     if (!First(row->joint) && !First(row->material) && !First(row->shape)) return 1;
     if (!this->quatRotations) {
-        { ScopedTimer timer(11); RequestJoints(this, this->frame); }
-        { ScopedTimer timer(7); AnimateJoints(this); }
+        { ScopedTimer timer(METRIC_MIYAZAKI); RequestJoints(this, this->frame); }
+        { ScopedTimer timer(METRIC_MIYOSHI); AnimateJoints(this); }
     } else if (this->savedRotation) {
         ClearRotationFlags(this);
         RestoreRotations(this);
-        { ScopedTimer timer(8); Attach(this, this->row); }
-        { ScopedTimer timer(11); RequestJoints(this, this->frame); }
-        { ScopedTimer timer(7); AnimateJoints(this); }
+        { ScopedTimer timer(METRIC_YAMANA); Attach(this, this->row); }
+        { ScopedTimer timer(METRIC_MIYAZAKI); RequestJoints(this, this->frame); }
+        { ScopedTimer timer(METRIC_MIYOSHI); AnimateJoints(this); }
         ConvertRotations(this);
     }
     return 1;
@@ -693,21 +693,21 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
     this->speed=speed;
     if (!source) {
         if (frame>=0.0f) this->frame=frame;
-        { ScopedTimer timer(8); Attach(this,this->row); }
+        { ScopedTimer timer(METRIC_YAMANA); Attach(this,this->row); }
         {
-            ScopedTimer timer(11);
+            ScopedTimer timer(METRIC_MIYAZAKI);
             RequestJoints(this, this->frame);
         }
     } else {
         if (frame>=0.0f) source->frame=frame;
-        { ScopedTimer timer(8); Attach(this,source->row); }
+        { ScopedTimer timer(METRIC_YAMANA); Attach(this,source->row); }
         {
-            ScopedTimer timer(11);
+            ScopedTimer timer(METRIC_MIYAZAKI);
             RequestJoints(this, source->frame);
         }
     }
     {
-        ScopedTimer timer(7);
+        ScopedTimer timer(METRIC_MIYOSHI);
         AnimateJoints(this);
     }
     ConvertRotations(this);
@@ -729,11 +729,11 @@ int clNormal3D::SetAnimLoop(float frame,
         if (frame >= 0.0f) this->frame = frame;
         if (First(this->row->joint) || First(this->row->material) || First(this->row->shape)) {
             {
-                ScopedTimer timer(8);
+                ScopedTimer timer(METRIC_YAMANA);
                 Attach(this, this->row);
             }
             {
-                ScopedTimer timer(11);
+                ScopedTimer timer(METRIC_MIYAZAKI);
                 RequestJoints(this, this->frame);
             }
             this->animated = 1;
@@ -743,11 +743,11 @@ int clNormal3D::SetAnimLoop(float frame,
         if (frame >= 0.0f) source->frame = frame;
         if (First(source->row->joint) || First(source->row->material) || First(source->row->shape)) {
             {
-                ScopedTimer timer(8);
+                ScopedTimer timer(METRIC_YAMANA);
                 Attach(this, source->row);
             }
             {
-                ScopedTimer timer(11);
+                ScopedTimer timer(METRIC_MIYAZAKI);
                 RequestJoints(this, source->frame);
             }
             this->animated = 1;
@@ -755,7 +755,7 @@ int clNormal3D::SetAnimLoop(float frame,
         }
     }
     if (updated == 1) {
-        ScopedTimer timer(7);
+        ScopedTimer timer(METRIC_MIYOSHI);
         AnimateJoints(this);
     }
     return 1;
@@ -881,7 +881,7 @@ int clNormal3D::RenderJObjTree(int mode)
 
 int clNormal3D::DriveAnimMatrix()
 {
-    ScopedTimer timer(10);
+    ScopedTimer timer(METRIC_YOKOME);
 
     if (this->root == 0) {
         return 0;
