@@ -110,7 +110,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.animated = 1;
             self->sprite.alpha = 1.0f;
             self->scale = 0.0f;

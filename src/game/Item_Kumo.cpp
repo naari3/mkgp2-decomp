@@ -175,7 +175,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;

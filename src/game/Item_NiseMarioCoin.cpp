@@ -124,7 +124,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
         case 1:
             self->sprite.animated = 1;
             sub->launch = 0;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
             Item_NextStep(self);
             break;

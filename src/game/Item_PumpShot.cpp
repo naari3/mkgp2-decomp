@@ -119,12 +119,12 @@ void Item_Tick_Pump(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init((unsigned char)g_pumpModelIndex);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.flags = 4;
         sub->child = ItemObject_AllocFromPool(ItemObject_NullTick);
         if (sub->child) {
             sub->child->sprite.Init((unsigned char)g_pumpStandModelIndex);
-            sub->child->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            sub->child->sprite.SetMatrixSourceEnabled(1);
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
         sub->animB = AnimStatePool_Alloc(g_pumpAnimB);

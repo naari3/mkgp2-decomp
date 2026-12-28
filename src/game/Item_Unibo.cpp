@@ -29,7 +29,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(0x84); /* it_u_05_uni.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:

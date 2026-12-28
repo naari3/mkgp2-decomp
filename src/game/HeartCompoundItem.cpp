@@ -111,7 +111,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         Item_BeginFadeIn(self);
         sub->u14.angle = 0.0f;
         self->subStep++;
@@ -131,7 +131,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
                 Mtx_TransposeToMtx44(m, sub->driver->GetKartRootMtx());

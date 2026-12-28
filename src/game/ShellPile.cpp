@@ -249,7 +249,7 @@ void ShellPilePiece_Tick(ItemObject *self) {
             self->sprite.SetJointVisibilityByName(cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
         }
         self->sprite.SetJointVisibilityByName(cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
         w->u14.spin = Vec3_Magnitude(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);

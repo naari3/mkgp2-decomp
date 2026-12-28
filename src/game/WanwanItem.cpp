@@ -157,7 +157,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
     case 1:
         switch (self->subStep) {
         case 0:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;

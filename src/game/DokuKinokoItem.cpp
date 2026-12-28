@@ -124,7 +124,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             sub->child = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep = (unsigned char)self->subStep + 1;
@@ -136,7 +136,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             case 1:
                 self->sprite.animated = 1;
                 sub->launch = 0;
-                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                self->sprite.SetMatrixSourceEnabled(0);
                 Item_FreeAndClear(&sub->child);
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;

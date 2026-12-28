@@ -38,12 +38,12 @@ struct SpriteSlot {
     /* 0x029 */ unsigned char pad_029[0x3];
     /* 0x02C */ float translate_dx;
     /* 0x030 */ float translate_dy;
-    /* 0x034 */ float matrix[3][4];  /* bound by SpriteSlot_SetMatrixSourceEnabled */
+    /* 0x034 */ float matrix[3][4];  /* SpriteSlot::SetMatrixSourceEnabled */
 
     void SetScale(float scale);
     void SetAnimFrameAndApplyScale(signed char anim, float frame);
     void ClearAnimSpeed();
-    void SetMatrixSourceEnabled_WithReseed(signed char enabled);
+    void SetMatrixSourceEnabled(signed char enabled);
     void SetTranslateDxDy(float dx, float dy);
     void SetJointScaleByName(const char *name, float x, float y, float z);
     void SetJointVisibilityByName(const char *name, int flag, signed char hide);

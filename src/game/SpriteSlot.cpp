@@ -226,8 +226,10 @@ void SpriteSlot::SetTranslateDxDy(float dx, float dy) {
     this->translate_dy = dy;
 }
 
-/* Reseed through the same animation setter used by SpriteSlot::TickAnim. */
-void SpriteSlot::SetMatrixSourceEnabled_WithReseed(signed char enabled) {
+/* Pose the model from this->matrix (enabled) or from its own transform again,
+ * then show the current animation frame once more (unlike
+ * VfxSlot::SetMatrixSourceEnabled). */
+void SpriteSlot::SetMatrixSourceEnabled(signed char enabled) {
     if (enabled) {
         this->object->BindMatrixSource(this->matrix, 0);
     } else {

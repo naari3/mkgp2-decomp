@@ -106,7 +106,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            item->sprite.SetMatrixSourceEnabled(1);
             item->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             item->sprite.SetScale(2.0f);
             Item_BeginFadeIn(item);

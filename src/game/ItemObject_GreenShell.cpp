@@ -174,7 +174,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             w->setEffect = ItemObject_AllocItemSetEffect();
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -185,7 +185,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                self->sprite.SetMatrixSourceEnabled(0);
                 Item_FreeAndClear(&w->setEffect);
                 Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
                 Item_InitLaunchFromKart(5.0f, 0.0f, self, &w->launchPos);

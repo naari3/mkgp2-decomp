@@ -113,7 +113,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -558,7 +558,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetJointVisibilityByName("item_null2_joint", JOBJ_HIDDEN, 1);
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.flags = 4;
             Item_StartSpriteAnim(self, 3);
             Item_Stop(self);
@@ -707,7 +707,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             self->sprite.flags = 0;
             Vec3_Set(&self->velocity, 0.0f, 3.5f, 0.2f);
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);

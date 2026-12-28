@@ -67,7 +67,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(self, 0);
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -76,7 +76,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
-                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                self->sprite.SetMatrixSourceEnabled(0);
                 sub->launch = 0;
                 self->sprite.alpha = 1.0f;
                 Item_NextStep(self);

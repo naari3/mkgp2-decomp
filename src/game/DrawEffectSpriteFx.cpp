@@ -1164,7 +1164,7 @@ void UsaMimiEars_Update(ItemObject *self) {
         self->sprite.Init(0x8E); /* it_w_02_rabbit_jump.dat */
         self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         self->sprite.SetJointVisibilityByName("item_carrot_1_joint", JOBJ_HIDDEN, 1);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->common.timers[0] = 600;
         self->common.timers[1] = 3;
         self->common.timers[2] = 60;
@@ -1544,7 +1544,7 @@ void CharaPop_Part_Update(ItemObject *self) {
         self->scale = 1.0f;
         self->sprite.SetTransform(self->position, self->rotation, self->scale);
         self->sprite.TickAnim();
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         for (i = 0; i < 14; i++) {
             if (self->variant != i) {
                 self->sprite.SetJointVisibilityByName(g_charaPopJointNames[i], JOBJ_HIDDEN, 1);

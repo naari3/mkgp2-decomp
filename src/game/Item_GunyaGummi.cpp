@@ -129,7 +129,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w) {
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
         self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         w->anim = AnimStatePool_Alloc(g_gunyaGummiHeldAnim);
         w->anim->SetGlobalScale(1.5f);
         Item_BeginFadeIn(self);
@@ -386,7 +386,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         sub->u14.groundY = 0.0f;
         self->step++;
     case ITEM_STEP_RUN:

@@ -79,7 +79,7 @@ void Item_Tick_KartPart(ItemObject *self) {
             self->sprite.Init(0x5C); /* it_c_01_kaku_tire.dat */
             break;
         }
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         w->applyTransform = 1;
         self->sprite.flags = 4;
         self->hitPriority = 2;

@@ -102,7 +102,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
                 context->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
                 if (context->children[i]) {
                     context->children[i]->sprite.Init(0x31); /* it_d_00_time_bomb_s_time.dat */
-                    context->children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                    context->children[i]->sprite.SetMatrixSourceEnabled(1);
                     context->children[i]->sprite.flags = 4;
                 }
             }
@@ -111,7 +111,7 @@ extern "C" void JigenBakudanItem_Dispatch(ItemObject *item)
             context->children[0] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (context->children[0]) {
                 context->children[0]->sprite.Init(0x35); /* it_d_02_handle_virus_handole.dat */
-                context->children[0]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                context->children[0]->sprite.SetMatrixSourceEnabled(1);
                 context->children[0]->sprite.flags = 4;
             }
             break;
@@ -254,7 +254,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            item->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 1;
@@ -281,7 +281,7 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
             case 1:
                 item->sprite.animated = 1;
                 context->launch = 0;
-                item->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                item->sprite.SetMatrixSourceEnabled(0);
                 item->sprite.alpha = 1.0f;
                 if (item->kind == ITEM_MEMAI_KIN && context->effect) context->effect->work.flags[0] = 0;
                 Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);

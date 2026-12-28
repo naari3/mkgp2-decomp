@@ -72,7 +72,7 @@ void Item_Tick_Kamen(ItemObject *self) {
             self->sprite.Init(0x8C); /* it_w_00_mask_03.dat */
             break;
         }
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

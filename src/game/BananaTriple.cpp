@@ -103,7 +103,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
         }
         item->sprite.Init(g_bananaTripleModelIndex[state->variant]);
         item->sprite.flags = 4;
-        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        item->sprite.SetMatrixSourceEnabled(1);
         state->applyTransform = 1;
         item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][0], JOBJ_HIDDEN, 1);
         item->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[state->variant][1], JOBJ_HIDDEN, 0);

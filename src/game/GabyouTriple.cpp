@@ -78,7 +78,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
             if (sub->items[i] != 0) {
                 sub->items[i]->sprite.Init(0x49); /* it_c_06_gabyou.dat */
                 sub->items[i]->sprite.flags = 4;
-                sub->items[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                sub->items[i]->sprite.SetMatrixSourceEnabled(1);
                 sub->items[i]->sprite.SetScale(0.0f);
                 sub->items[i]->scale = self->scale;
             }
@@ -153,7 +153,7 @@ void GabyouTripleChild_Update(ItemObject *self) {
         sub->active = 1;
         self->kind = ITEM_GABYOU;
         self->sprite.Init(0x49); /* it_c_06_gabyou.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         sub->u00.flag = 1;
         Item_StartActiveWithPriority(self, 2);
         /* fall through */

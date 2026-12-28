@@ -118,7 +118,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             Item_BeginFadeIn(self);
             self->subStep++;

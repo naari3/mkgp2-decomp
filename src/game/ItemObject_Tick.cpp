@@ -223,7 +223,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
             break;
         }
         self->sprite.Init(g_hammerPoses[self->variant][0].modelIndex);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
@@ -433,7 +433,7 @@ void ItemObject_Tick_Food(ItemObject *self) {
             break;
         }
         self->sprite.flags = 4;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         switch (self->kind) {
         case ITEM_POWER_ESA:
@@ -588,7 +588,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
             break;
         }
         self->sprite.flags = 4;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.fade = 0.0f;
         w->phase = 0.0f;
@@ -617,7 +617,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
                 w->child->sprite.SetTranslateDxDy(0.0f, -0.008333334f);
                 w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
                 w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
-                w->child->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                w->child->sprite.SetMatrixSourceEnabled(1);
             }
             break;
         }
@@ -792,7 +792,7 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
             break;
         }
         self->sprite.flags = 4;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->u14.spin = 0.0f;
         switch (self->kind) {
@@ -958,7 +958,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
             break;
         }
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         self->sprite.alpha += 0.1f;
@@ -980,7 +980,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
-            self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+            self->sprite.SetMatrixSourceEnabled(0);
             if (sub->fx != 0) {
                 sub->fx->finished = 1;
             }
@@ -1499,7 +1499,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(0x2A); /* it_r_05_conga.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->timers[0] = 0;
         w->sePlaying = 0;

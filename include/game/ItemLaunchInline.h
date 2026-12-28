@@ -15,7 +15,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
  * ahead, bent by `bend`, from `origin` (0: the kart). */
 static inline void Item_DetachAndLaunch(ItemObject *item, float distance, float bend, const Vec *origin)
 {
-    item->sprite.SetMatrixSourceEnabled_WithReseed(0);
+    item->sprite.SetMatrixSourceEnabled(0);
     Item_InitLaunchFromKart(distance, bend, item, origin);
 }
 

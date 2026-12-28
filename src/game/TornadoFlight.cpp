@@ -68,7 +68,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
             if (sub->tornado.children[i] != 0) {
                 sub->tornado.children[i]->sprite.Init(0x4f); /* tornado_item.dat */
                 sub->tornado.children[i]->sprite.flags = 4;
-                sub->tornado.children[i]->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                sub->tornado.children[i]->sprite.SetMatrixSourceEnabled(1);
                 switch (i) {
                 case 0:
                     sub->tornado.children[i]->sprite.SetJointVisibilityByName("tornado_item_trunado_item1_joint", JOBJ_HIDDEN,

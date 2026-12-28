@@ -808,7 +808,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
     if (e != 0) {
         e->sprite.Init(0x9C); /* item_set_pa.dat */
         e->sprite.flags = 4;
-        e->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {
             e->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
         } else {

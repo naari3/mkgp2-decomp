@@ -26,7 +26,7 @@ void Item_Tick_Bero(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.Init(0x75); /* yoshi_bero.dat */
         self->sprite.animated = 0;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         w->u00.directHit = 0;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);

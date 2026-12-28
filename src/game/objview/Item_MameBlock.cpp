@@ -118,7 +118,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     switch (state->launch) {
     case 1:
         self->sprite.animated = 1;
-        self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+        self->sprite.SetMatrixSourceEnabled(0);
         self->sprite.alpha = 1.0f;
         state->launch = 0;
         Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);

@@ -55,7 +55,7 @@ void ItemObject_Tick_Dossun(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         w->active = 1;
         self->sprite.Init(0x3F); /* it_n_05_dosn.dat */
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         w->buildMtx = 1;
         Item_StartActiveWithPriority(self, 4);
     case ITEM_STATE_ACTIVE:

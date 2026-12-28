@@ -181,7 +181,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     case ITEM_STEP_RUN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
-            self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            self->sprite.SetMatrixSourceEnabled(1);
             w->applyTransform = 1;
             Item_BeginFadeIn(self);
             self->subStep++;
@@ -192,7 +192,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             case 1:
                 self->sprite.animated = 1;
                 w->launch = 0;
-                self->sprite.SetMatrixSourceEnabled_WithReseed(0);
+                self->sprite.SetMatrixSourceEnabled(0);
                 w->applyTransform = 0;
                 Item_InitLaunchFromKart(10.0f, 0.0f, self, &w->anchor);
                 Item_NextStep(self);

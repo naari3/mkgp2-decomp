@@ -58,7 +58,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self) {
         case ITEM_STEP_SETUP:
             switch (self->subStep) {
             case ITEM_STEP_SETUP:
-                self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+                self->sprite.SetMatrixSourceEnabled(1);
                 self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
                 Item_BeginFadeIn(self);
                 self->subStep++;

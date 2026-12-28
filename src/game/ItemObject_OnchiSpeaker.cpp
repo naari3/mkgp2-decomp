@@ -115,7 +115,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         switch (item->subStep) {
         case ITEM_STEP_SETUP:
-            item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+            item->sprite.SetMatrixSourceEnabled(1);
             Item_StartSpriteAnim(item, 0);
             Item_BeginFadeIn(item);
             item->subStep++;

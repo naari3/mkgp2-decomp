@@ -49,7 +49,7 @@ extern "C" void BlockItem_Update(ItemObject *item) {
         } else {
             item->sprite.Init(0x48); /* it_l_03_m_block.dat */
         }
-        item->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        item->sprite.SetMatrixSourceEnabled(1);
         context->u00.matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
             item->sprite.SetJointVisibilityByName("item2_l_block_joint", JOBJ_HIDDEN, 0);

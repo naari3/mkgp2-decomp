@@ -71,7 +71,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
         self->sprite.Init(0x55); /* it_m_03_peach_pakun.dat */
         self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
-        self->sprite.SetMatrixSourceEnabled_WithReseed(1);
+        self->sprite.SetMatrixSourceEnabled(1);
         w->thrown = 1;
         self->sprite.flags = 4;
         self->hitPriority = 4;
