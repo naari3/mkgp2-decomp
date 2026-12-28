@@ -49,6 +49,8 @@ int OperationClockState::RefreshCurrent() {
     return 1;
 }
 
+/* Stops a running clock and keeps the seconds since its start (across
+ * midnight too). 0 when it was not running. */
 int OperationClockState::CommitDelta() {
     OSCalendarTime t;
 

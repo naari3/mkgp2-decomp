@@ -79,6 +79,9 @@ clCab::~clCab() {
     Backup_PublishShadowCopy_Inline();
 }
 
+/* Reads the wheel and the two pedals and widens their ranges, takes the
+ * position data the steering board sent; button 0x40 sends it status bits
+ * 0xC. Returns -4 when the page is left (0x401), else -2. */
 int clCab::Update() {
     InputPlayer *pad;
     int pedals[2] = { g_jvsOperatorBits[5], g_jvsOperatorBits[6] };
@@ -101,6 +104,7 @@ int clCab::Update() {
     return -2;
 }
 
+/* The page: the wheel's current value (/64) and each pedal's highest value. */
 void clCab::Draw() {
     const char *const *name;
     int row;

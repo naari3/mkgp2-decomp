@@ -41,6 +41,8 @@ extern "C" void SceneLights_Init() {
     g_sceneLightsActive = 1;
 }
 
+/* Frees every slot's entry, marks the slots free (state 5) and turns the
+ * pool off. */
 extern "C" void SceneLights_Reset() {
     if (g_sceneLightsActive) {
         for (int i = 0; i < SCENE_LIGHT_SLOTS; i++) {

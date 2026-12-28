@@ -38,6 +38,9 @@ inline void KartMovement::SetLevel(int level, float minTimer) {
     }
 }
 
+/* Starts a boost of `level` (none for 0): the speed class, steering
+ * response 0.6, the dash effect and the camera's boost zoom; for the
+ * player also a 0.25 s screen shake and the camera dipped by 3. */
 void KartBoost::Apply(int level, float duration) {
     if (level != 0) {
         this->level = level;
@@ -59,6 +62,9 @@ unsigned char KartBoost_CheckDriftShake(KartBoost *boost, float driftTime)
     return 0;
 }
 
+/* Raises the camera back over the first 8 frames; when the duration is up,
+ * ends the boost: speed class 0 (the speed curve kept from going below 0),
+ * the dash effect off and the camera's zoom faded out. */
 void KartBoost::Tick() {
     KartMovement *owner;
     float limit;
