@@ -53,6 +53,12 @@ clMnCardT02::~clMnCardT02() {
     CreditMgr_SetActiveSlot(CREDIT_SLOT_GAME);
 }
 
+/* STATE_MAIN: renew (cursor 0) or eject (cursor 1). Inserted coins restart
+ * the 1200-frame timer, and the first time the credit is complete while the
+ * cursor is on eject, the cursor moves to renew. Proceed on renew spends the
+ * credit and renews the card (STATE_SAVE), or without enough credit lights
+ * the prompt (the first time also restarting the timer). Eject, and the
+ * timer running out, drop the player data and the settings and eject. */
 void clMnCardT02::Select() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     unsigned char promptActive = YesNo_GetPromptActive();
@@ -129,6 +135,9 @@ void clMnCardT02::Select() {
     creditReady = ready;
 }
 
+/* STATE_EJECT: "Take card." (or the renewed card's notice after a renew),
+ * ejects the card and finishes once the popup is closed by the proceed
+ * button or the fade. A link or device error closes the menu. */
 void clMnCardT02::Eject() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     switch (subState) {
@@ -180,6 +189,10 @@ void clMnCardT02::Eject() {
     }
 }
 
+/* STATE_SAVE: rewrites the card with the renew notice up; while the write
+ * runs, "Take card." shows from the eject until the card is out. Finishes
+ * when the proceed button or the fade closes the popup. A link or device
+ * error closes the menu. */
 void clMnCardT02::Save() {
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     switch (subState) {
