@@ -480,7 +480,7 @@ static inline void KartAudio_FollowSource(KartAudioChannel *self, unsigned int s
 
 /*
  * KartAudioChannel_Update @ 0x80058F5C..0x800594D4: per-frame update of a
- * kart audio channel (layout set up by KartAudioChannel_Init). Fades the
+ * kart audio channel (laid out by the constructor). Fades the
  * engine loop volume (0x10/0x14) and the second channel (0x1C/0x20) toward
  * their targets in steps of 0.1, starts/stops the loop SEs, pushes volume
  * and pitch, and drives the 0x8A skid SE. SE ids are
@@ -593,39 +593,32 @@ void KartAudioChannel_StopEngineSE(KartAudioChannel *self, unsigned char flag)
     self->muted = flag;
 }
 
-extern "C" void KartAudioChannel_Init(KartAudioChannel *self, int charId, unsigned char flag,
-                           unsigned char voicesOn, int channel, struct SoundSource *source)
+KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx)
 {
-    self->charId = charId;
-    self->enabled = flag;
-    self->muted = flag;
-    self->voicesOn = voicesOn;
-    self->channel = channel;
-    self->source = source;
-    self->loopTarget = 0.0f;
-    self->loopLevel = 0.0f;
-    self->loopPlaying = 0;
-    self->engineTarget = 0.0f;
-    self->engineLevel = 0.0f;
-    self->mode = KARTAUDIO_GRIP;
-    self->pendingStopSE = -1;
-    self->stopTimer = 0;
-    self->surfaceSE = -1;
-    self->skidState = -1;
+    charId = chara;
+    this->enabled = player;
+    muted = player;
+    voicesOn = enabled;
+    channel = slot;
+    source = (SoundSource *)mtx;
+    loopTarget = 0.0f;
+    loopLevel = 0.0f;
+    loopPlaying = 0;
+    engineTarget = 0.0f;
+    engineLevel = 0.0f;
+    mode = KARTAUDIO_GRIP;
+    pendingStopSE = -1;
+    stopTimer = 0;
+    surfaceSE = -1;
+    skidState = -1;
 }
 
-KartAudioChannel *KartAudioChannel_Dtor(KartAudioChannel *self, short flags) {
-    if (self != 0) {
-        SoundMgr_Stop(CHANNEL_SE(self, 0x50));
-        SoundMgr_Stop(CHANNEL_SE(self, 0x51));
-        SoundMgr_Stop(CHANNEL_SE(self, 0x52));
-        if (self->surfaceSE >= 0) {
-            SoundMgr_Stop(self->surfaceSE | ((self->channel & 0xF) << 27));
-        }
-        KartAudioChannel_StopSkidSE(self, 1);
-        if (flags > 0) {
-            MemoryManager_TimedFree(self);
-        }
+KartAudioChannel::~KartAudioChannel() {
+    SoundMgr_Stop(CHANNEL_SE(this, 0x50));
+    SoundMgr_Stop(CHANNEL_SE(this, 0x51));
+    SoundMgr_Stop(CHANNEL_SE(this, 0x52));
+    if (surfaceSE >= 0) {
+        SoundMgr_Stop(surfaceSE | ((channel & 0xF) << 27));
     }
-    return self;
+    KartAudioChannel_StopSkidSE(this, 1);
 }

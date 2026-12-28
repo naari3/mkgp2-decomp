@@ -10,7 +10,6 @@
 extern "C" {
 #endif
 
-void *LapBannerScene_Dtor(struct FinalLapBanner *self, short flag);
 
 #ifdef __cplusplus
 }

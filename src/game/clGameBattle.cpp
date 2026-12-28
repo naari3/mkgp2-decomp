@@ -9,7 +9,7 @@
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
  * destructor (0x800A0688), queued by the constructor's base vtable store.
- * Draw is RaceScene_RenderFrame (src/game/RaceScene_RenderFrame.cpp, lower
+ * Draw is in its own unit (src/game/RaceScene_RenderFrame.cpp, lower
  * address, still a separate unit).
  *
  * Every part uses the real symbol names (no `_pN` aliases left). */

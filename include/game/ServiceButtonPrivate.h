@@ -1,5 +1,7 @@
 #ifndef SERVICE_BUTTON_PRIVATE_H
 #define SERVICE_BUTTON_PRIVATE_H
+
+#include "game/types/Sci2Card.h"
 #include "game/types/size_t.h"
 #include "game/StrPcbDevice.h"
 #include "game/types/clInputInterface.h"
@@ -25,7 +27,6 @@ int PCBComm_Process(unsigned char receive, unsigned char send);
 void OverlayText(int layer, int x, int y, const char *fmt, ...);
 void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
-void Sci2Card_Tick(struct Sci2Card *); void AcLib_Update();
 unsigned int OSGetTick();
 void ClSound_Update(); void FrameUpdate();
 #include "game/CreditMgr.h"

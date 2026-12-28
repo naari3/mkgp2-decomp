@@ -10,7 +10,7 @@
  *   0x800882B8 FinalLapBanner::TriggerBannerAnim  (0x4C)
  *   0x80088304 FinalLapBanner::RenderIfActive     (0x54)
  *   0x80088358 FinalLapBanner::UpdateAndDriveAnim (0x348)
- *   0x800886A0 LapBannerScene_Dtor                (0x60, the destructor)
+ *   0x800886A0 FinalLapBanner::~FinalLapBanner    (0x60)
  *
  * The JObj setter idiom (assert line numbers 0x3B8/0x3C6/0x3D4/0x2B8/0x2B9/
  * 0x25D) is the one of Object_SetJObjRotationX/Y/Z (clNormal3D.cpp).
@@ -129,15 +129,9 @@ FinalLapBanner::FinalLapBanner(void *drv)
     driver = (KartDriver *)drv; /* the constructor takes a void * (__ct__14FinalLapBannerFPv) */
 }
 
-void *LapBannerScene_Dtor(struct FinalLapBanner *self, short flag) {
-    if (self != 0) {
-        Object_DtorWithGXSync(self->obj, 1);
-        self->obj = 0;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
+FinalLapBanner::~FinalLapBanner() {
+    delete obj;
+    obj = 0;
 }
 
 int FinalLapBanner::UpdateAndDriveAnim() {

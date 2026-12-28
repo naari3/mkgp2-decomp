@@ -1,4 +1,4 @@
-/* RaceScene_RenderFrame (0x8009DD64): VS-mode counterpart of
+/* clGameBattle::Draw (0x8009DD64): the versus race's counterpart of
  * clGameSingle::Draw. Only draws once the scene is running, and draws
  * the other karts before the local one. */
 
@@ -60,30 +60,30 @@ static inline struct clDrawManager *DrawMan(void)
 #include "game/types/JyugemuReverseFlag.h"
 #include "game/types/ItemShowcase.h"
 
-extern "C" void RaceScene_RenderFrame(clGameBattle *self)
+void clGameBattle::Draw()
 {
     int i;
     int j;
 
     if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
-        if (self->scene->Ready() == 1) {
+        if (scene->Ready() == 1) {
             DrawMan()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&self->scene);
+            Scene_DrawTransparentAndFog(&scene);
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }
-            clCamera_DebugDraw(self->scene);
-            if (self->lakitu != 0) {
-                Object_RenderJObjIfWithinRange(self->lakitu);
+            clCamera_DebugDraw(scene);
+            if (lakitu != 0) {
+                Object_RenderJObjIfWithinRange(lakitu);
             }
-            self->flag->Render();
-            self->reverseFlag->Render();
-            self->lapBanner->RenderIfActive();
-            self->environment->RenderObjects_Timed();
-            self->environment->RenderSubsystemPass2_Timed();
+            flag->Render();
+            reverseFlag->Render();
+            lapBanner->RenderIfActive();
+            environment->RenderObjects_Timed();
+            environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
-            AISystem_RenderAll(self->ai, 1);
-            CollisionMgr_Render(self->collision);
+            AISystem_RenderAll(ai, 1);
+            CollisionMgr_Render(collision);
             AutoDrive_DebugDraw();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
@@ -103,28 +103,28 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             clItemBoxManager_Draw(ItemBoxManager_Get());
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
-            self->environment->RenderSubsystemPass4_Timed();
+            environment->RenderSubsystemPass4_Timed();
             ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
             ScreenEffect_Get()->RenderPass(SCREENFX_FLASH);
             if (IsRaceStarted() == 1) {
-                self->hud->DrawMasked(g_hudPartMask0);
+                hud->DrawMasked(g_hudPartMask0);
             }
-            self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
+            hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_currentLap < g_totalLaps + 1) {
                 g_itemSelects[g_vsMyPcb]->DrawUIHelperIfActive();
             }
-            self->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+            hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
-            self->hud->DrawMasked(g_hudPartMask12);
+            hud->DrawMasked(g_hudPartMask12);
             ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
             ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
             ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
-            self->scene->Render();
+            scene->Render();
         }
-        self->hud->DrawMasked(g_hudPartMask16);
+        hud->DrawMasked(g_hudPartMask16);
         ScreenEffect_Get()->RenderPass(SCREENFX_FADE);
-        if (self->finalObject != 0) {
-            self->finalObject->Draw();
+        if (finalObject != 0) {
+            finalObject->Draw();
         }
         HSD_StateInvalidate(0x7F);
     }

@@ -14,7 +14,6 @@ struct clNormal3D;
 #include "game/types/clNormal3D.h"
 extern "C" {
 #endif
-void Object_DtorWithGXSync(void *, int);
 /* Methods of clNormal3D (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
 struct HSD_JObj *Object_GetFirstChildJObj(struct clNormal3D *o, struct HSD_JObj *target);

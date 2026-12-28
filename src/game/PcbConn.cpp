@@ -563,10 +563,8 @@ PcbConn::~PcbConn()
 {
     Close();
 }
-extern "C" {
 
-void PcbConn_MarkDisabled(TCPConn *conn) {
-    conn->active = 0;
-    conn->state = PCBCONN_DISABLED;
+TCPConn::TCPConn() {
+    active = 0;
+    state = PCBCONN_DISABLED;
 }
-} /* extern "C" */

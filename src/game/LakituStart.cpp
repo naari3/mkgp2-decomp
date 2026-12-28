@@ -149,7 +149,7 @@ unsigned char LakituStart::UpdateCountdown() {
 
 /*
  * LakituStart::~LakituStart @ 0x8003DAE0 (size 0x60): deletes the
- * Lakitu's model (clNormal3D, whose destructor is Object_DtorWithGXSync).
+ * Lakitu's model (clNormal3D).
  *
  * `#pragma exceptions on` lets CW emit the matching extab (0x800060D0)
  * and extabindex (0x8001FCE8) entries.

@@ -599,6 +599,7 @@ struct TlutObjData {
 
 
 #include "game/types/ResCtrl.h"
+#include "game/types/G2DSprite.h"
 
 #include "game/types/SpriteHandle.h"
 
@@ -630,7 +631,6 @@ void SpriteHandle_DrawLayerMask(unsigned int mask);
 void ResEntry_ReleaseAll(void);
 void SpriteHandle_InitSystem(void);
 int SpriteResId_Resolve(int x);
-ResCtrl *ResCtrl_Init(ResCtrl *r);
 
 
 }
@@ -1573,9 +1573,8 @@ void ResCtrl::Clear() {
     Reset();
 }
 
-extern "C" ResCtrl *ResCtrl_Init(ResCtrl *r) {
-    r->Reset();
-    return r;
+ResCtrl::ResCtrl() {
+    Reset();
 }
 
 /* Assumed: the linker dropped the functions that used the two list arrays.

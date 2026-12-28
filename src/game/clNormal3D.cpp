@@ -1379,7 +1379,6 @@ extern "C" {
 
 #include <dolphin/gx/GXManage.h>
 
-/* Linked as Object_DtorWithGXSync. */
 extern "C++" clNormal3D::~clNormal3D() {
     GXDrawDone();
     if (archive != 0 || flag_39 == 1) {

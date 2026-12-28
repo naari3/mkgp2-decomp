@@ -79,13 +79,6 @@ struct PcbBlockMessage {
 /* Message 6: a packed player card. */
 #include "game/CardReward.h"
 
-/* TCPConn is a plain C struct; the connections are allocated with a
- * C++ constructor (PcbConn_MarkDisabled, 0x80087880). */
-struct TCPConnObject {
-    TCPConn conn;
-    TCPConnObject();
-};
-
 /* Two karts per byte (CommRingEntry::rankNibbles). */
 struct CommRankNibbles {
     BITFIELDS2(signed char kart0:4, signed char kart1:4)
@@ -218,8 +211,8 @@ int PCBComm_Init(void)
             g_pcbOutgoingConns[i] = 0;
             g_pcbIncomingConns[i] = 0;
         } else {
-            g_pcbOutgoingConns[i] = (TCPConn *)new TCPConnObject;
-            g_pcbIncomingConns[i] = (TCPConn *)new TCPConnObject;
+            g_pcbOutgoingConns[i] = new TCPConn;
+            g_pcbIncomingConns[i] = new TCPConn;
         }
         PCBCheck_InitSlot(&g_pcbLinkSlots[i], i);
     }

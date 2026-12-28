@@ -15,7 +15,7 @@ enum TCPConnMode {
     TCPCONN_RECV = 1
 };
 
-typedef struct TCPConn {
+struct TCPConn {
     /* 0x00 */ int socket;
     /* 0x04 */ int retry;        /* failed closesocket calls */
     /* 0x08 */ int mode;         /* TCPConnMode */
@@ -46,7 +46,9 @@ typedef struct TCPConn {
     /* 0x52 */ unsigned short port;
     /* 0x54 */ unsigned int address;
     /* 0x58 */ unsigned char addressTail[8];
-} TCPConn;
+
+    TCPConn();
+};
 
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot
  * fills them). */

@@ -14,15 +14,11 @@
  */
 
 extern "C" {
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-void *memcpy(void *dst, const void *src, unsigned int n);
-unsigned int strlen(const char *s);
 #include "game/CardTrack.h"
 }
 
 #include "game/types/Sci2Card.h"
+#include "libc/string.h"
 
 /* The singleton pointer opens this file's .sdata2: it is const (written
  * through a cast, see s_card below). */

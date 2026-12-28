@@ -1025,17 +1025,17 @@ static inline int CardRW_CheckError()
 {
     int error = CARDRW_OK;
     struct Sci2Card *card = Sci2Card_Singleton_Get();
-    if (Sci2Card_IsRetryExhausted(card) == 1)
+    if (card->IsRetryExhausted() == 1)
         error = CARDRW_ERR_LINK;
-    else if (Sci2Card_IsWriteError(card) == 1)
+    else if (card->IsWriteError() == 1)
         error = CARDRW_ERR_WRITE;
-    else if (Sci2Card_IsCardJam(card) == 1)
+    else if (card->IsCardJam() == 1)
         error = CARDRW_ERR_JAM;
-    else if (Sci2Card_IsPrinterError(card) == 1)
+    else if (card->IsPrinterError() == 1)
         error = CARDRW_ERR_PRINTER;
-    else if (Sci2Card_IsSystemError(card) == 1)
+    else if (card->IsSystemError() == 1)
         error = CARDRW_ERR_SYSTEM;
-    else if (Sci2Card_IsCardEmpty(card) == 1)
+    else if (card->IsCardEmpty() == 1)
         error = CARDRW_CARD_EMPTY;
     return error;
 }
@@ -1089,17 +1089,17 @@ static inline int CardDataTransfer_Begin(TestPage *self, int st)
     self->error = st;
     self->failed = 0;
     card = Sci2Card_Singleton_Get();
-    if (Sci2Card_IsRetryExhausted(card) == 1) {
+    if (card->IsRetryExhausted() == 1) {
         st = CARDRW_ERR_LINK;
-    } else if (Sci2Card_IsWriteError(card) == 1) {
+    } else if (card->IsWriteError() == 1) {
         st = CARDRW_ERR_WRITE;
-    } else if (Sci2Card_IsCardJam(card) == 1) {
+    } else if (card->IsCardJam() == 1) {
         st = CARDRW_ERR_JAM;
-    } else if (Sci2Card_IsPrinterError(card) == 1) {
+    } else if (card->IsPrinterError() == 1) {
         st = CARDRW_ERR_PRINTER;
-    } else if (Sci2Card_IsSystemError(card) == 1) {
+    } else if (card->IsSystemError() == 1) {
         st = CARDRW_ERR_SYSTEM;
-    } else if (Sci2Card_IsCardEmpty(card) == 1) {
+    } else if (card->IsCardEmpty() == 1) {
         st = CARDRW_CARD_EMPTY;
     }
     return st;
@@ -2699,7 +2699,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
         TestPage_DrawItems(self, g_cleaningTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
@@ -2787,7 +2787,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
         TestPage_DrawItems(self, g_readWriteTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
@@ -2872,7 +2872,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
         TestPage_DrawItems(self, g_dispenseTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
@@ -2949,7 +2949,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
         TestPage_DrawItems(self, g_printTestItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
@@ -3011,17 +3011,17 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
                     g_playerData.Reset(1);
                     st = 1;
                     card = Sci2Card_Singleton_Get();
-                    if (Sci2Card_IsRetryExhausted(card) == 1) {
+                    if (card->IsRetryExhausted() == 1) {
                         st = 0x65;
-                    } else if (Sci2Card_IsWriteError(card) == 1) {
+                    } else if (card->IsWriteError() == 1) {
                         st = 0x66;
-                    } else if (Sci2Card_IsCardJam(card) == 1) {
+                    } else if (card->IsCardJam() == 1) {
                         st = 0x68;
-                    } else if (Sci2Card_IsPrinterError(card) == 1) {
+                    } else if (card->IsPrinterError() == 1) {
                         st = 0x69;
-                    } else if (Sci2Card_IsSystemError(card) == 1) {
+                    } else if (card->IsSystemError() == 1) {
                         st = 0x6A;
-                    } else if (Sci2Card_IsCardEmpty(card) == 1) {
+                    } else if (card->IsCardEmpty() == 1) {
                         st = 2;
                     }
                     self->error = st;
@@ -3066,7 +3066,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
             unsigned char status3;
             unsigned char status2;
             unsigned char status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
@@ -3188,7 +3188,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
             unsigned char status3;
             unsigned char status2;
             unsigned char status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
@@ -3325,7 +3325,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
         TestPage_DrawItems(self, g_dataRepairItems, self->sub + 4);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (self->text != 0) {
@@ -3440,7 +3440,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
         TestPage_DrawItems(self, g_reprintItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
@@ -3504,25 +3504,25 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
                 CardRW_TestTopMenu_Page(self, 0, 8);
             }
         } else if (self->step == 1) {
-            Sci2Card_SendCmdRetry(Sci2Card_Singleton_Get(), 1);
+            Sci2Card_Singleton_Get()->SendCmdRetry(1);
             ++self->step;
         } else if (self->step == 2) {
             struct Sci2Card *card = Sci2Card_Singleton_Get();
-            if (Sci2Card_IsIdleOrExhausted(card) == 1) {
-                if (Sci2Card_IsReplyOk(card))
+            if (card->IsIdleOrExhausted() == 1) {
+                if (card->IsReplyOk())
                     ++self->step;
                 else {
-                    if (Sci2Card_IsRetryExhausted(card) == 1)
+                    if (card->IsRetryExhausted() == 1)
                         self->initError = 1;
-                    else if (Sci2Card_IsWriteError(card) == 1)
+                    else if (card->IsWriteError() == 1)
                         self->initError = 2;
-                    else if (Sci2Card_IsCardJam(card) == 1)
+                    else if (card->IsCardJam() == 1)
                         self->initError = 3;
-                    else if (Sci2Card_IsPrinterError(card) == 1)
+                    else if (card->IsPrinterError() == 1)
                         self->initError = 4;
-                    else if (Sci2Card_IsSystemError(card) == 1)
+                    else if (card->IsSystemError() == 1)
                         self->initError = 5;
-                    else if (Sci2Card_IsCardEmpty(card) == 1)
+                    else if (card->IsCardEmpty() == 1)
                         self->initError = 6;
                     self->step = 5;
                     self->sub = 1;
@@ -3543,7 +3543,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
         TestPage_DrawItems(self, g_cardRwInitItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
@@ -3649,7 +3649,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
         TestPage_DrawItems(self, g_renewItems, self->sub + 3);
         if (self->text != 0) {
             unsigned char status3, status2, status1;
-            Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &status1, &status2, &status3);
+            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
             CardRwStatus_Draw(self, status1, status2, status3);
         }
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {

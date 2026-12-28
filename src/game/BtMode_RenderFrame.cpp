@@ -4,9 +4,9 @@ extern "C" {
 #include "game/HudPartMask.h"
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
-/* BtMode_RenderFrame (0x800A28D4): battle-mode counterpart of
- * RaceScene_RenderFrame. Draws the scene while battle mode is active: the
- * player kart (and the rival kart once the race starts), course objects,
+/* clGameTimeAttack::Draw (0x800A28D4): the time attack's counterpart of
+ * clGameBattle::Draw (RaceScene_RenderFrame.cpp). Draws the player's kart,
+ * the ghost (without its held item until the start), course objects,
  * effects and the HUD layers, then flushes the HUD and GX state. */
 } /* extern "C" */
 #include "game/SceneFog.h"
@@ -59,14 +59,14 @@ static inline struct clDrawManager *DrawMan(void)
 #include "game/types/JyugemuFlag.h"
 #include "game/types/JyugemuReverseFlag.h"
 
-extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
+void clGameTimeAttack::Draw()
 {
     int i;
 
     if (g_taFirstFrameDone == 1) {
-        if (self->scene->Ready() == 1) {
+        if (scene->Ready() == 1) {
             DrawMan()->ResetBuckets();
-            Scene_DrawTransparentAndFog(&self->scene);
+            Scene_DrawTransparentAndFog(&scene);
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }
@@ -81,13 +81,13 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
                 }
                 g_taGhostCar->Render(0);
             }
-            clCamera_DebugDraw(self->scene);
-            Object_RenderJObjIfWithinRange(self->lakitu);
-            self->jyugemuFlag->Render();
-            self->jyugemuReverse->Render();
-            self->lapBanner->RenderIfActive();
-            self->environment->RenderObjects_Timed();
-            self->environment->RenderSubsystemPass2_Timed();
+            clCamera_DebugDraw(scene);
+            Object_RenderJObjIfWithinRange(lakitu);
+            jyugemuFlag->Render();
+            jyugemuReverse->Render();
+            lapBanner->RenderIfActive();
+            environment->RenderObjects_Timed();
+            environment->RenderSubsystemPass2_Timed();
             AutoDrive_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
@@ -95,13 +95,13 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             clItemBoxManager_Draw(ItemBoxManager_Get());
             clDrawMan_EndFrame_NoOp(DrawMan());
             DrawMan()->Dispatch();
-            self->environment->RenderSubsystemPass4_Timed();
+            environment->RenderSubsystemPass4_Timed();
             ScreenEffect_Get()->RenderPass(SCREENFX_QUAD);
-            self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
+            hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {
                 g_taSound->Draw();
             }
-            self->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+            hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);
             for (i = 0; i < 8; i++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(i);
@@ -113,9 +113,9 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             ScreenEffect_Get()->RenderPass(SCREENFX_IRIS);
             ScreenEffect_Get()->RenderPass(SCREENFX_SHAKE);
             ScreenEffect_Get()->RenderPass(SCREENFX_ROULETTE);
-            self->scene->Render();
+            scene->Render();
         }
-        ((HudManager *)self->hud)->DrawAll();
+        ((HudManager *)hud)->DrawAll();
         HSD_StateInvalidate(0x7F);
     }
 }

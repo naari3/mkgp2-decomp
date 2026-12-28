@@ -1,6 +1,8 @@
 #ifndef GAME_SCI2CARD_H
 #define GAME_SCI2CARD_H
 
+#include "game/types/Sci2Card.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -22,7 +24,6 @@ unsigned char Sci2Card_SendCmdPrint(struct Sci2Card *card, int page, void *paylo
 unsigned char card_send_track_data(struct Sci2Card *card, void *data, int size, int flags);
 unsigned char card_eject(struct Sci2Card *card);
 void Sci2Card_GetResponsePayload(struct Sci2Card *card, void *payload);
-void Sci2Card_Tick(struct Sci2Card *card);
 
 #ifdef __cplusplus
 }

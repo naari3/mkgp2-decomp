@@ -23,13 +23,6 @@ private:
 
 #elif SH_LIST_PART == 1
 
-extern "C" void *EffectSlot_dtor(void *self, short flag) {
-    if (self != 0) {
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
+G2DSprite::~G2DSprite() {}
 
 #endif

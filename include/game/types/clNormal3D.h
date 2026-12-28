@@ -7,8 +7,7 @@ struct Quat;
 struct Vec;
 
 /* A model loaded from a .dat archive (clNormal3D::Load). 0x5C bytes. The
- * class file is src/game/clNormal3D.cpp; the destructor there is
- * Object_DtorWithGXSync. */
+ * class file is src/game/clNormal3D.cpp. */
 struct clNormal3D {
     unsigned char _pad_00;        /* +0x00 */
     unsigned char quatRotations;  /* +0x01: the joint rotations were converted to

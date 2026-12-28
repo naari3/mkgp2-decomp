@@ -18,8 +18,6 @@ int TCPConn_FreeTxBuffer(void *buffer);
 void *TCPConn_AllocTxBuffer(int *out_size);
 int TCPConn_GetChannelDest(int channel, int index);
 
-void* TCPConn_AllocTxBuffer(int* size);
-int TCPConn_GetChannelDest(int channel, int index);
 #ifdef __cplusplus
 }
 #endif

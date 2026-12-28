@@ -10,7 +10,6 @@ struct KartAudioChannel;
 extern "C" {
 #endif
 
-struct KartAudioChannel *KartAudioChannel_Dtor(struct KartAudioChannel *self, short flags);
 void KartAudioChannel_StopEngineSE(struct KartAudioChannel *self, unsigned char flag);
 void KartAudioChannel_Update(struct KartAudioChannel *self);
 void KartAudioChannel_PlaySE(struct KartAudioChannel *self, unsigned int mask);

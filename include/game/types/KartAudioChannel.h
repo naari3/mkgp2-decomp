@@ -33,7 +33,7 @@ struct KartAudioChannel {
     /* 0x030 */ int skidState;  /* also: jumpKind */
     /* 0x034 */ int surfaceSE;
 #ifdef __cplusplus
-    /* KartAudioChannel_Init / KartAudioChannel_Dtor. */
+    /* player: the player's own kart (enabled and muted); enabled: with voices */
     KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx);
     ~KartAudioChannel();
 #endif

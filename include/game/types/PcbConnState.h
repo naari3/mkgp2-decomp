@@ -16,7 +16,7 @@ enum PcbConnState {
     PCBCONN_CONNECT_WAIT = 8, /* "C->WAIT": listener closes, then WAIT */
     PCBCONN_WAIT = 9,         /* countdown before the next OPEN */
     PCBCONN_OVER = 10,        /* gave up after 16 closes */
-    PCBCONN_DISABLED = 11     /* PcbConn_MarkDisabled */
+    PCBCONN_DISABLED = 11     /* the constructor */
 };
 
 #endif

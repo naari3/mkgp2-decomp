@@ -13,8 +13,8 @@ struct clCardPrinterChecker : clInterface {
     int StepStart() {
         PrintObject *self=this;
         Sci2Card *card = Sci2Card_Singleton_Get();
-        if (!Sci2Card_IsIdleOrExhausted(card)) return CHECK_BUSY;
-        if (Sci2Card_IsReplyOk(card)==1) {
+        if (!card->IsIdleOrExhausted()) return CHECK_BUSY;
+        if (card->IsReplyOk()==1) {
             DebugPrintf(g_printerFontTransferMsg);
             self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepWaitFontTransfer);
             self->started=OSGetTick();
@@ -149,7 +149,7 @@ inline void nsWakeup::clCardPrinterChecker::Init() {
         Sci2Card *card=Sci2Card_Singleton_Get();
         DebugPrintf("init card printer\n"); DebugPrintf("get status\n");
         self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::StepStart);
-        Sci2Card_SendCmdRetry(card,0);
+        card->SendCmdRetry(0);
     }
 }
 inline int nsWakeup::clCardPrinterChecker::Tick() {
