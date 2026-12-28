@@ -33,7 +33,7 @@ unsigned char card_eject_state_machine(void);
 void card_clear_insert_waiting(void);
 unsigned char card_cancel_state_machine(void);
 unsigned char card_read_tick(void);
-int card_rw_get_substate(void);          /* a CardCmdSubStep */
+int CardCmd_GetSubStep(void);          /* a CardCmdSubStep */
 unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
 unsigned char card_rw_state_machine_short(void);
@@ -52,7 +52,7 @@ unsigned char Sci2Card_WaitDispenseComplete(void);
 unsigned char Sci2Card_BeginDispense(void);
 unsigned char CardSession_PollFsmStatus(void);
 unsigned char card_rw_rewrite_from_backup(void);
-int CardRW_GetSubState(void);            /* a CardRwSubState */
+int CardRW_GetEjectState(void);            /* a CardRwSubState */
 unsigned char card_save_trigger(unsigned char rewrite);
 unsigned char CardPrintJob_TickFontTransfer(void);
 unsigned char CardPrintJob_KickFontTransfer(void);

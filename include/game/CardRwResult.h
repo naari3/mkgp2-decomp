@@ -49,7 +49,7 @@ enum CardErrAction {
     CARDACT_RETRY = 9             /* the command was sent again */
 };
 
-/* g_cardCmdSubStep (card_rw_get_substate): where a card command is. The
+/* g_cardCmdSubStep (CardCmd_GetSubStep): where a card command is. The
  * card screens show "Saving game data." for WRITE and PRINT and "Take
  * card." for the eject steps. */
 enum CardCmdSubStep {
@@ -61,7 +61,7 @@ enum CardCmdSubStep {
     CARDCMD_DONE = 5
 };
 
-/* g_cardRwSubState (CardRW_GetSubState): the card coming out after a
+/* g_cardRwSubState (CardRW_GetEjectState): the card coming out after a
  * write. The screens show "Your old card will be ejected." while EJECTING. */
 enum CardRwSubState {
     CARDRWSUB_IDLE = 0,

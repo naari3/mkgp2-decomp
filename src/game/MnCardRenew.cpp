@@ -273,23 +273,23 @@ void clMnCardRenew::Create() {
                 this->state = STATE_DONE;
                 break;
             }
-        } else if (card_rw_get_substate() == CARDCMD_EJECT_START && this->mode == 1) {
+        } else if (CardCmd_GetSubStep() == CARDCMD_EJECT_START && this->mode == 1) {
             if (this->text->IsClosed() == 1) {
                 this->text->SetLayout(FLOWMSG_TAKE_OLD_CARD);
             }
-        } else if (card_rw_get_substate() == CARDCMD_EJECT) {
+        } else if (CardCmd_GetSubStep() == CARDCMD_EJECT) {
             if (this->text->layout != FLOWMSG_TAKE_CARD) {
                 this->text->Close();
                 this->text->SetLayout(FLOWMSG_TAKE_CARD);
             }
         } else if (g_cardRenewWriteStep == 0) {
-            if (CardRW_GetSubState() == CARDRWSUB_EJECTING) {
+            if (CardRW_GetEjectState() == CARDRWSUB_EJECTING) {
                 this->text->Close();
                 this->text->SetLayout(FLOWMSG_TAKE_CARD);
                 g_cardRenewWriteStep = 1;
             }
         } else if (g_cardRenewWriteStep == 1) {
-            if (CardRW_GetSubState() == CARDRWSUB_EJECTED) {
+            if (CardRW_GetEjectState() == CARDRWSUB_EJECTED) {
                 this->text->Close();
                 g_cardRenewWriteStep = 2;
             }
