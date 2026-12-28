@@ -4,21 +4,6 @@
 /* Animation records consumed by the traversal routines. */
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"
-typedef struct SpriteAnimFrame {
-    unsigned char flags;
-    signed char layer;
-    signed char count;
-    unsigned char reserved3;
-    short resource;
-    short reserved6;
-    struct SpriteAnimFrame *child;
-    float time;
-    float x, y, scaleX, scaleY, rotation;
-    float red, green, blue, alpha;
-    short redOffset, greenOffset, blueOffset, alphaOffset;
-    float matrix[6];
-} SpriteAnimFrame;
-
 #include "game/types/SpriteAnimSample.h"
 
 extern double cos(double);
