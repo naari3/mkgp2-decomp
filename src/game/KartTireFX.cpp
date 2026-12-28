@@ -38,64 +38,7 @@ float g_kartTireScaleByCharacter[CHARA_COUNT] = {
 };
 }
 
-static inline bool HSD_JObjMtxIsDirty(HSD_JObj *jobj) {
-    bool result;
-    if (!jobj) {
-        __assert("jobj.h", 0x25d, "jobj");
-    }
-    result = false;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = true;
-    }
-    return result;
-}
-
-static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
-    if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
-
-static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj) {
-    if (!jobj || !HSD_JObjMtxIsDirty(jobj)) {
-        return;
-    }
-    HSD_JObjSetupMatrixSub(jobj);
-}
-
-static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
-    if (!jobj) {
-        __assert("jobj.h", 0x2a4, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2a5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.x = x;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        HSD_JObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec *scale) {
-    if (!jobj) {
-        __assert("jobj.h", 0x316, "jobj");
-    }
-    if (!scale) {
-        __assert("jobj.h", 0x317, "scale");
-    }
-    jobj->scale = *scale;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        HSD_JObjSetMtxDirty(jobj);
-    }
-}
-
-static inline float *HSD_JObjGetMtxPtr(HSD_JObj *jobj) {
-    if (!jobj) {
-        __assert("jobj.h", 0x47c, "jobj");
-    }
-    HSD_JObjSetupMatrix(jobj);
-    return jobj->mtx[0];
-}
+#include "game/JObjInline.h"
 
 static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, Mtx mtx) {
     if (!jobj) {
@@ -111,10 +54,6 @@ static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, Mtx mtx) {
     HSD_JObjCopyMtx(jobj, mtx);
     jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
     HSD_JObjSetMtxDirty(jobj);
-}
-
-static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx) {
-    HSD_JObjSetUserMtx(jobj, (float(*)[4])mtx);
 }
 
 KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
@@ -158,16 +97,16 @@ int KartTireFX::ApplyAndRender() {
         return 0;
     }
     if (this->tiresetFL) {
-        HSD_JObjSetUserMtxP(this->tiresetFL, HSD_JObjGetMtxPtr(this->src[0]));
+        HSD_JObjSetUserMtx(this->tiresetFL, HSD_JObjGetMtxPtr(this->src[0]));
     }
     if (this->tiresetFR) {
-        HSD_JObjSetUserMtxP(this->tiresetFR, HSD_JObjGetMtxPtr(this->src[1]));
+        HSD_JObjSetUserMtx(this->tiresetFR, HSD_JObjGetMtxPtr(this->src[1]));
     }
     if (this->tiresetRL) {
-        HSD_JObjSetUserMtxP(this->tiresetRL, HSD_JObjGetMtxPtr(this->src[2]));
+        HSD_JObjSetUserMtx(this->tiresetRL, HSD_JObjGetMtxPtr(this->src[2]));
     }
     if (this->tiresetRR) {
-        HSD_JObjSetUserMtxP(this->tiresetRR, HSD_JObjGetMtxPtr(this->src[3]));
+        HSD_JObjSetUserMtx(this->tiresetRR, HSD_JObjGetMtxPtr(this->src[3]));
     }
 
     if (this->rotFL) {

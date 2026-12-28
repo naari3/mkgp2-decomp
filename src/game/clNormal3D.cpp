@@ -210,19 +210,7 @@ void clNormal3D::SetRotationQuat(float x, float y, float z)
         quat.x = x;
         quat.y = y;
         quat.z = z;
-        if (jobj == 0) {
-            __assert("jobj.h", 0x290, "jobj");
-        }
-        jobj->rotate.x = quat.x;
-        jobj->rotate.y = quat.y;
-        jobj->rotate.z = quat.z;
-        jobj->rotate.w = quat.w;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotation(jobj, &quat);
     }
 }
 
@@ -231,19 +219,7 @@ void clNormal3D::SetJObjRotationZ(float rotation)
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x2CC, "jobj");
-        }
-        if (jobj->flags & JOBJ_USE_QUATERNION) {
-            __assert("jobj.h", 0x2CD, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-        }
-        jobj->rotate.z = rotation;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotationZ(jobj, rotation);
     }
 }
 
@@ -252,19 +228,7 @@ void clNormal3D::SetJObjRotationY(float rotation)
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x2B8, "jobj");
-        }
-        if (jobj->flags & JOBJ_USE_QUATERNION) {
-            __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-        }
-        jobj->rotate.y = rotation;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotationY(jobj, rotation);
     }
 }
 
@@ -273,19 +237,7 @@ void clNormal3D::SetJObjRotationX(float rotation)
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x2A4, "jobj");
-        }
-        if (jobj->flags & JOBJ_USE_QUATERNION) {
-            __assert("jobj.h", 0x2A5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-        }
-        jobj->rotate.x = rotation;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetRotationX(jobj, rotation);
     }
 }
 
@@ -295,18 +247,11 @@ void clNormal3D::SetJObjScaleXYZ(float scale_x, float scale_y,
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x316, "jobj");
-        }
-        jobj->scale.x = scale_x;
-        jobj->scale.y = scale_y;
-        jobj->scale.z = scale_z;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        Vec scale;
+        scale.x = scale_x;
+        scale.y = scale_y;
+        scale.z = scale_z;
+        HSD_JObjSetScale(jobj, &scale);
     }
 }
 
@@ -314,21 +259,7 @@ void clNormal3D::SetJObjScaleVec(float *scale) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x316, "jobj");
-        }
-        if (scale == 0) {
-            __assert("jobj.h", 0x317, "scale");
-        }
-        jobj->scale.x = scale[0];
-        jobj->scale.y = scale[1];
-        jobj->scale.z = scale[2];
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetScale(jobj, (const Vec *)scale);
     }
 }
 
@@ -336,16 +267,7 @@ void clNormal3D::SetJObjPositionZ(float value) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3D4, "jobj");
-        }
-        jobj->translate.z = value;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetTranslateZ(jobj, value);
     }
 }
 
@@ -353,16 +275,7 @@ void clNormal3D::SetJObjPositionY(float position) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3C6, "jobj");
-        }
-        jobj->translate.y = position;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetTranslateY(jobj, position);
     }
 }
 
@@ -370,16 +283,7 @@ void clNormal3D::SetJObjPositionX(float position) {
     HSD_JObj *jobj = this->root;
 
     if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x3B8, "jobj");
-        }
-        jobj->translate.x = position;
-        if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-            if (jobj == 0) {
-                __assert("jobj.h", 0x25D, "jobj");
-            }
-            JObj_SetMtxDirtyUnchecked(jobj);
-        }
+        HSD_JObjSetTranslateX(jobj, position);
     }
 }
 

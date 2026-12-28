@@ -20,13 +20,8 @@ extern void ShadowTree_Free(HSD_JObj *j, unsigned char keep);
 extern void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root);
 extern void __assert(char *, int, char *);
 static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & 0x4020) result = 0; else result = 1; return result; }
+#include "game/JObjInline.h"
 static inline void ShadowSetupMatrix(HSD_JObj *j) {
-    if (j) {
-        unsigned char dirty;
-        if (!j) __assert("jobj.h", 0x25d, "jobj");
-        dirty = 0;
-        if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty = 1;
-        if (dirty) HSD_JObjSetupMatrixSub(j);
-    }
+    if (j && HSD_JObjMtxIsDirty(j)) HSD_JObjSetupMatrixSub(j);
 }
 #endif
