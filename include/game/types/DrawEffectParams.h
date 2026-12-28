@@ -137,7 +137,7 @@ struct DrawEffectParams_driftRing {
     float fadeStep;  /* taken off the alpha each frame */
     float spin;      /* added to rot.z each frame (+-0.02) */
     float squash;    /* |cos(spin)|; damps the velocity per axis */
-};  /* KartFx_DispatchGroupD_RingBurst, KartFx_LandSmokeTick */
+};  /* KartFx_DispatchLanding, KartFx_LandSmokeTick */
 struct DrawEffectParams_swell {
     float base;
     float grow;  /* scale = base * grow; adds rate each frame */

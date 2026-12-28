@@ -524,7 +524,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     return pitch;
 }
 
-/* KartFx_DispatchGroupB_AuxStarBurst: the flame tip, grain and bazooka blast
+/* KartFx_DispatchBoost: the flame tip, grain and bazooka blast
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
 void KartFx_TipFireTick(DrawEffect *);
@@ -617,11 +617,11 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload, ItemEffec
 void KartFx_WaterRingTick(DrawEffect *self);
 void KartFx_WaterTipTick(DrawEffect *self);
 void KartFx_LandSmokeTick(DrawEffect *self);
-void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_BazookaBlastTick(DrawEffect *self);
 void KartFx_TubuTick(DrawEffect *self);
 void KartFx_TipFireTick(DrawEffect *self);
-void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchBoost(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -641,7 +641,11 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
     RenderIfUnmasked(self);
 }
 
-void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+/* During a speed boost (warpTransit, set by KartEffectFadeTransit::Apply
+ * through KartVisual::SetWarpTransit): two flame tips at the hands; on the
+ * frame it starts also grains (ef_ch_a_02_tubu.dat) on both sides and the two
+ * bazooka blasts, those two not for a remote kart in versus mode. */
+void KartFx_DispatchBoost(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     int edge = 0;
     if (payload->previousWarpTransit == 0 && payload->warpTransit != 0) edge = 1;
     payload->previousWarpTransit = payload->warpTransit;
@@ -958,12 +962,14 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
     }
 }
 
-/* KartFx_DispatchGroupD_RingBurst: the kart effect controller (KartFxState)
- * bursts a ring of smoke puffs, or water drops and a water ring. Local declaration order preserves the target stack layout. Native EH is
- * compiler-generated; no resource is owned here.
- */
+/* KartFx_DispatchLanding: the kart effect controller (KartFxState) on a
+ * landing. pendingTireStrength comes from KartVisual::ResumeTireEffect (car.cpp
+ * passes 2.3 x air time after a hop); at half of it 0.1 or more both wheels on
+ * the same terrain give a ring of smoke puffs (road, sand, mud) or water drops
+ * and a water ring (water). Local declaration order preserves the target stack
+ * layout. */
 
-void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     Vec position;
     float base[4][4];
     signed char kind;
@@ -976,7 +982,7 @@ void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, It
     Mtx_TransposeToMtx44(base, payload->kart->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&position, base);
     switch (kind) {
-    case 1: case 2: case 3:
+    case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
         if (enabled) {
             float angles[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
             angles[0] = BuildOrientationFromYaw(1.2217302f);
@@ -1012,7 +1018,7 @@ void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, It
             }
         }
         break;
-    case 4:
+    case TERRAIN_WATER_SPLASH:
         if (enabled) {
             float angle = 0.0f;
             { int i; for (i = 0; i < 24; ++i) {
@@ -1057,13 +1063,13 @@ void KartFx_LandSmokeTick(DrawEffect *self)
 
         self->slot.BindResourceEx(0x1C, 0); /* land_smoke.dat */
         switch (self->variant) {
-        case 1:
+        case TERRAIN_ROAD:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
             break;
-        case 2:
+        case TERRAIN_SAND:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 0.9f);
             break;
-        case 3:
+        case TERRAIN_MUD:
             Vec3_Set(&self->slot.color, 0.7f, 0.6f, 0.3f);
             break;
         }
@@ -5034,9 +5040,9 @@ void KartFx_MasterTick(DrawEffect *self)
             fx->sparkAccum = 0.0f;
         }
         KartFx_DispatchGroupA(self, fx, bus, enabled);
-        KartFx_DispatchGroupB_AuxStarBurst(self, fx, bus, enabled);
+        KartFx_DispatchBoost(self, fx, bus, enabled);
         KartFx_DispatchByStateBits(self, fx, bus, enabled);
-        KartFx_DispatchGroupD_RingBurst(self, fx, bus, enabled);
+        KartFx_DispatchLanding(self, fx, bus, enabled);
         KartFx_DispatchByTerrain(self, fx, bus, enabled);
         break;
     }
