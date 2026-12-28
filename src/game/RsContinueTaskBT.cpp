@@ -7,6 +7,7 @@
  * host PCB through a clCSPartsContPlayerBT.
  */
 #include "game/ItemDisplay.h"
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
@@ -312,7 +313,7 @@ void clRsContinueTaskBT::Update() {
         Select();
         break;
     case STATE_WAIT_OTHERS:
-        if (GetInputManager()->GetPlayer(0)->GetPressed(0x2000)) {
+        if (GetInputManager()->GetPlayer(0)->GetPressed(INPUT_ITEM)) {
             PCBComm_SetEntryPressed();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);

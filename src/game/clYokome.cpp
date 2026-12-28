@@ -12,6 +12,7 @@
  */
 
 #include "game/FlowScene.h"
+#include "game/InputButtons.h"
 
 extern "C" {
 #include "game/types/mem_fns.h"
@@ -120,7 +121,7 @@ int clYokome::Update() {
     if (task == 0) {
         if (in->IsPressed(1) == 1) {
             task = CreateJob(g_yokomeJobs[sel].type);
-        } else if (in->IsPressed(0x400) == 1) {
+        } else if (in->IsPressed(INPUT_CANCEL) == 1) {
             return -4;
         } else if (in->IsPressed(0x80) == 1) {
             sel = (sel + 1) % 14;

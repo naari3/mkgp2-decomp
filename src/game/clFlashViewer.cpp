@@ -38,13 +38,13 @@ int clFlashViewer::Update() {
     unsigned char changed = 0;
     clInputInterface *in = GetInputManager()->GetPlayer(0);
     if (in->GetAccelerator() > 0.6f) {
-        if (in->IsPressed(0x2000)) {
+        if (in->IsPressed(INPUT_ITEM)) {
             if ((animation += 10) >= FLASH_ANIMATION_COUNT) {
                 animation -= FLASH_ANIMATION_COUNT;
             }
             changed = 1;
         }
-        if (in->IsPressed(0x400)) {
+        if (in->IsPressed(INPUT_CANCEL)) {
             if ((animation -= 10) < 0) {
                 animation += FLASH_ANIMATION_COUNT;
             }
@@ -66,13 +66,13 @@ int clFlashViewer::Update() {
             }
         }
     } else {
-        if (in->IsPressed(0x2000)) {
+        if (in->IsPressed(INPUT_ITEM)) {
             if ((++animation) >= FLASH_ANIMATION_COUNT) {
                 animation = 0;
             }
             changed = 1;
         }
-        if (in->IsPressed(0x400)) {
+        if (in->IsPressed(INPUT_CANCEL)) {
             if ((--animation) < 0) {
                 animation = FLASH_ANIMATION_COUNT - 1;
             }

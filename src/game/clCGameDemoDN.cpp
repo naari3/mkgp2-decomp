@@ -7,6 +7,7 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/InputButtons.h"
 #include "game/types/KartDriver.h"
 #include "game/types/InputManager.h"
 #include "game/clNormal3D.h"
@@ -131,7 +132,7 @@ int clCGameDemoDN::Update() {
     for (clMapEffectParts **o = objs.begin(); o != objs.end(); o++) {
         (*o)->Update();
     }
-    return GetInputManager()->GetPlayer(0)->IsPressed(0x400) ? 0xF : -2;
+    return GetInputManager()->GetPlayer(0)->IsPressed(INPUT_CANCEL) ? 0xF : -2;
 }
 
 void clCGameDemoDN::Draw() {

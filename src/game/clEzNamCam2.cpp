@@ -5,6 +5,7 @@
  * template and inline members land in their headers' .text sections.
  * docs/notes/rtti_classes.md, "clEzNamCam2 family". */
 #include "game/NamCamFlow_private.h"
+#include "game/InputButtons.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
@@ -350,7 +351,7 @@ void clEzNamCam2::TickCountdown() {
     voiceTime += timer;
     UiSE_TimeVoice(voiceTime);
     bool finish = false;
-    if (capture.p->ready && timer <= g_namCamSkipTime && input->IsPressed(0x2000))
+    if (capture.p->ready && timer <= g_namCamSkipTime && input->IsPressed(INPUT_ITEM))
         finish = true;
     if (timer <= 0) finish = true;
     if (finish) {
@@ -458,7 +459,7 @@ void clEzNamCam2::Update() {
         sync = clButtonLamp::GetInstance();
         sync->mode[0] = 0;
         if (timer > 0) --timer;
-        if (input->IsPressed(0x2500) || timer <= 0) {
+        if (input->IsPressed(INPUT_ITEM | INPUT_CANCEL | INPUT_ACCEL) || timer <= 0) {
             SetSyncTarget(FLOW_NAMCAM + 1); /* the photo step's second wait */
             state = clEzNamCam2::STATE_SYNC;
         }

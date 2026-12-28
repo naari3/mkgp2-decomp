@@ -58,13 +58,13 @@ clSpriteViewer::~clSpriteViewer() { delete sprite; }
 int clSpriteViewer::Update() {
     clInputInterface *in = GetInputManager()->GetPlayer(0);
     if (in->GetAccelerator() > 0.6f) {
-        if (in->IsPressed(0x2000)) {
+        if (in->IsPressed(INPUT_ITEM)) {
             if ((resource += 50) >= SPRITE_VIEWER_RESOURCE_COUNT) {
                 resource -= SPRITE_VIEWER_RESOURCE_COUNT;
             }
             Reload();
         }
-        if (in->IsPressed(0x400)) {
+        if (in->IsPressed(INPUT_CANCEL)) {
             if ((resource -= 50) < 0) {
                 resource += SPRITE_VIEWER_RESOURCE_COUNT;
             }
@@ -86,13 +86,13 @@ int clSpriteViewer::Update() {
             }
         }
     } else {
-        if (in->IsPressed(0x2000)) {
+        if (in->IsPressed(INPUT_ITEM)) {
             if ((++resource) >= SPRITE_VIEWER_RESOURCE_COUNT) {
                 resource -= SPRITE_VIEWER_RESOURCE_COUNT;
             }
             Reload();
         }
-        if (in->IsPressed(0x400)) {
+        if (in->IsPressed(INPUT_CANCEL)) {
             if ((--resource) < 0) {
                 resource += SPRITE_VIEWER_RESOURCE_COUNT;
             }

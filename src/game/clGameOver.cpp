@@ -4,6 +4,7 @@
  * fade is a full-screen black sprite that fades in over 30 frames.
  */
 #include "game/sprite/Sprite.h"
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/singleton.h"
 #include "game/types/clButtonLamp.h"
@@ -88,7 +89,7 @@ void clGameOver::Update() {
     unsigned char pressed;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
     pressed = 1;
-    if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= 0.5f)) {
+    if (!input->GetPressed(INPUT_ITEM) && !(input->GetAccelerator() >= 0.5f)) {
         pressed = 0;
     }
     switch (state) {

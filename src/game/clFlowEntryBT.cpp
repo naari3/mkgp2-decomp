@@ -1,11 +1,12 @@
 /*
  * 0x8020DAA0..0x8020E2D8: battle entry flow. Shows how many cabinets have
- * joined and waits for the linked cabinets to sync; button 0x400 opens a
+ * joined and waits for the linked cabinets to sync; INPUT_CANCEL opens a
  * dialog that leaves for a solo Grand Prix instead. While it waits it also
  * has the card reader take in a card when the service settings allow it.
  */
 
 #include "game/ChoicePanelClass.h"
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
@@ -164,7 +165,7 @@ int clFlowEntryBT::Update() {
                         }
                     }
                 }
-            } else if (sync > 3.0f && in->GetPressed(0x400)) {
+            } else if (sync > 3.0f && in->GetPressed(INPUT_CANCEL)) {
                 SetRumbleMode(1, RUMBLE_FLASH, 1);
                 active = 1;
                 finished = 0;
@@ -180,7 +181,7 @@ int clFlowEntryBT::Update() {
             return st;
         }
     }
-    if (sync > 0.0f && in->GetPressed(0x2000)) {
+    if (sync > 0.0f && in->GetPressed(INPUT_ITEM)) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         PCBComm_SetEntryPressed();
     }

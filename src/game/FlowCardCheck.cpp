@@ -3,6 +3,7 @@
  * clFlowCCItem and clFlowCCCharaItem (items). */
 #include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
+#include "game/InputButtons.h"
 #include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
 #include "game/types/ResCtrl.h"

@@ -1,6 +1,7 @@
 /* Attract-mode join screen: counts the linked cabinets and waits for a coin
  * or the start button to choose solo play or the battle entry. */
 #include "game/GameIds.h"
+#include "game/InputButtons.h"
 extern "C" {
 int g_figurePeerAnimIds[5] = {RES_VS_WAIT_DIGIT_0, RES_VS_WAIT_DIGIT_0 + 1, RES_VS_WAIT_DIGIT_0 + 2,
                              RES_VS_WAIT_DIGIT_0 + 3, RES_VS_WAIT_DIGIT_4};
@@ -143,7 +144,7 @@ int clFlowFigure::PollJoin() {
         return next;
     }
     InputPlayer *player = GetInputManager()->GetPlayer(0);
-    if (player->IsHeld(0x400)) {
+    if (player->IsHeld(INPUT_CANCEL)) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     unsigned char pressed = 0;
@@ -170,7 +171,7 @@ int clFlowFigure::PollJoin() {
         }
         if (confirmed) {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
-            if (timeLeft <= 0.5f || player->GetHeld(0x400) != 0) {
+            if (timeLeft <= 0.5f || player->GetHeld(INPUT_CANCEL) != 0) {
                 g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
                 next = FLOW_CARD;
