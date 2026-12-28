@@ -73,36 +73,6 @@ extern "C" {
 
 }
 #include "game/types/Matrix44.h"
-struct KCMatrix : Matrix44 {
-    KCMatrix() { Identity(); }
-    void setTranslation(const Vec3c &position) {
-        float z=position.z, y=position.y, x=position.x;
-        m[3][0]=x; m[3][1]=y; m[3][2]=z;
-    }
-    // Use a cursor reference when the caller advances its retained first row.
-    template<class Cursor>
-    KCMatrix &multiply(const KCMatrix &b, Cursor row) {
-        float out[16];
-        const float *column;
-        float *output=out;
-        const float *right=&b.m[0][0];
-        int n=0;
-        for (int i=0; i<4; ++i) {
-            column=right;
-            for(int j=0;j<4;++j,++column) {
-                float v=row[0]*column[0];
-                v+=row[1]*column[4];
-                v+=row[2]*column[8];
-                v+=row[3]*column[12];
-                output[n+j]=v;
-            }
-            row+=4;
-            n+=4;
-        }
-        for(int i=0;i<16;++i) (&m[0][0])[i]=out[i];
-        return *this;
-    }
-};
 extern "C" {
 #include "game/WarpDashMgr.h"
 #include "game/clEnemyRunInterface.h"
@@ -230,23 +200,22 @@ static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 }
 
-static inline void TransformOffset(const KCMatrix *matrix, Vec *offset) {
+static inline void TransformOffset(const Matrix44 *matrix, Vec *offset) {
     float mtx[3][4];
     Mtx4x4_TransposeTo4x3(matrix, mtx);
     PSMTXMultVec(mtx, offset, offset);
 }
 /* The point (x, y, z) times the row-vector matrix, written out through a
  * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
-static inline void TransformPoint(const KCMatrix &mat, float x, float y, float z, Vec &out) {
+static inline void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
     float *dst = &out.x;
     *dst++ = mat.m[3][0] + (z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]));
     *dst++ = mat.m[3][1] + (z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]));
     *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat);
+static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
-static inline ItemEffectBus *GetItemBus(const KartDriver *driver) { return driver->itemBus; }
 void clEnemyThink::Update() {
     if (!this->path) {
         return;
@@ -304,20 +273,19 @@ void clEnemyThink::Update() {
     if (this->drive->ShouldSpin()) {
         this->run->StartSpin();
     }
-    ItemEffectBus *bus = GetItemBus(this->driver.p);
+    ItemEffectBus *bus = this->driver->GetItemBus();
     bus->SnapshotAndFullReset();
     this->Collide(this->run->GetCollidedKart());
-    KCMatrix mat;
+    Matrix44 mat;
+    mat.Identity();
     mat *= *this->posture->GetRotMatrix();
     mat *= *this->drive->GetMatrix();
     mat *= *this->run->GetOrientMatrixPtr();
     this->position = *this->run->GetPositionPtr();
     mat.SetTranslation(this->position.x, this->position.y, this->position.z);
     mat *= *this->posture->GetTransMatrix();
-    KCMatrix scaled;
-    for (int i = 0; i < 3; ++i) {
-        scaled.m[i][i] = 1.2f;
-    }
+    Matrix44 scaled;
+    scaled.SetScale(1.2f);
     scaled *= mat;
     mat = scaled;
     Vec rotation, bounds, center, velocity;
@@ -803,7 +771,7 @@ void clEnemyThink::UpdateItemEffects() {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat) {
+static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) {
     Vec left, right, normal;
     unsigned int color;
     float ground;
