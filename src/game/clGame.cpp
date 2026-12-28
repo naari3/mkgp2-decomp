@@ -5913,8 +5913,8 @@ int g_syncCupId = -1;
 char clGame_data_8040E1D4[24] = "ERROR! No stage number.";
 char clGame_data_8040E1EC[24] = "ERROR! No stage type.";
 /* Item triples (the three items of a kart slot or a round, as in
- * RaceKartSlot::items and g_roundItemChoices). */
-int clGame_data_8040E204[49][3] = {
+ * RaceKartSlot::items and g_roundItemChoices). Nothing reads the table. */
+int g_itemTripleTable[49][3] = {
     { ITEM_TERESA, ITEM_HARISENBON, ITEM_TARAI },
     { ITEM_TERESA, ITEM_KAKUKAKU_TIYA, ITEM_TARAI },
     { ITEM_HARISENBON, ITEM_DEKATIBI_TIYA, ITEM_AMA_GUMO },
