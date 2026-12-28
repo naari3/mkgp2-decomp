@@ -67,6 +67,9 @@ clRsContinue::~clRsContinue() {
     ReleaseResource(RES_SEL3_GLOW);
 }
 
+/* Runs the child scene of the current route; when it is done, Finish picks
+ * the next route, and the last fades the screen out. A full-screen fade is
+ * drawn over everything. */
 void clRsContinue::Update() {
     list->Update();
     if (!child) {
@@ -113,6 +116,7 @@ extern "C" clSceneInterface *clRsContinueGP_Create() { return new clRsContinueGP
 
 void clRsContinueGP::Destroy() { delete this; }
 
+/* The scene of each route: the next race, the continue choice, or the card save. */
 void clRsContinueGP::Start(int route) {
     if (!child) {
         switch (route) {
@@ -133,6 +137,9 @@ void clRsContinueGP::Start(int route) {
     }
 }
 
+/* After the next race or the card: fade out. After the continue choice: fade
+ * out when the player continued, else go to the card save if the card reader
+ * is fitted and on. */
 void clRsContinueGP::Finish(int route) {
     if (child) {
         switch (route) {
@@ -246,6 +253,8 @@ void clRsContinueBT::Start(int route) {
     }
 }
 
+/* Like GP, but a player who continues without being a guest of the link goes
+ * through the change to a single game first. */
 void clRsContinueBT::Finish(int route) {
     if (child) {
         switch (route) {
