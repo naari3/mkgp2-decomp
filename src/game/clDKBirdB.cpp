@@ -80,6 +80,11 @@ clDKBirdB::~clDKBirdB() {
     DebugPrintf(" DeleteMapEffect : clDKBirdB\n");
 }
 
+/* Only the first local player's kart counts: the inner loop reuses i and
+ * the function returns after it. A waiting bird takes off when that kart
+ * is within 1000 units of the middle point of its path and flies the sine
+ * arc start - middle - end in 180 frames, facing along its motion; a
+ * landed bird waits again once the kart is farther away than that. */
 void clDKBirdB::Update() {
     int i;
     KartDriver *kart;
