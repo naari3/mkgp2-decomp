@@ -11744,6 +11744,11 @@ has to find and fix it. Check the units you touched before you push:
     python3 -I tools/host_check.py src/game/Foo.cpp --show   # clang's messages with line numbers
     python3 -I tools/host_check.py --all        # every unit, about 10 s
 
+Give it only .c / .cpp units as arguments: a header named on the command line
+is compiled on its own and reports errors ("NEW include/...h: 101 errors")
+that no build has. For changed headers run it without arguments; it then
+checks the units that include them (12-28).
+
 It needs a mkgp2-pc checkout for the port's flags and compatibility headers
 (`$MKGP2PC`, `../mkgp2-pc`, or a shallow clone it makes in build/mkgp2-pc).
 It exits 1 only for a unit that is not in tools/host_check_baseline.txt or
