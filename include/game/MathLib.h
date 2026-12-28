@@ -52,7 +52,7 @@ float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 float Vec3_HorizontalMagnitude(const Vec *v);
 float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 void Vec3_Lerp(Vec *dst, Vec first, Vec second, float t);
-float Vec3_Magnitude_Wrapper(const Vec *v);
+float Vec3_Magnitude(const Vec *v);
 float Vec3_PitchTo(const Vec *from, const Vec *to);
 void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);

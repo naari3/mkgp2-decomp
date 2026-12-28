@@ -79,7 +79,7 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
                 Vec delta;
                 float magnitude, limit, scale, alpha;
                 Vec3_Subtract_DestFirst(&delta, &group->children[i]->pos, &effect->pos);
-                magnitude = Vec3_Magnitude_Wrapper(&delta);
+                magnitude = Vec3_Magnitude(&delta);
                 limit = 10.0f * ((1.0f + ordinal) * (effect->scale * group->ramp.t));
                 if (limit < magnitude) {
                     Vec3_Scale(1.0f / limit, &delta, &delta);

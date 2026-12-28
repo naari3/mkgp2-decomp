@@ -156,7 +156,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
         }
 
         Vec3_Subtract_DestFirst(&diff, &sub->items[i]->position, &tgt);
-        dist = Vec3_Magnitude_Wrapper(&diff);
+        dist = Vec3_Magnitude(&diff);
         if (25.0f < dist) {
             Vec3_Copy(&save, &sub->items[i]->position);
 

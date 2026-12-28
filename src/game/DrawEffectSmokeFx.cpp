@@ -68,7 +68,7 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
         if (i == 3) {
             float magnitude;
             Vec3_Subtract_DestFirst(delta, globalPosition, &self->pos);
-            magnitude = Vec3_Magnitude_Wrapper(delta);
+            magnitude = Vec3_Magnitude(delta);
             if (magnitude) {
                 Vec3_Scale(1.0f / magnitude, delta, delta);
                 Vec3_Add_DestFirst(&group->children[i]->pos, &self->pos, delta);
@@ -483,7 +483,7 @@ void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alph
         Vec3_Add_DestFirst(&anchor, &pos, &p->work.offset);
         Vec3_Subtract_DestFirst(&d, &p->pos, &anchor);
         {
-            float mag = Vec3_Magnitude_Wrapper(&d);
+            float mag = Vec3_Magnitude(&d);
             if (p->work.puff.reach < mag) {
                 Vec3_Scale(1.0f / mag * p->work.puff.reach, &d, &d);
                 Vec3_Add_DestFirst(&p->pos, &anchor, &d);
@@ -768,7 +768,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float sca
     if (self != 0) {
         d = &self->work;
         Vec3_Subtract_DestFirst(&diff, &self->pos, &pos);
-        len = Vec3_Magnitude_Wrapper(&diff);
+        len = Vec3_Magnitude(&diff);
         if (0.1f < len) {
             Vec3_Scale(0.1f * (1.0f / len), &diff, &diff);
             Vec3_Add_DestFirst(&self->pos, &pos, &diff);
@@ -809,7 +809,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float sca
                 {
                     ChildOffsets offs = { { -1.0f, -1.0f, -1.0f } };
                     Vec3_Subtract_DestFirst(&dir, &self->pos, &g_drawEffectCamera.eye);
-                    len = Vec3_Magnitude_Wrapper(&dir);
+                    len = Vec3_Magnitude(&dir);
                     len = 1.0f / len;
                     Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, k), &dir, &dir);
                     Vec3_Add_DestFirst(&CH->pos, &self->pos, &dir);

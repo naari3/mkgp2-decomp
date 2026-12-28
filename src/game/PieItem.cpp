@@ -146,7 +146,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
         Mtx44_TransformVec3(&context->anchor, inverse.m, item->position);
         if (context->anchor.y < 0.0f)
             context->anchor.y = 0.0f;
-        float reciprocal = 1.0f / Vec3_Magnitude_Wrapper(&context->anchor);
+        float reciprocal = 1.0f / Vec3_Magnitude(&context->anchor);
         Vec3_Scale(5.0f * reciprocal, &context->anchor, &context->anchor);
         Item_Stop(item);
         context->timers[0] = 30;
@@ -157,7 +157,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_RUN: break;
     }
     radius = g_gabyouReturnRadius;
-    Vec3_Scale((1.0f / Vec3_Magnitude_Wrapper(&context->anchor)) *
+    Vec3_Scale((1.0f / Vec3_Magnitude(&context->anchor)) *
         radius.value[KartCharacterParam_GetIdentityIndex(context->target)], &context->anchor, &context->anchor);
     if (context->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
@@ -413,7 +413,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 item->rotation.x=AngleStepTowards_Shortest(item->rotation.x,1.570796f+Vec3_ToPitch(&item->velocity),0.17453289f);
                 if(hitGround) {
                     SoundMgr_PlaySE_Positional(0x84,item->position,0);
-                    context->u14.groundY=Vec3_Magnitude_Wrapper(&item->velocity);
+                    context->u14.groundY=Vec3_Magnitude(&item->velocity);
                     Vec3_Set(&item->velocity,0.0f,0.0f,0.5f*context->u14.groundY);
                     Vec2_RotateY(&item->velocity,&item->velocity,item->rotation.y);
                     ++item->subStep;
@@ -447,7 +447,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 item->rotation.x=BuildOrientationFromYaw(3.141592f+Item_ProbeForwardGroundPitch(item->position,item->rotation.y,5.0f,0.0f));
                 Vec3_Scale(0.85f, &item->velocity, &item->velocity);
                 item->velocity.y=0.0f;
-                if(Vec3_Magnitude_Wrapper(&item->velocity)<0.3f) {
+                if(Vec3_Magnitude(&item->velocity)<0.3f) {
                     Item_HitOff(item);
                     Vec3_Set(&item->velocity,0.0f,0.0f,0.0f);
                     PieItem_React(item, ITEM_REACT_LANDED);

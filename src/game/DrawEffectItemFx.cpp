@@ -131,7 +131,7 @@ void DrawEffect_UVScroll_FollowItem(DrawEffect *self, Vec origin, float speed, f
 
     if (self != 0) {
         Vec3_Subtract_DestFirst(&delta, &origin, &g_drawEffectCamera.eye);
-        Vec3_Scale(speed * (2.0f * (1.0f / Vec3_Magnitude_Wrapper(&delta))), &delta, &delta);
+        Vec3_Scale(speed * (2.0f * (1.0f / Vec3_Magnitude(&delta))), &delta, &delta);
         Vec3_Add_DestFirst(&self->pos, &origin, &delta);
         self->scale = 1.5f * speed;
         self->work.fade.level += 0.02f;
@@ -1026,7 +1026,7 @@ void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
         effect->slot.alpha = 1.0f;
         if (effect->variant != 0) {
             Vec3_Subtract_DestFirst(&direction, &g_drawEffectCamera.eye, &effect->pos);
-            Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude_Wrapper(&direction)), &direction, &direction);
+            Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude(&direction)), &direction, &direction);
             Vec3_Add_DestFirst(&effect->pos, &effect->pos, &direction);
         }
         ++effect->state;

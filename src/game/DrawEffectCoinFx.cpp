@@ -128,7 +128,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec position, float scale
                             group->coinJump.childPhase[index] -= 60.0f;
                         }
                         Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                        inv = 1.0f / Vec3_Magnitude_Wrapper(&delta);
+                        inv = 1.0f / Vec3_Magnitude(&delta);
                         Vec3_Scale(scale * (5.0f * inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                         if (0.0f <= group->coinJump.childPhase[index] &&
@@ -162,7 +162,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect, Vec position, float scale
                     group->coinJump.spin -= 360.0f;
                 }
                 Vec3_Subtract_DestFirst(&delta, &g_drawEffectCamera.eye, &child->pos);
-                inv = 1.0f / Vec3_Magnitude_Wrapper(&delta);
+                inv = 1.0f / Vec3_Magnitude(&delta);
                 Vec3_Scale(scale * (6.0f * inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos, &child->pos, &delta);
                 child->rot.z = BuildOrientationFromYaw(0.017453289f * (-group->coinJump.spin));
@@ -441,7 +441,7 @@ void Effect_BindRes25_FollowItem(DrawEffect *effect, Vec position, float scale, 
         Vec3_Copy(&effect->pos, &position);
         camera = &g_drawEffectCamera.eye;
         Vec3_Subtract_DestFirst(&delta, camera, &effect->pos);
-        Vec3_Scale(0.5f * (1.0f / Vec3_Magnitude_Wrapper(&delta)), &delta, &delta);
+        Vec3_Scale(0.5f * (1.0f / Vec3_Magnitude(&delta)), &delta, &delta);
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
         effect->scale = 0.5f * scale;
         effect->slot.alpha = alpha;
@@ -633,7 +633,7 @@ void Effect_BindRes31or34_FollowItem(DrawEffect *effect, Vec position, float sca
     effect->scale = scale;
     Vec3_Copy(&effect->pos, &position);
     Vec3_Subtract_DestFirst(&offset, &g_drawEffectCamera.eye, &effect->pos);
-    reciprocal = 1.0f / Vec3_Magnitude_Wrapper(&offset);
+    reciprocal = 1.0f / Vec3_Magnitude(&offset);
     Vec3_Scale((2.0f * scale) * reciprocal, &offset, &offset);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &offset);
     effect->slot.alpha = alpha;

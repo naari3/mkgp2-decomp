@@ -69,7 +69,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.castShadow = 1;
         Item_SpawnGroundExplosionAndFX(self);
         speed = (g_ccClass == CCCLASS_50) ? 30.0f : 40.0f;
-        mag = 1.0f / Vec3_Magnitude_Wrapper(&self->velocity);
+        mag = 1.0f / Vec3_Magnitude(&self->velocity);
         Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;

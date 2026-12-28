@@ -187,7 +187,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
                     Vec2_RotateY(&n, &n, self->rotation.y);
                     Vec3_OrthoProjectThenScaleByLen(&self->velocity, self->velocity, n);
                     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-                    if (Vec3_Magnitude_Wrapper(&self->velocity) < 1.0f) {
+                    if (Vec3_Magnitude(&self->velocity) < 1.0f) {
                         Item_Stop(self);
                         self->subStep = 2;
                     }

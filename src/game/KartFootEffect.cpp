@@ -108,7 +108,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     if ((unsigned char)self->slot.resource == 0x22) {
         Vec3_Subtract_DestFirst(&delta, &self->pos, camera);
         {
-            float inv = 1.0f / Vec3_Magnitude_Wrapper(&delta);
+            float inv = 1.0f / Vec3_Magnitude(&delta);
             Vec3_Scale(0.1f * inv, &delta, &delta);
             Vec3_Add_DestFirst(&delta, &self->pos, &delta);
         }

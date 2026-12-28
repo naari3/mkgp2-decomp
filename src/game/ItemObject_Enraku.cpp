@@ -284,7 +284,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
     if (w->eff != 0) {
         JointByName_GetWorldPosition(&jp, &self->sprite, g_enrakuEffectJointName);
         Vec3_Subtract_DestFirst(&d, &jp, &self->position);
-        Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper(&d), &d, &d);
+        Vec3_Scale(1.0f / Vec3_Magnitude(&d), &d, &d);
         if (self->sprite.animated) {
             Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, self->sprite.alpha);
         } else {

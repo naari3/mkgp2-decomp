@@ -267,7 +267,7 @@ void Vec3_ScaleXZ(Vec *dst, const Vec *src, float scale) {
     dst->z = src->z * scale;
 }
 
-float Vec3_Magnitude_Wrapper(const Vec *vec) {
+float Vec3_Magnitude(const Vec *vec) {
     return PSVECMag(vec);
 }
 

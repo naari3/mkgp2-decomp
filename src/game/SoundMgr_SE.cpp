@@ -64,7 +64,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
 
     Mtx44_TransformVec3(&local, g_drawEffectCamera.view, pos);
 
-    volume = 127.0f - 127.0f * ((Vec3_Magnitude_Wrapper(&local) - 400.0f) / 400.0f);
+    volume = 127.0f - 127.0f * ((Vec3_Magnitude(&local) - 400.0f) / 400.0f);
     if (volume < 0.0f) {
         volume = 0.0f;
     }

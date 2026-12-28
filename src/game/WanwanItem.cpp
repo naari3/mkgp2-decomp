@@ -367,11 +367,11 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work) {
                 DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                 if (self->subStep != 3) {
                     Item_BendVelocityByGroundProbe(&self->velocity, self->position, work->u14.angle,
-                                                   Vec3_Magnitude_Wrapper(&self->velocity), (-0.26179934f));
+                                                   Vec3_Magnitude(&self->velocity), (-0.26179934f));
                     return;
                 }
                 Item_BendVelocityByGroundProbe(&self->velocity, self->position, Vec3_ToYaw(&self->velocity),
-                                               Vec3_Magnitude_Wrapper(&self->velocity), (-0.5235987f));
+                                               Vec3_Magnitude(&self->velocity), (-0.5235987f));
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
                 self->state = ITEM_STATE_REACT;

@@ -660,7 +660,7 @@ void TripleBladeRing_DrawCb(DrawEffect *self) {
     float mag;
 
     Vec3_Subtract_DestFirst(&tmp, &g_drawEffectCamera.eye, &self->pos);
-    mag = Vec3_Magnitude_Wrapper(&tmp);
+    mag = Vec3_Magnitude(&tmp);
     Vec3_Scale(1.0f / mag, &tmp, &tmp);
     Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
     if ((mgr = teSingleton<clDrawManager>::ms_instance) == 0) {
@@ -789,7 +789,7 @@ void KartShellRibbon_DrawCb(DrawEffect *self) {
     Vec dir;
 
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper(&dir), &dir, &dir);
+    Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
     teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))KartShellRibbonDraw,
                                                                     self, at.x, at.y, at.z, 0.0f);

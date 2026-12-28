@@ -1500,7 +1500,7 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
     if (self->work.driver != 0) {
         float len;
         Vec3_Subtract_DestFirst(&diff, &self->work.offset, &kartPos);
-        len = Vec3_Magnitude_Wrapper(&diff);
+        len = Vec3_Magnitude(&diff);
         if (len && self->work.smokeSpark.reach < len) {
             Vec3_Scale(1.0f / len * self->work.smokeSpark.reach, &diff, &diff);
             Vec3_Add_DestFirst(&self->work.offset, &kartPos, &diff);
@@ -1634,7 +1634,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
                     c->children[0]->rot.z = Item_ProbeLateralGroundPitch(c->children[0]->pos,
                                                                          c->children[0]->rot.y, 2.0f,
                                                                          1.0f);
-                    c->children[0]->scale = Vec3_Magnitude_Wrapper(&d);
+                    c->children[0]->scale = Vec3_Magnitude(&d);
                     c->children[0]->work.flags[2] = 1;
                 }
                 for (i = 0; i < 5; i++) {
@@ -1658,7 +1658,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
             }
             Vec3_Copy(&self->pos, &pos);
             Vec3_Subtract_DestFirst(&self->vel, &self->pos, &c->offset);
-            self->scale = Vec3_Magnitude_Wrapper(&self->vel);
+            self->scale = Vec3_Magnitude(&self->vel);
             self->rot.x = Vec3_ToPitch(&self->vel);
             self->rot.y = Vec3_ToYaw(&self->vel);
             self->rot.z = Item_ProbeLateralGroundPitch(self->pos, self->rot.y, 2.0f,
@@ -2136,7 +2136,7 @@ void EffectVfx15_StarItemAura_Tick(DrawEffect *self)
                 self->slot.visible = 0;
             }
         }
-        speed = Vec3_Magnitude_Wrapper(&KartFx_StateOf(self->work.children[0])->travel) / 3.0f;
+        speed = Vec3_Magnitude(&KartFx_StateOf(self->work.children[0])->travel) / 3.0f;
         if (speed < 0.0f) {
             speed = 0.0f;
         }
@@ -2455,7 +2455,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     else speed = 5.0f * (4.0f * effect->work.ray.t);
     Vec delta;
     Vec3_Subtract_DestFirst(&delta, &effect->work.offset, &center);
-    distance = Vec3_Magnitude_Wrapper(&delta);
+    distance = Vec3_Magnitude(&delta);
     if (speed < distance) {
         Vec3_Scale((1.0f / distance) * speed, &delta, &delta);
         Vec3_Add_DestFirst(&effect->work.offset, &center, &delta);
@@ -2658,7 +2658,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     Mtx44_TransformVec3(&world,root,offset);
     camera=&g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&offset,&world,camera);
-    distance=Vec3_Magnitude_Wrapper(&offset);
+    distance=Vec3_Magnitude(&offset);
     distance=1.0f/distance;
     distance=-8.0f*distance;
     distance=e->scale*distance;
@@ -2671,7 +2671,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     scale=scale*factor;
     e->scale=scale;
     if(e->variant!=0) {
-        float f=Vec3_Magnitude_Wrapper(&owner->travel)/100.0f;
+        float f=Vec3_Magnitude(&owner->travel)/100.0f;
         if(0.033333335f<f) f=0.033333335f;
         if(f<0.001f) f=0.001f;
         VfxSlot_SetUVScroll(&e->slot,f,0.0f);
@@ -3193,7 +3193,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->work.driver->GetKartRootMtx());
     camera = &g_drawEffectCamera.eye;
     Vec3_Subtract_DestFirst(&displacement, &effect->pos, camera);
-    Vec3_Scale(effect->scale * (-12.0f * (1.0f / Vec3_Magnitude_Wrapper(&displacement))), &displacement, &displacement);
+    Vec3_Scale(effect->scale * (-12.0f * (1.0f / Vec3_Magnitude(&displacement))), &displacement, &displacement);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &displacement);
     Vec3_Scale(effect->scale, &displacement, &effect->work.offset);
     Mtx44_TransformVec3(&displacement, g_drawEffectCamera.world, displacement);
@@ -3301,7 +3301,7 @@ void KartFx_BoostFlameTick(DrawEffect *effect) {
         Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->work.driver, 6));
     else Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetJointByIdx(effect->work.driver, 7));
     Vec3_Subtract_DestFirst(&direction, &position, &g_drawEffectCamera.eye);
-    Vec3_Scale(-6.0f * (1.0f / Vec3_Magnitude_Wrapper(&direction)), &direction, &direction);
+    Vec3_Scale(-6.0f * (1.0f / Vec3_Magnitude(&direction)), &direction, &direction);
     Vec3_Add_DestFirst(&position, &position, &direction);
     Vec3_Copy(&effect->pos, &position);
     effect->scale = effect->work.ramp.t * KartCharacterParam_GetBoostFxSizeFactor(effect->work.driver);
@@ -3423,7 +3423,7 @@ void KartFx_RingExplodeTick(DrawEffect *effect) {
     }
     Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, 15));
     Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &effect->pos);
-    magnitude = Vec3_Magnitude_Wrapper(&towardCamera);
+    magnitude = Vec3_Magnitude(&towardCamera);
     magnitude = 1.0f / magnitude;
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &towardCamera);
@@ -3495,7 +3495,7 @@ void KartFx_RingExplodeRayTick(DrawEffect *effect) {
     }
     Mtx44_GetTranslation_RowMajor(&effect->pos, KartDriver_GetJointByIdx(effect->work.driver, 15));
     Vec3_Subtract_DestFirst(&towardCamera, &g_drawEffectCamera.eye, &effect->pos);
-    magnitude = Vec3_Magnitude_Wrapper(&towardCamera);
+    magnitude = Vec3_Magnitude(&towardCamera);
     magnitude = 1.0f / magnitude;
     Vec3_Scale(10.0f * magnitude, &towardCamera, &towardCamera);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &towardCamera);
@@ -4181,7 +4181,7 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
         self->work.children[0]->work.flags[0] = on;
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(self->work.driver, 0xF));
         Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &pos);
-        Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
+        Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
         Vec3_Add_DestFirst(&pos, &pos, &d);
         size = KartCharacterParam_GetFxSizeFactor(self->work.driver);
         if (self->slot.visible) {
@@ -4391,7 +4391,7 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
     self->scale = 2.0f * KartCharacterParam_GetFxSizeFactor(self->work.driver);
     Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, 0xF));
     Vec3_Subtract_DestFirst(&d, &g_drawEffectCamera.eye, &self->pos);
-    Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
+    Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
     if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
@@ -4560,7 +4560,7 @@ void DrawEffect_Cb_KartVfx_Bind1_Damage(DrawEffect *self)
     Vec3_Set(&off, 0.0f, 5.0f, 0.0f);
     Mtx44_TransformVec3(&world, m, off);
     Vec3_Subtract_DestFirst(&off, &world, &g_drawEffectCamera.eye);
-    Vec3_Scale(self->scale * (-2.5f * (1.0f / Vec3_Magnitude_Wrapper(&off))), &off, &off);
+    Vec3_Scale(self->scale * (-2.5f * (1.0f / Vec3_Magnitude(&off))), &off, &off);
     Vec3_Add_DestFirst(&self->pos, &world, &off);
     VfxSlot_SetPositionFromVec(&self->slot, self->pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
@@ -4670,7 +4670,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
     } else {
         float len;
         Vec3_Subtract_DestFirst(&diff, &self->work.origin, &trans);
-        len = Vec3_Magnitude_Wrapper(&diff);
+        len = Vec3_Magnitude(&diff);
         if (self->work.starTrail.reach < len) {
             Vec3_Scale(1.0f / len * self->work.starTrail.reach, &diff, &diff);
             Vec3_Add_DestFirst(&follow, &trans, &diff);
@@ -4784,7 +4784,7 @@ void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self)
     {
         Vec d;
         Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
-        Vec3_Scale(-10.0f * (self->scale * (1.0f / Vec3_Magnitude_Wrapper(&d))), &d, &d);
+        Vec3_Scale(-10.0f * (self->scale * (1.0f / Vec3_Magnitude(&d))), &d, &d);
         Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
     }
     self->pos.y -= 4.0f;
@@ -5022,9 +5022,9 @@ void KartFx_MasterTick(DrawEffect *self)
         Mtx44_GetTranslation_RowMajor(&self->pos, fx->kart->GetKartRootMtx());
         Mtx44_Inverse_GaussJordan(mtx, g_drawEffectCamera.world);
         Mtx44_TransformVec3(&fx->viewPos, mtx, self->pos);
-        fx->viewDist = Vec3_Magnitude_Wrapper(&fx->viewPos);
+        fx->viewDist = Vec3_Magnitude(&fx->viewPos);
         Vec3_Subtract_DestFirst(&fx->travel, &self->pos, &fx->prevRoot);
-        fx->speed = Vec3_Magnitude_Wrapper(&fx->travel);
+        fx->speed = Vec3_Magnitude(&fx->travel);
         if (15.0f < fx->speed) {
             fx->speed = 15.0f;
         }
