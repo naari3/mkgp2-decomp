@@ -21,14 +21,6 @@
 #include "game/types/KartDriver.h"
 
 
-/* The race world (clGameWorld) seen through its vtable: Destroy is the
- * deleting destructor. A delete on a clGameWorld * here emits clGameWorld's
- * weak destructor and a second null test, which the target does not have. */
-struct Scene {
-    virtual void Destroy(int);
-    virtual int Update();
-    virtual void Draw();
-};
 
 class clRankLog;
 
@@ -94,7 +86,7 @@ int g_sceneTransitionTimer = -1;
 
 class clGameMain : public clJobRunner {
 public:
-    Scene *scene;
+    clGameWorld *scene;
 
     clGameMain() {
         card_force_backup_now();
@@ -107,11 +99,11 @@ public:
         g_tamagoPickCursor = 0;
         g_vsSharedSeed = 0;
         if (g_gameMode == GAMEMODE_VS) {
-            scene = (Scene *)new clGameBattle;
+            scene = new clGameBattle;
         } else if (g_gameMode == GAMEMODE_TA) {
-            scene = (Scene *)new clGameTimeAttack;
+            scene = new clGameTimeAttack;
         } else {
-            scene = (Scene *)new clGameSingle;
+            scene = new clGameSingle;
         }
     }
     virtual int Update();
@@ -144,9 +136,7 @@ int clGameMain::Update() {
 }
 
 clGameMain::~clGameMain() {
-    if (scene != 0) {
-        scene->Destroy(1);
-    }
+    delete scene;
     scene = 0;
     g_objCollChecker = 0;
     ZoneTable_Destroy();
