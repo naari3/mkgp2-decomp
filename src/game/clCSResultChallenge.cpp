@@ -402,7 +402,7 @@ void clCSResultChallenge::Draw() {
     Record_DrawSparks(this);
 }
 
-/* The coin drops in from above the screen over 60 frames, spinning and
+/* The coin rises from below the screen over 60 frames, spinning and
  * throwing sparks, slows its spin, then glows; after 138 frames the record
  * panel opens. */
 static void Record_Rise(clCSResultChallenge *self) {
