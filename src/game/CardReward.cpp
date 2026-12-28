@@ -64,7 +64,7 @@ static inline void Shuffle(int *out, const int *tbl, int n) {
 extern "C" int g_cardRewardRoundItems[32];
 
 // The reward tables: 0x804EC568..0x804EC754. g_rewardItemLists (further
-// down) is read by CardSnapshot_ResolveCommonItems above.
+// down) is read by CardSnapshot_ResolveCommonItems, also further down.
 extern "C" {
 /* The picks of the last roll, -1 for none. */
 int g_cardRewardCommonItems = -1;
