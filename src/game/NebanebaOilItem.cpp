@@ -1,11 +1,5 @@
-/*
- * NebanebaOilItem @ 0x800F5B7C..0x800F6F54 (unit-claim #63; was PowItem.c).
- *
- * The nebaneba oil (ITEM_NEBANEBA_OIL 0x4A, it_c_07_neba_oil.dat):
- * NebanebaOilItem_TickHitResolve / NebanebaOilItem_TickActive /
- * NebanebaOilItem_Update. The item header is shared with the other item
- * handlers. The oil's own work area starts at +0xEC.
- */
+/* 0x800F5B7C..0x800F6F54: the sticky oil (ITEM_NEBANEBA_OIL,
+ * it_c_07_neba_oil.dat). */
 
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
