@@ -2079,7 +2079,7 @@ g_kinopioJointNames
 g_monteJointNames
 g_poihanaJointNames
 suikaJointSets
-g_suikaBallFenceEdges
+g_suikaBallCheckpoints
 suikaModelName
 suikaGateName
 suikaCoinName
