@@ -849,6 +849,11 @@ extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self) {
     PSMTXConcat(translation, self->matrix, self->matrix);
 }
 
+/* Shows the character under the cursor: loops its select model's pose
+ * (and its kart model's), finds the kart joint, and rebuilds the three stat
+ * bars from g_charaStatTable for the character's kart variant, each bar
+ * showing its value out of 5 marks (the other marks of statAnims are
+ * hidden). A character out of range sets cursor 0. */
 void clFlowChara::SetupCharacterDisplay(int character) {
     static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
     signed char *stat2;
