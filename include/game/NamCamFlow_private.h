@@ -70,13 +70,6 @@ public:
     clNamcamMenuInterface(int player);
     virtual ~clNamcamMenuInterface();
 };
-/* Text arrays use the UI allocator's untimed array cleanup. */
-struct NamCamText : TextManager {
-    static void *operator new[](size_t);
-    static void operator delete[](void *) throw();
-    NamCamText();
-    ~NamCamText();
-};
 /* The photo-taking scene. */
 class clEzNamCam2 : public clNamcamMenuInterface {
 public:
@@ -93,7 +86,7 @@ public:
     };
     int state;
     std::auto_ptr<clMnTaskManager> list;
-    NamCamText *text;
+    TextManager *text;
     clEzNamCam2(int player, int mode);
     virtual ~clEzNamCam2();
     virtual void Destroy();

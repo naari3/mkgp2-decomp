@@ -22,12 +22,6 @@
     "__RTTI__Q23std9exception": "exception_RTTI_806CED60",
     "__RTTI__Q23std11logic_error": "logic_error_RTTI_806CED68"
   },
-  "src/game/clEzNamCam2.cpp": {
-    "__nwa__10NamCamTextFUl": "__nwa__FUl",
-    "__dla__10NamCamTextFPv": "__dla__FPv",
-    "__ct__10NamCamTextFv": "__ct__11TextManagerFv",
-    "__dt__10NamCamTextFv": "__dt__11TextManagerFv"
-  },
   "src/Runtime.PPCEABI.H/MWRTTI_bad_cast.cpp": {
     "@11": "extern:lbl_803F1CAC",
     "@13": "extern:lbl_803F1C9C"

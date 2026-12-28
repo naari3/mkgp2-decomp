@@ -181,7 +181,7 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
         PreloadResource(kNamCamModes[whichPlayer][1]);
         PreloadResource(kNamCamIcons[whichPlayer][1]);
     }
-    text = new NamCamText[3];
+    text = new TextManager[3];
     text->font = 1;
     text->SetPos(lbl_806DA570[0], lbl_806DA570[1]);
     if (Sci2Card_IsCardInReader()) text->SetTextureW(g_playerData.name);
