@@ -1100,8 +1100,8 @@ void RIRival::Tactics() {
             }
         }
     } else if (dist < 50.0f && dist > -50.0f) {
-        this->car->GetDriver()->CancelIfNotForced();
-        this->car->GetDriver()->CancelAndQueueDefault();
+        this->car->GetDriver()->CancelHeldItem();
+        this->car->GetDriver()->ResetHoldPose();
         this->item = 0;
         this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RivalRun_RandF());
     } else if (this->aimFrames > 0) {

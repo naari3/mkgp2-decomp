@@ -2146,7 +2146,7 @@ void clCarObject::ApplyImpact(int heavyResists, float x, float y, float z) { /* 
 }
 
 int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
-    int ret = driver.get()->CancelIfNotForced();
+    int ret = driver.get()->CancelHeldItem();
     if (ret != -1 && itemSelect) {
         if (!itemSelect->OnDropAllCancel(driver.get())) {
             return -1;

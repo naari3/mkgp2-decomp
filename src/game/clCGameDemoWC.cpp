@@ -74,7 +74,7 @@ int clCGameDemoWC::Update() {
         KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {
         case 0:
-            driver->CancelAndQueueDefault();
+            driver->ResetHoldPose();
             break;
         case 1:
             driver->SetAnimWallHitB();

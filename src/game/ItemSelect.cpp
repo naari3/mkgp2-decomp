@@ -489,7 +489,7 @@ unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
     if (this->hud != 0) {
         this->hud->SetItem(-1, 0);
     }
-    kart->CancelAndQueueDefault();
+    kart->ResetHoldPose();
     this->cooldown = 0x1e;
     this->visible = 1;
     return 1;

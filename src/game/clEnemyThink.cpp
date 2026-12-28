@@ -675,7 +675,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
 }
 
 int clEnemyThink::CancelItem() {
-    int result = driver->CancelIfNotForced();
+    int result = driver->CancelHeldItem();
     ItemDegu(this)->Cancel();
     return result;
 }

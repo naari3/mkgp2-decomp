@@ -208,10 +208,10 @@ struct KartDriver {
     void UpdateHomingMarker();
     unsigned char CanReceiveItem(unsigned char checkNoItems);
     int GetAnimState();
-    int CancelAndQueueDefault();
+    int ResetHoldPose();
     unsigned char UseItem(unsigned char force, unsigned char throwBack);
     unsigned char EquipItem(int item);
-    int CancelIfNotForced();
+    int CancelHeldItem();
     int GetCurrentItemId();
     void ResetOnTimeout();
     void ResetOnGoal();
