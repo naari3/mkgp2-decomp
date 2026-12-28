@@ -223,7 +223,6 @@ int clFlowTaPlease::Update() {
     return this->selection;
 }
 
-static float FadeRatio(clFlowTaPlease *self);
 
 void clFlowTaPlease::Draw() {
     void *mgr;
@@ -242,7 +241,7 @@ void clFlowTaPlease::Draw() {
         ctrl.mode = RESCTRL_TEV_COLOR;
         ctrl.SetSize(640.0f, 480.0f);
         ctrl.Show(320.0f, 240.0f, 1.0f);
-        ctrl.SetColor((unsigned char)(255.0f * FadeRatio(this)));
+        ctrl.SetColor((unsigned char)(255.0f * FadeRatio()));
         ctrl.DrawOnce(7);
     }
 }
@@ -251,6 +250,6 @@ void clFlowTaPlease::Draw() {
  * Draw expands it, but under -inline deferred its stand-alone copy is
  * generated first (and dropped by the linker), which is why the pool starts
  * with 30 and the int-to-float double ahead of Draw's 640. */
-static float FadeRatio(clFlowTaPlease *self) {
-    return self->frames / 30.0f;
+float clFlowTaPlease::FadeRatio() {
+    return frames / 30.0f;
 }
