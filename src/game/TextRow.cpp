@@ -17,7 +17,6 @@
 inline void TextManager::SetText(const char *s) { SetTexture(s); }
 
 
-static inline void SetAlign(TextManager *t, int mode) { t->SetAlign(mode); }
 
 inline float TextManager::Advance(float gap) {
     float delta = gap - cursorX;
@@ -57,7 +56,7 @@ void TextRow::AddText(const char *text, unsigned char r, unsigned char g, unsign
     t->SetPos(this->x, this->y);
     t->SetScale(this->sx, this->sy);
     t->font = this->font;
-    SetAlign(t, this->align);
+    t->SetAlign(this->align);
     t->advance = spacing;
     this->sprites.push_back(t);
 }
@@ -77,7 +76,7 @@ void TextRow::Layout() {
     this->dirty = 0;
     for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
         (*it)->font = this->font;
-        SetAlign(*it, 2);
+        (*it)->SetAlign(2);
         (*it)->ApplyAlign();
         width += (*it)->cursorX;
     }
@@ -87,7 +86,7 @@ void TextRow::Layout() {
         x -= width;
     }
     for (it = this->sprites.begin(); it != this->sprites.end(); it++) {
-        SetAlign(*it, 0);
+        (*it)->SetAlign(0);
         (*it)->SetPos(x, this->y);
         x += (*it)->Advance(gap);
         (*it)->ApplyAlign();
