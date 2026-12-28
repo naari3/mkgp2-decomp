@@ -35,8 +35,7 @@
  * frames, swelling up to five times its size (u14.size), slower at 50 cc
  * (Item_Pooka_HeldThrown). On a kart it rides along it and, when the
  * rebound ends, delivers the hit if it struck directly and bursts
- * (Effect_PookaBalloon_Update); an item or a wall burst it too. A kart that
- * holds it off sends it back; pushed, it circles the pusher; a fall or its
+ * (Effect_PookaBalloon_Update); an item or a wall burst it too. Pushed, it circles the pusher; a fall or its
  * time running out make it fall and fade. */
 struct SpriteSlot;
 
@@ -49,6 +48,7 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub);
 
+/* The pooka's states and reactions (see above). */
 void Item_Tick_Pooka(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Vec timeoutGroundProbe;
@@ -126,6 +126,8 @@ static inline void Item_CheckOpenAnim(ItemObject *self) {
     }
 }
 
+/* After a kart hit: rides along that kart, still swelling, then hits it
+ * (on a direct hit) and bursts. */
 static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 
@@ -163,6 +165,9 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     Item_Finish(self);
 }
 
+/* In the hand until thrown (launch 1) or dropped (launch 2), then rolls
+ * at its target for 300 frames, swelling, and turns into the reaction its
+ * collision gives. */
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
 
@@ -287,6 +292,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
