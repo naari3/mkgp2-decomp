@@ -74,5 +74,6 @@ void UiSE_CursorMove(void) { SoundMgr_Play(6); }
 
 void UiSE_SelectChange(void) { SoundMgr_Play(5); }
 
-/* clMnSetting::cup, written from C. */
-extern "C" void clMnSetting_SetCup(char *self, int value) { *(int *)(self + 0x174) = value; }
+#include "game/types/clMnSetting.h"
+/* An out-of-line clMnSetting member that sits at the end of this unit. */
+void clMnSetting::SetCup(int value) { cup = value; }
