@@ -1,6 +1,8 @@
 /*
- * 0x80231D4C..0x802321D4: clFAllDisp, the pulsing "ALL" banner (resource
- * 0xC6F) that slides in above the face icons.
+ * 0x80231D4C..0x802321D4: clFAllDisp ("fall"), the pulsing drop-point mark
+ * (0xC6F, tpl2_drop_point) that shows where the held item will land. The
+ * local player's KartDriver shows it while it holds a pie, a dropped item or
+ * the Killer 2 (KartItem.cpp).
  */
 #include "game/FlowScene.h"
 #include "game/SpriteHandle.h"
