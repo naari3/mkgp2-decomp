@@ -5078,6 +5078,8 @@ void RaceVoice_TickGoalFanfare(void) {
     }
 }
 
+/* The item attack call (a dropped item with a kart behind) ends 2.5 s
+ * after it started with the target's name and Z103 or Z104. */
 void RaceVoice_TickItemAttackCall(void) {
     if ((float)(OSTicksToMilliseconds(OSGetTime() - g_voiceCallStateTime)) / 1000.0f > 2.5f) {
         VoiceQueue_Push(Voice_LookupCharacterLine(g_raceEntryArray[g_itemCallTarget].character,
@@ -5177,6 +5179,8 @@ void RaceVoice_TickHitCall(void) {
     }
 }
 
+/* Like RaceVoice_TickHitCall for a hit by an item's child: once the queue
+ * is empty, if the attacker moved up, its name and Z115 or Z092. */
 void RaceVoice_TickChildHitCall(void) {
     if (g_voiceQueueHead == 0 && g_currentVoiceDispatchId == -1) {
         if (g_itemCallAttackerRank > g_raceEntryArray[g_itemCallAttacker].rank) {
