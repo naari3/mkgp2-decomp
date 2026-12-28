@@ -627,7 +627,7 @@ config.libs = [
             Object(Matching, "game/clCab.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/ItemSelectAllowed.cpp"),
             Object(Matching, "game/RakugakiPenItem.cpp", extab_padding=b""),
-            Object(Matching, "game/Item.cpp", extab_padding=b""),
+            Object(Matching, "game/Item.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/TransparentDraw.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/TornadoEffect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/CarBodyDamage.cpp", extab_padding=b"", extra_cflags=[*cflags_msl_cpp]),
