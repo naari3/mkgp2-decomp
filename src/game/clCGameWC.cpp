@@ -72,7 +72,6 @@
 
 struct RaceSound; extern RaceSound *g_raceSound;
 
-/* --- native C++ island (deleting-destructor shape, see clCGameRB.cpp) --- */
 
 static inline void RCCameraRelease(clShadow *camera) {
     if (camera) {
@@ -116,7 +115,6 @@ static inline unsigned char RC_InsideStartQuad(Vec *p, float *n) {
 }
 }
 
-/* --- native C++ ctor --- */
 
 struct RCDirLine {
     Vec a;

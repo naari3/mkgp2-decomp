@@ -617,7 +617,6 @@ extern "C" {
 class clLineManager;
 extern clObjCollChecker *g_objCollChecker;
 
-/* --- native C++ island (deleting-destructor shape, see clCGamePC.cpp) --- */
 
 } /* extern "C" */
 #ifdef __MWERKS__
