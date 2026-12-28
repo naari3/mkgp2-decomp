@@ -1199,7 +1199,7 @@ void clEnemyThinkBoxInterface::DecideAndUseItem(int kart) {
 extern "C" {
 typedef Vec AIVec;
 /* The nearest other kart of record (into record), with p as scratch. */
-static void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
+static void FindNearestKart(AIPairRecord *record, const AIVec *pos, AIVec *p) {
     AIPairRecord *other;
     int j;
     float (*m)[4];
@@ -1208,7 +1208,8 @@ static void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVe
     record->distanceSquared = 1000000.0f;
     record->distanceSquared *= record->distanceSquared;
     record->distanceSquared *= 3.0f;
-    for (j = 0, other = base; j < 8; ++j, ++other) {
+    for (j = 0; j < 8; ++j) {
+        other = &g_aiPairRecords[j];
         if (record != other && other->driver) {
             float d;
             float px, py, pz;
@@ -1232,19 +1233,14 @@ static void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVe
 /* A client cabinet's frame: only waypoints and nearest karts; the host decides the rest. */
 void clEnemyThinkBoxVScli::Update() {
     AIPairRecord *record;
-    AIPairRecord *base;
     int i;
     AIVec p;
     AIVec pos;
-    /* fakematch (cast): as in clEnemyThinkBoxVSsvr::Update. natural: 4 lines
-     * off, base and the loop's record change registers. 12-28: 600 forms of
-     * the locals, the loop and the position. */
-    base = (AIPairRecord *)g_aiStartPhaseFrames;
-    this->frame++;
-    if ((int)base < this->frame) this->frame = (int)base;
-    base = g_aiPairRecords;
+    int maxFrames = g_aiStartPhaseFrames;
+    ++this->frame;
+    if (maxFrames < this->frame) this->frame = maxFrames;
     for (i = 0; i < 8; ++i) {
-        record = &base[i];
+        record = &g_aiPairRecords[i];
         if (record && record->driver) {
             float (*m)[4] = record->driver->GetKartRootMtx();
             float x = m[0][3];
@@ -1252,7 +1248,7 @@ void clEnemyThinkBoxVScli::Update() {
             float z = m[2][3];
             record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
             SetVec(&pos, x, y, z);
-            FindNearestKart(record, base, &pos, &p);
+            FindNearestKart(record, &pos, &p);
         }
     }
 }
