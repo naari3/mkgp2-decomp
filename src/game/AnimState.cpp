@@ -34,10 +34,10 @@ void AnimStatePool_FreeAll() {
     }
 }
 
-AnimState *AnimStatePool_Alloc(void *data) {
+AnimState *AnimStatePool_Alloc(AnimEntry *entries) {
     for (int i = 0; i < 32; ++i) {
         if (g_animStatePool[i] == 0) {
-            g_animStatePool[i] = new AnimState(data);
+            g_animStatePool[i] = new AnimState(entries);
             return g_animStatePool[i];
         }
     }
@@ -55,7 +55,7 @@ void AnimStatePool_Free(void *state) {
     }
 }
 
-AnimState::AnimState(void *entries) {
+AnimState::AnimState(AnimEntry *entries) {
     current = -1;
     for (int i = 0; i < 4; i++) {
         pos[i].x = 0.0f;
@@ -116,45 +116,45 @@ void AnimState::Init(AnimEntry *newEntries) {
             switch ((signed char)e->type) {
             case ANIMTRACK_KEYS:
                 for (keyCount[n] = 0;
-                     ((int *)e->data)[keyCount[n]] != -1 && ((int *)e->data)[keyCount[n]] != -2;
+                     e->ints[keyCount[n]] != -1 && e->ints[keyCount[n]] != -2;
                      keyCount[n]++) {
                 }
-                lastKey[n] = ((int *)e->data)[keyCount[n]];
+                lastKey[n] = e->ints[keyCount[n]];
                 timerOn[n] = ANIMTIMER_RUN;
                 n++;
                 break;
             case ANIMTRACK_CURRENT:
-                current = *(int *)e->data;
+                current = *e->ints;
                 break;
             case ANIMTRACK_POS_X:
-                pos[posCount.v[0]++].x = *(float *)e->data;
+                pos[posCount.v[0]++].x = *e->floats;
                 break;
             case ANIMTRACK_POS_Y:
-                pos[posCount.v[1]++].y = *(float *)e->data;
+                pos[posCount.v[1]++].y = *e->floats;
                 break;
             case ANIMTRACK_POS_Z:
-                pos[posCount.v[2]++].z = *(float *)e->data;
+                pos[posCount.v[2]++].z = *e->floats;
                 break;
             case ANIMTRACK_ROT_X:
-                rot[rotCount.v[0]++].x = *(float *)e->data;
+                rot[rotCount.v[0]++].x = *e->floats;
                 break;
             case ANIMTRACK_ROT_Y:
-                rot[rotCount.v[1]++].y = *(float *)e->data;
+                rot[rotCount.v[1]++].y = *e->floats;
                 break;
             case ANIMTRACK_ROT_Z:
-                rot[rotCount.v[2]++].z = *(float *)e->data;
+                rot[rotCount.v[2]++].z = *e->floats;
                 break;
             case ANIMTRACK_SCALE_X:
-                scale[scaleCount.v[0]++].x = *(float *)e->data;
+                scale[scaleCount.v[0]++].x = *e->floats;
                 break;
             case ANIMTRACK_SCALE_Y:
-                scale[scaleCount.v[1]++].y = *(float *)e->data;
+                scale[scaleCount.v[1]++].y = *e->floats;
                 break;
             case ANIMTRACK_SCALE_Z:
-                scale[scaleCount.v[2]++].z = *(float *)e->data;
+                scale[scaleCount.v[2]++].z = *e->floats;
                 break;
             case ANIMTRACK_VALUE:
-                d[j++] = *(float *)e->data;
+                d[j++] = *e->floats;
                 break;
             case ANIMTRACK_VALUE4:
                 value4 = (int)e->data;
@@ -170,9 +170,9 @@ static inline void AnimState_Apply(AnimState *s, AnimEntry *e, char type, signed
                                    signed char *valueCount) {
     float v;
     if (t == 0.0f) {
-        v = ((float *)e->data)[key];
+        v = e->floats[key];
     } else {
-        v = ((float *)e->data)[key] + t * (((float *)e->data)[key + 1] - ((float *)e->data)[key]);
+        v = e->floats[key] + t * (e->floats[key + 1] - e->floats[key]);
     }
     switch ((signed char)type) {
     case ANIMTRACK_POS_X:
@@ -218,7 +218,7 @@ int AnimState::Step() {
     signed char n;
     int m;
     float t;
-    int *data;
+    const int *data;
 
     if (this->entries == 0) {
         return 0;
@@ -248,7 +248,7 @@ int AnimState::Step() {
                     this->timer[i] += this->weight;
                     n = this->keyCount[i];
                     for (m = 0; m < n; m++) {
-                        if ((float)((int *)e->data)[m] <= this->timer[i]) {
+                        if ((float)e->ints[m] <= this->timer[i]) {
                             key = m;
                         }
                     }
@@ -261,7 +261,7 @@ int AnimState::Step() {
                         }
                     } else {
                         int first;
-                        data = (int *)e->data;
+                        data = e->ints;
                         first = data[key];
                         t = (this->timer[i] - (float)first) * (1.0f / (float)(data[key + 1] - first));
                     }
@@ -316,7 +316,7 @@ int AnimState::Step() {
                 }
             } else if ((signed char)e->type != ANIMTRACK_VALUE4) {
                 if ((signed char)e->type == ANIMTRACK_CURRENT) {
-                    this->current = ((int *)e->data)[key];
+                    this->current = e->ints[key];
                 } else {
                     AnimState_Apply(this, e, e->type, key, t, posCount, rotCount, scaleCount, &valueCount);
                 }

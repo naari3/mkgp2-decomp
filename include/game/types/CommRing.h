@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_COMMRING_H
 #define GAME_TYPES_COMMRING_H
 
+#include "game/types/bitfields.h"
+
 /* One entry of the PCB communication ring (0xDC bytes; see
  * RingBuffer_Getters in src/game/PCBCheck.cpp). The host writes entry 0,
  * the clients read the entry at g_ringReadIdx. */
@@ -30,11 +32,17 @@ typedef struct CommCpuSlot {
     /* 0x17 */ signed char itemUse;
 } CommCpuSlot;
 
+/* Ranks of the karts, two per byte. */
+typedef struct CommRankNibbles {
+    BITFIELDS2(signed char kart0:4, signed char kart1:4)
+    BITFIELDS2(signed char kart2:4, signed char kart3:4)
+} CommRankNibbles;
+
 typedef struct CommRingEntry {
     /* 0x00 */ CommKartSlot karts[4];
     /* 0xA0 */ CommCpuSlot cpus[2];
     /* 0xD0 */ float timeRemaining;
-    /* 0xD4 */ unsigned char rankNibbles[2];
+    /* 0xD4 */ CommRankNibbles rank;
     /* 0xD6 */ signed char lap[4];
     /* 0xDA */ unsigned char padDA[2];
 } CommRingEntry;
