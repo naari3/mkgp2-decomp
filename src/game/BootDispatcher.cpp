@@ -281,9 +281,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     else g_cameraOff = 1;
     InputMgr_Init();
     StrPcb_EnsureInstance();
-    /* The cast keeps the address in a register instead of folding it into
-     * each load. */
-    BackupData *calibration = (BackupData *)&g_backupData;
+    /* A const local: a plain one is replaced by the address it holds. */
+    BackupData *const calibration = &g_backupData;
     clInputJAMMA::SetSteeringCalibration(calibration->steerCalib);
     clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
     clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);

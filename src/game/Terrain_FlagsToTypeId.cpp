@@ -142,13 +142,12 @@ static float Terrain_SlipForFlags(unsigned int flags, int cup) {
     return v;
 }
 
-/* The cup id is read once into a long (s32) local and shared with the slip
- * helper; the int -> long conversion keeps it in its own register, so no
- * opt_common_subs pragma is needed. */
+/* The cup id is read once into a const local, which keeps its own register,
+ * and shared with the slip helper. */
 float Terrain_GetSlipFactor(unsigned int flags) {
     unsigned int hi = flags;
     unsigned int f = flags & 0xFF0FFFFF;
-    long cup = g_cupId;
+    const int cup = g_cupId;
     if (cup == CUP_DK && (f & TERRAINF_MUD_SPLASH)) {
         f &= ~TERRAINF_MUD_SPLASH;
         f |= TERRAINF_WATER_SPLASH;
