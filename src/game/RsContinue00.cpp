@@ -219,6 +219,8 @@ void clRsContinueTask::Select() {
     creditReady = ready;
     return;
 
+/* Paid and confirmed. Kept after the return with a goto: written in place
+ * of the goto, the block moves and main.dol no longer matches (tried 12-28). */
 confirmed:
     detail->Close();
     g_continueChosen = 1;

@@ -623,8 +623,8 @@ void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {
     if (tbl->HasPushBack(this->item) && other) {
         Vec v;
         Vec3_Copy(&v, &other->velocity);
-        Vec tmp = v;
-        Vec3_Normalize_SafeXZY(&v, &tmp);
+        Vec raw = v;
+        Vec3_Normalize_SafeXZY(&v, &raw);
         Vec3_Scale(6.0f, &v, &v);
         push[0] = -v.x;
         push[1] = -v.y;

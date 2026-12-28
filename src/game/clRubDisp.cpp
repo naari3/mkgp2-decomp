@@ -104,8 +104,8 @@ clRubMark::~clRubMark() {
  * another kart (the dimension bombs, the handle and dizzy germs): the item
  * banner zooms in from 3.5x. Any other item hides it. */
 void clRubMark::Show(int id) {
-    signed char tmp;
-    int src = ItemAlias_DestToSource((unsigned char)id, &tmp);
+    signed char found;
+    int src = ItemAlias_DestToSource((unsigned char)id, &found);
     if (src != ITEM_JIGEN_BAKUDAN_SMALL && src != ITEM_JIGEN_BAKUDAN_BIG && src != ITEM_HANDLE_KIN && src != ITEM_MEMAI_KIN) {
         for (int i = 0; i < 4; i++) {
             SpriteHandle_SetActiveFlag(sprites[i], 0);
