@@ -9,8 +9,8 @@
  * Built with -inline deferred, so functions are written in reverse address
  * order: the compiler emits .text (and extab) reversed, while .rodata keeps
  * parse order. That is what puts the three local {1, 1, 1} scale
- * initializers first in .rodata (SetStage, 84_8c, 88_90), then
- * the ResolveJoints strings, and the inline assert string last. */
+ * initializers first in .rodata (SetStage, SetLeftStage, SetRightStage),
+ * then the ResolveJoints strings, and the inline assert string last. */
 #include "game/types/size_t.h"
 #include "game/GameIds.h"
 
@@ -82,6 +82,9 @@ KartTireFX::~KartTireFX() {
     }
 }
 
+/* Puts each tire set on its kart wheel's matrix, turns the wheels by the
+ * front and rear spin, shows the joints of each side's stage and draws the
+ * model (0 when it did not load). */
 int KartTireFX::ApplyAndRender() {
     if (this->loaded == 0) {
         return 0;
@@ -167,6 +170,7 @@ void KartTireFX::SetStage(int stage) {
         }
     }
 }
+/* The stage of the left wheels only (a puncture; see SetStage). */
 void KartTireFX::SetLeftStage(int stage) {
     this->leftStage = stage;
     if (this->leftStage == TIRE_STAGE_NORMAL) {
@@ -186,6 +190,7 @@ void KartTireFX::SetLeftStage(int stage) {
         }
     }
 }
+/* The stage of the right wheels only (see SetStage). */
 void KartTireFX::SetRightStage(int stage) {
     this->rightStage = stage;
     if (this->rightStage == TIRE_STAGE_NORMAL) {
@@ -205,6 +210,9 @@ void KartTireFX::SetRightStage(int stage) {
         }
     }
 }
+/* Loads the character's own tire set for an original kart, else
+ * cart_tire.dat, and finds every stage's tire and grid joints, the tire
+ * sets and the rotating joints (1; 0 when the model did not load). */
 unsigned char KartTireFX::ResolveJoints(int characterId, int kartType) {
     const char *tireSets[CHARA_COUNT] = {
         "sp_tire_set_mario.dat",    "sp_tire_set_luigi.dat",   "sp_tire_set_wario.dat",
@@ -260,6 +268,7 @@ unsigned char KartTireFX::ResolveJoints(int characterId, int kartType) {
     this->snowTireRR = this->model->ResolveJointByName("cart_snow_tire_rr_joint");
     return 1;
 }
+/* Shows the tires (and grids) of each side's stage and hides the others. */
 void KartTireFX::ShowGearStageJObjs() {
     if (this->leftStage == TIRE_STAGE_NORMAL) {
         if (this->nomalTireFL) {
