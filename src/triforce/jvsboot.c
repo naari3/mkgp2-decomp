@@ -3,6 +3,9 @@
 #include "triforce/jvsio.h"
 
 
+/* Tells I/O node 1 the main board's name, plus a vendor command 0x70 with
+ * the bytes 18 'P' 'L' 14 FE (meaning not known), in one frame, then waits
+ * a field. */
 void Jvs_SendMainBoardId(void) {
     JvsTx_Begin();
     JvsReq_Begin(1);
