@@ -9,7 +9,7 @@
 #include "game/types/PathFollower.h"
 #include "game/PathData.h"
 extern "C" {
-int PathVariant_Select(int);
+int PathVariant_Select(int rank);
 #include "game/KartItem.h"
 }
 

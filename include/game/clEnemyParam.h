@@ -39,7 +39,7 @@ float GroupBonusRule_GetBonus(int);
 int GroupBonusRule_GetMinCount(int);
 float GroupBonusRule_GetRadius(int);
 float LateralOffset_GetMagnitude(int rank);
-int PathRule_FindNext(int, int);
+int PathRule_FindNext(int rank, int prev);
 int PathRule_GetKind(int);
 int PathRule_GetPath(int);
 int RivalAvoidance_CalcPattern(int rank, int rivalDriver, float distance);

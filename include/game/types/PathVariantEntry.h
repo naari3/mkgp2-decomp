@@ -5,7 +5,7 @@
 
 typedef struct PathVariantEntry {
     KartCond cond;
-    int kart;
+    int rank;           /* the kart's race position, -1: any */
     int variantA;
     int variantB;
 } PathVariantEntry;
