@@ -226,9 +226,9 @@ void Sci2Card::Tick()
 
 /* The command senders. Each builds its frame into m_txBuf and queues it for
  * Tick (StartCommand); they refuse while a command is still running. */
-unsigned char Sci2Card::SendCmdPing()
+unsigned char Sci2Card::SendCmdCancel()
 {
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_PING, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_CANCEL, 0, 0) == 1) {
         StartCommand();
         return 1;
     }

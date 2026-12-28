@@ -8,7 +8,7 @@
  *
  * One file in the original: the callers carry whole copies of functions that
  * stand elsewhere in this range (Sci2Card_PrintReceipt_StartFlow, PollState,
- * card_send_ping_cmd_init ...), which -inline deferred,auto makes from plain
+ * card_send_cancel_cmd_init ...), which -inline deferred,auto makes from plain
  * calls. The functions are written last address first, because deferred
  * inlining emits them in reverse. The file name is a guess.
  */
@@ -721,7 +721,9 @@ void card_clear_insert_force_reset(void)
     }
 }
 
-unsigned char card_send_ping_cmd_init(void)
+/* Stops the reader waiting for a card (command 0x40); nothing to do when a
+ * card is already in. */
+unsigned char card_send_cancel_cmd_init(void)
 {
     Command_Begin();
     if (!CardRw_IsOn()) {
@@ -732,11 +734,11 @@ unsigned char card_send_ping_cmd_init(void)
         return 1;
     }
     g_cardCmdStep = 0;
-    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdPing();
+    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdCancel();
     return 1;
 }
 
-unsigned char card_ping_state_machine(void)
+unsigned char card_cancel_state_machine(void)
 {
     Sci2Card *card;
     if (!CardRw_IsOn() || g_cardInReader == 1) {
@@ -749,7 +751,7 @@ unsigned char card_ping_state_machine(void)
     }
     card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
-        g_cardCmdResult = card_send_ping_cmd_init();
+        g_cardCmdResult = card_send_cancel_cmd_init();
     }
     if (card->IsIdleOrExhausted() == 1) {
         if (!card->IsReplyOk()) {

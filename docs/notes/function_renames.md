@@ -4847,3 +4847,11 @@ line (text, line number, last-line and highlight flags).
 `SendCmdRegister__8Sci2CardFPCcUcUcUc` (0x80077574) is
 `SendCmdPrintLine__8Sci2CardFPCcUcUcUc`, `SCI2CMD_PRINT` is
 `SCI2CMD_REGISTER_FONT` and `SCI2CMD_REGISTER` is `SCI2CMD_PRINT_LINE`.
+Command 0x40 stops the wait for an inserted card: it is sent only while no
+card is in the reader, after the player declines or the wait times out, and
+the flows then ask for the status to see whether a card got in (the debug
+command list has CANCEL). `SendCmdPing__8Sci2CardFv` (0x8007723C) is
+`SendCmdCancel__8Sci2CardFv`, `SCI2CMD_PING` is `SCI2CMD_CANCEL`,
+`card_send_ping_cmd_init` is `card_send_cancel_cmd_init`,
+`card_ping_state_machine` is `card_cancel_state_machine`, `CardErr_CheckPing`
+is `CardErr_CheckCancel`, and `clMnCardT00::STATE_PING` is `STATE_CANCEL`.

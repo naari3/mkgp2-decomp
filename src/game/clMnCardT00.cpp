@@ -282,17 +282,17 @@ void clMnCardT00::Update() {
                 this->state = STATE_DONE;
                 break;
             case CARDACT_RETRY:
-                card_send_ping_cmd_init();
-                this->state = STATE_PING;
+                card_send_cancel_cmd_init();
+                this->state = STATE_CANCEL;
                 break;
             case 8:
                 break;
             }
         }
         break;
-    case STATE_PING:
-        if (card_ping_state_machine()) {
-            switch (CardErr_CheckPing()) {
+    case STATE_CANCEL:
+        if (card_cancel_state_machine()) {
+            switch (CardErr_CheckCancel()) {
             default:
                 YesNo_SetChoice(0);
                 cursor = 0;

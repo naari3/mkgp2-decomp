@@ -32,14 +32,14 @@ unsigned char card_eject_init(void);
 void card_force_backup_now(void);
 unsigned char card_eject_state_machine(void);
 void card_clear_insert_force_reset(void);
-unsigned char card_ping_state_machine(void);
+unsigned char card_cancel_state_machine(void);
 unsigned char card_read_tick(void);
 int card_rw_get_substate(void);          /* a CardCmdSubStep */
 unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
 unsigned char card_rw_state_machine_short(void);
 unsigned char card_send_insert_cmd_init(void);
-unsigned char card_send_ping_cmd_init(void);
+unsigned char card_send_cancel_cmd_init(void);
 unsigned char card_send_read_cmd_init(void);
 void Sci2Card_PollAndAdvanceState(void);
 unsigned char CardSession_OnServiceTriggerAbort(void);

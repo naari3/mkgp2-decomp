@@ -14,7 +14,7 @@ int CardErr_CheckRewrite(int code);
 int CardErr_CheckNewCardSave(int code);
 int CardErr_CheckEject(int code);
 int CardErr_CheckRead(int code);
-int CardErr_CheckPing(void);
+int CardErr_CheckCancel(void);
 int CardErr_CheckInsert(int code, unsigned char retry);
 
 }
