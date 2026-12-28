@@ -41,6 +41,10 @@ static inline void SetDrawFlags(ResCtrl &r, unsigned int flags) {
     }
 }
 
+/* The Draw2D_Sprite* calls draw sprite resource id once, centred on (x, y) in
+ * 640 x 480 screen space, on layer, with the flags of SetDrawFlags; the
+ * suffixes add scale, rotation, alpha or a colour (0 to 1). A negative id
+ * draws nothing. */
 extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int flags) {
     if (id < 0) {
         return;
@@ -796,6 +800,7 @@ void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx
 }
 
 extern "C" {
+/* Covers the whole screen with one colour (0 to 1 a channel), for fades. */
 void DrawScreenFill(int layer, float red, float green, float blue, float alpha) {
     ResCtrl r;
     r.mode = RESCTRL_TEV_COLOR;
@@ -811,6 +816,9 @@ void DrawScreenFill(int layer, float red, float green, float blue, float alpha) 
 
 extern "C" {
 
+/* Digit `digit` of time t seconds written as m'ss"mmm, from the right: 0-2
+ * the thousandths, 4-5 the seconds, 7-8 the minutes; 3 and 6 are the places
+ * of the seconds and minutes marks (0xB and 0xA). */
 int Time_GetClockDigit(unsigned int digit, float t) {
     switch (digit) {
     case 0:
