@@ -26,25 +26,20 @@ void HSD_MObjSetCurrent(HSD_MObj* mobj)
     current_mobj = mobj;
 }
 
-#ifndef MUST_MATCH
 void HSD_MObjSetFlags(HSD_MObj* mobj, u32 flags)
 {
     if (mobj != NULL) {
         mobj->rendermode |= flags;
     }
 }
-#endif
 
-#ifndef MUST_MATCH
 void HSD_MObjClearFlags(HSD_MObj* mobj, u32 flags)
 {
     if (mobj != NULL) {
         mobj->rendermode &= ~flags;
     }
 }
-#endif
 
-#ifndef MUST_MATCH
 void HSD_MObjRemoveAnimByFlags(HSD_MObj* mobj, u32 flags)
 {
     if (mobj == NULL) {
@@ -59,7 +54,6 @@ void HSD_MObjRemoveAnimByFlags(HSD_MObj* mobj, u32 flags)
         HSD_TObjRemoveAnimAll(mobj->tobj);
     }
 }
-#endif
 
 void HSD_MObjAddAnim(HSD_MObj* mobj, HSD_MatAnim* matanim)
 {
@@ -87,12 +81,10 @@ void HSD_MObjReqAnimByFlags(HSD_MObj* mobj, f32 startframe, u32 flags)
     HSD_TObjReqAnimAllByFlags(mobj->tobj, startframe, flags);
 }
 
-#ifndef MUST_MATCH
 void HSD_MObjReqAnim(HSD_MObj* mobj, f32 startframe)
 {
     HSD_MObjReqAnimByFlags(mobj, startframe, ALL_ANIM);
 }
-#endif
 
 static inline f32 MObjClamp(f32 x, f32 lo, f32 hi)
 {
