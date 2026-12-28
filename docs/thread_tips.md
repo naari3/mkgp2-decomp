@@ -15057,7 +15057,7 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
   0x8019E9C0 Vec3c::Cross, 0x8019EA08 Length, 0x8019EA8C Normalize,
   0x8019EB9C Matrix44::TransformPoint, 0x8019EC18 RotateY. PhysicsStep calls
   them, every other user expands them. The register order (this, out, v) gives
-  the argument order of Transform, TransformPoint and Rotate.
+  the argument order of TransformPoint and Rotate.
 - ~Quatc is in Matrix44.h: under -sym on a header's block stands where its
   first function was generated. With Quatc in a header of its own the matrix
   functions come out behind SpeedCurve_UpdateSpeedCap.
@@ -15068,6 +15068,14 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
   text matches in Trap, Explosion, Projectile, ItemEffect_Dispatch,
   ApplyImpact and Tick. In Collide only the difference vector is assigned
   field by field from three float locals.
+- KartVisual::ComposeRenderMatrix is `pose.RotateZ(angle); pose *= *out;
+  out->Set(pose);`. The order of its stack slots (matrix, product, rotation,
+  product) is that of the temporaries inside RotateZ; with the steps written
+  out it needed product buffers declared in the caller.
+- Transform and TransformPoint were the same function: every user matches with
+  `a*x + b*y + c*z + d`.
+- KartMovement's products on its own members keep the free function
+  Multiply(a, b): as operator*= the row pointer starts at the member.
 - Still a free function on a Vec: Car_Vec3Length in Terrain.cpp and
   RaceContext.cpp. With a Vec3c there: 241 and 25 lines.
 

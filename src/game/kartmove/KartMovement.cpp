@@ -97,35 +97,31 @@ extern "C" {
 } /* extern "C" */
 
 
-#include "libc/stddef.h"
+static inline void AccumulateProduct(float &value, float right, float left) {
+    value += left * right;
+}
+
+/* a = a * b. For a matrix inside the kart: as Matrix44::operator*= the row
+ * pointer starts at the member, here it starts at the kart. */
+static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
+    Matrix44 product;
+    float *out = product.v;
+    const float *right = b->v;
+    int index = 0;
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            float value = a->m[i][0] * right[j];
+            AccumulateProduct(value, right[4 + j], a->m[i][1]);
+            AccumulateProduct(value, right[8 + j], a->m[i][2]);
+            AccumulateProduct(value, right[12 + j], a->m[i][3]);
+            out[index + j] = value;
+        }
+        index += 4;
+    }
+    a->Set(product);
+}
 
 static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
-/* kart->orientation = kart->orientation * b, with the rows read through the
- * kart: as Matrix44::operator*= the row pointer would start at the member. */
-static inline void MultiplyOrientation(KartMovement *kart, const Matrix44 &b) {
-    float out[16];
-    const char *base;
-    const float *column;
-    float *output = out;
-    const float *right = b.v;
-    int n = 0;
-    int i = 0;
-    base = reinterpret_cast<const char *>(kart);
-    for (; i < 4; i++) {
-        const float *row = reinterpret_cast<const float *>(base + offsetof(KartMovement, orientation));
-        column = right;
-        for (int j = 0; j < 4; j++, column++) {
-            float value = row[0] * column[0];
-            value += row[1] * column[4];
-            value += row[2] * column[8];
-            value += row[3] * column[12];
-            output[n + j] = value;
-        }
-        base += 4 * sizeof(float);
-        n += 4;
-    }
-    for (int i = 0; i < 16; ++i) kart->orientation.v[i] = out[i];
-}
 
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
@@ -184,9 +180,6 @@ inline SpeedCurve::SpeedCurve(const SpeedTable *table, int curveCount, bool clam
 
 /* ---- car object setup, vector/matrix helpers, speed curves ---- */
 
-static inline void AccumulateProduct(float &value, float right, float left) {
-    value += left * right;
-}
 
 
 static inline void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
@@ -604,27 +597,6 @@ void KartMovement::SyncPrevMatrices() {
 
 /* ---- KartMovement::ApplyYaw ---- */
 
-static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
-    Matrix44 product;
-    float *out = (float *)product.m;
-    int j;
-    int index;
-    int i;
-    float value;
-    index = 0;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            value = a->m[i][0]*b->m[0][j];
-            AccumulateProduct(value, b->m[1][j], a->m[i][1]);
-            AccumulateProduct(value, b->m[2][j], a->m[i][2]);
-            AccumulateProduct(value, b->m[3][j], a->m[i][3]);
-            out[index+j] = value;
-        }
-        index += 4;
-    }
-    for (int i = 0; i < 16; i++) ((float *)a)[i] = out[i];
-}
-
 static inline double QuatX(const Quatc *q) { return q->x; }
 
 static inline double QuatY(const Quatc *q) { return q->y; }
@@ -922,7 +894,7 @@ void KartMovement::CollisionUpdate() {
                 Matrix44 identity;
                 identity.Identity();
                 identity.RotateY(angle);
-                MultiplyOrientation(this, identity);
+                Multiply(&this->orientation, &identity);
                 this->orientation.v[12] = this->posXYZ.x; this->orientation.v[13] = this->posXYZ.y; this->orientation.v[14] = this->posXYZ.z;
                 float vx = this->velocity.x, vy = this->velocity.y, vz = this->velocity.z;
                 /* fakematch: an unused intrinsic result is kept by the frontend and
