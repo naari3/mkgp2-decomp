@@ -5328,3 +5328,5 @@ are gone: the quaternion class is in game/types/Matrix44.h.
 - 2026-12-28 lane 2: `SoundMgr_CountActiveSEInstances` -> `SoundMgr_FindFreeSEChannel`: it returns the first of the 8 channels the SE is not playing on (-1 when none), which the callers keep as their seCh.
 
 - 2026-12-28 lane 2: unit `game/DrawEffectCoinFx.cpp` -> `game/DrawEffectFollowFx.cpp` (header game/DrawEffectCoinFx.h -> game/DrawEffectFollowFx.h): it has no coin effect; it holds the effects that follow an item or a kart (magnet rings, klaxon wave, star rings, shield spheres, ink splats). No mkgp2-pc patch involved.
+
+- 2026-12-28 lane 2: `SetFlag__6SpriteFi` -> `SetLoop__6SpriteFi` (0x8019FF6C): it only sets Sprite::loop, the flag IsLooping reads; 69 calls in 24 files. Port-patched files among them (clFlow.cpp, clFlowItem.cpp, sprite/Sprite.cpp): their dry runs fail as many hunks as before (0, 0, 1).

@@ -434,7 +434,7 @@ int clFlowChara::Update() {
                 } else {
                     this->SetFrameSprite(i, 0x168, 0, 0.7f);
                 }
-                this->sprites[i]->SetFlag(1);
+                this->sprites[i]->SetLoop(1);
             }
             FlowTimer_Set(this->timeLeft);
             this->pending = 1;

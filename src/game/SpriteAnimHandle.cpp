@@ -57,7 +57,7 @@ extern "C" void Sprite_CreateOnce(Sprite **self, const SpriteResourceId *resourc
     if (!*self) {
         *self = new Sprite(resource->id, 1, 0);
         (*self)->SetPos(x, y);
-        (*self)->SetFlag(enabled);
+        (*self)->SetLoop(enabled);
     }
 }
 
@@ -65,7 +65,7 @@ void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int m
     if (*out == 0) {
         *out = new SpriteAnimHandle(*resource);
         (*out)->sprite->SetPos(x, y);
-        (*out)->sprite->SetFlag(mode);
+        (*out)->sprite->SetLoop(mode);
     }
 }
 

@@ -592,7 +592,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             itemFader->SetPos(320.0f, 373.0f);
         }
         itemFader->alpha = 0.0f;
-        itemFader->SetFlag(1);
+        itemFader->SetLoop(1);
     }
     if (clStream_IsPlaying(BGM_SYS_SLT)) {
         clStream_stop(BGM_SYS_SLT);

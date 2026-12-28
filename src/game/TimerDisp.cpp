@@ -37,8 +37,8 @@ clTimerDisp::clTimerDisp() {
     digitSpr[0] = new Sprite(0xA2, 1, 0);
     digitSpr[1] = new Sprite(0xA1, 1, 0);
     digitSpr[2] = new Sprite(0xA0, 1, 0);
-    rings[1]->SetFlag(1);
-    rings[3]->SetFlag(1);
+    rings[1]->SetLoop(1);
+    rings[3]->SetLoop(1);
     for (int i = 0; i < 4; i++) {
         rings[i]->SetPos(x, y);
     }

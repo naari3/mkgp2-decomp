@@ -342,7 +342,7 @@ int clFlowRoulette::Update() {
         }
         if (this->intro == 16) {
             this->groups[3]->Reload(70);
-            this->groups[3]->sprite->SetFlag(1);
+            this->groups[3]->sprite->SetLoop(1);
             if (this->stage == STAGE_SPIN) {
                 SpriteGroup_CreateOrInit(&this->groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
                 this->groups[4]->sprite->layer = 6;
@@ -427,7 +427,7 @@ int clFlowRoulette::Decide() {
             if (this->groups[4]) {
                 this->groups[4]->Reload(0x54);
                 this->groups[4]->sprite->layer = 6;
-                this->groups[4]->sprite->SetFlag(0);
+                this->groups[4]->sprite->SetLoop(0);
             }
             this->stage = STAGE_STOP1;
         }

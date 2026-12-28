@@ -664,7 +664,7 @@ void clFlowCCItem::Select(int delta) {
         int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[cursorRow][cursorColumn]);
         int res = (short)Item_GetIconSprite(item, 0);
         grp[4]->SetAnimParamCached(resId, res);
-        grp[4]->sprite->SetFlag(1);
+        grp[4]->sprite->SetLoop(1);
         PositionSelection();
         grp[1]->SetAnimParamCached(resId, res);
         text[4]->SetTexture(Item_GetLocalizedName(item));

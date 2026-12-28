@@ -416,7 +416,7 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
         } else {
             busyIcon = new Sprite(0x19, 1, 0);
         }
-        busyIcon->SetFlag(1);
+        busyIcon->SetLoop(1);
         busyIcon->layer = 6;
         PanelSetSpritePos(busyIcon, g_flowPanelOffsets[0] + g_flowPanelOffsets[7]);
     }

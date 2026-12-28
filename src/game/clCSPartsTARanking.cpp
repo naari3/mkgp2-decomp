@@ -271,7 +271,7 @@ void clCSPartsTARanking::Show() {
 
     Sprite *sprite = new Sprite(0x74, 1, 0);
     sprite->SetPos(286.0f, 454.0f);
-    sprite->SetFlag(1);
+    sprite->SetLoop(1);
     item = new PanelItem(sprite, 0x2d);
     item->tracks[0].Set(0.0f, 1.0f, 0.1f);
     this->vec.push_back(item);

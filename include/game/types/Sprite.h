@@ -39,7 +39,7 @@ struct Sprite {
     int SeekEnd();
     int SetAnimTime(float t);
     unsigned char IsLooping();
-    int SetFlag(int flag);
+    int SetLoop(int flag); /* loop: whether the animation repeats (IsLooping) */
     unsigned char Sample(int wanted, SpriteAnimSample *out);
     int Draw();
     unsigned char IsRunning();

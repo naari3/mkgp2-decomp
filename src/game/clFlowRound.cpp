@@ -153,7 +153,7 @@ inline void clFlowRound::SetTitle(int idx) {
         this->title->SetupAnim(0x1BF, 0, 0);
         this->title->SetAnimParam(0x1970, s_roundTitle[g_cupRoundResRow[g_cupId]]);
         this->title->Preload();
-        this->title->SetFlag(1);
+        this->title->SetLoop(1);
     }
 }
 
@@ -665,14 +665,14 @@ int clFlowRound::SetTileState(int index, int state) {
         break;
     case TILE_UNSELECTED:
         CreateTile(this, index, 15, 0.0f, 0.7f);
-        slot->spr->SetFlag(1);
+        slot->spr->SetLoop(1);
         break;
     case TILE_DISMISS:
         CreateTile(this, index, 12, 0.0f, 0.7f);
         break;
     case TILE_SELECTED:
         CreateTile(this, index, 9, 10.0f, 1.0f);
-        slot->spr->SetFlag(1);
+        slot->spr->SetLoop(1);
         break;
     case TILE_CHOSEN:
         CreateTile(this, index, 6, 10.0f, 1.0f);
@@ -730,13 +730,13 @@ static void UpdateTile(clFlowRound *self, int j) {
                 slot->spr->x = (640.0f + g_roundTilePos[j].x) - (640.0f * (float)slot->frame) / 12.0f;
                 if (slot->frame >= 12) {
                     slot->step++;
-                    slot->spr->SetFlag(1);
+                    slot->spr->SetLoop(1);
                 }
             }
             break;
         case TILE_CHOSEN:
             CreateTile(self, j, 0, 15.0f, 1.0f);
-            slot->spr->SetFlag(1);
+            slot->spr->SetLoop(1);
             break;
         case TILE_DISMISS:
         case TILE_LEAVE:
