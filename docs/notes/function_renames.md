@@ -5389,3 +5389,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `DebugOverlay_Dispatch` -> `FlowDispatcher::DrawDebugOverlay` (0x8002BE18, FlowDispatcher.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `MainGameLoop` -> `FlowDispatcher::MainLoop` (0x8002C5E8, FlowDispatcher.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `ItemObject_TryAcquireTarget` -> `RaceContextSlot::TryAcquireTarget` (0x800A4F64, RaceContext.cpp): member instead of a free function taking the object.
