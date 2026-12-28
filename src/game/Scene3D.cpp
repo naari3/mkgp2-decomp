@@ -117,6 +117,11 @@ int clCamera::GetInterest(Vec *output) {
     return 1;
 }
 
+/* Points the camera at the kart (matrix, raised by height) from (0, y, z)
+ * in kart space, or in CAMERA_ORBIT circles it 0.8 degrees a frame at
+ * radius. While recording, keeps the kart's position every 100 units and,
+ * once it is back within 100 of the start after more than 10 points, prints
+ * them as a stLine2 table and stops. */
 int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     Vec vector;
     float x = 0.0f;
@@ -206,6 +211,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     return 1;
 }
 
+/* Sets the CObj's view matrix directly (and marks it user-set). */
 int clCamera::SetViewMatrix(float (*matrix)[4]) {
     HSD_CObj *camera;
     if (this->archive == 0) {
@@ -236,6 +242,8 @@ int clCamera::SetInterest(const Vec *value) {
     return 1;
 }
 
+/* Sets the CObj's fov and aspect and rebuilds the frustum (perspective
+ * cameras only; others print a warning). */
 int clCamera::SetPerspective(float fov, float aspectIn) {
     float aspect;
 
@@ -263,6 +271,7 @@ void clCamera::GetPerspective(float *fov, float *aspect) {
     }
 }
 
+/* (x, y, z) through the CObj's viewing matrix; any out pointer may be 0. */
 void clCamera::UnprojectPoint(float x, float y, float z, float *outX, float *outY, float *outZ) {
     Mtx matrix;
     Vec vector;
@@ -310,6 +319,8 @@ void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDep
     *outZ = transformed.z;
 }
 
+/* Sets the far plane and rebuilds the frustum (perspective cameras only;
+ * others print a warning). */
 int clCamera::SetFarClip(float farPlane) {
     float aspect;
     if (!this->archive) {

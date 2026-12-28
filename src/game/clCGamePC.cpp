@@ -2,6 +2,7 @@
  * (CUP_PC_CHALLENGE, MiniGame_CreateByCupId): a run to the finish line through
  * obstacle gates, some with electric (biribiri) poles. */
 #include "game/types/RaceSound.h"
+#include "game/GameIds.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/ClRomTable_PurgeAll.h"
@@ -91,7 +92,7 @@ extern const char *g_biribiriObjFiles[7] = {
 };
 
 /* Obstacle gates: two posts, gate yaw, post model, electric pole flag. */
-extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
+extern const BiribiriObstacleDesc g_biribiriObstacles[BIRIBIRI_OBSTACLES] = {
     {{113.0f, 0.0f, -1700.0f}, {-113.0f, 0.0f, -1700.0f}, 0.0f, 0, 0},
     {{113.0f, 0.0f, -3900.0f}, {-113.0f, 0.0f, -3900.0f}, 0.0f, 1, 0},
     {{113.0f, 0.0f, -5800.0f}, {-113.0f, 0.0f, -5800.0f}, 0.0f, 2, 0},
@@ -123,7 +124,7 @@ inline void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs) {
     if (GetCourseScene3D() != 0) {
         GetCourseScene3D()->GetEyePosition(&camera);
     }
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         float lift;
         obs->obstacles[i].phase += 1.0f;
         if (obs->obstacles[i].phase >= 120.0f) {
@@ -203,6 +204,7 @@ struct BLGoalLine {
         normal.y = dir.y;
         normal.z = dir.x;
     }
+    unsigned char CheckGoal(Vec *pos);
 };
 
 extern "C" {
@@ -219,7 +221,7 @@ extern const char *g_biribiriObjFiles[];
 
 struct BLObstacles {
     clNormal3D *model[7];
-    BiribiriObstacle obstacles[9];
+    BiribiriObstacle obstacles[BIRIBIRI_OBSTACLES];
     BLObstacles() {
         int i;
         unsigned int j;
@@ -230,7 +232,7 @@ struct BLObstacles {
             }
         }
         model[6]->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-        for (j = 0; j < 9; j++) {
+        for (j = 0; j < BIRIBIRI_OBSTACLES; j++) {
             Vec d;
             obstacles[j].a = g_biribiriObstacles[j].a;
             obstacles[j].b = g_biribiriObstacles[j].b;
@@ -261,6 +263,8 @@ static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) {
     return dynamic_cast<clCGamePC *>(p);
 }
 
+/* Builds the challenge: course, light and shadow, the player's kart at the
+ * start, Lakitu, camera, HUD, the timer, the gates and the goal line. */
 clCGamePC::clCGamePC() {
     Vec pos;
 
@@ -318,7 +322,6 @@ clCGamePC::clCGamePC() {
 }
 
 /* ref_DEC follows the canonical HSD object.h inline. */
-/* The car is deleted through its second virtual slot. */
 static inline int BiribiriRefDec(BiribiriLight *obj) {
     unsigned char unreferenced;
     if ((unreferenced = (obj->references == (unsigned short)0xFFFF))) {
@@ -346,16 +349,18 @@ static inline void BiribiriCameraRelease(clShadow *camera) {
     }
 }
 
-static inline void BiribiriDestroyObstacles(BiribiriObstacles *obstacles) {
-    if (obstacles) {
+inline void BiribiriObstacles::DestroyObstacles() {
+    if (this) {
         int i;
         for (i = 0; i < 7; i++) {
-            delete obstacles->model[i];
+            delete model[i];
         }
-        delete obstacles;
+        delete this;
     }
 }
 
+/* Frees all of it again (the car through its virtual destructor) and purges
+ * the ROM cache. */
 clCGamePC::~clCGamePC() {
     {
         if (g_raceSound) {
@@ -375,7 +380,7 @@ clCGamePC::~clCGamePC() {
         }
         delete this->environment;
         delete this->hud;
-        BiribiriDestroyObstacles(this->obstacles);
+        this->obstacles->DestroyObstacles();
         if (this->goal) {
             delete this->goal;
         }
@@ -386,17 +391,19 @@ clCGamePC::~clCGamePC() {
     }
 }
 
-static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec *pos) {
+/* 1 when pos passes under the bar of a gate not touched yet, within 10 of
+ * its line; marks that gate touched and plays sound 0x90. */
+inline unsigned char BiribiriObstacles::CheckHit(Vec *pos) {
     unsigned int i;
     Vec d;
 
-    for (i = 0; i < 9; i++) {
-        if (obs->obstacles[i].hit == 0) {
+    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
+        if (obstacles[i].hit == 0) {
             float dot;
-            PSVECSubtract(pos, &obs->obstacles[i].a, &d);
-            dot = PSVECDotProduct(&d, &obs->obstacles[i].direction);
-            if (dot < 10.0f && dot > (-10.0f) && pos->y < obs->obstacles[i].center.y) {
-                obs->obstacles[i].hit = 1;
+            PSVECSubtract(pos, &obstacles[i].a, &d);
+            dot = PSVECDotProduct(&d, &obstacles[i].direction);
+            if (dot < 10.0f && dot > (-10.0f) && pos->y < obstacles[i].center.y) {
+                obstacles[i].hit = 1;
                 SoundMgr_PlaySE(0x90);
                 return 1;
             }
@@ -405,13 +412,17 @@ static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec
     return 0;
 }
 
-static inline unsigned char BiribiriCheckGoal(BLGoalLine *goal, Vec *pos) {
+inline unsigned char BLGoalLine::CheckGoal(Vec *pos) {
     Vec d;
 
-    PSVECSubtract(pos, &goal->a, &d);
-    return PSVECDotProduct(&d, &goal->normal) > 0.0f;
+    PSVECSubtract(pos, &a, &d);
+    return PSVECDotProduct(&d, &normal) > 0.0f;
 }
 
+/* One frame: drives the kart (slowed to half speed after the end), counts
+ * the time down, zaps the kart as by ITEM_DENGEKI_STICK when it touches a
+ * bar, and at the goal or when time runs out pays the coins for the time
+ * taken and shows the result. */
 int clCGamePC::Update() {
     clInputInterface *input;
 
@@ -449,16 +460,16 @@ int clCGamePC::Update() {
         Vec pos;
         float(*mtx)[4] = this->car->GetDriver()->GetKartRootMtx();
         Mtx_GetTranslation(&pos, mtx);
-        if (BiribiriCheckObstacleHit(this->obstacles, &pos)) {
+        if (this->obstacles->CheckHit(&pos)) {
             ItemObject info;
             this->car->GetDriver()->ReactRear();
             memset(&info, 0, sizeof(info));
             info.position = pos;
-            info.kind = 8;
+            info.kind = ITEM_DENGEKI_STICK;
             this->car->HandleObstacleHit(
                 &info);
         }
-        if (BiribiriCheckGoal(this->goal, &pos)) {
+        if (this->goal->CheckGoal(&pos)) {
             this->success = 1;
             this->finished = 1;
             this->car->CancelEffects();
@@ -521,46 +532,46 @@ int clCGamePC::Update() {
     return -2;
 }
 
-/* The mini-game base; its key function and table live in clCGame.cpp. */
-
-/* The Biribiri land (electric gates) mini-game. */
-static inline void BiribiriDrawObstacles(BiribiriObstacles *obs) {
+/* Draws each gate's two poles (with their glow on the gates that have one)
+ * and, until the kart has touched it, the electric bar between them. */
+inline void BiribiriObstacles::DrawObstacles() {
     unsigned int i;
 
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < BIRIBIRI_OBSTACLES; i++) {
         int model = g_biribiriObstacles[i].model;
         float yaw = g_biribiriObstacles[i].yaw;
         if (model != 0) {
             yaw += 3.141592f;
         }
-        obs->model[model]->SetJObjPositionVec(&obs->obstacles[i].a);
-        obs->model[model]->SetJObjRotationY(yaw);
-        obs->model[model]->RenderJObjTree(7);
+        this->model[model]->SetJObjPositionVec(&obstacles[i].a);
+        this->model[model]->SetJObjRotationY(yaw);
+        this->model[model]->RenderJObjTree(7);
         if (g_biribiriObstacles[i].glow) {
-            obs->model[5]->SetJObjPositionX(obs->obstacles[i].a.x);
-            obs->model[5]->SetJObjPositionY(obs->obstacles[i].a.y + g_biribiriGlowYOffset);
-            obs->model[5]->SetJObjPositionZ(obs->obstacles[i].a.z);
-            obs->model[5]->SetJObjRotationY(yaw);
-            obs->model[5]->RenderJObjTree(7);
+            this->model[5]->SetJObjPositionX(obstacles[i].a.x);
+            this->model[5]->SetJObjPositionY(obstacles[i].a.y + g_biribiriGlowYOffset);
+            this->model[5]->SetJObjPositionZ(obstacles[i].a.z);
+            this->model[5]->SetJObjRotationY(yaw);
+            this->model[5]->RenderJObjTree(7);
         }
-        obs->model[model]->SetJObjPositionVec(&obs->obstacles[i].b);
-        obs->model[model]->SetJObjRotationY(yaw);
-        obs->model[model]->RenderJObjTree(7);
+        this->model[model]->SetJObjPositionVec(&obstacles[i].b);
+        this->model[model]->SetJObjRotationY(yaw);
+        this->model[model]->RenderJObjTree(7);
         if (g_biribiriObstacles[i].glow) {
-            obs->model[5]->SetJObjPositionX(obs->obstacles[i].b.x);
-            obs->model[5]->SetJObjPositionY(obs->obstacles[i].b.y + g_biribiriGlowYOffset);
-            obs->model[5]->SetJObjPositionZ(obs->obstacles[i].b.z);
-            obs->model[5]->SetJObjRotationY(yaw);
-            obs->model[5]->RenderJObjTree(7);
+            this->model[5]->SetJObjPositionX(obstacles[i].b.x);
+            this->model[5]->SetJObjPositionY(obstacles[i].b.y + g_biribiriGlowYOffset);
+            this->model[5]->SetJObjPositionZ(obstacles[i].b.z);
+            this->model[5]->SetJObjRotationY(yaw);
+            this->model[5]->RenderJObjTree(7);
         }
-        if (obs->obstacles[i].hit == 0) {
-            obs->model[6]->SetJObjPositionVec(&obs->obstacles[i].center);
-            obs->model[6]->SetJObjRotationY(yaw);
-            obs->model[6]->RenderJObjTree(7);
+        if (obstacles[i].hit == 0) {
+            this->model[6]->SetJObjPositionVec(&obstacles[i].center);
+            this->model[6]->SetJObjRotationY(yaw);
+            this->model[6]->RenderJObjTree(7);
         }
     }
 }
 
+/* Draws the course, kart, Lakitu, gates and items, then the HUD. */
 void clCGamePC::Draw() {
     if (this->visible == 0) {
         return;
@@ -572,7 +583,7 @@ void clCGamePC::Draw() {
         this->lakitu->RenderJObjIfWithinRange();
         this->environment->RenderObjects_Timed();
         this->environment->RenderSubsystemPass2_Timed();
-        BiribiriDrawObstacles(this->obstacles);
+        this->obstacles->DrawObstacles();
         Scene_DrawItemsAndFlush();
         this->environment->RenderSubsystemPass4_Timed();
         teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);

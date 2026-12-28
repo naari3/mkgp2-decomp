@@ -112,6 +112,15 @@ typedef struct TestPage {
     struct CardCreateState *createState; /* 0x280 */
     int error; /* 0x284 */
     int status; /* 0x288 */
+    void DrawMenu(MenuItem *items);
+    unsigned int VersusPlayCount();
+    void DrawHMS(int y, unsigned int secs);
+    unsigned char HasFatalError();
+    BackupData *GetBackup();
+    int BeginCardDataTransfer(int st);
+    void DrawItems(int sel);
+    void DrawCardDataCheckItems();
+    void DrawStandardItems(MenuItem *items);
 } TestPage;
 
 typedef char TestPage_size_check[sizeof(TestPage) == 0x28C ? 1 : -1];

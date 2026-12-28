@@ -33,6 +33,7 @@ public:
     virtual void Draw();
     virtual void Start(int delay);
     void SetLapTime(int, float);
+    void ShowHudSprites(int variant);
 };
 
 #endif /* GAME_TYPES_CLRECDISP_H */

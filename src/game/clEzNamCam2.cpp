@@ -23,8 +23,8 @@ short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
 
-static inline void NamCamAddCountdown(clMnTaskManager *list, int id, int number) {
-    list->Add(new clEzNamCamCount(id, number), 0);
+inline void clMnTaskManager::AddCountdown(int id, int number) {
+    Add(new clEzNamCamCount(id, number), 0);
 }
 
 static inline void NamCamDrawBorders() {
@@ -53,21 +53,21 @@ static inline void NamCamDrawBorders() {
     }
 }
 
-static inline void NamCamCopyCapture(clEzNamCam2 *self) {
-    if (self->camera == 1) {
+inline void clEzNamCam2::CopyCapture() {
+    if (camera == 1) {
         G2D_End();
         GXTexModeSync();
         int width = g_backupData.panel.namCamOffsetX;
         int height = g_backupData.panel.namCamOffsetY;
         void *context = GetDisplayContext(GetDisplayBufferIndex());
         DrawNamCamImage(context,
-            self->capture.p->buffers.p->pixels, 320, 240, 6,
+            capture.p->buffers.p->pixels, 320, 240, 6,
             (unsigned short)((int)lbl_806DA5B4 - width),
             (unsigned short)((int)lbl_806DA5B8 - height),
             (unsigned short)((int)lbl_806DA5BC - width),
             (unsigned short)((int)lbl_806DA5C0 - height), 128, 128, 4);
         G2D_Begin(0);
-        if (self->camera == 1) PCBComm_ResendDisplayContext();
+        if (camera == 1) PCBComm_ResendDisplayContext();
     }
 }
 
@@ -285,14 +285,14 @@ void clEzNamCam2::TickCountdown() {
     id = 6;
     do {
         if (timer == time) {
-            NamCamAddCountdown(list.p, id, number);
+            list.p->AddCountdown(id, number);
             clMnTaskInterface *task = list.p->Find(id);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
                 counter->x = lbl_806DA5CC;
                 counter->y = lbl_806DA5D0;
             }
-            NamCamAddCountdown(list.p, id + 1, number);
+            list.p->AddCountdown(id + 1, number);
             task = list.p->Find(id + 1);
             if (task) {
                 clEzNamCamCount *counter = dynamic_cast<clEzNamCamCount *>(task);
@@ -467,7 +467,7 @@ void clEzNamCam2::Update() {
         if (IsSyncReached()) state = clEzNamCam2::STATE_COPY;
         break;
     case clEzNamCam2::STATE_COPY:
-        NamCamCopyCapture(this);
+        CopyCapture();
         fade->Set(0, 255, 22);
         state = clEzNamCam2::STATE_FADE_OUT;
         break;

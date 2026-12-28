@@ -30,6 +30,7 @@ struct GreenShellWork {
     /* 0x0F0 */ unsigned char aliased;  /* ItemWorkCommon::aliased: hits as another kind */
     /* 0x0F1 */ unsigned char pad_0F1[0x3];
     /* 0x0F4 */ int aliasKind;  /* ItemWorkCommon::aliasKind */
+    void StopRollSE();
 };
 
 #endif /* GAME_TYPES_GREENSHELLWORK_H */

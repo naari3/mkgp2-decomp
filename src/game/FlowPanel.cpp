@@ -27,18 +27,18 @@
 #include "game/UISeHelpers.h"
 #include "game/types/operator_new.h"
 
-static inline void InitMembers(FlowPanel *panel) {
-    panel->state = FlowPanel::STATE_CLOSED;
-    panel->layout = 0;
-    panel->timer = 0;
-    panel->alpha = 0;
-    panel->layer = 5;
-    panel->showBg = 0;
-    panel->autoClose = 1;
-    panel->busyIcon = 0;
-    panel->frame = 0;
+inline void FlowPanel::InitMembers() {
+    state = FlowPanel::STATE_CLOSED;
+    layout = 0;
+    timer = 0;
+    alpha = 0;
+    layer = 5;
+    showBg = 0;
+    autoClose = 1;
+    busyIcon = 0;
+    frame = 0;
     for (int i = 0; i < 3; i++) {
-        panel->icons[i] = new ResCtrl;
+        icons[i] = new ResCtrl;
     }
 }
 
@@ -48,7 +48,7 @@ static inline void InitMembers(FlowPanel *panel) {
 void FlowPanel_GetTextStyle(float &advance, float &scale);
 
 FlowPanel::FlowPanel() {
-    InitMembers(this);
+    InitMembers();
     float advance;
     float scale;
     FlowPanel_GetTextStyle(advance, scale);
@@ -95,28 +95,28 @@ FlowPanel::~FlowPanel() {
     }
 }
 
-static inline void ClosePanel(FlowPanel *self) {
-    if (self->state != FlowPanel::STATE_CLOSED && self->state != FlowPanel::STATE_CLOSING) {
-        self->state = FlowPanel::STATE_CLOSING;
-        self->timer = 0;
-        self->alpha = 128;
-        self->layout = -1;
-        if (self->frame) {
-            self->frame->SetupAnim(15, 1, 0);
+inline void FlowPanel::ClosePanel() {
+    if (state != FlowPanel::STATE_CLOSED && state != FlowPanel::STATE_CLOSING) {
+        state = FlowPanel::STATE_CLOSING;
+        timer = 0;
+        alpha = 128;
+        layout = -1;
+        if (frame) {
+            frame->SetupAnim(15, 1, 0);
         } else {
-            self->frame = new Sprite(15, 1, 0);
+            frame = new Sprite(15, 1, 0);
         }
-        self->frame->SetAnimTime(0.0f);
-        self->frame->layer = self->layer;
+        frame->SetAnimTime(0.0f);
+        frame->layer = layer;
         for (int i = 0; i < 3; i++) {
-            self->texts[i]->SetTexture("");
-            self->texts[i]->color = 0xFFFFFF00;
+            texts[i]->SetTexture("");
+            texts[i]->color = 0xFFFFFF00;
         }
-        self->icons[1]->Clear();
-        self->icons[0]->Clear();
-        self->icons[2]->Clear();
-        if (self->busyIcon) {
-            self->busyIcon->Release();
+        icons[1]->Clear();
+        icons[0]->Clear();
+        icons[2]->Clear();
+        if (busyIcon) {
+            busyIcon->Release();
         }
         UiSE_PanelClose();
     }
@@ -154,7 +154,7 @@ void FlowPanel::Update(bool pressed) {
         break;
     case STATE_OPEN:
         if ((timer >= 180 || pressed) && autoClose == 1) {
-            ClosePanel(this);
+            ClosePanel();
         }
         break;
     case STATE_CLOSING:

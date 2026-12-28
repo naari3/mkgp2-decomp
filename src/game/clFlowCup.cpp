@@ -126,8 +126,8 @@ inline void clFlowCup::PlayCupMusic(int sel) {
     }
 }
 
-static inline void SetX(Sprite *spr, float x) {
-    spr->x = x;
+inline void Sprite::SetX(float x) {
+    this->x = x;
 }
 
 
@@ -576,8 +576,8 @@ int clFlowCup::Update() {
             base = -640.0f + this->cupSlideX;
         }
         for (i = 0; i < 8; i++) {
-            SetX(this->slots[i].sprite, this->cupSlideX + g_cupIconIds[i].x);
-            SetX(this->icons[i], base + g_cupIconIds[i].x);
+            this->slots[i].sprite->SetX(this->cupSlideX + g_cupIconIds[i].x);
+            this->icons[i]->SetX(base + g_cupIconIds[i].x);
         }
         {
             float x = 322.0f + base;

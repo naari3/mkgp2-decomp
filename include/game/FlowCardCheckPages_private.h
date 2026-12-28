@@ -127,6 +127,7 @@ public:
     virtual void Unused14();
     virtual void SlideIn();
     virtual void OnHidden();
+    void SetPageCharaGroup(int index);
 };
 
 /* The item page: the grid of the 60 items, owned ones selectable. */
@@ -152,6 +153,7 @@ public:
     virtual void SlideIn();
     virtual void SlideOut();
     virtual void OnHidden();
+    void ProcessItemInput();
 };
 
 /* The basic data page: name, plays left and coins. */

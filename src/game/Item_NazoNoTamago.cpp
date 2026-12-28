@@ -35,15 +35,17 @@
  * steering by Item_HomingScanAndSteer (Item_NazoNoTamago_HeldThrown). On a
  * kart or an item it opens (Item_ResolveHit): a kart it struck directly
  * takes the hit and, by what the egg holds, also a teresa (ITEM_TERESA) or
- * an explosion (ITEM_BOMB_EXPLOSION). A kart that holds it off sends it
- * back; pushed, it circles the pusher; a fall or the hit registry dropping
- * it make it fall and fade. */
+ * an explosion (ITEM_BOMB_EXPLOSION). Pushed, it circles the pusher; a fall
+ * or the hit registry dropping it make it fall and fade. */
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub);
 
+/* The egg cracks open. On a direct kart hit it hits the kart, and by
+ * u00.directHit holds nothing (0), lets out a Boo (1, ITEM_TERESA) or
+ * blows up (2, ITEM_BOMB_EXPLOSION). */
 static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *e;
 
@@ -82,6 +84,8 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     Item_Finish(self);
 }
 
+/* The egg's states: held, thrown and homing; a kart hit, an item hit or a
+ * push open it, a fall or a time-out make it fall and fade. */
 void Item_Tick_NazoNoTamago(ItemObject *self) {
     int i;
     ItemWorkCommon *sub = &self->common;
@@ -143,6 +147,8 @@ void Item_Tick_NazoNoTamago(ItemObject *self) {
     }
 }
 
+/* In the hand until thrown or dropped, then flies at its target, bouncing
+ * off walls (sound 0xCB), and turns into the reaction its collision gives. */
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int landed;
@@ -272,6 +278,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

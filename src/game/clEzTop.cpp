@@ -39,9 +39,9 @@ extern "C" {
 #include "game/speed_curves.h"
 }
 
-static inline void SetWidgetPosition(ItemSelectChildSprite *w, float x, float y) {
-    w->x = x;
-    w->baseY = y;
+inline void ItemSelectChildSprite::SetWidgetPosition(float x, float y) {
+    this->x = x;
+    baseY = y;
 }
 
 extern "C" {
@@ -330,9 +330,9 @@ clEzTopForText::clEzTopForText() {
     widgets[0] = new ItemSelectChildSprite(0);
     widgets[1] = new ItemSelectChildSprite(0);
     widgets[2] = new ItemSelectChildSprite(0);
-    SetWidgetPosition(widgets[0], 140.0f, 210.0f);
-    SetWidgetPosition(widgets[1], 240.0f, 210.0f);
-    SetWidgetPosition(widgets[2], 340.0f, 210.0f);
+    widgets[0]->SetWidgetPosition(140.0f, 210.0f);
+    widgets[1]->SetWidgetPosition(240.0f, 210.0f);
+    widgets[2]->SetWidgetPosition(340.0f, 210.0f);
     jumpMode = InputCmd_GetJumpMode();
 }
 

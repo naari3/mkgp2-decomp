@@ -55,6 +55,7 @@ typedef struct ItemInfoPanel {
     void SetItem(int item, unsigned char loadText);
     void SetLayer(int v);
     void SetLayerAndSprite(int v);
+    void DrawLabel(ItemInfoLabel *part, unsigned char r, unsigned char g, unsigned char b);
 } ItemInfoPanel;
 
 #endif /* GAME_TYPES_ITEMINFOPANEL_H */

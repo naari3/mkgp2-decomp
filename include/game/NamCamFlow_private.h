@@ -134,6 +134,7 @@ public:
     void DrawLabels();
     void TickCountdown();
     void DrawPrompt();
+    void CopyCapture();
 };
 
 extern "C" {

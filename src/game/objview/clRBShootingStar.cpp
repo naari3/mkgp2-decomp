@@ -93,53 +93,53 @@ extern "C" {
 extern const Vec kShootingStarPoints[12];
 #include "sysdolphin/baselib/jobj.h"
 }
-static inline float variation(clRBShootingStar *o) {
-    if (o->variationIndex >= 48) {
-        o->variationIndex = 0;
+inline float clRBShootingStar::Variation() {
+    if (variationIndex >= 48) {
+        variationIndex = 0;
     }
-    return g_randTable48[o->variationIndex++];
+    return g_randTable48[variationIndex++];
 }
 #include "game/JObjInline.h"
 #include "game/MtxTranslationInline.h"
 
-static inline void freeParticle(clRBShootingStar *o, StarSparkle *&out) {
+inline void clRBShootingStar::FreeParticle(StarSparkle *&out) {
     for (int i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
-        if (o->particles[i].age < 0.0f) {
-            out = &o->particles[i];
+        if (particles[i].age < 0.0f) {
+            out = &particles[i];
             return;
         }
     }
     out = 0;
 }
-static inline void updateParticle(StarSparkle *q) {
-    q->scale += q->speed;
-    if (q->age < 10.0f) {
-        q->alpha = q->maxAlpha * (q->age / 10.0f);
+inline void StarSparkle::UpdateParticle() {
+    scale += speed;
+    if (age < 10.0f) {
+        alpha = maxAlpha * (age / 10.0f);
     } else {
-        q->alpha = q->maxAlpha - q->maxAlpha * ((q->age - 10.0f) / 30.0f);
+        alpha = maxAlpha - maxAlpha * ((age - 10.0f) / 30.0f);
     }
-    if ((q->age += 1.0f) > 40.0f) {
-        q->age = -1.0f;
+    if ((age += 1.0f) > 40.0f) {
+        age = -1.0f;
     }
 }
-static inline void initializeMatrix(clRBShootingStar *o, clCamera *scene, int index) {
+inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
     HSD_JObj *joint;
-    o->matrices[index].age = 0.0f;
-    joint = o->matrices[index].joint;
+    matrices[index].age = 0.0f;
+    joint = matrices[index].joint;
     HSD_JObjSetupMatrix(joint);
-    PSMTXScale(o->matrices[index].matrix, 1.0f + variation(o), 1.0f, 1.0f);
-    PSMTXConcat(o->matrices[index].matrix, scene->GetInvViewMatrix(), o->matrices[index].matrix);
-    o->matrices[index].matrix[0][3] = joint->mtx[0][3];
-    o->matrices[index].matrix[1][3] = joint->mtx[1][3];
-    o->matrices[index].matrix[2][3] = joint->mtx[2][3];
-    o->delay = (int)(30.0f + 30.0f * variation(o));
+    PSMTXScale(matrices[index].matrix, 1.0f + Variation(), 1.0f, 1.0f);
+    PSMTXConcat(matrices[index].matrix, scene->GetInvViewMatrix(), matrices[index].matrix);
+    matrices[index].matrix[0][3] = joint->mtx[0][3];
+    matrices[index].matrix[1][3] = joint->mtx[1][3];
+    matrices[index].matrix[2][3] = joint->mtx[2][3];
+    delay = (int)(30.0f + 30.0f * Variation());
 }
-static inline void updateMatrices(clRBShootingStar *o, int &i) {
+inline void clRBShootingStar::UpdateMatrices(int &i) {
     unsigned int point;
     ShootingStar *p;
     StarSparkle *q;
-    for (i = 0; i < o->count; i++) {
-        p = &o->matrices[i];
+    for (i = 0; i < count; i++) {
+        p = &matrices[i];
         if (p->age < 0.0f) {
             continue;
         }
@@ -150,13 +150,13 @@ static inline void updateMatrices(clRBShootingStar *o, int &i) {
         if (p->age >= 20.0f) {
             point = ((int)(p->age - 20.0f)) >> 1;
             if (point < 12) {
-                freeParticle(o, q);
+                FreeParticle(q);
                 if (q) {
                     q->age = 0.0f;
                     q->scale = 0.0f;
                     q->alpha = 0.0f;
-                    q->speed = 0.025f + 0.05f * variation(o);
-                    q->maxAlpha = 0.5f + 0.5f * variation(o);
+                    q->speed = 0.025f + 0.05f * Variation();
+                    q->maxAlpha = 0.5f + 0.5f * Variation();
                     PSMTXMultVec(p->matrix, &kShootingStarPoints[point], &q->pos);
                 }
             }
@@ -183,13 +183,13 @@ void clRBShootingStar::Update() {
         index = (int)(count * random);
         if (-1.0f == matrices[index].age) {
             scene = GetCourseScene3D();
-            initializeMatrix(this, scene, index);
+            InitializeMatrix(scene, index);
         }
     }
-    updateMatrices(this, i);
+    UpdateMatrices(i);
     for (i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {
         if (!(particles[i].age < 0.0f)) {
-            updateParticle(&particles[i]);
+            particles[i].UpdateParticle();
         }
     }
 }

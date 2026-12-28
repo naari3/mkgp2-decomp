@@ -95,12 +95,12 @@ extern "C" int HitMessageOverlay_Destroy()
     return 1;
 }
 
-static inline void Tween_Tick(clFloatCounter *t) {
+inline void clFloatCounter::TickTween() {
     short lim;
-    t->frame++;
-    lim = t->duration;
-    if (t->frame >= lim) {
-        t->frame = lim;
+    frame++;
+    lim = duration;
+    if (frame >= lim) {
+        frame = lim;
     }
 }
 
@@ -120,7 +120,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
     }
 
     g_hitMessageFrame++;
-    Tween_Tick(g_hitMessageSlideTween);
+    g_hitMessageSlideTween->TickTween();
     if (g_hitMessageFrame == 0xA6) {
         g_hitMessageSlideTween->Set(0.0f, 140.0f, 0x10);
     }
@@ -137,7 +137,7 @@ extern "C" int HitMessageOverlay_FrameUpdate()
         g_hitMessageSwingSpeed = 1.0f;
     }
 
-    Tween_Tick(g_hitMessageBlinkTween);
+    g_hitMessageBlinkTween->TickTween();
     g_hitMessageBlinkFrame = (g_hitMessageBlinkFrame + 1) % 20;
     if (g_hitMessageBlinkFrame == 0) {
         g_hitMessageBlinkTween->Set(0.0f, 1.0f, 10);

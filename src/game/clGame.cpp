@@ -4330,7 +4330,9 @@ typedef struct RaceKartSlot {
 }
 #include "game/bitread/TaPassword.h"
 extern "C" {
-RaceKartSlot g_raceKartSlots[8];
+/* The karts of a race. */
+enum { RACE_KART_SLOTS = 8 };
+RaceKartSlot g_raceKartSlots[RACE_KART_SLOTS];
 /* The unit's small zero data, 0x806D1258..0x806D12E8, in address order; the
  * rest of the game reads most of it. The singleton pointer and the last
  * three follow the class below. */
@@ -4395,12 +4397,11 @@ RankSlot g_rankSlots[8];
 /* -sym on: ~teSingleton is the header's .text, behind this file's, and
  * the static initializer follows it. */
 #include "game/types/clGame.h"
-static inline void ClearRankEntry(RankEntry *entry, int position)
-{
-    entry->charId = 0;
-    entry->position = position;
-    entry->score = 0.0f;
-    entry->time = 1000.0f;
+inline void RankEntry::Clear(int position) {
+    charId = 0;
+    this->position = position;
+    score = 0.0f;
+    time = 1000.0f;
 }
 
 static inline void SetDefaultCourseParams(void);
@@ -4478,7 +4479,7 @@ clGame::clGame() {
     g_roundItemChoices[2] = ITEM_BANANA;
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
-    g_itemChoiceMode = 1;
+    g_itemChoiceMode = ITEMCHOICE_THREE;
     g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
     g_currentSceneState = 2;
@@ -4701,13 +4702,13 @@ static inline void SetDefaultCourseParams(void)
         RoundLength longRound;
 
         for (i = 0; i < 5; ++i, ++p) {
-            ClearRankEntry(p, 0);
+            p->Clear(0);
         }
         longRound = ROUND_LONG;
         for (i = 0; i < 5; ++i, ++p) {
-            ClearRankEntry(p, longRound);
+            p->Clear(longRound);
         }
-        ClearRankEntry(&g_latestRaceResult.entry, 0);
+        g_latestRaceResult.entry.Clear(0);
         g_raceResultLatest = (void *)4;
         g_courseRanksInitialized = 1;
         ResetCourseRanks(rank, 0.0f, 1);
@@ -4738,12 +4739,12 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         RankEntry *p = g_raceResultRankEntries[0];
 
         for (i = 0; i < 5; ++i, ++p) {
-            ClearRankEntry(p, 0);
+            p->Clear(0);
         }
         for (i = 1; i <= 5; ++i, ++p) {
-            ClearRankEntry(p, 1);
+            p->Clear(1);
         }
-        ClearRankEntry(&g_latestRaceResult.entry, 0);
+        g_latestRaceResult.entry.Clear(0);
         g_raceResultLatest = (void *)4;
         g_courseRanksInitialized = 1;
         ResetCourseRanks(rank, 0.0f, 1);
@@ -5906,7 +5907,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1;
-int g_itemChoiceMode = 1;
+int g_itemChoiceMode = ITEMCHOICE_THREE;
 int g_currentSceneState = 2;
 int g_kartVariant = -1;
 int g_kartStartSlot = -1;
@@ -6060,7 +6061,7 @@ void RaceSlot_ResetAll(void)
 {
     int i;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < RACE_KART_SLOTS; i++) {
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
@@ -6087,7 +6088,7 @@ void RaceSlot_ResetAll(void)
 
 int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     if (driver < 0 || driver >= 8) {
@@ -6106,7 +6107,7 @@ int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
 
 int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     if (slot < 0 || slot >= 3) {
@@ -6118,7 +6119,7 @@ int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
 
 int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     g_raceKartSlots[i].driver = driver;
@@ -6127,7 +6128,7 @@ int RaceSlot_SetDriverPtr(int i, struct KartDriver *driver)
 
 struct KartDriver *RaceSlot_GetDriverPtr(int i)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return 0;
     }
     return g_raceKartSlots[i].driver;
@@ -6135,7 +6136,7 @@ struct KartDriver *RaceSlot_GetDriverPtr(int i)
 
 int RaceSlot_GetDriverId(int i)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return -1;
     }
     return g_raceKartSlots[i].driverId;
@@ -6143,7 +6144,7 @@ int RaceSlot_GetDriverId(int i)
 
 int GetKartSlotCharId(int i)
 {
-    if (i < 0 || i >= 8) {
+    if (i < 0 || i >= RACE_KART_SLOTS) {
         return -1;
     }
     return g_raceKartSlots[i].charId;
@@ -6189,7 +6190,7 @@ int GetKartStartSlot(int driver)
     if (driver <= -1 || driver >= 6) {
         return -1;
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < RACE_KART_SLOTS; i++) {
         if (driver == g_raceKartSlots[i].driverId) {
             return i;
         }
@@ -6490,7 +6491,7 @@ void *GetDisplayContext(int i)
 
 static inline void KartSlot_Set(int i, int driver, int chr)
 {
-    if (i < 0 || i >= 8 || chr < 0 || chr >= 15) {
+    if (i < 0 || i >= RACE_KART_SLOTS || chr < 0 || chr >= 15) {
         return;
     }
     g_raceKartSlots[i].driverId = driver;

@@ -35,6 +35,7 @@ enum PlayerCardVersion {
 };
 
 typedef struct PlayerData PlayerData;
+struct UnlockRemap;
 struct PlayerData {
     /* 0x000 */ unsigned short name[6]; /* NAME, six UTF-16 units */
     /* 0x00C */ unsigned char volume; /* VOLUME, 0..4, default 2 (ClSound_CardVolumeLevel maps it to a stream volume) */
@@ -99,6 +100,16 @@ struct PlayerData {
     unsigned char HasExtraItem(); /* any of extraFlags[0..2] */
     int CountItems();
     int GetItemTotal(); /* how many items there are, counted as CountItems counts */
+    bool HasAllItems();
+    int CardRes(int i);
+    unsigned char AllCupsCleared(int cc);
+    int CountUnlocked();
+    int CheckRemap(const UnlockRemap *r, int id);
+    int Resolve(int idx);
+    unsigned char RankReached(int cc, int cup);
+    unsigned char AllCupsComplete(int cc);
+    unsigned char RankReachedSigned(int cc, int cup);
+    unsigned char AllCupsCompleteSigned(int cc);
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];

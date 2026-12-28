@@ -36,6 +36,7 @@ struct clFloatCounter : clCounterInterface {
     virtual ~clFloatCounter() {}
     float Value() const;
     void Set(float from, float to, short dur);
+    void TickTween();
 };
 
 struct clIntCounter : clCounterInterface {
@@ -43,6 +44,7 @@ struct clIntCounter : clCounterInterface {
     virtual ~clIntCounter() {}
     int Value();
     void Set(int from, int to, short dur);
+    void TickFade();
 };
 
 #endif /* GAME_TYPES_CLCOUNTERS_H */

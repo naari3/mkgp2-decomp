@@ -21,17 +21,17 @@ extern "C" {
 extern const int g_pathFollowerCooldown;
 }
 
-static inline void ResetFollower(PathFollower *self) {
-    void *pathData = PathData::Get()->GetByContext(self->path);
-    if (self->cursor.get()) {
-        self->cursor.get()->ResetToPath((Waypoint *)pathData);
+inline void PathFollower::ResetFollower() {
+    void *pathData = PathData::Get()->GetByContext(path);
+    if (cursor.get()) {
+        cursor.get()->ResetToPath((Waypoint *)pathData);
     } else {
-        self->cursor.reset(new FollowerCursor(pathData));
+        cursor.reset(new FollowerCursor(pathData));
     }
     Vec position;
-    Mtx44_GetTranslation_RowMajor(&position, self->driver->GetKartRootMtx());
-    FollowerLocate(self->cursor.get(), &position);
-    self->cursor->Advance();
+    Mtx44_GetTranslation_RowMajor(&position, driver->GetKartRootMtx());
+    FollowerLocate(cursor.get(), &position);
+    cursor->Advance();
 }
 
 /* Built with -inline deferred, which generates the functions from the last to
@@ -68,7 +68,7 @@ void PathFollower::Update() {
     }
     if (requested != -1) {
         path = requested;
-        ResetFollower(this);
+        ResetFollower();
         requested = -1;
         cooldown = g_pathFollowerCooldown;
     }
@@ -112,7 +112,7 @@ void PathFollower::Update() {
             if (input->rankDifference > 0) {
                 mode = RULE_BEHIND_PLAYER;
                 path = PathRule_GetPath(candidate);
-                ResetFollower(this);
+                ResetFollower();
                 cooldown = g_pathFollowerCooldown;
                 return;
             }
@@ -121,7 +121,7 @@ void PathFollower::Update() {
             if (input->rankDifference < 0) {
                 mode = RULE_AHEAD_OF_PLAYER;
                 path = PathRule_GetPath(candidate);
-                ResetFollower(this);
+                ResetFollower();
                 cooldown = g_pathFollowerCooldown;
                 return;
             }
@@ -130,7 +130,7 @@ void PathFollower::Update() {
             if (g_totalLaps - driver->lap == 0) {
                 mode = RULE_FINAL_LAP;
                 path = PathRule_GetPath(candidate);
-                ResetFollower(this);
+                ResetFollower();
                 cooldown = g_pathFollowerCooldown;
                 return;
             }
@@ -139,7 +139,7 @@ void PathFollower::Update() {
             if (g_totalLaps - 1 == g_totalLaps - driver->lap) {
                 mode = RULE_FIRST_LAP;
                 path = PathRule_GetPath(candidate);
-                ResetFollower(this);
+                ResetFollower();
                 cooldown = g_pathFollowerCooldown;
                 return;
             }
@@ -148,7 +148,7 @@ void PathFollower::Update() {
             if (g_totalLaps - driver->lap == 1) {
                 mode = RULE_SECOND_TO_LAST_LAP;
                 path = PathRule_GetPath(candidate);
-                ResetFollower(this);
+                ResetFollower();
                 cooldown = g_pathFollowerCooldown;
                 return;
             }
@@ -159,7 +159,7 @@ void PathFollower::Update() {
     if (rank != driver->rank) {
         rank = driver->rank;
         path = PathVariant_Select(rank);
-        ResetFollower(this);
+        ResetFollower();
     }
 }
 

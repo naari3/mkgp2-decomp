@@ -37,9 +37,8 @@ struct KartDriver;
  * (Item_KannsyakuDama_PieceTick, variant 0..4), each thrown from the kart's
  * joint 12 with its own bend (g_kannsyakuDamaPieceBends), falling and
  * steering by Item_HomingScanAndSteer. A piece that hits a kart or an item
- * bursts (Effect_Kansyakudama_Update); a kart that holds it off sends it
- * back; pushed, it circles the pusher; a fall or the hit registry dropping
- * it make it fall and fade. */
+ * bursts (Effect_Kansyakudama_Update); pushed, it circles the pusher; a fall
+ * or the hit registry dropping it make it fall and fade. */
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.12217302f, 0.20943946f, 0.0f },
     { -0.14835295f, 0.13962631f, 0.0f },
@@ -68,6 +67,8 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub);
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub);
 void Item_KannsyakuDama_PieceTick(ItemObject *self);
 
+/* The firecracker bag in the hand: when used it throws five firecrackers
+ * (Item_KannsyakuDama_PieceTick, variants 0..4) and is gone. */
 void Item_Tick_KannsyakuDama(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     int i;
@@ -122,6 +123,8 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
     }
 }
 
+/* One firecracker: flies and homes; a kart or item hit or a push make it
+ * pop, a fall or a time-out make it fall and fade. */
 void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     DrawEffect *e;
@@ -170,6 +173,8 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Pops (Effect_Kansyakudama_Update, variant 1 on a kart) with sound 0x94
+ * and is gone. */
 static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
 
@@ -185,6 +190,8 @@ static void Item_KannsyakuDama_Burst(ItemObject *self, ItemWorkCommon *sub) {
     Item_Finish(self);
 }
 
+/* Flies at its target near the ground, bouncing off walls, and turns into
+ * the reaction its collision gives. */
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     float gy;
@@ -307,6 +314,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Off the course or out of time: falls (not on a time-out) and fades. */
 static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

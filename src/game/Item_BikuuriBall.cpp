@@ -30,8 +30,8 @@
  * frames, steering by Item_HomingScanAndSteer (Item_BikuuriBall_HeldThrown).
  * Whatever it meets (a kart, an item, a wall, the ground) or the end of its
  * time make it burst into its cloud (ITEM_BIKUURI_BALL_HIT,
- * Item_Tick_BikuuriBallBurst in Item_Explosion.cpp); a kart that holds it
- * off sends it back; pushed, it circles the pusher. */
+ * Item_Tick_BikuuriBallBurst in Item_Explosion.cpp); pushed, it circles
+ * the pusher. */
 static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);

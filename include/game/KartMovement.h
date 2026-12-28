@@ -30,6 +30,7 @@ struct MovementOffset : Vec3c {
     }
 };
 
+struct Vec;
 struct KartMovement {
     /* +0x000 */ int kartSlot;
     /* +0x004 */ const KartParamSet *config;
@@ -138,6 +139,13 @@ struct KartMovement {
     void UpdateGroundContact();
     void ApplyYaw();
     void PhysicsStep(float steering, float throttle, float brake, unsigned char active);
+    void SetLevel(int level, float minTimer);
+    void AddImpactClamped(const Vec3c &v);
+    void SetWarpVelocity(const Vec3c &v);
+    float CalcKeySpeedFromTable();
+    float MinimumResponse();
+    void ApplyDisplacement(Vec &displacement, float scale);
+    float LookupSpeed();
 };
 
 typedef char KartMovementSizeCheck[(sizeof(KartMovement) == 0x324) ? 1 : -1];

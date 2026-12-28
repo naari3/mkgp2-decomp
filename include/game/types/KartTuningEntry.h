@@ -26,6 +26,7 @@ typedef struct KartTuningEntry {
     int unk34[7];           /* 0..9, or -1 in unused rows; no code reads them */
     int avoidMode;          /* 0x50 1: no path avoidance (clEnemyThinkBox); 0 in every row */
     int unk54[2];           /* not read either */
+    float AccelRate();
 } KartTuningEntry;
 
 #endif /* GAME_TYPES_KARTTUNINGENTRY_H */

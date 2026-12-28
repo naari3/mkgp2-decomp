@@ -19,6 +19,7 @@ struct CoinShot {
 };
 
 
+struct Vec;
 struct clCGameCoinBase {
     virtual ~clCGameCoinBase();
     virtual void Update()=0;
@@ -31,6 +32,9 @@ struct clCGameCoinBase {
     int trailCount;
     clCGameCoinBase(const char *modelFile, const char *trailFile);
     clCGameCoinBase(const char *modelFile, const char *trailFile, int trails); /* clCGameKPCoin */
+    int FindFreeShot();
+    void Spawn(int kind, const Vec &pos, float angle);
+    void Launch(Vec *pos, float kx, float kz, float spread);
 };
 
 #endif /* GAME_TYPES_CLGAMECOINBASE_H */

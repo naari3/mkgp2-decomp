@@ -32,6 +32,7 @@ enum ItemHitSource {
     ITEMHIT_SRC_KART = 2  /* a kart's collision cone (CheckKartCollision) */
 };
 
+struct KartDriver;
 struct ItemObject {
     /* 0x000 */ signed char inUse;
     /* 0x001 */ unsigned char pad_001[0x3];
@@ -76,6 +77,18 @@ struct ItemObject {
     };
     void CheckKartCollision(ItemObject *item);
     void CheckPairCollision(ItemObject *b);
+    float HomingSteerAngle(const Vec *origin, float currentYaw, int scanEnabled);
+    KartDriver *GetContactKart();
+    int IsContactActive();
+    void LogDefeat(int team);
+    float GetGain();
+    void SetVelocityAlongGround(const Vec *origin, float yaw);
+    ItemObject *FindStuckOnTarget(KartDriver *target);
+    void FadeIn(float rate);
+    void ClampLaunchPosition(struct KartDriver *kart, Vec position, float matrix[4][4], float inverse[4][4]);
+    float ProbeForward();
+    float ProbeLateral();
+    void DestroySlots();
 };
 
 /* ItemObject::state, as every item's tick dispatches it: 0 binds the sprite

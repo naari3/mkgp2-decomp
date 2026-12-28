@@ -1,14 +1,9 @@
-/*
- * EggItem @ 0x800EADB4..0x800EBC00 (unit-claim #71, retrofit).
- *
- * Goro-Egg item (item kind 0x38, ITEM_GOROGOR_TAMAGO): EggItem_OnGroundDriftTick /
- * EggItem_Tick_HeldAndHoming / EggItem_Dispatch (-Cpp_exceptions
- * on). Structural twin of the Taru/Shell item units.
- *
- * Master state self->state: 0 init, 1 active, 2 hit, 3 free.
- * Hit type self->mode: 0 rebound, 3 tether, 4/7 shatter, 5/9 ground drift.
- * Work area sub = self->work (ItemWorkCommon; rollSeCh = SE 200 channel).
- */
+/* 0x800EADB4..0x800EBC00: the rolling egg (ITEM_GOROGOR_TAMAGO,
+ * it_p_01_goro_egg.dat), a twin of the barrel and shell items. Held, then
+ * thrown and rolling for 600 frames with its rolling sound (rollSeCh). A
+ * kart hit rides along with the kart, hits it and breaks the egg into its
+ * pieces (ShellPile_Spawn); an item or a wall break it at once; a fall or
+ * the end of its time make it tumble on and fade. */
 
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -46,6 +41,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub);
 void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub);
 void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub);
 
+/* The egg's states, by the reaction its roll ends in. */
 void EggItem_Dispatch(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -92,13 +88,16 @@ void EggItem_Dispatch(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
-static inline void EggItem_StopRollSE(ItemWorkCommon *sub) {
-    if (sub->rollSeCh >= 0) {
-        SoundMgr_StopSE_OrSpecial(200, sub->rollSeCh);
-        sub->rollSeCh = -1;
+inline void ItemWorkCommon::StopRollSE() {
+    if (rollSeCh >= 0) {
+        SoundMgr_StopSE_OrSpecial(200, rollSeCh);
+        rollSeCh = -1;
     }
 }
 
+/* In the hand until thrown or dropped, then rolls at its target, bouncing
+ * off walls (sound 0xCB), and turns into the reaction its collision gives;
+ * the rolling sound stops when it does. */
 void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
@@ -170,7 +169,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
             }
             Item_HitOffKeepTarget(self, &sub->target);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             if (collision == ITEMCOLL_HIT) {
                 sub->u00.directHit = 1;
             } else {
@@ -186,7 +185,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             break;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -198,7 +197,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
         }
         if ((int)self->hitState == ITEMHIT_HIT) {
             Item_HitOffAndStop(self);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             Item_React(self, ITEM_REACT_ITEM_HIT);
             return;
         }
@@ -210,7 +209,7 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                 Item_BounceOffWall(0.5f, 0.0f, self, wallResult, 0xcb, 3);
             } else {
                 Item_HitOffAndStop(self);
-                EggItem_StopRollSE(sub);
+                sub->StopRollSE();
                 Item_React(self, ITEM_REACT_WALL);
                 return;
             }
@@ -243,11 +242,11 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
                     SoundMgr_PlaySE_WithChannel(200, self->position, sub->rollSeCh);
                 }
             } else {
-                EggItem_StopRollSE(sub);
+                sub->StopRollSE();
             }
         } else {
             Item_HitOff(self);
-            EggItem_StopRollSE(sub);
+            sub->StopRollSE();
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
@@ -255,12 +254,14 @@ void EggItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
             return;
         }
         Item_HitOff(self);
-        EggItem_StopRollSE(sub);
+        sub->StopRollSE();
         Item_React(self, ITEM_REACT_TIMEOUT);
         return;
     }
 }
 
+/* Off the course or out of time: rolls on, tumbling and turning down
+ * slopes, and fades after 10 frames (at once on a time-out). */
 void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
@@ -309,6 +310,8 @@ void EggItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* After a kart hit: rides along with that kart for the rebound, then hits
+ * it if it struck directly and breaks into its pieces. */
 static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());

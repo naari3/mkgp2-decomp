@@ -50,7 +50,7 @@ static inline void ClearLights() {
 }
 
 ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
-    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
+    for (int i = 0; i < ((g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5) + 1; i++) {
         slots[i].itemId = 0;
     }
     slot = -1;
@@ -93,7 +93,7 @@ void ItemSelect::Reset(unsigned char newValue) {
 }
 
 int ItemSelect::AddSlotItem(int itemId, int uses) {
-    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
+    for (int i = 0; i < ((g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5) + 1; i++) {
         if (this->slots[i].itemId == 0) {
             this->slots[i].itemId = itemId;
             this->slots[i].uses = uses;
@@ -103,12 +103,12 @@ int ItemSelect::AddSlotItem(int itemId, int uses) {
     return 0;
 }
 
-/* The slot count depends on g_itemChoiceMode: 4 slots when it is 1, 6
+/* The slot count depends on g_itemChoiceMode: 4 slots when it is ITEMCHOICE_THREE, 6
  * otherwise. Only a negative idx is checked against it. */
 int ItemSelect::GetSlotItemId(int idx) {
     int maxSlot;
     if (idx <= -1) {
-        maxSlot = (g_itemChoiceMode == 1) ? 3 : 5;
+        maxSlot = (g_itemChoiceMode == ITEMCHOICE_THREE) ? 3 : 5;
         if (maxSlot + 1 <= idx) {
             return -1;
         }
@@ -177,15 +177,15 @@ static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     }
 }
 
-static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot, float value) {
-    if (self->slots[slot].uses <= 0) {
+inline unsigned char ItemSelect::UseItem(clCarObject *car, int slot, float value) {
+    if (slots[slot].uses <= 0) {
         return 0;
     }
-    if (!car->UseItem(self->slots[slot].itemId, value)) {
+    if (!car->UseItem(slots[slot].itemId, value)) {
         return 0;
     }
-    self->cooldown = 30;
-    self->visible = 1;
+    cooldown = 30;
+    visible = 1;
     return 1;
 }
 
@@ -222,7 +222,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
     if (this->timer > 0) {
         if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
             if (this->timer > 1 && this->spinning && Input_IsItemButtonPressed(buttons)) {
-                this->lastSlot = (this->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
+                this->lastSlot = (this->timer / 3) % (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5);
                 this->result = this->lastSlot;
                 this->timer = 1;
                 this->spinning = 0;
@@ -326,7 +326,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
             this->spinning = 0;
         } else {
-            int slot = (this->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
+            int slot = (this->timer / 3) % (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5);
             if (this->hud) {
                 int item = this->slots[slot].itemId;
                 switch (item) {
@@ -376,7 +376,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
     } else {
         this->result = -1;
         if (car->IsJumping() != 1 && this->slot >= 0 && Input_IsItemButtonPressed(buttons)) {
-            if (UseItem(this, car, this->slot, value) == 1) {
+            if (UseItem(car, this->slot, value) == 1) {
                 this->usesLeft--;
                 if (this->usesLeft <= 0) {
                     this->slot = -1;

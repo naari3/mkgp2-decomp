@@ -38,8 +38,8 @@
  * slower at 50 cc (Item_PrincessBird_HeldThrown). Whatever stops it ends in
  * Item_PrincessBird_HitRebound: with a kart hit it rides along that kart
  * and delivers the hit at the end of the rebound if it struck directly;
- * then it flies up in a burst of feathers and fades. A kart that holds it
- * off sends it back; pushed, it circles the pusher. */
+ * then it flies up in a burst of feathers and fades. Pushed, it circles the
+ * pusher. */
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
@@ -227,7 +227,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         Item_StartSpriteAnim(self, 1);
         if (sub->target) {
             Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-            self->step = 1;
+            self->step = ITEM_STEP_RUN;
             self->subStep = 0;
         } else {
             self->step = 2;

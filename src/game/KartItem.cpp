@@ -544,10 +544,16 @@ inline void KartDriver::FindSpecialJoints(int characterId, int kartType) {
     this->swayPhase = 0.0f;
 }
 
+/* Loads everything a racing kart needs: kart (with its middle and far
+ * models unless an original kart), driver, bones, all 49 animations, the
+ * joints, item effects, shadow, the bazooka, tyre effects, the rear-target
+ * picker, and for a local player the HUD parts. The rival CPU kart of the
+ * RB challenge is a gold-kart Mario with its own character entry (the
+ * second one from round 4). */
 int KartDriver::InitFull(int id, int characterId, float (*matrix)[4], int slot, int a22C, int kartType) {
     VoiceSystem_BindKartDriver(slot, id, characterId, this);
     int special = -1;
-    if (g_cupId == CUP_RB_CHALLENGE && id == 6) {
+    if (g_cupId == CUP_RB_CHALLENGE && id == RACESLOT_CPU_KART) {
         characterId = CHARA_MARIO;
         special = (g_roundIndex >= 4) ? 1 : 0;
     }
@@ -710,6 +716,8 @@ void KartDriver::BlendRoots(HSD_JObj *to) {
     this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), to, 0.0f, 0);
 }
 
+/* The lighter set for a kart that only shows (menus, demos): one
+ * animation, no far models, bazooka, rear-target picker or HUD parts. */
 int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot, int unused, int kartType) {
     int heap = HeapStats_DumpForTag("driver", 0);
     KartModelFiles *model = GetKartModelNameEntry(characterId, kartType);
@@ -1361,6 +1369,7 @@ static inline void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
     HSD_JObjSetScale(jobj, &scale);
 }
 
+/* Scales the four wheel joints to s (0 before the models are loaded). */
 int KartDriver::SetUniformScale_4Wheels(float s) {
     if (model == 0 || driver == 0) {
         return 0;
@@ -1545,9 +1554,10 @@ void KartDriver::GetJointPosition(int idx, Vec *out) {
     Mtx_GetTranslation(out, mtx);
 }
 
-/* Hit reactions: DAMAGE (from behind), HIT_L (side) and HIT_R (front). None
- * plays while Wario holds his fart or the animation does not loop; the side and
- * front ones only from the plain driving pose. */
+/* Hit reactions: DAMAGE (from behind), HIT_L and HIT_R (from either side;
+ * car.cpp picks by which side of the kart the other one is). None plays
+ * while Wario holds his fart or the animation does not loop; HIT_L and HIT_R
+ * only from the plain driving pose. */
 int KartDriver::ReactRear() {
     if (this->animLoop == 0) {
         return 0;
@@ -1559,7 +1569,8 @@ int KartDriver::ReactRear() {
     return 1;
 }
 
-int KartDriver::ReactSide() {
+/* The side hit KARTANIM_HIT_L. */
+int KartDriver::ReactHitL() {
     if (this->animLoop == 0) {
         return 0;
     }
@@ -1573,7 +1584,8 @@ int KartDriver::ReactSide() {
     return 1;
 }
 
-int KartDriver::ReactFront() {
+/* The side hit KARTANIM_HIT_R. */
+int KartDriver::ReactHitR() {
     if (this->animLoop == 0) {
         return 0;
     }
@@ -1605,9 +1617,11 @@ int KartDriver::SetAnimJump() {
     return 1;
 }
 
-/* SURPRISE from frame 0 (B) or from frame 30 (A), then no new one for 60
- * frames. RearTargetPicker picks A or B by the side an item passes on. */
-int KartDriver::SetAnimWallHitB() {
+/* SURPRISE (for the item held) from frame 0 (B) or from frame 30 (A), then
+ * no new one for 60 frames; only from the driving pose, not while Wario holds
+ * his fart. RearTargetPicker picks A or B by the side the kart behind is
+ * on; clCGameDemoWC plays them in its demo. */
+int KartDriver::SurpriseB() {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
@@ -1631,7 +1645,8 @@ int KartDriver::SetAnimWallHitB() {
     return 1;
 }
 
-int KartDriver::SetAnimWallHitA() {
+/* SurpriseB's pose from frame 30 (see there). */
+int KartDriver::SurpriseA() {
     if (this->currentState != KARTANIM_HANDLE) {
         return 0;
     }
@@ -1715,6 +1730,8 @@ void KartDriver::ResetOnGoal() {
     }
 }
 
+/* Time ran out: drops the held item and shows the LOSES pose with the sad
+ * head. */
 void KartDriver::ResetOnTimeout() {
     ClearCurrentItem(this);
     this->currentState = KARTANIM_LOSES;

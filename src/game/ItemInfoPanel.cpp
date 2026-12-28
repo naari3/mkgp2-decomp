@@ -123,28 +123,28 @@ void ItemInfoPanel::SetAlpha(float v) {
     alpha = v;
 }
 
-static inline void DrawLabel(ItemInfoPanel *self, ItemInfoLabel *part, unsigned char r, unsigned char g,
+inline void ItemInfoPanel::DrawLabel(ItemInfoLabel *part, unsigned char r, unsigned char g,
                              unsigned char b) {
-    float y = self->y + part->y;
-    float x = self->x + part->x;
+    float y = this->y + part->y;
+    float x = this->x + part->x;
     const char *s = part->text;
     TextManager t;
     t.SetTexture(s);
     t.SetPos(x, y);
-    unsigned char a = (int)(255.0f * self->alpha);
+    unsigned char a = (int)(255.0f * alpha);
     t.advance = -1.0f;
     t.color = Color_PackRGBA(r, g, b, a);
-    TextRenderer_Draw(TextRenderer_GetInstance(), &t, self->layer);
+    TextRenderer_Draw(TextRenderer_GetInstance(), &t, layer);
 }
 
 void ItemInfoPanel::Draw() {
     sprite->Draw();
     if ((unsigned char)(g_itemInfoPanelEntries[kind].name >= 0) == 1) {
-        DrawLabel(this, &name, 0xE0, 0x20, 0x20); /* red */
+        DrawLabel(&name, 0xE0, 0x20, 0x20); /* red */
     }
     for (int i = 0; i < 3; ++i) {
         if ((unsigned char)(g_itemInfoPanelEntries[kind].text[i] >= 0) == 1) {
-            DrawLabel(this, &subs[i], 0xFF, 0xFF, 0xFF); /* white */
+            DrawLabel(&subs[i], 0xFF, 0xFF, 0xFF); /* white */
         }
     }
 }

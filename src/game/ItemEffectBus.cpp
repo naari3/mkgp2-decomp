@@ -28,11 +28,15 @@ void ItemEffectBus::SnapshotAndFullReset() {
     this->position[2] = 0.0f;
 }
 
+/* Keeps the old flags in snapshot and clears ITEMFX_REFRESH and bits
+ * 0x4000 and 0x8000. */
 void ItemEffectBus::SnapshotAndClearSpawnFlags() {
     this->snapshot = this->mask;
     Commit(this->mask & ~(ITEMFX_REFRESH | 0x4000ULL | 0x8000ULL));
 }
 
+/* Clears ITEMFX_THUNDER_SHOCK and ITEMFX_HIT_BLOCKED, and ITEMFX_ITEM_STRUCK
+ * once struckFrames has run out. */
 void ItemEffectBus::TickStruckFrames() {
     const ItemEffectMask kStruck = ITEMFX_ITEM_STRUCK;
     ItemEffectMask clear = (ITEMFX_THUNDER_SHOCK | ITEMFX_HIT_BLOCKED);
@@ -45,14 +49,19 @@ void ItemEffectBus::TickStruckFrames() {
     ClearMask(clear);
 }
 
+/* Sets the flags in mask (through Commit). */
 void ItemEffectBus::OrMask(unsigned long long mask) {
     Commit(mask | this->mask);
 }
 
+/* Clears the flags in mask (through Commit). */
 void ItemEffectBus::ClearMask(unsigned long long mask) {
     Commit(this->mask & ~mask);
 }
 
+/* The kart used an item on itself: sets that item's flags (the shield, the
+ * star and the other invincible items, the foods' ITEMFX_REFRESH, ...).
+ * Reikonka and the invisibility mushroom replace every flag. */
 void ItemEffectBus::ApplyItemConfirm(int item) {
     const ItemEffectMask kKyuusyuuKinoko = 0x0ULL;
     const ItemEffectMask kShield = ITEMFX_SHIELD;
@@ -145,7 +154,7 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
         break;
     case ITEM_DASH_KINOKO:
     case ITEM_KYODAIKA_KINOKO:
-    case 0x9C:
+    case ITEM_BANANA_TRAIN_CAR:
         break;
     }
     Commit(mask);
@@ -172,6 +181,10 @@ int ItemEffectBus::MarkItemStruck(int id) {
     return 1;
 }
 
+/* The item `event` hit the kart (HitPostureMgr, the attract demo): clears
+ * ITEMFX_MEMAI_KIN, ITEMFX_HANDLE_KIN and ITEMFX_THUNDER_SHOCK and sets the
+ * item's flag; mode is kept in actionMode (1: a puncture takes the left
+ * tyre). */
 void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     ItemEffectMask add = 0;
     this->actionMode = mode;
@@ -340,6 +353,8 @@ static inline void KartDriver_SetNoItems(KartDriver *driver, unsigned char on) {
     driver->noItems = on;
 }
 
+/* The hit of item `event` is over: clears its flag, for most items through
+ * the flag group ClearByTable8 clears. */
 void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     const unsigned int kGroupHandling = 0x1;
     const unsigned int kGroupWeather = 0x80;
@@ -562,6 +577,7 @@ void ItemEffectBus::ClearByTable8(unsigned int flags) {
     Commit(this->mask & ~clear);
 }
 
+/* No flags, nothing pending. */
 ItemEffectBus::ItemEffectBus(KartDriver *driver) {
     this->driver = driver;
     bonkPending = 0;
@@ -578,6 +594,9 @@ ItemEffectBus::ItemEffectBus(KartDriver *driver) {
 
 ItemEffectBus::~ItemEffectBus() {}
 
+/* Every flag change goes through here: sets the kart's tyre stage when an
+ * oil, puncture, odd tyre or snow flag starts, and back to normal when the
+ * last of them ends, then stores mask. */
 void ItemEffectBus::Commit(ItemEffectMask mask) {
     ITEMEFFECTBUS_ASSERT(this != 0);
     ITEMEFFECTBUS_ASSERT(this->driver != 0);

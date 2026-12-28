@@ -64,6 +64,7 @@ struct MiyoshiState {
         status = STATUS_MENU;
         counter = 0;
     }
+    bool MiyoshiState_IsDone() const;
 };
 /* clMiyoshi, the card-create test mode. Built with -RTTI on -rostr
  * -inline deferred: the compiler emits the names, base list, table and the
@@ -103,8 +104,8 @@ clMiyoshi::~clMiyoshi() {
         g_displayContext = 0;
     }
 }
-static inline bool MiyoshiState_IsDone(const MiyoshiState *state) {
-    if (state->status != MiyoshiState::STATUS_DONE) {
+inline bool MiyoshiState::MiyoshiState_IsDone() const {
+    if (status != MiyoshiState::STATUS_DONE) {
         return false;
     }
     return true;
@@ -183,34 +184,34 @@ int clMiyoshi::Update() {
         }
     }
     state->counter++;
-    if (MiyoshiState_IsDone(state)) {
+    if (state->MiyoshiState_IsDone()) {
         return -4;
     }
     return -2;
 }
-static inline void Miyoshi_DrawMenu(DisplayContext *context) {
+inline void DisplayContext::Miyoshi_DrawMenu() {
     MiyoshiState *state;
     int mileage;
     int y;
 
     state = g_miyoshiState;
-    DrawText(context, 14, 24, 7, 1.0f, "CARD CREATE");
-    DrawText(context, 28, 72, 7, 1.0f, "CHR           %s", sDebugCardCharacterNames[state->character]);
-    DrawText(context, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sDebugCard50ccNames[state->clears50]);
-    DrawText(context, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sDebugCard100ccNames[state->clears100]);
-    DrawText(context, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sDebugCard150ccNames[state->clears150]);
-    DrawText(context, 28, 168, 7, 1.0f, "USED          %s", sDebugCardUsedNames[state->used != 0]);
-    DrawText(context, 28, 192, 7, 1.0f, "GOLD          %s", sDebugCardGoldNames[state->gold != 0]);
-    DrawText(context, 28, 216, 7, 1.0f, "LOCATION TEST %s", sDebugCardLocTestNames[state->locTest != 0]);
-    DrawText(context, 28, 240, 7, 1.0f, "WINS          %d", sDebugCardWins[state->winsIndex]);
+    DrawText(this, 14, 24, 7, 1.0f, "CARD CREATE");
+    DrawText(this, 28, 72, 7, 1.0f, "CHR           %s", sDebugCardCharacterNames[state->character]);
+    DrawText(this, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sDebugCard50ccNames[state->clears50]);
+    DrawText(this, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sDebugCard100ccNames[state->clears100]);
+    DrawText(this, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sDebugCard150ccNames[state->clears150]);
+    DrawText(this, 28, 168, 7, 1.0f, "USED          %s", sDebugCardUsedNames[state->used != 0]);
+    DrawText(this, 28, 192, 7, 1.0f, "GOLD          %s", sDebugCardGoldNames[state->gold != 0]);
+    DrawText(this, 28, 216, 7, 1.0f, "LOCATION TEST %s", sDebugCardLocTestNames[state->locTest != 0]);
+    DrawText(this, 28, 240, 7, 1.0f, "WINS          %d", sDebugCardWins[state->winsIndex]);
     if (state->mileage <= 0) {
         mileage = 0;
     } else {
         mileage = state->mileage * 100 - 1;
     }
-    DrawText(context, 28, 264, 7, 1.0f, "MILAGE        %d", mileage);
-    DrawText(context, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[state->allItems != 0]);
-    DrawText(context, 28, 312, 7, 1.0f, "EXIT");
+    DrawText(this, 28, 264, 7, 1.0f, "MILAGE        %d", mileage);
+    DrawText(this, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sDebugCardItemNames[state->allItems != 0]);
+    DrawText(this, 28, 312, 7, 1.0f, "EXIT");
     if (state->selection == MiyoshiState::ROW_EXIT) {
         y = 312;
     } else {
@@ -218,12 +219,12 @@ static inline void Miyoshi_DrawMenu(DisplayContext *context) {
     }
     state->counter &= 31;
     if (state->counter < 24) {
-        DrawText(context, 14, y, 7, 1.0f, "*");
+        DrawText(this, 14, y, 7, 1.0f, "*");
     }
     Miyoshi_EnsureContext();
     g_displayContext->Flush();
 }
 void clMiyoshi::Draw() {
     Miyoshi_EnsureContext();
-    Miyoshi_DrawMenu(g_displayContext);
+    g_displayContext->Miyoshi_DrawMenu();
 }

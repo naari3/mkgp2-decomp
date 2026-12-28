@@ -32,6 +32,7 @@ struct LakituStart {
 
     void SetCountdownHoldFrames(int frames);
     int RenderJObjIfWithinRange();
+    void HideCountdown();
 };
 
 #endif /* GAME_TYPES_LAKITUSTART_H */

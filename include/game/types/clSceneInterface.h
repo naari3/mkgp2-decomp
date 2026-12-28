@@ -11,6 +11,7 @@ struct clSceneInterface {
     unsigned char done;
     unsigned char align[3];
     clSceneInterface() : done(false) {}
+    void SetScene();
 };
 
 #endif /* GAME_TYPES_CLSCENEINTERFACE_H */

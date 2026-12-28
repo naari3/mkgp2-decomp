@@ -21,6 +21,8 @@ public:
     virtual void Update();
     virtual void Draw();
     virtual void Enable(bool on);
+    BubbleParticle *FreeParticle();
+    void UpdateParticles();
 };
 
 #endif /* GAME_TYPES_CLRBBUBBLE_H */

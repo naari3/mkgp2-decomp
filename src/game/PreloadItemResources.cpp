@@ -7,15 +7,15 @@
 extern "C" void PreloadEffectResources(int set) {
     switch (set) {
     case 1:
-        FileLoader_Open(g_effectModelTable[109].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
         PreloadEffectResources(12);
         PreloadEffectResources(13);
         PreloadEffectResources(14);
         break;
     case 2:
-        FileLoader_Open(g_effectModelTable[109].archive);
-        FileLoader_Open(g_effectModelTable[117].archive);
-        FileLoader_Open(g_effectModelTable[18].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_ISEKIFIRE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KIRI].archive);
         PreloadEffectResources(14);
         PreloadEffectResources(15);
         PreloadEffectResources(12);
@@ -27,7 +27,7 @@ extern "C" void PreloadEffectResources(int set) {
         PreloadEffectResources(17);
         break;
     case 5:
-        FileLoader_Open(g_effectModelTable[117].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_ISEKIFIRE].archive);
         PreloadEffectResources(12);
         PreloadEffectResources(14);
         break;
@@ -36,134 +36,134 @@ extern "C" void PreloadEffectResources(int set) {
         PreloadEffectResources(15);
         break;
     case 9:
-        FileLoader_Open(g_effectModelTable[140].archive);
-        FileLoader_Open(g_effectModelTable[114].archive);
-        FileLoader_Open(g_effectModelTable[131].archive);
-        FileLoader_Open(g_effectModelTable[92].archive);
-        FileLoader_Open(g_effectModelTable[93].archive);
-        FileLoader_Open(g_effectModelTable[94].archive);
-        FileLoader_Open(g_effectModelTable[9].archive);
-        FileLoader_Open(g_effectModelTable[10].archive);
-        FileLoader_Open(g_effectModelTable[11].archive);
-        FileLoader_Open(g_effectModelTable[47].archive);
-        FileLoader_Open(g_effectModelTable[45].archive);
-        FileLoader_Open(g_effectModelTable[46].archive);
-        FileLoader_Open(g_effectModelTable[48].archive);
-        FileLoader_Open(g_effectModelTable[28].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_LINE_DASH_W].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_FIRE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_CH_A_02_TUBU].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BAZOOKA_FLASH].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BAZOOKA_EXP_S].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BAZOOKA_EXP_L].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_DRIFT_SPARK].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_DRIFT_GLOW].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_DRIFT_BLUR].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SIELD_CUP].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SIELD_ARROW].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SIELD_GLOW].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SIELD_WAVE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_LAND_SMOKE].archive);
         break;
     case 10:
-        FileLoader_Open(g_effectModelTable[31].archive);
-        FileLoader_Open(g_effectModelTable[32].archive);
-        FileLoader_Open(g_effectModelTable[33].archive);
-        FileLoader_Open(g_effectModelTable[34].archive);
-        FileLoader_Open(g_effectModelTable[35].archive);
-        FileLoader_Open(g_effectModelTable[36].archive);
-        FileLoader_Open(g_effectModelTable[27].archive);
-        FileLoader_Open(g_effectModelTable[14].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_GREEN_HIT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_RED_HIT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BIO_HIT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_GRAY_HIT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BELT_HIT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SPARK_WHITE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KOURA_HIT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SWING_EFFECT].archive);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_ITEM_SET_PA].model);
         PreloadEffectResources(21);
         break;
     case 12:
-        FileLoader_Open(g_effectModelTable[28].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_LAND_SMOKE].archive);
         PreloadEffectResources(27);
         break;
     case 13:
-        FileLoader_Open(g_effectModelTable[109].archive);
-        FileLoader_Open(g_effectModelTable[28].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_LAND_SMOKE].archive);
         PreloadEffectResources(27);
         break;
     case 14:
-        FileLoader_Open(g_effectModelTable[109].archive);
-        FileLoader_Open(g_effectModelTable[28].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_LAND_SMOKE].archive);
         PreloadEffectResources(27);
         break;
     case 15:
-        FileLoader_Open(g_effectModelTable[29].archive);
-        FileLoader_Open(g_effectModelTable[30].archive);
-        FileLoader_Open(g_effectModelTable[132].archive);
-        FileLoader_Open(g_effectModelTable[133].archive);
-        FileLoader_Open(g_effectModelTable[134].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SIDEWATER_IN].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SIDEWATER_OUT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_WATER1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_WATER2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_PLATE_WATERRING].archive);
         break;
     case 16:
-        FileLoader_Open(g_effectModelTable[20].archive);
-        FileLoader_Open(g_effectModelTable[19].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_DORO_S].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_DORO_L].archive);
         break;
     case 17:
-        FileLoader_Open(g_effectModelTable[15].archive);
-        FileLoader_Open(g_effectModelTable[16].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_GRASS_AHEAD].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_GRASS_BEHIND].archive);
         break;
     case 18:
-        FileLoader_Open(g_effectModelTable[124].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KART_SPIN].archive);
         break;
     case 19:
-        FileLoader_Open(g_effectModelTable[1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_CHANGE_SMOKE].archive);
         break;
     case 20:
-        FileLoader_Open(g_effectModelTable[125].archive);
-        FileLoader_Open(g_effectModelTable[113].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KART_ELEC].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_ELECTRIC].archive);
         break;
     case 21:
-        FileLoader_Open(g_effectModelTable[2].archive);
-        FileLoader_Open(g_effectModelTable[110].archive);
-        FileLoader_Open(g_effectModelTable[85].archive);
-        FileLoader_Open(g_effectModelTable[84].archive);
-        FileLoader_Open(g_effectModelTable[110].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_NOROI].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_CURSE_PURPLE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KAKUKAKU_SMOKE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KAKUKAKU_GLOW].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_CURSE_PURPLE].archive);
         break;
     case 22:
-        FileLoader_Open(g_effectModelTable[77].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_OIL_HANE].archive);
         break;
     case 23:
-        FileLoader_Open(g_effectModelTable[13].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIRE_CRASH].archive);
         break;
     case 24:
-        FileLoader_Open(g_effectModelTable[76].archive);
-        FileLoader_Open(g_effectModelTable[109].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_FIRE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
         break;
     case 25:
-        FileLoader_Open(g_effectModelTable[138].archive);
-        FileLoader_Open(g_effectModelTable[137].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_MARUBOKE_G].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_AURA_W].archive);
         break;
     case 26:
-        FileLoader_Open(g_effectModelTable[127].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KIRA2].archive);
         break;
     case 27:
-        FileLoader_Open(g_effectModelTable[109].archive);
-        FileLoader_Open(g_effectModelTable[111].archive);
-        FileLoader_Open(g_effectModelTable[110].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_SIRATAMA_W].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_CURSE_PURPLE].archive);
         break;
     case 28:
-        FileLoader_Open(g_effectModelTable[85].archive);
-        FileLoader_Open(g_effectModelTable[84].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KAKUKAKU_SMOKE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KAKUKAKU_GLOW].archive);
         PreloadEffectResources(25);
         PreloadEffectResources(27);
         break;
     case 29:
         PreloadEffectResources(27);
-        FileLoader_Open(g_effectModelTable[92].archive);
-        FileLoader_Open(g_effectModelTable[93].archive);
-        FileLoader_Open(g_effectModelTable[94].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BAZOOKA_FLASH].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BAZOOKA_EXP_S].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BAZOOKA_EXP_L].archive);
         break;
     case 30:
-        FileLoader_Open(g_effectModelTable[37].archive);
-        FileLoader_Open(g_effectModelTable[4].archive);
-        FileLoader_Open(g_effectModelTable[5].archive);
-        FileLoader_Open(g_effectModelTable[6].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_REFRESH_STANDBY].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_REFRESH1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_REFRESH2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_REFRESH_OBI].archive);
         break;
     case 31:
-        FileLoader_Open(g_effectModelTable[38].archive);
-        FileLoader_Open(g_effectModelTable[39].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_MUTEKI_RING1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_MUTEKI_RING2].archive);
         PreloadEffectResources(26);
-        FileLoader_Open(g_effectModelTable[3].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_MUTEKI].archive);
         break;
     case 32:
-        FileLoader_Open(g_effectModelTable[143].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_SPARK].archive);
         break;
     }
 }
 
-/* fakematch (unrolled): several cases open runs of consecutive table
+/* Written out one by one: several cases open runs of consecutive table
  * entries one call at a time.
- * natural: a loop over each run (12-27, lane 2: the loops change the
+ * not matching: a loop over each run (12-27, lane 2: the loops change the
  * function). PreloadEffectResources below is the same. */
 void PreloadItemResources(int item) {
     switch (ItemAlias_DestToSource(item, 0)) {
@@ -190,8 +190,8 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_DENGEKI_STICK:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_08_THUNDER_STICK].model);
-        FileLoader_Open(g_effectModelTable[41].archive);
-        FileLoader_Open(g_effectModelTable[40].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_STICK_LIGHT].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_STICK_THUNDER].archive);
         PreloadEffectResources(0x14);
         PreloadEffectResources(0x12);
         break;
@@ -260,13 +260,13 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_KYUUSYUU_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_F_01_KYUSYU_KINOKO].model);
-        FileLoader_Open(g_effectModelTable[42].archive);
-        FileLoader_Open(g_effectModelTable[43].archive);
-        FileLoader_Open(g_effectModelTable[44].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_9SYU_RING].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_9SYU_UZU].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_9SYU_WIND].archive);
         break;
     case ITEM_NURUNURU_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_F_03_NURU_KINOKO].model);
-        FileLoader_Open(g_effectModelTable[7].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_F_03_NURU_KART].archive);
         break;
     case ITEM_TOUMEI_KINOKO:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_F_02_TOUMEI_KINOKO].model);
@@ -294,13 +294,13 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_SHIELD:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_G_00_SHIELD].model);
-        FileLoader_Open(g_effectModelTable[49].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_G_00_SHILD_SPHERE].archive);
         break;
     case ITEM_HANSYA_SHIELD:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_G_01_REFLECT_SHIELD].model);
-        FileLoader_Open(g_effectModelTable[52].archive);
-        FileLoader_Open(g_effectModelTable[50].archive);
-        FileLoader_Open(g_effectModelTable[51].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_G_01_REFLECT_SHIELD_SPHERE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_G_01_REFLECT_SHIELD].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_G_01_REFLECT_SHIELD_ARROW].archive);
         break;
     case ITEM_STAR:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_L_00_STAR].model);
@@ -325,8 +325,8 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_USO_ALARM:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_E_04_USO_ALARM].model);
-        FileLoader_Open(g_effectModelTable[53].archive);
-        FileLoader_Open(g_effectModelTable[54].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_E_04_USO_ALARM_LIGHT1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_E_04_USO_ALARM_LIGHT2].archive);
         break;
     case ITEM_CONGA:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_R_05_CONGA].model);
@@ -337,18 +337,18 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_KLAXON:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_05_KLAXON].model);
-        FileLoader_Open(g_effectModelTable[58].archive);
-        FileLoader_Open(g_effectModelTable[58].archive);
-        FileLoader_Open(g_effectModelTable[55].archive);
-        FileLoader_Open(g_effectModelTable[56].archive);
-        FileLoader_Open(g_effectModelTable[57].archive);
-        FileLoader_Open(g_effectModelTable[59].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_WAVE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_WAVE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_NOTE1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_NOTE2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_NOTE3].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_SPARK].archive);
         break;
     case ITEM_HARISENBON:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_04_HARISENBON_A].model);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_04_HARISENBON_B].model);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_04_HARISENBON_C].model);
-        FileLoader_Open(g_effectModelTable[17].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_STAR1].archive);
         PreloadEffectResources(0x17);
         break;
     case ITEM_JIGEN_BAKUDAN_SMALL:
@@ -370,8 +370,8 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_MEMAI_KIN:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_D_03_MEMAI_VIRUS].model);
-        FileLoader_Open(g_effectModelTable[60].archive);
-        FileLoader_Open(g_effectModelTable[61].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_GURU2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_K_GURU2].archive);
         PreloadEffectResources(0x1b);
         break;
     case ITEM_BANANA:
@@ -407,35 +407,35 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_TARAI:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_B_03_TARAI].model);
-        FileLoader_Open(g_effectModelTable[123].archive);
-        FileLoader_Open(g_effectModelTable[17].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BOM_RING_ANIM].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_STAR1].archive);
         break;
     case ITEM_GOLD_TARAI:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_B_05_GOLD_TARAI].model);
-        FileLoader_Open(g_effectModelTable[123].archive);
-        FileLoader_Open(g_effectModelTable[17].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_BOM_RING_ANIM].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_STAR1].archive);
         break;
     case ITEM_DOSSUN:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_N_05_DOSN].model);
-        FileLoader_Open(g_effectModelTable[141].archive);
-        FileLoader_Open(g_effectModelTable[142].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_PRESS1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_PRESS2].archive);
         break;
     case ITEM_ONCHI_SPEAKER:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_J_02_ONCHI_SPEAKER].model);
-        FileLoader_Open(g_effectModelTable[62].archive);
-        FileLoader_Open(g_effectModelTable[55].archive);
-        FileLoader_Open(g_effectModelTable[56].archive);
-        FileLoader_Open(g_effectModelTable[57].archive);
-        FileLoader_Open(g_effectModelTable[62].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_02_ONCHI_SOUND].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_NOTE1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_NOTE2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KLAXON_NOTE3].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_02_ONCHI_SOUND].archive);
         break;
     case ITEM_MIDORI_KOURA:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_A_00_GREEN_SHELL].model);
         PreloadEffectResources(0x19);
-        FileLoader_Open(g_effectModelTable[63].archive);
-        FileLoader_Open(g_effectModelTable[64].archive);
-        FileLoader_Open(g_effectModelTable[65].archive);
-        FileLoader_Open(g_effectModelTable[66].archive);
-        FileLoader_Open(g_effectModelTable[67].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_00_GREEN_SHELL_PIECE1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_00_GREEN_SHELL_PIECE2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_00_GREEN_SHELL_PIECE3].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_00_GREEN_SHELL_PIECE4].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_00_GREEN_SHELL_PIECE5].archive);
         break;
     case ITEM_BLACK_KOURA:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_A_03_BLACK_SHELL].model);
@@ -446,15 +446,15 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_A_05_GOLD_SHELL].model);
         PreloadEffectResources(0x19);
         PreloadEffectResources(0x1a);
-        FileLoader_Open(g_effectModelTable[68].archive);
-        FileLoader_Open(g_effectModelTable[69].archive);
-        FileLoader_Open(g_effectModelTable[70].archive);
-        FileLoader_Open(g_effectModelTable[71].archive);
-        FileLoader_Open(g_effectModelTable[72].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_05_GOLD_SHELL_PIECE1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_05_GOLD_SHELL_PIECE2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_05_GOLD_SHELL_PIECE3].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_05_GOLD_SHELL_PIECE4].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_A_05_GOLD_SHELL_PIECE5].archive);
         break;
     case ITEM_ENRAKU:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_B_04_ENMAKU].model);
-        FileLoader_Open(g_effectModelTable[109].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
         PreloadItemResources(ITEM_ENRAKU_HIT);
         break;
     case ITEM_KUPPA_NO_KOURA:
@@ -463,7 +463,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_HEART:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_M_05_HEART].model);
-        FileLoader_Open(g_effectModelTable[73].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_HEART].archive);
         break;
     case ITEM_BLOCK_L:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_L_03_L_BLOCK].model);
@@ -474,13 +474,13 @@ void PreloadItemResources(int item) {
         PreloadEffectResources(0x1b);
         break;
     case ITEM_HONOO_NO_MOTO_HIT:
-        FileLoader_Open(g_effectModelTable[75].archive);
-        FileLoader_Open(g_effectModelTable[74].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL__FLAME_TIP].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL__KOOPA_FIRE2].archive);
         PreloadEffectResources(0x18);
         break;
     case ITEM_GABYOU:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_06_GABYOU].model);
-        FileLoader_Open(g_effectModelTable[127].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KIRA2].archive);
         PreloadEffectResources(0x17);
         break;
     case ITEM_DOKU_KINOKO:
@@ -495,11 +495,11 @@ void PreloadItemResources(int item) {
     case ITEM_NEBANEBA_OIL:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_07_NEBA_OIL].model);
         PreloadItemResources(ITEM_NEBANEBA_OIL_HIT);
-        FileLoader_Open(g_effectModelTable[77].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_OIL_HANE].archive);
         PreloadEffectResources(0x16);
         break;
     case ITEM_NEBANEBA_OIL_HIT:
-        FileLoader_Open(g_effectModelTable[78].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_OIL_BASE].archive);
         break;
     case ITEM_BOM_HEI:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_O_05_BOM_HEI].model);
@@ -518,13 +518,13 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_PIE:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_B_02_PIE].model);
-        FileLoader_Open(g_effectModelTable[128].archive);
-        FileLoader_Open(g_effectModelTable[115].archive);
-        FileLoader_Open(g_effectModelTable[116].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_PIE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_CREAM_L].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_PLATE_CREAM_S].archive);
         PreloadResource(RES_FACEFX_PIE);
         break;
     case ITEM_ONARA:
-        FileLoader_Open(g_effectModelTable[100].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_WARIO_GAS].archive);
         PreloadItemResources(ITEM_ONARA_HIT);
         break;
     case ITEM_HIGH_BEAM:
@@ -532,20 +532,20 @@ void PreloadItemResources(int item) {
         PreloadItemResources(ITEM_HIGH_BEAM_HIT);
         break;
     case ITEM_HIGH_BEAM_HIT:
-        FileLoader_Open(g_effectModelTable[79].archive);
-        FileLoader_Open(g_effectModelTable[138].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_B_01_HIGH_BEAM].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_MARUBOKE_G].archive);
         break;
     case ITEM_MAGIC_HAND:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_E_01_MAGIC_HAND].model);
         break;
     case ITEM_RAKUGAKI_PEN:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_J_00_RAKUGAKI_PEN].model);
-        FileLoader_Open(g_effectModelTable[129].archive);
-        FileLoader_Open(g_effectModelTable[80].archive);
-        FileLoader_Open(g_effectModelTable[81].archive);
-        FileLoader_Open(g_effectModelTable[82].archive);
-        FileLoader_Open(g_effectModelTable[83].archive);
-        FileLoader_Open(g_effectModelTable[130].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_INK].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PL].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PR].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YL].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YR].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_00_RAKUGAKI_PEN_INK].archive);
         PreloadResource(RES_FACEFX_PEN);
         break;
     case ITEM_PAKKUN_FLOWER:
@@ -579,18 +579,18 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_WARAI_BUKURO:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_J_01_WARAIBUKURO].model);
-        FileLoader_Open(g_effectModelTable[86].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_WARAI_LINE].archive);
         break;
     case ITEM_FIRE_BALL_M:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_FIREBALL_MARIO].model);
-        FileLoader_Open(g_effectModelTable[87].archive);
-        FileLoader_Open(g_effectModelTable[87].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SPARK_MARIO].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SPARK_MARIO].archive);
         PreloadEffectResources(0x18);
         break;
     case ITEM_FIRE_BALL_L:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_FIREBALL_LUIGI].model);
-        FileLoader_Open(g_effectModelTable[88].archive);
-        FileLoader_Open(g_effectModelTable[88].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SPARK_LUIGI].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SPARK_LUIGI].archive);
         PreloadEffectResources(0x18);
         break;
     case ITEM_RARRY_X:
@@ -599,28 +599,28 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_RARRY_X_HIT:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_SMOKE_POLY].model);
-        FileLoader_Open(g_effectModelTable[112].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_BLOCK].archive);
         PreloadEffectResources(0x12);
         break;
     case ITEM_BOMB_EXPLOSION:
     case ITEM_SMALL_EXPLOSION:
-        FileLoader_Open(g_effectModelTable[119].archive);
-        FileLoader_Open(g_effectModelTable[120].archive);
-        FileLoader_Open(g_effectModelTable[121].archive);
-        FileLoader_Open(g_effectModelTable[122].archive);
-        FileLoader_Open(g_effectModelTable[114].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_EXP_RED].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_EXP_WHITE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_EXP_RING].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_EXP_DROP].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_FIRE].archive);
         PreloadEffectResources(0x1b);
         break;
     case ITEM_ENRAKU_HIT:
     case ITEM_KINOKO_NO_KONA_HIT:
     case ITEM_ONARA_HIT:
-        FileLoader_Open(g_effectModelTable[109].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SMOKE_NORMAL_W].archive);
         break;
     case ITEM_BIKUURI_BALL_HIT:
-        FileLoader_Open(g_effectModelTable[105].archive);
-        FileLoader_Open(g_effectModelTable[107].archive);
-        FileLoader_Open(g_effectModelTable[106].archive);
-        FileLoader_Open(g_effectModelTable[108].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SURPRISEBALL_FLASH1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SURPRISEBALL_CIRCLE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SURPRISEBALL_FLASH2].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_SURPRISEBALL_SPHERE].archive);
         break;
     case ITEM_KANNSYAKU_DAMA:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_11_KANSYAKUDAMA].model);
@@ -630,15 +630,15 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_11_KANSYAKU_ORENGE].model);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_11_KANSYAKU_MIDORI].model);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_11_KANSYAKU_MURASAKI].model);
-        FileLoader_Open(g_effectModelTable[89].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_KANSYAKUDAMA].archive);
         break;
     case ITEM_PETIT_MONSTER:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_T_01_PETIT_MONSTER].model);
         break;
     case ITEM_BOSS_GARAGA:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_S_05_BOSS_GYARAGA].model);
-        FileLoader_Open(g_effectModelTable[90].archive);
-        FileLoader_Open(g_effectModelTable[91].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TRACTORBEAM_UPDOWN].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TRACTORBEAM_LOOP].archive);
         break;
     case ITEM_BANANA_HOU_2:
         PreloadEffectResources(0x1d);
@@ -658,33 +658,33 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_KILLER_2_HIT:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_N_03_KILLER].model);
-        FileLoader_Open(g_effectModelTable[118].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_FIRE_KILLER].archive);
         PreloadItemResources(ITEM_SMALL_EXPLOSION);
         PreloadEffectResources(0x18);
         break;
     case ITEM_RAI_UN:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_09_THUNDER_MISSILE].model);
-        FileLoader_Open(g_effectModelTable[95].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_THUNDER_UP].archive);
         PreloadEffectResources(0x1b);
         PreloadEffectResources(0x14);
         break;
     case ITEM_YUKI_GUMO:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_C_10_SNOW_MISSILE].model);
-        FileLoader_Open(g_effectModelTable[98].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_SNOW].archive);
         PreloadEffectResources(0x1b);
-        FileLoader_Open(g_effectModelTable[12].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_FREEZE_KART].archive);
         break;
     case ITEM_AMA_GUMO:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_E_03_RAIN_MISSILE].model);
-        FileLoader_Open(g_effectModelTable[126].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_RAINY].archive);
         PreloadEffectResources(0x1b);
-        FileLoader_Open(g_effectModelTable[134].archive);
-        FileLoader_Open(g_effectModelTable[132].archive);
-        FileLoader_Open(g_effectModelTable[133].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_PLATE_WATERRING].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_WATER1].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_WATER2].archive);
         break;
     case ITEM_ITEM_FUUIN_MISILE:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_E_00_ITEM_SEAL].model);
-        FileLoader_Open(g_effectModelTable[99].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_E_00_ITEM_SEAL].archive);
         break;
     case ITEM_HANAKUSO_BAKUDAN:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_O_01_HANAKUSO_BOM].model);
@@ -692,10 +692,10 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_POOKA:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_S_01_POOKA].model);
-        FileLoader_Open(g_effectModelTable[104].archive);
-        FileLoader_Open(g_effectModelTable[101].archive);
-        FileLoader_Open(g_effectModelTable[102].archive);
-        FileLoader_Open(g_effectModelTable[103].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_S_01_POOKA_BALLOON].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_S_01_POOKA_BURST_SMALL].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_S_01_POOKA_BURST_LARGE].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_S_01_POOKA_EXPLOSION].archive);
         break;
     case ITEM_NAZO_NO_TAMAGO:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_P_03_MYSTERY_EGG].model);
@@ -705,7 +705,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_PRINCESS_BIRD:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_M_01_PRINCESS_BIRD].model);
-        FileLoader_Open(g_effectModelTable[136].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_PEACH_FEATHER].archive);
         break;
     case ITEM_BIKUURI_BALL:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_T_03_SURPRISE_BALL].model);
@@ -752,7 +752,7 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_HIGE_MISSILE:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_U_01_HIGE].model);
-        FileLoader_Open(g_effectModelTable[118].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_FIRE_KILLER].archive);
         PreloadEffectResources(0x1b);
         PreloadResource(RES_FACEFX_WALUIGI);
         break;
@@ -826,11 +826,11 @@ void PreloadItemResources(int item) {
         break;
     case ITEM_MAGNET:
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_W_07_MAGNET].model);
-        FileLoader_Open(g_effectModelTable[144].archive);
-        FileLoader_Open(g_effectModelTable[145].archive);
-        FileLoader_Open(g_effectModelTable[42].archive);
-        FileLoader_Open(g_effectModelTable[43].archive);
-        FileLoader_Open(g_effectModelTable[44].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_MAGNET_GLOW].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_MAGNET_RING].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_9SYU_RING].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_9SYU_UZU].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_9SYU_WIND].archive);
         break;
     case ITEM_BANANA_TRAIN:
     case ITEM_BANANA_TRAIN_CAR:
@@ -843,14 +843,14 @@ void PreloadItemResources(int item) {
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_W_09_PUMP].model);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_W_09_PUMP_DODAI].model);
         FileLoader_Open(g_itemDescriptorTable[ITEMMODEL_IT_W_09_PUMP_BALL].model);
-        FileLoader_Open(g_effectModelTable[146].archive);
-        FileLoader_Open(g_effectModelTable[129].archive);
-        FileLoader_Open(g_effectModelTable[80].archive);
-        FileLoader_Open(g_effectModelTable[81].archive);
-        FileLoader_Open(g_effectModelTable[82].archive);
-        FileLoader_Open(g_effectModelTable[83].archive);
-        FileLoader_Open(g_effectModelTable[130].archive);
-        FileLoader_Open(g_effectModelTable[148].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_POMP_SQUASH].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_TIP_INK].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PL].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_PR].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YL].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_INK_YR].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_IT_J_00_RAKUGAKI_PEN_INK].archive);
+        FileLoader_Open(g_effectModelTable[FXMODEL_POMP_INK_TARE].archive);
         PreloadResource(RES_FACEFX_PUMP);
         break;
     }

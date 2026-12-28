@@ -12,6 +12,7 @@ struct TimerDisplay {
     int digits[7];          /* 0x10 sprite handles */
     TimerDisplay(int target);
     ~TimerDisplay();
+    void UpdateDigits();
 };
 
 #endif /* GAME_TYPES_TIMERDISPLAY_H */

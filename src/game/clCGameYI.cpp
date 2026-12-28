@@ -346,13 +346,15 @@ struct CoinIcons {
         }
         SpriteHandle_ResetAll();
     }
+    void SetIcons(int shown);
+    void UpdateIcons();
 };
 
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameYI.h"
 
-/* Read by CoinIcons::CoinIcons and UpdateCoinIcons below. */
+/* Read by CoinIcons::CoinIcons and UpdateIcons below. */
 extern "C" const float g_coinChallengeHudPos[18] = {
     320.0f, 71.25f, 250.0f, 69.25f, 320.0f, 33.25f, 285.0f, 71.25f, 315.0f, 69.25f,
     345.0f, 69.25f, 365.0f, 76.25f, 380.0f, 83.25f, 398.0f, 83.25f
@@ -479,30 +481,30 @@ clCGameYI::~clCGameYI() {
 }
 
 
-static inline void SetCoinIcons(CoinIcons *sprites, int shown) {
+inline void CoinIcons::SetIcons(int shown) {
     if (shown > 99) shown = 99;
     int tens = shown / 10;
-    SpriteLayer_SetResource(sprites->icons[5], shown % 10 + 0x14ba);
+    SpriteLayer_SetResource(icons[5], shown % 10 + 0x14ba);
     short tensResource = 0x1ecd;
     if (tens > 0) tensResource = tens + 0x14ba;
-    SpriteLayer_SetResource(sprites->icons[4], tensResource);
+    SpriteLayer_SetResource(icons[4], tensResource);
 }
 
-static inline void UpdateCoinIcons(CoinIcons *sprites) {
+inline void CoinIcons::UpdateIcons() {
     int *cursor;
     int i;
-    if (sprites->exiting != 0) {
-        if (sprites->slide >= 1.0f) return;
+    if (exiting != 0) {
+        if (slide >= 1.0f) return;
         float offscreen = 640.0f;
         const float *positions = g_coinChallengeHudPos;
-        cursor = sprites->icons;
-        sprites->slide += 0.1f;
+        cursor = icons;
+        slide += 0.1f;
         for (int j = 0; j < 9; ++j, positions += 2, ++cursor)
-            SpriteHandle_SetPos(*cursor, offscreen * sprites->slide + positions[0], positions[1]);
+            SpriteHandle_SetPos(*cursor, offscreen * slide + positions[0], positions[1]);
     }
     {
         for (i = 0; i < 9; ++i)
-            SpriteHandle_RecomputeCull(sprites->icons[i]);
+            SpriteHandle_RecomputeCull(icons[i]);
     }
 }
 
@@ -541,7 +543,7 @@ int clCGameYI::Update() {
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
         after = car->GetDriver()->coins;
-        SetCoinIcons(icons, Clamp<int>(after, 0, targetCoins));
+        icons->SetIcons(Clamp<int>(after, 0, targetCoins));
         if (after != before && IsCardPlayAvailable() == 1) {
             if (divisor - 1 == after % divisor) g_coinChallengeBonusPending[0] = 1;
             if (before / divisor != after / divisor) ++awards;
@@ -571,7 +573,7 @@ int clCGameYI::Update() {
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
-    UpdateCoinIcons(icons);
+    icons->UpdateIcons();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
         if (endDelay > 0) --endDelay;

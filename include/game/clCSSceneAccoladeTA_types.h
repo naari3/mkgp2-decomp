@@ -271,6 +271,7 @@ struct clCSSceneAccoladeTA : clSceneInterface {
     void Update();
     void Draw();
     void DrawResult(float alpha);
+    void MakeDigits(int &res);
 };
 
 

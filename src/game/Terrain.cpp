@@ -33,28 +33,28 @@ CollisionGlobals g_collisionData = { 0, 0 };
 
 TerrainStepper::~TerrainStepper() {}
 
-static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z) {
-    float a = -tri->edgeNormal[e][2] * (x - tri->verts[e].x);
-    float b = tri->edgeNormal[e][0] * (z - tri->verts[e].z);
+inline int TerrainTri::EdgeSide(int e, float x, float z) {
+    float a = -edgeNormal[e][2] * (x - verts[e].x);
+    float b = edgeNormal[e][0] * (z - verts[e].z);
 
     return a + b > 0.0f;
 }
 
-static inline int Terrain_OutsideEdges(TerrainTri *tri, float x, float z) {
+inline int TerrainTri::OutsideEdges(float x, float z) {
     int outside;
     int edge;
 
     for (outside = 3, edge = 0; outside > 0; --outside, ++edge) {
-        if (Terrain_EdgeSide(tri, edge, x, z)) {
+        if (EdgeSide(edge, x, z)) {
             break;
         }
     }
     return outside;
 }
 
-static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z) {
-    return tri->plane[2] * (z - tri->verts[0].z) +
-           (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
+inline float TerrainTri::PlaneSide(float x, float y, float z) {
+    return plane[2] * (z - verts[0].z) +
+           (plane[0] * (x - verts[0].x) + plane[1] * (y - verts[0].y));
 }
 
 /* Whether the segment crosses a wall edge of the triangle; `normal` is then
@@ -281,7 +281,7 @@ unsigned char TerrainStepper::FindTriangleAtPosition(float x, float y, float z)
     for (i = 0; i < count; i++) {
         tri = &triangles[i];
         if (tri->minX <= x && tri->maxX >= x && tri->minZ <= z && tri->maxZ >= z) {
-            if (Terrain_OutsideEdges(tri, x, z) == 0) {
+            if (tri->OutsideEdges(x, z) == 0) {
                 float b = tri->plane[1];
                 float inv = b;
 
@@ -391,7 +391,7 @@ extern "C" unsigned char Terrain_GetGroundHeight(Vec *pos, float *outHeight, Vec
     for (i = 0; i < count; i++) {
         tri = &triangles[i];
         if (tri->minX <= pos->x && tri->maxX >= pos->x && tri->minZ <= pos->z && tri->maxZ >= pos->z) {
-            if (Terrain_OutsideEdges(tri, pos->x, pos->z) == 0) {
+            if (tri->OutsideEdges(pos->x, pos->z) == 0) {
                 float y;
                 float b = tri->plane[1];
                 float inv = b;
@@ -489,9 +489,9 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(Vec *pos, float 
         tri = &triangles[i];
         if (tri->minX <= x && tri->maxX >= x && tri->minZ <= pos->z && tri->maxZ >= pos->z) {
             float z = pos->z;
-            if (Terrain_OutsideEdges(tri, x, z) == 0) {
+            if (tri->OutsideEdges(x, z) == 0) {
                 float y = pos->y + penetration;
-                float d = Terrain_PlaneSide(tri, x, y, z);
+                float d = tri->PlaneSide(x, y, z);
                 float b = tri->plane[1];
                 float inv = b;
                 float h;

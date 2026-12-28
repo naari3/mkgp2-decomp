@@ -25,6 +25,7 @@ extern const YesNoPos g_yesNoArrowStartPos;
 #include "game/SpriteHandle.h"
 }
 
+struct ResCtrl;
 struct clMnYesNoInterface : clMnTaskInterface {
     int layer;
     int kind;
@@ -103,6 +104,14 @@ struct clMnYesNoInterface : clMnTaskInterface {
         }
         selected = sel;
     }
+    float ButtonX(float offset) const;
+    float ButtonY(float offset) const;
+    void PlaceButton(ResCtrl &c, unsigned int col, float ox, float oy);
+    float SpriteX(float offset) const;
+    float SpriteY(float offset) const;
+    void PlaceButtonSprite(ResCtrl &c, unsigned int col, float ox, float oy);
+    float SlidingX(float offset, float slide) const;
+    void CloseButton();
 };
 
 /* Draws resource res of a clMnYesNoInterface member function at (ox, oy) in button space. */
@@ -159,6 +168,7 @@ struct clMnSelYes : clMnYesNoInterface {
     virtual void Draw();
     void DrawCredits();
     void DrawLabel();
+    void DrawBackground();
 };
 
 struct clMnSelNo : clMnYesNoInterface {
@@ -177,6 +187,7 @@ struct clMnSelNo : clMnYesNoInterface {
     virtual void Update();
     virtual void Draw();
     void DrawLabel();
+    void DrawButtonSprites();
 };
 
 struct clMnCdAllowDraw : clMnTaskInterface {

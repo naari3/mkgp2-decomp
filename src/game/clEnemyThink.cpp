@@ -42,18 +42,18 @@ extern "C" {
  * interface does not have its non-virtual helpers. */
 static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.p; }
 
-static inline void ResetEffects(clEnemyThink *self, int effectItem) {
-    self->highBeamTimer = 0;
-    self->nurunuruTimer = 0;
-    self->heavyTimer = 0;
-    self->kyuusyuuTimer = 0;
-    self->shieldTimer = 0;
-    self->kyodaikaTimer = 0;
-    self->toumeiTimer = 0;
-    self->rakugakiTimer = 0;
-    self->hanakusoTimer = 0;
-    self->hansyaShieldTimer = 0;
-    self->effectItem = effectItem;
+inline void clEnemyThink::ResetEffects(int effectItem) {
+    highBeamTimer = 0;
+    nurunuruTimer = 0;
+    heavyTimer = 0;
+    kyuusyuuTimer = 0;
+    shieldTimer = 0;
+    kyodaikaTimer = 0;
+    toumeiTimer = 0;
+    rakugakiTimer = 0;
+    hanakusoTimer = 0;
+    hansyaShieldTimer = 0;
+    this->effectItem = effectItem;
 }
 
 extern "C" {
@@ -560,30 +560,30 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
 /* 0x801E6670, 0x801E65B8 */
 /* Start an item effect for `duration` frames: confirm it on the item bus
  * and show it on the tornado visuals. */
-static inline void EffectTimer_Start(clEnemyThink *self, ItemEffectBus *bus, int &timer, int duration, int id) {
+inline void clEnemyThink::StartEffectTimer(ItemEffectBus *bus, int &timer, int duration, int id) {
     timer = duration;
     bus->ApplyItemConfirm(id);
-    self->visual.p->SetPrimaryItemVisual(id, 1);
+    visual.p->SetPrimaryItemVisual(id, 1);
 }
 
 /* Start an item effect that is remembered by its number; the caller sets the
  * timer. */
-static inline void EffectItem_Start(clEnemyThink *self, ItemEffectBus *bus, int effect, int id) {
-    self->effectItem = effect;
+inline void clEnemyThink::StartEffectItem(ItemEffectBus *bus, int effect, int id) {
+    effectItem = effect;
     bus->ApplyItemConfirm(id);
-    self->visual.p->SetPrimaryItemVisual(id, 1);
+    visual.p->SetPrimaryItemVisual(id, 1);
 }
 
 /* Count an item effect's timer down; when it runs out, clear the effect
  * from the item bus and the tornado visuals. Each timer is named after its
  * item event id (highBeamTimer for 0x52). */
-static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, int &timer, int id) {
+inline void clEnemyThink::Expire(ItemEffectBus *bus, int &timer, int id) {
     if (timer > 0) {
         --timer;
         if (timer <= 0) {
             bus->ApplyItemEventClear(id);
-            self->visual.p->ClearItemVisual(id);
-            self->effectItem = -1;
+            visual.p->ClearItemVisual(id);
+            effectItem = -1;
         }
     }
 }
@@ -649,96 +649,88 @@ void clEnemyThink::UpdateItemEffects() {
     if (this->effectItem != effectItem) {
         switch (EnemyItemTable::Get()->GetEffectKind(effectItem)) {
         case EFFECT_HIGH_BEAM:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->highBeamTimer, catalog->GetDuration(effectItem),
-                              ITEM_HIGH_BEAM);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->highBeamTimer, catalog->GetDuration(effectItem), ITEM_HIGH_BEAM);
             break;
         case EFFECT_NURUNURU:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->nurunuruTimer, catalog->GetDuration(effectItem),
-                              ITEM_NURUNURU_KINOKO);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->nurunuruTimer, catalog->GetDuration(effectItem), ITEM_NURUNURU_KINOKO);
             break;
         case EFFECT_HANSYA_SHIELD:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->hansyaShieldTimer, catalog->GetDuration(effectItem),
-                              ITEM_HANSYA_SHIELD);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->hansyaShieldTimer, catalog->GetDuration(effectItem), ITEM_HANSYA_SHIELD);
             break;
         case EFFECT_HEAVY:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->heavyTimer, catalog->GetDuration(effectItem),
-                              ITEM_HEAVY_KINOKO);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->heavyTimer, catalog->GetDuration(effectItem), ITEM_HEAVY_KINOKO);
             break;
         case EFFECT_TOUMEI:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->toumeiTimer, catalog->GetDuration(effectItem),
-                              ITEM_TOUMEI_KINOKO);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->toumeiTimer, catalog->GetDuration(effectItem), ITEM_TOUMEI_KINOKO);
             break;
         case EFFECT_KYUUSYUU:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->kyuusyuuTimer, catalog->GetDuration(effectItem),
-                              ITEM_KYUUSYUU_KINOKO);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->kyuusyuuTimer, catalog->GetDuration(effectItem), ITEM_KYUUSYUU_KINOKO);
             break;
         case EFFECT_SHIELD:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->shieldTimer, catalog->GetDuration(effectItem), ITEM_SHIELD);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->shieldTimer, catalog->GetDuration(effectItem), ITEM_SHIELD);
             break;
         case EFFECT_RAKUGAKI:
-            ResetEffects(this, effectItem);
-            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(effectItem),
-                              ITEM_RAKUGAKI_PEN);
+            ResetEffects(effectItem);
+            StartEffectTimer(bus, this->rakugakiTimer, catalog->GetDuration(effectItem), ITEM_RAKUGAKI_PEN);
             break;
         case EFFECT_HANAKUSO:
-            ResetEffects(this, effectItem);
+            ResetEffects(effectItem);
             /* The pen's timer, as in the target: hanakusoTimer is never started. */
-            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(effectItem),
-                              ITEM_HANAKUSO_BAKUDAN);
+            StartEffectTimer(bus, this->rakugakiTimer, catalog->GetDuration(effectItem), ITEM_HANAKUSO_BAKUDAN);
             break;
         case EFFECT_KYODAIKA:
-            ResetEffects(this, effectItem);
+            ResetEffects(effectItem);
             this->kyodaikaTimer = catalog->GetDuration(effectItem);
             break;
         case EFFECT_DASH:
-            ResetEffects(this, -1);
+            ResetEffects(-1);
             bus->ApplyItemConfirm(ITEM_DASH_KINOKO);
             this->visual.p->SetPrimaryItemVisual(ITEM_DASH_KINOKO, 1);
             this->run->SetItemBoost(1);
             break;
         case EFFECT_SPECIAL_COIN:
             this->posture->ClearItem();
-            EffectItem_Start(this, bus, effectItem, ITEM_SPECIAL_COIN_M);
+            StartEffectItem(bus, effectItem, ITEM_SPECIAL_COIN_M);
             this->specialCoinTimer = 30;
             break;
         case EFFECT_SUPER_STAR:
-            EffectItem_Start(this, bus, effectItem, ITEM_SUPER_STAR);
+            StartEffectItem(bus, effectItem, ITEM_SUPER_STAR);
             this->starTimer = 600;
             break;
         case EFFECT_MAGNET:
-            EffectItem_Start(this, bus, effectItem, ITEM_MAGNET);
+            StartEffectItem(bus, effectItem, ITEM_MAGNET);
             this->magnetTimer = 600;
             break;
         case EFFECT_UNIBO:
-            EffectItem_Start(this, bus, effectItem, ITEM_UNIBO);
+            StartEffectItem(bus, effectItem, ITEM_UNIBO);
             this->uniboTimer = 300;
             break;
         case EFFECT_BANANA_TRAIN:
-            EffectItem_Start(this, bus, effectItem, ITEM_BANANA_TRAIN);
+            StartEffectItem(bus, effectItem, ITEM_BANANA_TRAIN);
             this->bananaTrainTimer = 600;
             break;
         case EFFECT_PUMP:
-            EffectItem_Start(this, bus, effectItem, ITEM_PUMP);
+            StartEffectItem(bus, effectItem, ITEM_PUMP);
             this->pumpTimer = 600;
             break;
         }
     }
-    EffectTimer_Expire(this, bus, this->highBeamTimer, ITEM_HIGH_BEAM);
-    EffectTimer_Expire(this, bus, this->nurunuruTimer, ITEM_NURUNURU_KINOKO);
-    EffectTimer_Expire(this, bus, this->hansyaShieldTimer, ITEM_HANSYA_SHIELD);
-    EffectTimer_Expire(this, bus, this->heavyTimer, ITEM_HEAVY_KINOKO);
-    EffectTimer_Expire(this, bus, this->toumeiTimer, ITEM_TOUMEI_KINOKO);
-    EffectTimer_Expire(this, bus, this->kyuusyuuTimer, ITEM_KYUUSYUU_KINOKO);
-    EffectTimer_Expire(this, bus, this->shieldTimer, ITEM_SHIELD);
-    EffectTimer_Expire(this, bus, this->rakugakiTimer, ITEM_RAKUGAKI_PEN);
-    EffectTimer_Expire(this, bus, this->hanakusoTimer, ITEM_HANAKUSO_BAKUDAN);
+    Expire(bus, this->highBeamTimer, ITEM_HIGH_BEAM);
+    Expire(bus, this->nurunuruTimer, ITEM_NURUNURU_KINOKO);
+    Expire(bus, this->hansyaShieldTimer, ITEM_HANSYA_SHIELD);
+    Expire(bus, this->heavyTimer, ITEM_HEAVY_KINOKO);
+    Expire(bus, this->toumeiTimer, ITEM_TOUMEI_KINOKO);
+    Expire(bus, this->kyuusyuuTimer, ITEM_KYUUSYUU_KINOKO);
+    Expire(bus, this->shieldTimer, ITEM_SHIELD);
+    Expire(bus, this->rakugakiTimer, ITEM_RAKUGAKI_PEN);
+    Expire(bus, this->hanakusoTimer, ITEM_HANAKUSO_BAKUDAN);
     if (this->kyodaikaTimer > 0) {
         --this->kyodaikaTimer;
         if (this->kyodaikaTimer > 0) {
@@ -749,12 +741,12 @@ void clEnemyThink::UpdateItemEffects() {
         }
         this->run->SetScale(this->kartScale);
     }
-    EffectTimer_Expire(this, bus, this->specialCoinTimer, ITEM_SPECIAL_COIN_M);
-    EffectTimer_Expire(this, bus, this->starTimer, ITEM_SUPER_STAR);
-    EffectTimer_Expire(this, bus, this->magnetTimer, ITEM_MAGNET);
-    EffectTimer_Expire(this, bus, this->uniboTimer, ITEM_UNIBO);
-    EffectTimer_Expire(this, bus, this->bananaTrainTimer, ITEM_BANANA_TRAIN);
-    EffectTimer_Expire(this, bus, this->pumpTimer, ITEM_PUMP);
+    Expire(bus, this->specialCoinTimer, ITEM_SPECIAL_COIN_M);
+    Expire(bus, this->starTimer, ITEM_SUPER_STAR);
+    Expire(bus, this->magnetTimer, ITEM_MAGNET);
+    Expire(bus, this->uniboTimer, ITEM_UNIBO);
+    Expire(bus, this->bananaTrainTimer, ITEM_BANANA_TRAIN);
+    Expire(bus, this->pumpTimer, ITEM_PUMP);
 }
 
 /* 0x801E5A84: the key function; the class data come out here */

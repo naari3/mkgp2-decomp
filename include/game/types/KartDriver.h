@@ -216,11 +216,11 @@ struct KartDriver {
     void ResetOnTimeout();
     void ResetOnGoal();
     int Cheer(int victimSlot); /* JOY pose when this driver's item hits another kart (Item.cpp); victimSlot is unused */
-    int SetAnimWallHitA();
-    int SetAnimWallHitB();
+    int SurpriseA();
+    int SurpriseB();
     int SetAnimJump();
-    int ReactFront();
-    int ReactSide();
+    int ReactHitR();
+    int ReactHitL();
     int ReactRear();
     void GetJointPosition(int idx, struct Vec *out);
     int GetHumanRank() const { return humanRank; }
@@ -256,6 +256,15 @@ struct KartDriver {
     void BlendRoots(struct HSD_JObj *to);
     void StepLoop();
     void StepTransition();
+    int ShieldCharacter();
+    int CharacterIndex();
+    int GetCharacter();
+    int GetColorIndex();
+    float GetPitch();
+    int Classify();
+    int GetTeam();
+    int IsRacer();
+    int EffectsEnabled();
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

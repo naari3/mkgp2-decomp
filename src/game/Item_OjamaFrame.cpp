@@ -42,6 +42,8 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub);
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 
+/* The frame's states: in the hand until thrown (speed 5) or dropped, then
+ * homing; on a kart it circles it, else it spins down or sinks and fades. */
 void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Mtx44 m;
@@ -143,6 +145,8 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Flies at its target, bouncing off walls, and turns into the reaction its
+ * collision gives (sound 0xCB on a hit). */
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     ItemObject *o;
@@ -247,6 +251,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     self->mode = 5;
 }
 
+/* On the kart it hit: circles it for up to 600 frames, until
+ * ITEMFX_OJAMA_FRAME ends or the kart is struck by another item. */
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
     Vec v;
@@ -294,6 +300,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 2.0f);
 }
 
+/* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
 static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -327,6 +334,7 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Out of time: settles on the ground and fades. */
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

@@ -21,23 +21,23 @@ static const Vec2 sTitlePos = {132.0f, 448.0f};
 static const float sCharScale[2] = {0.8f, 0.6f};
 static const float sCharWidth[2] = {16.0f, 9.96f};
 
-static inline void UpdateSprites(clTitleDisp2 *hud) {
-    if (hud->title >= 0) {
+inline void clTitleDisp2::UpdateSprites() {
+    if (title >= 0) {
         float off, x, y, s;
-        off = hud->slide->Value();
+        off = slide->Value();
         y = sTitlePos.y;
         x = sTitlePos.x - off;
-        s = hud->scale->Value();
-        SpriteHandle_SetScale(hud->sprites[0], s, s);
-        SpriteHandle_SetPos(hud->sprites[0], x, y);
-        SpriteHandle_SetActiveFlag(hud->sprites[0], 1);
+        s = scale->Value();
+        SpriteHandle_SetScale(sprites[0], s, s);
+        SpriteHandle_SetPos(sprites[0], x, y);
+        SpriteHandle_SetActiveFlag(sprites[0], 1);
         {
             s *= sCharScale[isEnglishVersion()];
-            for (int i = 1; i < hud->count; i++) {
-                x = hud->xs[i - 1] - off;
-                SpriteHandle_SetScale(hud->sprites[i], s, s);
-                SpriteHandle_SetPos(hud->sprites[i], x, sTitlePos.y);
-                SpriteHandle_SetActiveFlag(hud->sprites[i], 1);
+            for (int i = 1; i < count; i++) {
+                x = xs[i - 1] - off;
+                SpriteHandle_SetScale(sprites[i], s, s);
+                SpriteHandle_SetPos(sprites[i], x, sTitlePos.y);
+                SpriteHandle_SetActiveFlag(sprites[i], 1);
             }
         }
     }
@@ -179,7 +179,7 @@ void clTitleDisp2::Update() {
             slide->Set(0.0f, 320.0f, 7);
         }
     }
-    UpdateSprites(this);
+    UpdateSprites();
     for (int j = 0; j < count; j++) {
         SpriteHandle_RecomputeCull(sprites[j]);
     }

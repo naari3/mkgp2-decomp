@@ -37,6 +37,9 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub);
 static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub);
 
+/* The shot's states: flies; it rebounds off the kart it hits, shatters on
+ * an item or a wall, and fades when it leaves the course. Its fire trail
+ * follows item_center_joint. */
 void Item_Tick_Killer2Shot(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     float m[3][4];
@@ -82,6 +85,8 @@ void Item_Tick_Killer2Shot(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* After a kart hit: rides along with that kart for the rebound, then hits
+ * it if it struck directly and shatters. */
 static void Item_Killer2Shot_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 
@@ -117,6 +122,9 @@ static void Item_Killer2Shot_Shatter(ItemObject *self, ItemWorkCommon *sub) {
     Item_Finish(self);
 }
 
+/* Locks on, flies at 30 (40 above 50 cc) close over the ground with its
+ * fire trail (Effect_KillerFire_Init), and turns into the reaction its
+ * collision gives; it can be hit by items after 3 frames. */
 void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     float speed;
     float mag;
@@ -201,6 +209,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Off the course: fades after 10 frames. */
 static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:

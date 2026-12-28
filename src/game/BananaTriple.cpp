@@ -73,7 +73,9 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state);
 void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state);
 extern "C" void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w);
 
-/* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
+/* The bananas (ITEM_BANANA, ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the
+ * banana cannon's two shots): set up, then run the state, then place the
+ * model. */
 void BananaTriple_Dispatch(ItemObject *item) {
     float matrix[4][4];
     Vec position;
@@ -435,6 +437,8 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
     }
 }
 
+/* Hit by an item, off the course or out of time: falls (not on a time-out),
+ * tumbling, and fades after 10 frames (at once on a time-out). */
 void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
     float height;
     switch (item->step) {
@@ -480,6 +484,8 @@ void BananaTriple_OnImpactTick(ItemObject *item, ItemWorkCommon *state) {
     }
 }
 
+/* After a kart hit: rides along with that kart (for the rebound when it
+ * bounced off), then hits it if it struck directly, pops up and fades. */
 void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
@@ -546,6 +552,8 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     }
 }
 
+/* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
+ * target's joint 13, and the target gets the item. */
 static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -562,6 +570,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:

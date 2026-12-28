@@ -20,9 +20,12 @@
 #include "game/types/mem_fns.h"
 #include "game/BootDispatcher.h"
 
+/* g_playStatsPlayKind, also the index of CharacterPlays::plays. */
+enum { PLAYKIND_NONE = -1, PLAYKIND_CARD_BOUGHT = 0, PLAYKIND_NO_CARD = 1 };
+
 PlayStats g_playStats;
 unsigned char g_playStatsEnabled = 1;
-int g_playStatsPlayKind = -1; /* the play the session counts per character: 0 card bought, 1 no card, -1 none yet */
+int g_playStatsPlayKind = PLAYKIND_NONE; /* the play the session counts per character */
 void *g_playStatsClock; /* daily clock */
 unsigned char g_playSessionActive; /* session active */
 unsigned char g_allCups3rdCounted0;
@@ -75,7 +78,7 @@ int PlayStats_BeginPlaySession() {
     g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
     g_playStatsSinglePlayJoins = 0;
     g_playSessionActive = 1;
-    g_playStatsPlayKind = -1;
+    g_playStatsPlayKind = PLAYKIND_NONE;
     g_allCups3rdCounted0 = 0;
     g_allCupsFinalCounted0 = 0;
     g_allCups3rdCounted1 = 0;
@@ -162,7 +165,7 @@ void PlayStats_IncCardBuy() {
         return;
     }
     PlayStats_Count(&g_playStats.cardBuys);
-    g_playStatsPlayKind = 0;
+    g_playStatsPlayKind = PLAYKIND_CARD_BOUGHT;
 }
 
 void PlayStats_IncCardOut() {
@@ -395,10 +398,10 @@ void PlayStats_CountCharacterPlay() {
         return;
     }
     kind = g_playStatsPlayKind;
-    if (kind == -1) {
+    if (kind == PLAYKIND_NONE) {
         return;
     }
-    if (kind == 1) {
+    if (kind == PLAYKIND_NO_CARD) {
         PlayStats_Count6(&g_playStats.nonCardPlays);
     }
     if (g_characterId == CHARA_MARIO) {
@@ -475,7 +478,7 @@ void PlayStats_CountCardPlay(unsigned char catchUp) {
     int i;
 
     if ((int)g_backupData.options.region == 2 || g_playerData.cardUse == 0) {
-        g_playStatsPlayKind = 1;
+        g_playStatsPlayKind = PLAYKIND_NO_CARD;
         return;
     }
     n = 1;

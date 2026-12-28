@@ -18,6 +18,8 @@ void DrawEffect_Cb_Fog_Tick(DrawEffect *self);
 void DrawEffect_WaterRing_Update(DrawEffect *self);
 void DrawEffect_WaterTip_Update(DrawEffect *self);
 
+/* One-shot: a ring of eight water drops flung up and out (WaterTip), one
+ * every 45 degrees with a little jitter, plus a water ring; then gone. */
 void DrawEffect_WaterSplash_Update(DrawEffect *self) {
     DrawEffect *e;
     float base = 0.0f;
@@ -44,6 +46,8 @@ void DrawEffect_WaterSplash_Update(DrawEffect *self) {
     self->Free();
 }
 
+/* A water drop (tip_water1 or 2 at random): falls, and fades after 10
+ * frames. */
 void DrawEffect_WaterTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -75,6 +79,7 @@ void DrawEffect_WaterTip_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* A ring on the water that grows, and fades after 10 frames. */
 void DrawEffect_WaterRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -138,6 +143,8 @@ void DrawEffect_Cb_YellowAura_Tick(DrawEffect *self) {
     }
 }
 
+/* Course fog: every 5 frames puts a fog puff (DrawEffect_Cb_Fog_Tick) at
+ * random in a box around it, turned by its yaw. */
 void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
     DrawEffect *e;
 
@@ -205,6 +212,8 @@ void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
+/* A ruins fire placed on the course: binds isekifire.dat once, at scale 0.6
+ * (variant 0) or 0.3, and then stays as it is. */
 void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
@@ -269,6 +278,8 @@ void DrawEffect_Cb_Feather_Tick(DrawEffect *self) {
     DrawEffect_TickTimer(&self->work.timers[0]);
 }
 
+/* Course smoke: lets out a puff (DrawEffect_Cb_Smoke_Tick) every 30 to 50
+ * frames when small (DRAWFX_SMOKE_SMALL), every 90 to 150 when large. */
 void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
     DrawEffect *e;
 

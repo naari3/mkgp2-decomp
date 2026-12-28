@@ -33,6 +33,7 @@ typedef struct ClSoundVoice {
     unsigned char category;
     unsigned char replayDelay; /* frames left in which SoundMgr_Play of the same id does nothing */
     unsigned char reserved1a[2];
+    void ResetVoice();
 } ClSoundVoice;
 extern unsigned char ClSound_Initialized;
 extern const ClSoundDef g_soundDefs[];

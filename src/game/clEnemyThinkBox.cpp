@@ -42,6 +42,7 @@ public:
     clCarObject *car;         /* the human player's car ranked last (AISystem::Update) */
     clCarObject *partnerCar;  /* and the one ranked first */
     int frame, characterCount;
+    float DistanceBonus(clEnemyThink *ctrl, int kart);
 };
 /* Versus, client cabinet. */
 class clEnemyThinkBoxVScli : public clEnemyThinkBoxInterface {
@@ -235,8 +236,8 @@ AISystem::~AISystem()
 
 extern "C"{
 #include "game/RaceClock.h"
-static inline void SetSpeed(clEnemyThink *ctrl, float min, float max) {
-    ctrl->SetTargetSpeed(10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
+inline void clEnemyThink::SetSpeed(float min, float max) {
+    SetTargetSpeed(10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
 }
 extern "C"{
@@ -270,33 +271,33 @@ static inline clCarObject *FindFirst() {
     }
     return first;
 }
-static inline void Notify(clEnemyThink *ctrl) {
+inline void clEnemyThink::Notify() {
     clObjCollChecker *coll = g_aiCollisionMgr;
-    if (coll) coll->Add(ctrl->GetCollidedObject(), 0);
+    if (coll) coll->Add(GetCollidedObject(), 0);
 }
 static inline void UpdateKart(AISystem *self, int i) {
     clEnemyThink *ctrl = g_enemyThinks[i];
     if (ctrl) {
         self->box->UpdateKart(i);
-        Notify(ctrl);
+        ctrl->Notify();
     }
 }
-static inline void UpdateAll(AISystem *self) {
-    for (int i = 0; i < 8; ++i) UpdateKart(self, i);
+inline void AISystem::UpdateAll() {
+    for (int i = 0; i < 8; ++i) UpdateKart(this, i);
 }
-static inline clEnemyThinkBoxInterface *GetThinkBox(AISystem *self) {
-    return self->box.get();
+inline clEnemyThinkBoxInterface *AISystem::GetThinkBox() {
+    return box.get();
 }
 void AISystem::Update() {
     if (g_gameMode == GAMEMODE_TA) return;
     if (IsRaceStarted()) {
-        clEnemyThinkBoxInterface *tb = GetThinkBox(this);
+        clEnemyThinkBoxInterface *tb = GetThinkBox();
         tb->car = FindLast();
         tb->partnerCar = FindFirst();
         box->Update();
         AIItemSlot_UpdateAll();
     }
-    UpdateAll(this);
+    UpdateAll();
 }
 }
 
@@ -590,24 +591,24 @@ static inline void SetInitialSpeed(int kart) {
     float scale = EnemyParam_GetKartSpeedScales()[kart];
     min *= scale;
     max *= scale;
-    SetSpeed(ctrl, min, max);
+    ctrl->SetSpeed(min, max);
 }
-static inline float LapBonus(clEnemyThink *ctrl, int kart) {
+inline float clEnemyThink::LapBonus(int kart) {
     int lap;
-    int rank = ctrl->GetDriver()->rank;
-    lap = ctrl->GetDriver()->lap;
+    int rank = GetDriver()->rank;
+    lap = GetDriver()->lap;
     {
-        int difference = ctrl->GetWaypointIndex();
+        int difference = GetWaypointIndex();
         return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
     }
 }
-static inline float DistanceBonus(clEnemyThinkBoxInterface *self, clEnemyThink *ctrl, int kart) {
+inline float clEnemyThinkBoxInterface::DistanceBonus(clEnemyThink *ctrl, int kart) {
     int rank = ctrl->GetDriver()->rank;
-    return AI_CalcDistanceSpeedBonus(kart, self->car->GetDriver()->rank, rank);
+    return AI_CalcDistanceSpeedBonus(kart, car->GetDriver()->rank, rank);
 }
-static inline int HasFlags(ItemEffectBus *status, unsigned long long mask) {
-    unsigned long long flags = status->mask;
-    flags |= status->snapshot;
+inline int ItemEffectBus::HasFlags(unsigned long long mask) {
+    unsigned long long flags = this->mask;
+    flags |= snapshot;
     return (flags & mask) != 0;
 }
 static inline float NearPlayerBonus(AIPairRecord *record, int kart) {
@@ -685,7 +686,7 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
             if (record->paceState == AI_PACE_FREE) {
                 if (!other)
                     record->paceTimer = -1;
-                else if (!HasFlags(other->driver->itemBus, ~(unsigned long long)0)) {
+                else if (!other->driver->itemBus->HasFlags(~(unsigned long long)0)) {
                     int separation = abs(record->waypoint - other->waypoint);
                     if (separation < this->followDistance) {
                         bonus = HoldBackBonus(this, record, other);
@@ -708,20 +709,20 @@ void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
                 }
             }
         }
-        bonus = LapBonus(ctrl, kart);
+        bonus = ctrl->LapBonus(kart);
         max += bonus;
         min += bonus;
         bonus = CalcItemSpeedBonus(kart, min, max);
         min += bonus;
         max += bonus;
-        bonus = DistanceBonus(this, ctrl, kart);
+        bonus = DistanceBonus(ctrl, kart);
         min += bonus;
         max += bonus;
         bonus = record->speedBonus;
         min += bonus;
         max += bonus;
         UpdateItemUseLogic(kart);
-        SetSpeed(ctrl, min, max);
+        ctrl->SetSpeed(min, max);
     }
 }
 /* ASSUMED function boundaries: CatchUpBonus and HoldBackBonus. The float
@@ -755,9 +756,9 @@ static float HoldBackBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record,
 }
 
 extern "C" {
-static inline int KartStatus_HasFlag(ItemEffectBus *s, unsigned long long mask) {
-    unsigned long long f = s->mask;
-    f |= s->snapshot;
+inline int ItemEffectBus::HasFlag(unsigned long long mask) {
+    unsigned long long f = this->mask;
+    f |= snapshot;
     return (f & mask) != 0;
 }
 float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float max) {
@@ -787,11 +788,11 @@ float clEnemyThinkBoxGrandPrix::CalcItemSpeedBonus(int kart, float min, float ma
             boostPenalty = 0.0f;
         }
     }
-    if (KartStatus_HasFlag(status, ITEMFX_ITEM_STRUCK) && hitTimer <= 0) {
+    if (status->HasFlag(ITEMFX_ITEM_STRUCK) && hitTimer <= 0) {
         hitTimer = param->GetHitPenaltyFrames();
         hitPenalty = param->GetHitPenalty();
     }
-    if (KartStatus_HasFlag(status, ITEMFX_ITEM_STRUCK)) {
+    if (status->HasFlag(ITEMFX_ITEM_STRUCK)) {
         int cooldown = AI_GetHitCooldown(kart);
         if (cooldown > 0 && kartObj->hitTimer < cooldown) {
             kartObj->hitTimer = cooldown;
@@ -876,9 +877,9 @@ void clEnemyThinkBoxInterface::UpdateItemUseLogic(int kart) {
 
 extern "C" {
 /* With the zero vector defined here, Update matches only with this. */
-static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *player, float pz) {
-    if (record && record->driver) {
-        float (*m)[4] = record->driver->GetKartRootMtx();
+inline void AIPairRecord::UpdateRecord(AIPairRecord *base, Vec *player, float pz) {
+    if (this && driver) {
+        float (*m)[4] = driver->GetKartRootMtx();
         float z, y, x;
         AIPairRecord *other;
         int i;
@@ -886,17 +887,17 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
         x = m[0][3];
         y = m[1][3];
         z = m[2][3];
-        record->waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
-        record->nearestKart = -1;
-        record->nearestDriver = 0;
-        record->distanceSquared = 1000000.0f;
-        record->distanceSquared *= record->distanceSquared;
-        record->distanceSquared *= 3.0f;
+        waypoint = g_pathSystem->cursor.FindNearest(0, x, y, z, 400.0f);
+        nearestKart = -1;
+        nearestDriver = 0;
+        distanceSquared = 1000000.0f;
+        distanceSquared *= distanceSquared;
+        distanceSquared *= 3.0f;
         from.x = x;
         from.y = y;
         from.z = z;
         for (i = 0, other = base; i < 8; ++i, ++other) {
-            if (record != other && other->driver) {
+            if (this != other && other->driver) {
                 float (*n)[4] = other->driver->GetKartRootMtx();
                 Vec to;
                 float distance;
@@ -907,49 +908,49 @@ static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec *p
                 to.y = ny;
                 to.z = nz;
                 distance = PSVECSquareDistance(&to, &from);
-                if (distance < record->distanceSquared) {
-                    record->distanceSquared = distance;
-                    record->nearestKart = i;
-                    record->nearestDriver = other->driver;
+                if (distance < distanceSquared) {
+                    distanceSquared = distance;
+                    nearestKart = i;
+                    nearestDriver = other->driver;
                 }
             }
         }
         {
             float dz = z - pz;
             float dx = x - player->x;
-            record->playerDistance = dx * dx + dz * dz;
+            playerDistance = dx * dx + dz * dz;
         }
     }
 }
-static inline void ClassifyRecord(AIPairRecord *record, float range, int *count, int *result) {
+inline void AIPairRecord::ClassifyRecord(float range, int *count, int *result) {
     *result = 0;
-    if (record && record->driver) {
-        unsigned char active = record->inSpeedRange;
-        float previous = record->speedBonus;
-        record->speedBonus = 0.0f;
-        record->inSpeedRange = 0;
-        if (record->playerDistance < range) {
+    if (this && driver) {
+        unsigned char active = inSpeedRange;
+        float previous = speedBonus;
+        speedBonus = 0.0f;
+        inSpeedRange = 0;
+        if (playerDistance < range) {
             ++*count;
             if (!active)
                 *result = 2;
             else
                 *result = 1;
             if (0.0f != previous) *result = 2;
-            record->inSpeedRange = 1;
+            inSpeedRange = 1;
         }
     }
 }
-static inline void ResetSpeedBonus(AIPairRecord *record) {
-    if (record) {
-        record->speedBonus = 0.0f;
-        record->inSpeedRange = 0;
+inline void AIPairRecord::ResetSpeedBonus() {
+    if (this) {
+        speedBonus = 0.0f;
+        inSpeedRange = 0;
     }
 }
 static inline void UpdateRecords(int &i, AIPairRecord *base, Vec *position, float bonus, float pz) {
     for (i = 0; i < 8; ++i) {
         AIPairRecord *record = &base[i];
         record->speedBonus = bonus;
-        UpdateRecord(record, base, position, pz);
+        record->UpdateRecord(base, position, pz);
     }
 }
 static inline float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
@@ -982,7 +983,7 @@ void clEnemyThinkBoxVSsvr::Update() {
             float range = GetRangeSq(setting);
             for (i = 0; i < 8; ++i) {
                 record = &base[i];
-                ClassifyRecord(record, range, &count, &states[i]);
+                record->ClassifyRecord(range, &count, &states[i]);
             }
             if (count > GroupBonusRule_GetMinCount(setting)) {
                 float bonus = GroupBonusRule_GetBonus(setting);
@@ -991,7 +992,7 @@ void clEnemyThinkBoxVSsvr::Update() {
                 }
             }
         } else {
-            for (i = 0, record = base; i < 8; ++i, ++record) ResetSpeedBonus(record);
+            for (i = 0, record = base; i < 8; ++i, ++record) record->ResetSpeedBonus();
         }
     }
 }
@@ -1071,14 +1072,14 @@ void clEnemyThinkBoxVSsvr::CalcTargetSpeed(int kart) {
         bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
         min += bonus;
         max += bonus;
-        bonus = LapBonus(ctrl, kart);
+        bonus = ctrl->LapBonus(kart);
         min += bonus;
         max += bonus;
         DecideAndUseItem(kart);
         bonus = record->speedBonus;
         min += bonus;
         max += bonus;
-        SetSpeed(ctrl, min, max);
+        ctrl->SetSpeed(min, max);
     }
 }
 
@@ -1244,10 +1245,10 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
         param = GetEnemyParam();
         min = param->GetBaseSpeedMin(cup = g_cupId, round = g_roundIndex);
         max = param->GetBaseSpeedMax(cup, round);
-        bonus = DistanceBonus(this, ctrl, kart);
+        bonus = DistanceBonus(ctrl, kart);
         min += bonus;
         max += bonus;
-        bonus = LapBonus(ctrl, kart);
+        bonus = ctrl->LapBonus(kart);
         min += bonus;
         max += bonus;
         if (AIItemSlot_GetItemUse(kart) != -1) {
@@ -1256,7 +1257,7 @@ void clEnemyThinkBoxVScli::CalcTargetSpeed(int kart) {
         bonus = record->speedBonus;
         min += bonus;
         max += bonus;
-        SetSpeed(ctrl, min, max);
+        ctrl->SetSpeed(min, max);
     }
 }
 

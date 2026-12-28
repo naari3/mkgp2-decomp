@@ -14,6 +14,7 @@ typedef struct TireSprite {
     float px;
     float py;
     float pz;
+    void DrawVertices(unsigned int color, float u, float v);
 } TireSprite;
 
 #endif /* GAME_TYPES_TIRESPRITE_H */

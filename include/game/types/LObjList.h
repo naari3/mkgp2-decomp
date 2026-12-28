@@ -15,6 +15,8 @@ struct LObjList {
     LObjList(const char *path, unsigned char chainLights);
     ~LObjList();
     int ApplyForCObj();
+    void LoadSeparateLights();
+    void LoadSceneLights(unsigned char chainLights);
 };
 
 #endif /* GAME_TYPES_LOBJLIST_H */

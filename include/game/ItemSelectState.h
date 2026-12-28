@@ -2,6 +2,7 @@
 #define GAME_ITEMSELECTSTATE_H
 typedef unsigned int u32;
 #include "game/types/RefillChoice.h"
+struct PlayerData;
 struct ItemSelectState {
     RefillChoice *refill;  /* the item chooser (cursor and the items picked) */
     struct SpriteAnimHandle *groups[9];
@@ -25,5 +26,9 @@ struct ItemSelectState {
     void InitSprites();
     void FillRemainingSlots();
     RefillChoice *GetRefillChoice() const { return refill; }
+    int RecordRefill(PlayerData *playerData, const RefillChoice *choice, int &row, int &item);
+    void ApplyFade(float fade);
+    void DrawItems();
+    void ItemSel_Ready();
 };
 #endif

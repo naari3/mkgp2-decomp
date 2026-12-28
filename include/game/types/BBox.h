@@ -33,5 +33,6 @@ typedef struct BBox {
     void Visible();
     void Hide();
     void HideList();
+    int FindOctant(Vec *pos, float radius);
 } BBox;
 #endif

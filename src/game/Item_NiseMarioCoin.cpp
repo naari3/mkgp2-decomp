@@ -139,8 +139,8 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
     }
 }
 
-static inline float Bob(BobItemWork *w) {
-    float s = sinf(0.017453289f * (720.0f * w->phase));
+inline float BobItemWork::Bob() {
+    float s = sinf(0.017453289f * (720.0f * phase));
     return 5.0f + 5.0f * s;
 }
 
@@ -213,7 +213,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
         self->position.z = pos.z;
     }
     Item_AdvanceFallingDrop(self, 0.0f, 0, &groundY);
-    self->position.y -= Bob(w);
+    self->position.y -= w->Bob();
     if (self->position.y + self->velocity.y < 8.0f + groundY) {
         self->position.y = 8.0f + groundY;
         self->velocity.y = 0.0f;
@@ -222,7 +222,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     if (1.0f <= w->phase) {
         w->phase = 0.0f;
     }
-    self->position.y += Bob(w);
+    self->position.y += w->Bob();
     self->rotation.y += 0.2f * sinf(0.017453289f * (360.0f * w->phase));
     if (self->rotation.y < 6.283184f) {
         self->rotation.y += 6.283184f;

@@ -17,23 +17,23 @@ inline void RumbleState::operator delete(void *p) {
     delete p;
 }
 
-static inline void RumbleApply(RumbleState *r) {
-    if (r->useJvs) {
-        clButtonLamp::GetInstance()->SetLamp0(r->out[0]);
-        clButtonLamp::GetInstance()->SetLamp1(r->out[1]);
+inline void RumbleState::Apply() {
+    if (useJvs) {
+        clButtonLamp::GetInstance()->SetLamp0(out[0]);
+        clButtonLamp::GetInstance()->SetLamp1(out[1]);
         clButtonLamp::GetInstance()->Update();
     } else {
         unsigned char on = 0, off = 0;
-        if (r->out[0]) {
+        if (out[0]) {
             on |= 4;
         }
-        if (!r->out[0]) {
+        if (!out[0]) {
             off |= 4;
         }
-        if (r->out[1]) {
+        if (out[1]) {
             on |= 8;
         }
-        if (!r->out[1]) {
+        if (!out[1]) {
             off |= 8;
         }
         if (StrPcb_GetInstance()) {
@@ -50,7 +50,7 @@ static inline void RumbleApply(RumbleState *r) {
 inline RumbleState::~RumbleState() {
     out[0] = base[0];
     out[1] = base[1];
-    RumbleApply(this);
+    Apply();
 }
 
 /*
@@ -124,7 +124,7 @@ static inline void Rumble_Tick(RumbleState *r) {
             }
         }
     }
-    RumbleApply(r);
+    r->Apply();
 }
 
 extern "C" void RumbleUpdate(void) {

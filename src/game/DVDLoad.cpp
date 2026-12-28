@@ -76,6 +76,7 @@ typedef struct Archive {
     char *name;           /* 0x38 */
     u32 pad3C;            /* 0x3C */
     u32 flags;            /* 0x40 */
+    void Relocate();
 } Archive;
 
 /* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
@@ -89,12 +90,11 @@ extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 
 #define ROUND32(x) (((x) + 0x1F) & ~0x1F)
 
-static inline void ArchiveRelocate(Archive *archive)
-{
+inline void Archive::Relocate() {
     u32 i;
 
-    for (i = 0; i < archive->header.nb_reloc; i++) {
-        *(u32 *)(archive->data + archive->reloc_info[i]) += (u32)archive->data;
+    for (i = 0; i < header.nb_reloc; i++) {
+        *(u32 *)(data + reloc_info[i]) += (u32)data;
     }
 }
 
@@ -188,7 +188,7 @@ Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
     }
     memcpy(archive->name, path, length + 1);
 
-    ArchiveRelocate(archive);
+    archive->Relocate();
     g_dvdLoadCallback(8);
     return archive;
 

@@ -41,28 +41,28 @@ struct HSD_JObj;
  * front of every string of the file. */
 #include "game/JObjInline.h"
 
-static inline void advance_timer(FinalLapBanner *self) {
-    self->timer += 1.0f;
-    if (self->timer >= 150.0f) {
-        self->active = 0;
+inline void FinalLapBanner::AdvanceTimer() {
+    timer += 1.0f;
+    if (timer >= 150.0f) {
+        active = 0;
         JyugemuReverseFlag::SetEnable(1);
     }
 }
 
-static inline void set_position_x(struct clNormal3D *obj, float v) {
-    HSD_JObjSetTranslateX(obj->GetRootJObj(), v);
+inline void clNormal3D::SetPositionX(float v) {
+    HSD_JObjSetTranslateX(GetRootJObj(), v);
 }
 
-static inline void set_position_y(struct clNormal3D *obj, float v) {
-    HSD_JObjSetTranslateY(obj->GetRootJObj(), v);
+inline void clNormal3D::SetPositionY(float v) {
+    HSD_JObjSetTranslateY(GetRootJObj(), v);
 }
 
-static inline void set_position_z(struct clNormal3D *obj, float v) {
-    HSD_JObjSetTranslateZ(obj->GetRootJObj(), v);
+inline void clNormal3D::SetPositionZ(float v) {
+    HSD_JObjSetTranslateZ(GetRootJObj(), v);
 }
 
-static inline void set_rotation_y(struct clNormal3D *obj, float v) {
-    HSD_JObjSetRotationY(obj->GetRootJObj(), v);
+inline void clNormal3D::SetRotationY(float v) {
+    HSD_JObjSetRotationY(GetRootJObj(), v);
 }
 
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
@@ -114,13 +114,13 @@ int FinalLapBanner::UpdateAndDriveAnim() {
         return 0;
     }
 
-    advance_timer(this);
+    AdvanceTimer();
 
     mtx = this->driver->GetKartRootMtx();
 
-    set_position_x(this->obj, mtx[0][3]);
-    set_position_y(this->obj, 28.0f + mtx[1][3]);
-    set_position_z(this->obj, mtx[2][3]);
+    this->obj->SetPositionX(mtx[0][3]);
+    this->obj->SetPositionY(28.0f + mtx[1][3]);
+    this->obj->SetPositionZ(mtx[2][3]);
 
     cobj = GetCourseScene3D();
     if (cobj != 0) {
@@ -129,7 +129,7 @@ int FinalLapBanner::UpdateAndDriveAnim() {
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
-        set_rotation_y(this->obj, 3.1415927f + atan2f(dir.x, dir.z));
+        this->obj->SetRotationY(3.1415927f + atan2f(dir.x, dir.z));
     }
 
     this->obj->Exec();

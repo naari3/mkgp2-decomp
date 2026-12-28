@@ -41,6 +41,7 @@
 struct ScalarCurve4 {
     float t[4];
     float v[4];
+    void Eval(float x, float *out);
 };
 
 struct VecCurve5 {
@@ -328,21 +329,21 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
 
 /* The value of the four-point curve c at x, linear between the points and
  * held at the ends. */
-static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out) {
+inline void ScalarCurve4::Eval(float x, float *out) {
     int j;
 
-    if (x <= c->t[0]) {
-        *out = c->v[0];
+    if (x <= t[0]) {
+        *out = v[0];
         return;
     }
-    if (c->t[3] <= x) {
-        *out = c->v[3];
+    if (t[3] <= x) {
+        *out = v[3];
         return;
     }
     for (j = 0; j < 3; j++) {
-        if (c->t[j] <= x && x <= c->t[j + 1]) {
-            float k = (x - c->t[j]) * (1.0f / (c->t[j + 1] - c->t[j]));
-            *out = k * (c->v[j + 1] - c->v[j]) + c->v[j];
+        if (t[j] <= x && x <= t[j + 1]) {
+            float k = (x - t[j]) * (1.0f / (t[j + 1] - t[j]));
+            *out = k * (v[j + 1] - v[j]) + v[j];
         }
     }
 }
@@ -507,7 +508,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     scaleA = 1.0f;
     if (self->sprite.anim == 3) {
         x = self->sprite.frame;
-        ScalarCurve4_Eval(&curveA, x, &scaleA);
+        curveA.Eval(x, &scaleA);
         if (x <= curveB.t[0]) {
             scaleB.x = curveB.x[0];
             scaleB.y = curveB.y[0];

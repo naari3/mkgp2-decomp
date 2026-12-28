@@ -73,6 +73,7 @@ struct KartFxState {
     /* 0x0C4 */ DrawEffect *driftGlow;  /* KartFx_DriftGlowTick while charged */
     /* 0x0C8 */ float exhaustGrowth;  /* KartFx_DriftBlurTick strength */
     /* 0x0CC */ unsigned char pad_0CC[0x34];
+    void ReleaseTrailGroup();
 };
 
 /* The state of a kart effect controller; effects linked to the controller

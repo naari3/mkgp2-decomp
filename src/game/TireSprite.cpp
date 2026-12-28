@@ -136,10 +136,10 @@ static inline void TirePosition(float x, float y, float z) {
     GXFIFO.f32 = z;
 }
 
-static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, float v) {
+inline void TireSprite::DrawVertices(unsigned int color, float u, float v) {
     const float *uv = kEnemyFaceUVs;
     for (int i = 0; i < 4; ++i) {
-        TirePosition(s->vx[i], s->vy[i], s->vz[i]);
+        TirePosition(vx[i], vy[i], vz[i]);
         GXFIFO.u32 = color;
         /* Both texture stages get the same coordinates. Written straight to
          * the FIFO: through a helper or a local the sums change registers. */
@@ -206,6 +206,6 @@ void TireSprite_Draw(TireSprite *s) {
     unsigned int color = 0xFFFFFF00;
     color = (color & ~0xFF) | ((int)(255.0f * s->alpha) & 0xFF);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    DrawTireVertices(s, color, u, v);
+    s->DrawVertices(color, u, v);
     HSD_StateInvalidate(-1);
 }

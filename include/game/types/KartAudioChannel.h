@@ -51,6 +51,7 @@ struct KartAudioChannel {
     void PlaySE(unsigned int mask);
     void Update();
     void StopEngineSE(unsigned char flag);
+    void FollowSource(unsigned int se);
 };
 
 #endif /* GAME_TYPES_KARTAUDIOCHANNEL_H */

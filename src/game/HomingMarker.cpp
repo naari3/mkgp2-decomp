@@ -71,6 +71,8 @@ struct SharedEffect {
             }
         }
     }
+    void DrawLayerAt(HomingReticleLayer *sub, int marker, G2DSprite *slot, float x, float y, int drawMode, int blend);
+    void DrawLayer(HomingReticleLayer *sub, int marker, int slotIndex, float x, float y, int drawMode, int blend);
 };
 
 /*
@@ -629,13 +631,13 @@ void EffectHandle::Update() {
     reticle->Update();
 }
 
-static inline void DrawLayerAt(SharedEffect *fx, HomingReticleLayer *sub, int marker, G2DSprite *slot, float x, float y,
+inline void SharedEffect::DrawLayerAt(HomingReticleLayer *sub, int marker, G2DSprite *slot, float x, float y,
                                int drawMode, int blend) {
     if (sub->on) {
         float rot = sub->rot;
         int obj = kMarkerSlots[marker].obj;
 
-        if (fx->objs[obj]) {
+        if (objs[obj]) {
             slot->SetPos(x, y, 1.0f);
             slot->SetScale(sub->sx / kMarkerSlots[marker].rect.width, sub->sy / kMarkerSlots[marker].rect.height);
             slot->SetAngle(rot);
@@ -645,19 +647,19 @@ static inline void DrawLayerAt(SharedEffect *fx, HomingReticleLayer *sub, int ma
                           (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
             slot->drawMode = drawMode;
             slot->SetBlend(4, blend);
-            fx->objs[obj]->DrawAtZ(slot, -1.0f);
+            objs[obj]->DrawAtZ(slot, -1.0f);
         }
     }
 }
 
-static inline void DrawLayer(SharedEffect *fx, HomingReticleLayer *sub, int marker, int slotIndex, float x, float y,
+inline void SharedEffect::DrawLayer(HomingReticleLayer *sub, int marker, int slotIndex, float x, float y,
                              int drawMode, int blend) {
     if (sub->on) {
         float rot = sub->rot;
         int obj = kMarkerSlots[marker].obj;
 
-        if (fx->objs[obj]) {
-            G2DSprite *slot = &fx->slots[slotIndex];
+        if (objs[obj]) {
+            G2DSprite *slot = &slots[slotIndex];
 
             slot->SetPos(x, y, 1.0f);
             slot->SetScale(sub->sx / kMarkerSlots[marker].rect.width, sub->sy / kMarkerSlots[marker].rect.height);
@@ -666,9 +668,9 @@ static inline void DrawLayer(SharedEffect *fx, HomingReticleLayer *sub, int mark
                           (int)ClampRange<float>(255.0f * sub->color[1], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[2], 0.0f, 255.0f),
                           (int)ClampRange<float>(255.0f * sub->color[3], 0.0f, 255.0f));
-            fx->slots[slotIndex].drawMode = drawMode;
+            slots[slotIndex].drawMode = drawMode;
             slot->SetBlend(4, blend);
-            fx->objs[obj]->DrawAtZ(slot, -1.0f);
+            objs[obj]->DrawAtZ(slot, -1.0f);
         }
     }
 }
@@ -694,11 +696,11 @@ void HomingReticle::Draw() {
     G2D_Begin(0);
     y = pos.y;
     x = pos.x;
-    DrawLayerAt(fx, &subs[0], 0, &fx->slots[0], x, y, 2, 5);
-    DrawLayer(fx, &subs[1], 1, 1, x, y, 2, 5);
-    DrawLayer(fx, &subs[2], 1, 1, x, y, 0, 1);
-    DrawLayer(fx, &subs[3], 2, 2, x, y, 2, 1);
-    DrawLayer(fx, &subs[4], 3, 3, x, y, 0, 1);
+    fx->DrawLayerAt(&subs[0], 0, &fx->slots[0], x, y, 2, 5);
+    fx->DrawLayer(&subs[1], 1, 1, x, y, 2, 5);
+    fx->DrawLayer(&subs[2], 1, 1, x, y, 0, 1);
+    fx->DrawLayer(&subs[3], 2, 2, x, y, 2, 1);
+    fx->DrawLayer(&subs[4], 3, 3, x, y, 0, 1);
     G2D_End();
 }
 

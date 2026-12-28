@@ -17,6 +17,7 @@ struct KartDriver;
 struct KartVisual;
 struct Matrix44;
 
+struct RivalAvoidanceCandidate;
 class clEnemyRunInterface {
 public:
     clEnemyRunInterface(KartDriver *owner, KartVisual *visual, int kart, int pathIndex, int character);
@@ -107,6 +108,8 @@ public:
     void RenewLine();
     Vec3c *GetPositionPtr();
     Matrix44 *GetOrientMatrixPtr();
+    unsigned char FindRival(RivalAvoidanceCandidate &candidate);
+    void ApplyPush(Vec *const push);
 };
 
 class clEnemyRunType1 : public clEnemyRunInterface {

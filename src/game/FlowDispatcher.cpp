@@ -1,3 +1,4 @@
+#include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/TCPConn.h"
 #include "game/clsound/ClSound.h"
@@ -181,7 +182,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             }
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
-        } while (!GetInputManager()->GetPlayer(0)->IsPressed(0x1000));
+        } while (!GetInputManager()->GetPlayer(0)->IsPressed(INPUT_TEST));
         delete hud;
         Frame_PostDrawOverlay();
         Frame_UpdatePerFrameState();

@@ -53,6 +53,7 @@ struct FadeTrack {
             }
         }
     }
+    void SetTrack(float from, float to, float speed);
 };
 
 #endif /* GAME_TYPES_FADETRACK_H */

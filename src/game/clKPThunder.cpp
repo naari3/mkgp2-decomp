@@ -104,19 +104,19 @@ void __assert(char *, int, char *);
 }
 #include "game/JObjInline.h"
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
-static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
-    s->thunder->SetJObjPositionX(HSD_JObjGetTranslationX(j));
-    s->thunder->SetJObjPositionY(HSD_JObjGetTranslationY(j));
-    s->thunder->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
-    s->thunder->SetJObjRotationX(HSD_JObjGetRotationX(j));
-    s->thunder->SetJObjRotationY(HSD_JObjGetRotationY(j));
-    s->thunder->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
-    s->volcano->SetJObjPositionX(HSD_JObjGetTranslationX(j));
-    s->volcano->SetJObjPositionY(HSD_JObjGetTranslationY(j));
-    s->volcano->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
-    s->volcano->SetJObjRotationX(HSD_JObjGetRotationX(j));
-    s->volcano->SetJObjRotationY(HSD_JObjGetRotationY(j));
-    s->volcano->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
+inline void clKPThunder::ApplyTransform(HSD_JObj *j) {
+    thunder->SetJObjPositionX(HSD_JObjGetTranslationX(j));
+    thunder->SetJObjPositionY(HSD_JObjGetTranslationY(j));
+    thunder->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
+    thunder->SetJObjRotationX(HSD_JObjGetRotationX(j));
+    thunder->SetJObjRotationY(HSD_JObjGetRotationY(j));
+    thunder->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
+    volcano->SetJObjPositionX(HSD_JObjGetTranslationX(j));
+    volcano->SetJObjPositionY(HSD_JObjGetTranslationY(j));
+    volcano->SetJObjPositionZ(HSD_JObjGetTranslationZ(j));
+    volcano->SetJObjRotationX(HSD_JObjGetRotationX(j));
+    volcano->SetJObjRotationY(HSD_JObjGetRotationY(j));
+    volcano->SetJObjRotationZ(HSD_JObjGetRotationZ(j));
 }
 void clKPThunder::Draw() {
     if (this->thunder == 0 || this->volcano == 0) {
@@ -170,7 +170,7 @@ void clKPThunder::Draw() {
                     HSD_JObjClearFlags(b, JOBJ_HIDDEN);
                 }
                 if (j) {
-                    ApplyTransform(this, j);
+                    ApplyTransform(j);
                 }
                 this->thunder->RenderJObjTree(7);
                 unsigned char alpha = alphaA > alphaB ? alphaA : alphaB;

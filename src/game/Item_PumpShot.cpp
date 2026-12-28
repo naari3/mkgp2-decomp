@@ -210,7 +210,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
 }
 
 /* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
-static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self) {
+inline void DrawEffect::PlaceAtNozzle(ItemObject *self) {
     float m[4][4];
     Vec jp;
     Vec tr;
@@ -219,7 +219,7 @@ static inline void PlaceAtNozzle(DrawEffect *fx, ItemObject *self) {
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
-    Mtx_TransposeFromMtx44(fx->slot.mtx, m);
+    Mtx_TransposeFromMtx44(slot.mtx, m);
 }
 
 /* Steps the two joint-scale animations and applies them to the item's joints. */
@@ -381,7 +381,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         }
         if (self->sprite.animated) {
             it = (ItemObject *)DrawEffect_SpawnDirect(PompSplat_Spawn);
-            PlaceAtNozzle((DrawEffect *)it, self);
+            ((DrawEffect *)it)->PlaceAtNozzle(self);
             ((DrawEffect *)it)->work.driver = sub->driver;
             PompSplat_Spawn((DrawEffect *)it);
         }

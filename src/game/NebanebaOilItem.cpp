@@ -1,11 +1,5 @@
-/*
- * NebanebaOilItem @ 0x800F5B7C..0x800F6F54 (unit-claim #63; was PowItem.c).
- *
- * The nebaneba oil (ITEM_NEBANEBA_OIL 0x4A, it_c_07_neba_oil.dat):
- * NebanebaOilItem_TickHitResolve / NebanebaOilItem_TickActive /
- * NebanebaOilItem_Update. The item header is shared with the other item
- * handlers. The oil's own work area starts at +0xEC.
- */
+/* 0x800F5B7C..0x800F6F54: the sticky oil (ITEM_NEBANEBA_OIL,
+ * it_c_07_neba_oil.dat). */
 
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -47,6 +41,9 @@ static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub);
 
+/* The oil's states: held, thrown and flying (TickActive), then its
+ * reaction: a kart hit, an item hit, a fall or a time-out end in
+ * TickHitResolve; pushed, it circles the pusher. */
 void NebanebaOilItem_Update(ItemObject *self) {
     float mtx[4][4];
     ItemWorkCommon *sub = &self->common;
@@ -107,16 +104,18 @@ static inline void NebanebaOilItem_Fall(float *v, float g) {
     *v = *v + g;
 }
 
-static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub) {
-    DrawEffect *fx = sub->effect;
+inline void ItemWorkCommon::DropChildren() {
+    DrawEffect *fx = effect;
     if (fx != 0) {
         fx->finished = 1;
     }
-    sub->effect = 0;
-    ItemTracker_ReleaseLock(sub->child);
-    Item_FreeAndClear(&sub->child);
+    effect = 0;
+    ItemTracker_ReleaseLock(child);
+    Item_FreeAndClear(&child);
 }
 
+/* In the hand until thrown or dropped, then flies at its target, bouncing
+ * off walls (sound 0x8E), and turns into the reaction its collision gives. */
 void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     int hit2;
@@ -205,12 +204,12 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             Item_PopUp(self, 0.5f);
             SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
             NebanebaOilItem_SpawnHitSplash(self->position, sub->target);
-            NebanebaOilItem_DropChildren(sub);
+            sub->DropChildren();
             Item_React(self, ITEM_REACT_HIT_KART);
             return;
         case ITEMCOLL_HELD:
             Item_ReportHitKeepTarget(self, &sub->driver, &sub->target);
-            NebanebaOilItem_DropChildren(sub);
+            sub->DropChildren();
             Item_React(self, ITEM_REACT_TETHER);
             return;
         case ITEMCOLL_NO_HIT:
@@ -347,7 +346,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             }
         } else {
             Item_HitOff(self);
-            NebanebaOilItem_DropChildren(sub);
+            sub->DropChildren();
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
@@ -374,6 +373,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* The end: stops, falls (not on a time-out) and fades. */
 void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
     Vec kartTrans;
@@ -457,6 +457,7 @@ static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) 
     }
 }
 
+/* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 
@@ -498,6 +499,8 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
     }
 }
 
+/* Eight oil drops (Effect_HitSplash_Update variant 0) thrown up from pos,
+ * belonging to driver. */
 static void NebanebaOilItem_SpawnHitSplash(Vec pos, KartDriver *driver) {
     int i;
     DrawEffect *fx;

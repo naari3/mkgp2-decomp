@@ -24,6 +24,7 @@ struct SwitchList {
     SwitchList(struct clNormal3D *root);
     ~SwitchList();
     void Update();
+    void AppendSwitchPair(HSD_JObj *lowDetail, HSD_JObj *highDetail);
 };
 
 #endif

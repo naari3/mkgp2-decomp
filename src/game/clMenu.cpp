@@ -2,6 +2,7 @@
  * fallback runner. It lists the flow table's visible rows; buttons 0x40 and
  * 0x80 / 0x800 move the cursor, 0x401 picks the row, whose index Update
  * returns. -inline deferred: definitions in reverse target order. */
+#include "game/InputButtons.h"
 #include "game/types/clMenu.h"
 
 #include "game/types/operator_new.h"
@@ -44,7 +45,7 @@ int clMenu::Update() {
     p = GetInputManager()->GetPlayer(0);
     if (p->IsPressed(0x40) == 1) {
         dir = -1;
-    } else if (p->IsPressed(0x80) == 1 || p->IsPressed(0x800) == 1) {
+    } else if (p->IsPressed(0x80) == 1 || p->IsPressed(INPUT_SERVICE) == 1) {
         dir = 1;
     } else if (p->IsPressed(0x401) == 1) {
         decide = 1;

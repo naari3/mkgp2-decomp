@@ -52,6 +52,7 @@ struct clCamera {
     CameraFrustum frustum; /* 0x3034 */
     float nearClip; /* 0x307C */
     float farClip; /* 0x3080 */
+    void FaceDepthRange();
 };
 
 #endif

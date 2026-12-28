@@ -28,19 +28,21 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a
- * small ghost that blinks (two eye joints, every 30 frames). Held until
- * used, then thrown (speed 5); it spins along for 300 frames at the height
- * it started at over the ground (Item_PetitMonster_HeldThrown). On a kart
- * it rides along it and, when the rebound ends, delivers the hit if it
- * struck directly, then pops up and fades (Item_PetitMonster_HitRebound). A
- * kart that holds it off sends it back; pushed, it circles the pusher; an
- * item, a wall, a fall or its time running out make it drop and fade. */
+/* The petit monster (ITEM_PETIT_MONSTER, it_t_01_petit_monster.dat): a small
+ * ghost that blinks (two eye joints, every 30 frames). Held until used, then
+ * thrown (speed 5); it spins along for 300 frames at the height it started
+ * at over the ground (Item_PetitMonster_HeldThrown). On a kart it rides
+ * along it and, when the rebound ends, delivers the hit if it struck
+ * directly, then pops up and fades (Item_PetitMonster_HitRebound). Pushed,
+ * it circles the pusher; an item, a wall, a fall or its time running out
+ * make it drop and fade. */
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* Hit by an item, against a wall, off the course or out of time: falls
+ * (not on a time-out) and fades after 10 frames. */
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
@@ -76,6 +78,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 5.0f);
 }
 
+/* The ghost's states, by the reaction its flight ends in. */
 void Item_Tick_PetitMonster(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -136,6 +139,9 @@ void Item_Tick_PetitMonster(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand until thrown or dropped, then spins along at its target,
+ * bouncing off walls (sound 0xCB), and turns into the reaction its
+ * collision gives. */
 void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int hit;
@@ -243,6 +249,8 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* After a kart hit: rides along with that kart for the rebound, hits it if
+ * it struck directly (sound 0xCB), then pops up and fades. */
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 

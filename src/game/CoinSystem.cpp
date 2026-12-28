@@ -213,22 +213,20 @@ extern "C" void CoinSystem_TimedUpdate()
 /* The getter keeps the flags pointer a late temp, so the sparkle pointer in
  * case 3 reuses its saved register. */
 /* Brings the spin angle back into one turn. */
-static inline void WrapSpin(Coin *coin)
-{
-    if (coin->spin < 6.283184f) {
-        coin->spin += 6.283184f;
+inline void Coin::WrapSpin() {
+    if (spin < 6.283184f) {
+        spin += 6.283184f;
     }
-    if (coin->spin >= 6.283184f) {
-        coin->spin -= 6.283184f;
+    if (spin >= 6.283184f) {
+        spin -= 6.283184f;
     }
 }
 
-static inline void StartHoming(Coin *coin)
-{
-    if (0.0f == coin->timer) {
-        coin->scale = 1.0f;
-        coin->timer = 0.1f;
-        coin->rot = 0.0f;
+inline void Coin::StartHoming() {
+    if (0.0f == timer) {
+        scale = 1.0f;
+        timer = 0.1f;
+        rot = 0.0f;
     }
 }
 
@@ -327,7 +325,7 @@ void CoinSystem_UpdateAll() {
         case COIN_IDLE:
             b = c->timer / 240.0f;
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * b);
-            WrapSpin(c);
+            c->WrapSpin();
             c->cur.y = 5.0f * LUT_Sin12Bit(720.0f * b) + (5.5f + c->pos.y);
             if ((c->timer += 1.0f) >= 240.0f) {
                 c->timer = 0.0f;
@@ -402,9 +400,9 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_HOMING: {
             float tz;
-            StartHoming(c);
+            c->StartHoming();
             c->spin += 0.26179934f;
-            WrapSpin(c);
+            c->WrapSpin();
             a = c->owner->GetKartRootMtx()[0][3] + 60.0f * c->owner->GetVelocityPtr()->x;
             b = c->owner->GetKartRootMtx()[1][3] + 60.0f * c->owner->GetVelocityPtr()->y;
             tz = c->owner->GetKartRootMtx()[2][3] + 60.0f * c->owner->GetVelocityPtr()->z;
@@ -484,9 +482,9 @@ void CoinSystem_UpdateAll() {
         } break;
         case COIN_HOMING_NEAR: {
             float tz;
-            StartHoming(c);
+            c->StartHoming();
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * (c->timer / 40.0f));
-            WrapSpin(c);
+            c->WrapSpin();
             b = c->owner->GetKartRootMtx()[0][3] + 30.0f * c->owner->GetVelocityPtr()->x;
             a = c->owner->GetKartRootMtx()[1][3] + 30.0f * c->owner->GetVelocityPtr()->y;
             tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;

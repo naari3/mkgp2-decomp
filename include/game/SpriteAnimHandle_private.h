@@ -31,5 +31,7 @@ struct SpriteAnimHandle {
     void SetKey(int key, int param);
     void SetAnimParamCached(int oldParam, int newParam);
     void Reload(int arg);
+    void SetCharaGroupFrame(const int &which, int index);
+    void SetSpecialCharaCards(int res);
 };
 #endif

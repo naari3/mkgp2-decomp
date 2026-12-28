@@ -19,9 +19,9 @@ extern "C" {
 
 #include "game/MapSwitchBoundsPrivate.h"
 
-static inline void AppendSwitchPair(SwitchList *list, HSD_JObj *lowDetail, HSD_JObj *highDetail) {
+inline void SwitchList::AppendSwitchPair(HSD_JObj *lowDetail, HSD_JObj *highDetail) {
     if (lowDetail && highDetail) {
-        list->Append(new SwitchNode(lowDetail, highDetail));
+        Append(new SwitchNode(lowDetail, highDetail));
     }
 }
 
@@ -36,10 +36,8 @@ SwitchList::SwitchList(clNormal3D *root) {
         break;
     case CUP_MR:
         if (g_longRoundFlag == 1) {
-            AppendSwitchPair(this, root->ResolveJointByName("MR_highway_jungle_low_joint"),
-                             root->ResolveJointByName("MR_highway_jungle_hi_joint"));
-            AppendSwitchPair(this, root->ResolveJointByName("MR_highway_seahouse_low_joint"),
-                             root->ResolveJointByName("MR_highway_seahouse_hi_joint"));
+            AppendSwitchPair(root->ResolveJointByName("MR_highway_jungle_low_joint"), root->ResolveJointByName("MR_highway_jungle_hi_joint"));
+            AppendSwitchPair(root->ResolveJointByName("MR_highway_seahouse_low_joint"), root->ResolveJointByName("MR_highway_seahouse_hi_joint"));
         } else {
             HSD_JObjClearFlags(root->ResolveJointByName("MR_highway_jungle_low_joint"), JOBJ_HIDDEN);
             HSD_JObjSetFlags(root->ResolveJointByName("MR_highway_jungle_hi_joint"), JOBJ_HIDDEN);

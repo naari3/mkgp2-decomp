@@ -174,13 +174,13 @@ static inline void RotateMapPoint(float angle, float *px, float *pz, float *rx, 
     }
 }
 
-static inline void WorldToMap(clCrsDisp *h, float *ppx, float *ppz) {
+inline void clCrsDisp::WorldToMap(float *ppx, float *ppz) {
     float &px = *ppx;
     float &pz = *ppz;
     const MapInfo *mi;
-    float rot = (mi = &kCourseMapInfo[CupIndex()][h->variant])->rot;
+    float rot = (mi = &kCourseMapInfo[CupIndex()][variant])->rot;
     float ang = 0.017453292f * rot;
-    ang += h->rotation;
+    ang += rotation;
     float rx;
     float rz;
     RotateMapPoint(ang, ppx, ppz, &rx, &rz);
@@ -198,9 +198,9 @@ static inline void WorldToMap(clCrsDisp *h, float *ppx, float *ppz) {
     }
     rx += mi->ox;
     rz += mi->oy;
-    rx -= h->slideX;
-    px = h->x + rx;
-    pz = h->y + rz;
+    rx -= slideX;
+    px = x + rx;
+    pz = y + rz;
 }
 
 static inline void SetMarkerVisible(int sprite, int showAll, bool sameSegment) {
@@ -260,7 +260,7 @@ void clCrsDisp::UpdateMarkers() {
         float (*m)[4] = e->kart->GetKartRootMtx();
         px = m[0][3];
         pz = m[2][3];
-        WorldToMap(this, &px, &pz);
+        WorldToMap(&px, &pz);
         SpriteHandle_SetPos(sprites[slot], px, pz);
         SetMarkerVisible(sprites[slot], marker.showAll, marker.mySegment == e->kart->lapSegment);
         if (marker.playerId == me) {

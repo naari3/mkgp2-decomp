@@ -24,6 +24,7 @@ struct MediaRequest {
     unsigned int state;
     MediaRequestParams params;
     unsigned int len;
+    void CopyFrom(const MediaRequest *src);
 };
 
 struct MediaRequestSlot {

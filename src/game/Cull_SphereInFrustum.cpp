@@ -30,6 +30,7 @@ struct Occluder {
     float radius;
 
     Occluder(Vec *a, Vec *b, Vec *c, Vec *d);
+    unsigned char SphereNotOccluded(Vec *v, float r);
 };
 
 extern "C" {
@@ -50,29 +51,31 @@ unsigned char Occluder_ProjectToView(OccluderShape *s);
  * copies are word copies (lwz/stw) like the target. */
 struct OccVec {
     float v[3];
+    void OccVecMax(Vec *p);
+    void OccVecMin(Vec *p);
 };
 
-static inline void OccVecMax(OccVec *m, Vec *p) {
-    if (p->x > m->v[0]) {
-        m->v[0] = p->x;
+inline void OccVec::OccVecMax(Vec *p) {
+    if (p->x > v[0]) {
+        v[0] = p->x;
     }
-    if (p->y > m->v[1]) {
-        m->v[1] = p->y;
+    if (p->y > v[1]) {
+        v[1] = p->y;
     }
-    if (p->z > m->v[2]) {
-        m->v[2] = p->z;
+    if (p->z > v[2]) {
+        v[2] = p->z;
     }
 }
 
-static inline void OccVecMin(OccVec *m, Vec *p) {
-    if (p->x < m->v[0]) {
-        m->v[0] = p->x;
+inline void OccVec::OccVecMin(Vec *p) {
+    if (p->x < v[0]) {
+        v[0] = p->x;
     }
-    if (p->y < m->v[1]) {
-        m->v[1] = p->y;
+    if (p->y < v[1]) {
+        v[1] = p->y;
     }
-    if (p->z < m->v[2]) {
-        m->v[2] = p->z;
+    if (p->z < v[2]) {
+        v[2] = p->z;
     }
 }
 
@@ -94,12 +97,12 @@ Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     shape.pts[3] = *d;
     mx = *(const OccVec *)a;
     mn = mx;
-    OccVecMax(&mx, b);
-    OccVecMin(&mn, b);
-    OccVecMax(&mx, c);
-    OccVecMin(&mn, c);
-    OccVecMax(&mx, d);
-    OccVecMin(&mn, d);
+    mx.OccVecMax(b);
+    mn.OccVecMin(b);
+    mx.OccVecMax(c);
+    mn.OccVecMin(c);
+    mx.OccVecMax(d);
+    mn.OccVecMin(d);
     center.x = 0.5f * (mx.v[0] + mn.v[0]);
     center.y = 0.5f * (mx.v[1] + mn.v[1]);
     center.z = 0.5f * (mx.v[2] + mn.v[2]);
@@ -107,7 +110,7 @@ Occluder::Occluder(Vec *a, Vec *b, Vec *c, Vec *d) {
     radius = PSVECMag((Vec *)&mx);
 }
 
-static inline void MakePlane(FrustumPlane *plane, Vec *a, Vec *b, Vec *c) {
+inline void FrustumPlane::MakePlane(Vec *a, Vec *b, Vec *c) {
     Vec e1;
     Vec e2;
     Vec n;
@@ -119,10 +122,10 @@ static inline void MakePlane(FrustumPlane *plane, Vec *a, Vec *b, Vec *c) {
     e2.z = c->z - a->z;
     PSVECCrossProduct(&e1, &e2, &n);
     PSVECNormalize(&n, &n);
-    plane->x = n.x;
-    plane->y = n.y;
-    plane->z = n.z;
-    plane->d = -(n.x * a->x + n.y * a->y + n.z * a->z);
+    x = n.x;
+    y = n.y;
+    z = n.z;
+    d = -(n.x * a->x + n.y * a->y + n.z * a->z);
 }
 
 extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, float zfar, float znear)
@@ -144,28 +147,28 @@ extern "C" void Frustum_Build(CameraFrustum *frustum, float fovy, float aspect, 
         c.x = b.x;
         c.y = -b.y;
         c.z = b.z;
-        MakePlane(&frustum->right, &origin, &b, &c);
+        frustum->right.MakePlane(&origin, &b, &c);
         b.x = -frustum->farZ * w;
         b.y = frustum->farZ * t;
         b.z = frustum->farZ;
         c.x = b.x;
         c.y = -b.y;
         c.z = b.z;
-        MakePlane(&frustum->left, &origin, &b, &c);
+        frustum->left.MakePlane(&origin, &b, &c);
         b.x = -frustum->farZ * w;
         b.y = -frustum->farZ * t;
         b.z = frustum->farZ;
         c.x = -b.x;
         c.y = b.y;
         c.z = b.z;
-        MakePlane(&frustum->bottom, &origin, &b, &c);
+        frustum->bottom.MakePlane(&origin, &b, &c);
         b.x = frustum->farZ * w;
         b.y = frustum->farZ * t;
         b.z = frustum->farZ;
         c.x = -b.x;
         c.y = b.y;
         c.z = b.z;
-        MakePlane(&frustum->top, &origin, &b, &c);
+        frustum->top.MakePlane(&origin, &b, &c);
     }
 }
 
@@ -260,19 +263,19 @@ extern "C" unsigned char Occluder_ProjectToView(OccluderShape *s)
     origin.x = 0.0f;
     origin.y = 0.0f;
     origin.z = 0.0f;
-    MakePlane(&s->planes[0], &v0, &v1, &v2);
+    s->planes[0].MakePlane(&v0, &v1, &v2);
     if (s->planes[0].d > 0.0f) {
-        MakePlane(&s->planes[1], &origin, &v0, &v1);
-        MakePlane(&s->planes[2], &origin, &v1, &v2);
-        MakePlane(&s->planes[3], &origin, &v2, &v3);
-        MakePlane(&s->planes[4], &origin, &v3, &v0);
+        s->planes[1].MakePlane(&origin, &v0, &v1);
+        s->planes[2].MakePlane(&origin, &v1, &v2);
+        s->planes[3].MakePlane(&origin, &v2, &v3);
+        s->planes[4].MakePlane(&origin, &v3, &v0);
         return 0;
     }
-    MakePlane(&s->planes[0], &v2, &v1, &v0);
-    MakePlane(&s->planes[1], &origin, &v1, &v0);
-    MakePlane(&s->planes[2], &origin, &v2, &v1);
-    MakePlane(&s->planes[3], &origin, &v3, &v2);
-    MakePlane(&s->planes[4], &origin, &v0, &v3);
+    s->planes[0].MakePlane(&v2, &v1, &v0);
+    s->planes[1].MakePlane(&origin, &v1, &v0);
+    s->planes[2].MakePlane(&origin, &v2, &v1);
+    s->planes[3].MakePlane(&origin, &v3, &v2);
+    s->planes[4].MakePlane(&origin, &v0, &v3);
     return 1;
 }
 
@@ -328,32 +331,32 @@ extern "C" void Cull_BeginFrame(float (*m)[4], CameraFrustum *frustum)
     }
 }
 
-static inline unsigned char SphereNotOccluded(Occluder *o, Vec *v, float r) {
-    if (o->shape.zmax < v->z + r) {
+inline unsigned char Occluder::SphereNotOccluded(Vec *v, float r) {
+    if (shape.zmax < v->z + r) {
         return 1;
     }
-    if (v->x * o->shape.planes[0].x + v->y * o->shape.planes[0].y + v->z * o->shape.planes[0].z +
-            o->shape.planes[0].d >
+    if (v->x * shape.planes[0].x + v->y * shape.planes[0].y + v->z * shape.planes[0].z +
+            shape.planes[0].d >
         -r) {
         return 1;
     }
-    if (v->x * o->shape.planes[1].x + v->y * o->shape.planes[1].y + v->z * o->shape.planes[1].z +
-            o->shape.planes[1].d >
+    if (v->x * shape.planes[1].x + v->y * shape.planes[1].y + v->z * shape.planes[1].z +
+            shape.planes[1].d >
         -r) {
         return 1;
     }
-    if (v->x * o->shape.planes[2].x + v->y * o->shape.planes[2].y + v->z * o->shape.planes[2].z +
-            o->shape.planes[2].d >
+    if (v->x * shape.planes[2].x + v->y * shape.planes[2].y + v->z * shape.planes[2].z +
+            shape.planes[2].d >
         -r) {
         return 1;
     }
-    if (v->x * o->shape.planes[3].x + v->y * o->shape.planes[3].y + v->z * o->shape.planes[3].z +
-            o->shape.planes[3].d >
+    if (v->x * shape.planes[3].x + v->y * shape.planes[3].y + v->z * shape.planes[3].z +
+            shape.planes[3].d >
         -r) {
         return 1;
     }
-    if (v->x * o->shape.planes[4].x + v->y * o->shape.planes[4].y + v->z * o->shape.planes[4].z +
-            o->shape.planes[4].d >
+    if (v->x * shape.planes[4].x + v->y * shape.planes[4].y + v->z * shape.planes[4].z +
+            shape.planes[4].d >
         -r) {
         return 1;
     }
@@ -396,7 +399,7 @@ extern "C" unsigned char Cull_SphereVisible(Vec *p, float r)
         return 0;
     }
     for (Occluder *o = g_activeOccluders; o != 0; o = o->activeNext) {
-        if (!SphereNotOccluded(o, &g_cullViewCenter, r)) {
+        if (!o->SphereNotOccluded(&g_cullViewCenter, r)) {
             return 0;
         }
     }
@@ -412,7 +415,7 @@ extern "C" unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r)
         return 0;
     }
     for (Occluder *o = g_activeOccluders; o != 0; o = o->activeNext) {
-        if (!SphereNotOccluded(o, out, r)) {
+        if (!o->SphereNotOccluded(out, r)) {
             return 0;
         }
     }

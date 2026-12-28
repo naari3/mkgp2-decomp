@@ -67,12 +67,12 @@ static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
  * reduced offset counter initialised with `mr` from `i` (regalloc_patterns 94).
  * `res` is the caller's local (reference parameter), so it is coloured after
  * the inline temps. */
-static inline void TA_makeDigits(clCSSceneAccoladeTA *self, int &res) {
+inline void clCSSceneAccoladeTA::MakeDigits(int &res) {
     for (int i = 0; i < 9; i++) {
-        res = Time_GetClockDigit(8 - i, self->time) + 0x1531;
-        self->digits[i] = new clCSPartsResultTimeNum(res);
-        self->digits[i]->obj = 1;
-        self->digits[i]->Start();
+        res = Time_GetClockDigit(8 - i, time) + 0x1531;
+        digits[i] = new clCSPartsResultTimeNum(res);
+        digits[i]->obj = 1;
+        digits[i]->Start();
     }
 }
 
@@ -600,7 +600,7 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
         StoreTaRun(g_playerData, g_taRaceRecord);
     }
     int res;
-    TA_makeDigits(this, res);
+    MakeDigits(res);
     record = new clCSPartsTARanking;
     record->obj = 1;
     record->Start();

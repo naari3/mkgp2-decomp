@@ -14,6 +14,7 @@
  * With TEXTMANAGER_STRINGNODE_DTOR the inline definition is in
  * game/flowcard/string_node.hpp (clFlowCard: see there).
  */
+struct Vec2;
 struct TextManager {
     float x, y;                 /* 0x000 TextManager::SetPos */
     float cursorX;              /* 0x008 line start offset */
@@ -48,6 +49,10 @@ struct TextManager {
         font = 1;
         color = c;
     }
+    void PositionOffsetText(const Vec2 &position, float offset, float slide);
+    void DecodeText(char *cursor);
+    void SetText(const char *s);
+    float Advance(float gap);
 };
 
 #endif /* GAME_TYPES_TEXTMANAGER_H */

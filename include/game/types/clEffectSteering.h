@@ -71,6 +71,10 @@ struct clEffectSteering {
     int InitForVibrate_Untimed(float duration, float value);
     int InitForVibrate(float duration, float value, float input_duration);
     int InitForLock(float duration, float value);
+    void SetForce(float v);
+    void SetDamper(float v);
+    void SetVibration(float v);
+    unsigned char InitStandard(ESInputMode mode, float duration);
 };
 
 } /* extern "C++" */

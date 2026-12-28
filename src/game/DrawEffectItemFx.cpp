@@ -77,8 +77,8 @@ static inline void updateChild(float *row, DrawEffectWork *group, DrawEffect *ef
 
 struct JointTable { const char *name[4]; };
 
-static inline int Flash_AnimDone(DrawEffect *self) {
-    return self->slot.state;
+inline int DrawEffect::AnimDone() {
+    return slot.state;
 }
 
 void DrawEffect_Cb_RallyXSmoke_Tick(DrawEffect *self);
@@ -242,7 +242,7 @@ void DrawEffect_Cb_DossunPress_Tick(DrawEffect *self) {
     case DRAWEFFECT_STATE_RUN:
         break;
     }
-    if (Flash_AnimDone(self) == 1) {
+    if (self->AnimDone() == 1) {
         self->Free();
     }
 }

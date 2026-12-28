@@ -435,7 +435,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
     case 0:
         if (w->rebound) {
             Item_PrepareHitRebound(self, &w->offset, &w->u34.vel, &w->timers[0]);
-            self->step = 1;
+            self->step = ITEM_STEP_RUN;
             self->subStep = 0;
         } else {
             Vec3_Copy(&w->u34.vel, &self->velocity);

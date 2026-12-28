@@ -13,6 +13,7 @@ struct RumbleState {
     /* 0x018 */ int timer[2];
     ~RumbleState();
     static void operator delete(void *p);
+    void Apply();
 };
 
 #endif /* GAME_TYPES_RUMBLESTATE_H */

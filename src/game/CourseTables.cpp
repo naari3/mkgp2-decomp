@@ -554,7 +554,7 @@ extern "C" const char *GetLangText(unsigned int id, int lang) {
 
 /* The character's name; chara is a CharacterId. */
 const char *Chara_GetName(int chara, int lang) {
-    if (chara < 0 || chara >= 0xD) {
+    if (chara < 0 || chara >= CHARA_COUNT) {
         return g_langTextFallback;
     }
     if (lang < 0) {

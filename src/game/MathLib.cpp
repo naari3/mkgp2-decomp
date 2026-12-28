@@ -379,6 +379,7 @@ void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t) {
     Matrix4_Multiply(dst, src, tr);
 }
 
+/* dst = src with its columns 0, 1 and 2 scaled by sx, sy and sz. */
 void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, float sz) {
     dst[0][0] = sx * src[0][0];
     dst[1][0] = sx * src[1][0];
@@ -522,6 +523,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     GetAngles(&dir, pitch, yaw);
 }
 
+/* The length src gives the unit z axis, translation taken out. */
 float Mtx44_GetZAxisScale(float src[4][4]) {
     float m[4][4];
     Vec v;
@@ -588,6 +590,7 @@ float FAbs_FloatAsDouble(float x) {
     return x;
 }
 
+/* angle wrapped to (-pi, pi]. */
 float BuildOrientationFromYaw(float angle) {
     while (angle > 3.141592f) {
         angle -= 6.283184f;
@@ -637,6 +640,8 @@ float Vec3_HorizontalYawTo(const Vec *from, const Vec *to) {
     return atan2f(d.x, d.z);
 }
 
+/* cur turned by step towards target the short way round, or target once
+ * within step; wrapped to (-pi, pi]. */
 float AngleStepTowards_Shortest(float cur, float target, float step) {
     float diff = BuildOrientationFromYaw(target - cur);
 
@@ -651,6 +656,8 @@ float AngleStepTowards_Shortest(float cur, float target, float step) {
     return BuildOrientationFromYaw(cur);
 }
 
+/* cur turned forwards (increasing) by step, whichever side target is on, or
+ * target once within step; wrapped to (-pi, pi]. */
 float AngleStepForward_OrSnap(float cur, float target, float step) {
     float diff = BuildOrientationFromYaw(target - cur);
 
@@ -697,6 +704,8 @@ void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]) {
     dst[3][2] = src[2][3];
 }
 
+/* The 3x4 transpose of src's top three columns (the inverse of
+ * Mtx_TransposeToMtx44). */
 void Mtx_TransposeFromMtx44(float dst[3][4], float src[4][4]) {
     dst[0][0] = src[0][0];
     dst[1][0] = src[0][1];

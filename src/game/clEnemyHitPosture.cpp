@@ -545,20 +545,20 @@ float HitPostureMgr::GetScale() { return scale; }
 
 float *HitPostureMgr::GetPush() { return push; }
 
-static inline void ForceAction(HitPostureMgr *self, int state) {
+inline void HitPostureMgr::ForceAction(int state) {
     ItemEffectBus *bus;
     int t;
-    if (self->item == 0) {
-        bus = self->kart->itemBus;
+    if (item == 0) {
+        bus = kart->itemBus;
         EnemyItemTable::Get();
-        self->state = state;
-        self->cur = self->actions[state];
-        t = self->cur->Start(self->item);
+        this->state = state;
+        cur = actions[state];
+        t = cur->Start(item);
         if (state == POSTURE_SLIP) {
             bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
         }
-        self->item = 2;
-        self->timer = t;
+        item = 2;
+        timer = t;
     }
 }
 
@@ -566,7 +566,7 @@ void HitPostureMgr::ForcePosture(int state) {
     if (state <= POSTURE_NORMAL || state >= POSTURE_COUNT || state == POSTURE_AIR) {
         return;
     }
-    ForceAction(this, state);
+    ForceAction(state);
 }
 
 void HitPostureMgr::ApplyItemHit(int item, ItemObject *other) {

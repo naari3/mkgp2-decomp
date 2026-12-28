@@ -1,7 +1,8 @@
 
-/*
- * 0x801313D0..0x801341E4: Suika ball minigame.
- */
+/* 0x801313D0..0x801341E4: clCGameMR, the challenge game of the MARIO
+ * STAGE (CUP_MR_CHALLENGE, MiniGame_CreateByCupId): push the watermelon
+ * ball (MRO_suikaball.dat) through four checkpoints and over the goal
+ * line, for coins. */
 
 #include "game/SceneFog.h"
 #include "game/MtxTranslationInline.h"
@@ -67,7 +68,7 @@ extern "C" {
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern const Vec g_suikaBallFenceEdges[4][2];
+extern const Vec g_suikaBallCheckpoints[4][2];
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 struct InputManager;
@@ -149,7 +150,8 @@ static const JointSetDesc s_jointSets[3] = {
     { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", g_monteJointNames, 6 },
     { "MH_challenge_poihana.dat", "MH_challenge_poihana_set.dat", g_poihanaJointNames, 8 },
 };
-extern "C" const Vec g_suikaBallFenceEdges[4][2] = {
+/* The four checkpoint lines the ball has to cross in order (end points). */
+extern "C" const Vec g_suikaBallCheckpoints[4][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },
     { { 1166.56f, 0.0f, 949.29f }, { 1142.48f, 0.0f, 1045.98f } },
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
@@ -160,7 +162,9 @@ extern "C" const Vec g_suikaBallFenceEdges[4][2] = {
 
 #include <dolphin/gx/GXVert.h>
 
-static inline void DrawCardWalls() {
+/* Red bands across the four checkpoints (y -180 to -200); drawn only while
+ * the cabinet plays with cards. */
+static inline void DrawCheckpointBands() {
     HSD_CObj *cobj;
     float top;
     float bottom;
@@ -189,13 +193,13 @@ static inline void DrawCardWalls() {
     bottom = -200.0f;
     for (i = 0; i < 4; i++) {
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-        GXPosition3f32(g_suikaBallFenceEdges[i][1].x, top, g_suikaBallFenceEdges[i][1].z);
+        GXPosition3f32(g_suikaBallCheckpoints[i][1].x, top, g_suikaBallCheckpoints[i][1].z);
         GXColor1u32(0xE0202000);
-        GXPosition3f32(g_suikaBallFenceEdges[i][0].x, top, g_suikaBallFenceEdges[i][0].z);
+        GXPosition3f32(g_suikaBallCheckpoints[i][0].x, top, g_suikaBallCheckpoints[i][0].z);
         GXColor1u32(0xE0202000);
-        GXPosition3f32(g_suikaBallFenceEdges[i][0].x, bottom, g_suikaBallFenceEdges[i][0].z);
+        GXPosition3f32(g_suikaBallCheckpoints[i][0].x, bottom, g_suikaBallCheckpoints[i][0].z);
         GXColor1u32(0xE0202080);
-        GXPosition3f32(g_suikaBallFenceEdges[i][1].x, bottom, g_suikaBallFenceEdges[i][1].z);
+        GXPosition3f32(g_suikaBallCheckpoints[i][1].x, bottom, g_suikaBallCheckpoints[i][1].z);
         GXColor1u32(0xE0202080);
     }
     GXSetCullMode(GX_CULL_BACK);
@@ -228,6 +232,8 @@ struct GoalSegment {
         normal.y = dir.y;
         normal.z = dir.x;
     }
+    float Side(Vec *pos);
+    bool IsPassed(Vec *pos);
 };
 struct GoalLineSet {
     GoalSegment *lines[4];
@@ -238,26 +244,27 @@ struct GoalLineSet {
             lines[i] = new GoalSegment(tbl[i][0], tbl[i][1]);
         }
     }
+    bool UpdateGates(Vec *pos);
 };
-static inline float Gate_Side(GoalSegment *gate, Vec *pos) {
+inline float GoalSegment::Side(Vec *pos) {
     Vec rel;
-    PSVECSubtract(pos, &gate->p0, &rel);
-    return PSVECDotProduct(&rel, &gate->normal);
+    PSVECSubtract(pos, &p0, &rel);
+    return PSVECDotProduct(&rel, &normal);
 }
 
-static inline bool Gate_IsPassed(GoalSegment *gate, Vec *pos) {
-    if (Gate_Side(gate, pos) > 0.0f) {
+inline bool GoalSegment::IsPassed(Vec *pos) {
+    if (Side(pos) > 0.0f) {
         return true;
     }
     return false;
 }
 
-static inline bool GateList_Update(GoalLineSet *list, Vec *pos) {
-    if (list->next >= 4) {
+inline bool GoalLineSet::UpdateGates(Vec *pos) {
+    if (next >= 4) {
         return false;
     }
-    if (Gate_IsPassed(list->lines[list->next], pos) == true) {
-        list->next++;
+    if (lines[next]->IsPassed(pos) == true) {
+        next++;
         return true;
     }
     return false;
@@ -265,8 +272,8 @@ static inline bool GateList_Update(GoalLineSet *list, Vec *pos) {
 
 #include "game/HsdRefInline.h"
 
-static inline void FreeBufs(clCGameMR *self) {
-    GoalLineSet *bufs = self->checkpoints;
+inline void clCGameMR::FreeBufs() {
+    GoalLineSet *bufs = checkpoints;
     if (bufs != 0) {
         for (int i = 0; i < 4; i++) {
             if (bufs->lines[i] != 0) {
@@ -321,7 +328,7 @@ inline void clCGameMR::AddBallToCamera(clShadow *cam) {
 }
 
 /* Deferred code generation emits these in target address order. */
-static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, float kz, float spread) {
+inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) {
     if (IsCardPlayAvailable()) {
         int i;
         float heading;
@@ -333,29 +340,33 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, flo
         SoundMgr_PlaySE(0xab);
         i = 0;
         for (int k = 0; k < 6; k++) {
-            if (fw->shots[k].active == 0) {
+            if (shots[k].active == 0) {
                 i = k;
                 break;
             }
         }
         heading = atan2f(kx - pos->x, kz - pos->z);
         angle = heading + spread;
-        fw->shots[i].active = 1;
-        fw->shots[i].timer = 0;
-        fw->shots[i].alpha = 0.0f;
-        fw->shots[i].rot = 0.0f;
-        fw->shots[i].pos.x = pos->x;
-        fw->shots[i].pos.y = pos->y;
-        fw->shots[i].pos.z = pos->z;
-        fw->shots[i].vel.x = 0.7f * LUTTrig_SinRad(angle);
-        fw->shots[i].vel.z = 0.7f * LUTTrig_CosRad(angle);
-        fw->shots[i].vel.y = 1.8199999f;
+        shots[i].active = 1;
+        shots[i].timer = 0;
+        shots[i].alpha = 0.0f;
+        shots[i].rot = 0.0f;
+        shots[i].pos.x = pos->x;
+        shots[i].pos.y = pos->y;
+        shots[i].pos.z = pos->z;
+        shots[i].vel.x = 0.7f * LUTTrig_SinRad(angle);
+        shots[i].vel.z = 0.7f * LUTTrig_CosRad(angle);
+        shots[i].vel.y = 1.8199999f;
     }
 }
 
 #include "game/RaceGameSetup.h"
 #include "game/ChallengeSetup.h"
 
+/* Builds the challenge: course, light and shadow, the kart at the start,
+ * Lakitu, camera, HUD, the ball, sea and ripples, the goal line and
+ * checkpoints, the Toad, Monty and Poihana figures and the coin
+ * bursts. */
 clCGameMR::clCGameMR() {
     Vec pos;
 
@@ -423,7 +434,7 @@ clCGameMR::clCGameMR() {
         }
     }
     coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
-    checkpoints = new GoalLineSet(g_suikaBallFenceEdges);
+    checkpoints = new GoalLineSet(g_suikaBallCheckpoints);
     coins = 0;
     if (g_raceSound == 0) {
         g_raceSound = new RaceSound(1);
@@ -433,9 +444,10 @@ clCGameMR::clCGameMR() {
 
 #include "game/RaceGameTeardown.h"
 
+/* Frees all of it again and purges the ROM cache. */
 clCGameMR::~clCGameMR() {
     delete this->coinBurst;
-    FreeBufs(this);
+    FreeBufs();
     SoundMgr_Stop(0x24);
     if (g_raceSound != 0) {
         delete g_raceSound;
@@ -485,6 +497,10 @@ clCGameMR::~clCGameMR() {
     teSingleton<clDrawManager>::DeleteInstance();
 }
 
+/* One frame: course music before the start, drives the kart and pushes the
+ * ball with it (a bump slows the kart to 0.3, sound 0x5D), pays 2 coins for
+ * each of the first three checkpoints and 4 for the fourth, 5 for the goal,
+ * counts the time down and shows the result. */
 int clCGameMR::Update() {
     InputPlayer *pad;
     float(*mtx)[4];
@@ -569,28 +585,28 @@ int clCGameMR::Update() {
         kx = mtx[0][3];
         kz = mtx[2][3];
         pos = this->suikaBall->pos;
-        if (Gate_Side(this->goalLine, &pos) > 0.0f) {
+        if (this->goalLine->Side(&pos) > 0.0f) {
             this->suikaBall->goal = 1;
             this->goalReached = 1;
             this->finished = 1;
             this->state = -50;
             this->coins += 5;
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.0f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.5235987f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, -0.5235987f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, 1.570796f);
-            Fireworks_Launch(this->coinBurst, &pos, kx, kz, -1.570796f);
+            this->coinBurst->Launch(&pos, kx, kz, 0.0f);
+            this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+            this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+            this->coinBurst->Launch(&pos, kx, kz, 1.570796f);
+            this->coinBurst->Launch(&pos, kx, kz, -1.570796f);
         }
-        if (GateList_Update(this->checkpoints, &pos) == true) {
+        if (this->checkpoints->UpdateGates(&pos) == true) {
             if (this->checkpoints->next <= 3) {
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, -0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
                 this->coins += 2;
             } else {
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, -0.5235987f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, 1.570796f);
-                Fireworks_Launch(this->coinBurst, &pos, kx, kz, -1.570796f);
+                this->coinBurst->Launch(&pos, kx, kz, 0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, -0.5235987f);
+                this->coinBurst->Launch(&pos, kx, kz, 1.570796f);
+                this->coinBurst->Launch(&pos, kx, kz, -1.570796f);
                 this->coins += 4;
             }
         }
@@ -648,6 +664,8 @@ int clCGameMR::Update() {
 
 #include "game/SceneDrawInline.h"
 
+/* Draws the course, kart, Lakitu, items, ball, sea, the figures (posed from
+ * their animated copies) and the coin bursts, then the HUD. */
 void clCGameMR::Draw() {
     if (this->active == 0) {
         return;
@@ -682,7 +700,7 @@ void clCGameMR::Draw() {
         this->hud->DrawMasked(g_hudPartMask6);
         DrawEffect_TickAndCull();
         if (IsCardPlayAvailable()) {
-            DrawCardWalls();
+            DrawCheckpointBands();
         }
         this->coinBurst->Draw();
         DrawManager_FlushFrame();

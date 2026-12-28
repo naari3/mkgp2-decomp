@@ -16,6 +16,7 @@ typedef struct RRPathFollower {
     RRPathFollower(const Vec *pos);
     void Update(const Vec *pos);
     float CalcDistance(Vec *from, Vec *to);
+    void Follow(const Vec *pts, int last, const Vec *pos, Vec *relp);
 } RRPathFollower;
 
 #endif /* GAME_TYPES_RRPATHFOLLOWER_H */

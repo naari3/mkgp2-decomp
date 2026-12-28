@@ -1,6 +1,10 @@
-/* clCSPartsChallenge : clCSPartsInerface, the cup trophy part of the result
- * screen (0x8013EC58..0x8014017C). Built with -RTTI on -inline deferred: the
- * unit emits the base list, vtable, names and records of the class. */
+/* clCSPartsChallenge : clCSPartsInerface (0x8013EC58..0x8014017C), the
+ * challenge invitation of the result screen after a cup is cleared: the
+ * award banner ("cleared" and the cup's name), the invitation letter that
+ * has arrived, then the cup's challenge card with its rules
+ * (Course_GetChallengeText), each waiting for the pedal. Built with -RTTI on
+ * -inline deferred: the unit emits the base list, vtable, names and records
+ * of the class. */
 #include "game/misc3d/Draw2D.h"
 #include "game/SpriteGroupCreate.h"
 #include "game/CourseTables.h"
@@ -88,6 +92,8 @@ clCSPartsChallenge::clCSPartsChallenge() {
     }
 }
 
+/* Closes the pedal prompt, frees the sprite groups and gives back the
+ * cup's and the banner's resources. */
 clCSPartsChallenge::~clCSPartsChallenge() {
     int i;
 
@@ -111,6 +117,11 @@ clCSPartsChallenge::~clCSPartsChallenge() {
     ReleaseResource(RES_INVITE_LETTER_ALPHA);
 }
 
+/* The steps: the banner and letter fade in (15 frames) and wait for the
+ * pedal (up to 300), the screen goes black (15), stays black (30) while the
+ * challenge card is set up (sound 0x1A), clears (15), the card fades in
+ * (15), and waits for the pedal again (up to 600) before the challenge music
+ * fades out. */
 void clCSPartsChallenge::Update() {
     unsigned char pressed;
     int i;
@@ -224,6 +235,8 @@ void clCSPartsChallenge::Update() {
     SpriteHandle_RecomputeCull(sprite);
 }
 
+/* The award banner with "cleared" and the cup's name, and the invitation
+ * letter with the line saying it has arrived. */
 void clCSPartsChallenge::DrawTitle(float fade) {
     unsigned char alpha;
     unsigned int color;
@@ -306,6 +319,8 @@ void clCSPartsChallenge::DrawTitle(float fade) {
     }
 }
 
+/* The cup's challenge card and its rule lines (the time limit or the count
+ * filled in where the challenge has one). */
 void clCSPartsChallenge::DrawCaption(float fade) {
     int alpha;
     float s;
@@ -421,6 +436,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
     TextRenderer_Draw(ctx, &t2, 5);
 }
 
+/* Draws the step's parts: banner and letter, the black fades, the card. */
 void clCSPartsChallenge::Draw() {
     switch (state) {
     case 0:

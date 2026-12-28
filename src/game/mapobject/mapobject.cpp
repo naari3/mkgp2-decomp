@@ -260,14 +260,14 @@ public:
 };
 
 } /* namespace */
-static inline void GroupUpdate(clModelGroup *g) {
-    for (clModel *o = g->models; o != 0; o = o->next) {
+inline void clModelGroup::UpdateGroup() {
+    for (clModel *o = models; o != 0; o = o->next) {
         o->Update();
     }
 }
 
-static inline void GroupDraw(clModelGroup *g, int mask) {
-    for (clModel *o = g->models; o != 0; o = o->next) {
+inline void clModelGroup::DrawGroup(int mask) {
+    for (clModel *o = models; o != 0; o = o->next) {
         if (o->def->mask & mask) {
             o->Draw();
         }
@@ -1678,7 +1678,7 @@ inline void clModel::Update() {
 /* The course's model groups (mapobject.h): updates each group's models. */
 void clModelMgr::Update() {
     for (clModelGroup *g = this->groups; g != 0; g = g->next) {
-        GroupUpdate(g);
+        g->UpdateGroup();
     }
 }
 
@@ -1721,6 +1721,6 @@ void clModelMgr::Draw() {
         mask = -1;
     }
     for (clModelGroup *g = this->groups; g != 0; g = g->next) {
-        GroupDraw(g, mask);
+        g->DrawGroup(mask);
     }
 }

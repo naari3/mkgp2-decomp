@@ -137,12 +137,12 @@ static inline int RankingNameOffset(void) {
 }
 
 
-static inline void SetTrack(FadeTrack *t, float from, float to, float speed) { t->SetAll(from, to, speed, 0.0f, from); }
+inline void FadeTrack::SetTrack(float from, float to, float speed) { SetAll(from, to, speed, 0.0f, from); }
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
     p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
 }
-static inline float RankingPlacementY(const RankingPlacement *p) { return p->y; }
-static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; }
+inline float RankingPlacement::RankingPlacementY() const { return y; }
+inline float RankingPlacement::RankingPlacementZ() const { return z; }
 
 static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
     for (; node != end; ++node) {
@@ -158,7 +158,7 @@ static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
         self->time = 1.0f;
     }
     PSMTXScale(scale, 0.45f, 0.45f, 0.45f);
-    PSMTXTrans(translate, self->value, RankingPlacementY(self->placement), RankingPlacementZ(self->placement));
+    PSMTXTrans(translate, self->value, self->placement->RankingPlacementY(), self->placement->RankingPlacementZ());
     PSMTXIdentity(self->matrix);
     PSMTXConcat(scale, self->matrix, self->matrix);
     PSMTXRotRad(rotate, 'x', 0.017453292f * self->placement->rx);
@@ -365,25 +365,25 @@ clFlowBtPlease::clFlowBtPlease() {
             new Sprite(0x9E, 1, rankingMirrorX[(g_cupId - 1) * 2 + g_longRoundFlag], 110.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         mirror->layer = 6;
         entry = new nsMenuUtil::clMenuNode(mirror, 20);
-        SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
+        entry->tracks[0].SetTrack(0.0f, 1.0f, 0.1f);
         list.push_back(entry);
     }
     entry = new nsMenuUtil::clSpriteNode(320.0f, 70.0f, Cup_GetNameSprite(g_cupId), 7, 20);
-    SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
+    entry->tracks[0].SetTrack(0.0f, 1.0f, 0.1f);
     list.push_back(entry);
     entry = new nsMenuUtil::clSpriteNode(320.0f, 94.0f, 0x17AE, 7, 20);
-    SetTrack(&entry->tracks[1], 0.0f, 1.45f, 0.05f);
+    entry->tracks[1].SetTrack(0.0f, 1.45f, 0.05f);
     nsMenuUtil::clMenuNode *trackOwner = entry;
-    SetTrack(&trackOwner->tracks[2], 1.0f, 1.0f, 1.0f);
+    trackOwner->tracks[2].SetTrack(1.0f, 1.0f, 1.0f);
     trackOwner = entry;
-    SetTrack(&trackOwner->tracks[0], 0.0f, 1.0f, 0.1f);
+    trackOwner->tracks[0].SetTrack(0.0f, 1.0f, 0.1f);
     list.push_back(entry);
     nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(
         320.0f, 110.0f, (const unsigned short *)Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
     text->layer = 5;
     list.push_back(text);
     entry = new nsMenuUtil::clFilterNode(10, 60, 40, 10, 1);
-    SetTrack(&entry->tracks[0], 0.0f, 0.3f, 0.1f);
+    entry->tracks[0].SetTrack(0.0f, 0.3f, 0.1f);
     list.push_back(entry);
     for (int i = 0; i < 4; ++i) {
         players[i] = 0;

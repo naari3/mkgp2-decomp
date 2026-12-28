@@ -27,20 +27,21 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-/* The item fuuin misile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat),
- * the item-seal missile. Held until used, then thrown (speed 5) and flying
- * for 300 frames, steering by Item_HomingScanAndSteer
+/* The item fuuin misile (ITEM_ITEM_FUUIN_MISILE, it_e_00_item_seal.dat), the
+ * item-seal missile. Held until used, then thrown (speed 5) and flying for
+ * 300 frames, steering by Item_HomingScanAndSteer
  * (Item_ItemFuuinMisile_HeldThrown). On a kart it bounces off it, delivers
  * the hit (the seal) when the rebound ends if it struck directly
- * (u00.directHit), then pops up and fades
- * (Item_ItemFuuinMisile_HitRebound); a kart that holds it off sends it back
- * to its owner; pushed, it circles the pusher; an item, a wall, a fall or
- * the end of its time make it drop and fade (Item_TickFallFade). */
+ * (u00.directHit), then pops up and fades (Item_ItemFuuinMisile_HitRebound);
+ * pushed, it circles the pusher; an item, a wall, a fall or the end of its
+ * time make it drop and fade (Item_TickFallFade). */
 static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
 static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* Hit by an item, against a wall, off the course or out of time: falls
+ * (not on a time-out) and fades. */
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
@@ -75,6 +76,8 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 0.6f);
 }
 
+/* The missile's states: held and thrown at its target; it rebounds off the
+ * kart it hits, circles a kart that pushes it, and else falls and fades. */
 void Item_Tick_ItemFuuinMisile(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -119,6 +122,8 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand until thrown or dropped, then flies at its target, bouncing
+ * off walls (sound 0xCB), and turns into the reaction its collision gives. */
 void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int hit;
@@ -233,6 +238,8 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* After a kart hit: hits that kart (sound 0x9A), bounces off it and
+ * fades. */
 void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 

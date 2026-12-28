@@ -53,6 +53,10 @@ enum InsertEvent {
     INSERT_CREDIT = 2
 };
 
+/* Counts coins and service credits that came in since the last poll into
+ * the play statistics, and unless silent plays the coin sound (1) or, when
+ * the coin completes a credit, the credit sound (2); nothing plays in free
+ * play, nothing at all happens in test mode. */
 void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     CoinCounters cnt;
     BackupData *cfg;
@@ -103,6 +107,9 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     }
 }
 
+/* Whether the credit is enough to start (a game, or for
+ * CREDIT_SLOT_NEXT_RACE the next race): NO_COIN, PARTIAL or CAN_START, or
+ * FREE_PLAY. */
 int CreditMgr_GetPlayState(int slot) {
     int state = PLAYSTATE_CAN_START;
     unsigned int canStart;
@@ -128,14 +135,17 @@ int CreditMgr_GetPlayState(int slot) {
     return state;
 }
 
+/* Free play: AmCoin_GetCreditString gives no credit string. */
 bool CreditMgr_AcceptorIsAbsent() {
     return AmCoin_GetCreditString(0) == 0;
 }
 
+/* AmCoin_GetCreditString(0) as it is (0 in free play). */
 int CreditMgr_PollAcceptor() {
     return AmCoin_GetCreditString(0);
 }
 
+/* The slot CREDIT_SLOT_ACTIVE stands for (1 when it changed). */
 bool CreditMgr_SetActiveSlot(int slot) {
     if (slot == g_creditActiveSlot) {
         return 0;
@@ -145,8 +155,8 @@ bool CreditMgr_SetActiveSlot(int slot) {
     return 1;
 }
 
-/* The coins still needed to start (0 once the credit is enough, -1 when
- * AmCoin_GetCreditString fails). */
+/* The coins still needed to start (0 once the credit is enough or the card
+ * service is free, -1 in free play, at most 99). */
 int CreditMgr_GetCoinsNeeded(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
@@ -198,6 +208,8 @@ int CreditMgr_GetCoinsNeeded(int slot) {
     return r;
 }
 
+/* The coins a start of slot costs (0 when the card service is free, -1 in
+ * free play, at most 99). */
 int CreditMgr_GetCoinsPerCredit(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
@@ -234,6 +246,8 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     return n;
 }
 
+/* The coins in the machine, credits counted as coins (99 in free play;
+ * clamped to 99 unless noClamp). */
 int CreditMgr_GetCoinCount(bool noClamp, int player) {
     CoinConfig cfg;
     CoinSlot st[4];
@@ -257,6 +271,8 @@ int CreditMgr_GetCoinCount(bool noClamp, int player) {
     return n;
 }
 
+/* Pays for slot (a free card service pays nothing) and counts it in the
+ * play statistics; 0 when AmCoin_StartGame refuses. */
 bool CreditMgr_TryConfirmPlay(int slot) {
     int kind; /* AmCoin_StartGame's kind: the slot, 4 for any other */
 

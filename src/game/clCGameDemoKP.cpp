@@ -28,7 +28,6 @@
  * its string literals through the hoisted section base like the target. */
 #include "game/speed_curves.h"
 #include "sysdolphin/baselib/jobj.h"
-/* camera key table shared through a header (same bytes in clFlowKart.cpp) */
 /* The model file and the camera path joint. */
 char *g_demoKPDatName = "challenge_demo_KP.dat";
 char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";
@@ -41,6 +40,9 @@ extern float g_demoKPEffectTexU;
 float g_demoKPEffectTexV;
 }
 
+/* Loads the demo scene and camera (challenge_demo_KP.dat), the player's
+ * kart, Bowser (Mecha Bowser when the player is Bowser), the wind effects
+ * (ef_cm5_02_opening.dat) and the scene's lava and sky joints. */
 clCGameDemoKP::clCGameDemoKP() {
     first = 1;
     time = 0.0f;
@@ -59,10 +61,10 @@ clCGameDemoKP::clCGameDemoKP() {
     PSMTXIdentity(matrix);
     vfx = 0;
     for (int i = 0; i < 5; i++) {
-        bones[i] = 0;
+        sceneJoints[i] = 0;
     }
-    boneFrame = 0.0f;
-    boneSpeed = 0.0f;
+    skyDomeYaw = 0.0f;
+    skyCloudYaw = 0.0f;
     DemoScene_InitManagers();
     scene = new clACamera(g_demoKPDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
@@ -90,11 +92,11 @@ clCGameDemoKP::clCGameDemoKP() {
     effectJoints[2] = effect->ResolveJointByName("_wind_sphere_joint");
     effectJoints[3] = effect->ResolveJointByName("_b_wind_joint");
     effectJoints[4] = effect->ResolveJointByName("_g_wind_joint");
-    bones[0] = normal->ResolveJointByName("KP_callenge_zyougan01_joint");
-    bones[1] = normal->ResolveJointByName("KP_callenge_zyougan02_joint");
-    bones[2] = normal->ResolveJointByName("KP_callenge_zyougan03_joint");
-    bones[3] = normal->ResolveJointByName("KP_callenge_kp01_skydome_joint");
-    bones[4] = normal->ResolveJointByName("KP_callenge_kp03_skycloud_joint");
+    sceneJoints[0] = normal->ResolveJointByName("KP_callenge_zyougan01_joint");
+    sceneJoints[1] = normal->ResolveJointByName("KP_callenge_zyougan02_joint");
+    sceneJoints[2] = normal->ResolveJointByName("KP_callenge_zyougan03_joint");
+    sceneJoints[3] = normal->ResolveJointByName("KP_callenge_kp01_skydome_joint");
+    sceneJoints[4] = normal->ResolveJointByName("KP_callenge_kp03_skycloud_joint");
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
@@ -103,6 +105,7 @@ clCGameDemoKP::clCGameDemoKP() {
     SetResourceLoadingFlag(1);
 }
 
+/* Frees the scene, Bowser, the effects and the kart. */
 clCGameDemoKP::~clCGameDemoKP() {
     Frame_SetHook(0, 0);
     if (drawHandle >= 0) {
@@ -120,6 +123,12 @@ clCGameDemoKP::~clCGameDemoKP() {
     DemoScene_ReleaseManagers();
 }
 
+/* One frame (380 in all): plays scene, camera, Bowser and the effects at
+ * the frame (sound 0xB5 at 75), grows and fades the wind rings (85-100,
+ * 90-105) and the wind sphere under Bowser (to 80), fades the winds out at
+ * 120-125 (its time test is always true), scrolls the lava and turns the
+ * sky, and drives the kart along the scene's player joint; 0xF at the end
+ * or on button bit 0x400, else -2. */
 int clCGameDemoKP::Update() {
     if (first) {
         first = 0;
@@ -190,19 +199,19 @@ int clCGameDemoKP::Update() {
             JObjTree_SetAdjustColorAlpha(effectJoints[4], 255 - level);
         }
     }
-    JObjTree_TranslateTObjs(bones[0], 0.0f, 0.002f);
-    JObjTree_TranslateTObjs(bones[1], 0.0f, -0.002f);
-    JObjTree_TranslateTObjs(bones[2], 0.0f, -0.002f);
-    boneFrame += 0.00087266444f;
-    if (boneFrame >= 6.283184f) {
-        boneFrame -= 6.283184f;
+    JObjTree_TranslateTObjs(sceneJoints[0], 0.0f, 0.002f);
+    JObjTree_TranslateTObjs(sceneJoints[1], 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(sceneJoints[2], 0.0f, -0.002f);
+    skyDomeYaw += 0.00087266444f;
+    if (skyDomeYaw >= 6.283184f) {
+        skyDomeYaw -= 6.283184f;
     }
-    boneSpeed += 0.0005817763f;
-    if (boneSpeed >= 6.283184f) {
-        boneSpeed -= 6.283184f;
+    skyCloudYaw += 0.0005817763f;
+    if (skyCloudYaw >= 6.283184f) {
+        skyCloudYaw -= 6.283184f;
     }
-    HSD_JObjSetRotationY(bones[3], boneFrame);
-    HSD_JObjSetRotationY(bones[4], boneSpeed);
+    HSD_JObjSetRotationY(sceneJoints[3], skyDomeYaw);
+    HSD_JObjSetRotationY(sceneJoints[4], skyCloudYaw);
     Vec prev;
     Mtx_GetTranslation(&prev, matrix);
     float angle = 0.0f;
@@ -237,6 +246,8 @@ int clCGameDemoKP::Update() {
     return -2;
 }
 
+/* Draws the scene, Bowser, kart, items and effects, then the fade at the
+ * end. */
 void clCGameDemoKP::Draw() {
     if (scene->Ready() == 1) {
         DemoScene_BeginDraw(&scene);

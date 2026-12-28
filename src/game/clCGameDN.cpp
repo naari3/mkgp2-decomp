@@ -190,9 +190,9 @@ extern "C" {
 /* The descriptor is reset through a null-checking helper. The check folds
  * away, but it splits the block, so the tens digit stays computed before
  * the reset call instead of being substituted into its use. */
-static inline void ResetDesc(ResCtrl *rc) {
-    if (rc) {
-        rc->Clear();
+inline void ResCtrl::ResetDesc() {
+    if (this) {
+        Clear();
     }
 }
 inline TimerDisplay::TimerDisplay(int input) {
@@ -204,18 +204,18 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.resId = 0x1b72;
     desc.Show(g_jumpDistanceHudPos[0], g_jumpDistanceHudPos[1], 1.0f);
     digits[0] = desc.CreateHandle(4);
-    ResetDesc(&desc);
+    desc.ResetDesc();
     desc.resId = 0x1ecd;
     desc.Show(g_jumpDistanceHudPos[2], g_jumpDistanceHudPos[3], 1.0f);
     digits[1] = desc.CreateHandle(4);
     desc.Show(g_jumpDistanceHudPos[4], g_jumpDistanceHudPos[5], 1.0f);
     digits[2] = desc.CreateHandle(4);
-    ResetDesc(&desc);
+    desc.ResetDesc();
     desc.resId = 0x1b73;
     desc.Show(g_jumpDistanceHudPos[6], g_jumpDistanceHudPos[7], 1.0f);
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
-    ResetDesc(&desc);
+    desc.ResetDesc();
     int id = 0x1ecd;
     if (digit != 0) {
         id = digit + 0x1b73;
@@ -225,12 +225,12 @@ inline TimerDisplay::TimerDisplay(int input) {
     desc.scaleY = desc.scaleX = 0.7f;
     digits[4] = desc.CreateHandle(4);
     int tens = (input / 10) % 10;
-    ResetDesc(&desc);
+    desc.ResetDesc();
     desc.resId = tens + 0x1b73;
     desc.Show(g_jumpDistanceHudPos[10], g_jumpDistanceHudPos[11], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[5] = desc.CreateHandle(4);
-    ResetDesc(&desc);
+    desc.ResetDesc();
     desc.resId = input % 10 + 0x1b73;
     desc.Show(g_jumpDistanceHudPos[12], g_jumpDistanceHudPos[13], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
@@ -567,75 +567,75 @@ extern "C" {
 #include "game/MathInline.h"
 class clScreenEffect;
 
-static inline float Wave(const JDCamera *c) { return LUTTrig_CosRad(0.017453292f * c->t); }
+inline float JDCamera::Wave() const { return LUTTrig_CosRad(0.017453292f * t); }
 
 /* Takes a reference: by value, z * z lands in f1 and x * x in f2. */
 static inline float Square(const float &a) { return a * a; }
 
-static inline void UpdateJumpCamera(JDCamera *cam) {
+inline void JDCamera::UpdateJumpCamera() {
     Vec eye, at, pos, d;
     Vec save, hit, normal;
-    switch (cam->state) {
+    switch (state) {
     case JDCAM_FOLLOW:
         break;
     case JDCAM_HOP: {
         float len;
         float r;
 
-        cam->cobj->GetInterest(&eye);
-        cam->cobj->GetEyePosition(&at);
+        cobj->GetInterest(&eye);
+        cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
         len = sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
         pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
         pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
         pos.y = eye.y;
-        cam->cobj->SetEyePosition(&pos);
+        cobj->SetEyePosition(&pos);
         break;
     }
     case JDCAM_FLIGHT_START:
-        cam->state = JDCAM_FLIGHT;
+        state = JDCAM_FLIGHT;
         break;
     case JDCAM_FLIGHT:
-        cam->cobj->SetEyePosition(&cam->pos);
+        cobj->SetEyePosition(&this->pos);
         break;
     case JDCAM_LANDED:
-        if (cam->t < 90.0f) {
+        if (t < 90.0f) {
             float s;
 
-            save = cam->pos;
-            s = Wave(cam);
-            cam->pos.x += cam->vel.x * s;
-            cam->pos.y += cam->vel.y * s;
-            cam->pos.z += cam->vel.z * s;
-            cam->t += 3.0f;
-            if (Terrain_RaycastWall(&save, &cam->pos, &hit, &normal) == 1) {
-                cam->pos = save;
-                cam->t = 90.0f;
+            save = this->pos;
+            s = Wave();
+            this->pos.x += vel.x * s;
+            this->pos.y += vel.y * s;
+            this->pos.z += vel.z * s;
+            t += 3.0f;
+            if (Terrain_RaycastWall(&save, &this->pos, &hit, &normal) == 1) {
+                this->pos = save;
+                t = 90.0f;
             }
         }
-        cam->cobj->SetEyePosition(&cam->pos);
+        cobj->SetEyePosition(&this->pos);
         break;
     }
 }
 
-static inline void UpdateTimer(TimerDisplay *timer) {
+inline void TimerDisplay::UpdateDigits() {
     int i;
-    if (timer->exiting == 1) {
+    if (exiting == 1) {
         float k;
 
-        if (timer->slide >= 1.0f) {
+        if (slide >= 1.0f) {
             return;
         }
         k = -640.0f;
-        timer->slide += 0.1f;
+        slide += 0.1f;
         for (i = 0; i < 7; i++) {
-            SpriteHandle_SetPos(timer->digits[i], k * timer->slide + g_jumpDistanceHudPos[i * 2],
+            SpriteHandle_SetPos(digits[i], k * slide + g_jumpDistanceHudPos[i * 2],
                                 g_jumpDistanceHudPos[i * 2 + 1]);
         }
     }
     {
-        int value = timer->value;
+        int value = this->value;
         int hundreds = value / 100 % 10;
         int tens = value / 10 % 10;
         int ones = value % 10;
@@ -648,14 +648,14 @@ static inline void UpdateTimer(TimerDisplay *timer) {
         } else if (tens != 0) {
             tensRes = tens + 0x1B73;
         }
-        SpriteLayer_SetResource(timer->digits[1], hundredsRes);
-        SpriteLayer_SetResource(timer->digits[2], tensRes);
-        SpriteLayer_SetResource(timer->digits[3], ones + 0x1B73);
+        SpriteLayer_SetResource(digits[1], hundredsRes);
+        SpriteLayer_SetResource(digits[2], tensRes);
+        SpriteLayer_SetResource(digits[3], ones + 0x1B73);
     }
     {
         int j;
         for (j = 0; j < 7; j++) {
-            SpriteHandle_RecomputeCull(timer->digits[j]);
+            SpriteHandle_RecomputeCull(digits[j]);
         }
     }
 }
@@ -672,7 +672,7 @@ int clCGameDN::Update() {
     itemSlot->Update(ready);
     HandlePhysics();
     ClSound_UpdateListenerFromCourseCamera();
-    UpdateJumpCamera(jumpCam);
+    jumpCam->UpdateJumpCamera();
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
     if (g_raceEnded == 0) {
@@ -698,7 +698,7 @@ int clCGameDN::Update() {
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
-    UpdateTimer(timer);
+    timer->UpdateDigits();
     RumbleUpdate();
     teSingleton<clScreenEffect>::GetInstance()->Tick();
     if (g_raceEnded == 1) {
@@ -757,18 +757,18 @@ class clDrawManager;
 #include "sysdolphin/baselib/state.h"
 }
 
-static inline void DrawDigit(LandingGrid *d, GridCell *g) {
+inline void LandingGrid::DrawDigit(GridCell *g) {
     GridCell *h = g;
-    d->markers[0]->SetScreenPos(h->x, g->y);
-    d->markers[0]->SetRotationY(0.017453292f * h->rot);
-    d->markers[0]->SetAlpha(h->alpha);
-    d->markers[0]->Draw();
+    markers[0]->SetScreenPos(h->x, g->y);
+    markers[0]->SetRotationY(0.017453292f * h->rot);
+    markers[0]->SetAlpha(h->alpha);
+    markers[0]->Draw();
     for (int i = 0; i < 5; i++) {
         GridSlot *t = &h->slots[i];
         if (t->age >= 0) {
-            d->markers[1]->SetScreenPos(t->x, t->y);
-            d->markers[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
-            d->markers[1]->Draw();
+            markers[1]->SetScreenPos(t->x, t->y);
+            markers[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
+            markers[1]->Draw();
         }
     }
 }
@@ -799,10 +799,10 @@ void clCGameDN::Draw() {
         if (IsCardPlayAvailable()) {
             for (i = 0; i < 15; i++) {
                 if (d->cells[i].visible) {
-                    DrawDigit(d, &d->cells[i]);
+                    d->DrawDigit(&d->cells[i]);
                 }
                 if (d->cells2[i].visible) {
-                    DrawDigit(d, &d->cells2[i]);
+                    d->DrawDigit(&d->cells2[i]);
                 }
             }
         }
@@ -842,17 +842,17 @@ static inline unsigned char IsInFront(GoalLine *goal, float (*mtx)[4]) {
     return PSVECDotProduct(&d, &goal->normal) > 0.0f ? 1 : 0;
 }
 
-static inline unsigned char InRect(const Rect *r, const XZ &p) {
-    if (p.x < r->minX) {
+inline unsigned char Rect::InRect(const XZ &p) const {
+    if (p.x < minX) {
         return 0;
     }
-    if (p.x > r->maxX) {
+    if (p.x > maxX) {
         return 0;
     }
-    if (p.z < r->minZ) {
+    if (p.z < minZ) {
         return 0;
     }
-    if (p.z > r->maxZ) {
+    if (p.z > maxZ) {
         return 0;
     }
     return 1;
@@ -863,7 +863,7 @@ static inline unsigned char InStartZone(float (*mtx)[4]) {
 
     p.x = mtx[0][3];
     p.z = mtx[2][3];
-    return InRect(&g_jumpDistanceStartZone, p);
+    return g_jumpDistanceStartZone.InRect(p);
 }
 
 void clCGameDN::HandlePhysics() {
@@ -974,15 +974,15 @@ void clCGameDN::HandlePhysics() {
 
         p.x = mtx[0][3];
         p.z = mtx[2][3];
-        if (InRect((const Rect *)g_jumpDistanceGoalZone, p) == 1) {
+        if (((const Rect *)g_jumpDistanceGoalZone)->InRect(p) == 1) {
             pastGoal = 1;
         }
     }
 }
 
-static inline unsigned char IsLeaving(clCGameDN *self) {
-    KartDriver *ro = self->car->GetDriver();
-    GoalLine *goal = self->lines[0];
+inline unsigned char clCGameDN::IsLeaving() {
+    KartDriver *ro = car->GetDriver();
+    GoalLine *goal = lines[0];
 
     return InStartZone(ro->GetKartRootMtx()) == 0
                ? 1
@@ -995,7 +995,7 @@ void clCGameDN::UpdateGameplay() {
     switch (state) {
     case STATE_DRIVE:
         if (car->IsAirborne() == 1) {
-            if (IsLeaving(this) != 1) {
+            if (IsLeaving() != 1) {
                 float (*mtx)[4] = car->GetDriver()->GetKartRootMtx();
                 Vec pos;
                 float ground;

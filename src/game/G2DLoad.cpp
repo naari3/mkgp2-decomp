@@ -96,6 +96,7 @@ public:
     virtual void Setup();
     virtual void Draw();
     int mode;
+    void SetMixFormat();
 };
 
 /* textured quad */
@@ -473,13 +474,13 @@ void TPLHolder::DrawAtZ(G2DSprite *self, float z) {
 }
 }
 
-static inline void SetMixFormatS56(clSprite *node) {
+inline void clSprite::SetMixFormat() {
     int offset = 0;
-    if (node->mode == G2D_DRAW_TINT || node->mode == G2D_DRAW_SILHOUETTE) {
+    if (mode == G2D_DRAW_TINT || mode == G2D_DRAW_SILHOUETTE) {
         offset = 4;
     }
     GXSetVtxDescv(mixDescS56);
-    if (node->depth) {
+    if (depth) {
         const GXVtxAttrFmtList *table = mixDepthS56;
         GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
     } else {
@@ -487,8 +488,8 @@ static inline void SetMixFormatS56(clSprite *node) {
         GXSetVtxAttrFmtv(GX_VTXFMT0, &table[offset]);
     }
 }
-static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
-    clTPLLoad *bank = owner->p;
+inline void TPLHolder::LoadTexture(G2DSprite *s) {
+    clTPLLoad *bank = p;
     TPLTexture *entries = bank->GetTextures();
     if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
         g_g2dCachedDraw.texture = &entries[s->texIndex];
@@ -530,7 +531,7 @@ void TPLHolder::Draw(G2DSprite *s) {
         }
         node.Draw();
     } else {
-        LoadTextureS56(this, s);
+        LoadTexture(s);
         if (g_g2dCachedDraw.mode == G2D_DRAW_LIGHT) {
             clLightSpr node(s, g_g2dDrawMode);
             if (changed) {
@@ -573,22 +574,22 @@ void TPLHolder::Draw(G2DSprite *s) {
                 }
                 GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP7, GX_COLOR0A0);
                 GXClearVtxDesc();
-                SetMixFormatS56(&node);
+                node.SetMixFormat();
             }
             node.Draw();
         }
     }
 }
 
-static inline void LoadSpriteMatrix(G2DSprite *s) {
-    PSMTXScale(s->matrix, s->u1 - s->u0, s->v0 - s->v1, 1.0f);
-    PSMTXTransApply(s->matrix, s->matrix, s->u0, s->v1, 0.0f);
-    GXLoadTexMtxImm(s->matrix, GX_TEXMTX0, GX_MTX2x4);
+inline void G2DSprite::LoadMatrix() {
+    PSMTXScale(matrix, u1 - u0, v0 - v1, 1.0f);
+    PSMTXTransApply(matrix, matrix, u0, v1, 0.0f);
+    GXLoadTexMtxImm(matrix, GX_TEXMTX0, GX_MTX2x4);
 }
 
 /* 0x801F7344: selects texture 0 and resets the description. */
-static inline void SelectSpriteTextureU43(TPLHolder *owner, G2DSprite *s) {
-    unsigned int count = owner->p->count;
+inline void TPLHolder::SelectSpriteTextureU43(G2DSprite *s) {
+    unsigned int count = p->count;
     unsigned int index = 0;
     /* The bounds check is a byte-sized bool tested with a record-form
      * extrwi., the same as TPLHolder::SelectTexture's (index >= count) test. */
@@ -600,7 +601,7 @@ static inline void SelectSpriteTextureU43(TPLHolder *owner, G2DSprite *s) {
         index = last;
     }
     s->texIndex = index;
-    TPLTexture *entries = owner->p->textures;
+    TPLTexture *entries = p->textures;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
     float h = s->texHeight;
@@ -616,11 +617,11 @@ static inline void SelectSpriteTextureU43(TPLHolder *owner, G2DSprite *s) {
     s->u1 = invW * ((origin.x + w) - 0.5f);
     s->v1 = 0.5f * invH;
     s->v0 = invH * ((origin.y + h) - 0.5f);
-    LoadSpriteMatrix(s);
+    s->LoadMatrix();
 }
 
 void TPLHolder::InitSprite(G2DSprite *s) {
-    SelectSpriteTextureU43(this, s);
+    SelectSpriteTextureU43(s);
     s->drawMode = 0;
     s->x = 320.0f;
     s->y = 240.0f;
@@ -654,8 +655,8 @@ void TPLHolder::InitSprite(G2DSprite *s) {
 }
 
 /* 0x801F7198: selects texture `index` of the owner's bank. */
-static inline void SelectSpriteTexture(TPLHolder *owner, G2DSprite *s, unsigned int index) {
-    unsigned int count = owner->p->count;
+inline void TPLHolder::SelectSpriteTexture(G2DSprite *s, unsigned int index) {
+    unsigned int count = p->count;
     if ((unsigned char)(index >= count) > 0) {
         __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     }
@@ -664,7 +665,7 @@ static inline void SelectSpriteTexture(TPLHolder *owner, G2DSprite *s, unsigned 
         index = last;
     }
     s->texIndex = index;
-    TPLTexture *entries = owner->p->textures;
+    TPLTexture *entries = p->textures;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
     float h = s->texHeight;
@@ -680,25 +681,25 @@ static inline void SelectSpriteTexture(TPLHolder *owner, G2DSprite *s, unsigned 
     s->u1 = invW * ((origin.x + w) - 0.5f);
     s->v1 = 0.5f * invH;
     s->v0 = invH * ((origin.y + h) - 0.5f);
-    LoadSpriteMatrix(s);
+    s->LoadMatrix();
 }
-void TPLHolder::SelectTexture(G2DSprite *s, unsigned int index) { SelectSpriteTexture(this, s, index); }
+void TPLHolder::SelectTexture(G2DSprite *s, unsigned int index) { SelectSpriteTexture(s, index); }
 
 /* Scroll offsets, wrapped into the screen extent (0x801F6F7C..0x801F7198). */
-static inline void Wrap(G2DSprite *s) {
+inline void G2DSprite::Wrap() {
     float w;
     float h;
 
     G2DSprite_GetWrapSize(&w, &h);
-    if (s->x >= w) {
-        s->x -= w;
-    } else if (s->x < -w) {
-        s->x += w;
+    if (x >= w) {
+        x -= w;
+    } else if (x < -w) {
+        x += w;
     }
-    if (s->y >= h) {
-        s->y -= h;
-    } else if (s->y < -h) {
-        s->y += h;
+    if (y >= h) {
+        y -= h;
+    } else if (y < -h) {
+        y += h;
     }
 }
 
@@ -708,7 +709,7 @@ void G2DSprite::SetPos(float x, float y, float z) {
     this->x = x;
     this->y = y;
     this->z = z;
-    Wrap(this);
+    Wrap();
 }
 
 void G2DSprite::SetPos(Vec2f *pos, float z) {
@@ -718,7 +719,7 @@ void G2DSprite::SetPos(Vec2f *pos, float z) {
     this->x = x;
     this->y = y;
     this->z = z;
-    Wrap(this);
+    Wrap();
 }
 
 void G2DSprite::SetCenter(Vec2f *base, float z) {
@@ -728,7 +729,7 @@ void G2DSprite::SetCenter(Vec2f *base, float z) {
     this->x = x + 0.5f * width;
     this->y = y + 0.5f * height;
     this->z = z;
-    Wrap(this);
+    Wrap();
 }
 
 void G2DSprite::SetAngle(float angle) {
@@ -797,7 +798,7 @@ void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY)
         v1 = top;
         v0 = bottom;
     }
-    LoadSpriteMatrix(this);
+    LoadMatrix();
 }
 }
 

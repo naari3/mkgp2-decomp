@@ -32,6 +32,11 @@ struct RefillChoice {
     void MoveCursor(int step);
     void Draw();
     int GetColumn() const { return column; }
+    void WaitChoice();
+    unsigned char ChoiceOccupied();
+    void InitTexts();
+    void SelectChoice(int slot, const int *resources);
+    void CompletePending(int slot);
 };
 
 #endif /* GAME_TYPES_REFILLCHOICE_H */

@@ -32,13 +32,13 @@ class clRankLog;
 #include "game/CardFieldTags.h"
 }
 
-static inline unsigned char AllCupsCleared(PlayerData *p, int cc) {
+inline unsigned char PlayerData::AllCupsCleared(int cc) {
     unsigned char ok = 1;
     for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
         if (cup == CUP_RB) {
             continue;
         }
-        if (!PlayerData_HasReachedRound(p, cc, cup, 3)) {
+        if (!PlayerData_HasReachedRound(this, cc, cup, 3)) {
             ok = 0;
             break;
         }
@@ -607,13 +607,13 @@ extern "C" unsigned char card_unpack(PlayerData *self, void *pack, unsigned char
             variant = 0;
         }
         SetKartVariant(variant);
-        if (AllCupsCleared(self, CCCLASS_50) == 1) {
+        if (self->AllCupsCleared(CCCLASS_50) == 1) {
             g_allCupsComplete[CCCLASS_50] = 1;
         }
-        if (AllCupsCleared(self, CCCLASS_100) == 1) {
+        if (self->AllCupsCleared(CCCLASS_100) == 1) {
             g_allCupsComplete[CCCLASS_100] = 1;
         }
-        if (AllCupsCleared(self, CCCLASS_150) == 1) {
+        if (self->AllCupsCleared(CCCLASS_150) == 1) {
             g_allCupsComplete[CCCLASS_150] = 1;
         }
     }

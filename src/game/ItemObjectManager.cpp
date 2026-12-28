@@ -134,22 +134,22 @@ static inline signed char ItemGround_RenderType(Vec pos, float *height) {
 }
 
 /* Ground pitch along the slot's forward and lateral axes. */
-static inline float ProbeForward(ItemObject *slot) {
-    return Item_ProbeForwardGroundPitch(slot->center, 0.0f, 5.0f, 0.0f);
+inline float ItemObject::ProbeForward() {
+    return Item_ProbeForwardGroundPitch(center, 0.0f, 5.0f, 0.0f);
 }
 
-static inline float ProbeLateral(ItemObject *slot) {
-    return Item_ProbeLateralGroundPitch(slot->center, 0.0f, 5.0f, 0.0f);
+inline float ItemObject::ProbeLateral() {
+    return Item_ProbeLateralGroundPitch(center, 0.0f, 5.0f, 0.0f);
 }
 
 /* Draw the shared shadow object under a slot, tilted to the ground. */
-static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float scale, float alpha, float fwd,
+inline void ItemObjectManager::DrawShadow(ItemObject *slot, float scale, float alpha, float fwd,
                               float lat) {
     float m[4][4];
     float mtx[3][4];
 
     slot->center.y += 1.0f;
-    mgr->shadowObj->BindMatrixSource(mtx, 0);
+    shadowObj->BindMatrixSource(mtx, 0);
     Matrix4_Identity(m);
     Matrix4_PreMultiplyRotX(-1.570796f, m, m);
     Mtx44_Scale_Uniform(scale, m, m);
@@ -157,9 +157,9 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     Matrix4_PreMultiplyRotX(fwd, m, m);
     Mtx44_Translate(m, m, slot->center);
     Mtx_TransposeFromMtx44(mtx, m);
-    mgr->shadowObj->DriveAnimMatrix();
-    mgr->shadowObj->SetColorRGBA(0, 0.0f, 0.0f, 0.0f, alpha * (0.5f * slot->sprite.alpha));
-    mgr->shadowObj->RenderJObjTree(7);
+    shadowObj->DriveAnimMatrix();
+    shadowObj->SetColorRGBA(0, 0.0f, 0.0f, 0.0f, alpha * (0.5f * slot->sprite.alpha));
+    shadowObj->RenderJObjTree(7);
 }
 
 void ItemObjectManager::RenderImpl() {
@@ -198,9 +198,9 @@ void ItemObjectManager::RenderImpl() {
                 if (0.0f < scale) {
                     alpha = 1.0f - 0.005f * (y - slot->center.y);
                     if (0.0f < alpha) {
-                        fwd = ProbeForward(slot);
-                        lat = ProbeLateral(slot);
-                        DrawShadow(this, slot, scale, alpha, fwd, lat);
+                        fwd = slot->ProbeForward();
+                        lat = slot->ProbeLateral();
+                        DrawShadow(slot, scale, alpha, fwd, lat);
                     }
                 }
             }
@@ -220,7 +220,7 @@ static inline void ResetSlots(ItemObject *slot) {
 
 extern "C" void ItemObjectManager_Init() {
     ResetSlots(g_itemObjectManager.slots);
-    g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[0x89].archive, 1);
+    g_itemObjectManager.shadowObj = new clNormal3D(g_effectModelTable[FXMODEL_TIP_AURA_W].archive, 1);
     AnimStatePool_ZeroInit();
     g_itemObjectManager.frame = 0;
     ItemHitRegistry_Reset();
@@ -231,8 +231,8 @@ extern "C" void ItemObjectManager_Update() {
     g_itemObjectManager.TickActiveItems();
 }
 
-static inline void DestroySlots(ItemObject *first) {
-    ItemObject *slot = first;
+inline void ItemObject::DestroySlots() {
+    ItemObject *slot = this;
     int i;
 
     for (i = 0; i < ITEM_OBJECT_SLOTS; ++i, ++slot) {
@@ -241,7 +241,7 @@ static inline void DestroySlots(ItemObject *first) {
 }
 
 extern "C" void ItemObjectManager_Reset() {
-    DestroySlots(g_itemObjectManager.slots);
+    g_itemObjectManager.slots->DestroySlots();
     if (g_itemObjectManager.shadowObj != 0) {
         delete g_itemObjectManager.shadowObj;
     }

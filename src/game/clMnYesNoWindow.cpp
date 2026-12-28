@@ -42,8 +42,8 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) { return dyna
 
 /* Not called, but it names clMnCdAllowDraw's constructor: without it the
  * unit's string pool loses three entries. */
-static inline void SpawnSpark(clMnTaskManager *l, int id, int layer, float x, float y, unsigned char toRight) {
-    l->Add(new clMnCdAllowDraw(id, layer, x, y, toRight), 0);
+inline void clMnTaskManager::SpawnSpark(int id, int layer, float x, float y, unsigned char toRight) {
+    Add(new clMnCdAllowDraw(id, layer, x, y, toRight), 0);
 }
 
 /*
@@ -53,61 +53,61 @@ static inline void SpawnSpark(clMnTaskManager *l, int id, int layer, float x, fl
 extern "C" {
 }
 
-static inline float ButtonX(const clMnYesNoInterface *button, float offset) {
-    return button->scaleX * offset + (button->x + button->slideX);
+inline float clMnYesNoInterface::ButtonX(float offset) const {
+    return scaleX * offset + (x + slideX);
 }
 
-static inline float ButtonY(const clMnYesNoInterface *button, float offset) {
-    return button->scaleY * offset + (button->y + button->slideY);
+inline float clMnYesNoInterface::ButtonY(float offset) const {
+    return scaleY * offset + (y + slideY);
 }
 
-static inline void PlaceButton(clMnYesNoInterface *button, ResCtrl &c, unsigned int col, float ox, float oy) {
+inline void clMnYesNoInterface::PlaceButton(ResCtrl &c, unsigned int col, float ox, float oy) {
     c.SetColor(col);
-    c.SetScaleXY(button->scaleX, button->scaleY);
-    float px = ButtonX(button, ox);
-    float py = ButtonY(button, oy);
+    c.SetScaleXY(scaleX, scaleY);
+    float px = ButtonX(ox);
+    float py = ButtonY(oy);
     c.Show(px, py, 1.0f);
 }
 
 #define PUT_BUTTON(c, res, col, ox, oy, lay) \
     c.Clear(); \
     c.resId = res; \
-    PlaceButton(this, c, col, ox, oy); \
+    PlaceButton(c, col, ox, oy); \
     c.DrawOnce(lay)
 
-static inline float SpriteX(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleX + (button->x + button->slideX);
+inline float clMnYesNoInterface::SpriteX(float offset) const {
+    return offset * scaleX + (x + slideX);
 }
 
-static inline float SpriteY(const clMnYesNoInterface *button, float offset) {
-    return offset * button->scaleY + (button->y + button->slideY);
+inline float clMnYesNoInterface::SpriteY(float offset) const {
+    return offset * scaleY + (y + slideY);
 }
 
-static inline void PlaceButtonSprite(clMnYesNoInterface *button, ResCtrl &c, unsigned int col, float ox, float oy) {
+inline void clMnYesNoInterface::PlaceButtonSprite(ResCtrl &c, unsigned int col, float ox, float oy) {
     c.SetColor(col);
-    c.SetScaleXY(button->scaleX, button->scaleY);
+    c.SetScaleXY(scaleX, scaleY);
     float py;
     float px;
-    px = SpriteX(button, ox);
-    py = SpriteY(button, oy);
+    px = SpriteX(ox);
+    py = SpriteY(oy);
     c.Show(px, py, 1.0f);
 }
 
-static inline void DrawButtonSprites(clMnSelNo *button) {
+inline void clMnSelNo::DrawButtonSprites() {
     ResCtrl c;
-    int lay = button->layer;
-    unsigned int col = button->Color();
-    float f = button->fade->Value();
+    int lay = layer;
+    unsigned int col = Color();
+    float f = fade->Value();
     c.Clear();
     c.resId = 0x72F;
-    PlaceButtonSprite(button, c, col, g_yesNoButtonSpriteX[0], g_yesNoButtonSpriteY[0]);
+    PlaceButtonSprite(c, col, g_yesNoButtonSpriteX[0], g_yesNoButtonSpriteY[0]);
     c.DrawOnce(lay);
     c.Clear();
     c.resId = 0x72E;
     c.SetColor(col);
-    c.SetScaleXY(button->scaleX, button->scaleY);
-    float px = ButtonX(button, g_yesNoButtonSpriteX[1] + f);
-    float py = SpriteY(button, g_yesNoButtonSpriteY[1]);
+    c.SetScaleXY(scaleX, scaleY);
+    float px = ButtonX(g_yesNoButtonSpriteX[1] + f);
+    float py = SpriteY(g_yesNoButtonSpriteY[1]);
     c.Show(px, py, 1.0f);
     c.DrawOnce(lay);
 }
@@ -118,29 +118,29 @@ static inline float TextRow(float row, float origin) { return row + origin; }
  * Left-hand selector button background and update (0x80205DCC..0x8020615C).
  */
 
-static inline float SlidingX(const clMnYesNoInterface *button, float offset, float slide) {
-    return button->scaleX * (offset + slide) + (button->x + button->slideX);
+inline float clMnYesNoInterface::SlidingX(float offset, float slide) const {
+    return scaleX * (offset + slide) + (x + slideX);
 }
 
-static inline void DrawBackground(clMnSelYes *button) {
+inline void clMnSelYes::DrawBackground() {
     ResCtrl c;
-    int lay = button->layer;
-    unsigned int col = button->Color();
-    float f = -button->fade->Value();
+    int lay = layer;
+    unsigned int col = Color();
+    float f = -fade->Value();
     c.Clear();
     c.resId = 0x72F;
     c.SetColor(col);
-    c.SetScaleXY(button->scaleX, button->scaleY);
-    float px = SpriteX(button, g_yesNoButtonSpriteX[0]);
-    float py = SpriteY(button, g_yesNoButtonSpriteY[0]);
+    c.SetScaleXY(scaleX, scaleY);
+    float px = SpriteX(g_yesNoButtonSpriteX[0]);
+    float py = SpriteY(g_yesNoButtonSpriteY[0]);
     c.Show(px, py, 1.0f);
     c.DrawOnce(lay);
     c.Clear();
     c.resId = 0x72E;
     c.SetColor(col);
-    c.SetScaleXY(button->scaleX, button->scaleY);
-    float px2 = SlidingX(button, g_yesNoButtonSpriteX[1], f);
-    float py2 = SpriteY(button, g_yesNoButtonSpriteY[1]);
+    c.SetScaleXY(scaleX, scaleY);
+    float px2 = SlidingX(g_yesNoButtonSpriteX[1], f);
+    float py2 = SpriteY(g_yesNoButtonSpriteY[1]);
     c.Show(px2, py2, 1.0f);
     c.DrawOnce(lay);
 }
@@ -156,17 +156,17 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 
 }
 
-static inline void CloseButton(clMnYesNoInterface *b) {
-    if (b && b->state <= 1) {
-        if (b->selected) {
-            b->appear->Set(1.0f, 0.8f, 5);
-            b->offX->Set(0.0f, 0.0f, 0xA);
-            b->offY->Set(0.0f, 0.0f, 0xA);
-            b->alphaF->Set(0xFF, 0xFF, 0xA);
+inline void clMnYesNoInterface::CloseButton() {
+    if (this && state <= 1) {
+        if (selected) {
+            appear->Set(1.0f, 0.8f, 5);
+            offX->Set(0.0f, 0.0f, 0xA);
+            offY->Set(0.0f, 0.0f, 0xA);
+            alphaF->Set(0xFF, 0xFF, 0xA);
         } else {
-            b->appear->Set(1.0f, 0.0f, 0xA);
+            appear->Set(1.0f, 0.0f, 0xA);
         }
-        b->state = 2;
+        state = 2;
     }
 }
 
@@ -259,8 +259,8 @@ int YesNo_Close(void) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         clMnSelYes *l = CastYesNoButtonL(task->list->Find(0));
         clMnSelNo *r = CastYesNoButtonR(task->list->Find(1));
-        CloseButton(l);
-        CloseButton(r);
+        l->CloseButton();
+        r->CloseButton();
         task->list.get()->Kill(0xA);
         return 1;
     }
@@ -484,8 +484,8 @@ void clMnSelYes::DrawLabel() {
     c.resId = buttonRes;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
-    float px = ButtonX(this, kYesLabelOffsetX[2] + f);
-    float py = ButtonY(this, kYesLabelOffsetY[2] + oy);
+    float px = ButtonX(kYesLabelOffsetX[2] + f);
+    float py = ButtonY(kYesLabelOffsetY[2] + oy);
     c.Show(px, py, 1.0f);
     c.DrawOnce(lay);
 }
@@ -569,7 +569,7 @@ void clMnSelYes::DrawCredits() {
 }
 
 void clMnSelYes::Update() {
-    DrawBackground(this);
+    DrawBackground();
     DrawLabel();
     if (showText) {
         DrawCredits();
@@ -661,7 +661,7 @@ void clMnSelNo::DrawLabel() {
 }
 
 void clMnSelNo::Update() {
-    DrawButtonSprites(this);
+    DrawButtonSprites();
     DrawLabel();
     Animate();
 }
@@ -725,7 +725,7 @@ void clMnCdAllow::Update() {
         f = visible;
         py = y;
         px = x;
-        SpawnSpark(l, id, lay, px, py, f);
+        l->SpawnSpark(id, lay, px, py, f);
     }
     list->Update();
     timer->Step();

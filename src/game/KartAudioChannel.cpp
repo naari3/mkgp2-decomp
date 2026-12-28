@@ -470,15 +470,14 @@ void KartAudioChannel::PlaySE(unsigned int mask) {
 }
 
 /* Moves a looping SE with the kart, the player's own included. */
-static inline void KartAudio_FollowSource(KartAudioChannel *self, unsigned int se)
-{
-    if (self->source != 0) {
-        float *mtx = (float *)self->source;
+inline void KartAudioChannel::FollowSource(unsigned int se) {
+    if (source != 0) {
+        float *mtx = (float *)source;
         Vec pos = { 0.0f, 0.0f, 0.0f };
         pos.x = mtx[3];
         pos.y = mtx[7];
         pos.z = mtx[11];
-        SoundMgr_SetPos(CHANNEL_SE(self, se), &pos);
+        SoundMgr_SetPos(CHANNEL_SE(this, se), &pos);
     }
 }
 
@@ -583,7 +582,7 @@ void KartAudioChannel::Update()
             if (!SoundMgr_IsActive(CHANNEL_SE(this, 0x8A))) {
                 PlayTireSE(2);
             }
-            KartAudio_FollowSource(this, 0x8A);
+            FollowSource(0x8A);
         } else {
             StopTireSE(0);
         }

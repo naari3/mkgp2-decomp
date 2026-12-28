@@ -291,13 +291,12 @@ static inline void CardSM_GetPrintStatus(void)
 }
 
 /* The written card is good again: keeps its record in the backup. */
-static inline void CardSM_SaveWrittenPlayer(BackupData *backup, PlayerData *player)
-{
+inline void BackupData::SaveWrittenPlayer(PlayerData *player) {
     player->locTestCard = 0;
     player->update = 0;
     player->playsLeft = PLAYERDATA_CARD_PLAYS;
-    backup->card.captured = 1;
-    backup->card.player = *player;
+    card.captured = 1;
+    card.player = *player;
     card_backup();
 }
 
@@ -921,7 +920,7 @@ unsigned char card_rw_state_machine(void)
             BackupData *backup = &g_backupData;
             CardSM_CountPrint();
             if (g_cardSaveRewrite == 1) {
-                CardSM_SaveWrittenPlayer(backup, &g_playerData);
+                backup->SaveWrittenPlayer(&g_playerData);
             }
         }
 
@@ -995,7 +994,7 @@ unsigned char card_rw_state_machine_short(void)
             BackupData *backup = &g_backupData;
             CardSM_CountPrint();
             if (g_cardSaveRewrite == 1) {
-                CardSM_SaveWrittenPlayer(backup, &g_playerData);
+                backup->SaveWrittenPlayer(&g_playerData);
             }
         }
 

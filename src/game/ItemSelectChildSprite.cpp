@@ -103,8 +103,8 @@ ItemSelectChildSprite::~ItemSelectChildSprite() {
     delete fade;
 }
 
-static inline unsigned char HasOverlayFlag(ItemEffectBus *status) {
-    if ((status->mask & ITEMFX_ITEM_FUUIN) == 0) {
+inline unsigned char ItemEffectBus::HasOverlayFlag() {
+    if ((mask & ITEMFX_ITEM_FUUIN) == 0) {
         return 0;
     }
     return 1;
@@ -210,7 +210,7 @@ void ItemSelectChildSprite::Update(unsigned char active) {
     clCarObject *car = GetPlayerCarObject();
     if (car) {
         ItemEffectBus *status = car->GetDriver()->itemBus;
-        if (status && HasOverlayFlag(status) == 1) {
+        if (status && status->HasOverlayFlag() == 1) {
             enabled = 1;
         }
     }
@@ -274,8 +274,8 @@ static void Overlay_SetEnabled(ItemSelectChildOverlay *overlay, unsigned char en
     }
 }
 
-static inline void DrawEffect(ItemSelectChildSprite *self, unsigned char active) {
-    ItemSelectChildEffect *effect = self->effect;
+inline void ItemSelectChildSprite::DrawEffect(unsigned char active) {
+    ItemSelectChildEffect *effect = this->effect;
     float sx = effect->scale;
     float sy = effect->scale * effect->fade->Value();
     float shift = effect->scale * (1.0f - effect->fade->Value());
@@ -295,10 +295,10 @@ static inline void DrawEffect(ItemSelectChildSprite *self, unsigned char active)
     }
 }
 
-static inline void DrawOverlay(ItemSelectChildSprite *self, unsigned char active) {
+inline void ItemSelectChildSprite::DrawOverlay(unsigned char active) {
     ItemSelectChildOverlay *overlay;
     unsigned char pulse;
-    overlay = self->overlay;
+    overlay = this->overlay;
     float scale = overlay->scale * overlay->fade->Value();
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[0], scale, scale);
@@ -328,18 +328,18 @@ static inline void DrawOverlay(ItemSelectChildSprite *self, unsigned char active
 
 /* (y, x) and the copies through px/py keep the stores in the original
  * order; plain `item->x = x` does not match. */
-static inline void SetItemPos(ItemAliasSprite *item, float y, float x) {
+inline void ItemAliasSprite::SetItemPos(float y, float x) {
     float px;
     float py;
     px = x;
     py = y;
-    item->x = px;
-    item->y = py;
+    this->x = px;
+    this->y = py;
 }
 
-static inline void SetItemScale(ItemAliasSprite *item, float scale) {
-    item->scaleX = scale;
-    item->scaleY = scale;
+inline void ItemAliasSprite::SetItemScale(float scale) {
+    scaleX = scale;
+    scaleY = scale;
 }
 
 static inline void SetPartPos(ItemSelectChildEffect *part, float y, float x) {
@@ -369,9 +369,8 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     scale = this->scale;
     x = this->x;
     scale += fade->Value();
-    SetItemPos(item, y + (childOffsets[3] + childOrigins[variant][1]),
-               x + (childOffsets[2] + childOrigins[variant][0]));
-    SetItemScale(item, scale);
+    item->SetItemPos(y + (childOffsets[3] + childOrigins[variant][1]), x + (childOffsets[2] + childOrigins[variant][0]));
+    item->SetItemScale(scale);
     item->color = color;
     item->active = active;
     if (active) {
@@ -380,7 +379,7 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     SetPartPos(effect, y + (childOffsets[1] + childOrigins[variant][1]),
                x + (childOffsets[0] + childOrigins[variant][0]));
     effect->scale = scale;
-    DrawEffect(this, active);
+    DrawEffect(active);
     SpriteHandle_SetPos(handle, x + (childOffsets[0] + childOrigins[variant][0]),
                         y + (childOffsets[1] + childOrigins[variant][1]));
     SpriteHandle_SetScale(handle, scale, scale);
@@ -389,5 +388,5 @@ void ItemSelectChildSprite::ApplyLayout(unsigned char active) {
     SetPartPos(overlay, y + (childOffsets[1] + childOrigins[variant][1]),
                x + (childOffsets[0] + childOrigins[variant][0]));
     overlay->scale = scale;
-    DrawOverlay(this, active);
+    DrawOverlay(active);
 }

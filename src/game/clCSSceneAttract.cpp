@@ -1265,6 +1265,7 @@ public:
     TextManager *arr;
 
     clCSPartsSales(int noBgm); /* 0 on the attract loop's first pass: start the BGM */
+    void UpdateJoints();
 };
 
 #include "game/types/Sprite.h"
@@ -1458,12 +1459,12 @@ static inline void RaceDrawLogo(float alpha) {
 #include "game/JObjInline.h"
 
 /* clACamera has no setter for its frame; Tick(-1.0f) then shows it as is. */
-static inline void CamAnim_SetFrame(clACamera *c, float f) {
-    if (c->frame < 0.0f || f < 0.0f) {
+inline void clACamera::SetFrame(float f) {
+    if (frame < 0.0f || f < 0.0f) {
         return;
     }
-    c->restart = 1;
-    c->frame = f;
+    restart = 1;
+    frame = f;
 }
 
 #include "game/types/CourseEnvironment.h"
@@ -1539,20 +1540,20 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     }
 }
 
-static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
+inline void clCSPartsSales::UpdateJoints() {
     int i;
     for (i = 0; i < 6; i++) {
-        self->jobjs[i] = self->scene->ResolveJointByName(g_opDemoJointNames[i]);
-        if (self->jobjs[i] != 0) {
-            PSMTXCopy(HSD_JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
-            if (self->hidden[i]) {
-                self->effects[i]->ResumeTireEffect(0.0f);
-                self->hidden[i] = 0;
+        jobjs[i] = scene->ResolveJointByName(g_opDemoJointNames[i]);
+        if (jobjs[i] != 0) {
+            PSMTXCopy(HSD_JObjGetMtxPtr(jobjs[i]), mtx[i]);
+            if (hidden[i]) {
+                effects[i]->ResumeTireEffect(0.0f);
+                hidden[i] = 0;
             }
-        } else if (!self->hidden[i]) {
-            self->mtx[i][1][3] = -800.0f;
-            self->effects[i]->SuppressTireEffect();
-            self->hidden[i] = 1;
+        } else if (!hidden[i]) {
+            mtx[i][1][3] = -800.0f;
+            effects[i]->SuppressTireEffect();
+            hidden[i] = 1;
         }
     }
 }
@@ -1751,7 +1752,7 @@ inline void clCSPartsExplain::Update() {
     this->scene = this->cache->AcquireModel(this->phase);
 
     if (this->cam != 0) {
-        CamAnim_SetFrame(this->cam, this->phaseT);
+        this->cam->SetFrame(this->phaseT);
         this->cam->Tick(-1.0f);
     }
     if (this->scene != 0) {
@@ -2611,7 +2612,7 @@ inline void clCSPartsSales::Update() {
     this->lobjs = this->list->AcquireLights(g_salesCameraKeys[this->keyIdx].id);
     this->scene = this->list->AcquireModel(g_salesCameraKeys[this->keyIdx].id);
     if (this->cam != 0) {
-        CamAnim_SetFrame(this->cam, this->keyT);
+        this->cam->SetFrame(this->keyT);
         this->cam->Tick(-1.0f);
     }
     if (this->scene != 0) {
@@ -2619,7 +2620,7 @@ inline void clCSPartsSales::Update() {
         this->scene->Exec();
     }
     SetCourseScene3D(this->cam);
-    CourseScene_UpdateJoints(this);
+    UpdateJoints();
     for (n = 0; n < 6; n++) {
         this->drivers[n]->itemBus->SnapshotAndFullReset();
     }
@@ -3067,7 +3068,7 @@ void clCSPartsSales2::Update() {
     }
     if (g_salesPages[this->mode].id != -1) {
         if (this->objs[this->mode] != 0) {
-            CamAnim_SetFrame(this->objs[this->mode], (float)this->timer);
+            this->objs[this->mode]->SetFrame((float)this->timer);
             this->objs[this->mode]->Tick(-1.0f);
         }
         if (this->models[this->mode] != 0) {

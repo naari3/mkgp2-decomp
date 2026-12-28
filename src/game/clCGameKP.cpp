@@ -247,6 +247,8 @@ struct BlackShell {
     void Launch();
     void LaunchFromJoint();
     void UpdateAim(const float *target);
+    void AttachToJoint();
+    void UpdateRolling();
 };
 
 /* Draws the shell at its matrix and alpha, and its effect. */
@@ -368,45 +370,45 @@ float g_koopaFlameInnerAlpha = 1.0f;
 
 #include "game/JObjInline.h"
 
-static inline void CoinScene3D_SetAnimFrame(clACamera *scene, float frame) {
-    if (scene->frame < 0.0f || frame < 0.0f) {
+inline void clACamera::CoinScene3D_SetAnimFrame(float frame) {
+    if (this->frame < 0.0f || frame < 0.0f) {
         return;
     }
-    scene->restart = 1;
-    scene->frame = frame;
+    restart = 1;
+    this->frame = frame;
 }
 
-static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
-    if (scene->speed == -1.0f) {
+inline void clACamera::CoinScene3D_UpdateAnim() {
+    if (speed == -1.0f) {
         return;
     }
-    if (scene->restart) {
-        scene->restart = 0;
+    if (restart) {
+        restart = 0;
     } else {
-        scene->frame += scene->speed;
+        frame += speed;
     }
-    HSD_CObjReqAnim(scene->cobj, scene->frame);
-    HSD_CObjAnim(scene->cobj);
+    HSD_CObjReqAnim(cobj, frame);
+    HSD_CObjAnim(cobj);
 }
 
 #include "game/types/CoinInput.h"
 
 /* Holds the shell in the driver's hand: the joint's matrix turned a
  * quarter round Z, 2.5 along its Y axis. */
-static inline void Shell_AttachToJoint(BlackShell *self) {
+inline void BlackShell::AttachToJoint() {
     float(*jm)[4];
     float m[3][4];
 
-    if (self->joint != 0) {
-        jm = HSD_JObjGetMtxPtr(self->joint);
-        PSMTXCopy(jm, self->mtx);
+    if (joint != 0) {
+        jm = HSD_JObjGetMtxPtr(joint);
+        PSMTXCopy(jm, mtx);
         PSMTXRotRad(m, 'Z', -1.5707964f);
-        PSMTXConcat(self->mtx, m, self->mtx);
+        PSMTXConcat(mtx, m, mtx);
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
-        PSMTXConcat(self->mtx, m, self->mtx);
-        self->mtx[0][3] = 2.5f * self->mtx[0][1] + jm[0][3];
-        self->mtx[1][3] = 2.5f * self->mtx[1][1] + jm[1][3];
-        self->mtx[2][3] = 2.5f * self->mtx[2][1] + jm[2][3];
+        PSMTXConcat(mtx, m, mtx);
+        mtx[0][3] = 2.5f * mtx[0][1] + jm[0][3];
+        mtx[1][3] = 2.5f * mtx[1][1] + jm[1][3];
+        mtx[2][3] = 2.5f * mtx[2][1] + jm[2][3];
     }
 }
 
@@ -415,7 +417,7 @@ static inline void Shell_AttachToJoint(BlackShell *self) {
 
 /* Throws a coin of kind (0, 1 or 2: slower, flatter or higher with a
  * trail) from pos in direction angle, when card play is on. */
-static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec &pos, float angle) {
+inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
     int idx;
 
     if (!IsCardPlayAvailable()) {
@@ -428,36 +430,36 @@ static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec &pos,
     SoundMgr_PlaySE(0xAB);
     idx = 0;
     for (int i = 0; i < 6; i++) {
-        if (pm->shots[i].active == 0) {
+        if (shots[i].active == 0) {
             idx = i;
             break;
         }
     }
-    pm->shots[idx].active = 1;
-    pm->shots[idx].timer = 0;
-    pm->shots[idx].alpha = 0.0f;
-    pm->shots[idx].rot = 0.0f;
-    pm->shots[idx].pos.x = pos.x;
-    pm->shots[idx].pos.y = pos.y;
-    pm->shots[idx].pos.z = pos.z;
-    pm->shots[idx].vel.x = 3.0f * LUTTrig_SinDeg(angle);
-    pm->shots[idx].vel.y = 3.0f;
-    pm->shots[idx].vel.z = 3.0f * LUTTrig_CosDeg(angle);
+    shots[idx].active = 1;
+    shots[idx].timer = 0;
+    shots[idx].alpha = 0.0f;
+    shots[idx].rot = 0.0f;
+    shots[idx].pos.x = pos.x;
+    shots[idx].pos.y = pos.y;
+    shots[idx].pos.z = pos.z;
+    shots[idx].vel.x = 3.0f * LUTTrig_SinDeg(angle);
+    shots[idx].vel.y = 3.0f;
+    shots[idx].vel.z = 3.0f * LUTTrig_CosDeg(angle);
     switch (kind) {
     case 0:
-        pm->shots[idx].vel.x *= 0.9f;
-        pm->shots[idx].vel.z *= 0.9f;
+        shots[idx].vel.x *= 0.9f;
+        shots[idx].vel.z *= 0.9f;
         break;
     case 1:
-        pm->shots[idx].vel.x *= 1.45f;
-        pm->shots[idx].vel.z *= 1.45f;
-        pm->shots[idx].vel.y *= 0.73f;
+        shots[idx].vel.x *= 1.45f;
+        shots[idx].vel.z *= 1.45f;
+        shots[idx].vel.y *= 0.73f;
         break;
     case 2:
-        pm->shots[idx].vel.x *= 0.9f;
-        pm->shots[idx].vel.z *= 0.9f;
-        pm->shots[idx].vel.y *= 1.4f;
-        pm->trailCount = 10;
+        shots[idx].vel.x *= 0.9f;
+        shots[idx].vel.z *= 0.9f;
+        shots[idx].vel.y *= 1.4f;
+        trailCount = 10;
         break;
     }
 }
@@ -507,7 +509,7 @@ inline void BlackShell::Arm(const float *target) {
         this->state = BlackShell::SHELL_HELD;
         this->t = 0.0f;
         this->alpha = 0.0f;
-        Shell_AttachToJoint(this);
+        AttachToJoint();
     }
 }
 
@@ -615,29 +617,29 @@ inline float KoopaFireball::Rand48() {
 
 /* Rolls the thrown shell on, spinning; once it has reached the ground
  * area it fades when it leaves it or falls below -110. */
-static inline void Shell_UpdateRolling(BlackShell *self) {
+inline void BlackShell::UpdateRolling() {
     Vec pos;
     float m[3][4];
 
-    self->t += 1.0f;
-    Mtx_GetTranslation(&pos, self->mtx);
+    t += 1.0f;
+    Mtx_GetTranslation(&pos, mtx);
     PSMTXScale(m, 1.0f, 1.0f, 1.0f);
-    PSMTXConcat(self->mtx, m, self->mtx);
+    PSMTXConcat(mtx, m, mtx);
     PSMTXRotRad(m, 'Y', 0.5235988f);
-    PSMTXConcat(self->mtx, m, self->mtx);
-    pos.x = self->vel.x * self->speed + pos.x;
-    pos.y = self->vel.y * self->speed + pos.y;
-    pos.z = self->vel.z * self->speed + pos.z;
-    self->mtx[0][3] = pos.x;
-    self->mtx[1][3] = pos.y;
-    self->mtx[2][3] = pos.z;
-    if (!self->landed) {
-        if (self->ground->Contains(&pos) == 1) {
-            self->landed = 1;
+    PSMTXConcat(mtx, m, mtx);
+    pos.x = vel.x * speed + pos.x;
+    pos.y = vel.y * speed + pos.y;
+    pos.z = vel.z * speed + pos.z;
+    mtx[0][3] = pos.x;
+    mtx[1][3] = pos.y;
+    mtx[2][3] = pos.z;
+    if (!landed) {
+        if (ground->Contains(&pos) == 1) {
+            landed = 1;
         }
-    } else if (pos.y < -110.0f || !self->ground->Contains(&pos)) {
-        self->state = BlackShell::SHELL_FADING;
-        self->t = 0.0f;
+    } else if (pos.y < -110.0f || !ground->Contains(&pos)) {
+        state = BlackShell::SHELL_FADING;
+        t = 0.0f;
     }
 }
 
@@ -963,7 +965,7 @@ extern "C" inline void Shell_UpdateState(BlackShell *self) { /* 0x8012F45C size:
     }
     switch (self->state) {
     case BlackShell::SHELL_HELD:
-        Shell_AttachToJoint(self);
+        self->AttachToJoint();
         if (self->t < 60.0f) {
             self->t += 1.0f;
             self->alpha = Saturate<float>(self->t / 60.0f, 0.0f, 1.0f);
@@ -973,7 +975,7 @@ extern "C" inline void Shell_UpdateState(BlackShell *self) { /* 0x8012F45C size:
         self->mtx[1][3] -= 0.2f;
         break;
     case BlackShell::SHELL_ROLLING:
-        Shell_UpdateRolling(self);
+        self->UpdateRolling();
         break;
     case BlackShell::SHELL_FADING:
         if (self->t < 30.0f) {
@@ -988,7 +990,7 @@ extern "C" inline void Shell_UpdateState(BlackShell *self) { /* 0x8012F45C size:
     case BlackShell::SHELL_DROPPED:
         if (self->t < 30.0f) {
             self->t += 1.0f;
-            Shell_AttachToJoint(self);
+            self->AttachToJoint();
             self->alpha = -self->alpha * (self->t / 30.0f) + self->alpha;
         } else {
             self->state = BlackShell::SHELL_NONE;
@@ -1194,8 +1196,8 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     if (this->frame == 180.0f && g_characterId != CHARA_BOWSER) {
         SoundMgr_Play(0x13B);
     }
-    CoinScene3D_SetAnimFrame(this->scene, this->frame);
-    CoinScene3D_UpdateAnim(this->scene);
+    this->scene->CoinScene3D_SetAnimFrame(this->frame);
+    this->scene->CoinScene3D_UpdateAnim();
     this->body->SetAnimFrame(this->frame);
     this->body->Exec();
     this->hand->SetAnimFrame(this->frame);
@@ -1369,9 +1371,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
                         shell.particleKind = CoinHitIsNear(hit);
-                        CoinShot_Spawn(particles, shell.particleKind, shellPos, 30.0f);
-                        CoinShot_Spawn(particles, shell.particleKind, shellPos, 0.0f);
-                        CoinShot_Spawn(particles, shell.particleKind, shellPos, -30.0f);
+                        particles->Spawn(shell.particleKind, shellPos, 30.0f);
+                        particles->Spawn(shell.particleKind, shellPos, 0.0f);
+                        particles->Spawn(shell.particleKind, shellPos, -30.0f);
                     }
                 }
                 break;
@@ -1592,12 +1594,12 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
             defeatDemo->scene->GetInterest(&coinPos);
-            CoinShot_Spawn(particles, 2, coinPos, 10.0f);
-            CoinShot_Spawn(particles, 2, coinPos, 25.0f);
-            CoinShot_Spawn(particles, 2, coinPos, 50.0f);
-            CoinShot_Spawn(particles, 2, coinPos, -10.0f);
-            CoinShot_Spawn(particles, 2, coinPos, -25.0f);
-            CoinShot_Spawn(particles, 2, coinPos, -50.0f);
+            particles->Spawn(2, coinPos, 10.0f);
+            particles->Spawn(2, coinPos, 25.0f);
+            particles->Spawn(2, coinPos, 50.0f);
+            particles->Spawn(2, coinPos, -10.0f);
+            particles->Spawn(2, coinPos, -25.0f);
+            particles->Spawn(2, coinPos, -50.0f);
         }
         if (hud->ResultOverlayDone()) {
             return TransitionToResult();

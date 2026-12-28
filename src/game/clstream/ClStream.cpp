@@ -261,14 +261,14 @@ extern "C" unsigned char ClStream_FadeOut(unsigned int index, unsigned char spee
     return 1;
 }
 
-static inline void StopStream(ClStream *s) {
-    if (s->state != CLSTREAM_IDLE) {
-        if (s->state > 3) {
-            sndStreamMixParameter(s->handle, 0, s->pan, 0x40, 0);
-            sndStreamDeactivate(s->handle);
+inline void ClStream::Stop() {
+    if (state != CLSTREAM_IDLE) {
+        if (state > 3) {
+            sndStreamMixParameter(handle, 0, pan, 0x40, 0);
+            sndStreamDeactivate(handle);
         }
-        DVDClose(&s->file);
-        s->state = CLSTREAM_IDLE;
+        DVDClose(&file);
+        state = CLSTREAM_IDLE;
     }
 }
 
@@ -281,14 +281,14 @@ extern "C" unsigned char ClStream_Stop(unsigned int i) {
         return 0;
     }
     s = &g_ClStreams[i];
-    StopStream(s);
+    s->Stop();
     s = g_ClStreams[i].pair;
     if (s != 0) {
-        StopStream(s);
+        s->Stop();
     }
     s = g_ClStreams[i].pair2;
     if (s != 0) {
-        StopStream(s);
+        s->Stop();
     }
     return 1;
 }
@@ -380,21 +380,21 @@ void ClStream::FillChunk() {
 
 /* MusyX stream calls: musyx/musyx.h needs the MSL C headers (math.h,
  * stdint.h), which this unit builds without. */
-static inline unsigned char StreamVolume(ClStream *s) {
+inline unsigned char ClStream::GetVolume() {
     unsigned int volume;
     if (g_clStreamAttractMode) {
-        if (s->bus == 1) volume = ((unsigned int)g_clStreamBus1Volume * g_clStreamAttractVolume) >> 7;
+        if (bus == 1) volume = ((unsigned int)g_clStreamBus1Volume * g_clStreamAttractVolume) >> 7;
         else volume = ((unsigned int)g_clStreamBus0Volume * g_clStreamAttractVolume) >> 7;
     } else {
-        if (s->bus == 1) volume = ((unsigned int)g_clStreamBus1Volume * g_clStreamGameVolume) >> 7;
+        if (bus == 1) volume = ((unsigned int)g_clStreamBus1Volume * g_clStreamGameVolume) >> 7;
         else volume = ((unsigned int)g_clStreamBus0Volume * g_clStreamGameVolume) >> 7;
     }
-    return (s->volume * volume) >> 7;
+    return (this->volume * volume) >> 7;
 }
 
-static inline unsigned int StreamFrequency(ClStream *s) {
-    unsigned int frequency = s->info->frequency;
-    switch (s->rate) {
+inline unsigned int ClStream::GetFrequency() {
+    unsigned int frequency = info->frequency;
+    switch (rate) {
     case 1: frequency += (unsigned int)(0.05f * frequency); break;
     case 2: frequency += (unsigned int)(0.1f * frequency); break;
     case 3: frequency += (unsigned int)(0.15f * frequency); break;
@@ -455,8 +455,8 @@ extern "C" void ClStream_UpdateAll(void) {
                 }
                 break;
             case CLSTREAM_START:
-                sndStreamMixParameter(s->handle, StreamVolume(s), s->pan, 64, 0);
-                sndStreamFrq(s->handle, StreamFrequency(s));
+                sndStreamMixParameter(s->handle, s->GetVolume(), s->pan, 64, 0);
+                sndStreamFrq(s->handle, s->GetFrequency());
                 sndStreamADPCMParameter(s->handle, s->info->adpcm);
                 sndStreamARAMUpdate(s->handle, 0, 0x17760, 0, 0);
                 if (!sndStreamActivate(s->handle)) {
@@ -484,9 +484,9 @@ extern "C" void ClStream_UpdateAll(void) {
                         break;
                     }
                 }
-                if (s->flags & 1) sndStreamFrq(s->handle, StreamFrequency(s));
+                if (s->flags & 1) sndStreamFrq(s->handle, s->GetFrequency());
                 if ((s->flags & 2) || (s->flags & 4)) {
-                    sndStreamMixParameter(s->handle, StreamVolume(s), s->pan, 64, 0);
+                    sndStreamMixParameter(s->handle, s->GetVolume(), s->pan, 64, 0);
                     s->flags &= ~7;
                 }
                 break;

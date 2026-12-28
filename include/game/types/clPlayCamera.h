@@ -93,6 +93,7 @@ struct clPlayCamera {
     void BeginBoostScale();
     void RotateByYaw(float yaw);
     float FadedDistance(float lo, float hi);
+    void LerpRow(const float *target, float t, float scale, int row);
 };
 
 #endif /* GAME_TYPES_CLPLAYCAMERA_H */

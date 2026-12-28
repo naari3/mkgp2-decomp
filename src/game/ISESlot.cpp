@@ -119,16 +119,16 @@ int ISESlot::SetItemLaunch(char val) {
  * its direction by value (a word copy of vec below vec's own slot). */
 /* The launch step: aim the item along the kart's heading (reversed for
  * a backward throw, releaseMode 6). */
-static inline void AimItem(ISESlot *self) {
+inline void ISESlot::AimItem() {
     Vec vec;
-    ISE_ScaleColumnDirectionByMagnitude(GetRaceContextPtr()->GetIfAlive(self->kartIdx), self->target, &vec,
+    ISE_ScaleColumnDirectionByMagnitude(GetRaceContextPtr()->GetIfAlive(kartIdx), target, &vec,
                                         8.0f);
-    if (self->releaseMode == 6) {
+    if (releaseMode == 6) {
         vec.x *= -1.0f;
         vec.y *= -1.0f;
         vec.z *= -1.0f;
     }
-    ItemObject_SetDirection(self->item, vec);
+    ItemObject_SetDirection(item, vec);
 }
 
 /*
@@ -153,7 +153,7 @@ int ISESlot::FrameUpdate() {
                 this->item = ItemObject_SpawnWithAlias(ITEM_HONOO_NO_MOTO_HIT, 0xFF);
                 ItemObject_SetOwner(this->item, this->kartIdx, this->owner);
             } else {
-                AimItem(this);
+                AimItem();
                 ItemObject_SetLaunch(this->item, 1);
                 this->item = 0;
                 this->active = 0;
@@ -254,6 +254,6 @@ extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
 void ISESlot::Launch() {
     this->timer = 0.0f;
     if (this->typeId != ITEM_HONOO_NO_MOTO) {
-        AimItem(this);
+        AimItem();
     }
 }

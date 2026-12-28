@@ -26,6 +26,7 @@ struct CollisionObject;
 struct ItemObject;
 struct ItemObject;
 
+struct ItemEffectBus;
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
     int kartSlot;                         /* 0x10 */
@@ -143,6 +144,11 @@ public:
     void ToggleFirstPersonView();
     void SetIsPlayer(unsigned char on);
     float GetMaxSpeedWithBonus();
+    float TickTopSpeed();
+    float TickEngineVolume();
+    void StartItemHit(ItemEffectBus *bus);
+    void ApplyWaitingItem(ItemEffectBus *bus, int result);
+    float CalcMaxSpeedWithBonus();
 };
 
 #endif /* GAME_TYPES_CLCAROBJECT_H */

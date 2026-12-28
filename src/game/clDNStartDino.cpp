@@ -113,6 +113,7 @@ struct Hinoko {
     void Spawn();
     void Update();
     void MoveEmber(Ember *e);
+    void DrawHinoko();
 };
 
 #include "game/types/clMapEffectParts.h"
@@ -1188,7 +1189,7 @@ extern const float kFireShowArea[4] = {0.0f, -5400.0f, 1200.0f, -3500.0f};
 
 Vec g_emberScale = {30.0f * kEmberScaleBase[0], 80.0f * kEmberScaleBase[1], 0.0f};
 
-static inline void SetEmberPosition(Ember *ember, const Vec *position, float velocityZ) {
+inline void Ember::SetPosition(const Vec *position, float velocityZ) {
     float half;
     float vx, vy, vz;
     float sx, sy, sz;
@@ -1196,7 +1197,7 @@ static inline void SetEmberPosition(Ember *ember, const Vec *position, float vel
     sx = g_emberScale.x;
     sy = g_emberScale.y;
     sz = g_emberScale.z;
-    ember->vel.z = velocityZ;
+    vel.z = velocityZ;
     /* fakematch (register allocation): the cast changes nothing in the value,
      * but the product then gets a register of its own (the scale's) instead
      * of the velocity's. natural: `vx *= sx;`, 12 lines off, or the product
@@ -1214,31 +1215,31 @@ static inline void SetEmberPosition(Ember *ember, const Vec *position, float vel
      * hand (`*dst++ = ...`, `vx = *src++;`, both, with `*=`): 12 lines.
      * 12-28: 900 forms with loops over the three components (unrolled by
      * the compiler; scale in an array or read in place): 23 at best. */
-    vx = ember->vel.x;
+    vx = vel.x;
     vx = (float)(vx * sx);
-    ember->pos.x = half * vx + position->x;
-    vy = ember->vel.y;
+    pos.x = half * vx + position->x;
+    vy = vel.y;
     vy = (float)(vy * sy);
-    ember->pos.y = half * vy + position->y;
-    vz = ember->vel.z;
+    pos.y = half * vy + position->y;
+    vz = vel.z;
     vz = (float)(vz * sz);
-    ember->pos.z = half * vz + position->z;
+    pos.z = half * vz + position->z;
 }
 
-static inline void DrawHinoko(Hinoko *h) {
+inline void Hinoko::DrawHinoko() {
     int c;
     int i;
-    if (h->model && h->joints[0] && h->joints[1] && h->joints[2] && Cull_SphereVisible(h->pos, lbl_806DB540)) {
+    if (model && joints[0] && joints[1] && joints[2] && Cull_SphereVisible(pos, lbl_806DB540)) {
         for (c = 0; c < 3; c++) {
             Mtx em;
-            GXChannel ch(h->joints[c], HSD_JObjGetDObj(h->joints[c]), 0x40000000, 1);
+            GXChannel ch(joints[c], HSD_JObjGetDObj(joints[c]), 0x40000000, 1);
             for (i = 0; i < 20; i++) {
-                if (h->embers[i].active && h->embers[i].color == c) {
-                    PSMTXScale(em, h->embers[i].scale, h->embers[i].scale, h->embers[i].scale);
-                    em[0][3] = h->embers[i].pos.x;
-                    em[1][3] = h->embers[i].pos.y;
-                    em[2][3] = h->embers[i].pos.z;
-                    h->model->SetColorAlphaOnly(h->embers[i].alpha, 0);
+                if (embers[i].active && embers[i].color == c) {
+                    PSMTXScale(em, embers[i].scale, embers[i].scale, embers[i].scale);
+                    em[0][3] = embers[i].pos.x;
+                    em[1][3] = embers[i].pos.y;
+                    em[2][3] = embers[i].pos.z;
+                    model->SetColorAlphaOnly(embers[i].alpha, 0);
                     ch.PushTransform(em);
                 }
             }
@@ -1522,7 +1523,7 @@ void clDNStartDino::Draw() {
             }
         }
     }
-    DrawHinoko(hinoko);
+    hinoko->DrawHinoko();
 }
 
 void Hinoko::Update() {
@@ -1553,7 +1554,7 @@ void Hinoko::Spawn() {
                 float sample = Rand();
                 float velocityZ = lbl_806DB50C;
                 velocityZ = velocityZ * (sample - lbl_806DB508) + dir[i].z;
-                SetEmberPosition(&embers[k], &pos[i], velocityZ);
+                embers[k].SetPosition(&pos[i], velocityZ);
                 embers[k].color = lbl_806DB528 * Rand();
                 embers[k].speed = lbl_806DB52C;
                 embers[k].scale = lbl_806DB530;

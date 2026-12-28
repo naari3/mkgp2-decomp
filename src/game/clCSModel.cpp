@@ -59,6 +59,7 @@ struct ListBase {
     iterator insert(iterator pos, clCSModel *const &value);
     void clear() { erase(begin(), end()); }
     void push_back(clCSModel *const &value) { insert(end(), value); }
+    void EraseFrom(ListNodeBase *e);
 };
 
 struct ListMid : ListBase {
@@ -98,6 +99,7 @@ struct PreviewLists {
             lists[i].clear();
         }
     }
+    void RenderAll();
 };
 
 extern "C" { PreviewLists *g_previewLists; }
@@ -108,13 +110,13 @@ static inline void RenderRange(CIter first, const ListBase::iterator &last) {
     }
 }
 
-static inline void EraseFrom(ListBase &l, ListNodeBase *e) {
-    l.erase(ListBase::iterator(e->next), ListBase::iterator(e));
+inline void ListBase::EraseFrom(ListNodeBase *e) {
+    erase(ListBase::iterator(e->next), ListBase::iterator(e));
 }
 
-static inline void RenderAll(PreviewLists *p) {
+inline void PreviewLists::RenderAll() {
     for (int i = 0; i < 8; i++) {
-        PreviewList &l = p->lists[i];
+        PreviewList &l = lists[i];
         if (!l.empty()) {
             RenderRange(l.begin(), l.end());
             l.clear();
@@ -155,7 +157,7 @@ extern "C" void PreviewModel_Queue(clCSModel *m, int layer) {
 }
 
 extern "C" void PreviewModel_RenderAll() {
-    if (g_previewLists) RenderAll(g_previewLists);
+    if (g_previewLists) g_previewLists->RenderAll();
 }
 
 extern "C" void PreviewModel_RenderLayer(int layer) {
@@ -165,7 +167,7 @@ extern "C" void PreviewModel_RenderLayer(int layer) {
             ListNodeBase *e = &l.end_;
             CIter b = ListBase::iterator(e->next);
             RenderRange(b, ListBase::iterator(e));
-            EraseFrom(l, e);
+            l.EraseFrom(e);
         }
     }
 }
@@ -174,6 +176,8 @@ extern "C" void PreviewModel_RenderLayer(int layer) {
 
 extern "C++" PreviewList::~PreviewList() {}
 
+/* A menu model from file, drawn with the shared orthographic camera and
+ * preview light (both taken here, given back in the destructor). */
 extern "C++" clCSModel::clCSModel(const char *file, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
@@ -349,7 +353,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     PreviewLight_Acquire();
     SetViewOffset(0.0f, 0.0f);
     chara = ch;
-    anim_state = 0;
+    anim_state = CSKART_ANIM_IDLE;
     frame = 0.0f;
     end_frame = 60.0f;
     kart = 0;
@@ -455,6 +459,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     return;
 }
 
+/* Frees the kart, tyres, driver, bones, animations and ponytail, and gives
+ * back the camera and light. */
 clCSKartModel::~clCSKartModel() {
     int i;
     {
@@ -483,8 +489,10 @@ clCSKartModel::~clCSKartModel() {
     }
 }
 
+/* The character's win animation, Peach with the open hand, the others with
+ * the fist. */
 void clCSKartModel::PlayWinAnim() {
-    this->anim_state = 2;
+    this->anim_state = CSKART_ANIM_WIN;
     this->frame = 0.0f;
     this->end_frame = GetCharacterDataEntry(this->chara)->winAnimEnd;
     if (this->chara == CHARA_PEACH) {
@@ -499,7 +507,7 @@ void clCSKartModel::PlayWinAnim() {
 }
 
 void clCSKartModel::PlayPlacedAnim() {
-    this->anim_state = 3;
+    this->anim_state = CSKART_ANIM_PLACED;
     this->frame = 0.0f;
     this->end_frame = GetCharacterDataEntry(this->chara)->placedAnimEnd;
     HSD_JObjClearFlags(this->handGooJoint, JOBJ_HIDDEN);
@@ -507,13 +515,15 @@ void clCSKartModel::PlayPlacedAnim() {
     HSD_JObjSetFlags(this->handFinJoint, JOBJ_HIDDEN);
 }
 
+/* Poses the driver from the current animation's frame (looping at its
+ * end) and runs the ponytail. */
 void clCSKartModel::Animate() {
     clNormal3D *anim;
     float frame;
     if (this->driver) {
-        if (this->anim_state == 2) {
+        if (this->anim_state == CSKART_ANIM_WIN) {
             anim = this->anims[2];
-        } else if (this->anim_state == 3) {
+        } else if (this->anim_state == CSKART_ANIM_PLACED) {
             anim = this->anims[3];
         } else {
             anim = this->anims[1];
@@ -533,6 +543,8 @@ void clCSKartModel::Animate() {
     }
 }
 
+/* Draws kart, tyres, driver and ponytail through the orthographic camera,
+ * shifted by the view offset, with the preview light. */
 void clCSKartModel::Draw() {
     if (kart == 0 || driver == 0) {
         return;

@@ -102,6 +102,9 @@ struct ItemWorkCommon {
     /* 0x0F0 */ signed char aliased;  /* hits as another kind */
     /* 0x0F1 */ unsigned char pad_0F1[0x3];
     /* 0x0F4 */ int aliasKind;  /* that kind, 0 or 0xFF = from the alias table */
+    void StopRollSE();
+    void DropChildren();
+    void StopBarrelRollSE();
 };
 
 #endif /* GAME_TYPES_ITEMWORKCOMMON_H */

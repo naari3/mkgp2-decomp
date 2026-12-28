@@ -16,6 +16,7 @@ typedef struct FinalLapBanner {
     int UpdateAndDriveAnim();
     int RenderIfActive();
     void TriggerBannerAnim();
+    void AdvanceTimer();
 } FinalLapBanner;
 
 #endif /* GAME_TYPES_FINALLAPBANNER_H */

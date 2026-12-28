@@ -126,10 +126,9 @@ static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owne
  * was compiled ahead of them.
  * The angle to turn the velocity by: straight at the target when nothing is
  * in the way, else along the first wall the three probes meet, else 0. */
-static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, float currentYaw, int scanEnabled)
-{
-    if (item->common.homing != 0) {
-        float targetYaw = ItemHoming_GetTargetYaw(origin, item->common.homing);
+inline float ItemObject::HomingSteerAngle(const Vec *origin, float currentYaw, int scanEnabled) {
+    if (common.homing != 0) {
+        float targetYaw = ItemHoming_GetTargetYaw(origin, common.homing);
         Vec directProbe;
         Vec directHit;
         Vec directNormal;
@@ -141,9 +140,9 @@ static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, f
             return BuildOrientationFromYaw(targetYaw - currentYaw);
         }
     } else if (scanEnabled != 0) {
-        item->common.homing = ItemHoming_FindTarget(*origin, item->common.driver, currentYaw);
+        common.homing = ItemHoming_FindTarget(*origin, common.driver, currentYaw);
     }
-    if (item->common.homing != 0) {
+    if (common.homing != 0) {
         int index;
         for (index = 0; index < 3; index++) {
             Vec avoidProbe;
@@ -172,15 +171,14 @@ static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, f
     return 0.0f;
 }
 
-static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
-{
+inline KartDriver *ItemObject::GetContactKart() {
     ItemWorkCommon *w;
     int slot;
 
-    if (self == 0) {
+    if (this == 0) {
         return 0;
     }
-    w = &self->common;
+    w = &common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -192,16 +190,15 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
 }
 
 /* ---- ItemCollision_Check ---- */
-static inline int ItemCollision_IsContactActive(ItemObject *self)
-{
+inline int ItemObject::IsContactActive() {
     ItemWorkCommon *w;
     int slot;
     float r;
 
-    if (self == 0) {
+    if (this == 0) {
         return 0;
     }
-    w = &self->common;
+    w = &common;
     if (w->contactState == 0) {
         return 0;
     }
@@ -209,7 +206,7 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     if (slot == -1) {
         return 0;
     }
-    r = 0.05f * (self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius);
+    r = 0.05f * (scale * g_itemDescriptorTable[sprite.modelIndex].radius);
     if (r < 1.0f) {
         r = 1.0f;
     }
@@ -223,9 +220,8 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
     return 0;
 }
 
-static inline int ItemCollision_Classify(KartDriver *kart)
-{
-    ItemEffectBus *st = kart->itemBus;
+inline int KartDriver::Classify() {
+    ItemEffectBus *st = itemBus;
 
     if (ItemEffectBus_HasFlag(st, ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
@@ -245,28 +241,25 @@ static inline int ItemCollision_Classify(KartDriver *kart)
     return ITEMCOLL_HIT;
 }
 
-static inline int ItemCollision_GetTeam(KartDriver *kart)
-{
-    return kart->slot;
+inline int KartDriver::GetTeam() {
+    return slot;
 }
 
-static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
-{
-    ItemWorkCommon *w = &self->common;
+inline void ItemObject::LogDefeat(int team) {
+    ItemWorkCommon *w = &common;
     struct clRankLog *log = teSingleton<clRankLog>::GetInstance();
 
     if (log != 0 && team >= 0 && team <= 3) {
         int t = w->driver->slot;
-        log->OnItemHitKart(t, ItemClass_GetCategory(self->kind));
+        log->OnItemHitKart(t, ItemClass_GetCategory(kind));
     }
 }
 
-static inline int ItemCollision_IsRacer(KartDriver *kart)
-{
-    if (kart == 0) {
+inline int KartDriver::IsRacer() {
+    if (this == 0) {
         return 0;
     }
-    switch (kart->slot) {
+    switch (slot) {
     case 0:
         return 1;
     case 1:
@@ -295,14 +288,14 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     }
     w = &self->common;
     DrawEffect_TickTimer(&w->hitCooldown);
-    if (!ItemCollision_IsContactActive(self)) {
+    if (!self->IsContactActive()) {
         return ITEMCOLL_NONE;
     }
-    kart = ItemHit_GetContactKart(self);
+    kart = self->GetContactKart();
     if (kart == 0) {
         return ITEMCOLL_NO_HIT;
     }
-    result = ItemCollision_Classify(kart);
+    result = kart->Classify();
     st = kart->itemBus;
     if (self != 0 && kart != 0) {
         switch (result) {
@@ -318,19 +311,19 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         case ITEMCOLL_HIT:
             if (w->active == 0 || w->hitCooldown != 0) {
                 if (w->driver != 0) {
-                    team = ItemCollision_GetTeam(w->driver);
+                    team = w->driver->GetTeam();
                     if (team != kart->slot) {
                         w->driver->Cheer(kart->raceSlot);
                     }
                     w->driver->hitReaction->PlayHitSE(kart, self->kind);
-                    ItemCollision_LogDefeat(self, team);
+                    self->LogDefeat(team);
                 }
             }
             break;
         }
     }
     if (kart->goalReached != 0) {
-        if (ItemCollision_IsRacer(kart)) {
+        if (kart->IsRacer()) {
             return ITEMCOLL_BLOCKED;
         }
     }
@@ -413,12 +406,11 @@ int KartDriver::GetItemCollision()
     return ITEMCOLL_HIT;
 }
 
-static inline int Kart_EffectsEnabled(KartDriver *kart)
-{
-    if (kart == 0) {
+inline int KartDriver::EffectsEnabled() {
+    if (this == 0) {
         return 0;
     }
-    if (kart->effectsEnabled != 0) {
+    if (effectsEnabled != 0) {
         return 1;
     }
     return 0;
@@ -429,7 +421,7 @@ static inline unsigned char Kart_InFirstPersonView(KartDriver *kart)
     if (kart == 0) {
         return 0;
     }
-    if (Kart_EffectsEnabled(kart)) {
+    if (kart->EffectsEnabled()) {
         if (g_firstPersonView) {
             return 1;
         }
@@ -469,7 +461,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     if (kart != 0) {
         target = kart;
     } else if (w->contactSlot != -1) {
-        target = ItemHit_GetContactKart(self);
+        target = self->GetContactKart();
     }
     if (target == 0) {
         return;
@@ -814,7 +806,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
         e->sprite.SetSpeed(1.3000001f);
         e->sprite.animated = 0;
         e->common.u14.f = 0.0f;
-        e->state = 1;
+        e->state = ITEM_STATE_ACTIVE;
     }
     return e;
 }
@@ -982,7 +974,7 @@ float distance, float heightAdjustment)
 }
 
 /* ==== Item_AdvanceTrackedHomingState (0x800db864) ==== */
-static inline float ItemTrackedHoming_GetGain(ItemObject *item) { return item->common.gain; }
+inline float ItemObject::GetGain() { return common.gain; }
 
 int Item_AdvanceTrackedHomingState(ItemObject *item, Vec *velocity,
 float step)
@@ -1000,9 +992,9 @@ float step)
     }
     Vec3_Copy(&position, &item->position);
     targetY = 50.0f * item->scale;
-    lowProduct = ItemTrackedHoming_GetGain(item) * (10.0f * item->scale);
+    lowProduct = item->GetGain() * (10.0f * item->scale);
     lowSpeed = lowProduct;
-    highSpeed = ItemTrackedHoming_GetGain(item) * (40.0f * item->scale);
+    highSpeed = item->GetGain() * (40.0f * item->scale);
     if (FAbs_FloatAsDouble(targetY - velocity->y) < step) {
         velocity->y = targetY;
     } else if (velocity->y < targetY) {
@@ -1062,13 +1054,12 @@ void KartDriver::GrantItemIfBounded(int id, unsigned char force) {
 
 /* ==== ground explosion (0x800db3c0) ==== */
 /* Set the item off along `yaw`, following the slope of the ground ahead. */
-static inline void Item_SetVelocityAlongGround(ItemObject *self, const Vec *origin, float yaw)
-{
+inline void ItemObject::SetVelocityAlongGround(const Vec *origin, float yaw) {
     Vec probe;
     float firstHeight, secondHeight;
 
-    Vec3_Set(&self->velocity, 0.0f, 0.0f, 10.0f);
-    Vec2_RotateY(&self->velocity, &self->velocity, yaw);
+    Vec3_Set(&velocity, 0.0f, 0.0f, 10.0f);
+    Vec2_RotateY(&velocity, &velocity, yaw);
     if (ItemObject_GetGroundTypeAt(*origin, &firstHeight, 0) != 0) {
         Vec3_Set(&probe, 0.0f, 0.0f, 20.0f);
         Vec2_RotateY(&probe, &probe, yaw);
@@ -1076,14 +1067,14 @@ static inline void Item_SetVelocityAlongGround(ItemObject *self, const Vec *orig
         if (ItemObject_GetGroundTypeAt(probe, &secondHeight, 0) != 0) {
             firstHeight = origin->y - firstHeight;
             probe.y = secondHeight + firstHeight;
-            Vec3_Subtract_DestFirst(&self->velocity, &probe, origin);
-            Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&self->velocity)), &self->velocity, &self->velocity);
+            Vec3_Subtract_DestFirst(&velocity, &probe, origin);
+            Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&velocity)), &velocity, &velocity);
         }
     }
-    firstHeight = Vec3_ToYaw(&self->velocity);
-    Vec2_RotateY(&self->velocity, &self->velocity, -firstHeight);
-    Vec2_RotateX(&self->velocity, &self->velocity, -0.26179934f);
-    Vec2_RotateY(&self->velocity, &self->velocity, firstHeight);
+    firstHeight = Vec3_ToYaw(&velocity);
+    Vec2_RotateY(&velocity, &velocity, -firstHeight);
+    Vec2_RotateX(&velocity, &velocity, -0.26179934f);
+    Vec2_RotateY(&velocity, &velocity, firstHeight);
 }
 
 void Item_SpawnGroundExplosionAndFX(ItemObject* self)
@@ -1096,7 +1087,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
         self->rotation.y = Vec3_ToYaw(&self->common.dir);
         yaw = self->rotation.y;
         Vec origin = self->position;
-        Item_SetVelocityAlongGround(self, &origin, yaw);
+        self->SetVelocityAlongGround(&origin, yaw);
         for (i = 0; i < 6; ++i) {
             effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (effect != 0) {
@@ -1125,11 +1116,11 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
 /* ==== ItemObject_KnockOffStuckOnTarget (0x800db2b0) ==== */
 /* Another jigen bakudan or kin (ITEM_JIGEN_BAKUDAN_SMALL..ITEM_HANDLE_KIN,
  * ITEM_MEMAI_KIN) already stuck on `target`. */
-static inline ItemObject *Item_FindStuckOnTarget(ItemObject *self, KartDriver *target) {
+inline ItemObject *ItemObject::FindStuckOnTarget(KartDriver *target) {
     int i;
     for (i = 0; i < 0x100; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
-        if (item->inUse && item->released == 0 && item != self) {
+        if (item->inUse && item->released == 0 && item != this) {
             unsigned char kind = item->kind;
             if ((unsigned char)(kind - ITEM_JIGEN_BAKUDAN_SMALL) <= ITEM_HANDLE_KIN - ITEM_JIGEN_BAKUDAN_SMALL || kind == ITEM_MEMAI_KIN) {
                 ItemWorkCommon *homing = &item->common;
@@ -1146,16 +1137,15 @@ static inline ItemObject *Item_FindStuckOnTarget(ItemObject *self, KartDriver *t
 /* When `self` sticks to `target`, the one stuck there before it is sent
  * off (JigenBakudanItem). */
 void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
-    ItemObject *item = Item_FindStuckOnTarget(self, target);
+    ItemObject *item = self->FindStuckOnTarget(target);
     if (item != 0) {
         item->common.launch = 1;
     }
 }
 
-static inline unsigned char HitEffect_IsUnhittable(const ItemEffectBus *effects)
-{
+inline unsigned char ItemEffectBus::IsUnhittable() const {
     unsigned char result;
-    if ((effects->mask & ITEMFX_UNHITTABLE) == 0) {
+    if ((mask & ITEMFX_UNHITTABLE) == 0) {
         result = 0;
     } else {
         result = 1;
@@ -1166,7 +1156,7 @@ static inline unsigned char HitEffect_IsUnhittable(const ItemEffectBus *effects)
 static inline int HitDriver_Classify(const KartDriver *kart)
 {
     const ItemEffectBus *effects = kart->itemBus;
-    if (HitEffect_IsUnhittable(effects)) {
+    if (effects->IsUnhittable()) {
         return 2;
     }
     if ((effects->mask & ITEMFX_ITEM_HIT) != 0) {
@@ -1270,12 +1260,11 @@ void ItemObject_DecrementCategoryBudget(ItemObject *item) {
     }
 }
 
-/* ==== Item_FadeIn and the hand joint transform (0x800dabbc) ==== */
-static inline void Item_FadeIn(ItemObject *item, float rate)
-{
+/* ==== FadeIn and the hand joint transform (0x800dabbc) ==== */
+inline void ItemObject::FadeIn(float rate) {
     float maximum = 1.0f;
-    item->sprite.alpha += rate;
-    if (maximum < item->sprite.alpha) item->sprite.alpha = maximum;
+    sprite.alpha += rate;
+    if (maximum < sprite.alpha) sprite.alpha = maximum;
 }
 
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
@@ -1289,7 +1278,7 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
         switch (mode) {
         case 0: break;
         case 1:
-            Item_FadeIn(item, 0.1f);
+            item->FadeIn(0.1f);
             break;
         }
         factor = Item_HeldScaleForChara(item->common.driver->chara);
@@ -1447,16 +1436,15 @@ float yaw, float length, float bend)
     Vec2_RotateY(velocity, velocity, heightA);
 }
 
-static inline void ClampLaunchPosition(ItemObject *self, struct KartDriver *kart, Vec position,
-float matrix[4][4], float inverse[4][4])
-{
+inline void ItemObject::ClampLaunchPosition(struct KartDriver *kart, Vec position,
+float matrix[4][4], float inverse[4][4]) {
     Vec localPosition;
     Vec3_Copy(&localPosition, &position);
     Mtx_TransposeToMtx44(matrix, kart->GetKartRootMtx());
     Mtx44_Inverse_GaussJordan(inverse, matrix);
     Mtx44_TransformVec3(&localPosition, inverse, localPosition);
     localPosition.x = 0.0f;
-    Mtx44_TransformVec3(&self->position, matrix, localPosition);
+    Mtx44_TransformVec3(&this->position, matrix, localPosition);
 }
 
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
@@ -1482,7 +1470,7 @@ void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const
         }
         {
             struct KartDriver *kart = self->common.driver;
-            ClampLaunchPosition(self, kart, self->position, matrix, inverse);
+            self->ClampLaunchPosition(kart, self->position, matrix, inverse);
         }
     }
 }
@@ -1531,7 +1519,7 @@ void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled)
         currentYaw = Vec3_ToYaw(&item->velocity);
     }
     Vec origin = item->position;
-    adjustment = Item_HomingSteerAngle(item, &origin, currentYaw, scanEnabled);
+    adjustment = item->HomingSteerAngle(&origin, currentYaw, scanEnabled);
     if (adjustment) {
         Vec2_RotateY(&item->velocity, &item->velocity, adjustment);
         if (yaw != 0) {
@@ -1905,6 +1893,7 @@ void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
     Vec3_Add_DestFirst(out, &kartPos, &d);
 }
 
+/* Empties the registry of items lying on the course. */
 void ItemHitRegistry_Reset(void) {
     int i;
 
@@ -1919,6 +1908,10 @@ void ItemHitRegistry_Reset(void) {
     g_registeredKannsyakuDamaCount = 0;
 }
 
+/* Marks entries whose item is gone (and drops them), and marks the oldest
+ * ones while more than 3 are counted, so that their items go (RemoveEntry
+ * then answers 1). Three tacks or Rally-X shots, or five firecrackers,
+ * count as one. */
 void ItemHitRegistry_PruneStale(void) {
     int i;
 
@@ -1962,35 +1955,37 @@ void ItemHitRegistry_PruneStale(void) {
     }
 }
 
-/* The item kinds that register hits (the registry below looks a kind
- * up here), 0x8032DE00. */
+/* The item kinds that are counted on the course (the registry below looks
+ * a kind up here), 0x8032DE00. What params mean is not known. */
 const ItemKindDef g_itemHitKinds[24] = {
-    { 45, 1, 1, 2, 3, 1 },
-    { 50, 1, 1, 2, 3, -1 },
-    { 51, 1, 1, 2, 3, -1 },
-    { 52, 1, 1, 2, 3, -1 },
-    { 53, 1, 1, 2, 3, -1 },
-    { 54, 1, 1, 2, 3, -1 },
-    { 59, 1, 1, 3, -1, -1 },
-    { 101, 1, 1, -1, -1, -1 },
-    { 102, 1, 1, -1, -1, -1 },
-    { 103, 1, 1, -1, -1, -1 },
-    { 67, 1, 1, 2, 2, -1 },
-    { 68, 1, 1, 2, 2, -1 },
-    { 70, 3, 1, 1, 3, -1 },
-    { 74, 1, 1, 2, 4, -1 },
-    { 76, 1, 1, 2, 2, -1 },
-    { 86, 1, 1, 3, 2, -1 },
-    { 98, 3, 1, 1, -1, -1 },
-    { 105, 5, 1, 1, 2, -1 },
-    { 119, 1, 1, 2, 2, -1 },
-    { 138, 1, 1, 1, 2, -1 },
-    { 144, 1, 1, 1, 2, -1 },
-    { 150, 1, 1, 1, 2, -1 },
-    { 151, 1, 1, 1, 2, -1 },
-    { 43, 1, -1, -1, -1, -1 },
+    { ITEM_HARISENBON, 1, 1, 2, 3, 1 },
+    { ITEM_BANANA, 1, 1, 2, 3, -1 },
+    { ITEM_GOLD_BANANA, 1, 1, 2, 3, -1 },
+    { ITEM_JUMBO_BANANA, 1, 1, 2, 3, -1 },
+    { ITEM_BANANA_HOU_2_HIT, 1, 1, 2, 3, -1 },
+    { ITEM_DOKU_BANANA_HOU_2_HIT, 1, 1, 2, 3, -1 },
+    { ITEM_DOSSUN, 1, 1, 3, -1, -1 },
+    { ITEM_ENRAKU_HIT, 1, 1, -1, -1, -1 },
+    { ITEM_KINOKO_NO_KONA_HIT, 1, 1, -1, -1, -1 },
+    { ITEM_ONARA_HIT, 1, 1, -1, -1, -1 },
+    { ITEM_BLOCK_L, 1, 1, 2, 2, -1 },
+    { ITEM_BLOCK_M, 1, 1, 2, 2, -1 },
+    { ITEM_GABYOU, 3, 1, 1, 3, -1 },
+    { ITEM_NEBANEBA_OIL, 1, 1, 2, 4, -1 },
+    { ITEM_BOM_HEI, 1, 1, 2, 2, -1 },
+    { ITEM_PAKKUN_FLOWER, 1, 1, 3, 2, -1 },
+    { ITEM_RARRY_X_HIT, 3, 1, 1, -1, -1 },
+    { ITEM_KANNSYAKU_DAMA, 5, 1, 1, 2, -1 },
+    { ITEM_NAZO_NO_TAMAGO, 1, 1, 2, 2, -1 },
+    { ITEM_NISE_MARIO_COIN, 1, 1, 1, 2, -1 },
+    { ITEM_BAGUBAGUTI, 1, 1, 1, 2, -1 },
+    { ITEM_NEZUMI_BAKUDAN, 1, 1, 1, 2, -1 },
+    { ITEM_BIKURI_HAKO, 1, 1, 1, 2, -1 },
+    { ITEM_TERESA, 1, -1, -1, -1, -1 },
 };
 
+/* Enters an item of a kind in g_itemHitKinds (1; 0 for other kinds or a
+ * full registry) and counts it. */
 extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
     int i;
     int found;
@@ -2038,6 +2033,9 @@ extern "C" int ItemHitRegistry_AddEntry(ItemObject *item) {
     return 0;
 }
 
+/* 1 when the item has to go: it was marked (its entry is then removed) or
+ * is not entered at all; 0 while it may stay. Gives the count in
+ * outTotal. */
 extern "C" unsigned char ItemHitRegistry_RemoveEntry(ItemObject *item, int unused, int *outTotal) {
     int i;
     int j;

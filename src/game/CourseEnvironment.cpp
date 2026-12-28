@@ -457,6 +457,9 @@ CourseEnvironment::CourseEnvironment() {
     if (g_cupId >= 0) Load(g_cupId);
 }
 
+/* Frees the renderers, effects, object managers, models, collision and
+ * archive, the course's lights, the plane hits, warp dashes and shadow areas,
+ * and the zone models. */
 CourseEnvironment::~CourseEnvironment() {
     Occluder_FreeAll();
     for (int i = 0; i < COURSE_MODELS; ++i) {
@@ -529,6 +532,7 @@ CourseEnvironment::~CourseEnvironment() {
     ProcessSystemTick(0);
 }
 
+/* Every pointer and joint 0, before Load. */
 void CourseEnvironment::ZeroInit() {
     this->objects = 0;
     this->secondaryModel = 0;
@@ -619,6 +623,10 @@ inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCoun
     }
 }
 
+/* Loads the current course (g_cupId; 0 for a bad course): its model and
+ * collision archive with the scene lights, the course objects (in versus,
+ * except on the PAC-MAN and Rainbow courses, the shared versus set) and
+ * zone objects, and finds the course's named joints. */
 int CourseEnvironment::Load(int course) {
     const char **names;
     if (course < 0 || course >= CUP_COUNT) {
@@ -922,6 +930,10 @@ static inline int InsideLastEdge(float ax, float az, float bx, float bz, float x
     return (bx - ax) * (z - az) - (bz - az) * (x - ax) <= 0.0f;
 }
 
+/* One frame: takes the camera, animates the models and course objects,
+ * updates visibility, effects and the subsystem, and counts for each zone
+ * slot the zones the camera is in that use it (for this lap); slots in use
+ * run their models, joint-only slots are shown or hidden. */
 void CourseEnvironment::UpdateAndCullZones() {
     int i;
     PSMTXCopy(GetCourseScene3D()->GetViewMatrix_Cached(), this->view);
@@ -1010,6 +1022,9 @@ void CourseEnvironment::RenderObjects_Timed() {
     RenderObjects();
 }
 
+/* Draws the course model (split around the subsystem's pass 1 where it has
+ * the two joints for it, one joint again without fog), the course objects
+ * by depth range, the zone slots in use and the effects. */
 void CourseEnvironment::RenderObjects() {
     int i;
     for (i = 0; i < COURSE_MODELS; ++i) {

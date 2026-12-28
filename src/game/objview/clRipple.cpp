@@ -129,6 +129,8 @@ struct MorphNode {
             next = item;
         }
     }
+    void Blend(int side, float blend);
+    void Sides(float angles[2]);
 };
 
 struct RippleJointPair {
@@ -169,16 +171,16 @@ static inline void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend
                                             GXDATA_F32(&from[component]));
     }
 }
-static inline void MorphBlend(MorphNode *n, int side, float blend) {
+inline void MorphNode::Blend(int side, float blend) {
     int i;
-    for (i = 0; i < n->count; i++) {
-        Vec *a = &n->input[0][n->indices[0][i]];
-        Vec *b = &n->input[1][n->indices[1][i]];
-        Vec *dst = &n->output[side][i];
+    for (i = 0; i < count; i++) {
+        Vec *a = &input[0][indices[0][i]];
+        Vec *b = &input[1][indices[1][i]];
+        Vec *dst = &output[side][i];
         BlendVector(dst, b, a, blend);
     }
 }
-static inline void MorphSides(MorphNode *n, float angles[2]) {
+inline void MorphNode::Sides(float angles[2]) {
     int side;
     for (side = 0; side < 2; side++) {
         float blend, alpha;
@@ -193,11 +195,11 @@ static inline void MorphSides(MorphNode *n, float angles[2]) {
         }
         blend = Clamp(blend);
         alpha = Clamp(alpha);
-        material = n->obj[side] ? n->obj[side]->mobj : 0;
+        material = obj[side] ? obj[side]->mobj : 0;
         if (material) {
             MObj_SetAdjustColorAlpha((HSD_MObj *)material, 255.0f * alpha);
         }
-        MorphBlend(n, side, blend);
+        Blend(side, blend);
     }
 }
 
@@ -287,7 +289,7 @@ clRipple::~clRipple() {
 /* Turns the phase 2/3 degree a frame (a 540-frame cycle). The two halves
  * of each pair run half a turn apart: each blends its mesh between the two
  * copies by the sine of its angle and fades in while the sine rises, then
- * stays near the second copy and fades out while it falls (MorphSides). */
+ * stays near the second copy and fades out while it falls (Sides). */
 void clRipple::Update() {
     MorphNode *n;
     if (model) {
@@ -304,7 +306,7 @@ void clRipple::Update() {
                 if (angles[1] >= 360.0f) {
                     angles[1] -= 360.0f;
                 }
-                MorphSides(n, angles);
+                n->Sides(angles);
                 DCFlushRange(n->output[0], n->count * 12);
                 DCFlushRange(n->output[1], n->count * 12);
             }

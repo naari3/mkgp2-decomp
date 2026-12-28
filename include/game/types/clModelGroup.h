@@ -15,6 +15,8 @@ struct clModelGroup {
     clModelGroup(ModelEntry *entry);
     ~clModelGroup();
     void Append(clModelGroup *node);
+    void UpdateGroup();
+    void DrawGroup(int mask);
 };
 
 #endif /* GAME_TYPES_CLMODELGROUP_H */

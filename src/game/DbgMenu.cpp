@@ -287,6 +287,8 @@ public:
         scene = 0;
         obj = 0;
     }
+    int TurnYawPitch();
+    int Zoom(int changed);
 };
 
 inline void PaletteSet::NextColor() {
@@ -532,28 +534,28 @@ static inline void DbgScene_Setup2D() {
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
 }
 
-static inline void Particle_Reset(Particle *e, AnimEntry *anim) {
-    e->x = 0.0f;
-    e->y = 0.0f;
-    e->id = -1;
-    e->type = 0;
-    e->done = 0;
-    e->anim.Reset(anim);
+inline void Particle::ResetParticle(AnimEntry *anim) {
+    x = 0.0f;
+    y = 0.0f;
+    id = -1;
+    type = 0;
+    done = 0;
+    this->anim.Reset(anim);
 }
 
 /* Takes a free g_dbgParticles entry playing anim; returns its handle
  * (index + 1) or 0. */
-static inline int Particle_Spawn(AnimEntry *anim) {
+inline int AnimEntry::Spawn() {
     Particle *e;
     int i;
 
-    if (anim == 0) {
+    if (this == 0) {
         return 0;
     }
     for (i = 0; i < 500; i++) {
         if (!g_dbgParticleUsed[i]) {
             e = &g_dbgParticles[i];
-            Particle_Reset(e, anim);
+            e->ResetParticle(this);
             e->handle = 0;
             g_dbgParticleUsed[i] = 1;
             return i + 1;
@@ -592,7 +594,7 @@ static inline void Particle_UpdatePool() {
             }
             if (*state == 2 && e->done) {
                 SpriteHandle_Destroy(e->handle);
-                Particle_Reset(e, 0);
+                e->ResetParticle(0);
                 e->handle = 0;
                 *state = 0;
             }
@@ -603,7 +605,7 @@ static inline void Particle_UpdatePool() {
 static inline void ResetParticlePool() {
     int i;
     for (i = 0; i < 500; i++) {
-        Particle_Reset(&g_dbgParticles[i], 0);
+        g_dbgParticles[i].ResetParticle(0);
         g_dbgParticles[i].handle = 0;
         g_dbgParticleUsed[i] = 0;
     }
@@ -630,26 +632,26 @@ static inline void OrbitOffset(Vec *v, clHidaka_test02 *self, float d) {
 
 /* Turns the Map Viewer camera by the held yaw and pitch amounts (degrees
  * per frame); returns whether it moved. */
-static inline int TurnYawPitch(clHidaka_test02 *self) {
+inline int clHidaka_test02::TurnYawPitch() {
     int changed = 0;
 
-    if (0.1f < self->yawP || 0.1f < self->yawN) {
-        self->yaw = BuildOrientationFromYaw(0.017453289f * self->yawP + self->yaw);
-        self->yaw = BuildOrientationFromYaw(self->yaw - 0.017453289f * self->yawN);
+    if (0.1f < yawP || 0.1f < yawN) {
+        yaw = BuildOrientationFromYaw(0.017453289f * yawP + yaw);
+        yaw = BuildOrientationFromYaw(yaw - 0.017453289f * yawN);
         changed = 1;
     }
-    if (0.1f < self->pitchP || 0.1f < self->pitchN) {
-        self->pitch = BuildOrientationFromYaw(0.017453289f * self->pitchP + self->pitch);
-        self->pitch = BuildOrientationFromYaw(self->pitch - 0.017453289f * self->pitchN);
+    if (0.1f < pitchP || 0.1f < pitchN) {
+        pitch = BuildOrientationFromYaw(0.017453289f * pitchP + pitch);
+        pitch = BuildOrientationFromYaw(pitch - 0.017453289f * pitchN);
         changed = 1;
     }
     return changed;
 }
 
-static inline int Zoom(clHidaka_test02 *self, int changed) {
-    if (0.1f < self->zoomP || 0.1f < self->zoomN) {
-        self->dist = 3.0f * self->zoomP + self->dist;
-        self->dist = self->dist - 3.0f * self->zoomN;
+inline int clHidaka_test02::Zoom(int changed) {
+    if (0.1f < zoomP || 0.1f < zoomN) {
+        dist = 3.0f * zoomP + dist;
+        dist = dist - 3.0f * zoomN;
         changed = 1;
     }
     return changed;
@@ -726,7 +728,7 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
 }
 
 Particle::Particle() : anim(0) {
-    Particle_Reset(this, 0);
+    ResetParticle(0);
     handle = 0;
 }
 
@@ -1128,7 +1130,7 @@ void clHidaka_test02::UpdateCamera() {
     }
     switch (this->mode) {
     case MODE_MOVE_ALL: {
-        int changed = TurnYawPitch(this);
+        int changed = TurnYawPitch();
         if (0.1f < this->zoomP || 0.1f < this->zoomN) {
             Vec v;
             OrbitOffset(&v, this, 3.0f * this->zoomP);
@@ -1148,7 +1150,7 @@ void clHidaka_test02::UpdateCamera() {
         break;
     }
     case MODE_MOVE_TARGET: {
-        int changed = Zoom(this, TurnYawPitch(this));
+        int changed = Zoom(TurnYawPitch());
         if (changed) {
             Vec v;
             OrbitOffset(&v, this, this->dist);
@@ -1159,7 +1161,7 @@ void clHidaka_test02::UpdateCamera() {
     }
     case MODE_MOVE_START:
     case MODE_MOVE_END: {
-        int changed = Zoom(this, TurnYawPitch(this));
+        int changed = Zoom(TurnYawPitch());
         if (changed) {
             Vec v;
             OrbitOffset(&v, this, this->dist);
@@ -1375,7 +1377,7 @@ unsigned char clHidaka_test04::Update() {
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
-    h = Particle_Spawn(g_dbgParticleResTree);
+    h = g_dbgParticleResTree->Spawn();
     Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), Rand_RangeFloat(0.0f, 480.0f));
     Particle_SetState(h, 2);
     Particle_UpdatePool();

@@ -34,14 +34,14 @@ static inline int SpawnArea(const float *xLimits, const float *zLimits, float x,
     return ix + iz * 3;
 }
 
-static inline void StartPart(FlashPart *p, FlashPoint *pt) {
+inline void FlashPart::StartPart(FlashPoint *pt) {
     pt->used = 1;
-    p->owner = pt;
-    p->active = 1;
-    p->life = 8;
-    p->scale = g_dnFlashScales[rand() % 3];
-    p->dscale = 3.0f;
-    p->alpha = 1.0f;
+    owner = pt;
+    active = 1;
+    life = 8;
+    scale = g_dnFlashScales[rand() % 3];
+    dscale = 3.0f;
+    alpha = 1.0f;
 }
 
 /* Deferred code generation: the definitions below are in reverse address
@@ -75,7 +75,7 @@ void FlashPart::Init() {
     owner = 0;
 }
 
-void FlashPart::Start(FlashPoint *pt) { StartPart(this, pt); }
+void FlashPart::Start(FlashPoint *pt) { StartPart(pt); }
 
 void FlashPart::Tick() {
     if (!active) {
@@ -229,7 +229,7 @@ void clDNFlash::Spawn() {
     }
     for (int i = 0; i < 2; i++) {
         if (free[i]) {
-            StartPart(free[i], pt);
+            free[i]->StartPart(pt);
             free[i] = 0;
             return;
         }

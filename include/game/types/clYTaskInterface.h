@@ -56,6 +56,9 @@ struct clCTaskInterface : clYTaskInterface {
 struct clMnTaskInterface : clYTaskInterface {
     clMnTaskInterface(int id);
     virtual ~clMnTaskInterface();
+    void SetTaskTimer(int timer);
+    void ClosePedalTask();
+    void CloseHandleTask();
 };
 
 #endif /* GAME_TYPES_CLYTASKINTERFACE_H */

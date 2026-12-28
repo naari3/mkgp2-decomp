@@ -13,6 +13,8 @@ extern "C++" {
 }
 struct RankingPlacement {
     float x, y, z, start, field10, field14, rx, ry;
+    float RankingPlacementY() const;
+    float RankingPlacementZ() const;
 };
 #include "game/types/FadeTrack.h"
 

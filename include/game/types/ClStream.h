@@ -47,6 +47,9 @@ struct ClStream {
     /* 0x070 */ unsigned int fill;
     /* 0x074 */ unsigned char pad_074[0x4];
     void FillChunk();
+    void Stop();
+    unsigned char GetVolume();
+    unsigned int GetFrequency();
 };
 
 #endif /* GAME_TYPES_CLSTREAM_H */

@@ -60,6 +60,7 @@ typedef struct MagnetRingWork {
     /* 0x1C */ float mtx[16];      /* the item's matrix (4x4) */
 } MagnetRingWork;
 
+struct DustCurve;
 struct DrawEffect {
     /* 0x000 */ signed char active;
     /* 0x001 */ unsigned char pad_001[0x3];
@@ -94,6 +95,16 @@ struct DrawEffect {
     void SetPendingTireStrength(float value);
     void SetVariant(unsigned char variant);
     void Free();
+    void ReleaseSprayChildren(DrawEffectWork *group);
+    int AnimDone();
+    void ResetShadow();
+    int Expired(float decay);
+    int GetDoneFlag();
+    void BuildMatrix(float m[4][4]);
+    void UpdateEnds();
+    void Link(DrawEffect *prev);
+    void UpdateChild(DrawEffectWork *group, Vec *delta, int i, const DustCurve *curve, const Vec *globalPosition);
+    void PlaceAtNozzle(ItemObject *self);
 };
 
 /* The first two values of DrawEffect::state (and step): the first case of an

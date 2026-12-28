@@ -129,7 +129,7 @@ struct clMnBackTask : clMnTaskInterface {
     virtual void Draw();
 };
 
-static inline void SetModelAlpha(clNormal3D *m, float a) { m->SetColorRGBA(0, 1.0f, 1.0f, 1.0f, a); }
+inline void clNormal3D::SetModelAlpha(float a) { SetColorRGBA(0, 1.0f, 1.0f, 1.0f, a); }
 
 clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCounter) {
     const char *name = kSelectBgFiles[0];
@@ -168,7 +168,7 @@ void clMnBackTask::Update() {
     }
     {
         clNormal3D *m = model1.get();
-        SetModelAlpha(m, fade->Value());
+        m->SetModelAlpha(fade->Value());
     }
     model0->Exec();
     model1->Exec();

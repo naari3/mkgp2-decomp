@@ -36,15 +36,13 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-/* The boss garaga (ITEM_BOSS_GARAGA, it_s_05_boss_gyaraga.dat). Held until
- * used, then thrown (speed 5) and flying for 300 frames
+/* Held until used, then thrown (speed 5) and flying for 300 frames
  * (Item_BossGaraga_HeldThrown). A kart it hits is captured
  * (Item_BossGaraga_CaptureKart): the boss flies to 25 units above it with
  * its tractor beam (Effect_BossGaraga_Update) and holds it while the kart
  * spins and carries ITEMFX_BOSS_GARAGA, then lets go and fades; an item
  * striking the kart knocks it off. A blocking kart, an item, a wall, a fall
- * or the end of its time make it fade; a kart that holds it off sends it
- * back; pushed, it circles the pusher. */
+ * or the end of its time make it fade; pushed, it circles the pusher. */
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
 static const Vec sHeldOffset = { 0.0f, 2.0f, 0.0f };
@@ -56,6 +54,7 @@ void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* The boss's states, by the reaction its flight ends in. */
 void Item_Tick_BossGaraga(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
@@ -103,6 +102,8 @@ void Item_Tick_BossGaraga(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* In the hand until thrown or dropped, then flies at its target, bouncing
+ * off walls (sound 0xCB), and turns into the reaction its collision gives. */
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
 
@@ -210,6 +211,9 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Blocked, hit by an item, against a wall, off the course or out of time:
+ * fades after 10 frames (at once on a time-out), riding along with the kart
+ * that blocked it, tumbling (forwards on a fall, backwards otherwise). */
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Vec kpos;
     Vec root;
@@ -283,6 +287,9 @@ static inline unsigned char Kart_IsSpinning(KartDriver *kart) {
     return result;
 }
 
+/* On the kart it hit: rises above it, beams it up and holds it while it
+ * spins under ITEMFX_BOSS_GARAGA; lets go and fades when that ends or an
+ * item strikes the kart (ITEMFX_ITEM_STRUCK). */
 void Item_BossGaraga_CaptureKart(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
     Vec t;

@@ -332,7 +332,7 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("itemSelect", heap);
     g_carObjects[0]->itemSelect = g_itemSelects[0];
     KartRender_SetItemSelect(g_carObjects[0]->GetDriver(), g_itemSelects[0]);
-    if (g_itemChoiceMode == 1) {
+    if (g_itemChoiceMode == ITEMCHOICE_THREE) {
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
@@ -399,7 +399,7 @@ clGameSingle::clGameSingle() {
     ProcessSystemTick("OK effect_LoadData(EF_KART);");
     PreloadEffectResources(10);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
-    for (i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
+    for (i = 0; i < (g_itemChoiceMode == ITEMCHOICE_THREE ? 3 : 5); i++) {
         unsigned char item = g_itemSelects[0]->GetSlotItemId(i);
         if (item != 0) {
             PreloadItemResources(item);

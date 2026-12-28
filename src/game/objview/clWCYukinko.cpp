@@ -26,6 +26,7 @@ struct YukinkoEntry {
 struct YukinkoParticle {
     float scale, growth, alpha;
     Vec velocity, pos, xAxis, yAxis, zAxis;
+    void UpdateParticle();
 };
 struct YukinkoPlacement { Vec pos; float yaw; };
 #include "game/types/clWCYukinko.h"
@@ -180,17 +181,17 @@ static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->velocity.y = 2.0f * NextVelocity(o) - 1.0f;
     p->velocity.z = 10.0f;
 }
-static inline void UpdateParticle(YukinkoParticle *p) {
-    if (-1.0f != p->alpha) {
-        p->pos.x += p->xAxis.x * p->velocity.x + p->yAxis.x * p->velocity.y + p->zAxis.x * p->velocity.z;
-        p->pos.y += p->xAxis.y * p->velocity.x + p->yAxis.y * p->velocity.y + p->zAxis.y * p->velocity.z;
-        p->pos.z += p->xAxis.z * p->velocity.x + p->yAxis.z * p->velocity.y + p->zAxis.z * p->velocity.z;
-        p->scale += p->growth;
-        p->velocity.z -= 0.2f;
-        if (p->velocity.z < 5.0f) {
-            p->alpha = 0.2f * p->velocity.z;
-            if (p->velocity.z < 0.0f) {
-                p->alpha = -1.0f;
+inline void YukinkoParticle::UpdateParticle() {
+    if (-1.0f != alpha) {
+        pos.x += xAxis.x * velocity.x + yAxis.x * velocity.y + zAxis.x * velocity.z;
+        pos.y += xAxis.y * velocity.x + yAxis.y * velocity.y + zAxis.y * velocity.z;
+        pos.z += xAxis.z * velocity.x + yAxis.z * velocity.y + zAxis.z * velocity.z;
+        scale += growth;
+        velocity.z -= 0.2f;
+        if (velocity.z < 5.0f) {
+            alpha = 0.2f * velocity.z;
+            if (velocity.z < 0.0f) {
+                alpha = -1.0f;
             }
         }
     }
@@ -237,7 +238,7 @@ void clWCYukinko::Update() {
         }
         SoundMgr_SetPos(0x2D, &nearest);
         for (i = 0; i < YUKINKO_PARTICLES; i++) {
-            UpdateParticle(&particles[i]);
+            particles[i].UpdateParticle();
         }
     }
 }

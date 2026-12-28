@@ -48,17 +48,17 @@ extern unsigned int g_kartVisualSecondaryCount;
 class clDrawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
 
-static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask) {
-    ItemEffectMask f = st->mask;
-    f |= st->snapshot;
+inline unsigned char ItemEffectBus::StateHasFlag(ItemEffectMask mask) {
+    ItemEffectMask f = this->mask;
+    f |= snapshot;
     if ((f & mask) == 0) {
         return 0;
     }
     return 1;
 }
 
-static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask mask) {
-    if ((st->mask & mask) == 0) {
+inline unsigned char ItemEffectBus::HasOwnFlag(ItemEffectMask mask) {
+    if ((this->mask & mask) == 0) {
         return 0;
     }
     return 1;
@@ -68,54 +68,54 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
 
 /* The pointers are const themselves, like C++ references: with plain float *
  * parameters the three stores are dropped after inlining. */
-static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, float *const y, float *const z) {
-    *x = bus->position[0];
-    *y = bus->position[1];
-    *z = bus->position[2];
+inline void ItemEffectBus::GetPosition(float *const x, float *const y, float *const z) const {
+    *x = position[0];
+    *y = position[1];
+    *z = position[2];
 }
 
-static inline void TE_SetVisualState(KartVisual *e, int r, int restart) {
+inline void KartVisual::SetVisualState(int r, int restart) {
     if (r == 0) {
         return;
     }
     if ((unsigned char)restart == 1) {
-        e->visualStateFrames = 0;
+        visualStateFrames = 0;
     }
-    e->visualState = r;
-    if (e->visualState == 6) {
-        e->drawSpecialEffect = 1;
+    visualState = r;
+    if (visualState == 6) {
+        drawSpecialEffect = 1;
     }
 }
 
-static inline void TE_SetVisualState2(KartVisual *e, int r, int restart) {
+inline void KartVisual::SetVisualState2(int r, int restart) {
     if (r == 0) {
         return;
     }
     if ((unsigned char)restart == 1) {
-        e->secondaryVisualStateFrames = 0;
+        secondaryVisualStateFrames = 0;
     }
-    e->secondaryVisualState = r;
+    secondaryVisualState = r;
 }
 
 /* KartVisual::SetPrimaryItemVisual's steps, as inlined at the end of
  * KartVisual::ClearItemVisual (the self-call there passes no eq). */
-static inline void TE_ReapplyCompact(KartVisual *e, int item, int restart) {
-    int prev = e->primaryItem;
+inline void KartVisual::ReapplyCompact(int item, int restart) {
+    int prev = primaryItem;
     unsigned char same = item == prev;
     int r;
     int r2;
 
     if (prev != -1) {
-        e->ClearItemVisual(prev);
+        ClearItemVisual(prev);
     }
-    e->primaryItem = item;
+    primaryItem = item;
     r = 0;
     r2 = 0;
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
-            e->scaleMode = 2;
-            e->targetScale.Set(1.5f, 1.5f, 1.5f);
+            scaleMode = 2;
+            targetScale.Set(1.5f, 1.5f, 1.5f);
         }
         break;
     case ITEM_NURUNURU_KINOKO:
@@ -155,10 +155,10 @@ static inline void TE_ReapplyCompact(KartVisual *e, int item, int restart) {
         break;
     }
     if (r != 0) {
-        TE_SetVisualState(e, r, restart);
+        SetVisualState(r, restart);
     }
     if (r2 != 0) {
-        TE_SetVisualState2(e, r2, restart);
+        SetVisualState2(r2, restart);
     }
 }
 
@@ -228,10 +228,10 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
         break;
     }
     if (r != 0) {
-        TE_SetVisualState(this, r, restart);
+        SetVisualState(r, restart);
     }
     if (r2 != 0) {
-        TE_SetVisualState2(this, r2, restart);
+        SetVisualState2(r2, restart);
     }
 }
 
@@ -327,7 +327,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
         }
     }
     if (r != 0) {
-        TE_SetVisualState(this, r, restart);
+        SetVisualState(r, restart);
     } else if (!same) {
         this->itemCooldown = 0x1E;
     }
@@ -448,7 +448,7 @@ void KartVisual::ClearItemVisual(int item) {
     }
     prev = this->primaryItem;
     if (prev != -1) {
-        TE_ReapplyCompact(this, prev, 1);
+        ReapplyCompact(prev, 1);
     } else if (this->secondaryItem != -1) {
         SetSecondaryItemVisual(this->secondaryItem, 1);
     }
@@ -485,14 +485,14 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     pose *= *out;
     out->Set(pose);
 
-    if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
+    if (st->HasOwnFlag(0x10) == 1 || st->HasOwnFlag(0x8) == 1) {
         float k = this->wheelScale;
-        if (TE_StateHasFlagLo(this->driver->itemBus, 0x10) == 1) {
+        if (this->driver->itemBus->HasOwnFlag(0x10) == 1) {
             k *= 1.0f + (1.0f - fabsf(sinf(this->spinAngle)));
         }
         out->m[3][1] += this->wheelHeight * (k - 1.0f);
     }
-    TE_GetPosition(st, &x, &y, &z);
+    st->GetPosition(&x, &y, &z);
     out->m[3][0] += x;
     out->m[3][1] += y;
     out->m[3][2] += z;
@@ -634,7 +634,7 @@ void KartVisual::Tick(int display) {
     if (this->shadowAreaFrames > 0) {
         this->shadowAreaFrames--;
     }
-    if (TE_StateHasFlag(st, ITEMFX_KIN_STUCK) == 1) {
+    if (st->StateHasFlag(ITEMFX_KIN_STUCK) == 1) {
         this->driver->ReportStuckItem(st->heldItemType);
     } else {
         this->driver->ReportStuckItem(-1);
@@ -785,7 +785,7 @@ void KartVisual::Tick(int display) {
     {
         float add = 0.0f;
         st = this->driver->itemBus;
-        if (TE_StateHasFlagLo(st, 0x20) == 1) {
+        if (st->HasOwnFlag(0x20) == 1) {
             if (st->actionMode == 1) {
                 add = (-10.0f);
             } else {

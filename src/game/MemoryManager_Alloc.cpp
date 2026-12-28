@@ -36,6 +36,10 @@ int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs 
 
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);
 
+/* The game's operator new: from the current OS heap (at least 1 byte);
+ * stops for good, with a debug message, before the memory manager is ready
+ * or when the heap is full. Its message says "operator new[]" and
+ * operator new[]'s says "operator new": the two are swapped. */
 void *operator new(size_t size) {
     ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
@@ -65,6 +69,7 @@ void *operator new(size_t size) {
     return ptr;
 }
 
+/* As operator new. */
 void *operator new[](size_t size) {
     ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
@@ -94,6 +99,8 @@ void *operator new[](size_t size) {
     return ptr;
 }
 
+/* Back to the current OS heap (nothing for 0); stops before the memory
+ * manager is ready. */
 void operator delete(void *ptr) throw() {
     ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
@@ -113,6 +120,7 @@ void operator delete(void *ptr) throw() {
     OSFreeToHeap(__OSCurrHeap, ptr);
 }
 
+/* As operator delete. */
 void operator delete[](void *ptr) throw() {
     ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
@@ -132,6 +140,7 @@ void operator delete[](void *ptr) throw() {
     OSFreeToHeap(__OSCurrHeap, ptr);
 }
 
+/* As operator new, with tag in the not-ready message. */
 void *operator new(size_t size, const char *tag, int) {
     ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];

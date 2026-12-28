@@ -8,6 +8,7 @@ typedef struct RankEntry {
     int position;  /* g_finalRacePosition */
     float score;
     float time;
+    void Clear(int position);
 } RankEntry;
 
 #endif /* GAME_TYPES_RANKENTRY_H */

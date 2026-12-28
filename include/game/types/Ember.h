@@ -12,6 +12,7 @@ typedef struct Ember {
     float scale;
     float alpha;
     Vec accel;
+    void SetPosition(const Vec *position, float velocityZ);
 } Ember;
 
 #endif /* GAME_TYPES_EMBER_H */

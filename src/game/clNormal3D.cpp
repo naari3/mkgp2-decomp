@@ -551,11 +551,11 @@ int clNormal3D::StartAnim(float frame, float speed, float endFrame)
  * the saved rotations are restored first and converted again afterwards. */
 typedef void (*AnimCallback)(void);
 static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }
-static inline void Attach(clNormal3D *self, AnimRow *row) {
+inline void clNormal3D::Attach(AnimRow *row) {
     void *joint = First(row->joint);
     void *material = First(row->material);
     void *shape = First(row->shape);
-    HSD_JObjAddAnimAll(self->root, (struct HSD_AnimJoint *)joint, (struct HSD_MatAnimJoint *)material,
+    HSD_JObjAddAnimAll(root, (struct HSD_AnimJoint *)joint, (struct HSD_MatAnimJoint *)material,
                        (struct HSD_ShapeAnimJoint *)shape);
 }
 extern "C" {
@@ -566,17 +566,17 @@ extern "C" {
 /* The loops over the joint table. An animation sets a joint's rotation as
  * angles. ConvertRotations turns them into quaternions after the step, and
  * RestoreRotations puts the saved angles back before the next one. */
-static inline void ClearRotationFlags(clNormal3D *self) {
-    for (int index = 0; index < self->count; ++index) {
-        HSD_JObj *joint = self->table[index];
+inline void clNormal3D::ClearRotationFlags() {
+    for (int index = 0; index < count; ++index) {
+        HSD_JObj *joint = table[index];
         if (joint) HSD_JObjClearFlags(joint, JOBJ_USE_QUATERNION);
     }
 }
-static inline void RestoreRotations(clNormal3D *self) {
-    self->quatRotations = 0;
-    Quat *rotation = self->savedRotation;
-    for (int index = 0; index < self->count; ++index) {
-        HSD_JObjSetRotation(self->table[index], &rotation[index]);
+inline void clNormal3D::RestoreRotations() {
+    quatRotations = 0;
+    Quat *rotation = savedRotation;
+    for (int index = 0; index < count; ++index) {
+        HSD_JObjSetRotation(table[index], &rotation[index]);
     }
 }
 static inline void ConvertRotation(HSD_JObj *joint) {
@@ -592,11 +592,11 @@ static inline void ConvertRotation(HSD_JObj *joint) {
         HSD_JObjSetFlags(joint, JOBJ_USE_QUATERNION);
     }
 }
-static inline void ConvertRotations(clNormal3D *self) {
-    for (int index = 0; index < self->count; index++) {
-        ConvertRotation(self->table[index]);
+inline void clNormal3D::ConvertRotations() {
+    for (int index = 0; index < count; index++) {
+        ConvertRotation(table[index]);
     }
-    self->quatRotations = 1;
+    quatRotations = 1;
 }
 static inline void RequestJoints(HSD_JObj **table, int count, float frame) {
     for (int index = 0; index < count; ++index) {
@@ -654,22 +654,22 @@ int clNormal3D::Exec()
         { ScopedTimer timer(METRIC_MIYAZAKI); RequestJoints(this, this->frame); }
         { ScopedTimer timer(METRIC_MIYOSHI); AnimateJoints(this); }
     } else if (this->savedRotation) {
-        ClearRotationFlags(this);
-        RestoreRotations(this);
-        { ScopedTimer timer(METRIC_YAMANA); Attach(this, this->row); }
+        ClearRotationFlags();
+        RestoreRotations();
+        { ScopedTimer timer(METRIC_YAMANA); Attach(this->row); }
         { ScopedTimer timer(METRIC_MIYAZAKI); RequestJoints(this, this->frame); }
         { ScopedTimer timer(METRIC_MIYOSHI); AnimateJoints(this); }
-        ConvertRotations(this);
+        ConvertRotations();
     }
     return 1;
 }
 }
 
-static inline void SaveRotations(clNormal3D *self) {
-    if (self->savedRotation) {
-        Quat *rotation = self->savedRotation;
-        for (int index = 0; index < self->count; ++index) {
-            HSD_JObjGetRotation(self->table[index], &rotation[index]);
+inline void clNormal3D::SaveRotations() {
+    if (savedRotation) {
+        Quat *rotation = savedRotation;
+        for (int index = 0; index < count; ++index) {
+            HSD_JObjGetRotation(table[index], &rotation[index]);
         }
     }
 }
@@ -679,23 +679,23 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
     if (!this->savedRotation) {
         this->jointCount = CountJObjs(this->root, 0);
         this->savedRotation = new Quat[this->jointCount];
-        SaveRotations(this);
+        SaveRotations();
     } else {
-        ClearRotationFlags(this);
-        RestoreRotations(this);
+        ClearRotationFlags();
+        RestoreRotations();
     }
     this->changed=1;
     this->speed=speed;
     if (!source) {
         if (frame>=0.0f) this->frame=frame;
-        { ScopedTimer timer(METRIC_YAMANA); Attach(this,this->row); }
+        { ScopedTimer timer(METRIC_YAMANA); Attach(this->row); }
         {
             ScopedTimer timer(METRIC_MIYAZAKI);
             RequestJoints(this, this->frame);
         }
     } else {
         if (frame>=0.0f) source->frame=frame;
-        { ScopedTimer timer(METRIC_YAMANA); Attach(this,source->row); }
+        { ScopedTimer timer(METRIC_YAMANA); Attach(source->row); }
         {
             ScopedTimer timer(METRIC_MIYAZAKI);
             RequestJoints(this, source->frame);
@@ -705,7 +705,7 @@ int clNormal3D::DriveAnimAndSkin(float frame, float speed, clNormal3D *source)
         ScopedTimer timer(METRIC_MIYOSHI);
         AnimateJoints(this);
     }
-    ConvertRotations(this);
+    ConvertRotations();
     return 1;
 }
 
@@ -725,7 +725,7 @@ int clNormal3D::SetAnimLoop(float frame,
         if (First(this->row->joint) || First(this->row->material) || First(this->row->shape)) {
             {
                 ScopedTimer timer(METRIC_YAMANA);
-                Attach(this, this->row);
+                Attach(this->row);
             }
             {
                 ScopedTimer timer(METRIC_MIYAZAKI);
@@ -739,7 +739,7 @@ int clNormal3D::SetAnimLoop(float frame,
         if (First(source->row->joint) || First(source->row->material) || First(source->row->shape)) {
             {
                 ScopedTimer timer(METRIC_YAMANA);
-                Attach(this, source->row);
+                Attach(source->row);
             }
             {
                 ScopedTimer timer(METRIC_MIYAZAKI);
