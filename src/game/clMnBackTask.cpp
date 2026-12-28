@@ -524,10 +524,6 @@ extern "C" clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id
 
 /* Reuse the original RTTI records through the CW cast runtime. */
 
-static inline clMnTimeLightsSpr *CastCountdownDot(clMnTaskInterface *task) {
-    return dynamic_cast<clMnTimeLightsSpr *>(task);
-}
-
 /* Deferred definitions follow reverse target address order. */
 void clMnPedalSprTask::Finish() { delete this; }
 
@@ -760,7 +756,7 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
         l->Add(new clMnTimeLightsSpr(i, lay), 0);
         clMnTaskInterface *t = list->Find(i);
         if (t) {
-            CastCountdownDot(t)->SetPos(x, y);
+            (dynamic_cast<clMnTimeLightsSpr *>(t))->SetPos(x, y);
         }
     }
 }
@@ -778,7 +774,7 @@ void clMnTimeSprTask::SetPos(float px, float py) {
     for (i = 0; i < 15; i++) {
         clMnTaskInterface *t = list->Find(i);
         if (t) {
-            CastCountdownDot(t)->SetPos(x, y);
+            (dynamic_cast<clMnTimeLightsSpr *>(t))->SetPos(x, y);
         }
     }
 }
@@ -801,7 +797,7 @@ void clMnTimeSprTask::Update() {
         if (frac % 4 == 0) {
             clMnTaskInterface *t = this->list->Find(frac / 4);
             if (t) {
-                clMnTimeLightsSpr *dot = CastCountdownDot(t);
+                clMnTimeLightsSpr *dot = dynamic_cast<clMnTimeLightsSpr *>(t);
                 dot->active = TIMELIGHT_POP;
                 dot->scale->Set(1.2f, 1.0f, 8);
                 dot->fade->Set(0xFF, 0, 8);
