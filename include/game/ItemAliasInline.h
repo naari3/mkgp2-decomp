@@ -15,7 +15,7 @@ static inline int ItemAlias_FindSource(int id, signed char *found)
     int i;
 
     for (i = 0; i < 155; i++) {
-        if (id == g_itemAliasTable[i].flags) {
+        if (id == g_itemAliasTable[i].alias) {
             if (found) {
                 *found = 1;
             }

@@ -507,6 +507,7 @@ extern "C" int IsUraCourseFromSubMode() {
     return g_roundIndex > 3 ? 1 : 0;
 }
 
+/* The mini-game of the current challenge cup (short course, variant 0). */
 struct clJobRunner *MiniGame_CreateByCupId() {
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
@@ -540,6 +541,8 @@ clCGame::~clCGame() {
 }
 
 extern "C" {
+/* The mini-game's course data for the course, class and half, from the card
+ * play table when cards are in use. */
 const void *MiniGame_GetCourseData() {
     int course = course_index();
     int half = round_half();

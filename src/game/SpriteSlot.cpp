@@ -261,6 +261,7 @@ void SpriteSlot::BuildJoint12EulerTransform(KartDriver *driver, Vec offset, Vec 
     PSMTXConcat(this->matrix, m, this->matrix);
 }
 
+/* The world position of the holder's joint `name`; 0 when it has none. */
 int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
     struct clNormal3D *model;
@@ -285,6 +286,7 @@ int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name)
     return 1;
 }
 
+/* The joint's matrix as a 4x4 (left alone when it has none). */
 void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
     float(*mtx)[4];
