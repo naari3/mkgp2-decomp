@@ -31,6 +31,7 @@ struct ItemSelect {
     int AddSlotItem(int itemId, int uses);
     void Reset(unsigned char newValue);
     unsigned char IsBusy(KartDriver *kart);
+    void GiveItem(struct clCarObject *car, int item);
     void RollSlot();
     void DrawHud();
     void ProcessPickup(struct clCarObject *car, int unused, unsigned int buttons, unsigned char active, float value);
