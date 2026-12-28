@@ -46,7 +46,6 @@ union TornadoFlightWork {
     } tornado;
 };
 
-#define TORNADO_WORK(item) ((TornadoFlightWork *)(void *)&(item)->common)
 
 void Tornado_HomingChildTick(ItemObject *self);
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub);
@@ -58,7 +57,7 @@ void Tornado_FlightTick(ItemObject *self);
 void TornadoItem_HoldTick(ItemObject *self) {
     float handMtx[4][4];
     float m[4][4];
-    TornadoFlightWork *sub = TORNADO_WORK(self);
+    TornadoFlightWork *sub = (TornadoFlightWork *)&self->common;
     int i;
     ItemObject *shot;
 
@@ -97,7 +96,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
                                                                               0);
                     break;
                 }
-                TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = 0.0f;
+                sub->tornado.children[i]->common.u14.angle = 0.0f;
             }
         }
         self->sprite.alpha = 0.0f;
@@ -141,20 +140,20 @@ void TornadoItem_HoldTick(ItemObject *self) {
         }
         switch (i) {
         case 0:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
-                (-0.069813155f) + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
+            sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
+                (-0.069813155f) + sub->tornado.children[i]->common.u14.angle);
             break;
         case 1:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
-                0.13962631f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
+            sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
+                0.13962631f + sub->tornado.children[i]->common.u14.angle);
             break;
         case 2:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = Angle_Wrap(
-                0.20943946f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
+            sub->tornado.children[i]->common.u14.angle = Angle_Wrap(
+                0.20943946f + sub->tornado.children[i]->common.u14.angle);
             break;
         }
         Matrix4_Identity(m);
-        Matrix4_PreMultiplyRotY(TORNADO_WORK(sub->tornado.children[i])->common.u14.angle, m, m);
+        Matrix4_PreMultiplyRotY(sub->tornado.children[i]->common.u14.angle, m, m);
         Matrix4_Multiply(m, m, handMtx);
         Mtx_TransposeFromMtx44(sub->tornado.children[i]->sprite.matrix, m);
         Mtx44_GetTranslation_ColMajor(&sub->tornado.children[i]->position, m);
@@ -173,7 +172,7 @@ void Tornado_FlightTick(ItemObject *self) {
     Vec scale;
     int i;
 
-    sub = TORNADO_WORK(self);
+    sub = (TornadoFlightWork *)&self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->kind = ITEM_TATUMAKI_HIT;
@@ -351,7 +350,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             ItemHit_Dispatch(self, 0, 0, 0);
             child = ItemObject_AllocFromPool(Tornado_HomingChildTick);
             if (child != 0) {
-                TORNADO_WORK(child)->tornado.children[0] = self;
+                ((TornadoFlightWork *)&child->common)->tornado.children[0] = self;
                 child->common.driver = ItemTracker_GetTargetKart(self);
             }
             ItemTracker_SetTrackPhase(self, 1);
@@ -501,7 +500,7 @@ void Tornado_HomingChildTick(ItemObject *self) {
     Vec toTarget;
     Vec sum;
     ItemEffectBus *ctrl;
-    TornadoFlightWork *work = TORNADO_WORK(self);
+    TornadoFlightWork *work = (TornadoFlightWork *)&self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

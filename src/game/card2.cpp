@@ -16,28 +16,22 @@
 
 extern "C" {
 
-#define PAIR(a, b) (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1)
+static inline void CountPairOnce(PlayerData *p, int a, int b, int &n) {
+    if (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1) {
+        n--;
+    }
+}
 
 /* Counts each item that has two unlock slots once when both are set: the
  * slots 0x3D/0x3E, 0x3F/0x40, 0x41/0x42, 0x43/0x44 and 0x64/0x65 hold the
  * M and L forms of the hammer, block, special coin, fire ball and the
  * plain and W pikopiko hammer (kItemBaseIdTable). */
 static inline int ExcludePairs(PlayerData *p, int n) {
-    if (PAIR(0x3D, 0x3E)) {
-        n--;
-    }
-    if (PAIR(0x3F, 0x40)) {
-        n--;
-    }
-    if (PAIR(0x41, 0x42)) {
-        n--;
-    }
-    if (PAIR(0x43, 0x44)) {
-        n--;
-    }
-    if (PAIR(0x64, 0x65)) {
-        n--;
-    }
+    CountPairOnce(p, 0x3D, 0x3E, n);
+    CountPairOnce(p, 0x3F, 0x40, n);
+    CountPairOnce(p, 0x41, 0x42, n);
+    CountPairOnce(p, 0x43, 0x44, n);
+    CountPairOnce(p, 0x64, 0x65, n);
     return n;
 }
 

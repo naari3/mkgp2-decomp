@@ -17,8 +17,10 @@ unsigned char g_playDemoActive;
 
 #include "game/KartItem.h"
 
-#define FIND(start, from, to) this->cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance)
-#define NORMAL() do { if (e->lap >= 0) node = FIND(e->node, -2, 4); else node = FIND(e->node, 0, 4); } while (0)
+static inline int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {
+    return cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance);
+}
+#define NORMAL() do { if (e->lap >= 0) node = FindNode(this->cursor, e, e->node, -2, 4); else node = FindNode(this->cursor, e, e->node, 0, 4); } while (0)
 #define RANGE(lo, hi) (e->node >= (lo) && e->node <= (hi))
 
 /* One sixtieth of a second: the time a frame adds to a lap. */
@@ -209,56 +211,56 @@ int PathManager::UpdateAll()
         }
         if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x38,0x3E)) node = FIND(e->node,0,4);
-                else if (RANGE(0xB7,0xC1)) node = FIND(e->node,0,4);
+                if (RANGE(0x38,0x3E)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0xB7,0xC1)) node = FindNode(this->cursor, e, e->node,0,4);
                 else NORMAL();
             } else {
-                if (RANGE(0x47,0x4D)) node = FIND(e->node,0,4);
-                else if (RANGE(0x141,0x147)) node = FIND(e->node,0,4);
+                if (RANGE(0x47,0x4D)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0x141,0x147)) node = FindNode(this->cursor, e, e->node,0,4);
                 else NORMAL();
             }
         } else if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x3A,0x40)) node = FIND(e->node,0,4);
-                else if (RANGE(0xA2,0xA8)) node = FIND(e->node,0,4);
-                else if (RANGE(0x69,0xA2)) node = FIND(e->node,0,5);
+                if (RANGE(0x3A,0x40)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0xA2,0xA8)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0x69,0xA2)) node = FindNode(this->cursor, e, e->node,0,5);
                 else NORMAL();
             } else {
-                if (RANGE(0x23,0x29)) node = FIND(e->node,0,4);
-                else if (RANGE(0x81,0x87)) node = FIND(e->node,0,4);
-                else if (RANGE(0x32,0x78)) node = FIND(e->node,0,5);
+                if (RANGE(0x23,0x29)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0x81,0x87)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0x32,0x78)) node = FindNode(this->cursor, e, e->node,0,5);
                 else NORMAL();
                 if (node >= e->node) { if (node == 0x64) node++; }
                 else { if (node == 0x64) node--; }
             }
         } else if (g_cupId == CUP_KP) {
             if (g_longRoundFlag == 0) {
-                if (RANGE(0x1E,0x37)) node = FIND(e->node,0,5); else NORMAL();
+                if (RANGE(0x1E,0x37)) node = FindNode(this->cursor, e, e->node,0,5); else NORMAL();
             } else {
-                if (RANGE(0x1E,0x37)) node = FIND(e->node,0,5); else NORMAL();
+                if (RANGE(0x1E,0x37)) node = FindNode(this->cursor, e, e->node,0,5); else NORMAL();
             }
         } else if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
-                if (RANGE(0x2E,0x34)) node = FIND(e->node,0,4);
-                else if (RANGE(0x65,0x6B)) node = FIND(e->node,0,4);
+                if (RANGE(0x2E,0x34)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0x65,0x6B)) node = FindNode(this->cursor, e, e->node,0,4);
                 else NORMAL();
             } else {
-                if (RANGE(0xE,0x14)) node = FIND(e->node,0,4);
-                else if (RANGE(0x47,0x4D)) node = FIND(e->node,0,4);
+                if (RANGE(0xE,0x14)) node = FindNode(this->cursor, e, e->node,0,4);
+                else if (RANGE(0x47,0x4D)) node = FindNode(this->cursor, e, e->node,0,4);
                 else NORMAL();
             }
         } else if (g_cupId == CUP_YI) {
             if (g_longRoundFlag == 0) {
                 if (g_reverseRoundFlag == 0) {
-                    if (RANGE(0x5C,0x60)) node = FIND(0x60,-1,2); else NORMAL();
+                    if (RANGE(0x5C,0x60)) node = FindNode(this->cursor, e, 0x60,-1,2); else NORMAL();
                 } else {
-                    if (RANGE(0x12,0x17)) node = FIND(0x17,-1,2); else NORMAL();
+                    if (RANGE(0x12,0x17)) node = FindNode(this->cursor, e, 0x17,-1,2); else NORMAL();
                 }
             } else {
                 if (g_reverseRoundFlag == 0) {
-                    if (RANGE(0x98,0x9D)) node = FIND(0x9D,-1,2); else NORMAL();
+                    if (RANGE(0x98,0x9D)) node = FindNode(this->cursor, e, 0x9D,-1,2); else NORMAL();
                 } else {
-                    if (RANGE(0x14,0x18)) node = FIND(0x18,-1,2); else NORMAL();
+                    if (RANGE(0x14,0x18)) node = FindNode(this->cursor, e, 0x18,-1,2); else NORMAL();
                 }
             }
         } else NORMAL();

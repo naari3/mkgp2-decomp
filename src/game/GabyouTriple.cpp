@@ -59,7 +59,9 @@ static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 void GabyouTripleChild_Update(ItemObject *self);
 void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 
-#define WORK(o) ((ItemWorkCommon *)(o)->work)
+static inline ItemWorkCommon *Work(ItemObject *o) {
+    return (ItemWorkCommon *)o->work;
+}
 struct Vec;
 
 /* GabyouTripleParent_Update: triple-gabyou (thumbtack) item held over the
@@ -112,13 +114,13 @@ void GabyouTripleParent_Update(ItemObject *self) {
                     c = ItemObject_AllocFromPool(GabyouTripleChild_Update);
                     if (c != 0) {
                         c->variant = i;
-                        WORK(c)->aliased = sub->aliased;
-                        WORK(c)->aliasKind = sub->aliasKind;
+                        Work(c)->aliased = sub->aliased;
+                        Work(c)->aliasKind = sub->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&c->position,
                                                       KartDriver_GetJointByIdx(sub->driver, 0xC));
-                        Vec3_Copy(&WORK(c)->dir, &sub->launchDir);
-                        WORK(c)->owner = sub->owner;
-                        WORK(c)->driver = sub->driver;
+                        Vec3_Copy(&Work(c)->dir, &sub->launchDir);
+                        Work(c)->owner = sub->owner;
+                        Work(c)->driver = sub->driver;
                         {
                             /* launch yaw and speed of each shell */
                             FloatTriple angles = { { 0.087266445f, 0.5235987f, -0.5235987f } };

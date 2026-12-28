@@ -166,7 +166,10 @@ struct KartDriver {
     void Init();  /* clears the members */
     ~KartDriver();
     inline void DetachModel();
+    int GetChara() const { return chara; }
+    unsigned char IsGoalReached() const { return goalReached; }
     int GetSlot() const { return slot; }
+    int GetRaceSlot() const { return raceSlot; }
     float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
     int AddFrontTireSpin(float value);
     int AddTireSpin(float value);

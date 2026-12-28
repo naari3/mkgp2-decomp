@@ -6803,12 +6803,13 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
         if (NAMECODE_STRCMP(sBannedWords[word], (WORD)) == 0) return 1; \
     }
 
-#define PRINT_PARTS() \
-    DebugPrintf("no1:%s\n", parts[0]); \
-    DebugPrintf("no2:%s\n", parts[1]); \
-    DebugPrintf("no3:%s\n", parts[2]); \
-    DebugPrintf("no4:%s\n", parts[3]); \
-    DebugPrintf("no5:%s\n", parts[4])
+static inline void PrintParts(NameCode (*parts)[NAME_CHARS]) {
+    DebugPrintf("no1:%s\n", parts[0]);
+    DebugPrintf("no2:%s\n", parts[1]);
+    DebugPrintf("no3:%s\n", parts[2]);
+    DebugPrintf("no4:%s\n", parts[3]);
+    DebugPrintf("no5:%s\n", parts[4]);
+}
 
 #define CHECK_WORD_V(W, WORD) \
     for (W = 0; W < 1067; W++) { \
@@ -6817,7 +6818,7 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
 
 #define CHECK_PARTS(WITH_SYMBOLS) { NameBool found; int position, length, part; \
     SPLIT_PARTS(WITH_SYMBOLS); \
-    PRINT_PARTS(); \
+    PrintParts(parts); \
     for (k = 0; k < NAME_CHARS; k++) { \
         memset(first, 0, 12); \
         NAMECODE_STRCPY(first, parts[k]); \

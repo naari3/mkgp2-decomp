@@ -299,23 +299,24 @@ inline void PaletteSet::NextColor() {
     }
 }
 
-#define LOAD_PALETTE_SET(set, name)                                                                          \
-    TEXLoadPalette_Retry(&set.pal, name);                                                                    \
-    if (set.pal != 0) {                                                                                      \
-        int i, rgbOffset, ciOffset;                                                                          \
-        set.count = set.pal->numDescriptors;                                                                 \
-        set.rgb = new unsigned char[set.count << 5];                                                         \
-        set.ci = new unsigned char[set.count * 0xC];                                                         \
-        for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count; ciOffset += 0xC, rgbOffset += 0x20, i++) {   \
-            if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {                                                 \
-                set.NextColor();                                                                             \
-                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),                           \
-                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);                      \
-            } else {                                                                                         \
-                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);                      \
-            }                                                                                                \
-        }                                                                                                    \
+static inline void LoadPaletteSet(PaletteSet &set, const char *name) {
+    TEXLoadPalette_Retry(&set.pal, name);
+    if (set.pal != 0) {
+        int i, rgbOffset, ciOffset;
+        set.count = set.pal->numDescriptors;
+        set.rgb = new unsigned char[set.count << 5];
+        set.ci = new unsigned char[set.count * 0xC];
+        for (i = 0, ciOffset = 0, rgbOffset = 0; i < set.count; ciOffset += 0xC, rgbOffset += 0x20, i++) {
+            if (TEXGetPaletteEntry(set.pal, i)->clut != 0) {
+                set.NextColor();
+                TEXBindPaletteEntry_CI(set.pal, (GXTexObj *)(set.rgb + rgbOffset),
+                                       (GXTlutObj *)(set.ci + ciOffset), set.color, i);
+            } else {
+                TEXBindPaletteEntry_RGB(set.pal, (GXTexObj *)(set.rgb + rgbOffset), i);
+            }
+        }
     }
+}
 
 class clHidaka_test03 : public clHidaka_base {
 public:
@@ -324,7 +325,7 @@ public:
     virtual ~clHidaka_test03();
 public:
     clHidaka_test03() {
-        LOAD_PALETTE_SET(g_dbgAkabeiPalette[0], "tpl2_JP_at_sp_c10_akabei_a.tpl")
+        LoadPaletteSet(g_dbgAkabeiPalette[0], "tpl2_JP_at_sp_c10_akabei_a.tpl");
     }
 };
 
@@ -344,7 +345,7 @@ public:
     virtual ~clHidaka_test05();
 public:
     clHidaka_test05() {
-        LOAD_PALETTE_SET(g_dbgJoutyuuPalette[0], "tpl2_sp_joutyuu.tpl")
+        LoadPaletteSet(g_dbgJoutyuuPalette[0], "tpl2_sp_joutyuu.tpl");
         Frame_SetClearColor(0, 0x80, 0, 0);
     }
 };
