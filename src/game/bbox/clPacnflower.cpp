@@ -90,9 +90,6 @@ extern "C" {
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
 }
-static inline float AdvanceFrameTime(ObjViewFrame *frame, float step) {
-    return frame->time += step;
-}
 /* Keeps sound 40 looping at the nearest prop. Each prop loops its idle
  * frames 0-44; a kart within 300 units of an idle one starts its snap at
  * frame 45, which runs to 90 and returns to idle. Sound 41 plays once for
@@ -114,12 +111,12 @@ void clPacnflower::Update() {
         KartDriver *kart;
         int j;
         if (f->active == 0) {
-            float time = AdvanceFrameTime(f, 1.0f);
+            float time = f->Advance(1.0f);
             if (time > 44.0f) {
                 f->time = 0.0f;
             }
         } else {
-            float time = AdvanceFrameTime(f, 1.0f);
+            float time = f->Advance(1.0f);
             if (time > 90.0f) {
                 f->time = 0.0f;
                 f->active = 0;
