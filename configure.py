@@ -599,7 +599,7 @@ config.libs = [
             Object(Matching, "game/ISESlot.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/CalcSoundDirection.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PathManager.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/model.cpp", extab_padding=b""),
+            Object(Matching, "game/model.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/KartAudioChannel.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clItemBoxResponder.cpp", extra_cflags=["-inline deferred", *cflags_msl_cpp], extab_padding=b""),
             Object(Matching, "game/texconfig.cpp", extab_padding=b""),
