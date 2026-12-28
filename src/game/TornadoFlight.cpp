@@ -315,13 +315,13 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
     ItemObject *child;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->step = (unsigned char)self->step + 1;
         self->subStep = 0;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             Item_HitOn(self);
             work->timers[0] = 300;
             work->timers[1] = 0;
@@ -330,7 +330,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
             self->scale = 0.1f;
             self->subStep = self->subStep + 1;
             /* fall through */
-        case 1:
+        case ITEM_STEP_RUN:
             self->velocity.y += (-0.6f);
             break;
         case 2:
