@@ -227,7 +227,8 @@ struct CourseItemEvent {
     unsigned char set;
 };
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 
 
 struct RaceUV {
@@ -1479,7 +1480,7 @@ public:
     int scriptIdx;
     CourseEnvironment *env;
     clShadow *camera;
-    HsdObj *lights;
+    HsdRefObj *lights;
     clACamera *objs[21];
     LObjList *lists[21];
     clNormal3D *models[21];
@@ -3415,7 +3416,7 @@ clCSPartsSales2::~clCSPartsSales2() {
         delete this->camera;
     }
     if (this->lights != 0) {
-        ObjUnref(this->lights);
+        HsdRef_Unref(this->lights);
     }
     for (i = 0; i < 21; i++) {
         if (this->objs[i] != 0) {
@@ -3504,7 +3505,7 @@ void clCSPartsSales2::ApplyScriptPart(int part, int arg) {
             delete camera;
         }
         if (lights != 0) {
-            ObjUnref(lights);
+            HsdRef_Unref(lights);
         }
         camera = 0;
         lights = 0;
