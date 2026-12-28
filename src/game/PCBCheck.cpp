@@ -1209,6 +1209,12 @@ int PCBComm_ComputeSyncState(void)
     return 1;
 }
 
+/* Builds this frame's broadcast and queues the messages for every linked
+ * cabinet whose send connection is up: the sync table, the broadcast (the
+ * host adds the race frame and its snapshot for the cabinets of its role),
+ * one waiting display block and a waiting card record. Outside the entry
+ * steps it waits for the peer's last message first, except during the
+ * race for the cabinets it plays with. */
 int PCBComm_SendToAllPeers(void)
 {
     int scene;
