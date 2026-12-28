@@ -171,16 +171,12 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     offsetX = ray->delta.x;
     offsetZ = ray->delta.z;
     offset.Set(offsetX, offsetY, offsetZ);
-    offset.x *= reciprocal;
-    offset.y *= reciprocal;
-    offset.z *= reciprocal;
+    offset.Scale(reciprocal);
     out->x = origin.x + offset.x;
     out->y = origin.y + offset.y;
     out->z = origin.z + offset.z;
     offset.Normalize();
-    offset.x *= -2.0f;
-    offset.y *= -2.0f;
-    offset.z *= -2.0f;
+    offset.Scale(-2.0f);
     out->x += offset.x;
     out->y += offset.y;
     out->z += offset.z;
@@ -221,12 +217,8 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     ray.delta.y = endY;
     ray.delta.x = endX;
     ray.delta.z = endZ;
-    ray.endpoints[0].x = startX;
-    ray.endpoints[0].y = startY;
-    ray.endpoints[0].z = startZ;
-    ray.endpoints[1].x = endX;
-    ray.endpoints[1].y = endY;
-    ray.endpoints[1].z = endZ;
+    ray.endpoints[0].Set(startX, startY, startZ);
+    ray.endpoints[1].Set(endX, endY, endZ);
     /* The helper reads `from` again: its parameter is not const. */
     SubtractFrom(&ray.delta, (Vec *)from);
 

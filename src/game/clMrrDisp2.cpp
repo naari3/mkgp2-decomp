@@ -64,10 +64,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     /* Written out, not c.Show(x,y,1.0f): the function then has 33 statements
      * and automatic inlining (limit 30) leaves it out of line, as in the
      * target. */
-    c.flag = 1;
-    c.x = x;
-    c.y = y;
-    c.z = 1.0f;
+    c.Show(x, y, 1.0f);
     c.SetScale(scale);
     c.rotation = size->Value();
     c.blendMode = GX_BM_BLEND;

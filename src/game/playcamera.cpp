@@ -573,9 +573,7 @@ void clPlayCamera::SetHoldMode(int value) {
 
 void clPlayCamera::SetFixedPosition(const Vec *v)
 {
-    fixedPosition.x = v->x;
-    fixedPosition.y = v->y;
-    fixedPosition.z = v->z;
+    fixedPosition.Set(v->x, v->y, v->z);
 }
 
 unsigned char clPlayCamera::IsRenderReady()

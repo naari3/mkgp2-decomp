@@ -689,9 +689,7 @@ void KartMovement::UpdateGroundContact() {
             slipB += slip;
             this->mueScale = 0.5f * slipB;
             if (this->spdScale > traction) {
-                this->velocity.x *= 0.7f;
-                this->velocity.y *= 0.7f;
-                this->velocity.z *= 0.7f;
+                this->velocity.Scale(0.7f);
             }
             this->spdScale = traction;
         }
@@ -714,9 +712,7 @@ void KartMovement::UpdateGroundContact() {
                     } else {
                         contact = 1;
                         if (n.y > 0.0f) {
-                            this->groundNormal.x += n.x;
-                            this->groundNormal.y += n.y;
-                            this->groundNormal.z += n.z;
+                            this->groundNormal.Add(n);
                         }
                     }
                 } else { compression = 0.0f; contact = 1; }
