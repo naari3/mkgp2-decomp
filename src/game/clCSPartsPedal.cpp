@@ -118,8 +118,7 @@ void clCSPartsHandle::Update() {
         flags &= ~2;
         return;
     }
-    float t = (timer += 1.0f);
-    if (t >= 120.0f) {
+    if ((timer += 1.0f) >= 120.0f) {
         timer = 0.0f;
     }
 }
@@ -237,8 +236,7 @@ void clCSPartsPedal::Update() {
         flags &= ~2;
         return;
     }
-    float t = (timer += 1.0f);
-    if (t >= 60.0f) {
+    if ((timer += 1.0f) >= 60.0f) {
         timer = 0.0f;
     }
 }

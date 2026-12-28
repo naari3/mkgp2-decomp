@@ -102,13 +102,6 @@ static inline void Mtx44_CopyInline(float out[4][4], float in[4][4]) {
     out[3][3] = in[3][3];
 }
 
-static inline void GetAngles(const Vec *d, float *pitch, float *yaw) {
-    float h = Vec3_HorizontalMagnitude(d);
-    float ny = -d->y;
-    *yaw = Vec3_ToYaw(d);
-    *pitch = atan2f(ny, h);
-}
-
 static inline void Swap(float &a, float &b) {
     float t = a;
     a = b;
@@ -519,7 +512,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     dir.z = 1.0f;
     MathLib_Mtx44Xform(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
-    GetAngles(&dir, pitch, yaw);
+    Vec3_ToYawPitch(&dir, pitch, yaw);
 }
 
 /* The length src gives the unit z axis, translation taken out. */

@@ -256,40 +256,6 @@ extern void DrawEffect_Cb_SmokePiece_Spawner(DrawEffect *effect);
 typedef struct ShieldChildCursor { unsigned char preceding[0x10]; DrawEffect *child; } ShieldChildCursor;
 
 
-/* The character of a kart that drives its character's own kart (KART_ORIGINAL
- * or later; not in a challenge cup), whose shield looks like that kart's;
- * -1 otherwise. */
-static inline int ShieldCharacter(KartDriver *kart) {
-    int c;
-    if (!kart) return -1;
-    if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
-    if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < KART_ORIGINAL) return -1;
-    } else {
-        if (g_kartVariant < KART_ORIGINAL) return -1;
-        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
-    }
-    c=kart->chara;
-    if (c<0 || c>=15) return -1;
-    return c;
-}
-
-/* The same test, for the character's own flame. */
-static inline int CharacterIndex(KartDriver *kart) {
-    int index;
-    if (!kart) return -1;
-    if (kart->slot < RACESLOT_KART_FIRST || kart->slot > RACESLOT_KART_LAST) return -1;
-    if (g_gameMode == GAMEMODE_VS) {
-        if (PcbSlot_GetByIndex(kart->slot)->info.classes.bytes.kart < KART_ORIGINAL) return -1;
-    } else {
-        if (g_kartVariant < KART_ORIGINAL) return -1;
-        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
-    }
-    index = kart->chara;
-    if (index < 0 || index >= 15) return -1;
-    return index;
-}
-
 /* The driver's character for the per-character trail, drift spark and
  * star aura effects, or -1: only for slots 0-3 driving an original kart
  * (g_kartVariant, or in versus the PCB slot's kart class, >= KART_ORIGINAL)
@@ -2331,10 +2297,10 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
         effect->slot.SetMatrixSourceEnabled(1);
         Vec3_Copy(&effect->pos, &center);
         effect->work.ray.t = 0.0f;
-        character = CharacterIndex(effect->work.driver);
+        character = KartFx_GetCharacter(effect->work.driver);
         effect->work.ray.charScale = character < 0 ? 1.0f : g_boostRayCharScales[character];
         Vec3_Copy(&effect->work.offset, &center);
-        if (CharacterIndex(effect->work.driver) >= 0) effect->work.flags[0] = 1;
+        if (KartFx_GetCharacter(effect->work.driver) >= 0) effect->work.flags[0] = 1;
         else effect->work.flags[0] = 0;
         ++effect->state;
         break;
@@ -2559,7 +2525,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
     distance=e->scale*distance;
     Vec3_Scale(distance, &offset, &offset);
     Vec3_Add_DestFirst(&e->pos,&world,&offset);
-    character=ShieldCharacter(e->work.driver);
+    character=KartFx_GetCharacter(e->work.driver);
     factor=character<0 ? 1.0f : g_shieldCharacterScales[character];
     scale=1.3f*e->work.driver->GetFxSizeFactor();
     scale=e->work.charge.scale*scale;

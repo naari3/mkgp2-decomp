@@ -115,10 +115,7 @@ inline void StrPcb::ClearTransient() {
  * no force, damper or vibration), opens its UART, waits one second and
  * drains what the board sent. */
 StrPcb::StrPcb(int target) : buffer(new int) {
-    int mode = Clamp<int>(1, 0, 2);
-
-    intensityMode = mode;
-    intensityScale = g_strPcbIntensityScales[mode];
+    SetIntensityMode(1);
     positionTarget = target;
     position = 0x1FF;
     committedPosition = 0x1FF;

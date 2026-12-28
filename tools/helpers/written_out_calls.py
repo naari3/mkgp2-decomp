@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Functions of src/game whose whole body stands written out in another
-function of the same file (or whose callee is a member with a body in the
-file): candidates for a call, since the game was built with automatic
+function of the same file: candidates for a call, since the game was built with automatic
 inlining.
 
 Unlike shared_bodies.py the receiver is dropped (`s->x` and `x` are the same)
@@ -40,6 +39,8 @@ def functions(text):
     for m in re.finditer(pattern, text, re.S | re.M):
         body = re.sub(r"/\*.*?\*/", lambda q: "\n" * q[0].count("\n"), m[3], flags=re.S)
         params = set(re.findall(r"(\w+)\s*(?:,|$)", m[2]))
+        # the function's own locals fit any name of the caller too
+        params |= set(re.findall(r"^\s+" + TYPE + r"(\w+)(?:\[\w+\])?(?: = [^;]*)?;", body, re.M)) - KW
         first = text[: m.start(3)].count("\n") + 1
         lines = [(first + k, norm(x)) for k, x in enumerate(body.split("\n"))]
         lines = [x for x in lines if x[1] not in ("", "}", "{") and not re.match(r"^[\w ]+[ *&]\w+(, \w+)*;$", x[1]) or x[1].startswith("return")]
@@ -47,7 +48,7 @@ def functions(text):
 
 
 def same(callee, caller, params):
-    """A callee's line against a caller's: a parameter or a plain local fits anything."""
+    """A callee's line against a caller's: a parameter or a local of the callee fits anything."""
     a = re.findall(r"\w+|[^\w\s]+", callee)
     b = re.findall(r"\w+|[^\w\s]+", caller)
     if len(a) != len(b):
@@ -64,13 +65,13 @@ def main():
         for name, line, params, body in funcs:
             if len(body) < least:
                 continue
-            local = {m[1] for _, x in body for m in re.finditer(r"^(\w+) = ", x)} if False else set()
             for other, _, _, rows in funcs:
                 if other == name:
                     continue
                 for i in range(len(rows) - len(body) + 1):
-                    if all(same(body[k][1], rows[i + k][1], params | local) for k in range(len(body))):
+                    if all(same(body[k][1], rows[i + k][1], params) for k in range(len(body))):
                         found.append((len(body), path[9:], name, line, other, rows[i][0]))
+                        break
     for row in sorted(found, reverse=True):
         print(*row)
 
