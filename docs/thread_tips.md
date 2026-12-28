@@ -15223,8 +15223,17 @@ Four more plain forms that replace a pointer kept only for its register:
   The direction of the route, written out three times, is one inline too
   (indexed; with a `const Vec *c = &pts[i]` inside it does not match).
 
-Also check whether an old local is still needed: `char index = id` in
-clWarpAutoRun's constructor was not.
+Also check whether an old local or an old note is still true: `char index = id`
+in clWarpAutoRun's constructor and copies of a parameter in Collide,
+TaPassword_GetName and ShowLabels were not needed, and "registers come out in
+another order" about calling PlayerData_HasReachedRound was right for one of
+three functions only (IsCupCleared150). A free function that starts with
+`T *x = x_;` may be a member: ItemEffect_Dispatch was ItemEffectLane::Start.
+The copy does matter in PreviewModel_Queue, LandingGrid::DrawDigit,
+AnimState::Init, Console_PutRow and Path_CountWaypointsAndSnapGround, and
+TexMgr_Apply and TextDraw_Release*Glyphs do not match as members, with or
+without a glyph getter (16 forms). ItemEffectLane::Start calling ApplyEffects:
+14 forms of its head, best 35 lines.
 
 Tried with these and left (best line count): KartFx_ShieldTick with null tests
 (614 forms, 2), clCGame CupIndexAt (5,400, 9), LoadCam_ (12 more, 83),
