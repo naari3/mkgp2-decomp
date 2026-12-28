@@ -313,7 +313,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(m34.m, m);
-        VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m34.m);
+        Effect_Res76_MatrixSource_FollowItem(sub->fx, m34.m);
     }
     ItemObject_TickTimers(sub->timers);
 }

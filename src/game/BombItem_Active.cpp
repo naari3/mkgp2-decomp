@@ -281,7 +281,7 @@ void BombItem_Update(ItemObject *item)
     SpriteSlot_SetTransform(&item->sprite, item->position, item->rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
     JointByName_GetWorldPosition(&joint, &item->sprite, "item_effect_joint");
-    VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, joint, item->scale, item->sprite.alpha);
+    Effect_TwoChild_Res8F_FollowItem(work->fx, joint, item->scale, item->sprite.alpha);
     ItemObject_TickTimers(work->timers);
 }
 

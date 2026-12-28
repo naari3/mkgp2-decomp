@@ -77,8 +77,6 @@ static inline void updateChild(float *row, DrawEffectWork *group, DrawEffect *ef
     }
 }
 
-/* ---- VfxEffect_UpdateChildPosScaleAlpha_Helper (0x800C7C0C): per-frame
- * update of a child sprite: restart its animation when scale and fade it. ---- */
 
 typedef struct { const char *name[4]; } JointTable;
 
@@ -771,9 +769,10 @@ void Effect_Res76_MatrixSource_Init(DrawEffect *effect) {
     }
 }
 
-/* ---- VfxEffect_UpdateChildSpinMatrix_Helper (0x800C7F38) ---- */
-
-void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, float (*matrix)[4])
+/* Called by the missile items (Item_HigeMissile, Item_Tick_Killer2Shot)
+ * each frame: hands the item's matrix to its Effect_Res76_MatrixSource_Init
+ * effect. */
+void Effect_Res76_MatrixSource_FollowItem(DrawEffect *self, float (*matrix)[4])
 {
     float world[4][4];
     float spin[4][4];
@@ -817,10 +816,9 @@ void Effect_Res7Eor62_Variant_Init(DrawEffect *effect) {
     }
 }
 
-/* ---- VfxEffect_UpdateChildVisScale_Helper (0x800C7D80) ---- */
-/* Update the child effect fade, position, scale and visibility. */
-
-void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, Vec position,
+/* Called by the cloud item each frame for its Effect_Res7Eor62_Variant_Init
+ * effect: fade, position, scale and visibility. */
+void Effect_Res7Eor62_Variant_FollowItem(DrawEffect *self, Vec position,
                                         float scale, float alpha)
 {
     if (self != 0) {
@@ -860,7 +858,10 @@ void Effect_Res5F_Init(DrawEffect *effect) {
     }
 }
 
-void VfxEffect_UpdateChildPosScaleAlpha_Helper(DrawEffect *self, Vec pos, float scale, float alpha)
+/* Called by the cloud item (Item_Kumo.cpp) each frame: moves its
+ * Effect_Res5F_Init effect to the item, restarting the animation, and
+ * scales and fades it. */
+void Effect_Res5F_FollowItem(DrawEffect *self, Vec pos, float scale, float alpha)
 {
     if (self != 0) {
         if (self->work.flags[1] && !self->work.flags[0]) {
@@ -1206,10 +1207,11 @@ void Effect_TwoChild_Res8F_Update(DrawEffect *effect) {
     }
 }
 
-/* ---- VfxEffect_UpdateTwoChildSpinAndSound_Helper (0x800C6A40) ---- */
-/* Update two orbiting children and maintain their positional sound. */
-
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec position, float scale, float alpha)
+/* Called by the bomb items (BombItem_Active, Item_NezumiBakudan,
+ * JigenBakudanItem) each frame for their Effect_TwoChild_Res8F_Update
+ * effect: moves the two orbiting children and keeps their positional
+ * sound. */
+void Effect_TwoChild_Res8F_FollowItem(DrawEffect *self, Vec position, float scale, float alpha)
 {
     if (self != 0) {
         DrawEffectWork *group = &self->work;

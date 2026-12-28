@@ -14,8 +14,8 @@ void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(struct DrawEffect *self);
 void DrawEffect_Cb_UVScroll_Tick(struct DrawEffect *self);
-void VfxEffect_UpdateChildSpinMatrix_Helper(struct DrawEffect *self, float (*matrix)[4]);
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(struct DrawEffect *self, Vec position, float scale, float alpha);
+void Effect_Res76_MatrixSource_FollowItem(struct DrawEffect *self, float (*matrix)[4]);
+void Effect_TwoChild_Res8F_FollowItem(struct DrawEffect *self, Vec position, float scale, float alpha);
 
 void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 
@@ -40,8 +40,8 @@ void Effect_KartAttach_Res59_Update(struct DrawEffect *effect);
 void Effect_KartJoint12_3Stage_Update(struct DrawEffect *effect);
 void Effect_Res5F_Init(struct DrawEffect *effect);
 void Effect_Res7Eor62_Variant_Init(struct DrawEffect *effect);
-void VfxEffect_UpdateChildPosScaleAlpha_Helper(struct DrawEffect *self, Vec pos, float scale, float alpha);
-void VfxEffect_UpdateChildVisScale_Helper(struct DrawEffect *self, Vec position, float scale, float alpha);
+void Effect_Res5F_FollowItem(struct DrawEffect *self, Vec pos, float scale, float alpha);
+void Effect_Res7Eor62_Variant_FollowItem(struct DrawEffect *self, Vec position, float scale, float alpha);
 
 }
 
