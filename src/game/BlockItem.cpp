@@ -245,7 +245,7 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
     }
 }
 
-static inline bool DecayLifetime(ItemObject *item, float decay)
+static bool DecayLifetime(ItemObject *item, float decay)
 {
     item->sprite.alpha -= decay;
     if (item->sprite.alpha < 0.0f)
@@ -253,7 +253,7 @@ static inline bool DecayLifetime(ItemObject *item, float decay)
     return false;
 }
 
-static inline void ApplyGravityAndTurn(ItemObject *item, float turn) {
+static void ApplyGravityAndTurn(ItemObject *item, float turn) {
     item->velocity.y += -0.1f;
     item->rotation.x = Angle_Wrap(turn + item->rotation.x);
 }

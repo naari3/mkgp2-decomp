@@ -186,11 +186,11 @@ void BananaTriple_Dispatch(ItemObject *item) {
     ItemObject_TickTimers(state->timers);
 }
 
-static inline void BananaTriple_Fall(ItemObject *self, float g) {
+static void BananaTriple_Fall(ItemObject *self, float g) {
     self->velocity.y += g;
 }
 
-static inline void BananaTriple_SetIdleAnim(ItemObject *self) {
+static void BananaTriple_SetIdleAnim(ItemObject *self) {
     if (self->sprite.anim != 4) {
         Item_StartSpriteAnim(self, 4);
     }
