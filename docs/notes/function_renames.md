@@ -5148,6 +5148,31 @@ The "badge" of a menu popup is the 184x128 picture beside its text
 | 0x80202F28 | MsgPopup_GetBadge | MsgPopup_GetPicture |
 | 0x803C1650 | g_popupBadgeRes | g_popupPictureRes |
 | 0x802035F0 | UpdateBadge__9clMnPopupFv | UpdatePicture__9clMnPopupFv |
+
+## Backup, BootDispatcher and Sprite (naari3/claude fakematch thread, 2026-12-28 11:20Z)
+
+BackupData's settings are nested structs; offsets are unchanged:
+
+| Old members | New |
+|---|---|
+| 0x020..0x02A (region, cabinet, ..., debugDisplay) | `options.` (BackupGameOptions) |
+| 0x02B..0x031 (b2B, volume, effectsVolume, soundMode, ...) | `sound.` (BackupSoundOptions) |
+| 0x044..0x04C (itemButtonBlue/Red, namCamOffsetY/X) | `panel.` (BackupPanelOptions) |
+| freeCardBuy, freeCardRenew, freeCardRewrite | freeCard.buy, .renew, .rewrite |
+| schedule[i] | schedule.day[i] |
+
+- `BackupRecord`, `BackupWords`, include/game/BackupShadowCopy.h and
+  include/game/Backup_GetMinutesSinceBoot_private.h are removed. Copies are
+  `g_backupShadowCopy = g_backupData;`.
+- BootDispatcher's `BootState` is `AmInfo` of include/triforce (0x60 bytes).
+- BackupConfig is in include/triforce/ambackup.h.
+- src/game/sprite/Sprite.cpp is split at 0x801A0BE0: the animation file loader
+  and the SprSlot_ functions are src/game/sprite/SpriteAnimData.cpp.
+  `__sinit_Sprite_cpp` (0x801A1714) is `__sinit_SpriteAnimData_cpp`.
+- SpriteHandle's profile timer is AccumTimer (include/game/types/AccumTimer.h).
+- Backup, playcamera, SpriteHandle, CarBodyDamage, Sprite and SpriteAnimData are
+  now written from the highest address down (their functions are the same).
+
 ## Templates that had plain names (naari3/claude fakematch thread, 2026-12-28 10:50Z)
 
 | Address | Old | New |

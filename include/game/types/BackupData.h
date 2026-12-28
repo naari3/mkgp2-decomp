@@ -80,6 +80,7 @@ typedef struct BackupData {
     /* 0x008 */ int w08; /* set to 0 with the defaults; boot reinitialises the backup when it is not 0 */
     /* 0x00C */ unsigned int coinsSeen;
     /* 0x010 */ unsigned int creditsSeen;
+    int : 32; /* unnamed, so not copied; keeps `time` at 0x18 where long long is 4-aligned */
     /* 0x018 */ long long time; /* OSGetTime() at the last publish */
     /* 0x020 */ BackupGameOptions options;
     /* 0x02B */ BackupSoundOptions sound;
