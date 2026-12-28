@@ -736,7 +736,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
-        float length = MovementLength(delta);
+        float length = delta.Length();
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
             delta.Scale(scale);
@@ -752,7 +752,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         delta.x -= previous.x;
         delta.y -= previous.y;
         delta.z -= previous.z;
-        float length = MovementLength(delta);
+        float length = delta.Length();
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
             delta.Scale(scale);
@@ -1120,7 +1120,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
             position.z += correction.z;
             original.setTranslation(position.x, position.y, position.z);
             if (!applied) {
-                float length = sqrtf(correction.x * correction.x + correction.y * correction.y + correction.z * correction.z);
+                float length = correction.Length();
                 float force = length;
                 if (2.9f < length) force = 2.9f;
                 if (corner < 2) force *= 0.5f;

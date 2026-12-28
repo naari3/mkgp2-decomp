@@ -195,20 +195,6 @@ struct WarpVec {
 
 extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed);
 
-static inline void WarpZone_Normalize(Vec *v) {
-    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    if (len <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
-
 WarpZone::WarpZone(const WarpNode *n) : node(n) {
     int i;
     for (i = 0; i < 4; i++) {
@@ -218,11 +204,11 @@ WarpZone::WarpZone(const WarpNode *n) : node(n) {
         edge[i].z = node->corner[j].z - node->corner[i].z;
     }
     SetVec(&normal, edge[0].x, edge[0].y, edge[0].z);
-    WarpZone_Normalize(&normal);
+    Car_Vec3Normalize(&normal);
     dir.x = node->exitAim.x - node->exitPos.x;
     dir.y = node->exitAim.y - node->exitPos.y;
     dir.z = node->exitAim.z - node->exitPos.z;
-    WarpZone_Normalize(&dir);
+    Car_Vec3Normalize(&dir);
 }
 
 unsigned char clWarpAutoRun::HasZone() {
@@ -267,7 +253,7 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
     }
-    len = sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
+    len = Car_Vec3Length(&this->vel);
     if (len > 100.0f) {
         scale = 100.0f / len;
         this->vel.x *= scale;

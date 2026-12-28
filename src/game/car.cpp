@@ -658,9 +658,7 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
     mv->movementOffset.x += v[0];
     mv->movementOffset.y += v[1];
     mv->movementOffset.z += v[2];
-    len = sqrtf(mv->movementOffset.x * mv->movementOffset.x +
-                           mv->movementOffset.y * mv->movementOffset.y +
-                           mv->movementOffset.z * mv->movementOffset.z);
+    len = Car_Vec3Length(&mv->movementOffset);
     if (len > mv->movementOffset.scale) {
         float k = mv->movementOffset.scale / len;
         mv->movementOffset.x *= k;
@@ -669,19 +667,6 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
     }
 }
 
-/* Returns the length the vector had. */
-static inline float TickNormalize(Vec3c *v) {
-    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    if (len <= 0.0f) {
-        v->x = v->y = v->z = 0.0f;
-        return 0.0f;
-    }
-    float inv = 1.0f / len;
-    v->x *= inv;
-    v->y *= inv;
-    v->z *= inv;
-    return len;
-}
 /* The speed at the top of the current speed table: the entry whose key is
  * the table's maximum progress. */
 static inline float TickTopSpeed(clCarObject *self) {
@@ -752,16 +737,6 @@ static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float z = a->x * b->y - a->y * b->x;
     o->Set(x, y, z);
 }
-static inline void PfsVecNormalize(Vec3c *v) {
-    float len = sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
-    if (len <= 0.0f) {
-        v->x = v->y = v->z = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        v->Scale(inv);
-    }
-}
-
 static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
     m->velocity = v;
 }
@@ -1432,7 +1407,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             PfsVecCopy(&up, &axis);
             kartUp.Set(orientation.f[4], orientation.f[5], orientation.f[6]);
             PfsVecCross(&axis, &kartUp, &up);
-            PfsVecNormalize(&axis);
+            axis.Normalize();
             Quatc rotation;
             CmuQuatAxisAngle(&rotation, &axis, 0.08726646f);
             CmuMtxFromQuat(&step, &rotation);
@@ -1726,10 +1701,10 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 Vec3c v_nb; /* sp+0x24 */
                 v_na.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
-                PfsVecNormalize(&v_na);
+                v_na.Normalize();
                 PfsVecCopy(&v_nb, &v_vb);
                 v_nb.y = 0.0f;
-                PfsVecNormalize(&v_nb);
+                v_nb.Normalize();
                 PfsVecCross(&v_na, &v_nb, &v_na);
                 if (fabsf(v_na.z + (v_na.x + v_na.y)) < 0.17453292f) {
                     flag = 1;
@@ -1815,7 +1790,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         m[6] = vm[9];
         m[10] = vm[10];
         m[14] = vm[11];
-        float spdJ = TickNormalize(&vel);
+        float spdJ = vel.Normalize();
         float ratio = spdJ / 220.0f;
         TickRotate(m, &vel, &vel);
         vel.Scale(ratio);
@@ -2188,8 +2163,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
         audio.get()->PlaySE(0x4c);
     }
     mv = movement.get();
-    sq = sqrtf(mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y +
-                          mv->velocity.z * mv->velocity.z);
+    sq = mv->velocity.Length();
     if (sq > 0.0f) {
         float k = 10.0f;
         *ox = k * (0.016666668f * mv->velocity.x);
