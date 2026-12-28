@@ -313,8 +313,6 @@ static inline unsigned char TCPConn_SelectReady(int socket, int write)
     return ready;
 }
 
-static inline unsigned char TCPConn_Writable(int socket) { return TCPConn_SelectReady(socket, 1); }
-
 /* Sends the buffered messages when the socket is writable and the last
  * send is done; a frame with no message sends an empty one (type 0xFFFF).
  * 1 when a send was started. */
@@ -336,7 +334,7 @@ int TCPConn::PollSend()
         headerActive = 1;
     }
     headerActive = 0;
-    if (TCPConn_Writable(socket) == 0) return 0;
+    if ((TCPConn_SelectReady(socket, 1)) == 0) return 0;
     AcSock_WriteTxBuf(buffer, (unsigned int)ioBuffer, sendWritePosition);
     acSend(socket, (unsigned int)ioBuffer, sendWritePosition, 0);
     sendWritePosition = 0;
