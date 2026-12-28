@@ -118,8 +118,8 @@ int clFlowEntry::Update() {
                     this->cardMode = 0;
                 }
             } else if (this->timeLeft < 1.5f) {
-                ChoicePanel_Choose(this->choice, 1, 0);
-                ChoicePanel_Close(this->choice);
+                this->choice->Choose(1, 0);
+                this->choice->Close();
                 this->cardDone = 1;
             } else {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
@@ -129,7 +129,7 @@ int clFlowEntry::Update() {
                     if (held) SetRumbleMode(0, RUMBLE_FLASH, 1);
                 }
             }
-            if (this->choice) ChoicePanel_Update(this->choice, dir, held);
+            if (this->choice) this->choice->Update(dir, held);
         } else if (!this->done && this->timeLeft > 3.0f) {
             if (pad->GetPressed(INPUT_CANCEL)) {
                 SetRumbleMode(1, RUMBLE_FLASH, 1);
@@ -143,7 +143,7 @@ int clFlowEntry::Update() {
     } else {
         if (this->choice) {
             if (this->choice->state == 6) return this->next;
-            else ChoicePanel_Update(this->choice, 0, 0);
+            else this->choice->Update(0, 0);
         } else return this->next;
     }
     if (this->done) {
@@ -160,7 +160,7 @@ int clFlowEntry::Update() {
 void clFlowEntry::Draw() {
     if (sprite) sprite->Draw();
     if (timeLeft < 6.0f && fade) fade->Draw();
-    if (choice) ChoicePanel_Draw(choice);
+    if (choice) choice->Draw();
 }
 
 /* ---- clFlowEntry::Poll (first in .text: -inline deferred emits in reverse order) ---- */
@@ -183,10 +183,10 @@ int clFlowEntry::Poll() {
         this->done = 1;
     } else if (this->cardMode && !this->cardDone) {
         if (this->choice->Choice() == 1) {
-            ChoicePanel_Close(this->choice);
+            this->choice->Close();
             this->cardDone = 1;
         } else if (this->choice->Choice() == 0) {
-            ChoicePanel_Close(this->choice);
+            this->choice->Close();
             this->cardDone = 1;
             g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);

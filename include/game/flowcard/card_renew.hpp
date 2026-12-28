@@ -42,13 +42,13 @@ inline void CardRenew::TickChoice() {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (this->credit->done == 1) {
-        ChoicePanel_Update(this->panel.p, dir, press);
+        this->panel.p->Update(dir, press);
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = 0.0f;
         }
     } else {
-        ChoicePanel_Update(this->panel.p, 0, 0);
+        this->panel.p->Update(0, 0);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (this->coins != coins) {
@@ -56,7 +56,7 @@ inline void CardRenew::TickChoice() {
     }
     this->coins = coins;
     if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
-        ChoicePanel_Choose(this->panel.p, 1, 1);
+        this->panel.p->Choose(1, 1);
         SetRumbleOutput(0, 0);
         this->msg->autoClose = 0;
         if (this->rewrite == 1) {
@@ -161,7 +161,7 @@ inline void CardRenew::TickRewrite() {
 }
 
 inline void CardRenew::Finish() {
-    ChoicePanel_Close(this->panel.p);
+    this->panel.p->Close();
     this->msg.p->Close();
     FlowGuide_Close();
 }
@@ -244,7 +244,7 @@ inline void CardRenew::Update() {
     this->msg.p->Update(GetInput()->held == 1);
     if (this->noticeOnly == 0) {
         if (this->state != CardRenew::STATE_CHOICE) {
-            ChoicePanel_Update(this->panel.p, 0, 0);
+            this->panel.p->Update(0, 0);
         }
         this->credit.p->Update();
     }
@@ -262,7 +262,7 @@ inline void CardRenew::Draw() {
         DRAW_CARD_ERROR(this->errTex, this->errCode, this->errCode != 0)
     } else {
         if (this->noticeOnly == 0) {
-            ChoicePanel_Draw(this->panel.p);
+            this->panel.p->Draw();
         }
         this->msg.p->Draw();
         this->credit.p->Draw();

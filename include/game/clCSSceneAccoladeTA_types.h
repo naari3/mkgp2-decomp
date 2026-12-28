@@ -124,7 +124,6 @@ void DebugPrintf(const char *fmt, ...);
 void HSD_StateInvalidate(int state);
 #include "game/SpriteHandle.h"
 clSceneInterface *clCSSceneGetTitle_Create(void);
-void ChoicePanel_Update(ChoicePanel *p, int dir, bool confirm);
 short Course_GetBgImage(int cup, int round, int half);
 float Course_GetRecordCursorX(int cup, int lng);
 

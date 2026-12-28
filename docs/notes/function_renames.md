@@ -5343,3 +5343,5 @@ header renamed with it.
 - 2026-12-28 fakematch thread: `CalcDistance__14RRPathFollowerFP3VecP3Vec` -> `CalcDistance__14RRPathFollowerFPC3VecPC3Vec` (0x801367F4): both positions are only read, so the parameters are const.
 
 - 2026-12-28 fakematch thread: `ItemEffect_Dispatch` -> `ItemEffectLane::Start` (car.cpp, 0x80050410): it only copied its lane parameter to a local, which is `this`.
+
+- 2026-12-28 fakematch thread: the ten `ChoicePanel_X(ChoicePanel *o, ...)` functions (Draw, Update, PlaceTexts, UpdateCredits, RefreshLayout, TickHide, TickConfirm, StartConfirm, Close, Choose; 0x8016039C-0x80161914) -> members `ChoicePanel::X(...)`, declared in game/types/ChoicePanel.h and defined inline in game/ChoicePanelInline.h.

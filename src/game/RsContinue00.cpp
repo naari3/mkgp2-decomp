@@ -186,7 +186,7 @@ void clRsContinueTask::Select() {
                         retries++;
                         timer = g_continueTimerStart + 1;
                     }
-                    ChoicePanel_Choose(detail, 0, 0);
+                    detail->Choose(0, 0);
                 }
             }
         } else {
@@ -207,7 +207,7 @@ void clRsContinueTask::Select() {
             state = STATE_CONFIRM;
         } else {
             state = STATE_CLOSE;
-            ChoicePanel_Close(detail);
+            detail->Close();
         }
         {
             clRankLog *log = teSingleton<clRankLog>::GetInstance();
@@ -220,7 +220,7 @@ void clRsContinueTask::Select() {
     return;
 
 confirmed:
-    ChoicePanel_Close(detail);
+    detail->Close();
     g_continueChosen = 1;
     {
         RoundResult *res = RoundResult_GetInstance();
@@ -260,7 +260,7 @@ confirmed:
 }
 
 void clRsContinueTask::Cancel() {
-    ChoicePanel_Choose(detail, 0, 0);
+    detail->Choose(0, 0);
     fader->Step();
     if (fader->Done()) {
         cursor = 0;
@@ -269,8 +269,8 @@ void clRsContinueTask::Cancel() {
 }
 
 void clRsContinueTask::Confirm() {
-    ChoicePanel_Choose(detail, 1, 0);
-    ChoicePanel_Close(detail);
+    detail->Choose(1, 0);
+    detail->Close();
     fader->Step();
     if (fader->Done()) {
         cursor = 1;
@@ -322,7 +322,7 @@ void clRsContinueTask::Update() {
     case STATE_CLOSE:
         TimerDisp_GetOrCreate()->Reset();
         prompt->FadeOut();
-        ChoicePanel_Close(this->detail);
+        this->detail->Close();
         state = STATE_FINISH;
         ItemDisplay_GetOrCreate()->Hide();
         break;
@@ -339,10 +339,10 @@ void clRsContinueTask::Update() {
     prompt->Tick();
     if (this->detail) {
         if (state == STATE_COIN_COUNT) {
-            ChoicePanel_Update(this->detail, 0, 0);
+            this->detail->Update(0, 0);
         } else {
             clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-            ChoicePanel_Update(this->detail, in->dir, 0);
+            this->detail->Update(in->dir, 0);
         }
     }
     counter->Update();
@@ -352,7 +352,7 @@ void clRsContinueTask::Draw() {
     list->Draw();
     prompt->Draw();
     if (detail) {
-        ChoicePanel_Draw(detail);
+        detail->Draw();
     }
     if (counter) {
         counter->Draw();

@@ -8,7 +8,7 @@
  * between clStringNode::Draw and CardRenew's functions, although it is
  * generated before Draw. So the two are in different files, and
  * ~clStringNode's is one whose first function was generated between
- * OldCardRewrite::Draw and CardRenew::Draw; there that is ChoicePanel_Draw,
+ * OldCardRewrite::Draw and CardRenew::Draw; there that is ChoicePanel::Draw,
  * ~TextManager or ~ResCtrl (all three dropped at link). Written in the class,
  * or left to the compiler, it lands elsewhere. */
 inline TextManager::~TextManager() {}

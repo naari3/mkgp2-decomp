@@ -30,7 +30,7 @@ inline CardRead::CardRead(unsigned char m)
         FlowGuide_Open(0x1AD4);
         if (Sci2Card_IsCardInReader() == 1) {
             card_send_read_cmd_init();
-            ChoicePanel_Choose(panel.p, 0, 0);
+            panel.p->Choose(0, 0);
             state = STATE_READ;
         } else {
             card_send_insert_cmd_init();
@@ -62,7 +62,7 @@ inline void CardRead::TickInsert() {
         case CARDRW_ERR_PRINTER:
         default:
             if (Sci2Card_IsCardInReader() == 1) {
-                ChoicePanel_Choose(this->panel.p, 0, 0);
+                this->panel.p->Choose(0, 0);
                 this->state = CardRead::STATE_READ;
                 this->msg.p->Close();
                 card_send_read_cmd_init();
@@ -78,10 +78,10 @@ inline void CardRead::TickInsert() {
     if (Sci2Card_IsCardInReader() == 1) {
         dir = 0;
         press = 0;
-        ChoicePanel_Choose(this->panel.p, 0, 0);
+        this->panel.p->Choose(0, 0);
     }
     if (this->msg->state == 0) {
-        ChoicePanel_Update(this->panel.p, dir, press);
+        this->panel.p->Update(dir, press);
         this->timeLeft -= 0.016666668f;
         if (this->timeLeft < 0.0f) {
             this->timeLeft = -1.0f;
@@ -90,10 +90,10 @@ inline void CardRead::TickInsert() {
             SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
     } else {
-        ChoicePanel_Update(this->panel.p, 0, 0);
+        this->panel.p->Update(0, 0);
     }
     if (this->panel->Choice() == 1 || this->timeLeft <= 0.0f) {
-        ChoicePanel_Choose(this->panel.p, 1, 1);
+        this->panel.p->Choose(1, 1);
         this->state = CardRead::STATE_INSERT_THEN_CANCEL;
         return;
     }
@@ -125,7 +125,7 @@ inline void CardRead::TickRead() {
                 if ((signed char)g_playerData.cardState != CARDVER_CURRENT) {
                     this->legacyCard = 1;
                 }
-                ChoicePanel_Choose(this->panel.p, 0, 0);
+                this->panel.p->Choose(0, 0);
                 Finish();
                 break;
             case CARDREAD_UPDATE_PENDING:
@@ -189,7 +189,7 @@ inline void CardRead::TickCancel() {
         break;
     case CARDRW_OK:
         if (Sci2Card_IsCardInReader() == 1 || Sci2Card_Singleton_Get()->IsCardInside() == 1) {
-            ChoicePanel_Choose(this->panel.p, 0, 0);
+            this->panel.p->Choose(0, 0);
             this->state = CardRead::STATE_READ;
             Sci2Card_ResetRetryAndStatus();
             card_send_read_cmd_init();
@@ -201,7 +201,7 @@ inline void CardRead::TickCancel() {
         }
         break;
     default:
-        ChoicePanel_Choose(this->panel.p, 0, 0);
+        this->panel.p->Choose(0, 0);
         Sci2Card_ResetRetryAndStatus();
         card_send_read_cmd_init();
         this->state = CardRead::STATE_READ;
@@ -230,7 +230,7 @@ inline void CardRead::TickInsertThenCancel() {
         case CARDRW_ERR_PRINTER:
         default:
             if (Sci2Card_IsCardInReader() == 1) {
-                ChoicePanel_Choose(this->panel.p, 0, 0);
+                this->panel.p->Choose(0, 0);
                 this->state = CardRead::STATE_READ;
                 card_send_read_cmd_init();
             } else {
@@ -252,7 +252,7 @@ inline unsigned char CardRead::ConsumeRetry() {
             this->msg.p->Close();
         }
         this->msg.p->SetLayout(FLOWMSG_START_WITHOUT_CARD);
-        ChoicePanel_Choose(this->panel.p, 1, 0);
+        this->panel.p->Choose(1, 0);
         return 1;
     }
     return 0;
@@ -293,7 +293,7 @@ inline void CardRead::Finish() {
     this->timeLeft = -1.0f;
     FlowTimer_Set(-1.0f);
     this->state = CardRead::STATE_FINISH;
-    ChoicePanel_Close(this->panel.p);
+    this->panel.p->Close();
     if (g_cardUse == 0) {
         FlowGuide_Close();
     }
@@ -348,7 +348,7 @@ inline void CardRead::Update() {
         break;
     }
     if (this->cardsOff == 0 && this->state != CardRead::STATE_INSERT) {
-        ChoicePanel_Update(this->panel.p, 0, 0);
+        this->panel.p->Update(0, 0);
     }
     this->msg.p->Update(GetInput()->held == 1);
     FlowTimer_Set(this->timeLeft);
@@ -362,7 +362,7 @@ inline void CardRead::Draw() {
     if (this->state == CardRead::STATE_ERROR) {
         DRAW_CARD_ERROR(this->errTex, this->errCode, 1)
     } else {
-        ChoicePanel_Draw(this->panel.p);
+        this->panel.p->Draw();
         this->msg.p->Draw();
     }
 }

@@ -115,7 +115,7 @@ void NetJoinPopup::Update() {
     }
     timer++;
     if (popup) {
-        ChoicePanel_Update(popup, in->dir, pressed);
+        popup->Update(in->dir, pressed);
     }
     if (spr) {
         spr->AdvanceAnim(0.0165f);
@@ -151,7 +151,7 @@ void NetJoinPopup::Draw() {
         spr->Draw();
     }
     if (popup) {
-        ChoicePanel_Draw(popup);
+        popup->Draw();
     }
 }
 

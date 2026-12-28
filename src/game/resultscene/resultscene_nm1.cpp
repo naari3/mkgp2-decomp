@@ -294,8 +294,8 @@ void clCSPartsGetTitle::Update() {
         scale -= 0.016666668f;
         if (scale <= 0.0f) {
             scale = -1.0f;
-            ChoicePanel_Choose(detail, 1, 0);
-            ChoicePanel_Close(detail);
+            detail->Choose(1, 0);
+            detail->Close();
         }
         if (RSDetail_Mode(detail) != 2 || scale <= 0.0f) {
             titleChanged = RSDetail_Accept(detail);
@@ -334,9 +334,9 @@ void clCSPartsGetTitle::Update() {
     }
     if (detail) {
         if (state == STATE_ASK) {
-            ChoicePanel_Update(detail, in->dir, RSInput_Pressed(in));
+            detail->Update(in->dir, RSInput_Pressed(in));
         } else {
-            ChoicePanel_Update(detail, 0, 0);
+            detail->Update(0, 0);
         }
     }
     SpriteHandle_RecomputeCull(sprite);
@@ -378,7 +378,7 @@ void clCSPartsGetTitle::Draw() {
         }
     }
     if (detail) {
-        ChoicePanel_Draw(detail);
+        detail->Draw();
     }
     DrawScreenFill(7, 0.0f, 0.0f, 0.0f, alpha);
 }

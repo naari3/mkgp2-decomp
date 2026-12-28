@@ -163,12 +163,12 @@ void clMnCardT01::Select() {
                         retries++;
                         timer = g_cardMenuRetryTimeouts[1] + 1;
                     }
-                    ChoicePanel_Choose(detail, 0, 0);
+                    detail->Choose(0, 0);
                 }
             }
         } else {
             state = STATE_FINISH;
-            ChoicePanel_Close(detail);
+            detail->Close();
         }
     }
     if (timer > 0) {
@@ -184,11 +184,11 @@ void clMnCardT01::Select() {
             fader->Set(0, 15, 15);
             state = STATE_CHOOSE_NO;
             resumeState = STATE_FINISH;
-            ChoicePanel_Close(detail);
+            detail->Close();
         } else {
             UiSE_Decide2();
             state = STATE_FINISH;
-            ChoicePanel_Close(detail);
+            detail->Close();
         }
     }
     this->creditReady = creditReady;
@@ -197,7 +197,7 @@ purchase:
     ItemDisplay_GetOrCreate()->Hide();
     TimerDisp_GetOrCreate()->SetTime(-1.0f);
     prompt->FadeOut();
-    ChoicePanel_Close(detail);
+    detail->Close();
     UiSE_Decide2();
     state = STATE_SAVE;
     subState = SAVE_WRITE;
@@ -216,7 +216,7 @@ purchase:
  * screen goes back to resumeState with the cursor on YES. ChooseNo is the
  * same for NO. */
 void clMnCardT01::ChooseYes() {
-    ChoicePanel_Choose(detail, 0, 0);
+    detail->Choose(0, 0);
     fader->Step();
     if (fader->Done()) {
         cursor = 0;
@@ -224,7 +224,7 @@ void clMnCardT01::ChooseYes() {
     }
 }
 void clMnCardT01::ChooseNo() {
-    ChoicePanel_Choose(detail, 1, 0);
+    detail->Choose(1, 0);
     fader->Step();
     if (fader->Done()) {
         cursor = 1;
@@ -333,9 +333,9 @@ void clMnCardT01::Update() {
     }
     if (detail) {
         if (state == 5) {
-            ChoicePanel_Update(detail, 0, 0);
+            detail->Update(0, 0);
         } else {
-            ChoicePanel_Update(detail, teSingleton<clMenuInput>::GetInstance()->dir, 0);
+            detail->Update(teSingleton<clMenuInput>::GetInstance()->dir, 0);
         }
     }
     counter->Update();
@@ -345,7 +345,7 @@ void clMnCardT01::Update() {
 
 void clMnCardT01::Draw() {
     if (detail) {
-        ChoicePanel_Draw(detail);
+        detail->Draw();
     }
     if (counter) {
         counter->Draw();
