@@ -3,13 +3,12 @@
  * in this build. */
 #include "game/types/va_list.h"
 #include "game/Debug.h"
+#include "game/types/BackupData.h"
 
 /* dolphin/os.h needs MSL's stdarg.h, not on the game units' include path */
 extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" int vsprintf(char *, const char *, va_list); /* MSL_C/printf.h needs MSL's ansi_files.h, not on the game units' include path */
-
-#include "game/types/BackupData.h"
 
 /* Formats into a stack buffer with interrupts off and reports it, while
  * the debug display option is on. */

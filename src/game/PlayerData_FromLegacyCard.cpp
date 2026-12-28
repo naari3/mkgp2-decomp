@@ -3,13 +3,12 @@
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
-class clRankLog;
-extern "C" {
 #include "game/CardSaveData_Parser.h"
 #include "game/ItemAlias.h"
 #include "game/types/teSingleton.h"
 #include "game/RankLog.h"
-}
+class clRankLog;
+
 /* Fills the record from an unpacked old card: its name, last character, the
  * items it owns (through their alias ids), the plays left and its update
  * flag. Cup progress comes from the old card's six cup rows: with ura 1 or

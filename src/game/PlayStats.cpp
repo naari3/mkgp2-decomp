@@ -8,10 +8,6 @@
 #include "game/PCBCheck.h"
 #include "game/types/PlayerData.h"
 #include "game/GameIds.h"
-
-#define PLAYSTATS_MAX 99999999u
-#define PLAYSTATS_MAX6 999999u
-
 #include "game/types/PlayStats.h"
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
@@ -19,6 +15,9 @@
 #include "game/Backup.h"
 #include "game/types/mem_fns.h"
 #include "game/BootDispatcher.h"
+
+#define PLAYSTATS_MAX 99999999u
+#define PLAYSTATS_MAX6 999999u
 
 /* g_playStatsPlayKind, also the index of CharacterPlays::plays. */
 enum { PLAYKIND_NONE = -1, PLAYKIND_CARD_BOUGHT = 0, PLAYKIND_NO_CARD = 1 };

@@ -18,17 +18,20 @@
 #include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/types/TextManager.h"
-
-extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 #include "game/GetLangText.h"
 #include "game/CourseTables.h"
-
 #include "game/PlayerData_IsUraUnlocked.h"
-}
-
 #include "game/unused_zero.h"
+#include "game/types/InputPlayer.h"
+#include "game/types/ResCtrl.h"
+#include "game/types/FxData.h"
+#include "game/types/clCSPartsInerface.h"
+#include "game/SpriteAnimHandle_private.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/types/clCSPartsConquer.h"
+
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
 static const int s_cupOrder[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
 static const int sUnusedZeros16[16] = {0}; /* nothing reads it */
@@ -48,12 +51,6 @@ static const int s_cupParam[8][3] = {
     {0x1EA6, 0x1EAE, 0x1EB6}, {0x1EA7, 0x1EAF, 0x1EB7}, {0x1EA8, 0x1EB0, 0x1EB8}, {0x1EA9, 0x1EB1, 0x1EB9},
 };
 
-#include "game/types/InputPlayer.h"
-
-#include "game/types/ResCtrl.h"
-
-#include "game/types/FxData.h"
-
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
 extern "C" {
 int sResultSceneTopId = 122;
@@ -63,17 +60,10 @@ int sResultSceneBottomFxId = 66;
 int sResultSceneMarkerId = 118;
 }
 
-#include "game/types/clCSPartsInerface.h"
-
-#include "game/SpriteAnimHandle_private.h"
-#include "game/SpriteGroupCreate.h"
-
 static float Lerp(float a, float b, float r) {
     float d = b - a;
     return d * r + a;
 }
-
-#include "game/types/clCSPartsConquer.h"
 
 clCSPartsConquer::clCSPartsConquer() {
     int cc;

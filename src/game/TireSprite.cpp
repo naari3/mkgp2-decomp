@@ -9,6 +9,7 @@
 #include "game/types/clDrawManager.h"
 #include "game/types/clCamera.h"
 #include "game/speed_curves.h"
+#include "game/unused_zero.h"
 /* The two tire sprite resource ids: the first object of the .sdata2 pool. */
 static const int sTireSpriteResources[2] = { 7661, 7667 };
 /* The tire-sprite textures, palettes and TLUTs LoadEffect loads (.sdata,
@@ -16,7 +17,6 @@ static const int sTireSpriteResources[2] = { 7661, 7667 };
 GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };
 TEXPalette *g_tireSpritePalettes[2] = { 0, 0 };
 GXTlutObj *g_tireSpriteTluts[2] = { 0, 0 };
-#include "game/unused_zero.h"
 extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
 
 /* Loads the two textures of the sprite (picture and alpha mask); stops at

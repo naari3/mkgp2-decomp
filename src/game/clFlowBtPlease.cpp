@@ -13,13 +13,9 @@
  * (docs/notes/rtti_classes.md, "clFlowBtPlease").
  */
 #include "game/types/SpriteAnimSample.h"
-#include <list>
 #include "game/GameIds.h"
 #include "game/Scene3D.h"
 #include "game/sprite/Sprite.h"
-/* The target passes the value as a const short here (it changes register
- * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
-struct Sprite;
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/PlayerData.h"
 #include "game/RankingSpriteOwner_private.h"
@@ -27,10 +23,6 @@ struct Sprite;
 #include "game/types/pcb_link.h"
 #include "game/singleton.h"
 #include "game/types/size_t.h"
-
-extern "C" {
-class clRankLog;
-
 #include "game/clGame.h"
 #include "game/PCBCheck.h"
 #include "game/clFlow.h"
@@ -40,15 +32,26 @@ class clRankLog;
 #include "game/SpriteGroupCreate.h"
 #include "game/RankLog.h"
 #include "game/FaceEffect.h"
-/* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
-#include "game/KartItem.h"
 #include "game/LObjList.h"
-}
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
-
 #include "game/types/clMenuNode.h"
 #include "game/types/TextManager.h"
+#include "game/types/clFlowBtPlease.h"
+#include "game/ResourceTable.h"
+#include "game/SpriteHandle.h"
+#include "game/types/teSingleton.h"
+#include <list>
+/* The target passes the value as a const short here (it changes register
+ * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
+struct Sprite;
+
+extern "C" {
+class clRankLog;
+
+/* KartItem.cpp functions; KartItem.h declares `struct Vec`, which this unit has as a typedef from mtx.h */
+#include "game/KartItem.h"
+}
 
 namespace nsFlowBtPlease {
 /* One player's name plate with the driver model. */
@@ -78,11 +81,8 @@ public:
 };
 }
 
-#include "game/types/clFlowBtPlease.h"
-
 /* Ranking curve samples, character names, panel placements and animation IDs. */
 #include "game/speed_curves.h"
-#include "game/ResourceTable.h"
 /* Character names for the ranking board, katakana and full-width roman, by
  * character; RankingCharacterName shows the katakana row when
  * isEnglishVersion() returns 0. */
@@ -124,8 +124,6 @@ static const float rankingMirrorX[16] = {
     450.0f, 450.0f, 470.0f, 470.0f, 450.0f, 450.0f, 450.0f, 470.0f
 };
 
-#include "game/SpriteHandle.h"
-#include "game/types/teSingleton.h"
 static inline const char *RankingCharacterName(int character) {
     if (isEnglishVersion() == 0) {
         return characterNamesKana[character];

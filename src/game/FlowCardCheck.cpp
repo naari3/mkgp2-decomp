@@ -8,6 +8,10 @@
 #include "game/types/ResCtrl.h"
 #include "game/FlowCardCheckPages_private.h"
 #include "game/GameIds.h"
+#include "game/unused_zero.h"
+#include "game/shared_param_table.h"
+#include "game/speed_curves.h"
+#include "game/SpriteAnimTraversal_private.h"
 
 static int kDateGrp0[] = {0x151};
 static int kDateGrp1[] = {0x152};
@@ -57,9 +61,6 @@ extern "C" const char *g_cardCheckCcNames[3] = {
     "50cc", "100cc", "150cc"
 };
 
-#include "game/unused_zero.h"
-#include "game/shared_param_table.h"
-#include "game/speed_curves.h"
 static const int kCards[5][12] = {{6, 2, 1, 0, 7, 3, 11, 8, 10, 9, 13, 12}, {4, 5, 42, 15, 30, 14, 22, 23, 44, 27, 43, 59}, {38, 40, 39, 58, 37, 16, 41, 45, 19, 25, 29, 20}, {24, 31, 35, 34, 33, 18, 28, 32, 21, 36, 26, 17}, {46, 54, 48, 50, 53, 57, 55, 56, 49, 52, 47, 51}};
 static const Vec2 kDateGrpPos[6] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {339.0f, 286.0f}, {452.0f, 285.0f}, {339.0f, 378.0f}, {452.0f, 378.0f}};
 static const Vec2 kDateTextPos[12] = {{398.0f, 100.0f}, {34.0f, 100.0f}, {82.0f, 178.0f}, {82.0f, 274.0f}, {82.0f, 369.0f}, {294.0f, 178.0f}, {455.0f, 104.0f}, {78.0f, 146.0f}, {78.0f, 242.0f}, {78.0f, 337.0f}, {290.0f, 146.0f}, {448.0f, 335.0f}};
@@ -93,7 +94,6 @@ inline int PlayerData::CardRes(int i) {
     return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(this, kCards[i / 12][i % 12]), 0);
 }
 
-#include "game/SpriteAnimTraversal_private.h"
 #include <dolphin/gx/GXEnum.h>
 
 /* Puts the cursor frames (grp 4 to 6) on the selected cell and the row

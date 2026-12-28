@@ -10,15 +10,7 @@
  * own address, not through the section base the literals use, and it lies
  * ahead of the literals of functions generated before the constructor. */
 #include "game/speed_curves.h"
-extern "C" {
-extern const char *const g_buildStampLabel;
-const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
-extern "C" const char g_emptyLabel[] = "";
-static const char s_applicationLabel[] = "application\n";
-}
-
 #include "game/types/PlayerData.h"
-extern "C" {
 #include "game/Metrics.h"
 #include "game/Profiler.h"
 #include "game/clRom.h"
@@ -26,36 +18,33 @@ extern "C" {
 #include "game/OSAlloc_Game.h"
 #include "game/PCBCheck.h"
 #include "game/car.h"
-}
-
 #include "game/types/operator_new.h"
-
 #include "game/types/clJobRunner.h"
-
 #include "game/types/FlowDispatcher.h"
-
 #include "game/CreditHud.h"
-extern "C" {
 #include "game/types/BackupData.h"
 #include "game/Sci2CardRW.h"
 #include "game/BootDispatcher.h"
 #include "game/clJobRunner.h"
 #include "dolphin/gx/GXManage.h"
-struct InputManager;
 #include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
-void StrPcb_DrawErrorScreen(void); /* no header declares it */
-#include "game/SpriteHandle.h"
-}
 #include "game/types/clInputInterface.h"
 #include "game/InputMgr.h"
 #include "game/types/ScopedTimer.h"
-
 #include "game/types/size_t.h"
-
 #include "game/types/FlowEntry.h"
-
 #include "game/types/clMenu.h"
+extern "C" {
+extern const char *const g_buildStampLabel;
+const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
+extern "C" const char g_emptyLabel[] = "";
+static const char s_applicationLabel[] = "application\n";
+
+struct InputManager;
+void StrPcb_DrawErrorScreen(void); /* no header declares it */
+#include "game/SpriteHandle.h"
+}
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }
 
