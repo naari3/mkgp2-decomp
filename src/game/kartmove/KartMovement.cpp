@@ -205,15 +205,7 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     prevPos.Set(posXYZ.x, posXYZ.y, posXYZ.z);
     yaw = angle;
     orientation.Identity();
-    Matrix44 rotation;
-    rotation.Identity();
-    float radians = (float)(0.017453292519943295 * yaw);
-    float c = (float)cos(radians);
-    float sn = sinf(radians);
-    rotation.m[0][0] = c; rotation.m[2][0] = sn;
-    rotation.m[2][2] = c; rotation.m[0][2] = -sn;
-    rotation *= orientation;
-    orientation = rotation;
+    orientation.RotateY(0.017453292519943295 * yaw);
     previous.Set(orientation);
     matrixD8.Identity();
     heading.Set(0.0f, 0.0f, 0.0f);
@@ -606,18 +598,8 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
 /* ---- KartMovement::SyncPrevMatrices ---- */
 
 void KartMovement::SyncPrevMatrices() {
-    int i;
-    int j;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            matrixD8.m[i][j] = orientation.m[i][j];
-        }
-    }
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            previous.m[i][j] = orientation.m[i][j];
-        }
-    }
+    matrixD8.Copy(orientation);
+    previous.Copy(orientation);
 }
 
 /* ---- KartMovement::ApplyYaw ---- */
@@ -1175,7 +1157,7 @@ void KartMovement::SetRotation(float *m) {
     float ty = this->orientation.m[3][1];
     float tz = this->orientation.m[3][2];
     for (i = 0; i < 16; i++) {
-        ((float *)this->orientation.m)[i] = m[i];
+        this->orientation.v[i] = m[i];
     }
     this->orientation.m[3][0] = tx;
     this->orientation.m[3][1] = ty;
@@ -1189,7 +1171,7 @@ void KartMovement::SetMatrix(float *m) {
     int i;
     this->prevPos = this->posXYZ;
     for (i = 0; i < 16; i++) {
-        ((float *)this->orientation.m)[i] = m[i];
+        this->orientation.v[i] = m[i];
     }
     SetVec(&this->posXYZ, m[12], m[13], m[14]);
     UpdateYaw();

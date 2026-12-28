@@ -65,31 +65,6 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
 
 /* libm's double cos and sin; the unit takes no math header */
 
-/* a = a * b, worked out in `product` first. */
-static inline void TE_MtxMul(Matrix44 *a, const Matrix44 *b, float *product) {
-    float *output;
-    const float *right = b->v;
-    int n;
-    int i;
-    int j;
-
-    n = 0;
-    output = product;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            float value = a->m[i][0] * right[0 + j];
-            value += a->m[i][1] * right[4 + j];
-            value += a->m[i][2] * right[8 + j];
-            value += a->m[i][3] * right[12 + j];
-            output[n + j] = value;
-        }
-        n += 4;
-    }
-    for (i = 0; i < 16; ++i) {
-        a->v[i] = product[i];
-    }
-}
-
 static inline ItemEffectBus *TE_GetItemBus(const KartVisual *e) {
     return e->driver->itemBus;
 }
@@ -495,31 +470,21 @@ void KartVisual::SetSecondaryVisualState(int v, unsigned char reset) {
  * gives the const effect parameter its own alias set, allowing the three scale
  * loads to run between the identity stores. */
 void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
-    ItemEffectBus *st;
     float x, y, z;
-    Matrix44 a;
-    float t1[16];
-    Matrix44 r;
-    int k;
-    float ang;
-    float t3[16];
-    float t2[16];
 
     out->Identity();
     out->m[0][0] *= 1.2f * this->scale.x;
     out->m[1][1] *= 1.2f * this->scale.y;
     out->m[2][2] *= 1.2f * this->scale.z;
-    TE_MtxMul(out, src, t1);
+    *out *= *src;
 
-    st = TE_GetItemBus(this);
-    a.Identity();
-    ang = 0.017453292519943295 * Saturate<float>(this->lean, -10.0f, 10.0f);
-    r.SetRotationZ(ang);
-    TE_MtxMul(&r, &a, t2);
-
-    a = r;
-    TE_MtxMul(&a, out, t3);
-    out->Set(a);
+    ItemEffectBus *st = TE_GetItemBus(this);
+    Matrix44 pose;
+    pose.Identity();
+    float angle = 0.017453292519943295 * Saturate<float>(this->lean, -10.0f, 10.0f);
+    pose.RotateZ(angle);
+    pose *= *out;
+    out->Set(pose);
 
     if (TE_StateHasFlagLo(st, 0x10) == 1 || TE_StateHasFlagLo(st, 0x8) == 1) {
         float k = this->wheelScale;

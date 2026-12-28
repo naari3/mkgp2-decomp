@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLCGAMEDN_H
 #define GAME_TYPES_CLCGAMEDN_H
 
+#include "game/types/Matrix44.h"
 #include "game/types/clCGame.h"
 #include "game/types/Vec.h"
 
@@ -64,8 +65,8 @@ struct JumpGauge {
     float step;
     float spin;
     float lift;
-    float delta[16];
-    float mtx[16];
+    Matrix44 delta;
+    Matrix44 mtx;
     ~JumpGauge();
     void Set(int n);
     JumpGauge();

@@ -433,7 +433,7 @@ void JumpGauge::Update(clCarObject *car) {
         if (++count >= div) {
             count = 0;
             float h = car->GetVisual()->GetSpinAngle();
-            memcpy(mtx, car->GetTransformMatrix(), 0x40);
+            memcpy(&mtx, car->GetTransformMatrix(), 0x40);
             car->physicsOn = 1;
             car->FrameUpdate(0);
             car->physicsOn = 0;
@@ -447,14 +447,14 @@ void JumpGauge::Update(clCarObject *car) {
             float x = m[0][3];
             float y = m[1][3];
             float z = m[2][3];
-            float cur[16];
-            memcpy(cur, car->GetTransformMatrix(), 0x40);
+            Matrix44 cur;
+            memcpy(&cur, car->GetTransformMatrix(), 0x40);
             for (int i = 0; i < 16; i++) {
-                delta[i] = step * (cur[i] - mtx[i]);
+                delta.v[i] = step * (cur.v[i] - mtx.v[i]);
             }
-            delta[12] = step * (x - pos.x);
-            delta[13] = step * (y - pos.y);
-            delta[14] = step * (z - pos.z);
+            delta.m[3][0] = step * (x - pos.x);
+            delta.m[3][1] = step * (y - pos.y);
+            delta.m[3][2] = step * (z - pos.z);
             spin = step * (car->GetVisual()->GetSpinAngle() - h);
             {
                 float lift = this->lift;
@@ -468,13 +468,13 @@ void JumpGauge::Update(clCarObject *car) {
         float lift = this->lift;
         KartDriver *r = car->GetDriver();
         r->swayPhase += lift;
-        mtx[12] = pos.x;
-        mtx[13] = pos.y;
-        mtx[14] = pos.z;
+        mtx.m[3][0] = pos.x;
+        mtx.m[3][1] = pos.y;
+        mtx.m[3][2] = pos.z;
         for (int i = 0; i < 16; i++) {
-            mtx[i] += delta[i];
+            mtx.v[i] += delta.v[i];
         }
-        car->SetMatrix(mtx);
+        car->SetMatrix(mtx.v);
         (car->GetDriver())->AddTireSpin(spin * count);
     }
 }

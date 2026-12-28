@@ -188,6 +188,14 @@ struct Matrix44 {
         rotation *= *this;
         *this = rotation;
     }
+    /* The same about the z axis. */
+    void RotateZ(float angle)
+    {
+        Matrix44 rotation;
+        rotation.SetRotationZ(angle);
+        rotation *= *this;
+        *this = rotation;
+    }
 #endif
 };
 
