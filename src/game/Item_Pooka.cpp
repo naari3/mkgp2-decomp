@@ -35,8 +35,9 @@
  * frames, swelling up to five times its size (u14.size), slower at 50 cc
  * (Item_Pooka_HeldThrown). On a kart it rides along it and, when the
  * rebound ends, delivers the hit if it struck directly and bursts
- * (Effect_PookaBalloon_Update); an item or a wall burst it too. Pushed, it circles the pusher; a fall or its
- * time running out make it fall and fade. */
+ * (Effect_PookaBalloon_Update); an item or a wall burst it too. Pushed,
+ * it circles the pusher; a fall or its time running out make it fall and
+ * fade. */
 struct SpriteSlot;
 
 static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
