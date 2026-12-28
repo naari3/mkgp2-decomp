@@ -282,15 +282,16 @@ inline void clEnemyThink::Notify() {
     clObjCollChecker *coll = g_aiCollisionMgr;
     if (coll) coll->Add(GetCollidedObject(), 0);
 }
-static void UpdateKart(AISystem *self, int i) {
+/* One computer kart's frame, then its collision object is registered. */
+inline void AISystem::UpdateKart(int i) {
     clEnemyThink *ctrl = g_enemyThinks[i];
     if (ctrl) {
-        self->box->UpdateKart(i);
+        box->UpdateKart(i);
         ctrl->Notify();
     }
 }
 inline void AISystem::UpdateAll() {
-    for (int i = 0; i < 8; ++i) UpdateKart(this, i);
+    for (int i = 0; i < 8; ++i) UpdateKart(i);
 }
 inline clEnemyThinkBoxInterface *AISystem::GetThinkBox() {
     return box.get();
