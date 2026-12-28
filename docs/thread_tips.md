@@ -15024,3 +15024,29 @@ Sprite were turned after these were known:
   (game/DemoKartScene.h). The order of the two floats declared in WidenView
   is their stack order. The demo scenes' block that moves the kart to its
   joint does not match as an inline (8 forms), so each scene has its own.
+
+## One vector class and one matrix class (12-28 13:15Z)
+
+The per-file vector and matrix structs of src/game are mostly copies of two
+classes, and their functions were ordinary members that the compiler expanded.
+Use these first; a new file-local Mtx/Vec struct is probably one of them.
+
+- `Vec3c` (types/Vec3c.h): Set, Scale, Add, Sub, Dot, Length, Normalize. The
+  form matters for units not converted yet: `Dot` puts each product in its own
+  variable and returns zz + (xx + yy), and Length and Normalize call it. For
+  a plain Vec use Car_Vec3Length / Car_Vec3Normalize; those add up in one
+  expression, and CarBodyDamage needs them for four of its vectors.
+  Gone: WarpVec, clShadowManager's Vec3f, about 30 local helpers. Not Vec3c:
+  QuadFrame's QuadVector (its function has no ~Vec3c in the exception
+  table), OrthoVec, clMrrDisp2's RivalVector (its copies go through more
+  float registers, 32 forms tried).
+- `Matrix44` (types/Matrix44.h): Identity (nested loops), Init (one loop over
+  16), Set, Scale, SetTranslation, SetRotationX/Y, RotateX/Y, operator*=,
+  Transform. Three details carry the match: operator*= declares `row` and
+  `column` before its output pointer and calls RowTimesColumn; SetRotationY
+  takes `cos` where SetRotationX takes `cosf`; Transform reads x, y, z first.
+  Gone: EnemyRunMatrix, WallCollisionMatrix, PhysicsGroundMatrix, Mtx44f,
+  DriveMtx, CollisionMatrix, most of Matrix44Inline.h.
+- Still separate: KCMatrix (clEnemyThink), KartMovement's MatrixMultiply and
+  MultiplyOrientation (the row pointer starts at the kart, not at the member),
+  Mtx44Concat in CarBodyDamage and Sprite, playcamera's Mtx44S.
