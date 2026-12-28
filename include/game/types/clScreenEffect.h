@@ -52,6 +52,8 @@ struct TransitionRouletteInit {
     }
 
     void DrawCarAndQuad(float fade, float angle);
+
+    void Draw();
 };
 #include "game/types/teSingleton.h"
 class clScreenEffect;

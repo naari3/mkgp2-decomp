@@ -128,7 +128,6 @@ static inline void RestoreScreenChannel() {
     GXSetChanCtrl(GX_COLOR0A0, GX_ENABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
 }
 
-extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *);
 
 static inline void ScreenFlatMaterial(GXBlendFactor dst) {
     GXSetNumTevStages(1);
@@ -313,11 +312,10 @@ void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
 /* The roulette transition: the turning model (DrawCarRouletteAndQuad)
  * and, while active, a frame of four quads over it, nearly opaque at the
  * screen's edges and fading towards a 140 x 60 hole in the middle. */
-extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *self)
-{
-    if (self->remaining <= 0.0f) return;
-    self->DrawCarAndQuad(self->fade, self->speed);
-    if (self->active != 1) return;
+void TransitionRouletteInit::Draw() {
+    if (remaining <= 0.0f) return;
+    DrawCarAndQuad(fade, speed);
+    if (active != 1) return;
     GXSetZMode(GX_DISABLE, GX_NEVER, GX_DISABLE);
     GXSetZCompLoc(GX_FALSE);
     GXSetCullMode(GX_CULL_BACK);
@@ -518,7 +516,7 @@ void clScreenEffect::RenderPass(int pass) {
         break;
     }
     case SCREENFX_ROULETTE:
-        TransitionEffect_DrawCarRouletteOverlay(roulette.p);
+        roulette.p->Draw();
         break;
     }
     if (mode != SCREENFX_FLASH) {
