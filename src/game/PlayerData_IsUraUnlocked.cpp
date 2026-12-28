@@ -6,7 +6,7 @@
 #include "game/PlayerDataProgressPrivate.h"
 #include "game/PlayerData_IsUraUnlocked.h"
 
-bool PlayerData_IsUraUnlocked(PlayerData *p, int cc) {
+bool PlayerData_IsUraUnlocked(const PlayerData *p, int cc) {
     int i;
     if (cc < 0 || cc > 2) {
         return 0;

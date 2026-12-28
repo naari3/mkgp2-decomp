@@ -8,7 +8,7 @@ struct PlayerData;
 
 extern "C" {
 
-bool PlayerData_IsUraUnlocked(struct PlayerData *p, int cc);
+bool PlayerData_IsUraUnlocked(const struct PlayerData *p, int cc);
 
 }
 

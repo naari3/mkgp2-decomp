@@ -961,7 +961,7 @@ config.libs = [
             Object(Matching, "game/clTPLLoad.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/ModelBank.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clEnemyItemDegu.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/PlayerData_IsUraUnlocked.cpp", mw_version="GC/1.2.5n"),
+            Object(Matching, "game/PlayerData_IsUraUnlocked.cpp"),
             Object(Matching, "game/PlayerDataCard.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clEnemyThinkBox.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
