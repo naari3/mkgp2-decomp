@@ -33,8 +33,6 @@ struct SpriteSlot;
 void Effect_TipSparkPair_FollowItem(DrawEffect *, Vec, float, float);
 }
 
-/* Impact state of the four kinds (ITEM_JIGEN_BAKUDAN_SMALL ..
- * ITEM_MEMAI_KIN). The ground and sound positions are passed by value. */
 extern "C" {
 #include "game/KartItem.h"
 }
@@ -253,6 +251,12 @@ enum JigenStep {
     JIGEN_ON_KART = 3
 };
 
+/* Held at the hand until used; thrown, it homes in on karts for 300
+ * frames. The kart it hits carries it on its head for 900 frames: the
+ * viruses set ITEMFX_HANDLE_KIN or ITEMFX_MEMAI_KIN and ITEMFX_KIN_STUCK on
+ * it, the bombs blink faster over the last 300 frames and hit it at the
+ * end. A kart that passes it on (itemBus->nextTarget) hands it to that
+ * kart. */
 void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
@@ -551,6 +555,9 @@ static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *conte
     Vec3_Set((Vec *)&item->sprite.r, scale, scale, scale);
 }
 
+/* Impact state of the four kinds: falls (off the kart it rode, if any)
+ * spinning and fades out after 10 frames, at once on the time-out. The
+ * ground and sound positions are passed by value. */
 void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
@@ -604,6 +611,9 @@ void JigenBakudanItem_OnImpactTick(ItemObject *item, ItemWorkCommon *context)
     EaseToKindScale(item);
 }
 
+/* Goes off where it is and is gone: the small bomb explodes in place, the
+ * big one spawns ITEM_BOMB_EXPLOSION; a virus puffs smoke (sound 0x87), or
+ * when aliased explodes like the small bomb and hits its kart. */
 void JigenBakudanItem_OnHitFlush(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->kind) {
