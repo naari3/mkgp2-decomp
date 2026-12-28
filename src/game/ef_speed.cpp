@@ -58,7 +58,6 @@ static inline bool Start(SpeedInitOwner *o, int mode, SpeedInitAction *const *ho
 }
 
 
-
 /* 0x80065688 */
 bool nsEffectSpeed::clActionSpeedScale::Process() {
     owner->kart->SetSpeedScale(value);
@@ -137,7 +136,6 @@ void nsEffectSpeed::clActionMueScale::Reset() {
     owner->kart->SetGripScale(1.0f);
     value = 0.0f;
 }
-
 
 
 SpeedInitOwner::SpeedInitOwner(clCarObject *p)

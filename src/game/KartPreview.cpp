@@ -31,12 +31,6 @@ extern "C" {
 
 #include "game/types/clCSModel.h"
 
-extern "C" {
-
-void PreviewModel_RenderLayer(int layer);
-void PreviewModel_RenderAll(void);
-}
-
 struct ListNodeBase {
     ListNodeBase *prev;
     ListNodeBase *next;
@@ -324,7 +318,6 @@ struct HSD_JObj;
 extern "C" {
 
 #include "game/types/KartModelFiles.h"
-
 
 
 #include "game/types/str_fns.h"
