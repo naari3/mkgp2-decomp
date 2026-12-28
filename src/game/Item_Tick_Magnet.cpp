@@ -15,6 +15,9 @@
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
+/* The magnet (ITEM_MAGNET, it_w_07_magnet.dat) while held: it stays in the
+ * hand, turned to the camera, with its ring effect (MagnetRing_Update);
+ * used, it goes with the ring. */
 void Item_Tick_Magnet(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     float m[4][4];

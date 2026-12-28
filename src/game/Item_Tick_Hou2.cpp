@@ -5,6 +5,10 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
+/* The held item of the second shot of the banana, poison banana and
+ * mushroom cannons and of the second Bullet Bill (ITEM_BANANA_HOU_2,
+ * ITEM_DOKU_BANANA_HOU_2, ITEM_KINOKO_HOU_2, ITEM_KILLER_2). It has no model
+ * and does nothing until it is used or dropped (launch), then goes. */
 void Item_Tick_Hou2(ItemObject *self) {
     ItemWorkCommon *w = &self->common;
     if (w->launch) {
