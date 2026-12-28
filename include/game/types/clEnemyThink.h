@@ -73,7 +73,7 @@ public:
     int restoreItem;                      /* 0x9C */
     int cooldown;                         /* 0xA0 */
     float fa4;                            /* 0xA4: bounds scale */
-    int category;                         /* 0xA8: item effect now shown */
+    int effectItem;                       /* 0xA8: the item whose effect runs now (ItemDegu grantedItem), -1 none */
     int highBeamTimer, nurunuruTimer, hansyaShieldTimer, heavyTimer, toumeiTimer;   /* 0xAC */
     int kyuusyuuTimer, shieldTimer, rakugakiTimer, hanakusoTimer, speedTimer; /* 0xC0 */
     int specialCoinTimer, starTimer, magnetTimer, uniboTimer, bananaTrainTimer, pumpTimer; /* 0xD4 */

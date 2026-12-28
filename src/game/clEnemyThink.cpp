@@ -42,7 +42,7 @@ extern "C" {
  * interface does not have its non-virtual helpers. */
 static inline clEnemyItemDegu *ItemDegu(const clEnemyThink *self) { return (clEnemyItemDegu *)self->item.p; }
 
-static inline void ResetEffects(clEnemyThink *self, int category) {
+static inline void ResetEffects(clEnemyThink *self, int effectItem) {
     self->highBeamTimer = 0;
     self->nurunuruTimer = 0;
     self->heavyTimer = 0;
@@ -53,7 +53,7 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
     self->rakugakiTimer = 0;
     self->hanakusoTimer = 0;
     self->hansyaShieldTimer = 0;
-    self->category = category;
+    self->effectItem = effectItem;
 }
 
 extern "C" {
@@ -204,7 +204,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     uniboTimer = 0;
     bananaTrainTimer = 0;
     pumpTimer = 0;
-    category = -1;
+    effectItem = -1;
     itemTimer = 0;
     hitTimer = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
@@ -667,7 +667,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, in
         if (timer <= 0) {
             bus->ApplyItemEventClear(id);
             self->tornado.p->ClearItemVisual(id);
-            self->category = -1;
+            self->effectItem = -1;
         }
     }
 }
@@ -690,7 +690,7 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (kyuusyuuTimer > 0) {
         driver->itemBus->ApplyItemEventClear(ITEM_KYUUSYUU_KINOKO);
         tornado.p->ClearItemVisual(ITEM_KYUUSYUU_KINOKO);
-        category = -1;
+        effectItem = -1;
         kyuusyuuTimer = 0;
     }
     return 1;
@@ -704,7 +704,7 @@ unsigned char clEnemyThink::IsItemIdle() { return ItemDegu(this)->IsIdle(); }
 /* 0x801E5B50: item effect timers */
 void clEnemyThink::UpdateItemEffects() {
     EnemyItemTable *catalog;
-    int category;
+    int effectItem;
     ItemEffectBus *bus;
     if (!this->item.p) {
         return;
@@ -729,57 +729,57 @@ void clEnemyThink::UpdateItemEffects() {
     ItemDegu(this)->Tick();
     bus = this->driver->itemBus;
     catalog = EnemyItemTable::Get();
-    category = ItemDegu(this)->GetEffectCategory();
-    if (this->category != category) {
-        switch (EnemyItemTable::Get()->GetEffectKind(category)) {
+    effectItem = ItemDegu(this)->GetGrantedItem();
+    if (this->effectItem != effectItem) {
+        switch (EnemyItemTable::Get()->GetEffectKind(effectItem)) {
         case 14:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->highBeamTimer, catalog->GetDuration(category),
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->highBeamTimer, catalog->GetDuration(effectItem),
                               ITEM_HIGH_BEAM);
             break;
         case 15:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->nurunuruTimer, catalog->GetDuration(category),
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->nurunuruTimer, catalog->GetDuration(effectItem),
                               ITEM_NURUNURU_KINOKO);
             break;
         case 16:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->hansyaShieldTimer, catalog->GetDuration(category),
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->hansyaShieldTimer, catalog->GetDuration(effectItem),
                               ITEM_HANSYA_SHIELD);
             break;
         case 17:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->heavyTimer, catalog->GetDuration(category),
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->heavyTimer, catalog->GetDuration(effectItem),
                               ITEM_HEAVY_KINOKO);
             break;
         case 18:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->toumeiTimer, catalog->GetDuration(category),
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->toumeiTimer, catalog->GetDuration(effectItem),
                               ITEM_TOUMEI_KINOKO);
             break;
         case 19:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->kyuusyuuTimer, catalog->GetDuration(category),
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->kyuusyuuTimer, catalog->GetDuration(effectItem),
                               ITEM_KYUUSYUU_KINOKO);
             break;
         case 20:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->shieldTimer, catalog->GetDuration(category), ITEM_SHIELD);
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->shieldTimer, catalog->GetDuration(effectItem), ITEM_SHIELD);
             break;
         case 21:
-            ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(category),
+            ResetEffects(this, effectItem);
+            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(effectItem),
                               ITEM_RAKUGAKI_PEN);
             break;
         case 22:
-            ResetEffects(this, category);
+            ResetEffects(this, effectItem);
             /* The pen's timer, as in the target: hanakusoTimer is never started. */
-            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(category),
+            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(effectItem),
                               ITEM_HANAKUSO_BAKUDAN);
             break;
         case 23:
-            ResetEffects(this, category);
-            this->speedTimer = catalog->GetDuration(category);
+            ResetEffects(this, effectItem);
+            this->speedTimer = catalog->GetDuration(effectItem);
             break;
         case 1:
             ResetEffects(this, -1);
@@ -789,37 +789,37 @@ void clEnemyThink::UpdateItemEffects() {
             break;
         case 24:
             this->steering->ClearItem();
-            this->category = category;
+            this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_SPECIAL_COIN_M);
             this->tornado.p->SetPrimaryItemVisual(ITEM_SPECIAL_COIN_M, 1);
             this->specialCoinTimer = 30;
             break;
         case 25:
-            this->category = category;
+            this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_SUPER_STAR);
             this->tornado.p->SetPrimaryItemVisual(ITEM_SUPER_STAR, 1);
             this->starTimer = 600;
             break;
         case 26:
-            this->category = category;
+            this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_MAGNET);
             this->tornado.p->SetPrimaryItemVisual(ITEM_MAGNET, 1);
             this->magnetTimer = 600;
             break;
         case 27:
-            this->category = category;
+            this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_UNIBO);
             this->tornado.p->SetPrimaryItemVisual(ITEM_UNIBO, 1);
             this->uniboTimer = 300;
             break;
         case 28:
-            this->category = category;
+            this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_BANANA_TRAIN);
             this->tornado.p->SetPrimaryItemVisual(ITEM_BANANA_TRAIN, 1);
             this->bananaTrainTimer = 600;
             break;
         case 29:
-            this->category = category;
+            this->effectItem = effectItem;
             bus->ApplyItemConfirm(ITEM_PUMP);
             this->tornado.p->SetPrimaryItemVisual(ITEM_PUMP, 1);
             this->pumpTimer = 600;
@@ -841,7 +841,7 @@ void clEnemyThink::UpdateItemEffects() {
             this->fa4 = 2.0f;
         } else {
             this->fa4 = 1.0f;
-            this->category = -1;
+            this->effectItem = -1;
         }
         this->run->SetScale(this->fa4);
     }
@@ -903,17 +903,17 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (aux->IsItemLocked()) {
         return 0;
     }
-    current = category;
-    if (current == 0x9B) {
+    current = effectItem;
+    if (current == ITEM_BANANA_TRAIN) {
         return 0;
     }
-    if (current == 0x8C) {
+    if (current == ITEM_UNIBO) {
         return 0;
     }
-    if (current == 0x9A) {
+    if (current == ITEM_MAGNET) {
         return 0;
     }
-    if (current == 0x9D) {
+    if (current == ITEM_PUMP) {
         return 0;
     }
     itemBoxHit = 1;
