@@ -77,7 +77,6 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaWork *state) {
     }
 }
 
-#pragma exceptions on
 void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     Vec root;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());

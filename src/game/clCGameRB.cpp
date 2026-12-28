@@ -615,7 +615,6 @@ extern "C" {
 
 } /* extern "C" */
 
-#pragma exceptions on
 
 void clCGameRB::Draw() {
     if (active) {

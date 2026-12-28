@@ -14,8 +14,6 @@ extern "C" {
  * SpriteHandle_DrawSingleLayer. */
 void ItemAliasSprite::Render() {}
 
-#pragma push
-#pragma exceptions on
 } /* extern "C" */
 static inline void DrawPrimarySprite(ItemAliasSprite *self) {
     SpriteLayer_SetResource(self->handles[0], self->resource);
@@ -59,11 +57,8 @@ void ItemAliasSprite::Draw() {
     SpriteHandle_SetActiveFlag(this->handles[1], on);
     SpriteHandle_RecomputeCull(this->handles[1]);
 }
-#pragma pop
 extern "C" {
 
-#pragma push
-#pragma exceptions on
 } /* extern "C" */
 static inline int ResolveItem(int item, signed char *alias) {
     if (alias) {
@@ -118,11 +113,8 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
         SpriteHandle_SetActiveFlag(handles[i], 0);
     }
 }
-#pragma pop
 extern "C" {
 
-#pragma push
-#pragma exceptions on
 /*
  * Item table accessors @ 0x8023D6D4..0x8023DCEC, one unit: the item class
  * flag byte, the unlock grid, the resource .dat path, the localized texts
@@ -330,5 +322,4 @@ int Item_GetIconSprite(int itemDestId, unsigned char *outAliasByte) {
     }
     return g_itemDescriptors[descriptorIndex].spriteId;
 }
-#pragma pop
 } /* extern "C" */
