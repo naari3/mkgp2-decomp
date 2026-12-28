@@ -441,20 +441,20 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     ItemWorkCommon *w;
     ItemObject copy;
     Vec out;
-    Vec kp;
-    Vec jp;
-    Vec d;
-    Vec kp2;
-    Vec d2;
+    Vec kartPos;
+    Vec itemPos;
+    Vec toKart;
+    Vec kartCenter;
+    Vec fromKart;
     KartDriver *target;
     int hit;
     unsigned char alias;
     unsigned char flag;
-    float r;
-    float m;
-    float s;
+    float radius;
+    float dist;
+    float charaScale;
     float scale;
-    DrawEffect *e;
+    DrawEffect *fx;
 
     if (self == 0) {
         return;
@@ -493,87 +493,87 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         target->RecordItemHit(self->kind, self->sprite.modelIndex);
     }
     if (pos == 0) {
-        Mtx44_GetTranslation_RowMajor(&kp, target->GetKartRootMtx());
+        Mtx44_GetTranslation_RowMajor(&kartPos, target->GetKartRootMtx());
         if (g_itemDescriptorTable[self->sprite.modelIndex].hasJoint) {
-            if (!JointByName_GetWorldPosition(&jp, &self->sprite, g_itemDescriptorTable[self->sprite.modelIndex].joint)) {
-                Vec3_Copy(&jp, &self->position);
+            if (!JointByName_GetWorldPosition(&itemPos, &self->sprite, g_itemDescriptorTable[self->sprite.modelIndex].joint)) {
+                Vec3_Copy(&itemPos, &self->position);
             }
         } else {
-            Vec3_Copy(&jp, &self->position);
+            Vec3_Copy(&itemPos, &self->position);
         }
-        r = self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius;
-        if (r < 0.0f) {
-            r = 1.0f;
+        radius = self->scale * g_itemDescriptorTable[self->sprite.modelIndex].radius;
+        if (radius < 0.0f) {
+            radius = 1.0f;
         }
-        Vec3_Subtract_DestFirst(&d, &kp, &jp);
-        m = Vec3_Magnitude(&d);
-        if (m < r) {
-            Vec3_Scale((1.0f / m) * r, &d, &d);
-            Vec3_Add_DestFirst(&out, &jp, &d);
+        Vec3_Subtract_DestFirst(&toKart, &kartPos, &itemPos);
+        dist = Vec3_Magnitude(&toKart);
+        if (dist < radius) {
+            Vec3_Scale((1.0f / dist) * radius, &toKart, &toKart);
+            Vec3_Add_DestFirst(&out, &itemPos, &toKart);
         } else {
-            Vec3_Scale((1.0f / m) * r, &d, &d);
-            Vec3_Add_DestFirst(&out, &jp, &d);
+            Vec3_Scale((1.0f / dist) * radius, &toKart, &toKart);
+            Vec3_Add_DestFirst(&out, &itemPos, &toKart);
         }
     } else {
         Vec3_Copy(&out, pos);
     }
     if (target != 0) {
-        Mtx44_GetTranslation_RowMajor(&kp2, target->GetKartRootMtx());
-        kp2.y += 5.0f;
-        Vec3_Subtract_DestFirst(&d2, &out, &kp2);
-        m = Vec3_HorizontalMagnitude(&d2);
+        Mtx44_GetTranslation_RowMajor(&kartCenter, target->GetKartRootMtx());
+        kartCenter.y += 5.0f;
+        Vec3_Subtract_DestFirst(&fromKart, &out, &kartCenter);
+        dist = Vec3_HorizontalMagnitude(&fromKart);
         switch ((unsigned int)target->chara) {
         case CHARA_MARIO:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_LUIGI:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_WARIO:
-            s = 1.1f;
+            charaScale = 1.1f;
             break;
         case CHARA_PEACH:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_BOWSER:
-            s = 1.2f;
+            charaScale = 1.2f;
             break;
         case CHARA_TOAD:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_DK:
-            s = 1.2f;
+            charaScale = 1.2f;
             break;
         case CHARA_YOSHI:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_PACMAN:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_MSPACMAN:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_BLINKY:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_WALUIGI:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         case CHARA_MAMETCH:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         default:
-            s = 1.0f;
+            charaScale = 1.0f;
             break;
         }
-        scale = 10.0f * s;
-        Vec3_ScaleXZ(&d2, &d2, (1.0f / m) * scale);
-        Vec3_Add_DestFirst(&out, &kp2, &d2);
-        Mtx44_GetTranslation_RowMajor(&kp2, KartDriver_GetJointByIdx(target, 0xD));
-        Vec3_Subtract_DestFirst(&d2, &g_drawEffectCamera.eye, &kp2);
-        m = Vec3_Magnitude(&d2);
-        Vec3_Scale(scale * (1.0f / m), &d2, &d2);
-        Vec3_Add_DestFirst(&out, &kp2, &d2);
+        scale = 10.0f * charaScale;
+        Vec3_ScaleXZ(&fromKart, &fromKart, (1.0f / dist) * scale);
+        Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
+        Mtx44_GetTranslation_RowMajor(&kartCenter, KartDriver_GetJointByIdx(target, 0xD));
+        Vec3_Subtract_DestFirst(&fromKart, &g_drawEffectCamera.eye, &kartCenter);
+        dist = Vec3_Magnitude(&fromKart);
+        Vec3_Scale(scale * (1.0f / dist), &fromKart, &fromKart);
+        Vec3_Add_DestFirst(&out, &kartCenter, &fromKart);
     }
     if (Kart_InFirstPersonView(target)) {
         return;
@@ -581,21 +581,21 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     if (kind != 0) {
         return;
     }
-    e = 0;
+    fx = 0;
     switch (g_itemClassTable[self->kind].effect) {
     case DRAWFX_HIT_FLASH_GREEN:
-        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_GREEN);
+        fx = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_GREEN);
         break;
     case DRAWFX_HIT_FLASH_RED:
-        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_RED);
+        fx = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_RED);
         break;
     case DRAWFX_HIT_FLASH_BIO:
-        e = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_BIO);
+        fx = DrawEffect_SpawnByType(DRAWFX_HIT_FLASH_BIO);
         break;
     }
-    if (e != 0) {
-        Vec3_Copy(&e->pos, &out);
-        e->work.driver = target;
+    if (fx != 0) {
+        Vec3_Copy(&fx->pos, &out);
+        fx->work.driver = target;
     }
 }
 
@@ -1909,36 +1909,36 @@ void Vec3_AddNormalizedXZ(void *owner, Vec *pos, Vec dir)
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, KartDriver *driver)
 {
     Vec kartPos;
-    Vec d;
+    Vec toTarget;
     float mag;
-    float k;
+    float charaScale;
     Mtx44_GetTranslation_RowMajor(&kartPos, driver->GetKartRootMtx());
-    Vec3_Subtract_DestFirst(&d, &target, &kartPos);
-    mag = Vec3_HorizontalMagnitude(&d);
+    Vec3_Subtract_DestFirst(&toTarget, &target, &kartPos);
+    mag = Vec3_HorizontalMagnitude(&toTarget);
     switch (driver->chara) {
-    case CHARA_MARIO: k = 1.0f; break;
-    case CHARA_LUIGI: k = 1.0f; break;
-    case CHARA_WARIO: k = 1.1f; break;
-    case CHARA_PEACH: k = 1.0f; break;
-    case CHARA_BOWSER: k = 1.2f; break;
-    case CHARA_TOAD: k = 1.0f; break;
-    case CHARA_DK: k = 1.2f; break;
-    case CHARA_YOSHI: k = 1.0f; break;
-    case CHARA_PACMAN: k = 1.0f; break;
-    case CHARA_MSPACMAN: k = 1.0f; break;
-    case CHARA_BLINKY: k = 1.0f; break;
-    case CHARA_WALUIGI: k = 1.0f; break;
-    case CHARA_MAMETCH: k = 1.0f; break;
-    default: k = 1.0f; break;
+    case CHARA_MARIO: charaScale = 1.0f; break;
+    case CHARA_LUIGI: charaScale = 1.0f; break;
+    case CHARA_WARIO: charaScale = 1.1f; break;
+    case CHARA_PEACH: charaScale = 1.0f; break;
+    case CHARA_BOWSER: charaScale = 1.2f; break;
+    case CHARA_TOAD: charaScale = 1.0f; break;
+    case CHARA_DK: charaScale = 1.2f; break;
+    case CHARA_YOSHI: charaScale = 1.0f; break;
+    case CHARA_PACMAN: charaScale = 1.0f; break;
+    case CHARA_MSPACMAN: charaScale = 1.0f; break;
+    case CHARA_BLINKY: charaScale = 1.0f; break;
+    case CHARA_WALUIGI: charaScale = 1.0f; break;
+    case CHARA_MAMETCH: charaScale = 1.0f; break;
+    default: charaScale = 1.0f; break;
     }
-    k = 15.0f * k;
+    charaScale = 15.0f * charaScale;
     if (mag) {
         mag = 1.0f / mag;
-        Vec3_ScaleXZ(&d, &d, mag * k);
+        Vec3_ScaleXZ(&toTarget, &toTarget, mag * charaScale);
     } else {
-        Vec3_Set(&d, 0.0f, d.y, k);
+        Vec3_Set(&toTarget, 0.0f, toTarget.y, charaScale);
     }
-    Vec3_Add_DestFirst(out, &kartPos, &d);
+    Vec3_Add_DestFirst(out, &kartPos, &toTarget);
 }
 
 /* Empties the registry of items lying on the course. */
