@@ -128,7 +128,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         s = sinf(2.0f * sub->u14.angle);
         ofs.y = g_heartCarryOffset.y + (g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp);
         ofs.z = g_heartCarryOffset.z;
-        Item_RenderHandheldByCharacter(self, ofs, rot, 1, g_heartCarryScale);
+        Item_HoldInHand(self, ofs, rot, 1, g_heartCarryScale);
         self->rotation.y = Mtx44_GetYawOfPosZ_Padded(self->sprite.matrix);
         Item_HideInFirstPerson(self, sub->driver);
 

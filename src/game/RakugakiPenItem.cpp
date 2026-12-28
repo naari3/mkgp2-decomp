@@ -125,7 +125,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case ITEM_STEP_RUN: {
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
-            Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
+            Item_HoldInHandEuler(item, renderPos, renderRot, 1, 1.0f);
             Item_HideInFirstPerson(item, work->driver);
             switch (work->launch) {
             case ITEM_LAUNCH_RELEASE:

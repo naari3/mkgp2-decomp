@@ -163,7 +163,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             Vec bind = sBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();
             {
-                Item_RenderCharacterScaledFromJoint12(item, bind, sBindRotation, 1, 3.0f);
+                Item_HoldInHandEuler(item, bind, sBindRotation, 1, 3.0f);
             }
             switch (state->launch) {
             case ITEM_LAUNCH_RELEASE:

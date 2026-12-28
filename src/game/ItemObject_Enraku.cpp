@@ -135,7 +135,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 1.2f);
+            Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 1.2f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

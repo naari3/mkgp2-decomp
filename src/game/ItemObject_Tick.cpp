@@ -475,7 +475,7 @@ void ItemObject_Tick_Food(ItemObject *self) {
         rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
         rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
         rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
-        Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
+        Item_HoldInHand(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
                                        g_handheldItemPoses[self->variant].scale);
     }
     Item_HideInFirstPerson(self, w->driver);
@@ -820,7 +820,7 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
         w->u14.spin = Angle_Wrap(0.087266445f + w->u14.spin);
         rot.y = Angle_Wrap(rot.y + w->u14.spin);
     }
-    Item_RenderHandheldByCharacter(self, g_kartGearPoses[self->variant].ofs, rot, 0,
+    Item_HoldInHand(self, g_kartGearPoses[self->variant].ofs, rot, 0,
                                    g_kartGearPoses[self->variant].scale);
     Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
@@ -964,7 +964,7 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
             rot.y = Angle_Wrap(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
-        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
+        Item_HoldInHand(self, ofs, rot, 0, g_powerupPoses[self->variant].scale);
         Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case ITEM_LAUNCH_RELEASE:
@@ -1564,7 +1564,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
                 }
                 break;
             }
-            Item_RenderHandheldByCharacter(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
+            Item_HoldInHand(self, s_congaHeldOffset, s_congaHeldRotations, 0, 1.4f);
             break;
         case CONGA_BEAT:
             switch (self->subStep) {

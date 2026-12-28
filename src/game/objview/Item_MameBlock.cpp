@@ -107,7 +107,7 @@ static void Item_MameBlock_Held(ItemObject *self, ItemWorkCommon *state) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_RenderHandheldByCharacter(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
+    Item_HoldInHand(self, g_mameBlockHeldPos, g_mameBlockHeldRot, 1, g_mameBlockHeldScale);
     Item_HideInFirstPerson(self, state->driver);
     switch (state->launch) {
     case ITEM_LAUNCH_RELEASE:

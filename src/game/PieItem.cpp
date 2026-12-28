@@ -138,7 +138,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             Item_BeginFadeIn(item);
             ++item->subStep;
         case ITEM_STEP_RUN:
-            Item_RenderFlyingFromKart(item,context->child,1,0.0f,0.0f,0.9f);
+            Item_HoldOnItemSetHand(item,context->child,1,0.0f,0.0f,0.9f);
             if(Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {
             case ITEM_LAUNCH_RELEASE:

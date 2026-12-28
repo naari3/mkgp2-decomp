@@ -1320,8 +1320,11 @@ void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale,
     }
 }
 
-/* ==== Item_RenderHandheldByCharacter (0x800da890) ==== */
-void Item_RenderHandheldByCharacter(ItemObject *item,
+/* ==== Item_HoldInHand (0x800da890) ==== */
+/* Puts a held item in its driver's hand (joint 12): offset and turned by
+ * rotation, scaled by baseScale and the character's hand scale. Mode 1
+ * fades it in, mode 2 grows it to full size over ten frames. */
+void Item_HoldInHand(ItemObject *item,
 Vec offset, Vec rotation,
 int mode, float baseScale)
 {
@@ -1371,7 +1374,9 @@ int mode, float baseScale)
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
-void Item_RenderCharacterScaledFromJoint12(ItemObject *item,
+/* Item_HoldInHand through SpriteSlot::BuildJoint12EulerTransform; mode 1
+ * fades the item in. */
+void Item_HoldInHandEuler(ItemObject *item,
 Vec offset, Vec euler, int mode, float scale)
 {
     float characterScale;
@@ -1394,7 +1399,10 @@ Vec offset, Vec euler, int mode, float scale)
     Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
-void Item_RenderFlyingFromKart(ItemObject *item, ItemObject *attachment,
+/* Holds an item on the item-set hand model (attachment, see
+ * Item_BuildOrUpdateAttachTransform), raised by height and turned by yaw;
+ * mode 1 fades it in. */
+void Item_HoldOnItemSetHand(ItemObject *item, ItemObject *attachment,
 int mode, float height, float yaw, float scale)
 {
     Mtx44 attachmentTransform;

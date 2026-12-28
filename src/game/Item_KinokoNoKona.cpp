@@ -111,7 +111,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
+            Item_HoldOnItemSetHand(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
             g = sub->child;
             if (g != 0) {
                 self->sprite.SetAnim(self->sprite.anim, g->sprite.frame);

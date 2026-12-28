@@ -120,7 +120,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->scale = 0.0f;
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 1.6f);
+            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 2, 1.6f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

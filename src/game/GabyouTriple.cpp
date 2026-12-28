@@ -92,7 +92,7 @@ void GabyouTripleParent_Update(ItemObject *self) {
         }
         self->state++;
     case ITEM_STATE_ACTIVE:
-        Item_RenderFlyingFromKart(self, sub->held, 1, -0.5f, 0.0f, 0.6f);
+        Item_HoldOnItemSetHand(self, sub->held, 1, -0.5f, 0.0f, 0.6f);
         if (sub->held != 0) {
             self->sprite.frame = sub->held->sprite.frame;
         }

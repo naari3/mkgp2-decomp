@@ -132,7 +132,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f, 1.0f);
+            Item_HoldOnItemSetHand(self, sub->child, 1, 0.5f, 2.8797927f, 1.0f);
             Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case ITEM_LAUNCH_RELEASE:

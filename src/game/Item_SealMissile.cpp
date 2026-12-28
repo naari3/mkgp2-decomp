@@ -130,9 +130,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-                Item_RenderCharacterScaledFromJoint12(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
+                Item_HoldInHandEuler(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, sRenderOffset, sRenderRotation, 1, 1.4f);
+                Item_HoldInHandEuler(self, sRenderOffset, sRenderRotation, 1, 1.4f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

@@ -61,7 +61,7 @@ void Item_Tick_RarryX(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP: {
-            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 2, 0.8f);
+            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 2, 0.8f);
         }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

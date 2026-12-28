@@ -128,7 +128,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);
+            Item_HoldInHand(self, sHeldOffset, sHeldRotation, 1, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

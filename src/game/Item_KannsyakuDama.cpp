@@ -90,7 +90,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
         }
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
-        Item_RenderFlyingFromKart(self, w->child, 1, -0.5f, 0.0f, 0.8f);
+        Item_HoldOnItemSetHand(self, w->child, 1, -0.5f, 0.0f, 0.8f);
         if (w->child) {
             self->sprite.SetAnim(1, w->child->sprite.frame);
         }

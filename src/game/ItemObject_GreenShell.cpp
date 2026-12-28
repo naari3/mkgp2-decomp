@@ -178,7 +178,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             Item_BeginFadeIn(self);
             self->subStep++;
         case ITEM_STEP_RUN:
-            Item_RenderFlyingFromKart(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
+            Item_HoldOnItemSetHand(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case ITEM_LAUNCH_RELEASE:

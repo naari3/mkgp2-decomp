@@ -253,9 +253,9 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             /* fallthrough */
         case ITEM_STEP_RUN:
             if (self->kind != ITEM_JUMBO_BANANA) {
-                Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1, 1.7f);
+                Item_HoldInHandEuler(self, sHeldOffset, sHeldRotation, 1, 1.7f);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, sJumboBananaHeldOffset, sJumboBananaHeldRotation, 1, 3.5f);
+                Item_HoldInHandEuler(self, sJumboBananaHeldOffset, sJumboBananaHeldRotation, 1, 3.5f);
             }
             Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {

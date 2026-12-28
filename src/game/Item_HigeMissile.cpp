@@ -163,7 +163,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         break;
     }
-    Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
+    Item_HoldOnItemSetHand(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
     Item_HideInFirstPerson(self, sub->driver);
     switch (sub->launch) {
     case ITEM_LAUNCH_RELEASE:
