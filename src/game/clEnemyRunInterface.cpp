@@ -924,9 +924,6 @@ void clEnemyRunInterface::ApplyCollisionForce() {
 }
 
 /* 0x801ED798..0x801EDFEC */
-/* Native candidate: 99.90619% text. Matrix multiplication and clearance
- * handling match; corner scaling retains eight FP register differences.
- * This TU stays NonMatching. */
 
 static inline void CopyGroundMatrix(PhysicsGroundMatrix &to, const PhysicsGroundMatrix &from)
 {

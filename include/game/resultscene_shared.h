@@ -118,8 +118,8 @@ extern const PopupAnim g_titlePopupAnims[4] __attribute__((aligned(8)));
 
 }
 
-/* Private declarations and inline bodies shared by the two remaining
- * NonMatching result-scene groups. The independent message-length initializer
+/* Private declarations and inline bodies shared by the two
+ * result-scene groups. The independent message-length initializer
  * occupies 0x8015E928..0x8015F0FC between those groups. */
 
 #include "game/types/clCSModel.h"
