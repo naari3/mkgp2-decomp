@@ -483,6 +483,8 @@ enum FlowSprite {
     RES_NAMCAM_ICON = 0x540,           /* namCAM_Icon.tpl: small swirl */
     RES_NAMCAM_ALIGN_FACE = 0x50E,     /* "顔をフレームにあわせてください" */
     RES_NAMCAM_ALIGN_FACE_E = 0x1A8,
+    RES_NAMCAM_FACE_LABEL = 0x50F,     /* namCAM_Face.tpl, 84x24 */
+    RES_NAMCAM_FACE_LABEL_E = 0x1A9,
     RES_NAMCAM_UNAVAILABLE = 0x50D,    /* "ただいまカメラは使えません" */
     RES_NAMCAM_UNAVAILABLE_E = 0x1A7,
     RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */

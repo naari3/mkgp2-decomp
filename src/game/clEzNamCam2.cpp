@@ -73,6 +73,9 @@ inline void clEzNamCam2::CopyCapture() {
     }
 }
 
+/* Draws the live camera picture at g_namCamPhotoPos, cropped by the
+ * operator's name camera offsets (g_backupData.panel.namCamOffsetX/Y) and
+ * scaled by g_namCamFrameScale. */
 void NamCamImage::Draw() {
     if (!this->ready) return;
     float width = g_backupData.panel.namCamOffsetX;
@@ -237,6 +240,8 @@ extern "C" clSceneInterface *clEzNamCam2_Create(int player, int mode) {
 
 void clEzNamCam2::Destroy() { delete this; }
 
+/* The player icon (for a linked game by the slot's role), the face label,
+ * the player label, the mode label and the message text. */
 void clEzNamCam2::DrawLabels() {
     ResCtrl rc;
     int player = GetDisplayBufferIndex();
@@ -249,9 +254,9 @@ void clEzNamCam2::DrawLabels() {
     rc.SetScale(0.75f);
     rc.DrawOnce(1);
     rc.Clear();
-    int japanese = isEnglishVersion();
-    int resource = 0x1A9;
-    if (!japanese) resource = 0x50F;
+    int english = isEnglishVersion();
+    int resource = RES_NAMCAM_FACE_LABEL_E;
+    if (!english) resource = RES_NAMCAM_FACE_LABEL;
     rc.resId = resource;
     rc.Show(kNamCamLabels[0], kNamCamLabels[1], lbl_806DA590);
     rc.DrawOnce(1);
