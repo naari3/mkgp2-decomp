@@ -249,7 +249,5 @@ static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub) {
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub) {
     Item_EaseScale(self, 1.0f);
-    if (Item_FadeStep(self, 0.1f)) {
-        Item_Finish(self);
-    }
+    Item_FadeOut(self, 0.1f);
 }

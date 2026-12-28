@@ -608,9 +608,7 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         Item_EaseScale(self, 3.0f);
         Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
-        }
+        Item_FadeOut(self, 0.1f);
         break;
     }
 }

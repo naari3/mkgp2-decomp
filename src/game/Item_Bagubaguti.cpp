@@ -204,7 +204,5 @@ static void Item_Bagubaguti_Fade(ItemObject *self) {
     if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
         self->velocity.y = 0.0f;
     }
-    if (Item_FadeStep(self, 0.1f)) {
-        Item_Finish(self);
-    }
+    Item_FadeOut(self, 0.1f);
 }

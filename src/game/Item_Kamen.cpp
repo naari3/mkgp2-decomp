@@ -340,9 +340,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
         self->velocity.y += -0.1f;
         Item_EaseScale(self, 2.0f);
         if (sub->timers[0] == 0) {
-            if (Item_FadeStep(self, 0.1f)) {
-                Item_Finish(self);
-            }
+            Item_FadeOut(self, 0.1f);
         }
         break;
     }
@@ -363,9 +361,7 @@ static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     case ITEM_STEP_RUN:
         Item_EaseScale(self, 2.0f);
         Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        if (Item_FadeStep(self, 0.1f)) {
-            Item_Finish(self);
-        }
+        Item_FadeOut(self, 0.1f);
         break;
     }
 }

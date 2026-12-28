@@ -262,7 +262,5 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     if (6.283184f <= self->rotation.y) {
         self->rotation.y -= 6.283184f;
     }
-    if (Item_FadeStep(self, 0.1f)) {
-        Item_Finish(self);
-    }
+    Item_FadeOut(self, 0.1f);
 }
