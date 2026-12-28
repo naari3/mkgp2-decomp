@@ -125,7 +125,7 @@ struct RandomState {
 };
 
 static inline void StopRoll(RandomState *roll) {
-    UI_PlaySeToggle(0);
+    UI_PlayRouletteStopSE(0);
     roll->active = 1;
     roll->last = roll->selected;
 }
@@ -333,7 +333,7 @@ int clFlowRoulette::Update() {
             SpriteHandle_SetCornerAlpha(this->sprite[0], 255.0f * (((float)this->intro - 9.0f) / 6.0f));
         } else {
             float alpha, y;
-            UI_PlaySeDecide();
+            UI_PlayRouletteSpinSE();
             y = 160.0f + 45.0f * (float)(this->intro / 8);
             this->groups[0]->sprite->y = y;
             this->groups[1]->sprite->y = y;
@@ -435,7 +435,7 @@ int clFlowRoulette::Decide() {
             this->stage = STAGE_STOP1;
         }
         if (this->stage == STAGE_STOP1) {
-            UI_StopSeDecide();
+            UI_StopRouletteSpinSE();
             StopRoll(this->random[0]);
             this->CommitSlotAnim(0, this->selected[0]);
             this->countdown = 180;

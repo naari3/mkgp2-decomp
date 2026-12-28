@@ -4975,3 +4975,15 @@ FONT_24). Only the name entry screen draws it.
 when the take-in command is answered with no card yet, the reader goes on
 waiting, and the next try sends no frame, only the ENQ that asks for the reply
 again (Tick starts at SCI2CARD_SEND_ENQ). Nothing fails on purpose.
+
+## 2026-12-28 06:30Z: the roulette sounds (lane 3)
+
+The "decide" and "toggle" SEs are clFlowRoulette's only: 0x4D loops while the
+reels spin (started during their drop-in, stopped with the first reel), 0x4E
+is a reel stopping.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801FE150 | `UI_PlaySeToggle` | `UI_PlayRouletteStopSE` |
+| 0x801FE188 | `UI_StopSeDecide` | `UI_StopRouletteSpinSE` |
+| 0x801FE1AC | `UI_PlaySeDecide` | `UI_PlayRouletteSpinSE` |
