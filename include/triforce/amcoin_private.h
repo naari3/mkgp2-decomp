@@ -51,7 +51,7 @@ typedef struct CoinState {
     /* 0x000 */ CoinConfig cfg;
     /* 0x020 */ CoinSlot slot[4];
     /* 0x060 */ CoinStats stats;
-    /* 0x0A0 */ u32 dirty[3];
+    /* 0x0A0 */ u32 dirty[3]; /* changed since the last save: 0 config, 1 slots, 2 stats (AmCoin_TakeDirty) */
     /* 0x0AC */ u32 numChutes;
     /* 0x0B0 */ u32 chuteMode[3];
     /* 0x0BC */ CoinChute chute[3];

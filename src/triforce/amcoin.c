@@ -9,6 +9,8 @@ const CoinConfig DefaultConfig = {
     99, 9, 4, 0, 1, 1, 1, 0, {1, 1}, 0, 1, {1, 1, 1, 1, 1, 1, 1, 1},
 };
 
+/* The operator's coin settings 0-10: 0 custom, 1-5 one credit for 1-5 coins,
+ * 6-9 one coin counted as 2-5, 10 free play. */
 const CoinTableEntry CoinTable[11] = {
     {0, 1, 1, 0, 1}, {0, 1, 1, 0, 1}, {0, 1, 1, 0, 2}, {0, 1, 1, 0, 3},
     {0, 1, 1, 0, 4}, {0, 1, 1, 0, 5}, {0, 2, 1, 0, 1}, {0, 3, 1, 0, 1},
@@ -480,6 +482,8 @@ s32 AmCoin_GetConfig(CoinConfig* cfg) {
     return 0;
 }
 
+/* Whether part i (0 config, 1 slots, 2 stats) changed since the last call,
+ * and clears the flag; the caller saves the parts that did. */
 u32 AmCoin_TakeDirty(u32 i) {
     OSSemaphore* sem;
     u32 ret;
@@ -495,6 +499,8 @@ u32 AmCoin_TakeDirty(u32 i) {
     return ret;
 }
 
+/* Chute 0 (the coin switches) takes one slot per input; chutes 1 and 2 get
+ * mode1 and mode2, and a 0 ends the list. */
 s32 AmCoin_SetChuteModes(u32 mode1, u32 mode2) {
     OSSemaphore* sem = &Coin.sem;
 
@@ -519,6 +525,7 @@ s32 AmCoin_SetChuteModes(u32 mode1, u32 mode2) {
     return 0;
 }
 
+/* Sets the credit cap (9-99) and cuts any slot above it. 1 if out of range. */
 s32 AmCoin_SetCreditMax(u8 max) {
     CoinConfig* cfg = &Coin.cfg;
     OSSemaphore* sem;
@@ -548,6 +555,8 @@ s32 AmCoin_Clear(void) {
     return 0;
 }
 
+/* FALSE if a slot was saved with another coins-per-credit; otherwise clamps
+ * the credits to the cap (it changes slots) and returns TRUE. */
 BOOL AmCoin_ValidateSlots(CoinSlot* slots, CoinConfig* cfg) {
     CoinSlot* s;
     s32 i;
@@ -569,6 +578,8 @@ BOOL AmCoin_ValidateSlots(CoinSlot* slots, CoinConfig* cfg) {
     return TRUE;
 }
 
+/* Range checks of every setting, and for a preset coin setting (not 0) that
+ * the multipliers, bonus and price agree with CoinTable. */
 BOOL AmCoin_ValidateConfig(CoinConfig* cfg) {
     const CoinTableEntry* t;
     u8 bonusDiv;
@@ -662,6 +673,9 @@ BOOL AmCoin_ValidateConfig(CoinConfig* cfg) {
     return TRUE;
 }
 
+/* Starts from the saved config, slots and stats; a bad or missing config
+ * falls back to DefaultConfig and clears the slots (returns 2), bad slots
+ * are cleared too. Whatever was replaced is marked dirty to be saved. */
 s32 AmCoin_Init(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
     s32 ret = 0;
     s32 i;
@@ -707,6 +721,10 @@ s32 AmCoin_Init(CoinConfig* cfg, CoinSlot* slots, CoinStats* stats) {
     return ret;
 }
 
+/* Applies the coin settings in the 16 bytes of AmSys_Init's options (src[0] 0:
+ * none; src[1] three set/value bit pairs) over dst. A preset coin setting
+ * overrides the multipliers, bonus and price with CoinTable's. 2 if the
+ * result is invalid (dst unchanged). */
 s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     CoinConfig tmp;
     const CoinTableEntry* t;
