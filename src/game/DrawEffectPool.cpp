@@ -28,7 +28,7 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     DrawEffect_Cb_Smoke_Spawner,
     CharaPop_SpawnParts,
     ToonSmoke_SpawnAll,
-    VfxBannerSequence_Tick,
+    DrawEffect_FireMovie_Tick,
     DrawEffect_FadeToBlackA_Tick,
     DrawEffect_FadeToBlackB_Tick,
     0

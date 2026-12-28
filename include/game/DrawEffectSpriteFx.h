@@ -30,7 +30,7 @@ void SpawnRisingTextAndBurst(DrawEffect *effect);
 void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha);
 void MagnetRing_Update(DrawEffect *self);
 void PompInkDrip_Update(DrawEffect *self);
-void VfxBannerSequence_Tick(DrawEffect *self);
+void DrawEffect_FireMovie_Tick(DrawEffect *self);
 void DrawEffect_FadeToBlackB_Tick(DrawEffect *p);
 void DrawEffect_FadeToBlackA_Tick(DrawEffect *p);
 

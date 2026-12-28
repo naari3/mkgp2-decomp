@@ -1694,8 +1694,9 @@ void ToonSmoke_SpawnAll(DrawEffect *parent) {
     parent->Free();
 }
 
-/* Sprite resource ids of the banner flipbook, one per frame. */
-const int g_vfxBannerFrames[68] = {
+/* Sprite resource ids of the fire movie, one per frame
+ * (tpl2_c26_fire_mov_00.tpl .. _67.tpl, 320x240 each). */
+const int g_fireMovieFrames[68] = {
     2774, 2775, 2776, 2777, 2778, 2779, 2780, 2781,
     2782, 2783, 2784, 2785, 2786, 2787, 2788, 2789,
     2790, 2791, 2792, 2793, 2794, 2795, 2796, 2797,
@@ -1707,29 +1708,29 @@ const int g_vfxBannerFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* VfxBannerSequence_Tick (0x800B08FC): plays the 68-frame banner flipbook
- * (g_vfxBannerFrames) from frame 82 on, preloading two frames ahead and
+/* DrawEffect_FireMovie_Tick (0x800B08FC), effect type 14: plays the
+ * 68-frame fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two frames ahead and
  * releasing the previous one, then fades in a full-screen overlay after
  * frame 110 and tears both sprites down after frame 190. */
-extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
+extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
         {
-            ResCtrl banner;
+            ResCtrl movie;
 
-            banner.Clear();
-            banner.resId = g_vfxBannerFrames[0];
-            banner.flag = 1;
-            banner.x = 320.0f;
-            banner.y = 240.0f;
-            banner.z = 1.0f;
-            banner.scaleX = 2.0f;
-            banner.scaleY = 2.0f;
-            banner.blendMode = 1;
-            banner.blendSrc = 4;
-            banner.blendDst = 1;
-            self->work.handle[0] = banner.CreateHandle(6);
+            movie.Clear();
+            movie.resId = g_fireMovieFrames[0];
+            movie.flag = 1;
+            movie.x = 320.0f;
+            movie.y = 240.0f;
+            movie.z = 1.0f;
+            movie.scaleX = 2.0f;
+            movie.scaleY = 2.0f;
+            movie.blendMode = 1;
+            movie.blendSrc = 4;
+            movie.blendDst = 1;
+            self->work.handle[0] = movie.CreateHandle(6);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
         {
@@ -1761,17 +1762,17 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         ahead = frame + 2;
         behind = frame - 1;
         if (frame >= 0 && frame < 68) {
-            SpriteLayer_SetResource(self->work.handle[0], g_vfxBannerFrames[frame]);
+            SpriteLayer_SetResource(self->work.handle[0], g_fireMovieFrames[frame]);
             SpriteHandle_SetActiveFlag(self->work.handle[0], 1);
             SpriteHandle_RecomputeCull(self->work.handle[0]);
         } else {
             SpriteHandle_SetActiveFlag(self->work.handle[0], 0);
         }
         if (ahead >= 0 && ahead < 68) {
-            PreloadResource(g_vfxBannerFrames[ahead]);
+            PreloadResource(g_fireMovieFrames[ahead]);
         }
         if (behind >= 0 && behind < 68) {
-            ReleaseResource(g_vfxBannerFrames[behind]);
+            ReleaseResource(g_fireMovieFrames[behind]);
         }
         if (self->work.timers[0] > 110) {
             self->work.fade.level += 0.1f;
