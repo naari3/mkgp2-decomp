@@ -13,15 +13,15 @@
 inline CoinContinue::CoinContinue()
     : state(0), timer(20.0f), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 5)) {
     SetInput(1);
-    ChoicePanel *popup = detail.p;
+    ChoicePanel *popup = detail.get();
     popup->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
     ItemDisplay_GetOrCreate()->Start(0x1AE8);
-    prompt.p->SetFrontPos(346.0f, 454.0f);
-    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
-    prompt.p->SetBackPos(193.0f, 450.0f);
-    prompt.p->SetBackHandlePos(244.0f, 450.0f);
-    prompt.p->Reset();
-    prompt.p->FadeIn();
+    prompt->SetFrontPos(346.0f, 454.0f);
+    prompt->SetFrontHandlePos(400.0f, 450.0f);
+    prompt->SetBackPos(193.0f, 450.0f);
+    prompt->SetBackHandlePos(244.0f, 450.0f);
+    prompt->Reset();
+    prompt->FadeIn();
     FadeObj *o = new TextNode(320.0f, 92.0f, (const unsigned short *)GetLangText(LANG_SAVE_PASSWORD, -1), 20);
     o->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     ((TextNode *)o)->layer = 5;
@@ -44,32 +44,32 @@ inline CoinContinue::CoinContinue()
 inline void CoinContinue::Select() {
     int dir = GetInput()->dir;
     InputState *in = GetInput();
-    ChoicePanel_Update(detail.p, dir, in->held == 1);
+    ChoicePanel_Update(detail.get(), dir, in->held == 1);
     timer -= 0.016666668f;
     if (timer < 0.0f) {
         timer = 0.0f;
     }
     if (timer <= 0.0f) {
-        ChoicePanel_Choose(detail.p, 1, 0);
-        ChoicePanel_Close(detail.p);
+        ChoicePanel_Choose(detail.get(), 1, 0);
+        ChoicePanel_Close(detail.get());
         state = 2;
     }
-    if (detail.p->Choice() == 1) {
+    if (detail->Choice() == 1) {
         TaPassword_ClearSavedText();
         state = 2;
-    } else if (detail.p->Choice() == 0) {
+    } else if (detail->Choice() == 0) {
         StoreTaRun(g_playerData, g_taRaceRecord);
         state = 2;
     }
     if (state == 2) {
-        prompt.p->FadeOut();
+        prompt->FadeOut();
         timer = -1.0f;
     }
 }
 inline void CoinContinue::Update() {
     switch (state) {
     case 0:
-        if (detail.p->IsOpen() == 1) {
+        if (detail->IsOpen() == 1) {
             state = 1;
         }
         break;
@@ -77,7 +77,7 @@ inline void CoinContinue::Update() {
         Select();
         break;
     case 2:
-        if (detail.p->state == 6) {
+        if (detail->state == 6) {
             ItemDisplay_GetOrCreate()->Hide();
             FadeObj *o = objs.at(0);
             o->tracks[0].Set(1.0f, 0.0f, 0.06666667f);
@@ -91,9 +91,9 @@ inline void CoinContinue::Update() {
     }
     GetFader()->SetTime(timer);
     if (state != 1) {
-        ChoicePanel_Update(detail.p, 0, 0);
+        ChoicePanel_Update(detail.get(), 0, 0);
     }
-    prompt.p->Tick();
+    prompt->Tick();
     for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Tick();
     }
@@ -102,8 +102,8 @@ inline void CoinContinue::Draw() {
     for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Render();
     }
-    prompt.p->Draw();
-    ChoicePanel_Draw(detail.p);
+    prompt->Draw();
+    ChoicePanel_Draw(detail.get());
 }
 inline CoinContinue::~CoinContinue() {
     SetInput(0);

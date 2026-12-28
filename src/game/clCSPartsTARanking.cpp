@@ -22,22 +22,7 @@ typedef nsMenuUtil::clSpriteNode PanelIcon;
 #include <vector>
 #include <memory>
 typedef std::vector<PanelItem *> EntryVec;
-struct Sprite;
-struct Cursor {
-    /* state: the highlight fades in, or fades out and turns off. */
-    enum Fade {
-        FADE_IN = 0,
-        FADE_OUT = 1
-    };
-    Cursor();
-    ~Cursor() { delete sprite; }
-    Sprite *sprite;
-    unsigned char on;
-    unsigned char state;
-    char pad6[2];
-    int timer;
-};
-typedef std::auto_ptr<Cursor> CursorPtr;
+#include "game/types/ReverseMark.h"
 struct clCSPartsTARanking;
 
 extern "C" {
@@ -54,12 +39,6 @@ extern const short kTaRankingCourseAnims[][2];
 
 #include "game/types/Sprite.h"
 
-inline Cursor::Cursor() {
-    on = 0;
-    state = FADE_IN;
-    timer = 0;
-    sprite = new Sprite(0x9e, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-}
 #include "game/CSParts.h"
 #include "game/types/clCSPartsTARanking.h"
 
@@ -148,7 +127,7 @@ using namespace std;
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), cursor(new Cursor)
+extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -164,7 +143,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0),
     delete s;
 }
 
-extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), cursor(new Cursor)
+extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f), state(STATE_HIDDEN), done(0), reverseMark(new ReverseMark)
 {
     Sprite *s = new Sprite(0x1c5, 0, 0);
     LoadColumns(s);
@@ -181,7 +160,7 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f),
 }
 
 /* ASSUMED: a function the linker dropped. The pool has 9 and 16 in front of
- * 394, but both constructors load 394 (the cursor sprite) first, so a function
+ * 394, but both constructors load 394 (the reverse mark) first, so a function
  * compiled before them used 9 and 16. The constructors do not call it: with
  * the call the loop counter and the offset swap r3/r4. Name and exact body
  * are guesses. */
@@ -287,10 +266,10 @@ void clCSPartsTARanking::Show() {
     item->tracks[0].Set(0.0f, 1.0f, 0.1f);
     this->vec.push_back(item);
 
-    this->cursor->sprite->layer = 6;
+    this->reverseMark->sprite->layer = 6;
     float cursorX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
-    this->cursor->sprite->x = cursorX;
-    this->cursor->sprite->y = 32.0f;
+    this->reverseMark->sprite->x = cursorX;
+    this->reverseMark->sprite->y = 32.0f;
     SetRumbleOutput(0, 1);
 }
 
@@ -313,11 +292,7 @@ extern "C++" void clCSPartsTARanking::Close() {
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     e = this->vec.at(0x17f);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    Cursor *c = this->cursor.get();
-    if (c->on && c->state != Cursor::FADE_OUT) {
-        c->state = Cursor::FADE_OUT;
-        c->timer = 0;
-    }
+    this->reverseMark->FadeOut();
 }
 
 extern "C++" void clCSPartsTARanking::Update() {
@@ -341,12 +316,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 this->timer = 0.0f;
                 this->state = STATE_SHOWN;
                 if (g_reverseRoundFlag == 1) {
-                    Cursor *c = this->cursor.get();
-                    if (c->on != 1 || c->state != Cursor::FADE_IN) {
-                        c->on = 1;
-                        c->state = Cursor::FADE_IN;
-                        c->timer = 0;
-                    }
+                    this->reverseMark->FadeIn();
                 }
             }
             break;
@@ -375,23 +345,7 @@ extern "C++" void clCSPartsTARanking::Update() {
         for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
             PanelItem_Tick(*it);
         }
-        Cursor *c = this->cursor.get();
-        if (c->on) {
-            if (c->timer <= 8) {
-                float a;
-                if (c->state == Cursor::FADE_IN) {
-                    a = (float)c->timer / 8.0f;
-                } else {
-                    a = 1.0f - (float)c->timer / 8.0f;
-                }
-                c->sprite->alpha = a;
-                if (c->timer++ == 8 && c->state != Cursor::FADE_IN) {
-                    c->on = 0;
-                    c->state = Cursor::FADE_IN;
-                }
-            }
-            c->sprite->AdvanceAnim(0.0165f);
-        }
+        this->reverseMark->Update();
     }
 }
 
@@ -400,8 +354,6 @@ extern "C++" void clCSPartsTARanking::Draw() {
         for (PanelItem **it = this->vec.begin(); it != this->vec.end(); it++) {
             DrawItem(*it);
         }
-        if (this->cursor->on) {
-            this->cursor->sprite->Draw();
-        }
+        this->reverseMark->Draw();
     }
 }

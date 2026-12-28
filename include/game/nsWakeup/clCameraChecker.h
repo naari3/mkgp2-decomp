@@ -77,10 +77,10 @@ inline void nsWakeup::clCameraChecker::Init() {
 inline int nsWakeup::clCameraChecker::Tick() {
     CameraObject *self=this;
 
-    CardFrameTimer timer;
-    timer.started=OSGetTick();
+    Stopwatch timer;
+    timer.Start();
     int result=PMF_CALL(self, self->step)();
-    unsigned char slow=(float)CardMicroseconds(OSGetTick()-timer.started)/1000000.0f >= 1.0f ? 1 : 0;
+    unsigned char slow=timer.ElapsedSeconds() >= 1.0f ? 1 : 0;
     if (slow==1) StrPcb_GetInstance()->DrainInputBuffer();
     return result;
 }

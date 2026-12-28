@@ -34,7 +34,6 @@
 
 #include "game/types/ResCtrl.h"
 
-/* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */

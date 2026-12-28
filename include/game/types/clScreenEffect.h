@@ -37,6 +37,7 @@ struct TransitionModelInit {
 };
 #include "game/types/clNormal3D.h"
 #include "game/TransitionEffectMembers.h"
+#include "game/types/GXStateSaver.h"
 typedef TransitionModelOwnerT<TransitionModelInit> TransitionModelOwner;
 struct TransitionRouletteInit {
     TransitionModelOwner holder;
@@ -65,7 +66,7 @@ public:
     unsigned char active;
     TransitionEmptyMember<clScreenEffect> emptyMember;
     unsigned char align[2];
-    TransitionRenderState<clScreenEffect> renderState;
+    GXStateSaver renderState;
     clScreenEffect();
     virtual ~clScreenEffect();
     static clScreenEffect *Create();

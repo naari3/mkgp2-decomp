@@ -392,7 +392,7 @@ void clScreenEffect::RenderPass(int pass) {
     ScopedTimer timer(0x2C);
     if (mode != pass) return;
     if (mode != SCREENFX_FLASH) {
-        NamCamTexture_ctor(&renderState);
+        renderState.Save();
         OverlayView_Setup(0);
     }
     switch (pass) {
@@ -525,7 +525,7 @@ void clScreenEffect::RenderPass(int pass) {
     if (mode != SCREENFX_FLASH) {
         HSD_StateInvalidate(-1);
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
-        NamCamTexture_Restore(&renderState);
+        renderState.Restore();
     }
 }
 

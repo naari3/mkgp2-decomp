@@ -14345,3 +14345,30 @@ functions, then the base's destructor, which is the order in which
 the first weak destructor needed). So a small unit whose .rodata starts with
 type names is worth joining to the one in front of it. It also ends the need
 for a header switch that hides the inline destructor from some units.
+
+## Names, holders and headers: what was tried on 2026-12-28
+
+- Before writing a json rename for a generated function, look at
+  symbols.txt: if the target symbol there has a hand-made name and the source
+  generates the real one, rename the symbol. That took about 60 symbols and
+  half of tools/extab_user_renames.json. `tools/prune_rename_keys.py --write`
+  drops the keys that name nothing any more.
+- When a rename makes main.dol differ from the first address on, some weak
+  copy is no longer dropped. Compare the extabindex of main.elf with the
+  DOL's as a list of function sizes: the entry that is only on one side is the
+  copy. (Two copies of the same std function at two addresses, such as
+  car.cpp's `StlList_*` and the ones of clItemBoxManager.cpp, need a json name
+  for the unit that does not share.)
+- `Sprite::SetAnimParam(short, short)` stays a C function
+  (`Sprite_SetAnimParam`): as a member every unit matches except
+  clPlayerPlate's constructor, whose two calls with `params[screen][0/1]`
+  take other registers (about 45 forms tried; with `const short` parameters it
+  is clFlow, clFlowChara, clFlowCup and three more that differ).
+- clEzNamCam2's owners are not std::auto_ptr; the reason is at
+  `NamCamByteHolder` in game/NamCamFlow_private.h. clCSSceneAccoladeTA's
+  `Own<Sprite>` and `DetailHolder` stay for a similar one: no `throw()`.
+- A statement `x = f(...)` whose target goes through auto_ptr's `operator->`
+  evaluates in another order than through a plain pointer. Take the value into
+  a local first: `float markX = ...; reverseMark->sprite->x = markX;`.
+- A `__declspec(weak)` function is still inlined, so the clamp functions that
+  only StrippedHeaderFunction.h keeps cannot be explained by it.

@@ -34,7 +34,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 /* The menu task bases. */
 #include "game/types/clYTaskInterface.h"
 
-/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
+/* 0x230-byte text manager. */
 #include "game/types/TextManager.h"
 #include "game/TexMgr.h"
 

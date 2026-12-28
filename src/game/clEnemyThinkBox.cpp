@@ -329,14 +329,7 @@ int PseudoRandom_NextIndex(void) {
 #include "game/types/Vec.h"
 #include "game/types/MtxTypes.h"
 #include "game/types/mtx_fns.h"
-struct AIFramePosition : Vec {
-    AIFramePosition(float a, float b, float c) {
-        x = a;
-        y = b;
-        z = c;
-    }
-    ~AIFramePosition() {}
-};
+#include "game/types/Vec3c.h"
 static inline void FrameVecSubtract(Vec *v, const Vec *p) {
     v->x -= p->x;
     v->y -= p->y;
@@ -433,14 +426,14 @@ void clEnemyThinkBoxGrandPrix::Update() {
         waypoint = g_aiPairRecords[this->selectedKart].waypoint;
     {
         int nearest = -1;
-        AIFramePosition pos(mtx[0][3], mtx[1][3], mtx[2][3]);
+        Vec3c pos(mtx[0][3], mtx[1][3], mtx[2][3]);
         distance = 10000000.0f;
         for (int i = 0; i < 8; ++i) {
             AIPairRecord *p = &g_aiPairRecords[i];
             if (p && p->driver && p->driver != player && p->catchupTimer >= 0) {
                 float (*m)[4] = p->driver->GetKartRootMtx();
                 float y = m[1][3], x = m[0][3], z = m[2][3];
-                AIFramePosition v(x, y, z);
+                Vec3c v(x, y, z);
                 FrameVecSubtract(&v, &pos);
                 float d = FrameVecSquare(&v);
                 if (d <= distance) {

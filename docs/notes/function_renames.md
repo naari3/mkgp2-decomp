@@ -4312,3 +4312,100 @@ Methods called by C names until now (the C prototypes are gone from the headers,
 | 0x801DB8F0 | `EnemyItemTable_Get` | `Get__14EnemyItemTableFv` |
 | 0x801DB928 | `EnemyItemTable_ReleaseAux` | `Release__17EnemyItemTableAuxFv` |
 | 0x801DB95C | `EnemyItemTable_GetAux` | `Get__17EnemyItemTableAuxFv` |
+### 2026-12-28: more symbols take the names the sources generate
+
+config/GNLJ82/symbols.txt had an older name for these although the source
+already defines the class or template, so every unit needed a line in
+tools/extab_user_renames.json (1355 lines before, 775 now; the lines that named no
+symbol any more are dropped too).
+
+| Address | Old name | New name |
+| --- | --- | --- |
+| 0x8002F978 | `__dt__8BootWaitFv` | `__dt__9StopwatchFv` |
+| 0x80039020 | `InputMgr_GetPlayer` | `GetPlayer__12InputManagerFUi` |
+| 0x800468B8 | `PathCursor_Free` | `__dt__10PathCursorFv` |
+| 0x800468F4 | `PathCursor_InitFromPath` | `__ct__10PathCursorFP8Waypoint` |
+| 0x80052508 | `remove_if<Q23std36binder2nd<Q23std13equal_to<PCv>,PCv>>__Q23std38__list_imp<PCv,Q23std14allocator<PCv>>FQ23std36binder2nd<Q23std13equal_to<PCv>,PCv>` | `StlList_RemoveByValueField` |
+| 0x800525D4 | `erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>` | `StlList_EraseRange` |
+| 0x80052684 | `insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv` | `StlList_InsertBefore` |
+| 0x8005272C | `__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv` | `StlList_InitEmpty` |
+| 0x8005F778 | `__dt__12ItemBoxBoxesFv` | `__dt__Q23std48list<P9clItemBox,Q23std22allocator<P9clItemBox>>Fv` |
+| 0x8005F7F0 | `__dt__17ItemBoxRespondersFv` | `__dt__Q23std68list<P18clItemBoxResponder,Q23std32allocator<P18clItemBoxResponder>>Fv` |
+| 0x8005FD38 | `DoublyLinkedList_RemoveByKey` | `remove_if<Q23std36binder2nd<Q23std13equal_to<PCv>,PCv>>__Q23std38__list_imp<PCv,Q23std14allocator<PCv>>FQ23std36binder2nd<Q23std13equal_to<PCv>,PCv>` |
+| 0x8005FE04 | `DoublyLinkedList_EraseRange` | `erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>` |
+| 0x8005FEB4 | `DoublyLinkedList_PushBefore` | `insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv` |
+| 0x8005FF5C | `DoublyLinkedList_Init` | `__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv` |
+| 0x80080330 | `__dt__39TransitionRenderState<14clScreenEffect>Fv` | `__dt__12GXStateSaverFv` |
+| 0x800869D0 | `TextManager_Dtor` | `__dt__11TextManagerFv` |
+| 0x8011FAFC | `SpriteHandle_DrawOnce` | `DrawOnce__7ResCtrlFi` |
+| 0x80145F04 | `__dt__18ScopedPtr<6Cursor>Fv` | `__dt__Q23std23auto_ptr<11ReverseMark>Fv` |
+| 0x80145F9C | `__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv` | `__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv` |
+| 0x8014E04C | `__dt__9LayerListFv` | `__dt__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv` |
+| 0x80157820 | `__ct__9LayerListFv` | `__ct__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv` |
+| 0x80157850 | `__dt__8SprListCFv` | `__dt__Q23std52list<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv` |
+| 0x801578C8 | `__dt__10SceneListAFv` | `__dt__Q23std60list<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv` |
+| 0x80157A68 | `insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry` | `insert__Q23std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>FQ33std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>19generic_iterator<0>RC15SceneCacheEntry` |
+| 0x80157B20 | `__ct__10SceneListAFv` | `__ct__Q23std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv` |
+| 0x80157D18 | `__ct__8SprListCFv` | `__ct__Q23std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv` |
+| 0x80171CD0 | `__ct__11clLensFlareFPCcP8HSD_JObjff` | `__ct__11clLensFlareFPCcPvff` |
+| 0x8017967C | `clReverbCtrl_dtor` | `__dt__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv` |
+| 0x80179710 | `clReverbCtrl_Update` | `Update__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv` |
+| 0x8017976C | `clReverbCtrl_Draw` | `Draw__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv` |
+| 0x8017990C | `clMoveTex_dtor` | `__dt__Q223@unnamed@mapeffect_cpp@9clMoveTexFv` |
+| 0x80179998 | `clMoveTex_Update` | `Update__Q223@unnamed@mapeffect_cpp@9clMoveTexFv` |
+| 0x8017AB28 | `Draw__7clModelFv` | `Draw__Q223@unnamed@mapobject_cpp@7clModelFv` |
+| 0x8017ACBC | `Update__7clModelFv` | `Update__Q223@unnamed@mapobject_cpp@7clModelFv` |
+| 0x8017B07C | `__dt__7clModelFv` | `__dt__Q223@unnamed@mapobject_cpp@7clModelFv` |
+| 0x8017BCF8 | `__ct__8clModelMFP10clNormal3DP8ModelDef` | `__ct__Q223@unnamed@mapobject_cpp@8clModelMFP10clNormal3DP8ModelDef` |
+| 0x8017BF90 | `Update__8clModelMFv` | `Update__Q223@unnamed@mapobject_cpp@8clModelMFv` |
+| 0x8017C1F4 | `Draw__8clModelMFv` | `Draw__Q223@unnamed@mapobject_cpp@8clModelMFv` |
+| 0x8017C58C | `Draw__9clModelPRFv` | `Draw__Q223@unnamed@mapobject_cpp@9clModelPRFv` |
+| 0x8017CBB0 | `Draw__8clModelPFv` | `Draw__Q223@unnamed@mapobject_cpp@8clModelPFv` |
+| 0x801804CC | `DbgMenu_AddItem` | `AddItem__4MenuFPCc` |
+| 0x801A0684 | `Sprite_Destroy` | `__dt__6SpriteFv` |
+| 0x801A06F8 | `Sprite_CreateWithParams` | `__ct__6SpriteFiiffffff` |
+| 0x801C1CE8 | `__dt__14KeyboardGroupsFv` | `__dt__Q23std46vector<8KeyGroup,Q23std20allocator<8KeyGroup>>Fv` |
+| 0x801C1DBC | `__dt__15Own<9FlowPanel>Fv` | `__dt__Q23std20auto_ptr<9FlowPanel>Fv` |
+| 0x801F6790 | `NamCamTexture_Restore` | `Restore__12GXStateSaverFv` |
+| 0x801F6804 | `NamCamTexture_ctor` | `Save__12GXStateSaverFv` |
+| 0x80209044 | `__dt__6PtrVecFv` | `__dt__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv` |
+| 0x80209250 | `__ct__6PtrVecFv` | `__ct__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv` |
+| 0x80209264 | `erase__6PtrVecFPP15CollisionObject` | `erase__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUl` |
+| 0x80218F40 | `Start__10MinimapHudFi` | `Start__9clCrsDispFi` |
+| 0x80218F58 | `Draw__10MinimapHudFv` | `Draw__9clCrsDispFv` |
+| 0x8021ABFC | `__ct__16clCSOrgKartModelFiiUcUc` | `__ct__16clCSOrgKartModelFiiii` |
+| 0x80247AA4 | `__dt__9DigitListFv` | `__dt__Q23std28list<f,Q23std12allocator<f>>Fv` |
+| 0x80247B1C | `__dt__13DigitListBaseFv` | `__dt__Q23std38__list_deleter<f,Q23std12allocator<f>>Fv` |
+| 0x80247CE4 | `__ct__13DigitListBaseFv` | `__ct__Q23std38__list_deleter<f,Q23std12allocator<f>>Fv` |
+| 0x80247CFC | `Init__12DigitListMidFiPCi` | `init__Q23std34__list_imp<f,Q23std12allocator<f>>FUlRCf` |
+| 0x803F7690 | `teSingleton_clCollPlayer_vtable_803F7690` | `__vt__27teSingleton<12clCollPlayer>` |
+| 0x80491758 | `__vt__7clModel` | `__vt__Q223@unnamed@mapobject_cpp@7clModel` |
+| 0x806CEE10 | `teSingleton_clCollPlayer_RTTI_806CEE10` | `__RTTI__27teSingleton<12clCollPlayer>` |
+| 0x806CEE20 | `clDamageAction_RTTI_806CEE20` | `__RTTI__Q215nsCarBodyDamage14clDamageAction` |
+| 0x806CEE28 | `clTractorBeamDamage_RTTI_806CEE28` | `__RTTI__Q215nsCarBodyDamage19clTractorBeamDamage` |
+| 0x806CEE30 | `clSlipDamage_RTTI_806CEE30` | `__RTTI__Q215nsCarBodyDamage12clSlipDamage` |
+| 0x806CEE38 | `clFlyDamage_RTTI_806CEE38` | `__RTTI__Q215nsCarBodyDamage11clFlyDamage` |
+| 0x806CEE40 | `clTornadoDamage_RTTI_806CEE40` | `__RTTI__Q215nsCarBodyDamage15clTornadoDamage` |
+| 0x806CEE48 | `clDamage_RTTI_806CEE48` | `__RTTI__Q215nsCarBodyDamage8clDamage` |
+| 0x806CF228 | `teSingleton_clRankLog_RTTI_806CF228` | `__RTTI__23teSingleton<9clRankLog>` |
+| 0x806CF248 | `teSingleton_clShadowManager_RTTI_806CF248` | `__RTTI__30teSingleton<15clShadowManager>` |
+| 0x806D02B8 | `YesNoCursor_RTTI_806D02B8` | `__RTTI__11clMnCdAllow` |
+| 0x806D02C0 | `YesNoButtonL_RTTI_806D02C0` | `__RTTI__10clMnSelYes` |
+| 0x806D02C8 | `YesNoButtonR_RTTI_806D02C8` | `__RTTI__9clMnSelNo` |
+
+Same day, sources:
+
+- `NamCamTexture`, `G2DGXState` and `TransitionRenderState<clScreenEffect>` are
+  one class, `GXStateSaver` (game/types/GXStateSaver.h; was
+  types/NamCamTexture.h): `NamCamTexture_ctor` is `Save()`,
+  `NamCamTexture_Restore` is `Restore()`.
+- `Cursor` (clCSPartsTARanking), `Blink` (clCSSceneAccoladeTA) and
+  `C8SpriteBox` (clFlowTaPlease) are one class, `ReverseMark`
+  (game/types/ReverseMark.h), held by a `std::auto_ptr`.
+- `AIPosition` and `AIFramePosition` are `Vec3c`; `BootWait` and
+  `CardFrameTimer` are `Stopwatch`.
+- clEnemyFace's and TireSprite's task manager is a
+  `std::auto_ptr<clCTaskManager>`; `types/FaceHolder.h` and
+  `types/FaceSprite.h` are gone.
+- `Sprite_CreateWithParams(...)` calls are `new Sprite(...)` with all eight
+  arguments, `Sprite_Destroy` is `delete`.

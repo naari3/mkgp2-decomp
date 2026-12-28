@@ -229,10 +229,6 @@ int FlowTimer_Set(float);
 void FlowCoinDisplay_Show(int);
 }
 
-inline Sprite::Sprite(int anim, int loop, float x, float y) {
-    float scale = 1.0f;
-    Sprite_CreateWithParams(this, anim, loop, x, y, scale, scale, 0.0f, 0.0f);
-}
 inline void CourseEnsureInput() {
     if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
         new clMenuInput;
@@ -295,8 +291,8 @@ clFlow::clFlow() {
         for (i = 0; i < 3; i++) g_flowTimerDigitSprites[i]->SetPos(584.0f, 64.0f);
         for (i = 0; i < 4; i++) g_flowTimerRingSprites[i]->SetPos(584.0f, 56.0f);
     }
-    g_flowHintSpriteA = new Sprite(0x74, 1, 346.0f, 454.0f);
-    g_flowHintSpriteB = new Sprite(0x4A, 1, 192.0f, 450.0f);
+    g_flowHintSpriteA = new Sprite(0x74, 1, 346.0f, 454.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    g_flowHintSpriteB = new Sprite(0x4A, 1, 192.0f, 450.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     g_flowHintAlpha = 0.0f;
     g_flowHintFade = 0;
     g_flowHintVariant = 9;

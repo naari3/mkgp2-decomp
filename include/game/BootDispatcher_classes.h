@@ -1,20 +1,11 @@
 #ifndef BOOT_DISPATCHER_CLASSES_H
 #define BOOT_DISPATCHER_CLASSES_H
 #include "game/types/DisplayContext.h"
-/* The two helper classes of BootDispatcher.cpp. They live in a header
- * because the file is built with -sym on: the exception tables of their
- * destructors then follow BootDispatcher's (the first user) while the code
- * of the destructors goes behind the last function of the .cpp file. */
-class BootWait {
-    unsigned int start;
-public:
-    void Start() { start=OSGetTick(); }
-    ~BootWait() {}
-    unsigned char Done() {
-        return (float)(((OSGetTick()-start)*8)/
-            ((*(unsigned int *)0x800000F8/4)/125000))/1e+06f >= SAFE;
-    }
-};
+#include "game/types/Stopwatch.h"
+/* The helper class of BootDispatcher.cpp. It lives in a header because the
+ * file is built with -sym on: the exception table of its destructor then
+ * follows BootDispatcher's (the first user) while the code of the destructor
+ * goes behind the last function of the .cpp file. */
 class BootNotice {
 public:
     int remaining;

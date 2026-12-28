@@ -83,7 +83,7 @@ struct KCMatrix {
         m[3][2]=m[3][1]=m[3][0]=m[2][3]=m[2][1]=m[2][0]=0.0f;
         m[0][0]=m[1][1]=m[2][2]=m[3][3]=1.0f;
     }
-    void setTranslation(const AIPosition &position) {
+    void setTranslation(const Vec3c &position) {
         float z=position.z, y=position.y, x=position.x;
         m[3][0]=x; m[3][1]=y; m[3][2]=z;
     }
@@ -336,7 +336,7 @@ void clEnemyThink::Update() {
     WarpDashMgr *warp = WarpDashMgr_GetInstance(0);
     int zone = WarpZone_FindContaining(warp, this->position.x, this->position.y, this->position.z);
     if ((zone != -1 && g_cupId == CUP_YI) || zone == this->driver->lapSegment) {
-        AIPosition exit;
+        Vec3c exit;
         float angle;
         WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, this->position.x, this->position.y,
                                   this->position.z);

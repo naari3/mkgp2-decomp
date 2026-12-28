@@ -35,7 +35,6 @@ void operator delete(void *p) throw();
 
 #include "game/types/ResCtrl.h"
 
-/* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"
 
 template <class T> struct Own {
@@ -50,7 +49,7 @@ template <class T> struct Own {
 
 #include "game/types/TextManager.h"
 
-/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
+/* 0x230-byte text manager. */
 #include "game/types/TextManager.h"
 #include "game/TexMgr.h"
 #include "game/TextRenderer_Draw.h"
@@ -106,16 +105,22 @@ struct SpriteBox;
 
 #include "game/types/ChoicePanel.h"
 
+
+
+/* The continue panel's owner. Not std::auto_ptr: its destructor has no
+ * exception specification (0x58 bytes instead of 0x7C). */
 struct DetailHolder {
     ChoicePanel *p;
     DetailHolder(ChoicePanel *q) : p(q) {}
     ~DetailHolder() { delete p; }
+    ChoicePanel *get() const { return p; }
+    ChoicePanel *operator->() const { return p; }
 };
-
 
 struct NameEntry;
 
 /* The time attack record, laid out like PlayerData raceTime..kart. */
+#include <memory>
 struct TaEntry {
     int time;
     unsigned char cup;
@@ -221,29 +226,7 @@ struct RecordBanner {
     }
 };
 
-struct Blink {
-    Sprite *spr;
-    unsigned char active;
-    unsigned char closing;
-    int t;
-    Blink() : active(0), closing(0), t(0) { spr = new Sprite(0x9E, 1, 394.0f, 394.0f, 1.0f, 1.0f, 0.0f, 0.0f); }
-    ~Blink() { delete spr; }
-    void Open() {
-        if (active == 1 && closing == 0) {
-            return;
-        }
-        active = 1;
-        closing = 0;
-        t = 0;
-    }
-    void Close() {
-        if (active == 0 || closing == 1) {
-            return;
-        }
-        closing = 1;
-        t = 0;
-    }
-};
+#include "game/types/ReverseMark.h"
 
 #include "game/types/clMenuNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
@@ -256,7 +239,7 @@ struct CoinContinue {
     int state;
     float timer;
     DetailHolder detail;
-    Own<SpritePairOwner> prompt;
+    std::auto_ptr<SpritePairOwner> prompt;
     std::vector<FadeObj *> objs;
     CoinContinue();
     ~CoinContinue();
@@ -317,9 +300,9 @@ struct clCSSceneAccoladeTA : clSceneInterface {
     CoinContinue *coin;
     RecName name;
     NameEntry *entry;
-    Own<SpritePairOwner> prompt;
+    std::auto_ptr<SpritePairOwner> prompt;
     Own<Sprite> course;
-    Own<Blink> blink;
+    std::auto_ptr<ReverseMark> reverseMark;
     clCSSceneAccoladeTA();
     ~clCSSceneAccoladeTA();
     void Destroy();

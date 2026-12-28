@@ -35,7 +35,6 @@ extern void UiSE_Decide2(void);
 extern void UiSE_SelectChange(void);
 extern int Clamp_Int(int v, int lo, int hi);
 #include "game/CreditMgr.h"
-extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm);
 void ChoicePanel_StartConfirm(ChoicePanel *o);
 int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused);
@@ -466,8 +465,8 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
     ChoicePanel_PlaceTexts(o);
 }
 
-/* Draw the control once on a layer (SpriteHandle_DrawOnce). */
-inline void ResCtrl::Draw(int layer) { SpriteHandle_DrawOnce_r(this, layer); }
+/* Draw the control once on a layer . */
+inline void ResCtrl::Draw(int layer) { DrawOnce(layer); }
 extern "C" inline void ChoicePanel_Draw(ChoicePanel *o) {
     void *mgr;
     if (o->showFrame) {

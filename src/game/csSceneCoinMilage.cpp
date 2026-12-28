@@ -31,7 +31,6 @@
 #include "game/types/ResCtrl.h"
 
 
-/* 0x30-byte animated sprite (dtor Sprite_Destroy). */
 #include "game/types/Sprite.h"
 
 extern "C++" {
@@ -40,7 +39,7 @@ extern "C++" {
 
 #include "game/types/TextManager.h"
 
-/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
+/* 0x230-byte text manager. */
 #include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */

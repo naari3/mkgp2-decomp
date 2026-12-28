@@ -265,11 +265,11 @@ void clPlayCamera::SetHoldMode(int value) {
     unused94 = 0.0f;
 }
 
-static inline float cosf(float x) {
+inline float cosf(float x) {
     return (float)cos(x);
 }
 
-static inline float sinf(float x) {
+inline float sinf(float x) {
     return (float)sin(x);
 }
 

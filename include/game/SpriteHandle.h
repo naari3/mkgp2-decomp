@@ -46,7 +46,6 @@ void SpriteHandle_SetUV(int h, float *uv);
 extern "C" {
 /* Methods of ResCtrl (C++ calls the members), by the C names their symbols
  * keep: the C units call these. */
-unsigned char SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 }
 
 #endif /* GAME_SPRITEHANDLE_H */

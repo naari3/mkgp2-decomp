@@ -8,7 +8,6 @@
 #include "game/types/clEnemyFace.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clCamera.h"
-#include "libc/stddef.h"
 #include "game/speed_curves.h"
 /* The two tire sprite resource ids: the first object of the .sdata2 pool. */
 static const int lbl_806DB590[2] = { 7661, 7667 };

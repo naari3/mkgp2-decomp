@@ -45,11 +45,7 @@ typedef clButtonChecker WaitInputObject;
 typedef clCardPrinterChecker PrintObject;
 typedef clCameraChecker CameraObject;
 /* FlowScene.h sees the TextManager destructor out of line; this unit emits it. */
-struct CardFrameTimer {
-    unsigned int started;
-    CardFrameTimer() {}
-    ~CardFrameTimer() {}
-};
+#include "game/types/Stopwatch.h"
 #include "game/types/CardTextLine.h"
 #include "game/types/BackupData.h"
 extern "C" {

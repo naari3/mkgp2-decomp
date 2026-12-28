@@ -5,7 +5,6 @@
 #include "game/types/clEnemyFace.h"
 #include "game/types/KartDriver.h"
 #include "game/types/clCamera.h"
-#include "libc/stddef.h"
 #include "game/types/PathManager.h"
 #include "game/GameIds.h"
 
@@ -31,7 +30,7 @@ static inline void FaceDepthRange(clCamera *scene) {
     HSD_CObjGetFar(cobj);
 }
 
-clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), prio(p), holder(0) {
+clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), prio(p), tasks(0) {
     for (int i = 0; i < 4; i++) {
         karts[i] = 0;
         faces[i] = 0;

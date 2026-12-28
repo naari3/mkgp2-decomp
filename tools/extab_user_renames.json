@@ -1,6 +1,4 @@
 {
-  "src/game/RaceContext.cpp": {
-  },
   "src/game/MemoryManager_Alloc.cpp": {
     "__nw__FUlPc": "MemoryManager_AllocTagged",
     "__dla__FPv": "MemoryManager_Free",
@@ -16,8 +14,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFloatCntSchedule.cpp": {
-    "__dt__5TweenFv": "__dt__14clFloatCounterFv",
-    "__vt__5Tween": "__vt__14clFloatCounter",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -25,7 +21,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clYokome.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -34,12 +29,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/CarBodyDamage.cpp": {
-    "__RTTI__Q215nsCarBodyDamage14clDamageAction": "clDamageAction_RTTI_806CEE20",
-    "__RTTI__Q215nsCarBodyDamage19clTractorBeamDamage": "clTractorBeamDamage_RTTI_806CEE28",
-    "__RTTI__Q215nsCarBodyDamage12clSlipDamage": "clSlipDamage_RTTI_806CEE30",
-    "__RTTI__Q215nsCarBodyDamage11clFlyDamage": "clFlyDamage_RTTI_806CEE38",
-    "__RTTI__Q215nsCarBodyDamage15clTornadoDamage": "clTornadoDamage_RTTI_806CEE40",
-    "__RTTI__Q215nsCarBodyDamage8clDamage": "clDamage_RTTI_806CEE48",
     "__dt__Q225unit_ExplosionTumble_Init6C7QuatFv": "Quat_Dtor",
     "__dt__Q232unit_ItemEffectImpact_TryArmInit13ImpactArmQuatFv": "Quat_Dtor",
     "__nw__FUl": "Alloc",
@@ -50,11 +39,9 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clEnemyThink.cpp": {
-    "__dt__10AIPositionFv": "__dt__5Vec3cFv",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowRoulette.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -62,14 +49,10 @@
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CF174"
   },
   "src/game/clSpriteViewer.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CFEAC"
   },
   "src/game/clFlowNamcam.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -77,16 +60,11 @@
   "src/game/PcbConn.cpp": {
     "__dt__7PcbConnFv": "PcbConn_Close"
   },
-  "src/game/nokonoko/NokoNoko.cpp": {
-  },
-  "src/game/SceneDrawList.cpp": {
-  },
   "src/game/ItemSelect.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMenu.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/JyugemuFlag.cpp": {
@@ -98,66 +76,30 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/playcamera.cpp": {
-    "extab_Mtx34_Orthonormalize": "@etb_80007E8C",
-    "extab_PlayCamera_Tick": "@etb_80007E9C",
-    "extab_PlayCamera_StepSimple": "@etb_80007EA4",
-    "extab_Camera_RotateByYaw": "@etb_80007EB4",
-    "extab_PlayCamera_Init": "@etb_80007EC4",
-    "extabindex_PlayCamera_Tick": "@eti_80020E1C",
-    "extabindex_PlayCamera_StepSimple": "@eti_80020E28",
-    "extabindex_Camera_RotateByYaw": "@eti_80020E40",
-    "extabindex_PlayCamera_Init": "@eti_80020E58",
-    "extabindex_Mtx34_Orthonormalize": "@eti_80020E64",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/CreditMgr.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce"
   },
   "src/game/CardPrinterChecker_Draw.cpp": {
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "TextManager_Dtor"
   },
   "src/game/SpriteAnimHandle.cpp": {
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__6SpriteFv": "Sprite_Destroy"
-  },
-  "src/game/Tachometer.cpp": {
-    "extab_Tachometer_UpdateDisplaySpeed": "@etb_8000A074",
-    "extabindex_Tachometer_UpdateDisplaySpeed": "@eti_80022730",
-    "extab_Tachometer_RenderDigits": "@etb_8000A07C",
-    "extabindex_Tachometer_RenderDigits": "@eti_8002273C",
-    "extab_Tachometer_Destroy": "@etb_8000A084",
-    "extabindex_Tachometer_Destroy": "@eti_80022748"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/KartTireFX.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/HeartCompoundItem.cpp": {
-    "extab_HeartCompoundItem_TickReleasePhase__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B674",
-    "extab_HeartCompoundItem_TickCarryPhase__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B67C",
-    "extab_HeartCompoundItem_Update": "@etb_8000B684",
-    "extabindex_HeartCompoundItem_TickReleasePhase__FP10ItemObjectP14ItemWorkCommon": "@eti_80023EC4",
-    "extabindex_HeartCompoundItem_TickCarryPhase__FP10ItemObjectP14ItemWorkCommon": "@eti_80023ED0",
-    "extabindex_HeartCompoundItem_Update": "@eti_80023EDC"
-  },
   "src/game/TransparentDraw.cpp": {
-    "extab_TransparentDraw_DestroyEntry": "@etb_800080B8",
-    "extab_TransparentDraw_SortAndDispatch": "@etb_800080C0",
-    "extabindex_TransparentDraw_DestroyEntry": "@eti_80020F90",
-    "extabindex_TransparentDraw_SortAndDispatch": "@eti_80020F9C",
     "__dt__15TDrawEntryOwnerFv": "TransparentDraw_DestroyEntry"
   },
   "src/game/clMiyoshiCardCreate.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGamePC.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -193,17 +135,9 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "AllocArray",
-    "__dt__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv": "clReverbCtrl_dtor",
-    "Update__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv": "clReverbCtrl_Update",
-    "Draw__Q223@unnamed@mapeffect_cpp@12clReverbCtrlFv": "clReverbCtrl_Draw",
-    "__dt__Q223@unnamed@mapeffect_cpp@9clMoveTexFv": "clMoveTex_dtor",
-    "Update__Q223@unnamed@mapeffect_cpp@9clMoveTexFv": "clMoveTex_Update",
     "__RTTI__11clMapEffect": "clMapEffect_RTTI_806CFAD0"
   },
   "src/game/misc3d/Draw2D.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "TextManager_Dtor"
   },
   "src/game/objview/clWCBlossom.cpp": {
     "__RTTI__16clMapEffectParts": "clMapEffectParts_RTTI_806CFCC0",
@@ -220,170 +154,59 @@
   },
   "src/game/kartmove/KartMovement.cpp": {
     "__dt__12MovementQuatFv": "Quat_Dtor",
-    "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__12GroundHeightFv": "__dt__5Vec3cFv"
   },
   "src/game/car.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
+    "remove_if<Q23std36binder2nd<Q23std13equal_to<PCv>,PCv>>__Q23std38__list_imp<PCv,Q23std14allocator<PCv>>FQ23std36binder2nd<Q23std13equal_to<PCv>,PCv>": "StlList_RemoveByValueField",
+    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "StlList_EraseRange",
+    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "StlList_InsertBefore",
+    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "StlList_InitEmpty",
     "__dt__7CmuQuatFv": "Quat_Dtor",
     "__nw__FUlPCci": "MemoryManager_AllocTagged",
-    "__vt__27teSingleton<12clCollPlayer>": "teSingleton_clCollPlayer_vtable_803F7690",
-    "__RTTI__27teSingleton<12clCollPlayer>": "teSingleton_clCollPlayer_RTTI_806CEE10",
     "__nwa__FUl": "AllocArray"
   },
   "src/game/clFlowItem.cpp": {
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameRB.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/EggItem.cpp": {
-    "extab_EggItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5DC",
-    "extabindex_EggItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DE0",
-    "extab_EggItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5E4",
-    "extabindex_EggItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DEC",
-    "extab_EggItem_Dispatch": "@etb_8000B5EC",
-    "extabindex_EggItem_Dispatch": "@eti_80023DF8"
-  },
-  "src/game/TaruItem.cpp": {
-    "extab_TaruItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5C4",
-    "extabindex_TaruItem_OnGroundDriftTick__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DBC",
-    "extab_TaruItem_Dispatch": "@etb_8000B5D4",
-    "extabindex_TaruItem_Dispatch": "@eti_80023DD4",
-    "extab_TaruItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5CC",
-    "extabindex_TaruItem_Tick_HeldAndHoming__FP10ItemObjectP14ItemWorkCommon": "@eti_80023DC8"
-  },
-  "src/game/ItemObject_OnchiSpeaker.cpp": {
-    "extab_OnchiSpeaker_State2_Active": "@etb_8000B624",
-    "extabindex_OnchiSpeaker_State2_Active": "@eti_80023E4C",
-    "extab_OnchiSpeaker_State1_Held": "@etb_8000B634",
-    "extabindex_OnchiSpeaker_State1_Held": "@eti_80023E64",
-    "extab_OnchiSpeaker_State2_Flight": "@etb_8000B62C",
-    "extabindex_OnchiSpeaker_State2_Flight": "@eti_80023E58"
-  },
-  "src/game/BananaTriple.cpp": {
-    "extab_BananaTriple_StuckOnDriverTick__FP10ItemObjectP10BananaWork": "@etb_8000B5A4",
-    "extabindex_BananaTriple_StuckOnDriverTick__FP10ItemObjectP10BananaWork": "@eti_80023D8C",
-    "extab_BananaTriple_OnImpactTick__FP10ItemObjectP14ItemWorkCommon": "@etb_8000B5AC",
-    "extabindex_BananaTriple_OnImpactTick__FP10ItemObjectP14ItemWorkCommon": "@eti_80023D98",
-    "extab_BananaTriple_Tick_HeldAndHoming": "@etb_8000B5B4",
-    "extabindex_BananaTriple_Tick_HeldAndHoming": "@eti_80023DA4",
-    "extab_BananaTriple_Dispatch": "@etb_8000B5BC",
-    "extabindex_BananaTriple_Dispatch": "@eti_80023DB0"
-  },
-  "src/game/TornadoEffect.cpp": {
-    "extab_TornadoEffect_RenderCallback": "@etb_80007648",
-    "extabindex_TornadoEffect_RenderCallback": "@eti_80020804",
-    "extab_TornadoEffect_SubmitRender": "@etb_80007650",
-    "extabindex_TornadoEffect_SubmitRender": "@eti_80020810",
-    "extab_TornadoEffect_Tick": "@etb_80007658",
-    "extabindex_TornadoEffect_Tick": "@eti_8002081C",
-    "extab_TornadoEffect_TriggerFlagD2WithTimer": "@etb_80007660",
-    "extabindex_TornadoEffect_TriggerFlagD2WithTimer": "@eti_80020828",
-    "extab_TornadoEffect_SetColorPairC8CC": "@etb_80007668",
-    "extabindex_TornadoEffect_SetColorPairC8CC": "@eti_80020834",
-    "extab_TornadoEffect_SetFlagC0": "@etb_80007670",
-    "extabindex_TornadoEffect_SetFlagC0": "@eti_80020840",
-    "extab_TornadoEffect_SetScalePairB0BC": "@etb_80007678",
-    "extabindex_TornadoEffect_SetScalePairB0BC": "@eti_8002084C",
-    "extab_TireEffect_ResetSpin": "@etb_80007680",
-    "extabindex_TireEffect_ResetSpin": "@eti_80020858",
-    "extab_fn_80057960": "@etb_80007688",
-    "extabindex_fn_80057960": "@eti_80020864",
-    "extab_TornadoEffect_ComposeRenderMatrix": "@etb_80007690",
-    "extabindex_TornadoEffect_ComposeRenderMatrix": "@eti_80020870",
-    "extab_TornadoEffect_ApplyItemVisual_Compact": "@etb_800076A8",
-    "extabindex_TornadoEffect_ApplyItemVisual_Compact": "@eti_80020894"
-  },
-  "src/game/TaraiItem.cpp": {
-    "extab_TaraiItem_Tick_HeldAndHoming": "@etb_8000B5F4",
-    "extab_TaraiItem_TickActive": "@etb_8000B5FC",
-    "extab_TaraiItem_Dispatch": "@etb_8000B604",
-    "extabindex_TaraiItem_Tick_HeldAndHoming": "@eti_80023E04",
-    "extabindex_TaraiItem_TickActive": "@eti_80023E10",
-    "extabindex_TaraiItem_Dispatch": "@eti_80023E1C"
-  },
   "src/game/clFlowRound.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
+    "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam"
   },
   "src/game/ItemObjectManager.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/HighBeamItem.cpp": {
-    "extab_HighBeamItem_Tick": "@etb_8000B774",
-    "extabindex_HighBeamItem_Tick": "@eti_80024044"
-  },
-  "src/game/BombItem_Active.cpp": {
-    "extab_BombItem_TickActive__FP10ItemObjectP8BombWork": "@etb_8000B6FC",
-    "extabindex_BombItem_TickActive__FP10ItemObjectP8BombWork": "@eti_80023F90",
-    "extab_BombItem_Update": "@etb_8000B704",
-    "extabindex_BombItem_Update": "@eti_80023F9C"
-  },
   "src/game/clGameRuleSelector.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/HitMessageOverlay.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce"
   },
   "src/game/clShadowManager.cpp": {
     "ms_instance__30teSingleton<15clShadowManager>": "g_shadowAreaMgr",
-    "__RTTI__30teSingleton<15clShadowManager>": "teSingleton_clShadowManager_RTTI_806CF248",
     "__dt__Q23std22auto_ptr<10clNormal3D>Fv": "__dt__44TransitionModelOwnerT<19TransitionModelInit>Fv"
   },
-  "src/game/BtMode_RenderFrame.cpp": {
-    "extab_BtMode_RenderFrame": "@etb_80009A60",
-    "extabindex_BtMode_RenderFrame": "@eti_80022310"
-  },
-  "src/game/Backup_ClearHiScores.c": {
-    "extab_Backup_ClearHiScores": "@etb_80008318",
-    "extabindex_Backup_ClearHiScores": "@eti_80021254"
-  },
   "src/game/clGameBattle.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowKart.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__ct__11TextManagerFv": "TexMgr_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806CFEC0",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
+    "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806CFEC0"
   },
   "src/game/PathManager.cpp": {
-    "__ct__10PathCursorFP8Waypoint": "PathCursor_InitFromPath",
-    "__dt__10PathCursorFv": "PathCursor_Free",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGame.cpp": {
-    "MiniGame_CreateByCourseid__Fv": "MiniGame_CreateByCupId",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/EffectSteering.cpp": {
-    "__vt__6ESBase": "__vt__Q216nsEffectSteering8clAction",
-    "__vt__5ESScl": "__vt__Q216nsEffectSteering12clActionLock",
-    "__vt__5ESSha": "__vt__Q216nsEffectSteering15clActionVibrate",
-    "__vt__5ESSpl": "__vt__Q216nsEffectSteering17clActionViscosity",
-    "__vt__5ESVis": "__vt__Q216nsEffectSteering13clActionSplit",
-    "__vt__5ESVib": "__vt__Q216nsEffectSteering13clActionShake",
-    "__vt__5ESLck": "__vt__Q216nsEffectSteering22clActionInputViscosity",
-    "__vt__5ESRng": "__vt__Q216nsEffectSteering13clActionScale",
-    "__vt__5ESDly": "__vt__Q216nsEffectSteering13clActionDelay",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free",
     "__nwa__FUl": "AllocArray"
@@ -398,27 +221,19 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/clFlowCard.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
+    "__dt__15Own<9FlowPanel>Fv": "__dt__Q23std20auto_ptr<9FlowPanel>Fv",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free",
     "__ct__9FadeTrackFv": "FadeTrack_ctor",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__dt__Q23std46vector<8KeyGroup,Q23std20allocator<8KeyGroup>>Fv": "__dt__14KeyboardGroupsFv",
     "__nwa__FUl": "AllocArray",
-    "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv",
     "quote$localstatic3$__ct__9CardEntryFUc": "clFlowCard_bss_806D1870",
     "init$localstatic4$__ct__9CardEntryFUc": "clFlowCard_bss_806D1874"
   },
   "src/game/clFlowTaPlease.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__Q23std23auto_ptr<11C8SpriteBox>Fv": "__dt__18ScopedPtr<6Cursor>Fv",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc"
   },
   "src/game/clTPLLoad.cpp": {
@@ -433,49 +248,29 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/StrPcbDevice.cpp": {
-    "__dt__9StopwatchFv": "__dt__8BootWaitFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/csAnim.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "extab_fn_8013AE20": "@etb_8000D330",
-    "extabindex_fn_8013AE20": "@eti_80024CBC",
-    "extab_fn_8013B87C": "@etb_8000D350",
-    "extabindex_fn_8013B87C": "@eti_80024CEC"
   },
   "src/game/KartPreview.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
     "__RTTI__18clCSModelInterface": "clCSModelInterface_RTTI_806CF650",
-    "__ct__8ListBaseFv": "DoublyLinkedList_Init",
-    "erase__8ListBaseFQ28ListBase8iteratorQ28ListBase8iterator": "DoublyLinkedList_EraseRange",
-    "insert__8ListBaseFQ28ListBase8iteratorRCP12PreviewModel": "DoublyLinkedList_PushBefore",
+    "__ct__8ListBaseFv": "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv",
+    "erase__8ListBaseFQ28ListBase8iteratorQ28ListBase8iterator": "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "extab_dtor_8013DCBC": "@etb_8000D538",
-    "extab_fn_8013D800": "@etb_8000D590",
-    "extab_fn_8013D940": "@etb_8000D5D4",
-    "extab_fn_8013DA00": "@etb_8000D5DC",
-    "extabindex_fn_8013D800": "@eti_80024EC0",
-    "extabindex_fn_8013D940": "@eti_80024ED8",
-    "extabindex_fn_8013DA00": "@eti_80024EE4",
-    "extabindex_dtor_8013DCBC": "@eti_80024F20",
-    "__ct__16PreviewModelCtorFPvUc": "__ct__9clCSModelFPvUc",
-    "insert__8ListBaseFQ28ListBase8iteratorRCP9clCSModel": "DoublyLinkedList_PushBefore"
+    "insert__8ListBaseFQ28ListBase8iteratorRCP9clCSModel": "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv"
   },
   "src/game/clAreaData.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMnCardT0Interface.cpp": {
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/MnCardSys.cpp": {
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@754": "active:lbl_803BFF08"
@@ -485,12 +280,9 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMnBackTask.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__RTTI__15clMnTimeSprTask": "clMnTimeSprTask_RTTI_806D0200",
     "__RTTI__17clMnTaskInterface": "FlowTask_RTTI_806D01E8",
     "__RTTI__16clYTaskInterface": "clYTaskInterface_RTTI_806D01E0",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__Q23std22auto_ptr<10clNormal3D>Fv": "__dt__44TransitionModelOwnerT<19TransitionModelInit>Fv",
@@ -498,27 +290,18 @@
     "__RTTI__14clMnHandleTask": "clMnHandleTask_RTTI_806D0220"
   },
   "src/game/clMnLabel.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clObjCollChecker.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__dt__6PtrVecFv",
-    "__ct__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__ct__6PtrVecFv",
-    "erase__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUl": "erase__6PtrVecFPP15CollisionObject"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMnSystem.cpp": {
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__dt__46VHolder<35clYTaskManager<17clMnTaskInterface>>Fv": "__dt__Q23std47auto_ptr<35clYTaskManager<17clMnTaskInterface>>Fv",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "@92@__dt__10clMnSystemFv": "clMnSystem_DtorThunk",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "SceneBase_RTTI_806D0308",
@@ -532,24 +315,15 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/LogoAnim.cpp": {
-    "extab_fn_80141990": "@etb_8000D7AC",
-    "extabindex_fn_80141990": "@eti_80025070",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clYTaskInterface": "clYTaskInterface_RTTI_806CF6D0",
     "__RTTI__16clCTaskInterface": "clCTaskInterface_RTTI_806CF6D8"
   },
   "src/game/clCSPartsMsgWindow.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "extab_fn_80141B08": "@etb_8000D7EC",
-    "extabindex_fn_80141B08": "@eti_800250AC",
     "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF6E8"
   },
   "src/game/clCSPartsChallenge.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF694",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__ct__11TextManagerFv": "TexMgr_Init"
+    "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF694"
   },
   "src/game/clCSPartsPlatform.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
@@ -557,23 +331,15 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF6F8"
   },
-  "src/game/Sci2CardRW.cpp": {
-    "__dt__9StopwatchFv": "__dt__8BootWaitFv"
-  },
-  "src/game/Sci2Card.cpp": {
-  },
   "src/game/cLNormal3DWrap.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/RsContinue00.cpp": {
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0990",
     "__RTTI__16clYTaskInterface": "RsContinue00_RTTI_clYTaskInterface",
     "__RTTI__17clMnTaskInterface": "RsContinue00_RTTI_clMnTaskInterface",
@@ -582,9 +348,6 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/RsContinueTaskBT.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
@@ -592,32 +355,19 @@
     "__RTTI__17clMnTaskInterface": "clMnTaskInterface_RTTI_806D09B0",
     "__RTTI__19clMnCardT0Interface": "clMnCardT0Interface_RTTI_806D09B8"
   },
-  "src/game/clRubDisp.cpp": {
-  },
-  "src/game/clRubStar.cpp": {
-  },
   "src/game/clStartNum.cpp": {
     "__dt__16clYTaskInterfaceFv": "__dt__9PopupRootFv"
   },
-  "src/game/clTimDisp.cpp": {
-  },
   "src/game/clTitleDisp2.cpp": {
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "sGlyphTable": "g_titleNameGlyphs"
   },
   "src/game/HudManager.cpp": {
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "__RTTI__16clCDispInterface": "s_clCDispInterface",
     "__RTTI__9clLapDisp": "s_clLapDisp",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ItemViewer.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__11TextManagerFv": "TextManager_Dtor"
   },
   "src/triforce/jvsio.c": {
     "cmd": "g_jvsCmd",
@@ -639,26 +389,19 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowFigureBT.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowEntryBT.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameDemoDN.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "AllocArray",
@@ -668,12 +411,10 @@
   },
   "src/game/clCGameDemoYI.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameDN.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -685,13 +426,10 @@
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "Start__9clCrsDispFi": "Start__10MinimapHudFi",
-    "Draw__9clCrsDispFv": "Draw__10MinimapHudFv"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FlashFx.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc"
   },
   "src/game/clCSOrgKartModel.cpp": {
@@ -705,50 +443,32 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneAccoladeTA.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__Q23std46vector<8KeyGroup,Q23std20allocator<8KeyGroup>>Fv": "__dt__14KeyboardGroupsFv",
-    "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__ct__9FadeTrackFv": "AccoladeTATween_ctor",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__12DetailHolderFv": "__dt__19OwnX<11ChoicePanel>Fv",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__22Own<15SpritePairOwner>Fv": "__dt__Q23std27auto_ptr<15SpritePairOwner>Fv",
-    "__dt__12Own<6Sprite>Fv": "__dt__Q23std17auto_ptr<6Sprite>Fv",
-    "__dt__11Own<5Blink>Fv": "__dt__18ScopedPtr<6Cursor>Fv",
-    "SpriteHandle_DrawOnce_r": "SpriteHandle_DrawOnce"
+    "__dt__12Own<6Sprite>Fv": "__dt__Q23std17auto_ptr<6Sprite>Fv"
   },
   "src/game/clCSSceneChangeSingle.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/csSceneCoinMilage.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__ct__16clCSOrgKartModelFiiii": "__ct__16clCSOrgKartModelFiiUcUc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv",
     "__nw__FUl": "Alloc",
-    "__nwa__FUl": "AllocArray",
-    "Item_GetDisplayXform__Fi": "Item_GetDisplayXform"
+    "__nwa__FUl": "AllocArray"
   },
   "src/game/clCSSceneNextRaceBT.cpp": {
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneNextRaceGP.cpp": {
     "__nw__FUl": "Alloc",
@@ -756,13 +476,11 @@
   },
   "src/game/clCGameDemoDK.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameDemoMR.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CF4E8",
@@ -770,13 +488,11 @@
   },
   "src/game/clCGameDemoPC.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameDemoRB.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -784,98 +500,17 @@
     "__nw__FUl": "Alloc"
   },
   "src/game/SpriteHandle.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "extab_fn_8011E31C": "@etb_8000BB14",
-    "extabindex_fn_8011E31C": "@eti_800245B4",
     "__nw__FUl": "Alloc",
     "__nwa__FUl": "AllocArray",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "extab_fn_8011EB1C": "@etb_8000BB54",
-    "extabindex_fn_8011EB1C": "@eti_800245CC",
-    "extab_fn_8011EC18": "@etb_8000BB5C",
-    "extabindex_fn_8011EC18": "@eti_800245D8",
-    "extab_SpriteHandle_RecomputeCull": "@etb_8000BB64",
-    "extabindex_SpriteHandle_RecomputeCull": "@eti_800245E4",
-    "extab_SpriteLayer_SetResource": "@etb_8000BB6C",
-    "extabindex_SpriteLayer_SetResource": "@eti_800245F0",
-    "extab_fn_8011F610": "@etb_8000BB74",
-    "extabindex_fn_8011F610": "@eti_800245FC",
-    "extab_fn_8011F870": "@etb_8000BB7C",
-    "extabindex_fn_8011F870": "@eti_80024608",
-    "extab_fn_8011F994": "@etb_8000BB84",
-    "extabindex_fn_8011F994": "@eti_80024614",
-    "extab_fn_8011FA98": "@etb_8000BB8C",
-    "extabindex_fn_8011FA98": "@eti_80024620",
-    "extab_fn_8011FAB8": "@etb_8000BB94",
-    "extabindex_fn_8011FAB8": "@eti_8002462C",
-    "extab_SpriteHandle_CreateDefault": "@etb_8000BB9C",
-    "extabindex_SpriteHandle_CreateDefault": "@eti_80024638",
-    "extab_fn_8011FAFC": "@etb_8000BBA4",
-    "extabindex_fn_8011FAFC": "@eti_80024644",
-    "extab_SpriteHandle_CreateEx": "@etb_8000BBAC",
-    "extabindex_SpriteHandle_CreateEx": "@eti_80024650",
-    "extab_fn_801208E0": "@etb_8000BC14",
-    "extabindex_fn_801208E0": "@eti_8002465C",
-    "extab_fn_8012094C": "@etb_8000BC1C",
-    "extabindex_fn_8012094C": "@eti_80024668",
-    "extab_fn_80120A08": "@etb_8000BC24",
-    "extabindex_fn_80120A08": "@eti_80024674",
-    "extab_PreloadResource": "@etb_8000BC2C",
-    "extabindex_PreloadResource": "@eti_80024680",
-    "extab_fn_80121210": "@etb_8000BC34",
-    "extabindex_fn_80121210": "@eti_8002468C",
-    "extab_fn_801213EC": "@etb_8000BC4C",
-    "extabindex_fn_801213EC": "@eti_80024698",
-    "extab_fn_801217E8": "@etb_8000BC74",
-    "extabindex_fn_801217E8": "@eti_800246A4",
-    "extab_fn_80121C38": "@etb_8000BC84",
-    "extabindex_fn_80121C38": "@eti_800246B0",
-    "extab_fn_80121E10": "@etb_8000BC8C",
-    "extabindex_fn_80121E10": "@eti_800246BC",
-    "extab_ResCtrl_Init": "@etb_8000BC94",
-    "extabindex_ResCtrl_Init": "@eti_800246C8",
-    "extab_fn_80121F54": "@etb_8000BCAC",
-    "extabindex_fn_80121F54": "@eti_800246D4",
-    "extab_fn_80121FB4": "@etb_8000BCB4",
-    "extabindex_fn_80121FB4": "@eti_800246E0",
-    "extab_dtor_80122068": "@etb_8000BB4C",
-    "extabindex_dtor_80122068": "@eti_800246EC",
-    "extab_EffectSlot_dtor": "@etb_8000BC7C",
-    "extabindex_EffectSlot_dtor": "@eti_800246F8",
-    "extab_fn_8012215C": "@etb_8000BC9C",
-    "extabindex_fn_8012215C": "@eti_80024704",
-    "extab_fn_801221D4": "@etb_8000BCBC",
-    "extabindex_fn_801221D4": "@eti_80024710",
-    "extab_fn_80122204": "@etb_8000BCC4",
-    "extabindex_fn_80122204": "@eti_8002471C",
-    "extab_fn_8012223C": "@etb_8000BCCC",
-    "extabindex_fn_8012223C": "@eti_80024728",
-    "extab_fn_801222F0": "@etb_8000BCD4",
-    "extabindex_fn_801222F0": "@eti_80024734"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneAttract.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__dt__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv": "__dt__9LayerListFv",
-    "__ct__Q23std42list<7SprInst,Q23std19allocator<7SprInst>>Fv": "__ct__9LayerListFv",
-    "__dt__Q23std52list<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv": "__dt__8SprListCFv",
-    "__dt__Q23std60list<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv": "__dt__10SceneListAFv",
-    "insert__Q23std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>FQ33std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>19generic_iterator<0>RC15SceneCacheEntry": "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry",
-    "__ct__Q23std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv": "__ct__10SceneListAFv",
-    "__ct__Q23std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv": "__ct__8SprListCFv",
     "G2DNodeDesc_ctor": "__ct__9G2DSpriteFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__7DemoCamFPv": "__ct__12HomingMarkerFP10KartDriver",
-    "__ct__11clLensFlareFPCcPvff": "__ct__11clLensFlareFPCcP8HSD_JObjff",
     "__nwa__FUl": "AllocArray",
-    "__dla__FPv": "MemoryManager_Free",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__dt__13NamCamTextureFv": "__dt__39TransitionRenderState<14clScreenEffect>Fv"
+    "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/dnBress.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
@@ -883,55 +518,37 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSPartsTARanking.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF750",
     "__RTTI__Q210nsMenuUtil10clMenuNode": "clMenuNode_RTTI_806CF760",
     "__RTTI__Q23std9exception": "exception_RTTI_806CF770",
-    "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv",
-    "__dt__Q23std17auto_ptr<6Cursor>Fv": "__dt__18ScopedPtr<6Cursor>Fv",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__9FadeTrackFv": "Tween_ctor"
   },
   "src/game/clCGameDK.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "s_iconPos": "NkIconPositions",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc"
   },
   "src/game/clCGameKP.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameMR.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__15clCGameCoinBase": "extern:__vt__15clCGameCoinBase",
     "s_jointSets": "suikaJointSets",
     "...rodata.0": "SuikaBall_Init_rodata_80357008"
   },
-  "src/game/Item_Tick_BananaTrain.cpp": {
-    "extab_fn_801193F4": "@etb_8000BA6C",
-    "extabindex_fn_801193F4": "@eti_800244B8",
-    "extab_fn_80119AB4": "@etb_8000BA74",
-    "extabindex_fn_80119AB4": "@eti_800244C4",
-    "extab_fn_80119D44": "@etb_8000BA7C",
-    "extabindex_fn_80119D44": "@eti_800244D0"
-  },
   "src/game/clCGameDemoKP.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -947,67 +564,37 @@
   },
   "src/game/EnmyFaceEffect.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "KartSlot_GetHitFaceVariant__FP10KartDriver": "KartSlot_GetHitFaceVariant",
-    "FaceEffect_IsEmblemId__Fi__Fi": "FaceEffect_IsEmblemId__Fi",
-    "FaceEffect_EmblemIndex__Fi__Fi": "FaceEffect_EmblemIndex__Fi"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/EName3D.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "SpriteHandle_DrawOnce__FP7ResCtrli": "SpriteHandle_DrawOnce"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FaceEffect.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "FaceEffect_IsSlotActive__Fi": "FaceEffect_IsSlotActive",
-    "FaceEffect_GetSlotRes__FPiPiPiii": "FaceEffect_GetSlotRes",
-    "FaceEffect_GetRes__FPiPiPiiiUc": "FaceEffect_GetRes",
-    "FaceEffect_GetEmblemId__Fi": "FaceEffect_GetEmblemId",
-    "FaceEffect_GetEmblemRes__Fi": "FaceEffect_GetEmblemRes",
-    "FaceEffect_GetNameRes__FiiUc": "FaceEffect_GetNameRes",
-    "__nwa__FUl": "AllocArray",
-    "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FAllDisp.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/TimerDisp.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clRsContinue.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0948"
   },
   "src/game/clRsCard.cpp": {
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "__dt__Q23std20auto_ptr<9FlowPanel>Fv": "__dt__15Own<9FlowPanel>Fv",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__dt__12PrintKeyDataFv": "__dt__Q23std56__vector_deleter<8KeyGroup,Q23std20allocator<8KeyGroup>>Fv",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__11TextManagerFv": "TextManager_Dtor"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFRnkDisp.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clCDispInterface": "clCDispInterface_RTTI_806D0798"
-  },
-  "src/game/ItemSelectChildSprite.cpp": {
   },
   "src/game/objtable/ZoneTable.cpp": {
     "__nw__FUl": "Alloc",
@@ -1018,14 +605,8 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/mapeffect/clDKRain.cpp": {
-  },
   "src/game/flow_course.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "iconOffsets__13course_update": "iconOffsets",
@@ -1033,11 +614,8 @@
     "courseArrows__13course_update": "courseArrows"
   },
   "src/game/clGameOver.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/TextRenderer_Draw.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "sGlyphTable": "global:g_glyphTable"
   },
   "src/game/TextRow.cpp": {
@@ -1047,10 +625,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCpop.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -1062,15 +636,13 @@
   },
   "src/game/ItemDisplay.cpp": {
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMnCardErr.cpp": {
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__11TextManagerFv": "TextManager_Dtor"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clDNStartCamera.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
@@ -1078,33 +650,20 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowBtPlease.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__ct__9FadeTrackFv": "RankingTween_ctor",
     "__RTTI__Q210nsMenuUtil10clMenuNode": "clMenuNode_RTTI_806CFE88",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "rankingEmptyName": "lbl_8039C468"
   },
   "src/game/clMnPopup.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMnTaskInterface.cpp": {
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "Kill__15clMnTaskManagerFUi": "clMnTaskManager_Kill",
-    "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/TireSprite.cpp": {
@@ -1117,46 +676,23 @@
     "EnemyFace_Preload__Fv": "EnemyFace_Preload",
     "EnemyFace_Create__FP11PathManageri": "EnemyFace_Create",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__10FaceHolderFv": "__dt__Q23std26auto_ptr<14clCTaskManager>Fv"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clTimeupDisp.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCTaskManager.cpp": {
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/main.cpp": {
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
-    "__dt__10SelectBaseFv": "__dt__11clJobRunnerFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/DbgMenu.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__vt__13MenuSceneBase": "__vt__13clHidaka_base",
-    "__vt__17SpriteViewerScene": "__vt__8clHidaka",
-    "__vt__14MapViewerScene": "__vt__15clHidaka_test01",
-    "__vt__12TplTestScene": "__vt__15clHidaka_test02",
-    "__vt__12AnmTestScene": "__vt__15clHidaka_test03",
-    "__vt__16PaletteTestScene": "__vt__15clHidaka_test05",
-    "__vt__14ScreenEffScene": "__vt__15clHidaka_test06",
-    "__vt__12AtrTestScene": "__vt__15clHidaka_test07",
-    "__vt__14TitleTestScene": "__vt__15clHidaka_test09",
-    "__vt__14PrizeTestScene": "__vt__15clHidaka_test11",
-    "__vt__13ItemTestScene": "__vt__15clHidaka_test12",
-    "__vt__14RaceStartScene": "__vt__15clHidaka_test13",
-    "__ct__13MenuItemModelFPvi": "__ct__9clCSModelFPvUc"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/objview/clWCSnow.cpp": {
     "__RTTI__16clMapEffectParts": "clMapEffectParts_RTTI_806CFCD8"
@@ -1200,29 +736,21 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clEzNamCam2.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
     "__dt__17NamCamScaleHolderFv": "__dt__Q23std26auto_ptr<14clFloatCounter>Fv",
     "__dt__16NamCamListHolderFv": "__dt__Q23std47auto_ptr<35clYTaskManager<17clMnTaskInterface>>Fv",
-    "__ct__13NamCamTextureFv": "NamCamTexture_ctor",
     "__nwa__10NamCamTextFUl": "AllocArray",
     "__dla__10NamCamTextFPv": "MemoryManager_Free",
     "__ct__10NamCamTextFv": "__ct__11TextManagerFv",
-    "__dt__10NamCamTextFv": "TextManager_Dtor"
+    "__dt__10NamCamTextFv": "__dt__11TextManagerFv"
   },
   "src/game/clEzTop.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806D0054"
   },
   "src/game/MnCardRenew.cpp": {
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
@@ -1230,7 +758,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clEnemyThinkBox.cpp": {
-    "__dt__15AIFramePositionFv": "__dt__5Vec3cFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1253,16 +780,7 @@
   "src/game/mapobject/mapobject.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "Draw__Q223@unnamed@mapobject_cpp@7clModelFv": "Draw__7clModelFv",
-    "Update__Q223@unnamed@mapobject_cpp@7clModelFv": "Update__7clModelFv",
-    "__dt__Q223@unnamed@mapobject_cpp@7clModelFv": "__dt__7clModelFv",
-    "__ct__Q223@unnamed@mapobject_cpp@8clModelMFP10clNormal3DP8ModelDef": "__ct__8clModelMFP10clNormal3DP8ModelDef",
-    "Update__Q223@unnamed@mapobject_cpp@8clModelMFv": "Update__8clModelMFv",
-    "Draw__Q223@unnamed@mapobject_cpp@8clModelMFv": "Draw__8clModelMFv",
-    "Draw__Q223@unnamed@mapobject_cpp@9clModelPRFv": "Draw__9clModelPRFv",
-    "Draw__Q223@unnamed@mapobject_cpp@8clModelPFv": "Draw__8clModelPFv",
-    "__vt__Q223@unnamed@mapobject_cpp@7clModel": "__vt__7clModel"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clKPThunder.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName"
@@ -1272,13 +790,8 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowGpPlease.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__ct__9FadeTrackFv": "GpTween_ctor",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1288,28 +801,22 @@
   },
   "src/game/KartInfoPanel.cpp": {
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/G2DLoad.cpp": {
-    "__dt__10G2DGXStateFv": "__dt__39TransitionRenderState<14clScreenEffect>Fv",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMrrDisp2.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clResultInterface.cpp": {
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__15ResultListOwnerFv": "__ct__14clCardErrCheckFv",
-    "__dt__15ResultListOwnerFv": "__dt__14clCardErrCheckFv"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/BootDispatcher.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1323,8 +830,6 @@
   },
   "src/game/clCSPartsConquer.cpp": {
     "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF6BC",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__ct__11TextManagerFv": "TexMgr_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1350,7 +855,6 @@
     "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/clMnCardT02.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/misc3d/RainScreen.cpp": {
@@ -1379,61 +883,45 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCab.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CED90",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowChara.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "partialThresholds": "g_frameUnlockThresholds_Partial",
     "fullThresholds": "g_frameUnlockThresholds_Full",
     "textureIds": "g_tierTextureIdTable",
     "demoModels": "lbl_8039B014",
     "selectModels": "lbl_8039B14C",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11TextManagerFv": "TexMgr_Init",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneGetRace.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneAccolade.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806CF810",
     "__RTTI__17clCSSceneGetTitle": "clCSSceneGetTitle_RTTI_806CF818",
     "...rodata.0": "clCSSceneAccolade_rodata_80362D90"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nwa__FUl": "AllocArray",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806CF938",
-    "__RTTI__17clCSSceneGetTitle": "clCSSceneGetTitle_RTTI_806CF940",
-    "SpriteHandle_DrawOnce_r": "SpriteHandle_DrawOnce"
+    "__RTTI__17clCSSceneGetTitle": "clCSSceneGetTitle_RTTI_806CF940"
   },
   "src/game/FlowCardCheck.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clGameTimeAttack.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__vt__11clGameWorld": "extern:__vt__11clGameWorld",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -1449,8 +937,6 @@
     "kVoiceFinalLapCheckpointByTotalLaps_p37": "kVoiceFinalLapCheckpointByTotalLaps"
   },
   "src/game/CardCreate_Page.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1458,13 +944,10 @@
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState"
   },
   "src/game/clDKFallSound.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/clKPSekizou.cpp": {
   },
   "src/game/clKPTrap.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
@@ -1501,12 +984,10 @@
     "__RTTI__16clMapEffectParts": "clMapEffectParts_RTTI_806CFBC8"
   },
   "src/game/clMnCardT00.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clRaceCountNum.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1517,7 +998,6 @@
     "__RTTI__16clCTaskInterface": "clCTaskInterface_RTTI_806CF7D0"
   },
   "src/game/clCSResultTA.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__RTTI__16clYTaskInterface": "clYTaskInterface_RTTI_806CF7E0",
     "__RTTI__16clCTaskInterface": "clCTaskInterface_RTTI_806CF7E8",
     "__nw__FUl": "Alloc",
@@ -1530,41 +1010,28 @@
     "__RTTI__16clMapEffectParts": "clMapEffectParts_RTTI_806CFBB8"
   },
   "src/game/clMnCardT0.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clLiveTest.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer"
   },
   "src/game/clFlashViewer.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CFE98"
   },
   "src/game/clResult.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/LapDispControls.cpp": {
-  },
   "src/game/clFlowTitle.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState"
   },
-  "src/game/clRnkDisp.cpp": {
-  },
   "src/game/clMnCardT01.cpp": {
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__dt__Q23std20auto_ptr<9FlowPanel>Fv": "__dt__15Own<9FlowPanel>Fv"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clInputJAMMA.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -1582,79 +1049,64 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clGameSingle.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__11clGameWorld": "clGameWorld_RTTI_806CF188"
   },
   "src/game/clCGameWC.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCGameDemoWC.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc"
   },
   "src/game/clCSSceneCourceAdj.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSPartsYNWindow.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__RTTI__17clCSPartsInerface": "clCSPartsInerface_RTTI_806CF7A0",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "YnSelectSound": "UiSE_SelectChange"
   },
   "src/game/clCSResultChallenge.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__RTTI__16clYTaskInterface": "clYTaskInterface_RTTI_806CF7B0",
     "__RTTI__16clCTaskInterface": "clCTaskInterface_RTTI_806CF7B8",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__dt__19VHolder<9HudResSet>Fv": "__dt__12HudResHolderFv"
   },
   "src/game/clAdjustment.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clEzMenu.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "...data.0": "clEzMenu_data_804E4C28",
     "liveA": "clEzMenu_data_804E5050",
     "liveB": "clEzMenu_data_804E51A0",
     "menuSelectRects": "clEzMenu_data_804E4D30",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dla__FPv": "MemoryManager_TimedFree",
     "__RTTI__18clCounterInterface": "clCounterInterface_RTTI_806D0000"
   },
   "src/game/clMslDisp.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clJobRunner.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneNextRace.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSScenePlayDemo.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer"
   },
   "src/game/clEnemyItemDegu.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/mapobject/clMiyazaki.cpp": {
-    "AddItem__4MenuFPCc": "DbgMenu_AddItem",
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
@@ -1663,13 +1115,8 @@
     "...rodata.0": "lbl_80376220"
   },
   "src/game/CardTaskManager_RenderOverlay.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "DestroyCardTaskManager": "__dt__15CardTaskManagerFv",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__dt__14CardFrameTimerFv": "__dt__8BootWaitFv"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ZoneList_Attract.cpp": {
     "__nw__FUl": "Alloc",
@@ -1682,12 +1129,10 @@
   },
   "src/game/RankLog.cpp": {
     "ms_instance__23teSingleton<9clRankLog>": "g_rankLog",
-    "__RTTI__23teSingleton<9clRankLog>": "teSingleton_clRankLog_RTTI_806CF228",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneTest.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1709,10 +1154,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clRecDisp.cpp": {
-    "__dt__Q23std28list<f,Q23std12allocator<f>>Fv": "__dt__9DigitListFv",
-    "__dt__Q23std38__list_deleter<f,Q23std12allocator<f>>Fv": "__dt__13DigitListBaseFv",
-    "__ct__Q23std38__list_deleter<f,Q23std12allocator<f>>Fv": "__ct__13DigitListBaseFv",
-    "init__Q23std34__list_imp<f,Q23std12allocator<f>>FUlRCf": "Init__12DigitListMidFiPCi",
     "__sinit_clRecDisp_cpp": "RaceDigits_BuildPositions",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -1729,12 +1170,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clItemBoxManager.cpp": {
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
-    "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
-    "remove_if<Q23std36binder2nd<Q23std13equal_to<PCv>,PCv>>__Q23std38__list_imp<PCv,Q23std14allocator<PCv>>FQ23std36binder2nd<Q23std13equal_to<PCv>,PCv>": "DoublyLinkedList_RemoveByKey",
-    "__dt__Q23std48list<P9clItemBox,Q23std22allocator<P9clItemBox>>Fv": "__dt__12ItemBoxBoxesFv",
-    "__dt__Q23std68list<P18clItemBoxResponder,Q23std32allocator<P18clItemBoxResponder>>Fv": "__dt__17ItemBoxRespondersFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "ms_instance__31teSingleton<16clItemBoxManager>": "g_itemBoxManager"
@@ -1743,7 +1178,6 @@
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
     "KartDriver_Render_p26": "Render__10KartDriverFi",
     "KartDriver_SetEulerY_4Joints_LastMirrored_p27": "SetEulerY_4Joints_LastMirrored__10KartDriverFf",
-    "RenderObj_ItemStateMachine_p28": "RenderObj_ItemStateMachine",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1755,7 +1189,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FlowDispatcher.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -1773,19 +1206,13 @@
   "src/game/ISESlot.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/ItemEffectState.cpp": {
-  },
   "src/game/PCBCheck.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/LapBanner.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/PieItem.cpp": {
   },
   "src/game/ChallengeGoalCamera.cpp": {
     "__nw__FUl": "Alloc",
@@ -1799,14 +1226,11 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc"
   },
-  "src/game/BananaField.cpp": {
-  },
   "src/game/PathFollower.cpp": {
-    "__ct__14FollowerCursorFPv": "PathCursor_InitFromPath",
-    "__dt__14FollowerCursorFv": "PathCursor_Free",
+    "__ct__14FollowerCursorFPv": "__ct__10PathCursorFP8Waypoint",
+    "__dt__14FollowerCursorFv": "__dt__10PathCursorFv",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__13Owned801DC29CFv": "PathCursor_Free"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ItemShowcase.cpp": {
     "...rodata.0": "ItemShowcase_rodata_803C2E50",
@@ -1814,86 +1238,57 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMnYesNoWindow.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
-    "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__nwa__FUl": "AllocArray",
-    "__dt__11TextManagerFv": "TextManager_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free",
-    "__RTTI__10clMnSelYes": "YesNoButtonL_RTTI_806D02C0",
-    "__RTTI__9clMnSelNo": "YesNoButtonR_RTTI_806D02C8",
-    "__RTTI__11clMnCdAllow": "YesNoCursor_RTTI_806D02B8",
     "__RTTI__17clMnTaskInterface": "FlowTask_RTTI_806D02A0",
     "__RTTI__16clYTaskInterface": "clYTaskInterface_RTTI_806D0298",
     "Kill__15clMnTaskManagerFUi": "clMnTaskManager_Kill"
   },
   "src/game/clFlowEntry.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806CFD80",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowClass.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowCup.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowFigure.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "SetAnimParam__6SpriteFss": "Sprite_SetAnimParam",
-    "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806CFED8",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams"
+    "__RTTI__13clFlowProcess": "clFlowProcess_RTTI_806CFED8"
   },
   "src/game/clCGameYI.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/FlowPanel.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/SpritePairOwner.cpp": {
-    "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/SuikaBallObj.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/SoundMgr_SE.cpp": {
-    "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
-    "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60",
     "@eti_80023C6C": "@etb_8000B4E4"
   },
   "src/game/PathCursor.cpp": {
-    "__dt__10PathCursorFv": "PathCursor_Free",
-    "__ct__10PathCursorFP8Waypoint": "PathCursor_InitFromPath",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/KartPreviewObj.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName"
   },
   "src/game/LampTester.cpp": {
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce"
   },
   "src/game/ModelBank.cpp": {
     "ResolveJointByName__10clNormal3DFPCc": "ResolveJointByName",
@@ -1902,69 +1297,29 @@
     "...rodata.0": "ModelBank_rodata_803BF440",
     "demoModels": "lbl_803BF99C",
     "selectModels": "lbl_803BFAD4",
-    "destroyLog": "global:lbl_803BFB08",
-    "demo_803BF87C": "lbl_803BF87C",
-    "demo_803BF890": "lbl_803BF890",
-    "demo_803BF8A4": "lbl_803BF8A4",
-    "demo_803BF8B8": "lbl_803BF8B8",
-    "demo_803BF8CC": "lbl_803BF8CC",
-    "demo_803BF8E0": "lbl_803BF8E0",
-    "demo_803BF8F8": "lbl_803BF8F8",
-    "demo_803BF910": "lbl_803BF910",
-    "demo_803BF924": "lbl_803BF924",
-    "demo_803BF93C": "lbl_803BF93C",
-    "demo_803BF954": "lbl_803BF954",
-    "demo_803BF96C": "lbl_803BF96C",
-    "select_803BF9D0": "lbl_803BF9D0",
-    "select_803BF9E4": "lbl_803BF9E4",
-    "select_803BF9F8": "lbl_803BF9F8",
-    "select_803BFA0C": "lbl_803BFA0C",
-    "select_803BFA20": "lbl_803BFA20",
-    "select_803BFA34": "lbl_803BFA34",
-    "select_803BFA48": "lbl_803BFA48",
-    "select_803BFA5C": "lbl_803BFA5C",
-    "select_803BFA70": "lbl_803BFA70",
-    "select_803BFA84": "lbl_803BFA84",
-    "select_803BFA98": "lbl_803BFA98",
-    "select_803BFAAC": "lbl_803BFAAC"
-  },
-  "src/game/ItemAliasSprite.cpp": {
+    "destroyLog": "global:lbl_803BFB08"
   },
   "src/game/InputMgr.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/CreditHud.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__6SpriteFv": "Sprite_Destroy"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCSSceneCardBrowse.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/resultscene/resultscene.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer",
-    "DrawOnce__7ResCtrlFi": "SpriteHandle_DrawOnce",
-    "__dt__6SpriteFv": "Sprite_Destroy",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clSceneInterface": "clSceneInterface_RTTI_806CF8D8"
   },
-  "src/game/HomingMarker.cpp": {
-  },
   "src/game/miyazakiconsole/DbgMenu.cpp": {
-    "AddItem__4MenuFPCc": "DbgMenu_AddItem",
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer"
   },
   "src/game/KartEffectFadeTransit.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/sprite/Sprite.cpp": {
-    "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__dt__6SpriteFv": "Sprite_Destroy"
   },
   "src/game/clCSPartsWindowArrow.cpp": {
     "__nw__FUl": "Alloc",
@@ -1975,30 +1330,13 @@
     "__RTTI__8clCamera": "clCamera_RTTI_806CED50",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/LObjList.cpp": {
-  },
-  "src/game/JigenBakudanItem.cpp": {
-  },
   "src/game/KartItemRender.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/mapeffect/WeatherSystem.cpp": {
-  },
-  "src/game/RaceScene_RenderFrame.cpp": {
   },
   "src/game/DisplayContext.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clFlowTitle_PollEntry.cpp": {
-    "GetPlayer__12InputManagerFUi": "InputMgr_GetPlayer"
-  },
-  "src/game/clButtonLamp.cpp": {
-  },
-  "src/game/PlayerData_FromLegacyCard.cpp": {
-  },
-  "src/game/AnimState.cpp": {
-  },
-  "src/game/Rumble.cpp": {
   },
   "src/game/YamanaScene_Create.cpp": {
     "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState"

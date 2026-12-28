@@ -4,11 +4,8 @@
 struct SpriteAnimData;
 struct SpriteAnimSample;
 
-/* The 0x30-byte animated 2D sprite (game/sprite/Sprite.cpp). Constructors:
- * Sprite::Sprite (anim, loop, params), Sprite::Sprite (anim, loop,
- * x, y) and Sprite_CreateWithParams (anim, loop, x, y, scaleX, scaleY, rot,
- * alpha); the destructor is Sprite_Destroy. The C sprite code calls the
- * same object SpriteAnim (game/types/SpriteAnim.h). */
+/* The 0x30-byte animated 2D sprite (game/sprite/Sprite.cpp). The
+ * C sprite code calls the same object SpriteAnim (game/types/SpriteAnim.h). */
 struct Sprite {
     /* 0x00 */ unsigned char loop;  /* the animation restarts at its end */
     /* 0x01 */ unsigned char pad01[0x3];

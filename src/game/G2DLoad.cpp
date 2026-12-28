@@ -37,6 +37,7 @@ extern "C" {
 
 #include "game/types/clTPLLoad.h"
 #include "game/types/TPLHolder.h"
+#include "game/types/GXStateSaver.h"
 #include "game/types/TEXDescriptor.h"
 #include "game/texPalette.h"
 
@@ -120,13 +121,7 @@ using namespace nsG2DLoad;
 
 /* the GX state saved around the 2D pass (constructed by the static
  * initializer, 0x801F89F0) */
-struct G2DGXState {
-    unsigned char saved;
-    char body[0x4B];
-    G2DGXState() { NamCamTexture_ctor(this); }
-    ~G2DGXState();
-};
-G2DGXState g_g2dSavedGXState;
+GXStateSaver g_g2dSavedGXState;
 
 struct G2DCachedDraw { int mode; TPLTexture *texture; };
 extern "C" {
@@ -457,7 +452,7 @@ void G2D_Begin(unsigned int mode) {
     } else {
         GXSetZMode(0, GX_ALWAYS, 1);
     }
-    NamCamTexture_ctor(&g_g2dSavedGXState);
+    g_g2dSavedGXState.Save();
     OverlayView_Setup(mode);
     GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
     GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
@@ -471,7 +466,7 @@ void G2D_End(void) {
     GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, GX_LEQUAL, 1);
-    NamCamTexture_Restore(&g_g2dSavedGXState);
+    g_g2dSavedGXState.Restore();
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 

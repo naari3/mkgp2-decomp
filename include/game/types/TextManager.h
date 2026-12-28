@@ -8,12 +8,9 @@
  *
  * The constructor is inline: TexMgr_Init (0x801F93F8, a plain function: it
  * does not return this) fills the fields. Where a unit needs it out of line
- * (new[], arrays) the weak copy is __ct__11TextManagerFv (kept from
- * clCSResultChallenge), which tools/extab_user_renames.json maps
- * __ct__11TextManagerFv to.
+ * (new[], arrays) it emits a weak copy; the one kept is clCSResultChallenge's.
  *
- * The empty destructor is inline; units that use it emit a weak copy
- * (TextManager_Dtor).
+ * The empty destructor is inline; units that use it emit a weak copy.
  * With TEXTMANAGER_STRINGNODE_DTOR the inline definition is in
  * game/flowcard/string_node.hpp (clFlowCard: see there).
  */
