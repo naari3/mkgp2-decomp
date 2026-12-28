@@ -14681,3 +14681,14 @@ Still open with this, best plain form so far:
   than third. So the .inc files stay.
 - Octal escapes in strings are Shift-JIS text; write it as text
   (sjiswrap converts it). RankLog's 149 names were the last ones.
+- An unused `static const char *names[]` (not const itself) in a header is
+  dropped, and so are its strings of eight characters and less (.sdata2); the
+  longer strings stay in .rodata. So a run of strings nothing reads, short
+  names missing from it, is a header's table: DebugCardNames.h in
+  BootDispatcher, the unread popup texts, clKPTrap's joint names, clGame's
+  "FREE RUN". Unused `static const char *const` scalars go the same way; a
+  const array of them stays.
+- A run of named strings ahead of a function's literals usually belongs to a
+  table defined there: move the table's definition to the strings (clGame's
+  daytime labels, clFlowBtPlease's and CoinMilage's names, each nsWakeup
+  checker's texts in its own header).
