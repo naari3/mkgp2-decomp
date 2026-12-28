@@ -1,5 +1,5 @@
 #include "game/ItemObjectManager.h"
-/* The wanwan (item 0x4D, it_l_05_wanwan.dat; this unit was TornadoItem.c,
+/* The wanwan (ITEM_WANWAN, it_l_05_wanwan.dat; this unit was TornadoItem.c,
  * built from tornado_fragments/ti_launch_fade, ti_active and ti_launch). */
 #include "game/types/HSD_JObj.h"
 #include "game/types/ItemObject.h"

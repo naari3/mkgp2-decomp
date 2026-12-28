@@ -4,7 +4,7 @@
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Work area (ItemObject::work) of the harisenbon, kind 0x2D
+/* Work area (ItemObject::work) of the harisenbon, ITEM_HARISENBON
  * (ItemObject_Tick_Kind2d_Harisenbon): thrown, it lunges at a kart,
  * falls and plants itself, or clamps onto the kart it hit and orbits. */
 typedef struct HarisenbonWork HarisenbonWork;

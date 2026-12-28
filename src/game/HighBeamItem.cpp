@@ -1,4 +1,4 @@
-/* OnaraItem_Tick (0x800FBBD4): the onara (item 0x51; this unit was
+/* OnaraItem_Tick (0x800FBBD4): the onara (ITEM_ONARA; this unit was
  * BombItem.c). State 0 waits for the use flag, then lights the kart wave
  * glow, plays its sound at the kart and starts a 10-frame countdown. State 1
  * spawns the cloud item (0x67, Item_Tick_SwarmCloud) by the kart once it runs
@@ -82,7 +82,7 @@ void OnaraItem_Tick(ItemObject *self) {
 }
 
 /* HighBeamItem_UpdateBeam (0x800FBD88): places the high beam's light
- * (item 0x53). It hits drivers in two growing radii around the beam matrix,
+ * (ITEM_HIGH_BEAM_HIT). It hits drivers in two growing radii around the beam matrix,
  * then four effects are laid out along the beam's reach: the flash at the
  * centre, a wall splash where a wall cuts the reach short, and two ground
  * shockwave rings, each tilted to the ground and faded with the distance. */
@@ -342,7 +342,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
     }
 }
 
-/* HighBeamItem_Tick (0x800FC854): the high beam (item 0x52,
+/* HighBeamItem_Tick (0x800FC854): the high beam (ITEM_HIGH_BEAM,
  * it_b_01_high_beam.dat) in the kart's hand. State 1 keeps it on the hand
  * joint until it is used (flag 1) or discarded (flag 2). Once used, phase 0
  * starts the timer (900 or 600 frames by team) and phase 1 grows it in and

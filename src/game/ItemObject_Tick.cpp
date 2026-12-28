@@ -126,7 +126,7 @@ HandheldPose g_handheldPosesKind24[6] = {
 };
 ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 
-/* ItemObject_Tick_Kind2a_Conga (0x800DFF34): the conga (item 0x2A,
+/* ItemObject_Tick_Kind2a_Conga (0x800DFF34): the conga (ITEM_CONGA,
  * it_r_05_conga.dat), a drum whose beat hits karts around the holder.
  * Phase 0 shows the conga in the character's hand and fades it in, starting
  * its SE once it is triggered. Phase 1 grows the ring over the kart
@@ -883,7 +883,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
 
 /* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds
  * 0x1E..0x23. The item stays in the character's hand with a per-kind
- * offset/rotation (kind 0x21 spins) until the release flag is set, and a
+ * offset/rotation (ITEM_REIKONKA spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
 void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
@@ -1025,9 +1025,9 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
 }
 
 /* ItemObject_Tick_Dispatch16To1d (0x800E246C): handheld item kinds
- * 0x16..0x1D held by the character until the release flag is set. Kind
- * 0x19 pulses its scale along per-axis keyframe curves, kind 0x1B keeps a
- * second sprite nudged toward the camera, kind 0x1C flickers, and the
+ * 0x16..0x1D held by the character until the release flag is set.
+ * ITEM_KYODAIKA_KINOKO pulses its scale along per-axis keyframe curves, ITEM_NURUNURU_KINOKO keeps a
+ * second sprite nudged toward the camera, ITEM_TOUMEI_KINOKO flickers, and the
  * others drive a child effect from a named joint. */
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
@@ -1417,7 +1417,7 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
  * on the kart (kinds 1..0xB, 0x89, 0x8F). The item is attached to the
  * kart's joint 12, grows in with a sine pulse after being fired, hits the
  * kart that touches it and fades out on the hold flag 0x18C. Kind 8 also
- * drives a trail effect with a looping SE, kind 0xB animates its chain. */
+ * drives a trail effect with a looping SE, ITEM_BIYOYON_PUNCH animates its chain. */
 
 void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
     ShellHoldWork *w = (ShellHoldWork *)self->work;
