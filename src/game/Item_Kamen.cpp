@@ -48,6 +48,9 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub);
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
 
+/* The mask's states: one of three masks (always the first in versus), held
+ * and thrown at speed 5, then homing; it sticks to the kart it hits, and
+ * spins down when blocked, hit by an item or pushed. */
 void Item_Tick_Kamen(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
     Mtx44 m;
@@ -149,6 +152,8 @@ void Item_Tick_Kamen(ItemObject *self) {
     ItemObject_TickTimers(sub->timers);
 }
 
+/* Flies at its target, bouncing off walls, and turns into the reaction its
+ * collision gives. */
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
 
@@ -243,6 +248,10 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
 }
 
+/* On the kart it hit: slides over 10 frames to (0, 20, 10) in kart space, in
+ * front of the driver, plays
+ * its animation for 20 frames, then after 5 more hits the kart in a puff of
+ * smoke and is gone. */
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     Vec tgt = { 0.0f, 20.0f, 10.0f };
     float m[4][4];
@@ -324,6 +333,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
     Item_EaseScale(self, 1.5f);
 }
 
+/* Blocked, hit by an item or pushed: spins and fades after 10 frames. */
 static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -357,6 +367,7 @@ static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     }
 }
 
+/* Out of time: drops to the ground and fades. */
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
