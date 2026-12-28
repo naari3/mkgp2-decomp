@@ -309,7 +309,7 @@ void TransitionRouletteInit::DrawCarAndQuad(float fade, float angle) {
     RestoreScreenChannel();
 }
 
-/* The roulette transition: the turning model (DrawCarRouletteAndQuad)
+/* The roulette transition: the turning model (DrawCarAndQuad)
  * and, while active, a frame of four quads over it, nearly opaque at the
  * screen's edges and fading towards a 140 x 60 hole in the middle. */
 void TransitionRouletteInit::Draw() {
