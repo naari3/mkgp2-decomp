@@ -39,7 +39,7 @@ inline void CardBuy::TickChoice() {
     int dir = GetInput()->dir;
     bool press = GetInput()->held == 1;
     if (press == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (this->credit->done == 1) {
         ChoicePanel_Update(this->panel.p, dir, press);

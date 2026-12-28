@@ -309,10 +309,10 @@ inline bool KeyBoard::Navigate() {
         vert = btn == 3 ? 1 : 0;
     }
     if (btn == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     if (btn == 3) {
-        SetRumbleMode(1, 1, 1);
+        SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     if (dx != 0 || vert != 0) {
         PlayCursorMoveSE();
@@ -470,10 +470,10 @@ inline void NameEntry::Update() {
         c = col;
         r = row;
         if (btn == 1) {
-            SetRumbleMode(0, 1, 1);
+            SetRumbleMode(0, RUMBLE_FLASH, 1);
         }
         if (btn == 3) {
-            SetRumbleMode(1, 1, 1);
+            SetRumbleMode(1, RUMBLE_FLASH, 1);
         }
         if (dx != 0 || vert != 0) {
             PlayCursorMoveSE();

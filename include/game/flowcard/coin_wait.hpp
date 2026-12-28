@@ -60,7 +60,7 @@ inline void CoinWait::TickChoice() {
     InputStep dir = in->dir;
     ChoicePanel_Update(this->panel.p, dir, press);
     if (press == 1) {
-        SetRumbleMode(0, 1, 1);
+        SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     int coins = CreditMgr_GetCoinCount(0, -1);
     if (this->coins != coins) {
