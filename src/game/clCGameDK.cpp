@@ -26,7 +26,8 @@
 
 
 
-#include "game/types/HsdObj.h"
+#include "game/types/HSD_LObj.h"
+#include "game/HsdRefInline.h"
 
 #include "game/types/clJobRunner.h"
 struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
@@ -348,7 +349,7 @@ clCGameDK::~clCGameDK() {
         delete shadow;
     }
     if (lights != 0) {
-        ObjUnref(lights);
+        HsdRef_Unref(lights);
     }
     delete environment;
     delete icons;
