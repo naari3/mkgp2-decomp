@@ -1,10 +1,8 @@
-/* ---- SoundMgr_SE.c ---- */
 /* ---- SoundMgr_StopSE_OrSpecial ---- */
 /* Stop an SE id (tagged with its channel in bits 27..30); id 0xBF stops the
  * special channel instead. Id 0 is "no sound". */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/SoundMgr_SE.h"
-extern void RaceSound_CountDuckLoopBF(unsigned char on);
 
 void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
 {
