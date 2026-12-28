@@ -50,7 +50,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
 
 /* Bursts into sparks fitting how it ended (blocked, hit by an item, or a
  * wall, facing away from it) and is gone. */
-static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
+static void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     switch (self->mode) {
     case ITEM_REACT_BLOCKED:
         Item_FireBall_SpawnHitSplash(self, w, 3, 0.0f);
@@ -67,7 +67,7 @@ static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
 
 /* After a kart hit: bounces off that kart, hits it (when it had bounces
  * left) and bursts. */
-static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
+static void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
     Vec tp;
 
     switch (self->step) {
