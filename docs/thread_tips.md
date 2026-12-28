@@ -15112,3 +15112,26 @@ helper on one class this way from the start.
 - These did not match as members: ResetRankSlot (clGame), midpoint (QuadFrame),
   NkFireShot (clCGameDK), also Col_GetType (clObjCollChecker),
   ItemVoiceCharacterForEntry and TickRankOf (RaceVoice).
+
+## Statements written out identically in several functions (12-28 15:45Z)
+
+Find them by comparing windows of 4 to 6 lines over src/game, put the block in
+one inline function and build. What decided whether it matched:
+
+- Pass by const reference first when a by-value parameter does not match. The
+  argument is then read where the body uses it, as in the written-out text;
+  a by-value parameter is a local that is loaded once at the call.
+  DemoScene_Detach(const int &lights), ToCupRankColumn(int &cup) (the by-value
+  form matched 7 of 10) and KPPlayerKart::StartAnim (0 of 7 by value) are this.
+- A block that ends in `return` cannot become a function that returns bool:
+  the result is built in a register and tested again. Tried on the items' hit
+  reaction, Item_FadeStep followed by Item_Finish (51 places) and the job
+  checks of Sci2CardRW. Those stay written out.
+- Matched: ItemEffectBus::HasFlag / HasOrHadFlag (eight copies and about 90
+  open tests), Item_ReactToKart, Item_SetFadeDelay, *_HideInFirstPerson,
+  RaceSound_Destroy, Draw2D's SetDrawFlags, clTestMode's ResetCardTest,
+  RearTargetPicker's GetFlatAxes and SetSide, clEzTopForText::StepItem,
+  clEFacePolyEffect::FadeInAndHold.
+- Not matched in any form tried: Draw2D's clock digits, the card reader status
+  of clTestMode, the end of the demo scenes' Update, the child slots of
+  DrawEffectFollowFx, KartDriver's steering wheel blocks.
