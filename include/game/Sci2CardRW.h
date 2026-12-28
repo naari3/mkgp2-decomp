@@ -52,7 +52,7 @@ unsigned char Sci2Card_BeginClean(void);
 unsigned char Sci2Card_WaitDispenseComplete(void);
 unsigned char Sci2Card_BeginDispense(void);
 unsigned char CardSession_PollFsmStatus(void);
-unsigned char CardSavedata_LoadShadow_TriggerUnused(void);
+unsigned char card_rw_rewrite_from_backup(void);
 int CardRW_GetSubState(void);            /* a CardRwSubState */
 unsigned char card_save_trigger(unsigned char rewrite);
 unsigned char CardPrintJob_TickFontTransfer(void);

@@ -1676,7 +1676,11 @@ int CardRW_GetSubState(void)
     return g_cardRwSubState;
 }
 
-unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
+/* Takes the player record back from the backup and starts writing it to
+ * the card (card_rw_kick_state_machine). Only g_cardRwTopSteps lists it, and
+ * the service page that runs that table starts at its eject step, so
+ * nothing reaches it. */
+unsigned char card_rw_rewrite_from_backup(void)
 {
     /* Restore the saved fields, including both unlock flag arrays. */
     PlayerData *source = &g_backupData.card.player;

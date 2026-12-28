@@ -680,7 +680,7 @@ typedef struct CardFlowStep {
 } CardFlowStep;
 CardFlowStep g_cardRwTopSteps[8] = {
     { 0, 0 },
-    { CardSavedata_LoadShadow_TriggerUnused, 0 },
+    { card_rw_rewrite_from_backup, 0 },
     { CardSession_PollFsmStatus, 1 },
     { (CardRWStepFn)Sci2Card_StartFullCardFace, 0 },
     { Sci2Card_PrintCardFace_PollState, 0 },
