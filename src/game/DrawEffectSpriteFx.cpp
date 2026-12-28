@@ -1253,7 +1253,7 @@ void PompSplat_Spawn(DrawEffect *self) {
 void InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x81, 0);
+        self->slot.BindResourceEx(0x81, 0); /* eff_tip_ink.dat */
         self->scale = 0.5f * Rand_RangeFloat(0.7f, 1.3f);
         self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
         self->work.roll.step = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
@@ -1294,7 +1294,7 @@ void PompSquash_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x92, 0);
+        self->slot.BindResourceEx(0x92, 0); /* ef_pomp_squash.dat */
         self->work.ramp.t = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->work.offset, self->work.driver->GetKartRootMtx());
         Vec3_Subtract_DestFirst(&self->work.offset, &self->pos, &self->work.offset);
@@ -1629,9 +1629,9 @@ void ToonSmoke_Update(DrawEffect *e) {
     switch (e->state) {
     case 0:
         if (celebAnim[e->variant] == 0) {
-            e->slot.BindResourceEx(0x95, 0);
+            e->slot.BindResourceEx(0x95, 0); /* at_ef_toonsmoke.dat */
         } else {
-            e->slot.BindResourceEx(0x96, 0);
+            e->slot.BindResourceEx(0x96, 0); /* at_ef_toonsmoke_s.dat */
         }
         e->work.timers[0] = celebDelay[e->variant] - 1;
         e->slot.alpha = 1.0f;

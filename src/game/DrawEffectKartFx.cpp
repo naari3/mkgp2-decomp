@@ -704,7 +704,7 @@ void KartFx_TipFireTick(DrawEffect *self)
         float pitch;
         int character;
 
-        self->slot.BindResourceEx(0x72, 0);
+        self->slot.BindResourceEx(0x72, 0); /* eff_tip_fire.dat */
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 1.0f);
@@ -782,7 +782,7 @@ void KartFx_TubuTick(DrawEffect *self)
 
     switch (self->state) {
     case 0:
-        self->slot.BindResourceEx(0x83, 0);
+        self->slot.BindResourceEx(0x83, 0); /* ef_ch_a_02_tubu.dat */
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
         Vec3_Set(&self->slot.color, 1.0f, 0.5f, 0.0f);
         self->slot.alpha = 1.0f;
@@ -890,13 +890,13 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
             if (ext->children[i] != 0) {
                 switch (i) {
                 case 0:
-                    ext->children[i]->slot.BindResourceEx(0x5C, 0);
+                    ext->children[i]->slot.BindResourceEx(0x5C, 0); /* bazooka_flash.dat */
                     break;
                 case 1:
-                    ext->children[i]->slot.BindResourceEx(0x5D, 0);
+                    ext->children[i]->slot.BindResourceEx(0x5D, 0); /* bazooka_exp_s.dat */
                     break;
                 case 2:
-                    ext->children[i]->slot.BindResourceEx(0x5E, 0);
+                    ext->children[i]->slot.BindResourceEx(0x5E, 0); /* bazooka_exp_l.dat */
                     break;
                 }
                 Vec3_Set(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
@@ -1054,7 +1054,7 @@ void KartFx_LandSmokeTick(DrawEffect *self)
         float yaw;
         float (*view)[4];
 
-        self->slot.BindResourceEx(0x1C, 0);
+        self->slot.BindResourceEx(0x1C, 0); /* land_smoke.dat */
         switch (self->variant) {
         case 1:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
@@ -1154,9 +1154,9 @@ void KartFx_WaterTipTick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (Rand_RangeIntMax(16) % 2) {
-            self->slot.BindResourceEx(0x84, 0);
+            self->slot.BindResourceEx(0x84, 0); /* eff_tip_water1.dat */
         } else {
-            self->slot.BindResourceEx(0x85, 0);
+            self->slot.BindResourceEx(0x85, 0); /* eff_tip_water2.dat */
         }
         yaw = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(-5.0f, 5.0f) + self->work.turn.yaw);
         Vec3_Set(&self->work.offset, 0.0f, 2.0f, Rand_RangeFloat(7.0f, 9.0f));
@@ -1409,7 +1409,7 @@ void KartFx_SmokeTick(DrawEffect *self)
 
     switch (self->state) {
     case 0:
-        self->slot.BindResourceEx(0x6D, 0);
+        self->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
         switch (self->work.flags[0]) {
         case TERRAIN_ROAD:
             Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
@@ -1878,15 +1878,15 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
 
         if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
             if (Rand_RangeIntMax(0x10) % 2 != 0) {
-                self->slot.BindResourceEx(0x84, 0);
+                self->slot.BindResourceEx(0x84, 0); /* eff_tip_water1.dat */
             } else {
-                self->slot.BindResourceEx(0x85, 0);
+                self->slot.BindResourceEx(0x85, 0); /* eff_tip_water2.dat */
             }
         } else {
             if (Rand_RangeIntMax(0x10) % 2 != 0) {
-                self->slot.BindResourceEx(0x14, 0);
+                self->slot.BindResourceEx(0x14, 0); /* doro_s.dat */
             } else {
-                self->slot.BindResourceEx(0x13, 0);
+                self->slot.BindResourceEx(0x13, 0); /* doro_l.dat */
             }
         }
         if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
@@ -1993,9 +1993,9 @@ void KartFx_MudTick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (Rand_RangeIntMax(0x10) % 16 != 0) {
-            self->slot.BindResourceEx(0x14, 0);
+            self->slot.BindResourceEx(0x14, 0); /* doro_s.dat */
         } else {
-            self->slot.BindResourceEx(0x13, 0);
+            self->slot.BindResourceEx(0x13, 0); /* doro_l.dat */
         }
         self->slot.alpha = 0.0f;
         self->work.orbit.size = Rand_RangeFloat(0.8f, 1.2f);
@@ -2480,8 +2480,8 @@ void KartFx_ShieldTick(DrawEffect *e) {
     if ((motion->mask & ITEMFX_HIT_BLOCKED)!=0) ending=1;
     switch(e->state) {
     case 0:
-        if (e->variant==0) e->slot.BindResourceEx(0x2F, 0);
-        else e->slot.BindResourceEx(0x32, 0);
+        if (e->variant==0) e->slot.BindResourceEx(0x2F, 0); /* sield_cup.dat */
+        else e->slot.BindResourceEx(0x32, 0); /* ef_it_g_01_reflect_shield.dat */
         e->slot.visible=0;
         if (e->variant==0) {
             e->work.children[1]=DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
@@ -2726,7 +2726,7 @@ void KartFx_SwingTick(DrawEffect *effect) {
     float base[4][4], local[4][4];
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x0E, 0);
+        effect->slot.BindResourceEx(0x0E, 0); /* swing_effect.dat */
         effect->slot.SetMatrixSourceEnabled(1);
         effect->slot.SetAnimFrame(0.0f);
         effect->slot.SetAnimSpeed(1.0f);
@@ -2771,7 +2771,7 @@ void KartFx_DashLineTick(DrawEffect *effect) {
     Vec screen, cameraOffset, kartOffset;
     switch (effect->state) {
     case 0:
-        effect->slot.BindResourceEx(0x8c, 0);
+        effect->slot.BindResourceEx(0x8c, 0); /* eff_line_dash_w.dat */
         effect->slot.active = 1;
         Vec3_Set(&cameraOffset, 0.0f, 0.0f, 50.0f);
         Mtx44_TransformVec3(&cameraOffset, g_drawEffectCamera.world, cameraOffset);
@@ -3081,7 +3081,7 @@ void KartFx_ElecTick(DrawEffect *effect) {
 void KartFx_ElectricTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0: {
-        effect->slot.BindResourceEx(0x71, 0);
+        effect->slot.BindResourceEx(0x71, 0); /* electric.dat */
         effect->slot.alpha = 1.0f;
         Vec3_Set(&effect->work.offset, 0.0f,
             Rand_RangeFloat(5.0f, 15.0f),
@@ -3127,7 +3127,7 @@ void KartFx_FireTick(DrawEffect *effect) {
     Vec *camera;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x4C, 0);
+        effect->slot.BindResourceEx(0x4C, 0); /* fire.dat */
         effect->work.ramp.t = 0.0f;
         effect->work.offset.x = 2.0f * g_flashOrbitParams[effect->variant]
             + Rand_RangeFloat(-1.0f, 1.0f);
@@ -3203,7 +3203,7 @@ void KartFx_SmokePieceTick(DrawEffect *effect) {
     Vec root, translation;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        effect->slot.BindResourceEx(0x6D, 0);
+        effect->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
         Vec3_Set(&effect->slot.color, 0.5f, 0.5f, 0.5f);
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         Mtx_TransposeToMtx44(matrix, effect->work.driver->GetKartRootMtx());
@@ -3244,7 +3244,7 @@ void KartFx_TireCrashTick(DrawEffect *effect) {
     Vec direction;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0xD, 0);
+        effect->slot.BindResourceEx(0xD, 0); /* tire_crash.dat */
         effect->work.ramp.t = 0.0f;
         if (effect->variant == 0) effect->rot.z = -0.785398f;
         else effect->rot.z = 2.356194f;
@@ -3280,7 +3280,7 @@ void KartFx_StarTick(DrawEffect *effect) {
         for (i = 0; i < 3; ++i) {
             payload->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (payload->children[i])
-                payload->children[i]->slot.BindResourceEx(0x11, 0);
+                payload->children[i]->slot.BindResourceEx(0x11, 0); /* star1.dat */
         }
         payload->turn.yaw = 0.0f;
         effect->slot.alpha = 0.0f;
@@ -3356,7 +3356,7 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
     DrawEffect *ray;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x3A, 0);
+        effect->slot.BindResourceEx(0x3A, 0); /* klaxon_wave.dat */
         effect->slot.alpha = 1.0f;
         effect->work.fade.level = 1.0f;
         effect->state = DRAWEFFECT_STATE_RUN;
@@ -3442,7 +3442,7 @@ void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
     float magnitude;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x3B, 0);
+        effect->slot.BindResourceEx(0x3B, 0); /* klaxon_spark.dat */
         effect->slot.alpha = 1.0f;
         effect->work.ramp.t = 0.0f;
         effect->state = DRAWEFFECT_STATE_RUN;
@@ -3535,7 +3535,7 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
 void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x3B, 0);
+        effect->slot.BindResourceEx(0x3B, 0); /* klaxon_spark.dat */
         effect->slot.active = 1;
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
@@ -3592,8 +3592,8 @@ void KartFx_CreamTick(DrawEffect *effect)
     float scale;
     switch (effect->state) {
     case 0:
-        if (effect->variant == 0) effect->slot.BindResourceEx(0x73, 0);
-        else effect->slot.BindResourceEx(0x74, 0);
+        if (effect->variant == 0) effect->slot.BindResourceEx(0x73, 0); /* cream_l.dat */
+        else effect->slot.BindResourceEx(0x74, 0); /* eff_plate_cream_s.dat */
         effect->slot.active = 1;
         Vec3_Copy(&effect->pos, &positions[effect->variant]);
         if (effect->variant != 0)
@@ -3780,7 +3780,7 @@ void KartFx_CurseTick(DrawEffect *effect) {
     Vec root, joint, displacement, currentRoot;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(2, 0);
+        effect->slot.BindResourceEx(2, 0); /* noroi.dat */
         effect->slot.alpha = 0.3f;
         effect->work.flags[0] = Rand_RangeIntMax(15) % 2;
         Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
@@ -3971,7 +3971,7 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
 
     switch (self->state) {
     case 0:
-        self->slot.BindResourceEx(0x6E, 0);
+        self->slot.BindResourceEx(0x6E, 0); /* eff_smoke_curse_purple.dat */
         if (self->variant == 0) {
             Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, 2));
         } else {
@@ -4053,7 +4053,7 @@ void DrawEffect_Cb_OilSplash(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
 
-        self->slot.BindResourceEx(0x4D, 0);
+        self->slot.BindResourceEx(0x4D, 0); /* oil_hane.dat */
         self->work.fadeOut.level = 1.0f;
         self->work.fadeOut.size = 0.25f * Rand_RangeFloat(0.5f, 1.5f);
         Vec3_Set(&self->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.8f, 1.2f));
@@ -4325,7 +4325,7 @@ void DrawEffect_Cb_OnchiSound(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x3E, 0);
+        self->slot.BindResourceEx(0x3E, 0); /* ef_it_j_02_onchi_sound.dat */
         self->slot.SetUVScroll(0.0f, -0.033333335f);
         self->scale = 1.0f;
         self->slot.alpha = 0.0f;
@@ -4505,7 +4505,7 @@ void DrawEffect_Cb_ChangeSmoke(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(1, 0);
+        self->slot.BindResourceEx(1, 0); /* change_smoke.dat */
         self->slot.visible = 1;
         self->slot.alpha = 1.0f;
         self->state++;
@@ -4542,7 +4542,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(3, 0);
+        self->slot.BindResourceEx(3, 0); /* muteki.dat */
         self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->work.flash.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
@@ -4606,7 +4606,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(3, 0);
+        self->slot.BindResourceEx(3, 0); /* muteki.dat */
         self->slot.ResolveJoint(g_mutekiStarJointNames[Rand_RangeIntMax(0xF) % 3]);
         self->work.starTrail.t = 0.0f;
         Vec3_Set(&self->work.offset, 0.0f, Rand_RangeFloat(0.0f, 5.0f), Rand_RangeFloat(8.0f, 10.0f));
@@ -4704,10 +4704,10 @@ void DrawEffect_Cb_Refresh(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         switch (self->variant) {
         case 0:
-            self->slot.BindResourceEx(4, 0);
+            self->slot.BindResourceEx(4, 0); /* refresh1.dat */
             break;
         case 1:
-            self->slot.BindResourceEx(5, 0);
+            self->slot.BindResourceEx(5, 0); /* refresh2.dat */
             break;
         }
         self->work.ramp.t = 0.0f;
