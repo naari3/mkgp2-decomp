@@ -253,6 +253,31 @@ enum GameSprite {
     RES_CP_MAP_RR00 = 0xC16
 };
 
+/* Item tiles (tpl2_it_*.tpl, 60x45): the descriptor in g_itemDescriptors
+ * that ItemId maps to through g_itemIdToIndexTable gives the tile as
+ * spriteId (Item_GetIconSprite).
+ * Only the tiles the code names are listed; several items share a tile.
+ * An animation slot showing an item tile is looked up by the tile it
+ * starts with (RES_ITEM_TILE_MIDORI_KOURA for most). */
+enum ItemTileSprite {
+    RES_ITEM_LOCK_X = 0x13B7, /* tpl2_Item_rock.tpl: a red cross over a tile */
+    RES_ITEM_TILE_MIDORI_KOURA = 0x13B9,
+    RES_ITEM_TILE_BANANA = 0x13BA,
+    RES_ITEM_TILE_TATUMAKI = 0x13BB,
+    RES_ITEM_TILE_BLACK_KOURA = 0x13BC,
+    RES_ITEM_TILE_DOKU_BANANA_HOU = 0x13BD,
+    RES_ITEM_TILE_GOLD_KOURA = 0x13BE,
+    RES_ITEM_TILE_TRIPLE_KINOKO = 0x13DE,
+    RES_ITEM_TILE_TRIPLE_HARISENBON = 0x1400,
+    RES_ITEM_TILE_STAR = 0x140A,
+    /* "?": items without a tile of their own and the fallback descriptor. */
+    RES_ITEM_TILE_UNKNOWN = 0x1422,
+    /* The letters of "NEW" on the three item choices. */
+    RES_ITEM_TILE_NEW_E = 0x1423,
+    RES_ITEM_TILE_NEW_N = 0x1424,
+    RES_ITEM_TILE_NEW_W = 0x1425
+};
+
 /* Sync targets outside the flow and the race: the service (test) menu is
  * open (ServiceButton_Handler does nothing then), the boot PCB check is
  * shown, and the boot notice after it (skipped with *DEBUG DISPLAY). */

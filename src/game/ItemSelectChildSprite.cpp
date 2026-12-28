@@ -319,7 +319,7 @@ inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
     for (int i = 0; i < 2; ++i) {
         SpriteHandle_Destroy(handles[i]);
     }
-    ReleaseResource(0x13b7);
+    ReleaseResource(RES_ITEM_LOCK_X);
 }
 ItemSelectChildSprite::~ItemSelectChildSprite() {
     SpriteHandle_Destroy(handle);
@@ -347,13 +347,13 @@ inline ItemSelectChildEffect::ItemSelectChildEffect()
 inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter), alpha(new clIntCounter),
       pulse(new clIntCounter) {
-    PreloadResource(0x13b7);
+    PreloadResource(RES_ITEM_LOCK_X);
     fade->Set(0.0f, 0.0f, 1);
     alpha->Set(0, 0, 1);
     pulse->Set(0, 255, 5);
     ResCtrl rc;
     rc.Clear();
-    rc.resId = 0x13b7;
+    rc.resId = RES_ITEM_LOCK_X;
     handles[0] = rc.CreateHandle(3);
     SpriteHandle_SetActiveFlag(handles[0], 0);
     rc.mode = RESCTRL_TEV_TINT;
