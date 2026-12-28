@@ -1789,10 +1789,7 @@ game/clCGameRB.cpp:
 	.data       start:0x8048E480 end:0x8048E4B8
 	.bss        start:0x80677CA0 end:0x80677CB8
 	.sdata      start:0x806CF610 end:0x806CF640
-	.sdata2     start:0x806D7378 end:0x806D7380
-
-game/autodata/sdata2_806D7380.c:
-	.sdata2     start:0x806D7380 end:0x806D73E0
+	.sdata2     start:0x806D7378 end:0x806D73E0
 
 game/Cull_SphereInFrustum.cpp:
 	extab       start:0x8000D228 end:0x8000D268

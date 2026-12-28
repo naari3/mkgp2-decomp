@@ -14715,3 +14715,14 @@ clEzNamCam2's constructor places two labels, `SetPos(table[0], table[1])` and
 call, or one assigned once, is folded into the call and X comes first. A load
 that needs `y = y;` or a volatile read to keep its place is a sign of a local
 that the original assigned again further down: look for the second assignment.
+
+### Measure an old natural form again before looking for a new one (12-28)
+
+RIRival's constructor carried a permuter form with two volatile accesses and
+several thousand recorded tries. Today the plain statements (`holdFrames =
+info->holdFrames; itemCooldown = info->itemCooldown; if (course->driftBoost >
+0.0f) ...`) give the target's code: what decided it changed in the meantime
+with the types and headers around it (the exact change was not looked for).
+With the zero a literal again the unit owns its pool, 0x806D7380..0x806D73E0.
+So `natural:` lines in fakematch comments go stale; run them through
+tools/helpers/natdiff.py first.
