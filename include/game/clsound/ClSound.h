@@ -28,11 +28,11 @@ unsigned char ClSound_FadeOut(unsigned int id, unsigned char speed);
 unsigned char ClSound_FadeOutGroup(unsigned int group, unsigned char speed);
 unsigned char ClSound_IsReady(unsigned int id);
 unsigned char ClSound_IsActive(unsigned int id);
-unsigned char ClSound_SetVolume(unsigned int id, unsigned char vol);
-unsigned char ClSound_SetVolumeScale(unsigned int id, float f);
-unsigned char ClSound_SetPan(unsigned int id, unsigned char vol);
-unsigned char ClSound_SetSurround(unsigned int id, unsigned char vol);
-unsigned char ClSound_SetPitch(unsigned int id, unsigned short vol);
+unsigned char ClSound_SetVolume(unsigned int id, unsigned char volume);
+unsigned char ClSound_SetVolumeScale(unsigned int id, float scale);
+unsigned char ClSound_SetPan(unsigned int id, unsigned char pan);
+unsigned char ClSound_SetSurround(unsigned int id, unsigned char surround);
+unsigned char ClSound_SetPitch(unsigned int id, unsigned short pitch);
 unsigned char ClSound_GetDefaultVolume(int i);
 void ClSound_SetReverb(unsigned char on);
 
@@ -40,7 +40,7 @@ void ClSound_SetReverb(unsigned char on);
 void ClSound_UpdateListenerFromCourseCamera(void);
 unsigned char ClSound_SetPos(unsigned int id, const struct Vec *pos);
 unsigned char ClSound_SetPosXYZ(unsigned int id, float x, float y, float z);
-unsigned char ClSound_SetPosNearest(unsigned int id, const struct Vec *pts, int n);
+unsigned char ClSound_SetPosNearest(unsigned int id, const struct Vec *points, int count);
 unsigned char ClSound_Calc3DParams(unsigned int id, const struct Vec *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
 /* BGM stream slots. */

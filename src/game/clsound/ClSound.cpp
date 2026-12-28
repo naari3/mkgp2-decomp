@@ -897,6 +897,11 @@ static Vec s_listenerForward = {0.0f, 0.0f, 0.0f};
 typedef struct ListenerPos { Vec pos; float w; } ListenerPos;
 static ListenerPos s_listenerPos = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
+/* Voice index heard from position: the volume falls linearly from 127 at
+ * the definition's near_distance to 0 at its far_distance; pan and surround
+ * follow the offset along s_listenerRight and s_listenerForward and reach
+ * their ends at near_distance. At far_distance or beyond the voice is
+ * silent and centred (64, 64). Marks only the values that changed dirty. */
 unsigned char ClSound_Update3DVoice(int index, const Vec *position) {
     unsigned int sound_id;
     const ClSoundDef *definition;
@@ -965,15 +970,15 @@ static inline int FindSlot(unsigned int id) {
     return -1;
 }
 
-unsigned char ClSound_SetPitch(unsigned int id, unsigned short vol) {
+unsigned char ClSound_SetPitch(unsigned int id, unsigned short pitch) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != g_soundVoices[i].pitch) {
-            g_soundVoices[i].pitch = vol;
+        if (pitch != g_soundVoices[i].pitch) {
+            g_soundVoices[i].pitch = pitch;
             g_soundVoices[i].flags |= CLVOICE_DIRTY_PITCH;
         }
         return 1;
@@ -981,15 +986,15 @@ unsigned char ClSound_SetPitch(unsigned int id, unsigned short vol) {
     return 1;
 }
 
-unsigned char ClSound_SetSurround(unsigned int id, unsigned char vol) {
+unsigned char ClSound_SetSurround(unsigned int id, unsigned char surround) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != g_soundVoices[i].surround) {
-            g_soundVoices[i].surround = vol;
+        if (surround != g_soundVoices[i].surround) {
+            g_soundVoices[i].surround = surround;
             g_soundVoices[i].flags |= CLVOICE_DIRTY_SURROUND;
         }
         return 1;
@@ -997,15 +1002,15 @@ unsigned char ClSound_SetSurround(unsigned int id, unsigned char vol) {
     return 1;
 }
 
-unsigned char ClSound_SetPan(unsigned int id, unsigned char vol) {
+unsigned char ClSound_SetPan(unsigned int id, unsigned char pan) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != g_soundVoices[i].pan) {
-            g_soundVoices[i].pan = vol;
+        if (pan != g_soundVoices[i].pan) {
+            g_soundVoices[i].pan = pan;
             g_soundVoices[i].flags |= CLVOICE_DIRTY_PAN;
         }
         return 1;
@@ -1013,15 +1018,15 @@ unsigned char ClSound_SetPan(unsigned int id, unsigned char vol) {
     return 1;
 }
 
-unsigned char ClSound_SetVolume(unsigned int id, unsigned char vol) {
+unsigned char ClSound_SetVolume(unsigned int id, unsigned char volume) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
     }
     i = FindSlot(id);
     if (i >= 0) {
-        if (vol != g_soundVoices[i].volume) {
-            g_soundVoices[i].volume = vol;
+        if (volume != g_soundVoices[i].volume) {
+            g_soundVoices[i].volume = volume;
             g_soundVoices[i].flags |= CLVOICE_DIRTY_VOLUME;
         }
         return 1;
@@ -1036,21 +1041,21 @@ static inline void SetVol(int i, unsigned char vol) {
     }
 }
 
-unsigned char ClSound_SetVolumeScale(unsigned int id, float f) {
+unsigned char ClSound_SetVolumeScale(unsigned int id, float scale) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
     }
     i = FindSlot(id);
     if (i >= 0) {
-        SetVol(i, VolumeFromScale(f));
+        SetVol(i, VolumeFromScale(scale));
         return 1;
     }
     return 1;
 }
 
 
-unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *pts, int n) {
+unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *points, int count) {
     int slot;
     int best;
     int i;
@@ -1061,17 +1066,17 @@ unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *pts, int n) {
     if (!ClSound_Initialized) {
         return 1;
     }
-    if (pts == 0) {
+    if (points == 0) {
         return 0;
     }
-    if (n <= 0) {
+    if (count <= 0) {
         return 0;
     }
     slot = FindSlot(id);
     if (slot >= 0) {
         best = -1;
-        for (i = 0; i < n; i++) {
-            PSVECSubtract(&pts[i], &s_listenerPos.pos, &diff);
+        for (i = 0; i < count; i++) {
+            PSVECSubtract(&points[i], &s_listenerPos.pos, &diff);
             d = PSVECSquareMag(&diff);
             if (best < 0) {
                 bestD = d;
@@ -1081,7 +1086,7 @@ unsigned char ClSound_SetPosNearest(unsigned int id, const Vec *pts, int n) {
                 bestD = d;
             }
         }
-        return ClSound_Update3DVoice(slot, &pts[best]);
+        return ClSound_Update3DVoice(slot, &points[best]);
     }
     return 1;
 }
