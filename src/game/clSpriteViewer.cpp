@@ -2,6 +2,7 @@
  * One original deferred translation unit (0x801D3A70..0x801D4118): the
  * factory, destructor, Update and Draw, written in reverse address order
  * because -inline deferred emits functions last-to-first. */
+#include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/InputManager.h"
 #include "game/ResourceTable.h"
@@ -113,7 +114,7 @@ int clSpriteViewer::Update() {
             }
         }
     }
-    if (in->IsPressed(0x800)) {
+    if (in->IsPressed(INPUT_SERVICE)) {
         resource = 0;
     }
     if (in->GetBrake() > 0.6f) {

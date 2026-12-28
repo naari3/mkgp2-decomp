@@ -19,6 +19,7 @@
  * section after the file's.
  * docs/notes/rtti_classes.md, "clEzTop".
  */
+#include "game/InputButtons.h"
 #include "game/GameIds.h"
 #include "game/types/InputManager.h"
 #include "game/clEzTop.h"
@@ -512,7 +513,7 @@ void clEzTopForText::Update() {
             row--;
         } else if (input->IsPressed(0x80) == 1) {
             row++;
-        } else if (input->IsPressed(0x800)) {
+        } else if (input->IsPressed(INPUT_SERVICE)) {
             row++;
         }
     }
