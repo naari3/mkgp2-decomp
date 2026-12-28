@@ -29,9 +29,9 @@
 #include "game/ItemTicks.h"
 
 /* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
- * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
- * kart's hand until it is thrown, sub-state 2 rolls it along the ground
- * with a spin, bouncing off walls a few times and leaving the flying
+ * thrown shells (ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA).
+ * Sub-state 1 holds the shell in the kart's hand until it is thrown,
+ * sub-state 2 rolls it along the ground with a spin, bouncing off walls a few times and leaving the flying
  * state on a kart hit, a wall stop, a fall or a timeout. */
 
 struct Vec;
