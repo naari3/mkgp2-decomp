@@ -668,21 +668,17 @@ static inline int CupSlot(int cup) {
 
 #include "game/types/Int4.h"
 
-static inline signed char LookupTarget(TargetCup *m) {
-    return m[g_cupId][g_ccClass][g_longRoundFlag].score;
-}
-
 /* not called, but removing it changes the build (tried 12-27) */
 static inline int TargetScore(void) {
     int t;
     int n;
 
     if (g_gameMode == GAMEMODE_GP) {
-        t = LookupTarget(g_targetCups);
+        t = g_targetCups[g_cupId][g_ccClass][g_longRoundFlag].score;
     } else if (g_gameMode == GAMEMODE_TA) {
-        t = LookupTarget(sBattleTargets);
+        t = sBattleTargets[g_cupId][g_ccClass][g_longRoundFlag].score;
     } else if (g_gameMode == GAMEMODE_VS) {
-        t = LookupTarget(sTimeAttackTargets);
+        t = sTimeAttackTargets[g_cupId][g_ccClass][g_longRoundFlag].score;
     } else {
         t = 0;
     }
