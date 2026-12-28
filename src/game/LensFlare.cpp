@@ -262,7 +262,7 @@ void clLensFlare::Draw() {
                         HSD_DObjSetFlags(dobjs[j], 1);
                     }
                 }
-                SetMObjFlag((HSD_MObj *)(HSD_DObjGetMObj(dobjs[i])), frame);
+                MObj_SetAdjustColorAlpha((HSD_MObj *)(HSD_DObjGetMObj(dobjs[i])), frame);
                 if (i < 2) {
                     t = 0.0f;
                 } else {

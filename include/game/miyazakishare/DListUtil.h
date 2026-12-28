@@ -37,8 +37,8 @@ void TObjTranslate(struct HSD_TObj *tobj, float x, float y);
 void JObjTree_SetMObjBuffers(struct HSD_JObj *jobj, void *src);
 void JObjTree_SetMObjBufferPreset(struct HSD_JObj *jobj, int mode);
 void JObjTree_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char v);
-void SetMObjFlag(struct HSD_MObj *mobj, unsigned char v);
-void SetJObjDObjsFlag(struct HSD_JObj *jobj, unsigned char v);
+void MObj_SetAdjustColorAlpha(struct HSD_MObj *mobj, unsigned char alpha);
+void JObj_SetAdjustColorAlpha(struct HSD_JObj *jobj, unsigned char alpha);
 int MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
 

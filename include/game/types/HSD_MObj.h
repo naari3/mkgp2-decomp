@@ -10,7 +10,7 @@ struct HSD_MObj {
     /* 0x008 */ unsigned char pad_008[8];
     /* 0x010 */ void *buf;
     /* 0x014 */ unsigned char pad_014[0xF];
-    /* 0x023 */ unsigned char x23;
+    /* 0x023 */ unsigned char adjustAlpha; /* AdjustColorMObj: its TEV constant alpha (MObjView ext.color[3]) */
 };
 
 #endif /* GAME_TYPES_HSD_MOBJ_H */

@@ -5170,3 +5170,5 @@ Saturate and Clamp are in include/game/Clamp.h: `Saturate<float>(v, lo, hi)`,
 `Saturate<int>`, `Clamp<int>`, `Clamp<unsigned char>`. ModelHandle is a typedef.
 
 0x80138A50, `Init__8OccluderFP3VecP3VecP3VecP3Vec` -> `__ct__8OccluderFP3VecP3VecP3VecP3Vec`: Occluder's constructor (it returned `this`).
+
+0x801824D8, `SetJObjDObjsFlag` -> `JObj_SetAdjustColorAlpha`; 0x80182578, `SetMObjFlag` -> `MObj_SetAdjustColorAlpha`: they set the alpha of the AdjustColorMObj TEV constant, like JObjTree_SetAdjustColorAlpha.

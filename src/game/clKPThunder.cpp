@@ -187,11 +187,11 @@ void clKPThunder::Draw() {
                 alphaA = 255.0f - 255.0f * Clamp01((float)(spark->timer - 5) / 60.0f);
                 alphaB = 255.0f - 255.0f * Clamp01((float)(spark->timer - 10) / 60.0f);
                 if (alphaA) {
-                    SetJObjDObjsFlag(a, alphaA);
+                    JObj_SetAdjustColorAlpha(a, alphaA);
                     HSD_JObjClearFlags(a, JOBJ_HIDDEN);
                 }
                 if (alphaB && spark->timer > 5) {
-                    SetJObjDObjsFlag(b, alphaB);
+                    JObj_SetAdjustColorAlpha(b, alphaB);
                     HSD_JObjClearFlags(b, JOBJ_HIDDEN);
                 }
                 if (j) {
