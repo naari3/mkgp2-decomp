@@ -125,7 +125,7 @@ PathManager *g_pathManager;
 int g_raceEndExitTimer;
 int g_playerKartSlot;
 unsigned char g_lakituDropOrderIssued;
-HSD_LObj *g_raceRenderTarget;
+HSD_LObj *g_raceLight; /* the course light set (GetCourseLightDesc); clShadow takes it too */
 int g_raceRandSeed;
 unsigned char g_fullThrottleHoldFlag;
 unsigned int g_prevFrameTimestampHi;
@@ -258,9 +258,9 @@ clGameSingle::clGameSingle() {
     heap = HeapStats_DumpForTag("map", heap);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     heap = HeapStats_DumpForTag("map manager", heap);
-    g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseLightDesc());
+    g_raceLight = HSD_LObjLoadDesc(GetCourseLightDesc());
     heap = HeapStats_DumpForTag("light", heap);
-    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceRenderTarget);
+    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceLight);
     Frame_SetHook(0, camera);
     g_raceCamera = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
@@ -498,9 +498,9 @@ clGameSingle::~clGameSingle() {
     }
     delete this->environment;
     ProcessSystemTick("car shadow map free!");
-    if (g_raceRenderTarget != 0) {
-        HsdRef_Unref(g_raceRenderTarget);
-        g_raceRenderTarget = 0;
+    if (g_raceLight != 0) {
+        HsdRef_Unref(g_raceLight);
+        g_raceLight = 0;
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

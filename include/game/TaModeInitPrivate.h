@@ -75,7 +75,7 @@ extern int g_raceRandSeed;
 extern int g_frameCounter;
 extern int g_vsPeerLap;
 extern int g_playerKartSlot;
-extern void *g_raceRenderTarget;
+extern void *g_raceLight;
 extern class clCarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
 extern PathManager *g_pathManager;
