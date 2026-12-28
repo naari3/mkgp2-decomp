@@ -21,11 +21,16 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectFollowFx.h"
 
-/* g_effectModelTable rows of the shell pieces, it_a_00_green_shell_piece1..5.dat
- * and it_a_05_gold_shell_piece1..5.dat; Effect_ShellShard_Update picks one of
- * the first four at random (.sdata 0x806CF310..0x806CF320). */
-unsigned char g_greenShellShardResIds[6] = { 0x3F, 0x40, 0x41, 0x42, 0x43, 0 };
-unsigned char g_goldShellShardResIds[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
+/* The shell pieces' effect models; Effect_ShellShard_Update picks one of the
+ * first four at random (.sdata 0x806CF310..0x806CF320). */
+unsigned char g_greenShellShardResIds[6] = {
+    FXMODEL_IT_A_00_GREEN_SHELL_PIECE1, FXMODEL_IT_A_00_GREEN_SHELL_PIECE2, FXMODEL_IT_A_00_GREEN_SHELL_PIECE3,
+    FXMODEL_IT_A_00_GREEN_SHELL_PIECE4, FXMODEL_IT_A_00_GREEN_SHELL_PIECE5, 0
+};
+unsigned char g_goldShellShardResIds[6] = {
+    FXMODEL_IT_A_05_GOLD_SHELL_PIECE1, FXMODEL_IT_A_05_GOLD_SHELL_PIECE2, FXMODEL_IT_A_05_GOLD_SHELL_PIECE3,
+    FXMODEL_IT_A_05_GOLD_SHELL_PIECE4, FXMODEL_IT_A_05_GOLD_SHELL_PIECE5, 0
+};
 
 void KyuusyuuFx_Init(DrawEffect *effect) {
     int i, j;
