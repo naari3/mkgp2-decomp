@@ -23,7 +23,7 @@ float g_eiyoDrinkFxHeight = -2.0f;
 float g_eiyoDrinkFxScale = 2.0f;
 
 void Item_Tick_EiyoDrink(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     Mtx44 m;
     Vec pos;
 
@@ -39,7 +39,7 @@ void Item_Tick_EiyoDrink(ItemObject *self) {
     }
     Item_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale,
                                           self, 1);
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_eiyoDrinkFxHeight, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);

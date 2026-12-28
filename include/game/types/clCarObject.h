@@ -24,7 +24,7 @@ struct ItemSecondaryLane;
 struct clWarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
-struct ObstacleHitEvent;
+struct ItemObject;
 
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
@@ -67,7 +67,7 @@ public:
     int unkEC, prevRank;                       /* 0xec (unkEC: 0 in the constructor; nothing reads it) */
     unsigned char inWarpZone;                  /* 0xf4 */
     int rumbleCooldown;                            /* 0xf8 */
-    unsigned char fellOff, coinSePending, coinBonusEnabled, coinJumpEnabled;   /* 0xfc */
+    unsigned char fellOff, coinSePending, coinBonusEnabled, firstPersonView;   /* 0xfc */
     int unk100;                           /* 0x100: 0 in the constructor; nothing reads it */
     struct ItemSelect *itemSelect;            /* 0x104: the kart's ItemSelect */
     bool autoDrive;
@@ -96,7 +96,7 @@ public:
     unsigned char TryHop(unsigned char spin);
     void SetMaxFallSpeed(float v);
     void SetYaw(float v);
-    void SetPosition(void *pos);
+    void SetPosition(struct Vec *pos);
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
     unsigned char UseItem(int item, float distance);
@@ -122,7 +122,7 @@ public:
     void ShakeWheel();
     void StartDrift();
     void EndDrift();
-    int HandleObstacleHit(ObstacleHitEvent *evt);
+    int HandleObstacleHit(ItemObject *evt);
     void GetVelocity(Vec *out);
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
@@ -139,7 +139,7 @@ public:
     virtual unsigned char GrantItem(int count, unsigned char force);
 
 public:
-    void ToggleCoinJump();
+    void ToggleFirstPersonView();
     void SetIsPlayer(unsigned char on);
     float GetMaxSpeedWithBonus();
 };

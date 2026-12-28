@@ -22,7 +22,7 @@ struct clItemboxCheck {
 extern "C" {
 clItemboxCheck *clItemboxCheck_Get(void);
 void clItemboxCheck_Destroy(void);
-void clItemboxCheck_Create(const void *table); /* the item box table, SpawnRow rows */
+void clItemboxCheck_Create(const SpawnRow *table);
 }
 
 #endif /* GAME_MAPEFFECT_CLITEMBOXCHECK_H */

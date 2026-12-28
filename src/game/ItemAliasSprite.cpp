@@ -196,7 +196,7 @@ unsigned char ItemUnlock_Contains(int id) {
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
  * path for a key. */
 
-const char *ItemRes_GetDatPathByKey(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
+const char *ItemRes_GetDatPathByKey(int key) { return ItemRes_LookupDatPathByKey(key); }
 
 char *ItemRes_LookupByKey_Thunk(int key) { return (char *)ItemRes_LookupDatPathByKey(key); }
 

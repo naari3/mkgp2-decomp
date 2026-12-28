@@ -72,7 +72,7 @@ BuiltinLightDesc g_courseLightDesc = {
     { 0x7F, 0x7F, 0x7F, 0x00 },
     &g_courseLightWObj,
     0,
-    (void *)&g_courseLightShininess
+    &g_courseLightShininess
 };
 int g_raceResultCode = -2;
 int g_sceneTransitionTimer = -1;
@@ -216,7 +216,7 @@ extern "C" void RaceScene_ClearPlayerSlotPointers() {
     }
 }
 
-extern "C" void *CourseData_GetDefaultPathKey_Safe() {
+extern "C" struct Waypoint *CourseData_GetDefaultPathKey_Safe() {
     struct clLineManager *ptr;
     if ((ptr = teSingleton<clLineManager>::ms_instance) == 0) {
         ptr = 0;

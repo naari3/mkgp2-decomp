@@ -55,7 +55,7 @@ void TaraiItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *state)
     struct Heights { float values[11]; } heights;
     Vec root, joint;
     Mtx44_GetTranslation_RowMajor(&root, state->target->GetKartRootMtx());
-    if (FinalLapCoinJump_CheckActiveForObject(state->target)) item->sprite.animated = 0;
+    if (Kart_IsFirstPersonViewer(state->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -212,7 +212,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
             Item_ShowFadingIn(item);
             item->subStep++;
         case ITEM_STEP_RUN: {
-            if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
+            if (Kart_IsFirstPersonViewer(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             Vec bind = g_taraiBindOffset;
             bind.x = 1.8f + state->driver->GetVfxBindHeightOffset();

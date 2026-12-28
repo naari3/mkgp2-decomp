@@ -93,7 +93,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             for (i = 0; i < 6; i++) {
-                e = DrawEffect_SpawnDirect(EffectVfx88_DustHelix_Tick);
+                e = DrawEffect_SpawnDirect(Effect_PeachFeather_Tick);
                 if (e) {
                     Vec3_Copy(&e->pos, &self->position);
                     e->work.driver = sub->target;
@@ -133,7 +133,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(2.0f, -0.6108651f, 1.0f, self, 1);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
@@ -245,7 +245,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_PrincessBird(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

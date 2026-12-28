@@ -79,25 +79,25 @@ int TransparentDraw_InitEntry(TDrawEntry *self, BuiltinLightDesc *desc) {
 
     switch (self->desc.flags & 3) {
     case TDRAW_LIGHT_INFINITE:
-        self->desc.u = &self->shininess;
-        self->shininess = *(float *)desc->u;
+        self->desc.u.shininess = &self->shininess;
+        self->shininess = *desc->u.shininess;
         break;
     case TDRAW_LIGHT_POINT:
-        self->desc.u = &self->point;
-        self->point.ref_br = ((BuiltinLightPointDesc *)desc->u)->ref_br;
-        self->point.ref_dist = ((BuiltinLightPointDesc *)desc->u)->ref_dist;
-        self->point.dist_func = ((BuiltinLightPointDesc *)desc->u)->dist_func;
+        self->desc.u.point = &self->point;
+        self->point.ref_br = desc->u.point->ref_br;
+        self->point.ref_dist = desc->u.point->ref_dist;
+        self->point.dist_func = desc->u.point->dist_func;
         break;
     case TDRAW_LIGHT_SPOT:
-        self->desc.u = &self->spot;
-        self->spot.cutoff = ((BuiltinLightSpotDesc *)desc->u)->cutoff;
-        self->spot.spot_func = ((BuiltinLightSpotDesc *)desc->u)->spot_func;
-        self->spot.ref_br = ((BuiltinLightSpotDesc *)desc->u)->ref_br;
-        self->spot.ref_dist = ((BuiltinLightSpotDesc *)desc->u)->ref_dist;
-        self->spot.dist_func = ((BuiltinLightSpotDesc *)desc->u)->dist_func;
+        self->desc.u.spot = &self->spot;
+        self->spot.cutoff = desc->u.spot->cutoff;
+        self->spot.spot_func = desc->u.spot->spot_func;
+        self->spot.ref_br = desc->u.spot->ref_br;
+        self->spot.ref_dist = desc->u.spot->ref_dist;
+        self->spot.dist_func = desc->u.spot->dist_func;
         break;
     default:
-        self->desc.u = 0;
+        self->desc.u.data = 0;
         break;
     }
 
@@ -152,7 +152,7 @@ extern "C++" TDrawEntry::TDrawEntry() {
     desc.color[3] = 0;
     desc.position = 0;
     desc.interest = 0;
-    desc.u = 0;
+    desc.u.data = 0;
 }
 
 int TransparentDraw_SortAndDispatch() {

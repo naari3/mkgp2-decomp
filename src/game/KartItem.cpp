@@ -31,7 +31,6 @@ struct KartDriver;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/ItemUseStats.h"
-#include "game/types/KartHelper.h"
 extern "C" {
 #include "game/clGame.h"
 }
@@ -173,7 +172,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->homingMarker->SetTarget(0);
     kart->homingMarker->Stop();
     if (kart->fAllDisp != 0) {
-        kart->fAllDisp->active = 0;
+        kart->fAllDisp->visible = 0;
     }
     if (kart->mslDisp != 0) {
         kart->mslDisp->flag = 0;
@@ -1216,13 +1215,13 @@ unsigned char KartDriver::EquipItem(int item) {
     this->spinFrame = -1;
     if (this->fAllDisp != 0) {
         if (GetItemCategory(this->currentItemId) == ITEMCAT_PIE) {
-            this->fAllDisp->active = 1;
+            this->fAllDisp->visible = 1;
         }
         if (GetItemCategory(this->currentItemId) == ITEMCAT_DROP) {
-            this->fAllDisp->active = 1;
+            this->fAllDisp->visible = 1;
         }
         if (this->currentItemId == ITEM_KILLER_2) {
-            this->fAllDisp->active = 1;
+            this->fAllDisp->visible = 1;
         }
     }
     if (this->mslDisp != 0) {
@@ -1365,7 +1364,6 @@ int KartDriver::SetAnimSpin() {
 
 #include "game/types/Quat.h"
 struct ItemEffectBus;
-struct KartHelper;
 
 int KartDriver::ReactFront() {
     if (this->animLoop == 0) {
@@ -1756,7 +1754,7 @@ clNormal3D *KartDriver::GetJObjRootIfReady() {
 #include "game/ItemEffectBusPrivate.h"
 #include "game/Cull_SphereInFrustum.h"
 inline unsigned char KartDriver::IsHidden() {
-    return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
+    return (this->itemBus->mask & ITEMFX_INVISIBLE) == 0 ? 0 : 1;
 }
 
 int KartDriver::Render(int mode, int context) {
@@ -1819,7 +1817,7 @@ int KartDriver::Render(int mode, int context) {
             this->ponytail->RenderJObjTree(7);
         }
         if (this->fAllDisp != 0) {
-            ((clFAllDisp *)this->fAllDisp)->Update();
+            this->fAllDisp->Update();
         }
         if (this->mslDisp != 0) {
             this->mslDisp->Draw();
@@ -2129,8 +2127,8 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         if (this->seSlots[i]->IsActive() == 1) this->seSlots[i]->FrameUpdate();
     }
     if (this->shadow) {
-        if (!(this->itemBus->mask & 0x8000000000ULL) &&
-            (!this->localPlayer || !g_finalLapCoinJumpEnabled)) {
+        if (!(this->itemBus->mask & ITEMFX_INVISIBLE) &&
+            (!this->localPlayer || !g_firstPersonView)) {
             this->shadow->BindMatrixSource(this->matrixSource, 0);
         } else {
             Mtx matrix;
@@ -2169,7 +2167,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
     }
     UpdateEquipped();
     if (this->wallHitTimer != 0) --this->wallHitTimer;
-    if (this->fAllDisp) ((clFAllDisp *)this->fAllDisp)->Draw();
+    if (this->fAllDisp) this->fAllDisp->Draw();
     if (this->mslDisp) {
         if (this->mslDisp->flag == 1) {
             float(*matrix)[4];
@@ -2223,10 +2221,10 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     CharacterData *character = GetCharacterDataEntry(characterId);
     this->slot = id;
     this->chara = characterId;
-    this->model = new clNormal3D((const char *)model->full, 0);
-    this->driver = new clNormal3D((const char *)character->driver_model, 0);
-    this->animation = new clNormal3D((const char *)character->bone_model, 0);
-    this->other = new clNormal3D((const char *)character->bone_b_model, 0);
+    this->model = new clNormal3D(model->full, 0);
+    this->driver = new clNormal3D(character->driver_model, 0);
+    this->animation = new clNormal3D(character->bone_model, 0);
+    this->other = new clNormal3D(character->bone_b_model, 0);
     this->rank = slot;
     this->raceSlot = slot;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
@@ -2242,7 +2240,7 @@ int KartDriver::InitModels(int id, int characterId, float (*matrix)[4], int slot
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i = 0; i < 49; ++i) {
         if (i == 0)
-            this->parts[i] = new clNormal3D((const char *)character->anims[i], 0);
+            this->parts[i] = new clNormal3D(character->anims[i], 0);
         else
             this->parts[i] = 0;
     }
@@ -2374,10 +2372,10 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     }
     this->slot=id;
     this->chara=characterId;
-    this->model=new clNormal3D((const char *)model->full,0);
-    this->driver=new clNormal3D((const char *)character->driver_model,0);
-    this->animation=new clNormal3D((const char *)character->bone_model,0);
-    this->other=new clNormal3D((const char *)character->bone_b_model,0);
+    this->model=new clNormal3D(model->full,0);
+    this->driver=new clNormal3D(character->driver_model,0);
+    this->animation=new clNormal3D(character->bone_model,0);
+    this->other=new clNormal3D(character->bone_b_model,0);
     this->homingMarker=new HomingMarker(this);
     this->a22C=a22C;
     this->rank=slot;
@@ -2385,7 +2383,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->lapSegment=0;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
     if (mode==2 || mode==3) { this->lodMid=0; this->lodFar=0; }
-    else { this->lodMid=new clNormal3D((const char *)model->mid,0); this->lodFar=new clNormal3D((const char *)model->low,0); }
+    else { this->lodMid=new clNormal3D(model->mid,0); this->lodFar=new clNormal3D(model->low,0); }
     RaceSlot_SetDriverPtr(this->raceSlot,this);
     if ((int)(unsigned long)this->raceSlot==g_kartStartSlot) this->localPlayer=1; else this->localPlayer=0;
     this->matrixSource=matrix;
@@ -2395,14 +2393,14 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i=0;i<49;++i) {
         if (g_cupId!=CUP_WC_CHALLENGE) {
-            if (character->anims[i]) this->parts[i]=new clNormal3D((const char *)character->anims[i],0);
+            if (character->anims[i]) this->parts[i]=new clNormal3D(character->anims[i],0);
             else this->parts[i]=0;
         } else {
             if (i==0) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][0],0);
             else if (i==5) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][1],0);
             else if (i==10) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][2],0);
             else if (i==15) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][3],0);
-            else if (character->anims[i]) this->parts[i]=new clNormal3D((const char *)character->anims[i],0);
+            else if (character->anims[i]) this->parts[i]=new clNormal3D(character->anims[i],0);
             else this->parts[i]=0;
         }
     }
@@ -2502,9 +2500,9 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->bazookaKillerJoint=this->accessory->ResolveJointByName(sBazookaKillerJoint);
     }
     if (this->localPlayer==1) {
-        this->fAllDisp=(struct KartHelper *)new clFAllDisp();
+        this->fAllDisp=new clFAllDisp();
         this->mslDisp=new clMslDisp();
-        clFAllDisp *all=(clFAllDisp *)this->fAllDisp;
+        clFAllDisp *all=this->fAllDisp;
         if (all) { all->x=390.0f; all->y=350.0f; }
         clMslDisp *msl=this->mslDisp;
         if (msl) { msl->x=310.0f; msl->y=180.0f; }

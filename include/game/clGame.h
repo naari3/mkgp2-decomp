@@ -18,7 +18,7 @@ extern "C" {
 
 struct CharacterData *GetCharacterDataEntry(int id);
 const char *GetCollisionFilename(void);
-void *GetCourseItemBoxes(void);
+struct SpawnRow *GetCourseItemBoxes(void);
 struct clCamera *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
@@ -81,7 +81,7 @@ extern int g_countdownPhase;
 extern int g_courseVariantIdx;
 extern int g_cupId;
 extern int g_currentSceneState;
-extern unsigned char g_finalLapCoinJumpEnabled;
+extern unsigned char g_firstPersonView;
 extern int g_gameMode;
 extern unsigned char g_gameOverReturned;
 extern int g_raceRewardItem;
@@ -164,7 +164,7 @@ struct RankEntry *RaceResult_GetRankEntry(int i);
 
 extern "C" {
 
-void *CourseVariantTableLookup(void);
+char *CourseVariantTableLookup(void);
 const char *GetCollisionBinFilename(void);
 const char *GetCourseModelFilename(void);
 CourseObject *GetCourseObjectTable(void);

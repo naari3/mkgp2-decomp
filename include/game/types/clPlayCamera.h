@@ -54,7 +54,7 @@ struct clPlayCamera {
     int multiView;
     int scene;
     struct KartMovement *src;
-    unsigned char coinJumpEnabled;
+    unsigned char firstPersonView;
     unsigned char snapNext;
     float mtx[16];
     PCMtxBuf view;
@@ -77,9 +77,9 @@ struct clPlayCamera {
     float courseCamWeight;
 
     clPlayCamera(int owner, int viewIndex, int scene, struct KartMovement *src, unsigned char active,
-                 unsigned char isPlayer, unsigned char coinJumpEnabled, float yaw);
+                 unsigned char isPlayer, unsigned char firstPersonView, float yaw);
     ~clPlayCamera();
-    void SetCoinJumpEnabled(int enabled);
+    void SetFirstPersonView(int enabled);
     void LerpView(const float *target, float t);
     void SetHeightOffset(float value);
     unsigned char IsRenderReady();

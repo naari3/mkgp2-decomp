@@ -162,7 +162,6 @@ static inline void SetTrack(FadeTrack *t, float from, float to, float speed) { t
 static inline void RankingStartFade(nsMenuUtil::clMenuNode *p) {
     p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
 }
-static inline bool RankingIsLongRound() { return g_longRoundFlag != 0; }
 static inline float RankingPlacementY(const RankingPlacement *p) { return p->y; }
 static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; }
 
@@ -362,20 +361,20 @@ clFlowBtPlease::clFlowBtPlease() {
     delay = 300;
     timer = 0;
     phase = 0;
-    float pos[3];
-    pos[0] = 0.0f;
-    pos[1] = 0.0f;
-    pos[2] = 50.0f;
-    world->SetEyePosition(pos);
-    pos[0] = 0.0f;
-    pos[1] = 0.0f;
-    pos[2] = 0.0f;
-    world->SetInterest(pos);
+    Vec pos;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 50.0f;
+    world->SetEyePosition(&pos);
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    world->SetInterest(&pos);
     SetSyncTarget(FLOW_BT_PLEASE);
     SetupBgSprites(0);
     state = -1;
     Sprite *sprite = new Sprite(0x14F, 1, 0);
-    bool longRound = RankingIsLongRound();
+    bool longRound = g_longRoundFlag != 0;
     Sprite_SetAnimParam(sprite, 0xA9C, Course_GetPreviewAnimId(g_cupId, longRound, 0));
     Sprite_SetAnimParam(sprite, 0xA9D, Course_GetPreviewAnimId(g_cupId, longRound, 1));
     sprite->x = 320.0f;

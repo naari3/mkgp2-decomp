@@ -132,5 +132,5 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self) {
         self->sprite.SetJointScaleByName("horn_chn5_joint", scale[0], scale[1], scale[2]);
         self->sprite.SetJointScaleByName("horn_chn6_joint", scale[3], scale[4], scale[5]);
     }
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
 }

@@ -89,7 +89,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
     switch (self->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, (unsigned int *)&sub->timers[0]);
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
     case ITEM_STEP_RUN:
@@ -128,7 +128,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
     Item_EaseScale(self, 2.0f);
-    Item_HideDuringCoinJump(self, sub->target);
+    Item_HideInFirstPerson(self, sub->target);
 }
 
 void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
@@ -210,7 +210,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             /* fallthrough */
         case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f, 1.0f);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -345,7 +345,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void DokuKinokoItem_Update(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

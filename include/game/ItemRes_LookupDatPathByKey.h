@@ -1,11 +1,9 @@
 #ifndef GAME_ITEMRES_LOOKUPDATPATHBYKEY_H
 #define GAME_ITEMRES_LOOKUPDATPATHBYKEY_H
 
-/* The card title code helpers of ItemRes_LookupDatPathByKey.cpp, as the card
- * reader/writer (PlayerDataCard.cpp) calls them. The definitions take the
- * narrow arguments as int / unsigned int; the caller passes them as bytes
- * and halfwords, which is what its code was compiled against, so the owner
- * does not include this header. The first argument is unused (the rank log). */
+/* ItemRes_LookupDatPathByKey.cpp: the card title code helpers that the card
+ * reader/writer (PlayerDataCard.cpp) calls, and the item model path lookup.
+ * The first argument of the title helpers is unused (the rank log). */
 
 extern "C" {
 

@@ -726,7 +726,7 @@ void TornadoEffect::Tick(int display) {
     if (this->shadowAreaFrames > 0) {
         this->shadowAreaFrames--;
     }
-    if (TE_StateHasFlag(st, 0x0800000000000000ULL) == 1) {
+    if (TE_StateHasFlag(st, ITEMFX_KIN_STUCK) == 1) {
         this->driver->BroadcastParamToCarAndISE(st->heldItemType);
     } else {
         this->driver->BroadcastParamToCarAndISE(-1);
@@ -964,11 +964,11 @@ void TornadoEffect::Tick(int display) {
 }
 
 /* TornadoEffect::SubmitRender @ 0x80056F40: queue TornadoEffect_RenderCallback
- * at the effect's joint position unless the kart is in the final-lap coin jump. */
+ * at the effect's joint position unless the race is seen from this kart's driver seat. */
 void TornadoEffect::SubmitRender() {
     Vec pos;
 
-    if (FinalLapCoinJump_CheckActiveForObject(this->driver) == 0 && this->renderFrames > 0) {
+    if (Kart_IsFirstPersonViewer(this->driver) == 0 && this->renderFrames > 0) {
         this->model->GetJObjPositionVec(&pos);
         teSingleton<clDrawManager>::GetInstance()
             ->AddSorted(TornadoEffect_RenderCallback, this->model, pos.x, pos.y, pos.z, 30.0f);

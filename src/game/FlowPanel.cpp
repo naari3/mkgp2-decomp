@@ -70,12 +70,6 @@ FlowPanel::FlowPanel() {
     pending.iconMode = -1;
 }
 
-static inline void FreeBuffer(void *p) {
-    if (p != 0) {
-        delete p;
-    }
-}
-
 FlowPanel::~FlowPanel() {
     int i;
 
@@ -89,13 +83,13 @@ FlowPanel::~FlowPanel() {
     }
     for (i = 0; i < 3; i++) {
         if (icons[i] != 0) {
-            FreeBuffer(icons[i]);
+            delete icons[i];
             icons[i] = 0;
         }
     }
     for (i = 0; i < 3; i++) {
         if (texts[i] != 0) {
-            FreeBuffer(texts[i]);
+            delete texts[i];
             texts[i] = 0;
         }
     }

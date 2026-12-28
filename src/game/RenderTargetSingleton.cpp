@@ -33,7 +33,7 @@ BuiltinWObjDesc g_previewLightPosDesc = {
 };
 BuiltinLightDesc g_previewLightDirDesc = {
     0, 0, 0x000D, 0, { 0xFF, 0xFF, 0xFF, 0xFF },
-    &g_previewLightPosDesc, 0, (void *)&g_previewLightShininess
+    &g_previewLightPosDesc, 0, &g_previewLightShininess
 };
 /* a light descriptor followed by one zero word */
 struct BuiltinLightDescPad {

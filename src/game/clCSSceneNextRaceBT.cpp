@@ -193,7 +193,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     box->Cull();
     text = new TextManager;
     text->font = 1;
-    ((TextManager *)text)
+    text
         ->SetTexture(GetLangText(
             LANG_WAIT_OTHERS, -1)); /* not tm(): one more inline call here changes the image (checked 12-25) */
     text->SetPos(scroll, 320.0f);

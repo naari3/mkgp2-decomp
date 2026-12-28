@@ -186,7 +186,7 @@ void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
 
 
 
-void clNormal3D::SetColorRGBA(void *model, float r, float g, float b, float a)
+void clNormal3D::SetColorRGBA(HSD_JObj *model, float r, float g, float b, float a)
 {
     if (this->colorR != r || this->colorG != g || this->colorB != b || this->colorA != a) {
         this->colorR = r;
@@ -200,7 +200,7 @@ void clNormal3D::SetColorRGBA(void *model, float r, float g, float b, float a)
     }
 }
 
-void clNormal3D::SetColorAlphaOnly(float a, void *model)
+void clNormal3D::SetColorAlphaOnly(float a, HSD_JObj *model)
 {
     if (model == 0) {
         model = this->model ? this->model : this->root;

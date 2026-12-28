@@ -62,7 +62,7 @@ public:
     FxMatrix start; /* the grab pose; Work lifts its translation */
     FxMatrix mtx;
     int timer;
-    const void *item; /* the item that grabbed the kart */
+    const struct ItemObject *item; /* the item that grabbed the kart */
 };
 
 /* Damp (slip). */
@@ -242,7 +242,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
 
 /* Boss grab item effect: copies the pose into the grab state. */
 
-int C7ItemOwners::BossGrab(const Matrix44 *pose, const void *item, int duration) {
+int C7ItemOwners::BossGrab(const Matrix44 *pose, const ItemObject *item, int duration) {
     if (this->active != 0) {
         return 0;
     }
@@ -267,7 +267,7 @@ int C7ItemOwners::BossGrab(const Matrix44 *pose, const void *item, int duration)
     spin->pos.z = z;
     spin->owner->kart->physicsOn = 0;
     spin->item = item;
-    (spin->owner->kart->GetDriver()->itemBus)->OrMask(0x20000000000ULL);
+    (spin->owner->kart->GetDriver()->itemBus)->OrMask(ITEMFX_SPIN);
     return 1;
 }
 
@@ -302,7 +302,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;
-    (owner->kart->GetDriver()->itemBus)->ClearMask(0x20000000000ULL);
+    (owner->kart->GetDriver()->itemBus)->ClearMask(ITEMFX_SPIN);
     item = 0;
 }
 

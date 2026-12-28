@@ -42,10 +42,10 @@ struct DrawEffectParams_sparkle {
     float peakAlpha;  /* alpha it fades in to */
     float grow;
 };  /* sparkle spray */
-struct DrawEffectParams_coinJump {
+struct DrawEffectParams_kyuusyuu {
     float childPhase[4];  /* per child ring: frame of its 90 / 60 frame cycle */
     float spin;           /* the fifth child's rot.z, degrees */
-};  /* coin jump rings (CoinJumpFx_*) */
+};  /* kyuusyuu (absorb) rings (KyuusyuuFx_*) */
 struct DrawEffectParams_twoChild {
     float fade;  /* 0 to 1: the children's alpha factor */
     float turn;  /* 0 to 1: rotation phase of the children */
@@ -73,7 +73,7 @@ struct DrawEffectParams_hitBurst {
     float stretch;  /* x / y scale skew, eases back to 0 */
     float spin;     /* added to rot.z each frame */
     float homing;   /* rate for Item_AdvanceTrackedHomingState */
-};  /* hit flash (Effect_HitFlash_Update) */
+};  /* hit flash (Effect_HitSplash_Update) */
 struct DrawEffectParams_clock {
     float time;  /* counts up in half steps (to 11 or 7); picks the curve stage of the children */
 };  /* four-puff dust burst group, kart joint 12 three-stage group */
@@ -104,7 +104,7 @@ struct DrawEffectParams_impactRing {
     float fade;       /* 1 down to 0 once the timer ran out */
     float peakAlpha;  /* alpha = fade * peakAlpha */
     float spin;       /* added to rot.z each frame */
-};  /* kart impact ring (DrawEffect_Cb_KartImpactRing_Tick) */
+};  /* kart impact ring (DrawEffect_Cb_KoopaFire_Tick) */
 struct DrawEffectParams_orb {
     float alpha;
     float size;

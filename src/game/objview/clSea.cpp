@@ -245,7 +245,7 @@ void clSea::Update() {
         if (w->phaseV >= 360.0f) {
             w->phaseV -= 360.0f;
         }
-        TObjTranslate((HSD_TObj *)(HSD_MObjGetTObj(w->node ? w->node->mobj : 0)), w->scaleU, w->scaleV);
+        TObjTranslate((HSD_MObjGetTObj(w->node ? w->node->mobj : 0)), w->scaleU, w->scaleV);
         w->UpdateUV();
         DCFlushRange(w->output, w->count * 8);
     }

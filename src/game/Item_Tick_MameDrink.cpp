@@ -21,7 +21,7 @@ float g_mameDrinkFxScale = 2.0f;
 float g_mameDrinkHandHeight;
 
 void Item_Tick_MameDrink(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     float m[4][4];
     Vec pos;
 
@@ -37,7 +37,7 @@ void Item_Tick_MameDrink(ItemObject *self) {
     }
     Item_BuildLocalTransformFromHandJoint(g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale,
                                           self, 1);
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);

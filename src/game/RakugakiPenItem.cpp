@@ -52,9 +52,9 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     signedKind = kind;
     for (i = 0; i < count; i++) {
         if (signedKind != 2) {
-            effect = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+            effect = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         } else {
-            effect = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            effect = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         }
         if (effect != 0) {
             effect->variant = 2;
@@ -237,7 +237,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timers[1] = 10;
         }
-        if (work->timers[2] == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
+        if (work->timers[2] == 0 && (work->target->itemBus->mask & ITEMFX_TORNADO)) {
             if (work->target != 0) {
                 Mtx44_GetTranslation_RowMajor(&work->anchor, work->target->GetKartRootMtx());
             }
@@ -273,7 +273,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     }
-    if (FinalLapCoinJump_CheckActiveForObject(work->target)) {
+    if (Kart_IsFirstPersonViewer(work->target)) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;
@@ -346,7 +346,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
         break;
     }
     Item_EaseScale(item, 1.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(work->target)) {
+    if (Kart_IsFirstPersonViewer(work->target)) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;
@@ -373,7 +373,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
             Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
-            if (FinalLapCoinJump_CheckActiveForObject(work->driver)) {
+            if (Kart_IsFirstPersonViewer(work->driver)) {
                 item->sprite.animated = 0;
             } else {
                 item->sprite.animated = 1;
@@ -490,7 +490,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             item->sprite.SetScale(0.0f);
             work->u14.angle = Vec3_ToYaw(&wallNormal);
             Item_SpawnHitBurstParticles(item, work, 1, work->u14.angle);
-            effect = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+            effect = DrawEffect_SpawnDirect(Effect_RakugakiInk_Tick);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &item->position);
                 Vec3_Set(&effect->rot, 0.0f, 3.141592f + work->u14.angle, 0.0f);
@@ -510,7 +510,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
 }
 
 void RakugakiPenItem_Tick(ItemObject *item) {
-    ItemWorkCommon *work = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *work = &item->common;
 
     switch (item->state) {
     case ITEM_STATE_SPAWN:

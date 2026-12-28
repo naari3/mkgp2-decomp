@@ -45,7 +45,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(1.0f, -0.26179934f, 1.5f, self, 1);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.SetMatrixSourceEnabled_WithReseed(0);
@@ -121,7 +121,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * sub->driver->GetConst1p5();
-        Item_HideDuringCoinJump(self, sub->driver);
+        Item_HideInFirstPerson(self, sub->driver);
         break;
     }
     case 3: {
@@ -191,7 +191,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
             }
             break;
         case 4:
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             Vec3_Copy(&self->position, &pb);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {

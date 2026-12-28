@@ -16,7 +16,7 @@
 #include "game/ItemTicks.h"
 
 void Item_Tick_Magnet(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     float m[4][4];
     Vec *cam;
 
@@ -24,7 +24,7 @@ void Item_Tick_Magnet(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x94);
         Item_ShowFadingIn(self);
-        w->fx = DrawEffect_SpawnDirect(TripleBladeRing_Update);
+        w->fx = DrawEffect_SpawnDirect(MagnetRing_Update);
         self->state = ITEM_STATE_ACTIVE;
     case ITEM_STATE_ACTIVE:
         Item_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);
@@ -37,12 +37,12 @@ void Item_Tick_Magnet(ItemObject *self) {
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
         Mtx44_Translate(m, m, self->position);
         Mtx_TransposeFromMtx44(self->sprite.matrix, m);
-        Item_HideDuringCoinJump(self, w->driver);
+        Item_HideInFirstPerson(self, w->driver);
         if (w->fx) {
             if (self->sprite.animated) {
-                TripleBladeRing_FollowItem(w->fx, self->sprite.matrix, self->sprite.alpha);
+                MagnetRing_FollowItem(w->fx, self->sprite.matrix, self->sprite.alpha);
             } else {
-                TripleBladeRing_FollowItem(w->fx, self->sprite.matrix, 0.0f);
+                MagnetRing_FollowItem(w->fx, self->sprite.matrix, 0.0f);
             }
         }
         if (w->launch) {

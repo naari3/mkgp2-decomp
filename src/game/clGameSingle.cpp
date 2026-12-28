@@ -220,8 +220,8 @@ static inline int RoundIndex_Get(void) {
     return g_roundIndex;
 }
 
-static inline void KartRender_SetItemSelect(void *render, ItemSelect *sel) {
-    ((KartDriver *)render)->itemSelect = sel;
+static inline void KartRender_SetItemSelect(KartDriver *render, ItemSelect *sel) {
+    render->itemSelect = sel;
 }
 
 clGameSingle::clGameSingle() {
@@ -237,7 +237,7 @@ clGameSingle::clGameSingle() {
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
     RankSlot_ResetAll();
-    g_finalLapCoinJumpEnabled = 0;
+    g_firstPersonView = 0;
     g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
     ProcessSystemTick("OK clGame::setting()");
@@ -615,7 +615,7 @@ int clGameSingle::Update() {
     g_carObjects[0]->FrameUpdate(held);
     g_itemSelects[0]->ProcessPickup(g_carObjects[0], 0, held, 1, accel);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
-        g_carObjects[0]->ToggleCoinJump();
+        g_carObjects[0]->ToggleFirstPersonView();
     }
     this->ai->Update();
 
@@ -700,8 +700,8 @@ int clGameSingle::Update() {
         if (g_currentLap >= g_totalLaps + 1) {
             clRankLog *stats;
 
-            if (g_finalLapCoinJumpEnabled == 1) {
-                g_carObjects[0]->ToggleCoinJump();
+            if (g_firstPersonView == 1) {
+                g_carObjects[0]->ToggleFirstPersonView();
             }
             g_hitMessageEnabled = 0;
             g_carObjects[0]->OnFallOff();

@@ -162,7 +162,7 @@ void BananaTriple_StuckOnDriverTick(ItemObject *item, BananaWork *state) {
     } else {
         Item_EaseScale(item, 8.0f);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(state->target)) {
+    if (Kart_IsFirstPersonViewer(state->target)) {
         item->sprite.animated = 0;
     } else {
         item->sprite.animated = 1;
@@ -290,7 +290,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             } else {
                 Item_RenderCharacterScaledFromJoint12(self, sHeldOffsetKind34, sHeldRotationKind34, 1, 3.5f);
             }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -586,7 +586,7 @@ void BananaTriple_Dispatch(ItemObject *item) {
     if (item->kind == ITEM_GOLD_BANANA) {
         JointByName_GetWorldPosition(&position, &item->sprite, g_bananaHitJointName);
         /* This dispatcher consumes the visibility flag as a signed byte. */
-        if (*(signed char *)&item->sprite.animated) {
+        if (item->sprite.animated) {
             Effect_SparkSpray_PlaceChildren(state->chained, position, 1.5f * item->scale, item->sprite.alpha);
         } else {
             Effect_SparkSpray_PlaceChildren(state->chained, position, 1.5f * item->scale, 0.0f);

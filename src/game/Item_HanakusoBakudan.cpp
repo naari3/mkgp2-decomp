@@ -84,7 +84,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
             self->velocity.y += -0.1f;
         }
     } else {
-        if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+        if (Kart_IsFirstPersonViewer(sub->target)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
@@ -203,7 +203,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_HanakusoBakudan(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

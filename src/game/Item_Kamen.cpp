@@ -147,7 +147,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         if (sub->timers[0] == 0) {
             ItemHit_Dispatch(self, 0, &self->position, sub->target);
             for (i = 0; i < 6; i++) {
-                e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &self->position);
                     Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -167,7 +167,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         }
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+    if (Kart_IsFirstPersonViewer(sub->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -261,7 +261,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_Kamen(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     Mtx44 m;
     Vec *cam;
     float pitch;
@@ -298,7 +298,7 @@ void Item_Tick_Kamen(ItemObject *self) {
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(3.0f, 0.0f, 1.2f, self, 1);
-                Item_HideDuringCoinJump(self, sub->driver);
+                Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     Item_BeginFadeIn(self);

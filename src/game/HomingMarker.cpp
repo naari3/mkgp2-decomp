@@ -625,9 +625,9 @@ void HomingMarker::Update() {
     }
 }
 
-void HomingMarker::SetTarget(void *kart) { /* SetTarget__12HomingMarkerFPv takes a void * */
+void HomingMarker::SetTarget(KartDriver *kart) {
     if (this->kart != kart) {
-        this->kart = (KartDriver *)kart;
+        this->kart = kart;
         this->phase = 0.0f;
         this->blend = 0.0f;
         this->ref->SetActive(0);

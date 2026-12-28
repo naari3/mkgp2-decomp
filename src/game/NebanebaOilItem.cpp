@@ -51,7 +51,7 @@ static void NebanebaOilItem_SpawnHitFlash(Vec pos, KartDriver *driver) {
     DrawEffect *fx;
 
     for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             Vec3_Set(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f));
@@ -71,7 +71,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
     DrawEffect *fx;
 
     for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        fx = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (fx != 0) {
             Vec3_Copy(&fx->pos, &pos);
             if (target == 0) {
@@ -81,7 +81,7 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
             }
             fx->variant = 0;
             fx->work.driver = 0;
-            fx->work.target = (unsigned char *)target;
+            fx->work.target = target;
         }
     }
 }
@@ -185,7 +185,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
         Mtx44_GetTranslation_RowMajor(&anchorTrans, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
     }
-    Item_HideDuringCoinJump(self, sub->target);
+    Item_HideInFirstPerson(self, sub->target);
 }
 
 static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub) {
@@ -222,7 +222,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             /* fall through */
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(1.2f, -0.26179934f, 2.0f, self, 1);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -328,10 +328,10 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     ItemHit_Dispatch(sub->child, 0, &self->position, 0);
                 }
                 ItemTracker_SetTrackPhase(sub->child, 0);
-                ((ItemWorkCommon *)sub->child->work)->timers[0] = 5;
+                sub->child->common.timers[0] = 5;
                 break;
             }
-            if (((ItemWorkCommon *)sub->child->work)->timers[0] == 0) {
+            if (sub->child->common.timers[0] == 0) {
                 ItemTracker_SetTrackPhase(sub->child, 1);
             }
         }
@@ -369,17 +369,17 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     self->position.y = 1.2f * self->scale + groundY;
                     Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                     self->velocity.y = 0.0f;
-                    sub->effect = DrawEffect_SpawnDirect(EffectVfx4E_TextSplash_Tick);
+                    sub->effect = DrawEffect_SpawnDirect(Effect_OilPool_Tick);
                     if (sub->effect != 0) {
                         Vec3_Copy(&sub->effect->pos, &self->position);
                     }
                     if (sub->child != 0) {
-                        ((ItemWorkCommon *)sub->child->work)->aliased = sub->aliased;
+                        sub->child->common.aliased = sub->aliased;
                         sub->child->kind = 0x4b;
                         sub->child->sprite.cls = 0x9b;
-                        ((ItemWorkCommon *)sub->child->work)->active = 1;
-                        ((ItemWorkCommon *)sub->child->work)->owner = sub->owner;
-                        ((ItemWorkCommon *)sub->child->work)->driver = sub->driver;
+                        sub->child->common.active = 1;
+                        sub->child->common.owner = sub->owner;
+                        sub->child->common.driver = sub->driver;
                         ItemTracker_AcquireLock(sub->child);
                         ItemTracker_SetTrackPhase(sub->child, 1);
                         sub->child->scale = 25.0f;
@@ -457,7 +457,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
 
 void NebanebaOilItem_Update(ItemObject *self) {
     float mtx[4][4];
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

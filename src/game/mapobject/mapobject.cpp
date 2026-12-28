@@ -1497,7 +1497,7 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
     { 0, 0 }
 };
 
-clModelMgr::clModelMgr(void *model) {
+clModelMgr::clModelMgr(clNormal3D *model) {
     const ModelEntry *e;
     float scale;
     zones = 0;

@@ -24,7 +24,7 @@
 #include "game/ItemTicks.h"
 
 void Item_Tick_BikuuriBallBurst(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     DrawEffect *e;
     int hit;
 
@@ -34,7 +34,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
         w->timers[0] = 10;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
-        e = DrawEffect_SpawnDirect(Effect_DustBurst4_Update);
+        e = DrawEffect_SpawnDirect(Effect_SurpriseBall_Update);
         if (e) {
             Vec3_Copy(&e->pos, &self->position);
         }
@@ -75,7 +75,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self) {
  * hovers about 10 units over the ground for 900 frames and registers as a
  * hit area; class 103 (0x67) also drifts with the driver's kart. */
 void Item_Tick_SwarmCloud(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     Vec t;
     Vec d;
     float gy;
@@ -199,7 +199,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
                 self->sprite.alpha = 0.0f;
                 break;
             case ITEM_REACT_PUSHED:
-                EFFECT->work.target = (unsigned char *)self->hitBy;
+                EFFECT->work.target = self->hitBy;
                 EFFECT->finished = 3;
                 EFFECT = 0;
                 self->sprite.alpha = 0.0f;
@@ -228,7 +228,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
 }
 
 void Item_Tick_Explosion(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN: {

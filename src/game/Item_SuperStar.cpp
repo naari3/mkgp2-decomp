@@ -113,7 +113,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
 
 void Item_Tick_SuperStar(ItemObject *self) {
     SparkOffsets *offsets = &g_superStarHandOffsets;
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -136,7 +136,7 @@ void Item_Tick_SuperStar(ItemObject *self) {
         ItemObject_FreeToPool(self);
         return;
     }
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     if (sub->fx) {
         Vec pos;

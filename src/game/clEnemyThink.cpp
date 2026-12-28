@@ -519,7 +519,7 @@ void clEnemyThink::SetItemRestore(int enable) {
     }
 }
 
-void clEnemyThink::SetItemTarget(void *target) {
+void clEnemyThink::SetItemTarget(KartDriver *target) {
     if (item.p != 0) {
         if (!aux->IsItemLocked()) {
             item->SetTarget((unsigned int)target);

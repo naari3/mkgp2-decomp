@@ -33,7 +33,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
     int i;
 
     for (i = 0; i < 8; i++) {
-        DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
         if (e != 0) {
             if (src->kind == ITEM_FIRE_BALL_M) {
                 e->variant = 3;
@@ -67,7 +67,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
                 e->work.driver = work->target;
             }
             if (type == 6) {
-                e->work.target = (unsigned char *)src->hitBy;
+                e->work.target = src->hitBy;
             }
             if (type == 3 || type == 4 || type == 5) {
                 e->work.flags[0] = 1;
@@ -165,7 +165,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(4.0f, 0.0f, 0.7f, self, 1);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -198,7 +198,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             Vec3_Copy(&w->anchor, &self->velocity);
             self->sprite.SetScale(1.0f);
             Item_FireBall_SpawnHitFlash(self, w, 0, 0.0f);
-            w->fx = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
+            w->fx = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->fx != 0) {
                 switch (self->kind) {
                 case ITEM_FIRE_BALL_M:

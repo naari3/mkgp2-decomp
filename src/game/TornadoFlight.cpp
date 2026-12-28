@@ -76,7 +76,7 @@ void Tornado_HomingChildTick(ItemObject *self) {
         break;
     }
     ctrl = self->common.driver->itemBus;
-    if ((ctrl->mask & 0x0100000000000000ULL) == 0) {
+    if ((ctrl->mask & ITEMFX_ITEM_HIT) == 0) {
         work->tornado.finished = 1;
     }
     Vec3_Copy(&prev, &self->common.anchor);
@@ -480,7 +480,7 @@ void TornadoItem_HoldTick(ItemObject *self) {
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(sub->common.driver) != 0) {
+    if (Kart_IsFirstPersonViewer(sub->common.driver) != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

@@ -9,7 +9,7 @@
 
 extern "C" {
 
-struct clItemBoxManager *clItemBoxManager_GetOrCreate(void *table);
+struct clItemBoxManager *clItemBoxManager_GetOrCreate(const struct SpawnRow *table);
 
 }
 

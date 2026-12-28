@@ -131,7 +131,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }
-    if (!(*(signed char *)&self->active & 1)) { /* the flags byte is read signed here */
+    if (!(self->active & 1)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render,
                                                                         self, pos.x, pos.y, pos.z, 0.0f);
     } else {

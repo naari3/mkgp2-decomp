@@ -610,7 +610,7 @@ inline void FrameBackup::CaptureCalibration(const unsigned short *bits) {
 void FrameUpdate(void)
 {
     if (g_backupWriteDelay != 0 && --g_backupWriteDelay <= 0) {
-        const unsigned short *const bits = (const unsigned short *)g_jvsOperatorBits;
+        const unsigned short *const bits = g_jvsOperatorBits;
         FrameBackup *const frame = &g_backupData.f;
         frame->CaptureCalibration(bits);
         if (g_backupAvailable != 0 && g_backupBusy == 0) {
@@ -694,7 +694,7 @@ static inline void SnapshotBootBackup() {
 static inline void FinishBootBackup(void *backup) {
     ((BootBackup *)backup)->head.debugDisplay = 0;
     if (g_backupAvailable && g_backupBusy == 0) {
-        BackupWriteSlot1(0, (BootBackup *)backup);
+        BackupWriteSlot1(0, backup);
         SnapshotBootBackup();
     }
 }

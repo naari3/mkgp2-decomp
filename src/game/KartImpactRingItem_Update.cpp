@@ -15,13 +15,13 @@
 #include "game/ItemTicks.h"
 
 void KartImpactRingItem_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.cls = 0x9B;
         w->u14.t = 0.0f;
         w->timers[0] = 1800;
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_ImpactRingSource_Init);
+        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_FlameTip_Init);
         if (w->fx != 0) {
             w->fx->work.driver = w->driver;
         }
@@ -42,7 +42,7 @@ void KartImpactRingItem_Update(ItemObject *self) {
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         Mtx_TransposeFromMtx44(m34, w->mtx);
-        DrawEffect_ImpactRingSource_FollowItem(w->fx, m34);
+        DrawEffect_FlameTip_FollowItem(w->fx, m34);
         Item_PropagateHitToDriversInRadius(self, w->driver);
         if (w->launch) {
             w->timers[0] = 0;

@@ -643,7 +643,7 @@ static inline unsigned char SetIndex__DList_Indices(int attr, unsigned char *vtx
                 GXDATA_SET_U16(vtx + g_dlistVtxAttrs[i].offset, idx);
                 return 1;
             } else {
-                *(unsigned char *)(vtx + g_dlistVtxAttrs[i].offset) = idx;
+                vtx[g_dlistVtxAttrs[i].offset] = idx;
                 return 1;
             }
         }
@@ -693,7 +693,7 @@ static inline unsigned char GetIndex__DList_Indices(int attr, unsigned char *vtx
                 *out = GXDATA_U16(vtx + g_dlistVtxAttrs[i].offset);
                 return 1;
             } else {
-                *out = *(unsigned char *)(vtx + g_dlistVtxAttrs[i].offset);
+                *out = vtx[g_dlistVtxAttrs[i].offset];
                 return 1;
             }
         }
@@ -742,7 +742,7 @@ static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p,
             if (g_dlistVtxAttrs[i].desc->type == 3) {
                 index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
             } else {
-                index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+                index = p[g_dlistVtxAttrs[i].offset];
             }
             src = g_dlistVtxAttrs[i].desc->array;
             src += index * (g_dlistVtxAttrs[i].desc->stride / 4);
@@ -779,7 +779,7 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, Vec *out
             if (g_dlistVtxAttrs[i].desc->type == 3) {
                 index = GXDATA_U16(p + g_dlistVtxAttrs[i].offset);
             } else {
-                index = *(unsigned char *)(p + g_dlistVtxAttrs[i].offset);
+                index = p[g_dlistVtxAttrs[i].offset];
             }
             desc = g_dlistVtxAttrs[i].desc;
             v = desc->array;
@@ -1213,8 +1213,8 @@ unsigned char DList_GetPObjWorldQuads(HSD_JObj *jobj, struct HSD_PObj *pobj, DLi
         return 0;
     }
     matrix = DListGetMatrix(jobj);
-    p = (unsigned char *)pobj->display;
-    end = (unsigned char *)pobj->display + pobj->n_display * 32;
+    p = pobj->display;
+    end = pobj->display + pobj->n_display * 32;
     count = 0;
     DList_SetupVtxLayout(pobj->verts);
     if (!g_dlistVtxSize) {

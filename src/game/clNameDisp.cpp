@@ -193,9 +193,7 @@ clNameDisp::clNameDisp(int layer_)
 }
 
 clNameDisp::~clNameDisp() {
-    if (text) {
-        operator delete(text);
-    }
+    delete text;
     CardName_ReleaseTexture();
     context = 0;
 }

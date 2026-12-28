@@ -23,7 +23,12 @@ typedef struct BuiltinLightDesc {
     /* 0x0C */ unsigned char color[4];
     /* 0x10 */ BuiltinWObjDesc *position;
     /* 0x14 */ BuiltinWObjDesc *interest;
-    /* 0x18 */ void *u; /* shininess / point / spot / attenuation */
+    /* 0x18 */ union {
+        void *data;
+        float *shininess;                    /* infinite light */
+        struct BuiltinLightPointDesc *point; /* point light */
+        struct BuiltinLightSpotDesc *spot;   /* spot light */
+    } u;
 } BuiltinLightDesc;
 
 /* What BuiltinLightDesc.u points at for a point light and for a spot light

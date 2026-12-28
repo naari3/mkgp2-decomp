@@ -640,7 +640,7 @@ static inline TPLHolder *SprCache_Get(std::list<SprCacheVal> *cache, unsigned in
         SprCacheVal v;
         v.key = key;
         v.ref = 1;
-        v.res = new TPLHolder((char *)g_attractSpriteFiles[key]);
+        v.res = new TPLHolder(g_attractSpriteFiles[key]);
         cache->push_back(v);
         return v.res;
     }
@@ -778,9 +778,9 @@ public:
         t = 0.0f;
         palette = 0;
         if (isEnglishVersion() == 1) {
-            TEXLoadPalette_Retry(&palette, (char *)"e_at_sp_nintendo.tpl");
+            TEXLoadPalette_Retry(&palette, "e_at_sp_nintendo.tpl");
         } else {
-            TEXLoadPalette_Retry(&palette, (char *)"at_sp_nintendo_j.tpl");
+            TEXLoadPalette_Retry(&palette, "at_sp_nintendo_j.tpl");
         }
         TEXBindPaletteEntry_RGB(palette, &texObj, 0);
         if ((int)g_currentSceneState != 5) {
@@ -810,9 +810,9 @@ public:
         t = 0.0f;
         palette = 0;
         if (isEnglishVersion() == 1) {
-            TEXLoadPalette_Retry(&palette, (char *)"e_at_sp_namco.tpl");
+            TEXLoadPalette_Retry(&palette, "e_at_sp_namco.tpl");
         } else {
-            TEXLoadPalette_Retry(&palette, (char *)"at_sp_namco.tpl");
+            TEXLoadPalette_Retry(&palette, "at_sp_namco.tpl");
         }
         TEXBindPaletteEntry_RGB(palette, &texObj, 0);
     }
@@ -1029,15 +1029,15 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
 
 inline VObjPair::VObjPair() {
     int k;
-    a = new clCSModel((void *)"cream_l.dat", 0);
-    b = new clCSModel((void *)"eff_plate_cream_s.dat", 0);
+    a = new clCSModel("cream_l.dat", 0);
+    b = new clCSModel("eff_plate_cream_s.dat", 0);
     started = 0;
     mode = 0;
     t = 0.0f;
     for (k = 0; k < 5; k++) {
         on[k] = 1;
-        pos[k].x = ((const PairPos *)kPairPositions)[k].x;
-        pos[k].y = ((const PairPos *)kPairPositions)[k].y;
+        pos[k].x = kPairPositions[k].x;
+        pos[k].y = kPairPositions[k].y;
         vel[k] = 0.0f;
     }
     aOn = 1;
@@ -1097,7 +1097,7 @@ static inline float (*JObjGetMtxPtr(HSD_JObj *j))[4] {
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
     for (i = 0; i < 6; i++) {
-        self->jobjs[i] = self->scene->ResolveJointByName(((char **)g_opDemoJointNames)[i]);
+        self->jobjs[i] = self->scene->ResolveJointByName(g_opDemoJointNames[i]);
         if (self->jobjs[i] != 0) {
             PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
@@ -1317,7 +1317,7 @@ inline void clCSPartsExplain::Update() {
 
     for (i = 0; i < 2; i++) {
         this->objs[i]->robj->itemBus->SnapshotAndFullReset();
-        this->jobjs[i] = this->scene->ResolveJointByName((char *)g_dkDemoJointNames[i]);
+        this->jobjs[i] = this->scene->ResolveJointByName(g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
             HSD_JObjSetupMatrix(jobj);
@@ -2384,7 +2384,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_longRoundFlag = 1;
     g_courseVariantIdx = 0;
     env = new CourseEnvironment;
-    lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseLightDesc());
+    lights = HSD_LObjLoadDesc(GetCourseLightDesc());
     camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, (HSD_LObj *)lights);
     Frame_SetHook(0, camera);
     g_raceCamera = camera;
@@ -2554,7 +2554,7 @@ void clCSPartsSales2::Update() {
             if (eff != 0) {
                 Vec pos = *(const Vec *)&kSales2ZeroPos;
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
-                    HSD_JObj *jobj = this->models[this->mode]->ResolveJointByName((char *)this->script[this->scriptIdx].joint);
+                    HSD_JObj *jobj = this->models[this->mode]->ResolveJointByName(this->script[this->scriptIdx].joint);
                     if (jobj != 0) {
                         HSD_JObjSetupMatrix(jobj);
                         Mtx44_GetTranslation_RowMajor(&pos, jobj->mtx);
@@ -2585,7 +2585,7 @@ void clCSPartsSales2::Update() {
                     ClStream_Stop(this->stream);
                     this->stream = -1;
                 }
-                this->stream = ClStream_PlayMono((const char *)VoiceClip_Get(this->script[this->scriptIdx].arg)->path, 0, 0);
+                this->stream = ClStream_PlayMono(VoiceClip_Get(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
                     ClStream_SetVolume(this->stream, (g_backupData.streamVolume & 0x7F) * 2);
                 }
@@ -2952,7 +2952,7 @@ extern "C" void clCSPartsSales2_ApplyScriptPart(clCSPartsSales2 *self, int part,
         self->lights = 0;
         break;
     case 7:
-        self->coin = new clCSModel((void *)"mario_coin.dat", 0);
+        self->coin = new clCSModel("mario_coin.dat", 0);
         self->coin->SetScreenScale(0.0f, 1.0f);
         self->coin->SetAlpha(0.0f);
         break;
@@ -2986,18 +2986,18 @@ extern "C" void clCSPartsSales2_LoadModeModel(clCSPartsSales2 *self, int mode) {
             self->models[mode]->Exec();
         }
         if (g_salesPages[mode].id == 0x15) {
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_01_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_02_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_03_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_04_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_05_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_06_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_07_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_08_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_09_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_10_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_11_joint"), 0x10);
-            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName((char *)"chara_pop_12_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_01_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_02_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_03_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_04_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_05_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_06_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_07_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_08_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_09_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_10_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_11_joint"), 0x10);
+            self->models[mode]->HideJObj(self->models[mode]->ResolveJointByName("chara_pop_12_joint"), 0x10);
         }
     }
 }
@@ -3617,7 +3617,7 @@ inline clCSPartsSales::clCSPartsSales(int noBgm)
     }
     color = 1;
     stage = new clNormal3D("MR_highway_DEMO_A.dat", 0);
-    flare = new clLensFlare("halation.dat", stage->ResolveJointByName((char *)"MR_highway_sun_joint"), 1.0f, 1.0f);
+    flare = new clLensFlare("halation.dat", stage->ResolveJointByName("MR_highway_sun_joint"), 1.0f, 1.0f);
     stage->ReleaseAnimResource();
     confettiOn = 0;
     confetti = new ConfettiField;
@@ -3743,8 +3743,8 @@ inline clCSPartsExplain::clCSPartsExplain()
     cam = 0;
     lobjs = 0;
     scene = 0;
-    clItemBoxManager_GetOrCreate((void *)kDemoCoinTable);
-    CoinSystem_Init((SpawnRow *)kDemoCoinTable, 2);
+    clItemBoxManager_GetOrCreate(kDemoCoinTable);
+    CoinSystem_Init(kDemoCoinTable, 2);
     ClRomTable_ClearPaths();
     ItemObjectManager_Init();
     VfxSlotMgr_Init();

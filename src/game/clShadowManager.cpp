@@ -82,7 +82,7 @@ int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaFaces *src) {
     return 1;
 }
 
-extern "C" int ShadowAreaMgr_GetOrCreate(void *archive)
+extern "C" int ShadowAreaMgr_GetOrCreate(const char *archive)
 {
     if (teSingleton<clShadowManager>::ms_instance == 0) {
         teSingleton<clShadowManager>::ms_instance = new clShadowManager(archive);
@@ -125,7 +125,7 @@ unsigned char clShadowManager::QueryPoint(float x, float y, float z) const {
     return 0;
 }
 
-int clShadowManager::BuildFromArchive(void *archive) {
+int clShadowManager::BuildFromArchive(const char *archive) {
     ShadowAreaFaces faces;
     HSD_JObj *root;
     int count;
@@ -135,7 +135,7 @@ int clShadowManager::BuildFromArchive(void *archive) {
     if (archive == 0) {
         return 0;
     }
-    std::auto_ptr<clNormal3D> model(new clNormal3D((const char *)archive, 0));
+    std::auto_ptr<clNormal3D> model(new clNormal3D(archive, 0));
     root = model.get()->GetRootJObj();
     count = 0;
     while (root != 0) {
@@ -159,7 +159,7 @@ int clShadowManager::BuildFromArchive(void *archive) {
     return count;
 }
 
-clShadowManager::clShadowManager(void *archive) {
+clShadowManager::clShadowManager(const char *archive) {
     count = 0;
     count = BuildFromArchive(archive);
     DebugPrintf("all shadow area object %d\n", count);

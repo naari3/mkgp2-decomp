@@ -16,9 +16,13 @@ extern "C" {
 #include "game/types/Sci2Card.h"
 #include "libc/string.h"
 
-/* The singleton pointer opens this file's .sdata2: it is const (written
- * through a cast, see s_card below). */
-extern "C" Sci2Card *const g_sci2CardInstance = 0;
+/* The singleton pointer opens this file's .sdata2, although the two functions
+ * below write it: a mutable member of a const object. ASSUMED: the struct
+ * (a smart pointer with a mutable pointer is a likely original). */
+struct Sci2CardPtr {
+    mutable Sci2Card *p;
+};
+extern "C" const Sci2CardPtr g_sci2CardInstance = { 0 };
 
 void Sci2Card::AllocAndOpenSci2()
 {
@@ -92,41 +96,35 @@ unsigned char Sci2Card::BuildPacket(unsigned char *buf, int *outLen, unsigned ch
     return 1;
 }
 
-/* fakematch (cast): the singleton pointer lives in .sdata2. Declaring it
- * const (and writing through a cast) gives the load scheduling and
- * no-reload-after-store behaviour of the original code.
- * natural: a plain `static Sci2Card *s_card;`, which goes to .sbss and
- * reloads after each store. */
-extern "C" Sci2Card *const g_sci2CardInstance;
-#define s_card (*(Sci2Card **)&g_sci2CardInstance)
+inline Sci2Card::~Sci2Card()
+{
+    delete m_port;
+    m_port = 0;
+    delete[] m_txBuf;
+    m_txBuf = 0;
+    delete[] m_rxBuf;
+    m_rxBuf = 0;
+}
 
 extern "C" void Sci2Card_Shutdown(void)
 {
-    if (s_card != 0) {
-        if (s_card != 0) {
-            delete s_card->m_port;
-            s_card->m_port = 0;
-            delete[] s_card->m_txBuf;
-            s_card->m_txBuf = 0;
-            delete[] s_card->m_rxBuf;
-            s_card->m_rxBuf = 0;
-            operator delete(s_card);
-        }
-        s_card = 0;
+    if (g_sci2CardInstance.p != 0) {
+        delete g_sci2CardInstance.p;
+        g_sci2CardInstance.p = 0;
     }
 }
 
 extern "C" struct Sci2Card *Sci2Card_Singleton_GetOrCreate(int unused)
 {
-    if (s_card == 0) {
-        s_card = new Sci2Card();
+    if (g_sci2CardInstance.p == 0) {
+        g_sci2CardInstance.p = new Sci2Card();
     }
-    return s_card;
+    return g_sci2CardInstance.p;
 }
 
 extern "C" Sci2Card *Sci2Card_Singleton_Get(void)
 {
-    return s_card;
+    return g_sci2CardInstance.p;
 }
 
 /* Tick's ENQ byte and the count of the receive loop. The type's name is made

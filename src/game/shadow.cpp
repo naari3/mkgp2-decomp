@@ -71,8 +71,8 @@ void HSD_ViewingRectAddSphere(SRViewingRect *rect, Vec *position, float radius);
 
 
 extern "C" {
-void HSD_ShadowDeleteObject(HSD_Shadow *, void *); /* shadow.c takes an HSD_JObj *; clShadow::AddObject and DeleteObject hand on their void * argument (sysdolphin/baselib/shadow.h leaves these two out) */
-void HSD_ShadowAddObject(HSD_Shadow *, void *); /* shadow.c takes an HSD_JObj *; clShadow::AddObject and DeleteObject hand on their void * argument (sysdolphin/baselib/shadow.h leaves these two out) */
+void HSD_ShadowDeleteObject(HSD_Shadow *, HSD_JObj *); /* not in sysdolphin/baselib/shadow.h */
+void HSD_ShadowAddObject(HSD_Shadow *, HSD_JObj *); /* not in sysdolphin/baselib/shadow.h */
 }
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj) :
@@ -106,14 +106,14 @@ clShadow::~clShadow() {
     m_shadow = 0;
 }
 
-void clShadow::AddObject(void *jobj) {
+void clShadow::AddObject(HSD_JObj *jobj) {
     if (jobj == 0 || m_shadow == 0) {
         return;
     }
     HSD_ShadowAddObject(m_shadow, jobj);
 }
 
-void clShadow::DeleteObject(void *jobj) {
+void clShadow::DeleteObject(HSD_JObj *jobj) {
     if (jobj == 0 || m_shadow == 0) {
         return;
     }

@@ -15,7 +15,7 @@
 #include "game/ItemTicks.h"
 
 void Item_Tick_UniboAttached(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     float m[4][4];
 
     switch (self->state) {
@@ -40,7 +40,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     if (self->variant == 0) {
         if (w->seCh < 0) {
             w->seCh = SoundMgr_CountActiveSEInstances(0xCC);
@@ -60,7 +60,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (w->timers[3] == 0) {
-        if ((w->driver->itemBus->mask & 0x1000000000000ULL) == 0) {
+        if ((w->driver->itemBus->mask & ITEMFX_UNIBO) == 0) {
             w->timers[0] = 0;
         }
     }
@@ -92,7 +92,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
 }
 
 void Item_Tick_Unibo(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     int i;
     ItemObject *o;
 
@@ -105,7 +105,7 @@ void Item_Tick_Unibo(ItemObject *self) {
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     if (w->launch) {
         if (w->launch == 1) {
             for (i = 0; i < 3; i++) {

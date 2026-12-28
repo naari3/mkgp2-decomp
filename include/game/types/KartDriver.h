@@ -8,7 +8,7 @@ struct RearTargetPicker;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
-struct KartHelper;
+struct clFAllDisp;
 struct clNormal3D;
 struct KartTireFX;
 
@@ -150,7 +150,7 @@ struct KartDriver {
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
     /* 0x34A */ unsigned short playerName[6];  /* from PlayerData or the peer's info; copied into the rank slot */
     /* 0x358 */ int rankIcon;  /* RankSlot icon: the display buffer index or the camera peer */
-    /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (localPlayer == 1 only) */
+    /* 0x35C */ struct clFAllDisp *fAllDisp;  /* (localPlayer == 1 only) */
     /* 0x360 */ struct clMslDisp *mslDisp;  /* localPlayer == 1 only */
     /* 0x364 */ struct ItemSelect *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char freezeAnim;

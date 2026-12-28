@@ -28,8 +28,8 @@ struct AnimState {
     /* 0x0A8 */ Vec scale[4];  /* also: c */
     /* 0x0D8 */ float d[4];
 
-    AnimState(void *entries);
-    void Reset(void *entries);
+    AnimState(struct AnimEntry *entries);
+    void Reset(struct AnimEntry *entries);
     void Init(AnimEntry *newEntries);
     int Step();
     void SetEnabledTimers(float t);

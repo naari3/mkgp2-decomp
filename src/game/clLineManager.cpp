@@ -55,15 +55,15 @@ extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
 
 Waypoint *clLineManager::GetPath(int idx) {
     if (idx < 0 || idx >= 6) return 0;
-    return ((Waypoint **)this->keys)[idx];
+    return keys[idx];
 }
 
-void *clLineManager::GetDefaultPathKey() {
-    return ((void **)this->keys)[6];
+Waypoint *clLineManager::GetDefaultPathKey() {
+    return keys[6];
 }
 
 int clLineManager::ResolveByKey(const Waypoint *path) {
-    Waypoint **keys = (Waypoint **)this->keys;
+    Waypoint **keys = this->keys;
     int i;
     for (i = 0; keys[i] != 0; i++) {
         if (keys[i] == path) {
@@ -103,7 +103,7 @@ static inline void LoadFileTable(clLineManager *self, int course, int variant, i
 static inline void LoadFileData(clLineManager *self, const char *file, unsigned long &size) {
     if (file) {
         size = (DVDLoad_GetFileLength(file) + 31) & ~31;
-        self->keys = new char[size];
+        self->keys = (Waypoint **)new char[size];
         DebugPrintf("line data load file is %s size %d\n", file, size);
         DVDLoad_ReadFileTimed(file, self->keys, size, 0, 0);
         self->SetupLines();
@@ -127,7 +127,7 @@ static inline unsigned char LoadMemoryTable(clLineManager *self, int course, int
 
 inline unsigned char clLineManager::LoadMemory(const void *source, unsigned long size, const char *pool) {
     if (!source) return 0;
-    keys = new char[size];
+    keys = (Waypoint **)new char[size];
     memcpy(keys, source, size);
     DebugPrintf("line data raw is %s size %d\n", source, size);
     SetupLines();

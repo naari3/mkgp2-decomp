@@ -133,7 +133,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 Item_Throw(self, &w->launch, 1.0f, 0.0f, 0);

@@ -1,6 +1,9 @@
 /*
- * clMnCardErr, the card-error result task, @ 0x801FD500..0x801FD800 (its base
- * clMnCardT0Interface is clMnCardT0Interface.cpp, 0x801FD32C..0x801FD500).
+ * clMnCardErr, the card error screen, @ 0x801FD500..0x801FD800 (its base
+ * clMnCardT0Interface is clMnCardT0Interface.cpp, 0x801FD32C..0x801FD500):
+ * "please call an attendant" over "CARD EMPTY" or the E code in
+ * g_cardErrorCode. It also defines g_cardErrorCode and g_cardErrorAction,
+ * which the error checks of MnCardSys.cpp set.
  */
 
 #include "game/types/clMnCardClasses.h"

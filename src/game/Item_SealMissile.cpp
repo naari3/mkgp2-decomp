@@ -119,7 +119,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w) {
         }
         break;
     case 2:
-        if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
+        if (Kart_IsFirstPersonViewer(w->target)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
@@ -361,7 +361,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w) {
         }
         break;
     case 2:
-        if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
+        if (Kart_IsFirstPersonViewer(w->target)) {
             self->sprite.animated = 0;
         } else {
             self->sprite.animated = 1;
@@ -603,7 +603,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             } else {
                 Item_RenderCharacterScaledFromJoint12(self, sRenderOffset, sRenderRotation, 1, 1.4f);
             }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 Item_Throw(self, &w->launch, 5.0f, 0.0f, &w->anchor);

@@ -15,7 +15,7 @@
 #include "game/ItemTicks.h"
 
 void Item_Tick_Bero(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

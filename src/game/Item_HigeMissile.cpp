@@ -36,7 +36,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
 
     for (i = 0; i < 3; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -180,14 +180,14 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
     switch (sub->launch) {
     case 1:
         self->sprite.animated = 1;
         sub->launch = 0;
         Item_FreeAndClear(&sub->child);
         for (i = 0; i < 6; i++) {
-            e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e) {
                 Vec3_Copy(&e->pos, &self->position);
                 Vec3_Set(&e->vel, 0.0f, 0.0f, 1.0f);
@@ -248,7 +248,7 @@ static void Item_HigeMissile_HitWall(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_HigeMissile(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     Mtx44 m;
     Mtx34 m34;
 

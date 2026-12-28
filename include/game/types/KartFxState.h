@@ -54,7 +54,7 @@ struct KartFxState {
     /* 0x081 */ unsigned char previousActive;
     /* 0x082 */ unsigned char mutekiCooldown;
     /* 0x083 */ unsigned char pad_083[0x1];
-    /* 0x084 */ DrawEffect *coinJump;
+    /* 0x084 */ DrawEffect *kyuusyuu;
     /* 0x088 */ DrawEffect *effect88;  /* released with the others; no spawner seen yet */
     /* 0x08C */ DrawEffect *shield;        /* KartFx_ShieldTick variant 0, while item-effect bit 0x40 */
     /* 0x090 */ DrawEffect *reflectShield; /* variant 1, while bit 0x400 */

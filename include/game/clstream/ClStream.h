@@ -2,7 +2,9 @@
 #define GAME_CLSTREAM_CLSTREAM_H
 
 /* game/clstream/ClStream.cpp: the streamed music and voice channels. A stream
- * is named by its slot index; the Play functions return it. */
+ * is named by its slot index; the Play functions return it (the left one of
+ * a stereo pair), or -1 when no slot is free or a file does not open.
+ * SetVolume, Stop and FadeOut return 0 only for a slot number above 5. */
 
 extern "C" {
 

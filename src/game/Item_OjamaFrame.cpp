@@ -112,12 +112,12 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[1] == 0) {
-        if (sub->target->itemBus->mask & 0x10000ULL) {
+        if (sub->target->itemBus->mask & ITEMFX_TORNADO) {
             sub->timers[0] = 0;
         }
     }
     if (sub->timers[2] == 0) {
-        if (!(sub->target->itemBus->mask & 0x20000000000000ULL)) {
+        if (!(sub->target->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
             sub->timers[0] = 0;
         }
     }
@@ -249,7 +249,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_OjamaFrame(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     Mtx44 m;
     Vec *cam;
     float pitch;
@@ -274,7 +274,7 @@ void Item_Tick_OjamaFrame(ItemObject *self) {
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.5f, self, 1);
-                Item_HideDuringCoinJump(self, sub->driver);
+                Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     Item_BeginFadeIn(self);

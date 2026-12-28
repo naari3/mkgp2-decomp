@@ -35,11 +35,11 @@
 #include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
-#define KART_FLAGS(k) (((KartDriver *)(k))->itemBus->mask)
+#define KART_FLAGS(k) ((k)->itemBus->mask)
 
-static inline unsigned char Kart_IsFlag200(void *kart) {
+static inline unsigned char Kart_IsFlag200(KartDriver *kart) {
     unsigned char result;
-    if ((KART_FLAGS(kart) & 0x20000000000ULL) == 0) {
+    if ((KART_FLAGS(kart) & ITEMFX_SPIN) == 0) {
         result = 0;
     } else {
         result = 1;
@@ -111,7 +111,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f == sub->u14.t && Kart_IsFlag200(sub->target) == 1) {
                 self->subStep++;
             }
-            if (!(KART_FLAGS(sub->target) & 0x400000000ULL)) {
+            if (!(KART_FLAGS(sub->target) & ITEMFX_BOSS_GARAGA)) {
                 self->subStep = 3;
             }
             break;
@@ -120,7 +120,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
             if (1.0f < sub->u18.animSpeed) {
                 sub->u18.animSpeed = 1.0f;
             }
-            if (!(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
+            if (!(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
                 sub->u14.t = 0.0f;
                 self->subStep++;
             }
@@ -150,7 +150,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
             t2.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t2);
         }
-        if (1.0f != sub->u14.t || !(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
+        if (1.0f != sub->u14.t || !(KART_FLAGS(sub->target) & ITEMFX_SPIN)) {
             Vec3_Lerp(&self->position, sub->anchor, self->position, sub->u14.t);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
@@ -160,10 +160,10 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
         Item_EaseScale(self, sub->target->GetConst1p5());
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
-            if (!(fl->mask & 0x400000000ULL)) {
+            if (!(fl->mask & ITEMFX_BOSS_GARAGA)) {
                 sub->timers[0] = 0;
             }
-            if (fl->mask & 0x10000ULL) {
+            if (fl->mask & ITEMFX_TORNADO) {
                 if (sub->fx) {
                     sub->fx->finished = 1;
                 }
@@ -177,7 +177,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
                 return;
             }
         }
-        Item_HideDuringCoinJump(self, sub->target);
+        Item_HideInFirstPerson(self, sub->target);
         if (sub->fx) {
             Matrix4_Identity(m);
             Matrix4_PreMultiplyRotX(-1.570796f, m, m);
@@ -290,7 +290,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderHandheldByCharacter(self, g_bossGaragaHeldOffset, g_bossGaragaHeldRotation, 2, 1.6f);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
@@ -382,7 +382,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_BossGaraga(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:

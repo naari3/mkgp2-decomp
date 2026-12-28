@@ -59,7 +59,7 @@
 #include "sound/SoundChannels.h"
 #include "game/clItemBoxManager.h"
 #include "game/types/CourseEnvironment.h"
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 #include "game/types/KartDriver.h"
 #include "game/types/RaceSound.h"
 #include "game/types/clCGameWC.h"
@@ -312,7 +312,7 @@ int clCGameWC::Update() {
             info.position.z = cur.z;
             info.kind = ITEM_BANANA;
             car->HandleObstacleHit(
-                (ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
+                &info);
         }
     }
     if (finished == 0) {

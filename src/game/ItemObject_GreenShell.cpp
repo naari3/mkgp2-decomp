@@ -218,7 +218,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_RenderFlyingFromKart(self, w->setEffect, 1, 0.8f, 0.5235987f, 1.0f);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -256,7 +256,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             w->phase = 0.0f;
             w->timers[0] = 300;
             w->timers[1] = 0;
-            w->eff = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
+            w->eff = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
             if (w->eff != 0) {
                 switch (self->kind) {
                 case ITEM_MIDORI_KOURA:

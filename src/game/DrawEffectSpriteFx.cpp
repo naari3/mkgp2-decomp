@@ -31,7 +31,7 @@
 #include "game/MathLib.h"
 #include "game/SpriteHandle.h"
 #include <dolphin/gx.h>
-#undef Mtx44_Translate /* TwinSpriteOverlay_Render passes an address */
+#undef Mtx44_Translate /* PompInkDrip_Render passes an address */
 #include "game/types/VfxSlot.h"
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
@@ -60,7 +60,7 @@
 #include "game/clItemBox.h"
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
- * of TwinSpriteOverlay and the chara pop joint names. */
+ * of PompInkDrip and the chara pop joint names. */
 Vec g_carrotEffectOffsets[CHARA_COUNT] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 4.5f, 0.0f },
@@ -124,14 +124,14 @@ AnimEntry g_twinOverlayAnimB[6] = {
 
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
-void CelebPop17_Update(DrawEffect *e);
-/* CelebPop17_Update. Its per-pop tables are file statics, read from the
+void ToonSmoke_Update(DrawEffect *e);
+/* ToonSmoke_Update. Its per-pop tables are file statics, read from the
  * first static object of .rodata (the speed table) with addi+lwzx. The pop
  * number is the effect's variant and its countdown timers[0].
  */
 void CharaPop12_Update(ItemObject *self);
 /*
- * TwinSpriteOverlay @ 0x800B1670..0x800B1C88.
+ * PompInkDrip @ 0x800B1670..0x800B1C88.
  *
  * Two-sprite overlay effect: Update spawns two DrawEffect children and two
  * AnimState instances, registers AddDraw as the draw callback; AddDraw
@@ -296,13 +296,13 @@ struct DebrisResponder;
 void DebrisArray_DrawForward(DrawEffect *);
 
 
-void TwinSpriteOverlay_Render(void *arg);
+void PompInkDrip_Render(void *arg);
 
-void TwinSpriteOverlay_AddDraw(VfxSlot *self);
+void PompInkDrip_AddDraw(VfxSlot *self);
 
-void KartFadeInEffect_Update(DrawEffect *self);
+void PompSquash_Update(DrawEffect *self);
 
-void KartBurstShard_Update(DrawEffect *self);
+void InkTip_Update(DrawEffect *self);
 
 void CarrotItemEffect_Render(ItemObject *self);
 
@@ -355,7 +355,7 @@ void DebrisArray_DrawForward(DrawEffect *self) {
 
 void SpawnRisingTextAndBurst(DrawEffect *effect) {
     Vec3_Copy(
-        &((ItemObject *)ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
+        &(ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
         &effect->pos);
     DrawEffect_SpawnDirect(ParticleBurst_Update);
     effect->Free();
@@ -367,7 +367,7 @@ void SpawnRisingTextAndBurst(DrawEffect *effect) {
  * tunable globals in .sdata. Screen coords are unprojected through the
  * course scene's cached projection matrix. */
 void RisingTextSprite_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitLoop(0x91);
@@ -552,17 +552,17 @@ void ParticleBurst_Draw(DrawEffect *self) {
     }
 }
 
-/* The rotating six-blade ring that follows the magnet item
+/* The rotating ring (ef_magnet_glow/_ring.dat) that follows the magnet item
  * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
- * work area is a TripleBladeRingWork (DrawEffect::ring). */
-void TripleBladeRing_Draw(DrawEffect *self);
-void TripleBladeRing_DrawCb(DrawEffect *self);
+ * work area is a MagnetRingWork (DrawEffect::ring). */
+void MagnetRing_Draw(DrawEffect *self);
+void MagnetRing_DrawCb(DrawEffect *self);
 
 /* The ring's per-frame callback. On the first frame it spawns the two
- * blade effects (models 0x90 and 0x91, hidden; Draw shows them itself)
- * and installs TripleBladeRing_DrawCb; once the owner sets finished it
+ * magnet effects (models 0x90 and 0x91 [ef_magnet_glow/_ring.dat], hidden; Draw shows them itself)
+ * and installs MagnetRing_DrawCb; once the owner sets finished it
  * frees them and itself. */
-void TripleBladeRing_Update(DrawEffect *self) {
+void MagnetRing_Update(DrawEffect *self) {
     if (self->state == 0) {
         self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
@@ -571,7 +571,7 @@ void TripleBladeRing_Update(DrawEffect *self) {
         self->ring.slotA->slot.visible = 0;
         self->ring.slotB->slot.visible = 0;
         self->ring.masterPhase = 0.0f;
-        self->slot.draw = (void (*)(VfxSlot *))TripleBladeRing_DrawCb;
+        self->slot.draw = (void (*)(VfxSlot *))MagnetRing_DrawCb;
         self->slot.drawArg = self;
         self->state = self->state + 1;
     }
@@ -583,14 +583,14 @@ void TripleBladeRing_Update(DrawEffect *self) {
 }
 
 /* Called by the magnet item each frame: copies the item's matrix, takes
- * the item's alpha for the blades, puts the ring at the item and advances
+ * the item's alpha for the pieces, puts the ring at the item and advances
  * the master phase, the sin phase and the three staggered arm phases.
  *
  * The master phase is advanced with `++`: written `+= 1.0f` the 1.0 and
  * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
  * be worked around with `#pragma opt_common_subs off`.
  */
-void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
+void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
     int i;
 
     if (self != 0) {
@@ -625,7 +625,7 @@ void TripleBladeRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alp
     }
 }
 
-void TripleBladeRing_DrawCb(DrawEffect *self) {
+void MagnetRing_DrawCb(DrawEffect *self) {
     Vec pos;
     Vec tmp;
     clDrawManager *mgr;
@@ -636,16 +636,16 @@ void TripleBladeRing_DrawCb(DrawEffect *self) {
     Vec3_Scale(1.0f / mag, &tmp, &tmp);
     Vec3_Add_DestFirst(&pos, &self->pos, &tmp);
     mgr = teSingleton<clDrawManager>::GetInstance();
-    mgr->AddSorted_DepthRange((void (*)(void *))TripleBladeRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
+    mgr->AddSorted_DepthRange((void (*)(void *))MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
 /*
- * TripleBladeRing_Draw (0x800B3C8C size:0x1AC) +
- * TripleBladeRing_DrawCb (0x800B3E38 size:0x9C)
+ * MagnetRing_Draw (0x800B3C8C size:0x1AC) +
+ * MagnetRing_DrawCb (0x800B3E38 size:0x9C)
  *
- * Draw path of the rotating 6-blade ring item effect. DrawCb computes a
+ * Draw path of the rotating magnet ring. DrawCb computes a
  * camera-biased depth-sort position and registers Draw with the draw
- * manager; Draw renders 3 arms x 2 mirrored blades via cLNormal3DWrap.
+ * manager; Draw renders 3 arms x 2 mirrored pieces via cLNormal3DWrap.
  *
  * Both matched 100% (SHA-1 OK). Notes:
  * - g_drawEffectCamera.eye (camera position): the two-step addi (lis/addi +
@@ -659,10 +659,10 @@ void TripleBladeRing_DrawCb(DrawEffect *self) {
  *   r30, r29, r28); m must be declared before xf for the stack layout
  *   (later decl = lower address).
  */
-void TripleBladeRing_Draw(DrawEffect *self) {
+void MagnetRing_Draw(DrawEffect *self) {
     float m[4][4];
     float xf[3][4];
-    TripleBladeRingWork *fx;
+    MagnetRingWork *fx;
     int i;
     struct cLNormal3DWrap_Slot *slot;
     float scale;
@@ -1024,10 +1024,10 @@ void KartPair3ArmUpdate(ItemObject *self) {
         }
     }
 
-    if (c->skipDelay == 0 && (c->owner->itemBus->mask & 0x10000ULL)) {
+    if (c->skipDelay == 0 && (c->owner->itemBus->mask & ITEMFX_TORNADO)) {
         c->timer = 0;
     }
-    if (c->holdDelay == 0 && !(c->owner->itemBus->mask & 0x0020000000000000ULL)) {
+    if (c->holdDelay == 0 && !(c->owner->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
         c->timer = 0;
     }
 
@@ -1062,7 +1062,7 @@ void KartPair3ArmUpdate(ItemObject *self) {
 
 /* CarrotItemEffect_AddDraw: queue CarrotItemEffect_Render in the sorted draw
  * list at the camera-transformed anchor (same shape as
- * TwinSpriteOverlay_AddDraw). */
+ * PompInkDrip_AddDraw). */
 void CarrotItemEffect_AddDraw(char *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
@@ -1172,16 +1172,16 @@ void CarrotItemEffect_Update(ItemObject *self) {
 
     if (self->common.timers[1] == 0) {
         bus = self->common.target->itemBus;
-        if ((bus->mask & 0x10000ULL) != 0) {
+        if ((bus->mask & ITEMFX_TORNADO) != 0) {
             self->common.timers[0] = 0;
-            bus->ClearMask(0x2000000000000ULL);
+            bus->ClearMask(ITEMFX_USA_MIMI);
         }
     }
-    if (self->common.timers[2] == 0 && (self->common.target->itemBus->mask & 0x2000000000000ULL) == 0) {
+    if (self->common.timers[2] == 0 && (self->common.target->itemBus->mask & ITEMFX_USA_MIMI) == 0) {
         self->common.timers[0] = 0;
     }
 
-    Item_HideDuringCoinJump(self, self->common.target);
+    Item_HideInFirstPerson(self, self->common.target);
 
     if (self->common.timers[0] == 0) {
         ItemObject_FreeToPool(self);
@@ -1227,13 +1227,13 @@ void KartBurstShard_SpawnSet(DrawEffect *self) {
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
 
-    child = DrawEffect_SpawnDirect(KartFadeInEffect_Update);
+    child = DrawEffect_SpawnDirect(PompSquash_Update);
     Vec3_Copy(&child->pos, &pos);
     child->work.driver = self->work.driver;
 
     angle = angles;
     for (i = 0; i < 6; i++) {
-        child = DrawEffect_SpawnDirect(KartBurstShard_Update);
+        child = DrawEffect_SpawnDirect(InkTip_Update);
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
         Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
@@ -1246,10 +1246,10 @@ void KartBurstShard_SpawnSet(DrawEffect *self) {
     self->Free();
 }
 
-/* KartBurstShard_Update (0x800B1DB0): one shard of the kart burst (resource
- * 0x81). It spins, drifts by its velocity, starts falling after a random
+/* InkTip_Update (0x800B1DB0): one ink drop of the kart burst (resource
+ * 0x81 [eff_tip_ink.dat]). It spins, drifts by its velocity, starts falling after a random
  * delay and follows the kart's movement for 20 frames. */
-void KartBurstShard_Update(DrawEffect *self) {
+void InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(0x81, 0);
@@ -1288,7 +1288,7 @@ void KartBurstShard_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-void KartFadeInEffect_Update(DrawEffect *self) {
+void PompSquash_Update(DrawEffect *self) {
     Vec root;
 
     switch (self->state) {
@@ -1315,7 +1315,7 @@ void KartFadeInEffect_Update(DrawEffect *self) {
     self->slot.SetScaleUniform(self->scale);
 }
 
-void TwinSpriteOverlay_Update(DrawEffect *self) {
+void PompInkDrip_Update(DrawEffect *self) {
     AnimState *anim;
     int doneA;
     int doneB;
@@ -1328,9 +1328,9 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         self->work.children[1]->slot.BindResource(0x94);
         self->work.children[0]->slot.visible = 0;
         self->work.children[1]->slot.visible = 0;
-        self->work.animations[0] = (AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimA);
-        self->work.animations[1] = (AnimState *)AnimStatePool_Alloc(g_twinOverlayAnimB);
-        self->slot.draw = TwinSpriteOverlay_AddDraw;
+        self->work.animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
+        self->work.animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
+        self->slot.draw = PompInkDrip_AddDraw;
         self->slot.drawArg = self;
         self->work.flags[0] = 0;
         self->work.fade.level = 1.0f;
@@ -1341,7 +1341,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & 0x10000ULL) != 0) {
+    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_TORNADO) != 0) {
         self->work.flags[0] = 1;
     }
     if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & 0x80000000000ULL) == 0) {
@@ -1388,10 +1388,10 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
     }
 }
 
-void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
+void PompInkDrip_AddDraw(VfxSlot *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(TwinSpriteOverlay_Render, self, p.x, p.y,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias(PompInkDrip_Render, self, p.x, p.y,
                                                                      p.z, 0.0f);
 }
 
@@ -1414,7 +1414,7 @@ static inline void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     *pitch = Vec3_PitchTo(&at, &eye);
     *yaw = Vec3_HorizontalYawTo(&at, &eye);
 }
-void TwinSpriteOverlay_Render(void *arg) {
+void PompInkDrip_Render(void *arg) {
     DrawEffect *self = (DrawEffect *)arg;
     TwinYaws yaws;
     TwinOffsets offsets;
@@ -1465,7 +1465,7 @@ void TwinSpriteOverlay_Render(void *arg) {
  * in a random direction from the kart. It follows the kart's movement,
  * spins, sinks slowly and fades out after 10 frames. */
 void KartAttachedSpin_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.InitNonLoop(0x96);
@@ -1504,7 +1504,7 @@ void KartAttachedSpin_Update(ItemObject *self) {
 }
 
 void CourseInteractMover_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -1547,7 +1547,7 @@ const char *g_charaPopJointNames[15] = {
  * hidden, the part keeps its offset from the model origin and is flung
  * outward with a spin for 55 frames. */
 void CharaPop12_Update(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN: {
         int i;
@@ -1622,7 +1622,7 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
-void CelebPop17_Update(DrawEffect *e) {
+void ToonSmoke_Update(DrawEffect *e) {
     switch (e->state) {
     case 0:
         if (celebAnim[e->variant] == 0) {
@@ -1682,7 +1682,7 @@ void CelebPop17_Update(DrawEffect *e) {
 void CelebPop17_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
-        DrawEffect *child = DrawEffect_SpawnDirect(CelebPop17_Update);
+        DrawEffect *child = DrawEffect_SpawnDirect(ToonSmoke_Update);
         if (child) {
             child->variant = i;
             Vec3_Copy(&child->pos, &parent->pos);

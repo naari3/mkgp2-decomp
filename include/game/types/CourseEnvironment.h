@@ -4,6 +4,7 @@
 /* The loaded course: models, collision, zones, shadows and effects (0x37C
  * bytes, CourseEnvironment.cpp). The tables the fields point at
  * (CourseObject, CourseZone, ZoneObject) are in CourseEnvironmentPrivate.h. */
+#include "game/types/Vec.h"
 struct HSD_JObj;
 struct clNormal3D;
 struct CourseObject;
@@ -50,7 +51,7 @@ public:
     clNormal3D *models[8];
     clNormal3D *secondaryModel;
     float view[3][4];
-    float projection[3];
+    Vec eye; /* of the camera */
     CollisionFile *collision;
     int archiveRegistration;
     clRom *archive;

@@ -202,7 +202,7 @@ static inline bool NkShouldHoldBrake(float accel, float brake) {
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"

@@ -45,7 +45,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
 
     JointByName_GetWorldPosition(&jpos, &self->sprite, "teresa_4_center_joint");
     for (i = 0; i < 6; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &jpos);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -134,14 +134,14 @@ void ItemObject_Teresa_BoundToVictimTick(ItemObject *self, TeresaWork *sub) {
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
+    if (Kart_IsFirstPersonViewer(sub->target)) {
         self->sprite.flags |= 2;
     } else {
         self->sprite.flags &= ~2;
     }
     if (sub->target != 0 && sub->timers[2] == 0) {
         ItemEffectBus *st = sub->target->itemBus;
-        if (ItemEffectBus_HasFlag(st, 0x10000ULL)) {
+        if (ItemEffectBus_HasFlag(st, ITEMFX_TORNADO)) {
             Teresa_Burst(self, sub);
             return;
         } else if (!(st->mask & 2ULL)) {
@@ -216,7 +216,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-0.5f, -0.26179934f, 0.7f, self, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+            if (Kart_IsFirstPersonViewer(sub->driver)) {
                 self->sprite.flags |= 2;
             } else {
                 self->sprite.flags &= ~2;

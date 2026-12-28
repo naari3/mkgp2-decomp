@@ -190,7 +190,6 @@ extern "C" void CoinRows_DrawTimed()
 unsigned char g_coinChallengeBonusPending[8];
 int g_coinsCollectedBySlot[4];
 
-#define COIN_HOMING_BIT 0x400000000000ULL
 
 /* The getter keeps the flags pointer a late temp, so the sparkle pointer in
  * case 3 reuses its saved register. */
@@ -246,12 +245,12 @@ void CoinSystem_UpdateAll() {
             d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
             flags = CoinKart_GetFlags(kart);
-            if (flags->mask & COIN_HOMING_BIT) {
+            if (flags->mask & ITEMFX_MAGNET) {
                 a = 57600.0f;
             }
             if (PSVECSquareMag(&d0) < a) {
                 p->state = COIN_COLLECT;
-                if (flags->mask & COIN_HOMING_BIT) {
+                if (flags->mask & ITEMFX_MAGNET) {
                     p->state = COIN_HOMING;
                 }
                 p->owner = kart;
@@ -599,7 +598,7 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 /* TU-local observed ownership and coin-row layouts. */
 struct clRankLog;
 class clRankLog;
-extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
+extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
 {
     int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();

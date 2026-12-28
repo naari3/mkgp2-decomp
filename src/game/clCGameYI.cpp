@@ -331,7 +331,7 @@ struct InputManager;
 
 /* Construction views: the kart and the scene are built in place by their
  * init functions, without a vtable store of their own. */
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 
 /* Coin counter sprites: [4] tens digit, [5] ones digit. */
 struct CoinIcons {
@@ -438,7 +438,7 @@ clCGameYI::clCGameYI() {
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
     PreloadEffectResources(9); PreloadEffectResources(10);
-    targetCoins=(int)*MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
+    targetCoins=(int)*(const float *)MiniGame_GetCourseData(); icons=new CoinIcons(targetCoins);
     CoinIcons* display=icons;
     SpriteLayer_SetResource(display->icons[5], RES_COIN_DIGIT_0);
     SpriteLayer_SetResource(display->icons[4], RES_BLANK);

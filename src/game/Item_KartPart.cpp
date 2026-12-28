@@ -59,7 +59,7 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     unsigned char k;
 
     for (i = 0; i < 6; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->position);
             Vec3_Set(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -220,7 +220,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             } else {
                 Item_BuildLocalTransformFromHandJoint(3.0f, -0.26179934f, 1.2f, self, 1);
             }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -250,8 +250,8 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
             w->timers[0] = 300;
             w->timers[1] = 0;
             self->sprite.SetAnimFrameAndApplyScale(1, 0.0f);
-            w->fx2 = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
-            Effect_Cluster16_SetVariantAndColor(w->fx2, 0, 0.5f, 0.0f, 0.8f);
+            w->fx2 = DrawEffect_SpawnDirect(Effect_GlowTrail_Update);
+            Effect_GlowTrail_SetVariantAndColor(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -362,7 +362,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
+        w->fx = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
         if (w->fx != 0) {
             w->fx->variant = self->kind;
         }
@@ -473,6 +473,6 @@ void Item_Tick_KartPart(ItemObject *self) {
             DrawEffect_KartWheel_TripleChildUpdate(w->fx, jp, self->scale, 0.0f);
         }
     }
-    Effect_Cluster16_FollowItem(w->fx2, jp, self->scale, self->sprite.alpha);
+    Effect_GlowTrail_FollowItem(w->fx2, jp, self->scale, self->sprite.alpha);
     ItemObject_TickTimers(w->timers);
 }

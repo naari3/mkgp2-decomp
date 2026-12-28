@@ -24,17 +24,14 @@ typedef void (*DrawEffectCallback)(DrawEffect *);
  * common use. */
 typedef struct DrawEffectWork {
     /* 0x00 */ union {
-        unsigned char *target;  /* object the effect follows */
+        void *target;  /* object the effect follows */
         struct ItemObject *item;  /* item the effect follows (hit and homing effects) */
         struct DebrisResponder *responder;  /* item-box debris (DebrisArray_Update) */
         struct BurstParticle *particles;  /* ParticleBurst_Update's 36 particles */
         struct AnimState *animations[2];
     };
     /* 0x08 */ unsigned char pad_08[0x8];
-    /* 0x10 */ union {
-        unsigned char *child;   /* first effect this one spawned */
-        DrawEffect *children[16];  /* effects this one spawned */
-    };
+    /* 0x10 */ DrawEffect *children[16];  /* effects this one spawned; [0] can be the effect it belongs to */
     /* 0x50 */ struct KartDriver *driver;  /* kart the effect belongs to */
     /* 0x54 */ Vec offset;   /* from the kart or the origin; also a velocity */
     /* 0x60 */ Vec origin;
@@ -52,16 +49,16 @@ typedef struct DrawEffectWork {
     /* 0xC8 */ unsigned char pad_C8[0x38];
 } DrawEffectWork;
 
-/* The work area of the rotating six-blade ring that follows the magnet
- * item: its two blade effects, the phases and the item's matrix. */
-typedef struct TripleBladeRingWork {
-    /* 0x00 */ DrawEffect *slotA;  /* blade model 0x90 */
-    /* 0x04 */ DrawEffect *slotB;  /* blade model 0x91 */
+/* The work area of the rotating magnet ring that follows the magnet
+ * item: its two model effects, the phases and the item's matrix. */
+typedef struct MagnetRingWork {
+    /* 0x00 */ DrawEffect *slotA;  /* model 0x90, ef_magnet_glow.dat */
+    /* 0x04 */ DrawEffect *slotB;  /* model 0x91, ef_magnet_ring.dat */
     /* 0x08 */ float masterPhase;  /* counts 0..90 by one a frame */
     /* 0x0C */ float phaseSin;     /* sin-shaped phase */
-    /* 0x10 */ float phases[3];    /* per-arm blade phases */
+    /* 0x10 */ float phases[3];    /* per-arm phases */
     /* 0x1C */ float mtx[16];      /* the item's matrix (4x4) */
-} TripleBladeRingWork;
+} MagnetRingWork;
 
 struct DrawEffect {
     /* 0x000 */ signed char active;
@@ -85,7 +82,7 @@ struct DrawEffect {
     /* 0x0CA */ unsigned char pad_0CA[0x2];
     /* 0x0CC */ union {
         DrawEffectWork work;
-        TripleBladeRingWork ring;  /* TripleBladeRing_* (DrawEffectSpriteFx.cpp) */
+        MagnetRingWork ring;  /* MagnetRing_* (DrawEffectSpriteFx.cpp) */
     };
 
     void ReleaseCallbackResources();

@@ -513,7 +513,7 @@ inline unsigned char KoopaFireball::HitsPlayer(const Vec &pos) {
         if (this->flames[i].life < 0.0f) {
             continue;
         }
-        PSVECSubtract((Vec *)&pos, &this->flames[i].pos, &d);
+        PSVECSubtract(&pos, &this->flames[i].pos, &d);
         d.y = 0.0f;
         if (!(PSVECSquareMag(&d) < 400.0f)) {
             continue;

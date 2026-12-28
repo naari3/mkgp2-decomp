@@ -85,10 +85,7 @@ struct clCamera;
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 #include "game/types/clCarObject.h"
-/* Read through inlines in the clCarObject call: written in place, the globals
- * are loaded at another point and the code changes. */
-static inline int GetCC() { return g_ccClass; }
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
@@ -158,11 +155,11 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     delay = 0;
     spin = 0.0f;
     sparkle = 0;
-    markers[0] = new clCSModel((void *)m0, 1);
+    markers[0] = new clCSModel(m0, 1);
     markers[0]->SetScreenScale(0.0f, 1.0f);
     markers[0]->SetScale(0.015f, 0.015f, 0.015f);
     markers[0]->SetPos(pos->x, pos->y, pos->z);
-    markers[1] = new clCSModel((void *)m1, 1);
+    markers[1] = new clCSModel(m1, 1);
     markers[1]->SetScreenScale(0.0f, 1.0f);
     markers[1]->SetScale(0.015f, 0.015f, 0.015f);
     markers[1]->SetPos(pos->x, pos->y, pos->z);
@@ -307,7 +304,7 @@ clCGameDN::clCGameDN() {
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car =
-        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCC(), 0, 1, 7, 0, 0);
+        new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 1, 7, 0, 0);
     car->SetPosition(&pos);
     {
         KartDriver *r = car->GetDriver();
@@ -347,7 +344,7 @@ clCGameDN::clCGameDN() {
     PreloadEffectResources(1);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
-    course = MiniGame_GetCourseData();
+    course = (const float *)MiniGame_GetCourseData();
     if (course != 0) {
         target = *course;
     }

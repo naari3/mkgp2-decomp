@@ -68,7 +68,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
                     int j;
 
                     for (j = 0; j < 6; j++) {
-                        eff = DrawEffect_SpawnDirect(Effect_KartGlow_Update);
+                        eff = DrawEffect_SpawnDirect(Effect_Heart_Update);
                         eff->work.turn.yaw = 1.0471973f * j;
                         eff->work.timers[0] = 0x28;
                         eff->work.driver = kart;
@@ -96,7 +96,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
 
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
     if (sub->timers[0] == 0) {
         self->velocity.y += 0.08f;
     }
@@ -141,7 +141,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         ofs.z = g_heartCarryOffset.z;
         Item_RenderHandheldByCharacter(self, ofs, rot, 1, g_heartCarryScale);
         self->rotation.y = Mtx44_GetYawOfPosZ_Padded(self->sprite.matrix);
-        Item_HideDuringCoinJump(self, sub->driver);
+        Item_HideInFirstPerson(self, sub->driver);
 
         switch (sub->launch) {
         case 1:

@@ -42,8 +42,9 @@ extern "C++" {
 /* 0x230-byte text manager. */
 #include "game/types/TextManager.h"
 
-/* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */
+/* 0x20-byte 3D model (ctor __ct__9clCSModelFPCcUc). */
 #include "game/types/clCSModel.h"
+#include "game/types/SpriteAnimSample.h"
 
 #include "game/types/clCSOrgKartModel.h"
 
@@ -703,7 +704,7 @@ NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
     label.SetColor(0xFFFFFF00);
 }
 clCSSceneCoinMilage::clCSSceneCoinMilage()
-    : numCoins(0), model(new clCSModel((void *)"mario_coin.dat", 1)), startMilage(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
+    : numCoins(0), model(new clCSModel("mario_coin.dat", 1)), startMilage(0), perfectCoins(0), hasPerfect(0), hasBonus1(0),
       hasBonus2(0), counter(0), itemIndex(-1), state(0), sub(0), timer(0), wait(0), sum(0), wnd(0), next(0) {
     if (!IsCardValid()) {
         state = STATE_DONE;
@@ -919,16 +920,16 @@ void ItemWnd::ShowItem() {
         spr[1]->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, (short)Item_GetIconSprite(itemId, 0));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
-        float pos[12];
+        SpriteAnimSample pos;
         char buf[0x40]; // Sprite::Sample writes a 0x30-byte sprite node record.
-        spr[1]->Sample(RES_BLANK, (SpriteAnimSample *)pos);
-        texts[3].SetPos(pos[0], pos[1]);
-        spr[1]->Sample(0x1ECF, (SpriteAnimSample *)pos);
-        texts[4].SetPos(pos[0], pos[1]);
-        spr[1]->Sample(0x1ED1, (SpriteAnimSample *)pos);
-        texts[5].SetPos(pos[0], pos[1]);
-        spr[1]->Sample(0x1ED3, (SpriteAnimSample *)pos);
-        texts[6].SetPos(pos[0], pos[1]);
+        spr[1]->Sample(RES_BLANK, &pos);
+        texts[3].SetPos(pos.x, pos.y);
+        spr[1]->Sample(0x1ECF, &pos);
+        texts[4].SetPos(pos.x, pos.y);
+        spr[1]->Sample(0x1ED1, &pos);
+        texts[5].SetPos(pos.x, pos.y);
+        spr[1]->Sample(0x1ED3, &pos);
+        texts[6].SetPos(pos.x, pos.y);
         texts[3].SetTexture(Item_GetLocalizedName(itemId));
         texts[4].SetTexture(Item_GetDescription(itemId, 0));
         texts[5].SetTexture(Item_GetDescription(itemId, 1));

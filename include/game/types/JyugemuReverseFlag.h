@@ -15,7 +15,7 @@ struct JyugemuReverseFlag {
     float phase;
 
     static void SetEnable(unsigned char enable);
-    JyugemuReverseFlag(void *driver);
+    JyugemuReverseFlag(struct KartDriver *driver);
     ~JyugemuReverseFlag();
     int Tick();
     int Render();

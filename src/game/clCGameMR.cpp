@@ -289,7 +289,7 @@ static inline void FreeBufs(clCGameMR *self) {
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
 
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 
 #include "game/types/clCamera.h"
 #include "game/types/RaceSound.h"

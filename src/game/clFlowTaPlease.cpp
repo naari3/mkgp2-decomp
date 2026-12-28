@@ -154,13 +154,9 @@ clFlowTaPlease::~clFlowTaPlease() {
     PcbSlot_ResetScratchAreas();
     CommBroadcast_ClearTable();
     delete sprite;
-    if (text) {
-        delete (char *)text;
-    }
+    delete text;
     for (i = 0; i < 3; i++) {
-        if (texts[i]) {
-            delete (char *)texts[i];
-        }
+        delete texts[i];
     }
     MenuInput_SetEnabled(0);
 }

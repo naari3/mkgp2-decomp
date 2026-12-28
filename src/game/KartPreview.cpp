@@ -174,7 +174,7 @@ extern "C" void PreviewModel_RenderLayer(int layer) {
 
 extern "C++" PreviewList::~PreviewList() {}
 
-extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
+extern "C++" clCSModel::clCSModel(const char *file, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     model = 0;
@@ -183,7 +183,7 @@ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     r = 1.0f;
     g = 1.0f;
     b = 1.0f;
-    model = new clNormal3D((const char *)resource, flag);
+    model = new clNormal3D(file, flag);
     if (flag) {
         model->SetFlags(0x40000000, 0);
     }
@@ -371,8 +371,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         km = GetKartModelNameEntry(chara, -1);
         cd = GetCharacterDataEntry(chara);
         kart = new clNormal3D(km->full, flag);
-        driver = new clNormal3D((const char *)cd->driver_model, flag);
-        bonePose = new clNormal3D((const char *)cd->bone_model, 0);
+        driver = new clNormal3D(cd->driver_model, flag);
+        bonePose = new clNormal3D(cd->bone_model, 0);
         driver->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
         case CHARA_PEACH:

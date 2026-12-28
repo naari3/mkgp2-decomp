@@ -119,15 +119,15 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Mtx44_GetTranslation_ColMajor(&root, m);
     boost = 0;
     bus = w->target->itemBus;
-    if (ItemEffectBus_HasFlag(bus, 0x10000)) {
+    if (ItemEffectBus_HasFlag(bus, ITEMFX_TORNADO)) {
         boost = 1;
     }
     flags = bus->mask;
     mode = 0;
-    if (flags & 0x80000000) {
+    if (flags & ITEMFX_RANK_LOST) {
         mode = 1;
     }
-    if (flags & 0x100000000ULL) {
+    if (flags & ITEMFX_BONK) {
         mode = 2;
     }
     switch (self->step) {
@@ -275,7 +275,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         break;
     }
     Item_EaseScale(self, 0.8f * w->target->GetConst1p5());
-    if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
+    if (Kart_IsFirstPersonViewer(w->target)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -366,7 +366,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.56f, self, 1);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 Item_Throw(self, &w->launch, 5.0f, 0.0f, &w->offset);

@@ -31,7 +31,7 @@ template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;
 
 #include "game/types/Vec3c.h"
 
-extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(void *table)
+extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(const SpawnRow *table)
 {
     if (teSingleton<clItemBoxManager>::GetInstance() == 0) {
         new clItemBoxManager(table);
@@ -119,13 +119,13 @@ void clItemBoxManager::UnregisterResponder(clItemBoxResponder *responder)
     this->responders.remove(responder);
 }
 
-clItemBoxManager::clItemBoxManager(void *table)
+clItemBoxManager::clItemBoxManager(const SpawnRow *table)
 {
     active = 1;
     if (table != 0) {
         const SpawnRow *entry;
         clItemBoxManager_LoadAssets();
-        for (entry = static_cast<const SpawnRow *>(table); !entry->IsEnd(); ++entry) {
+        for (entry = table; !entry->IsEnd(); ++entry) {
             boxes.push_back(entry->CreateItemBox());
         }
         clItemboxCheck_Create(table);

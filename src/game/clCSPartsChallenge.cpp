@@ -374,7 +374,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
             break;
         }
         case CUP_YI: {
-            const float *cd = MiniGame_GetCourseData();
+            const float *cd = (const float *)MiniGame_GetCourseData();
             if (cd) {
                 f = cd[0];
             } else {
@@ -386,7 +386,7 @@ void clCSPartsChallenge::DrawCaption(float fade) {
             break;
         }
         case CUP_DN: {
-            const float *cd = MiniGame_GetCourseData();
+            const float *cd = (const float *)MiniGame_GetCourseData();
             if (cd) {
                 f = cd[0];
             } else {

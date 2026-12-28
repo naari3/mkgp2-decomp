@@ -10,7 +10,7 @@ struct ItemObject;
 extern "C" {
 
 struct KartDriver;
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
+unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
 struct KartDriver *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);
 void Item_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, struct ItemObject *self, int flag);
 int ItemCollision_Check(struct ItemObject *self);
@@ -28,7 +28,7 @@ int Item_CheckWallCollision(struct ItemObject *self, Vec *outNormal, Vec *outHit
 void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, Vec pos, Vec vel);
 void Item_EaseScale(struct ItemObject *self, float k);
 void Item_ComputeBiasedTargetPos(Vec *out, Vec target, struct KartDriver *driver);
-void ItemObject_TargetFirstHomingMatch(struct ItemObject *self, void *target);
+void ItemObject_TargetFirstHomingMatch(struct ItemObject *self, struct KartDriver *target);
 void ItemHitRegistry_PruneStale(void);
 void ItemHitRegistry_Reset(void);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);

@@ -250,9 +250,9 @@ void ItemObject_Tick_Kind2a_Conga(ItemObject *self) {
         break;
     }
 
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+        ItemObject_TickTimer(&w->timers[i]);
     }
 }
 
@@ -347,7 +347,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         }
         self->sprite.SetScaleXYZ(sp->x, sp->y, sp->z);
     }
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
 }
 
 /* ItemObject_Tick_Kind28_BananaTrioChild (0x800E076C): one of the three
@@ -404,7 +404,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
             Mtx44_GetTranslation_RowMajor(&kart, w->driver->GetKartRootMtx());
             self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
-        if (!(w->driver->itemBus->mask & 0x20000000ULL)) {
+        if (!(w->driver->itemBus->mask & ITEMFX_INVINCIBLE)) {
             w->timers[0] = 0;
         }
         if (w->timers[0] != 0) {
@@ -423,7 +423,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
         break;
     }
 
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     self->sprite.SetTransform(self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
@@ -500,7 +500,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         self->rotation.y =
             BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
     }
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
 }
 
 /* ItemObject_Tick_Kind27_TimedDrop (0x800E0DE4): item that circles the
@@ -579,7 +579,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub) {
         }
         sub->timers[0] = 2;
     }
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
 }
 
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
@@ -607,7 +607,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
         Mtx_TransposeToMtx44(root, sub->driver->GetKartRootMtx());
         Mtx44_TransformVec3(&self->position, root, sub->offset);
     }
-    Item_HideDuringCoinJump(self, sub->driver);
+    Item_HideInFirstPerson(self, sub->driver);
 }
 
 /* ItemObject_Tick_Kind2426_FastDrop (0x800E10E8): DrawEffect tick for the
@@ -649,7 +649,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
         Mtx44_TransformVec3(&self->position, m, work->offset);
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(work->driver)) {
+    if (Kart_IsFirstPersonViewer(work->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
@@ -732,7 +732,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
         sub->u14.angle = 0.0f;
         switch (self->kind) {
         case ITEM_STAR:
-            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_SPECIAL_COIN_L:
         case ITEM_SPECIAL_COIN_M:
@@ -746,7 +746,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 1);
             self->sprite.SetJointVisibilityByName("itrm_orange_joint", JOBJ_HIDDEN, 0);
             self->sprite.SetJointVisibilityByName("itrm_mizuiro_joint", JOBJ_HIDDEN, 1);
-            sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            sub->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_USO_ALARM:
             self->sprite.SetAnimFrameAndApplyScale(0, 0.0f);
@@ -770,7 +770,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self) {
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
         Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_handheldPosesKind24[self->variant].scale);
-        Item_HideDuringCoinJump(self, sub->driver);
+        Item_HideInFirstPerson(self, sub->driver);
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
@@ -942,7 +942,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
         case ITEM_WARIO_CAR:
         case ITEM_SHELL_BODY:
         case ITEM_TAMAGO_BODY:
-            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_REIKONKA:
             break;
@@ -980,7 +980,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self) {
     }
     Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0,
                                    g_handheldPosesKind1E[self->variant].scale);
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     if (w->fx != 0) {
@@ -1082,7 +1082,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
-            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_DASH_KINOKO:
             break;
@@ -1093,7 +1093,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         case ITEM_KYODAIKA_KINOKO:
             break;
         case ITEM_KYUUSYUU_KINOKO:
-            w->fx = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
+            w->fx = DrawEffect_SpawnDirect(KyuusyuuFx_Init);
             break;
         case ITEM_NURUNURU_KINOKO:
             self->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
@@ -1165,7 +1165,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         w->u14.fade = 1.0f;
     }
     self->sprite.alpha = w->u14.fade;
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     switch (self->kind) {
     case ITEM_MIRACLE_KINOKO:
         if (w->fx != 0) {
@@ -1191,9 +1191,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&f01Center, &self->sprite, "it_f_01_center_joint");
             if (self->sprite.animated) {
-                CoinJumpFx_UpdateParticleGrid(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
+                KyuusyuuFx_Update(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
             } else {
-                CoinJumpFx_UpdateParticleGrid(w->fx, f01Center, 0.7f * self->scale, 0.0f);
+                KyuusyuuFx_Update(w->fx, f01Center, 0.7f * self->scale, 0.0f);
             }
         }
         break;
@@ -1314,7 +1314,7 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
         case ITEM_POWER_ESA:
         case ITEM_STAR_BANANA:
         case ITEM_PRINCESS_DRINK:
-            w->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_MutekiRings_Init);
             break;
         case ITEM_CAKE:
         case ITEM_NINNIKU:
@@ -1368,7 +1368,7 @@ void ItemObject_Tick_Dispatch0cTo15(ItemObject *self) {
         Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0,
                                        g_handheldItemPoses[self->variant].scale);
     }
-    Item_HideDuringCoinJump(self, w->driver);
+    Item_HideInFirstPerson(self, w->driver);
     self->sprite.TickAnim();
     switch (self->kind) {
     case ITEM_OISII_BANANA:
@@ -1555,7 +1555,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self) {
     }
     if (w->grow < 1.0f) {
         self->sprite.animated = 1;
-    } else if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
+    } else if (Kart_IsFirstPersonViewer(w->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

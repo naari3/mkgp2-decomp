@@ -579,16 +579,13 @@ float clEnemyParam4Player::GetBoostBonus() {
 
 extern "C" {
 
-static inline void Delete4PlayerSingleton(void *p) {
-    if (p != 0) {
-        DebugPrintf("clEnemyParam4Player _dt\n");
-        delete p;
-    }
+inline clEnemyParam4Player::~clEnemyParam4Player() {
+    DebugPrintf("clEnemyParam4Player _dt\n");
 }
 
 void clEnemyParam4Player::Release(void) {
     if (g_enemyParam4Player != 0) {
-        Delete4PlayerSingleton(g_enemyParam4Player);
+        delete g_enemyParam4Player;
     }
     g_enemyParam4Player = 0;
 }
@@ -3814,16 +3811,13 @@ bool clEnemyParam::IsDebugTextOn() {
 
 extern "C" {
 
-static inline void DeleteEnemyParamSingleton(void *p) {
-    if (p != 0) {
-        DebugPrintf("clEnemyParam _dt\n");
-        delete p;
-    }
+inline clEnemyParam::~clEnemyParam() {
+    DebugPrintf("clEnemyParam _dt\n");
 }
 
 void clEnemyParam_Release(void) {
     if (g_clEnemyParam != 0) {
-        DeleteEnemyParamSingleton(g_clEnemyParam);
+        delete g_clEnemyParam;
     }
     g_clEnemyParam = 0;
 }

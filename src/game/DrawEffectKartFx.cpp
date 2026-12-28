@@ -186,7 +186,7 @@ class clScreenEffect;
 
 static inline unsigned char SparkFlag(ItemEffectBus *s) {
     unsigned char b;
-    if ((s->mask & 0x800ULL) == 0) b = 0; else b = 1;
+    if ((s->mask & ITEMFX_ENRAKU) == 0) b = 0; else b = 1;
     return b;
 }
 
@@ -236,7 +236,7 @@ extern void KartFx_ElectricTick(DrawEffect *effect);
 
 static inline unsigned char DriftFlag(ItemEffectBus *state) {
     unsigned char result;
-    if ((state->mask & 0x20000ULL) == 0) result = 0;
+    if ((state->mask & ITEMFX_DENGEKI_STICK) == 0) result = 0;
     else result = 1;
     return result;
 }
@@ -589,7 +589,7 @@ static inline void RenderIfUnmasked(VfxSlot *self)
 
 struct DrawEffect;
 struct DrawEffect;
-void FinalLapCoinJump_Tick(DrawEffect *self);
+void KartFx_KyuusyuuTick(DrawEffect *self);
 void DrawEffect_Cb_RefreshBand(DrawEffect *self);
 void DrawEffect_Cb_Refresh(DrawEffect *self);
 void DrawEffect_Cb_RefreshSpawner(DrawEffect *self);
@@ -624,7 +624,7 @@ void KartFx_FireTick(DrawEffect *effect);
 void KartFx_ElectricTick(DrawEffect *effect);
 void KartFx_ElecTick(DrawEffect *effect);
 void KartFx_SpinTick(DrawEffect *effect);
-void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_DashLineTick(DrawEffect *effect);
 void KartFx_SwingTick(DrawEffect *effect);
 void KartFx_ShieldTick(DrawEffect *e);
@@ -640,15 +640,15 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self);
 void EffectItem4SpawnSubFlamePair_Tick(DrawEffect *self);
 void EffectItemChainIndicator_Tick(DrawEffect *self);
 void KartFx_SmokeTick(DrawEffect *self);
-void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_WaterRingTick(DrawEffect *self);
 void KartFx_WaterTipTick(DrawEffect *self);
 void KartFx_LandSmokeTick(DrawEffect *self);
-void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled);
+void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void KartFx_BazookaBlastTick(DrawEffect *self);
 void KartFx_TubuTick(DrawEffect *self);
 void KartFx_TipFireTick(DrawEffect *self);
-void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void *motion, int enabled);
+void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -668,7 +668,7 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
     RenderIfUnmasked(self);
 }
 
-void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
+void KartFx_DispatchGroupB_AuxStarBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     int edge = 0;
     if (payload->previousActive == 0 && payload->active != 0) edge = 1;
     payload->previousActive = payload->active;
@@ -780,7 +780,7 @@ void KartFx_TipFireTick(DrawEffect *self)
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -891,7 +891,7 @@ void KartFx_TubuTick(DrawEffect *self)
         }
     }
     DrawEffect_TickTimers(self->work.timers);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -953,7 +953,7 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
     } else {
         Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(ext->driver, 0xB));
     }
-    if (FinalLapCoinJump_CheckActiveForObject(ext->driver)) {
+    if (Kart_IsFirstPersonViewer(ext->driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -990,7 +990,7 @@ void KartFx_BazookaBlastTick(DrawEffect *self)
  * compiler-generated; no resource is owned here.
  */
 
-void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
+void KartFx_DispatchGroupD_RingBurst(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     Vec position;
     float base[4][4];
     signed char kind;
@@ -1155,7 +1155,7 @@ void KartFx_LandSmokeTick(DrawEffect *self)
         self->slot.SetPositionFromVec(self->pos);
         self->slot.SetRotationZ(self->rot.z);
         self->slot.SetScaleVec3(self->scale, self->scale, self->scale);
-        if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+        if (Kart_IsFirstPersonViewer(self->work.driver)) {
             self->slot.visible = 0;
         } else {
             self->slot.visible = 1;
@@ -1217,7 +1217,7 @@ void KartFx_WaterTipTick(DrawEffect *self)
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetScaleUniform(self->scale);
     DrawEffect_TickTimers(self->work.timers);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -1256,14 +1256,14 @@ void KartFx_WaterRingTick(DrawEffect *self)
     Matrix4_Multiply(root, local, root);
     Mtx_TransposeFromMtx44(self->slot.mtx, root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
     }
 }
 
-void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
+void KartFx_DispatchGroupE_StateByte(DrawEffect *owner, KartFxState *payload,
                                     ItemEffectBus *motion, int enabled) {
     if (enabled) {
         { int i; for (i = 0; i < 2; ++i) {
@@ -1312,10 +1312,10 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         payload->flamePair = DrawEffect_SpawnDirect(EffectItem4SpawnSubFlamePair_Tick);
         if (payload->flamePair) {
             payload->flamePair->work.driver = payload->kart;
-            payload->flamePair->work.child = (unsigned char *)owner;
+            payload->flamePair->work.children[0] = owner;
         }
     }
-    if (enabled && (motion->mask & 0x100000ULL) != 0 &&
+    if (enabled && (motion->mask & ITEMFX_AMA_GUMO) != 0 &&
         2.0f <= payload->speed && !payload->hitCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRingWakeTick);
         if (effect) effect->work.driver = payload->kart;
@@ -1326,7 +1326,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         StatePair state;
         state.value[0] = payload->state[0];
         state.value[1] = payload->state[1];
-        if ((motion->mask & 0x100000ULL) != 0) {
+        if ((motion->mask & ITEMFX_AMA_GUMO) != 0) {
             state.value[0] = 4;
             state.value[1] = 4;
         }
@@ -1363,7 +1363,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         payload->starAura = DrawEffect_SpawnDirect(KartFx_GrassAheadTick);
         if (payload->starAura) {
             payload->starAura->work.driver = payload->kart;
-            payload->starAura->work.child = (unsigned char *)owner;
+            payload->starAura->work.children[0] = owner;
         }
     }
     if (enabled && payload->state[0] == 6 && payload->state[1] == 6 &&
@@ -1393,7 +1393,7 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
         payload->chargeTrail = DrawEffect_SpawnDirect(EffectVfx10_KartTrail_Tick);
         if (payload->chargeTrail) {
             payload->chargeTrail->work.driver = payload->kart;
-            payload->chargeTrail->work.child = (unsigned char *)owner;
+            payload->chargeTrail->work.children[0] = owner;
         }
     }
     if (0.5f <= payload->charge) {
@@ -1501,7 +1501,7 @@ void KartFx_SmokeTick(DrawEffect *self)
     } else {
         self->slot.alpha = 0.8f * self->work.smokeSpark.alpha;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -1695,7 +1695,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
     if (c->flags[2]) {
         if (c->driver->effectsEnabled == 0) {
             self->slot.visible = 0;
-        } else if (FinalLapCoinJump_CheckActiveForObject(c->driver)) {
+        } else if (Kart_IsFirstPersonViewer(c->driver)) {
             self->slot.visible = 0;
         } else {
             self->slot.visible = 1;
@@ -1787,7 +1787,7 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
     }
     if (self->work.flame.height) {
         self->slot.visible = 1;
-        if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+        if (Kart_IsFirstPersonViewer(self->work.driver)) {
             self->slot.visible = 0;
         } else {
             self->slot.visible = 1;
@@ -1865,7 +1865,7 @@ void KartFx_WaterRingWakeTick(DrawEffect *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -2000,7 +2000,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
     for (i = 0; i < 4; i++) {
         DrawEffect_TickTimer(&self->work.timers[i]);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -2071,7 +2071,7 @@ void KartFx_MudTick(DrawEffect *self)
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
     DrawEffect_TickTimers(self->work.timers);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -2105,7 +2105,7 @@ void KartFx_GrassAheadTick(DrawEffect *self)
         return;
     }
 
-    if (self->work.child != 0) {
+    if (self->work.children[0] != 0) {
         float speed;
         if (KartFx_StateOf(self->work.children[0])->state[0] == 6 ||
             KartFx_StateOf(self->work.children[0])->state[1] == 6) {
@@ -2133,7 +2133,7 @@ void KartFx_GrassAheadTick(DrawEffect *self)
 
     if (self->slot.alpha < 0.0f) {
         self->slot.visible = 0;
-    } else if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    } else if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -2188,7 +2188,7 @@ void KartFx_GrassBehindTick(DrawEffect *self)
         Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -2235,7 +2235,7 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -2343,7 +2343,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     }
     self->slot.alpha = self->work.trail.alpha;
     if (self->work.flags[0]) {
-        if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+        if (Kart_IsFirstPersonViewer(self->work.driver)) {
             self->slot.visible = 0;
         } else {
             self->slot.visible = 1;
@@ -2426,10 +2426,10 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
         effect->slot.SetMatrixSourceEnabled(1);
         Vec3_Copy(&effect->pos, &center);
         effect->work.ray.t = 0.0f;
-        character = CharacterIndex((KartDriver *)effect->work.driver);
+        character = CharacterIndex(effect->work.driver);
         effect->work.ray.charScale = character < 0 ? 1.0f : g_boostRayCharScales[character];
         Vec3_Copy(&effect->work.offset, &center);
-        if (CharacterIndex((KartDriver *)effect->work.driver) >= 0) effect->work.flags[0] = 1;
+        if (CharacterIndex(effect->work.driver) >= 0) effect->work.flags[0] = 1;
         else effect->work.flags[0] = 0;
         ++effect->state;
         break;
@@ -2466,7 +2466,7 @@ void KartFx_DriftBlurTick(DrawEffect *effect) {
     };
     colors = &s_rayColors[effect->work.flags[0]];
     Vec3_Lerp(&effect->slot.color, colors->entries[1], colors->entries[0], effect->work.ray.t);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     if (effect->variant == 0) effect->work.ray.t += 0.2f;
     else effect->work.ray.t += 0.2f;
     if (1.0f < effect->work.ray.t) { effect->Free(); return; }
@@ -2501,11 +2501,11 @@ void KartFx_ShieldTick(DrawEffect *e) {
     float factor;
     float scale;
     ItemEffectBus *motion=e->work.driver->itemBus;
-    if (e->variant==0 && (motion->mask & 0x40ULL)!=0) active=1;
-    if (e->variant==0 && (motion->mask & 0x400ULL)!=0) active=0;
-    if (e->variant!=0 && (motion->mask & 0x400ULL)!=0) active=1;
+    if (e->variant==0 && (motion->mask & ITEMFX_SHIELD)!=0) active=1;
+    if (e->variant==0 && (motion->mask & ITEMFX_HANSYA_SHIELD)!=0) active=0;
+    if (e->variant!=0 && (motion->mask & ITEMFX_HANSYA_SHIELD)!=0) active=1;
     ending=0;
-    if ((motion->mask & 0x8000000000000000ULL)!=0) ending=1;
+    if ((motion->mask & ITEMFX_HIT_BLOCKED)!=0) ending=1;
     switch(e->state) {
     case 0:
         if (e->variant==0) e->slot.BindResourceEx(0x2F, 0);
@@ -2668,7 +2668,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
     }
     e->slot.SetPositionFromVec(e->pos);
     DrawEffect_UpdateSlotRotScale(e);
-    if(FinalLapCoinJump_CheckActiveForObject(e->work.driver)) e->slot.active|=2;
+    if(Kart_IsFirstPersonViewer(e->work.driver)) e->slot.active|=2;
     else e->slot.active&=~2;
     /* fakematch (cast): a byte cursor walks the effect's children[1..4].
      * natural: `work->children[i]` with `work = &e->work`, which only puts
@@ -2681,7 +2681,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
     cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
-            if(FinalLapCoinJump_CheckActiveForObject(e->work.driver)) cursor->child->slot.active|=2;
+            if(Kart_IsFirstPersonViewer(e->work.driver)) cursor->child->slot.active|=2;
             else cursor->child->slot.active&=~2;
             Vec3_Copy(&cursor->child->pos,&e->pos);
             cursor->child->scale=e->scale;
@@ -2773,7 +2773,7 @@ void KartFx_SwingTick(DrawEffect *effect) {
         break;
     case DRAWEFFECT_STATE_RUN: break;
     }
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     if ((int)effect->slot.animDone == 1) {
         effect->Free();
         return;
@@ -2859,7 +2859,7 @@ void KartFx_DashLineTick(DrawEffect *effect) {
  * can mutate kart state, so later dispatches deliberately reload their flags.
  */
 
-void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     if (enabled) {
         /* Keep the double result named: this also preserves compare direction. */
         float magnitude = FAbs_FloatAsDouble(motion->slipYawRate);
@@ -2868,12 +2868,12 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
             if (payload->horn) payload->horn->work.driver = payload->kart;
         }
     }
-    if (enabled && (Flag(motion, 0x20000ULL) ||
-                    (motion->mask & 0x4000000000000000ULL) != 0) && !payload->drift) {
+    if (enabled && (Flag(motion, ITEMFX_DENGEKI_STICK) ||
+                    (motion->mask & ITEMFX_THUNDER_SHOCK) != 0) && !payload->drift) {
         payload->drift = DrawEffect_SpawnDirect(KartFx_ElecTick);
         if (payload->drift) payload->drift->work.driver = payload->kart;
     }
-    if (enabled && (motion->mask & 0x80000ULL) != 0 && payload->flashDelay == 0) {
+    if (enabled && (motion->mask & ITEMFX_FIRE) != 0 && payload->flashDelay == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_FireTick);
         if (effect) {
             effect->work.driver = payload->kart;
@@ -2883,7 +2883,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         payload->flashDelay = 10;
     }
     if (payload->flashDelay) --payload->flashDelay;
-    if ((motion->mask & 0x80000ULL) != 0) payload->landDelay = 30;
+    if ((motion->mask & ITEMFX_FIRE) != 0) payload->landDelay = 30;
     else if (payload->landDelay && enabled && payload->kart->effectsEnabled) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_SmokePieceSpawnerTick);
         if (effect) effect->work.driver = payload->kart;
@@ -2891,7 +2891,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     if (payload->landDelay) --payload->landDelay;
     if (enabled) {
         DispatchFlames flames = {0, 0};
-        if ((motion->mask & 0x20ULL) != 0) {
+        if ((motion->mask & ITEMFX_PUNCTURE) != 0) {
             switch (motion->actionMode) {
             case 0: flames.side[0] = 1; flames.side[1] = 1; break;
             case 1: flames.side[0] = 1; break;
@@ -2910,24 +2910,24 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         payload->boostPrevious[0] = flames.side[0];
         payload->boostPrevious[1] = flames.side[1];
     }
-    if (enabled && (motion->mask & 0x0200000000000000ULL) != 0 && !payload->streak) {
+    if (enabled && (motion->mask & ITEMFX_DIZZY) != 0 && !payload->streak) {
         payload->streak = DrawEffect_SpawnDirect(KartFx_StarTick);
         if (payload->streak) payload->streak->work.driver = payload->kart;
     }
-    if (enabled && (motion->mask & 0x2000ULL) != 0) {
+    if (enabled && (motion->mask & ITEMFX_KLAXON_HIT) != 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonWaveTick);
         if (effect) effect->work.driver = payload->kart;
     }
-    if ((motion->mask & 0x2000ULL) != 0 && payload->kart->effectsEnabled) {
+    if ((motion->mask & ITEMFX_KLAXON_HIT) != 0 && payload->kart->effectsEnabled) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_KlaxonNoteSpawner);
         if (effect) effect->work.driver = payload->kart;
     }
-    if ((motion->mask & 0x200ULL) != 0 && payload->kart->effectsEnabled) {
+    if ((motion->mask & ITEMFX_PIE) != 0 && payload->kart->effectsEnabled) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_CreamSpawnerTick);
         if (effect) effect->work.driver = payload->kart;
     }
-    if ((Flag(motion, 0x800ULL) || (motion->mask & 0x200000000ULL) != 0 ||
-         (motion->mask & 0x4000000000ULL) != 0) && payload->kart->effectsEnabled && !payload->spark) {
+    if ((Flag(motion, ITEMFX_ENRAKU) || (motion->mask & 0x200000000ULL) != 0 ||
+         (motion->mask & ITEMFX_BIKUURI_BALL) != 0) && payload->kart->effectsEnabled && !payload->spark) {
         payload->spark = DrawEffect_SpawnDirect(KartFx_DriftSparkTick);
         if (payload->spark) {
             payload->spark->work.driver = payload->kart;
@@ -2940,20 +2940,20 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         payload->auxDelay = 15;
     }
     if (payload->auxDelay) --payload->auxDelay;
-    if (enabled && (Flag(motion, 8ULL) || (motion->mask & 0x10ULL) != 0) && !payload->wheel) {
+    if (enabled && (Flag(motion, 8ULL) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) && !payload->wheel) {
         payload->wheel = DrawEffect_SpawnDirect(DrawEffect_Cb_KartWheel_DualSpawn);
         if (payload->wheel) payload->wheel->work.driver = payload->kart;
     }
     if (enabled) {
         signed char edge = 0;
-        if (Flag(motion, 8ULL) || (motion->mask & 0x10ULL) != 0) edge = 1;
+        if (Flag(motion, 8ULL) || (motion->mask & ITEMFX_KAKUKAKU_TIYA) != 0) edge = 1;
         if (payload->wheelPrevious == 0 && edge) {
             DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_DualBurstSpawner_2x4);
             if (effect) effect->work.driver = payload->kart;
         }
         payload->wheelPrevious = edge;
     }
-    if (enabled && (motion->mask & 0x40000ULL) != 0 &&
+    if (enabled && (motion->mask & ITEMFX_OIL) != 0 &&
         2.0f <= payload->speed && payload->wheelDelay == 0) {
         { int i; for (i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OilSplash);
@@ -2965,28 +2965,28 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
         } }
     }
     if (payload->wheelDelay) --payload->wheelDelay;
-    if ((motion->mask & 0x1000000000000000ULL) != 0 && !payload->fire) {
+    if ((motion->mask & ITEMFX_MEMAI_KIN) != 0 && !payload->fire) {
         payload->fire = DrawEffect_SpawnDirect(DrawEffect_Cb_KartFire_WithSE99);
         if (payload->fire) payload->fire->work.driver = payload->kart;
     }
-    if ((motion->mask & 0x400000ULL) != 0 && !payload->status) {
+    if ((motion->mask & ITEMFX_YUKI_GUMO) != 0 && !payload->status) {
         payload->status = DrawEffect_SpawnDirect(DrawEffect_Cb_FreezeKart);
         if (payload->status) payload->status->work.driver = payload->kart;
     }
-    if (enabled && (motion->mask & 0x40000000ULL) != 0 && !payload->matrix) {
+    if (enabled && (motion->mask & ITEMFX_ITEM_FUUIN) != 0 && !payload->matrix) {
         payload->matrix = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemSeal);
         if (payload->matrix) payload->matrix->work.driver = payload->kart;
     }
-    if ((motion->mask & 0x2000000ULL) != 0 && !payload->trail) {
+    if ((motion->mask & ITEMFX_ONCHI_HIT) != 0 && !payload->trail) {
         payload->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSound);
         if (payload->trail) payload->trail->work.driver = payload->kart;
     }
-    if ((Flag(motion, 0x800ULL) || (motion->mask & 0x200000000ULL) != 0 ||
-         (motion->mask & 0x2000000000ULL) != 0) && payload->kart->effectsEnabled == 0) {
+    if ((Flag(motion, ITEMFX_ENRAKU) || (motion->mask & 0x200000000ULL) != 0 ||
+         (motion->mask & ITEMFX_KINOKO_NO_KONA) != 0) && payload->kart->effectsEnabled == 0) {
         DrawEffect *effect = DrawEffect_SpawnDirect(DrawEffect_Cb_BurstSpawner_30Frame);
         if (effect) {
             effect->work.driver = payload->kart;
-            if (Flag(motion, 0x800ULL)) effect->variant = 0;
+            if (Flag(motion, ITEMFX_ENRAKU)) effect->variant = 0;
             else if ((motion->mask & 0x200000000ULL) != 0) effect->variant = 1;
             else effect->variant = 2;
         }
@@ -3017,7 +3017,7 @@ void KartFx_SpinTick(DrawEffect *effect) {
         effect->Free();
         return;
     }
-    effect->work.steer.yawRate = ((KartDriver *)effect->work.driver)->itemBus->slipYawRate;
+    effect->work.steer.yawRate = effect->work.driver->itemBus->slipYawRate;
     if (0.069813155f < FAbs_FloatAsDouble(effect->work.steer.yawRate)) {
         effect->slot.alpha += 0.2f;
         if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
@@ -3047,7 +3047,7 @@ void KartFx_SpinTick(DrawEffect *effect) {
     Mtx_TransposeFromMtx44(effect->slot.mtx, base);
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->slot.mtx);
     if (effect->work.flags[0] >= 0) SoundMgr_PlaySE_WithChannel(0x61, effect->pos, effect->work.flags[0]);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     DrawEffect_TickTimers(effect->work.timers);
 }
 
@@ -3074,13 +3074,13 @@ void KartFx_ElecTick(DrawEffect *effect) {
             effect->work.timers[0] = Rand_RangeInt(10, 30);
         }
         if ((int)effect->slot.animDone == 2) {
-            if (DriftFlag(kartState) == 0 && (kartState->mask & 0x4000000000000000ULL) == 0) effect->work.flags[0] = 0;
+            if (DriftFlag(kartState) == 0 && (kartState->mask & ITEMFX_THUNDER_SHOCK) == 0) effect->work.flags[0] = 0;
         }
     } else {
-        if (DriftFlag(kartState) != 0 || (kartState->mask & 0x4000000000000000ULL) != 0) effect->work.flags[0] = 1;
+        if (DriftFlag(kartState) != 0 || (kartState->mask & ITEMFX_THUNDER_SHOCK) != 0) effect->work.flags[0] = 1;
     }
     if (effect->work.flags[0]) {
-        DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+        DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     } else effect->slot.visible = 0;
     Mtx_TransposeToMtx44(base, effect->work.driver->GetKartRootMtx());
     Matrix4_Identity(transform);
@@ -3137,7 +3137,7 @@ void KartFx_ElectricTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&effect->pos, effect->work.driver->GetKartRootMtx());
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->work.offset);
     effect->scale = effect->work.scaled.base * effect->work.scaled.grow;
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->work.timers);
@@ -3183,7 +3183,7 @@ void KartFx_FireTick(DrawEffect *effect) {
     Vec3_Subtract_DestFirst(&displacement, &displacement, camera);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &displacement);
     effect->slot.SetPositionFromVec(effect->pos);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
 void KartFx_SmokePieceSpawnerTick(DrawEffect *effect) {
@@ -3259,7 +3259,7 @@ void KartFx_SmokePieceTick(DrawEffect *effect) {
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->work.timers);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
 void KartFx_TireCrashTick(DrawEffect *effect) {
@@ -3292,7 +3292,7 @@ void KartFx_TireCrashTick(DrawEffect *effect) {
     if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
 }
 
 void KartFx_StarTick(DrawEffect *effect) {
@@ -3321,7 +3321,7 @@ void KartFx_StarTick(DrawEffect *effect) {
         effect->Free();
         return;
     }
-    if ((payload->driver->itemBus->mask & 0x0200000000000000ULL) != 0)
+    if ((payload->driver->itemBus->mask & ITEMFX_DIZZY) != 0)
         payload->timers[0] = 120;
     if (payload->timers[0]) effect->slot.alpha = 1.0f;
     else {
@@ -3331,7 +3331,7 @@ void KartFx_StarTick(DrawEffect *effect) {
         if (effect->slot.alpha < 0.0f) effect->slot.alpha = 0.0f;
     }
     if (effect->slot.alpha) {
-        DrawEffect_HideDuringCoinJump(effect, payload->driver);
+        DrawEffect_HideInFirstPerson(effect, payload->driver);
     } else effect->slot.visible = 0;
     effect->scale = payload->driver->GetBoostFxSizeFactor();
     effect->rot.y = Mtx44_GetYawOfPosZ_Padded(payload->driver->GetKartRootMtx());
@@ -3415,7 +3415,7 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
     effect->scale = 4.0f * effect->work.fade.level;
     effect->slot.SetPositionFromVec(effect->pos);
     effect->slot.SetScaleUniform(effect->scale);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     DrawEffect_TickTimers(effect->work.timers);
 }
 
@@ -3456,7 +3456,7 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &effect->work.offset);
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     DrawEffect_TickTimers(effect->work.timers);
 }
 
@@ -3487,7 +3487,7 @@ void KartFx_KlaxonWaveSparkTick(DrawEffect *effect) {
     effect->scale = 3.0f * effect->work.ramp.t;
     effect->slot.SetPositionFromVec(effect->pos);
     effect->slot.SetScaleUniform(effect->scale);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     DrawEffect_TickTimers(effect->work.timers);
 }
 
@@ -3669,7 +3669,7 @@ void KartFx_CreamTick(DrawEffect *effect)
         }
         {
             ItemEffectBus *state = effect->work.driver->itemBus;
-            if (effect->work.timers[1] == 0 && (state->mask & 0x10000ULL) != 0) {
+            if (effect->work.timers[1] == 0 && (state->mask & ITEMFX_TORNADO) != 0) {
                 effect->state = 2;
                 effect->step = 0;
             }
@@ -3715,9 +3715,9 @@ void KartFx_DriftSparkTick(DrawEffect *e) {
     green = 0;
     if ((s->mask & 0x200000000ULL) != 0) green = 1;
     blue = 0;
-    if ((s->mask & 0x4000000000ULL) != 0) blue = 1;
+    if ((s->mask & ITEMFX_BIKUURI_BALL) != 0) blue = 1;
     interrupt = 0;
-    if ((s->mask & 0x10000ULL) != 0) interrupt = 1;
+    if ((s->mask & ITEMFX_TORNADO) != 0) interrupt = 1;
     if (e->finished) { ResetShadow(e); e->Free(); return; }
     switch (e->state) {
     case 0:
@@ -3809,7 +3809,7 @@ void KartFx_CurseTick(DrawEffect *effect) {
         effect->work.flags[0] = Rand_RangeIntMax(15) % 2;
         Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateX(&effect->vel, &effect->vel, -0.785398f);
-        if ((((KartDriver *)effect->work.driver)->itemBus->mask & 2) != 0) {
+        if ((effect->work.driver->itemBus->mask & 2) != 0) {
             Vec2_RotateY(&effect->vel, &effect->vel,
                 0.017453289f * Rand_RangeFloat(-90.0f, 90.0f));
             effect->work.flags[0] = 0;
@@ -3863,14 +3863,14 @@ void KartFx_CurseTick(DrawEffect *effect) {
     Mtx44_GetTranslation_RowMajor(&currentRoot, effect->work.driver->GetKartRootMtx());
     Vec3_Add_DestFirst(&effect->pos, &currentRoot, &effect->work.offset);
     effect->scale = 1.5f * (effect->work.scaled.base * effect->work.scaled.grow);
-    DrawEffect_HideDuringCoinJump(effect, effect->work.driver);
+    DrawEffect_HideInFirstPerson(effect, effect->work.driver);
     effect->slot.SetPositionFromVec(effect->pos);
     DrawEffect_UpdateSlotRotScale(effect);
     DrawEffect_TickTimers(effect->work.timers);
 }
 
 /* DrawEffect_Cb_KartWheel_DualSpawn (0x800B7C9C): parent of two wheel
- * children (DrawEffect_KartWheel_TripleChildSpawn), one per rear wheel.
+ * children (DrawEffect_Kakukaku_SpawnChildren), one per rear wheel.
  * It fades in while the driver has status flag 8 or 0x10 set, spins at a
  * random rate and drives both children each frame. */
 
@@ -3883,8 +3883,8 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        d->children[0] = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
-        d->children[1] = DrawEffect_SpawnDirect(DrawEffect_KartWheel_TripleChildSpawn);
+        d->children[0] = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
+        d->children[1] = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
         self->slot.alpha = 0.0f;
         d->wheelPair.angle = 0.0f;
         d->wheelPair.speed = 0.0f;
@@ -3912,7 +3912,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
         if (ItemEffectBus_HasFlag(st, 8ULL)) {
             active = 1;
         }
-        if (st->mask & 0x10ULL) {
+        if (st->mask & ITEMFX_KAKUKAKU_TIYA) {
             active = 1;
         }
         if (active != 0) {
@@ -3932,7 +3932,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
         d->timers[0] = Rand_RangeInt(30, 60);
     }
     d->wheelPair.angle = BuildOrientationFromYaw(d->wheelPair.angle + d->wheelPair.speed);
-    if (FinalLapCoinJump_CheckActiveForObject(d->driver)) {
+    if (Kart_IsFirstPersonViewer(d->driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4052,7 +4052,7 @@ void DrawEffect_Cb_KartItem_Bind6E_3Phase(DrawEffect *self)
     self->slot.alpha = self->work.piece.alpha;
     self->slot.SetPositionFromVec(self->pos);
     DrawEffect_UpdateSlotRotScale(self);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4127,8 +4127,8 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.children[0] = DrawEffect_SpawnDirect(Effect_GuruSwirl_Init);
-        if (self->work.child != 0) {
-            Effect_GuruSwirl_Init((DrawEffect *)self->work.child);
+        if (self->work.children[0] != 0) {
+            Effect_GuruSwirl_Init(self->work.children[0]);
         }
         self->work.flags[0] = -1;
         self->state++;
@@ -4141,24 +4141,24 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
             SoundMgr_StopSE_OrSpecial(0x99, self->work.flags[0]);
             self->work.flags[0] = -1;
         }
-        if (self->work.child != 0) {
+        if (self->work.children[0] != 0) {
             self->work.children[0]->finished = 1;
         }
-        self->work.child = 0;
+        self->work.children[0] = 0;
         self->Free();
         return;
     }
 
     on = 0;
-    if (self->work.driver->itemBus->mask & 0x1000000000000000ULL) {
+    if (self->work.driver->itemBus->mask & ITEMFX_MEMAI_KIN) {
         on = 1;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
     }
-    if (self->work.child != 0) {
+    if (self->work.children[0] != 0) {
         Vec pos;
         Vec d;
         float size;
@@ -4261,7 +4261,7 @@ void DrawEffect_Cb_FreezeKart(DrawEffect *self)
             Vec3_Set(&self->slot.color, k, k, k);
         }
     }
-    if (self->work.driver->itemBus->mask & 0x400000ULL) {
+    if (self->work.driver->itemBus->mask & ITEMFX_YUKI_GUMO) {
         self->slot.alpha += 0.05f;
         if (1.0f < self->slot.alpha) {
             self->slot.alpha = 1.0f;
@@ -4281,7 +4281,7 @@ void DrawEffect_Cb_FreezeKart(DrawEffect *self)
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     self->scale = 1.0f;
     DrawEffect_TickTimers(self->work.timers);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4308,7 +4308,7 @@ void DrawEffect_Cb_ItemSeal(DrawEffect *self)
         self->Free();
         return;
     }
-    if (self->work.driver->itemBus->mask & 0x40000000ULL) {
+    if (self->work.driver->itemBus->mask & ITEMFX_ITEM_FUUIN) {
         self->slot.alpha += 0.1f;
         if (1.0f < self->slot.alpha) {
             self->slot.alpha = 1.0f;
@@ -4329,7 +4329,7 @@ void DrawEffect_Cb_ItemSeal(DrawEffect *self)
         Mtx_TransposeFromMtx44(self->slot.mtx, root);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4361,7 +4361,7 @@ void DrawEffect_Cb_OnchiSound(DrawEffect *self)
         return;
     }
 
-    if (self->work.driver->itemBus->mask & 0x02000000ULL) {
+    if (self->work.driver->itemBus->mask & ITEMFX_ONCHI_HIT) {
         self->slot.alpha += 0.05f;
         if (1.0f < self->slot.alpha) {
             self->slot.alpha = 1.0f;
@@ -4379,7 +4379,7 @@ void DrawEffect_Cb_OnchiSound(DrawEffect *self)
     Vec3_Scale(10.0f * (1.0f / Vec3_Magnitude(&d)), &d, &d);
     Vec3_Add_DestFirst(&self->pos, &self->pos, &d);
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4418,7 +4418,7 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
             n = 1;
         }
         for (i = 0; i < n; i++) {
-            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (e == 0) {
                 continue;
             }
@@ -4453,7 +4453,7 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
 }
 
 /* KartFx_DispatchByStateBits (0x800B6700): spawns the per-kart state
- * effects (damage, star, burst, coin jump, the two shields) for the state
+ * effects (damage, star, burst, kyuusyuu, the two shields) for the state
  * bits set in the kart's 64-bit flag word. */
 
 void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active)
@@ -4468,7 +4468,7 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
             }
         }
     }
-    if (active && (bus->mask & 0x20000000ULL) && fx->mutekiCooldown == 0) {
+    if (active && (bus->mask & ITEMFX_INVINCIBLE) && fx->mutekiCooldown == 0) {
         int i;
         for (i = 0; i < 2; i++) {
             if (i != 0) {
@@ -4485,31 +4485,31 @@ void KartFx_DispatchByStateBits(DrawEffect *owner, KartFxState *fx, ItemEffectBu
     if (fx->mutekiCooldown != 0) {
         fx->mutekiCooldown--;
     }
-    if (active && (bus->mask & 0x100ULL)) {
+    if (active && (bus->mask & ITEMFX_REFRESH)) {
         e = DrawEffect_SpawnDirect(DrawEffect_Cb_RefreshSpawner);
         if (e != 0) {
             e->work.driver = fx->kart;
         }
     }
-    if ((bus->mask & 0x400000000000ULL) && fx->coinJump == 0) {
-        fx->coinJump = DrawEffect_SpawnDirect(FinalLapCoinJump_Tick);
-        if (fx->coinJump != 0) {
-            fx->coinJump->work.driver = fx->kart;
+    if ((bus->mask & ITEMFX_MAGNET) && fx->kyuusyuu == 0) {
+        fx->kyuusyuu = DrawEffect_SpawnDirect(KartFx_KyuusyuuTick);
+        if (fx->kyuusyuu != 0) {
+            fx->kyuusyuu->work.driver = fx->kart;
         }
     }
-    if ((bus->mask & 0x40ULL) && fx->shield == 0) {
+    if ((bus->mask & ITEMFX_SHIELD) && fx->shield == 0) {
         fx->shield = DrawEffect_SpawnDirect(KartFx_ShieldTick);
         if (fx->shield != 0) {
             fx->shield->work.driver = fx->kart;
-            fx->shield->work.child = (unsigned char *)owner;
+            fx->shield->work.children[0] = owner;
         }
     }
-    if ((bus->mask & 0x400ULL) && fx->reflectShield == 0) {
+    if ((bus->mask & ITEMFX_HANSYA_SHIELD) && fx->reflectShield == 0) {
         fx->reflectShield = DrawEffect_SpawnDirect(KartFx_ShieldTick);
         if (fx->reflectShield != 0) {
             fx->reflectShield->variant = 1;
             fx->reflectShield->work.driver = fx->kart;
-            fx->reflectShield->work.child = (unsigned char *)owner;
+            fx->reflectShield->work.children[0] = owner;
         }
     }
 }
@@ -4602,7 +4602,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
         s = (1.0f - t) / 0.2f;
     }
     self->scale = 0.8f * (self->work.flash.size * s);
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4676,7 +4676,7 @@ void DrawEffect_Cb_MutekiStar_VfxA(DrawEffect *self)
         s = 0.8f * ((1.0f - t) / 0.2f);
     }
     self->scale = 0.8f * (0.8f * (self->work.starTrail.size * s));
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4738,7 +4738,7 @@ void DrawEffect_Cb_Refresh(DrawEffect *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4794,7 +4794,7 @@ void DrawEffect_Cb_RefreshBand(DrawEffect *self)
         break;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
@@ -4830,16 +4830,17 @@ void DrawEffect_Cb_RefreshBand(DrawEffect *self)
     }
 }
 
-/* FinalLapCoinJump_Tick (0x800B5694): drives the coin-jump particle grid
- * on the kart's joint 13 while the kart's 0x400000000000 state bit is set,
- * fading it in/out with a looping SE 0x9F. */
+/* KartFx_KyuusyuuTick (0x800B5694): drives the kyuusyuu (absorb) rings
+ * (ef_9syu_ring/_uzu/_wind.dat, KyuusyuuFx_*) on the kart's joint 13 while
+ * the kart has the magnet (ITEMFX_MAGNET), fading them in and out with a
+ * looping SE 0x9F. */
 
-void FinalLapCoinJump_Tick(DrawEffect *self)
+void KartFx_KyuusyuuTick(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->work.children[0] = DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
-        if (self->work.child != 0) {
+        self->work.children[0] = DrawEffect_SpawnDirect(KyuusyuuFx_Init);
+        if (self->work.children[0] != 0) {
             self->work.children[0]->variant = 1;
         }
         self->slot.alpha = 0.0f;
@@ -4850,10 +4851,10 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
     }
 
     if (self->finished) {
-        if (self->work.child != 0) {
+        if (self->work.children[0] != 0) {
             self->work.children[0]->finished = 1;
         }
-        self->work.child = 0;
+        self->work.children[0] = 0;
         if (self->work.flags[0] >= 0) {
             SoundMgr_StopSE_OrSpecial(0x9F, self->work.flags[0]);
             self->work.flags[0] = -1;
@@ -4862,7 +4863,7 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
         return;
     }
 
-    if (self->work.driver->itemBus->mask & 0x400000000000ULL) {
+    if (self->work.driver->itemBus->mask & ITEMFX_MAGNET) {
         self->slot.alpha += 0.05f;
         if (1.0f < self->slot.alpha) {
             self->slot.alpha = 1.0f;
@@ -4888,15 +4889,15 @@ void FinalLapCoinJump_Tick(DrawEffect *self)
 
     KartDriver_GetJoint13_WorldPos(&self->pos, self->work.driver);
     self->scale = 0.6f * self->work.driver->GetConst1p5();
-    if (FinalLapCoinJump_CheckActiveForObject(self->work.driver)) {
+    if (Kart_IsFirstPersonViewer(self->work.driver)) {
         self->slot.visible = 0;
     } else {
         self->slot.visible = 1;
     }
     if (self->slot.visible) {
-        CoinJumpFx_UpdateParticleGrid(self->work.children[0], self->pos, self->scale, self->slot.alpha);
+        KyuusyuuFx_Update(self->work.children[0], self->pos, self->scale, self->slot.alpha);
     } else {
-        CoinJumpFx_UpdateParticleGrid(self->work.children[0], self->pos, self->scale, 0.0f);
+        KyuusyuuFx_Update(self->work.children[0], self->pos, self->scale, 0.0f);
     }
 }
 
@@ -4921,7 +4922,7 @@ void DrawEffect::ReleaseCallbackResources()
     KartFx_Release(&fx->status, 1);
     KartFx_Release(&fx->matrix, 1);
     KartFx_Release(&fx->trail, 1);
-    KartFx_Release(&fx->coinJump, 1);
+    KartFx_Release(&fx->kyuusyuu, 1);
     KartFx_Release(&fx->effect88, 1);
     KartFx_Release(&fx->shield, 1);
     KartFx_Release(&fx->reflectShield, 1);
@@ -4935,7 +4936,7 @@ void DrawEffect::ReleaseCallbackResources()
 DrawEffect *DrawEffect::SetTarget(int value)
 {
     if (this != 0) {
-        this->work.target = (unsigned char *)value;
+        this->work.target = (void *)value;
     }
     return this;
 }

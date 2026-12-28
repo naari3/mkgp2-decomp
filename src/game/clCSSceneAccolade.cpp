@@ -253,7 +253,7 @@ inline ObjTrio::ObjTrio() {
         const float &scale = sPumpTrioScale[i];
         const GtVec &pos = sPumpTrioPos[i];
         const GtVec &rot = sPumpTrioRot[i];
-        objs[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
+        objs[i] = new clCSModel(ItemRes_LookupByKey_Thunk(0x32), 1);
         objs[i]->SetScreenScale(0.0f, 1.0f);
         objs[i]->SetScreenPos(114.0f, 358.0f);
         GtSetPos(objs[i], pos, 0.02f);
@@ -267,8 +267,8 @@ inline ObjTrio::ObjTrio() {
 inline ObjPair::ObjPair() {
     int i;
     layer = 1;
-    objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
-    objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
+    objs[0] = new clCSModel("it_w_09_pump.dat", 1);
+    objs[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         objs[i]->SetScreenScale(0.0f, 1.0f);
@@ -377,7 +377,7 @@ TripleHolder::TripleHolder(int layer, float x, float y, float s) {
         const float &scale = sPumpTrioScale[i];
         const GtVec &pos = sPumpTrioPos[i];
         const GtVec &rot = sPumpTrioRot[i];
-        parts[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
+        parts[i] = new clCSModel(ItemRes_LookupByKey_Thunk(0x32), 1);
         parts[i]->SetScreenScale(0.0f, 1.0f);
         parts[i]->SetScreenPos(x, y);
         parts[i]->SetPos(pos.x * s, pos.y * s, pos.z * s);
@@ -412,8 +412,8 @@ void TripleHolder::SetAlpha(float a) {
 PairHolder::PairHolder(int layer, float x, float y, float s) {
     int i;
     this->layer = layer;
-    parts[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
-    parts[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
+    parts[0] = new clCSModel("it_w_09_pump.dat", 1);
+    parts[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         parts[i]->SetScreenScale(0.0f, 1.0f);
@@ -570,7 +570,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             pumpPair = new ObjPair;
             pumpPair->SetAlpha(0.0f);
         } else {
-            itemModel = new clCSModel((void *)ItemRes_LookupByKey_Thunk(item), 1);
+            itemModel = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
             itemModel->SetScreenScale(0.0f, 1.0f);
             itemModel->SetScreenPos(114.0f, 358.0f);
             itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);

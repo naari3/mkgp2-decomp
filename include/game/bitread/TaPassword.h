@@ -4,11 +4,9 @@
 /* game/bitread/TaPassword.cpp: the time-attack password, built from a
  * finished run and decoded back into its fields.
  *
- * Declared the way the callers see them: TaPassword_Build takes the
- * player's data, whose first member is the name the definition reads, and
- * its four flags as int; the texts are char strings; the name buffer is
- * unsigned short. The definitions take a name pointer, byte flags, void *
- * texts and a short buffer, so TaPassword.cpp does not include this header. */
+ * Declared the way the callers pass them: TaPassword_Build's coins and its
+ * four title and backup flags are int here, where the definition takes an
+ * unsigned int and bytes, so TaPassword.cpp does not include this header. */
 
 extern "C" {
 

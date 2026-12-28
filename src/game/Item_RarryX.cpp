@@ -29,7 +29,7 @@
 struct SpriteSlot;
 
 static inline void Item_RarryX_Smoke(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     DrawEffect *e;
 
     switch (self->step) {
@@ -56,7 +56,7 @@ static inline void Item_RarryX_Smoke(ItemObject *self) {
  * frames apart, between the kart's joints 10 and 11; it stays 900 frames as a
  * hit area (compare DrawEffect_Cb_RalySmokeVariant_Tick, the driver's Rally-X smoke). */
 void Item_Tick_RarryXSmoke(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     int hit;
 
     switch (self->state) {
@@ -168,7 +168,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self) {
 
 void Item_Tick_RarryX(ItemObject *self) {
     int i;
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     Vec j10;
     Vec j11;
     ItemObject *o;
@@ -186,7 +186,7 @@ void Item_Tick_RarryX(ItemObject *self) {
         case ITEM_STEP_SETUP: {
             Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
         }
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -239,6 +239,6 @@ void Item_Tick_RarryX(ItemObject *self) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+        ItemObject_TickTimer(&w->timers[i]);
     }
 }

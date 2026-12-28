@@ -163,11 +163,11 @@ finish:
                 LABEL(this, 0, "　　　　　　to start", 76.0f);
             }
         } else {
-            TEXTURE(this, 0, (const char *)GetLangText(LANG_CHALLENGE_YES, -1), -45.0f);
+            TEXTURE(this, 0, GetLangText(LANG_CHALLENGE_YES, -1), -45.0f);
         }
     }
     DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    TEXTURE(this, 1, (const char *)GetLangText(LANG_CHALLENGE_NO, -1), -57.0f);
+    TEXTURE(this, 1, GetLangText(LANG_CHALLENGE_NO, -1), -57.0f);
 }
 };
 
@@ -262,7 +262,7 @@ static inline void DrawNextRaceInfo(clCSSceneNextRace *s, float alpha) {
         if (special) {
             Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
         }
-        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, (const char *)GetLangText(LANG_WINNERS_PRIZE, -1));
+        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, GetLangText(LANG_WINNERS_PRIZE, -1));
         if (color) {
             Draw2D_TextF0RGBA(0, 332.0f, 141.0f, color->r, color->g, color->b, color->a * alpha,
                               Item_GetLocalizedName(s->item));

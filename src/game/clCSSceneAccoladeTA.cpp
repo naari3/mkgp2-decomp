@@ -60,6 +60,7 @@ static const float kValueX[2] = { 384.0f, 432.0f };
 
 TaRun g_taRaceRecord; /* the time attack run just finished */
 
+#include "game/RaceSelection.h"
 static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
 /* The digit loop is an inline in the original: only then is the strength-
  * reduced offset counter initialised with `mr` from `i` (regalloc_patterns 94).
@@ -82,12 +83,6 @@ static inline void StripNameSpaces(unsigned short *buf) {
     }
 }
 
-static inline int TA_rev() { return g_reverseRoundFlag; }
-static inline int TA_lng() { return g_longRoundFlag; }
-static inline int TA_cup() { return g_cupId; }
-static inline int TA_cc() { return g_ccClass; }
-static inline int TA_kart() { return g_kartVariant; }
-static inline int TA_chara() { return g_characterId; }
 
 /* The run just finished goes on the card. */
 static inline void StoreTaRun(PlayerData &card, const TaRun &run) {
@@ -124,22 +119,22 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
     if (rank >= 0) {
         if (rank < 10) {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse, alpha,
-                              (const char *)GetLangText(LANG_RANKING, -1));
+                              GetLangText(LANG_RANKING, -1));
             Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, pulse, pulse, alpha,
-                              (const char *)GetLangText(LANG_RANK_OF_50, -1), rank + 1);
+                              GetLangText(LANG_RANK_OF_50, -1), rank + 1);
         } else {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha,
-                              (const char *)GetLangText(LANG_RANKING, -1));
-            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha, (const char *)GetLangText(LANG_RANK_OF_50, -1),
+                              GetLangText(LANG_RANKING, -1));
+            Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_RANK_OF_50, -1),
                               rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
         Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, pulse, pulse, alpha,
-                          (const char *)(GetLangText(LANG_OWN_RECORD, -1)));
+                          GetLangText(LANG_OWN_RECORD, -1));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
-        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, (const char *)(GetLangText(LANG_OWN_RECORD, -1)));
+        Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, GetLangText(LANG_OWN_RECORD, -1));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != CCCLASS_50) {
@@ -147,19 +142,19 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         if (rank == 0) {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
-                                  (const char *)(GetLangText(LANG_CABINET_RECORD, -1)));
+                                  GetLangText(LANG_CABINET_RECORD, -1));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse, pulse, alpha,
-                                  (const char *)(GetLangText(LANG_CABINET_RECORD, -1)));
+                                  GetLangText(LANG_CABINET_RECORD, -1));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha, TaRecord_GetTime_Current(0));
         } else {
             if (isEnglishVersion() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
-                                  (const char *)(GetLangText(LANG_CABINET_RECORD, -1)));
+                                  GetLangText(LANG_CABINET_RECORD, -1));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
-                                  (const char *)(GetLangText(LANG_CABINET_RECORD, -1)));
+                                  GetLangText(LANG_CABINET_RECORD, -1));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha, TaRecord_GetTime_Current(0));
         }
@@ -481,14 +476,12 @@ void clCSSceneAccoladeTA::Update() {
     case STATE_COIN_IN:
         if (coin == 0) {
             TaPassword_Clear();
-            /* inline getters: these six are coloured before the loop temps
-             * (regalloc_patterns 89) */
-            int rev = TA_rev();
-            int lng = TA_lng();
-            int cup = TA_cup();
-            int cc = TA_cc();
-            int kart = TA_kart();
-            int chara = TA_chara();
+            int rev = GetReverseRound();
+            int lng = GetLongRound();
+            int cup = GetCupId();
+            int cc = GetCcClass();
+            int kart = GetKartVariant();
+            int chara = GetChara();
             TaPassword_Build(g_playerData.name, chara, kart, cc, cup, lng, rev,
                              GetCoinMilage(&g_playerData) + GetEarnedCoins(), g_playerData.title,
                              g_playerData.titleParam, g_playerData.titleName, 1, g_totalRaceTime);

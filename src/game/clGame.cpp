@@ -4371,7 +4371,7 @@ signed char g_isPcbHost; /* 806D12C5 */
 int g_raceRewardItem; /* 806D12C8: the item of this race's card reward (ItemShowcase), -1 or 0 for none */
 enum CcClass g_ccClass; /* 806D12CC */
 int g_consecutiveWinsTier; /* 806D12D0 */
-unsigned char g_finalLapCoinJumpEnabled; /* 806D12D4 */
+unsigned char g_firstPersonView; /* 806D12D4 */
 unsigned char g_nonFirstFinishFlag; /* 806D12D5 */
 int g_rankSlotCount; /* 806D12D8 */
 }
@@ -4601,7 +4601,7 @@ void RaceFlow_ResetState_FullColdInit(void)
 
     g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;
-    g_finalLapCoinJumpEnabled = 0;
+    g_firstPersonView = 0;
     g_allCupsComplete[0] = 0;
     g_allCupsComplete[1] = 0;
     g_allCupsComplete[2] = 0;
@@ -6309,7 +6309,7 @@ float *GetFinishLineSegment(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].finishLine;
 }
 
-void *CourseVariantTableLookup(void)
+char *CourseVariantTableLookup(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6325,7 +6325,7 @@ void *CourseVariantTableLookup(void)
 
 /* The course's item box placement table, passed to
  * clItemBoxManager_GetOrCreate. */
-void *GetCourseItemBoxes(void)
+struct SpawnRow *GetCourseItemBoxes(void)
 {
     if (g_cupId < 0) {
         return 0;

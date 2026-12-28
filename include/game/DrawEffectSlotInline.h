@@ -9,7 +9,7 @@
 struct KartDriver;
 
 extern "C" {
-unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
+unsigned char Kart_IsFirstPersonViewer(struct KartDriver *kart);
 }
 
 /* Copy the effect's roll and uniform scale into its slot. */
@@ -19,11 +19,11 @@ static inline void DrawEffect_UpdateSlotRotScale(DrawEffect *e)
     e->slot.SetScaleUniform(e->scale);
 }
 
-/* Hide the slot while `kart` is in its final-lap coin jump, show it
- * otherwise. */
-static inline void DrawEffect_HideDuringCoinJump(DrawEffect *e, struct KartDriver *kart)
+/* Hide the slot while the race is seen from `kart`'s driver seat (the
+ * first-person view), show it otherwise. */
+static inline void DrawEffect_HideInFirstPerson(DrawEffect *e, struct KartDriver *kart)
 {
-    if (FinalLapCoinJump_CheckActiveForObject(kart)) e->slot.visible = 0;
+    if (Kart_IsFirstPersonViewer(kart)) e->slot.visible = 0;
     else e->slot.visible = 1;
 }
 

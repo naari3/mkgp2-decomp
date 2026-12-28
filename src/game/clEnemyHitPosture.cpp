@@ -624,7 +624,7 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
     tbl = EnemyItemTable::Get();
     if (tbl->HasPushBack(this->item) && other) {
         Vec v;
-        Vec3_Copy(&v, (Vec *)&other->velocity);
+        Vec3_Copy(&v, &other->velocity);
         Vec tmp = v;
         Vec3_Normalize_SafeXZY(&v, &tmp);
         Vec3_Scale(6.0f, &v, &v);

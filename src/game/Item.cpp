@@ -51,9 +51,9 @@ static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver
         driver->GetKartRootMtx());
     return Vec3_HorizontalYawTo(origin, &targetPosition);
 }
-static inline void *ItemHoming_FindTarget(Vec scanOrigin, void *owner, float currentYaw)
+static inline KartDriver *ItemHoming_FindTarget(Vec scanOrigin, KartDriver *owner, float currentYaw)
 {
-    void *bestDriver;
+    KartDriver *bestDriver;
     int index;
     struct KartDriver *driver;
     float bestAngle;
@@ -101,7 +101,7 @@ static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, f
             return BuildOrientationFromYaw(targetYaw - currentYaw);
         }
     } else if (scanEnabled != 0) {
-        item->common.homing = (KartDriver *)ItemHoming_FindTarget(*origin, item->common.driver, currentYaw);
+        item->common.homing = ItemHoming_FindTarget(*origin, item->common.driver, currentYaw);
     }
     if (item->common.homing != 0) {
         int index;
@@ -377,7 +377,7 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
 {
     Vec kartPosition;
     int allowed;
-    int finalLap;
+    int firstPerson;
     if (item == 0) {
         return;
     }
@@ -409,26 +409,26 @@ void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition, un
         *state = 0;
     }
     if (item->common.target == 0) {
-        finalLap = 0;
+        firstPerson = 0;
     } else {
         if (item->common.target == 0) {
-            finalLap = 0;
+            firstPerson = 0;
         } else if (item->common.target->effectsEnabled != 0) {
-            finalLap = 1;
+            firstPerson = 1;
         } else {
-            finalLap = 0;
+            firstPerson = 0;
         }
-        if (finalLap != 0) {
-            if (g_finalLapCoinJumpEnabled != 0) {
-                finalLap = 1;
+        if (firstPerson != 0) {
+            if (g_firstPersonView != 0) {
+                firstPerson = 1;
             } else {
-                finalLap = 0;
+                firstPerson = 0;
             }
         } else {
-            finalLap = 0;
+            firstPerson = 0;
         }
     }
-    if ((unsigned char)finalLap != 0) {
+    if ((unsigned char)firstPerson != 0) {
         *state = 0;
     }
 }
@@ -1073,7 +1073,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
     unsigned char result;
-    if ((effects->mask & 0x0080000000000000ULL) == 0) {
+    if ((effects->mask & ITEMFX_UNHITTABLE) == 0) {
         result = 0;
     } else {
         result = 1;
@@ -1086,16 +1086,16 @@ static inline int HitDriver_Classify(const KartDriver *kart)
     if (HitEffect_HasProtected(effects)) {
         return 2;
     }
-    if ((effects->mask & 0x0100000000000000ULL) != 0) {
+    if ((effects->mask & ITEMFX_ITEM_HIT) != 0) {
         return 2;
     }
-    if ((effects->mask & 0x40ULL) != 0) {
+    if ((effects->mask & ITEMFX_SHIELD) != 0) {
         return 2;
     }
-    if ((effects->mask & 0x400ULL) != 0) {
+    if ((effects->mask & ITEMFX_HANSYA_SHIELD) != 0) {
         return 3;
     }
-    if ((effects->mask & 0x80ULL) != 0) {
+    if ((effects->mask & ITEMFX_REIKONKA) != 0) {
         return 5;
     }
     return 1;
@@ -1115,14 +1115,14 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             if (excluded != 0 && excluded == driver) {
                 continue;
             }
-            classification = HitDriver_Classify((const KartDriver *)driver);
+            classification = HitDriver_Classify(driver);
             switch (classification) {
             case 1:
                 ItemHit_Dispatch(item, 0, &item->position, driver);
                 break;
             case 2:
                 if (driver->itemBus != 0) {
-                    driver->itemBus->OrMask(0x8000000000000000ULL);
+                    driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                 }
                 break;
             case 3:
@@ -1159,14 +1159,14 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             Vec position = s_hitPropagateOffset;
             Mtx44_TransformVec3(&position, matrix.m, position);
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
-                classification = HitDriver_Classify((const KartDriver *)driver);
+                classification = HitDriver_Classify(driver);
                 switch (classification) {
                 case 1:
                     ItemHit_Dispatch(item, 0, &position, driver);
                     break;
                 case 2:
                     if (driver->itemBus != 0) {
-                        driver->itemBus->OrMask(0x8000000000000000ULL);
+                        driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                     }
                     break;
                 case 3:
@@ -1180,7 +1180,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
 }
 
 /* ==== ItemObject_TargetFirstHomingMatch (0x800db2b0) ==== */
-static inline ItemObject *find_homing(ItemObject *self, void *target) {
+static inline ItemObject *find_homing(ItemObject *self, KartDriver *target) {
     int i;
     for (i = 0; i < 0x100; i++) {
         ItemObject *item = &g_itemObjectManager.slots[i];
@@ -1197,7 +1197,7 @@ static inline ItemObject *find_homing(ItemObject *self, void *target) {
     }
     return 0;
 }
-void ItemObject_TargetFirstHomingMatch(ItemObject *self, void *target) {
+void ItemObject_TargetFirstHomingMatch(ItemObject *self, KartDriver *target) {
     ItemObject *item = find_homing(self, target);
     if (item != 0) {
         item->common.launch = 1;
@@ -1241,7 +1241,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
         Vec origin = self->position;
         Item_SetVelocityAlongGround(self, &origin, yaw);
         for (i = 0; i < 6; ++i) {
-            effect = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            effect = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
             if (effect != 0) {
                 Vec3_Copy(&effect->pos, &self->position);
                 Vec3_Set(&effect->vel, 0.0f, 0.0f, 1.0f);
@@ -1254,7 +1254,7 @@ void Item_SpawnGroundExplosionAndFX(ItemObject* self)
                 Vec3_Set(&effect->work.offset, 1.0f, 1.0f, 1.0f);
             }
         }
-        effect = DrawEffect_SpawnDirect(Effect_KartJoint12_3Stage_Update);
+        effect = DrawEffect_SpawnDirect(Effect_BazookaBlast_Update);
         if (effect != 0) {
             Mtx_TransposeToMtx44(inverseMatrix, self->common.driver->GetKartRootMtx());
             Mtx44_Inverse_GaussJordan(inverseMatrix, inverseMatrix);
@@ -1429,7 +1429,6 @@ struct Accessory;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
-struct KartHelper;
 struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;
@@ -1506,7 +1505,7 @@ void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDr
         } else {
             item->sprite.SetScale(1.3000001f);
         }
-        ((ItemWorkCommon *)item->work)->u14.f = frame;
+        item->common.u14.f = frame;
     }
     item->sprite.animated = 1;
     item->sprite.TickAnim();
@@ -1546,7 +1545,7 @@ float yaw, float cone, float radius)
     Vec p;
     int i;
     for (i = 0; i < 0x80; i++) {
-        RaceContextSlot *slot = (RaceContextSlot *)GetRaceContextPtr()->GetIfAlive(i);
+        RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && ((unsigned int)slot->type <= 3 || slot->type == 6)) {
             struct KartDriver *driver = slot->ownerKart;
             float angle;
@@ -1570,8 +1569,8 @@ float yaw, float cone, float radius)
     return best;
 }
 
-/* ==== FinalLapCoinJump_CheckActiveForObject (0x800dc638) ==== */
-unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
+/* ==== Kart_IsFirstPersonViewer (0x800dc638) ==== */
+unsigned char Kart_IsFirstPersonViewer(KartDriver *object)
 {
     int active;
     if (object == 0) {
@@ -1585,7 +1584,7 @@ unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
         active = 0;
     }
     if (active) {
-        return g_finalLapCoinJumpEnabled != 0;
+        return g_firstPersonView != 0;
     }
     return 0;
 }
@@ -1715,7 +1714,7 @@ static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
     return GetRaceContextPtr()->GetIfAlive(slot)->targetKart;
 }
 
-static inline int Kart_HasCoinJumpSlot(KartDriver *kart)
+static inline int Kart_EffectsEnabled(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
@@ -1726,13 +1725,13 @@ static inline int Kart_HasCoinJumpSlot(KartDriver *kart)
     return 0;
 }
 
-static inline unsigned char Kart_IsFinalLapCoinJump(KartDriver *kart)
+static inline unsigned char Kart_InFirstPersonView(KartDriver *kart)
 {
     if (kart == 0) {
         return 0;
     }
-    if (Kart_HasCoinJumpSlot(kart)) {
-        if (g_finalLapCoinJumpEnabled) {
+    if (Kart_EffectsEnabled(kart)) {
+        if (g_firstPersonView) {
             return 1;
         }
         return 0;
@@ -1879,7 +1878,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Vec3_Scale(scale * (1.0f / m), &d2, &d2);
         Vec3_Add_DestFirst(&out, &kp2, &d2);
     }
-    if (Kart_IsFinalLapCoinJump(target)) {
+    if (Kart_InFirstPersonView(target)) {
         return;
     }
     if (kind != 0) {
@@ -1912,21 +1911,21 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
 int KartDriver::QueryEffectStateFromIse()
 {
     ItemEffectBus *ise = this->itemBus;
-    unsigned char hit = ItemEffectBus_HasFlag(ise, 0x0080000000000000ULL);
+    unsigned char hit = ItemEffectBus_HasFlag(ise, ITEMFX_UNHITTABLE);
 
     if (hit) {
         return 2;
     }
-    if (ise->mask & 0x0100000000000000ULL) {
+    if (ise->mask & ITEMFX_ITEM_HIT) {
         return 2;
     }
-    if (ise->mask & 0x40ULL) {
+    if (ise->mask & ITEMFX_SHIELD) {
         return 2;
     }
-    if (ise->mask & 0x400ULL) {
+    if (ise->mask & ITEMFX_HANSYA_SHIELD) {
         return 3;
     }
-    if (ise->mask & 0x80ULL) {
+    if (ise->mask & ITEMFX_REIKONKA) {
         return 5;
     }
     return 1;
@@ -1958,12 +1957,12 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     bus = target->itemBus;
     switch (mode) {
     case 2:
-        if (bus->mask & 0x40) {
+        if (bus->mask & ITEMFX_SHIELD) {
             SoundMgr_PlaySE_Positional(0xD4, item->position, 0);
         }
     case 3:
         if (bus != 0) {
-            bus->OrMask(0x8000000000000000ULL);
+            bus->OrMask(ITEMFX_HIT_BLOCKED);
         }
         break;
     case 1: {
@@ -2061,19 +2060,19 @@ static inline int ItemCollision_Classify(KartDriver *kart)
 {
     ItemEffectBus *st = kart->itemBus;
 
-    if (ItemCollision_HasFlag(st, 0x0080000000000000ULL)) {
+    if (ItemCollision_HasFlag(st, ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & 0x0100000000000000ULL) {
+    if (st->mask & ITEMFX_ITEM_HIT) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & 0x40) {
+    if (st->mask & ITEMFX_SHIELD) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & 0x400) {
+    if (st->mask & ITEMFX_HANSYA_SHIELD) {
         return ITEMCOLL_DEFLECTED;
     }
-    if (st->mask & 0x80) {
+    if (st->mask & ITEMFX_REIKONKA) {
         return ITEMCOLL_NO_HIT;
     }
     return ITEMCOLL_HIT;
@@ -2146,12 +2145,12 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     if (self != 0 && kart != 0) {
         switch (result) {
         case ITEMCOLL_BLOCKED:
-            if (st->mask & 0x40) {
+            if (st->mask & ITEMFX_SHIELD) {
                 SoundMgr_PlaySE_Positional(0xD4, self->position, 0);
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {
-                st->OrMask(0x8000000000000000ULL);
+                st->OrMask(ITEMFX_HIT_BLOCKED);
             }
             break;
         case ITEMCOLL_HIT:

@@ -45,7 +45,7 @@ public:
     void SetRenderFlags(int flags);
     void AdvanceUVScrollWrapped(float du, float dv);
     void SetColor(float r, float g, float b, float a);
-    void SetMatrixSource(void *src);
+    void SetMatrixSource(float (*src)[4]);
     void ClearMatrixSource();
     void SetAnimFrame(float frame);
     void SetAnimSpeed(float speed);

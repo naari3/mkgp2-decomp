@@ -5,6 +5,7 @@
  * Alloc(1) handle, whose GetByContext picks the path of the current round. */
 class PathData {
 public:
+    ~PathData() {}
     void Render(int arg);  /* empty in this build (a path debug draw) */
     void *GetByContext(int variant);
     static void Release(void);

@@ -38,7 +38,7 @@
 struct SpriteSlot;
 
 /* DrawEffectItemFx.h declares these two, but it gives
- * DrawEffect_UVScroll_FollowItem the pointer form, against this
+ * DrawEffect_OnchiSoundWave_FollowItem the pointer form, against this
  * unit's by-value view further down. */
 
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
@@ -101,17 +101,17 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->timers[0] = 1800;
             state->timers[1] = 10;
             state->timers[2] = 0;
-            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_UVScroll_Tick);
+            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSoundWave_Tick);
             if (state->effect) {
                 state->effect->work.driver = state->target;
-                state->effect->work.target = (unsigned char *)item;
+                state->effect->work.target = item;
             }
             item->subStep++;
             break;
         case ITEM_STEP_RUN:
             break;
         }
-        if (FinalLapCoinJump_CheckActiveForObject(state->target)) {
+        if (Kart_IsFirstPersonViewer(state->target)) {
             item->sprite.animated = 0;
         } else {
             item->sprite.animated = 1;
@@ -125,7 +125,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
                 break;
             }
         } else if (state->timers[2] == 0) {
-            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KartWheelSmokeOrbital_Tick);
+            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KlaxonNote_Tick);
             if (smoke) {
                 JointByName_GetWorldPosition(&smoke->pos, &item->sprite, g_onchiSpeakerJointName);
                 smoke->work.driver = state->target;
@@ -150,10 +150,10 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
-            if ((input->mask & 0x02000000ULL) == 0) {
+            if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
                 state->timers[0] = 0;
             }
-            if (input->mask & 0x00010000ULL) {
+            if (input->mask & ITEMFX_TORNADO) {
                 DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }
@@ -277,7 +277,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
             item->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(state->driver)) {
+            if (Kart_IsFirstPersonViewer(state->driver)) {
                 item->sprite.animated = 0;
             } else {
                 item->sprite.animated = 1;
@@ -377,7 +377,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state) {
 
 struct DrawEffect;
 void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
-    ItemWorkCommon *state = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.InitNonLoop(0x40);
@@ -421,10 +421,10 @@ void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item) {
     Item_Move(item);
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
-    if (*(signed char *)&item->sprite.animated) {
-        DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
+    if (item->sprite.animated) {
+        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {
-        DrawEffect_UVScroll_FollowItem(state->effect, item->position, item->scale, 0.0f);
+        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
     }
     if (state->timers[0]) {
         state->timers[0]--;

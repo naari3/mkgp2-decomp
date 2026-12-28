@@ -577,7 +577,7 @@ void CourseEnvironment::UpdateAndCullZones() {
     this->view[2][3] = 0.0f;
     this->view[1][3] = 0.0f;
     this->view[0][3] = 0.0f;
-    GetCourseScene3D()->GetEyePosition(this->projection);
+    GetCourseScene3D()->GetEyePosition(&this->eye);
     for (i = 0; i < 8; ++i) if (this->models[i]) this->models[i]->DriveAnimMatrix();
     if (this->secondaryModel) this->secondaryModel->DriveAnimMatrix();
     if (g_gameMode != GAMEMODE_VS && this->objects) {
@@ -591,8 +591,8 @@ void CourseEnvironment::UpdateAndCullZones() {
     if (this->effects) this->effects->Update();
     if (this->subsystem) this->subsystem->Update();
     if (this->zones) {
-        float camera[3];
-        GetCourseScene3D()->GetEyePosition(camera);
+        Vec camera;
+        GetCourseScene3D()->GetEyePosition(&camera);
         for (int reset = 0; reset < 32; ++reset) {
             CourseZoneSlot *s = &this->slots[reset];
             if (!s->filename && s->model) {
@@ -610,16 +610,16 @@ void CourseEnvironment::UpdateAndCullZones() {
             int kind = z->kind;
             ZoneObject *objects = z->objects;
             if (kind) {
-                if (!InsideEdge(z->x0, z->z0, z->x1, z->z1, camera[0], camera[2])) {
+                if (!InsideEdge(z->x0, z->z0, z->x1, z->z1, camera.x, camera.z)) {
                     continue;
                 }
-                if (!InsideEdge(z->x1, z->z1, z->x2, z->z2, camera[0], camera[2])) {
+                if (!InsideEdge(z->x1, z->z1, z->x2, z->z2, camera.x, camera.z)) {
                     continue;
                 }
-                if (!InsideEdge(z->x2, z->z2, z->x3, z->z3, camera[0], camera[2])) {
+                if (!InsideEdge(z->x2, z->z2, z->x3, z->z3, camera.x, camera.z)) {
                     continue;
                 }
-                if (!((unsigned char)InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera[0], camera[2]) > 0)) {
+                if (!((unsigned char)InsideLastEdge(z->x3, z->z3, z->x0, z->z0, camera.x, camera.z) > 0)) {
                     continue;
                 }
                 if (kind == 2) {

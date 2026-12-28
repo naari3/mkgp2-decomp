@@ -182,7 +182,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(-1.0f, 2.8797927f, 1.0f, self, 1);
-            Item_HideDuringCoinJump(self, w->driver);
+            Item_HideInFirstPerson(self, w->driver);
             switch (w->launch) {
             case 1:
                 self->sprite.animated = 1;
@@ -287,7 +287,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
-                        e = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstSpawner);
+                        e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPressSpawner);
                         if (e != 0) {
                             Vec3_Copy(&e->pos, &self->position);
                         }

@@ -15,14 +15,10 @@
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
 #include "game/HudManager.h"
+#include "game/RaceSelection.h"
 
-static inline int CcClass_Get() { return g_ccClass; }
-static inline int KartVariant_Get() { return g_kartVariant; }
-static inline void Render_SetReady(void *p) { ((KartDriver *)p)->effectsEnabled = 1; }
+static inline void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
 
-static inline int RegisterGhost(float *matrix, void *render) {
-    return g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
-}
 
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
@@ -227,7 +223,7 @@ clGameTimeAttack::clGameTimeAttack() {
     int character = g_characterId;
     g_vsPeerLap = 0;
     RaceSlot_InitSlot(0, GetDisplayBufferIndex(), character, 1, 0);
-    g_finalLapCoinJumpEnabled = 0;
+    g_firstPersonView = 0;
     ProcessSystemTick("OK clGame::setting()");
     SetResourceLoadingFlag(0);
     SceneDrawList_Init();
@@ -249,7 +245,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_taKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_taKartSlot;
     GetStartPosition(g_taKartSlot, &startX, 0, &startY);
-    g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 0, 0);
+    g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_taKartSlot), startX, startY, GetCourseStartYaw(), GetCcClass(), GetKartVariant(), 1, -1, 0, 0);
     Render_SetReady(g_carObjects[0]->GetDriver());
     g_carObjects[0]->GetDriver()->SetPlayerName(g_playerData.name);
     if (CameraAvailable_Get() && !g_playerData.camera) g_carObjects[0]->GetDriver()->SetRankIcon(0);
@@ -274,14 +270,15 @@ clGameTimeAttack::clGameTimeAttack() {
             : *(const TaGhostSource *)&taReverseRecords[cup][g_longRoundFlag];
         g_taGhostCar = new clCarObject(4, ghost.character, startX, startY, GetCourseStartYaw(), 2, 3, 0, -1, 0, 0);
         float *matrix = g_taGhostCar->GetTransformMatrix();
-        g_taGhostHandle = RegisterGhost(matrix, g_taGhostCar->GetDriver());
+        g_taGhostHandle = g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar,
+                                                             g_taGhostCar->GetDriver(), 1);
         g_taGhostItemUses = 3;
         g_taGhostFileData = DVDFile_LoadSync(ghost.file);
         g_taGhostCursor = (TaGhostFrame *)g_taGhostFileData;
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
             g_taGhostCar->GetDriver()->EquipItem(0x17);
-            (g_taGhostCar->GetDriver()->itemBus)->OrMask(0x8000000000ULL);
+            (g_taGhostCar->GetDriver()->itemBus)->OrMask(ITEMFX_INVISIBLE);
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
@@ -496,7 +493,7 @@ int clGameTimeAttack::Update()
     (g_carObjects[0])->ApplyInput(steer, accel, brake, started != 0);
     g_carObjects[0]->FrameUpdate(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000)
-        g_carObjects[0]->ToggleCoinJump();
+        g_carObjects[0]->ToggleFirstPersonView();
     CoinSystem_TimedUpdate();
     if (g_taGhostEnabled) {
         coins = 0;
@@ -527,8 +524,8 @@ int clGameTimeAttack::Update()
             if (IsRaceStarted() == 1) {
                 struct ItemEffectBus *bus = (g_taGhostCar)->GetDriver()->itemBus;
                 if (!(g_taGhostCar)->GetDriver()->goalReached)
-                    bus->ClearMask(0x8000000000ULL);
-                else bus->OrMask(0x8000000000ULL);
+                    bus->ClearMask(ITEMFX_INVISIBLE);
+                else bus->OrMask(ITEMFX_INVISIBLE);
             }
             (g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
             g_taGhostCar->FrameUpdate(0);
@@ -612,7 +609,7 @@ int clGameTimeAttack::Update()
     }
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            if (g_finalLapCoinJumpEnabled == 1) g_carObjects[0]->ToggleCoinJump();
+            if (g_firstPersonView == 1) g_carObjects[0]->ToggleFirstPersonView();
             (g_carObjects[0])->OnFallOff();
             g_carObjects[0]->SetIsPlayer(0);
             g_finalRacePosition = g_playerRenderObj->rank;
@@ -760,7 +757,7 @@ void clGameTimeAttack::Draw()
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);
             scene->Render();
         }
-        ((HudManager *)hud)->DrawAll();
+        hud->DrawAll();
         HSD_StateInvalidate(0x7F);
     }
 }

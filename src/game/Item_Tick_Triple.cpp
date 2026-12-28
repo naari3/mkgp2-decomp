@@ -8,7 +8,7 @@
 #include "game/ItemTicks.h"
 
 void Item_Tick_Triple(ItemObject *self) {
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *w = &self->common;
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->state++;
@@ -66,7 +66,7 @@ void Item_Tick_Triple(ItemObject *self) {
             if (w->child) {
                 ItemObject_SetLaunch(w->child, 1);
                 ItemObject_SetDirection(w->child, w->dir);
-                ItemObject_SetHomingTarget(w->child, (KartDriver *)w->homing);
+                ItemObject_SetHomingTarget(w->child, w->homing);
                 w->child = 0;
             }
             if (!w->launch) {

@@ -65,7 +65,7 @@ clGameBattle::clGameBattle()
     RaceSlot_ResetAll();
     g_spawnedKartCount = 4;
     RankSlot_ResetAll();
-    g_finalLapCoinJumpEnabled = 0;
+    g_firstPersonView = 0;
     RaceScene_ClearPlayerSlotPointers();
     g_vsPeerLap = 0;
     ProcessSystemTick("OK clGame::setting()");
@@ -180,10 +180,10 @@ extern PathManager* g_vsPathManager;
 #include "game/clEnemyParam.h"
 class clRankLog;
 #include "game/os_time.h"
+#include "game/RaceSelection.h"
 
-/* Small getters: their results are inline temps, numbered above every optimizer
- * temp, so they are coloured first (cc takes r20 in the car loop; row keeps r4). */
-static inline int VS_cc() { return g_ccClass; }
+/* An inline's result is numbered above every optimizer temporary, so it gets
+ * its register first (row keeps r4). */
 static inline VSRaceRow (*VS_row(int cup))[3][2] { return VS_MODE + cup; }
 
 void VSMode_Init(void* self_)
@@ -256,7 +256,7 @@ void VSMode_Init(void* self_)
             DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->info.display.character);
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
-            g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), peer->info.classes.bytes.kart, human, -1, 1, 0);
+            g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), GetCcClass(), peer->info.classes.bytes.kart, human, -1, 1, 0);
             g_carObjects[i]->GetDriver()->SetPlayerName(peer->info.name);
             if (g_namCamFlag)
                 g_carObjects[i]->GetDriver()->SetRankIcon(cameraPeer);
@@ -645,7 +645,7 @@ int clGameBattle::Update()
 
     pad = GetInputManager()->GetPlayer(0);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
-        GetPlayerCarObject()->ToggleCoinJump();
+        GetPlayerCarObject()->ToggleFirstPersonView();
     }
 
     for (int i = 0; i < 4; i++) {
@@ -880,7 +880,7 @@ int clGameBattle::Update()
             slot->pos[2] = m[14];
             slot->yaw = (g_carObjects[i])->movement->yaw;
         } else {
-            g_carObjects[i]->SetPosition(slot->pos);
+            g_carObjects[i]->SetPosition((Vec *)slot->pos);
             g_carObjects[i]->SetYaw(slot->yaw);
         }
 
@@ -1053,8 +1053,8 @@ int clGameBattle::Update()
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
         if (g_currentLap >= g_totalLaps + 1) {
-            if (g_finalLapCoinJumpEnabled == 1) {
-                GetPlayerCarObject()->ToggleCoinJump();
+            if (g_firstPersonView == 1) {
+                GetPlayerCarObject()->ToggleFirstPersonView();
             }
             g_hitMessageEnabled = 0;
             g_carObjects[g_vsMyPcb]->OnFallOff();

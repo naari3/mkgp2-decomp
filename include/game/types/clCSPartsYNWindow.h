@@ -43,6 +43,8 @@ public:
     virtual void Update();
     virtual void Draw();
     virtual void Render();
+    /* Polled while selecting; true ends the choice. Here: once the
+     * countdown has run out, the steering moving the cursor until then. */
     virtual bool IsReady();
     virtual void DrawExtra();
     void DrawText(int idx, const char *fmt, float x, float y, float sx, float sy,
@@ -50,7 +52,7 @@ public:
     void DrawSprite(int idx, int id, int flags, float x, float y, float sx, float sy,
                     float c0, float c1, float c2, float c3);
     int GetCursor();
-    int SetCursor(int idx);
+    int SetCursor(int idx); /* 1 when the window takes the move (selecting) */
     void StartSlotAnim(int idx);
     unsigned char TickTimer(); /* the caller tests the low byte */
     void SetTimer(int frames);

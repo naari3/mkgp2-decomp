@@ -61,7 +61,7 @@
 #include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/PreloadEffectResources.h"
-#include "game/PlayerCharacter.h"
+#include "game/RaceSelection.h"
 #include "game/types/KartDriver.h"
 #include "game/RaceGameSetup.h"
 extern "C" {
@@ -363,7 +363,7 @@ int clCGamePC::Update() {
             info.position.z = pos.z;
             info.kind = 8;
             this->car->HandleObstacleHit(
-                (ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
+                &info);
         }
         if (BiribiriCheckGoal(this->goal, &pos)) {
             this->success = 1;

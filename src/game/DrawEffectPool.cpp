@@ -20,9 +20,9 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     KartFootEffect_Spawn,
     KartFootEffect_Spawn,
     DrawEffect_Splatter_Update,
-    DrawEffect_Cb_KartTwoPlaneRing_Tick,
+    DrawEffect_Cb_YellowAura_Tick,
     DrawEffect_Cb_KartFlatBurst_Spawner,
-    DrawEffect_Cb_KartHaloPlate_Init,
+    DrawEffect_Cb_IsekiFire_Init,
     DrawEffect_Cb_KartRotatingSparkle_Tick,
     DrawEffect_Cb_KartSparkleSpray_Spawner,
     DrawEffect_Cb_KartSparkleSpray_Spawner,
@@ -100,7 +100,7 @@ static inline void TickDrawEffectPool() {
             if (g_drawEffectSlots[i].slot.active & 1) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
-                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx((Vec *)&g_drawEffectSlots[i].cullCenter,
+                g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter,
                                                                    &view, g_drawEffectSlots[i].cullRadius);
                 if (g_drawEffectSlots[i].inView && view.z < (-1000.0f)) {
                     g_drawEffectSlots[i].inView = 0;

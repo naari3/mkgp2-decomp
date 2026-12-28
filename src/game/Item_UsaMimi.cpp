@@ -115,7 +115,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
             }
             Mtx44_GetTranslation_RowMajor(&hand, KartDriver_GetJointByIdx(sub->target, 0xF));
             for (i = 0; i < 5; i++) {
-                e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                e = DrawEffect_SpawnDirect(Effect_SmokePiece_Update);
                 if (e) {
                     Vec3_Copy(&e->pos, &hand);
                     SetForward(&e->vel, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -236,7 +236,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_UsaMimi(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -253,7 +253,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
                 self->subStep++;
             case ITEM_STEP_RUN:
                 Item_BuildLocalTransformFromHandJoint(3.0f, 2.7925262f, 1.5f, self, 1);
-                Item_HideDuringCoinJump(self, sub->driver);
+                Item_HideInFirstPerson(self, sub->driver);
                 switch (sub->launch) {
                 case 1:
                     Item_Throw(self, &sub->launch, 10.0f, 0.0f, 0);

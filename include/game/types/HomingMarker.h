@@ -23,7 +23,7 @@ struct HomingMarker {
     ~HomingMarker();
     void Update();
     void Draw();
-    void SetTarget(void *kart);
+    void SetTarget(struct KartDriver *kart);
     unsigned char IsLockedOn();
     void Stop();
     int Start();

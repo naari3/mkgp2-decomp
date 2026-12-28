@@ -10,15 +10,15 @@ struct Vec;
 extern "C" {
 
 /* Draws the effect at a position with a scale and an opacity. */
-void Effect_Cluster16_FollowItem(DrawEffect *effect, Vec position, float scale, float intensity);
-void Effect_Cluster16_Update(DrawEffect *);
-void Effect_ExplosionPiece_Update(DrawEffect *);
-void Effect_HitFlash_Update(DrawEffect *);
+void Effect_GlowTrail_FollowItem(DrawEffect *effect, Vec position, float scale, float intensity);
+void Effect_GlowTrail_Update(DrawEffect *);
+void Effect_SmokePiece_Update(DrawEffect *);
+void Effect_HitSplash_Update(DrawEffect *);
 void Effect_KartOrbitSpark_Update(DrawEffect *);
 void Effect_SparkSprayCompound_Update(DrawEffect *);
 void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha);
 
-void Effect_Cluster16_SetVariantAndColor(DrawEffect *self, unsigned char variant, float x, float y, float z);
+void Effect_GlowTrail_SetVariantAndColor(DrawEffect *self, unsigned char variant, float x, float y, float z);
 }
 
 #endif /* GAME_DRAWEFFECTHITFX_H */

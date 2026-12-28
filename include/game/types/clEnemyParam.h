@@ -3,10 +3,11 @@
 
 /* The enemy item-list table GetEnemyParam creates on first use (six list
  * ids, -1 = none); clEnemyParam::FillItemListIds fills it per race. The
- * constructor is defined where it is used (clEnemyParam.cpp). */
+ * constructor and the destructor are defined where it is used (clEnemyParam.cpp). */
 typedef struct clEnemyParam clEnemyParam;
 struct clEnemyParam {
     inline clEnemyParam();
+    inline ~clEnemyParam();
     void FillItemListIds(int mode, int cup, int round);
     int *GetItemList(int mode, int cup, int round, int kart);
     struct GPSpeedParams *GetKartTuningGPSpeedParams(int cup, int round, int kart);
@@ -20,11 +21,12 @@ struct clEnemyParam {
 
 /* clEnemyParam4Player (the name is in its _ct/_dt debug strings): an empty
  * singleton whose getters read the per-course GP tuning for the current cup,
- * cc class and round. The constructor is defined in clEnemyParam.cpp. */
+ * cc class and round. The constructor and the destructor are defined in clEnemyParam.cpp. */
 struct clEnemyParam4Player {
     unsigned char dummy;
 
     inline clEnemyParam4Player();
+    inline ~clEnemyParam4Player();
     int GetHitPenaltyFrames();
     float GetHitPenalty();
     int GetBonkPenaltyFrames();

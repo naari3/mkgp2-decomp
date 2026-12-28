@@ -133,7 +133,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(2.0f, 2.8797927f, 1.2f, self, 1);
-            Item_HideDuringCoinJump(self, sub->driver);
+            Item_HideInFirstPerson(self, sub->driver);
             switch (sub->launch) {
             case 1:
                 Item_Throw(self, &sub->launch, 5.0f, 0.0f, &sub->anchor);
@@ -289,7 +289,7 @@ static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_Pooka(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
     Vec timeoutGroundProbe;
     Vec timeoutStartProbe;
     float s;

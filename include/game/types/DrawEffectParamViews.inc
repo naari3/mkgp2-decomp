@@ -9,7 +9,7 @@
         struct DrawEffectParams_turn turn;
         struct DrawEffectParams_ramp ramp;
         struct DrawEffectParams_sparkle sparkle;
-        struct DrawEffectParams_coinJump coinJump;
+        struct DrawEffectParams_kyuusyuu kyuusyuu;
         struct DrawEffectParams_twoChild twoChild;
         struct DrawEffectParams_pulse pulse;
         struct DrawEffectParams_twinkle twinkle;

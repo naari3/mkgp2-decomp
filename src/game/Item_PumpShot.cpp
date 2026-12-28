@@ -57,7 +57,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
     for (i = 0; i < 5; i++) {
-        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
@@ -68,7 +68,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub) {
                 BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + self->rotation.y));
         }
     }
-    e = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+    e = DrawEffect_SpawnDirect(Effect_RakugakiInk_Tick);
     if (e) {
         Vec3_Copy(&e->pos, &self->position);
         Vec3_Set(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
@@ -83,11 +83,11 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
         int i;
         DrawEffect *e;
         for (i = 0; i < 5; i++) {
-            e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            e = DrawEffect_SpawnDirect(Effect_HitSplash_Update);
             if (e) {
                 e->variant = 2;
                 Vec3_Copy(&e->pos, &self->position);
-                e->work.target = (unsigned char *)self->hitBy;
+                e->work.target = self->hitBy;
             }
         }
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -106,7 +106,7 @@ static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub) {
     int i;
     DrawEffect *e;
     for (i = 0; i < 5; i++) {
-        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        e = DrawEffect_SpawnDirect(Effect_InkSplat_Update);
         if (e) {
             e->variant = 2;
             Vec3_Copy(&e->pos, &self->position);
@@ -157,7 +157,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
         if (collision == ITEMCOLL_HIT) {
             ItemHit_Dispatch(self, 0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
-                e = DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
+                e = DrawEffect_SpawnDirect(PompInkDrip_Update);
                 e->work.driver = sub->target;
             }
         }
@@ -213,7 +213,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub) {
 }
 
 void Item_Tick_PumpShot(ItemObject *self) {
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
+    ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -350,7 +350,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
             Mtx44_GetTranslation_RowMajor(&pos, sub->driver->GetKartRootMtx());
             sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, yaw, g_pumpAimCone,
                                                                g_pumpAimRadius);
-            if (sub->target != 0 && (KART_FLAGS(sub->target) & 0x0080000000000000ULL) != 0) {
+            if (sub->target != 0 && (KART_FLAGS(sub->target) & ITEMFX_UNHITTABLE) != 0) {
                 sub->target = 0;
             }
             sub->fire = 1;
@@ -374,8 +374,8 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub) {
         break;
     }
 
-    Item_HideDuringCoinJump(self, sub->driver);
-    if (sub->timers[2] == 0 && (KART_FLAGS(sub->driver) & 0x0000040000000000ULL) == 0) {
+    Item_HideInFirstPerson(self, sub->driver);
+    if (sub->timers[2] == 0 && (KART_FLAGS(sub->driver) & ITEMFX_PUMP) == 0) {
         sub->timers[0] = 0;
     }
 
@@ -476,7 +476,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub) {
         }
         break;
     }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+    if (Kart_IsFirstPersonViewer(sub->driver)) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;

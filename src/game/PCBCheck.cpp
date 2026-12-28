@@ -78,12 +78,6 @@ struct PcbBlockMessage {
 /* Message 6: a packed player card. */
 #include "game/CardReward.h"
 
-/* Two karts per byte (CommRingEntry::rankNibbles). */
-struct CommRankNibbles {
-    BITFIELDS2(signed char kart0:4, signed char kart1:4)
-    BITFIELDS2(signed char kart2:4, signed char kart3:4)
-};
-
 struct CardPointers { CardRow *row[4]; };
 
 #define PCB_SLOT_SCENE(s) PCB_HDR_SCENE((s)->hdr.word)
@@ -886,16 +880,16 @@ void CommBroadcast_SetKartRankNibble(int kart, int rank)
     CommRingEntry *entry = CommBroadcast_CurrentEntry();
 
     if (kart == 0) {
-        ((CommRankNibbles *)entry->rankNibbles)->kart0 = (signed char)rank;
+        entry->rank.kart0 = (signed char)rank;
     }
     if (kart == 1) {
-        ((CommRankNibbles *)entry->rankNibbles)->kart1 = (signed char)rank;
+        entry->rank.kart1 = (signed char)rank;
     }
     if (kart == 2) {
-        ((CommRankNibbles *)entry->rankNibbles)->kart2 = (signed char)rank;
+        entry->rank.kart2 = (signed char)rank;
     }
     if (kart == 3) {
-        ((CommRankNibbles *)entry->rankNibbles)->kart3 = (signed char)rank;
+        entry->rank.kart3 = (signed char)rank;
     }
 }
 
@@ -904,15 +898,15 @@ int CommBroadcast_GetKartRankNibble(int kart)
     CommRingEntry *entry = CommBroadcast_CurrentEntry();
 
     if (kart == 0) {
-        return ((CommRankNibbles *)entry->rankNibbles)->kart0;
+        return entry->rank.kart0;
     }
     if (kart == 1) {
-        return ((CommRankNibbles *)entry->rankNibbles)->kart1;
+        return entry->rank.kart1;
     }
     if (kart == 2) {
-        return ((CommRankNibbles *)entry->rankNibbles)->kart2;
+        return entry->rank.kart2;
     }
-    return ((CommRankNibbles *)entry->rankNibbles)->kart3;
+    return entry->rank.kart3;
 }
 
 void CommBroadcast_SetKartLap(int kart, signed char lap)

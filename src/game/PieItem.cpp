@@ -62,7 +62,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     }
     Vec3_Copy(&effect->vel,&velocity);
     effect->work.driver=context->target;
-    if(kind==1) effect->work.target=(unsigned char *)item->hitBy;
+    if(kind==1) effect->work.target=item->hitBy;
 }
 /* Tick state dispatch. */
 extern "C" {
@@ -173,7 +173,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
         BuildOrientationFromYaw(1.570796f + Vec3_PitchTo(&item->position, &hand)), 0.17453289f);
-    if (FinalLapCoinJump_CheckActiveForObject(context->target)) item->sprite.animated = 0;
+    if (Kart_IsFirstPersonViewer(context->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
 }
 }
@@ -241,7 +241,7 @@ void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     Item_EaseScale(item, 2.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(context->target))
+    if (Kart_IsFirstPersonViewer(context->target))
         item->sprite.animated = 0;
     else
         item->sprite.animated = 1;
@@ -252,7 +252,7 @@ static inline void PieItem_React(ItemObject *item, int mode)
 {
     Item_React(item, mode);
 }
-#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
+#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
 {
     Vec hand,wall;
@@ -280,7 +280,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
             ++item->subStep;
         case 1:
             Item_RenderFlyingFromKart(item,context->child,1,0.0f,0.0f,0.9f);
-            if(FinalLapCoinJump_CheckActiveForObject(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
+            if(Kart_IsFirstPersonViewer(context->driver)) item->sprite.animated=0; else item->sprite.animated=1;
             switch(context->launch) {
             case 1:
                 item->sprite.animated=1;
@@ -386,7 +386,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
                 PieItem_React(item, ITEM_REACT_ITEM_HIT);
                 return;
             }
-            for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
+            for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitSplash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
             PieItem_React(item, ITEM_REACT_PUSHED);
             return;
         }
@@ -463,7 +463,7 @@ extern "C" void PieItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *con
 }
 
 void PieItem_Tick(ItemObject *item) {
-    ItemWorkCommon *context = (ItemWorkCommon *)item->work;
+    ItemWorkCommon *context = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         item->sprite.InitNonLoop(0x51);
