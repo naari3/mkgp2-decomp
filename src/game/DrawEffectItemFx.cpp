@@ -39,15 +39,15 @@ extern void Effect_TipFire_Update(DrawEffect *effect);
 /* per child: three times, three scales, three alphas */
 float g_kartJointStageParams[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
 
-static inline float stageFraction(float start, float end, float age) {
+static float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
 }
 
-static inline float stageValue(float start, float end, float fraction) {
+static float stageValue(float start, float end, float fraction) {
     return start + fraction * (end - start);
 }
 
-static inline void interpolate(DrawEffect **child, float *row, float age) {
+static void interpolate(DrawEffect **child, float *row, float age) {
     if (row[0] <= age && age < row[1]) {
         float t = stageFraction(row[0], row[1], age);
         (*child)->scale = stageValue(row[3], row[4], t);
@@ -57,7 +57,7 @@ static inline void interpolate(DrawEffect **child, float *row, float age) {
 
 /* Moves child i to the effect and sets its scale and alpha from the two
  * stages of its timing row, or hides it outside them. */
-static inline void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, int i) {
+static void updateChild(float *row, DrawEffectWork *group, DrawEffect *effect, int i) {
     if (group->children[i]) {
         Vec3_Copy(&group->children[i]->pos, &effect->pos);
         if (row[0] <= group->clock.time && group->clock.time < row[2]) {

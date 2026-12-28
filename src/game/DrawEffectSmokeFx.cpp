@@ -33,7 +33,7 @@
 #define CH (d->children[i])
 
 /* Keep the offset and child-size products separate: each rounds to float. */
-static inline float ChildLineScale(float inverseLength, float offset, float childScale, float factor) {
+static float ChildLineScale(float inverseLength, float offset, float childScale, float factor) {
     offset *= inverseLength;
     offset = childScale * offset;
     return factor * offset;
@@ -47,7 +47,7 @@ DustCurve g_dustBurstCurves[4] = {
     { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 0.6f, 0.0f } }
 };
 
-static inline void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
+static void ApplyDustStage(DrawEffect **slot, const float *row, float phase) {
     if (row[0] <= phase && phase < row[1]) {
         float ratio = phase - row[0];
         ratio *= 1.0f / (row[1] - row[0]);

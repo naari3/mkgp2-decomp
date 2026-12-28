@@ -56,7 +56,7 @@ extern "C" void VfxSlotMgr_Init() {
     TireSprite_Load();
 }
 
-static inline void BuildCamera(Vec origin, const Vec &target) {
+static void BuildCamera(Vec origin, const Vec &target) {
     Vec rotation;
     Vec direction;
     Vec3_Subtract_DestFirst(&direction, &target, &origin);
@@ -70,7 +70,7 @@ static inline void BuildCamera(Vec origin, const Vec &target) {
 
 /* Runs each active effect's callback and sets its culling sphere (radius
  * 20 times its scale). */
-static inline void UpdateSlots(DrawEffect *slot) {
+static void UpdateSlots(DrawEffect *slot) {
     int i = 0;
     do {
         if (slot->active) {
@@ -109,7 +109,7 @@ extern "C" void VfxSlotMgr_Shutdown() {
 
 /* Frustum-cull each live entry, advance its VfxSlot animation and run its
  * draw hook. */
-static inline void TickDrawEffectPool() {
+static void TickDrawEffectPool() {
     Vec view;
     int i;
 

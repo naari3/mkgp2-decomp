@@ -153,7 +153,7 @@ extern "C" void HSD_StateSetCullMode(GXCullMode mode);
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
  * sent direct. 0 when there is no current camera. */
-static inline unsigned char SpriteFx_SetupGX() {
+static unsigned char SpriteFx_SetupGX() {
     HSD_CObj *cobj = HSD_CObjGetCurrent();
     if (cobj == 0) {
         return 0;
@@ -181,7 +181,7 @@ static inline unsigned char SpriteFx_SetupGX() {
     return 1;
 }
 /* A 640x480 screen position to the point in front of the course camera. */
-static inline void ScreenToWorld(Vec *out, Vec screen) {
+static void ScreenToWorld(Vec *out, Vec screen) {
     Vec v;
     v.x = 0.0021f * (screen.x - 320.0f);
     v.y = (-0.0021f) * (screen.y - 240.0f);
@@ -190,7 +190,7 @@ static inline void ScreenToWorld(Vec *out, Vec screen) {
     Vec3_Copy(out, &v);
 }
 /* A carrot's matrix: scaled down and turned to face the camera. */
-static inline void Carrot_Billboard(float m[4][4]) {
+static void Carrot_Billboard(float m[4][4]) {
     Vec eye, at;
     float yaw;
     float pitch;
@@ -221,7 +221,7 @@ struct RibbonSigns { int s[8][2]; };
 struct RibbonF4 { float v[4]; };
 struct RibbonUvIdx { int i[4][2]; };
 extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
-static inline int Ribbon_GetKind(int id) {
+static int Ribbon_GetKind(int id) {
     switch (id) {
     case 0xC49:
     case 0xC4A:
@@ -681,7 +681,7 @@ void MagnetRing_Draw(DrawEffect *self) {
  * preloads them: ids[0] the name, ids[1] the line. Shared by the carrots of
  * OjamaScreen_Update and the ojama frame's board, so its table is emitted
  * once. */
-static inline void NameSprites_Select(int *ids, KartDriver *driver) {
+static void NameSprites_Select(int *ids, KartDriver *driver) {
     ids[0] = -1;
     ids[1] = -1;
     {
@@ -1371,7 +1371,7 @@ const Vec g_twinSpriteOffsets[7] = {
 };
 
 static const TwinYaws twinYaws = {{0.0f, 3.141592f}};
-static inline void Camera_GetBillboardAngles(float *pitch, float *yaw) {
+static void Camera_GetBillboardAngles(float *pitch, float *yaw) {
     Vec eye, at;
     g_courseScene3D->GetEyePosition(&eye);
     g_courseScene3D->GetInterest(&at);
@@ -1762,7 +1762,7 @@ extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
 }
 
 /* Fades the whole screen to black over 22 frames, then frees the effect. */
-static inline void FadeToBlack(DrawEffect *p) {
+static void FadeToBlack(DrawEffect *p) {
     switch (p->state) {
     case DRAWEFFECT_STATE_SETUP: {
         ResCtrl r;
