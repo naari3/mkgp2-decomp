@@ -268,7 +268,7 @@ static inline unsigned char TestBusFlag(ItemEffectBus *status, unsigned long lon
     return hit;
 }
 static inline unsigned char ReactionChanged(ItemEffectBus *status, int reaction) {
-    unsigned char changed = TestBusFlag(status, ITEMFX_TORNADO);
+    unsigned char changed = TestBusFlag(status, ITEMFX_ITEM_STRUCK);
     if (changed) {
         changed = reaction != -1;
     }
@@ -283,7 +283,7 @@ void clFRnkDisp::UpdateReaction() {
         reaction = 4;
     } else if (status->mask & ITEMFX_PIE) {
         reaction = 2;
-    } else if (status->mask & 0x80000000000ULL) {
+    } else if (status->mask & ITEMFX_PUMP_HIT) {
         reaction = 3;
     } else if (status->mask & ITEMFX_HIGE_MISSILE) {
         reaction = 5;
