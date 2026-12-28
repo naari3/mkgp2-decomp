@@ -221,29 +221,12 @@ inline void ItemStateBlock::Trap(int idx, ItemObject *source) { /* 0x80051834 si
     int i;
     if (source != 0) {
         ItemObject *o = source;
-        float mtx[16];
-        float d[3];
-        float dir[3];
-        float *t = this->owner->movement->orientation.m[0];
-        for (i = 0; i < 16; i++) mtx[i] = t[i];
-        {
-            float *q = mtx;
-            float *pd = d;
-            float *pr = dir;
-            {
-                float dy = o->position.y - q[13];
-                float dx = o->position.x - q[12];
-                float dz = o->position.z - q[14];
-                pd[0] = dx; pd[1] = dy; pd[2] = dz;
-            }
-            pr[0] = q[0]; pr[1] = q[1]; pr[2] = q[2];
-            {
-                float t0 = pr[0] * pd[0];
-                float t1 = pr[1] * pd[1];
-                float sum = t0 + t1;
-                float t2 = pr[2] * pd[2];
-                if (t2 + sum < 0.0f) scale = -1.0f;
-            }
+        Matrix44 mtx;
+        mtx.Set(this->owner->movement->orientation);
+        Vec3c d(o->position.x - mtx.m[3][0], o->position.y - mtx.m[3][1], o->position.z - mtx.m[3][2]);
+        Vec3c dir(mtx.m[0][0], mtx.m[0][1], mtx.m[0][2]);
+        if (dir.Dot(d) < 0.0f) {
+            scale = -1.0f;
         }
         scale *= sTrapItems[idx].slipScale;
     }

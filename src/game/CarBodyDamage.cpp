@@ -420,8 +420,8 @@ static inline void ArmHalfAngleMatrix(FxMatrix *m, Quatc *q) {
 extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer) {
     self->Init();
     self->vel=*velocity;
-    for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
-    for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
+    self->start.Set(*pose);
+    self->mtx.Set(*pose);
     self->rot.Identity();
     self->timer=timer;
     Vec3c up;
@@ -581,8 +581,8 @@ static inline void QuaternionMatrix(FxMatrix *m, const Quatc *q) {
 extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose) {
     self->Init();
     self->vel=*position;
-    for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
-    for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
+    self->start.Set(*pose);
+    self->mtx.Set(*pose);
     self->rot.Identity();
     Vec3c v;
     v.Set(velocity->x, velocity->y, velocity->z);
