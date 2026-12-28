@@ -12,6 +12,8 @@ enum SoundEventState {
 
 #define SOUND_QUEUE_LEN 37
 
+/* One queued sound request of ClSound (g_soundQueue); id 0xFFFFFFFF marks a
+ * free entry. */
 typedef struct SoundEvent {
     unsigned int id;
     int state; /* SoundEventState */
