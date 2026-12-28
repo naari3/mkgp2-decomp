@@ -426,7 +426,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     PreloadResource(RES_CP_SWIRL);
     PreloadResource(RES_CP_SPLASH);
     PreloadResource(RES_CP_DROP);
-    PreloadResource(0xC6C);
+    PreloadResource(RES_CUTIN_POP_BURST);
     model = new clNormal3D("it_v_02_pencil.dat", 0);
     model->SetJObjFlagsAll(0x200);
     model->SetJObjScaleXYZ(0.05f, 0.05f, 0.05f);
@@ -658,7 +658,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
         ResCtrl r;
         if (state == STATE_GLOW_IN) {
             r.Clear();
-            r.resId = 0xC6C;
+            r.resId = RES_CUTIN_POP_BURST;
             r.Show(x + kGlowOffset[0], y + kGlowOffset[1], 1.0f);
             r.SetScale(0.4f * glow + 0.8f);
             r.SetColor((unsigned int)(255.0f * glow) | 0xFFFFFF00);

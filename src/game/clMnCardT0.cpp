@@ -63,7 +63,7 @@ struct clMnCardT0 : clMnTaskInterface {
         PreloadResource(RES_BLANK);
         PreloadResource(0x72F);
         PreloadResource(RES_SEL_CARD_MARIO);
-        PreloadResource(0x730);
+        PreloadResource(RES_SEL3_GLOW);
         fade->Set(0, 0, 1);
     }
 };
@@ -85,7 +85,7 @@ clMnCardT0::~clMnCardT0() {
     seq->KillAll();
     ReleaseResource(0x72F);
     ReleaseResource(RES_SEL_CARD_MARIO);
-    ReleaseResource(0x730);
+    ReleaseResource(RES_SEL3_GLOW);
 }
 /* `setting` is a named local: without it Start is small enough to be
  * inlined into Update, which the target calls. */

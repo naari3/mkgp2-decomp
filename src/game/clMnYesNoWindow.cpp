@@ -449,7 +449,7 @@ void clMnSelYes::DrawLabel() {
     }
     if (promptActive && state <= 1) {
         c.Clear();
-        c.resId = 0x730;
+        c.resId = RES_SEL3_GLOW;
         c.SetColor((col & ~0xFF) | fader70->Value());
         float sy = scaleY * fader78->Value();
         float sx = scaleX * fader74->Value();
@@ -460,7 +460,7 @@ void clMnSelYes::DrawLabel() {
         c.DrawOnce(lay);
     }
     if (!isEnglishVersion()) {
-        int res = 0x729;
+        int res = RES_SEL3_YES;
         float px;
         float py;
         px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
@@ -478,7 +478,7 @@ void clMnSelYes::DrawLabel() {
         float px;
         px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
         py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
-        PutAbs(c, 0x729, col, px, py, lay);
+        PutAbs(c, RES_SEL3_YES, col, px, py, lay);
     }
     c.Clear();
     c.resId = buttonRes;
@@ -627,7 +627,7 @@ void clMnSelNo::DrawLabel() {
         oy = 8.0f;
     }
     if (!isEnglishVersion()) {
-        int res = 0x72A;
+        int res = RES_SEL3_NO;
         float py;
         float px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
@@ -644,7 +644,7 @@ void clMnSelNo::DrawLabel() {
         float px;
         px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
-        PutAbs(c, 0x72A, col, px, py, lay);
+        PutAbs(c, RES_SEL3_NO, col, px, py, lay);
     }
     PUT_BUTTON(c, buttonRes, col, kNoLabelOffsetX[1] + f, kNoLabelOffsetY[1] + oy, lay);
     if (showText) {

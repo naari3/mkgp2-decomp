@@ -495,7 +495,7 @@ extern "C" void clMrrDisp2_Load(void) {
     PreloadResource(RES_CP_MARK_DOWN);
     PreloadResource(0xC2D);
     PreloadResource(RES_NAM_EXPLOSION);
-    PreloadResource(0x1CD4);
+    PreloadResource(RES_NAM_TARGET_ALERT);
     PreloadResource(0x1CD6);
     if (g_gameMode != GAMEMODE_TA) {
         for (i = 0; i < 5; ++i) {

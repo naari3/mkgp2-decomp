@@ -27,7 +27,7 @@ inline clRsContinue::clRsContinue()
     PreloadResource(RES_BLANK);
     PreloadResource(0x72F);
     PreloadResource(RES_SEL_CARD_MARIO);
-    PreloadResource(0x730);
+    PreloadResource(RES_SEL3_GLOW);
     /* the `== 1` on the comparison is in the code (a cror and a test) */
     if ((0.0f == g_flashFx->alpha) == 1) {
         fader->Set(255, 0, 15);
@@ -64,7 +64,7 @@ clRsContinue::~clRsContinue() {
     ItemDisplay_GetOrCreate()->Hide();
     ReleaseResource(0x72F);
     ReleaseResource(RES_SEL_CARD_MARIO);
-    ReleaseResource(0x730);
+    ReleaseResource(RES_SEL3_GLOW);
 }
 
 void clRsContinue::Update() {
