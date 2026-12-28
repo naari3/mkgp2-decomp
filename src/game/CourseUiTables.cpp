@@ -1,4 +1,4 @@
-/* The course screens' id tables: course background images, cup panels,
+/* The course screens' id tables: course background images, cup names,
  * round labels, course name sprites and the record cursor's x position. */
 #include "game/CourseUiTables.h"
 /* --- owned .rodata 0x8039EA10..0x8039ECC8 (tools/own_data.py) --- */
@@ -21,7 +21,7 @@ const short g_courseBgImages[17][8][2] = {
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } }, /* CUP_YI_CHALLENGE */
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } } /* CUP_DN_CHALLENGE */
 };
-const short g_cupPanelSpriteIds[18] = { 0x1729, 0x172A, 0x172C, 0x172D, 0x172E, 0x172F, 0x1730, 0x1729, 0x172B, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+const short g_cupNameSprites[18] = { 0x1729, 0x172A, 0x172C, 0x172D, 0x172E, 0x172F, 0x1730, 0x1729, 0x172B, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 const short g_roundLabelAnimIds[8] = { 0x1732, 0x1733, 0x1734, 0x1735, 0x1732, 0x1733, 0x1734, 0x1735 };
 const short g_courseNameSprites[8][2] = { 0x16E8, 0x16E7, 0x16EB, 0x16EC, 0x16FD, 0x16FE, 0x16FF, 0x1700, 0x1701, 0x1702, 0x1703, 0x1704, 0x16E5, 0x16E6, 0x16E9, 0x16EA };
 const float g_courseRecordCursorX[17] = { 450.0f, 420.0f, 376.0f, 460.0f, 430.0f, 386.0f, 430.0f, 460.0f, 490.0f, 418.0f, 500.0f, 516.0f, 410.0f, 415.0f, 460.0f, 510.0f, 0.0f };
@@ -34,7 +34,7 @@ short Course_GetNameSprite(int cup, int round) { return g_courseNameSprites[cup 
 
 short Round_GetLabelAnimId(int round) { return g_roundLabelAnimIds[round]; }
 
-short Cup_GetPanelSpriteId(int cup) { return g_cupPanelSpriteIds[cup]; }
+short Cup_GetNameSprite(int cup) { return g_cupNameSprites[cup]; }
 
 /* The two halves (512 and 128 pixels wide) of the course's background picture
  * (tpl2_BGimg_*_Na/b), which the please-wait and time attack result screens

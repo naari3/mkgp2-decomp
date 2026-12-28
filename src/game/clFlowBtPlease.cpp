@@ -370,7 +370,7 @@ clFlowBtPlease::clFlowBtPlease() {
         SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
         list.push_back(entry);
     }
-    entry = new nsMenuUtil::clSpriteNode(320.0f, 70.0f, Cup_GetPanelSpriteId(g_cupId), 7, 20);
+    entry = new nsMenuUtil::clSpriteNode(320.0f, 70.0f, Cup_GetNameSprite(g_cupId), 7, 20);
     SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
     list.push_back(entry);
     entry = new nsMenuUtil::clSpriteNode(320.0f, 94.0f, 0x17AE, 7, 20);

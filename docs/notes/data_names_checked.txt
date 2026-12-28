@@ -70,7 +70,7 @@ g_courseNameSprites
 g_creditHudMode
 g_creditHudSlot
 g_crsDispPosByMode
-g_cupPanelSpriteIds
+g_cupNameSprites
 g_cupRoundTable
 g_cupRoundTableStorage
 g_deguItemCooldownSecs

@@ -100,7 +100,7 @@ clFlowGpPlease::clFlowGpPlease() {
     panel->tracks[1].SetAll(0.0f, 1.05f, 0.05f, 0.0f, 0.0f);
     FadeNodeIn(panel);
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(320.0f, 90.0f, Cup_GetPanelSpriteId(g_cupId), 7, 20);
+    panel = new nsMenuUtil::clSpriteNode(320.0f, 90.0f, Cup_GetNameSprite(g_cupId), 7, 20);
     FadeNodeIn(panel);
     list.push_back(panel);
     if (g_roundIndex >= 4) {

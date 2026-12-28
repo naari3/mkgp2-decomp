@@ -5034,3 +5034,4 @@ g_coursePreviewAnimIds -> g_courseBgImages.
 | Address | Old | New |
 |---|---|---|
 | 0x801D8DB4 | `Course_GetPreviewAnimId` | `Course_GetBgImage` |
+| 0x801D8DA0 | `Cup_GetPanelSpriteId` | `Cup_GetNameSprite` (tpl2_JP_sp_CUPname, 256x46; data g_cupNameSprites) |
