@@ -185,15 +185,6 @@ inline float KartMovement::MinimumResponse() {
     return config->minResponse * mueScale;
 }
 
-static void Add(Vec &v, const Vec &b) { v.x += b.x; v.y += b.y; v.z += b.z; }
-
-static float Dot(const Vec &a, const Vec &b) {
-    float x = a.x*b.x;
-    float y = a.y*b.y;
-    float z = a.z*b.z;
-    return z + (x+y);
-}
-
 static float SteeringMagnitude(float value) {
     double magnitude = __fabs(value);
     return (float)magnitude;
@@ -738,12 +729,6 @@ static float LengthSquared(const Vec3c& v) {
     return v.z*v.z + (v.x*v.x + v.y*v.y);
 }
 
-static void SetVector(Vec &n, float x, float y, float z) {
-    n.x = x;
-    n.y = y;
-    n.z = z;
-}
-
 static void RemoveNormal(Vec& v, const Vec& n) {
     float dot = v.z*n.z + (v.x*n.x + v.y*n.y);
     v.x -= n.x*dot; v.y -= n.y*dot; v.z -= n.z*dot;
@@ -864,36 +849,33 @@ void KartMovement::CollisionUpdate() {
     } while (collided && retries < 16);
 }
 
-static float ForceLength(const Vec &v) {
-    return sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
-}
-
-static void ForceNormalize(Vec &v) {
-    float len = ForceLength(v);
+/* Vec3c::Normalize without the length it returns. */
+static void ForceNormalize(Vec3c &v) {
+    float len = v.Length();
     if (len <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
     } else {
-        Scale(v, 1.0f / len);
+        v.Scale(1.0f / len);
     }
 }
 
-/* Adds a thousandth of the component along `n`, horizontally. `n` is itself
- * const: a plain pointer or a reference gives other registers. */
-static void ForceAddAlong(Vec &v, const Vec *const n, float dot) {
-    v.x += 0.001f * (n->x * dot);
-    v.z += 0.001f * (n->z * dot);
+/* Adds a thousandth of v's component along n, horizontally. */
+static void ForceAddAlong(Vec3c &v, const Vec3c &n) {
+    float dot = n.Dot(v);
+    v.x += 0.001f * (n.x * dot);
+    v.z += 0.001f * (n.z * dot);
 }
 
 /* Adds input, flattened, to the frame's impulse, which is capped at 1000. */
 void KartMovement::AddHorizontalImpulse(const Vec *input) {
-    Vec v;
-    SetVector(v, input->x, input->y, input->z);
+    Vec3c v;
+    v.Set(input->x, input->y, input->z);
     v.y = 0.0f;
-    if (ForceLength(v) <= 0.0f) return;
-    Vec n;
-    SetVector(n, this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
+    if (v.Length() <= 0.0f) return;
+    Vec3c n;
+    n.Set(this->orientation.m[0][0], 0.0f, this->orientation.m[0][2]);
     ForceNormalize(n);
-    ForceAddAlong(v, &n, Dot(&n, &v));
+    ForceAddAlong(v, n);
     this->impulse.Add(v);
     float len = this->impulse.Length();
     if (len > 1000.0f) {
@@ -920,13 +902,6 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     this->orientation.m[3][0] = position.x;
     this->orientation.m[3][1] = position.y;
     this->orientation.m[3][2] = position.z;
-}
-
-static void RemoveComponent(Vec *v, Vec *n) {
-    float d = v->x * n->x + v->y * n->y + v->z * n->z;
-    v->x -= n->x * d;
-    v->y -= n->y * d;
-    v->z -= n->z * d;
 }
 
 /* Starts a jump of strength f while at least two wheels touch and no jump is
@@ -1039,19 +1014,6 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
 
 static void TransformVector(Vec3c *v, const Matrix44 *m) {
     TransformCorner(v, m, v);
-}
-
-static void RotateYaw(Matrix44 *transform, float angle) {
-    Matrix44 rotation;
-    rotation.Identity();
-    float c, s;
-    double radians = 0.017453292519943295 * angle;
-    c = cosf(radians);
-    s = sinf(radians);
-    rotation.m[0][0] = c; rotation.m[2][0] = s;
-    rotation.m[2][2] = c; rotation.m[0][2] = -s;
-    rotation *= *transform;
-    *transform = rotation;
 }
 
 /* Turns the kart, its velocity and impulse by angle degrees about the
