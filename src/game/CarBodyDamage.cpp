@@ -262,7 +262,7 @@ inline bool nsCarBodyDamage::clTornadoDamage::Tick() {
         if (count > 6) {
             bool landed = owner->IsLanded();
             if (!landed) {
-                owner->kart->SetTireColorY(0.1f);
+                owner->kart->SetSquashY(0.1f);
             }
             return landed;
         }

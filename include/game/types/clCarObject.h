@@ -92,7 +92,7 @@ public:
     void SetGripScale(float v);
     void SetSpeedScale(float v);
     void SetVelocity(Vec *v);
-    void SetTireColorY(float y);
+    void SetSquashY(float y);
     unsigned char TryHop(unsigned char spin);
     void SetMaxFallSpeed(float v);
     void SetYaw(float v);

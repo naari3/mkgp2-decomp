@@ -1065,7 +1065,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     return 1;
 }
 
-void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 */
+void clCarObject::SetSquashY(float y) { /* 0x8004F560 size:0x24 */
     visual.get()->SetSquashY(y);
 }
 
