@@ -5469,3 +5469,5 @@ its kind (2 or 3, from the request's flags) and its error code.
 - 2026-12-28 fakematch thread: `SetScreenSize` -> `clLensFlare::SetScreenSize` (?, LensFlare.cpp): member instead of a free function taking the object.
 
 - 2026-12-28 fakematch thread: `StarRestart` -> `clRubStar::Restart` (?, clRubStar.cpp): member instead of a free function taking the object.
+
+- 2026-12-28 fakematch thread: `clCGameKP_DrawDefeat` -> `clCGameKP::DrawDefeat` (?, clCGameKP.cpp): member instead of a free function taking the object.

@@ -728,7 +728,7 @@ inline BlackShell::~BlackShell() {
  * headers and get .text sections of their own behind this file's.
  *
  * The coins' Draw comes in front of clCGameKP::DrawRace in the tables: see
- * clCGameKP_DrawDefeat at the end of the file (ASSUMED, dropped by the
+ * clCGameKP::DrawDefeat at the end of the file (ASSUMED, dropped by the
  * linker). No order file is needed. */
 void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     this->cmd = 0;
@@ -1684,15 +1684,15 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
  * of this file was generated first and named the coins' Draw, and it is not
  * in the image. Only that much is known; the body is the defeat scene's draw
  * as Draw() has it. */
-extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
-    if (self->defeatDemo->scene->Ready() == 1) {
+void clCGameKP::DrawDefeat() {
+    if (defeatDemo->scene->Ready() == 1) {
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         SceneLights_SelectNearest();
-        self->defeatDemo->scene->DebugFlush();
+        defeatDemo->scene->DebugFlush();
         SceneFog_Apply();
-        self->demoVfx->Draw();
-        self->particles->Draw();
+        demoVfx->Draw();
+        particles->Draw();
         DrawManager_FlushFrame();
-        self->defeatDemo->scene->Render();
+        defeatDemo->scene->Render();
     }
 }
