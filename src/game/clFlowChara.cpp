@@ -783,7 +783,7 @@ int clFlowChara::HandleConfirm() {
             }
         }
         this->timeLeft = -1.0f;
-        PlayCourseNameVoice(g_characterId);
+        PlayCharacterNameVoice(g_characterId);
     }
     FlowTimer_Set(this->timeLeft);
     return this->result;
