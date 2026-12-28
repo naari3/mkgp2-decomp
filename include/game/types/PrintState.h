@@ -11,12 +11,11 @@
  * DrawErrorOverlay (2 inserting, 3 cleaning, 4 complete); `errorCode` is the
  * Sci2Card status code of a failed job and 0 after a good one (IsSuccess).
  * The method names are guesses that follow the names the functions had as C
- * functions (they are renamed back to those names in
- * tools/extab_user_renames.json). The states and IsRunning return bool: the
- * caller tests IsRunning's result as a byte while IsRunning passes the
- * state's result through untouched. IsSuccess returns unsigned char (a bool
- * `errorCode == 0` compiles differently). Fail() is the error transition
- * the three waiting states share (inlined; its name is a guess). */
+ * functions. The states and IsRunning return bool: the caller tests
+ * IsRunning's result as a byte while IsRunning passes the state's result
+ * through untouched. IsSuccess returns unsigned char (a bool `errorCode ==
+ * 0` compiles differently). Fail() is the error transition the three waiting
+ * states share (inlined; its name is a guess). */
 #include "game/types/pmf.h"
 
 class PrintState;
