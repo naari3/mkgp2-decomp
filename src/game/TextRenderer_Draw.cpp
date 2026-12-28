@@ -961,13 +961,6 @@ extern "C" void TextDraw_ReleaseNormalGlyphs(void *text) {
     self->glyphs[0] = 0xFFFF;
 }
 
-/* Release the large or the normal resource of every glyph the text
- * manager holds (the list ends at 0xFFFF), then empty the list. */
-static inline void ReleaseLargeGlyph(unsigned short id) {
-    CharEntry *glyph = &sGlyphTable[id];
-    ReleaseResource(glyph->largeResource);
-}
-
 extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
     TextManager *self = (TextManager *)text;
     for (int i = 0; i < 256; ++i) {
@@ -975,7 +968,8 @@ extern "C" void TextDraw_ReleaseLargeGlyphs(void *text) {
         if (id == 0xFFFF) {
             break;
         }
-        ReleaseLargeGlyph(id);
+        CharEntry *glyph = &sGlyphTable[id];
+        ReleaseResource(glyph->largeResource);
     }
     self->glyphs[0] = 0xFFFF;
 }
