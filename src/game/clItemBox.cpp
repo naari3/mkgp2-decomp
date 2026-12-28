@@ -215,6 +215,8 @@ void clItemBox::Draw() {
     DrawModel();
 }
 
+/* Starts the burst: every piece at pos, flying as described at
+ * TransitionToDebris. */
 inline void DebrisBurst::Burst(const Vec *pos, float dx, float dy, float dz) {
     unsigned int i;
     float rx;
@@ -314,6 +316,9 @@ int clItemBox::Debris() {
     return ITEMBOX_DEBRIS + finished; /* ITEMBOX_GONE once the burst ends */
 }
 
+/* Step 3, the box gone: the timer goes up by 1/180 a frame, but as written
+ * it is set to 1 the first frame, so the box pops out again on the next
+ * frame (step 0, timer and scale from 0). */
 int clItemBox::Idle() {
     timer += (1.0f / 180.0f);
     if (timer < 1.0f) {
@@ -330,6 +335,7 @@ int clItemBox::Idle() {
 
 BoxParticle::BoxParticle() : age(0.0f) {}
 
+/* Burst with the hit direction given as a vector (DebrisResponder). */
 inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
     unsigned int i;
     float bz, by, bx, x, y, dz, dy, dx;
