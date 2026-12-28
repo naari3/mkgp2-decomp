@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CUPSIDE_H
 #define GAME_TYPES_CUPSIDE_H
 
+/* The left (0) and right (1) arrow position and turn for one cup tile of the
+ * cup select (g_cupArrowPositions). */
 typedef struct CupSide {
     float x0;
     float y0;

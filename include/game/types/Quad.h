@@ -3,6 +3,7 @@
 
 #include "game/types/Vec.h"
 
+/* Four corner points (NokoNoko.cpp). */
 typedef struct Quad {
     Vec v[4];
 } Quad;

@@ -11,6 +11,8 @@ enum BananaState {
     BANANA_GONE = 2
 };
 
+/* One banana of a BananaField: its state, where it lies, its turn, and a
+ * timer. */
 typedef struct Banana {
     int state; /* BananaState */
     Vec pos;
