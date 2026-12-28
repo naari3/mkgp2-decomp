@@ -181,6 +181,21 @@ enum YesNoSprite {
     RES_SEL3_CARD_INSERT = 0x735  /* a hand putting a card in */
 };
 
+/* The kinds of yes / no window (YesNo_Open, clMnYesNoWindow_Create), the rows of
+ * the button picture and text tables in clMnPopupText.cpp. The kinds not named
+ * here have no caller we know of. */
+enum YesNoKind {
+    YESNO_HAVE_CARD = 0,       /* "持っている" / "持っていない" */
+    YESNO_MAKE_CARD = 1,       /* "作る" / "作らない" (CREDIT_SLOT_CARD_BUY) */
+    YESNO_RENEW_CARD_END = 2,  /* renew the card after the race, or it is not saved */
+    YESNO_CONTINUE = 3,        /* continue (CREDIT_SLOT_NEXT_RACE) */
+    YESNO_CONTINUE_TITLE = 4,  /* continue, with the next round's title won */
+    YESNO_RENEW_CARD_START = 10, /* renew the card before the race, or it cannot be played */
+    YESNO_REWRITE_CARD_END = 11,
+    YESNO_REWRITE_CARD_START = 12,
+    YESNO_KIND_COUNT = 14
+};
+
 /* The "!" warning sign (tpl2_Nam_target.tpl; clMrrCaution.h, clMrrDisp2.cpp). */
 enum NamTargetSprite {
     RES_NAM_TARGET_ALERT = 0x1CD4
@@ -322,6 +337,18 @@ enum GameSprite {
     RES_NAMCAM_CAMERA_UNAVAILABLE_E = 0x1A7,
     RES_SEL_CARD_MARIO = 0x734, /* Mario holding up a card */
     RES_SEL_HAVE_IT = 0x74C, /* "持っている" */
+    RES_SEL_DONT_HAVE_IT = 0x74D, /* "持っていない" */
+    RES_SEL_MAKE = 0x74E,      /* "作る" */
+    RES_SEL_DONT_MAKE = 0x74F, /* "作らない" */
+    RES_SEL_PIC_INSERT_CARD = 0x736, /* the yes / no button pictures: a card going in */
+    RES_SEL_PIC_INSERT_COIN = 0x737,
+    RES_SEL_PIC_WRITE_CARD = 0x738,  /* a pen on a card */
+    RES_SEL_PIC_PLAY_ON = 0x73A,     /* Mario at the cabinet */
+    RES_SEL_PIC_WALK_AWAY = 0x73D,   /* Mario walking off */
+    RES_SEL_PIC_WRITE_CARD_2 = 0x73E,
+    RES_SEL_PIC_RACE = 0x73F,        /* the karts */
+    RES_SEL_PIC_NO_CARD = 0x746,     /* a crossed-out card */
+    RES_SEL_PIC_KART = 0x747,        /* Mario in his kart */
     RES_SEL_NEXT_ROUND_QUESTION = 0x8A9, /* "次のラウンドに挑戦しますか？" */
     RES_SEL_150CC_BAND = 0x8C5,
     RES_RESULT_SPARKLE = 0x96A,

@@ -328,15 +328,15 @@ void clMnCardT02::Update() {
         if (MsgPopup_GetCurrent() == -1) {
             if (g_currentSceneState < 44) {
                 if (slot == CREDIT_SLOT_CARD_RENEW) {
-                    YesNo_Open(10, 1);
+                    YesNo_Open(YESNO_RENEW_CARD_START, 1);
                 } else {
-                    YesNo_Open(12, 1);
+                    YesNo_Open(YESNO_REWRITE_CARD_START, 1);
                 }
             } else {
                 if (slot == CREDIT_SLOT_CARD_RENEW) {
-                    YesNo_Open(2, 1);
+                    YesNo_Open(YESNO_RENEW_CARD_END, 1);
                 } else {
-                    YesNo_Open(11, 1);
+                    YesNo_Open(YESNO_REWRITE_CARD_END, 1);
                 }
             }
             fader->Set(0, 30, 30);
