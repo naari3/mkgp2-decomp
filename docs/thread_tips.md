@@ -12111,6 +12111,15 @@ constructor) and resultscene's ResultParamsSprite with the dol unchanged.
   / ItemStateSlotC_TryArm are still free: car.cpp passes float * and void *
   views (orientation rows, the grab argument) where they take FxMatrix / int.
 
+- Checked 12-28 (lane 2, tools/helpers/free_fn_census.py): card_pack and
+  card_unpack (card2.cpp): the mkgp2-pc port's own C code calls them by
+  these names. clCSSceneNextRace's DrawNextRaceInfo: as a member the unit no
+  longer matches (code 100 % to 32 %). flow_course.cpp's UpdatePreview,
+  UpdateArrows, UpdateRemoteIcons and the CoursePulse helpers
+  (Activate/DeactivatePulse, Show/HidePulse, PulseAlpha): they live in the
+  file's namespaces (course_update, course_data) and reach Update through
+  using-declarations, which is how the unit gets its data order.
+
 ## C units built with -Cpp_exceptions on, moved to .cpp (lane 3, 12-23)
 
 - Done: WeatherSystem, ClStream, RaceVoice (its trailing zero data block reversed), ShadowTree, NokoNoko, BananaField, HomingTarget_Draw (now `EffectHandle::Draw`), SceneFog, TaPassword, DebugOverlay_KartPhysics (now `KartMovement::DrawDebugOverlay`), Backup_Region, BBox_HideAll (now `BBox::Hide`), PathCursor (lane 2, 12-24: its InitFromPath/Free/ResetToPath are now the real constructor, destructor and member), KartEffectFadeTransit (lane 2, 12-24: methods, ctor, dtor; it needed `extab_padding=b""` in configure.py, else the json `__dl__FPv` key is never applied and the link fails on `operator delete`). Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
