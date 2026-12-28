@@ -51,9 +51,9 @@ extern const float g_shadowBillboardCamTable[13][2][4] = {
 extern const float sUnreadCameraScales[3] = {1.0f, 0.7f, 0.9f};
 extern const float sShadowLerpRates[3] = {0.075f, 0.075f, 0.075f};
 
-PCShake::~PCShake() {}
+PlayCamShake::~PlayCamShake() {}
 
-PCSpin::~PCSpin() {}
+PlayCamSpin::~PlayCamSpin() {}
 
 void clPlayCamera::SetFirstPersonView(int enabled)
 {
@@ -69,11 +69,11 @@ void clPlayCamera::SetFirstPersonView(int enabled)
  * degree-to-radian factor at the head of the file's constants
  * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
  * LerpView. */
-unsigned char PCShake::IsActive() const {
+unsigned char PlayCamShake::IsActive() const {
     return timer > 0;
 }
 
-void PCShake::SetFromView(float dir) {
+void PlayCamShake::SetFromView(float dir) {
     clCamera *scene = GetCourseScene3D();
     if (scene != 0) {
         float (*m)[4] = scene->GetViewMatrix_Cached();
@@ -83,7 +83,7 @@ void PCShake::SetFromView(float dir) {
     }
 }
 
-void PCShake::Step() {
+void PlayCamShake::Step() {
     timer--;
     if ((timer & 3) <= 1) {
         SetFromView(1.0f);
@@ -99,7 +99,7 @@ void PCShake::Step() {
     }
 }
 
-void PCSpin::Start() {
+void PlayCamSpin::Start() {
     on = 0;
     step = 0.0f;
     angle = 0.0f;
@@ -286,9 +286,9 @@ inline Vec ZeroVec()
 }
 
 static const Vec kCameraOffset = {0.0f, 0.0f, 0.0f}; /* Tick */
-static const Vec kNoShake = {0.0f, 0.0f, 0.0f};      /* PCShake::GetOffset */
+static const Vec kNoShake = {0.0f, 0.0f, 0.0f};      /* PlayCamShake::GetOffset */
 
-inline Vec PCShake::GetOffset() const {
+inline Vec PlayCamShake::GetOffset() const {
     if (IsActive() == 1) {
         return offset;
     }
@@ -806,7 +806,7 @@ void clPlayCamera::RotateByYaw(float yaw) {
     *dst = rot;
 }
 
-/* The deleting destructor: the view matrix buffer is a PCMtxBuf. */
+/* The deleting destructor: the view matrix buffer is a PlayCamMtxBuf. */
 clPlayCamera::~clPlayCamera() {}
 
 clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement *src_, unsigned char active_,
