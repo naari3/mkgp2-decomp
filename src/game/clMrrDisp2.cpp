@@ -25,11 +25,11 @@ struct clMrrItemEffect {
     float x,y,scale;
     bool Draw(unsigned char);
     void SetPosition(float px, float py) { x=px; y=py; }
-    std::auto_ptr<clFloatCounter> fade, size;
+    std::auto_ptr<clFloatCounter> grow, size;
     std::auto_ptr<clIntCounter> alpha;
     clMrrItemEffect(int l) : layer(l), x(0.0f), y(0.0f), scale(1.0f),
-        fade(new clFloatCounter), size(new clFloatCounter), alpha(new clIntCounter) {
-        fade->Set(0.0f, 1.0f, 10);
+        grow(new clFloatCounter), size(new clFloatCounter), alpha(new clIntCounter) {
+        grow->Set(0.0f, 1.0f, 10);
         size->Set(0.0f, 1.5707964f, 20);
         alpha->Set(0,255,10);
     }
@@ -55,7 +55,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     bool result = 1;
     ResCtrl c;
     int layer = this->layer;
-    float scale = this->scale * fade->Value();
+    float scale = this->scale * grow->Value();
     c.Clear();
     c.resId = RES_NAM_EXPLOSION;
     float x = this->x;
@@ -77,12 +77,12 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     if (draw) {
         c.DrawOnce(layer);
     }
-    MrrTweenTick(fade.get());
+    MrrTweenTick(grow.get());
     MrrTweenTick(size.get());
     MrrTweenTick(alpha.get());
-    if (fade->frame >= fade->duration) {
-        if (1.0f == fade->Value()) {
-            fade->Set(1.0f, 0.0f, 10);
+    if (grow->frame >= grow->duration) {
+        if (1.0f == grow->Value()) {
+            grow->Set(1.0f, 0.0f, 10);
             alpha->Set(255, 0, 10);
         } else {
             result = 1;
@@ -97,10 +97,10 @@ clMrrItem::clMrrItem(KartDriver *o, int id, int l)
  lastDropped(owner->itemStats->GetCountDropped()),
  lastHammer(owner->itemStats->GetCountHammer()),
  lastSelfUse(owner->itemStats->GetCountSelfUse()), category(0),
- x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter),
+ x(0.0f), y(0.0f), scale(1.0f), zoom(new clFloatCounter),
  alpha(new clIntCounter), size(new clFloatCounter), color(new clIntCounter),
  flash(new clIntCounter), offset(new clFloatCounter), burst(0) {
- fade->Set(0.0f, 1.5f,8);
+ zoom->Set(0.0f, 1.5f,8);
  alpha->Set(255,255,8);
  size->Set(0.0f,1.5f,8);
  color->Set(255,255,8);
@@ -137,7 +137,7 @@ void clMrrItem::Trigger() {
                 category = 3;
                 lastSelfUse = selfUse;
             }
-            fade->Set(1.0f, 1.5f, 10);
+            zoom->Set(1.0f, 1.5f, 10);
             alpha->Set(255, 255, 1);
             size->Set(1.0f, 2.0f, 10);
             color->Set(255, 255, 1);
@@ -150,21 +150,21 @@ void clMrrItem::Trigger() {
 }
 
 void clMrrItem::Update() {
-    fade->Step();
+    zoom->Step();
     alpha->Step();
     size->Step();
     color->Step();
     flash->Step();
     offset->Step();
-    if (fade->Done()) {
-        float v = fade->Value();
+    if (zoom->Done()) {
+        float v = zoom->Value();
         switch (state) {
         case STATE_APPEAR: {
             if (1.5f == v) {
-                fade->Set(1.5f, 1.0f, 8);
+                zoom->Set(1.5f, 1.0f, 8);
                 size->Set(1.5f, 1.0f, 8);
             } else {
-                fade->Set(1.0f, 1.0f, 1);
+                zoom->Set(1.0f, 1.0f, 1);
                 size->Set(1.0f, 1.0f, 1);
                 state = STATE_IDLE;
             }
@@ -174,16 +174,16 @@ void clMrrItem::Update() {
             if (1.5f == v) {
                 switch (category) {
                 case 1:
-                    fade->Set(1.5f, 1.0f, 10);
+                    zoom->Set(1.5f, 1.0f, 10);
                     size->Set(2.0f, 1.0f, 10);
                     offset->Set(0.0f, -59.0f, 10);
                     break;
                 case 3:
-                    fade->Set(1.5f, 1.0f, 10);
+                    zoom->Set(1.5f, 1.0f, 10);
                     size->Set(2.0f, 1.0f, 10);
                     break;
                 default:
-                    fade->Set(1.5f, 1.0f, 10);
+                    zoom->Set(1.5f, 1.0f, 10);
                     size->Set(2.0f, 1.0f, 10);
                     alpha->Set(255, 255, 17);
                     offset->Set(0.0f, 32.0f, 10);
@@ -192,20 +192,20 @@ void clMrrItem::Update() {
             } else {
                 switch (category) {
                 case 1:
-                    fade->Set(1.0f, 1.2f, 10);
+                    zoom->Set(1.0f, 1.2f, 10);
                     size->Set(1.0f, 1.2f, 10);
                     flash->Set(0, 255, 10);
                     offset->Set(-59.0f, -59.0f, 1);
                     state = STATE_PULSE;
                     break;
                 case 3:
-                    fade->Set(1.0f, 1.2f, 10);
+                    zoom->Set(1.0f, 1.2f, 10);
                     size->Set(1.0f, 1.2f, 10);
                     flash->Set(0, 255, 10);
                     state = STATE_PULSE;
                     break;
                 default:
-                    fade->Set(1.0f, 1.0f, 1);
+                    zoom->Set(1.0f, 1.0f, 1);
                     size->Set(1.0f, 1.0f, 1);
                     alpha->Set(0, 0, 1);
                     offset->Set(32.0f, 32.0f, 1);
@@ -220,11 +220,11 @@ void clMrrItem::Update() {
             break;
         case STATE_PULSE:
             if (1.2f == v) {
-                fade->Set(1.2f, 1.0f, 10);
+                zoom->Set(1.2f, 1.0f, 10);
                 size->Set(1.2f, 1.0f, 10);
                 flash->Set(255, 0, 10);
             } else {
-                fade->Set(1.0f, 1.2f, 10);
+                zoom->Set(1.0f, 1.2f, 10);
                 size->Set(1.0f, 1.2f, 10);
                 flash->Set(0, 255, 10);
             }
@@ -270,7 +270,7 @@ inline void clMrrItem::CheckUsed() {
         }
         if (changed) {
             category = 4;
-            fade->Set(0.0f, 0.0f, 1);
+            zoom->Set(0.0f, 0.0f, 1);
             this->size->Set(0.0f, 0.0f, 1);
             flash->Set(0, 0, 1);
             state = STATE_GONE;
@@ -294,7 +294,7 @@ void clMrrItem::Draw(unsigned char visible) {
         }
     }
     {
-        float size = scale * fade->Value();
+        float size = scale * zoom->Value();
         r.Clear();
         r.resId = 0xc2d;
         offset = offset * scale;
@@ -555,7 +555,7 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
 }
 
 void clMrrDisp2::UpdateFaces() {
-    float fade = this->fade->Value();
+    float slide = this->slide->Value();
     clCarObject *player = GetPlayerCarObject();
     if (player) {
         RivalPosition position;
@@ -568,7 +568,7 @@ void clMrrDisp2::UpdateFaces() {
         int nearest = path->cursor.FindNearest(0, position.x, position.y, position.z, 800.0f);
         float playerDistance = CalcCenter(nearest, &position);
         int delta[8];
-        float y = 465.0f + fade;
+        float y = 465.0f + slide;
         for (int i = 0; i < 8; ++i) {
             unsigned char active = 0;
             if (karts[i]) {
@@ -722,18 +722,18 @@ void clMrrDisp2::Update() {
     switch (state) {
     case STATE_WAIT:
         if (g_countdownPhase < 4) {
-            state = STATE_FADE_IN;
-            fade->Set(220.0f, 0.0f, 7);
+            state = STATE_SLIDE_IN;
+            slide->Set(220.0f, 0.0f, 7);
         }
         break;
-    case STATE_FADE_IN:
-        if (fade->Done()) {
+    case STATE_SLIDE_IN:
+        if (slide->Done()) {
             state = STATE_SHOWN;
         }
         break;
     case STATE_SHOWN:
         break;
-    case STATE_FADE_OUT:
+    case STATE_SLIDE_OUT:
         state = STATE_RELEASE;
         break;
     case STATE_RELEASE:
@@ -745,8 +745,8 @@ void clMrrDisp2::Update() {
     if (hideTimer >= 0) {
         --hideTimer;
         if (hideTimer == 0) {
-            state = STATE_FADE_OUT;
-            fade->Set(0.0f, 220.0f, 7);
+            state = STATE_SLIDE_OUT;
+            slide->Set(0.0f, 220.0f, 7);
         }
     }
     UpdateFaces();
@@ -756,7 +756,7 @@ void clMrrDisp2::Update() {
             p->DrawItemPanel();
         }
     }
-    fade->Step();
+    slide->Step();
 }
 
 void clMrrDisp2::Draw() {
@@ -774,7 +774,7 @@ void clMrrDisp2::Draw() {
 }
 
 void clMrrDisp2::Start(int) {
-    if (state < STATE_FADE_OUT) {
-        state = STATE_FADE_OUT;
+    if (state < STATE_SLIDE_OUT) {
+        state = STATE_SLIDE_OUT;
     }
 }
