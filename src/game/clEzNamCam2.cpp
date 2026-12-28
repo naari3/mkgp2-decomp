@@ -123,7 +123,7 @@ void NamCamImage::Draw() {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     short halfWidth;
     halfWidth = (short)(lbl_806DA594 * g_namCamFrameScale);
-    halfHeight = (short)(lbl_806DA5F8 * g_namCamFrameScale);
+    halfHeight = (short)(lbl_806DA5F8[0] * g_namCamFrameScale);
     short x = g_namCamPhotoPosX;
     y = g_namCamPhotoPosY;
     xLeft = x - halfWidth;

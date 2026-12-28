@@ -166,7 +166,7 @@ unsigned char CameraAvailable_Get();
 unsigned char CameraOff_Get();
 void SetSyncTarget(int);
 unsigned char Sci2Card_IsCardInReader();
-extern const char lbl_806DA5AC[1];
+extern const char lbl_806DA5AC[4];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
 extern const int g_namCamMenuTimeShort, g_namCamMenuTime;
 extern const char *const g_namCamHintJp[], *const g_namCamHintEn[]; /* clMnPopupText.cpp */

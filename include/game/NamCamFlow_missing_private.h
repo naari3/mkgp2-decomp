@@ -26,7 +26,7 @@ int NamCam_LoadImage(void *imageData, void *dst, void *info);
 extern const float lbl_806DA580, lbl_806DA584, lbl_806DA58C;
 extern const float lbl_806DA5B4, lbl_806DA5B8, lbl_806DA5BC, lbl_806DA5C0;
 extern const float lbl_806DA5E0, lbl_806DA5E4, lbl_806DA5E8, lbl_806DA5EC;
-extern const float lbl_806DA5F0, lbl_806DA5F4, lbl_806DA5F8;
+extern const float lbl_806DA5F0, lbl_806DA5F4, lbl_806DA5F8[2];
 #ifdef __MWERKS__ /* elsewhere kNamCamBorderA/B are defined under these names (NamCamFlow_layout_private.h) */
 extern const float kNamCamBorderA[4][2], kNamCamBorderB[4][2];
 #endif
