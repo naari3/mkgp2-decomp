@@ -90,8 +90,6 @@ inline void RumbleState::operator delete(void *p) {
 
 static inline void Rumble_Tick(RumbleState *r) {
     int ch;
-    /* r->mode[ch], r->timer[ch], r->duration[ch] compile differently (tried
-     * 2026-12-25): the cursor is the original's. */
     for (ch = 0; ch < 2; ++ch) {
         switch (r->mode[ch]) {
         case RUMBLE_FLASH:
