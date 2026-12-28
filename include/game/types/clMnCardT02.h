@@ -39,7 +39,9 @@ struct clMnCardT02 : clMnCardT0Interface {
     void Save();
     void Eject();
     void Select();
-    int resumeState, mode, waitTimer, coins;
+    int resumeState;
+    int mode; /* 1: the card was not saved (the "not saved" prompts); clMnCardT0 passes 0 */
+    int waitTimer, coins;
     unsigned char firstTry;
     int slot;
     unsigned char readyShown, creditReady;
