@@ -39,6 +39,7 @@ struct HSD_CObj;
 #include "game/Debug.h"
 #include "game/types/clRBBubble.h"
 #include "game/JObjNav.h"
+#include "sysdolphin/baselib/dobj.h"
 
 extern "C" {
 /* SDK and sysdolphin prototypes on the game-side types this file uses:
@@ -46,7 +47,6 @@ extern "C" {
  * MSL C headers, which this unit builds without. */
 #include "sysdolphin/baselib/mobj.h"
 /* as above */
-void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 }
 

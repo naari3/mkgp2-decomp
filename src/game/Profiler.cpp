@@ -9,6 +9,8 @@
 #include "game/Profiler.h"
 #include "game/types/BackupData.h"
 #include "game/Debug.h"
+#include "dolphin/os.h"
+#include "libc/stdio.h"
 extern "C" unsigned char IsDisplayModeEnabled(int mode); /* Scene3D.cpp */
 #include "game/types/va_list.h"
 
@@ -17,8 +19,6 @@ extern "C" {
  * declares __va_list twice (game/types/va_list.h), and printf.h needs MSL's
  * ansi_files.h, not on the game units' include path. */
 extern int OSDisableInterrupts(void);
-extern void OSRestoreInterrupts(int);
-extern int vsprintf(char *, const char *, va_list);
 
 extern char g_debugTextBuffer[0x2010];
 extern unsigned char g_profilerBuf[0x2004];
