@@ -166,7 +166,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
         self->released = 0;
         self->kind = ITEM_HIGH_BEAM_HIT;
         self->sprite.modelIndex = 0x9B; /* no_model */
-        work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        work->fx[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
         if (work->fx[0] != 0) {
             work->fx[0]->slot.BindResource(FXMODEL_IT_B_01_HIGH_BEAM);
             work->fx[0]->slot.SetMatrixSourceEnabled(1);
@@ -175,7 +175,7 @@ void HighBeamItem_InitOrDestroyBeam(ItemObject *self) {
             work->fx[0]->slot.visible = 0;
         }
         for (i = 1; i < 4; i++) {
-            work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            work->fx[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (work->fx[i] != 0) {
                 work->fx[i]->slot.BindResource(FXMODEL_MARUBOKE_G);
                 work->fx[i]->slot.SetMatrixSourceEnabled(1);

@@ -16,22 +16,22 @@ extern "C" {
 CameraView g_drawEffectCamera;
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
-    KartFx_MasterTick,
+    KartFx_Master_Update,
     ItemHitFlash_Spawn,
     ItemHitFlash_Spawn,
     ItemHitFlash_Spawn,
-    DrawEffect_WaterSplash_Update,
-    DrawEffect_Cb_YellowAura_Tick,
-    DrawEffect_Cb_Fog_Spawner,
-    DrawEffect_Cb_IsekiFire_Init,
-    DrawEffect_Cb_Feather_Tick,
-    DrawEffect_Cb_Smoke_Spawner,
-    DrawEffect_Cb_Smoke_Spawner,
-    CharaPop_SpawnParts,
-    ToonSmoke_SpawnAll,
-    DrawEffect_FireMovie_Tick,
-    DrawEffect_FadeToBlackA_Tick,
-    DrawEffect_FadeToBlackB_Tick,
+    Effect_WaterSplash_Update,
+    Effect_YellowAura_Update,
+    Effect_FogSpawner_Update,
+    Effect_IsekiFire_Init,
+    Effect_Feather_Update,
+    Effect_SmokeSpawner_Update,
+    Effect_SmokeSpawner_Update,
+    Effect_CharaPop_SpawnParts,
+    Effect_ToonSmoke_SpawnAll,
+    Effect_FireMovie_Update,
+    Effect_FadeToBlackA_Update,
+    Effect_FadeToBlackB_Update,
     0
 };
 }
@@ -194,4 +194,4 @@ void DrawEffect::SetVariant(unsigned char variant) {
 }
 
 /* Callback of an effect that only holds a model for its owner. */
-void DrawEffect_NoopUpdate(DrawEffect *self) {}
+void Effect_Noop_Update(DrawEffect *self) {}

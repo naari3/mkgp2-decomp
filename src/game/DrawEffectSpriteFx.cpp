@@ -132,7 +132,7 @@ AnimEntry g_twinOverlayAnimB[6] = {
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 
 /* Defined below. */
-void ToonSmoke_Update(DrawEffect *e);
+void Effect_ToonSmoke_Update(DrawEffect *e);
 void CharaPop_Part_Update(ItemObject *self);
 /*
  * PompInkDrip @ 0x800B1670..0x800B1C88.
@@ -278,7 +278,7 @@ struct BurstParticle {
     signed char dead;  /* 0x1D */
 };
 /* Defined below. */
-void ParticleBurst_Draw(DrawEffect *self);
+void Effect_ParticleBurst_Draw(DrawEffect *self);
 /* The first half of the particles is drawn in front, the second behind. */
 enum BurstLayer { BURST_NEAR, BURST_FAR };
 /* The rising text's tuning (.sdata 0x806CF2F8..0x806CF310). */
@@ -290,29 +290,29 @@ float g_risingTextBoostGrowth = 1.5f;
 float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 /* Defined below. */
-void DebrisArray_DrawForward(DrawEffect *);
+void Effect_DebrisArray_DrawForward(DrawEffect *);
 void PompInkDrip_Render(void *arg);
 void PompInkDrip_AddDraw(VfxSlot *self);
-void PompSquash_Update(DrawEffect *self);
-void InkTip_Update(DrawEffect *self);
+void Effect_PompSquash_Update(DrawEffect *self);
+void Effect_InkTip_Update(DrawEffect *self);
 void OjamaScreen_Render(ItemObject *self);
 void OjamaScreen_AddDraw(ItemObject *self);
-void OjamaFrameBoard_Draw(DrawEffect *self);
-void OjamaFrameBoard_DrawCb(DrawEffect *self);
-void ParticleBurst_DrawCb(DrawEffect *self);
-void ParticleBurst_Update(DrawEffect *self);
+void Effect_OjamaFrameBoard_Draw(DrawEffect *self);
+void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self);
+void Effect_ParticleBurst_DrawCb(DrawEffect *self);
+void Effect_ParticleBurst_Update(DrawEffect *self);
 void RisingTextSprite_Update(ItemObject *self);
-void DebrisArray_DrawCb(DrawEffect *self);
+void Effect_DebrisArray_DrawCb(DrawEffect *self);
 
-/* DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
+/* Effect_DebrisArray_Update (the bikuri hako's shards): Item_BikuriHako spawns it
  * where the box breaks, at its position and velocity. A DebrisResponder owns
  * and moves the pieces; the effect is freed when they are done. */
-extern "C" void DebrisArray_Update(DrawEffect *self)
+extern "C" void Effect_DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->work.responder = new DebrisResponder(self->pos, self->vel);
-        self->slot.draw = reinterpret_cast<void (*)(VfxSlot *)>(DebrisArray_DrawCb);
+        self->slot.draw = reinterpret_cast<void (*)(VfxSlot *)>(Effect_DebrisArray_DrawCb);
         self->slot.drawArg = self;
         ++self->state;
         /* fall through */
@@ -329,23 +329,23 @@ extern "C" void DebrisArray_Update(DrawEffect *self)
     }
 }
 
-void DebrisArray_DrawCb(DrawEffect *self) {
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))DebrisArray_DrawForward, self, self->pos.x,
+void Effect_DebrisArray_DrawCb(DrawEffect *self) {
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_DebrisArray_DrawForward, self, self->pos.x,
                                            self->pos.y, self->pos.z, 0.0f);
 }
 
-void DebrisArray_DrawForward(DrawEffect *self) {
+void Effect_DebrisArray_DrawForward(DrawEffect *self) {
     self->work.responder->Rebind();
 }
 
-/* SpawnRisingTextAndBurst: what the bikuri hako shows the kart it hits
+/* Effect_RisingTextAndBurst_Spawn: what the bikuri hako shows the kart it hits
  * (Item_BikuriHako, when that kart draws effects): the rising text sprite
  * at the box and the screen burst, then this one-shot effect frees itself. */
-void SpawnRisingTextAndBurst(DrawEffect *effect) {
+void Effect_RisingTextAndBurst_Spawn(DrawEffect *effect) {
     Vec3_Copy(
         &(ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position,
         &effect->pos);
-    DrawEffect_SpawnDirect(ParticleBurst_Update);
+    DrawEffect_SpawnDirect(Effect_ParticleBurst_Update);
     effect->Free();
 }
 
@@ -398,10 +398,10 @@ void RisingTextSprite_Update(ItemObject *self) {
     DrawEffect_TickTimers(w->timers);
 }
 
-/* The screen burst of SpawnRisingTextAndBurst: 36 pieces thrown out of the
+/* The screen burst of Effect_RisingTextAndBurst_Spawn: 36 pieces thrown out of the
  * screen centre, half of them a little later and behind, falling until
  * they leave the screen. */
-void ParticleBurst_Update(DrawEffect *self) {
+void Effect_ParticleBurst_Update(DrawEffect *self) {
     float edge;
     float angle;
     int i;
@@ -443,7 +443,7 @@ void ParticleBurst_Update(DrawEffect *self) {
             }
             self->work.particles[i].dead = 0;
         }
-        self->slot.draw = (void (*)(VfxSlot *))ParticleBurst_DrawCb;
+        self->slot.draw = (void (*)(VfxSlot *))Effect_ParticleBurst_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     case DRAWEFFECT_STATE_RUN:
@@ -484,15 +484,15 @@ void ParticleBurst_Update(DrawEffect *self) {
     }
 }
 
-void ParticleBurst_DrawCb(DrawEffect *self) {
+void Effect_ParticleBurst_DrawCb(DrawEffect *self) {
     Vec p = { 0.0f, 0.0f, 1.0f };
     Mtx44_TransformVec3(&p, g_drawEffectCamera.world, p);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((void (*)(void *))ParticleBurst_Draw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_NoDepthBias((void (*)(void *))Effect_ParticleBurst_Draw,
                                                                      self, p.x, p.y, p.z, 0.0f);
 }
 
 /* Draws the burst's pieces as coloured, turning quads in screen space. */
-void ParticleBurst_Draw(DrawEffect *self) {
+void Effect_ParticleBurst_Draw(DrawEffect *self) {
     float m[4][4];
     float m34[3][4];
     BurstParticle *p;
@@ -547,24 +547,24 @@ void ParticleBurst_Draw(DrawEffect *self) {
 /* The rotating ring (ef_magnet_glow/_ring.dat) that follows the magnet item
  * (Item_Tick_Magnet.cpp), 0x800B3C8C..0x800B4164: a DrawEffect entry whose
  * work area is a MagnetRingWork (DrawEffect::ring). */
-void MagnetRing_Draw(DrawEffect *self);
-void MagnetRing_DrawCb(DrawEffect *self);
+void Effect_MagnetRing_Draw(DrawEffect *self);
+void Effect_MagnetRing_DrawCb(DrawEffect *self);
 
 /* The ring's per-frame callback. On the first frame it spawns the two
  * magnet effects (FXMODEL_MAGNET_GLOW and FXMODEL_MAGNET_RING, hidden; Draw
  * shows them itself)
- * and installs MagnetRing_DrawCb; once the owner sets finished it
+ * and installs Effect_MagnetRing_DrawCb; once the owner sets finished it
  * frees them and itself. */
-void MagnetRing_Update(DrawEffect *self) {
+void Effect_MagnetRing_Update(DrawEffect *self) {
     if (self->state == DRAWEFFECT_STATE_SETUP) {
-        self->ring.slotA = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->ring.slotB = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        self->ring.slotA = DrawEffect_SpawnDirect(Effect_Noop_Update);
+        self->ring.slotB = DrawEffect_SpawnDirect(Effect_Noop_Update);
         self->ring.slotA->slot.BindResource(FXMODEL_MAGNET_GLOW);
         self->ring.slotB->slot.BindResource(FXMODEL_MAGNET_RING);
         self->ring.slotA->slot.visible = 0;
         self->ring.slotB->slot.visible = 0;
         self->ring.masterPhase = 0.0f;
-        self->slot.draw = (void (*)(VfxSlot *))MagnetRing_DrawCb;
+        self->slot.draw = (void (*)(VfxSlot *))Effect_MagnetRing_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -583,7 +583,7 @@ void MagnetRing_Update(DrawEffect *self) {
  * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
  * be worked around with `#pragma opt_common_subs off`.
  */
-void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
+void Effect_MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
     int i;
 
     if (self != 0) {
@@ -618,9 +618,9 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
     }
 }
 
-/* 0x800B3E38: queues MagnetRing_Draw with the draw manager, sorted at the
+/* 0x800B3E38: queues Effect_MagnetRing_Draw with the draw manager, sorted at the
  * ring's position one unit toward the camera. */
-void MagnetRing_DrawCb(DrawEffect *self) {
+void Effect_MagnetRing_DrawCb(DrawEffect *self) {
     Vec pos;
     Vec toCamera;
     clDrawManager *mgr;
@@ -631,14 +631,14 @@ void MagnetRing_DrawCb(DrawEffect *self) {
     Vec3_Scale(1.0f / mag, &toCamera, &toCamera);
     Vec3_Add_DestFirst(&pos, &self->pos, &toCamera);
     mgr = teSingleton<clDrawManager>::GetInstance();
-    mgr->AddSorted_DepthRange((void (*)(void *))MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
+    mgr->AddSorted_DepthRange((void (*)(void *))Effect_MagnetRing_Draw, self, pos.x, pos.y, pos.z, 0.0f);
 }
 
-/* MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
+/* Effect_MagnetRing_Draw (0x800B3C8C size:0x1AC): draws the ring model's three
  * arms, two mirrored pieces each, scaled by their phases, on the ring's
  * matrix. Its callee-saved GPRs follow the declaration order (fx, i, slot ->
  * r30, r29, r28), and m must be declared before xf for the stack layout. */
-void MagnetRing_Draw(DrawEffect *self) {
+void Effect_MagnetRing_Draw(DrawEffect *self) {
     float m[4][4];
     float xf[3][4];
     MagnetRingWork *fx;
@@ -710,15 +710,15 @@ static void NameSprites_Select(int *ids, KartDriver *driver) {
     }
 }
 
-/* OjamaFrameBoard_Update (0x800B3AA8): the board that ITEM_OJAMA_FRAME
+/* Effect_OjamaFrameBoard_Update (0x800B3AA8): the board that ITEM_OJAMA_FRAME
  * carries (Item_Tick_OjamaFrame spawns it and sets work.driver to the
  * thrower). On its first tick it picks and preloads the thrower's two
  * sprites (NameSprites_Select) and installs the draw callback; once
  * finished it releases them and frees itself. */
-void OjamaFrameBoard_Update(DrawEffect *self) {
+void Effect_OjamaFrameBoard_Update(DrawEffect *self) {
     if (!self->state) {
         NameSprites_Select(&self->work.handle[0], self->work.driver);
-        self->slot.draw = (void (*)(VfxSlot *))OjamaFrameBoard_DrawCb;
+        self->slot.draw = (void (*)(VfxSlot *))Effect_OjamaFrameBoard_DrawCb;
         self->slot.drawArg = self;
         self->state++;
     }
@@ -734,18 +734,18 @@ void OjamaFrameBoard_Update(DrawEffect *self) {
     }
 }
 
-void OjamaFrameBoard_DrawCb(DrawEffect *self) {
+void Effect_OjamaFrameBoard_DrawCb(DrawEffect *self) {
     Vec at;
     Vec dir;
 
     Vec3_Subtract_DestFirst(&dir, &g_drawEffectCamera.eye, &self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude(&dir), &dir, &dir);
     Vec3_Add_DestFirst(&at, &self->pos, &dir);
-    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))OjamaFrameBoard_Draw,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))Effect_OjamaFrameBoard_Draw,
                                                                     self, at.x, at.y, at.z, 0.0f);
 }
 
-/* OjamaFrameBoard_Draw's tables (copied into locals): panel corners (back
+/* Effect_OjamaFrameBoard_Draw's tables (copied into locals): panel corners (back
  * then front), the corner signs, two zeroed scratch rows and the uv corners. */
 static const RibbonPts sRibbonPts = {{
     {-1.61452f, 1.54501f, 0.28736f},
@@ -762,7 +762,7 @@ static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
 static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
-/* OjamaFrameBoard_Draw (0x800B3250): draws the ojama frame's board. It sets
+/* Effect_OjamaFrameBoard_Draw (0x800B3250): draws the ojama frame's board. It sets
  * up a one-texture, vertex-colour GX pass, then draws the back panel
  * (work.handle[1], the line sprite) and the front picture (work.handle[0],
  * the name sprite) as quads through the effect's transposed world matrix.
@@ -772,7 +772,7 @@ static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
-void OjamaFrameBoard_Draw(DrawEffect *self) {
+void Effect_OjamaFrameBoard_Draw(DrawEffect *self) {
     if (SpriteFx_SetupGX()) {
         int color;
         Vec pts[8];
@@ -1180,11 +1180,11 @@ void UsaMimiEars_Update(ItemObject *self) {
     ItemObject_TickTimers(self->common.timers);
 }
 
-/* PompSplat_Spawn (0x800B1FBC): one-shot DrawEffect callback that
- * spawns a pump squash (PompSquash_Update) at the parent's translation plus
- * 6 ink tips (InkTip_Update) fanned around Z by the angle table, then frees
+/* Effect_PompSplat_Spawn (0x800B1FBC): one-shot DrawEffect callback that
+ * spawns a pump squash (Effect_PompSquash_Update) at the parent's translation plus
+ * 6 ink tips (Effect_InkTip_Update) fanned around Z by the angle table, then frees
  * itself. */
-void PompSplat_Spawn(DrawEffect *self) {
+void Effect_PompSplat_Spawn(DrawEffect *self) {
     float m[4][4];
     Vec pos;
     DrawEffect *child;
@@ -1196,13 +1196,13 @@ void PompSplat_Spawn(DrawEffect *self) {
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
 
-    child = DrawEffect_SpawnDirect(PompSquash_Update);
+    child = DrawEffect_SpawnDirect(Effect_PompSquash_Update);
     Vec3_Copy(&child->pos, &pos);
     child->work.driver = self->work.driver;
 
     angle = angles;
     for (i = 0; i < 6; i++) {
-        child = DrawEffect_SpawnDirect(InkTip_Update);
+        child = DrawEffect_SpawnDirect(Effect_InkTip_Update);
         Vec3_Copy(&child->pos, &pos);
         Vec3_Set(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
         Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
@@ -1215,10 +1215,10 @@ void PompSplat_Spawn(DrawEffect *self) {
     self->Free();
 }
 
-/* InkTip_Update (0x800B1DB0): one ink drop of the kart burst (resource
+/* Effect_InkTip_Update (0x800B1DB0): one ink drop of the kart burst (resource
  * 0x81 [eff_tip_ink.dat]). It spins, drifts by its velocity, starts falling after a random
  * delay and follows the kart's movement for 20 frames. */
-void InkTip_Update(DrawEffect *self) {
+void Effect_InkTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
@@ -1259,7 +1259,7 @@ void InkTip_Update(DrawEffect *self) {
 
 /* The pump's squash puff (FXMODEL_POMP_SQUASH) on the hit kart: grows and
  * fades over seven frames, moving with the kart. */
-void PompSquash_Update(DrawEffect *self) {
+void Effect_PompSquash_Update(DrawEffect *self) {
     Vec root;
 
     switch (self->state) {
@@ -1289,7 +1289,7 @@ void PompSquash_Update(DrawEffect *self) {
 /* The ink over a kart's screen after a pump shot hit it (FXMODEL_POMP_INK_TARE
  * and the twin overlay animations); fades when the kart is struck or after
  * 60 frames once ITEMFX_PUMP_HIT ends. */
-void PompInkDrip_Update(DrawEffect *self) {
+void Effect_PompInkDrip_Update(DrawEffect *self) {
     AnimState *anim;
     int doneA;
     int doneB;
@@ -1297,8 +1297,8 @@ void PompInkDrip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.flags = 1;
-        self->work.children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
-        self->work.children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        self->work.children[0] = DrawEffect_SpawnDirect(Effect_Noop_Update);
+        self->work.children[1] = DrawEffect_SpawnDirect(Effect_Noop_Update);
         self->work.children[1]->slot.BindResource(FXMODEL_POMP_INK_TARE);
         self->work.children[0]->slot.visible = 0;
         self->work.children[1]->slot.visible = 0;
@@ -1573,7 +1573,7 @@ void CharaPop_Part_Update(ItemObject *self) {
 }
 
 /* Effect type 12: breaks the pop model into its twelve parts. */
-void CharaPop_SpawnParts(DrawEffect *effect) {
+void Effect_CharaPop_SpawnParts(DrawEffect *effect) {
     int i;
 
     for (i = 0; i < 12; i++) {
@@ -1594,12 +1594,12 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
-/* One of the 17 toon smoke pops of ToonSmoke_SpawnAll (DRAWFX_TOON_SMOKE):
+/* One of the 17 toon smoke pops of Effect_ToonSmoke_SpawnAll (DRAWFX_TOON_SMOKE):
  * waits its delay, then grows, drifts from its start to its end point and
  * fades. Its per-pop tables are file statics, read from the first static
  * object of .rodata (the speed table) with addi+lwzx. The pop number is the
  * effect's variant and its countdown timers[0]. */
-void ToonSmoke_Update(DrawEffect *e) {
+void Effect_ToonSmoke_Update(DrawEffect *e) {
     switch (e->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (celebAnim[e->variant] == 0) {
@@ -1656,10 +1656,10 @@ void ToonSmoke_Update(DrawEffect *e) {
     }
 }
 
-void ToonSmoke_SpawnAll(DrawEffect *parent) {
+void Effect_ToonSmoke_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
-        DrawEffect *child = DrawEffect_SpawnDirect(ToonSmoke_Update);
+        DrawEffect *child = DrawEffect_SpawnDirect(Effect_ToonSmoke_Update);
         if (child) {
             child->variant = i;
             Vec3_Copy(&child->pos, &parent->pos);
@@ -1682,11 +1682,11 @@ const int g_fireMovieFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
-/* DrawEffect_FireMovie_Tick (0x800B08FC), effect type 14: plays the
+/* Effect_FireMovie_Update (0x800B08FC), effect type 14: plays the
  * 68-frame fire movie (g_fireMovieFrames) full screen from frame 82 on, preloading two frames ahead and
  * releasing the previous one, then fades in a full-screen overlay after
  * frame 110 and tears both sprites down after frame 190. */
-extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
+extern "C" void Effect_FireMovie_Update(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP: {
@@ -1794,10 +1794,10 @@ static void FadeToBlack(DrawEffect *p) {
 }
 
 /* Effect types 15 and 16 (DRAWFX_FADE_TO_BLACK_A / _B): two identical fades. */
-extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
+extern "C" void Effect_FadeToBlackA_Update(DrawEffect *p) {
     FadeToBlack(p);
 }
 
-extern "C" void DrawEffect_FadeToBlackB_Tick(DrawEffect *p) {
+extern "C" void Effect_FadeToBlackB_Update(DrawEffect *p) {
     FadeToBlack(p);
 }

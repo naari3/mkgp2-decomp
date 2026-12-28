@@ -52,7 +52,7 @@ void Item_Tick_Explosion(ItemObject *self) {
         } else {
             w->timers[0] = 0;
         }
-        w->fx = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
+        w->fx = DrawEffect_SpawnDirect(Effect_ExplosionCompound_Update);
         if (w->fx) {
             Vec3_Copy(&w->fx->pos, &self->position);
             if (self->kind == ITEM_BOMB_EXPLOSION) {
@@ -90,7 +90,7 @@ void Item_Tick_Explosion(ItemObject *self) {
 /* ITEM_ENRAKU_HIT, ITEM_KINOKO_NO_KONA_HIT and ITEM_ONARA_HIT, which
  * ITEM_ENRAKU, ITEM_KINOKO_NO_KONA and ITEM_ONARA turn into
  * (g_itemAliasTable): the smoke cloud; it spawns the item smoke effect
- * (DrawEffect_Cb_ItemSmoke_Swarm), hovers about 10 units over the ground
+ * (Effect_ItemSmokeSwarm_Update), hovers about 10 units over the ground
  * for 900 frames and registers as a hit area; ITEM_ONARA_HIT also drifts
  * with the driver's kart. */
 void Item_Tick_SmokeCloud(ItemObject *self) {
@@ -112,7 +112,7 @@ void Item_Tick_SmokeCloud(ItemObject *self) {
         self->hitPriority = 1;
         self->hitState = ITEMHIT_ACTIVE;
         self->scale = 40.0f;
-        EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemSmoke_Swarm);
+        EFFECT = DrawEffect_SpawnDirect(Effect_ItemSmokeSwarm_Update);
         if (EFFECT) {
             EFFECT->variant = self->kind;
             Vec3_Copy(&EFFECT->pos, &self->position);

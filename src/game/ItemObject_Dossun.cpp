@@ -237,7 +237,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w) {
                     DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     self->position.y = w->groundY - 3.0f;
                     if (w->hitKart != 0) {
-                        e = DrawEffect_SpawnDirect(DrawEffect_Cb_DossunPressSpawner);
+                        e = DrawEffect_SpawnDirect(Effect_DossunPressSpawner_Update);
                         if (e != 0) {
                             Vec3_Copy(&e->pos, &self->position);
                         }

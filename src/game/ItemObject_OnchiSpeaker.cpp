@@ -96,9 +96,9 @@ void ItemObject_Tick_OnchiSpeaker(ItemObject *item) {
     item->sprite.SetTransform(item->position, item->rotation, item->scale);
     item->sprite.TickAnim();
     if (item->sprite.animated) {
-        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
+        Effect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, item->sprite.alpha);
     } else {
-        DrawEffect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
+        Effect_OnchiSoundWave_FollowItem(state->effect, item->position, item->scale, 0.0f);
     }
     ItemObject_TickTimers(state->timers);
 }
@@ -290,7 +290,7 @@ static float OnchiSpeaker_Blend(float a, float b, float t) {
 }
 
 /* On the kart it hit: moves to (0, 20, 15) in kart space, swaying 60
- * degrees each way, with its sound waves (DrawEffect_Cb_OnchiSoundWave_Tick)
+ * degrees each way, with its sound waves (Effect_OnchiSoundWave_Update)
  * and a note every 10 frames, for up to 1800 frames or until
  * ITEMFX_ONCHI_HIT ends; an item striking the kart knocks it off. */
 void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
@@ -314,7 +314,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             state->timers[0] = 1800;
             state->timers[1] = 10;
             state->timers[2] = 0;
-            state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_OnchiSoundWave_Tick);
+            state->effect = DrawEffect_SpawnDirect(Effect_OnchiSoundWave_Update);
             if (state->effect) {
                 state->effect->work.driver = state->target;
                 state->effect->work.target = item;
@@ -333,7 +333,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
                 break;
             }
         } else if (state->timers[2] == 0) {
-            smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KlaxonNote_Tick);
+            smoke = DrawEffect_SpawnDirect(Effect_KlaxonNote_Update);
             if (smoke) {
                 JointByName_GetWorldPosition(&smoke->pos, &item->sprite, "item_speaker2_joint");
                 smoke->work.driver = state->target;
@@ -402,7 +402,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
 }
 
 /* DrawEffectItemFx.h declares these two, but it gives
- * DrawEffect_OnchiSoundWave_FollowItem the pointer form, against this
+ * Effect_OnchiSoundWave_FollowItem the pointer form, against this
  * unit's by-value view further down. */
 static void OnchiSpeaker_OrbitBack(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {

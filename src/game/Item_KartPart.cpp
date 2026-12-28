@@ -63,7 +63,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w);
 /* A thrown kart part: held and thrown at its target; it rebounds off the
  * kart it hits, breaks up on an item or a wall, circles a kart that pushes
  * it, or falls and fades. The kakukaku tyre carries its smoke and glow
- * (DrawEffect_Kakukaku_SpawnChildren), placed at the part's joint. */
+ * (Effect_Kakukaku_SpawnChildren), placed at the part's joint. */
 void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float m[4][4];
@@ -93,7 +93,7 @@ void Item_Tick_KartPart(ItemObject *self) {
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         w->frame = 0.0f;
-        w->fx = DrawEffect_SpawnDirect(DrawEffect_Kakukaku_SpawnChildren);
+        w->fx = DrawEffect_SpawnDirect(Effect_Kakukaku_SpawnChildren);
         if (w->fx != 0) {
             w->fx->variant = self->kind;
         }
@@ -199,9 +199,9 @@ void Item_Tick_KartPart(ItemObject *self) {
             }
         }
         if (self->sprite.animated) {
-            DrawEffect_Kakukaku_Update(w->fx, jp, self->scale, self->sprite.alpha);
+            Effect_Kakukaku_FollowItem(w->fx, jp, self->scale, self->sprite.alpha);
         } else {
-            DrawEffect_Kakukaku_Update(w->fx, jp, self->scale, 0.0f);
+            Effect_Kakukaku_FollowItem(w->fx, jp, self->scale, 0.0f);
         }
     }
     Effect_GlowTrail_FollowItem(w->fx2, jp, self->scale, self->sprite.alpha);

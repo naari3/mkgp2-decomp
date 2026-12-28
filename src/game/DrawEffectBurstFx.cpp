@@ -13,21 +13,21 @@
 #include "game/DrawEffectBurstFx.h"
 
 /* Defined below. */
-void DrawEffect_Cb_Smoke_Tick(DrawEffect *self);
-void DrawEffect_Cb_Fog_Tick(DrawEffect *self);
-void DrawEffect_WaterRing_Update(DrawEffect *self);
-void DrawEffect_WaterTip_Update(DrawEffect *self);
+void Effect_Smoke_Update(DrawEffect *self);
+void Effect_Fog_Update(DrawEffect *self);
+void Effect_WaterRing_Update(DrawEffect *self);
+void Effect_WaterTip_Update(DrawEffect *self);
 
 /* One-shot: a ring of eight water drops flung up and out (WaterTip), one
  * every 45 degrees with a little jitter, plus a water ring; then gone. */
-void DrawEffect_WaterSplash_Update(DrawEffect *self) {
+void Effect_WaterSplash_Update(DrawEffect *self) {
     DrawEffect *e;
     float base = 0.0f;
     float yaw;
     int i;
 
     for (i = 0; i < 8; i++) {
-        e = DrawEffect_SpawnDirect(DrawEffect_WaterTip_Update);
+        e = DrawEffect_SpawnDirect(Effect_WaterTip_Update);
         if (e != 0) {
             yaw = 0.017453289f * Rand_RangeFloat(-20.0f, 20.0f) + base;
             Vec3_Set(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
@@ -39,7 +39,7 @@ void DrawEffect_WaterSplash_Update(DrawEffect *self) {
         }
         base += 0.785398f;
     }
-    e = DrawEffect_SpawnDirect(DrawEffect_WaterRing_Update);
+    e = DrawEffect_SpawnDirect(Effect_WaterRing_Update);
     if (e != 0) {
         Vec3_Copy(&e->pos, &self->pos);
     }
@@ -48,7 +48,7 @@ void DrawEffect_WaterSplash_Update(DrawEffect *self) {
 
 /* A water drop (tip_water1 or 2 at random): falls, and fades after 10
  * frames. */
-void DrawEffect_WaterTip_Update(DrawEffect *self) {
+void Effect_WaterTip_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (Rand_RangeIntMax(0x10) % 2) {
@@ -80,7 +80,7 @@ void DrawEffect_WaterTip_Update(DrawEffect *self) {
 }
 
 /* A ring on the water that grows, and fades after 10 frames. */
-void DrawEffect_WaterRing_Update(DrawEffect *self) {
+void Effect_WaterRing_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResource(FXMODEL_PLATE_WATERRING);
@@ -104,12 +104,12 @@ void DrawEffect_WaterRing_Update(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_Cb_YellowAura_Tick (0x800CA5EC): owns two yellow aura planes
+/* Effect_YellowAura_Update (0x800CA5EC): owns two yellow aura planes
  * (eff_tip_aura_yellow.dat)
  * (spawned on the first tick) and keeps each one pushed a fixed distance
  * from the parent along the camera->parent direction. */
 
-void DrawEffect_Cb_YellowAura_Tick(DrawEffect *self) {
+void Effect_YellowAura_Update(DrawEffect *self) {
     DrawEffectWork *links = &self->work;
     float dist[2] = { 6.0f, -6.0f };
     float alpha[2] = { 0.5f, 0.1f };
@@ -119,7 +119,7 @@ void DrawEffect_Cb_YellowAura_Tick(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
-            links->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            links->children[i] = DrawEffect_SpawnDirect(Effect_Noop_Update);
             if (links->children[i] != 0) {
                 links->children[i]->slot.BindResourceEx(FXMODEL_TIP_AURA_YELLOW, 0);
                 links->children[i]->slot.alpha = alpha[i];
@@ -143,9 +143,9 @@ void DrawEffect_Cb_YellowAura_Tick(DrawEffect *self) {
     }
 }
 
-/* Course fog: every 5 frames puts a fog puff (DrawEffect_Cb_Fog_Tick) at
+/* Course fog: every 5 frames puts a fog puff (Effect_Fog_Update) at
  * random in a box around it, turned by its yaw. */
-void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
+void Effect_FogSpawner_Update(DrawEffect *self) {
     DrawEffect *e;
 
     switch (self->state) {
@@ -154,7 +154,7 @@ void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
         self->state++;
     case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
-            e = DrawEffect_SpawnDirect(DrawEffect_Cb_Fog_Tick);
+            e = DrawEffect_SpawnDirect(Effect_Fog_Update);
             if (e != 0) {
                 e->pos.x = Rand_RangeFloat(-20.0f, 20.0f);
                 e->pos.y = Rand_RangeFloat(2.0f, 5.0f);
@@ -170,11 +170,11 @@ void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_Cb_Fog_Tick (0x800CA2C4): a fog plane
+/* Effect_Fog_Update (0x800CA2C4): a fog plane
  * (FXMODEL_KIRI) with a random roll. It fades in over 15 frames, then
  * keeps growing and fades out once its timer runs down. */
 
-void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
+void Effect_Fog_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KIRI, 0);
@@ -214,7 +214,7 @@ void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
 
 /* A ruins fire placed on the course: binds isekifire.dat once, at scale 0.6
  * (variant 0) or 0.3, and then stays as it is. */
-void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
+void Effect_IsekiFire_Init(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_ISEKIFIRE, 0);
@@ -238,11 +238,11 @@ void DrawEffect_Cb_IsekiFire_Init(DrawEffect *self) {
     }
 }
 
-/* DrawEffect_Cb_Feather_Tick (0x800CA000): tumbling feather
+/* Effect_Feather_Update (0x800CA000): tumbling feather
  * (FXMODEL_FEATHER_YELLOW or FXMODEL_PEACH_FEATHER) with random spin rates. It bobs by |f(yaw)|,
  * lives 120 frames and then fades out. */
 
-void DrawEffect_Cb_Feather_Tick(DrawEffect *self) {
+void Effect_Feather_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->variant == 0) {
@@ -278,9 +278,9 @@ void DrawEffect_Cb_Feather_Tick(DrawEffect *self) {
     DrawEffect_TickTimer(&self->work.timers[0]);
 }
 
-/* Course smoke: lets out a puff (DrawEffect_Cb_Smoke_Tick) every 30 to 50
+/* Course smoke: lets out a puff (Effect_Smoke_Update) every 30 to 50
  * frames when small (DRAWFX_SMOKE_SMALL), every 90 to 150 when large. */
-void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
+void Effect_SmokeSpawner_Update(DrawEffect *self) {
     DrawEffect *e;
 
     switch (self->state) {
@@ -299,7 +299,7 @@ void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
         break;
     }
     if (self->work.timers[0] == 0) {
-        e = DrawEffect_SpawnDirect(DrawEffect_Cb_Smoke_Tick);
+        e = DrawEffect_SpawnDirect(Effect_Smoke_Update);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->variant = self->variant;
@@ -313,12 +313,12 @@ void DrawEffect_Cb_Smoke_Spawner(DrawEffect *self) {
     DrawEffect_TickTimers(self->work.timers);
 }
 
-/* DrawEffect_Cb_Smoke_Tick (0x800C9BE8): sparkle spray puff
+/* Effect_Smoke_Update (0x800C9BE8): sparkle spray puff
  * (FXMODEL_SMOKE_NORMAL_W) with a random roll that drifts backward. Variant 0 is a
  * small long-lived puff; other variants are large, grow slowly and fade
  * in to half opacity. */
 
-void DrawEffect_Cb_Smoke_Tick(DrawEffect *self) {
+void Effect_Smoke_Update(DrawEffect *self) {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);

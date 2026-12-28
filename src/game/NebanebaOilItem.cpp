@@ -297,7 +297,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     self->position.y = 1.2f * self->scale + groundY;
                     Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
                     self->velocity.y = 0.0f;
-                    sub->effect = DrawEffect_SpawnDirect(Effect_OilPool_Tick);
+                    sub->effect = DrawEffect_SpawnDirect(Effect_OilPool_Update);
                     if (sub->effect != 0) {
                         Vec3_Copy(&sub->effect->pos, &self->position);
                     }

@@ -14,38 +14,38 @@ struct DrawEffectParams_hitFlash {
 struct DrawEffectParams_scaled {
     float base;  /* scale = base * grow */
     float grow;
-};  /* DrawEffect_Cb_Fog_Tick, DrawEffect_KartSmokeRing_Update, DrawEffect_MudOrWaterTier_Update and 7 more */
+};  /* Effect_Fog_Update, Effect_KartSmokeRing_Update, Effect_MudOrWaterTier_Update and 7 more */
 struct DrawEffectParams_scaledFade {
     float base;        /* scale = base * grow */
     float grow;
     float fadeFrames;  /* frames the alpha takes to fade out */
-};  /* DrawEffect_WaterRingTimed_Update */
+};  /* Effect_WaterRingTimed_Update */
 struct DrawEffectParams_flash {
     float t;     /* 0 to 1 over the effect's life */
     float size;  /* base scale, applied as a function of t */
-};  /* DrawEffect_Cb_KlaxonNote_Tick, DrawEffect_Cb_MutekiStar_VfxB, DrawEffect_ShellHit_Update */
+};  /* Effect_KlaxonNote_Update, Effect_MutekiStarVfxB_Update, Effect_ShellHit_Update */
 struct DrawEffectParams_spin {
     float x, y;  /* added to rot.x / rot.y each frame */
-};  /* DrawEffect_Cb_Feather_Tick */
+};  /* Effect_Feather_Update */
 struct DrawEffectParams_roll {
     float step;  /* added to rot.z each frame */
-};  /* Effect_ShellShard_Update, InkTip_Update */
+};  /* Effect_ShellShard_Update, Effect_InkTip_Update */
 struct DrawEffectParams_turn {
     float yaw;  /* an angle: turned a step each frame, or set once by the spawner */
 };  /* Effect_HeartCompound_PlaceChildren, Effect_Heart_Update, Effect_HeartCompound_Update and 8 more */
 struct DrawEffectParams_ramp {
     float t;  /* grows a step each frame (some wrap or clamp at 1); scale, alpha or a frame index follow it */
-};  /* DrawEffect_Cb_FlameTip_Init, DrawEffect_Cb_FreezeKart, DrawEffect_Cb_Kakukaku_Spawner and 15 more */
+};  /* Effect_FlameTip_Init, Effect_FreezeKart_Update, Effect_KakukakuSpawner_Update and 15 more */
 struct DrawEffectParams_sparkle {
     float base;       /* scale = base * grow */
     float fadeStep;   /* alpha lost per frame when fading */
     float peakAlpha;  /* alpha it fades in to */
     float grow;
-};  /* DrawEffect_Cb_Smoke_Tick */
+};  /* Effect_Smoke_Update */
 struct DrawEffectParams_kyuusyuu {
     float childPhase[4];  /* per child ring: frame of its 90 / 60 frame cycle */
     float spin;           /* the fifth child's rot.z, degrees */
-};  /* KyuusyuuFx_Init, KyuusyuuFx_Update */
+};  /* Effect_Kyuusyuu_Init, Effect_Kyuusyuu_FollowItem */
 struct DrawEffectParams_guruSwirl {
     float fade;  /* 0 to 1: the children's alpha factor */
     float turn;  /* 0 to 1: rotation phase of the children */
@@ -66,7 +66,7 @@ struct DrawEffectParams_piece {
     float alpha;  /* rises to 1, then fades out */
     float spin;   /* added to rot.z each frame */
     float pull;   /* how much of the kart's move it follows, drops to 0 */
-};  /* DrawEffect_Cb_CurseSmoke, Effect_SmokePiece_Update, KartFx_SmokePieceTick */
+};  /* Effect_CurseSmoke_Update, Effect_SmokePiece_Update, KartFx_SmokePiece_Update */
 struct DrawEffectParams_hitBurst {
     float size;
     float life;     /* 1 down to 0 once the timer ran out; scale = size * life */
@@ -76,7 +76,7 @@ struct DrawEffectParams_hitBurst {
 };  /* Effect_HitSplash_Update */
 struct DrawEffectParams_clock {
     float time;  /* counts up in half steps (to 11 or 7); picks the curve stage of the children */
-};  /* Effect_BazookaBlast_Update, Effect_SurpriseBall_Update, KartFx_BazookaBlastTick and 2 more */
+};  /* Effect_BazookaBlast_Update, Effect_SurpriseBall_Update, KartFx_BazookaBlast_Update and 2 more */
 struct DrawEffectParams_puff {
     float reach;  /* how far from the cloud centre the puff may drift */
     float fade;   /* 1 down to 0, times the cloud's alpha */
@@ -85,51 +85,51 @@ struct DrawEffectParams_pulseFan {
     float t;        /* 0 to 1 over 36 frames */
     float spinDir;  /* +1 or -1 */
     float size;
-};  /* Effect_Kira2_Tick */
+};  /* Effect_Kira2_Update */
 struct DrawEffectParams_splash {
     float t;           /* 0 to 1, grow-in and shrink-out phase */
     float startScale;  /* scale when the shrink-out began */
-};  /* Effect_OilPool_Tick */
+};  /* Effect_OilPool_Update */
 struct DrawEffectParams_tumble {
     float spinX;  /* added to rot.x each frame */
     float spinY;  /* added to rot.y each frame */
     float fall;   /* fall speed factor */
-};  /* Effect_PeachFeather_Tick */
+};  /* Effect_PeachFeather_Update */
 struct DrawEffectParams_fade {
     float level;  /* 0 to 1: sprite alpha, or the twin overlay's width while it fades */
-};  /* DrawEffect_Cb_OnchiSoundWave_Tick, DrawEffect_OnchiSoundWave_FollowItem, Effect_RainOrSnow_FollowItem and 7 more */
+};  /* Effect_OnchiSoundWave_Update, Effect_OnchiSoundWave_FollowItem, Effect_RainOrSnow_FollowItem and 7 more */
 struct DrawEffectParams_impactRing {
     float grow;       /* scale factor, starts at 0.2 and grows */
     float size;
     float fade;       /* 1 down to 0 once the timer ran out */
     float peakAlpha;  /* alpha = fade * peakAlpha */
     float spin;       /* added to rot.z each frame */
-};  /* DrawEffect_Cb_KoopaFire_Tick */
+};  /* Effect_KoopaFire_Update */
 struct DrawEffectParams_orb {
     float alpha;
     float size;
     float grow;  /* scale = size * grow; adds rate each frame */
     float rate;
-};  /* DrawEffect_Cb_ItemSmoke_4Phase */
+};  /* Effect_ItemSmoke4Phase_Update */
 struct DrawEffectParams_orbAbsorb {
     float alpha;
     float t;           /* 0 to 1 while the orb is pulled into the kart */
     float startScale;  /* scale when the pull began */
     float spin;        /* added to rot.z each frame */
-};  /* DrawEffect_Cb_ItemSmoke_4Phase */
+};  /* Effect_ItemSmoke4Phase_Update */
 struct DrawEffectParams_shrink {
     float step;  /* taken off the scale each frame (a twentieth of the start scale) */
-};  /* DrawEffect_Cb_RallyXSmoke_Tick */
+};  /* Effect_RallyXSmoke_Update */
 struct DrawEffectParams_wave {
     float phase;  /* angle of the scale's sine pulse */
 };  /* Effect_KillerFire_FollowItem, Effect_KillerFire_Init */
 struct DrawEffectParams_aura {
     float size;
     float charScale;  /* per-character scale; drops 0.15 a frame when ending */
-};  /* KartFx_TipFireTick */
+};  /* KartFx_TipFire_Update */
 struct DrawEffectParams_settle {
     float factor;  /* 3 or 1, eases down to 1; never read */
-};  /* KartFx_TubuTick */
+};  /* KartFx_Tubu_Update */
 struct DrawEffectParams_driftRing {
     float yaw;       /* direction around the kart */
     float strength;  /* alpha = 3 * strength */
@@ -137,77 +137,77 @@ struct DrawEffectParams_driftRing {
     float fadeStep;  /* taken off the alpha each frame */
     float spin;      /* added to rot.z each frame (+-0.02) */
     float squash;    /* |cos(spin)|; damps the velocity per axis */
-};  /* KartFx_DispatchLanding, KartFx_LandSmokeTick */
+};  /* KartFx_DispatchLanding, KartFx_LandSmoke_Update */
 struct DrawEffectParams_swell {
     float base;
     float grow;  /* scale = base * grow; adds rate each frame */
     float rate;
-};  /* KartFx_WaterRingTick, KartFx_WaterRingWakeTick */
+};  /* KartFx_WaterRing_Update, KartFx_WaterRingWake_Update */
 struct DrawEffectParams_smokeSpark {
     float grow;   /* scale factor, grows slowly */
     float size;
     float alpha;  /* rises to 1, then fades out */
     float reach;  /* how far it may trail behind; grows by 1 a frame */
-};  /* KartFx_SmokeTick */
+};  /* KartFx_Smoke_Update */
 struct DrawEffectParams_flame {
     float frame;   /* 0 to 60; time on the flame height curve */
     float height;  /* height factor, drops 0.3 a frame when the flame stops */
-};  /* KartFx_SideWaterTick */
+};  /* KartFx_SideWater_Update */
 struct DrawEffectParams_spark {
     float size;
     float life;  /* 1 down to 0; scale = size * life */
     float spin;  /* added to rot.z each frame */
-};  /* KartFx_MudOrWaterTipTick */
+};  /* KartFx_MudOrWaterTip_Update */
 struct DrawEffectParams_orbit {
     float size;
     float angle;  /* orbit angle around the kart */
     float spin;   /* added to rot.z each frame */
-};  /* KartFx_MudTick */
+};  /* KartFx_Mud_Update */
 struct DrawEffectParams_streak {
     float t;       /* 0 to 1 */
     float height;  /* y stretch */
-};  /* KartFx_DriftSparkTick */
+};  /* KartFx_DriftSpark_Update */
 struct DrawEffectParams_trail {
     float alpha;
     float scroll;     /* -1 to 1; texture scroll speed */
     float charScale;  /* per-character scale */
-};  /* KartFx_DriftGlowTick */
+};  /* KartFx_DriftGlow_Update */
 struct DrawEffectParams_ray {
     float strength;   /* alpha factor, from the kart's exhaust growth */
     float t;          /* 0 to 1; speed, colour and fade follow it */
     float charScale;  /* per-character scale */
-};  /* KartFx_DispatchByTerrain, KartFx_DriftBlurTick */
+};  /* KartFx_DispatchByTerrain, KartFx_DriftBlur_Update */
 struct DrawEffectParams_charge {
     float scale;  /* pulse factor around 1 */
     float t;      /* phase of the current step */
-};  /* KartFx_ShieldTick */
+};  /* KartFx_Shield_Update */
 struct DrawEffectParams_glow {
     float peak;  /* highest alpha; it fades in and out by a fifth of it */
-};  /* KartFx_DashLineTick */
+};  /* KartFx_DashLine_Update */
 struct DrawEffectParams_steer {
     float yawRate;  /* the kart's slip yaw rate, read each frame */
     float spin;     /* the last rate above the limit; added to rot.y */
-};  /* KartFx_SpinTick */
+};  /* KartFx_Spin_Update */
 struct DrawEffectParams_streamer {
     float grow;      /* scale factor, 0 then grows (+0.2) */
     float stretchY;  /* y scale factor */
-};  /* KartFx_CreamTick */
+};  /* KartFx_Cream_Update */
 struct DrawEffectParams_tint {
     float alpha;
     float red, green, blue;  /* 0 to 1 weights of the three tint colours */
-};  /* KartFx_KartTintTick */
+};  /* KartFx_KartTint_Update */
 struct DrawEffectParams_fadeOut {
     float level;  /* 1 down to 0; scale = level * size */
     float size;
-};  /* DrawEffect_Cb_OilSplash */
+};  /* Effect_OilSplash_Update */
 struct DrawEffectParams_starTrail {
     float t;      /* 0 to 1 */
     float size;
     float reach;  /* how far it may trail behind; grows by 2 a frame */
-};  /* DrawEffect_Cb_MutekiStar_VfxA */
+};  /* Effect_MutekiStarVfxA_Update */
 struct DrawEffectParams_kakukaku {
     float angle;  /* wobble phase, turned by speed each frame */
     float speed;  /* picked again every 30 to 60 frames */
-};  /* DrawEffect_Cb_Kakukaku_Spawner */
+};  /* Effect_KakukakuSpawner_Update */
 
 #endif

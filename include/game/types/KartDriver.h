@@ -147,7 +147,7 @@ struct KartDriver {
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
     /* 0x344 */ struct ItemUseStats *itemStats;
-    /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
+    /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_Master_Update pops the boost charge icon and clears it */
     /* 0x34A */ unsigned short playerName[6];  /* from PlayerData or the peer's info; copied into the rank slot */
     /* 0x358 */ int rankIcon;  /* RankSlot icon: the display buffer index or the camera peer */
     /* 0x35C */ struct clFAllDisp *fAllDisp;  /* (localPlayer == 1 only) */

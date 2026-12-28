@@ -221,7 +221,7 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
             self->sprite.SetJointScaleByName("item_chn96_joint", 1.5f, 1.6f, 1.0f);
         }
         if (self->kind == ITEM_DENGEKI_STICK) {
-            w->trail = DrawEffect_SpawnDirect(DrawEffect_Cb_DengekiStickGlow_Init);
+            w->trail = DrawEffect_SpawnDirect(Effect_DengekiStickGlow_Init);
             w->seCh = -1;
         }
         w->timers[0] = 0;
@@ -319,9 +319,9 @@ void ItemObject_Tick_Hammer(ItemObject *self) {
     }
     if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
-            DrawEffect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, self->sprite.alpha);
+            Effect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, self->sprite.alpha);
         } else {
-            DrawEffect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, 0.0f);
+            Effect_DengekiStickGlow_FollowItem(w->trail, self->sprite.matrix, 0.0f);
         }
         if (w->driver->localPlayer != 0) {
             if (w->seCh < 0) {
@@ -591,7 +591,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         case ITEM_KYODAIKA_KINOKO:
             break;
         case ITEM_KYUUSYUU_KINOKO:
-            w->fx = DrawEffect_SpawnDirect(KyuusyuuFx_Init);
+            w->fx = DrawEffect_SpawnDirect(Effect_Kyuusyuu_Init);
             break;
         case ITEM_NURUNURU_KINOKO:
             self->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 0);
@@ -689,9 +689,9 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&f01Center, &self->sprite, "it_f_01_center_joint");
             if (self->sprite.animated) {
-                KyuusyuuFx_Update(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
+                Effect_Kyuusyuu_FollowItem(w->fx, f01Center, 0.7f * self->scale, self->sprite.alpha);
             } else {
-                KyuusyuuFx_Update(w->fx, f01Center, 0.7f * self->scale, 0.0f);
+                Effect_Kyuusyuu_FollowItem(w->fx, f01Center, 0.7f * self->scale, 0.0f);
             }
         }
         break;
