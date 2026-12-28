@@ -196,7 +196,7 @@ unsigned char PreloadResource(int id);
 #include "game/CourseUiTables.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 }
 
 inline CoursePulse::CoursePulse() {
@@ -347,7 +347,7 @@ clFlowCourse::clFlowCourse() {
         firstHalfOnly = 1;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1AE5);
@@ -366,7 +366,7 @@ enum RoundBase { ROUND_BASE_NORMAL = 0, ROUND_BASE_REVERSE = 4 };
 clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
     if (g_gameMode == GAMEMODE_VS) {
@@ -842,9 +842,7 @@ void TickDecision(clFlowCourse *self) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (CourseInput()) {
             clMenuInput *input = CourseInput();
-            input->enabled = 0;
-            input->held = 0;
-            input->edge = 0;
+            input->SetEnabled(0);
         }
         CourseSelectEntry *params = GetCourseSelectEntry(self->selection);
         g_syncCupId = self->selection;

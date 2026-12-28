@@ -4,13 +4,13 @@
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
 #include "game/RaceHudMethodsPrivate.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 clResultInterface::clResultInterface() : state(RESULT_NONE), child(0) {
     if (!teSingleton<clMenuInput>::GetInstance()) {
         CreateHudInput();
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     clButtonLamp::GetInstance();
     clButtonLamp::GetInstance()->SetEnabled(1);

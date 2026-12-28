@@ -50,7 +50,7 @@ struct InputManager;
 #include "game/SpriteGroupCreate.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/LObjList.h"
 #include "game/types/operator_new.h"
 }
@@ -148,7 +148,7 @@ clFlowKart::clFlowKart() {
     character = g_characterId;
     SetupDrivers(character);
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     FlowTimer_Set(-1.0f);
     FlowGuide_Open(0x1ae2);
@@ -173,7 +173,7 @@ clFlowKart::clFlowKart() {
 clFlowKart::~clFlowKart() {
     DestroyRumbleController();
     if (teSingleton<clMenuInput>::GetInstance() != 0) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
     delete sprites[0];

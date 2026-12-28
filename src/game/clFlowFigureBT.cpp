@@ -18,7 +18,7 @@
 #include "game/CreditMgr.h"
 #include "game/clFlow.h"
 #include "game/clGame.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
@@ -54,13 +54,13 @@ clFlowFigureBT::clFlowFigureBT() {
     SetRumbleOutput(1, 1);
     sprites[1]->SetAnimParam(0x1B18, g_figureBTPeerAnimIds[peerCount]);
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
 }
 
 clFlowFigureBT::~clFlowFigureBT() {
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);

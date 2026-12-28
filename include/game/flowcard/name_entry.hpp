@@ -455,7 +455,7 @@ inline void NameEntry::Update() {
         if ((frame.get())->AdvanceAnim(0.0165f) == 1) {
             return;
         }
-        SetInput(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
         state = STATE_KEYS;
         keys[row][col]->Select();
         SetRumbleOutput(0, 1);

@@ -338,10 +338,6 @@ static inline void TimerDisp_Destroy(void) {
 }
 
 
-static inline clMenuInput *GetInput(void) {
-    return teSingleton<clMenuInput>::GetInstance();
-}
-
 /* Each sub-object draw is its own inline (RefillChoice / ItemGrid / ItemSelect):
  * the strength-reduced walker of a loop that is the last use of the inline's
  * parameter then reuses the parameter's register (no `mr` copy), as in the
@@ -484,7 +480,7 @@ void RefillChoice::Update() {
         }
         phase = 0;
     } else {
-        clMenuInput *input = GetInput();
+        clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
         horizontal = input->dir;
         if (input->held == 3) {
             vertical = ChoiceAdvanceRow(this);
@@ -625,7 +621,7 @@ ItemGridState::ItemGridState() {
 }
 
 void ItemGridState::Update() {
-    clMenuInput *input = GetInput();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     switch (phase) {
     case ItemGridState::PHASE_IDLE: break;
     case ItemGridState::PHASE_OPEN:
@@ -647,7 +643,7 @@ void ItemGridState::Update() {
     case ItemGridState::PHASE_CHOOSE: {
         float alpha = groups[3]->sprite->alpha;
         int textAlpha = (int)(255.0f * alpha);
-        int direction = GetInput()->dir;
+        int direction = teSingleton<clMenuInput>::GetInstance()->dir;
         if (automatic) {
             alpha = 0.0f;
             direction = 1;
@@ -846,7 +842,7 @@ void ItemSelectState::Update() {
     int row;
     int i;
     if (doneFlag == 1) return;
-    clMenuInput *input = GetInput();
+    clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
     PlayerData *playerData = &g_playerData;
     switch (phase) {
     case ItemSelectState::PHASE_IDLE: break;
@@ -1041,11 +1037,9 @@ clFlowItem::clFlowItem() {
     this->itemSelection = new ItemSelectState;
     this->itemGrid = new ItemGridState;
     SetSyncTarget(FLOW_ITEM + 1);
-    if (GetInput() != 0) {
-        clMenuInput *in = GetInput();
-        in->enabled = 1;
-        in->held = 0;
-        in->edge = 0;
+    if (teSingleton<clMenuInput>::GetInstance() != 0) {
+        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+        in->SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);
@@ -1142,10 +1136,10 @@ int clFlowItem::Update() {
     int i;
     int id;
 
-    if (GetInput()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
-    if (GetInput()->held == 3 && this->subState == 3) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 3 && this->subState == 3) {
         SetRumbleMode(1, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();

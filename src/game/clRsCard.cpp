@@ -36,12 +36,6 @@ template <class T> struct PrintOwn {
 extern "C" {
 #include "game/clFlowItem.h"
 }
-static inline void SetInput(unsigned char enabled) {
-    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    in->enabled = enabled;
-    in->held = 0;
-    in->edge = 0;
-}
 /* The name entry screen (game/types/NameEntry.h). Its sprite owner is
  * PrintOwn<Sprite>: std::auto_ptr would give the inlined destructor one more
  * exception-spec region than the target (as in clCSSceneAccoladeTA). */
@@ -344,7 +338,7 @@ clRsCard::clRsCard() :
     list(new clMnTaskManager), fader(new clIntCounter), state(STATE_INITIAL), selection(0), name(0),
     message(new FlowPanel), oldCard(0) {
     if (teSingleton<clMenuInput>::GetInstance()) {
-        SetInput(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new NameEntry(IsAsciiKeyboard());
@@ -354,7 +348,7 @@ clRsCard::clRsCard() :
 
 clRsCard::~clRsCard() {
     if (teSingleton<clMenuInput>::GetInstance()) {
-        SetInput(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     delete name;
     list->KillAll();

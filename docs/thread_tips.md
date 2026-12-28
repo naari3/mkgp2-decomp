@@ -8138,7 +8138,7 @@ o->fx = 0;` (13, 5 files).
 - `InputState *in = MenuInput_Get(); in->enabled = N; in->held = 0;
   in->edge = 0;` stood in 18 flow and menu units (33 places) and as a
   `SetInput` inline in clCSSceneChangeSingle.cpp. All call
-  `MenuInput_SetEnabled(N)` from game/MenuInputEnable.h now, same
+  `MenuInput_SetEnabled(N)` (since 12-28 the member `clMenuInput::SetEnabled`), same
   objects. CardSetupFlowDraw.cpp's `SetInput` differs with it and stays.
 - The inline was first added to game/MenuInput.h itself. Every raw
   object stayed the same, but FlowScene.h and other headers include

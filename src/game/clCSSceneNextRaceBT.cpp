@@ -177,7 +177,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     box = 0;
     prompt = 0;
     popup = 0;
-    SetInput(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     waiter = new clCSPartsContPlayerBT;
     waiter->SetLayer(1);
     panel = new FlowPanel;
@@ -215,7 +215,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
 }
 
 clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
-    SetInput(0);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     if (popup) {
         delete popup;
         popup = 0;
@@ -333,7 +333,7 @@ void clCSSceneNextRaceBT::Update() {
                 t0 = 0;
                 panel->Close();
             } else {
-                SetInput(1);
+                teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
                 state = STATE_WAIT;
                 time = 0.0f;
                 ButtonLamp_SetMode1(LAMP_ON);

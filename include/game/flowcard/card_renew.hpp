@@ -32,7 +32,7 @@ inline CardRenew::CardRenew(unsigned char rw)
         FlowGuide_Open(0x1AD6);
         FlowTimer_Set(20.0f);
     }
-    SetInput(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
 }
 
 inline void CardRenew::TickChoice() {
@@ -73,7 +73,7 @@ inline void CardRenew::TickChoice() {
             this->credit.p->Show();
             this->panel->state = 1;
             if (GetInput()) {
-                SetInput(1);
+                teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
         } else {
             this->state = CardRenew::STATE_CREATE;
@@ -254,7 +254,7 @@ inline void CardRenew::Update() {
 inline CardRenew::~CardRenew() {
     FlowGuide_Close();
     FlowTimer_Set(-1.0f);
-    SetInput(0);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
 }
 
 inline void CardRenew::Draw() {

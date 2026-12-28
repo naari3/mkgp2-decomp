@@ -37,7 +37,7 @@ struct WeightedEntry { int id, weight; };
 #include "game/UISeHelpers.h"
 extern "C" {
 #include "game/clGame.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"
@@ -150,7 +150,7 @@ clFlowRoulette::clFlowRoulette() :
         textures[i][3]->advance = -1.0f;
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);
@@ -271,7 +271,7 @@ clFlowRoulette::~clFlowRoulette() {
         }
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     g_roundItemChoices[0] = selected[0];
     g_roundItemChoices[1] = selected[1];

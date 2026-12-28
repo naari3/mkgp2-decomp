@@ -25,13 +25,6 @@ static inline int InputHeld() {
     return h;
 }
 
-static inline void SetInput(unsigned char en) {
-    clMenuInput *in = GetInput();
-    in->enabled = en;
-    in->held = 0;
-    in->edge = 0;
-}
-
 static inline unsigned int PackColor(int r, int g, int b, int a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
 }

@@ -331,9 +331,7 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
             }
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-                input->enabled = 1;
-                input->held = 0;
-                input->edge = 0;
+                input->SetEnabled(1);
             }
             o->changed = 1;
             ChoicePanel_RefreshLayout(o);
@@ -400,9 +398,7 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             o->state = 1;
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-                input->enabled = 1;
-                input->held = 0;
-                input->edge = 0;
+                input->SetEnabled(1);
             }
             o->showPrompts = 1;
             o->shownMode = -1;
@@ -413,9 +409,7 @@ extern "C" inline void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm
             o->state = 2;
             if (teSingleton<clMenuInput>::GetInstance()) {
                 clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-                input->enabled = 0;
-                input->held = 0;
-                input->edge = 0;
+                input->SetEnabled(0);
             }
         } else {
             int old = o->mode;

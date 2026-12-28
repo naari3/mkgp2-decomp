@@ -63,13 +63,6 @@ void SpriteLayer_SetResource(int sprite, int id);
 #include "game/types/teSingleton.h"
 class clRankLog;
 
-static inline void SetInput(unsigned char en) {
-    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
-    in->enabled = en;
-    in->held = 0;
-    in->edge = 0;
-}
-
 struct NetJoinPopup {
     /* state: the join prompt's steps */
     enum State {

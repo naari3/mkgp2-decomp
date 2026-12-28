@@ -100,11 +100,11 @@ inline void CardRead::TickInsert() {
     if (this->panel->Choice() == 0 && !Sci2Card_IsCardInReader()) {
         this->panel->state = 1;
         if (GetInput()) {
-            SetInput(1);
+            teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
         }
         if (this->timeLeft > 0.0f && this->msg->state == 0) {
             this->msg.p->SetLayout(FLOWMSG_INSERT_CARD);
-            SetInput(1);
+            teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             if (this->prompted == 0) {
                 this->prompted = 1;
                 this->timeLeft = 20.0f;

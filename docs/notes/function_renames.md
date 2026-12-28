@@ -1779,7 +1779,7 @@ count of each patch is unchanged.
 
 Inline functions only. clCSSceneChangeSingle.cpp's `SetInput` is gone;
 it and 18 more flow and menu units call `MenuInput_SetEnabled` from
-game/MenuInputEnable.h. Of them the port patches only clFlowEntry.cpp,
+game/MenuInputEnable.h (since 12-28 the member `clMenuInput::SetEnabled`, header removed). Of them the port patches only clFlowEntry.cpp,
 whose patch fails on the same three hunks as before.
 
 ## Item hit inlines (12-25 01:10Z, fable thread)

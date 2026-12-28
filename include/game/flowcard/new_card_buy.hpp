@@ -76,7 +76,7 @@ inline void NewCardBuy::TickChoice() {
             this->state = NewCardBuy::STATE_CREDIT;
             this->panel->state = 1;
             if (GetInput()) {
-                SetInput(1);
+                teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
         } else {
             card_save_trigger(0);

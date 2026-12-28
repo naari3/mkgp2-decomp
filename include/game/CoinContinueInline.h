@@ -12,7 +12,7 @@
  */
 inline CoinContinue::CoinContinue()
     : state(0), timer(20.0f), detail(new ChoicePanel(0, 1, 0xB)), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 5)) {
-    SetInput(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     ChoicePanel *popup = detail.get();
     popup->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
     ItemDisplay_GetOrCreate()->Start(0x1AE8);
@@ -106,7 +106,7 @@ inline void CoinContinue::Draw() {
     ChoicePanel_Draw(detail.get());
 }
 inline CoinContinue::~CoinContinue() {
-    SetInput(0);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     std::vector<FadeObj *> &list = objs;
     for (std::vector<FadeObj *>::iterator it = list.begin(); it != list.end(); it++) {
         delete *it;

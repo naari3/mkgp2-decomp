@@ -25,7 +25,7 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/PCBCheck.h"
 }
 
@@ -97,9 +97,7 @@ clFlowTaPlease::clFlowTaPlease() :
     prompt(new SpritePairOwner(0x74, -1, RES_JOU_CAPTION_SKIP, -1, 5)), reverseMark(new ReverseMark) {
     SetSyncTarget(FLOW_TA_PLEASE);
     clMenuInput *input = teSingleton<clMenuInput>::GetInstance();
-    input->enabled = 1;
-    input->held = 0;
-    input->edge = 0;
+    input->SetEnabled(1);
     sprite = new Sprite(0x9F, 0, 0);
     leaving = 0;
     frames = 0;
@@ -159,7 +157,7 @@ clFlowTaPlease::~clFlowTaPlease() {
     for (i = 0; i < 3; i++) {
         delete texts[i];
     }
-    MenuInput_SetEnabled(0);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
 }
 
 extern "C" {

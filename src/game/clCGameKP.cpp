@@ -651,12 +651,6 @@ inline DefeatDemo::~DefeatDemo() {
 }
 
 #include "game/types/clMenuInput.h"
-static inline clMenuInput *input_state() {
-    if (teSingleton<clMenuInput>::ms_instance == 0) {
-        return 0;
-    }
-    return teSingleton<clMenuInput>::ms_instance;
-}
 #include "game/types/clMenuInput.h"
 
 #include "game/types/CourseEnvironment.h"
@@ -901,16 +895,14 @@ clCGameKP::clCGameKP() {
     }
     InitRumbleController(0);
     SetResourceLoadingFlag(1);
-    if (input_state() == 0) {
+    if (teSingleton<clMenuInput>::GetInstance() == 0) {
         new clMenuInput;
     }
     StrPcb_GetInstance()->ForceRunNeutral();
     StrPcb_GetInstance()->ResetCommandsNeutral(1);
     {
-        clMenuInput *in = input_state();
-        in->enabled = 1;
-        in->held = 0;
-        in->edge = 0;
+        clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+        in->SetEnabled(1);
     }
 }
 

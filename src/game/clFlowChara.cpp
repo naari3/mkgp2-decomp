@@ -271,9 +271,7 @@ clFlowChara::clFlowChara() {
 
         if (in != 0) {
             in = teSingleton<clMenuInput>::GetInstance();
-            in->enabled = 1;
-            in->held = 0;
-            in->edge = 0;
+            in->SetEnabled(1);
         }
     }
     FlowTimer_Set(-1.0f);
@@ -290,9 +288,7 @@ clFlowChara::~clFlowChara() {
         if ((in = teSingleton<clMenuInput>::ms_instance) == 0) {
             in = 0;
         }
-        in->enabled = 0;
-        in->held = 0;
-        in->edge = 0;
+        in->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();

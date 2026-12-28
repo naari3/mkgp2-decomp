@@ -60,10 +60,8 @@ clMnCardT01::clMnCardT01(int id) :
     clMenuInput *in;
     int jp;
     in = teSingleton<clMenuInput>::GetInstance();
-    in->enabled = 1;
-    in->held = 0;
+    in->SetEnabled(1);
     int initialTimer = g_cardMenuTimeouts[1];
-    in->edge = 0;
     subState = SAVE_WRITE;
     timer = initialTimer + 1;
     cursor = 0;

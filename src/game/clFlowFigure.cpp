@@ -23,7 +23,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 }
 
 clFlowFigure::clFlowFigure() {
@@ -47,13 +47,13 @@ clFlowFigure::clFlowFigure() {
     SetRumbleOutput(1, 1);
     sprites[1]->SetAnimParam(6936, g_figurePeerAnimIds[peerCount]);
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
 }
 
 clFlowFigure::~clFlowFigure() {
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     SetRumbleOutput(0, 0);
     SetRumbleOutput(1, 0);

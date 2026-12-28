@@ -32,7 +32,7 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 }
 
 clFlowClass::clFlowClass() {
@@ -81,7 +81,7 @@ clFlowClass::clFlowClass() {
         extra->SetPos(320.0f, 374.0f);
     }
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(1);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);
@@ -98,7 +98,7 @@ clFlowClass::clFlowClass() {
 clFlowClass::~clFlowClass() {
     EndScreenFade(1);
     if (teSingleton<clMenuInput>::GetInstance()) {
-        MenuInput_SetEnabled(0);
+        teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     }
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
@@ -489,7 +489,7 @@ int clFlowClass::TickConfirm() {
     if (teSingleton<clMenuInput>::GetInstance()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         if (teSingleton<clMenuInput>::GetInstance()) {
-            MenuInput_SetEnabled(0);
+            teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
         }
         if (this->selection == 0) {
             g_ccClass = CCCLASS_50;

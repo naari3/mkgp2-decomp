@@ -118,17 +118,6 @@ enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
 
 
 
-static inline clMenuInput *GetInput() {
-    return teSingleton<clMenuInput>::ms_instance == 0 ? (clMenuInput *)0 : teSingleton<clMenuInput>::ms_instance;
-}
-
-static inline void SetInput(unsigned char en) {
-    clMenuInput *in = GetInput();
-    in->enabled = en;
-    in->held = 0;
-    in->edge = 0;
-}
-
 static inline unsigned int PackColor(int r, int g, int b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
 }
@@ -697,7 +686,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     }
     CheckEarnedCoinMilestones(&g_playerData);
     AddCoinMilage(&g_playerData, GetEarnedCoins());
-    SetInput(1);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
     ItemDisplay_GetOrCreate();
     {
         ItemDisplay *d = ItemDisplay_GetOrCreate();
@@ -788,7 +777,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
         delete *it;
     }
     delete model;
-    SetInput(0);
+    teSingleton<clMenuInput>::GetInstance()->SetEnabled(0);
     ItemDisplay_Destroy();
     g_flashFx->Hide();
     SetRumbleOutput(0, 0);
@@ -1031,7 +1020,7 @@ void ItemWnd::ShowItem() {
     }
 }
 void ItemWnd::ShowTicket() {
-    bool pressed = GetInput()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0: {
         if (spr[1] != 0) {
@@ -1206,7 +1195,7 @@ void ItemWnd::ShowOther() {
     }
 }
 void ItemWnd::ShowKart() {
-    bool pressed = GetInput()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0:
         label.Clear();
@@ -1321,7 +1310,7 @@ void ItemWnd::Update() {
     }
 }
 void NextWnd::Count() {
-    bool pressed = GetInput()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     if (timer <= 10) {
         float f = timer / 10.0f;
         spr[1]->alpha = f;
@@ -1458,7 +1447,7 @@ void clCSSceneCoinMilage::Update() {
     for (std::vector<FadeObj *>::iterator it = nodes.begin(); it != nodes.end(); it++) {
         (*it)->Tick();
     }
-    if (GetInput()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
     RumbleUpdate();
@@ -1524,7 +1513,7 @@ void clCSSceneCoinMilage::StateCoins() {
             }
         }
     }
-    if (GetInput()->held == 1) {
+    if (teSingleton<clMenuInput>::GetInstance()->held == 1) {
         end = 1;
     }
     if (end == 1) {
@@ -1773,7 +1762,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     }
 }
 void clCSSceneCoinMilage::StateSum() {
-    bool pressed = GetInput()->held == 1;
+    bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0:
         sum = new clGetCoinSum;

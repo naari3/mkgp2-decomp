@@ -1379,9 +1379,7 @@ clFlowCardCheck::clFlowCardCheck() :
     SetSyncTarget(FLOW_CARD);
     if (input_state()) {
         clMenuInput *in = input_state();
-        in->enabled = 1;
-        in->held = 0;
-        in->edge = 0;
+        in->SetEnabled(1);
     }
     InitBGM();
     SetupBgSprites(1);

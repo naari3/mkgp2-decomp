@@ -9,7 +9,7 @@
 #include "game/CardRwResult.h"
 #include "game/GameIds.h"
 #include "game/types/clMnSystem.h"
-#include "game/MenuInputEnable.h"
+#include "game/types/clMenuInput.h"
 #include "game/FlowScene.h"
 #include "game/types/clMnSystem01.h"
 #include "game/types/clMnSetting.h"
@@ -151,7 +151,7 @@ void clMnSystem::StartTask(int st) {
             break;
         case 3:
             if (teSingleton<clMenuInput>::GetInstance()) {
-                MenuInput_SetEnabled(1);
+                teSingleton<clMenuInput>::GetInstance()->SetEnabled(1);
             }
             task = clMnSystem01_Create();
             break;
