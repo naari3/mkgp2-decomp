@@ -331,6 +331,15 @@ clFlowCup::~clFlowCup() {
     SpriteSystem_ReleaseResources();
 }
 
+/* One frame of the cup select: STATE_OPEN brings the eight cup tiles in one
+ * after another and at frame 60 starts the timer, arrows and lamp;
+ * STATE_SELECT moves the choice with the wheel (the eighth cup only once it
+ * is open; past the last cup of the first page to the second, ura, page once
+ * the class's ura rounds are open, and back) and plays the cup's music, and a
+ * press or the time running out sets the course parameters of the cup;
+ * STATE_DECIDED leaves the chosen tile at frame 60; STATE_CLOSE slides the
+ * frame out and returns the next scene once the music banner is gone;
+ * STATE_PAGE_TURN slides the pages over 20 frames. Returns -1 until then. */
 int clFlowCup::Update() {
     int i;
     int j;
