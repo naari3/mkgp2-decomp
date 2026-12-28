@@ -7,20 +7,13 @@
 #include "game/DrawEffectPool.h"
 
 
-
 #include "game/types/math_fns.h"
 #include "game/DrawEffectBurstFx.h"
 
 void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self);
-void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self);
-void DrawEffect_Cb_KartRotatingSparkle_Tick(DrawEffect *self);
-void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self);
 void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self);
-void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self);
-void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self);
 void DrawEffect_SmokePuff_Update(DrawEffect *self);
 void DrawEffect_SparkDescend_Update(DrawEffect *self);
-void DrawEffect_Splatter_Update(DrawEffect *self);
 
 void DrawEffect_Splatter_Update(DrawEffect *self)
 {

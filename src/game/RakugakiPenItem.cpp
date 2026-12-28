@@ -479,7 +479,6 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-void RakugakiPenItem_Tick(ItemObject *item);
 
 void RakugakiPenItem_Tick(ItemObject *item)
 {

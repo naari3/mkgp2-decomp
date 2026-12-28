@@ -340,9 +340,7 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 #include "game/voice/RaceVoice.h"
 extern "C" {
-float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
 struct clCarObject;
-unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
 /* defined further down in this unit */
 void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_KlaxonJump(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);

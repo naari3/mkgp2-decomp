@@ -288,47 +288,31 @@ static inline clDrawManager *GetDrawManager() {
 #include "game/DrawEffectSpriteFx.h"
 
 
-
-
-void CelebPop17_SpawnAll(DrawEffect *parent);
-
 void CelebPop17_Update(DrawEffect *e);
 
-void CharaPop12_SpawnAll(DrawEffect *effect);
 
 void CharaPop12_Update(ItemObject *self);
 
-void CourseInteractMover_Update(ItemObject *self);
-
-void KartAttachedSpin_Update(ItemObject *self);
 
 void TwinSpriteOverlay_Render(void *arg);
 
 void TwinSpriteOverlay_AddDraw(VfxSlot *self);
 
-void TwinSpriteOverlay_Update(DrawEffect *self);
 
 void KartFadeInEffect_Update(DrawEffect *self);
 
 void KartBurstShard_Update(DrawEffect *self);
 
-void KartBurstShard_SpawnSet(DrawEffect *self);
-
-void CarrotItemEffect_Update(ItemObject *self);
 
 void CarrotItemEffect_Render(ItemObject *self);
 
 void CarrotItemEffect_AddDraw(char *self);
 
-void KartPair3ArmUpdate(ItemObject *self);
-
-void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target);
 
 void KartShellRibbonDraw(DrawEffect *self);
 
 void KartShellRibbon_DrawCb(DrawEffect *self);
 
-void KartShellRibbon_Update(DrawEffect *self);
 
 void ParticleBurst_Draw(DrawEffect *self);
 
@@ -338,7 +322,6 @@ void ParticleBurst_Update(DrawEffect *self);
 
 void RisingTextSprite_Update(ItemObject *self);
 
-void SpawnRisingTextAndBurst(DrawEffect *effect);
 
 void DebrisArray_DrawForward(DrawEffect *self);
 

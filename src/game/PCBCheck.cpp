@@ -146,7 +146,6 @@ int PCBComm_SendToAllPeers(void);
 int PCBComm_ComputeSyncState(void);
 int PCBComm_UpdateSyncPhase5(void);
 int PCBComm_UpdateSyncPhase1(void);
-int CountPeersWithRole(int role);
 
 /* no symbol */
 static inline void PCBCheck_ClearSlotData(PcbLinkSlot *slot, int index)

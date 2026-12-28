@@ -83,21 +83,7 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectWork *group, Vec *del
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 
-void EffectVfx88_DustHelix_Tick(DrawEffect *self);
-void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec pos, float scale, float alpha);
-void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
-void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self);
-void EffectVfx4E_TextSplash_Tick(DrawEffect *self);
-void EffectVfx7F_PulseFan_Tick(DrawEffect *self);
-void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha);
-void Effect_SmokeCloud_Update(DrawEffect *e);
-void Effect_KartGlow_Update(DrawEffect *self);
-void Effect_CompoundRing_PlaceChildren(DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_KartAuraChild_Update(DrawEffect *effect);
-void Effect_KartAuraCompound_Update(DrawEffect *effect);
-void Effect_KartWaveGlow_Update(DrawEffect *effect);
-void Effect_SmokeRing3_Update(DrawEffect *effect);
-void Effect_DustBurst4_Update(DrawEffect *self);
 
 void Effect_DustBurst4_Update(DrawEffect *self) {
     Vec delta;

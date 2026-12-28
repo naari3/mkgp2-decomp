@@ -31,16 +31,10 @@ static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *grou
     DrawEffect_Free(effect);
 }
 
-void Effect_HitFlash_Update(DrawEffect *effect);
-void Effect_ExplosionPiece_Update(DrawEffect *effect);
-void Effect_KartOrbitSpark_Update(DrawEffect *effect);
 void Effect_SparkPlain_Update(DrawEffect *effect);
 void Effect_StarBurst_Update(DrawEffect *effect);
-void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha);
-void Effect_SparkSprayCompound_Update(DrawEffect *effect);
 struct DrawEffect;
 extern "C" void VfxEffect_InitVariantAndResetPos(struct DrawEffect *self, unsigned char variant, float x, float y, float z);
-void Effect_Cluster16_Update(DrawEffect *effect);
 
 /* ---- Effect_Cluster16_Update (0x800C6074) ---- */
 /* A trail of sixteen sprites that follow one another. */

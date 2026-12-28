@@ -427,7 +427,6 @@ void EffectItemChainIndicator_Tick(DrawEffect *self);
  * check, colour = flags[0..3]) through &self->target. */
 
 
-
 static inline int Chain_GetColorIndex(KartDriver *kart)
 {
     int ch;
@@ -604,15 +603,9 @@ static inline void RenderIfUnmasked(VfxSlot *self)
     }
 }
 
-void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
 struct DrawEffect;
-void DrawEffect_SetWarpTransit(struct DrawEffect *self, unsigned char value);
 struct DrawEffect;
-void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *self, unsigned char value);
-void DrawEffect_SetTerrainTypes(struct DrawEffect *self, signed char left, signed char right);
-void DrawEffect_SetAverageTireStrength(DrawEffect *self, float left, float right);
 extern "C" struct DrawEffect *DrawEffect_SetTarget(struct DrawEffect *self, int value);
-void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self);
 void DrawEffect_Cb_KartVfx_Bind4or5_Variant(DrawEffect *self);

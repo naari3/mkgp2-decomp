@@ -12,7 +12,6 @@
 #include "triforce/acsocket.h"
 
 
-
 /* NamCam_LoadImage, 0x80048BEC: decode a NamCam still as RGBA8 (type 3,
  * alpha 0xFF) into the buffer `imageId` names. */
 int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
@@ -36,7 +35,6 @@ char g_namCamInitialized;
 
 #include "thp/THPDec.h"
 extern "C" long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, struct THPDecDesc *desc); /* THPDec.c's file info (struct _THPFileInfo) is defined only there; thp/THPDec.h leaves this out */
-
 
 
 /* NamCam image fetch: HTTP GET over the AC socket layer into the capture
@@ -65,8 +63,6 @@ extern void AcError_LogIfError(int sock, int err);
 #include "game/types/mem_fns.h"
 
 
-
-
 /* Per-frame NAM camera shutdown: drain frames until the socket goes idle
  * (or the countdown runs out), then free the receiver. Returns 1 when it
  * is gone. */
@@ -85,7 +81,6 @@ extern void AcError_LogIfError(int sock, int err);
 #include "game/types/NamCam.h"
 
 
-
 /* Allocate the NAM camera receiver: a 512 KiB frame buffer followed by
  * the socket state, set up for port 80 on PCB 0's address. */
 #include "game/types/NamCam.h"
@@ -95,7 +90,6 @@ extern void AcError_LogIfError(int sock, int err);
 #include "game/NamCam.h"
 
 
-int NamCam_PollImage(char **outData, unsigned int *outSize);
 int Asset_LoadAndDecompressByType(unsigned char *data, struct THPDecDesc *desc, unsigned char *dst, unsigned char *tileU, unsigned char *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha);

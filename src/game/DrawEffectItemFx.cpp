@@ -87,38 +87,15 @@ static inline int Flash_AnimDone(DrawEffect *self)
     return self->slot.animDone;
 }
 
-void Effect_KartJoint15_Res7B_Update(DrawEffect *effect);
-void Effect_KartAttach_Res59_Update(DrawEffect *effect);
-void Effect_Burst_Res8F_Update(DrawEffect *effect);
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, Vec position, float scale, float alpha);
-void Effect_TwoChild_Res8F_Update(DrawEffect *effect);
 void Effect_Spark_Res72_Update(DrawEffect *effect);
 void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect);
 void Effect_DriftExplosion_Res79_Update(DrawEffect *effect);
 void Effect_Res77or78_Variant_Update(DrawEffect *effect);
-void Effect_Explosion_Compound_Update(DrawEffect *effect);
-void Effect_KartJoint12_3Stage_Update(DrawEffect *effect);
-void VfxEffect_UpdateChildPosScaleAlpha_Helper(DrawEffect *self, Vec pos, float scale, float alpha);
-void Effect_Res5F_Init(DrawEffect *effect);
-void VfxEffect_UpdateChildVisScale_Helper(DrawEffect *self, Vec position, float scale, float alpha);
-void Effect_Res7Eor62_Variant_Init(DrawEffect *effect);
-void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, float (*matrix)[4]);
-void Effect_Res76_MatrixSource_Init(DrawEffect *effect);
 void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self);
-void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self);
 void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self);
-void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self);
-void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, float (*mtx)[4], float alpha);
-void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self);
 void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self);
-void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, float (*mtx)[4]);
-void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self);
 void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self);
 void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self);
-void DrawEffect_Cb_ItemBoxBurstSpawner(DrawEffect *self);
-void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self);
-void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, Vec origin, float speed, float alpha);
-void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self);
 
 void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self)
 {
