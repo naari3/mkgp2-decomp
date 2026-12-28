@@ -761,12 +761,6 @@ void clEnemyRunInterface::ApplyMovementForce() {
 
 /* 0x801EDFEC..0x801EE36C */
 
-static inline void set_scaled(Vec &dest, float ax, float ay, float az, float factor) {
-    dest.x = ax * factor;
-    dest.y = ay * factor;
-    dest.z = az * factor;
-}
-
 /* Moves the kart by the push, damped to 0.6 and, while collisionTimer runs, eased in. */
 inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
     float dx;
@@ -787,7 +781,9 @@ inline void clEnemyRunInterface::ApplyPush(Vec *const push) {
         timer = collisionTimer;
         if (timer > 0) {
             scale = (float)(20 - timer) / 20.0f;
-            set_scaled(*push, dx, dy, dz, scale);
+            (*push).x = dx * scale;
+            (*push).y = dy * scale;
+            (*push).z = dz * scale;
         }
     }
 
