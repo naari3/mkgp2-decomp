@@ -23,12 +23,11 @@ extern "C" {
 #include "game/types/CourseObject.h"
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
-/* GetCourseFarPlane (0x8009B9D0): per-cup far-plane table
- * lookup; the callers pass the value to clCamera::SetFarClip, which stores it
- * as the culling frustum's far plane (not a fovy). The original TU owned the race/course data .data block
- * (0x80401118..0x8040DE94); the function touches five of its per-cup tables,
- * so the compiler addresses them off the pooled section base. The data below
- * is emitted from the target in order (pointers kept as relocations). */
+/* The original TU owned the race/course data .data block
+ * (0x80401118..0x8040DE94); GetCourseFarPlane touches five of its per-cup
+ * tables, so the compiler addresses them off the pooled section base. The
+ * data below is emitted from the target in order (pointers kept as
+ * relocations). */
 
 extern int g_cupId;
 extern int g_longRoundFlag;
@@ -4543,11 +4542,6 @@ void ProcessSystemTick(const char *msg) {
 }
 
 
-/* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
- * flow state. Clears player data, the eight rank slots and the flow flags,
- * then applies the default course (SetDefaultCourseParameters), which on the
- * first call also resets the ranking table. */
-
 
 #include "game/ItemSelectAllowedPrivate.h"
 extern int g_rankSlotCount;
@@ -4585,6 +4579,10 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
     g_rankSlotCount = 0;
 }
 
+/* RaceFlow_ResetState_FullColdInit (0x8009D07C): cold reset of the race
+ * flow state. Clears player data, the eight rank slots and the flow flags,
+ * then applies the default course (SetDefaultCourseParameters), which on the
+ * first call also resets the ranking table. */
 void RaceFlow_ResetState_FullColdInit(void)
 {
     PlayerData_ResetForFlow();
@@ -6475,11 +6473,6 @@ void *GetDisplayContext(int i)
 
 #undef g_raceSlotCounters
 
-/* RaceSlot_FillRandomCpus (0x8009BDC0): fill `count` consecutive kart
- * slots starting at `slot` with CPU drivers (driverId 6) whose characters are
- * drawn at random without repetition from the 13 selectable characters;
- * `exclude` (the player's character) is never drawn. Returns the next slot. */
-
 #include "libc/stdlib.h"
 
 static inline void KartSlot_Set(int i, int driver, int chr)
@@ -6494,6 +6487,11 @@ static inline void KartSlot_Set(int i, int driver, int chr)
     g_raceKartSlots[i].driver = 0;
 }
 
+/* RaceSlot_FillRandomCpus (0x8009BDC0): fill `count` consecutive kart
+ * slots starting at `slot` with CPU drivers (RACESLOT_CPU_KART) whose
+ * characters are drawn at random without repetition from the 13 selectable
+ * characters; `exclude` (the player's character) is never drawn. Returns the
+ * next slot. */
 int RaceSlot_FillRandomCpus(int slot, int exclude, int count)
 {
     unsigned char used[CHARA_COUNT];
@@ -6626,7 +6624,9 @@ unsigned char Input_IsItemButtonPressed(int buttons)
 }
 
 
-/* ==== GetCourseFarPlane ==== */
+/* GetCourseFarPlane (0x8009B9D0): per-cup far-plane table lookup; the
+ * callers pass the value to clCamera::SetFarClip, which stores it as the
+ * culling frustum's far plane (not a fovy). */
 float GetCourseFarPlane(void)
 {
     if (g_cupId < 0) {

@@ -57,9 +57,6 @@ void StrPcb_DrawErrorScreen(void); /* no header declares it */
 
 #include "game/types/size_t.h"
 
-/* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
- * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
- * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
 extern "C" const char g_emptyLabel[];
 
 #include "game/types/FlowEntry.h"
@@ -97,6 +94,9 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     DebugLog_LvIdMsg(0, 0, g_emptyLabel);
 }
 
+/* FlowDispatcher_Create (0x8002CB80). ~ScopedTimer stays inline (inlined in
+ * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
+ * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
 extern "C" FlowDispatcher *FlowDispatcher_Create(const FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {
         g_flowDispatcher = new FlowDispatcher(table, start);
