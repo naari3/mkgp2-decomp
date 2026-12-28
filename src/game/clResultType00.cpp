@@ -3,9 +3,7 @@
  * ended normally), new title, coin mileage, new race unlocked, ending,
  * continue, and game over when the player does not continue.
  */
-#define STRIPPED_HEADER_FUNCTION HudFlow_StrippedHeaderFunction
 #include "game/ItemDisplay.h"
-#include "game/types/StrippedHeaderFunction.h"
 #include "game/GameIds.h"
 #include "game/types/clResultType00.h"
 clResultType00::clResultType00() {

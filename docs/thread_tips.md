@@ -4647,7 +4647,8 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   follow, and `__sinit` sits behind them in AIOwn.h's section.
 - So the original generated something last, from an included file, that is
   not in the image. Under deferred inlining that is the first function
-  read. include/game/types/StrippedHeaderFunction.h stands in for it (marked
+  read. (Gone 12-28, see below: the real headers' inlines do it now.)
+  include/game/types/StrippedHeaderFunction.h stood in for it (marked
   fakematch: which function it was is not known). MWLD strips an
   unreferenced GLOBAL function symbol by symbol and keeps an unreferenced
   STATIC one, and it only strips at all when the object still has its
@@ -5443,6 +5444,13 @@ helpers, Bitset, Quat), or the reverse. Start there: make the helper classes
 real ones and watch which functions stop moving.
 
 ## StrippedHeaderFunction stand-ins reviewed with the generation rules (12-23)
+
+**Overtaken 12-28: all five stand-ins are deleted and the image is identical.**
+Since 12-23 the units took the real headers instead of private views, and an
+inline function of those headers, whose weak copy the linker drops, is now
+generated last. That was reading 3 below ("a weak copy the linker dropped").
+Lesson: a stand-in for "something unknown" has to be tried without again after
+each round of real headers; `tools/restoration.py` counts it for ever otherwise.
 
 The five stand-ins stay (clGame, resultscene, HudFlow, HudResultFlow,
 HudAlternate). What the rules above say about them, tested on clGame.c:

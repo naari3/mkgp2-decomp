@@ -1,7 +1,5 @@
 /* clResultType01, the time-attack result flow:
  * TA accolade, new title, coin mileage, continue (clRsContinueTA), game over. */
-#define STRIPPED_HEADER_FUNCTION HudResultFlow_StrippedHeaderFunction
-#include "game/types/StrippedHeaderFunction.h"
 #include "game/GameIds.h"
 /* Deferred generation emits definitions in reverse target-address order.
  * The compiler emits the primary/secondary vtables and destructor thunk. */
