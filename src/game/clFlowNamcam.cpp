@@ -97,6 +97,12 @@ static MileageEntry mileageEntries[10] = {
     {2230,0xc46,0x1ccb}
 };
 
+/* Frame 0 (the character's) is always offered; frame i of 1 to 10 once the
+ * card's coin mileage reaches mileageEntries[i - 1] (below the first step,
+ * one random frame instead); all of them without card play. The photo is
+ * skipped (on to FLOW_CUP or FLOW_COURSE) when the card's NamCam setting
+ * is off outside versus, or the camera is missing or switched off;
+ * otherwise the prompt voice plays and lamp 0 lights. */
 clFlowNamcam::clFlowNamcam() {
     SetSyncTarget(FLOW_NAMCAM);
     PreloadResource(0x18dd);
