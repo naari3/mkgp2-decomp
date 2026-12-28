@@ -206,6 +206,8 @@ void FlowPanel::Update(bool pressed) {
     timer++;
 }
 
+/* The darkened screen (black at alpha, when showBg), the frame, the busy
+ * icon, the layout's pictures (only while open) and its three text lines. */
 void FlowPanel::Draw() {
     int i;
 
@@ -439,6 +441,9 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     return 1;
 }
 
+/* Starts the closing animation (frame anim 0xF): clears the texts and
+ * pictures, drops the busy icon and plays the close sound. Does nothing if
+ * already closing or closed. */
 void FlowPanel::Close() {
     int i;
 
