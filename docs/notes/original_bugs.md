@@ -89,3 +89,4 @@ last section.
 | `BackupWriteSlot0` and the other record calls | triforce/ambackup.c | Accept channel 1, but there is only one backup channel (one BackupInfo, one entry pair). Every caller passes 0. | asm |
 | `AmSys_Init` | triforce/amsys.c | Bit 0 of the keep option clears the slots' credits when set, while bits 1-3 clear the other counts when not set. May be meant; the option comes from BootDispatcher's error block. | asm (meaning: reading) |
 | `AmSys_StartNetThreads` | triforce/amsys.c, amnet.c | Hooks AmSys_QueueIrq into the network code (Net_SetIrqHook), but nothing calls that hook, and the interrupt thread's message queue is never read: the thread waits in Net_WaitIrq instead. | asm |
+| `BaseReq_UartConfig0` | triforce/jvsio.c | Puts 3 setting bytes in the packet but gives its length as 2 (the other baseboard commands give the real count). Whether the board reads 2 or 3 is not known. | asm (effect: reading) |
