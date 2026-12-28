@@ -8,7 +8,7 @@
 
 extern "C" {
 
-int Glyph_GetAltResource(unsigned short ch);
+int Glyph_GetFont64Resource(unsigned short ch);
 int Glyph_GetLargeResource(unsigned short ch);
 int Glyph_GetNormalResource(unsigned short ch);
 

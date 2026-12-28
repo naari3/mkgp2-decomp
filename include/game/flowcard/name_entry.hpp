@@ -635,9 +635,9 @@ inline void NameEntry::Draw() {
         if (ch == 0x8140) {
             rc.resId = 0x2AF7;
         } else if (ch != 0x8162) {
-            rc.resId = Glyph_GetAltResource(ch);
+            rc.resId = Glyph_GetFont64Resource(ch);
         } else {
-            rc.resId = Glyph_GetAltResource(0x8151);
+            rc.resId = Glyph_GetFont64Resource(0x8151);
         }
         rc.Show(0xB0 + i * 0x48, 128.0f, 1.0f);
         if (i == name.pos) {

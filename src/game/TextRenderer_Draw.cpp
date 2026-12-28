@@ -1285,19 +1285,19 @@ int Glyph_GetLargeResource(unsigned short c) {
     return 0x23E5;
 }
 
-int Glyph_GetAltResource(unsigned short c) {
+int Glyph_GetFont64Resource(unsigned short c) {
     int i;
     if ((c & GLYPH_WIDE_BIT) == 0) {
         for (i = GLYPH_WIDE_COUNT; i < GLYPH_WIDE_COUNT + GLYPH_NARROW_COUNT; i++) {
             if (c == sGlyphTable[i].code) {
-                return sGlyphTable[i].altResource;
+                return sGlyphTable[i].font64Resource;
             }
         }
         return 0x3F6;
     }
     for (i = 0; i < GLYPH_WIDE_COUNT; i++) {
         if (c == sGlyphTable[i].code) {
-            return sGlyphTable[i].altResource;
+            return sGlyphTable[i].font64Resource;
         }
     }
     return 0x3F6;

@@ -4959,3 +4959,13 @@ g_yesNoButtonRes -> g_yesButtonRes, g_yesNoButtonResAlt -> g_noButtonRes.
 | 0x80202CC0 | `YesNo_GetTextAlt` | `YesNo_GetNoText` |
 | 0x80202E4C | `YesNo_GetButtonRes` | `YesNo_GetYesButtonRes` |
 | 0x80202E20 | `YesNo_GetButtonResAlt` | `YesNo_GetNoButtonRes` |
+
+## 2026-12-28 06:10Z: the third glyph sprite is the 64-pixel font (lane 3)
+
+CharEntry's third resource (was altResource, now font64Resource) points into
+tpl2_sysFONT_64 (ResourceTable: 64x64 sprites; the first two are FONT_16 and
+FONT_24). Only the name entry screen draws it.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801F9778 | `Glyph_GetAltResource` | `Glyph_GetFont64Resource` |
