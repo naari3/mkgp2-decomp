@@ -195,9 +195,16 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self) {
     }
 }
 
+/* The sub steps of a thrown banana (0 is ITEM_STEP_SETUP). */
+enum BananaThrownSubStep {
+    BANANA_SHOT_FLY = 1, /* from the banana cannon's second hit: homes for 300 frames */
+    BANANA_FALL = 2,
+    BANANA_ON_GROUND = 3 /* lies there for 900 frames */
+};
+
 /* BananaTriple_Tick_HeldAndHoming: banana variants 0x32..0x36 while held on
- * the kart (state 1) and while thrown/homing or lying on the ground (state
- * 2). w is the item's work area (BananaWork). The hit call's last parameter
+ * the kart (ITEM_STEP_HELD) and while thrown/homing or lying on the ground
+ * (ITEM_STEP_THROWN). w is the item's work area (BananaWork). The hit call's last parameter
  * is a bool, so the int ternary argument is normalised (neg/or/srwi) at the
  * call. */
 void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
@@ -264,7 +271,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         break;
     case ITEM_STEP_THROWN:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             Item_HitOnWithShadow(self);
             self->sprite.SetJointVisibilityByName(g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
@@ -276,15 +283,15 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 Item_StartSpriteAnim(self, 1);
                 w->timers[0] = 300;
                 w->timers[1] = 60;
-                self->subStep = 1;
+                self->subStep = BANANA_SHOT_FLY;
             } else {
                 Item_StartSpriteAnim(self, 4);
                 w->timers[0] = 0;
                 w->timers[1] = 0;
-                self->subStep = 2;
+                self->subStep = BANANA_FALL;
             }
             break;
-        case 1:
+        case BANANA_SHOT_FLY:
             Item_HomingScanAndSteer(self, &self->rotation.y, 0);
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
@@ -292,14 +299,14 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 self->subStep++;
             }
             break;
-        case 2:
+        case BANANA_FALL:
             BananaTriple_Fall(self, -0.1f);
             if (self->kind == ITEM_BANANA || self->kind == ITEM_GOLD_BANANA ||
                 self->kind == ITEM_JUMBO_BANANA) {
                 Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             }
             break;
-        case 3:
+        case BANANA_ON_GROUND:
             BananaTriple_Fall(self, -0.1f);
             break;
         }
@@ -315,7 +322,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
         switch (result) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                                    ItemAlias_HitRemapLookup(self->kind), self->subStep == 3 ? 1 : 0);
+                                    ItemAlias_HitRemapLookup(self->kind), self->subStep == BANANA_ON_GROUND ? 1 : 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (result == ITEMCOLL_BLOCKED) {
@@ -327,7 +334,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             }
             RaceVoice_OnItemHeld(w->driver, ItemTracker_GetTargetKart(self));
-            if (self->subStep != 3 && result == ITEMCOLL_DEFLECTED) {
+            if (self->subStep != BANANA_ON_GROUND && result == ITEMCOLL_DEFLECTED) {
                 w->homing = 0;
                 Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                                 self->position, self->velocity);
@@ -336,7 +343,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             }
             Item_HitOffKeepTarget(self, &w->target);
             BananaTriple_SetIdleAnim(self);
-            if (self->subStep == 1) {
+            if (self->subStep == BANANA_SHOT_FLY) {
                 w->landed = 1;
             } else {
                 w->landed = 0;
@@ -371,18 +378,18 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        if (self->subStep != 3 && Item_CheckWallCollision(self, &n, 0)) {
+        if (self->subStep != BANANA_ON_GROUND && Item_CheckWallCollision(self, &n, 0)) {
             if (self->kind != ITEM_JUMBO_BANANA) {
                 Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 2);
             } else {
                 Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 3);
             }
             BananaTriple_SetIdleAnim(self);
-            if (self->subStep == 1) {
+            if (self->subStep == BANANA_SHOT_FLY) {
                 w->timers[0] = 0;
             }
         }
-        if (self->subStep == 0 || self->subStep == 1) {
+        if (self->subStep == ITEM_STEP_SETUP || self->subStep == BANANA_SHOT_FLY) {
             result = Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY);
             if (self->kind == ITEM_BANANA_HOU_2_HIT || self->kind == ITEM_DOKU_BANANA_HOU_2_HIT) {
                 self->rotation.x = Angle_Wrap(1.570796f + Vec3_ToPitch(&self->velocity));
@@ -396,14 +403,14 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
                 result = Item_AdvanceFallingDrop(self, -2.0f, &landed, &groundY);
             }
             if (landed != 0) {
-                if (self->subStep == 2) {
+                if (self->subStep == BANANA_FALL) {
                     if (self->kind != ITEM_JUMBO_BANANA) {
                         DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     } else {
                         DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
                     }
                     w->timers[0] = 900;
-                    self->subStep = 3;
+                    self->subStep = BANANA_ON_GROUND;
                     ItemHitRegistry_AddEntry(self);
                 }
                 BananaTriple_SetIdleAnim(self);
@@ -422,7 +429,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             Item_React(self, ITEM_REACT_FELL);
             return;
         }
-        if (self->subStep == 3 && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
+        if (self->subStep == BANANA_ON_GROUND && ItemHitRegistry_RemoveEntry(self, w->timers[0], 0)) {
             Item_HitOff(self);
             chained = w->chained;
             if (chained != 0) {
