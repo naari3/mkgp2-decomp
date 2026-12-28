@@ -128,6 +128,9 @@ void clCSPartsYNWindow::StartSlotAnim(int idx) {
     }
 }
 
+/* Moves the choice to idx (0 or 1) while choosing: the old button's
+ * highlight starts its fade (t = -1) and the select sound plays. 1 when
+ * choosing (also for the button already chosen), 0 otherwise. */
 int clCSPartsYNWindow::SetCursor(int idx) {
     if (idx < 0 || idx >= 2) {
         return 0;
@@ -402,6 +405,10 @@ void clCSPartsYNWindow::Update() {
     }
 }
 
+/* Both button panels (sp_ceremony) and, while a button's clock t runs, its
+ * highlight (sprite_sel_3_1): it stretches and fades in over 20 frames,
+ * squashes and settles, and fades out from 35 to 50. Then DrawExtra, the
+ * two captions, the countdown, the prompts and the arrow. */
 void clCSPartsYNWindow::Draw() {
     if (this->mode == YNWIN_DONE) {
         return;
