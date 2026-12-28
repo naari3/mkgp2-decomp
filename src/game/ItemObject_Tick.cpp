@@ -1129,6 +1129,8 @@ void ItemObject_Tick_Star(ItemObject *self, HandheldItemWork *work) {
     }
 }
 
+/* With sound 0xAB, spins up off the kart (rising more slowly each frame),
+ * then fades out; kept at its offset from the kart. */
 static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub) {
     float root[4][4];
 

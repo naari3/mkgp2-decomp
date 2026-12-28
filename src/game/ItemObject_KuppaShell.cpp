@@ -241,6 +241,8 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
     }
 }
 
+/* Rolls on, spinning, bouncing off walls and turning down slopes, and
+ * fades out once the fade delay is up. */
 static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int landed;

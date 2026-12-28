@@ -224,6 +224,7 @@ void ItemObject_Teresa_Tick_HeldAndHoming(ItemObject *self, TeresaWork *sub) {
     }
 }
 
+/* Plays animation 4, slows down, and fades out after 40 frames. */
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -354,6 +355,8 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub) {
     }
 }
 
+/* Bursts into six smoke puffs from the centre joint with sound 0x87 and
+ * ends. */
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub) {
     Vec jpos;
     DrawEffect *e;
