@@ -9,6 +9,12 @@
 #pragma opt_unroll_instr_count 16
 #pragma opt_lifetimes off
 
+/* socket() on the network board; the board's result (a socket number or a
+ * negative error), -2 while socket 0's slot is busy. The blocking ac* calls
+ * (socket, timeouts, select, listen, inet_addr, last error, close, bind,
+ * the IP address) work the same way. acSend, acRecv, acConnect and acAccept
+ * only send their request and return 0: the result comes with
+ * acPollResponse and acReadResponse. */
 s32 acSocket(s32 domain, s32 type, s32 proto) {
     OSSemaphore* sem;
     AcSock* k = &State.sock[0];
@@ -31,6 +37,7 @@ s32 acSocket(s32 domain, s32 type, s32 proto) {
     return k->result;
 }
 
+/* Sets socket s's timeouts. */
 s32 acSetTimeOuts(s32 s, s32 sendTimeout, s32 recvTimeout, s32 connectTimeout) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -53,6 +60,8 @@ s32 acSetTimeOuts(s32 s, s32 sendTimeout, s32 recvTimeout, s32 connectTimeout) {
     return k->result;
 }
 
+/* Starts sending len bytes at off in the board's send buffer (fill it with
+ * AcSock_WriteTxBuf first). -4 if the range is outside the buffer. */
 s32 acSend(s32 s, u32 off, s32 len, s32 flags) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -83,6 +92,8 @@ s32 acSend(s32 s, u32 off, s32 len, s32 flags) {
     return 0;
 }
 
+/* select(): copies the sets (32 bytes each) and the timeout to the board,
+ * waits, and copies the sets back. -4 without any set. */
 s32 acSelect(s32 nfds, void* rd, void* wr, void* ex, void* tv) {
     u32 wrResult;
     u32 exResult;
@@ -136,6 +147,8 @@ s32 acSelect(s32 nfds, void* rd, void* wr, void* ex, void* tv) {
     return k->result;
 }
 
+/* Writes the given sets and timeout one after the other into socket k's
+ * board area and gives each one's board offset (0 for a missing one). */
 void AcSock_PackSelectSets(AcSock* k, void* rd, u32* rdOff, void* wr, u32* wrOff, void* ex, u32* exOff,
                  void* tv, u32* tvOff) {
     s32 n = 0;
@@ -173,6 +186,8 @@ void AcSock_PackSelectSets(AcSock* k, void* rd, u32* rdOff, void* wr, u32* wrOff
     }
 }
 
+/* Starts receiving up to len bytes to off in the board's receive buffer
+ * (read them with AcSock_ReadRxBuf). */
 s32 acRecv(s32 s, u32 off, s32 len, s32 flags) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -211,6 +226,7 @@ s32 acRecv(s32 s, u32 off, s32 len, s32 flags) {
 #ifdef __cplusplus
 extern "C"
 #endif
+/* Sets the board's own IP address from the text ip. */
 s32 acModifyMyIPaddr(const char* ip, s32 mask) {
     OSSemaphore* sem;
     AcSock* k = &State.sock[0];
@@ -246,6 +262,7 @@ s32 acModifyMyIPaddr(const char* ip, s32 mask) {
 #pragma cplusplus reset
 #endif
 
+/* listen(). */
 s32 acListen(s32 s, s32 backlog) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -275,6 +292,7 @@ s32 acListen(s32 s, s32 backlog) {
 #ifdef __cplusplus
 extern "C"
 #endif
+/* inet_addr() of str, done by the board. */
 s32 acInetAddr(const char* str) {
     OSSemaphore* sem;
     AcSock* k = &State.sock[0];
@@ -307,6 +325,7 @@ s32 acInetAddr(const char* str) {
 #pragma cplusplus reset
 #endif
 
+/* Socket s's last error. */
 s32 acGetLastError(s32 s) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -336,6 +355,7 @@ s32 acGetLastError(s32 s) {
 #ifdef __cplusplus
 extern "C"
 #endif
+/* Starts connect() to the address addr (len bytes). */
 s32 acConnect(s32 s, const void* addr, s32 len) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -375,6 +395,7 @@ s32 acConnect(s32 s, const void* addr, s32 len) {
 #pragma cplusplus reset
 #endif
 
+/* closesocket(). */
 s32 acClosesocket(s32 s) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -404,6 +425,7 @@ s32 acClosesocket(s32 s) {
 #ifdef __cplusplus
 extern "C"
 #endif
+/* bind() to the address addr. */
 s32 acBind(s32 s, const void* addr, s32 len) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -452,6 +474,8 @@ static inline u32 AcceptAddressOffset(u32 base, u32 off) {
 #endif
 }
 
+/* Starts accept(). With addr, the peer's address and its length come back
+ * with acReadResponse. -4 if only one of addr and len is given. */
 static inline s32 Accept(s32 s, void* addr, u32* len, u32* lenOut, u32* addrOut) {
     AcSock* k = SOCK(s);
     OSSemaphore* sem;
@@ -512,6 +536,7 @@ s32 acAccept(s32 s, void* addr, u32* len) {
 #pragma cplusplus reset
 #endif
 
+/* Closes sockets 0-63; how many closes succeeded. */
 s32 AcSock_CloseAll(void) {
     s32 i;
     s32 n = 0;
@@ -524,6 +549,8 @@ s32 AcSock_CloseAll(void) {
     return n;
 }
 
+/* "a.b.c.d" to an address in network order, without asking the board.
+ * Missing parts stay as they were on the stack. */
 u32 AcSock_InetAddr(const char* str) {
     u8 ip[4];
     char buf[0x20];
@@ -544,6 +571,8 @@ u32 AcSock_InetAddr(const char* str) {
     return *(u32*)ip;
 }
 
+/* Copies len bytes from src to off in the board's send buffer, in pieces
+ * of at most 16 KB when they need the bounce buffer. The bytes copied. */
 s32 AcSock_WriteTxBuf(u8* src, u32 off, s32 len) {
     s32 tx;
     s32 rx;
@@ -585,6 +614,8 @@ static inline void* TransmitBuffer(void* src, s32 misaligned) {
     return buffer;
 }
 
+/* One piece of AcSock_WriteTxBuf: by DMA from src when src and off are
+ * 32-byte aligned, otherwise through g_acSockTxBounce. -1 if it does not fit. */
 s32 AcSock_WriteTxChunk(u8* src, u32 off, s32 len, s32 tx, s32 rx) {
     s32 misaligned;
     u32 deviceAddress;
@@ -614,6 +645,8 @@ s32 AcSock_WriteTxChunk(u8* src, u32 off, s32 len, s32 tx, s32 rx) {
     return len;
 }
 
+/* Copies len bytes at off in the board's receive buffer to dst, as
+ * AcSock_WriteTxBuf. */
 s32 AcSock_ReadRxBuf(u32 off, u8* dst, s32 len) {
     s32 tx;
     s32 rx;
@@ -666,6 +699,7 @@ static inline u8* ReceiveBuffer(u8* dst, u32 off, s32 mis, u32* al) {
     return p;
 }
 
+/* One piece of AcSock_ReadRxBuf. */
 s32 AcSock_ReadRxChunk(u32 off, u8* dst, s32 len, s32 tx, s32 rx) {
     s32 mis;
     u8* p;
@@ -700,6 +734,9 @@ s32 AcSock_ReadRxChunk(u32 off, u8* dst, s32 len, s32 tx, s32 rx) {
 #pragma cplusplus reset
 #endif
 
+/* Whether socket s's request has finished (its result is then kept for
+ * acReadResponse). Command 5, which this game never sends, keeps the
+ * result as the board wrote it. */
 s32 acPollResponse(s32 s) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
@@ -723,6 +760,9 @@ s32 acPollResponse(s32 s) {
     return k->ready;
 }
 
+/* The result of socket s's last request (-2 while it runs). After accept
+ * (and command 22, never sent here) also copies the peer's address and its
+ * length to the caller's buffers, always at least 16 bytes. */
 static inline s32 ReadResponse(s32 s) {
     AcSock* k = SOCK(s);
     u32 addrOff;
@@ -790,6 +830,8 @@ static inline void InitSocket(s32 i) {
     k->bufAddr = State.sockBase + i * State.sockStride;
 }
 
+/* Takes the board's socket memory layout (10 words: socket areas, staging
+ * buffer, send and receive buffers) and makes all 64 sockets free. */
 static inline s32 InitSockets(u32* cfg) {
     s32 i;
 
