@@ -4295,3 +4295,8 @@ Methods called by C names until now (the C prototypes are gone from the headers,
 | 0x801FEF34 | `clMnTimeSprTask_SetPos` | `SetPos__15clMnTimeSprTaskFff` |
 | 0x801FFFF4 | `clMnPedalSprTask_Close` | `Close__16clMnPedalSprTaskFv` |
 | 0x80201148 | `clMnHandleTask_Close` | `Close__14clMnHandleTaskFv` |
+| 0x801F9820 | `CupRoundTable_GetReverse` | `GetReverse__13CupRoundTableFii` |
+| 0x801F9844 | `CupRoundTable_GetVariant` | `GetVariant__13CupRoundTableFii` |
+| 0x801F9868 | `CupRoundTable_GetCourse` | `GetCourse__13CupRoundTableFii` |
+| 0x801F9888 | `CupRoundTable_Destroy` | `Destroy__13CupRoundTableFv` |
+| 0x801F98CC | `CupRoundTable_GetInstance` | `GetInstance__13CupRoundTableFv` |

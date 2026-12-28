@@ -223,17 +223,17 @@ inline clCSSceneNextRace::clCSSceneNextRace() {
     course = -1;
     variant = -1;
     item = 0;
-    p = CupRoundTable_GetInstance();
+    p = CupRoundTable::GetInstance();
     if (p != 0) {
-        course = CupRoundTable_GetCourse(p, cup, round);
-        variant = CupRoundTable_GetVariant(p, cup, round);
+        course = p->GetCourse(cup, round);
+        variant = p->GetVariant(cup, round);
         item = CardReward_Pick(cup, round);
         if (item <= 0 || item >= 0x115) {
             item = 0;
         } else if (cardRw == 0) {
             item = 0;
         }
-        CupRoundTable_Destroy();
+        CupRoundTable::Destroy();
     }
     CreditMgr_SetActiveSlot(CREDIT_SLOT_NEXT_RACE);
     InitRumbleController(1);

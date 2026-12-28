@@ -318,14 +318,14 @@ clEzTopForText::~clEzTopForText() {
     delete widgets[1];
     delete widgets[0];
     JobRunner_Destroy();
-    CupRoundTable_Destroy();
+    CupRoundTable::Destroy();
     g_ccClass = (CcClass)cc;
     InputCmd_SetJumpMode(jumpMode);
 }
 
 clEzTopForText::clEzTopForText() {
     repeatDelay = 0;
-    CupRoundTable_GetInstance();
+    CupRoundTable::GetInstance();
     JobRunner_GetInstance();
     row = ROW_STAGE;
     widgets[0] = new ItemSelectChildSprite(0);
@@ -427,9 +427,9 @@ void clEzTopForText::Update() {
                 roundIndex = WrapInRange(roundIndex, 0, 7);
             }
             if (mode == 0) {
-                longRound = CupRoundTable_GetCourse(CupRoundTable_GetInstance(), cup, roundIndex);
-                variant = CupRoundTable_GetVariant(CupRoundTable_GetInstance(), cup, roundIndex);
-                reverse = CupRoundTable_GetReverse(CupRoundTable_GetInstance(), cup, roundIndex);
+                longRound = CupRoundTable::GetInstance()->GetCourse(cup, roundIndex);
+                variant = CupRoundTable::GetInstance()->GetVariant(cup, roundIndex);
+                reverse = CupRoundTable::GetInstance()->GetReverse(cup, roundIndex);
             }
         }
         break;

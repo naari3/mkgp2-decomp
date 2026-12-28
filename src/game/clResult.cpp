@@ -18,7 +18,7 @@ extern "C" {
 }
 extern "C" struct clJobRunner *clResult_Create() { return new clResult; }
 clResult::~clResult() {
-    CupRoundTable_Destroy();
+    CupRoundTable::Destroy();
     JobRunner_Destroy();
     PreviewModel_FreeLists();
     clMnSetting_Destroy();
