@@ -1221,6 +1221,8 @@ void clFlowCCGP::OnHidden() {}
 
 void clFlowCCGP::Unused14() {}
 
+/* The last card check page (8/8): versus races and wins; the animation's
+ * losses counter is blanked. */
 clFlowCCBattle::clFlowCCBattle() : blink(0) {
     PlayerData *pd = &g_playerData;
     grp[0] = 0;
