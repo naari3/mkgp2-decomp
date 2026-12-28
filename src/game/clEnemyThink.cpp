@@ -510,8 +510,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 }
 
 /* 0x801E66B4: pushed by another kart */
-unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
-    KartDriver *other = otherKart;
+unsigned char clEnemyThink::Collide(KartDriver *other) {
     ItemEffectBus *status;
     float (*m)[4];
     float dx, dy, dz;
