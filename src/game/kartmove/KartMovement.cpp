@@ -551,51 +551,57 @@ static double QuatW(const Quatc *q) { return q->w; }
 
 static void QSet(Quatc *q, float x, float y, float z, float w) { q->x = x; q->y = y; q->z = z; q->w = w; }
 
-/* The rotation is written out here: as an inline function it is over the
- * default size limit (inline_max_size 512). `z = qz = ...` keeps the three
- * products in order z, y, x. */
+static float Sum(const Vec3c &v) { return v.x + v.y + v.z; }
+
+/* The copies make the caller compute z, y, x and store x, y, z. */
+static void SetQuat(Quatc &q, float x, float y, float z, float w) {
+    float py = y;
+    float pz = z;
+    q.x = x;
+    q.y = py;
+    q.z = pz;
+    q.w = w;
+}
+
+static void QuatToMatrix(Matrix44 &m, const Quatc &q) {
+    m.Identity();
+    float xx = q.x * q.x;
+    float yy = q.y * q.y;
+    float zz = q.z * q.z;
+    float xy = q.x * q.y;
+    float xz = q.x * q.z;
+    float yz = q.y * q.z;
+    float wx = q.w * q.x;
+    float wy = q.w * q.y;
+    float wz = q.w * q.z;
+    m.m[0][0] = 1.0f - 2.0f * (yy + zz);
+    m.m[1][0] = 2.0f * (xy - wz);
+    m.m[2][0] = 2.0f * (xz + wy);
+    m.m[0][1] = 2.0f * (xy + wz);
+    m.m[1][1] = 1.0f - 2.0f * (xx + zz);
+    m.m[2][1] = 2.0f * (yz - wx);
+    m.m[0][2] = 2.0f * (xz - wy);
+    m.m[1][2] = 2.0f * (yz + wx);
+    m.m[2][2] = 1.0f - 2.0f * (xx + yy);
+}
+
+/* Turns the orientation toward yaw: the rotation is about the cross product
+ * of the present heading and the wanted one, by the sum of its components
+ * (only y is not 0). */
 void KartMovement::ApplyYaw() {
     Vec3c direction(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
     direction.Normalize();
     Vec3c target(LUTTrig_SinRad(0.017453292519943295 * this->yaw), 0.0f, LUTTrig_CosRad(0.017453292519943295 * this->yaw));
     Quatc q;
-    float qx, qy, qz;
-    float wz, wy, wx, yz, xz, xy, zz, yy, xx;
-    float angle, x, y, z, w;
     target.Cross(direction);
-    angle = target.x + target.y + target.z;
+    float angle = Sum(target);
     if (0.0f != angle) {
         float half = 0.5f * angle;
         float scale = LUTTrig_SinRad(half) / angle;
-        float sw = LUTTrig_CosRad(half);
-        z = qz = target.z*scale;
-        y = qy = target.y*scale;
-        x = qx = target.x*scale;
-        q.Set(qx, qy, qz, sw);
+        float cosHalf = LUTTrig_CosRad(half);
+        SetQuat(q, target.x * scale, target.y * scale, target.z * scale, cosHalf);
         Matrix44 rotation;
-        rotation.Identity();
-        x = q.X();
-        y = q.Y();
-        z = q.Z();
-        w = q.W();
-        xx = x*x;
-        yy = y*y;
-        zz = z*z;
-        xy = x*y;
-        xz = x*z;
-        yz = y*z;
-        wx = w*x;
-        wy = w*y;
-        wz = w*z;
-        rotation.m[0][0] = 1.0f - 2.0f*(yy+zz);
-        rotation.m[1][0] = 2.0f*(xy-wz);
-        rotation.m[2][0] = 2.0f*(xz+wy);
-        rotation.m[0][1] = 2.0f*(xy+wz);
-        rotation.m[1][1] = 1.0f - 2.0f*(xx+zz);
-        rotation.m[2][1] = 2.0f*(yz-wx);
-        rotation.m[0][2] = 2.0f*(xz-wy);
-        rotation.m[1][2] = 2.0f*(yz+wx);
-        rotation.m[2][2] = 1.0f - 2.0f*(xx+yy);
+        QuatToMatrix(rotation, q);
         this->orientation *= rotation;
         for (int i = 12; i > 0; i--) {}
         Mtx34_Orthonormalize(this->orientation.m);
