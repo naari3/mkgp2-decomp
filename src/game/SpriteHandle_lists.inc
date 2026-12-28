@@ -1,28 +1,4 @@
-/* Out-of-line timer helpers of SpriteHandle.cpp. Included at two places
- * (SH_LIST_PART 0 and 1) so that each lands in its generation slot; under -sym on
- * they share this file's .text section after the main file's. */
-#if SH_LIST_PART == 0
-#include "game/os_time.h"
-/* The profile accumulator. Its destructor is not inlined into the exception
- * tables, so the weak out-of-line copy (0x80122068) is generated after the
- * first function that uses the class and lands in this file's section. */
-class AccumTimer {
-public:
-    inline AccumTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~AccumTimer() {
-        g_spriteProfileTimes[m_slot] += (float)OSTicksToMicroseconds(OSGetTick() - m_startTick) / 16666.666f;
-    }
-
-private:
-    volatile int m_slot;
-    unsigned int m_startTick;
-};
-
-#elif SH_LIST_PART == 1
-
+/* Included by SpriteHandle.cpp: with -sym on, the code of a function goes to
+ * the .text of the file that holds its definition, and this destructor's lies
+ * after SpriteHandle.cpp's own functions. */
 G2DSprite::~G2DSprite() {}
-
-#endif

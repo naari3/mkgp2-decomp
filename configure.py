@@ -901,7 +901,7 @@ config.libs = [
             Object(Matching, "game/clCGameDemoRB.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/ChallengeDemo_Create.cpp", extab_padding=b"\x00\x00", extra_cflags=[*cflags_msl_cpp]),
             Object(Matching, "game/KartPreview.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
-            MslObject(Matching, "game/SpriteHandle.cpp", extab_padding=b"\x00\x00", extra_cflags=["-i include/libc", *cflags_msl_cpp]),
+            MslObject(Matching, "game/SpriteHandle.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", "-i include/libc", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCSSceneAttract.cpp", extab_padding=b"\x02\x55", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCSResultChallenge.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clCSResultGP.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
