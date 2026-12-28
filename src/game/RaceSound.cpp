@@ -192,6 +192,9 @@ void RaceSound_CountDuckLoopBF(unsigned char on) {
     }
 }
 
+/* The SoundMgr_* calls pass to ClSound while a race's RaceSound exists, and
+ * return 0 without one. PlaySE also stays silent (returning 1) while the race
+ * sound is muted for the goal. */
 unsigned char SoundMgr_PlaySE(int id) {
     if (g_raceSound == 0) {
         return 0;
