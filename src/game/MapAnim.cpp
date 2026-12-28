@@ -690,7 +690,6 @@ int clMapAnimManager::LoadCupGroup(const char *name, int group, clNormal3D *mode
     return LoadGroup(name, group, model, groups);
 }
 
-static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model);
 
 /* Adds the key-track, HSD-animated and instanced joints of the named entry to
  * bucket group; 0 if the name is not in groups. */
@@ -711,7 +710,7 @@ int clMapAnimManager::LoadGroup(const char *name, int group, clNormal3D *model, 
             DebugPrintf("[ clMapAnimManager ] - imamura/MapAnim.cpp %d\n", 0x164);
             DebugPrintf("  %d : %s\n", group, name);
             AddTracks(&groups[index], group, model);
-            AddAnimated(this, groups[index].animated, group, model);
+            AddAnimated(groups[index].animated, group, model);
             AddInstances(groups[index].children, group, model);
             return 1;
         }
@@ -769,7 +768,7 @@ void clMapAnimManager::AddInstances(const ChildBinding *binding, int group, clNo
     }
 }
 
-static void AddAnimated(clMapAnimManager *self, const char *const *animated, int group, clNormal3D *model) {
+void clMapAnimManager::AddAnimated(const char *const *animated, int group, clNormal3D *model) {
     const char *const *cursor;
     if (!animated) {
         return;
@@ -782,7 +781,7 @@ static void AddAnimated(clMapAnimManager *self, const char *const *animated, int
             continue;
         }
         clMapAnimHSD *task = new clMapAnimHSD(joint);
-        TaskBucket *bucket = &self->buckets[group];
+        TaskBucket *bucket = &buckets[group];
         bucket->push_back(task);
     }
 }
