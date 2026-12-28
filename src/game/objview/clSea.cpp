@@ -113,6 +113,12 @@ static const char *sNightJoint = "MR_highway_kaimen_ni_joint";
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
+/* Needs the joint's first polygon object to have texture coordinates 0
+ * (attribute 13) as two floats (count 1 = GX_TEX_ST, format 4 = GX_F32).
+ * Keeps each vertex's original UV index, renumbers the display list's
+ * UV indices 0, 1, 2 and so on, and points a copy of the attribute list
+ * at a UV array of its own (one entry per vertex) for UpdateUV to write.
+ * Anything missing leaves it empty (Reset). */
 WaveTex::WaveTex(HSD_JObj *joint) {
     int i, bytes, attr;
     Reset();
