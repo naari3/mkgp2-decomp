@@ -803,11 +803,9 @@ extern "C" {
 
 struct HSD_JObj;
 struct HSD_DObj;
-unsigned char DObj_GetBoundingSphere(struct HSD_JObj *, struct HSD_DObj *, Vec *, float *);
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, Vec *lo, Vec *hi);
 
-unsigned char JObjTree_GetBounds(struct HSD_JObj *root, Vec *min, Vec *max);
 
 struct HSD_JObj;
 struct HSD_PObj;

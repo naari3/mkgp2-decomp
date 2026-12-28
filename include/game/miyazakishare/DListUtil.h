@@ -12,6 +12,8 @@ extern "C" {
 struct HSD_JObj;
 struct HSD_MObj;
 struct HSD_TObj;
+struct HSD_DObj;
+struct Vec;
 struct HSD_PObj;
 struct DListQuad;
 struct DListQuadInfo;
@@ -39,6 +41,14 @@ void SetMObjFlag(struct HSD_MObj *mobj, unsigned char v);
 void SetJObjDObjsFlag(struct HSD_JObj *jobj, unsigned char v);
 int MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
+
+/* Bounds. JObjTree_GetBounds grows lo / hi (the caller zeroes them) by the
+ * vertices of every visible joint of the tree, in world space; 0 without a
+ * root. DObj_GetBoundingSphere gives display object d's world-space centre
+ * and radius (a billboard joint's centre is moved onto the axes it turns
+ * about); 0 when d has no polygons or a vertex layout it cannot read. */
+unsigned char JObjTree_GetBounds(struct HSD_JObj *root, struct Vec *lo, struct Vec *hi);
+unsigned char DObj_GetBoundingSphere(struct HSD_JObj *j, struct HSD_DObj *d, struct Vec *out, float *radius);
 
 /* Display lists. */
 unsigned int DList_CountFaces(struct HSD_PObj *pobj);

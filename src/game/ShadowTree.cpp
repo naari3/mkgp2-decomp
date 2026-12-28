@@ -22,10 +22,7 @@ extern "C" {
 #include "sysdolphin/baselib/dobj.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/ShadowTree_private.h"
-struct HSD_JObj;
-struct HSD_DObj;
-unsigned char DObj_GetBoundingSphere(struct HSD_JObj *, struct HSD_DObj *, Vec *, float *);
-unsigned char JObjTree_GetBounds(struct HSD_JObj *root, Vec *min, Vec *max);
+#include "game/miyazakishare/DListUtil.h"
 
 /* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
