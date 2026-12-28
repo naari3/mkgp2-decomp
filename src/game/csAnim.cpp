@@ -92,10 +92,6 @@ void clCSAnim::ResetTrack(int id) {
     }
 }
 
-static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
-    return Color_PackRGBA((int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)a);
-}
-
 void clCSAnim::StepFrame() {
     if (this->flags & 2) {
         this->flags &= ~2;
@@ -169,7 +165,7 @@ void clCSAnim::update(float x, float y, float alpha) {
                 holdScaleX = key->scaleX;
                 holdScaleY = key->scaleY;
                 this->res.SetScaleXY(holdScaleX, holdScaleY);
-                color = CSAnim_Pack2(key->r, key->g, key->b, 255.0f * key->a * alpha);
+                color = Color_PackRGBA((int)(255.0f * key->r), (int)(255.0f * key->g), (int)(255.0f * key->b), (int)(255.0f * key->a * alpha));
                 this->res.SetColor(color);
                 return;
             } else {
