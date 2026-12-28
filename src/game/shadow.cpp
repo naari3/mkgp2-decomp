@@ -56,11 +56,10 @@ struct HSD_ViewingRect {
     float top, bottom, left, right;
     int bits;
 };
-/* sysdolphin/baselib/mtx.h takes a float (*)[4] and a float *; this unit passes a void * matrix and a Vec * */
-void HSD_MtxGetTranslate(void *mtx, Vec *out);
 }
 
 #include "game/types/ScopedTimer.h"
+#include "sysdolphin/baselib/mtx.h"
 
 clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj) :
     m_shadow(0), m_lobj(lobj), m_width(width), m_height(height) {
@@ -144,7 +143,7 @@ void clShadow::Render() {
     HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);
     for (node = m_shadow->objects; node != 0; node = node->next) {
         float dx, dy, dz;
-        HSD_MtxGetTranslate(node->data->mtx, &pos);
+        HSD_MtxGetTranslate(node->data->mtx, &pos.x);
         dx = pos.x - interest.x;
         dy = pos.y - interest.y;
         dz = pos.z - interest.z;
