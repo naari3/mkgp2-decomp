@@ -5413,3 +5413,14 @@ header renamed with it.
 - 2026-12-28 fakematch thread: PathFollower owns a `PathCursor` (the stand-in FollowerCursor is gone); `PathData::GetByContext` returns `Waypoint *`; `clMnSystem_DtorThunk` (0x8020D1B8) is the compiler thunk `@92@__dt__10clMnSystemFv`.
 
 - 2026-12-28 fakematch thread: clScreenEffect's effects are owned by `std::auto_ptr` (TransitionOwner / TransitionModelOwnerT / TransitionModelInit are gone, the destructors at 0x800803A8-0x80080630 are named after auto_ptr) and each effect has its own `Tick()`. Units that include types/clScreenEffect.h need the MSL C++ headers.
+## The AM baseboard output settings (lane 3, 12-28)
+
+AmSys_Init passes the backup's settings to AmJvs_SetBaseOutput, which
+writes them to the baseboard's output registers; nothing in them is
+network related. Type AmNetCfg -> AmOutputCfg and field netCfg -> outCfg
+in amsys.c with it.
+
+| Address | Old | New |
+|---|---|---|
+| 0x80293C04 | AmSys_ValidateNetCfg | AmSys_ValidateOutputCfg |
+| 0x803F2890 (data) | DefaultNetCfg | DefaultOutputCfg |

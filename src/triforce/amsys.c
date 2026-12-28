@@ -18,7 +18,7 @@ typedef struct AmCoinSlot {
     /* 0xE */ u16 service;
 } AmCoinSlot;
 
-typedef struct AmNetCfg {
+typedef struct AmOutputCfg {
     /* 0x0 */ u8 type;
     /* 0x1 */ u8 a;
     /* 0x2 */ u8 b;
@@ -26,7 +26,7 @@ typedef struct AmNetCfg {
     /* 0x4 */ u8 d;
     /* 0x5 */ u8 e;
     /* 0x6 */ u8 pad[10];
-} AmNetCfg;
+} AmOutputCfg;
 
 typedef struct AmBackup {
     /* 0x000 */ u8 version;
@@ -36,7 +36,7 @@ typedef struct AmBackup {
     /* 0x010 */ u8 coinCfg[0x20];
     /* 0x030 */ AmCoinSlot slot[4];
     /* 0x070 */ u8 jvsCfg[0x40];
-    /* 0x0B0 */ AmNetCfg netCfg;
+    /* 0x0B0 */ AmOutputCfg outCfg;
     /* 0x0C0 */ u8 padC0[0x134];
 } AmBackup;
 
@@ -113,7 +113,7 @@ extern u8 g_amSysNetChan;
 extern s32 g_amSysExiRefCount;
 
 static const AmBackupDesc BackupDesc = {"ACBU0001", 0x1F4, 0x83};
-static const AmNetCfg DefaultNetCfg = {0x20, 0x0E, 0x1A, 0xFF, 0xFF, 0xFF};
+static const AmOutputCfg DefaultOutputCfg = {0x20, 0x0E, 0x1A, 0xFF, 0xFF, 0xFF};
 
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
@@ -163,7 +163,7 @@ u32 AmSys_IsReady(void) {
  * and clamps what is out of range: a and b 10-60, c-e 155-255, and b at most
  * 11220 divided by the largest of c-e. A setting of another type is replaced
  * by the default. FALSE if anything was changed. */
-BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
+BOOL AmSys_ValidateOutputCfg(AmOutputCfg* cfg) {
     BOOL ok = TRUE;
     u32 max;
 
@@ -205,7 +205,7 @@ BOOL AmSys_ValidateNetCfg(AmNetCfg* cfg) {
         }
         break;
     default:
-        *cfg = DefaultNetCfg;
+        *cfg = DefaultOutputCfg;
         return FALSE;
     }
     return ok;
@@ -540,7 +540,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     if (r == 1) {
         memset(bk, 0, sizeof(AmBackup));
         bk->version = 1;
-        bk->netCfg = DefaultNetCfg;
+        bk->outCfg = DefaultOutputCfg;
         g_amSys.dirty = 1;
     } else if (r != 0) {
         g_amSys.dirty = 1;
@@ -597,7 +597,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
         AmCoin_GetStats(bk->jvsCfg);
         g_amSys.dirty = 1;
     }
-    if (!AmSys_ValidateNetCfg(&bk->netCfg)) {
+    if (!AmSys_ValidateOutputCfg(&bk->outCfg)) {
         g_amSys.dirty = 1;
     }
     if (g_amSys.dirty != 0) {
@@ -614,7 +614,7 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     if (AmJvs_Init() != 0) {
         return 4;
     }
-    AmJvs_SetBaseOutput(&bk->netCfg);
+    AmJvs_SetBaseOutput(&bk->outCfg);
     g_amSys.ready = 1;
     memcpy(info->region, bk->region, 2);
     memcpy(info->jvsVer, Jvs_GetTxResultPtr() + 0x20, 2);
