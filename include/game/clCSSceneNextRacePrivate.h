@@ -1,5 +1,6 @@
 #ifndef GAME_CLCSSCENENEXTRACEPRIVATE_H
 #define GAME_CLCSSCENENEXTRACEPRIVATE_H
+#include "game/CourseTables.h"
 
 
 #include "game/Rumble.h"
@@ -17,9 +18,7 @@ extern const float lbl_806D8898, lbl_806D889C, lbl_806D88A0, lbl_806D88A4;
 extern const char lbl_806D88A8[8];
 extern const float lbl_806D88B0, lbl_806D88B4, lbl_806D88B8, lbl_806D88BC;
 extern const float lbl_806D88C0, lbl_806D88C4, lbl_806D88C8;
-int Cup_GetSpriteResource(int course, int kind, int variant);
 const char *Course_GetName(int id, int kind, int lang);
-const char *Round_GetName(int id, int lang);
 #include "game/ItemTables.h"
 #include "game/types/ItemClassColor.h"
 ItemClassColor *ItemClass_GetColor(int);

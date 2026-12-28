@@ -7,7 +7,6 @@
 #include "game/types/FlowDispatcher.h"
 extern "C" {
 extern const char g_emptyLabel[4];
-int SceneFlow_DefaultGetZero(int unused);
 #include "game/BootDispatcher.h"
 }
 #endif

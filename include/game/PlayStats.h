@@ -37,6 +37,8 @@ int PlayStats_PublishStatsBlockShadow(void);
 
 void PlayStats_LoadOrInitForBoot(void);
 void PlayStats_ShutdownStub(void);
+void PlayStats_IncTaBestRecord(void);
+void PlayStats_IncTaPlay(void);
 
 #ifdef __cplusplus
 }

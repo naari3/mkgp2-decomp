@@ -1,5 +1,6 @@
 #ifndef GAME_PATHMANAGER_UPDATEALL_PRIVATE_H
 #define GAME_PATHMANAGER_UPDATEALL_PRIVATE_H
+#include "game/PathManager.h"
 
 #include "game/PCBCheck.h"
 /* The path manager's per-kart entries (types/PathEntry.h) and the karts
@@ -14,10 +15,6 @@ extern int g_courseObjectLap;
 extern unsigned char g_isCommHost, g_playDemoActive;
 float *GetFinishLineSegment(void);
 #include "game/clGame.h"
-unsigned char CommBroadcast_GetKartLap(int kart);
-void CommBroadcast_SetKartLap(int kart, signed char lap);
-int CommBroadcast_GetKartRankNibble(int);
-unsigned char Math_Segment2DIntersect(float, float, float, float, float, float, float, float, float *, float *);
 #include "game/KartItem.h"
 #include "game/ISESlot.h"
 #endif

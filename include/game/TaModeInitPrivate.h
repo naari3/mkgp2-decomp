@@ -125,6 +125,5 @@ extern unsigned long g_taGhostFrameCount;
 extern ItemSelectChildSprite *g_taSound;
 extern float g_taFinishTime;
 extern unsigned long long g_taIdleSince; /* OSTime: when the player last let go of the pedals */
-void PlayStats_IncTaPlay();
 }
 #endif

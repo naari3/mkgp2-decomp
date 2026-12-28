@@ -31,6 +31,8 @@ extern "C" {
 extern const char *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
 const char *Course_GetName(int id, int kind, int lang);
+int Cup_GetSpriteResource(int course, int kind, int variant);
+const char *Round_GetName(int id, int lang);
 
 #ifdef __cplusplus
 }
