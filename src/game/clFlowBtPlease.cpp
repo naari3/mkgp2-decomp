@@ -73,9 +73,9 @@ public:
     unsigned char hideMark;
     TextManager text0, text1, text2;
     float labelPos[4][2];
-    unsigned char alternate;
+    unsigned char noPhoto;     /* no camera photo: resource is the namCAM_CPU face */
     short labelA, labelB;
-    unsigned char labelVariant;
+    unsigned char emblemLabel; /* labelA is a win-streak emblem, not the character label */
 };
 }
 
@@ -198,7 +198,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     ResCtrl ctrl;
     ctrl.resId = resource;
     ctrl.Show(labelPos[3][0] + tracks[3].value, y + labelPos[3][1], 1.0f);
-    if (alternate == 0) {
+    if (noPhoto == 0) {
         ctrl.SetScaleXY(g_faceIconScaleX, g_faceIconScaleY);
     }
     ctrl.DrawOnce(6);
@@ -213,7 +213,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
         ctrl.Clear();
         ctrl.resId = labelA;
         float offset = 0.0f;
-        if (labelVariant == 0) {
+        if (emblemLabel == 0) {
             offset = 6.8888893f;
         }
         ctrl.Show(labelPos[3][0] + tracks[3].value, (y + labelPos[3][1]) - offset, 1.0f);
@@ -252,8 +252,8 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
       mark(new Sprite(0xCA, 1, 0)),
       driver(new KartDriver(6, character, matrix, 0, 0, specialKart == 1 ? PlateKartSpecial : PlateKartNormal)),
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
-    alternate = 0;
-    labelVariant = 0;
+    noPhoto = 0;
+    emblemLabel = 0;
     tracks[3].SetAll(fromX, toX, 0.06666667f, 0.0f, fromX);
     mark->SetFlag(1);
     mark->layer = 7;
@@ -305,14 +305,14 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     } else {
         Sprite_SetAnimParam(front.get(), 0xC32, RES_BLANK);
         labelA = FaceEffect_GetEmblemId(label - 1);
-        labelVariant = 1;
+        emblemLabel = 1;
     }
     if (label >= 0) {
         resource = screen + 0x2B00;
         Sprite_SetAnimParam(front.get(), 0xC24, RES_BLANK);
         labelB = FaceEffect_GetEmblemRes(screen);
     } else {
-        alternate = 1;
+        noPhoto = 1;
         resource = rankingResources[character];
         Sprite *sprite = front.get();
         short anim = FaceEffect_GetEmblemRes(screen);
