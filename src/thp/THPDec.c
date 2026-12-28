@@ -1949,7 +1949,15 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
 }
 
 /* fakematch (pragma): three settings around __THPGetBit only; as file
- * settings they break the rest of the unit (tried 12-23). natural: no pragma. */
+ * settings they break the rest of the unit (tried 12-23). natural: no pragma.
+ * 12-28, with the file's settings (about 12,000 generated forms): plain C is
+ * 7 of 37 lines off. With the bit taken by `asm { extrwi b, b, 1, 24 }` and
+ * the count stored by `asm { stw t, ... }`, as this file mixes C and asm
+ * elsewhere, one line is left: a dead `b` in front of the loop. The compiler
+ * puts it before every loop it finds, however it is spelled (goto, while, do,
+ * for, asm branches), and a body written wholly in one asm block stops it
+ * with an internal error in LoopDetection.c. So either the original compiled
+ * this function below -O3 or it was an asm function. */
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling off

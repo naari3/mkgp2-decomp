@@ -14750,3 +14750,10 @@ With it the store of the ENQ byte, its address and the receive loop's counter
 all fell into place, so three differences that looked unrelated had one cause.
 To find such a form, let a generator vary every loop between `*p++`, `*p; p++`
 and `p[i]`: 11,500 random forms without the indexed one stopped at 3 lines.
+
+### Name every register of an inline asm block, or none (12-28)
+
+THPDec's planar row had thirteen physical registers and one named temporary in
+its IDCT block, found by a search and marked. With all fourteen named and
+declared as tmp0..tmp13 the compiler gives them f0..f13 in that order. A block
+that mixes physical and named registers usually means that all were named.
