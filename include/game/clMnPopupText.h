@@ -7,7 +7,7 @@
 extern "C" {
 
 const char *MsgPopup_GetText(int msg, int line);
-int MsgPopup_GetBadge(int msg);
+int MsgPopup_GetPicture(int msg);
 const char *YesNo_GetYesText(int msg, int line);
 const char *YesNo_GetNoText(int msg, int line);
 int YesNo_GetYesButtonRes(int msg);

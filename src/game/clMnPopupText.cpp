@@ -12,7 +12,7 @@
 extern "C" {
 extern const int g_noButtonRes[14];
 extern const int g_yesButtonRes[14];
-extern const int g_popupBadgeRes[30];
+extern const int g_popupPictureRes[30];
 #include "game/types/BackupData.h"
 }
 
@@ -235,7 +235,9 @@ static const char *sRaceItemsTextEn[3] = {
  * at its first use in the tables further down. */
 static const char kPopupBlank[] = " ";
 
-extern "C" const int g_popupBadgeRes[30] = { 0x735, 0x735, 0x736, 0x737, 0x734, 0x73b, 0x73b, 0x73b, 0x734, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x0, 0x738, 0x734, 0x73b, 0x73b, 0x0, 0x0 };
+/* the 184x128 picture beside each message (sprite_sel_3_2: Mario holding a
+ * card, a hand putting a card in, ...); 0 none */
+extern "C" const int g_popupPictureRes[30] = { 0x735, 0x735, 0x736, 0x737, 0x734, 0x73b, 0x73b, 0x73b, 0x734, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x0, 0x738, 0x734, 0x73b, 0x73b, 0x0, 0x0 };
 
 extern "C" const char *const g_popupTextJp[120] = {
     "　", "カードが払い出されます。", "　", "　",
@@ -354,11 +356,11 @@ extern "C" const char *const g_popupFallbackText[5] = {
 
 /* ---- message tables ---- */
 
-extern "C" int MsgPopup_GetBadge(int msg) {
+extern "C" int MsgPopup_GetPicture(int msg) {
     if (msg <= -1 || msg >= 30) {
         return 0;
     }
-    return g_popupBadgeRes[msg];
+    return g_popupPictureRes[msg];
 }
 
 extern "C" const char *MsgPopup_GetText(int msg, int line) {

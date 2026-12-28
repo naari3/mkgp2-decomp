@@ -5137,3 +5137,13 @@ part: `__8SteerMgr` -> `__13HitPostureMgr`, and
 | 0x803F0860 | ContinueScene_rodata_803F0860 | clRsContinueTask_Select_rodata_803F0860 |
 | 0x803F1034 | KartAlertPanel_rodata_803F1034 | clRubStar_OnItem_rodata_803F1034 |
 | 0x806D0860 | RaceDigits_data_806D0860 | clRecDisp_ct_data_806D0860 |
+
+## MsgPopup_GetPicture (lane 3)
+
+The "badge" of a menu popup is the 184x128 picture beside its text
+(sprite_sel_3_2.tpl: Mario holding a card, a hand putting a card in, ...).
+
+| Address | Old | New |
+|---|---|---|
+| 0x80202F28 | MsgPopup_GetBadge | MsgPopup_GetPicture |
+| 0x803C1650 | g_popupBadgeRes | g_popupPictureRes |
