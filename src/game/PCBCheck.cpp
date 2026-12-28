@@ -243,7 +243,7 @@ int PcbComm_Shutdown(void)
 }
 
 /* Hands a newly accepted connection to the slot of its cabinet. No symbol. */
-static inline void PCBComm_Accept(void)
+static void PCBComm_Accept(void)
 {
     unsigned char accepted = 0;
     unsigned int address;
@@ -271,7 +271,7 @@ static inline void PCBComm_Accept(void)
 }
 
 /* Rebuilds the sync table from the four slots. No symbol. */
-static inline void PCBComm_UpdateSync(void)
+static void PCBComm_UpdateSync(void)
 {
     int i;
     for (i = 0; i < LINK_PCBS; ++i) {
@@ -891,7 +891,7 @@ unsigned char CommBroadcast_PendingCount(void)
     return i;
 }
 
-static inline CommRingEntry *CommBroadcast_CurrentEntry(void)
+static CommRingEntry *CommBroadcast_CurrentEntry(void)
 {
     if (g_isCommHost == 1) {
         return g_ringBufferBase;
@@ -1074,7 +1074,7 @@ int PCBComm_UpdateSyncPhase5(void)
     return 1;
 }
 
-static inline void PCBComm_PeersReady(int role, unsigned char *ready)
+static void PCBComm_PeersReady(int role, unsigned char *ready)
 {
     int i;
     if (role != 0) {
@@ -1086,7 +1086,7 @@ static inline void PCBComm_PeersReady(int role, unsigned char *ready)
     }
 }
 
-static inline void CountClassVotes(PcbLinkSlot *peer, int *votes, int role)
+static void CountClassVotes(PcbLinkSlot *peer, int *votes, int role)
 {
     int i;
     for (i = 0; i < 3; ++i) votes[i] = 0;
@@ -1095,7 +1095,7 @@ static inline void CountClassVotes(PcbLinkSlot *peer, int *votes, int role)
             ++votes[peer->info.classes.bytes.cc];
 }
 
-static inline void CountTrackVotes(PcbLinkSlot *peer, int *votes, int role)
+static void CountTrackVotes(PcbLinkSlot *peer, int *votes, int role)
 {
     int i;
     for (i = 0; i < 16; ++i) votes[i] = 0;
@@ -1104,7 +1104,7 @@ static inline void CountTrackVotes(PcbLinkSlot *peer, int *votes, int role)
             ++votes[peer->info.round.round];
 }
 
-static inline void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
+static void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
 {
     int i;
     for (i = 0; i < 2; ++i) votes[i] = 0;
@@ -1113,7 +1113,7 @@ static inline void CountReverseVotes(PcbLinkSlot *peer, int *votes, int role)
             ++votes[peer->info.round.reverse];
 }
 
-static inline void SelectRoleCards(PcbLinkSlot *peer, CardRow *card,
+static void SelectRoleCards(PcbLinkSlot *peer, CardRow *card,
                                    CardPointers *cards, int role)
 {
     int i;
@@ -1123,7 +1123,7 @@ static inline void SelectRoleCards(PcbLinkSlot *peer, CardRow *card,
     }
 }
 
-static inline void MarkUsedCharacters(PcbLinkSlot *peer, unsigned char *used, int role)
+static void MarkUsedCharacters(PcbLinkSlot *peer, unsigned char *used, int role)
 {
     int i;
     for (i = 0; i < LINK_PCBS; ++i, ++peer)
@@ -1280,7 +1280,7 @@ int PCBComm_SendToAllPeers(void)
 }
 
 /* Takes every message waiting on cabinet i's connection. No symbol. */
-static inline void PCBCheck_HandleMessages(int i)
+static void PCBCheck_HandleMessages(int i)
 {
     unsigned char *payload;
     unsigned short type;
@@ -1319,7 +1319,7 @@ static inline void PCBCheck_HandleMessages(int i)
     } while (slot->secondary->ConsumeRxMessage() == 1);
 }
 
-static inline int PCBCheck_NewestSample(int distance, int start)
+static int PCBCheck_NewestSample(int distance, int start)
 {
     distance += start;
     return (distance - 1) % 64;
@@ -1386,7 +1386,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
 }
 
 /* Closes the link of one cabinet, or of all (-1). No symbol. */
-static inline void PCBCheck_ResetLinks(int requested)
+static void PCBCheck_ResetLinks(int requested)
 {
     int index = 0;
     int count = LINK_PCBS;

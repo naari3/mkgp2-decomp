@@ -276,14 +276,14 @@ unsigned char TCPConn::ConsumeRxMessage() {
     return 1;
 }
 
-static inline unsigned int TCPConn_SelectMask(unsigned int bit)
+static unsigned int TCPConn_SelectMask(unsigned int bit)
 {
     return ((bit << 24) & 0xFF000000U) | ((bit << 8) & 0x00FF0000U)
          | ((bit >> 8) & 0x0000FF00U) | ((bit >> 24) & 0x000000FFU);
 }
 
 /* FD_SET: marks a socket in a select set. */
-static inline void TCPConn_FdSet(unsigned int *set, int socket)
+static void TCPConn_FdSet(unsigned int *set, int socket)
 {
     unsigned int index = (unsigned int)socket >> 5;
     unsigned int mask = TCPConn_SelectMask(1U << (socket & 31));
@@ -292,7 +292,7 @@ static inline void TCPConn_FdSet(unsigned int *set, int socket)
 
 /* select() on one socket with a zero timeout; the receive and send paths
  * share it (one zero initialiser in .sbss2). */
-static inline unsigned char TCPConn_SelectReady(int socket, int write)
+static unsigned char TCPConn_SelectReady(int socket, int write)
 {
     unsigned int set[8];
     RecvTimeout timeout = {0, 0};

@@ -95,7 +95,7 @@ extern "C" void PieItem_Tick(ItemObject *item) {
     ItemObject_TickTimers(context->timers);
 }
 
-static inline void PieItem_React(ItemObject *item, int mode)
+static void PieItem_React(ItemObject *item, int mode)
 {
     Item_React(item, mode);
 }

@@ -17,7 +17,7 @@ unsigned char g_playDemoActive;
 
 #include "game/KartItem.h"
 
-static inline int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {
+static int FindNode(PathCursor &cursor, PathEntry *e, int start, int from, int to) {
     return cursor.FindBestAhead(start, from, to, *e->px, *e->py, *e->pz, &e->distance);
 }
 #define NORMAL() do { if (e->lap >= 0) node = FindNode(this->cursor, e, e->node, -2, 4); else node = FindNode(this->cursor, e, e->node, 0, 4); } while (0)
