@@ -295,7 +295,7 @@ struct RaceKartDescR {
 #include "game/speed_curves.h"
 #include "game/shared_param_table.h"
 extern "C" {
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 /* The attract demo's model, camera and light files, by cut. */
 extern const char *const g_attractModelFiles[29] = {
     "s01.dat",

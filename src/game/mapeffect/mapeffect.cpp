@@ -43,8 +43,7 @@ struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4
 }
 
 #include "game/speed_curves.h"
-/* Three zero floats follow the table in this unit. */
-static const float sZero3[3] = {0.0f, 0.0f, 0.0f};
+#include "game/unused_zero.h"
 /* x, z corners of the quads whose crossing plays or stops the Yoshi Island
  * ambient sounds (YIState.h). */
 extern const float kYIShortRoundSoundQuad[8] = {

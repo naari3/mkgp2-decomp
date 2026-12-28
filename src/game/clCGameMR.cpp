@@ -114,9 +114,7 @@ struct JointSetDesc {
     int count;
 };
 #include "game/speed_curves.h"
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 extern "C" const char *const g_kinopioJointNames[20] = {
     "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint",
     "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint",

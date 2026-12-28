@@ -27,7 +27,7 @@
 #include "game/speed_curves.h"
 #include "game/types/ResCtrl.h"
 #include "game/shared_param_table.h"
-static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 #include "game/ItemDisplay.h"
 #include "game/GameIds.h"
 #include <vector>

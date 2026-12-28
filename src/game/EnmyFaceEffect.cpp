@@ -41,9 +41,7 @@ extern "C" {
 
 /* Shared float table of a common header: every TU that includes it carries a
  * copy at the start of its .rodata (here 0x803DA710, never referenced). */
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 #include "game/speed_curves.h"
 /* A size and four corner offsets after the table; no code in this file
  * reads them. */

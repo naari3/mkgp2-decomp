@@ -83,10 +83,7 @@ const int g_characterWeightClass[13] = {
     2,     /* CHARA_WALUIGI */
     0,     /* CHARA_MAMETCH */
 };
-/* No code in the image reads these 12 zero bytes (an unused table or Vec), so there is nothing to name it after. */
-extern const int lbl_8039E9A0[3] = {
-    0x00000000, 0x00000000, 0x00000000,
-};
+#include "game/unused_zero.h"
 }
 static const Vec s_position = { 10.0f, -5.5f, 3.0f };
 

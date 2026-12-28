@@ -31,12 +31,10 @@ extern "C" {
 #include "game/PlayerData_AllCupsCleared3rd.h"
 }
 
-/* sUnusedZeros3 and sUnusedZeros16: nothing reads them; they hold their
- * places in .rodata. */
-static const int sUnusedZeros3[3] = {0, 0, 0};
+#include "game/unused_zero.h"
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
 static const int s_cupOrder[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
-static const int sUnusedZeros16[16] = {0};
+static const int sUnusedZeros16[16] = {0}; /* nothing reads it */
 static const char *s_trophyFiles[8][2] = {
     {"trpy_YI_A.dat", "trpy_YI_B.dat"},
     {"trpy_MR_A.dat", "trpy_MR_B.dat"},

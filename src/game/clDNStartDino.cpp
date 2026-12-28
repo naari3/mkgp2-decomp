@@ -640,9 +640,7 @@ extern const char *const kDNStartDino_waterfallAnimated[];
 #include "game/speed_curves.h"
 #include "game/clGame.h"
 #include "game/types/clCamera.h"
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 extern const TrackSet kNoTracks = {{0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern const TrackKey kYIA_booB_a_boo_Tracks0[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
 extern const TrackKey kYIA_booB_a_boo_Tracks1[6] = { { 0, 0, 0.0f }, { 60, 0, 62.72f }, { 120, 0, 0.0f }, { 180, 0, 62.72f }, { 240, 0, 0.52f }, { -1, 0, 0.0f } };

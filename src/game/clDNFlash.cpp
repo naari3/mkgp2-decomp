@@ -2,9 +2,7 @@
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
 #include "game/speed_curves.h"
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 extern const float g_dnFlashScales[3] = {9.0f, 11.0f, 7.0f};
 extern const float g_dnFlashAreaX[3] = {2000.0f, 3300.0f, 10000.0f};
 extern const float g_dnFlashAreaZ[3] = {-3700.0f, -5700.0f, -15000.0f};

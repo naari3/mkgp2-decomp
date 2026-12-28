@@ -352,10 +352,7 @@ struct KeyLabel {
 /* 0x154: card name entry keyboard (main flow +0x14). */
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
 
-/* The head of .rodata: a zero vector, then the tables of two shared headers
- * (nothing here reads them; MnCardRenew.cpp and RsContinue00.cpp have
- * them too), then the name entry's tables. */
-static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 #include "game/shared_param_table.h"
 #include "game/popup_tables.h"
 #include "game/flowcard/name_entry.hpp"

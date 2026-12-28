@@ -30,7 +30,7 @@ extern "C" {
  * them too. Nothing here reads them; they open the file's .rodata
  * (0x803EFEA0), and the short texts of the popup tables open its .sdata2. */
 #include "game/speed_curves.h"
-static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 #include "game/shared_param_table.h"
 #include "game/popup_tables.h"
 

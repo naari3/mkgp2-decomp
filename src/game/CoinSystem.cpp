@@ -588,9 +588,7 @@ extern "C" void CoinSystem_Shutdown()
 }
 
 /* --- owned .rodata 0x8035C240..0x8035C678 (tools/own_data.py) --- */
-/* Three zero floats after the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 /* CoinSystem_Init (0x8013A778): C++ with compiler-emitted exception data
  * (-Cpp_exceptions on). The three clNormal3D models are `new`ed, so the
  * extab carries the operator delete cleanups.

@@ -16,9 +16,7 @@ static const int lbl_806DB590[2] = { 7661, 7667 };
 GXTexObj *g_tireSpriteTextures[2] = { 0, 0 };
 TEXPalette *g_tireSpritePalettes[2] = { 0, 0 };
 GXTlutObj *g_tireSpriteTluts[2] = { 0, 0 };
-/* Three zero floats next to the table in .rodata. Nothing reads them
- * (ASSUMED: one more unused static constant of a shared header). */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
 
 

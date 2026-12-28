@@ -125,8 +125,7 @@ struct RankVec2 {
 
 #include "game/shared_param_table.h"
 #include "game/speed_curves.h"
-/* Three zero floats after the curves; nothing reads them either. */
-static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/unused_zero.h"
 /* rank board layout per kart count (13) and slot (6) */
 /* only the asm functions read these for now */
 extern "C" const RankVec2 sRankPortraitPos[13][6] = {
