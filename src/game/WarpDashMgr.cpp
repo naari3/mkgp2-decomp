@@ -24,7 +24,6 @@
 #include "game/types/WarpZone.h"
 #include "game/WarpDashMgr.h"
 extern "C" {
-
 /* Course-side warp node: four ground corners plus entry/exit points. */
 struct WarpNode {
     Vec corner[4]; /* 0x00 */
@@ -32,7 +31,6 @@ struct WarpNode {
     Vec exitAim;   /* 0x3C */
     float exitYaw;   /* 0x48: the heading out of the zone, degrees */
 };
-
 } /* extern "C" */
 
 /* The two dash managers; an explicit zero initialiser keeps it in .sdata. */
@@ -188,7 +186,6 @@ static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {
 extern "C" {
 /* --- forward decls --- */
 void WarpDashMgr_Cleanup();
-
 } /* extern "C" */
 
 /* Precompute the zone's edge vectors, `normal` (the first edge as a unit

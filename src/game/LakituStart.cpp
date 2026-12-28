@@ -18,7 +18,6 @@
 #include "game/clNormal3D.h"
 #include "game/types/math_fns.h"
 extern "C" {
-
 /* Tuning of the start sequence: the frame Lakitu lets go, the frame the
  * animation ends, his offset from the start position and his heading. */
 float g_lakituStartReleaseFrame = 301.0f;

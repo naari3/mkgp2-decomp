@@ -30,7 +30,6 @@ BuiltinCObjDesc g_orthoCamDesc = {
 /* C++ lays .sbss out in reverse definition order. */
 unsigned int g_orthoCamRefCount;
 CamView *g_orthoCamView;
-
 } /* extern "C" */
 
 /* Loads the camera from g_orthoCamDesc and gives it the frustum of its

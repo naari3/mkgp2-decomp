@@ -3,12 +3,8 @@
  * clAdjustment.cpp. */
 #include "game/types/clAdjustment.h"
 #include "game/types/ResCtrl.h"
-
-extern "C" {
 #include "game/SpriteHandle.h"
-
 #include "game/clAdjustment.h"
-}
 
 /* The selected pattern (g_monitorTestItems' order: gradation, crosshatch,
  * view angle, full white): Update shows its resource. */

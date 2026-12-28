@@ -20,8 +20,6 @@
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/ZoneVolume.h"
-
-extern "C" {
 #include "game/mapobject/mapobject.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -31,7 +29,9 @@ extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
-}
+#include "game/types/clDKOstrich.h"
+#include "game/speed_curves.h"
+#include "game/JObjInline.h"
 
 /* jobj.h inlines */
 
@@ -52,11 +52,6 @@ struct Ostrich {
     Vec pos;
     float rot;
 };
-
-#include "game/types/clDKOstrich.h"
-
-#include "game/speed_curves.h"
-#include "game/JObjInline.h"
 
 static const char *sModel = "DKA_ostrich.dat";
 /* The zone that starts the run: four corners. */

@@ -16,13 +16,60 @@
 #include "game/types/KartDriver.h"
 #include "game/HudManager.h"
 #include "game/RaceSelection.h"
+#include "game/RaceSoundInline.h"
+#include "game/TaMode_FrameUpdate_private.h"
+#include "game/types/clCarObject.h"
+#include "game/types/clScreenEffect.h"
+#include "game/types/clLineManager.h"
+#include "game/types/HsdRefObj.h"
+#include "game/clGameBattle.h"
+#include "game/clGameMain.h"
+#include "game/ItemShowcase.h"
+#include "game/Tachometer.h"
+#include "game/HitMessageOverlay.h"
+#include "game/ItemObjectManager.h"
+#include "game/DrawEffectPoolFns.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/types/clCSPlayDemoDeleteView.h"
+#include "game/CalcSoundDirection.h"
+#include "game/SceneDrawList.h"
+#include "game/clRom.h"
+#include "game/types/operator_new.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
+#include "game/HsdRefInline.h"
+#include "game/types/clYTaskManager.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/HudPartMask.h"
+#include "game/SceneFog.h"
+#include "game/types/clCamera.h"
+#include "game/types/clGameTimeAttack.h"
+#include "game/ItemSelectChildSprite.h"
+#include "game/KartItem.h"
+#include "game/types/ISESlot.h"
+#include "game/types/ItemObject.h"
+#include "game/TaMode_FrameUpdate.h"
+#include "game/clDrawManager.h"
+#include "game/TransparentDraw.h"
+#include "game/clGame.h"
+#include "game/car.h"
+#include "game/JyugemuFlag.h"
+#include "game/JyugemuReverseFlag.h"
+#include "game/LapBanner.h"
+#include "game/CourseEnvironment.h"
+#include "game/CoinSystem.h"
+#include "game/clItemBoxManager.h"
+#include "game/TransitionEffect.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/SceneDrawInline.h"
+#include "game/types/JyugemuFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
 
 static void Render_SetReady(KartDriver *driver) { driver->effectsEnabled = 1; }
 
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
 #include "game/speed_curves.h"
-#include "game/RaceSoundInline.h"
 extern "C" {
 /* .sdata 0x806CF198: the ghost's item allowance and the finish time's
  * starting value; the two classes' RTTI records follow them. */
@@ -41,7 +88,6 @@ struct TaGhostFrame {
 };
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/Scene3D.h"
-#include "game/TaMode_FrameUpdate_private.h"
 
 /* Shared BATTLE prefix, followed by the time-attack record tables. */
 struct TaBattlePrefix {
@@ -148,16 +194,7 @@ static TaRecord *SelectTaRecord(int reversed, int cup)
     return !reversed ? &taNormalRecords[cup - 1][g_longRoundFlag] : &taReverseRecords[cup - 1][g_longRoundFlag];
 }
 
-#include "game/types/clCarObject.h"
-
-#include "game/types/clScreenEffect.h"
-#include "game/types/clLineManager.h"
-
-#include "game/types/HsdRefObj.h"
-
 extern "C" {
-#include "game/clGameBattle.h"
-#include "game/clGameMain.h"
 /* The mode's own .sbss, in address order (0x806D1388..0x806D13D0). */
 TaGhostFrame *g_taGhostCursor;
 unsigned long g_taGhostFrameCount;
@@ -185,22 +222,7 @@ HSD_LObj *g_taShadowLight;
 int g_taRandSeed;
 class clLineManager;
 
-#include "game/ItemShowcase.h"
-#include "game/Tachometer.h"
-#include "game/HitMessageOverlay.h"
-#include "game/ItemObjectManager.h"
-#include "game/DrawEffectPoolFns.h"
-#include "game/ClRomTable_PurgeAll.h"
-#include "game/types/clCSPlayDemoDeleteView.h"
-#include "game/CalcSoundDirection.h"
-#include "game/SceneDrawList.h"
-#include "game/clRom.h"
-#include "game/types/operator_new.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
 }
-
-#include "game/HsdRefInline.h"
 
 static void ApplyTimeAttackRaceParams() {
     g_totalLaps = BATTLE.params[g_cupId - 1][g_ccClass][g_longRoundFlag].laps;
@@ -677,34 +699,6 @@ extern "C" {
 Vec g_taCamEye;
 Vec g_taCamInterest;
 }
-
-#include "game/types/clYTaskManager.h"
-#include "game/types/clItemBoxManager.h"
-
-#include "game/HudPartMask.h"
-#include "game/SceneFog.h"
-#include "game/types/clCamera.h"
-#include "game/types/clGameTimeAttack.h"
-#include "game/ItemSelectChildSprite.h"
-#include "game/KartItem.h"
-#include "game/types/ISESlot.h"
-#include "game/types/ItemObject.h"
-#include "game/TaMode_FrameUpdate.h"
-#include "game/clDrawManager.h"
-#include "game/TransparentDraw.h"
-#include "game/clGame.h"
-#include "game/car.h"
-#include "game/JyugemuFlag.h"
-#include "game/JyugemuReverseFlag.h"
-#include "game/LapBanner.h"
-#include "game/CourseEnvironment.h"
-#include "game/CoinSystem.h"
-#include "game/clItemBoxManager.h"
-#include "game/TransitionEffect.h"
-#include "sysdolphin/baselib/state.h"
-#include "game/SceneDrawInline.h"
-#include "game/types/JyugemuFlag.h"
-#include "game/types/JyugemuReverseFlag.h"
 
 /* The time attack's counterpart of clGameBattle::Draw. Draws the player's
  * kart, the ghost (without its held item until the start), course objects,

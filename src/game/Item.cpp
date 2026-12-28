@@ -43,6 +43,12 @@
 #include "game/types/CameraView.h"
 #include "game/types/ItemClassRow.h"
 #include "game/Item.h"
+#include "game/ItemClassTable.h"
+#include "game/types/mem_fns.h"
+#include "game/HitMessageOverlay.h"
+#include "game/RankLog.h"
+#include "game/types/teSingleton.h"
+#include "game/types/VfxSlot.h"
 
 /* The items currently registered against a kart, with per-kind counters. */
 typedef struct ItemHitEntry {
@@ -63,18 +69,6 @@ int g_registeredKannsyakuDamaCount;
  * itself); the velocity passed is not used. */
 extern "C" void DrawEffect_WallHitFlash_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
-
-extern "C" {
-#include "game/ItemClassTable.h"
-
-#include "game/types/mem_fns.h"
-#include "game/HitMessageOverlay.h"
-}
-
-#include "game/RankLog.h"
-#include "game/types/teSingleton.h"
-
-#include "game/types/VfxSlot.h"
 
 static float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {

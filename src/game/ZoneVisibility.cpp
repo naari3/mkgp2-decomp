@@ -17,11 +17,8 @@
 
 #include "game/types/ZoneVolume.h"
 #include "game/types/ZoneVisibility.h"
-extern "C" {
 #include "game/clGame.h"
 #include "sysdolphin/baselib/jobj.h"
-}
-
 #include "game/types/Vec.h"
 
 struct ZoneDesc {

@@ -8,10 +8,7 @@
 
 #include "game/types/operator_new.h"
 #include "game/types/clDKFallSound.h"
-extern "C" {
-
 #include "sysdolphin/baselib/jobj.h"
-}
 #include "game/JObjInline.h"
 
 clDKFallSound::clDKFallSound(HSD_JObj *root) {

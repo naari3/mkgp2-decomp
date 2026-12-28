@@ -13,13 +13,13 @@
 #include "game/ChoicePanelClass.h"
 #include "game/NetJoin_private.h"
 #include "game/ChoicePanelInline.h"
+#include "game/clMnSetting.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clRankLog.h"
 
 /* The countdown length (read + 1 below): a dynamic const, so the file ends
  * with its static initializer. */
 extern "C" {
-#include "game/clMnSetting.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clRankLog.h"
 extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
 

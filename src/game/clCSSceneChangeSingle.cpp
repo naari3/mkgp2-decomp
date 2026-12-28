@@ -11,12 +11,9 @@
 #include "game/MenuInputReset.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/clSceneInterface.h"
-
-extern "C" {
 #include "game/clGame.h"
 #include "game/clFlow.h"
 #include "game/types/teSingleton.h"
-}
 
 struct clCSSceneChangeSingle : clSceneInterface {
     /* state: shows one FlowPanel message, then is done */

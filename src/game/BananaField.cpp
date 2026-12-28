@@ -9,16 +9,16 @@
 #include "game/types/Banana.h"
 #include "game/types/BananaField.h"
 #include "game/types/math_fns.h"
-extern "C" {
-
 #include "game/clNormal3D.h"
-
 #include "game/types/Vec.h"
 #include "game/clGame.h"
-extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
-
 #include "game/types/operator_new.h"
 #include "game/Terrain.h"
+#include "game/types/SpawnRow.h"
+#include "game/types/mtx_fns.h"
+extern "C" {
+extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
+
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
 const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
@@ -37,8 +37,6 @@ const Vec g_bananaKartHalfExtents[CHARA_COUNT] = {
     { 10.0f, 10.0f, 6.0f } /* CHARA_MAMETCH */
 };
 }
-
-#include "game/types/SpawnRow.h"
 
 /* Where the bananas lie on the two courses that have them (.data); a row
  * with flags 2 ends a table (SpawnRow::IsEnd). */
@@ -108,10 +106,6 @@ SpawnRow g_bananaSpawnsCourse1[39] = {
 
 /* .sdata */
 SpawnRow *g_bananaSpawnTables[2] = { g_bananaSpawnsCourse0, g_bananaSpawnsCourse1 };
-extern "C" {
-
-#include "game/types/mtx_fns.h"
-} /* extern "C" */
 
 /* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
  * matrix, using the per-character half extents in g_bananaKartHalfExtents. */

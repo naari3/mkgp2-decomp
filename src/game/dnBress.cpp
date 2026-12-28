@@ -37,14 +37,14 @@
 #include "game/types/BressParticle.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clDNBress.h"
-
-extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-}
+#include "game/car.h"
+#include "game/clGame.h"
+#include "game/JObjInline.h"
 
 static bool InRect(float x, float z, const float *r) {
     if (x < r[0]) {
@@ -64,9 +64,6 @@ static bool InRect(float x, float z, const float *r) {
 
 #pragma explicit_zero_data on
 #include "src/game/clDNBress_anim.inc"
-#include "game/car.h"
-#include "game/clGame.h"
-#include "game/JObjInline.h"
 /* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names.
  * The wind-up frame (by type) at which the breath sound starts at the joint. */
 extern "C" const int g_dnBressWindupSoundFrame[2] = {55, 10};

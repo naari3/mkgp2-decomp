@@ -9,12 +9,12 @@
 #include "game/GameIds.h"
 #include "game/clMnPopup.h"
 #include "game/clMnPopupText.h"
+#include "game/types/BackupData.h"
 
 extern "C" {
 extern const int g_noButtonRes[YESNO_KIND_COUNT];
 extern const int g_yesButtonRes[YESNO_KIND_COUNT];
 extern const int g_popupPictureRes[30];
-#include "game/types/BackupData.h"
 }
 
 /* Message strings and pointer tables share the original read-only pool. */

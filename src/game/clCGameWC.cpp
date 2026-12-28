@@ -77,7 +77,6 @@
 struct RaceSound; extern RaceSound *g_raceSound;
 
 extern "C" {
-
 struct InputManager;
 
 extern const RCQuadPtsC g_reverseStartQuad = {

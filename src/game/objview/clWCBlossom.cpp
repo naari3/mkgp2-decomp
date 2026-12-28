@@ -10,10 +10,14 @@
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
-extern "C" {
 #include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
-}
+#include "game/clGame.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/GXChannel.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/Cull_SphereInFrustum.h"
+
 /* Petals in the particles array. */
 enum { BLOSSOM_PETALS = 70 };
 /* Emitters (kBlossomEmitters) and their winds. */
@@ -29,10 +33,6 @@ static const BlossomEmitter kBlossomEmitters[BLOSSOM_EMITTERS] = {
     {{1018.0f, 290.0f, -1074.0f}, {1200.0f, 200.0f, -1000.0f}}
 };
 
-extern "C" {
-#include "game/clGame.h"
-#include "game/types/mtx_fns.h"
-}
 clWCBlossom::clWCBlossom() {
     int i;
     DebugPrintf(" CreateMapEffect : clWCBlossom\n");
@@ -188,11 +188,7 @@ void clWCBlossom::Update() {
 
 typedef struct HSD_DObj HSD_DObj;
 
-#include "game/types/GXChannel.h"
-
 extern "C" {
-#include "sysdolphin/baselib/jobj.h"
-#include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
 }
 

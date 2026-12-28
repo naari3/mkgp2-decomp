@@ -35,10 +35,16 @@
 #include "game/ItemSelectChildSprite.h"
 #include "game/CreditHud.h"
 #include "game/clEzTopInterface.h"
-
-extern "C" {
 #include "game/speed_curves.h"
-}
+#include "game/clYokome.h"
+#include "game/DisplayBuffer.h"
+#include "game/AIItemSlot.h"
+#include "game/clRom.h"
+#include "game/types/clMnSetting.h"
+#include "game/WrapInRange.h"
+#include "game/CupRoundTable.h"
+#include "game/ItemAlias.h"
+#include "game/Profiler.h"
 
 inline void ItemSelectChildSprite::SetWidgetPosition(float x, float y) {
     this->x = x;
@@ -58,14 +64,9 @@ extern unsigned char g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
-#include "game/clYokome.h"
-#include "game/DisplayBuffer.h"
-#include "game/AIItemSlot.h"
 /* Not from SpriteHandle.h: headers included above declare some of its
  * functions with other parameter types, which C++ rejects. */
 void SpriteHandle_ResetAll();
-#include "game/clRom.h"
-#include "game/types/clMnSetting.h"
 /* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int RaceSlot_FillRandomCpus(int, int, int);
@@ -73,10 +74,6 @@ int GetDisplayBufferIndex(void);
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v);
 void SetKartVariant(int);
-#include "game/WrapInRange.h"
-#include "game/CupRoundTable.h"
-#include "game/ItemAlias.h"
-#include "game/Profiler.h"
 /* clGame.cpp's, not from clGame.h (see the note on g_raceCounter above). */
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);

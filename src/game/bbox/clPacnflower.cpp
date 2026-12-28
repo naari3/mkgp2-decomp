@@ -5,18 +5,20 @@
  * of the props set off that frame); sound 40 loops at the nearest one. */
 #include "game/types/clPacnflower.h"
 #include "game/GameIds.h"
-extern "C" {
 #include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
-}
+#include "game/speed_curves.h"
+#include "game/RaceSound.h"
+#include "game/KartItem.h"
+#include "game/types/mtx_fns.h"
+#include "game/Cull_SphereInFrustum.h"
+
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
  * the vtable stores. */
-extern "C" {
-#include "game/speed_curves.h"
-}
+
 /* The two model files the ctor picks from by cup (.sdata). */
 extern "C" const char *g_pacnflowerModelName = "MRA_pacnflower.dat";
 extern "C" const Vec sPacnflowerPos[2] = {{1864.099f, -209.3f, -4210.87f}, {1405.807f, -209.3f, -3928.47f}};
@@ -84,12 +86,6 @@ clPacnflower::~clPacnflower() {
     DebugPrintf(" DeleteMapEffect : clPacnflower\n");
 }
 
-extern "C" {
-
-#include "game/RaceSound.h"
-#include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
-}
 /* Keeps sound 40 looping at the nearest prop. Each prop loops its idle
  * frames 0-44; a kart within 300 units of an idle one starts its snap at
  * frame 45, which runs to 90 and returns to idle. Sound 41 plays once for
@@ -163,7 +159,6 @@ void clPacnflower::Update() {
 }
 
 extern "C" {
-#include "game/Cull_SphereInFrustum.h"
 struct clNormal3D;
 
 }

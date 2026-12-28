@@ -20,15 +20,13 @@
 #include "game/types/KartDriver.h"
 
 #include "game/types/MtxTypes.h"
-
-extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clNormal3D.h"
 #include "game/Debug.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
-}
+#include "game/types/clKPChara.h"
 
 /* CoursePropData::kind of the Koopa course characters: index into sKinds. */
 enum KPCharaKind {
@@ -101,8 +99,6 @@ public:
     virtual void Update();
     clKPCharaData_NokoPata(const CoursePropData *d) : clKPCharaData(d) {}
 };
-
-#include "game/types/clKPChara.h"
 
 /* Definitions in reverse address order: -inline deferred emits them backwards.
  * The three clKPCharaData Update functions are inline (weak), so their tables

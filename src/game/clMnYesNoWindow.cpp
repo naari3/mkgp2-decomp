@@ -12,6 +12,7 @@
 #include "game/CreditMgr.h"
 #include "game/clMnPopup.h"
 #include "game/clMnYesNoWindow.h"
+#include "game/Debug.h"
 /* clMnCdAllow's start position, and the x / y offsets of the two button
  * sprites (RES_SEL3_SHADOW, then RES_SEL3_WINDOW): named objects, the head of the .sdata2 pool
  * (0x806DAAF8..0x806DAB10). */
@@ -140,7 +141,6 @@ inline void clMnSelYes::DrawBackground() {
  */
 
 extern "C" {
-#include "game/Debug.h"
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
 
 }

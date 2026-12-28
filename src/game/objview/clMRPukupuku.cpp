@@ -9,10 +9,10 @@
 #include "game/types/size_t.h"
 #include "game/types/operator_new.h"
 #include "game/types/math_fns.h"
-extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/Cull_SphereInFrustum.h"
+extern "C" {
 struct clNormal3D;
 /* An SDK or C library function that no game header declares. */
 }

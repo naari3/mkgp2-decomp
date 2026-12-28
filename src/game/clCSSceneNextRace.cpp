@@ -25,12 +25,15 @@
 #include "game/clCSSceneNextRacePrivate.h"
 
 #include "game/speed_curves.h"
-
-extern "C" {
-class clRankLog;
 #include "game/clFlow.h"
 #include "game/CreditMgr.h"
 #include "game/RankLog.h"
+#include "game/BootDispatcher.h"
+#include "game/types/RoundResult.h"
+#include "game/CardReward.h"
+
+extern "C" {
+class clRankLog;
 }
 
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
@@ -200,9 +203,6 @@ struct clCSSceneNextRace : clSceneInterface {
 extern "C" {
 void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
 
-#include "game/BootDispatcher.h"
-#include "game/types/RoundResult.h"
-#include "game/CardReward.h"
 }
 
 extern "C" struct clSceneInterface *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }

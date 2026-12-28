@@ -13,15 +13,22 @@
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/Profiler.h"
 #include "game/types/math_fns.h"
+#include "game/types/Matrix44.h"
+#include "game/kartmove/SpeedCurve.h"
+#include "game/kartmove/GroundHeight.h"
+#include "game/MathInline.h"
+#include "game/types/SpeedTable.h"
+#include "game/types/Vec3c.h"
+#include "game/types/V3.h"
+#include "game/types/Vec.h"
+#include "game/LUT_Trig.h"
+#include "game/Debug.h"
+#include "game/types/operator_new.h"
+#include "game/clGame.h"
 extern "C" {
 /* game/Clamp.h defines it: only StrPcbDevice.cpp includes that header,
  * every other unit declares the function. */
 }
-#include "game/types/Matrix44.h"
-#include "game/kartmove/SpeedCurve.h"
-#include "game/kartmove/GroundHeight.h"
-
-#include "game/MathInline.h"
 
 /* A file setting: loops are unrolled up to this many instructions. Without
  * it KartMovement's constructor's inlined matrix product is unrolled two columns at a
@@ -38,13 +45,6 @@ SuspParam g_suspParams[2] = {
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } }
 };
-
-extern "C" {
-#include "game/types/SpeedTable.h"
-
-} /* extern "C" */
-
-#include "game/types/Vec3c.h"
 
 extern "C" {
 /*
@@ -77,17 +77,11 @@ extern "C" {
  */
 
 typedef unsigned char u8;
-} /* extern "C" */
 
-#include "game/types/V3.h"
-
-extern "C" {
 /* ---- KartMovement::SetMatrix ---- */
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-
-#include "game/types/Vec.h"
 } /* extern "C" */
 
 static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
@@ -104,10 +98,7 @@ extern void Mtx34_Orthonormalize(float (*m)[4]);
 }
 
 extern SuspParam g_suspParams[2];
-extern "C" {
-#include "game/LUT_Trig.h"
-#include "game/Debug.h"
-}
+
 extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
 extern "C" {
@@ -118,9 +109,6 @@ extern "C" {
  * The exception tables are shared across this span. */
 
 extern "C" {
-#include "game/types/operator_new.h"
-
-#include "game/clGame.h"
 /* g_suspParams, 0.0f/96D4 and 10.0f are declared above. */
 }
 

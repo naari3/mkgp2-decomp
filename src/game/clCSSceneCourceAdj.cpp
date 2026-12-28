@@ -12,17 +12,16 @@
 #include "game/types/Vec.h"
 #include "game/types/clCamera.h"
 #include "game/types/clNormal3D.h"
-extern "C" {
 #include "game/SpriteHandle.h"
-#include <dolphin/gx/GXManage.h>
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/state.h"
-}
 #include "game/clCSSceneCourceAdjPrivate.h"
-
-extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
+#include "sysdolphin/baselib/cobj.h"
+extern "C" {
+#include <dolphin/gx/GXManage.h>
+
+struct InputManager;
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;
 float g_courseAdjFov;
@@ -34,7 +33,6 @@ float g_adjModelX;
 float g_adjModelZ;
 Vec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(const char *, float);
-#include "sysdolphin/baselib/cobj.h"
 }
 // The viewer owns this shared course-model and adjustment-step table.
 extern "C" const CourseAdjModelEntry g_adjCourseModels[14] = {

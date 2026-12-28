@@ -13,9 +13,8 @@
 
 #include "game/clGame.h"
 #include "game/types/RankSlot.h"
-extern "C" {
 #include "game/CourseTables.h"
-}
+#include "game/types/clCSPartsResultRank.h"
 
 static const CSAnimKey sRankKeys[6] = {
     { CSANIM_WAIT, 60, 0.0f, 0.0f, 0.0f, 0.0f, 1.5707964f, 0.0f, 0.0f, 0.0f, 1.0f },
@@ -126,8 +125,6 @@ static const CSAnimKey sEffectKeys3[11] = {
 
 /* The badges for 2nd to 6th place. */
 static const int sRankSpriteIds[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
-
-#include "game/types/clCSPartsResultRank.h"
 
 extern "C" void clCSPartsResultRank_Preload(void) {
     int n;

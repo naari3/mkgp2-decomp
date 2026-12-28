@@ -66,7 +66,6 @@ extern "C" {
 #include "game/HitMessageOverlay.h"
 
 extern "C" {
-
 /* Laps, time limit and lap bonus by cup, cc class and round length
  * (normal, long) (.data). */
 RaceParams kRaceParamsTable[8][3][2] = {

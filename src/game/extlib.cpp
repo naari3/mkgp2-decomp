@@ -12,8 +12,8 @@
 #include "game/types/GXColor.h"
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/DObjNav.h"
 extern "C" {
-
 /* Heap the texture palettes are loaded into (texPalette.cpp is its only
  * user), -1 = the current heap. Defined here: it lies in .sdata right behind
  * the unit in front of this file and ahead of every later unit's. */
@@ -311,8 +311,6 @@ void GXChannel_PushChannelColors(TECnst *clist) {
         GXPixModeSync();
     }
 }
-
-#include "game/DObjNav.h"
 
 /* GXChannel::PushTransform @ 0x8007D11C: draw a bound GX channel with a
  * new model matrix.

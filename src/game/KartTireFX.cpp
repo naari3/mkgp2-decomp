@@ -29,16 +29,14 @@
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
+#include "game/JObjInline.h"
 extern "C" {
-
 /* Wheel scale per CharacterId on the shared cart_tire.dat (Mametchi's are
  * smaller); a character's own tire set is not scaled. */
 float g_kartTireScaleByCharacter[CHARA_COUNT] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.75f
 };
 }
-
-#include "game/JObjInline.h"
 
 KartTireFX::KartTireFX(int characterId, int kartType, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
                        HSD_JObj *srcRR) {

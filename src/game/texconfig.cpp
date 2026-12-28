@@ -26,7 +26,6 @@ void SceneInterfaceUser(clSceneInterface *p) {
 }
 
 extern "C" {
-
 /* 1: palette files on the disc are compressed (texPalette.cpp) */
 extern const unsigned char g_texPaletteCompressed = 1;
 /* what a lit joint adds to the matrix setup: 1 = SETUP_NORMAL (extlib.cpp) */

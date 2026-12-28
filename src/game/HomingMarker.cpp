@@ -12,6 +12,12 @@
 #include "game/types/Vec2f.h"
 #include "game/types/EffectHandle.h"
 #include "game/types/KartDriver.h"
+#include "game/types/TPLHolder.h"
+#include "game/G2DLoad.h"
+#include "game/clGame.h"
+#include "game/types/HomingMarker.h"
+#include "game/KartItem.h"
+#include "game/MtxTranslationInline.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -34,8 +40,6 @@ extern "C" const Vec2f kWobbleAmplitude[3] = {
     {3.0f, 5.0f},
     {4.0f, 4.0f},
 };
-
-#include "game/types/TPLHolder.h"
 
 extern "C" {
 extern const SlotDesc kMarkerSlots[4];
@@ -84,7 +88,6 @@ struct SharedEffect {
 extern "C" {
 SharedEffect *g_homingSharedEffect;
 int g_homingSharedEffectRefs;
-#include "game/G2DLoad.h"
 }
 
 /* Generated behind the functions that call it, being templates. */
@@ -114,17 +117,10 @@ T ClampRange(T v, T lo, T hi) {
     return v;
 }
 
-extern "C" {
-#include "game/clGame.h"
-}
 extern const float kColorCyan[4], kColorWhite[4], kColorRed[4];
-
-#include "game/types/HomingMarker.h"
 
 extern "C" {
 extern const Vec2f kWobbleAmplitude[];
-#include "game/KartItem.h"
-#include "game/MtxTranslationInline.h"
 }
 
 /* ---- HomingReticle::Draw ---- */

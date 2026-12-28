@@ -25,7 +25,6 @@
 struct clPlaneHitManager;
 
 extern "C" {
-
 /* The course's collision data. An aggregate initialised with zeros, which
  * is why it lies in .sdata (0x806CED58) and not in .sbss. */
 CollisionGlobals g_collisionData = { 0, 0 };

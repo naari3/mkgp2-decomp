@@ -9,15 +9,14 @@
 #include "game/types/clCamera.h"
 #include "game/JObjNav.h"
 #include "game/miyazakishare/DListUtil.h"
-extern "C" {
 #include "game/clNormal3D.h"
-}
 #include "game/types/clMapEffectParts.h"
-
 #include "game/types/clRBShootingStar.h"
-extern "C" {
 #include "game/types/operator_new.h"
-}
+#include "sysdolphin/baselib/jobj.h"
+#include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
+
 extern "C" { const char *g_shootingStarModelName = "shooting_star.dat"; const char *g_starDustModelName = "star_dust.dat"; }
 const Vec kShootingStarPoints[12] = {
     { -112.0f, -112.0f, 0.0f },
@@ -91,7 +90,6 @@ clRBShootingStar::~clRBShootingStar() {
 
 extern "C" {
 extern const Vec kShootingStarPoints[12];
-#include "sysdolphin/baselib/jobj.h"
 }
 /* The next of the 48 table values (0 to 1), round and round. */
 inline float clRBShootingStar::Variation() {
@@ -100,8 +98,6 @@ inline float clRBShootingStar::Variation() {
     }
     return g_randTable48[variationIndex++];
 }
-#include "game/JObjInline.h"
-#include "game/MtxTranslationInline.h"
 
 inline void clRBShootingStar::FreeParticle(StarSparkle *&out) {
     for (int i = 0; i < SHOOTINGSTAR_SPARKLES; i++) {

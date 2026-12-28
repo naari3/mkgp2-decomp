@@ -73,7 +73,6 @@ extern "C++" {
 #include "game/clEzTop.h"
 #include "game/speed_curves.h"
 extern "C" {
-
 /* .sbss in declaration order (C++; C would lay them out backwards) */
 float g_boostBlendLevel;
 float g_boostBlendScale;

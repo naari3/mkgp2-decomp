@@ -33,22 +33,9 @@
 #include "game/types/InputPlayer.h"
 
 #include "game/types/SuikaBallObj.h"
-
-struct SuikaSlot {
-    clNormal3D *objA;
-    clNormal3D *objB;
-    HSD_JObj **bufA;
-    HSD_JObj **bufB;
-    int count;
-};
-
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
-struct clCamera; struct clShadow;
-struct clCGameMRCoin; struct CourseEnvironment;
 #include "game/types/clCGameMR.h"
-
-extern "C" {
 #include "game/CourseEnvironment.h"
 #include "game/DrawEffectPoolFns.h"
 #include "dolphin/gx/GXGeometry.h"
@@ -67,26 +54,20 @@ extern "C" {
 #include "game/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern const Vec g_suikaBallCheckpoints[4][2];
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/RaceContext.h"
 #include "game/KartItem.h"
 #include "game/LUT_Trig.h"
 #include "game/MiniGame.h"
 #include "game/CoinMilage.h"
-struct SuikaBallObj;
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 #include "game/RaceClock.h"
-struct RaceSound; extern RaceSound *g_raceSound;
-Vec g_suikaCamEye;
-Vec g_suikaCamInterest;
 #include "game/types/operator_new.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
@@ -98,6 +79,46 @@ Vec g_suikaCamInterest;
 #include "sysdolphin/baselib/jobj.h"
 #include "game/Terrain.h"
 #include "game/RaceSoundInline.h"
+#include "game/speed_curves.h"
+#include "game/unused_zero.h"
+#include "game/singleton.h"
+#include "game/HsdRefInline.h"
+#include "game/types/KartDriver.h"
+#include "game/types/CourseEnvironment.h"
+#include "game/types/clShadow.h"
+#include "game/RaceSelection.h"
+#include "game/types/clCamera.h"
+#include "game/types/RaceSound.h"
+#include "game/types/clNormal3D.h"
+#include "game/types/ShotVec.h"
+#include "game/types/clSea.h"
+#include "game/types/clRipple.h"
+#include "game/BootDispatcher.h"
+#include "game/JObjInline.h"
+#include "game/types/teSingleton.h"
+#include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
+#include "game/RaceGameTeardown.h"
+#include "game/SceneDrawInline.h"
+
+struct SuikaSlot {
+    clNormal3D *objA;
+    clNormal3D *objB;
+    HSD_JObj **bufA;
+    HSD_JObj **bufB;
+    int count;
+};
+
+struct clCamera; struct clShadow;
+struct clCGameMRCoin; struct CourseEnvironment;
+
+extern "C" {
+extern const Vec g_suikaBallCheckpoints[4][2];
+struct InputManager;
+struct SuikaBallObj;
+struct RaceSound; extern RaceSound *g_raceSound;
+Vec g_suikaCamEye;
+Vec g_suikaCamInterest;
 
 #pragma section R ".extab_user"
 
@@ -112,8 +133,6 @@ struct JointSetDesc {
     const char *const *joints;
     int count;
 };
-#include "game/speed_curves.h"
-#include "game/unused_zero.h"
 extern "C" const char *const g_kinopioJointNames[20] = {
     "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint",
     "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint",
@@ -156,8 +175,6 @@ extern "C" const Vec g_suikaBallCheckpoints[4][2] = {
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
     { { 313.91f, 0.0f, 960.16f }, { 260.2f, 0.0f, 1042.56f } },
 };
-
-#include "game/singleton.h"
 
 #include <dolphin/gx/GXVert.h>
 
@@ -269,8 +286,6 @@ inline bool GoalLineSet::UpdateGates(Vec *pos) {
     return false;
 }
 
-#include "game/HsdRefInline.h"
-
 inline void clCGameMR::FreeBufs() {
     GoalLineSet *bufs = checkpoints;
     if (bufs != 0) {
@@ -283,18 +298,6 @@ inline void clCGameMR::FreeBufs() {
     }
 }
 
-#include "game/types/KartDriver.h"
-
-#include "game/types/CourseEnvironment.h"
-#include "game/types/clShadow.h"
-
-#include "game/RaceSelection.h"
-
-#include "game/types/clCamera.h"
-#include "game/types/RaceSound.h"
-#include "game/types/clNormal3D.h"
-
-#include "game/types/ShotVec.h"
 inline void ShotVec::Zero() {
     x = y = z = 0.0f;
 }
@@ -305,12 +308,7 @@ inline void ShotVec::Zero() {
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
 
-#include "game/types/clSea.h"
-#include "game/types/clRipple.h"
-#include "game/BootDispatcher.h"
-#include "game/JObjInline.h"
 class clScreenEffect;
-#include "game/types/teSingleton.h"
 class clDrawManager;
 
 /*
@@ -358,9 +356,6 @@ inline void clCGameCoinBase::Launch(Vec *pos, float kx, float kz, float spread) 
         shots[i].vel.y = 1.8199999f;
     }
 }
-
-#include "game/RaceGameSetup.h"
-#include "game/ChallengeSetup.h"
 
 /* Builds the challenge: course, light and shadow, the kart at the start,
  * Lakitu, camera, HUD, the ball, sea and ripples, the goal line and
@@ -440,8 +435,6 @@ clCGameMR::clCGameMR() {
     }
     SetResourceLoadingFlag(1);
 }
-
-#include "game/RaceGameTeardown.h"
 
 /* Frees all of it again and purges the ROM cache. */
 clCGameMR::~clCGameMR() {
@@ -657,8 +650,6 @@ int clCGameMR::Update() {
     }
     return -2;
 }
-
-#include "game/SceneDrawInline.h"
 
 /* Draws the course, kart, Lakitu, items, ball, sea, the figures (posed from
  * their animated copies) and the coin bursts, then the HUD. */

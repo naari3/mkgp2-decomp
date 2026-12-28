@@ -8,7 +8,6 @@ extern "C" {
 #include "game/types/CollisionFile.h"
 
 extern "C" {
-
 /* The collision file of each course, short and long layout. */
 typedef struct CollisionTypeEntry {
     const char *name;

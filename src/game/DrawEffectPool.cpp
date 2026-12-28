@@ -3,16 +3,17 @@
 #include "game/MathLib.h"
 #include "game/types/clNormal3DNodeManager.h"
 #include "game/TireSprite.h"
-
-extern "C" {
 #include "game/DrawEffectPool.h"
-
-/* The update callback of each DrawEffect type, read by the spawn functions. */
-#include "game/DrawEffectSpriteFx.h"
-CameraView g_drawEffectCamera;
 #include "game/DrawEffectBurstFx.h"
 #include "game/ItemHitFlash.h"
 #include "game/DrawEffectKartFx.h"
+#include "game/types/VfxSlot.h"
+#include "game/Cull_SphereInFrustum.h"
+
+extern "C" {
+/* The update callback of each DrawEffect type, read by the spawn functions. */
+#include "game/DrawEffectSpriteFx.h"
+CameraView g_drawEffectCamera;
 DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     0,
     KartFx_MasterTick,
@@ -33,8 +34,6 @@ DrawEffectCallback g_drawEffectTypeCallbacks[18] = {
     DrawEffect_FadeToBlackB_Tick,
     0
 };
-#include "game/types/VfxSlot.h"
-#include "game/Cull_SphereInFrustum.h"
 }
 
 /* Pool shutdown: release every slot, then the model manager. */

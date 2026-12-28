@@ -11,7 +11,6 @@
 #include "game/clGame.h"
 #include "game/CounterPop.h"
 extern "C" {
-
 }
 /* Where the rank sits on screen. */
 static const float sRankPos[2] = { 582.5f, 58.5f };

@@ -117,7 +117,6 @@ inline clRsCardT1::clRsCardT1() :
 
 #include "game/types/PlayerData.h"
 extern "C" {
-
 extern int g_cardMenuStep;
 #include "game/clMnCardT01.h"
 }

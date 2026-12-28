@@ -17,10 +17,7 @@
  * is C++ `delete` through the virtual destructor.
  */
 #include "game/misc3d/Draw2D.h"
-
-extern "C" {
 #include "game/SpriteHandle.h"
-}
 
 /* The first user of the task interfaces in link order: it emits their weak
  * tables and destructors, and clCTaskInterface frees through

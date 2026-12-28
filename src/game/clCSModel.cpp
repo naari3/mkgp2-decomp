@@ -241,7 +241,6 @@ struct HSD_JObj;
 #include "game/JObjInline.h"
 
 extern "C" {
-
 #include "game/types/KartModelFiles.h"
 
 #include "game/types/str_fns.h"

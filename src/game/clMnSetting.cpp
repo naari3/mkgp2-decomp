@@ -7,12 +7,12 @@
 #include "game/types/clMnSetting.h"
 #include "game/clMnSetting.h"
 #include "game/BootDispatcher.h"
+#include "game/CupRoundTable.h"
+#include "game/types/teSingleton.h"
 typedef unsigned char u8;
 extern "C" {
-#include "game/CupRoundTable.h"
 /* MSL <wchar.h>, which game units do not see; declared with the types this unit passes. */
 void wcsncpy(void *, const void *, int);
-#include "game/types/teSingleton.h"
 }
 
 extern "C" { clMnSetting *g_mnSetting; }

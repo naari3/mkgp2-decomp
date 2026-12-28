@@ -5,7 +5,6 @@
 #include "game/types/clRsContinue.h"
 #include "game/SceneRoleTransitions.h"
 #include "game/SpriteHandle.h"
-extern "C" {
 #include "game/types/FlashFx.h"
 #include "game/clFlow.h"
 #include "game/Sci2CardRW.h"
@@ -15,12 +14,13 @@ extern "C" {
 #include "game/ContinueScene.h"
 #include "game/clCSSceneChangeSingle.h"
 #include "game/clCSSceneNextRaceGP.h"
-struct clSceneInterface;
-clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
-#include "game/clGame.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/clMnPopup.h"
 #include "game/GameIds.h"
+extern "C" {
+struct clSceneInterface;
+clSceneInterface *clRsCard_Create(); /* clRsCard.cpp (card units) has no header yet */
+#include "game/clGame.h"
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(ROUTE_CONTINUE), list(new clMnTaskManager), fader(new clIntCounter) {

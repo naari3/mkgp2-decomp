@@ -16,7 +16,6 @@
  * gives the target's .text order with no reorder tool.
  */
 #include "game/types/KartVisual.h"
-#include <deque>
 #include "game/MathLib.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
@@ -26,12 +25,11 @@
 #include "game/types/DriveBehavior.h"
 #include "game/DegToRad.h"
 #include "game/types/math_fns.h"
-
-extern "C" {
-
 #include "game/EnemyItemTable.h"
 #include "game/GameIds.h"
+#include <deque>
 
+extern "C" {
 /* Tuning values, set up by the static initializer at the end of the file. */
 extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, g_enemyUnusedAngle360;
 extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, g_enemyUnusedAngle8;
@@ -43,7 +41,6 @@ extern const float g_enemyUnusedAngle0_8, g_enemyVeer20Yaw, g_enemyVeer40Yaw, g_
 /* ------------------------------------------------------------------------ */
 
 extern "C" {
-
 extern const float kEnemyKartExtent[3] = {9.6f, 9.6f, 12.0f};
 }
 
@@ -872,7 +869,6 @@ void DriveBehavior::ApplyDriveType(int item) {
  * them at run time; the product itself is folded. */
 
 extern "C" {
-
 extern const float g_enemyHitSmallAngle = DegToRad(45.0f);
 extern const float g_enemyHitMediumAngle = DegToRad(360.0f);
 extern const float g_enemyHitLargeAngle = DegToRad(720.0f);

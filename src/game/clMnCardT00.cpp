@@ -12,16 +12,16 @@
 #include "game/types/clMnCardT00.h"
 #include "game/clMnCardT00.h"
 #include "game/clMnSetting.h"
-extern "C" {
 #include "game/main.h"
 #include "game/clMnYesNoWindow.h"
 #include "game/clCardErrCheck.h"
 #include "game/UISeHelpers.h"
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/Sci2CardRW.h"
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
+extern "C" {
+struct InputManager;
 }
 
 clMnCardT00::~clMnCardT00() {}

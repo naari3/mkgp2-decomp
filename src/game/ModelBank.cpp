@@ -9,14 +9,14 @@
 #include "game/types/ItemModelSet.h"
 #include "game/types/operator_new.h"
 #include "game/speed_curves.h"
+#include "game/Debug.h"
+#include "game/clNormal3D.h"
+#include "game/BootDispatcher.h"
+#include "game/ItemUnlockGrid.h"
 
 static const char *const characterNames[CHARA_COUNT] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
 static const char *const demoModels[CHARA_COUNT] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
 static const char *const selectModels[CHARA_COUNT] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
-
-extern "C" {
-#include "game/Debug.h"
-}
 
 struct ItemModelSet;
 extern "C" {
@@ -83,12 +83,8 @@ extern "C" ObjEntry *g_itemModelSetsService[3] = { sServiceModels0, sServiceMode
 extern "C" ObjEntry *g_itemModelSetsDefault[3] = { sDefaultModels0, sDefaultModels1, sDefaultModels2 };
 
 extern "C" {
-#include "game/clNormal3D.h"
-#include "game/BootDispatcher.h"
-
 extern ItemModelSet *g_itemModelSet;
 
-#include "game/ItemUnlockGrid.h"
 }
 
 inline ItemModelSet::~ItemModelSet() {

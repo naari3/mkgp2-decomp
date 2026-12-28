@@ -10,10 +10,9 @@
 #include "game/types/operator_new.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/clWCSnow.h"
-extern "C" {
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
-}
+
 /* Flakes in the particles array. */
 enum { SNOW_PARTICLES = 50 };
 static const ZoneSrc sSnowZones[2] = {

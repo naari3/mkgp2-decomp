@@ -12,10 +12,10 @@
 #include "game/clNormal3D.h"
 #include "game/AIItemSlot.h"
 #include "game/clGame.h"
-extern "C" {
 #include "game/RaceContext.h"
-int g_deguItemIndex;
 #include "game/KartItem.h"
+extern "C" {
+int g_deguItemIndex;
 /* PhysicsCollisionPrivate.h declares it with const void * parameters. */
 #include <dolphin/mtx.h>
 }

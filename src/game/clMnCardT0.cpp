@@ -16,13 +16,19 @@
 #include "game/types/clInputInterface.h"
 #include "game/clMnLabel.h"
 #include "game/clMnBackTask.h"
-extern "C" {
-int g_cardMenuStep;
 #include "game/clGame.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
 #include "game/clMnPopup.h"
 #include "sysdolphin/baselib/state.h"
+#include "game/clMnSetting.h"
+#include "game/InputMgr.h"
+#include "game/Sci2CardRW.h"
+#include "game/clMnCardT01.h"
+#include "game/BootDispatcher.h"
+#include "game/clMnCardT00.h"
+extern "C" {
+int g_cardMenuStep;
 }
 struct clMnCardT0 : clMnTaskInterface {
     /* Steps of the card menu: open, show a notice (cards off, or no new
@@ -69,13 +75,7 @@ struct clMnCardT0 : clMnTaskInterface {
 };
 
 extern "C" {
-#include "game/clMnSetting.h"
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/Sci2CardRW.h"
-#include "game/clMnCardT01.h"
-#include "game/BootDispatcher.h"
-#include "game/clMnCardT00.h"
 }
 
 void clMnCardT0::Finish() {

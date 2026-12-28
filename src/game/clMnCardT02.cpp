@@ -6,12 +6,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clInputInterface.h"
 #include "game/clMnSetting.h"
-extern "C" {
-struct InputManager;
 #include "game/InputMgr.h"
-
-unsigned char g_cardT02PopupAlt;
-int g_cardT02WaitStep;
 #include "game/clGame.h"
 #include "game/clMnPopup.h"
 #include "game/Sci2CardRW.h"
@@ -20,6 +15,11 @@ int g_cardT02WaitStep;
 #include "game/clMnYesNoWindow.h"
 #include "game/CreditMgr.h"
 #include "game/UISeHelpers.h"
+extern "C" {
+struct InputManager;
+
+unsigned char g_cardT02PopupAlt;
+int g_cardT02WaitStep;
 }
 
 /* 1 when the renewal is paid for: free play, or no coins still needed. */

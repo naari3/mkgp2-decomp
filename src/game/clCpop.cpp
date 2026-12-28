@@ -15,6 +15,9 @@
 #include "game/types/TextRow.h"
 #include "game/types/clFloatCntScheduler.h"
 #include "game/types/clCpop.h"
+#include "game/clGame.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/SpriteHandle.h"
 
 /* Deferred generation: out-of-line definitions follow reverse target order. */
 
@@ -22,9 +25,6 @@
 static const float sPromptPos[6] = { 320.0f, 250.0f, 275.0f, 134.0f, 387.0f, 240.0f };
 
 extern "C" {
-#include "game/clGame.h"
-#include "game/SpriteGroupCreate.h"
-#include "game/SpriteHandle.h"
 #include <dolphin/gx/GXEnum.h>
 }
 

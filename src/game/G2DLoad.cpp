@@ -25,7 +25,6 @@
 #include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
 #include "game/types/G2DSprite.h"
-#include <dolphin/gx.h>
 #include "game/types/clTPLLoad.h"
 #include "game/types/TPLHolder.h"
 #include "game/types/GXStateSaver.h"
@@ -34,13 +33,11 @@
 #include "game/types/math_fns.h"
 #include "game/types/operator_new.h"
 #include "game/ColorPack.h"
-
-extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "dolphin/mtx.h"
 #include "game/clTPLLoad.h"
 #include "sysdolphin/baselib/state.h"
-}
+#include <dolphin/gx.h>
 
 /* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
 /* Vertex descriptions and attribute formats: position and colour, position
@@ -438,7 +435,6 @@ TPLHolder::~TPLHolder() {
 }
 
 extern "C" {
-
 /* G2D_Begin @ 0x801F7C18: enters the 2D pass (saves the GX state, sets the
  * depth test and the overlay view). Callers draw between it and G2D_End. */
 void G2D_Begin(unsigned int mode) {
@@ -614,7 +610,6 @@ inline void G2DSprite::Wrap() {
 }
 
 extern "C" {
-
 void G2DSprite::SetPos(float x, float y, float z) {
     this->x = x;
     this->y = y;

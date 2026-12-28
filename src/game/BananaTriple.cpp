@@ -52,7 +52,6 @@ unsigned char g_bananaTripleModelIndex[] = { /* by variant */
 };
 
 extern "C" {
-
 struct Vec;
 
 /* The joints each variant shows and hides: the two banana bodies and the

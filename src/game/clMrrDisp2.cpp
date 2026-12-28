@@ -18,6 +18,10 @@
 #include "game/types/clMrrCaution.h"
 #include "game/MathInline.h"
 #include "game/ColorPack.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
+#include "game/Debug.h"
+#include "game/types/math_fns.h"
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
 struct clMrrItemEffect {
@@ -36,7 +40,6 @@ struct clMrrItemEffect {
     }
 };
 extern "C" {
-#include "game/SpriteHandle.h"
 #include <dolphin/gx/GXEnum.h>
 }
 inline void MrrTweenTick(clCounterInterface *t) {
@@ -317,13 +320,6 @@ void clMrrItem::Draw(unsigned char visible) {
         }
     }
     Update();
-}
-
-extern "C" {
-#include "game/clGame.h"
-
-#include "game/Debug.h"
-#include "game/types/math_fns.h"
 }
 
 inline void clMrrFace::DrawPanelItem(float x, float y, float scale) {

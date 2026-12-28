@@ -605,7 +605,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **
 #include "game/DObjNav.h"
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 extern "C" {
-
 /* 1 when the vertex layout read by DList_SetupVtxLayout has attribute attr (a
  * GXAttr). */
 static unsigned char HasAttr__DList_Indices(int attr) {

@@ -27,46 +27,41 @@
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
-
-extern "C" {
-
-struct InputManager;
 #include "game/InputMgr.h"
 #include "game/G2DLoad.h"
-#include <dolphin/gx/GXManage.h>
-/* clEzNamCam2's image copy; its header (NamCamFlow_missing_private.h) also
- * brings that unit's GX inlines, so the prototype is repeated here. */
-void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
 #include "game/clTestMode.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
 #include "game/NamCam.h"
 #include "game/PlayerData.h"
-/* MSL's <stdlib.h> is not on the game units' include path */
-int rand(void);
 #include "game/SpriteGroupCreate.h"
 #include "game/types/operator_new.h"
-
 #include "game/types/BackupData.h"
 #include "game/clGame.h"
+#include "game/types/Sprite.h"
+#include "game/types/NamCamCapture.h"
+#include "game/types/clInputInterface.h"
+#include "game/types/clFlowNamcam.h"
+#include "game/SpriteHandle.h"
+#include "game/clFlow.h"
+
+extern "C" {
+struct InputManager;
+#include <dolphin/gx/GXManage.h>
+/* clEzNamCam2's image copy; its header (NamCamFlow_missing_private.h) also
+ * brings that unit's GX inlines, so the prototype is repeated here. */
+void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
+/* MSL's <stdlib.h> is not on the game units' include path */
+int rand(void);
+
 extern unsigned char g_confirmFlag;
 
 }
-
-#include "game/types/Sprite.h"
-
-#include "game/types/NamCamCapture.h"
-
-#include "game/types/clInputInterface.h"
 
 struct MileageEntry {
     int miles;
     short label, title;
 };
-
-#include "game/types/clFlowNamcam.h"
-#include "game/SpriteHandle.h"
-#include "game/clFlow.h"
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */

@@ -6,13 +6,14 @@
 #include "game/ItemSelect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
-
-extern "C" {
 #include "game/ItemBoxProcessPickupPrivate.h"
 #include "game/GameIds.h"
-
 #include "game/types/KartDriver.h"
+#include "game/clGame.h"
+#include "game/types/BackupData.h"
+#include "game/types/operator_new.h"
 
+extern "C" {
 /* The item a multi-item box gives for 1, 2 or 3 pieces, one row per
  * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. The
  * 2- and 3-piece ids lie past the item class table and have no names yet. */
@@ -31,13 +32,6 @@ int g_multiItemByCount[13][3] = {
     { ITEM_TATUMAKI_HIT, 300, 301 }, /* 0x4F: the hit form, where the other rows hold the item itself */
     { ITEM_BLACK_KOURA, 302, 303 }
 };
-
-#include "game/clGame.h"
-
-#include "game/types/BackupData.h"
-
-#include "game/types/operator_new.h"
-
 } /* extern "C" */
 
 static void ClearLights() {

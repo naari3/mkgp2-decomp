@@ -4502,7 +4502,6 @@ clGame::~clGame()
     teSingleton<clRankLog>::DeleteInstance();
 }
 extern "C" {
-
 /*
  * ProcessSystemTick @ 0x8009D5F8 (size 0x40).
  *
@@ -4617,7 +4616,6 @@ void PlayerData_ApplyItemUnlockById(int id)
  */
 
 extern "C" {
-
 /* SetCourseParams and the default reset below are two copies of one
  * routine in the image; they differ in how the compiler numbered their
  * locals, which the declaration order here reproduces.

@@ -8,6 +8,7 @@
 
 #include "game/types/clInputInterface.h"
 #include "game/InputButtons.h"
+#include "game/InputMgr.h"
 
 extern "C" {
 unsigned char g_dbgMenuPopupAtCursor = 1;
@@ -19,7 +20,6 @@ int g_dbgMenuBlinkTimer;
 unsigned int g_dbgMenuRepeatTimer;
 int g_dbgMenuX;
 int g_dbgMenuY;
-#include "game/InputMgr.h"
 
 }
 

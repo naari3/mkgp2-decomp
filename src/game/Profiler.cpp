@@ -7,9 +7,10 @@
  * format buffer in that order, which two units linked one after the other
  * cannot give (the format buffer's functions come first in .text). */
 #include "game/Profiler.h"
+#include "game/types/BackupData.h"
+#include "game/Debug.h"
 extern "C" unsigned char IsDisplayModeEnabled(int mode); /* Scene3D.cpp */
 #include "game/types/va_list.h"
-#include "game/types/BackupData.h"
 
 extern "C" {
 /* Not from dolphin/os.h or MSL_C/printf.h: with dolphin/os.h this unit
@@ -18,7 +19,6 @@ extern "C" {
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
-#include "game/Debug.h"
 
 extern char g_debugTextBuffer[0x2010];
 extern unsigned char g_profilerBuf[0x2004];

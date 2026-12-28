@@ -6,18 +6,18 @@
  * colour constants come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
 #include "game/types/DrawEffect.h"
-#include <dolphin/gx/GXEnum.h>
 #include "game/types/hsd_desc.h"
 #include "game/clNormal3D.h"
 #include "game/types/GXColor.h"
 #include "game/types/operator_new.h"
 #include "game/types/KartVisual.h"
 #include "game/types/clNormal3D.h"
-
 #include "game/DVDLoad.h"
-#include <dolphin/gx/GXTev.h>
 #include "sysdolphin/baselib/mobj.h"
 #include "game/DrawEffectKartFx.h"
+#include <dolphin/gx/GXEnum.h>
+
+#include <dolphin/gx/GXTev.h>
 extern "C" {
 /* The image is a GX texture: 32-byte aligned, which makes the unit's
  * .data start on a 32-byte boundary (0x803F7780). */
@@ -550,7 +550,6 @@ KartVisual::~KartVisual() {
 }
 
 extern "C" {
-
 /* KARTVIS_SHOCK_BLINK's extra TEV stage: takes the texture channel the
  * character's colour lies in (red, green or blue by character) as grey and
  * adds teal (0, 0x80, 0x80) to the colour so far. */

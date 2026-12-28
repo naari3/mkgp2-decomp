@@ -16,6 +16,17 @@
 #include "game/types/Vec.h"
 
 #include "game/types/MarkerPath.h"
+#include "game/types/KartDriver.h"
+#include "game/types/clNormal3D.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/clNormal3D.h"
+#include "game/clGame.h"
+#include "game/KartItem.h"
+#include "game/types/mtx_fns.h"
+#include "game/types/operator_new.h"
+#include "game/Debug.h"
+#include "game/types/size_t.h"
+#include "game/types/clMapEffectParts.h"
 
 /* DKBirdMarker::state: a bird waits until a local kart comes near its
  * trigger point, flies its arc once, and waits again only after the kart
@@ -34,30 +45,12 @@ typedef struct DKBirdMarker {
     float rotY;
 } DKBirdMarker;
 
-#include "game/types/KartDriver.h"
-
-#include "game/types/clNormal3D.h"
-
-extern "C" {
-#include "game/Cull_SphereInFrustum.h"
-#include "game/clNormal3D.h"
-#include "game/clGame.h"
-#include "game/KartItem.h"
-#include "game/types/mtx_fns.h"
-#include "game/types/operator_new.h"
-#include "game/Debug.h"
-}
-
-#include "game/types/size_t.h"
-
 static const char *sModelName = "DKA_bbird.dat";
 static const MarkerPath sPaths[3] = {
     { { 495.8888f, 219.7291f, -338.612f }, { 837.8581f, 86.7647f, -338.786f }, { 1179.826f, 219.7291f, -338.96f } },
     { { 839.8747f, 303.484f, 1954.701f }, { 646.2736f, 79.5133f, 1742.35f }, { 416.6758f, 94.8638f, 1459.574f } },
     { { -386.827f, 219.7291f, -1117.14f }, { -44.8578f, 86.7647f, -1117.32f }, { 297.111f, 219.7291f, -1117.49f } }
 };
-
-#include "game/types/clMapEffectParts.h"
 
 /* The flock of birds on the DK course: three markers that fly along a curve
  * when a kart comes close. */

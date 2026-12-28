@@ -16,6 +16,8 @@
 #include "game/types/math_fns.h"
 
 #include "game/JObjInline.h"
+#include "game/clGame.h"
+#include "game/types/operator_new.h"
 
 /* The course's placed models. The classes live in this unit's unnamed
  * namespace: their RTTI names read "@unnamed@mapobject_cpp@::clModel". */
@@ -281,9 +283,7 @@ inline void clModelGroup::DrawGroup(int mask) {
  * clModel code's literals and the RTTI names of the model classes. */
 
 extern "C" {
-#include "game/clGame.h"
 float g_modelCullScale;
-#include "game/types/operator_new.h"
 }
 
 static const ModelDef sDefs_MRA_fuusen_A[2] = {

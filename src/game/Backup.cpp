@@ -77,7 +77,6 @@ extern int BackupWriteSlot1(unsigned int chan, void *data);
 extern unsigned int wcslen(const wchar *s); /* MSL_C/wstring.h needs MSL's cstddef, not on the game units' include path */
 #include "game/PlayStats.h"
 #include "game/OperationClockState.h"
-
 } /* extern "C" */
 
 extern "C" int Backup_LoadFromMemoryOrInit(void);

@@ -16,11 +16,11 @@
 #include "game/MathLibMtx44Inline.h"
 
 #include "game/MathLib.h"
-
-#include <dolphin/mtx.h>
 #include "game/types/math_fns.h"
 #include "game/LUT_Trig.h"
 #include "game/Rand.h"
+
+#include <dolphin/mtx.h>
 
 static void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);

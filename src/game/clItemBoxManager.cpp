@@ -8,27 +8,23 @@
  * copy is what places the two list destructors behind ~clItemBoxManager. */
 #include "game/clItemBoxManager.h"
 #include "game/mapeffect/clItemboxCheck.h"
-#include <list>
 #include "game/types/clItemBox.h"
 #include "game/types/SpawnRow.h"
 #include "game/types/size_t.h"
+#include "game/clItemBox.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/clItemBoxManager.h"
+#include "game/types/Vec3c.h"
+#include <list>
 
 /* A kart's item box pickup (clItemBoxResponder.cpp). */
 #include "game/types/clItemBoxResponder.h"
 
-extern "C" {
-#include "game/clItemBox.h"
-}
-#include "game/types/ScopedTimer.h"
-
 /* One instance, registered by the constructor (teSingleton<clItemBoxManager>::ms_instance). */
 #include "game/singleton.h"
-#include "game/types/clItemBoxManager.h"
 /* The instance pointer (teSingleton<clItemBoxManager>::ms_instance): this unit is its first user in
  * link order, so its .sbss holds it. */
 template <> clItemBoxManager *teSingleton<clItemBoxManager>::ms_instance;
-
-#include "game/types/Vec3c.h"
 
 extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(const SpawnRow *table)
 {

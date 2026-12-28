@@ -4,17 +4,12 @@
 
 #include "game/FlowScene.h"
 #include "game/types/Vec2.h"
-
-extern "C" {
 #include "game/SpriteHandle.h"
-}
-
 #include "game/types/clYTaskInterface.h"
+#include "game/types/clStartNum.h"
 
 /* Screen centre of the countdown sprites (the unit's first .sdata2 entry). */
 static const Vec2 sStartCenter = {320.0f, 198.0f};
-
-#include "game/types/clStartNum.h"
 
 /* clStartGo's zoom counter counts in 1/25600ths of the sprite's size. */
 enum StartGoScale { GO_SCALE_ONE = 25600 };

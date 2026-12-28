@@ -15,6 +15,7 @@
 #include "game/KartJointData.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/KartAnimId.h"
+#include "game/types/operator_new.h"
 extern "C" {
 /* The model classes are C++; declare them before the C parts use them. */
 } /* extern "C" */
@@ -29,8 +30,6 @@ struct HSD_JObj;
 #ifdef __MWERKS__
 extern "C" {
 #endif
-
-#include "game/types/operator_new.h"
 
 /* 0x8012B924..0x8012BDA4: player kart animation requests. Each one picks
  * the next animation and its camera framing, and fails while another

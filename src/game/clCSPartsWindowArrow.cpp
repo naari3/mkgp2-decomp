@@ -14,6 +14,7 @@
 #include "game/CSParts.h"
 
 #include "game/speed_curves.h"
+#include "game/types/clCSPartsWindowArrow.h"
 
 static const CSAnimKey kArrowRightKeys[4] = {
     { CSANIM_TWEEN, 10, 314.0f, 300.0f, 0.8f, 0.8f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
@@ -44,7 +45,6 @@ static const CSAnimKey kArrowLeftLateKeys[5] = {
     { CSANIM_WAIT, 20, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
     { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
-#include "game/types/clCSPartsWindowArrow.h"
 
 clCSPartsWindowArrow::clCSPartsWindowArrow() {
     PreloadResource(0x8CD);

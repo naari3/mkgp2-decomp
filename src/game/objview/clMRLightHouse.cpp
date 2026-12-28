@@ -3,11 +3,7 @@
  * every 1000 frames. */
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
-
-extern "C" {
 #include "game/Debug.h"
-}
-
 #include "game/types/clMRLightHouse.h"
 #include "game/clNormal3D.h"
 

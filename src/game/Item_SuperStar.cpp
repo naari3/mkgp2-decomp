@@ -10,12 +10,6 @@
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
-
-#ifdef __MWERKS__
-#include "game/DrawEffectHitFx.h"
-#else /* with its parameter, as the definition has it */
-#include "game/DrawEffectHitFx.h"
-#endif
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemFinish.h"
 #include "game/DrawEffectHitFx.h"
@@ -23,6 +17,10 @@
 #include "game/types/SpriteSlot.h"
 #include "game/JointByName.h"
 #include "game/ItemTicks.h"
+
+#ifdef __MWERKS__
+#else /* with its parameter, as the definition has it */
+#endif
 /* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
 unsigned int g_superStarModelIndex = 0x93; /* it_w_06_microphone.dat */
 float g_superStarHandScale = 1.5f;

@@ -9,6 +9,9 @@
 /* The getters come first in .text. The data is defined above them, so
  * .rodata and .bss keep the order of the definitions. */
 #include "game/TextRenderer_Draw.h"
+#include "game/os_time.h"
+#include "game/CardEncodePrivate.h"
+#include "libc/stdint.h"
 extern "C" {
 extern const unsigned char g_taPasswordAlphabet[32] = {
     'z', 't', 'j', '6', 'b', 'k', 'c', '9', 'n', 'h', '5', 'v', '1', 's', 'a', '2', 'u', 'w', 'x', '4', '7', 'e', 'p', 'y', 'm', 'd', '0', '8', 'f', 'g', 'r', '3'
@@ -29,10 +32,6 @@ extern unsigned char g_taPasswordText[];
 extern unsigned char g_taPasswordSavedText[];
 unsigned char g_taPasswordValid;
 unsigned char g_taPasswordSaved;
-
-#include "game/os_time.h"
-#include "game/CardEncodePrivate.h"
-#include "libc/stdint.h"
 
 unsigned char g_taPasswordBits[28];
 unsigned char g_taPasswordText[28];

@@ -46,6 +46,8 @@
 #include "game/SpriteHandle.h"
 #include "game/Backup.h"
 #include "game/types/ScopedTimer.h"
+#include "game/types/TextManager.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 
 /* Message 1, what every cabinet sends about itself: the first 0x2C bytes of
@@ -72,9 +74,6 @@ struct PcbBlockMessage {
 struct CardPointers { CardRow *row[LINK_PCBS]; };
 
 #define PCB_IS_JOINED(s, i, self) ((i) == (self) || ((s)->flags.byte.sendUp && (s)->flags.byte.recvUp))
-
-#include "game/types/TextManager.h"
-#include "game/TextRenderer_Draw.h"
 
 extern "C" {
 #include "libc/stdlib.h"

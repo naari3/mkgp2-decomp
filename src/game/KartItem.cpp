@@ -31,33 +31,37 @@ struct KartDriver;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/ItemUseStats.h"
-extern "C" {
 #include "game/clGame.h"
-}
 #include "game/types/KartAnimId.h"
 #include "game/types/KartDriver.h"
-extern "C" {
-
 #include "game/PathCursor.h"
-
 #include "game/clNormal3D.h"
-
 #include "game/types/MtxTypes.h"
-
 #include "game/types/HSD_JObj.h"
-
 #include "game/types/Vec.h"
-
 #include "sysdolphin/baselib/debug.h"
 #include "sysdolphin/baselib/jobj.h"
-
 #include "game/ItemEffectState.h"
-
 #include "game/types/mtx_fns.h"
 #include "game/ItemObjectAccess.h"
 #include "game/ItemTracker.h"
 #include "game/types/RearTarget.h"
+#include "game/car.h"
+#include "game/speed_curves.h"
+#include "game/types/CharacterData.h"
+#include "game/ItemClassTable.h"
+#include "game/KartJointData.h"
+#include "game/types/Quat.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/types/ScopedTimer.h"
+#include "game/types/KartModelFiles.h"
+#include "game/BootDispatcher.h"
+#include "game/shadow.h"
+#include "game/types/clShadow.h"
+#include "game/types/size_t.h"
+#include "game/types/operator_new.h"
 
+extern "C" {
 /* ASSUMED: compiled-out assertions in KartDriver::TickKlaxon (the
  * conditions cannot be recovered); with five the state machine no longer
  * auto-inlines it. The state machine is big, so its inline limit is halved
@@ -67,10 +71,6 @@ extern "C" {
  * node less). The original probably had a few real statements or calls
  * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
-
-#include "game/car.h"
-
-#include "game/speed_curves.h"
 
 /* The unit's .rodata (0x802E9F80..0x802EAF00), still as objects cut by value
  * (tools/data2c.py). The functions reach them through the unit's .rodata
@@ -216,7 +216,6 @@ static const char *robo_mario_handle_dat[49] = {
     0,
     0
 };
-#include "game/types/CharacterData.h"
 static CharacterData s_specialCharacterEntries[2] = {
     { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
     { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
@@ -235,10 +234,6 @@ static const char sBazookaPoisonBananaJoint[] = "item_bazooka_doku_banana_joint"
 static const char sBazookaDashMushroomJoint[] = "item_bazooka_dash_kinoko_joint";
 static const char sBazookaKillerJoint[] = "item_bazooka_killer_joint";
 
-#include "game/ItemClassTable.h"
-#include "game/KartJointData.h"
-
-#include "game/types/Quat.h"
 struct ItemEffectBus;
 
 struct HSD_JObj;
@@ -248,22 +243,8 @@ typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
 
-#include "game/Cull_SphereInFrustum.h"
-
-} /* extern "C" */
-
-#include "game/types/ScopedTimer.h"
-
-#include "game/types/KartModelFiles.h"
-extern "C" {
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
-#include "game/BootDispatcher.h"
-#include "game/shadow.h"
-#include "game/types/clShadow.h"
 }
-
-#include "game/types/size_t.h"
-#include "game/types/operator_new.h"
 
 /* Defined below. */
 extern "C" void SetAnimState(void *obj, int state, int param, unsigned char loop, float speed, float blendIn, float blendOut, float weight);

@@ -71,7 +71,6 @@
 #include "game/MtxTranslationInline.h"
 #include "game/ChallengeSetup.h"
 extern "C" {
-
 float g_biribiriGlowYOffset = -20.0f;
 
 struct BiribiriObstacleDesc {
@@ -200,9 +199,7 @@ struct BLGoalLine {
 };
 
 extern "C" {
-
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
-
 } /* extern "C" */
 
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */

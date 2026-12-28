@@ -10,10 +10,22 @@
 #include "game/clsound_s25_private.h"
 #include "dolphin/ai.h"
 #include "dolphin/ar.h"
-extern "C" int OSDisableInterrupts(void);
-extern "C" int OSRestoreInterrupts(int);
 #include "game/types/ClSoundDef.h"
 #include "game/clsound/ClSound.h"
+#include "game/speed_curves.h"
+#include "game/Debug.h"
+#include "game/types/BackupData.h"
+#include "game/StrPcbDevice.h"
+#include "game/types/bitfields.h"
+#include "game/types/PlayerData.h"
+#include "game/Sci2CardRW.h"
+#include "game/clGame.h"
+#include "game/Profiler.h"
+#include "game/OSAlloc_Game.h"
+#include "game/DVDLoad.h"
+#include "game/types/mem_fns.h"
+extern "C" int OSDisableInterrupts(void);
+extern "C" int OSRestoreInterrupts(int);
 
 /* .rodata 0x80379100..0x8037D178: the speed curve header, the sound groups, the sound table,
  * the BGM file pairs and the stream/sound debug messages. */
@@ -24,8 +36,6 @@ typedef struct ClSoundRodataTail {
     char setSpeedFailed[44]; /* clStream messages nothing here prints */
     char setPanFailed[40];
 } ClSoundRodataTail;
-
-#include "game/speed_curves.h"
 
 /* Sound groups pushed at start-up, in load order (-1 = none). */
 static const int sSoundGroups[22] = { 19, 0, 1, 14, 13, 10, 9, 11, 18, 7, 12, 6, 8, 3, 2, 4, 5, 15, 16, 17, 20, 21 };
@@ -565,19 +575,13 @@ void *g_sndSampleDir;
 unsigned char g_soundReverbOn;
 /* defined further down in this file, with its other zero data */
 extern ClStreamSlot ClSound_ActiveStreams[4];
-#include "game/Debug.h"
 
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
 
-#include "game/types/BackupData.h"
 /* Volumes, 0x80 = full (.sdata). */
 unsigned char g_soundSystemVolume = 0x80;
 unsigned char g_soundGameVolume = 0x80;
 unsigned char g_soundAttractVolume = 0x80;
-#include "game/StrPcbDevice.h"
-
-#include "game/types/bitfields.h"
-#include "game/types/PlayerData.h"
 
 /* the listener: camera right and forward axes, and the eye pushed 50 units forward */
 static Vec s_listenerRight = {0.0f, 0.0f, 0.0f};
@@ -585,19 +589,11 @@ static Vec s_listenerForward = {0.0f, 0.0f, 0.0f};
 typedef struct ListenerPos { Vec pos; float w; } ListenerPos;
 static ListenerPos s_listenerPos = {{0.0f, 0.0f, 0.0f}, 0.0f};
 
-#include "game/Sci2CardRW.h"
-
-#include "game/clGame.h"
-
 extern unsigned char g_soundAttractVolume;
 
 extern unsigned char g_soundGameVolume;
 
 extern unsigned char g_soundSystemVolume;
-
-#include "game/Profiler.h"
-
-#include "game/OSAlloc_Game.h"
 
 /* Separate objects let MWCC retain the shared BSS base and subobject addresses. */
 unsigned long g_aramBlockLengths[2];
@@ -605,8 +601,6 @@ static SND_AUX_REVERBHI ClSound_ReverbHI;
 static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
-#include "game/DVDLoad.h"
-#include "game/types/mem_fns.h"
 
 void ClSound_UpdateVoices(void);
 static unsigned char VolumeFromScale(float f);

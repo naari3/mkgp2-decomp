@@ -18,6 +18,15 @@
 #include "game/types/MtxTypes.h"
 struct HSD_DObj;
 #include "game/types/GXChannel.h"
+#include "game/types/clWCYukinko.h"
+#include "game/clGame.h"
+#include "game/clNormal3D.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/types/mtx_fns.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/Debug.h"
+#include "game/JObjInline.h"
+#include "game/MtxTranslationInline.h"
 struct YukinkoEntry {
     clNormal3D *model;
     HSD_JObj *scrollJoint, *sourceJoint;
@@ -29,16 +38,8 @@ struct YukinkoParticle {
     void UpdateParticle();
 };
 struct YukinkoPlacement { Vec pos; float yaw; };
-#include "game/types/clWCYukinko.h"
 typedef clWCYukinko Owner;
-extern "C" {
-#include "game/clGame.h"
-#include "game/clNormal3D.h"
-#include "sysdolphin/baselib/jobj.h"
-#include "game/types/mtx_fns.h"
-#include "game/Cull_SphereInFrustum.h"
-#include "game/Debug.h"
-}
+
 /* Where each snow spirit stands and which way it faces. */
 static const YukinkoPlacement sShortPositions[2] = {
     {{973.456787109375f, 447.79998779296875f, -2931.159912109375f}, -0.5060005784034729f},
@@ -156,8 +157,6 @@ static YukinkoParticle *FindFree(Owner *o) {
     }
     return 0;
 }
-#include "game/JObjInline.h"
-#include "game/MtxTranslationInline.h"
 
 /* A particle at joint j's position, moving in j's frame (z forward at 10
  * a frame at first, random x and y drift), at a random size that keeps

@@ -21,17 +21,18 @@ struct HSD_JObj;
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
 #include "game/types/Vec.h"
+#include "game/Debug.h"
+#include "sysdolphin/baselib/jobj.h"
+#include "game/clNormal3D.h"
+#include "game/clGame.h"
+#include "game/types/clRipple.h"
 
 extern "C" {
-#include "game/Debug.h"
 /* HSD runtime prototypes: no shared game header declares these. */
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
-#include "sysdolphin/baselib/jobj.h"
 #include <dolphin/os/OSCache.h>
 #include <dolphin/gx/GXGeometry.h>
-#include "game/clNormal3D.h"
-#include "game/clGame.h"
 }
 
 /* Two joints of the same mesh; their positions are blended into output. */
@@ -136,8 +137,6 @@ struct MorphNode {
 struct RippleJointPair {
     const char *a, *b;
 };
-
-#include "game/types/clRipple.h"
 
 static const char *sDayModel = "ripple.dat";
 static const RippleJointPair sDayPairs[3] = {

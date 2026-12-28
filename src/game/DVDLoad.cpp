@@ -1,6 +1,13 @@
 #include "game/DVDLoad.h"
 #include "game/types/DVDFileInfo.h"
 #include "game/DVDLoad_ReadChunkHandle_private.h"
+#include "sysdolphin/baselib/state.h"
+#include "dolphin/types.h"
+#include "sysdolphin/baselib/memory.h"
+#include "sysdolphin/baselib/archive.h"
+#include "game/types/mem_fns.h"
+#include "game/types/str_fns.h"
+#include "game/os_time.h"
 
 /* A hook on the TEV stage callback: `stage` runs from it with the stage
  * result, `done` runs once when the hook is removed. (The DVDLoad_ names of
@@ -15,7 +22,6 @@ TevStageHookFunc g_tevStageHookDone; /* done */
 int g_tevStageHookArg;             /* arg */
 int g_tevStageHookResult;             /* last stage result */
 #include "sysdolphin/baselib/mobj.h"
-#include "sysdolphin/baselib/state.h"
 
 void TevStageHook_Dispatch(int result)
 {
@@ -54,8 +60,6 @@ int TevStageHook_Begin(TevStageHookFunc stage, TevStageHookFunc done, int arg)
  * applies the relocations. The idle callback is told the current stage.
  */
 
-#include "dolphin/types.h"
-
 typedef struct ArchiveHeader {
     u32 file_size;  /* 0x00 */
     u32 data_size;  /* 0x04 */
@@ -82,10 +86,6 @@ typedef struct Archive {
 /* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */
 extern "C" int DVDOpen(const char *path, DVDFileInfo *info);
 extern "C" int DVDClose(DVDFileInfo *info);
-#include "sysdolphin/baselib/memory.h"
-#include "sysdolphin/baselib/archive.h"
-#include "game/types/mem_fns.h"
-#include "game/types/str_fns.h"
 extern void (*g_dvdLoadCallback)(int stage); /* idle callback while reading */
 
 static unsigned int RoundUp32(unsigned int x) {
@@ -213,8 +213,6 @@ float DVDLoad_GetLastReadSec(void) {
  * it with priority 2 while polling the callback, and records how long the
  * read took (DVDLoad_GetLastReadSec / DVDLoad_GetMaxReadSec).
  */
-
-#include "game/os_time.h"
 
 extern "C" int DVDReadAsyncPrio(void *info, void *buf, long len, long offset, void *cb, long prio);
 /* dolphin/dvd.h needs MSL's <stdarg.h>, which is not on the game units' include path */

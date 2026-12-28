@@ -558,7 +558,6 @@ void LandingGrid::Update() {
 }
 
 extern "C" {
-
 #include "game/Terrain.h"
 
 #include "game/CoinMilage.h"

@@ -10,13 +10,10 @@
 #include "game/GameIds.h"
 
 #include "game/types/SwitchList.h"
-extern "C" {
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/types/mtx_fns.h"
 #include "sysdolphin/baselib/jobj.h"
-}
-
 #include "game/MapSwitchBoundsPrivate.h"
 
 inline void SwitchList::AppendSwitchPair(HSD_JObj *lowDetail, HSD_JObj *highDetail) {

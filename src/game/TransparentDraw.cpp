@@ -26,7 +26,6 @@
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
 extern "C" {
-
 /* slot table row (0x14 bytes) */
 
 extern unsigned char g_sceneLightsActive;  /* .sbss: the pool is set up (SceneLights_Init) */

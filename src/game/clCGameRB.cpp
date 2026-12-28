@@ -82,7 +82,6 @@
 #include "game/ChallengeSetup.h"
 #include "game/MtxTranslationInline.h"
 extern "C" {
-
 struct PathManager;
 class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
@@ -109,7 +108,6 @@ struct RIRival {
     void Update();
     void Tactics();
 };
-
 } /* extern "C" */
 
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
@@ -612,14 +610,12 @@ float g_rivalAiSpeedRange = 100.0f;
 float g_rivalAiSteerFull = 1.0f;
 
 extern "C" {
-
 struct InputManager;
 
 Vec g_rivalRunCamEye;
 Vec g_rivalRunCamInterest;
 
 class clLineManager;
-
 } /* extern "C" */
 
 /*

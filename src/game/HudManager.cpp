@@ -49,6 +49,12 @@
 #include "game/RacePopups.h"
 #include "game/clRaceCountNum.h"
 #include "game/clCpop.h"
+#include "game/TitleNameHudUpdate.h"
+#include "game/Sci2CardRW.h"
+#include "game/clItemBoxManager.h"
+#include "libc/string.h"
+#include "game/clCSResultChallenge.h"
+#include "game/clCSResultGP.h"
 
 /* One bit per part slot, for DrawMasked; the race scenes combine them. */
 extern "C" const unsigned int g_hudPartMask0 = 0x1;
@@ -68,16 +74,6 @@ extern "C" const unsigned int g_hudPartMask13 = 0x2000;
 extern "C" const unsigned int g_hudPartMask14 = 0x4000;
 extern "C" const unsigned int g_hudPartMask15 = 0x8000;
 extern "C" const unsigned int g_hudPartMask16 = 0x10000;
-
-extern "C" {
-#include "game/TitleNameHudUpdate.h"
-#include "game/Sci2CardRW.h"
-
-#include "game/clItemBoxManager.h"
-#include "libc/string.h"
-#include "game/clCSResultChallenge.h"
-#include "game/clCSResultGP.h"
-}
 
 HudManager::HudManager(PathManager *path_) : list(new clCTaskManager) {
     phase = 3;

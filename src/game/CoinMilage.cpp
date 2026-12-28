@@ -18,14 +18,18 @@
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
 #include "game/types/RankSlot.h"
+#include "game/unused_zero.h"
+#include "game/speed_curves.h"
+#include "game/PlayerData.h"
+#include "game/CardReward.h"
+#include "game/Debug.h"
+#include "game/types/RaceHud_support.h"
+#include "game/RoundResult.h"
 
 /* The reward tables and the time trial records (the constant pool of
  * CalcEarnedCoins), defined first: the debug string of CheckCoinMilestones
  * comes after them in .rodata. */
 extern "C" {
-
-#include "game/unused_zero.h"
-#include "game/speed_curves.h"
 static const int kCoinGoalBonus[3] = {
     5, 5, 5,
 };
@@ -128,13 +132,6 @@ int g_coinMilageBeforeRace;
 
 extern int g_coinMilestoneRewards[57];
 
-#include "game/PlayerData.h"
-#include "game/CardReward.h"
-#include "game/Debug.h"
-
-#include "game/types/RaceHud_support.h"
-#include "game/RoundResult.h"
-
 static int TimeRank(float d) {
     if (d < 0.0f) {
         return 0;
@@ -149,14 +146,12 @@ static int TimeRank(float d) {
 }
 
 static int CourseClearIndex(int course, int reverse, int isLong) { return isLong + course * 4 + reverse * 2; }
-
 } /* extern "C" */
 
 /* The coin ticket and milestone tables and their lookups. */
 /* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
 
 extern "C" {
-
 void CheckCoinMilestones(PlayerData *playerData, int add);
 
 /* The functions stand highest address first: the file is built with
@@ -456,5 +451,4 @@ CoinMilestone g_coinMilestones[93] = {
     CoinMilestone(4000, MILESTONE_VIEW_UNLOCK, 0),
 };
 int g_coinMilestoneRewards[57];
-
 } /* extern "C" */

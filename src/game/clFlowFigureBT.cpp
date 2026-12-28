@@ -24,6 +24,8 @@
 #include "game/clGame.h"
 #include "game/types/clMenuInput.h"
 #include "game/MenuInputReset.h"
+#include "game/InputMgr.h"
+#include "game/PlayStats.h"
 typedef clInputInterface InputPlayer;
 
 /* Flow base (clFlowProcess constructor and destructor). */
@@ -34,8 +36,6 @@ int g_figureBTPeerAnimIds[5] = {
     RES_VS_WAIT_DIGIT_4
 };
 struct InputManager;
-#include "game/InputMgr.h"
-#include "game/PlayStats.h"
 }
 
 clFlowFigureBT::clFlowFigureBT() {

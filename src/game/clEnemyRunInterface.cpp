@@ -1112,7 +1112,6 @@ bool clEnemyRunInterface::KartCollisionCheck() {
 
 /* 0x801ECB04..0x801ECB88 */
 extern "C" {
-
 /* Starts a hop (upward speed 2.5, the jump animation) unless the kart is off
  * the ground, already hopping (spinning) or was just hit. */
 void clEnemyRunInterface::StartSpin() {
@@ -1238,7 +1237,6 @@ void clEnemyRunInterface::AccelInterpolate(float minSpeed, float maxSpeed) {
 
 /* 0x801EC734..0x801EC894 */
 extern "C" {
-
 void clEnemyRunInterface::SetSpeedImmediate(float minSpeed, float maxSpeed) {
     this->minimumSpeed = minSpeed;
     this->targetMinimumSpeed = minSpeed;
@@ -1298,7 +1296,6 @@ float clEnemyRunInterface::GetSpeed() { return this->speed; }
 
 /* 0x801EC700..0x801EC734 */
 extern "C" {
-
 int clEnemyRunInterface::GetPath() {
     PathFollower *follower = this->path.get();
     if (follower != 0) {
@@ -1311,7 +1308,6 @@ int clEnemyRunInterface::GetPath() {
 
 /* 0x801EC6CC..0x801EC700 */
 extern "C" {
-
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
     return self->GetWaypointIndex();
 }
@@ -1320,7 +1316,6 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
 
 /* 0x801EC698..0x801EC6CC */
 extern "C" {
-
 int clEnemyRunInterface::GetWaypointIndex() const {
     if (this->path.get() != 0) {
         return this->path->GetWaypointIndex();

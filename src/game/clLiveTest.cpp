@@ -14,10 +14,10 @@
 #include "game/types/clJobRunner.h"
 
 #include "game/types/DisplayContext.h"
-extern "C" {
 #include "game/DisplayContext.h"
 #include "game/BootDispatcher.h"
-}
+#include "game/speed_curves.h"
+
 struct clLiveTest : clJobRunner {
     clLiveTest() {
         Frame_SetClearColor(0,0,0,0);
@@ -34,8 +34,6 @@ struct clLiveTest : clJobRunner {
     int selection;
     float fraction;
 };
-
-#include "game/speed_curves.h"
 
 extern "C" struct clJobRunner *clLiveTest_Create() { return new clLiveTest; }
 

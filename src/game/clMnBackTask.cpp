@@ -13,6 +13,10 @@
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
 #include "game/types/clNormal3D.h"
+#include "game/clGame.h"
+#include "sysdolphin/baselib/state.h"
+#include "game/LObjList.h"
+#include "game/Scene3D.h"
 
 extern "C" {
 /* The background files, the wheel and pedal animation steps and the time
@@ -83,10 +87,6 @@ const float kCountdownDigitOffsets[2][2] = {
     { -16.0f, 2.0f },
     { 14.0f, 2.0f }
 };
-#include "game/clGame.h"
-#include "sysdolphin/baselib/state.h"
-#include "game/LObjList.h"
-#include "game/Scene3D.h"
 }
 
 /* Gauge sprite (vtable __vt__14clMnHandleFont). */

@@ -8,13 +8,12 @@
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/math_fns.h"
-extern "C" {
 #include "game/clGame.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/types/operator_new.h"
 #include "game/clNormal3D.h"
-}
 #include "game/types/clMRAirShip.h"
+
 struct AirShipPathDef {
     const char *joint[4];
     const Vec *points;

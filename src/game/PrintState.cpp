@@ -11,8 +11,6 @@
  */
 #include "game/types/PrintState.h"
 #include "game/types/BackupData.h"
-
-extern "C" {
 #include "game/BootDispatcher.h"
 #include "game/Sci2CardRW.h"
 #include "game/Sci2Card_Status.h"
@@ -21,7 +19,6 @@ extern "C" {
 #include "game/types/operator_new.h"
 #include "game/Sci2Card.h"
 #include "game/Backup.h"
-}
 
 /* Defined below. */
 void DrawTitle(void);

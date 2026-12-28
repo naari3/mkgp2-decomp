@@ -5,6 +5,7 @@
  */
 
 #include "game/types/PlayerData.h"
+#include "game/Sci2CardRW.h"
 
 extern "C" {
 unsigned char g_cardSessionResultsQueued;
@@ -16,7 +17,6 @@ unsigned char g_cardSessionEjectRequested;
 unsigned char g_cardSessionFinished;
 int g_cardSessionRwError;
 int g_cardSessionEjectError;
-#include "game/Sci2CardRW.h"
 }
 
 /* Queues the results print once per session; 0 when it was already queued. */

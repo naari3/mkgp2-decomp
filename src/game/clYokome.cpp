@@ -13,18 +13,23 @@
 
 #include "game/FlowScene.h"
 #include "game/InputButtons.h"
-
-extern "C" {
 #include "game/types/mem_fns.h"
 #include "game/types/str_fns.h"
 #include "game/Profiler.h"
 #include "game/clRom.h"
+#include "game/types/JobRunner.h"
+#include "game/types/InputPlayer.h"
+#include "game/InputMgr.h"
+#include "game/types/clResultType00.h"
+#include "game/clMnSystem.h"
+#include "game/types/JobEntry.h"
+#include "game/types/clJobRunner.h"
+
+extern "C" {
 struct InputManager;
 }
 
 /* ---- job runner singleton ---- */
-
-#include "game/types/JobRunner.h"
 
 extern "C" {
 JobRunner *g_jobRunner;
@@ -34,14 +39,8 @@ JobRunner g_jobRunnerStorage __attribute__((aligned(32)));
 
 /* ---- clJobRunner debug mode ---- */
 
-#include "game/types/InputPlayer.h"
-#include "game/InputMgr.h"
-#include "game/types/clResultType00.h"
-
 /* The scenes the mode select menu starts. */
 #include "game/ItemViewer.h"
-#include "game/clMnSystem.h"
-#include "game/types/JobEntry.h"
 
 /* .rodata 0x803C2840, the first object of this unit: the speed table every
  * includer of the shared header carries. Nothing here reads it; Draw
@@ -67,7 +66,6 @@ static const JobEntry g_yokomeJobs[14] = {
 };
 
 #include <dolphin/os.h>
-#include "game/types/clJobRunner.h"
 
 class clYokome : public clJobRunner {
 public:

@@ -10,12 +10,11 @@
 #include "game/types/AIPairRecord.h"
 #include "game/clEnemyParam.h"
 #include "game/EnemyParamAux.h"
-
-extern "C" {
 #include "game/PathCursor.h"
-
 #include "game/clGame.h"
 #include "game/RaceClock.h"
+
+extern "C" {
 extern const int g_pathFollowerCooldown;
 }
 

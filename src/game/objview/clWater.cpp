@@ -17,10 +17,6 @@
 #include "game/types/clWater.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Vec.h"
-
-struct HSD_JObj;
-
-extern "C" {
 #include "game/Debug.h"
 #include "game/clNormal3D.h"
 #include "game/types/mtx_fns.h"
@@ -28,7 +24,9 @@ extern "C" {
 #include "game/Cull_SphereInFrustum.h"
 #include "game/clGame.h"
 #include "game/KartItem.h"
-}
+#include "game/speed_curves.h"
+
+struct HSD_JObj;
 
 /* One joint of a water model and its texture scroll. */
 struct WaterJointParams {
@@ -144,8 +142,6 @@ inline void clWater::DrawAll() {
         }
     }
 }
-
-#include "game/speed_curves.h"
 
 /* DK Jungle puddle */
 static const WaterJointParams sPuddleJoints[1] = {

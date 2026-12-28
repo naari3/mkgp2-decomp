@@ -6,7 +6,6 @@
 #include "game/types/clMenuInput.h"
 #include "game/clMnLabel.h"
 #include "game/sprite/Sprite.h"
-extern "C" {
 #include "game/PreviewModel.h"
 #include "game/clMnSetting.h"
 #include "game/clMnPopup.h"
@@ -15,7 +14,7 @@ extern "C" {
 #include "game/TextRenderer_Draw.h"
 #include "game/bitread/TaPassword.h"
 #include "game/PlayStats.h"
-}
+
 extern "C" clJobRunner *clResult_Create() { return new clResult; }
 clResult::~clResult() {
     CupRoundTable::Destroy();

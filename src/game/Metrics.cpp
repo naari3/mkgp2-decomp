@@ -4,6 +4,7 @@
 #include "game/Metrics.h"
 #include "game/ProfilerMetrics.h"
 #include "game/types/MetricSlot.h"
+#include "game/Profiler.h"
 
 /* Slot names, in slot order, for the on-screen list. */
 static const char *const s_metricNames[METRIC_SLOT_COUNT] = {
@@ -20,16 +21,6 @@ static const char *const s_metricNames[METRIC_SLOT_COUNT] = {
     "PLAYER", "DRAWMAN-ENTRY", "DRAWMAN-DRAW", "SCREFF-EXEC",
     "SCREFF-DRAW", "SCREFF-CAPTURE", "NODE-SHARE", "N3WRAP",
 };
-
-#ifdef __MWERKS__
-extern "C" {
-#endif
-
-#include "game/Profiler.h"
-
-#ifdef __MWERKS__
-} /* extern "C" */
-#endif
 
 extern "C" {
 MetricSlot g_metricsTable[METRIC_SLOT_COUNT];

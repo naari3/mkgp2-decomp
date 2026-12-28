@@ -4,7 +4,6 @@
 
 #include "game/clItemBoxManager.h"
 #include "game/AnimState.h"
-#include <dolphin/gx/GXEnum.h>
 #include "game/PreviewModel.h"
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
@@ -65,6 +64,7 @@
 #include "game/types/teSingleton.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/types/HSD_JObj.h"
+#include <dolphin/gx/GXEnum.h>
 typedef clInputInterface InputPlayer;
 
 /* The debug scenes derive from clHidaka_base (all inline, in its own header:

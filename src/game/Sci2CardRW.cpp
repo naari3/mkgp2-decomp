@@ -20,6 +20,17 @@
 #include "game/CardBackupCapture.h"
 #include "game/RaceSound.h"
 #include "game/clGame.h"
+#include "game/types/Sci2Card.h"
+#include "game/Sci2CardRW.h"
+#include "game/BootDispatcher.h"
+#include "game/Sci2Card.h"
+#include "game/Backup.h"
+#include "game/Sci2Card_CardFaceTables.h"
+#include "game/GameIds.h"
+#include "game/PlayerData.h"
+#include "game/RankLog.h"
+#include "game/PlayerDataCard.h"
+#include "game/ItemAlias.h"
 extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
@@ -29,25 +40,14 @@ int sprintf(char *, const char *, ...);
 char *strcat(char *, const char *);
 int rand(void);
 }
-#include "game/types/Sci2Card.h"
 /* The tick stamp class of the card code (its destructor is the shared empty
  * one at 0x8002F978): two of this unit's globals are stopwatches, so the
  * unit has a static initializer that registers them for destruction. */
 #include "game/types/Stopwatch.h"
 extern "C" {
-#include "game/Sci2CardRW.h"
-#include "game/BootDispatcher.h"
-#include "game/Sci2Card.h"
-#include "game/Backup.h"
-#include "game/Sci2Card_CardFaceTables.h"
-#include "game/GameIds.h"
 #include "game/speed_curves.h" /* its tables open this unit's .rodata */
 #include "game/types/teSingleton.h"
 class clRankLog;
-#include "game/PlayerData.h"
-#include "game/RankLog.h"
-#include "game/PlayerDataCard.h"
-#include "game/ItemAlias.h"
 int Sci2Card_BuildScoreCardFaceLine(int line);
 int Sci2Card_BuildTestCardFaceLine(int line);
 char *Sci2Card_BuildItemGetCardFaceLine(void);
@@ -1893,6 +1893,5 @@ void CardPrint_TickResults(void)
         }
     }
 }
-
 } /* extern "C" */
 

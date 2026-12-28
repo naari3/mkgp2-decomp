@@ -19,11 +19,8 @@
 #include "game/clGame.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clRankLog.h"
-
-extern "C" {
 #include "game/RoundResult.h"
 #include "game/PlayStats.h"
-}
 
 class clRankLog;
 

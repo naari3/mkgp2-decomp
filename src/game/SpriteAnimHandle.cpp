@@ -11,11 +11,9 @@
 #include "game/SpritePairOwner.h"
 #include "game/types/SpriteResourceId.h"
 #include "game/SpriteGroupCreate.h"
-extern "C" {
 #include "game/types/BackupData.h"
 #include "game/PCBCheck.h"
 #include "game/types/PcbLinkSlot.h"
-}
 
 /* The VS bonus setting: this cabinet's link status, or the saved setting
  * while the link is not ready. */

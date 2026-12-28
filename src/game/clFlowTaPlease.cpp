@@ -7,28 +7,26 @@
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clFlowTaPlease.h"
+#include "game/clGame.h"
+#include "game/ItemTables.h"
+#include "game/Backup.h"
+#include "game/CourseUiTables.h"
+#include "game/types/PlayerData.h"
+#include "game/clFlow.h"
+#include "game/types/SpriteAnimSample.h"
+#include "game/SpriteHandle.h"
+#include "game/types/teSingleton.h"
+#include "game/types/clMenuInput.h"
+#include "game/PCBCheck.h"
+#include "game/speed_curves.h"
 
 /* Private to this file: prototypes as this unit calls them, and the
  * inline constructors of the badge sprite. */
 extern "C" {
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
-#include "game/clGame.h"
-#include "game/ItemTables.h"
 
-#include "game/Backup.h"
-#include "game/CourseUiTables.h"
-}
-#include "game/types/PlayerData.h"
-#include "game/clFlow.h"
-#include "game/types/SpriteAnimSample.h"
-extern "C" {
-#include "game/SpriteHandle.h"
-#include "game/types/teSingleton.h"
-#include "game/types/clMenuInput.h"
-#include "game/PCBCheck.h"
 }
 
-#include "game/speed_curves.h"
 static const int taLabels[8][2][2] = {
 {
 {0xa94, 0xa95},

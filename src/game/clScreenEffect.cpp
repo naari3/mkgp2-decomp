@@ -21,16 +21,15 @@
 #include "game/types/operator_new.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/ScopedTimer.h"
-#include <dolphin/gx.h>
-#include <dolphin/mtx.h>
 #include "game/types/TransitionTextureVertex.h"
 #include "game/StrPcbDevice.h"
-
 #include "game/clTPLLoad.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/state.h"
+#include <dolphin/gx.h>
+#include <dolphin/mtx.h>
 
 inline clScreenEffect *clScreenEffect::Create() {
     if (GetInstance() == 0) {

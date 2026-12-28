@@ -2,19 +2,19 @@
  * fill, sprites and printf-style text. */
 #include "game/misc3d/Draw2D.h"
 #include "game/TextRenderer_Draw.h"
-#include <stdarg.h>
 #include "game/types/Buf256.h"
 #include "game/types/TextManager.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowScene.h"
 #include "game/ColorPack.h"
+#include "game/SpriteHandle.h"
+#include <stdarg.h>
 
 extern "C" {
 #include <stdio.h>
 /* by hand, not <wchar.h>: the wide texts here are unsigned short, which
  * MSL's vswprintf (wchar_t) does not take */
 int vswprintf(unsigned short *, unsigned int, const unsigned short *, va_list);
-#include "game/SpriteHandle.h"
 
 }
 

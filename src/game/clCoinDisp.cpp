@@ -9,11 +9,8 @@
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
 #include "game/CounterPop.h"
-
-extern "C" {
 #include "game/clFloatCntScheduler.h"
 #include "game/Tachometer.h"
-}
 
 static const CountPos countPos[2][6] = {
     {

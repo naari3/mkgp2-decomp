@@ -15,18 +15,18 @@
 #include "game/types/MsgPopupState.h"
 #include "game/types/clMnTaskManager.h"
 #include "game/SpriteHandle.h"
+#include "game/clFloatCntScheduler.h"
+#include "game/Debug.h"
+#include "game/types/BackupData.h"
 #include <list>
 
 extern "C" {
-#include "game/clFloatCntScheduler.h"
-#include "game/Debug.h"
 class clMnTaskManager;
 extern "C" {
 clMnTaskManager *g_popupTasks;
 int g_popupLayer;
 }
 int g_popupCoinValue;
-#include "game/types/BackupData.h"
 }
 
 inline clMnTaskInterface *clMnTaskManager::FindTask(int id) {
