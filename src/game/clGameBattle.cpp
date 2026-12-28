@@ -211,7 +211,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     GetRaceContextPtr()->ClearSlots();
     clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
-    CoinSystem_Init(0, 2);
+    CoinSystem_Init(0, COIN_KIND_MARIO);
 
     PcbLinkSlot* table = g_pcbLinkSlots;
     g_vsSyncPhase = 0;
