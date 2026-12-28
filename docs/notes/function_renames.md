@@ -5283,3 +5283,10 @@ ShowOther showed the original kart and its tune-up (types 3 and 4).
 |---|---|---|
 | 0x80221C94 | ShowKart__7ItemWndFv | ShowViewUnlock__7ItemWndFv |
 | 0x80221FC4 | ShowOther__7ItemWndFv | ShowKart__7ItemWndFv |
+
+
+## Inline math helpers (12-28 12:40Z)
+
+No symbol changes. `(float)sin(x)` and the like, WarpAutoRun_sinf/cosf,
+AngleSin/AngleCos, Mtx44Sin/Mtx44Cos, NamCam_sinf/cosf and CardSinF are the
+`sinf`, `cosf`, `tanf`, `asinf`, `atanf`, `atan2f` of game/types/math_fns.h.

@@ -14998,3 +14998,17 @@ Sprite were turned after these were known:
 - The looping sound block (CountActiveSEInstances, PlaySE_Positional or
   PlaySE_WithChannel) in 13 item and effect files does not match as an inline
   that takes the channel by address; it stays.
+- `sinf`, `cosf`, `tanf`, `asinf`, `atanf`, `atan2f`: MSL's <math.h> has them
+  inline, so the target calls the double function and rounds. They now stand
+  in game/types/math_fns.h, and about 75 files write `sinf(x)` instead of
+  `(float)sin(x)` or `(float)sin((float)(0.0174 * x))`. Not `static`: units
+  with the sysdolphin headers have already seen `extern float sinf(float)`.
+  Four calls keep the cast because sinf/cosf gives other code there
+  (CarBodyDamage, clEnemyRunInterface, KartMovement, HitPostureMgr.h).
+- ResCtrl's `Show`, `SetSize`, `SetScale`, `SetScaleXY`, `SetColor` and
+  `Vec3c::Set` for the member stores they are made of, about 27 files.
+- Challenge and demo scenes: `ChallengeGame_WidenView`,
+  `ChallengeGame_CreateHud` (game/ChallengeSetup.h) and `DemoScene_DrawFade`
+  (game/DemoKartScene.h). The order of the two floats declared in WidenView
+  is their stack order. The demo scenes' block that moves the kart to its
+  joint does not match as an inline (8 forms), so each scene has its own.
