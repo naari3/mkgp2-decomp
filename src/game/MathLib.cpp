@@ -21,16 +21,6 @@
 
 #include <dolphin/mtx.h>
 
-/* MathLib.cpp's private row-major Mtx44 helpers (the unit was two TUs,
- * 0x800D3278 and 0x800D4174, that both used them). */
-
-static inline void MathLib_Mtx44Xform(Vec *out, float m[4][4], Vec v)
-{
-    out->x = m[3][0] + (v.z * m[2][0] + (v.x * m[0][0] + v.y * m[1][0]));
-    out->y = m[3][1] + (v.z * m[2][1] + (v.x * m[0][1] + v.y * m[1][1]));
-    out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
-}
-
 static void Vec3_NormalizeInline(Vec *out, Vec v) {
     float mag = PSVECMag(&v);
     if (0.0001f < mag) {
@@ -479,7 +469,7 @@ float Mtx44_GetPitchOfPosZ(float m[4][4]) {
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
-    MathLib_Mtx44Xform(&dir, m, dir);
+    Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2f(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
@@ -492,7 +482,7 @@ float Mtx44_GetYawOfPosZ(float m[4][4]) {
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
-    MathLib_Mtx44Xform(&dir, m, dir);
+    Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2f(dir.x, dir.z);
 }
@@ -505,7 +495,7 @@ float Mtx44_GetPitchOfNegX_Lean(float m[4][4]) {
     dir.x = -1.0f;
     dir.y = 0.0f;
     dir.z = 0.0f;
-    MathLib_Mtx44Xform(&dir, m, dir);
+    Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     return atan2f(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z));
 }
@@ -518,7 +508,7 @@ void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw) {
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = 1.0f;
-    MathLib_Mtx44Xform(&dir, m, dir);
+    Mtx44_TransformVec3(&dir, m, dir);
     Vec3_Subtract_DestFirst(&dir, &dir, &pos);
     Vec3_ToYawPitch(&dir, pitch, yaw);
 }
@@ -537,7 +527,7 @@ float Mtx44_GetZAxisScale(float src[4][4]) {
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 1.0f;
-    MathLib_Mtx44Xform(&v, m, v);
+    Mtx44_TransformVec3(&v, m, v);
     return PSVECMag(&v);
 }
 
@@ -610,12 +600,9 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles) {
 }
 
 void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v) {
-    float y = v.y;
-    float x = v.x;
-    float z = v.z;
-    out->x = m[3][0] + (z * m[2][0] + (x * m[0][0] + y * m[1][0]));
-    out->y = m[3][1] + (z * m[2][1] + (x * m[0][1] + y * m[1][1]));
-    out->z = m[3][2] + (z * m[2][2] + (x * m[0][2] + y * m[1][2]));
+    out->x = v.x * m[0][0] + v.y * m[1][0] + v.z * m[2][0] + m[3][0];
+    out->y = v.x * m[0][1] + v.y * m[1][1] + v.z * m[2][1] + m[3][1];
+    out->z = v.x * m[0][2] + v.y * m[1][2] + v.z * m[2][2] + m[3][2];
 }
 
 float Vec3_DistanceSqrt(const Vec *a, const Vec *b) {
