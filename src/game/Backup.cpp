@@ -40,7 +40,7 @@ typedef wchar_t wchar;
 
 /* The unit's small zero data, 0x806D1110..0x806D1130, in address order. */
 int g_frameCounter;
-int g_bootCountdownFrames;
+int g_bootCountdownFrames; /* 1800 frames (30 s) from boot; the I/O test page keeps CAMERA CHECK shut until it reaches 0 */
 const char *g_buildTime; /* __TIME__ of the build */
 const char *g_buildDate; /* __DATE__ of the build, "Feb  6 2007" */
 unsigned char g_backupAvailable;

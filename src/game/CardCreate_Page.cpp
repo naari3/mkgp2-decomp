@@ -1153,7 +1153,7 @@ extern "C"{
 
 extern int g_bootCountdownFrames;
 }
-static inline unsigned char MonitorTest_IsSettled(void)
+static inline unsigned char CameraCheck_IsReady(void)
 {
     if (g_bootCountdownFrames == 0) {
         return 1;
@@ -1886,7 +1886,7 @@ extern "C" int IoTest_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_ioTestItems, self->cursor + 1);
-        if (!MonitorTest_IsSettled()) {
+        if (!CameraCheck_IsReady()) {
             DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, "CAMERA CHECK (WAIT %02d)", g_bootCountdownFrames / 60);
         } else if (self->cursor != 3) {
             DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "CAMERA CHECK");
