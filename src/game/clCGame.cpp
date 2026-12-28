@@ -662,6 +662,14 @@ const int g_nokoNokoResultSounds[CHARA_COUNT][2] = {
     { 488, 473 } /* CHARA_MAMETCH */
 };
 
+static void PlayFinishSounds(int character, int won) {
+    RaceSound_OnFinish(won);
+    if (g_cupId == CUP_RB_CHALLENGE) {
+        ClSound_StopGroup(g_characterId + 9);
+    }
+    SoundMgr_PlaySE(g_nokoNokoResultSounds[character][won ? 0 : 1]);
+}
+
 void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameFiUi */
     int characterId = g_characterId;
     if (IsCardPlayAvailable() == 1) {
@@ -669,17 +677,9 @@ void clCGame::SaveResult(int coins, unsigned int won) { /* SaveResult__7clCGameF
         won = coins > 0 ? 1 : 0;
     }
     if ((won & 0xff) == 1) {
-        RaceSound_OnFinish(1);
-        if (g_cupId == CUP_RB_CHALLENGE) {
-            ClSound_StopGroup(g_characterId + 9);
-        }
-        SoundMgr_PlaySE(g_nokoNokoResultSounds[characterId][0]);
+        PlayFinishSounds(characterId, 1);
     } else {
-        RaceSound_OnFinish(0);
-        if (g_cupId == CUP_RB_CHALLENGE) {
-            ClSound_StopGroup(g_characterId + 9);
-        }
-        SoundMgr_PlaySE(g_nokoNokoResultSounds[characterId][1]);
+        PlayFinishSounds(characterId, 0);
     }
 }
 

@@ -55,17 +55,23 @@ int g_coinSparkYIdx;
 void CoinRows_Draw();
 }
 
+/* Puts the coin back on its place in the row, at the start of a state. */
+static void ReturnToRow(Coin *coin)
+{
+    coin->timer = 0.0f;
+    coin->cur.x = coin->pos.x;
+    coin->cur.y = coin->pos.y;
+    coin->cur.z = coin->pos.z;
+    coin->spin = 0.0f;
+}
+
 extern "C" void CoinSystem_RespawnWaitingCoins()
 {
     for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         if (o->state == COIN_RESPAWN_WAIT) {
             o->state = COIN_RISE;
             o->scale = 0.0f;
-            o->timer = 0.0f;
-            o->cur.x = o->pos.x;
-            o->cur.y = o->pos.y;
-            o->cur.z = o->pos.z;
-            o->spin = 0.0f;
+            ReturnToRow(o);
         }
     }
 }
@@ -76,11 +82,7 @@ extern "C" void CoinRows_CollectAll()
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_RISE) {
             o->state = COIN_IDLE;
             o->scale = 1.0f;
-            o->timer = 0.0f;
-            o->cur.x = o->pos.x;
-            o->cur.y = o->pos.y;
-            o->cur.z = o->pos.z;
-            o->spin = 0.0f;
+            ReturnToRow(o);
         }
     }
 }
@@ -199,6 +201,35 @@ static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart) {
     return kart->itemBus;
 }
 
+/* The coin has reached its kart: the sparkle starts. */
+static void StartCollect(Coin *coin)
+{
+    coin->state = COIN_COLLECT;
+    coin->timer = 0.0f;
+    coin->scale = 1.0f;
+    coin->rot = 0.0f;
+}
+
+/* Brings the spin angle back into one turn. */
+static inline void WrapSpin(Coin *coin)
+{
+    if (coin->spin < 6.283184f) {
+        coin->spin += 6.283184f;
+    }
+    if (coin->spin >= 6.283184f) {
+        coin->spin -= 6.283184f;
+    }
+}
+
+static inline void StartHoming(Coin *coin)
+{
+    if (0.0f == coin->timer) {
+        coin->scale = 1.0f;
+        coin->timer = 0.1f;
+        coin->rot = 0.0f;
+    }
+}
+
 /* One frame of the course's coins. First each kart (with fewer than 99
  * coins) picks up the idle coins within 24 units, or within 240 units with
  * the coin magnet bit set, which sends them homing instead. Then every coin
@@ -274,11 +305,7 @@ void CoinSystem_UpdateAll() {
                 c->timer -= 1.0f;
             } else if (g_coinSparkDelay == 0) {
                 c->state = COIN_RISE;
-                c->timer = 0.0f;
-                c->cur.x = c->pos.x;
-                c->cur.y = c->pos.y;
-                c->cur.z = c->pos.z;
-                c->spin = 0.0f;
+                ReturnToRow(c);
                 c->scale = 0.0f;
                 g_coinSparkDelay = 5;
             }
@@ -298,12 +325,7 @@ void CoinSystem_UpdateAll() {
         case COIN_IDLE:
             b = c->timer / 240.0f;
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * b);
-            if (c->spin < 6.283184f) {
-                c->spin += 6.283184f;
-            }
-            if (c->spin >= 6.283184f) {
-                c->spin -= 6.283184f;
-            }
+            WrapSpin(c);
             c->cur.y = 5.0f * LUT_Sin12Bit(720.0f * b) + (5.5f + c->pos.y);
             if ((c->timer += 1.0f) >= 240.0f) {
                 c->timer = 0.0f;
@@ -378,18 +400,9 @@ void CoinSystem_UpdateAll() {
             break;
         case COIN_HOMING: {
             float tz;
-            if (0.0f == c->timer) {
-                c->scale = 1.0f;
-                c->timer = 0.1f;
-                c->rot = 0.0f;
-            }
+            StartHoming(c);
             c->spin += 0.26179934f;
-            if (c->spin < 6.283184f) {
-                c->spin += 6.283184f;
-            }
-            if (c->spin >= 6.283184f) {
-                c->spin -= 6.283184f;
-            }
+            WrapSpin(c);
             a = c->owner->GetKartRootMtx()[0][3] + 60.0f * c->owner->GetVelocityPtr()->x;
             b = c->owner->GetKartRootMtx()[1][3] + 60.0f * c->owner->GetVelocityPtr()->y;
             tz = c->owner->GetKartRootMtx()[2][3] + 60.0f * c->owner->GetVelocityPtr()->z;
@@ -407,10 +420,7 @@ void CoinSystem_UpdateAll() {
             }
             c->scale -= 0.012f;
             if (range < 576.0f) {
-                c->state = COIN_COLLECT;
-                c->timer = 0.0f;
-                c->scale = 1.0f;
-                c->rot = 0.0f;
+                StartCollect(c);
             }
         } break;
         case COIN_DROP_WAIT:
@@ -472,18 +482,9 @@ void CoinSystem_UpdateAll() {
         } break;
         case COIN_HOMING_NEAR: {
             float tz;
-            if (0.0f == c->timer) {
-                c->scale = 1.0f;
-                c->timer = 0.1f;
-                c->rot = 0.0f;
-            }
+            StartHoming(c);
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * (c->timer / 40.0f));
-            if (c->spin < 6.283184f) {
-                c->spin += 6.283184f;
-            }
-            if (c->spin >= 6.283184f) {
-                c->spin -= 6.283184f;
-            }
+            WrapSpin(c);
             b = c->owner->GetKartRootMtx()[0][3] + 30.0f * c->owner->GetVelocityPtr()->x;
             a = c->owner->GetKartRootMtx()[1][3] + 30.0f * c->owner->GetVelocityPtr()->y;
             tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;
@@ -498,10 +499,7 @@ void CoinSystem_UpdateAll() {
             c->timer += 1.2f - k;
             c->scale -= 0.012f;
             if (range < 225.0f) {
-                c->state = COIN_COLLECT;
-                c->timer = 0.0f;
-                c->scale = 1.0f;
-                c->rot = 0.0f;
+                StartCollect(c);
             }
         } break;
         }

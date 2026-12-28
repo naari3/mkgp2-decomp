@@ -57,6 +57,7 @@ struct SpriteHandle {
     /* 0x0E0 */ void *callbackArg;
     void Draw();
     void UpdateClipFlags();
+    void UpdateCull();
 };
 
 #endif /* GAME_TYPES_SPRITEHANDLE_H */

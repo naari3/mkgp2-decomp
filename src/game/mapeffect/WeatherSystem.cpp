@@ -399,6 +399,29 @@ static inline void KartPosition(KartDriver *k, Vec *p) {
  * kart nearest this cabinet's player, placed at that kart; the fades of the
  * three item loops, with the BGM ducked under them; then the BGM request
  * Command left in mode / phase. The first call only records the karts. */
+void RaceSound::StopBgm(int i) {
+    if (clStream_IsPlaying(this->bgm[i])) {
+        clStream_stop(this->bgm[i]);
+    }
+}
+
+void RaceSound::FadeBgm(int i) {
+    if (clStream_IsPlaying(this->bgm[i])) {
+        clStream_fade(this->bgm[i], 1);
+    }
+}
+
+void RaceSound::UpdateBgmVolume(int i) {
+    if (clStream_IsPlaying(this->bgm[i])) {
+        clStream_setVolume(this->bgm[i], (float)this->volume * this->duck);
+    }
+}
+
+void RaceSound::EndMode() {
+    this->mode = RSBGM_NONE;
+    this->phase = 0;
+}
+
 void RaceSound::Update() {
     if (g_weatherFirstUpdatePending) {
         int i;
@@ -547,45 +570,31 @@ void RaceSound::Update() {
                 1.0f - Saturate_Double(this->loopBFFade + (this->speakerLoopFade + this->powerUpLoopFade), 0.0f, 1.0f);
         }
         if (old != this->duck) {
-            if (clStream_IsPlaying(this->bgm[0])) {
-                clStream_setVolume(this->bgm[0], (float)this->volume * this->duck);
-            }
-            if (clStream_IsPlaying(this->bgm[1])) {
-                clStream_setVolume(this->bgm[1], (float)this->volume * this->duck);
-            }
+            UpdateBgmVolume(0);
+            UpdateBgmVolume(1);
         }
     }
     if (this->bgm && this->mode) {
         switch (this->mode) {
         case RSBGM_STOP:
-            if (clStream_IsPlaying(this->bgm[0])) {
-                clStream_stop(this->bgm[0]);
-            }
-            if (clStream_IsPlaying(this->bgm[1])) {
-                clStream_stop(this->bgm[1]);
-            }
-            this->mode = RSBGM_NONE;
-            this->phase = 0;
+            StopBgm(0);
+            StopBgm(1);
+            EndMode();
             break;
         case RSBGM_START:
-            if (clStream_IsPlaying(this->bgm[0])) {
-                clStream_stop(this->bgm[0]);
-            }
+            StopBgm(0);
             if (this->kind) {
                 if (ClSound_PlayBgmStream(this->bgm[0], 0)) {
                     clStream_setVolume(this->bgm[0], (float)this->volume * this->duck);
-                    this->mode = RSBGM_NONE;
-                    this->phase = 0;
+                    EndMode();
                 }
             } else {
-                this->mode = RSBGM_NONE;
-                this->phase = 0;
+                EndMode();
             }
             break;
         case RSBGM_LAP:
             if ((unsigned char)SoundMgr_Play(0x49)) {
-                this->mode = RSBGM_NONE;
-                this->phase = 0;
+                EndMode();
             }
             break;
         case RSBGM_FINAL_LAP:
@@ -601,11 +610,8 @@ void RaceSound::Update() {
                 }
                 break;
             case 1:
-                if (clStream_IsPlaying(this->bgm[0])) {
-                    clStream_fade(this->bgm[0], 1);
-                }
-                this->mode = RSBGM_NONE;
-                this->phase = 0;
+                FadeBgm(0);
+                EndMode();
                 break;
             }
             break;
@@ -629,14 +635,9 @@ void RaceSound::Update() {
                 ClSound_FadeOutGroup(7, 2);
                 break;
             case 1:
-                if (clStream_IsPlaying(this->bgm[0])) {
-                    clStream_fade(this->bgm[0], 1);
-                }
-                if (clStream_IsPlaying(this->bgm[1])) {
-                    clStream_fade(this->bgm[1], 1);
-                }
-                this->mode = RSBGM_NONE;
-                this->phase = 0;
+                FadeBgm(0);
+                FadeBgm(1);
+                EndMode();
                 break;
             }
             break;
