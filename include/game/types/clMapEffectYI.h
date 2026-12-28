@@ -7,6 +7,8 @@ struct clNormal3D;
 #include "game/types/YIState.h"
 #include "game/types/clMapEffect.h"
 
+/* The Yoshi cup courses' map effects: CreateMapEffect makes one for CUP_YI
+ * and CUP_YI_CHALLENGE. */
 struct clMapEffectYI : clMapEffect {
     PartsList *parts;
     YIState *state;

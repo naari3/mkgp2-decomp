@@ -3,6 +3,8 @@
 
 #include "game/types/clMapEffect.h"
 
+/* The Pac-Man cup challenge course's map effects (CreateMapEffect for
+ * CUP_PC_CHALLENGE). */
 struct clMapEffectPCC : clMapEffect {
     unsigned char done;
 

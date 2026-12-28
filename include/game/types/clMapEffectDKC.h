@@ -3,6 +3,8 @@
 
 #include "game/types/clMapEffect.h"
 
+/* The Donkey Kong cup challenge course's map effects (CreateMapEffect for
+ * CUP_DK_CHALLENGE). */
 struct clMapEffectDKC : clMapEffect {
     int wait;
     int volIdx;

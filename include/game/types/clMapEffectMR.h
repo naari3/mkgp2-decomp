@@ -6,6 +6,8 @@ struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
 
+/* The Mario cup courses' map effects: CreateMapEffect makes one for CUP_MR.
+ * */
 struct clMapEffectMR : clMapEffect {
     PartsList *parts;
     unsigned char done;

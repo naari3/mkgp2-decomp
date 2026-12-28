@@ -6,6 +6,8 @@ struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
 
+/* The Donkey Kong cup courses' map effects: CreateMapEffect makes one for
+ * CUP_DK. */
 struct clMapEffectDK : clMapEffect {
     PartsList *parts;
     int seDelay;      /* frames until the ambient SE 0x27 may play again */

@@ -6,6 +6,8 @@ struct clNormal3D;
 #include "game/types/PartsList.h"
 #include "game/types/clMapEffect.h"
 
+/* The Dino cup courses' map effects: CreateMapEffect makes one for CUP_DN and
+ * CUP_DN_CHALLENGE. */
 struct clMapEffectDN : clMapEffect {
     PartsList *parts;
     unsigned char done;
