@@ -957,7 +957,7 @@ static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, co
         ++matrix;
     }
 }
-static inline void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
+static void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quads, FaceMtx *world, int &i, int &j) {
     FaceMtx *matrix;
     const FaceDrawVec *src;
     FaceDrawVec *out;
@@ -979,7 +979,7 @@ static inline void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quad
         ++matrix;
     }
 }
-static inline void FillFaceUV(float *uv, const float *rect) {
+static void FillFaceUV(float *uv, const float *rect) {
     float mid = 0.5f * (rect[3] - rect[1]) + rect[1];
     uv[0] = rect[0];
     uv[1] = mid;
@@ -999,7 +999,7 @@ static inline void FillFaceUV(float *uv, const float *rect) {
     uv[15] = mid;
 }
 
-static inline void FillFaceUVExpanded(float *uv, const float *rect) {
+static void FillFaceUVExpanded(float *uv, const float *rect) {
     float bottom, left, right, top, mid, difference;
     top = rect[1];
     bottom = rect[3];
@@ -1027,7 +1027,7 @@ static inline void FillFaceUVExpanded(float *uv, const float *rect) {
 
 /* FillFaceUVExpanded's body written out (calling it does not match), then
  * the offset doubled. */
-static inline void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offset) {
+static void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec *offset) {
     float bottom, left, mid, top, right, difference;
     top = rect[1];
     bottom = rect[3];
