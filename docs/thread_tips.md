@@ -14829,9 +14829,9 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (12): CardSaveData_Parser, clFloatCntSchedule, DVDLoad,
+Still in address order (11): CardSaveData_Parser, clFloatCntSchedule, DVDLoad,
 playcamera, SpriteHandle, clNormal3D, MnCardSys, CarBodyDamage,
-Backup, clObjCollChecker, mapeffect, Sprite. clFloatCntSchedule is probably no
+Backup, mapeffect, Sprite. clFloatCntSchedule is probably no
 file at all: its destructors are weak copies that a dropped function of the
 file in front (clMnSetting) left; put there, the code agrees and only the
 order of the five tables does not.

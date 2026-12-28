@@ -102,7 +102,7 @@ below say the same thing.
   Vtables or class names in the opposite order after turning a file round mean
   that the virtual functions belong in the class body (same section).
 - 2026-12-28 09:50Z: those files are turned as well, so reversed source with
-  `-inline deferred` is now the normal form of a file in src/game. The last 12
+  `-inline deferred` is now the normal form of a file in src/game. The last 11
   files with two functions or more still stand in address order because turning
   them changes the object; what they need first is in docs/thread_tips.md. When
   a file calls none of the small functions that exist for a job, look for the
