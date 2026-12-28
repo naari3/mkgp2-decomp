@@ -1,5 +1,6 @@
 /* clFlowClass (0x801C1F88..0x801C3470): the cc class select step of the
- * game flow (50/100/150 cc, or the extra/mirror pair). Built with deferred
+ * game flow (50/100/150 cc; holding pad bit 0x400 switches a solo game to
+ * time attack, which offers only 100 and 150 cc). Built with deferred
  * inlining, so the definitions follow reverse address order. */
 #include "game/clFlow.h"
 #include "game/GameIds.h"
@@ -122,6 +123,11 @@ clFlowClass::~clFlowClass() {
     }
 }
 
+/* Runs the class select: the three class sprites and the title come in,
+ * the cursor moves until TickConfirm picks a class, the other entries go,
+ * and the pick plays out. In versus the class the host sends (sync slot)
+ * is shown before the flow ends. Returns the next flow (result), or -1
+ * while it runs. */
 int clFlowClass::Update() {
     RumbleUpdate();
     if (this->advance) {
