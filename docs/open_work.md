@@ -1030,8 +1030,8 @@ is.
   meaning cannot be checked, so they keep the address name. Kinds: variables
   only ever set (SetCourseParams_data_806CF10C, BtMode_Init_*, VSMode_Init_*,
   NamCam_GetImageHandle_bss_806D1074, DMAChannelManager_Init_data_806CEF20,
-  DemoFlow_ResetTwoFlags_bss_806D14A4, the g_kartVisualSecondaryCount
-  counter); hand-built type_info of the
+  DemoFlow_ResetTwoFlags_bss_806D14A4, the kart visual's secondary
+  counter, g_kartVisualSecondaryCount since 12-28); hand-built type_info of the
   stand-in view classes (*_RTTI_*, whose real class names are not known);
   tables kept for their bytes (sUnusedDefs_803733D8, BootDispatcher's three,
   the autodata remnants in "Data left in src/game/autodata").
