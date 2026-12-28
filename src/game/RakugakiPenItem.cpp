@@ -237,7 +237,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timers[1] = 10;
         }
-        if (work->timers[2] == 0 && (work->target->itemBus->mask & 0x10000ULL)) {
+        if (work->timers[2] == 0 && (work->target->itemBus->mask & ITEMFX_TORNADO)) {
             if (work->target != 0) {
                 Mtx44_GetTranslation_RowMajor(&work->anchor, work->target->GetKartRootMtx());
             }

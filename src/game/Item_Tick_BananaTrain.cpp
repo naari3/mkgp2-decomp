@@ -89,7 +89,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                     sub->items[j]->sprite.animated = 0;
                 }
             }
-            sub->driver->itemBus->OrMask(0x0400000000000000ULL);
+            sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
             self->state = ITEM_STATE_DONE;
             return;
         case ITEMCOLL_DEFLECTED:
@@ -133,7 +133,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
                     sub->items[j]->sprite.animated = 0;
                 }
             }
-            sub->driver->itemBus->OrMask(0x0400000000000000ULL);
+            sub->driver->itemBus->OrMask(ITEMFX_BANANA_TRAIN_DONE);
             self->state = ITEM_STATE_DONE;
             return;
         }
@@ -174,7 +174,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub) {
         }
     }
 
-    if (sub->timers[1] == 0 && (sub->driver->itemBus->mask & 0x0000200000000000ULL) == 0) {
+    if (sub->timers[1] == 0 && (sub->driver->itemBus->mask & ITEMFX_BANANA_TRAIN) == 0) {
         sub->timers[0] = 0;
     }
 

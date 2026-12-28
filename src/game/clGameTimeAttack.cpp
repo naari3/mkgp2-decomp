@@ -278,7 +278,7 @@ clGameTimeAttack::clGameTimeAttack() {
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
             g_taGhostCar->GetDriver()->EquipItem(0x17);
-            (g_taGhostCar->GetDriver()->itemBus)->OrMask(0x8000000000ULL);
+            (g_taGhostCar->GetDriver()->itemBus)->OrMask(ITEMFX_INVISIBLE);
         }
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
@@ -524,8 +524,8 @@ int clGameTimeAttack::Update()
             if (IsRaceStarted() == 1) {
                 struct ItemEffectBus *bus = (g_taGhostCar)->GetDriver()->itemBus;
                 if (!(g_taGhostCar)->GetDriver()->goalReached)
-                    bus->ClearMask(0x8000000000ULL);
-                else bus->OrMask(0x8000000000ULL);
+                    bus->ClearMask(ITEMFX_INVISIBLE);
+                else bus->OrMask(ITEMFX_INVISIBLE);
             }
             (g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
             g_taGhostCar->FrameUpdate(0);

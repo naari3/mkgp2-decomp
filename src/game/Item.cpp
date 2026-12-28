@@ -1073,7 +1073,7 @@ extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
     unsigned char result;
-    if ((effects->mask & 0x0080000000000000ULL) == 0) {
+    if ((effects->mask & ITEMFX_UNHITTABLE) == 0) {
         result = 0;
     } else {
         result = 1;
@@ -1086,16 +1086,16 @@ static inline int HitDriver_Classify(const KartDriver *kart)
     if (HitEffect_HasProtected(effects)) {
         return 2;
     }
-    if ((effects->mask & 0x0100000000000000ULL) != 0) {
+    if ((effects->mask & ITEMFX_ITEM_HIT) != 0) {
         return 2;
     }
-    if ((effects->mask & 0x40ULL) != 0) {
+    if ((effects->mask & ITEMFX_SHIELD) != 0) {
         return 2;
     }
-    if ((effects->mask & 0x400ULL) != 0) {
+    if ((effects->mask & ITEMFX_HANSYA_SHIELD) != 0) {
         return 3;
     }
-    if ((effects->mask & 0x80ULL) != 0) {
+    if ((effects->mask & ITEMFX_REIKONKA) != 0) {
         return 5;
     }
     return 1;
@@ -1122,7 +1122,7 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
                 break;
             case 2:
                 if (driver->itemBus != 0) {
-                    driver->itemBus->OrMask(0x8000000000000000ULL);
+                    driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                 }
                 break;
             case 3:
@@ -1166,7 +1166,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
                     break;
                 case 2:
                     if (driver->itemBus != 0) {
-                        driver->itemBus->OrMask(0x8000000000000000ULL);
+                        driver->itemBus->OrMask(ITEMFX_HIT_BLOCKED);
                     }
                     break;
                 case 3:
@@ -1911,21 +1911,21 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
 int KartDriver::QueryEffectStateFromIse()
 {
     ItemEffectBus *ise = this->itemBus;
-    unsigned char hit = ItemEffectBus_HasFlag(ise, 0x0080000000000000ULL);
+    unsigned char hit = ItemEffectBus_HasFlag(ise, ITEMFX_UNHITTABLE);
 
     if (hit) {
         return 2;
     }
-    if (ise->mask & 0x0100000000000000ULL) {
+    if (ise->mask & ITEMFX_ITEM_HIT) {
         return 2;
     }
-    if (ise->mask & 0x40ULL) {
+    if (ise->mask & ITEMFX_SHIELD) {
         return 2;
     }
-    if (ise->mask & 0x400ULL) {
+    if (ise->mask & ITEMFX_HANSYA_SHIELD) {
         return 3;
     }
-    if (ise->mask & 0x80ULL) {
+    if (ise->mask & ITEMFX_REIKONKA) {
         return 5;
     }
     return 1;
@@ -1957,12 +1957,12 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     bus = target->itemBus;
     switch (mode) {
     case 2:
-        if (bus->mask & 0x40) {
+        if (bus->mask & ITEMFX_SHIELD) {
             SoundMgr_PlaySE_Positional(0xD4, item->position, 0);
         }
     case 3:
         if (bus != 0) {
-            bus->OrMask(0x8000000000000000ULL);
+            bus->OrMask(ITEMFX_HIT_BLOCKED);
         }
         break;
     case 1: {
@@ -2060,19 +2060,19 @@ static inline int ItemCollision_Classify(KartDriver *kart)
 {
     ItemEffectBus *st = kart->itemBus;
 
-    if (ItemCollision_HasFlag(st, 0x0080000000000000ULL)) {
+    if (ItemCollision_HasFlag(st, ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & 0x0100000000000000ULL) {
+    if (st->mask & ITEMFX_ITEM_HIT) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & 0x40) {
+    if (st->mask & ITEMFX_SHIELD) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & 0x400) {
+    if (st->mask & ITEMFX_HANSYA_SHIELD) {
         return ITEMCOLL_DEFLECTED;
     }
-    if (st->mask & 0x80) {
+    if (st->mask & ITEMFX_REIKONKA) {
         return ITEMCOLL_NO_HIT;
     }
     return ITEMCOLL_HIT;
@@ -2145,12 +2145,12 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     if (self != 0 && kart != 0) {
         switch (result) {
         case ITEMCOLL_BLOCKED:
-            if (st->mask & 0x40) {
+            if (st->mask & ITEMFX_SHIELD) {
                 SoundMgr_PlaySE_Positional(0xD4, self->position, 0);
             }
         case ITEMCOLL_DEFLECTED:
             if (st != 0) {
-                st->OrMask(0x8000000000000000ULL);
+                st->OrMask(ITEMFX_HIT_BLOCKED);
             }
             break;
         case ITEMCOLL_HIT:

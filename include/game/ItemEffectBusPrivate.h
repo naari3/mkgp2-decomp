@@ -1,7 +1,8 @@
 #ifndef ITEM_EFFECT_BUS_PRIVATE_H
 #define ITEM_EFFECT_BUS_PRIVATE_H
 
-typedef unsigned long long ItemEffectMask;
+#include "game/ItemEffectFlags.h"
+
 struct ItemEffectBus {
     struct KartDriver *driver;
     unsigned char bonkPending;

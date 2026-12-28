@@ -119,15 +119,15 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Mtx44_GetTranslation_ColMajor(&root, m);
     boost = 0;
     bus = w->target->itemBus;
-    if (ItemEffectBus_HasFlag(bus, 0x10000)) {
+    if (ItemEffectBus_HasFlag(bus, ITEMFX_TORNADO)) {
         boost = 1;
     }
     flags = bus->mask;
     mode = 0;
-    if (flags & 0x80000000) {
+    if (flags & ITEMFX_RANK_LOST) {
         mode = 1;
     }
-    if (flags & 0x100000000ULL) {
+    if (flags & ITEMFX_BONK) {
         mode = 2;
     }
     switch (self->step) {

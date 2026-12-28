@@ -726,7 +726,7 @@ void TornadoEffect::Tick(int display) {
     if (this->shadowAreaFrames > 0) {
         this->shadowAreaFrames--;
     }
-    if (TE_StateHasFlag(st, 0x0800000000000000ULL) == 1) {
+    if (TE_StateHasFlag(st, ITEMFX_KIN_STUCK) == 1) {
         this->driver->BroadcastParamToCarAndISE(st->heldItemType);
     } else {
         this->driver->BroadcastParamToCarAndISE(-1);

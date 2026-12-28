@@ -219,7 +219,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     case 2:
         if (self->kind == ITEM_RAI_UN && sub->timers[1] == 0) {
             if (sub->target->itemBus != 0) {
-                sub->target->itemBus->OrMask(0x4000000000000000ULL);
+                sub->target->itemBus->OrMask(ITEMFX_THUNDER_SHOCK);
             }
             if (sub->fx != 0) {
                 sub->fx->work.flags[1] = 1;
@@ -265,7 +265,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     }
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
-        if (ItemBus_Has(bus, 0x10000ULL)) {
+        if (ItemBus_Has(bus, ITEMFX_TORNADO)) {
             Item_Kumo_Burst(self, sub);
             DrawEffect_FreeAndClear(&sub->fx);
             if (self->kind == ITEM_RAI_UN) {
@@ -285,17 +285,17 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
         }
         switch (self->kind) {
         case ITEM_RAI_UN:
-            if (!ItemBus_Has(bus, 0x200000ULL)) {
+            if (!ItemBus_Has(bus, ITEMFX_RAI_UN)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_YUKI_GUMO:
-            if (!ItemBus_Has(bus, 0x400000ULL)) {
+            if (!ItemBus_Has(bus, ITEMFX_YUKI_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;
         case ITEM_AMA_GUMO:
-            if (!ItemBus_Has(bus, 0x100000ULL)) {
+            if (!ItemBus_Has(bus, ITEMFX_AMA_GUMO)) {
                 sub->timers[0] = 0;
             }
             break;

@@ -112,12 +112,12 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
         break;
     }
     if (sub->timers[1] == 0) {
-        if (sub->target->itemBus->mask & 0x10000ULL) {
+        if (sub->target->itemBus->mask & ITEMFX_TORNADO) {
             sub->timers[0] = 0;
         }
     }
     if (sub->timers[2] == 0) {
-        if (!(sub->target->itemBus->mask & 0x20000000000000ULL)) {
+        if (!(sub->target->itemBus->mask & ITEMFX_OJAMA_FRAME)) {
             sub->timers[0] = 0;
         }
     }

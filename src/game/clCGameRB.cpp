@@ -835,7 +835,7 @@ extern "C++" void RIRival::Update() {
         this->car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
     this->car->FrameUpdate(0);
-    (this->car->GetDriver()->itemBus)->OrMask(0x0080000000000000ULL);
+    (this->car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
     this->pos.x = mtx[0][3];
     this->pos.y = mtx[1][3];
     this->pos.z = mtx[2][3];
@@ -1405,7 +1405,7 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
         car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
-    (car->GetDriver()->itemBus)->OrMask(0x0080000000000000ULL);
+    (car->GetDriver()->itemBus)->OrMask(ITEMFX_UNHITTABLE);
     pathSlot = -1;
     pathSlot = path->RegisterCarObject(&pos.x, &pos.y, &pos.z, car, car->GetDriver(), -1);
     raceSlot = 0;

@@ -150,10 +150,10 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
-            if ((input->mask & 0x02000000ULL) == 0) {
+            if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
                 state->timers[0] = 0;
             }
-            if (input->mask & 0x00010000ULL) {
+            if (input->mask & ITEMFX_TORNADO) {
                 DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }

@@ -1754,7 +1754,7 @@ clNormal3D *KartDriver::GetJObjRootIfReady() {
 #include "game/ItemEffectBusPrivate.h"
 #include "game/Cull_SphereInFrustum.h"
 inline unsigned char KartDriver::IsHidden() {
-    return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
+    return (this->itemBus->mask & ITEMFX_INVISIBLE) == 0 ? 0 : 1;
 }
 
 int KartDriver::Render(int mode, int context) {
@@ -2127,7 +2127,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
         if (this->seSlots[i]->IsActive() == 1) this->seSlots[i]->FrameUpdate();
     }
     if (this->shadow) {
-        if (!(this->itemBus->mask & 0x8000000000ULL) &&
+        if (!(this->itemBus->mask & ITEMFX_INVISIBLE) &&
             (!this->localPlayer || !g_firstPersonView)) {
             this->shadow->BindMatrixSource(this->matrixSource, 0);
         } else {

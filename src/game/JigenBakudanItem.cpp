@@ -439,17 +439,17 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                 if (context->launch != 0) {
                     context->launch = 0;
                     ItemEffectBus *bus = context->target->itemBus;
-                    if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(0x1000000000000000ULL);
-                    if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(0x2000000000000000ULL);
-                    bus->ClearMask(0x0800000000000000ULL);
+                    if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
+                    if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(ITEMFX_HANDLE_KIN);
+                    bus->ClearMask(ITEMFX_KIN_STUCK);
                     Recover(item, 0);
                     context->u00.attached = 1;
                     return;
                 }
                 ItemEffectBus *bus = context->target->itemBus;
-                if (item->kind == ITEM_MEMAI_KIN) bus->OrMask(0x1000000000000000ULL);
-                if (item->kind == ITEM_HANDLE_KIN) bus->OrMask(0x2000000000000000ULL);
-                bus->OrMask(0x0800000000000000ULL);
+                if (item->kind == ITEM_MEMAI_KIN) bus->OrMask(ITEMFX_MEMAI_KIN);
+                if (item->kind == ITEM_HANDLE_KIN) bus->OrMask(ITEMFX_HANDLE_KIN);
+                bus->OrMask(ITEMFX_KIN_STUCK);
                 bus->heldItemType = item->kind;
                 KartDriver *effectTarget = context->target;
                 if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG) {
@@ -467,9 +467,9 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                         if (state == 1 || state == 2) ItemHit_Dispatch(item, 0, &item->position, context->target);
                     }
                     bus = context->target->itemBus;
-                    if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(0x1000000000000000ULL);
-                    if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(0x2000000000000000ULL);
-                    bus->ClearMask(0x0800000000000000ULL);
+                    if (item->kind == ITEM_MEMAI_KIN) bus->ClearMask(ITEMFX_MEMAI_KIN);
+                    if (item->kind == ITEM_HANDLE_KIN) bus->ClearMask(ITEMFX_HANDLE_KIN);
+                    bus->ClearMask(ITEMFX_KIN_STUCK);
                     Recover(item, 0);
                     context->u00.attached = 0;
                     return;
@@ -480,9 +480,9 @@ void JigenBakudanItem_Tick_HeldAndHoming(ItemObject *item, ItemWorkCommon *conte
                     /* regalloc_patterns 76: the cast keeps this from being a plain copy of
                      * the CSE temp, so the named local survives (`mr r27,r3` in this block). */
                     ItemEffectBus *previousBus = (ItemEffectBus *)context->target->itemBus;
-                    if (item->kind == ITEM_MEMAI_KIN) previousBus->ClearMask(0x1000000000000000ULL);
-                    if (item->kind == ITEM_HANDLE_KIN) previousBus->ClearMask(0x2000000000000000ULL);
-                    previousBus->ClearMask(0x0800000000000000ULL);
+                    if (item->kind == ITEM_MEMAI_KIN) previousBus->ClearMask(ITEMFX_MEMAI_KIN);
+                    if (item->kind == ITEM_HANDLE_KIN) previousBus->ClearMask(ITEMFX_HANDLE_KIN);
+                    previousBus->ClearMask(ITEMFX_KIN_STUCK);
                     context->target = nextTarget;
                     context->u14.t = 0.0f;
                     context->u00.attached = 0;

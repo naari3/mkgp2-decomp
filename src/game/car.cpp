@@ -818,7 +818,7 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
         id = slot->itemId;
         switch (id) {
         case 0x9b: {
-            unsigned char hit = ItemEffectBus_HasFlag(slot->owner->driver->itemBus, 0x0400000000000000ULL);
+            unsigned char hit = ItemEffectBus_HasFlag(slot->owner->driver->itemBus, ITEMFX_BANANA_TRAIN_DONE);
             if (hit == 1) {
                 expired = 1;
             }
@@ -1052,7 +1052,7 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8 */
     this->effectTable->Clear();
     this->secondary->Clear();
     this->driver.p->itemBus->ClearMask(0xFFFFFFFFFFFFFFFFULL);
-    this->driver.p->itemBus->OrMask(0x80ULL);
+    this->driver.p->itemBus->OrMask(ITEMFX_REIKONKA);
     if (this->isPlayer) {
         StrPcb_GetInstance()->SetForceLevel(0x28);
         StrPcb_GetInstance()->SetDamperLevel(0x1e);
@@ -1263,7 +1263,7 @@ void clCarObject::UpdateCamera(clCamera *lineCam, clCamera *worldObj) { /* 0x800
         ratio = Saturate_Double(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), 0.0f, 1.0f);
         bus = this->driver->itemBus;
         sel = 0.0f;
-        if ((bus->mask & 0x0000200000000000ULL) == 0) {
+        if ((bus->mask & ITEMFX_BANANA_TRAIN) == 0) {
             b = 0;
         } else {
             b = 1;
@@ -1485,15 +1485,15 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
         if (this->itemHitCooldown > 0) {
             this->itemHitCooldown--;
         }
-        bus->OrMask(0x0080000000000000ULL);
+        bus->OrMask(ITEMFX_UNHITTABLE);
     } else {
-        bus->ClearMask(0x0080000000000000ULL);
+        bus->ClearMask(ITEMFX_UNHITTABLE);
     }
     if (this->kartHitCooldown > 0) {
         this->kartHitCooldown--;
-        bus->OrMask(0x0040000000000000ULL);
+        bus->OrMask(ITEMFX_KART_HIT_COOLDOWN);
     } else {
-        bus->ClearMask(0x0040000000000000ULL);
+        bus->ClearMask(ITEMFX_KART_HIT_COOLDOWN);
     }
     if (this->wallHitCooldown > 0) {
         this->wallHitCooldown--;
@@ -1551,7 +1551,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->input.p->TickAndDetectAndClear();
     if (this->raceStarted == 1) {
         if (this->input.p->GetDetectedFlag() == 1) {
-            if ((this->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
+            if ((this->driver->itemBus->mask & ITEMFX_JUMP_FUUIN) == 0) {
                 this->audio.p->PlayVoice(1);
                 if (this->movement.p->TryJump(1.0f) != 0) {
                     clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */
@@ -1649,7 +1649,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
 
     bus = this->driver->itemBus;
     if (this->fellOff == 1) {
-        bus->OrMask(0x80ULL);
+        bus->OrMask(ITEMFX_REIKONKA);
         if (this->isPlayer) {
             StrPcb_GetInstance()->SetForceLevel(0x28);
             StrPcb_GetInstance()->SetDamperLevel(0x1e);
@@ -1681,16 +1681,16 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
     }
     if (this->prevRank != this->driver->rank) {
         if (this->prevRank < this->driver->rank) {
-            bus->OrMask(0x80000000ULL);
+            bus->OrMask(ITEMFX_RANK_LOST);
         } else {
-            bus->ClearMask(0x80000000ULL);
+            bus->ClearMask(ITEMFX_RANK_LOST);
         }
         this->prevRank = this->driver->rank;
     } else {
-        bus->ClearMask(0x80000000ULL);
+        bus->ClearMask(ITEMFX_RANK_LOST);
     }
     /* class-1 recipe: explicit ==0 compare, then=0 / else=1 arm order */
-    if ((bus->mask & 0x800000ULL) == 0) {
+    if ((bus->mask & ITEMFX_JUMP_FUUIN) == 0) {
         b = 0;
     } else {
         b = 1;
@@ -1773,7 +1773,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     }
     if (this->movement.p->hit == 1) {
         if (this->wallHitCooldown <= 0) {
-            if ((this->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
+            if ((this->driver.p->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
                 Vec3c v_pos = CarObject_GetWallPoint(this->movement.p);
                 this->audio.p->PlayVoice(0x11);
                 this->audio.p->PlaySE(0x59);
@@ -1799,7 +1799,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             }
             {
                 unsigned char b;
-                if ((this->driver.p->itemBus->mask & 0x10000000ULL) == 0) {
+                if ((this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) == 0) {
                     b = 0;
                 } else {
                     b = 1;
@@ -1845,8 +1845,8 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
             }
             this->EndDrift();
         } else {
-            if ((this->driver.p->itemBus->mask & 0x40ULL) == 0) {
-                this->driver.p->itemBus->OrMask(0x40ULL);
+            if ((this->driver.p->itemBus->mask & ITEMFX_SHIELD) == 0) {
+                this->driver.p->itemBus->OrMask(ITEMFX_SHIELD);
                 this->audio.p->PlayVoice(2);
             }
         }
@@ -2025,7 +2025,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         }
     }
     b = 0;
-    if ((this->driver.p->itemBus->mask & 0x30ULL) == 0) {
+    if ((this->driver.p->itemBus->mask & (ITEMFX_KAKUKAKU_TIYA | ITEMFX_PUNCTURE)) == 0) {
         b = 0;
     } else {
         b = 1;
@@ -2083,7 +2083,7 @@ void clCarObject::EndDrift() {
     this->movement.p->jumpBoost = 0;
     this->tornado.p->SetFullTireStrength(0);
     this->tornado.p->SetTargetLean(0.0f);
-    this->driver.p->itemBus->ClearMask(0x40ULL);
+    this->driver.p->itemBus->ClearMask(ITEMFX_SHIELD);
     this->audio.p->SetMode(KARTAUDIO_GRIP);
     sl = this->secondary.p;
     if (sl->itemId >= 0) {
@@ -2177,7 +2177,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         d[1] *= inv;
         d[2] *= inv;
     }
-    if (!(this->driver.p->itemBus->mask & 0x10000000ULL) || !(unsigned char)mode) {
+    if (!(this->driver.p->itemBus->mask & ITEMFX_HEAVY_KINOKO) || !(unsigned char)mode) {
         float s = 0.2f * len;
         d[0] *= s;
         d[1] *= s;
@@ -2188,7 +2188,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
             len = 1.0f;
         }
         len *= 0.2f;
-    } else if (ItemBus_TestFlags(this->driver->itemBus, 0x10000000ULL) == 1) {
+    } else if (ItemBus_TestFlags(this->driver->itemBus, ITEMFX_HEAVY_KINOKO) == 1) {
         len = 16.0f - len;
         if (len < 0.0f) {
             len = 1.0f;
@@ -2396,7 +2396,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     bus = Car_GetItemBus(this);
     if (!(unsigned char)bus->ArmTornadoAndQuery(id)) {
         if (this->drifting == 1) {
-            if (ItemEffectBus_HasFlag(bus, 0x40ULL) == 1) {
+            if (ItemEffectBus_HasFlag(bus, ITEMFX_SHIELD) == 1) {
                 stats = rank_log();
                 if (stats != 0 && id < 0x115) {
                     stats->IncPerfectCount(this->kartSlot, (signed char)ItemClass_GetCategory(id));
@@ -2502,7 +2502,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         rm = victim->GetKartRootMtx();
         drv = this->driver.p;
-        if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
+        if ((drv->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
             float *t;
             int i;
 
@@ -2525,7 +2525,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         }
         fresh = 0;
         if (bus->nextTarget == 0) {
-            if ((this->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
+            if ((this->driver.p->itemBus->mask & (ITEMFX_HEAVY_KINOKO | ITEMFX_INVINCIBLE)) == 0) {
                 this->audio.p->PlaySE(0x58);
                 this->audio.p->PlayVoice(0x11);
                 RaceVoice_SetRivalPair(this->driver.p, victim);
@@ -2565,11 +2565,11 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             return 1;
         }
         drv2 = this->driver.p;
-        b28 = Flags_Test(drv2->itemBus->mask, 0x20000000ULL);
+        b28 = Flags_Test(drv2->itemBus->mask, ITEMFX_INVINCIBLE);
         vf = victim->itemBus->mask;
-        b27 = Flags_Test(vf, 0x20000000ULL);
-        b26 = Flags_Test(this->driver->itemBus->mask, 0x10000000ULL);
-        b25 = Flags_Test(vf, 0x10000000ULL);
+        b27 = Flags_Test(vf, ITEMFX_INVINCIBLE);
+        b26 = Flags_Test(this->driver->itemBus->mask, ITEMFX_HEAVY_KINOKO);
+        b25 = Flags_Test(vf, ITEMFX_HEAVY_KINOKO);
         memset(&ev, 0, sizeof(ev));
         {
             float *t2;
@@ -2622,7 +2622,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     if (this->autoRun.get()->HasZone() == 1) {
         return 0;
     }
-    if (ItemEffectBus_HasFlag(this->driver->itemBus, 0x40000000) == 1) {
+    if (ItemEffectBus_HasFlag(this->driver->itemBus, ITEMFX_ITEM_FUUIN) == 1) {
         return 0;
     }
     if (this->stateBlock->guard.get()->IsActive() == 1) {

@@ -404,7 +404,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self) {
             Mtx44_GetTranslation_RowMajor(&kart, w->driver->GetKartRootMtx());
             self->rotation.y = Vec3_HorizontalYawTo(&kart, &self->position);
         }
-        if (!(w->driver->itemBus->mask & 0x20000000ULL)) {
+        if (!(w->driver->itemBus->mask & ITEMFX_INVINCIBLE)) {
             w->timers[0] = 0;
         }
         if (w->timers[0] != 0) {

@@ -16,7 +16,7 @@ inline void DrawPanelMark(clMrrFace *self,unsigned char enabled,float x,float y,
     self->mark->Update(enabled);
 }
 inline unsigned char PanelSuppressed(KartDriver *k) {
-    if ((k->itemBus->mask & 0x8000000000ULL)==0) return 0;
+    if ((k->itemBus->mask & ITEMFX_INVISIBLE)==0) return 0;
     return 1;
 }
 #endif

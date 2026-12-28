@@ -16,28 +16,28 @@ void ItemEffectBus::Commit(ItemEffectMask mask) {
     ITEMEFFECTBUS_ASSERT(this->driver != 0);
     ITEMEFFECTBUS_ASSERT(mask != 0);
     ITEMEFFECTBUS_ASSERT(this->actionMode >= 0);
-    if (mask & 0x40000ULL) {
-        if (!(this->mask & 0x40000ULL)) {
+    if (mask & ITEMFX_OIL) {
+        if (!(this->mask & ITEMFX_OIL)) {
             this->driver->SetTiresVisible(2);
         }
-    } else if (mask & 0x20ULL) {
-        if (!(this->mask & 0x20ULL)) {
+    } else if (mask & ITEMFX_PUNCTURE) {
+        if (!(this->mask & ITEMFX_PUNCTURE)) {
             if (this->actionMode == 1) {
                 this->driver->SetLeftTireStage(3);
             } else {
                 this->driver->SetRightTireStage(3);
             }
         }
-    } else if (mask & 0x8ULL) {
-        if (!(this->mask & 0x8ULL)) {
+    } else if (mask & ITEMFX_DEKATIBI_TIYA) {
+        if (!(this->mask & ITEMFX_DEKATIBI_TIYA)) {
             this->driver->SetTiresVisible(0);
         }
-    } else if (mask & 0x10ULL) {
-        if (!(this->mask & 0x10ULL)) {
+    } else if (mask & ITEMFX_KAKUKAKU_TIYA) {
+        if (!(this->mask & ITEMFX_KAKUKAKU_TIYA)) {
             this->driver->SetTiresVisible(1);
         }
-    } else if (mask & 0x400000ULL) {
-        if (!(this->mask & 0x400000ULL)) {
+    } else if (mask & ITEMFX_YUKI_GUMO) {
+        if (!(this->mask & ITEMFX_YUKI_GUMO)) {
             this->driver->SetTiresVisible(4);
         }
     } else if (this->mask & 0x440038ULL) {
@@ -84,28 +84,28 @@ extern const ItemEffectMask kItemClearMask_Handling = 0x6003AULL;
 extern const ItemEffectMask kItemClearMask_Flag02 = 0x0ULL;
 extern const ItemEffectMask kItemClearMask_Flag04 = 0x0ULL;
 extern const ItemEffectMask kItemClearMask_Flag08 = 0x0ULL;
-extern const ItemEffectMask kItemClearMask_Bomb = 0x1000004000A0000ULL;
+extern const ItemEffectMask kItemClearMask_Bomb = (ITEMFX_DENGEKI_STICK | ITEMFX_FIRE | ITEMFX_BOSS_GARAGA | ITEMFX_ITEM_HIT);
 extern const ItemEffectMask kItemClearMask_Buff = 0x180300004C0ULL;
 extern const ItemEffectMask kItemClearMask_Flag40 = 0x0ULL;
-extern const ItemEffectMask kItemClearMask_Weather = 0x2700000ULL;
+extern const ItemEffectMask kItemClearMask_Weather = (ITEMFX_AMA_GUMO | ITEMFX_RAI_UN | ITEMFX_YUKI_GUMO | ITEMFX_ONCHI_HIT);
 extern const ItemEventBits kItemClearGroup_Handling = { 0x1 };
 extern const ItemEventBits kItemClearGroup_Weather = { 0x80 };
 extern const ItemEventBits kItemClearGroup_Buff = { 0x20 };
 extern const ItemEventBits kItemClearGroup_Bomb = { 0x10 };
 extern const ItemEffectMask kItemConfirmMask_KyuusyuuKinoko = 0x0ULL;
-extern const ItemEffectMask kItemConfirmMask_Shield = 0x40ULL;
+extern const ItemEffectMask kItemConfirmMask_Shield = ITEMFX_SHIELD;
 extern const ItemEffectMask kItemConfirmMask_NurunuruKinoko = 0x0ULL;
-extern const ItemEffectMask kItemConfirmMask_Klaxon = 0x1000ULL;
-extern const ItemEffectMask kItemConfirmMask_OnchiSpeaker = 0x1000000ULL;
-extern const ItemEffectMask kItemConfirmMask_HansyaShield = 0x400ULL;
-extern const ItemEffectMask kItemConfirmMask_HighBeam = 0x4000000ULL;
-extern const ItemEffectMask kItemConfirmMask_HeavyKinoko = 0x10000000ULL;
-extern const ItemEffectMask kItemConfirmMask_BananaTrain = 0x200000000000ULL;
-extern const ItemEffectMask kItemConfirmMask_SuperStar = 0x800000000000ULL;
-extern const ItemEffectMask kItemConfirmMask_Magnet = 0x400000000000ULL;
-extern const ItemEffectMask kItemConfirmMask_Unibo = 0x1000000000000ULL;
-extern const ItemEffectMask kItemConfirmMask_Pump = 0x40000000000ULL;
-extern const ItemEffectMask kTornadoCooldownClearMask = 0x10000ULL;
+extern const ItemEffectMask kItemConfirmMask_Klaxon = ITEMFX_KLAXON_USE;
+extern const ItemEffectMask kItemConfirmMask_OnchiSpeaker = ITEMFX_ONCHI_USE;
+extern const ItemEffectMask kItemConfirmMask_HansyaShield = ITEMFX_HANSYA_SHIELD;
+extern const ItemEffectMask kItemConfirmMask_HighBeam = ITEMFX_HIGH_BEAM;
+extern const ItemEffectMask kItemConfirmMask_HeavyKinoko = ITEMFX_HEAVY_KINOKO;
+extern const ItemEffectMask kItemConfirmMask_BananaTrain = ITEMFX_BANANA_TRAIN;
+extern const ItemEffectMask kItemConfirmMask_SuperStar = ITEMFX_SUPER_STAR;
+extern const ItemEffectMask kItemConfirmMask_Magnet = ITEMFX_MAGNET;
+extern const ItemEffectMask kItemConfirmMask_Unibo = ITEMFX_UNIBO;
+extern const ItemEffectMask kItemConfirmMask_Pump = ITEMFX_PUMP;
+extern const ItemEffectMask kTornadoCooldownClearMask = ITEMFX_TORNADO;
 
 
 /* Native body; exception tables are compiler emitted. */
@@ -145,7 +145,7 @@ void ItemEffectBus::RegisterBonkPosition(float x, float y, float z) {
     this->bonkPosition[1] = y;
     this->bonkPosition[2] = z;
     this->bonkPending = 1;
-    Commit(this->mask | 0x100000000ULL);
+    Commit(this->mask | ITEMFX_BONK);
 }
 
 static inline void KartDriver_SetNoItems(KartDriver *driver, unsigned char on) {
@@ -254,62 +254,62 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
         bits = kItemClearGroup_Bomb.bits;
         break;
     case ITEM_JUMP_FUUIN_MISILE:
-        ItemEffectBus_ClearMaskI(this, 0x800000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_JUMP_FUUIN);
         break;
     case ITEM_AKIKAN:
         ItemEffectBus_ClearMaskI(this, 0x0ULL);
         break;
     case ITEM_ITEM_FUUIN_MISILE:
-        ItemEffectBus_ClearMaskI(this, 0x40000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_ITEM_FUUIN);
         break;
     case ITEM_HANAKUSO_BAKUDAN:
-        ItemEffectBus_ClearMaskI(this, 0x1000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_HANAKUSO);
         break;
     case ITEM_RAKUGAKI_PEN:
-        ItemEffectBus_ClearMaskI(this, 0x800000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_RAKUGAKI);
         break;
     case ITEM_TRIPLE_RAKUGAKI_PEN:
-        ItemEffectBus_ClearMaskI(this, 0x800000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_RAKUGAKI);
         break;
     case ITEM_KINOKO_NO_KONA:
-        ItemEffectBus_ClearMaskI(this, 0x2000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_KINOKO_NO_KONA);
         break;
     case ITEM_GUNYA_GUMMI:
-        ItemEffectBus_ClearMaskI(this, 0x100000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_GUNYA_GUMMI);
         break;
     case ITEM_USA_MIMI:
-        ItemEffectBus_ClearMaskI(this, 0x2000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_USA_MIMI);
         break;
     case ITEM_HIGE_MISSILE:
-        ItemEffectBus_ClearMaskI(this, 0x4000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_HIGE_MISSILE);
         break;
     case ITEM_DODEKA_ENPITU:
-        ItemEffectBus_ClearMaskI(this, 0x8000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_DODEKA_ENPITU);
         break;
     case ITEM_KAMEN:
-        ItemEffectBus_ClearMaskI(this, 0x10000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_KAMEN);
         break;
     case ITEM_OJAMA_FRAME:
-        ItemEffectBus_ClearMaskI(this, 0x20000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_OJAMA_FRAME);
         break;
     case 0x68:
     case ITEM_BIKUURI_BALL:
-        ItemEffectBus_ClearMaskI(this, 0x4000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_BIKUURI_BALL);
         break;
     case ITEM_SUPER_STAR:
-        ItemEffectBus_ClearMaskI(this, 0x800000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_SUPER_STAR);
         break;
     case ITEM_MAGNET:
-        ItemEffectBus_ClearMaskI(this, 0x400000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_MAGNET);
         break;
     case ITEM_UNIBO:
-        ItemEffectBus_ClearMaskI(this, 0x1000000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_UNIBO);
         break;
     case ITEM_BANANA_TRAIN:
-        ItemEffectBus_ClearMaskI(this, 0x400200000000000ULL);
+        ItemEffectBus_ClearMaskI(this, (ITEMFX_BANANA_TRAIN | ITEMFX_BANANA_TRAIN_DONE));
         break;
     case ITEM_PUMP:
-        ItemEffectBus_ClearMaskI(this, 0x40000000000ULL);
+        ItemEffectBus_ClearMaskI(this, ITEMFX_PUMP);
         break;
     case 0x9E:
         ItemEffectBus_ClearMaskI(this, 0x80000000000ULL);
@@ -326,87 +326,87 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     Commit(this->mask & 0x8FFFFFFFFFFFFFFFULL);
     switch (event) {
     case ITEM_KINOKO_NO_KONA:
-        add = 0x0000002000000000ULL;
+        add = ITEMFX_KINOKO_NO_KONA;
         break;
     case ITEM_HIGE_MISSILE:
-        add = 0x0004000000000000ULL;
+        add = ITEMFX_HIGE_MISSILE;
         break;
     case ITEM_DODEKA_ENPITU:
-        add = 0x0008000000000000ULL;
+        add = ITEMFX_DODEKA_ENPITU;
         break;
     case ITEM_KAMEN:
-        add = 0x0010000000000000ULL;
+        add = ITEMFX_KAMEN;
         break;
     case ITEM_OJAMA_FRAME:
-        add = 0x0020000000000000ULL;
+        add = ITEMFX_OJAMA_FRAME;
         break;
     case ITEM_HONOO_NO_MOTO:
     case 0x45:
     case ITEM_FIRE_BALL_M:
     case ITEM_FIRE_BALL_L:
     case 0x70:
-        add = 0x0000000000080000ULL;
+        add = ITEMFX_FIRE;
         break;
     case ITEM_TARAI:
     case ITEM_GOLD_TARAI:
     case ITEM_MAME_BLOCK:
-        add = 0x0200000000000000ULL;
+        add = ITEMFX_DIZZY;
         break;
     case ITEM_HANAKUSO_BAKUDAN:
-        add = 0x0000001000000000ULL;
+        add = ITEMFX_HANAKUSO;
         break;
     case ITEM_RAKUGAKI_PEN:
-        add = 0x0000000800000000ULL;
+        add = ITEMFX_RAKUGAKI;
         break;
     case ITEM_TRIPLE_RAKUGAKI_PEN:
-        add = 0x0000000800000000ULL;
+        add = ITEMFX_RAKUGAKI;
         break;
     case ITEM_TERESA:
-        add = 0x0000000000000002ULL;
+        add = ITEMFX_TERESA;
         break;
     case ITEM_HARISENBON:
-        add = 0x0000000000000020ULL;
+        add = ITEMFX_PUNCTURE;
         break;
     case ITEM_GABYOU:
-        add = 0x0000000000000020ULL;
+        add = ITEMFX_PUNCTURE;
         break;
     case 0x8D:
-        add = 0x0000000000000020ULL;
+        add = ITEMFX_PUNCTURE;
         break;
     case ITEM_DEKATIBI_TIYA:
-        add = 0x0000000000000008ULL;
+        add = ITEMFX_DEKATIBI_TIYA;
         break;
     case ITEM_KAKUKAKU_TIYA:
-        add = 0x0000000000000010ULL;
+        add = ITEMFX_KAKUKAKU_TIYA;
         break;
     case ITEM_PIE:
-        add = 0x0000000000000200ULL;
+        add = ITEMFX_PIE;
         break;
     case 0x65:
-        add = 0x0000000000000800ULL;
+        add = ITEMFX_ENRAKU;
         break;
     case ITEM_ENRAKU:
-        add = 0x0000000000000800ULL;
+        add = ITEMFX_ENRAKU;
         break;
     case ITEM_NEBANEBA_OIL:
     case 0x4B:
-        add = 0x0000000000040000ULL;
+        add = ITEMFX_OIL;
         break;
     case ITEM_RAI_UN:
-        add = 0x0000000000200000ULL;
+        add = ITEMFX_RAI_UN;
         break;
     case ITEM_YUKI_GUMO:
-        add = 0x0000000000400000ULL;
+        add = ITEMFX_YUKI_GUMO;
         break;
     case ITEM_AMA_GUMO:
-        add = 0x0000000000100000ULL;
+        add = ITEMFX_AMA_GUMO;
         break;
     case 0x53:
         add = 0x0000000008000000ULL;
         break;
     case 0x68:
     case ITEM_BIKUURI_BALL:
-        add = 0x0000004000000000ULL;
+        add = ITEMFX_BIKUURI_BALL;
         break;
     case ITEM_AKIKAN:
         add = 0x0000000000000000ULL;
@@ -415,17 +415,17 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
         add = 0x0000000200000000ULL;
         break;
     case ITEM_BOSS_GARAGA:
-        add = 0x0000000400000000ULL;
+        add = ITEMFX_BOSS_GARAGA;
         break;
     case ITEM_JUMP_FUUIN_MISILE:
-        add = 0x0000000000800000ULL;
+        add = ITEMFX_JUMP_FUUIN;
         break;
     case ITEM_GUNYA_GUMMI:
-        add = 0x0000100000000000ULL;
+        add = ITEMFX_GUNYA_GUMMI;
         break;
     case ITEM_DENGEKI_STICK:
     case 0x11C:
-        add = 0x0100000000020000ULL;
+        add = (ITEMFX_DENGEKI_STICK | ITEMFX_ITEM_HIT);
         break;
     case ITEM_HAMMER_L:
     case ITEM_HAMMER_M:
@@ -455,22 +455,22 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case ITEM_NISE_MARIO_COIN:
     case ITEM_NEZUMI_BAKUDAN:
     case 0x121:
-        add = 0x0100000000000000ULL;
+        add = ITEMFX_ITEM_HIT;
         break;
     case 0x9E:
         add = 0x0000080000000000ULL;
         break;
     case ITEM_ITEM_FUUIN_MISILE:
-        add = 0x0000000040000000ULL;
+        add = ITEMFX_ITEM_FUUIN;
         break;
     case ITEM_USA_MIMI:
-        add = 0x0002000000000000ULL;
+        add = ITEMFX_USA_MIMI;
         break;
     case ITEM_KLAXON:
-        add = 0x0000000000002000ULL;
+        add = ITEMFX_KLAXON_HIT;
         break;
     case ITEM_ONCHI_SPEAKER:
-        add = 0x0000000002000000ULL;
+        add = ITEMFX_ONCHI_HIT;
         break;
     }
     add |= this->mask;
@@ -481,16 +481,16 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
 int ItemEffectBus::ArmTornadoAndQuery(int id) {
     this->tornadoCooldown = 1;
     Commit(this->mask | 0x10001ULL);
-    if (this->mask & 0x40ULL) {
+    if (this->mask & ITEMFX_SHIELD) {
         return 0;
     }
-    if (this->mask & 0x400ULL) {
+    if (this->mask & ITEMFX_HANSYA_SHIELD) {
         return 0;
     }
-    if (this->mask & 0x80ULL) {
+    if (this->mask & ITEMFX_REIKONKA) {
         return 0;
     }
-    if (this->mask & 0x100000000000000ULL) {
+    if (this->mask & ITEMFX_ITEM_HIT) {
         return 0;
     }
     return 1;
@@ -543,10 +543,10 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
         mask |= 0x0000010020000040ULL;
         break;
     case ITEM_REIKONKA:
-        mask = 0x0000008000000080ULL;
+        mask = (ITEMFX_REIKONKA | ITEMFX_INVISIBLE);
         break;
     case ITEM_TOUMEI_KINOKO:
-        mask = 0x0000008000000000ULL;
+        mask = ITEMFX_INVISIBLE;
         break;
     case ITEM_CAKE:
     case ITEM_NINNIKU:
@@ -560,7 +560,7 @@ void ItemEffectBus::ApplyItemConfirm(int item) {
     case ITEM_FAIRY:
     case ITEM_EIYO_DRINK:
     case ITEM_MAME_DRINK:
-        mask |= 0x140ULL;
+        mask |= (ITEMFX_SHIELD | ITEMFX_REFRESH);
         break;
     case ITEM_SUPER_STAR:
         mask |= kItemConfirmMask_SuperStar;
@@ -596,7 +596,7 @@ void ItemEffectBus::OrMask(unsigned long long mask) {
 
 /* Native body; exception tables are compiler emitted. */
 void ItemEffectBus::TickTornadoCooldown() {
-    ItemEffectMask clear = 0xC000000000000000ULL;
+    ItemEffectMask clear = (ITEMFX_THUNDER_SHOCK | ITEMFX_HIT_BLOCKED);
 
     if (this->tornadoCooldown > 0) {
         this->tornadoCooldown--;

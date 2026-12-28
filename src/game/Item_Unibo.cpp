@@ -60,7 +60,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (w->timers[3] == 0) {
-        if ((w->driver->itemBus->mask & 0x1000000000000ULL) == 0) {
+        if ((w->driver->itemBus->mask & ITEMFX_UNIBO) == 0) {
             w->timers[0] = 0;
         }
     }

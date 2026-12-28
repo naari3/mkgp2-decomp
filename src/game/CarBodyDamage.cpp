@@ -267,7 +267,7 @@ int C7ItemOwners::BossGrab(const Matrix44 *pose, const ItemObject *item, int dur
     spin->pos.z = z;
     spin->owner->kart->physicsOn = 0;
     spin->item = item;
-    (spin->owner->kart->GetDriver()->itemBus)->OrMask(0x20000000000ULL);
+    (spin->owner->kart->GetDriver()->itemBus)->OrMask(ITEMFX_SPIN);
     return 1;
 }
 
@@ -302,7 +302,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init() {
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;
-    (owner->kart->GetDriver()->itemBus)->ClearMask(0x20000000000ULL);
+    (owner->kart->GetDriver()->itemBus)->ClearMask(ITEMFX_SPIN);
     item = 0;
 }
 

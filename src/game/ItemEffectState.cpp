@@ -38,11 +38,11 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
+    unsigned char hidden = HasRearTargetFlag(target->itemBus, ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }
-    if ((target->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((target->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
         return 0;
     }
     result->kart = target;
@@ -88,11 +88,11 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
+    unsigned char hidden = HasRearTargetFlag(target->itemBus, ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }
-    if ((target->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((target->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
         return 0;
     }
     result->kart = target;
@@ -141,11 +141,11 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (target == kart) {
         return 0;
     }
-    unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
+    unsigned char hidden = HasRearTargetFlag(target->itemBus, ITEMFX_REIKONKA);
     if (hidden) {
         return 0;
     }
-    if ((target->itemBus->mask & 0x8000000000ULL) != 0) {
+    if ((target->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
         return 0;
     }
     result->kart = target;
