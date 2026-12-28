@@ -106,7 +106,6 @@ struct PreviewLists {
 
 extern "C" { PreviewLists *g_previewLists; }
 
-
 static inline void RenderRange(CIter first, const ListBase::iterator &last) {
     for (; first != last; ++first) {
         (*first)->Draw();
@@ -490,9 +489,7 @@ clCSKartModel::~clCSKartModel() {
         }
         OrthoCam_Release();
         PreviewLight_Release();
-
     }
-
 }
 
 void clCSKartModel::PlayWinAnim() {

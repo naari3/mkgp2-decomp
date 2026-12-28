@@ -21,9 +21,7 @@ extern "C" {
 
 #include "game/types/operator_new.h"
 
-
-void ZoneVolume::Draw() {
-}
+void ZoneVolume::Draw() {}
 
 struct clAreaData {
     clAreaData *next;
@@ -81,7 +79,6 @@ unsigned char ZoneVolume::Contains(Vec *pos) {
 unsigned char clAreaData::Contains(Vec *pos) {
     return 0;
 }
-
 
 extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count) {
     int i;
@@ -157,9 +154,13 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
         p[2] = src->p[1];
         p[3] = src->p[0];
     } else {
-        for (int k = 0; k < 4; k++) p[k] = src->p[k];
+        for (int k = 0; k < 4; k++) {
+            p[k] = src->p[k];
+        }
     }
-    for (int k = 0; k < 4; k++) p[k].y = 0.0f;
+    for (int k = 0; k < 4; k++) {
+        p[k].y = 0.0f;
+    }
     for (int i = 0; i < 4; i++) {
         Vec d;
         int j = i + 1;
@@ -200,8 +201,7 @@ ZoneVolume::ZoneVolume(const ZoneSrc *src, int count) {
     ZoneList_Build(this, src, count);
 }
 
-clAreaDataExact::~clAreaDataExact() {
-}
+clAreaDataExact::~clAreaDataExact() {}
 
 unsigned char clAreaDataExact::Contains(Vec *pos) {
     Vec d;
@@ -248,5 +248,4 @@ unsigned char clAreaDataSimple::Contains(Vec *pos) {
     return 1;
 }
 
-clAreaDataSimple::~clAreaDataSimple() {
-}
+clAreaDataSimple::~clAreaDataSimple() {}

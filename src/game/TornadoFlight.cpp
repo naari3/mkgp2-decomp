@@ -48,15 +48,13 @@ static const char tornadoHeldJoint1[] = "tornado_item_trunado_item1_joint";
 static const char tornadoHeldJoint2[] = "tornado_item_trunado_item2_joint";
 static const char tornadoHeldJoint3[] = "tornado_item_tornado_item3_joint";
 
-static inline void Tornado_SetBusPosition(float *v, float x, float y, float z)
-{
+static inline void Tornado_SetBusPosition(float *v, float x, float y, float z) {
     v[0] = x;
     v[1] = y;
     v[2] = z;
 }
 
-void Tornado_HomingChildTick(ItemObject *self)
-{
+void Tornado_HomingChildTick(ItemObject *self) {
     Vec kartPos;
     Vec prev;
     Vec moved;
@@ -85,7 +83,8 @@ void Tornado_HomingChildTick(ItemObject *self)
         work->tornado.finished = 1;
     }
     Vec3_Subtract_DestFirst(&moved, &self->common.anchor, &prev);
-    Vec3_Subtract_DestFirst(&toTarget, &work->tornado.children[0]->position, &work->tornado.previousTargetPosition);
+    Vec3_Subtract_DestFirst(&toTarget, &work->tornado.children[0]->position,
+                            &work->tornado.previousTargetPosition);
     Vec3_Add_DestFirst(&sum, &moved, &toTarget);
     Tornado_SetBusPosition(ctrl->position, sum.x, sum.y, sum.z);
     Vec3_Copy(&work->tornado.previousTargetPosition, &work->tornado.children[0]->position);
@@ -94,8 +93,7 @@ void Tornado_HomingChildTick(ItemObject *self)
     }
 }
 
-static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
-{
+static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_Stop(self);
@@ -104,7 +102,8 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         self->step = self->step + 1;
         /* fall through */
     case ITEM_STEP_RUN:
-        if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) != 0) {
+        if (Item_AdvanceTetherToJoint13(sub->tornado.scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) !=
+            0) {
             self->sprite.alpha = 0.0f;
             sub->common.timers[0] = 0x78;
             self->step = self->step + 1;
@@ -118,8 +117,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
     }
 }
 
-static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub)
-{
+static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         sub->tornado.scaleStep = 0.2f;
@@ -150,8 +148,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub)
     }
 }
 
-void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
-{
+void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work) {
     int landed;
     float groundY;
     ItemObject *child;
@@ -190,7 +187,8 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         }
         switch (ItemCollision_Check(self)) {
         case 1:
-            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(work->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, 0, 0);
             child = ItemObject_AllocFromPool(Tornado_HomingChildTick);
             if (child != 0) {
@@ -201,7 +199,8 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             break;
         case 3:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             work->timers[2] = 5;
             break;
@@ -275,8 +274,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
 }
 
 /* Thrown tornado. Three funnel sprites follow its flight, spin and fade. */
-void Tornado_FlightTick(ItemObject *self)
-{
+void Tornado_FlightTick(ItemObject *self) {
     int j;
     TornadoFlightWork *sub;
     float phase;
@@ -303,11 +301,15 @@ void Tornado_FlightTick(ItemObject *self)
                     SpriteSlot_SetTranslateDxDy(&sub->tornado.children[i]->sprite, 0.08888889f, 0.0f);
                 }
                 if (i == 0) {
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoFlightJoint, JOBJ_HIDDEN, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoFlightJoint2, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoFlightJoint,
+                                                        JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite,
+                                                        tornadoFlightJoint2, JOBJ_HIDDEN, 1);
                 } else {
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoFlightJoint, JOBJ_HIDDEN, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoFlightJoint2, JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoFlightJoint,
+                                                        JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite,
+                                                        tornadoFlightJoint2, JOBJ_HIDDEN, 0);
                 }
             }
         }
@@ -382,16 +384,20 @@ void Tornado_FlightTick(ItemObject *self)
         Vec3_Copy(&sub->tornado.children[j]->rotation, &self->rotation);
         switch (j) {
         case 0:
-            sub->tornado.children[j]->rotation.y = BuildOrientationFromYaw(-12.566368f * phase + sub->tornado.children[j]->rotation.y);
+            sub->tornado.children[j]->rotation.y =
+                BuildOrientationFromYaw(-12.566368f * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 1:
-            sub->tornado.children[j]->rotation.y = BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+            sub->tornado.children[j]->rotation.y =
+                BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
             break;
         case 2:
-            sub->tornado.children[j]->rotation.y = BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
+            sub->tornado.children[j]->rotation.y =
+                BuildOrientationFromYaw(25.132736f * phase + sub->tornado.children[j]->rotation.y);
             break;
         }
-        SpriteSlot_SetRotationQuatFromVec(&sub->tornado.children[j]->sprite, sub->tornado.children[j]->rotation);
+        SpriteSlot_SetRotationQuatFromVec(&sub->tornado.children[j]->sprite,
+                                          sub->tornado.children[j]->rotation);
         sub->tornado.children[j]->scale = self->scale;
         scale.y = sub->tornado.children[j]->scale;
         scale.x = scale.z = scale.y * sub->tornado.widthScale;
@@ -422,8 +428,7 @@ void Tornado_FlightTick(ItemObject *self)
 
 /* The three funnel sprites orbit the hand joint until the item is launched. */
 
-void TornadoItem_HoldTick(ItemObject *self)
-{
+void TornadoItem_HoldTick(ItemObject *self) {
     float handMtx[4][4];
     float m[4][4];
     TornadoFlightWork *sub = TORNADO_WORK(self);
@@ -440,20 +445,29 @@ void TornadoItem_HoldTick(ItemObject *self)
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->tornado.children[i]->sprite, 1);
                 switch (i) {
                 case 0:
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoHeldJoint1, JOBJ_HIDDEN, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoHeldJoint2, JOBJ_HIDDEN, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoHeldJoint3, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoHeldJoint1,
+                                                        JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoHeldJoint2,
+                                                        JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[i]->sprite, tornadoHeldJoint3,
+                                                        JOBJ_HIDDEN, 1);
                     break;
                 case 1:
                     /* the target really addresses slot 0 here and slot 1 in case 2 */
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[0]->sprite, tornadoHeldJoint1, JOBJ_HIDDEN, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[0]->sprite, tornadoHeldJoint2, JOBJ_HIDDEN, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[0]->sprite, tornadoHeldJoint3, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[0]->sprite, tornadoHeldJoint1,
+                                                        JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[0]->sprite, tornadoHeldJoint2,
+                                                        JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[0]->sprite, tornadoHeldJoint3,
+                                                        JOBJ_HIDDEN, 1);
                     break;
                 case 2:
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[1]->sprite, tornadoHeldJoint1, JOBJ_HIDDEN, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[1]->sprite, tornadoHeldJoint2, JOBJ_HIDDEN, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[1]->sprite, tornadoHeldJoint3, JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[1]->sprite, tornadoHeldJoint1,
+                                                        JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[1]->sprite, tornadoHeldJoint2,
+                                                        JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->tornado.children[1]->sprite, tornadoHeldJoint3,
+                                                        JOBJ_HIDDEN, 0);
                     break;
                 }
                 TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = 0.0f;
@@ -478,7 +492,8 @@ void TornadoItem_HoldTick(ItemObject *self)
             if (shot != 0) {
                 shot->common.aliased = sub->common.aliased;
                 shot->common.aliasKind = sub->common.aliasKind;
-                Mtx44_GetTranslation_RowMajor(&shot->position, KartDriver_GetJointByIdx(sub->common.driver, 12));
+                Mtx44_GetTranslation_RowMajor(&shot->position,
+                                              KartDriver_GetJointByIdx(sub->common.driver, 12));
                 Vec3_Copy(&shot->common.dir, &sub->common.dir);
                 shot->common.owner = sub->common.owner;
                 shot->common.driver = sub->common.driver;
@@ -504,13 +519,16 @@ void TornadoItem_HoldTick(ItemObject *self)
         }
         switch (i) {
         case 0:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw((-0.069813155f) + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+                (-0.069813155f) + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         case 1:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(0.13962631f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+                0.13962631f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         case 2:
-            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(0.20943946f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
+            TORNADO_WORK(sub->tornado.children[i])->common.u14.angle = BuildOrientationFromYaw(
+                0.20943946f + TORNADO_WORK(sub->tornado.children[i])->common.u14.angle);
             break;
         }
         Matrix4_Identity(m);

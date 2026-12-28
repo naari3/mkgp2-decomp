@@ -22,8 +22,7 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-static void Item_Bagubaguti_Fade(ItemObject *self)
-{
+static void Item_Bagubaguti_Fade(ItemObject *self) {
     int landed;
     Item_EaseScale(self, 2.4f);
     if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
@@ -35,8 +34,7 @@ static void Item_Bagubaguti_Fade(ItemObject *self)
     }
 }
 
-void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallN;
     Vec wallPos;
     int landed;
@@ -100,7 +98,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     switch (collision) {
     case ITEMCOLL_HIT:
         RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    ItemAlias_HitRemapLookup(self->kind), 0);
+                                ItemAlias_HitRemapLookup(self->kind), 0);
     case ITEMCOLL_BLOCKED:
         if (collision == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -144,9 +142,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
-void Item_Tick_Bagubaguti(ItemObject *self)
-{
+void Item_Tick_Bagubaguti(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -200,4 +196,3 @@ void Item_Tick_Bagubaguti(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

@@ -34,19 +34,16 @@ struct Vec;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 
-static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
-{
+static inline void KuppaShell_StopRollSE(KuppaShellWork *w) {
     if (w->seCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0xB2, w->seCh);
         w->seCh = -1;
     }
 }
 
-
 /* Plain static helpers of ItemObject_Tick_Kind41_KuppaShell, inlined there:
  * defined here, their constants open the unit's pool. */
-static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
-{
+static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -61,8 +58,7 @@ static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
     }
 }
 
-static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
-{
+static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int landed;
     float gy;
@@ -86,7 +82,8 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
         }
     }
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
     Item_EaseScale(self, 8.0f);
     if (Item_CheckWallCollision(self, &n, 0)) {
@@ -94,7 +91,8 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
     }
     if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
         self->velocity.y *= 0.1f;
-        self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
+        self->rotation.z =
+            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
         if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
@@ -105,8 +103,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
     }
 }
 
-void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
-{
+void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w) {
     Vec n;
     int hit;
     int landed;
@@ -151,14 +148,16 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             break;
         }
         self->velocity.y += -0.2f;
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
         Item_EaseScale(self, 8.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -170,7 +169,8 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             break;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[2] = 5;
             break;
@@ -212,12 +212,15 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                     w->timers[1] = 3;
                 }
                 self->velocity.y *= -0.1f;
-                Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f, self->position.y - gy);
+                Item_ProbeLateralGroundPitch(self->position, Vec3_ToYaw(&self->velocity), 5.0f,
+                                             self->position.y - gy);
                 if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
+                        Vec2_RotateY(&self->velocity, &self->velocity,
+                                     0.1f * -(self->rotation.z - 0.26179934f));
                     } else {
-                        Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
+                        Vec2_RotateY(&self->velocity, &self->velocity,
+                                     0.1f * -(0.26179934f + self->rotation.z));
                     }
                 }
             }
@@ -253,8 +256,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
 #include "game/ShellPile.h"
 #include "game/ItemTicks.h"
 
-void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
-{
+void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self) {
     KuppaShellWork *w = (KuppaShellWork *)(self->work);
 
     switch (self->state) {
@@ -295,4 +297,3 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(w->timers);
 }
-

@@ -31,7 +31,9 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
     Vec velocity;
 
     RAKUGAKIPEN_ASSERT(item != 0);
-    if (kind != 3) count = 5;
+    if (kind != 3) {
+        count = 5;
+    }
     signedKind = kind;
     for (i = 0; i < count; i++) {
         if (signedKind != 2) {
@@ -51,7 +53,8 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
                 break;
             case 1:
                 Vec2_RotateX(&velocity, &velocity, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                Vec2_RotateY(&velocity, &velocity, BuildOrientationFromYaw(yaw + 0.017453289f * Rand_RangeFloat(90.0f, 270.0f)));
+                Vec2_RotateY(&velocity, &velocity,
+                             BuildOrientationFromYaw(yaw + 0.017453289f * Rand_RangeFloat(90.0f, 270.0f)));
                 break;
             case 2:
                 Vec3_Set(&velocity, 0.0f, 0.0f, 0.0f);
@@ -59,11 +62,12 @@ void Item_SpawnHitBurstParticles(ItemObject *item, ItemWorkCommon *work, signed 
             }
             Vec3_Copy(&effect->vel, &velocity);
             effect->work.driver = work->target;
-            if (kind == 2) effect->work.item = item->hitBy;
+            if (kind == 2) {
+                effect->work.item = item->hitBy;
+            }
         }
     }
 }
-
 
 #include "game/Item.h"
 #include "game/KartItem.h"
@@ -76,18 +80,15 @@ static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
 #include "game/ItemObjectManager.h"
 #include "game/ItemFinish.h"
 
-static inline float RakugakiPenItem_Blend(float a, float b, float t)
-{
+static inline float RakugakiPenItem_Blend(float a, float b, float t) {
     return a * (1.0f - t) + b * t;
 }
 
-static inline float RakugakiPenItem_Add(float a, float b)
-{
+static inline float RakugakiPenItem_Add(float a, float b) {
     return a + b;
 }
 
-static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
-{
+static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         work->timers[0] = 10;
@@ -118,8 +119,7 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
     Item_EaseScale(item, 1.0f);
 }
 
-static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
-{
+static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(item, &work->anchor, &work->timers[0], 30);
@@ -133,8 +133,7 @@ static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
-{
+static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(item, &work->u14.tether, &work->u18.tetherScale);
@@ -142,7 +141,8 @@ static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item, &work->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item,
+                                    &work->u14.tether)) {
         Item_Finish(item);
     }
 }
@@ -153,8 +153,7 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
 
-void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
-{
+void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
     float yaw;
     switch (item->step) {
@@ -174,7 +173,9 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Copy(&work->vel, &work->anchor);
             work->u14.t = 0.0f;
             work->u18.step = 1.0f / (FAbs_FloatAsDouble(Vec3_ToYaw(&work->anchor)) / 0.17453289f);
-            if (0.03f < work->u18.step) work->u18.step = 0.03f;
+            if (0.03f < work->u18.step) {
+                work->u18.step = 0.03f;
+            }
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 3, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 60.0f / (1.0f / work->u18.step));
             work->timers[1] = 0;
@@ -224,14 +225,17 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         Mtx44_TransformVec3(&item->position, joint, localPosition);
         Mtx_TransposeToMtx44(orientation, KartDriver_GetJointByIdx(work->target, 15));
         item->rotation.x = Mtx44_GetPitchOfPosZ(orientation);
-        item->rotation.y = BuildOrientationFromYaw(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
+        item->rotation.y =
+            BuildOrientationFromYaw(RakugakiPenItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
         Item_EaseScale(item, 0.8f * KartFxParam_GetConst1p5(work->target));
         if (item->subStep == 3 && work->timers[1] == 0) {
             Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timers[1] = 10;
         }
         if (work->timers[2] == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
-            if (work->target != 0) Mtx44_GetTranslation_RowMajor(&work->anchor, work->target->GetKartRootMtx());
+            if (work->target != 0) {
+                Mtx44_GetTranslation_RowMajor(&work->anchor, work->target->GetKartRootMtx());
+            }
             JointByName_GetMatrix4x4Transposed(spriteMtx, &item->sprite, "item_center_joint");
             Mtx44_GetTranslation_ColMajor(&item->position, spriteMtx);
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
@@ -264,23 +268,30 @@ void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
         break;
     }
     }
-    if (FinalLapCoinJump_CheckActiveForObject(work->target)) item->sprite.animated = 0;
-    else item->sprite.animated = 1;
+    if (FinalLapCoinJump_CheckActiveForObject(work->target)) {
+        item->sprite.animated = 0;
+    } else {
+        item->sprite.animated = 1;
+    }
 }
 
 void RakugakiPenItem_FallRecoveryTick(ItemObject *, ItemWorkCommon *);
 
-void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
-{
+void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
     Vec initialRoot, followingRoot;
     float ground;
     switch (item->step) {
     case ITEM_STEP_SETUP: {
         Vec initialPosition = item->position;
         ItemObject_GetGroundTypeAt(initialPosition, &work->u14.groundY, 0);
-        if (item->mode != 5) work->timers[0] = 10;
-        else work->timers[0] = 0;
-        if (item->mode == 5) item->velocity.y = 0.0f;
+        if (item->mode != 5) {
+            work->timers[0] = 10;
+        } else {
+            work->timers[0] = 0;
+        }
+        if (item->mode == 5) {
+            item->velocity.y = 0.0f;
+        }
         if (work->target != 0) {
             Mtx44_GetTranslation_RowMajor(&initialRoot, work->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&work->anchor, &item->position, &initialRoot);
@@ -290,7 +301,8 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
         item->step++;
         break;
     }
-    case ITEM_STEP_RUN: break;
+    case ITEM_STEP_RUN:
+        break;
     }
     if (work->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
@@ -300,7 +312,9 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
         }
     }
     if (work->target == 0) {
-        if (item->mode != 5) item->velocity.y += -0.1f;
+        if (item->mode != 5) {
+            item->velocity.y += -0.1f;
+        }
         Vec groundPosition = item->position;
         if (ItemObject_GetGroundTypeAt(groundPosition, &ground, 0)) {
             item->position.y += ground - work->u14.groundY;
@@ -313,14 +327,25 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
         Vec3_Add_DestFirst(&item->position, &followingRoot, &work->anchor);
     }
     switch (item->mode) {
-    case 1: item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f); break;
-    case 4: item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f); break;
-    case 9: item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x); break;
-    case 5: item->rotation.x = Vec3_ToPitch(&item->velocity); break;
+    case 1:
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        break;
+    case 4:
+        item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
+        break;
+    case 9:
+        item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
+        break;
+    case 5:
+        item->rotation.x = Vec3_ToPitch(&item->velocity);
+        break;
     }
     Item_EaseScale(item, 1.0f);
-    if (FinalLapCoinJump_CheckActiveForObject(work->target)) item->sprite.animated = 0;
-    else item->sprite.animated = 1;
+    if (FinalLapCoinJump_CheckActiveForObject(work->target)) {
+        item->sprite.animated = 0;
+    } else {
+        item->sprite.animated = 1;
+    }
 }
 
 #include "game/ItemAlias.h"
@@ -335,8 +360,7 @@ void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
 
 void RakugakiPenItem_FlightAndLockOnTick(ItemObject *, ItemWorkCommon *);
 
-void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
-{
+void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work) {
     Vec joint, wallNormal, wallPoint, correction, hitPos, approachPos, approachVelocity, burstPos;
     switch (item->step) {
     case ITEM_STEP_SETUP:
@@ -354,8 +378,11 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec renderRot = sRenderRotation;
             Vec renderPos = sRenderOffset;
             Item_RenderCharacterScaledFromJoint12(item, renderPos, renderRot, 1, 1.0f);
-            if (FinalLapCoinJump_CheckActiveForObject(work->driver)) item->sprite.animated = 0;
-            else item->sprite.animated = 1;
+            if (FinalLapCoinJump_CheckActiveForObject(work->driver)) {
+                item->sprite.animated = 0;
+            } else {
+                item->sprite.animated = 1;
+            }
             switch (work->launch) {
             case 1:
                 Item_Throw(item, &work->launch, 5.0f, 0.0f, &work->anchor);
@@ -390,7 +417,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             }
             break;
         case 2:
-            Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&item->position);
             break;
         }
@@ -420,7 +448,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case 3:
             RaceVoice_OnItemDeflected(work->driver, ItemTracker_GetTargetKart(item));
             work->counter = 0;
-            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
+            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position,
+                                            item->velocity);
             Item_FlyFreeFor(item, &work->timers[1], 5);
             break;
         case 4:
@@ -430,9 +459,13 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             Item_React(item, ITEM_REACT_TETHER);
             return;
-        case 5: ItemTracker_SetTrackPhase(item, 1); break;
+        case 5:
+            ItemTracker_SetTrackPhase(item, 1);
+            break;
         }
-        if (work->timers[1] == 0) ItemTracker_SetTrackPhase(item, 1);
+        if (work->timers[1] == 0) {
+            ItemTracker_SetTrackPhase(item, 1);
+        }
         if (item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Vec3_Copy(&item->position, &joint);
@@ -453,7 +486,9 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             DrawEffect *effect;
             Item_HitOff(item);
             Vec3_Subtract_DestFirst(&correction, &wallPoint, &item->position);
-            Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) * (Vec3_HorizontalMagnitude(&correction) - 0.3f), &correction, &item->velocity);
+            Vec3_Scale((1.0f / Vec3_HorizontalMagnitude(&item->velocity)) *
+                           (Vec3_HorizontalMagnitude(&correction) - 0.3f),
+                       &correction, &item->velocity);
             Vec3_Add_DestFirst(&item->position, &joint, &correction);
             Item_Stop(item);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
@@ -479,9 +514,7 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
-
-void RakugakiPenItem_Tick(ItemObject *item)
-{
+void RakugakiPenItem_Tick(ItemObject *item) {
     ItemWorkCommon *work = (ItemWorkCommon *)item->work;
 
     switch (item->state) {
@@ -542,4 +575,3 @@ void RakugakiPenItem_Tick(ItemObject *item)
         work->timers[3]--;
     }
 }
-

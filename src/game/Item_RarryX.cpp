@@ -25,8 +25,7 @@
 #include "game/DrawEffectItemFx.h"
 struct SpriteSlot;
 
-static inline void Item_RarryX_Smoke(ItemObject *self)
-{
+static inline void Item_RarryX_Smoke(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     DrawEffect *e;
 
@@ -53,8 +52,7 @@ static inline void Item_RarryX_Smoke(ItemObject *self)
 /* Class 98 (no row tick): the smoke Item_Tick_RarryX drops three times, 30
  * frames apart, between the kart's joints 10 and 11; it stays 900 frames as a
  * hit area (compare DrawEffect_Cb_RalySmokeVariant_Tick, the driver's Rally-X smoke). */
-void Item_Tick_RarryXSmoke(ItemObject *self)
-{
+void Item_Tick_RarryXSmoke(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int hit;
 
@@ -82,7 +80,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -168,9 +166,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
 #include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
-
-void Item_Tick_RarryX(ItemObject *self)
-{
+void Item_Tick_RarryX(ItemObject *self) {
     int i;
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec j10;
@@ -187,10 +183,9 @@ void Item_Tick_RarryX(ItemObject *self)
         Item_SetState(self, ITEM_STATE_ACTIVE);
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case ITEM_STEP_SETUP:
-            {
-                Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
-            }
+        case ITEM_STEP_SETUP: {
+            Item_RenderHandheldByCharacter(self, g_rarryXHeldOffset, g_rarryXHeldRotation, 2, 0.8f);
+        }
             Item_HideDuringCoinJump(self, w->driver);
             switch (w->launch) {
             case 1:
@@ -214,7 +209,8 @@ void Item_Tick_RarryX(ItemObject *self)
                 if (w->timers[0] == 0) {
                     o = ItemObject_AllocFromPool(Item_Tick_RarryXSmoke);
                     if (o) {
-                        *(unsigned char *)&o->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */
+                        *(unsigned char *)&o->common.aliased =
+                            w->aliased; /* stored as a plain byte: the target reloads after it */
                         o->common.aliasKind = w->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, 10));
                         Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, 11));

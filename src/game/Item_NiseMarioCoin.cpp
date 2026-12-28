@@ -31,14 +31,12 @@ extern "C" {
 
 }
 
-static inline float Bob(BobItemWork *w)
-{
+static inline float Bob(BobItemWork *w) {
     float s = (float)sin(0.017453289f * (720.0f * w->phase));
     return 5.0f + 5.0f * s;
 }
 
-static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
-{
+static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub) {
     float s;
 
     Item_EaseScale(self, 0.8f);
@@ -64,8 +62,7 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
     }
 }
 
-static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub)
-{
+static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -110,8 +107,8 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
     hit = ItemCollision_Check(self);
     switch (hit) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
-                    self->subStep == 2 ? 1 : 0);
+        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                ItemAlias_HitRemapLookup(self->kind), self->subStep == 2 ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -173,9 +170,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 #ifdef __MWERKS__
 #endif
 
-
-void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
-{
+void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub) {
     float m1[4][4];
     float m0[4][4];
 
@@ -222,8 +217,7 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 
 extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
 
-void Item_Tick_NiseMarioCoin(ItemObject *self)
-{
+void Item_Tick_NiseMarioCoin(ItemObject *self) {
     BobItemWork *sub = (BobItemWork *)self->work;
     ItemObject *o;
 

@@ -38,8 +38,7 @@ void ModelHandle::SetInstance(clNormal3D *instance) {
     this->m_instance = instance;
 }
 
-ModelHandle::ModelHandle(const char *archive, clNormal3D *instance)
-{
+ModelHandle::ModelHandle(const char *archive, clNormal3D *instance) {
     m_archive = archive;
     m_instance = instance;
     m_refcount = 1;
@@ -52,10 +51,10 @@ int ModelHandle::DecRefcountToZero() {
 void ModelHandle::IncRefcount() {
     this->m_refcount++;
 }
-clNormal3D * ModelHandle::GetInstance() {
+clNormal3D *ModelHandle::GetInstance() {
     return this->m_instance;
 }
-const char * ModelHandle::GetArchive() {
+const char *ModelHandle::GetArchive() {
     return this->m_archive;
 }
 
@@ -167,7 +166,7 @@ void cLNormal3DWrap_Slot::SetColor(float r, float g, float b, float a) {
 }
 
 void cLNormal3DWrap_Slot::SetMatrixSource(void *src) {
-    matrixSource = (float (*)[4])src;
+    matrixSource = (float(*)[4])src;
 }
 
 void cLNormal3DWrap_Slot::ClearMatrixSource() {
@@ -186,29 +185,26 @@ void cLNormal3DWrap_Slot::ResolveJoint(const char *name) {
     joint = model->GetInstance()->ResolveJointByName(name);
 }
 
-cLNormal3DWrap_Slot::cLNormal3DWrap_Slot()
-{
+cLNormal3DWrap_Slot::cLNormal3DWrap_Slot() {
     active = 0;
 }
 
-cLNormal3DWrap_Slot::~cLNormal3DWrap_Slot()
-{
+cLNormal3DWrap_Slot::~cLNormal3DWrap_Slot() {
     Deactivate();
 }
 
-static inline const char *EffectArchiveForHandle(int index)
-{
+static inline const char *EffectArchiveForHandle(int index) {
 #ifndef __MWERKS__
     /* The final unused handle reads the zero following the 152 archive rows
      * in the GameCube image (g_dbgPaletteColors[0]). */
-    if (index == 0x98)
+    if (index == 0x98) {
         return 0;
+    }
 #endif
     return g_effectModelTable[index].archive;
 }
 
-clNormal3DNodeManager::clNormal3DNodeManager()
-{
+clNormal3DNodeManager::clNormal3DNodeManager() {
     int i;
     int j;
 
@@ -228,8 +224,7 @@ clNormal3DNodeManager::clNormal3DNodeManager()
     }
 }
 
-clNormal3DNodeManager::~clNormal3DNodeManager()
-{
+clNormal3DNodeManager::~clNormal3DNodeManager() {
     int i;
     clNormal3D *obj;
 

@@ -29,8 +29,7 @@
 
 #define KART_FLAGS(k) (((KartDriver *)(k))->itemBus->mask)
 
-static inline unsigned char Kart_IsFlag200(void *kart)
-{
+static inline unsigned char Kart_IsFlag200(void *kart) {
     unsigned char result;
     if ((KART_FLAGS(kart) & 0x20000000000ULL) == 0) {
         result = 0;
@@ -43,8 +42,7 @@ static inline unsigned char Kart_IsFlag200(void *kart)
 /* State 2, mode 0: fly from the anchor to the target kart (lerped by u14),
  * then hand over to the hit; mode 1 is Item_BossGaraga_StickAndFade. */
 
-static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -58,8 +56,7 @@ static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -67,13 +64,13 @@ static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
         Item_Finish(self);
     }
 }
 
-void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
     Vec t;
     Vec t2;
@@ -150,8 +147,8 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
         w = sub->u14.t;
-        self->rotation.y =
-            self->rotation.y * (1.0f - w) + w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
+        self->rotation.y = self->rotation.y * (1.0f - w) +
+                           w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
         Item_EaseScale(self, KartFxParam_GetConst1p5(sub->target));
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;
@@ -205,9 +202,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
-void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub) {
     Vec kpos;
     Vec root;
     float groundY;
@@ -280,8 +275,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 #include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
-void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
 
     switch (self->step) {
@@ -330,7 +324,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (ItemCollision_Check(self)) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, 0, 0);
             Item_HitOffKeepTarget(self, &sub->target);
             Item_React(self, ITEM_REACT_HIT_KART);
@@ -344,7 +338,8 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -387,9 +382,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
-void Item_Tick_BossGaraga(ItemObject *self)
-{
+void Item_Tick_BossGaraga(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {

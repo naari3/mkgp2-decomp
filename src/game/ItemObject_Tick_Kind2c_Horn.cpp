@@ -45,8 +45,7 @@ struct SpriteSlot;
 #include "game/DrawEffectCoinFx.h"
 #include "game/ItemTicks.h"
 
-static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out)
-{
+static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out) {
     int j;
 
     for (j = 0; j < 4; j++) {
@@ -56,9 +55,7 @@ static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out)
     }
 }
 
-
-void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
-{
+void ItemObject_Tick_Kind2c_Horn(ItemObject *self) {
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
     Vec pos;
@@ -130,7 +127,6 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
             out = &scale[n * 3];
             for (i = 0; i < 3; i++) {
                 ScaleKey_Eval(&k[i], x, &out[i]);
-
             }
         }
         SpriteSlot_SetJointScaleByName(&self->sprite, "horn_chn5_joint", scale[0], scale[1], scale[2]);

@@ -29,16 +29,13 @@ int g_playStatsSinglePlayJoins;
 int g_playSessionStartSeconds; /* session start seconds */
 #include "game/clGame.h"
 
-
-static inline void PlayStats_Count(unsigned int *counter)
-{
+static inline void PlayStats_Count(unsigned int *counter) {
     if (++*counter > PLAYSTATS_MAX) {
         *counter = PLAYSTATS_MAX;
     }
 }
 
-static inline void PlayStats_Count6(unsigned int *counter)
-{
+static inline void PlayStats_Count6(unsigned int *counter) {
     if (++*counter > PLAYSTATS_MAX6) {
         *counter = PLAYSTATS_MAX6;
     }
@@ -231,7 +228,6 @@ void PlayStats_IncVsPlay(void) {
     }
 }
 
-
 void PlayStats_IncVsPeerCount(void) {
     int peers;
 
@@ -263,17 +259,13 @@ void PlayStats_IncVsPeerCount(void) {
 
 #include "game/types/PlayStats.h"
 
-
-
-void PlayStats_OnAllItemsUnlocked_Stub(void)
-{
+void PlayStats_OnAllItemsUnlocked_Stub(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
 }
 
-void PlayStats_IncAllCupsClearedFinalMilestone(void)
-{
+void PlayStats_IncAllCupsClearedFinalMilestone(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -295,8 +287,7 @@ void PlayStats_IncAllCupsClearedFinalMilestone(void)
     }
 }
 
-void PlayStats_IncAllCupsCleared3rdMilestone(void)
-{
+void PlayStats_IncAllCupsCleared3rdMilestone(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -318,8 +309,7 @@ void PlayStats_IncAllCupsCleared3rdMilestone(void)
     }
 }
 
-void PlayStats_OnMissionResult_Stub(void)
-{
+void PlayStats_OnMissionResult_Stub(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -328,8 +318,7 @@ void PlayStats_OnMissionResult_Stub(void)
     }
 }
 
-void PlayStats_OnMissionSceneInit_Stub(void)
-{
+void PlayStats_OnMissionSceneInit_Stub(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -338,8 +327,7 @@ void PlayStats_OnMissionSceneInit_Stub(void)
     }
 }
 
-void PlayStats_OnRace1stPlace_Stub(void)
-{
+void PlayStats_OnRace1stPlace_Stub(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -348,8 +336,7 @@ void PlayStats_OnRace1stPlace_Stub(void)
     }
 }
 
-void PlayStats_OnRaceSceneInit_Stub(void)
-{
+void PlayStats_OnRaceSceneInit_Stub(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -358,32 +345,28 @@ void PlayStats_OnRaceSceneInit_Stub(void)
     }
 }
 
-void PlayStats_IncFreeCardService(void)
-{
+void PlayStats_IncFreeCardService(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
     PlayStats_Count(&g_playStats.freeCardServices);
 }
 
-void PlayStats_IncCardRewrite(void)
-{
+void PlayStats_IncCardRewrite(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
     PlayStats_Count(&g_playStats.cardRewrites);
 }
 
-void PlayStats_IncCardOut(void)
-{
+void PlayStats_IncCardOut(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
     PlayStats_Count(&g_playStats.cardOuts);
 }
 
-void PlayStats_IncCardBuy(void)
-{
+void PlayStats_IncCardBuy(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -391,8 +374,7 @@ void PlayStats_IncCardBuy(void)
     g_playStatsFinishRank = 0;
 }
 
-void PlayStats_IncPlayCount(void)
-{
+void PlayStats_IncPlayCount(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
@@ -400,24 +382,21 @@ void PlayStats_IncPlayCount(void)
     g_playStatsSinglePlayJoins++;
 }
 
-void PlayStats_IncServiceCredit(void)
-{
+void PlayStats_IncServiceCredit(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
     PlayStats_Count(&g_playStats.serviceCredits);
 }
 
-void PlayStats_IncCoinInserted(void)
-{
+void PlayStats_IncCoinInserted(void) {
     if (g_playStatsEnabled == 0) {
         return;
     }
     PlayStats_Count(&g_playStats.coinsInserted);
 }
 
-void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
-{
+void PlayStats_AddTotalPlaySeconds(unsigned int seconds) {
     if ((g_playStats.totalPlaySeconds += seconds) > PLAYSTATS_MAX) {
         g_playStats.totalPlaySeconds = PLAYSTATS_MAX;
     }
@@ -435,8 +414,7 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 #include "game/OperationClockState.h"
 #include "game/Backup.h"
 
-int PlayStats_TickActiveSessionSeconds(void)
-{
+int PlayStats_TickActiveSessionSeconds(void) {
     int delta;
 
     if (g_playSessionActive == 0) {
@@ -451,8 +429,7 @@ int PlayStats_TickActiveSessionSeconds(void)
     return g_playSessionStartSeconds = DailyClock_GetCurrentSeconds(g_playStatsClock);
 }
 
-int PlayStats_EndPlaySession(void)
-{
+int PlayStats_EndPlaySession(void) {
     int delta;
 
     if (g_playSessionActive == 0) {
@@ -471,8 +448,7 @@ int PlayStats_EndPlaySession(void)
     return 1;
 }
 
-int PlayStats_BeginPlaySession(void)
-{
+int PlayStats_BeginPlaySession(void) {
     if (g_playSessionActive == 1) {
         return 0;
     }
@@ -489,15 +465,13 @@ int PlayStats_BeginPlaySession(void)
     return 1;
 }
 
-void PlayStats_PublishCoinCreditShadow(void)
-{
+void PlayStats_PublishCoinCreditShadow(void) {
     g_backupData.stats.coinsInserted = g_playStats.coinsInserted;
     g_backupData.stats.serviceCredits = g_playStats.serviceCredits;
     Backup_PublishShadowCopy_Inline();
 }
 
-int PlayStats_PublishStatsBlockShadow(void)
-{
+int PlayStats_PublishStatsBlockShadow(void) {
     g_backupData.stats = g_playStats;
     Backup_PublishShadowCopy_Inline();
     return 1;
@@ -507,13 +481,11 @@ int PlayStats_PublishStatsBlockShadow(void)
 
 #include "game/types/PlayStats.h"
 
-
 void PlayStats_Clear(void) {
     memset(&g_playStats, 0, sizeof(PlayStats));
 }
 
-void PlayStats_ShutdownStub(void) {
-}
+void PlayStats_ShutdownStub(void) {}
 
 #include "game/types/BackupData.h"
 #include "game/BootDispatcher.h"

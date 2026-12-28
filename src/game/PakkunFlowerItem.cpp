@@ -23,8 +23,7 @@ struct SpriteSlot;
 #include "game/SoundMgr_SE.h"
 #include "game/KartItem.h"
 
-void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work)
-{
+void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork *work) {
     ItemObject *hand = work->hand;
     float bestDist;
 
@@ -46,7 +45,8 @@ void PakkunFlower_ReturnAndAcquireTargetTick(ItemObject *item, PakkunFlowerWork 
         case 1:
             for (i = 0; i < 0x80; i++) {
                 RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-                if (slot != 0 && (slot->type == 0 || (unsigned int)(slot->type - 1) <= 2 || slot->type == 6)) {
+                if (slot != 0 &&
+                    (slot->type == 0 || (unsigned int)(slot->type - 1) <= 2 || slot->type == 6)) {
                     float m[4][4];
                     Vec pos;
                     float yaw;
@@ -135,8 +135,7 @@ struct Vec;
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 
-static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w)
-{
+static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->mode != ITEM_REACT_TIMEOUT) {
@@ -165,8 +164,7 @@ static void PakkunFlower_FadeOut(ItemObject *self, PakkunFlowerWork *w)
     Item_EaseScale(self, 4.5f);
 }
 
-static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
-{
+static inline void PaceKey_Eval(PaceKey *k, float x, float *out) {
     int j;
 
     if (x <= k->t[0]) {
@@ -182,8 +180,7 @@ static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
     }
 }
 
-void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w)
-{
+void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *w) {
     PaceKey k;
     Vec n;
     int kicked;
@@ -207,7 +204,8 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
             self->subStep++;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.5f, self, 1);
-            self->rotation.y = BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
+            self->rotation.y =
+                BuildOrientationFromYaw(2.8797927f + Mtx44_GetYawOfPosZ_Padded(w->driver->GetKartRootMtx()));
             if (w->hand != 0) {
                 w->hand->rotation.y = self->rotation.y;
             }
@@ -428,8 +426,7 @@ void PakkunFlower_LaunchAndTickStateMachine(ItemObject *self, PakkunFlowerWork *
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-void PakkunFlowerItem_Tick(ItemObject *self)
-{
+void PakkunFlowerItem_Tick(ItemObject *self) {
     PakkunFlowerWork *w = &self->pakkunFlower;
     float m[4][4];
 
@@ -519,4 +516,3 @@ void PakkunFlowerItem_Tick(ItemObject *self)
     }
     ItemObject_TickTimers(w->timers);
 }
-

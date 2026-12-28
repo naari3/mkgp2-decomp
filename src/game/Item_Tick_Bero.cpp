@@ -13,9 +13,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-
-void Item_Tick_Bero(ItemObject *self)
-{
+void Item_Tick_Bero(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
 
     switch (self->state) {

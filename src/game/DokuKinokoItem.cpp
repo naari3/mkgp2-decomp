@@ -38,20 +38,17 @@ struct KartDriver;
 
 static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 
-static inline void DokuKinokoItem_Fall(float *v, float g)
-{
+static inline void DokuKinokoItem_Fall(float *v, float g) {
     *v = *v + g;
 }
 
-static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
-                                &self->hitBy->position);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 0x1e;
         self->step = (unsigned char)self->step + 1;
         break;
@@ -65,8 +62,7 @@ static void DokuKinokoItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 
     switch (self->step) {
@@ -79,14 +75,14 @@ static void DokuKinokoItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY);
+    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                       &sub->u14.groundY);
     if (code != 0) {
         Item_Finish(self);
     }
 }
 
-void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
-{
+void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
 
     Mtx44_GetTranslation_RowMajor(&kartPos, sub->target->GetKartRootMtx());
@@ -134,8 +130,7 @@ void DokuKinokoItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     Item_HideDuringCoinJump(self, sub->target);
 }
 
-void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
-{
+void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
 
     switch (self->step) {
@@ -185,8 +180,7 @@ void DokuKinokoItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     Item_EaseScale(self, 2.0f);
 }
 
-void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
-{
+void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int collision;
     float speedCap;
     float scaleF;
@@ -214,8 +208,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
         case ITEM_STEP_RUN:
-            Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f,
-                                      1.0f);
+            Item_RenderFlyingFromKart(self, sub->child, 1, 0.5f, 2.8797927f, 1.0f);
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
             case 1:
@@ -233,8 +226,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 Item_Finish(self);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor,
-                                          KartDriver_GetJointByIdx(sub->driver, 0xc));
+            Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xc));
             break;
         }
         break;
@@ -268,8 +260,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
             if (sub->homing != 0) {
                 Vec kartPos;
-                Mtx44_GetTranslation_RowMajor(&kartPos,
-                                              sub->homing->GetKartRootMtx());
+                Mtx44_GetTranslation_RowMajor(&kartPos, sub->homing->GetKartRootMtx());
                 Vec relPos = sZeroVec;
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;
@@ -286,7 +277,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
@@ -303,8 +294,8 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -352,8 +343,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void DokuKinokoItem_Update(ItemObject *self)
-{
+void DokuKinokoItem_Update(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {

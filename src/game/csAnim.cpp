@@ -30,8 +30,7 @@ void clCSAnim::Reset() {
     index = 0;
 }
 
-clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_)
-    : id(id_), keys(0) {
+clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_) : id(id_), keys(0) {
     Reset();
     next = 0;
     if (keys_ == 0) {
@@ -217,7 +216,8 @@ void clCSAnim::update(float x, float y, float alpha) {
             this->res.scaleX = scaleX;
             this->res.scaleY = scaleY;
             this->res.rotation = rot;
-            c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) | (unsigned char)ia;
+            c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) |
+                (unsigned char)ia;
         }
         this->res.SetColor(c);
     }

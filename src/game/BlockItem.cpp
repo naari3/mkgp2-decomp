@@ -37,15 +37,13 @@ static inline bool DecayLifetime(ItemObject *item, float decay)
         return true;
     return false;
 }
-static inline void ApplyGravityAndTurn(ItemObject *item, float turn)
-{
+static inline void ApplyGravityAndTurn(ItemObject *item, float turn) {
     item->velocity.y += -0.1f;
     item->rotation.x = BuildOrientationFromYaw(turn + item->rotation.x);
 }
 /* Plain static helpers of BlockItem_Update, inlined there: defined here,
  * in front of BlockItem_TickActive, their constants open the unit's pool. */
-static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
-{
+static void TetherToKart(ItemObject *item, ItemWorkCommon *context) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(item, &context->u14.tether, &context->u18.tetherScale);
@@ -54,17 +52,19 @@ static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.tether) != 0)
+    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item,
+                                    &context->u14.tether) != 0) {
         Item_Finish(item);
+    }
 }
-static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
-{
+static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        if (kind != 5)
+        if (kind != 5) {
             context->timers[0] = 10;
-        else
+        } else {
             context->timers[0] = 0;
+        }
         ++item->step;
         break;
     case ITEM_STEP_RUN:
@@ -82,9 +82,7 @@ static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
     }
 }
 
-
-void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
-{
+void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context) {
     Vec jointPosition;
     Vec wallNormal;
     int landed;
@@ -105,10 +103,11 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             ++item->subStep;
         case ITEM_STEP_RUN:
             Item_BuildLocalTransformFromHandJoint(0.0f, -0.26179934f, 1.0f, item, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(context->driver))
+            if (FinalLapCoinJump_CheckActiveForObject(context->driver)) {
                 item->sprite.animated = 0;
-            else
+            } else {
                 item->sprite.animated = 1;
+            }
             switch (context->launch) {
             case 1:
                 item->sprite.animated = 1;
@@ -141,33 +140,37 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         default:
             break;
         }
-        if (item->kind == ITEM_BLOCK_L)
+        if (item->kind == ITEM_BLOCK_L) {
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item2_l_center_joint");
-        else
+        } else {
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item_m_center_joint");
+        }
         item->velocity.y += -0.1f;
         Item_EaseScale(item, 3.0f);
         collision = ItemCollision_Check(item);
         switch (collision) {
         case ITEMCOLL_HIT: {
             RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
-                ItemAlias_HitRemapLookup(item->kind), 0);
+                                    ItemAlias_HitRemapLookup(item->kind), 0);
         }
         case 2:
-            if (collision == 2)
+            if (collision == 2) {
                 RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
+            }
         case 3:
-            if (collision == 3)
+            if (collision == 3) {
                 RaceVoice_OnItemDeflected(context->driver, ItemTracker_GetTargetKart(item));
+            }
             if (item->subStep == 1 && collision == 3) {
                 context->counter = 0;
-                Item_ComputeYawRelativeApproach(&item->velocity,
-                    ItemTracker_GetTargetKart(item), item->position, item->velocity);
+                Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item),
+                                                item->position, item->velocity);
                 Item_FlyFreeFor(item, &context->timers[1], 5);
                 break;
             } else {
-                if (collision == 1)
+                if (collision == 1) {
                     ItemHit_Dispatch(item, 0, 0, 0);
+                }
                 Item_HitOffKeepTarget(item, &context->target);
                 Item_React(item, ITEM_REACT_HIT_KART);
                 return;
@@ -180,16 +183,18 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (context->timers[1] == 0)
+        if (context->timers[1] == 0) {
             ItemTracker_SetTrackPhase(item, 1);
+        }
         if ((int)item->hitState == ITEMHIT_HIT) {
             Item_HitOff(item);
             Item_KnockUp(item, 0.2f);
             Item_React(item, ITEM_REACT_ITEM_HIT);
             return;
         }
-        if (Item_CheckWallCollision(item, &wallNormal, 0))
+        if (Item_CheckWallCollision(item, &wallNormal, 0)) {
             Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, 0xAA, 3);
+        }
         if (Item_AdvanceFallingDrop(item, 0.0f, &landed, &groundHeight)) {
             if (landed) {
                 if (item->subStep == 1) {
@@ -221,24 +226,23 @@ void BlockItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 extern "C" {
 #include "game/ShellPile.h"
 
-static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context)
-{
+static void BlockItem_Shatter(ItemObject *item, ItemWorkCommon *context) {
     ShellPile_Spawn(item, context);
     SoundMgr_PlaySE_Positional(0xC9, item->position, 0);
     Item_Finish(item);
 }
 
-void BlockItem_Update(ItemObject *item)
-{
+void BlockItem_Update(ItemObject *item) {
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
     float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         context->active = 1;
-        if (item->kind == ITEM_BLOCK_L)
+        if (item->kind == ITEM_BLOCK_L) {
             SpriteSlot_InitNonLoop(&item->sprite, 0x47);
-        else
+        } else {
             SpriteSlot_InitNonLoop(&item->sprite, 0x48);
+        }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         context->u00.matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {

@@ -45,15 +45,12 @@ extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping);
 struct TECnst;
 void GXChannel_PushChannelColors(struct TECnst *clist);
 
-static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj)
-{
+static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     return dobj ? dobj->next : 0;
 }
-
 }
 
-int GXChannel::PushTransform(Mtx mtx)
-{
+int GXChannel::PushTransform(Mtx mtx) {
     HSD_JObj *jobj;
     HSD_PObj *pobj;
     HSD_DObj *dobj;
@@ -144,8 +141,7 @@ GXTevKColorID g_tevKColorIds[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLO
 static const GXTevRegID kTevColorRegs[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };
 
 /* Game-side copy of sysdolphin's HSD_TExpSetReg (texp.c), built in extlib.cpp. */
-void GXChannel_PushChannelColors(TECnst *clist)
-{
+void GXChannel_PushChannelColors(TECnst *clist) {
     int i;
     GXColor reg[8];
     u32 changed;
@@ -270,15 +266,13 @@ void GXChannel_PushChannelColors(TECnst *clist)
         GXPixModeSync();
     }
 }
-
 }
 
 extern "C" void HSD_ClearVtxDesc(void);
 /* ==== GXChannel::Unbind ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */
-int GXChannel::Unbind()
-{
+int GXChannel::Unbind() {
     if (this->bound == 1) {
         HSD_MObj *mobj = this->dobj->mobj;
         mobj->class_info->unset(mobj, this->renderMode);
@@ -306,8 +300,7 @@ int GXChannel::Unbind()
  * constructor by itself (with the loops written out it has 33 and the
  * constructor needed a hand copy). */
 #pragma exceptions off
-static void SetupArrayDesc(HSD_VtxDescList *list)
-{
+static void SetupArrayDesc(HSD_VtxDescList *list) {
     HSD_VtxDescList *desc;
 
     for (desc = list; desc->attr != GX_VA_NULL; desc++) {
@@ -317,8 +310,7 @@ static void SetupArrayDesc(HSD_VtxDescList *list)
     }
 }
 
-static void SetupVtxDesc(HSD_PObj *pobj)
-{
+static void SetupVtxDesc(HSD_PObj *pobj) {
     HSD_VtxDescList *desc;
 
     GXClearVtxDesc();
@@ -336,14 +328,12 @@ static void SetupVtxDesc(HSD_PObj *pobj)
         case GX_VA_TEX7MTXIDX:
             break;
         default:
-            GXSetVtxAttrFmt(GX_VTXFMT0, desc->attr, desc->comp_cnt,
-                            desc->comp_type, desc->frac);
+            GXSetVtxAttrFmt(GX_VTXFMT0, desc->attr, desc->comp_cnt, desc->comp_type, desc->frac);
         }
     }
 }
 
-int GXChannel::Bind()
-{
+int GXChannel::Bind() {
 #pragma exceptions reset
     if (this->bound == 1) {
         return 0;
@@ -380,8 +370,7 @@ int GXChannel::Bind()
 /* GXChannel's destructor: unbinds the channel if it is still bound (the
  * deleting form frees with operator delete = MemoryManager_TimedFree). */
 
-GXChannel::~GXChannel()
-{
+GXChannel::~GXChannel() {
     Unbind();
 }
 
@@ -393,8 +382,7 @@ GXChannel::~GXChannel()
  * compiler). Returns the channel.
  */
 
-GXChannel::GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int renderMode, unsigned char bind)
-{
+GXChannel::GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int renderMode, unsigned char bind) {
     this->jobj = jobj;
     this->dobj = dobj;
     this->renderMode = renderMode;

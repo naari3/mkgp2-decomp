@@ -31,8 +31,7 @@ extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 #include "game/RaceClock.h"
 #include "game/ItemTicks.h"
 
-static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -46,8 +45,7 @@ static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -55,13 +53,13 @@ static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether)) {
         Item_Finish(self);
     }
 }
 
-static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->mode != 5) {
@@ -89,8 +87,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
     Item_EaseScale(self, 3.0f);
 }
 
-void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int landed;
     int hit;
@@ -161,7 +158,8 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             if (hit == 3 && self->subStep == 1) {
                 sub->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                                self->position, self->velocity);
                 Item_FlyFreeFor(self, &sub->timers[1], 5);
                 break;
             }
@@ -218,8 +216,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
-{
+static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub) {
     ItemObject *e;
 
     if (self->mode == 0 && sub->directHit != 0) {
@@ -242,7 +239,8 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
         case 2:
             e = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (e != 0) {
-                *(unsigned char *)&e->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+                *(unsigned char *)&e->common.aliased =
+                    sub->aliased; /* stored as a plain byte: the target reloads after it */
                 e->common.aliasKind = sub->aliasKind;
                 Vec3_Copy(&e->position, &self->position);
                 e->common.owner = sub->owner;
@@ -256,8 +254,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
     Item_Finish(self);
 }
 
-void Item_Tick_NazoNoTamago(ItemObject *self)
-{
+void Item_Tick_NazoNoTamago(ItemObject *self) {
     int i;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
@@ -311,12 +308,8 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         return;
     }
     Item_Move(self);
-    {
-
-        SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    }
+    { SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale); }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);
     }
 }
-

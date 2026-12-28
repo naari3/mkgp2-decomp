@@ -291,8 +291,7 @@ extern "C" {
 /* JumpMtx_Identity, QuakeMtx_Identity and ImpactMtx_Identity below have the
  * same body. One copy at file scope, outside the merged files' namespaces,
  * gave another main.dol (12-27), so each file keeps its own. */
-static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one)
-{
+static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one) {
     int i;
     int j;
 
@@ -311,8 +310,7 @@ static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one)
 
 }
 }
-void nsCarBodyDamage::clTractorBeamDamage::Init()
-{
+void nsCarBodyDamage::clTractorBeamDamage::Init() {
     using namespace unit_ItemState_InitKeyframeBufferAndArm;
 
     pos.x = 0.0f;
@@ -332,8 +330,7 @@ namespace unit_ItemStateSlotC_TryArm {
 extern "C" {
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
-int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose)
-{
+int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, struct Matrix44 *pose) {
     if (owners->active != 0) {
         return 0;
     }
@@ -341,7 +338,6 @@ int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity
     unit_ExplosionTumble_Init::ExplosionTumble_Init(owners->jump.p, position, velocity, pose);
     return 1;
 }
-
 }
 }
 
@@ -368,25 +364,41 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
 namespace unit_ExplosionTumble_Init {
 
 struct C7Quat { float x,y,z,w; ~C7Quat() {} };
-static inline void Normalize(Vec3c* v) {
-    float length=MathInline_sqrtf(v->z*v->z+(v->x*v->x+v->y*v->y));
-    if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
-    else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
+static inline void Normalize(Vec3c *v) {
+    float length = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
+    if (length <= 0.0f) {
+        v->z = 0.0f;
+        v->y = 0.0f;
+        v->x = 0.0f;
+    } else {
+        float inv = 1.0f / length;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
 }
 static inline float LengthSquared(float x, float y, float z) {
     // Preserve the rounded component products before summing X + Y, then Z.
-    float yy=y*y;
-    float xx=x*x;
-    float zz=z*z;
-    return zz+(xx+yy);
+    float yy = y * y;
+    float xx = x * x;
+    float zz = z * z;
+    return zz + (xx + yy);
 }
-static inline void NormalizeCopy(Vec3c* v, const Vec3c* src) {
-    float z=src->z;
-    float y=src->y;
-    *v=*src;
-    float length=MathInline_sqrtf(LengthSquared(src->x,y,z));
-    if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
-    else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
+static inline void NormalizeCopy(Vec3c *v, const Vec3c *src) {
+    float z = src->z;
+    float y = src->y;
+    *v = *src;
+    float length = MathInline_sqrtf(LengthSquared(src->x, y, z));
+    if (length <= 0.0f) {
+        v->z = 0.0f;
+        v->y = 0.0f;
+        v->x = 0.0f;
+    } else {
+        float inv = 1.0f / length;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
 }
 static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     float z = row[2];
@@ -406,39 +418,48 @@ static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
         v->z *= inverse;
     }
 }
-static inline void Scale(Vec3c* a, float scale) {
-    a->x*=scale; a->y*=scale; a->z*=scale;
+static inline void Scale(Vec3c *a, float scale) {
+    a->x *= scale;
+    a->y *= scale;
+    a->z *= scale;
 }
-static inline void Subtract(Vec3c* a, const Vec3c* b) {
-    a->x-=b->x; a->y-=b->y; a->z-=b->z;
+static inline void Subtract(Vec3c *a, const Vec3c *b) {
+    a->x -= b->x;
+    a->y -= b->y;
+    a->z -= b->z;
 }
-static inline float HalfCos() { float half=0.08975979f; return (float)cos(half); }
-static inline void AxisAngle(C7Quat* q, float x, float y, float z) {
-    float half=0.08975979f;
-    float sine=(float)sin(half);
-    q->x=x*sine; q->y=y*sine; q->z=z*sine;
+static inline float HalfCos() {
+    float half = 0.08975979f;
+    return (float)cos(half);
 }
-static inline void QuaternionMatrix(FxMatrix* m, const C7Quat* q) {
+static inline void AxisAngle(C7Quat *q, float x, float y, float z) {
+    float half = 0.08975979f;
+    float sine = (float)sin(half);
+    q->x = x * sine;
+    q->y = y * sine;
+    q->z = z * sine;
+}
+static inline void QuaternionMatrix(FxMatrix *m, const C7Quat *q) {
     // Round the component products before combining matrix entries.
-    float xx=q->x*q->x;
-    float yy=q->y*q->y;
-    float zz=q->z*q->z;
-    float xy=q->x*q->y;
-    float xz=q->x*q->z;
-    float yz=q->y*q->z;
-    float wx=q->w*q->x;
-    float wy=q->w*q->y;
-    float wz=q->w*q->z;
-    float two=2.0f, one=1.0f;
-    m->m[0][0]=one-two*(yy+zz);
-    m->m[1][0]=two*(xy-wz);
-    m->m[2][0]=two*(xz+wy);
-    m->m[0][1]=two*(xy+wz);
-    m->m[1][1]=one-two*(xx+zz);
-    m->m[2][1]=two*(yz-wx);
-    m->m[0][2]=two*(xz-wy);
-    m->m[1][2]=two*(yz+wx);
-    m->m[2][2]=one-two*(xx+yy);
+    float xx = q->x * q->x;
+    float yy = q->y * q->y;
+    float zz = q->z * q->z;
+    float xy = q->x * q->y;
+    float xz = q->x * q->z;
+    float yz = q->y * q->z;
+    float wx = q->w * q->x;
+    float wy = q->w * q->y;
+    float wz = q->w * q->z;
+    float two = 2.0f, one = 1.0f;
+    m->m[0][0] = one - two * (yy + zz);
+    m->m[1][0] = two * (xy - wz);
+    m->m[2][0] = two * (xz + wy);
+    m->m[0][1] = two * (xy + wz);
+    m->m[1][1] = one - two * (xx + zz);
+    m->m[2][1] = two * (yz - wx);
+    m->m[0][2] = two * (xz - wy);
+    m->m[1][2] = two * (yz + wx);
+    m->m[2][2] = one - two * (xx + yy);
 }
 static inline void SetVector(Vec3c *out, float x, float y, float z) {
     out->x = x;
@@ -463,8 +484,12 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     CopyVector(&axis, &v);
     CrossVector(&axis, &up, &axis);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
-    if(length2>0.0f) { Normalize(&axis); self->spin=axis; }
-    else SetVector(&self->spin, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
+    if (length2 > 0.0f) {
+        Normalize(&axis);
+        self->spin = axis;
+    } else {
+        SetVector(&self->spin, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
+    }
     C7Quat q;
     q.w=0.0f; q.z=0.0f; q.y=0.0f; q.x=0.0f;
     AxisAngle(&q,self->spin.x,self->spin.y,self->spin.z);
@@ -478,8 +503,7 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
 namespace unit_ItemEffectJump_Init {
 extern "C" {
 
-static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one)
-{
+static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
     int i;
     int j;
 
@@ -498,8 +522,7 @@ static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one)
 
 }
 }
-void nsCarBodyDamage::clFlyDamage::Init()
-{
+void nsCarBodyDamage::clFlyDamage::Init() {
     using namespace unit_ItemEffectJump_Init;
 
     vel.x = 0.0f;
@@ -563,8 +586,7 @@ extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const struct Matrix4
 namespace unit_ItemEffectQuake_Init {
 extern "C" {
 
-static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one)
-{
+static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
     int i;
     int j;
 
@@ -583,8 +605,7 @@ static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one)
 
 }
 }
-void nsCarBodyDamage::clTornadoDamage::Init()
-{
+void nsCarBodyDamage::clTornadoDamage::Init() {
     using namespace unit_ItemEffectQuake_Init;
 
     base.x = 0.0f;
@@ -626,8 +647,7 @@ extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity
 /* 0x80053E68..0x80053E8C (was ItemEffectDamp_Init.c) */
 namespace unit_ItemEffectDamp_Init {
 }
-void nsCarBodyDamage::clSlipDamage::Init()
-{
+void nsCarBodyDamage::clSlipDamage::Init() {
     using namespace unit_ItemEffectDamp_Init;
     vel.x = 0.0f;
     vel.y = 0.0f;
@@ -642,8 +662,7 @@ namespace unit_ItemEffectImpact_TryArm {
 extern "C" {
 
 /* 0x80053E8C: arm the impact action if none is running. */
-int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, struct Matrix44 *pose, int timer)
-{
+int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, struct Matrix44 *pose, int timer) {
     if (owners->active != 0) {
         return 0;
     }
@@ -651,7 +670,6 @@ int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, struct Matrix
     unit_ItemEffectImpact_TryArmInit::ItemEffectImpact_TryArmInit(owners->impact.p, velocity, pose, timer);
     return 1;
 }
-
 }
 }
 
@@ -661,58 +679,75 @@ namespace unit_ItemEffectImpact_TryArmInit {
 
 // Scalar length arguments preserve the matrix-row evaluation boundary.
 static inline float ArmLengthSquared(float x, float y, float z) {
-    float yy=y*y;
-    float xx=x*x;
-    float zz=z*z;
-    return zz+(xx+yy);
+    float yy = y * y;
+    float xx = x * x;
+    float zz = z * z;
+    return zz + (xx + yy);
 }
-static inline void ArmNormalizeCopy(Vec3c* v, const Vec3c* src) {
-    float squared=ArmLengthSquared(src->x,src->y,src->z);
-    *v=*src;
-    float length=MathInline_sqrtf(squared);
-    if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
-    else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
+static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
+    float squared = ArmLengthSquared(src->x, src->y, src->z);
+    *v = *src;
+    float length = MathInline_sqrtf(squared);
+    if (length <= 0.0f) {
+        v->z = 0.0f;
+        v->y = 0.0f;
+        v->x = 0.0f;
+    } else {
+        float inv = 1.0f / length;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
 }
 
 // Axis normalization uses zero consistently for the degenerate-vector checks.
-static inline void ArmAxisNormalize(Vec3c* v) {
+static inline void ArmAxisNormalize(Vec3c *v) {
     Normalize(v);
 }
 
-static inline void ArmSet(Vec3c* v,float x,float y,float z){v->x=x;v->y=y;v->z=z;}
+static inline void ArmSet(Vec3c *v, float x, float y, float z) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
-static inline void ArmAxisAngle(ImpactArmQuat* q, const Vec3c* axis) {
-    float az,ax,ay;
-    az=axis->z; ay=axis->y; ax=axis->x;
-    float half=0.1256637f;
-    float sine=(float)sin(half);
-    q->x=ax*sine; q->y=ay*sine; q->z=az*sine;
+static inline void ArmAxisAngle(ImpactArmQuat *q, const Vec3c *axis) {
+    float az, ax, ay;
+    az = axis->z;
+    ay = axis->y;
+    ax = axis->x;
+    float half = 0.1256637f;
+    float sine = (float)sin(half);
+    q->x = ax * sine;
+    q->y = ay * sine;
+    q->z = az * sine;
 }
 // The cosine is a local of the same inline as the products, declared after yy and xx, so that it
 // is coloured before them (w f29, xx f30, yy f31).
-static inline void ArmHalfAngleMatrix(FxMatrix* m, ImpactArmQuat* q) {
-    float yy,xx,w,zz,xy,xz,yz,wx,wy,wz;
-    float half=0.1256637f;
-    w=(float)cos(half); q->w=w;
-    xx=q->x*q->x;
-    yy=q->y*q->y;
-    zz=q->z*q->z;
-    xy=q->x*q->y;
-    xz=q->x*q->z;
-    yz=q->y*q->z;
-    wx=w*q->x;
-    wy=w*q->y;
-    wz=w*q->z;
-    m->m[0][0]=1.0f-2.0f*(yy+zz);
-    m->m[1][0]=2.0f*(xy-wz);
-    m->m[2][0]=2.0f*(xz+wy);
-    m->m[0][1]=2.0f*(xy+wz);
-    m->m[1][1]=1.0f-2.0f*(xx+zz);
-    m->m[2][1]=2.0f*(yz-wx);
-    m->m[0][2]=2.0f*(xz-wy);
-    m->m[1][2]=2.0f*(yz+wx);
-    m->m[2][2]=1.0f-2.0f*(xx+yy);
+static inline void ArmHalfAngleMatrix(FxMatrix *m, ImpactArmQuat *q) {
+    float yy, xx, w, zz, xy, xz, yz, wx, wy, wz;
+    float half = 0.1256637f;
+    w = (float)cos(half);
+    q->w = w;
+    xx = q->x * q->x;
+    yy = q->y * q->y;
+    zz = q->z * q->z;
+    xy = q->x * q->y;
+    xz = q->x * q->z;
+    yz = q->y * q->z;
+    wx = w * q->x;
+    wy = w * q->y;
+    wz = w * q->z;
+    m->m[0][0] = 1.0f - 2.0f * (yy + zz);
+    m->m[1][0] = 2.0f * (xy - wz);
+    m->m[2][0] = 2.0f * (xz + wy);
+    m->m[0][1] = 2.0f * (xy + wz);
+    m->m[1][1] = 1.0f - 2.0f * (xx + zz);
+    m->m[2][1] = 2.0f * (yz - wx);
+    m->m[0][2] = 2.0f * (xz - wy);
+    m->m[1][2] = 2.0f * (yz + wx);
+    m->m[2][2] = 1.0f - 2.0f * (xx + yy);
 }
 extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer) {
     self->Init();
@@ -738,8 +773,12 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     CopyVector(&axis,&up);
     CrossVector(&axis,&v,&axis);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
-    if(length2>0.0f) { ArmAxisNormalize(&axis); self->axis=axis; }
-    else ArmSet(&self->axis,self->start.m[0][0],self->start.m[0][1],self->start.m[0][2]);
+    if (length2 > 0.0f) {
+        ArmAxisNormalize(&axis);
+        self->axis = axis;
+    } else {
+        ArmSet(&self->axis, self->start.m[0][0], self->start.m[0][1], self->start.m[0][2]);
+    }
     ImpactArmQuat q;
     q.w=0.0f; q.z=0.0f; q.y=0.0f; q.x=0.0f;
     ArmAxisAngle(&q,&self->axis);
@@ -757,8 +796,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
 namespace unit_ItemEffectImpact_Init {
 extern "C" {
 
-static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one)
-{
+static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
     int i;
     int j;
 
@@ -777,8 +815,7 @@ static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one)
 
 }
 }
-void nsCarBodyDamage::clDamage::Init()
-{
+void nsCarBodyDamage::clDamage::Init() {
     using namespace unit_ItemEffectImpact_Init;
 
     vel.x = 0.0f;
@@ -814,13 +851,10 @@ nsCarBodyDamage::clSlipDamage::~clSlipDamage() {}
 nsCarBodyDamage::clTractorBeamDamage::~clTractorBeamDamage() {}
 
 /* 0x800549A4 */
-C7ItemOwners::C7ItemOwners(clCarObject *car)
-    : kart(car),
-      impact(new nsCarBodyDamage::clDamage(this)),
-      quake(new nsCarBodyDamage::clTornadoDamage(this)),
-      jump(new nsCarBodyDamage::clFlyDamage(this)),
-      damp(new nsCarBodyDamage::clSlipDamage(this)),
-      spin(new nsCarBodyDamage::clTractorBeamDamage(this)) {
+C7ItemOwners::C7ItemOwners(clCarObject *car) :
+    kart(car), impact(new nsCarBodyDamage::clDamage(this)), quake(new nsCarBodyDamage::clTornadoDamage(this)),
+    jump(new nsCarBodyDamage::clFlyDamage(this)), damp(new nsCarBodyDamage::clSlipDamage(this)),
+    spin(new nsCarBodyDamage::clTractorBeamDamage(this)) {
     active = 0;
 }
 

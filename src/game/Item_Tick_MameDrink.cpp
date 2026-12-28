@@ -19,8 +19,7 @@ float g_mameDrinkFxHeight = 2.0f;
 float g_mameDrinkFxScale = 2.0f;
 float g_mameDrinkHandHeight;
 
-void Item_Tick_MameDrink(ItemObject *self)
-{
+void Item_Tick_MameDrink(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     float m[4][4];
     Vec pos;
@@ -35,18 +34,17 @@ void Item_Tick_MameDrink(ItemObject *self)
     case ITEM_STATE_ACTIVE:
         break;
     }
-    Item_BuildLocalTransformFromHandJoint(g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale, self, 1);
+    Item_BuildLocalTransformFromHandJoint(g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale,
+                                          self, 1);
     Item_HideDuringCoinJump(self, w->driver);
     if (w->fx) {
         Vec3_Set(&pos, 0.0f, g_mameDrinkFxHeight, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3(&pos, m, pos);
         if (self->sprite.animated) {
-            Effect_BindRes25_FollowItem(w->fx, pos,
-                self->scale * g_mameDrinkFxScale, self->sprite.alpha);
+            Effect_BindRes25_FollowItem(w->fx, pos, self->scale * g_mameDrinkFxScale, self->sprite.alpha);
         } else {
-            Effect_BindRes25_FollowItem(w->fx, pos,
-                self->scale * g_mameDrinkFxScale, 0.0f);
+            Effect_BindRes25_FollowItem(w->fx, pos, self->scale * g_mameDrinkFxScale, 0.0f);
         }
     }
     if (w->launch) {

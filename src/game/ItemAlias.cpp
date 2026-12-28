@@ -26,8 +26,7 @@ struct ItemObject;
 /* The functions, written last first: with -inline deferred the compiler emits
  * them in reverse order, and inlines the ones defined further down. */
 
-void ItemTable_PopulateAliasedSlots(void)
-{
+void ItemTable_PopulateAliasedSlots(void) {
     int id;
 
     for (id = 0x9F; id < 0x115; id++) {
@@ -52,26 +51,19 @@ void ItemTable_PopulateAliasedSlots(void)
     g_itemClassTable[0x115].category = -1;
 }
 
-ItemClassRow *GetItemDataEntry(int id)
-{
+ItemClassRow *GetItemDataEntry(int id) {
     return &g_itemClassTable[id];
 }
 
-
-unsigned char ItemClass_IsSelectable(int id)
-{
+unsigned char ItemClass_IsSelectable(int id) {
     return g_itemClassTable[id].selectable;
 }
 
-
-signed char ItemClass_GetCategory(int id)
-{
+signed char ItemClass_GetCategory(int id) {
     return g_itemClassTable[id].category;
 }
 
-
-int ItemAliasTable_LookupSlotIndex(int id)
-{
+int ItemAliasTable_LookupSlotIndex(int id) {
     int i;
 
     for (i = 0; i < 155; i++) {
@@ -81,7 +73,6 @@ int ItemAliasTable_LookupSlotIndex(int id)
     }
     return 0;
 }
-
 
 static inline int ItemAlias_SourceAtIndex(int i) {
     if (i >= 0x9b) {
@@ -93,7 +84,6 @@ static inline int ItemAlias_SourceAtIndex(int i) {
 int ItemAlias_HitRemapLookup(int srcId) {
     return ItemAlias_SourceAtIndex(ItemAliasTable_LookupSlotIndex(srcId));
 }
-
 
 int ItemAlias_DestToSource(int destId, signed char *foundOut) {
     int i;
@@ -111,7 +101,6 @@ int ItemAlias_DestToSource(int destId, signed char *foundOut) {
     return destId;
 }
 
-
 int ItemAlias_SourceToDest(int srcId) {
     int i;
     for (i = 0; i < 0x9b; i++) {
@@ -122,6 +111,4 @@ int ItemAlias_SourceToDest(int srcId) {
     return 0;
 }
 
-
-void ItemObject_NullTick(struct ItemObject *self) {
-}
+void ItemObject_NullTick(struct ItemObject *self) {}

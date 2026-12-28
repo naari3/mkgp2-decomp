@@ -28,8 +28,7 @@ unsigned short g_jvsOperatorBits[16];
 volatile unsigned short g_jvsPlayerButtons[16];
 }
 
-void JvsInput_ClearBuffers()
-{
+void JvsInput_ClearBuffers() {
     memset((void *)g_jvsPlayerButtons, 0, sizeof(g_jvsPlayerButtons));
     memset(g_jvsOperatorBits, 0, sizeof(g_jvsOperatorBits));
 }
@@ -37,22 +36,19 @@ void JvsInput_ClearBuffers()
 enum { CURRENT, PREVIOUS, PRESSED, RELEASED };
 enum { PLAYER_STRIDE = 4, ANALOG_BASE = 4, COUNTER_BASE = 12 };
 
-static inline int PressedButtons(volatile unsigned short *p)
-{
+static inline int PressedButtons(volatile unsigned short *p) {
     unsigned short current = p[CURRENT];
     unsigned short previous = p[PREVIOUS];
     return current & ~previous;
 }
 
-static inline int ReleasedButtons(volatile unsigned short *p)
-{
+static inline int ReleasedButtons(volatile unsigned short *p) {
     int previous = p[PREVIOUS];
     int current = p[CURRENT];
     return previous & ~current;
 }
 
-int JvsInput_Poll()
-{
+int JvsInput_Poll() {
     unsigned short *operatorEdges;
     unsigned short operatorBits;
     unsigned int invertedOperatorBits;
@@ -79,11 +75,17 @@ int JvsInput_Poll()
     for (;;) {
         int i;
         AmJvs_GetSwitchInfo(node, &playerCount, &buttonWidth);
-        if (playerCount > 4) playerCount = 4;
+        if (playerCount > 4) {
+            playerCount = 4;
+        }
         AmJvs_GetAnalogInfo(node, &analogCount, 0);
-        if (analogCount > 8) analogCount = 8;
+        if (analogCount > 8) {
+            analogCount = 8;
+        }
         AmJvs_GetCoinSlotCount(node, &counterCount);
-        if (counterCount > 4) counterCount = 4;
+        if (counterCount > 4) {
+            counterCount = 4;
+        }
         operatorBits |= AmJvs_GetSwitchByte(node, 0xFF, 0);
         for (i = 0; i < playerCount; ++i) {
             if (playerIndex < 4) {
@@ -102,7 +104,9 @@ int JvsInput_Poll()
                 g_jvsOperatorBits[COUNTER_BASE + counterIndex++] = AmJvs_GetCoin(node, (unsigned char)i);
             }
         }
-        if (node <= AmJvs_GetNodeCount() - 2) break;
+        if (node <= AmJvs_GetNodeCount() - 2) {
+            break;
+        }
         --node;
     }
     {

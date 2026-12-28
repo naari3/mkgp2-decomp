@@ -26,7 +26,6 @@
 std::map<int, int> g_stlMap;
 
 /* Assumed, not in the target (dropped by the linker): see above. */
-void STLContainer_Insert(int key, int value)
-{
+void STLContainer_Insert(int key, int value) {
     g_stlMap.insert(std::make_pair(key, value));
 }

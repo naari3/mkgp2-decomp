@@ -21,26 +21,36 @@ float g_tachometer_displaySpeed;
 float g_tachometer_slideX;
 unsigned int g_tachSprites[6];
 
-
 int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
-    if (!g_tachometer_isInitialized) return 0;
+    if (!g_tachometer_isInitialized) {
+        return 0;
+    }
     g_tachometer_maxSpeedRef = value;
     return 1;
 }
 
 int Tachometer_SetSlideX(float value) { /* 0x800AB19C size:0x20 */
-    if (!g_tachometer_isInitialized) return 0;
+    if (!g_tachometer_isInitialized) {
+        return 0;
+    }
     g_tachometer_slideX = value;
     return 1;
 }
 
 int Tachometer_SetCoinCount(int count) { /* 0x800AB1BC size:0x64 */
-    if (!g_tachometer_isInitialized) return 0;
+    if (!g_tachometer_isInitialized) {
+        return 0;
+    }
     g_tachometer_coinCount = count;
-    if (count <= 0) g_tachometer_coinTier = 0;
-    else if (count < 5) g_tachometer_coinTier = 1;
-    else if (count < 10) g_tachometer_coinTier = 2;
-    else g_tachometer_coinTier = 3;
+    if (count <= 0) {
+        g_tachometer_coinTier = 0;
+    } else if (count < 5) {
+        g_tachometer_coinTier = 1;
+    } else if (count < 10) {
+        g_tachometer_coinTier = 2;
+    } else {
+        g_tachometer_coinTier = 3;
+    }
     return 1;
 }
 

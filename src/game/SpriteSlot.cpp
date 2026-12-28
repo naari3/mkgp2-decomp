@@ -13,8 +13,7 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectPool.h"
 
-void SpriteSlot_SetScale(SpriteSlot *slot, float scale)
-{
+void SpriteSlot_SetScale(SpriteSlot *slot, float scale) {
     if (slot->object == 0) {
         return;
     }
@@ -26,8 +25,7 @@ void SpriteSlot_SetScale(SpriteSlot *slot, float scale)
  * the resulting frame to the model. The same body is inlined into
  * SpriteSlot_TickAnim (further down). */
 
-void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float frame)
-{
+void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, int anim, float frame) {
     SpriteSlot_SetAnimFrame(slot, anim, frame);
 }
 
@@ -149,15 +147,16 @@ extern "C" void KartDriver_BuildJoint12EulerTransform(SpriteSlot *slot, struct K
 
 /* Reseed through the same animation setter used by SpriteSlot_TickAnim. */
 
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(SpriteSlot *slot, signed char enabled)
-{
-    if (enabled) slot->object->BindMatrixSource(slot->matrix, 0);
-    else slot->object->ClearAnimBinding();
+void SpriteSlot_SetMatrixSourceEnabled_WithReseed(SpriteSlot *slot, signed char enabled) {
+    if (enabled) {
+        slot->object->BindMatrixSource(slot->matrix, 0);
+    } else {
+        slot->object->ClearAnimBinding();
+    }
     SpriteSlot_SetAnimFrame(slot, slot->anim, slot->frame);
 }
 
-void SpriteSlot_SetTranslateDxDy(SpriteSlot *slot, float dx, float dy)
-{
+void SpriteSlot_SetTranslateDxDy(SpriteSlot *slot, float dx, float dy) {
     if (slot == 0) {
         return;
     }
@@ -167,9 +166,7 @@ void SpriteSlot_SetTranslateDxDy(SpriteSlot *slot, float dx, float dy)
 
 /* Scale a named joint of the slot's object. */
 
-
-void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x, float y, float z)
-{
+void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x, float y, float z) {
     HSD_JObj *jobj;
 
     if (self != 0) {
@@ -182,9 +179,7 @@ void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x,
 
 /* Show or hide a named joint of the slot's object. */
 
-
-void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int flag, signed char hide)
-{
+void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int flag, signed char hide) {
     HSD_JObj *jobj;
 
     if (self != 0) {
@@ -201,34 +196,29 @@ void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int
 
 /* Sprite-slot vector setters pass their vectors by value. */
 
-
-static inline void position_xyz__SpriteSlot_SetTransform(struct clNormal3D *joint, float x, float y, float z)
-{
+static inline void position_xyz__SpriteSlot_SetTransform(struct clNormal3D *joint, float x, float y,
+                                                         float z) {
     if (joint) {
         joint->SetJObjPositionXYZ(x, y, z);
     }
 }
 
-static inline void set_position__SpriteSlot_SetTransform(SpriteSlot *slot, Vec v)
-{
+static inline void set_position__SpriteSlot_SetTransform(SpriteSlot *slot, Vec v) {
     position_xyz__SpriteSlot_SetTransform(slot->object, v.x, v.y, v.z);
 }
 
-static inline void rotation_xyz__SpriteSlot_SetTransform(struct clNormal3D *joint, float x, float y, float z)
-{
+static inline void rotation_xyz__SpriteSlot_SetTransform(struct clNormal3D *joint, float x, float y,
+                                                         float z) {
     if (joint) {
         joint->SetRotationQuat(x, y, z);
     }
 }
 
-static inline void set_rotation__SpriteSlot_SetTransform(SpriteSlot *slot, Vec v)
-{
+static inline void set_rotation__SpriteSlot_SetTransform(SpriteSlot *slot, Vec v) {
     rotation_xyz__SpriteSlot_SetTransform(slot->object, v.x, v.y, v.z);
 }
 
-void SpriteSlot_SetTransform(SpriteSlot *slot, Vec position,
-                             Vec rotation, float scale)
-{
+void SpriteSlot_SetTransform(SpriteSlot *slot, Vec position, Vec rotation, float scale) {
     set_position__SpriteSlot_SetTransform(slot, position);
     set_rotation__SpriteSlot_SetTransform(slot, rotation);
     if (slot->object) {
@@ -236,9 +226,7 @@ void SpriteSlot_SetTransform(SpriteSlot *slot, Vec position,
     }
 }
 
-
-void SpriteSlot_SetScaleUniform(SpriteSlot *slot, float scale)
-{
+void SpriteSlot_SetScaleUniform(SpriteSlot *slot, float scale) {
     if (slot->object != 0) {
         slot->object->SetJObjScaleXYZ(scale, scale, scale);
     }
@@ -251,9 +239,7 @@ extern "C" void SpriteSlot_SetScaleXYZ(SpriteSlot *slot, float x, float y, float
     }
 }
 
-
-static inline void ApplyRotationQuat(struct clNormal3D *object, float x, float y, float z)
-{
+static inline void ApplyRotationQuat(struct clNormal3D *object, float x, float y, float z) {
     if (object != 0) {
         object->SetRotationQuat(x, y, z);
     }
@@ -264,29 +250,23 @@ extern "C" void SpriteSlot_SetRotationQuatFromVec(SpriteSlot *self, Vec v)
     ApplyRotationQuat(self->object, v.x, v.y, v.z);
 }
 
-void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z)
-{
+void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z) {
     ApplyRotationQuat(slot->object, x, y, z);
 }
 
-
-static inline void ApplyPosition(struct clNormal3D *object, float x, float y, float z)
-{
+static inline void ApplyPosition(struct clNormal3D *object, float x, float y, float z) {
     if (object != 0) {
         object->SetJObjPositionXYZ(x, y, z);
     }
 }
 
-void SpriteSlot_SetPositionFromVec(SpriteSlot *self, Vec v)
-{
+void SpriteSlot_SetPositionFromVec(SpriteSlot *self, Vec v) {
     ApplyPosition(self->object, v.x, v.y, v.z);
 }
 
 /* Destroy a sprite slot's object. */
 
-
-void SpriteSlot_Destroy(SpriteSlot *self)
-{
+void SpriteSlot_Destroy(SpriteSlot *self) {
     if (self->object != 0) {
         delete self->object;
         self->object = 0;
@@ -299,9 +279,7 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 extern void SpriteSlot_Render(void *object);
 #include "game/clDrawManager.h"
 
-
-void SpriteSlot_RegisterDraw(SpriteSlot *self)
-{
+void SpriteSlot_RegisterDraw(SpriteSlot *self) {
     Vec pos;
     struct clNormal3D *object;
 
@@ -324,16 +302,13 @@ void SpriteSlot_RegisterDraw(SpriteSlot *self)
 
 struct clNormal3D;
 
-void SpriteSlot_Render(void *object)
-{
+void SpriteSlot_Render(void *object) {
     ((struct clNormal3D *)object)->RenderJObjTree(7);
 }
 
 /* Advance a sprite slot through its model animation and apply the frame. */
 
-
-static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot)
-{
+static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot) {
     SpriteAnimEntry *e;
     float len;
 
@@ -366,14 +341,12 @@ static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot)
         break;
     }
     if (slot->animated) {
-        slot->object->StartAnim(e->start + slot->frame, 0.0f,
-                               e->start + slot->frame);
+        slot->object->StartAnim(e->start + slot->frame, 0.0f, e->start + slot->frame);
         slot->object->Exec();
     }
 }
 
-void SpriteSlot_TickAnim(SpriteSlot *slot)
-{
+void SpriteSlot_TickAnim(SpriteSlot *slot) {
     if (slot->object == 0) {
         return;
     }
@@ -389,8 +362,7 @@ void SpriteSlot_TickAnim(SpriteSlot *slot)
 
 extern "C" {
 
-static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot)
-{
+static inline float SpriteSlot_GetRowFrame(SpriteSlot *slot) {
     const SpriteAnimEntry *anim = &g_itemDescriptorTable[slot->cls].anims[slot->anim];
     return anim->start + slot->frame;
 }
@@ -402,14 +374,14 @@ static inline void SpriteSlot_SelectRow(SpriteSlot *self, int row, float offset)
     float frame;
     self->anim = row;
     frame = offset + g_itemDescriptorTable[self->cls].anims[self->anim].start;
-    if (g_itemDescriptorTable[self->cls].anims[self->anim].end < frame)
+    if (g_itemDescriptorTable[self->cls].anims[self->anim].end < frame) {
         frame = g_itemDescriptorTable[self->cls].anims[self->anim].end;
+    }
     self->state = SPRITE_ANIM_PLAYING;
     self->frame = frame - g_itemDescriptorTable[self->cls].anims[self->anim].start;
 }
 
-void SpriteSlot_InitLoop(SpriteSlot *self, unsigned char modelIndex)
-{
+void SpriteSlot_InitLoop(SpriteSlot *self, unsigned char modelIndex) {
     self->flags = 0;
     self->mode = 0;
     self->cls = modelIndex;
@@ -423,8 +395,7 @@ void SpriteSlot_InitLoop(SpriteSlot *self, unsigned char modelIndex)
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
         float scaleFrame = SpriteSlot_GetRowFrame(self);
-        self->object->SetAnimLoop(scaleFrame, 0,
-            1.0f, 0.0f, 0.0f);
+        self->object->SetAnimLoop(scaleFrame, 0, 1.0f, 0.0f, 0.0f);
         self->object->SetAnimSpeed(0.0f);
     }
 }
@@ -435,8 +406,7 @@ void SpriteSlot_InitLoop(SpriteSlot *self, unsigned char modelIndex)
 
 extern "C" {
 
-void SpriteSlot_InitNonLoop(SpriteSlot *self, unsigned char modelIndex)
-{
+void SpriteSlot_InitNonLoop(SpriteSlot *self, unsigned char modelIndex) {
     self->flags = 0;
     self->mode = 1;
     self->cls = modelIndex;
@@ -449,8 +419,7 @@ void SpriteSlot_InitNonLoop(SpriteSlot *self, unsigned char modelIndex)
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
         float scaleFrame = SpriteSlot_GetRowFrame(self);
-        self->object->SetAnimLoop(scaleFrame, 0,
-            1.0f, 0.0f, 0.0f);
+        self->object->SetAnimLoop(scaleFrame, 0, 1.0f, 0.0f, 0.0f);
         self->object->SetAnimSpeed(0.0f);
     }
 }

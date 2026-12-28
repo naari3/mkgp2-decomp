@@ -28,8 +28,7 @@
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
 
-static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub)
-{
+static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -46,8 +45,7 @@ static void Harisenbon_OrbitBack(ItemObject *self, HarisenbonWork *sub)
     }
 }
 
-static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub)
-{
+static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -58,13 +56,13 @@ static void Harisenbon_TetherToKart(ItemObject *self, HarisenbonWork *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) !=
+        0) {
         Item_Finish(self);
     }
 }
 
-void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w)
-{
+void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w) {
     Vec kartPos;
 
     Mtx44_GetTranslation_RowMajor(&kartPos, w->target->GetKartRootMtx());
@@ -143,8 +141,7 @@ void ItemObject_Harisenbon_BoundToVictimTick(ItemObject *self, HarisenbonWork *w
 #include "game/DrawEffectCallbacks.h"
 #include "game/ItemTicks.h"
 
-void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub)
-{
+void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *sub) {
     Vec normal;
     int landed;
     int res;
@@ -203,7 +200,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             Item_HomingScanAndSteer(self, &self->rotation.y, 0);
             if (sub->phase == 1) {
-                Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f, (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
+                Item_AccelClampVelocity(self, (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f,
+                                        (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f);
                 RaceVoice_OnItemMove(&self->position);
             }
             if (sub->timers[0] == 0) {
@@ -247,7 +245,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
         res = ItemCollision_Check(self);
         switch (res) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (res == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -258,7 +257,8 @@ void ItemObject_Harisenbon_Tick_HeldAndHoming(ItemObject *self, HarisenbonWork *
             }
             if ((sub->phase == 0 || sub->phase == 1) && res == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                                self->position, self->velocity);
                 Item_FlyFreeFor(self, &sub->timers[1], 5);
                 break;
             }
@@ -371,8 +371,7 @@ HarisenbonScaleKey g_harisenbonScaleKeys[2] = {
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
 
-static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
-{
+static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub) {
     float groundY;
 
     switch (self->step) {
@@ -413,8 +412,7 @@ static inline void Harisenbon_FallAndFade(ItemObject *self, HarisenbonWork *sub)
     }
 }
 
-void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
-{
+void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self) {
     float m[4][4];
     float s44[4][4];
     HarisenbonWork *sub = (HarisenbonWork *)(self->work);
@@ -498,7 +496,9 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
                     } else {
                         for (j = 0; j < 3; j++) {
                             if (k->t[j] <= self->sprite.frame && self->sprite.frame <= k->t[j + 1]) {
-                                s = (self->sprite.frame - k->t[j]) * ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) + k->v[j];
+                                s = (self->sprite.frame - k->t[j]) *
+                                        ((k->v[j + 1] - k->v[j]) / (k->t[j + 1] - k->t[j])) +
+                                    k->v[j];
                             }
                         }
                     }
@@ -521,4 +521,3 @@ void ItemObject_Tick_Kind2d_Harisenbon(ItemObject *self)
     }
     ItemObject_TickTimers(sub->timers);
 }
-

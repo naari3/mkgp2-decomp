@@ -14,7 +14,9 @@ extern "C" {
 
 extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";
 
-inline void *operator new(size_t n, const char *file, int line) { return MemoryManager_AllocTagged(n, file, line); }
+inline void *operator new(size_t n, const char *file, int line) {
+    return MemoryManager_AllocTagged(n, file, line);
+}
 
 namespace nsEffectSpeed {
 class clAction;
@@ -49,12 +51,12 @@ struct SpeedInitOwner {
 namespace nsEffectSpeed {
 class clAction {
 public:
-    clAction() {}
-    virtual bool Process() = 0;
-    virtual void Reset() = 0;
-    virtual ~clAction() {}
-    SpeedInitOwner *owner;
-    float value;
+  clAction() {}
+  virtual bool Process() = 0;
+  virtual void Reset() = 0;
+  virtual ~clAction() {}
+  SpeedInitOwner *owner;
+  float value;
 };
 class clActionSpeedScale : public clAction {
 public:
@@ -103,11 +105,12 @@ static inline unsigned char Ramp(SpeedInitOwner *o) {
     return o->running;
 }
 
-
 /* Start counting to `frames` again, unless the count is still running. */
 static inline void RestartTimer(SpeedInitOwner *o, int frames) {
     if (o->step > 0) {
-        if (o->endFrame < o->startFrame) return;
+        if (o->endFrame < o->startFrame) {
+            return;
+        }
     } else if (o->endFrame > o->startFrame) {
         return;
     }
@@ -128,8 +131,6 @@ static inline bool Start(SpeedInitOwner *o, int mode, const std::auto_ptr<T> &ac
     o->active = action.get();
     return true;
 }
-
-
 
 /* 0x80065558 */
 extern "C" bool EffectSpeed_ApplySpeedScale(SpeedInitOwner *o, float sec, float value) {
@@ -176,15 +177,16 @@ extern "C" void EffectSpeed_Stop(SpeedInitOwner *o) {
     ItemEffectBus_ClearMask(render->itemBus, 0ULL);
 }
 
-
-SpeedInitOwner::SpeedInitOwner(clCarObject *p)
- : kart(p), startFrame(0), endFrame(0), step(0), running(0), mode(0), active(0),
-   scale(new(g_efSpeedSourceFile,0x95) nsEffectSpeed::clActionSpeedScale(this)),
-   mue(new(g_efSpeedSourceFile,0x96) nsEffectSpeed::clActionMueScale(this)) {
-    if (active) active->Reset();
-    active=0;
-    mode=SPEEDFX_NONE;
-    KartDriver *render=kart->GetDriver();
+SpeedInitOwner::SpeedInitOwner(clCarObject *p) :
+    kart(p), startFrame(0), endFrame(0), step(0), running(0), mode(0), active(0),
+    scale(new(g_efSpeedSourceFile, 0x95) nsEffectSpeed::clActionSpeedScale(this)),
+    mue(new(g_efSpeedSourceFile, 0x96) nsEffectSpeed::clActionMueScale(this)) {
+    if (active) {
+        active->Reset();
+    }
+    active = 0;
+    mode = SPEEDFX_NONE;
+    KartDriver *render = kart->GetDriver();
     ItemEffectBus_ClearMask(render->itemBus, 0ULL);
 }
 

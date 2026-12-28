@@ -540,7 +540,6 @@ const int g_charaIconIds[CHARA_COUNT] = {
 
 const char *g_langTextFallback = g_emptyString;
 
-
 stCSItemData *Item_GetDisplayXform(int item) {
     if (item > 0 && item < 0x115) {
         return (stCSItemData *)&CSData_ItemData[item];
@@ -601,8 +600,7 @@ int Chara_GetIconId(int id) {
 #include "game/BootDispatcher.h"
 #include "game/SpriteGroupCreate.h"
 
-const char *Course_GetChallengeText(int course, int kind, int lang)
-{
+const char *Course_GetChallengeText(int course, int kind, int lang) {
     int idx;
     const ChallengeTextRow *row;
 
@@ -631,7 +629,6 @@ const char *Course_GetChallengeText(int course, int kind, int lang)
     row = g_challengeTextRowsNoCard;
     return row[idx].lines[kind];
 }
-
 
 const char *Course_GetName(int id, int kind, int lang) {
     if (id < 1 || id > 8) {

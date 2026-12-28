@@ -26,8 +26,7 @@
 
 #include "game/ItemObjectManager.h"
 
-static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -47,8 +46,7 @@ static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -64,8 +62,7 @@ static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         self->rotation.z = 0.785398f;
@@ -86,8 +83,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
     Vec v;
     float t;
@@ -138,8 +134,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 #include "game/SoundMgr_SE.h"
 #include "game/ItemHitInline.h"
 
-void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     ItemObject *o;
 
@@ -190,7 +185,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     case ITEMCOLL_DEFLECTED:
         RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),self->position, self->velocity);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                        self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         SoundMgr_PlaySE_Positional(0xcb, self->position, 0);
         ItemTracker_SetTrackPhase(self, 0);
@@ -255,8 +251,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 #include "game/DrawEffectPool.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_OjamaFrame(ItemObject *self)
-{
+void Item_Tick_OjamaFrame(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
     Vec *cam;
@@ -356,4 +351,3 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     }
     ItemObject_TickTimers(sub->timers);
 }
-

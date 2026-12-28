@@ -323,8 +323,7 @@ const int g_itemResKeys[0x1EB] = {
     158,0,0
 };
 
-static inline int ItemRes_FindKey(int key)
-{
+static inline int ItemRes_FindKey(int key) {
     int i;
 
     for (i = 0; i < 0xF5; i++) {
@@ -340,9 +339,8 @@ extern "C" const char *ItemRes_LookupDatPathByKey(int key)
     return g_itemResPaths[ItemRes_FindKey(key)].path;
 }
 
-void calc_title_params(void *unused, unsigned short *code, unsigned char *sub,
-                       unsigned char title, unsigned char lo, int idx)
-{
+void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, unsigned char title,
+                       unsigned char lo, int idx) {
     unsigned char hi;
 
     if (title == 0x42) {
@@ -356,8 +354,7 @@ void calc_title_params(void *unused, unsigned short *code, unsigned char *sub,
 }
 
 void TitleDecode(void *unused, unsigned char *title, unsigned char *sub, unsigned char *idx,
-                 unsigned int code, int lo)
-{
+                 unsigned int code, int lo) {
     unsigned int hi = (code >> 6) & 0xF;
     unsigned char c = code & 0x3F;
     unsigned char l = lo & 0xF;

@@ -46,11 +46,14 @@ extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);
 
 /* The part breaks into six pieces: which piece model each one uses, by part
  * kind, and the pieces' scales. */
-static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w)
-{
+static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w) {
     unsigned char idx[3][6] = { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } };
-    BurstPos pos = { { { 1.5f, 1.5f, 1.5f }, { 0.3f, 0.2f, 0.3f }, { 0.5f, 0.0f, 1.0f },
-                       { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f }, { 0.4f, 0.4f, 0.8f } } };
+    BurstPos pos = { { { 1.5f, 1.5f, 1.5f },
+                       { 0.3f, 0.2f, 0.3f },
+                       { 0.5f, 0.0f, 1.0f },
+                       { 1.0f, 1.0f, 1.0f },
+                       { 1.0f, 1.0f, 0.0f },
+                       { 0.4f, 0.4f, 0.8f } } };
     DrawEffect *e;
     int i;
     unsigned char k;
@@ -89,19 +92,16 @@ static inline void Item_KartPart_SpawnPieces(ItemObject *self, ThrownItemWork *w
     Item_SetState(self, ITEM_STATE_DONE);
 }
 
-static inline void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w)
-{
+static inline void Item_KartPart_Burst(ItemObject *self, ThrownItemWork *w) {
     self->sprite.animated = 0;
     Item_KartPart_SpawnPieces(self, w);
 }
 
-static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_KartPart_Explode(ItemObject *self, ThrownItemWork *w) {
     Item_KartPart_Burst(self, w);
 }
 
-static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
@@ -115,8 +115,7 @@ static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -131,8 +130,7 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w) {
     Vec p;
 
     switch (self->step) {
@@ -167,8 +165,7 @@ static void Item_KartPart_Rebound(ItemObject *self, ThrownItemWork *w)
     Item_EaseScale(self, 2.0f);
 }
 
-static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w) {
     float gy;
 
     switch (self->step) {
@@ -204,8 +201,7 @@ static void Item_KartPart_GroundFade(ItemObject *self, ThrownItemWork *w)
     Item_EaseScale(self, 2.0f);
 }
 
-void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
-{
+void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     int hit;
 
     switch (self->step) {
@@ -275,7 +271,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -291,8 +287,8 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             w->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -337,8 +333,7 @@ KartPartScaleKeys g_kartPartScaleKeys[3] = {
     { { 0.0f, 10.0f, 19.0f, 27.0f, 35.0f, 41.0f, 70.0f, 85.0f, 96.0f, 103.0f, 110.0f, 140.0f }, { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.5498f, 1.1018f, 0.8584f, 1.0002f, 1.0f } }
 };
 
-void Item_Tick_KartPart(ItemObject *self)
-{
+void Item_Tick_KartPart(ItemObject *self) {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float m[4][4];
     float mA[4][4];
@@ -437,7 +432,9 @@ void Item_Tick_KartPart(ItemObject *self)
             out = &(&scale.x)[j];
             for (k = 0; k < 11; k++) {
                 if (key->t[k] <= w->frame && w->frame <= key->t[k + 1]) {
-                    *out = (w->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) + key->v[k];
+                    *out =
+                        (w->frame - key->t[k]) * ((key->v[k + 1] - key->v[k]) / (key->t[k + 1] - key->t[k])) +
+                        key->v[k];
                     *out *= 0.7f;
                 }
             }
@@ -479,4 +476,3 @@ void Item_Tick_KartPart(ItemObject *self)
     Effect_Cluster16_FollowItem(w->fx2, jp, self->scale, self->sprite.alpha);
     ItemObject_TickTimers(w->timers);
 }
-

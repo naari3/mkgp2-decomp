@@ -91,8 +91,6 @@ CamView *OrthoCam_GetView(void) {
 
 #include "game/HsdRefInline.h"
 
-
-
 inline void CamView::Free() {
     if (this) {
         if (this->cobj) {

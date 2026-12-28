@@ -19,7 +19,6 @@ static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 #include "game/WrapInRange.h"
 #include "game/Debug.h"
 
-
 void InputCmd::ClearSamples() {
     int i;
     for (i = this->capacity; i-- > 0;) {
@@ -32,15 +31,16 @@ void InputCmd::ClearSamples() {
     }
 }
 
-static int ScanDoubleAccel(InputCmd *self)
-{
+static int ScanDoubleAccel(InputCmd *self) {
     int phase = 0;
     int budget = 15;
     int index = self->writeIndex;
     while (index != self->readIndex) {
         switch (phase) {
         case 3:
-            if (self->samples[index].y < 0.3f) return 1;
+            if (self->samples[index].y < 0.3f) {
+                return 1;
+            }
             break;
         case 2:
             if (self->samples[index].y > 0.8f) {
@@ -60,23 +60,27 @@ static int ScanDoubleAccel(InputCmd *self)
                 ++phase;
             }
             break;
-        default: return 1;
+        default:
+            return 1;
         }
-        if (budget-- < 0) return 0;
+        if (budget-- < 0) {
+            return 0;
+        }
         index = WrapInRange(index - 1, 0, self->capacity - 1);
     }
     return 0;
 }
 
-static int ScanAccelAddBrake(InputCmd *self)
-{
+static int ScanAccelAddBrake(InputCmd *self) {
     int phase = 0;
     int budget = 15;
     int index = WrapInRange(self->writeIndex - 1, 0, self->capacity - 1);
     while (index != self->readIndex) {
         InputCmdSample *sample = &self->samples[index];
         float y, z;
-        if (!sample->live) return 0;
+        if (!sample->live) {
+            return 0;
+        }
         y = sample->y;
         z = sample->z;
         switch (phase) {
@@ -87,27 +91,32 @@ static int ScanAccelAddBrake(InputCmd *self)
             }
             break;
         case 1:
-            if (y > 0.7f && z < 0.7f) return 1;
+            if (y > 0.7f && z < 0.7f) {
+                return 1;
+            }
             break;
         default:
             DebugPrintf("%s %d error switch case error\n", "cmd.cpp", 0xF1);
             return 0;
         }
-        if (budget-- < 0) return 0;
+        if (budget-- < 0) {
+            return 0;
+        }
         index = WrapInRange(index - 1, 0, self->capacity - 1);
     }
     return 0;
 }
 
-static int ScanAccelAndBrake(InputCmd *self)
-{
+static int ScanAccelAndBrake(InputCmd *self) {
     int phase = 0;
     int budget = 15;
     int index = WrapInRange(self->writeIndex - 1, 0, self->capacity - 1);
     while (index != self->readIndex) {
         InputCmdSample *sample = &self->samples[index];
         float y, z;
-        if (!sample->live) return 0;
+        if (!sample->live) {
+            return 0;
+        }
         y = sample->y;
         z = sample->z;
         switch (phase) {
@@ -118,11 +127,16 @@ static int ScanAccelAndBrake(InputCmd *self)
             }
             break;
         case 1:
-            if (y < 0.5f && z < 0.7f) return 1;
+            if (y < 0.5f && z < 0.7f) {
+                return 1;
+            }
             break;
-        default: return 0;
+        default:
+            return 0;
         }
-        if (budget-- < 0) return 0;
+        if (budget-- < 0) {
+            return 0;
+        }
         index = WrapInRange(index - 1, 0, self->capacity - 1);
     }
     return 0;
@@ -131,9 +145,15 @@ static int ScanAccelAndBrake(InputCmd *self)
 int InputCmd::DetectGesturePattern() {
     int result;
     switch (this->config) {
-    case JUMP_INPUT_ACCEL_AND_BRAKE: result = ScanAccelAndBrake(this); break;
-    case JUMP_INPUT_ACCEL_ADD_BRAKE: result = ScanAccelAddBrake(this); break;
-    case JUMP_INPUT_DOUBLE_ACCEL: result = ScanDoubleAccel(this); break;
+    case JUMP_INPUT_ACCEL_AND_BRAKE:
+        result = ScanAccelAndBrake(this);
+        break;
+    case JUMP_INPUT_ACCEL_ADD_BRAKE:
+        result = ScanAccelAddBrake(this);
+        break;
+    case JUMP_INPUT_DOUBLE_ACCEL:
+        result = ScanDoubleAccel(this);
+        break;
     default:
         DebugPrintf("%s %d error type not found\n", "cmd.cpp", 0x8E);
         result = ScanAccelAndBrake(this);
@@ -174,13 +194,11 @@ void *operator new[](size_t);
 void operator delete[](void *);
 #include "game/types/operator_new.h"
 
-InputCmd::~InputCmd()
-{
+InputCmd::~InputCmd() {
     delete[] samples;
 }
 
-InputCmd::InputCmd(int count)
-{
+InputCmd::InputCmd(int count) {
     mode = 0;
     config = s_jumpMode;
     capacity = count;
@@ -200,20 +218,16 @@ unsigned char InputCmd::GetDetectedFlag() {
     return this->detected;
 }
 
-int InputCmd_GetJumpMode(void)
-{
+int InputCmd_GetJumpMode(void) {
     return s_jumpMode;
 }
 
-void InputCmd_SetJumpMode(int jumpMode)
-{
+void InputCmd_SetJumpMode(int jumpMode) {
     s_jumpMode = jumpMode;
 }
-
 }
 
 /* `new InputCmdSample[n]` runs it for every sample. */
-InputCmdSample::InputCmdSample()
-{
+InputCmdSample::InputCmdSample() {
     live = 0;
 }

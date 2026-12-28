@@ -29,19 +29,16 @@ struct SpriteSlot;
 #include "game/ItemAlias.h"
 #include "game/SoundMgr_SE.h"
 
-static inline float sinf(float x)
-{
+static inline float sinf(float x) {
     return sin(x);
 }
 
-static inline void GreenShell_StopRollSE(GreenShellWork *w)
-{
+static inline void GreenShell_StopRollSE(GreenShellWork *w) {
     if (w->seCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0x80, w->seCh);
         w->seCh = -1;
     }
 }
-
 
 #include "game/DrawEffectCoinFx.h"
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
@@ -53,16 +50,14 @@ extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 #include "game/SpriteSlot.h"
 #include "game/ItemTicks.h"
 
-static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
-{
+static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w) {
     self->rotation.y = BuildOrientationFromYaw(self->rotation.y + w->spin);
     w->phase = BuildOrientationFromYaw(0.5235987f + w->phase);
     self->rotation.x = 0.785398f * sinf(w->phase);
     Item_EaseScale(self, 1.75f);
 }
 
-static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer)
-{
+static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer) {
     DrawEffect *e;
     ItemObject *o;
     int i;
@@ -103,13 +98,11 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
     Item_Finish(self);
 }
 
-static void GreenShell_Break(ItemObject *self, GreenShellWork *w)
-{
+static void GreenShell_Break(ItemObject *self, GreenShellWork *w) {
     GreenShell_Shatter(self, w, 0);
 }
 
-static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
-{
+static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -125,8 +118,7 @@ static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
     }
 }
 
-static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
-{
+static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -141,8 +133,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
     }
 }
 
-static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w)
-{
+static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
     Vec root;
 
     switch (self->step) {
@@ -165,8 +156,7 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w)
     GreenShell_Spin(self, w);
 }
 
-static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w)
-{
+static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w) {
     float gy;
 
     switch (self->step) {
@@ -201,15 +191,15 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w)
     GreenShell_Spin(self, w);
 }
 
-void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
-{
+void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
     Vec n;
     int hit;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->variant != 0) {
-            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
+            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y,
+                                           g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
@@ -295,7 +285,8 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         case ITEM_STEP_RUN:
             break;
         }
-        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         w->spin += 0.034906577f;
         if (1.0471973f < w->spin) {
@@ -305,7 +296,8 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -321,7 +313,8 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[1] = 5;
             break;
@@ -393,8 +386,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
  * back to the kart, shatter, orbit, or a fade on the ground. Kind 0x3F
  * also drives a spark spray, and the shell's trail effect follows it. */
 
-void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
-{
+void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self) {
     int i;
     GreenShellWork *w = (GreenShellWork *)(self->work);
 
@@ -462,7 +454,8 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         Vec3_Copy(&w->eff->pos, &self->position);
         w->eff->scale = 0.7f * self->scale;
         w->eff->slot.alpha = self->sprite.alpha;
-        *(unsigned char *)&w->eff->slot.visible = self->sprite.animated; /* stored as a plain byte: the target reloads after it */
+        *(unsigned char *)&w->eff->slot.visible =
+            self->sprite.animated; /* stored as a plain byte: the target reloads after it */
     }
     if (w->spark != 0) {
         if (self->sprite.animated) {
@@ -476,4 +469,3 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
-

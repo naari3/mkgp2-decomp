@@ -46,8 +46,7 @@ extern clDrawManager *g_drawManager;
 /* game/DrawEffectKartFx.h declares these on another view of the effect */
 #include "game/KartItem.h"
 
-static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
-{
+static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask) {
     ItemEffectMask f = st->mask;
     f |= st->snapshot;
     if ((f & mask) == 0) {
@@ -56,8 +55,7 @@ static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask ma
     return 1;
 }
 
-static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask mask)
-{
+static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask mask) {
     if ((st->mask & mask) == 0) {
         return 0;
     }
@@ -66,8 +64,7 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
 
 /* libm's double cos and sin; the unit takes no math header */
 
-static inline void TE_MtxIdentity(Matrix44 *a)
-{
+static inline void TE_MtxIdentity(Matrix44 *a) {
     int i;
     int j;
     for (i = 0; i < 4; i++) {
@@ -79,8 +76,7 @@ static inline void TE_MtxIdentity(Matrix44 *a)
 }
 
 /* a = a * b, worked out in `product` first. */
-static inline void TE_MtxMul(Matrix44 *a, const Matrix44 *b, float *product)
-{
+static inline void TE_MtxMul(Matrix44 *a, const Matrix44 *b, float *product) {
     float *output;
     const float *right = b->v;
     int n;
@@ -104,8 +100,7 @@ static inline void TE_MtxMul(Matrix44 *a, const Matrix44 *b, float *product)
     }
 }
 
-static inline void TE_MtxRotationZ(Matrix44 *a, float angle)
-{
+static inline void TE_MtxRotationZ(Matrix44 *a, float angle) {
     float c;
     float s;
 
@@ -118,22 +113,19 @@ static inline void TE_MtxRotationZ(Matrix44 *a, float angle)
     a->m[1][0] = -s;
 }
 
-static inline ItemEffectBus *TE_GetItemBus(const TornadoEffect *e)
-{
+static inline ItemEffectBus *TE_GetItemBus(const TornadoEffect *e) {
     return e->driver->itemBus;
 }
 
 /* The pointers are const themselves, like C++ references: with plain float *
  * parameters the three stores are dropped after inlining. */
-static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, float *const y, float *const z)
-{
+static inline void TE_GetPosition(const ItemEffectBus *bus, float *const x, float *const y, float *const z) {
     *x = bus->position[0];
     *y = bus->position[1];
     *z = bus->position[2];
 }
 
-static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag)
-{
+static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag) {
     if (r == 0) {
         return;
     }
@@ -146,8 +138,7 @@ static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag)
     }
 }
 
-static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag)
-{
+static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag) {
     if (r == 0) {
         return;
     }
@@ -159,8 +150,7 @@ static inline void TE_SetVisualState2(TornadoEffect *e, int r, int flag)
 
 /* TornadoEffect_SetPrimaryItemVisual's steps, as inlined at the end of
  * TornadoEffect_ClearItemVisual (the self-call there passes no eq). */
-static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
-{
+static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag) {
     int prev = e->primaryItem;
     unsigned char same = item == prev;
     int r;
@@ -225,14 +215,12 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     }
 }
 
-
 /* 0x80058DDC size:0xC */
 void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
     e->shadowAreaFrames = 2;
 }
 
-void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
-{
+void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag) {
     int prev = e->primaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
@@ -298,8 +286,7 @@ void TornadoEffect_SetPrimaryItemVisual(TornadoEffect *e, int item, int flag)
     }
 }
 
-void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
-{
+void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag) {
     int prev = e->secondaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
@@ -400,8 +387,7 @@ void TornadoEffect_SetSecondaryItemVisual(TornadoEffect *e, int item, int flag)
 
 /* Undoes the visual state of an item; then re-applies whichever item is
  * still active. */
-void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item)
-{
+void TornadoEffect_ClearItemVisual(TornadoEffect *e, int item) {
     int r = 0;
     int r2 = 0;
     int prev;
@@ -731,8 +717,7 @@ void TornadoEffect_StartWarpTransit(TornadoEffect *e) {
     e->warpFrames = 15;
 }
 
-void TornadoEffect_Tick(struct TornadoEffect *e, int display)
-{
+void TornadoEffect_Tick(struct TornadoEffect *e, int display) {
     float old;
     ItemEffectBus *st;
     float l;
@@ -760,7 +745,8 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
         e->renderFrames--;
         e->model->SetJObjRotationY(e->model->GetJObjRotationY() - 3.0f);
         e->model->SetColorAlphaOnly(Saturate_Double(2.0f * ((float)e->renderFrames / 60.0f), 0.0f,
-                                                 e->tireEffectsEnabled == 1 ? 0.3f : 0.7f), 0);
+                                                    e->tireEffectsEnabled == 1 ? 0.3f : 0.7f),
+                                    0);
     }
 
     old = e->wheelScale;
@@ -772,7 +758,10 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
                 e->wheelScale = 1.0f;
             }
         } else {
-            { float step = 0.1f; e->wheelScale = old + step; }
+            {
+                float step = 0.1f;
+                e->wheelScale = old + step;
+            }
             if (e->wheelScale > 1.0f) {
                 e->wheelScale = 1.0f;
             }
@@ -785,7 +774,10 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
                 e->wheelScale = e->targetWheelScale;
             }
         } else {
-            { float step = 0.1f; e->wheelScale = old + step; }
+            {
+                float step = 0.1f;
+                e->wheelScale = old + step;
+            }
             if (e->wheelScale > e->targetWheelScale) {
                 e->wheelScale = e->targetWheelScale;
             }
@@ -836,7 +828,10 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
         float a;
         l = e->tireStrength;
         r = l;
-        { double d = __fabs(steer); a = d; }
+        {
+            double d = __fabs(steer);
+            a = d;
+        }
         if (a > 0.2f) {
             float k = 0.5f * (1.0f - a) + 0.5f;
             if (steer < 0.0f) {
@@ -974,11 +969,10 @@ void TornadoEffect_Tick(struct TornadoEffect *e, int display)
 void TornadoEffect_SubmitRender(TornadoEffect *self) {
     Vec pos;
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->driver) == 0 &&
-        self->renderFrames > 0) {
+    if (FinalLapCoinJump_CheckActiveForObject(self->driver) == 0 && self->renderFrames > 0) {
         self->model->GetJObjPositionVec(&pos);
-        (g_drawManager == 0 ? 0 : g_drawManager)->AddSorted(TornadoEffect_RenderCallback, self->model,
-                                                            pos.x, pos.y, pos.z, 30.0f);
+        (g_drawManager == 0 ? 0 : g_drawManager)
+            ->AddSorted(TornadoEffect_RenderCallback, self->model, pos.x, pos.y, pos.z, 30.0f);
     }
 }
 
@@ -992,8 +986,8 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *drv, 
 /* TornadoEffect::TornadoEffect @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c_Dtor), which gives the exception
  * table its destroy-member actions. */
-TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float y, int character, unsigned char tireEffects, float z)
-{
+TornadoEffect::TornadoEffect(unsigned char kind, KartDriver *drv, float x, float y, int character,
+                             unsigned char tireEffects, float z) {
     mode = kind;
     characterId = character;
     tireEffectsEnabled = tireEffects;

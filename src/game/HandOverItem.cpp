@@ -19,8 +19,7 @@ struct Vec;
 #include "game/ItemObjectPool.h"
 const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
 
-void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
-{
+void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
     float m[4][4];
     float inv[4][4];
     Vec pos;
@@ -77,14 +76,16 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 it = &g_itemObjectManager.slots[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;
-                    if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == 2 && it->subStep == 1) {
+                    if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == 2 &&
+                        it->subStep == 1) {
                         isub->timers[0] = 0;
                     }
                 }
             }
             self->subStep++;
         case ITEM_STEP_RUN:
-            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m), 0.785398f, 70.0f);
+            sub->target = FindNearestDriverWithinConeAndRadius(pos, sub->driver, 1, Mtx44_GetYawOfPosZ(m),
+                                                               0.785398f, 70.0f);
             if (sub->target != 0) {
                 self->step++;
                 self->subStep = 0;
@@ -201,7 +202,8 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 sub->blend = 1.0f;
             }
             y = Vec3_HorizontalYawTo(&pa, &pb);
-            self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
+            self->rotation.y =
+                BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         }
         self->scale = 1.5f * KartFxParam_GetConst1p5(sub->driver);
         break;
@@ -216,9 +218,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
 #include "game/ItemStateInline.h"
 #include "game/ItemTicks.h"
 
-
-void HandOverItem_Tick(ItemObject *self)
-{
+void HandOverItem_Tick(ItemObject *self) {
     HandOverWork *sub = (HandOverWork *)self->work;
 
     switch (self->state) {

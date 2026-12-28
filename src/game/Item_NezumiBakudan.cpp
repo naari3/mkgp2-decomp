@@ -37,8 +37,7 @@ extern "C" {
 
 }
 
-static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub)
-{
+static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -52,8 +51,7 @@ static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub)
     }
 }
 
-static inline void PullToRadius(Vec *p, Vec *c, float d, float r)
-{
+static inline void PullToRadius(Vec *p, Vec *c, float d, float r) {
     float dx = p->x - c->x;
     float dz = p->z - c->z;
     dx = r * (dx / d);
@@ -107,8 +105,8 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
     hit = ItemCollision_Check(self);
     switch (hit) {
     case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
-                    self->subStep == 2 ? 1 : 0);
+        RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                ItemAlias_HitRemapLookup(self->kind), self->subStep == 2 ? 1 : 0);
     case ITEMCOLL_BLOCKED:
         if (hit == ITEMCOLL_BLOCKED) {
             RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -163,8 +161,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 
-void Item_Tick_NezumiBakudan(ItemObject *self)
-{
+void Item_Tick_NezumiBakudan(ItemObject *self) {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
     ItemObject *o;
     DrawEffect *fx;

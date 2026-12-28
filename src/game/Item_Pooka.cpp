@@ -26,8 +26,7 @@ struct SpriteSlot;
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 
-static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k)
-{
+static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k) {
     sub->u14.size += 0.3f;
     if (5.0f < sub->u14.size) {
         sub->u14.size = 5.0f;
@@ -36,15 +35,13 @@ static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *
     self->scale = *k * sub->u14.size;
 }
 
-static inline void Item_CheckOpenAnim(ItemObject *self)
-{
+static inline void Item_CheckOpenAnim(ItemObject *self) {
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 2);
     }
 }
 
-static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[0], 30);
@@ -61,8 +58,7 @@ static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     Item_CheckOpenAnim(self);
 }
 
-static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -72,15 +68,15 @@ static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, 0.087266445f, 0.087266445f, self, &sub->u18.tether)) {
+    if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, 0.087266445f, 0.087266445f, self,
+                                    &sub->u18.tether)) {
         Item_Finish(self);
         return;
     }
     Item_CheckOpenAnim(self);
 }
 
-static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
     switch (self->step) {
@@ -118,8 +114,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     Item_GrowScale(self, sub, &sub->u1C.scaleRatio);
 }
 
-void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
 
     switch (self->step) {
@@ -182,7 +177,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -205,7 +200,8 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -242,15 +238,13 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
 #include "game/DrawEffectCoinFx.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
     e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
     if (e != 0) {
@@ -262,8 +256,7 @@ static void Item_Pooka_Burst(ItemObject *self, ItemWorkCommon *sub)
     Item_Finish(self);
 }
 
-static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 
     switch (self->step) {
@@ -288,18 +281,15 @@ static void Item_Pooka_Rebound(ItemObject *self, ItemWorkCommon *sub)
     Item_GrowScale(self, sub, &sub->u18.scaleRatio);
 }
 
-static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Pooka_HitByItem(ItemObject *self, ItemWorkCommon *sub) {
     Item_Pooka_Burst(self, sub);
 }
 
-static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub)
-{
+static void Item_Pooka_HitWall(ItemObject *self, ItemWorkCommon *sub) {
     Item_Pooka_Burst(self, sub);
 }
 
-void Item_Tick_Pooka(ItemObject *self)
-{
+void Item_Tick_Pooka(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec timeoutGroundProbe;
     Vec timeoutStartProbe;
@@ -352,4 +342,3 @@ void Item_Tick_Pooka(ItemObject *self)
     SpriteSlot_SetJointScaleByName(&self->sprite, "item_tail_chn1_joint", s, s, s);
     ItemObject_TickTimers(sub->timers);
 }
-

@@ -197,8 +197,7 @@ int g_coinsCollectedBySlot[4];
 
 /* The getter keeps the flags pointer a late temp, so the sparkle pointer in
  * case 3 reuses its saved register. */
-static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart)
-{
+static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart) {
     return kart->itemBus;
 }
 
@@ -208,8 +207,7 @@ static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart)
  * steps its state: waiting to respawn (at most one coin starts rising every
  * 5 frames), rising for 30 frames, bobbing while idle, flying to its owner
  * when collected, and the dropped coins' wait and fall. */
-void CoinSystem_UpdateAll(void)
-{
+void CoinSystem_UpdateAll(void) {
     float s;
     Vec d0;
     float range;
@@ -359,9 +357,11 @@ void CoinSystem_UpdateAll(void)
                 for (i = 0; i < 5; i++) {
                     if (c->sparks[i].life < 0.0f) {
                         c->sparks[i].life = 0.0f;
-                        c->sparks[i].offset.x = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g_coinSparkAngleIdx]);
+                        c->sparks[i].offset.x =
+                            5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g_coinSparkAngleIdx]);
                         c->sparks[i].offset.y = 10.0f * g_randTable48[g_coinSparkYIdx];
-                        c->sparks[i].offset.z = 5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
+                        c->sparks[i].offset.z =
+                            5.0f * LUT_CosineDeg(360.0f * g_randTable64[g_coinSparkAngleIdx]);
                         if (++g_coinSparkAngleIdx >= 64) {
                             g_coinSparkAngleIdx = 0;
                         }
@@ -378,8 +378,7 @@ void CoinSystem_UpdateAll(void)
                 c->scale = 0.0f;
             }
             break;
-        case COIN_HOMING:
-            {
+        case COIN_HOMING: {
             float tz;
             if (0.0f == c->timer) {
                 c->scale = 1.0f;
@@ -415,8 +414,7 @@ void CoinSystem_UpdateAll(void)
                 c->scale = 1.0f;
                 c->rot = 0.0f;
             }
-            }
-            break;
+        } break;
         case COIN_DROP_WAIT:
         case COIN_DROP_WAIT_2:
             if (c->timer > 0.0f) {
@@ -432,8 +430,7 @@ void CoinSystem_UpdateAll(void)
             }
             break;
         case COIN_DROP:
-        case COIN_DROP_2:
-            {
+        case COIN_DROP_2: {
             float t;
             t = c->timer / 20.0f;
             c->cur.x = c->owner->GetKartRootMtx()[0][3];
@@ -474,10 +471,8 @@ void CoinSystem_UpdateAll(void)
                 c->owner = 0;
                 c->scale = 0.0f;
             }
-            }
-            break;
-        case COIN_HOMING_NEAR:
-            {
+        } break;
+        case COIN_HOMING_NEAR: {
             float tz;
             if (0.0f == c->timer) {
                 c->scale = 1.0f;
@@ -510,8 +505,7 @@ void CoinSystem_UpdateAll(void)
                 c->scale = 1.0f;
                 c->rot = 0.0f;
             }
-            }
-            break;
+        } break;
         }
     }
 }
@@ -538,8 +532,7 @@ extern "C" void CoinSystem_TimedUpdate(void)
  * already released ones. Stores the number of coins the owner still holds in
  * owner+0x2CC and returns the number removed. */
 
-int CoinSystem_RemoveCoins(KartDriver *owner, int n)
-{
+int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
     int removed;
     int held;
     float t;
@@ -627,14 +620,13 @@ struct clRankLog;
 #include "game/Terrain.h"
 #include "game/singleton/RankLog.h"
 }
-static inline void CoinFill(SpawnRow *table, int mode)
-{
-        int i;
-        int k;
-        int offset;
-        SpawnRow *cursor;
-        cursor = table;
-        /* fakematch (regalloc): the rows are walked by a byte offset kept
+static inline void CoinFill(SpawnRow *table, int mode) {
+    int i;
+    int k;
+    int offset;
+    SpawnRow *cursor;
+    cursor = table;
+    /* fakematch (regalloc): the rows are walked by a byte offset kept
          * beside the index and the spawn cursor.
          * natural: `Coin *c = &g_coinRows[i];` and c->pos.x = ... (12-27,
          * lane 2: CoinSystem_Init 74 lines off with g_coinRows[i].field, 179
@@ -643,27 +635,26 @@ static inline void CoinFill(SpawnRow *table, int mode)
          * all of them r29 and r30 swapped (table and the byte offset share
          * r30 in the target) plus the offset set by li instead of from i;
          * the same loop here in the inline function is 34 off. */
-        for (i = 0, offset = i; i < g_coinRowCount;
-             ++cursor, offset += sizeof(Coin), ++i) {
-            float height;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.x = cursor->x;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = cursor->y;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.z = cursor->z;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->mode = mode;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->state = COIN_RESPAWN_WAIT;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->owner = 0;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->unused6C = 0;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->count = -1;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->timer = 0.0f;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->scale = 0.0f;
-            if ((cursor->flags & 1) && Terrain_GetGroundHeight(
-                &((Coin *)((unsigned char *)g_coinRows + offset))->pos, &height, 0, 0)) {
-                ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = height;
-            }
-            for (k = 0; k < 5; k++) {
-                ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[k].life = -1.0f;
-            }
+    for (i = 0, offset = i; i < g_coinRowCount; ++cursor, offset += sizeof(Coin), ++i) {
+        float height;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->pos.x = cursor->x;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = cursor->y;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->pos.z = cursor->z;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->mode = mode;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->state = COIN_RESPAWN_WAIT;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->owner = 0;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->unused6C = 0;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->count = -1;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->timer = 0.0f;
+        ((Coin *)((unsigned char *)g_coinRows + offset))->scale = 0.0f;
+        if ((cursor->flags & 1) &&
+            Terrain_GetGroundHeight(&((Coin *)((unsigned char *)g_coinRows + offset))->pos, &height, 0, 0)) {
+            ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = height;
         }
+        for (k = 0; k < 5; k++) {
+            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[k].life = -1.0f;
+        }
+    }
 }
 extern "C" int CoinSystem_Init(SpawnRow *table, int mode)
 {

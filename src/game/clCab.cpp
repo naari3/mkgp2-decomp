@@ -71,8 +71,7 @@ struct clCab : clJobRunner {
     virtual ~clCab();
 };
 
-void clCab::Draw()
-{
+void clCab::Draw() {
     const char *const *name;
     int row;
     int i;
@@ -88,8 +87,7 @@ void clCab::Draw()
     }
 }
 
-int clCab::Update()
-{
+int clCab::Update() {
     InputPlayer *pad;
     int pedals[2] = { g_jvsOperatorBits[5], g_jvsOperatorBits[6] };
     int wheel = g_jvsOperatorBits[4];
@@ -111,8 +109,7 @@ int clCab::Update()
     return -2;
 }
 
-clCab::~clCab()
-{
+clCab::~clCab() {
     clInputJAMMA::SetSteeringCalibration(steer);
     clInputJAMMA::SetAccelCalibration(pedalRange[0].min);
     clInputJAMMA::SetBrakeCalibration(pedalRange[1].min);

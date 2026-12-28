@@ -43,13 +43,11 @@ struct DrawEffect;
 /* The hit, launch and orbit phases reuse the same countdown (timers[0]) and
  * ground height (u14.groundY). */
 
-static inline void NebanebaOilItem_Fall(float *v, float g)
-{
+static inline void NebanebaOilItem_Fall(float *v, float g) {
     *v = *v + g;
 }
 
-static void NebanebaOilItem_SpawnHitFlash(Vec pos, KartDriver *driver)
-{
+static void NebanebaOilItem_SpawnHitFlash(Vec pos, KartDriver *driver) {
     int i;
     DrawEffect *fx;
 
@@ -69,8 +67,7 @@ static void NebanebaOilItem_SpawnHitFlash(Vec pos, KartDriver *driver)
 
 /* The same burst, bound to a kart when there is one; only a burst without a
  * kart flies apart. */
-static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target)
-{
+static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target) {
     int i;
     DrawEffect *fx;
 
@@ -90,15 +87,13 @@ static void NebanebaOilItem_SpawnTargetFlash(Vec pos, void *target)
     }
 }
 
-static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
-                                &self->hitBy->position);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 0x1e;
         self->step++;
         break;
@@ -112,8 +107,7 @@ static void NebanebaOilItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     int code;
 
     switch (self->step) {
@@ -126,14 +120,14 @@ static void NebanebaOilItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY);
+    code = Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                       &sub->u14.groundY);
     if (code != 0) {
         Item_Finish(self);
     }
 }
 
-void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
-{
+void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     float groundY;
     Vec kartTrans;
     Vec anchorTrans;
@@ -147,8 +141,7 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[0] = 0;
         }
         if (sub->target != 0) {
-            Mtx44_GetTranslation_RowMajor(&kartTrans,
-                                          sub->target->GetKartRootMtx());
+            Mtx44_GetTranslation_RowMajor(&kartTrans, sub->target->GetKartRootMtx());
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartTrans);
             Vec3_Copy(&sub->vel, &self->velocity);
             Item_Stop(self);
@@ -190,15 +183,13 @@ void NebanebaOilItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     } else {
         NebanebaOilItem_Fall(&sub->vel.y, -0.1f);
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
-        Mtx44_GetTranslation_RowMajor(&anchorTrans,
-                                      sub->target->GetKartRootMtx());
+        Mtx44_GetTranslation_RowMajor(&anchorTrans, sub->target->GetKartRootMtx());
         Vec3_Add_DestFirst(&self->position, &anchorTrans, &sub->anchor);
     }
     Item_HideDuringCoinJump(self, sub->target);
 }
 
-static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub)
-{
+static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub) {
     DrawEffect *fx = sub->effect;
     if (fx != 0) {
         fx->finished = 1;
@@ -208,8 +199,7 @@ static inline void NebanebaOilItem_DropChildren(ItemWorkCommon *sub)
     Item_FreeAndClear(&sub->child);
 }
 
-void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
-{
+void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     int hit2;
     DrawEffect *fx;
@@ -271,7 +261,8 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             /* fall through */
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
@@ -284,7 +275,8 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             }
             if (self->subStep != 4 && hit == ITEMCOLL_DEFLECTED) {
                 sub->homing = 0;
-                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                                self->position, self->velocity);
                 Item_FlyFreeFor(self, &sub->timers[2], 5);
                 break;
             }
@@ -314,7 +306,8 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             hit2 = ItemCollision_Check(sub->child);
             switch (hit2) {
             case ITEMCOLL_HIT:
-                RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 1);
+                RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                                        ItemAlias_HitRemapLookup(self->kind), 1);
                 /* fall through */
             case ITEMCOLL_BLOCKED:
                 if (hit2 == ITEMCOLL_BLOCKED) {
@@ -370,65 +363,70 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
         if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
-        switch (self->subStep) {
-        case 1:
-            if (sum.y < 1.2f * self->scale + groundY) {
-                SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
+            switch (self->subStep) {
+            case 1:
+                if (sum.y < 1.2f * self->scale + groundY) {
+                    SoundMgr_PlaySE_Positional(0x8e, self->position, 0);
+                    self->position.y = 1.2f * self->scale + groundY;
+                    Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
+                    self->velocity.y = 0.0f;
+                    sub->effect = DrawEffect_SpawnDirect(EffectVfx4E_TextSplash_Tick);
+                    if (sub->effect != 0) {
+                        Vec3_Copy(&sub->effect->pos, &self->position);
+                    }
+                    if (sub->child != 0) {
+                        ((ItemWorkCommon *)sub->child->work)->aliased = sub->aliased;
+                        sub->child->kind = 0x4b;
+                        sub->child->sprite.cls = 0x9b;
+                        ((ItemWorkCommon *)sub->child->work)->active = 1;
+                        ((ItemWorkCommon *)sub->child->work)->owner = sub->owner;
+                        ((ItemWorkCommon *)sub->child->work)->driver = sub->driver;
+                        ItemTracker_AcquireLock(sub->child);
+                        ItemTracker_SetTrackPhase(sub->child, 1);
+                        sub->child->scale = 25.0f;
+                    }
+                    self->subStep = 2;
+                }
+                break;
+            case 2:
+                if (sub->timers[1] == 0) {
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
+                    sub->timers[1] = 3;
+                }
                 self->position.y = 1.2f * self->scale + groundY;
-                Vec3_ScaleXZ(&self->velocity, &self->velocity, 0.5f);
-                self->velocity.y = 0.0f;
-                sub->effect = DrawEffect_SpawnDirect(EffectVfx4E_TextSplash_Tick);
                 if (sub->effect != 0) {
                     Vec3_Copy(&sub->effect->pos, &self->position);
                 }
-                if (sub->child != 0) {
-                    ((ItemWorkCommon *)sub->child->work)->aliased = sub->aliased;
-                    sub->child->kind = 0x4b;
-                    sub->child->sprite.cls = 0x9b;
-                    ((ItemWorkCommon *)sub->child->work)->active = 1;
-                    ((ItemWorkCommon *)sub->child->work)->owner = sub->owner;
-                    ((ItemWorkCommon *)sub->child->work)->driver = sub->driver;
-                    ItemTracker_AcquireLock(sub->child);
-                    ItemTracker_SetTrackPhase(sub->child, 1);
-                    sub->child->scale = 25.0f;
+                pitch = BuildOrientationFromYaw(
+                    1.570796f +
+                    Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
+                self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
+                if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
+                    self->subStep = 3;
                 }
-                self->subStep = 2;
+                break;
+            case 3:
+                if (sub->timers[1] == 0) {
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
+                    sub->timers[1] = 3;
+                }
+                self->position.y = 1.2f * self->scale + groundY;
+                self->rotation.x = BuildOrientationFromYaw(
+                    1.570796f +
+                    Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
+                if (sub->effect != 0) {
+                    Vec3_Copy(&sub->effect->pos, &self->position);
+                }
+                excess = Vec3_Magnitude_Wrapper(&self->velocity) - 0.3f;
+                if (0.0f < excess) {
+                    Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity,
+                               &self->velocity);
+                } else {
+                    Item_Stop(self);
+                    self->subStep = 4;
+                }
+                break;
             }
-            break;
-        case 2:
-            if (sub->timers[1] == 0) {
-                DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
-                sub->timers[1] = 3;
-            }
-            self->position.y = 1.2f * self->scale + groundY;
-            if (sub->effect != 0) {
-                Vec3_Copy(&sub->effect->pos, &self->position);
-            }
-            pitch = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
-            self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
-            if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
-                self->subStep = 3;
-            }
-            break;
-        case 3:
-            if (sub->timers[1] == 0) {
-                DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 2);
-                sub->timers[1] = 3;
-            }
-            self->position.y = 1.2f * self->scale + groundY;
-            self->rotation.x = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 2.0f, 1.2f * self->scale));
-            if (sub->effect != 0) {
-                Vec3_Copy(&sub->effect->pos, &self->position);
-            }
-            excess = Vec3_Magnitude_Wrapper(&self->velocity) - 0.3f;
-            if (0.0f < excess) {
-                Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity)), &self->velocity, &self->velocity);
-            } else {
-                Item_Stop(self);
-                self->subStep = 4;
-            }
-            break;
-        }
         } else {
             Item_HitOff(self);
             NebanebaOilItem_DropChildren(sub);
@@ -458,8 +456,7 @@ void NebanebaOilItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void NebanebaOilItem_Update(ItemObject *self)
-{
+void NebanebaOilItem_Update(ItemObject *self) {
     float mtx[4][4];
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 

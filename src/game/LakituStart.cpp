@@ -49,16 +49,23 @@ extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)
 
 #include "game/JObjInline.h"
 static inline void HideCountdown(LakituStart *self) {
-    for (unsigned i = 0; i < 6; ++i)
+    for (unsigned i = 0; i < 6; ++i) {
         self->model->HideJObj(self->model->ResolveJointByName(g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
+    }
 }
 unsigned char LakituStart::UpdateCountdown() {
-    if (!this->model) return 0;
-    if (this->frame >= g_lakituStartEndFrame) return 0;
+    if (!this->model) {
+        return 0;
+    }
+    if (this->frame >= g_lakituStartEndFrame) {
+        return 0;
+    }
     if (this->holdFrames > 0) {
         int hold = this->holdFrames;
         this->holdFrames = hold - 1;
-        if (hold > 0) return 1;
+        if (hold > 0) {
+            return 1;
+        }
     }
     g_lakituDropStarted = 1;
     clCamera *cam = GetCourseScene3D();
@@ -92,58 +99,67 @@ unsigned char LakituStart::UpdateCountdown() {
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
             SyncSlot_GetHostSend()->choice.bytes.phase = 3;
-        } else RaceSound_StartRace();
+        } else {
+            RaceSound_StartRace();
+        }
     }
     if (this->frame < 120.0f) {
         if (this->phase < LAKITU_PHASE_DROP) {
             this->phase = LAKITU_PHASE_DROP;
             HideCountdown(this);
         }
-    }
-    else if (this->frame < 180.0f) {
+    } else if (this->frame < 180.0f) {
         if (this->phase < LAKITU_PHASE_COUNT_3) {
             this->phase = LAKITU_PHASE_COUNT_3;
             HideCountdown(this);
             g_countdownPhase = 3;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
+                                  JOBJ_HIDDEN);
             SoundMgr_PlaySE(69);
         }
-    }
-    else if (this->frame < 240.0f) {
+    } else if (this->frame < 240.0f) {
         if (this->phase < LAKITU_PHASE_COUNT_2) {
             this->phase = LAKITU_PHASE_COUNT_2;
             HideCountdown(this);
             g_countdownPhase = 2;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[1]), JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
+                                  JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[1]),
+                                  JOBJ_HIDDEN);
             SoundMgr_PlaySE(69);
         }
-    }
-    else if (this->frame < 300.0f) {
+    } else if (this->frame < 300.0f) {
         if (this->phase < LAKITU_PHASE_COUNT_1) {
             this->phase = LAKITU_PHASE_COUNT_1;
             HideCountdown(this);
             g_countdownPhase = 1;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[1]), JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[2]), JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[0]),
+                                  JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[1]),
+                                  JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[2]),
+                                  JOBJ_HIDDEN);
             SoundMgr_PlaySE(69);
         }
-    }
-    else if (true) {
+    } else if (true) {
         if (this->phase < LAKITU_PHASE_GO) {
             this->phase = LAKITU_PHASE_GO;
             HideCountdown(this);
             g_countdownPhase = 0;
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[3]), JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[4]), JOBJ_HIDDEN);
-            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[5]), JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[3]),
+                                  JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[4]),
+                                  JOBJ_HIDDEN);
+            this->model->ShowJObj(this->model->ResolveJointByName(g_lakituCountdownJointNames[5]),
+                                  JOBJ_HIDDEN);
             SoundMgr_PlaySE(70);
         }
     }
     this->model->Exec();
     this->model->DriveAnimMatrix();
-    if (this->frame >= g_lakituStartEndFrame) g_lakituStartAnimDone = 1;
+    if (this->frame >= g_lakituStartEndFrame) {
+        g_lakituStartAnimDone = 1;
+    }
     return 1;
 }
 
@@ -157,7 +173,6 @@ unsigned char LakituStart::UpdateCountdown() {
 
 #include "game/types/LakituStart.h"
 #include "game/types/clNormal3D.h"
-
 
 LakituStart::~LakituStart() {
     if (model != 0) {
@@ -189,7 +204,8 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
         SetRaceStartFlag(0);
         g_countdownPhase = 4;
     }
-    x = px; y = py; z = pz;
+    x = px;
+    y = py;
+    z = pz;
     holdFrames = 0;
 }
-

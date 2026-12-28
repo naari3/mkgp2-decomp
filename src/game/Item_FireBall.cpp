@@ -16,8 +16,7 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 
-void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw)
-{
+void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw) {
     Vec dir;
     int i;
 
@@ -30,8 +29,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
                 e->variant = 4;
             }
             Vec3_Copy(&e->pos, &src->position);
-            Vec3_Set(&dir, 0.0f, 0.0f,
-                             1.5f * Rand_RangeFloat(0.8f, 1.2f));
+            Vec3_Set(&dir, 0.0f, 0.0f, 1.5f * Rand_RangeFloat(0.8f, 1.2f));
             switch (type) {
             case 0:
             case 2:
@@ -76,8 +74,7 @@ struct SpriteSlot;
 #include "game/ItemHitInline.h"
 #include "game/ItemSpriteInline.h"
 
-static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
@@ -92,8 +89,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -108,8 +104,7 @@ static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w)
     }
 }
 
-static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w)
-{
+static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w) {
     int landed;
     float gy;
 
@@ -148,8 +143,7 @@ static void Item_FireBall_GroundFade(ItemObject *self, ThrownItemWork *w)
     Item_EaseScale(self, 1.2f);
 }
 
-void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
-{
+void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w) {
     Vec n;
     int landed;
     float gy;
@@ -232,7 +226,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             Item_HitOffKeepTarget(self, &w->target);
             if (hit == ITEMCOLL_HIT) {
                 w->bounces = 1;
@@ -248,8 +242,8 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             w->timers[3] = 5;
             break;
@@ -334,8 +328,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w)
-{
+static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w) {
     switch (self->mode) {
     case 1:
         Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
@@ -350,8 +343,7 @@ static inline void Item_FireBall_Finish(ItemObject *self, ThrownItemWork *w)
     Item_Finish(self);
 }
 
-static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w)
-{
+static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w) {
     Vec tp;
 
     switch (self->step) {
@@ -374,8 +366,7 @@ static inline void Item_FireBall_Rebound(ItemObject *self, ThrownItemWork *w)
     Item_EaseScale(self, 1.2f);
 }
 
-void Item_Tick_FireBall(ItemObject *self)
-{
+void Item_Tick_FireBall(ItemObject *self) {
     int i;
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float mA[4][4];
@@ -453,11 +444,11 @@ void Item_Tick_FireBall(ItemObject *self)
         Vec3_Copy(&w->fx->pos, &self->position);
         w->fx->scale = self->scale;
         w->fx->slot.alpha = self->sprite.alpha;
-        *(unsigned char *)&w->fx->slot.visible = self->sprite.animated; /* stored as a plain byte: the target reloads after it */
+        *(unsigned char *)&w->fx->slot.visible =
+            self->sprite.animated; /* stored as a plain byte: the target reloads after it */
         w->fx->work.param[1] = self->sprite.frame / 15.0f;
     }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
-

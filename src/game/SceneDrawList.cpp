@@ -18,10 +18,11 @@ unsigned int g_sceneDrawListUnreadLimit = 8; /* set to 8 here and in Init, never
 BuiltinSceneDesc* HSD_ArchiveGetPublicAddress(void*, const char*);
 #include "game/TransparentDraw.h"
 }
-static inline TDrawSlot* FindSlot() {
-    for (int i=0;i<32;i++) {
-        if (g_transparentDrawSlots[i].owner == -1 && g_transparentDrawSlots[i].entry)
+static inline TDrawSlot *FindSlot() {
+    for (int i = 0; i < 32; i++) {
+        if (g_transparentDrawSlots[i].owner == -1 && g_transparentDrawSlots[i].entry) {
             return &g_transparentDrawSlots[i];
+        }
     }
     return 0;
 }
@@ -31,25 +32,33 @@ extern "C" int SceneDrawList_RegisterArchive(struct clRom *archive, int mode) {
     if (!desc) return -1;
     if (!desc->lights) return -1;
     int count=0;
-    for (int i=0;desc->lights[i];i++) {
-        for (BuiltinLightDesc* node=desc->lights[i]->desc;node;node=node->next) {
+    for (int i = 0; desc->lights[i]; i++) {
+        for (BuiltinLightDesc *node = desc->lights[i]->desc; node; node = node->next) {
             int selected;
-            if (mode==4) {
-                if (!(node->flags&3)) selected=0;
-                else selected=mode;
+            if (mode == 4) {
+                if (!(node->flags & 3)) {
+                    selected = 0;
+                } else {
+                    selected = mode;
+                }
             } else {
-                if (!(node->flags&3)) selected=5;
-                else selected=mode;
+                if (!(node->flags & 3)) {
+                    selected = 5;
+                } else {
+                    selected = mode;
+                }
             }
-            if (selected!=5) {
-                TDrawSlot* slot=FindSlot();
+            if (selected != 5) {
+                TDrawSlot *slot = FindSlot();
                 if (!slot) {
-                    if (count) return g_sceneDrawListNextId++;
+                    if (count) {
+                        return g_sceneDrawListNextId++;
+                    }
                     return -1;
                 }
-                TransparentDraw_InitEntry(slot->entry,node);
-                slot->owner=g_sceneDrawListNextId;
-                slot->state=selected;
+                TransparentDraw_InitEntry(slot->entry, node);
+                slot->owner = g_sceneDrawListNextId;
+                slot->state = selected;
                 count++;
             }
         }
@@ -58,11 +67,16 @@ extern "C" int SceneDrawList_RegisterArchive(struct clRom *archive, int mode) {
 }
 extern "C" void SceneDrawList_Reset() {
     if (g_transparentDrawActive) {
-        for (int i=0;i<32;i++) {
-            TDrawSlot* slot=&g_transparentDrawSlots[i];
-            if (slot->owner!=-1) { slot->owner=-1; slot->state=5; }
-            if (slot->entry) TransparentDraw_DestroyEntry(slot->entry,1);
-            slot->entry=0;
+        for (int i = 0; i < 32; i++) {
+            TDrawSlot *slot = &g_transparentDrawSlots[i];
+            if (slot->owner != -1) {
+                slot->owner = -1;
+                slot->state = 5;
+            }
+            if (slot->entry) {
+                TransparentDraw_DestroyEntry(slot->entry, 1);
+            }
+            slot->entry = 0;
         }
         g_sceneDrawListNextId=0;
         g_transparentDrawHead=0;

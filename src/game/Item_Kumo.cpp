@@ -49,9 +49,7 @@ static const VecCurve5 sWobbleCurve = {
 };
 static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
 
-
-void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
-{
+void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub) {
     Vec pos;
     Vec vel;
     int i;
@@ -107,16 +105,14 @@ struct DrawEffect;
 #include "game/ItemFinish.h"
 #include "game/DrawEffectItemFx.h"
 
-static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits)
-{
+static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits) {
     if ((bus->mask & bits) == 0) {
         return 0;
     }
     return 1;
 }
 
-static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out)
-{
+static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out) {
     int j;
 
     if (x <= c->t[0]) {
@@ -135,9 +131,7 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out)
     }
 }
 
-
-static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
-{
+static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 2);
@@ -154,8 +148,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
-{
+static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 2);
@@ -171,8 +164,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
-{
+void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub) {
     Vec *camera;
     float scaleA;
     float scaleC;
@@ -314,8 +306,10 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     Vec3_Add_DestFirst(&target, &kartPos, &offset);
     Vec3_Lerp(&self->position, target, self->position, sub->u14.grow);
     yaw = Vec3_HorizontalYawTo(camera, &target);
-    self->rotation.x = BuildOrientationFromYaw(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
-    self->rotation.y = BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
+    self->rotation.x =
+        BuildOrientationFromYaw(self->rotation.x * (1.0f - sub->u14.grow) + -0.26179934f * sub->u14.grow);
+    self->rotation.y =
+        BuildOrientationFromYaw(yaw * sub->u14.grow + self->rotation.y * (1.0f - sub->u14.grow));
     Item_EaseScale(self, 1.2f * KartFxParam_GetConst1p5(sub->target));
     if (self->sprite.state == SPRITE_ANIM_DONE) {
         Item_StartSpriteAnim(self, 0);
@@ -407,9 +401,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-
-static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
-{
+static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub) {
     float gy;
 
     switch (self->step) {
@@ -444,8 +436,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
     Item_EaseScale(self, 3.0f);
 }
 
-void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
-{
+void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub) {
     int hit;
 
     switch (self->step) {
@@ -502,7 +493,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -526,7 +517,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_NO_HIT:
@@ -551,8 +543,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) &&
-            self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &sub->u14.grow) && self->subStep == 2) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
@@ -563,9 +554,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-
-void Item_Tick_Kumo(ItemObject *self)
-{
+void Item_Tick_Kumo(ItemObject *self) {
     CloudItemWork *sub = (CloudItemWork *)self->work;
     Vec jp;
 
@@ -640,26 +629,21 @@ void Item_Tick_Kumo(ItemObject *self)
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
-                                                     self->sprite.alpha);
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
-                                                     0.0f);
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, 0.0f);
             }
             break;
         case ITEM_AMA_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
-                                                     self->sprite.alpha);
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, self->sprite.alpha);
             } else {
-                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale,
-                                                     0.0f);
+                Effect_Res7Eor62_Variant_FollowItem(sub->fx, jp, self->scale, 0.0f);
             }
             break;
         }
     }
     ItemObject_TickTimers(sub->timers);
 }
-

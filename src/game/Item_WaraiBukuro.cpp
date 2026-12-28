@@ -57,17 +57,14 @@ WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
 
 #include "game/ItemEffectBusInline.h"
 
-static inline float LerpF(float a, float b, float t)
-{
+static inline float LerpF(float a, float b, float t) {
     b = t * b;
     t = 1.0f - t;
     t = a * t + b;
     return t;
 }
 
-
-static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
-{
+static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -84,8 +81,7 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
     }
 }
 
-static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w)
-{
+static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
@@ -99,8 +95,7 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w)
     }
 }
 
-void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
-{
+void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
     Vec home = sHomeOffset;
     float m[4][4];
     float inv[4][4];
@@ -288,9 +283,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
 
-
-void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
-{
+void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
@@ -360,9 +353,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-
-void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
-{
+void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w) {
     Vec n;
 
     switch (self->step) {
@@ -413,7 +404,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         switch (ItemCollision_Check(self)) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             ItemHit_Dispatch(self, 0, &self->position, 0);
             Item_HitOffKeepTarget(self, &w->target);
             Item_React(self, ITEM_REACT_HIT_KART);
@@ -427,8 +418,8 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             w->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -471,11 +462,9 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-
 struct DrawEffect;
 
-void Item_Tick_WaraiBukuro(ItemObject *self)
-{
+void Item_Tick_WaraiBukuro(ItemObject *self) {
     StickyItemWork *w = (StickyItemWork *)self->work;
     Vec jp;
     WaraiBukuroScaleKeys *key;
@@ -561,4 +550,3 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
-

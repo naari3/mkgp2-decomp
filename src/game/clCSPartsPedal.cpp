@@ -101,7 +101,8 @@ void clCSPartsPageChange::Draw() {
         opacity = sx;
         dy = -4.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, RES_SEL_CAPTION_PAGE, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha,
+                            RES_SEL_CAPTION_PAGE, 0);
 }
 
 clCSPartsHandle::clCSPartsHandle(int mode) {
@@ -216,7 +217,8 @@ void clCSPartsHandle::Draw() {
             dy = 0.0f;
         }
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, RES_SEL_CAPTION_SELECT, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha,
+                            RES_SEL_CAPTION_SELECT, 0);
 }
 
 clCSPartsPedal::clCSPartsPedal() {
@@ -306,7 +308,8 @@ void clCSPartsPedal::Draw() {
         dx = -54.0f;
         dy = -2.0f;
     }
-    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha, RES_SEL_CAPTION_SELECT, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, opacity * alpha,
+                            RES_SEL_CAPTION_SELECT, 0);
 }
 
 clCSPartsPedal::~clCSPartsPedal() {}

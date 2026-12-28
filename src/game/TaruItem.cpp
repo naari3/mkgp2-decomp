@@ -25,8 +25,7 @@
 struct KartDriver;
 #include "game/ShellPile.h"
 
-static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
-{
+static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {
     ShellPile_Spawn(item, state);
     SoundMgr_PlaySE_Positional(0xbe, item->position, 0);
     item->sprite.animated = 0;
@@ -36,8 +35,7 @@ static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
 
 /* Plain static helpers of TaruItem_Dispatch, inlined there: defined here,
  * their constants open the unit's pool. */
-static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
-{
+static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         Vec3_Set(&item->velocity, 0.0f, 0.0f, 0.0f);
@@ -46,17 +44,18 @@ static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
         state->u18.tetherScale = item->scale;
         item->step++;
         break;
-    case ITEM_STEP_RUN: break;
+    case ITEM_STEP_RUN:
+        break;
     }
-    if (Item_AdvanceTetherToJoint13(state->u18.tetherScale, 0.087266445f, 0.087266445f, item, &state->u14.tether)) {
+    if (Item_AdvanceTetherToJoint13(state->u18.tetherScale, 0.087266445f, 0.087266445f, item,
+                                    &state->u14.tether)) {
         item->sprite.animated = 0;
         item->state = ITEM_STATE_DONE;
         item->step = ITEM_STEP_SETUP;
     }
 }
 
-static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
-{
+static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
     Vec base;
     Mtx44_GetTranslation_RowMajor(&base, state->target->GetKartRootMtx());
     switch (item->step) {
@@ -64,10 +63,13 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
         Item_PrepareHitRebound(item, &state->vel, &state->anchor, &state->timers[0]);
         item->step++;
         break;
-    case ITEM_STEP_RUN: break;
+    case ITEM_STEP_RUN:
+        break;
     }
     if (state->timers[0] == 0) {
-        if (state->directHit) ItemHit_Dispatch(item, 0, 0, state->target);
+        if (state->directHit) {
+            ItemHit_Dispatch(item, 0, 0, state->target);
+        }
         TaruItem_Shatter(item, state);
     } else {
         Vec3_AddNormalizedXZ(item, &state->vel, state->anchor);
@@ -77,8 +79,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
-{
+void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub) {
     Vec normal;
     int landed;
     float groundY;
@@ -106,7 +107,8 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
     }
 
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
+    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_EaseScale(self, 5.0f);
@@ -115,7 +117,8 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) && landed != 0) {
         self->velocity.y *= -0.2f;
-        self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
+        self->rotation.z =
+            Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
         if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
             if (0.0f < self->rotation.z) {
                 Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
@@ -144,16 +147,14 @@ void TaruItem_OnGroundDriftTick(ItemObject *self, ItemWorkCommon *sub)
 #include "game/BananaTriple.h"
 #include "game/ItemTicks.h"
 
-static inline void TaruItem_StopRollSE(ItemWorkCommon *sub)
-{
+static inline void TaruItem_StopRollSE(ItemWorkCommon *sub) {
     if (sub->rollSeCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0xbd, sub->rollSeCh);
         sub->rollSeCh = -1;
     }
 }
 
-void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
-{
+void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub) {
     Vec wallResult;
     int landed;
     float groundY;
@@ -187,8 +188,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
                 Item_Discard(self, &sub->launch);
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor,
-                                          KartDriver_GetJointByIdx(sub->driver, 0xc));
+            Mtx44_GetTranslation_RowMajor(&sub->anchor, KartDriver_GetJointByIdx(sub->driver, 0xc));
             break;
         }
         break;
@@ -218,7 +218,7 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
         switch (collision) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
             /* fallthrough */
         case ITEMCOLL_BLOCKED:
             if (collision == ITEMCOLL_BLOCKED) {
@@ -235,8 +235,8 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[2], 5);
             break;
         case ITEMCOLL_HELD:
@@ -284,8 +284,8 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
                     self->velocity.y *= -0.3f;
                 }
                 sub->directHit = 1;
-                self->rotation.z = Item_ProbeLateralGroundPitch(
-                    self->position, self->rotation.y, 5.0f, self->position.y - groundY);
+                self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f,
+                                                                self->position.y - groundY);
                 if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
                     if (0.0f < self->rotation.z) {
                         Vec2_RotateY(&self->velocity, &self->velocity,
@@ -322,18 +322,15 @@ void TaruItem_Tick_HeldAndHoming(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state)
-{
+static void TaruItem_HitByItem(ItemObject *item, ItemWorkCommon *state) {
     TaruItem_Shatter(item, state);
 }
 
-static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state)
-{
+static void TaruItem_HitWall(ItemObject *item, ItemWorkCommon *state) {
     TaruItem_Shatter(item, state);
 }
 
-void TaruItem_Dispatch(ItemObject *item)
-{
+void TaruItem_Dispatch(ItemObject *item) {
     ItemWorkCommon *state = (ItemWorkCommon *)item->work;
     float matrix[4][4];
     switch (item->state) {
@@ -361,9 +358,17 @@ void TaruItem_Dispatch(ItemObject *item)
         case ITEM_REACT_WALL:
             TaruItem_HitWall(item, state);
             break;
-        case ITEM_REACT_FELL: TaruItem_OnGroundDriftTick(item, state); break;
-        case ITEM_REACT_TIMEOUT: TaruItem_OnGroundDriftTick(item, state); break;
-        case ITEM_REACT_BLOCKED: case 2: case 6: case 8: break;
+        case ITEM_REACT_FELL:
+            TaruItem_OnGroundDriftTick(item, state);
+            break;
+        case ITEM_REACT_TIMEOUT:
+            TaruItem_OnGroundDriftTick(item, state);
+            break;
+        case ITEM_REACT_BLOCKED:
+        case 2:
+        case 6:
+        case 8:
+            break;
         }
         break;
     case ITEM_STATE_DONE:
@@ -382,4 +387,3 @@ void TaruItem_Dispatch(ItemObject *item)
     }
     ItemObject_TickTimers(state->timers);
 }
-

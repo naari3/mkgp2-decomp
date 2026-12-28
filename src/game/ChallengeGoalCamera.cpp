@@ -16,8 +16,7 @@ extern "C" {
 #include "game/DemoKartScene.h"
 #include "game/clGame.h"
 
-void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4])
-{
+void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4]) {
     Vec scissor;
     Vec proj;
     float m[3][4];
@@ -26,7 +25,7 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam,
     if (self->scene == 0 || cam == 0 || mtx == 0) {
         return;
     }
-    PSMTXCopy((const float (*)[4])mtx, m);
+    PSMTXCopy((const float(*)[4])mtx, m);
     PSVECNormalize((Vec *)m[0], (Vec *)m[0]);
     PSVECNormalize((Vec *)m[1], (Vec *)m[1]);
     PSVECNormalize((Vec *)m[2], (Vec *)m[2]);
@@ -68,9 +67,7 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam,
 /* ChallengeGoalCamera::~ChallengeGoalCamera (0x80124C84): deletes the goal
  * camera's clACamera. */
 
-
-ChallengeGoalCamera::~ChallengeGoalCamera()
-{
+ChallengeGoalCamera::~ChallengeGoalCamera() {
     if (scene != 0) {
         delete scene;
     }
@@ -79,9 +76,7 @@ ChallengeGoalCamera::~ChallengeGoalCamera()
 /* ChallengeGoalCamera::ChallengeGoalCamera (0x80124CF4): creates the challenge goal
  * camera scene and starts its camera animation. */
 
-
-ChallengeGoalCamera::ChallengeGoalCamera()
-{
+ChallengeGoalCamera::ChallengeGoalCamera() {
     this->scene = new clACamera("cam_challenge_goal.dat", -1.0f, 0.0f);
     clACamera *s = this->scene;
     if (s != 0) {
@@ -89,4 +84,3 @@ ChallengeGoalCamera::ChallengeGoalCamera()
     }
     this->t = 0.0f;
 }
-

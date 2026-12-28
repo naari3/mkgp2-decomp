@@ -24,8 +24,7 @@ float g_superStarRiseAccel = 0.02f;
 float g_superStarFadeHeight = 10.0f;
 float g_superStarVelDecay = 1.8000001f;
 
-void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub) {
     float m[4][4];
     Vec v;
     DrawEffect *e;
@@ -89,8 +88,7 @@ SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
 };
 
-static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets)
-{
+static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets) {
     Item_RenderHandheldByCharacter(self, offsets->hand, offsets->handRot, 1, g_superStarHandScale);
     switch (sub->launch) {
     case 1:
@@ -112,8 +110,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
     }
 }
 
-void Item_Tick_SuperStar(ItemObject *self)
-{
+void Item_Tick_SuperStar(ItemObject *self) {
     SparkOffsets *offsets = &g_superStarHandOffsets;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
@@ -144,11 +141,11 @@ void Item_Tick_SuperStar(ItemObject *self)
         Vec pos;
         Vec3_Add_DestFirst(&pos, &self->position, &offsets->spark);
         if (self->sprite.animated) {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, self->sprite.alpha);
+            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale,
+                                            self->sprite.alpha);
         } else {
             Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
     ItemObject_TickTimers(sub->timers);
 }
-

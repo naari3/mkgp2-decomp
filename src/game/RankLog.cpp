@@ -342,14 +342,12 @@ extern int wcscmp(const void *a, const void *b); /* MSL_C/wstring.h needs MSL's 
 int DateTitle_GetHourSlot(void);
 
 /* not called, but removing it changes the build (tried 12-27) */
-static inline void SetTitle(int id, int param)
-{
+static inline void SetTitle(int id, int param) {
     g_stagingTitleId = id;
     g_titleParam = param;
 }
 
-static inline unsigned char IsLocalSlot(int slot)
-{
+static inline unsigned char IsLocalSlot(int slot) {
     if (slot < 0 && slot > 3) {
         return 0;
     }
@@ -362,35 +360,7 @@ static inline unsigned char IsLocalSlot(int slot)
     return 0;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-static inline char *NameStr(int name)
-{
+static inline char *NameStr(int name) {
     if (name < 0 || name >= 0x26) {
         return g_rankLogEmptyText;
     }
@@ -400,9 +370,7 @@ static inline char *NameStr(int name)
     return g_titleNames[name].en;
 }
 
-
-static inline const char *TitleStr(int title)
-{
+static inline const char *TitleStr(int title) {
     if (title < 0 || title >= 0xBB) {
         return g_rankLogEmptyText;
     }
@@ -412,15 +380,7 @@ static inline const char *TitleStr(int title)
     return RankLog_titleEntries[title].en;
 }
 
-
-
-
-
-
-
-
-static inline int CurrentNameScore(void)
-{
+static inline int CurrentNameScore(void) {
     int j;
     int k;
     int score;
@@ -451,20 +411,12 @@ static inline int CurrentNameScore(void)
     return score;
 }
 
-static inline int CurrentPlayerNameId(int chara)
-{
+static inline int CurrentPlayerNameId(int chara) {
     return DetermineNameId(CurrentNameScore(), chara);
 }
 
-
-
-
-
-
-
 /* not called, but removing it changes the build (tried 12-27) */
-static inline int CupSlot(int cup)
-{
+static inline int CupSlot(int cup) {
     int i;
 
     for (i = 0; i < 8; i++) {
@@ -475,31 +427,17 @@ static inline int CupSlot(int cup)
     return 0;
 }
 
-
-
-
-
-
-
-
-
 #include "game/CoinSystem.h"
 #include "game/PlayerData.h"
 
 #include "game/types/Int4.h"
 
-
-
-
-
-static inline signed char LookupTarget(TargetCup *m)
-{
+static inline signed char LookupTarget(TargetCup *m) {
     return m[g_cupId][g_ccClass][g_longRoundFlag].score;
 }
 
 /* not called, but removing it changes the build (tried 12-27) */
-static inline int TargetScore(void)
-{
+static inline int TargetScore(void) {
     int t;
     int n;
 
@@ -515,39 +453,6 @@ static inline int TargetScore(void)
     n = clItemboxCheck_Get() != 0 ? clItemboxCheck_Get()->count : 0;
     return t * n;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #include "game/types/Vec.h"
 
@@ -567,8 +472,7 @@ extern int g_rankLogPrevZone;  /* previous hazard zone */
 template <> teSingleton<clRankLog>::~teSingleton();
 #include "game/types/clRankLog.h"
 
-static inline clRankLog *tracker(void)
-{
+static inline clRankLog *tracker(void) {
     return SINGLETON_INSTANCE(teSingleton<clRankLog>::ms_instance);
 }
 
@@ -629,8 +533,7 @@ int DateTitle_GetHourSlot(void)
  * the base destructor's. */
 #include "src/game/RankLog_titlecheck.inc"
 
-void DetermineTitle(unsigned char mode)
-{
+void DetermineTitle(unsigned char mode) {
     unsigned char skip;
     TitleCheckFn *checks = 0;
     int count = 0;
@@ -696,8 +599,7 @@ void DetermineTitle(unsigned char mode)
     DebugPrintf("Normal TitleID is %d\n", g_stagingTitleId);
 }
 
-clRankLog *TitleTracker_GetOrCreateSingleton(void)
-{
+clRankLog *TitleTracker_GetOrCreateSingleton(void) {
     if (tracker() == 0) {
         new clRankLog;
     }
@@ -833,9 +735,7 @@ extern "C++" void clRankLog::ResetRaceStagingState()
     initStartRace();
 }
 
-void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot)
-{
-}
+void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot) {}
 
 void clRankLog::FinalizeRaceWithRankSnapshot() {
     if (g_totalScore <= 0) {
@@ -878,9 +778,7 @@ void clRankLog::HandleRaceResult(int result, int running) {
     DetermineTitle(0);
 }
 
-void Empty_NokoNokoHook(int hook, int value, int text)
-{
-}
+void Empty_NokoNokoHook(int hook, int value, int text) {}
 
 extern "C++" void clRankLog::CaptureRoundContext(int v, float f)
 {

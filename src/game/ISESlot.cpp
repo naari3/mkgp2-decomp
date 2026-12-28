@@ -31,9 +31,8 @@ extern "C" {
  * a backward throw, state 6). */
 static inline void AimItem(ISESlot *self) {
     Vec vec;
-    ISE_ScaleColumnDirectionByMagnitude(
-        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
-        self->target, &vec, 8.0f);
+    ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
+                                        self->target, &vec, 8.0f);
     if (self->state == 6) {
         vec.x *= -1.0f;
         vec.y *= -1.0f;
@@ -94,7 +93,6 @@ extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     slot->subState++;
 }
 
-
 int ISESlot::TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart) {
     if (!this->active) {
         return 0;
@@ -122,7 +120,6 @@ int ISESlot::StopEffect(int idx, unsigned char value) {
     return 1;
 }
 
-
 int ISESlot::StartCleanup(int mode) {
     if (this->active == 0) {
         return 0;
@@ -145,7 +142,6 @@ unsigned char ISESlot::IsActive() {
  * .text 0x80049B70..0x80049D0C). Built with CW 1.3.2 +
  * `-Cpp_exceptions on` so both extab/extabindex pairs are auto-emitted.
  */
-
 
 int ISESlot::FrameUpdate() {
     if (this->active == 0) {

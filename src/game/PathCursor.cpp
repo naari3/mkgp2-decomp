@@ -8,8 +8,7 @@ extern "C" {
  * (flag >= 0 marks a live entry, then x/y/z).
  */
 
-int Path_CountWaypointsAndSnapGround(Waypoint *list)
-{
+int Path_CountWaypointsAndSnapGround(Waypoint *list) {
     Waypoint *points = list;
     int count = 0;
     float zero = 0.0f;
@@ -38,8 +37,7 @@ int Path_CountWaypointsAndSnapGround(Waypoint *list)
  * doubles (after Path_CountWaypointsAndSnapGround's literals, before the
  * -1.0f of the functions below); -inline auto expands it at its callers and
  * mwld drops the unreferenced copy. */
-static float PathCursor_Sqrt(float x)
-{
+static float PathCursor_Sqrt(float x) {
     volatile float y;
 
     if (x > 0.0f) {
@@ -101,8 +99,7 @@ Waypoint *PathCursor::Advance() {
     return &points[cursor];
 }
 
-static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, float x, float z)
-{
+static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, float x, float z) {
     Vec dir;
     Vec to;
     float dist;
@@ -176,8 +173,7 @@ int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, flo
  * Private copies leave the already-matched PathCursor family unchanged.
  */
 
-static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, float z)
-{
+static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, float z) {
     Waypoint *p;
     float dx;
     float dy;
@@ -194,8 +190,7 @@ static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, f
     return PathCursor_Sqrt(dx);
 }
 
-static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, float y, float z)
-{
+static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, float y, float z) {
     Waypoint *p;
     float dx;
     float dy;
@@ -249,8 +244,7 @@ struct clLineManager *g_courseData;
 #include "game/types/PathCursor.h"
 
 /* Reset the cursor onto the path with the given key. */
-void PathCursor::ResetToPath(Waypoint *path)
-{
+void PathCursor::ResetToPath(Waypoint *path) {
     count = 0;
     cursor = -1;
     points = path;
@@ -262,8 +256,7 @@ void PathCursor::ResetToPath(Waypoint *path)
 PathCursor::~PathCursor() {}
 
 /* Start the cursor on the path with the given key. */
-PathCursor::PathCursor(Waypoint *path)
-{
+PathCursor::PathCursor(Waypoint *path) {
     count = 0;
     cursor = -1;
     points = path;

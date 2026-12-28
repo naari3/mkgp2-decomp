@@ -447,7 +447,6 @@ static inline int course_index(void) {
 static inline int round_half(void) {
     return g_roundIndex > 3 ? 1 : 0;
 }
-
 }
 
 /* clCGame: the mini-game base class (coin challenges, rival run, ...). Its
@@ -480,15 +479,12 @@ static inline int CupIndex(void) {
     return cup;
 }
 
-
 /* The unit is compiled with -inline deferred: functions are generated in
  * reverse source order, so the definitions below run from the last address
  * to the first. */
-void clCGame::Draw() {
-}
+void clCGame::Draw() {}
 
-int clCGame::Update() {
-}
+int clCGame::Update() {}
 
 extern "C" int MiniGame_GetTimerValue(void) {
     int cup = CupIndex();
@@ -575,7 +571,6 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
     }
     return g_nokoNokoCoinTables[course][cc][half];
 }
-
 }
 
 /* The static initializer saves r14..r31 with stmw. The step tables are const

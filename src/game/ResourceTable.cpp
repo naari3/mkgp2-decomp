@@ -15892,7 +15892,6 @@ static inline ResourceTableEntry *ResourceTable_Find(int id) {
     return 0;
 }
 
-
 extern "C" unsigned char ResourceTable_GetFlagsByte(int id) {
     ResourceTableEntry *entry;
 

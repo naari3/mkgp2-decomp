@@ -35,16 +35,14 @@ CollisionGlobals g_collisionData = { 0, 0 };
 
 TerrainStepper::~TerrainStepper() {}
 
-static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z)
-{
+static inline int Terrain_EdgeSide(TerrainTri *tri, int e, float x, float z) {
     float a = -tri->edgeNormal[e][2] * (x - tri->verts[e].x);
     float b = tri->edgeNormal[e][0] * (z - tri->verts[e].z);
 
     return a + b > 0.0f;
 }
 
-static inline int Terrain_OutsideEdges(TerrainTri *tri, float x, float z)
-{
+static inline int Terrain_OutsideEdges(TerrainTri *tri, float x, float z) {
     int outside;
     int edge;
 
@@ -56,11 +54,10 @@ static inline int Terrain_OutsideEdges(TerrainTri *tri, float x, float z)
     return outside;
 }
 
-static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z)
-{
-    return tri->plane[2] * (z - tri->verts[0].z) + (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
+static inline float Terrain_PlaneSide(TerrainTri *tri, float x, float y, float z) {
+    return tri->plane[2] * (z - tri->verts[0].z) +
+           (tri->plane[0] * (x - tri->verts[0].x) + tri->plane[1] * (y - tri->verts[0].y));
 }
-
 
 #include "game/MathInline.h"
 
@@ -92,14 +89,15 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
             if (edges == 0) {
                 hit = 0;
             } else {
-                for (e = 0, vertexCursor = (unsigned char *)tri; e < 3; e++, vertexCursor += sizeof(TerrainVertex)) {
+                for (e = 0, vertexCursor = (unsigned char *)tri; e < 3;
+                     e++, vertexCursor += sizeof(TerrainVertex)) {
                     if ((edges >> e) & 1) {
                         int next = (e + 1) % 3;
-                        const TerrainVertex *current = (const TerrainVertex *)(vertexCursor + offsetof(TerrainTri, verts));
+                        const TerrainVertex *current =
+                            (const TerrainVertex *)(vertexCursor + offsetof(TerrainTri, verts));
 
-                        if (Math_SegmentIntersection2D(stepper, seg.ax, seg.az,
-                                                       seg.bx, seg.bz,
-                                                       current->x, current->z, tri->verts[next].x, tri->verts[next].z,
+                        if (Math_SegmentIntersection2D(stepper, seg.ax, seg.az, seg.bx, seg.bz, current->x,
+                                                       current->z, tri->verts[next].x, tri->verts[next].z,
                                                        &stepper->pos.x) == 1) {
                             float len;
                             float inv;
@@ -108,8 +106,8 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                             stepper->normal.y = 0.0f;
                             stepper->normal.z = tri->verts[next].x - tri->verts[e].x;
                             len = MathInline_sqrtf(stepper->normal.x * stepper->normal.x +
-                                  stepper->normal.y * stepper->normal.y +
-                                  stepper->normal.z * stepper->normal.z);
+                                                   stepper->normal.y * stepper->normal.y +
+                                                   stepper->normal.z * stepper->normal.z);
                             inv = 1.0f / len;
                             stepper->normal.x *= inv;
                             stepper->normal.y *= inv;
@@ -122,7 +120,7 @@ extern "C" unsigned char Terrain_WallEdgeTest(TerrainStepper *stepper)
                 hit = 0;
             }
         }
-tested:
+    tested:
         if (hit == 1) {
             return 1;
         }
@@ -218,15 +216,16 @@ extern "C" unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCel
         TerrainWall *wall = &list->walls[i];
 
         if (loZ <= wall->maxZ && hiZ >= wall->minZ && loX <= wall->maxX && hiX >= wall->minX) {
-            if (Math_SegmentIntersection2D(hit, seg->ax, seg->az, seg->bx, seg->bz, wall->x0, wall->z0, wall->x1,
-                                           wall->z1, &hit->pos.x) == 1) {
+            if (Math_SegmentIntersection2D(hit, seg->ax, seg->az, seg->bx, seg->bz, wall->x0, wall->z0,
+                                           wall->x1, wall->z1, &hit->pos.x) == 1) {
                 float len;
                 float inv;
 
                 hit->normal.x = -(wall->z1 - wall->z0);
                 hit->normal.y = 0.0f;
                 hit->normal.z = wall->x1 - wall->x0;
-                len = MathInline_sqrtf(hit->normal.x * hit->normal.x + hit->normal.y * hit->normal.y + hit->normal.z * hit->normal.z);
+                len = MathInline_sqrtf(hit->normal.x * hit->normal.x + hit->normal.y * hit->normal.y +
+                                       hit->normal.z * hit->normal.z);
                 inv = 1.0f / len;
                 hit->normal.x *= inv;
                 hit->normal.y *= inv;
@@ -266,10 +265,8 @@ extern "C" unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float 
     ez = az - cz;
     t = abx * ez - abz * ex;
     u = cdx * ez - cdz * ex;
-    if ((den > 0.0f && 0.0f <= u && u <= den) ||
-        (den < 0.0f && den <= u && u <= 0.0f)) {
-        if ((den > 0.0f && 0.0f <= t && t <= den) ||
-            (den < 0.0f && den <= t && t <= 0.0f)) {
+    if ((den > 0.0f && 0.0f <= u && u <= den) || (den < 0.0f && den <= u && u <= 0.0f)) {
+        if ((den > 0.0f && 0.0f <= t && t <= den) || (den < 0.0f && den <= t && t <= 0.0f)) {
             u /= den;
             out[0] = ax + abx * u;
             out[2] = az + abz * u;
@@ -324,8 +321,7 @@ extern "C" unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper,
     return 0;
 }
 
-static inline struct clPlaneHitManager *clPlaneHitManager_Get(void)
-{
+static inline struct clPlaneHitManager *clPlaneHitManager_Get(void) {
     struct clPlaneHitManager *m = g_specialFaceMesh;
     if (m == 0) {
         return 0;
@@ -382,8 +378,7 @@ static const float kNoGround = -1e+05f;
  * K, x, store, z sequence.
  * 12-25: 192 forms with pointers advanced by hand and self-assigned locals:
  * none is closer. */
-static inline float Terrain_InitHeight(const float *pos, float *height)
-{
+static inline float Terrain_InitHeight(const float *pos, float *height) {
     const volatile float &sentinel = kNoGround;
     float initial = sentinel;
     float x = pos[0];
@@ -391,8 +386,7 @@ static inline float Terrain_InitHeight(const float *pos, float *height)
     return x;
 }
 
-static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z)
-{
+static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z) {
     TerrainGrid *volatile &grid = g_collisionData.grid;
     z = pos[2];
     return grid;

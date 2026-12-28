@@ -13,13 +13,11 @@ extern "C" {
  * with 0.0f although Tick, the first function in the text, meets 1/60,
  * 8/60 and -3 before it; so something that uses 0.0f was generated in
  * front of Tick. Its name and exact body are not known. */
-void KartEffectFadeTransit::Reset()
-{
+void KartEffectFadeTransit::Reset() {
     Clear();
 }
 
-void KartEffectFadeTransit::Tick()
-{
+void KartEffectFadeTransit::Tick() {
     KartMovement *owner;
     float limit;
 
@@ -87,21 +85,18 @@ void KartEffectFadeTransit::Apply(int level, float duration) {
     }
 }
 
-unsigned int KartEffectFadeTransit::GetLevel()
-{
+unsigned int KartEffectFadeTransit::GetLevel() {
     return this->level;
 }
 
-unsigned char KartEffectFadeTransit::IsActive()
-{
+unsigned char KartEffectFadeTransit::IsActive() {
     return this->level != 0;
 }
 
 KartEffectFadeTransit::~KartEffectFadeTransit() {}
 
 KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, TornadoEffect *body, clPlayCamera *shadow,
-                                             unsigned char isPlayer)
-{
+                                             unsigned char isPlayer) {
     this->isPlayer = isPlayer;
     this->kart = kart;
     this->body = body;

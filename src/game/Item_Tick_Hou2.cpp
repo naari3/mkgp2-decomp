@@ -5,8 +5,7 @@
 #include "game/ItemDispose.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_Hou2(ItemObject *self)
-{
+void Item_Tick_Hou2(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     if (w->launch) {
         Item_Dispose(self);

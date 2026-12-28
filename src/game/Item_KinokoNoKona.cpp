@@ -21,9 +21,7 @@ struct SpriteSlot;
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 
-
-static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
-{
+static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
@@ -37,8 +35,7 @@ static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
     }
 }
 
-static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w)
-{
+static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &w->u14.tether, &w->u18.tetherScale);
@@ -51,15 +48,15 @@ static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w)
     }
 }
 
-static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
-{
+static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w) {
     ItemObject *p;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         p = ItemObject_SpawnWithAlias(0x66, 0xFF);
         if (p != 0) {
-            *(unsigned char *)&p->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */
+            *(unsigned char *)&p->common.aliased =
+                w->aliased; /* stored as a plain byte: the target reloads after it */
             p->common.aliasKind = w->aliasKind;
             Vec3_Copy(&p->position, &self->position);
             Vec3_Copy(&p->velocity, &self->velocity);
@@ -74,8 +71,7 @@ static void Item_KinokoNoKona_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
     Item_FadeOut(self, 0.1f);
 }
 
-static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w)
-{
+static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         w->timers[0] = 10;
@@ -91,8 +87,7 @@ static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w)
     }
 }
 
-void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     int landed;
     int hit;
     ItemObject *g;
@@ -112,7 +107,8 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             Item_RenderFlyingFromKart(self, sub->child, 1, -0.8f, 2.356194f, 1.2f);
             g = (ItemObject *)sub->child;
             if (g != 0) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim, g->sprite.frame);
+                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, (unsigned char)self->sprite.anim,
+                                                     g->sprite.frame);
             }
             Item_HideDuringCoinJump(self, sub->driver);
             switch (sub->launch) {
@@ -152,7 +148,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -165,7 +161,8 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &sub->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -210,9 +207,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
-void Item_Tick_KinokoNoKona(ItemObject *self)
-{
+void Item_Tick_KinokoNoKona(ItemObject *self) {
     int i;
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
 
@@ -262,4 +257,3 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
         ItemObject_TickTimer(&w->timers[i]);
     }
 }
-

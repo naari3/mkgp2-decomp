@@ -25,19 +25,29 @@ extern "C" {
 #include "game/types/RearTargetPicker.h"
 
 static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned long long mask) {
-    if ((flags->mask & mask) == 0) return 0;
+    if ((flags->mask & mask) == 0) {
+        return 0;
+    }
     return 1;
 }
 
 int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
-    float (*matrix)[4];
+    float(*matrix)[4];
     float dot;
-    if (!target) return 0;
-    if (target == kart) return 0;
+    if (!target) {
+        return 0;
+    }
+    if (target == kart) {
+        return 0;
+    }
     unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
-    if (hidden) return 0;
-    if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
+    if (hidden) {
+        return 0;
+    }
+    if ((target->itemBus->mask & 0x8000000000ULL) != 0) {
+        return 0;
+    }
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
@@ -45,7 +55,9 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     delta.y = 0.0f;
     delta.z -= matrix[2][3];
     result->distance = PSVECMag(&delta);
-    if (result->distance > 820.0f) return 0;
+    if (result->distance > 820.0f) {
+        return 0;
+    }
     right.x = matrix[0][0];
     right.y = 0.0f;
     right.z = matrix[2][0];
@@ -56,31 +68,49 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);
     dot = PSVECDotProduct(&right, &delta);
-    if (PSVECDotProduct(&forward, &delta) < 0.0f) return 0;
-    if ((float)__fabs(dot) < 0.6f) result->side = 0;
-    else if (dot < 0.0f) target->SetAnimWallHitA();
-    else target->SetAnimWallHitB();
+    if (PSVECDotProduct(&forward, &delta) < 0.0f) {
+        return 0;
+    }
+    if ((float)__fabs(dot) < 0.6f) {
+        result->side = 0;
+    } else if (dot < 0.0f) {
+        target->SetAnimWallHitA();
+    } else {
+        target->SetAnimWallHitB();
+    }
     return 1;
 }
 
 int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
-    float (*matrix)[4];
+    float(*matrix)[4];
     float dot;
-    if (!target) return 0;
-    if (target == kart) return 0;
+    if (!target) {
+        return 0;
+    }
+    if (target == kart) {
+        return 0;
+    }
     unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
-    if (hidden) return 0;
-    if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
+    if (hidden) {
+        return 0;
+    }
+    if ((target->itemBus->mask & 0x8000000000ULL) != 0) {
+        return 0;
+    }
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) return 0;
+    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) {
+        return 0;
+    }
     delta.x -= matrix[0][3];
     delta.y = 0.0f;
     delta.z -= matrix[2][3];
     result->distance = PSVECMag(&delta);
-    if (result->distance > 80.0f) return 0;
+    if (result->distance > 80.0f) {
+        return 0;
+    }
     right.x = matrix[0][0];
     right.y = 0.0f;
     right.z = matrix[2][0];
@@ -91,31 +121,49 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);
     dot = PSVECDotProduct(&right, &delta);
-    if (PSVECDotProduct(&forward, &delta) < 0.0f && (float)__fabs(dot) < 0.5f) return 1;
-    if ((float)__fabs(dot) < 0.6f) result->side = 0;
-    else if (dot < 0.0f) result->side = 2;
-    else result->side = 1;
+    if (PSVECDotProduct(&forward, &delta) < 0.0f && (float)__fabs(dot) < 0.5f) {
+        return 1;
+    }
+    if ((float)__fabs(dot) < 0.6f) {
+        result->side = 0;
+    } else if (dot < 0.0f) {
+        result->side = 2;
+    } else {
+        result->side = 1;
+    }
     return 1;
 }
 
 int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     Vec right, forward, delta;
-    float (*matrix)[4];
+    float(*matrix)[4];
     float dot;
-    if (!target) return 0;
-    if (target == kart) return 0;
+    if (!target) {
+        return 0;
+    }
+    if (target == kart) {
+        return 0;
+    }
     unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
-    if (hidden) return 0;
-    if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
+    if (hidden) {
+        return 0;
+    }
+    if ((target->itemBus->mask & 0x8000000000ULL) != 0) {
+        return 0;
+    }
     result->kart = target;
     matrix = kart->GetKartRootMtx();
     target->GetJointPosition(-1, &delta);
-    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) return 0;
+    if ((float)__fabs(delta.y - matrix[1][3]) > 40.0f) {
+        return 0;
+    }
     delta.x -= matrix[0][3];
     delta.y = 0.0f;
     delta.z -= matrix[2][3];
     result->distance = PSVECMag(&delta);
-    if (result->distance > 40.0f) return 0;
+    if (result->distance > 40.0f) {
+        return 0;
+    }
     right.x = matrix[0][0];
     right.y = 0.0f;
     right.z = matrix[2][0];
@@ -126,13 +174,18 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     PSVECNormalize(&right, &right);
     PSVECNormalize(&forward, &forward);
     dot = PSVECDotProduct(&right, &delta);
-    if (PSVECDotProduct(&forward, &delta) < 0.0f && (float)__fabs(dot) < 0.5f) return 1;
-    if ((float)__fabs(dot) < 0.5f) result->side = 0;
-    else if (dot < 0.0f) result->side = 2;
-    else result->side = 1;
+    if (PSVECDotProduct(&forward, &delta) < 0.0f && (float)__fabs(dot) < 0.5f) {
+        return 1;
+    }
+    if ((float)__fabs(dot) < 0.5f) {
+        result->side = 0;
+    } else if (dot < 0.0f) {
+        result->side = 2;
+    } else {
+        result->side = 1;
+    }
     return 1;
 }
-
 
 /* 0x8007B44C */
 extern "C" RearTarget *RearTargetPicker_GetTarget(RearTargetPicker *self)
@@ -214,8 +267,7 @@ extern "C" int RearTargetPicker_PickNearest(RearTargetPicker *self)
 }
 
 /* 0x8007B74C: the constructor. */
-RearTargetPicker::RearTargetPicker(KartDriver *kart)
-{
+RearTargetPicker::RearTargetPicker(KartDriver *kart) {
     this->kart = kart;
     type = -1;
     picked = -1;

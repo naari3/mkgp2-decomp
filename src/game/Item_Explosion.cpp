@@ -23,8 +23,7 @@
 #include "game/DrawEffectSmokeFx.h"
 #include "game/ItemTicks.h"
 
-void Item_Tick_BikuuriBallBurst(ItemObject *self)
-{
+void Item_Tick_BikuuriBallBurst(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     DrawEffect *e;
     int hit;
@@ -75,8 +74,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
  * (g_itemAliasTable): a cloud that spawns the KartItemTrail swarm effect,
  * hovers about 10 units over the ground for 900 frames and registers as a
  * hit area; class 103 (0x67) also drifts with the driver's kart. */
-void Item_Tick_SwarmCloud(ItemObject *self)
-{
+void Item_Tick_SwarmCloud(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec t;
     Vec d;
@@ -137,7 +135,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -229,9 +227,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
     ItemObject_TickTimers(w->timers);
 }
 
-
-void Item_Tick_Explosion(ItemObject *self)
-{
+void Item_Tick_Explosion(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -281,4 +277,3 @@ void Item_Tick_Explosion(ItemObject *self)
     }
     ItemObject_TickTimers(w->timers);
 }
-

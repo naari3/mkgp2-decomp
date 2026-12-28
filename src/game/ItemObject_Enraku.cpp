@@ -34,17 +34,14 @@ struct Vec;
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 
-
-static inline void Enraku_KillSmoke(EnrakuWork *w)
-{
+static inline void Enraku_KillSmoke(EnrakuWork *w) {
     if (w->eff != 0) {
         w->eff->finished = 1;
     }
     w->eff = 0;
 }
 
-static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
-{
+static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &w->anchor, &w->timers[0], 30);
@@ -59,8 +56,7 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
     }
 }
 
-static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w)
-{
+static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
@@ -76,8 +72,7 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w)
     }
 }
 
-static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
-{
+static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w) {
     ItemObject *o;
 
     switch (self->step) {
@@ -100,8 +95,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
     Item_FadeOut(self, 0.1f);
 }
 
-static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
-{
+static void Enraku_Fall(ItemObject *self, EnrakuWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         w->timers[0] = 10;
@@ -118,8 +112,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
     }
 }
 
-void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
-{
+void Enraku_State1_Held(ItemObject *self, EnrakuWork *w) {
     int hit;
     int landed;
 
@@ -170,7 +163,8 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case ITEMCOLL_HIT:
-            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind), 0);
+            RaceVoice_OnItemHitKart(w->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(w->driver, ItemTracker_GetTargetKart(self));
@@ -183,7 +177,8 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(w->driver, ItemTracker_GetTargetKart(self));
             w->homing = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             Item_FlyFreeFor(self, &w->timers[1], 5);
             break;
         case ITEMCOLL_HELD:
@@ -237,8 +232,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
 #include "game/BananaTriple.h"
 #include "game/ItemTicks.h"
 
-void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
-{
+void ItemObject_Tick_Kind40_Enraku(ItemObject *self) {
     EnrakuWork *w = (EnrakuWork *)(self->work);
     Vec jp;
     Vec d;
@@ -299,4 +293,3 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
     }
     ItemObject_TickTimers(w->timers);
 }
-

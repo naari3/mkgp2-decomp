@@ -25,8 +25,7 @@ extern Stopwatch g_strPcbLastOutputTick;
 extern Stopwatch g_strPcbLastResponseTick;
 }
 
-inline void StrPcb::ClearTransient()
-{
+inline void StrPcb::ClearTransient() {
     shakeLevel = 0;
     shakeFrames = 0;
     shakePeriod = 0;
@@ -34,23 +33,24 @@ inline void StrPcb::ClearTransient()
     pulseFrames = 0;
 }
 
-inline void StrPcb::SetNeutralCommands()
-{
-    dirty = 1; forceLevel = 0x2D;
-    dirty = 1; damperLevel = 0x14;
-    dirty = 1; vibrationLevel = 0;
-    dirty = 1; positionOffset = 0;
+inline void StrPcb::SetNeutralCommands() {
+    dirty = 1;
+    forceLevel = 0x2D;
+    dirty = 1;
+    damperLevel = 0x14;
+    dirty = 1;
+    vibrationLevel = 0;
+    dirty = 1;
+    positionOffset = 0;
     ClearTransient();
 }
 
-inline void StrPcb::ResetNeutralDefault()
-{
+inline void StrPcb::ResetNeutralDefault() {
     gainStep = (-0.016666668f);
     SetNeutralCommands();
 }
 
-inline void StrPcb::ForceRun()
-{
+inline void StrPcb::ForceRun() {
     if (linkState != 0) {
         linkState = 3;
     }
@@ -78,21 +78,18 @@ extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* see AmJ
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
-inline void StrPcb::SetCommError()
-{
+inline void StrPcb::SetCommError() {
     stickyError = 1;
     linkState = 4;
 }
 /* Same body as SetVibrationLevel, which OutputTick cannot call: it
  * is defined further down and the unit is not deferred (-inline deferred
  * changes three functions, docs/thread_tips.md). */
-inline void StrPcb::SetVibrationLevelInline(u8 value)
-{
+inline void StrPcb::SetVibrationLevelInline(u8 value) {
     dirty = 1;
     vibrationLevel = value;
 }
-inline void StrPcb::SendPacket(u8 *data, int len)
-{
+inline void StrPcb::SendPacket(u8 *data, int len) {
     int i;
 
     for (i = 0; i < len; i++) {
@@ -102,16 +99,13 @@ inline void StrPcb::SendPacket(u8 *data, int len)
         }
     }
 }
-inline u8 StrPcb::IsIdle()
-{
+inline u8 StrPcb::IsIdle() {
     return linkState == 0;
 }
-inline u8 StrPcb::IsRunning()
-{
+inline u8 StrPcb::IsRunning() {
     return linkState == 1;
 }
-static inline u8 StrPcb_ResponseTimedOut(void)
-{
+static inline u8 StrPcb_ResponseTimedOut(void) {
     if ((float)OSTicksToMicroseconds(OSGetTick() - g_strPcbLastResponseTick.m_start) / 1000000.0f >= 60.0f) {
         return 1;
     }
@@ -142,8 +136,7 @@ Stopwatch g_strPcbLastOutputTick;
 Stopwatch g_strPcbLastResponseTick;
 StrPcb *g_strPcbInstance;
 }
-inline StrPcb::~StrPcb()
-{
+inline StrPcb::~StrPcb() {
     WaitForState1();
     AmUart_Close0();
 }
@@ -666,11 +659,7 @@ void StrPcb::DrainInputBuffer() {
 
 } /* extern "C" */
 
-
-
-
-StrPcb::StrPcb(int target) : buffer(new int)
-{
+StrPcb::StrPcb(int target) : buffer(new int) {
     int mode = Clamp_Int(1, 0, 2);
 
     intensityMode = mode;
@@ -724,7 +713,8 @@ StrPcb::StrPcb(int target) : buffer(new int)
     errorCode[1] = 0;
     errorCode[2] = 0;
     stickyError = 0;
-    AmUart_Open0(g_strPcbUartTxBuf, 0x200, g_strPcbUartRxBuf, 0x200, (u8 *)&flags); /* Open0 copies its 3 settings bytes from flags */
+    AmUart_Open0(g_strPcbUartTxBuf, 0x200, g_strPcbUartRxBuf, 0x200,
+                 (u8 *)&flags); /* Open0 copies its 3 settings bytes from flags */
     {
         Stopwatch sw;
         sw.Start();

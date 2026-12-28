@@ -13,10 +13,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTicks.h"
 
-
-
-void Item_Tick_UniboAttached(ItemObject *self)
-{
+void Item_Tick_UniboAttached(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     float m[4][4];
 
@@ -93,9 +90,7 @@ void Item_Tick_UniboAttached(ItemObject *self)
     ItemObject_TickTimers(w->timers);
 }
 
-
-void Item_Tick_Unibo(ItemObject *self)
-{
+void Item_Tick_Unibo(ItemObject *self) {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int i;
     ItemObject *o;
@@ -126,4 +121,3 @@ void Item_Tick_Unibo(ItemObject *self)
         Item_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
     }
 }
-

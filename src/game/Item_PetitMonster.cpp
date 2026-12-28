@@ -19,9 +19,7 @@
 #include "game/SoundMgr_SE.h"
 #include "game/ItemFinish.h"
 
-
-static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginOrbitHitterFor(self, &sub->anchor, &sub->timers[1], 30);
@@ -35,8 +33,7 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -49,8 +46,7 @@ static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     Vec t;
 
     switch (self->step) {
@@ -108,9 +104,7 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 
-
-void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
-{
+void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
     Vec n;
     int hit;
 
@@ -158,7 +152,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         switch (hit) {
         case ITEMCOLL_HIT:
             RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                        ItemAlias_HitRemapLookup(self->kind), 0);
+                                    ItemAlias_HitRemapLookup(self->kind), 0);
         case ITEMCOLL_BLOCKED:
             if (hit == ITEMCOLL_BLOCKED) {
                 RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
@@ -173,7 +167,8 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case ITEMCOLL_DEFLECTED:
             RaceVoice_OnItemDeflected(sub->driver, ItemTracker_GetTargetKart(self));
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position,
+                                            self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[2] = 5;
             break;
@@ -216,12 +211,10 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-
 #include "game/Item_WaraiBukuro.h"
 #include "game/ItemTicks.h"
 
-static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
-{
+static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub) {
     float gy;
 
     switch (self->step) {
@@ -257,8 +250,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     Item_EaseScale(self, 5.0f);
 }
 
-void Item_Tick_PetitMonster(ItemObject *self)
-{
+void Item_Tick_PetitMonster(ItemObject *self) {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -317,4 +309,3 @@ void Item_Tick_PetitMonster(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     ItemObject_TickTimers(sub->timers);
 }
-

@@ -111,7 +111,8 @@ int KartPreview::Update(float target) {
     } else if (action == 1) {
         this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
         this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[0]);
-        this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->outBlend, this->body->GetRootJObj());
+        this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->outBlend,
+                                     this->body->GetRootJObj());
         if ((this->outBlend += this->outBlendStep) >= 1.0f) {
             this->animNext = 0;
         }
@@ -121,7 +122,8 @@ int KartPreview::Update(float target) {
             this->frame += this->speed;
             if (this->inBlend < 1.0f) {
                 this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animCur]);
-                this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->inBlend, this->body->GetRootJObj());
+                this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
+                                             this->inBlend, this->body->GetRootJObj());
                 this->inBlend += this->inBlendStep;
             } else {
                 this->parts[this->animNext]->Exec();
@@ -131,7 +133,8 @@ int KartPreview::Update(float target) {
         } else {
             this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->leanSet + this->animBase]);
             this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animNext]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->outBlend, this->body->GetRootJObj());
+            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
+                                         this->outBlend, this->body->GetRootJObj());
             this->outBlend += this->outBlendStep;
             if (this->outBlend >= 1.0f) {
                 this->animNext = 0;
@@ -145,7 +148,8 @@ int KartPreview::Update(float target) {
         this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 5]);
         if (this->leanBlend < 1.0f) {
             this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->leanBlend, this->body->GetRootJObj());
+            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
+                                         this->leanBlend, this->body->GetRootJObj());
             if ((this->leanBlend += 0.1f) >= 1.0f) {
                 this->leanBlend = 1.0f;
             }
@@ -160,7 +164,8 @@ int KartPreview::Update(float target) {
         this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 10]);
         if (this->leanBlend < 1.0f) {
             this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->leanBlend, this->body->GetRootJObj());
+            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
+                                         this->leanBlend, this->body->GetRootJObj());
             if ((this->leanBlend += 0.1f) >= 1.0f) {
                 this->leanBlend = 1.0f;
             }
@@ -175,7 +180,8 @@ int KartPreview::Update(float target) {
         this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 15]);
         if (this->leanBlend < 1.0f) {
             this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), this->leanBlend, this->body->GetRootJObj());
+            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
+                                         this->leanBlend, this->body->GetRootJObj());
             if ((this->leanBlend += 0.1f) >= 1.0f) {
                 this->leanBlend = 1.0f;
             }
@@ -186,7 +192,8 @@ int KartPreview::Update(float target) {
         this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
         if (this->leanBlend > 0.0f) {
             this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->leanSet + this->animBase]);
-            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(), 1.0f - this->leanBlend, this->body->GetRootJObj());
+            this->body->BlendOrCopyTimed(this->effect->GetRootJObj(), this->hand->GetRootJObj(),
+                                         1.0f - this->leanBlend, this->body->GetRootJObj());
             if ((this->leanBlend -= 0.1f) <= 0.0f) {
                 this->leanBlend = 0.0f;
                 this->leanSet = 0;
@@ -307,7 +314,6 @@ extern "C++" KartPreview::~KartPreview()
 
 #include "game/types/KartModelFiles.h"
 
-
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
         return;
@@ -341,8 +347,8 @@ KartPreview::KartPreview(int id, void *anim) {
     body = new clNormal3D(chara->driver_model, 0);
     hand = new clNormal3D(chara->bone_model, 0);
     effect = new clNormal3D(chara->bone_b_model, 0);
-    kart->SetAnimBinding((float (*)[4])anim, 0);
-    body->SetAnimBinding((float (*)[4])anim, 0);
+    kart->SetAnimBinding((float(*)[4])anim, 0);
+    body->SetAnimBinding((float(*)[4])anim, 0);
     body->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (i = 0; i < 0x31; i++) {
         if (chara->anims[i] != 0) {

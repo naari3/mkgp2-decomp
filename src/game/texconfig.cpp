@@ -23,8 +23,7 @@
  * target does not have either.
  */
 #pragma exceptions off
-void SceneInterfaceUser(clSceneInterface *p)
-{
+void SceneInterfaceUser(clSceneInterface *p) {
     p->~clSceneInterface();
 }
 #pragma exceptions reset

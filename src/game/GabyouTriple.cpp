@@ -62,8 +62,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
 struct Vec;
 
-void GabyouTripleParent_Update(ItemObject *self)
-{
+void GabyouTripleParent_Update(ItemObject *self) {
     GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
     ItemObject *c;
     int i;
@@ -99,7 +98,8 @@ void GabyouTripleParent_Update(ItemObject *self)
                 sub->items[i]->sprite.alpha = self->sprite.alpha;
                 Mtx_Copy(sub->items[i]->sprite.matrix, self->sprite.matrix);
                 Vec3_Copy(&sub->items[i]->position, &self->position);
-                SpriteSlot_SetAnimFrameAndApplyScale(&sub->items[i]->sprite, (signed char)(i + 1), self->sprite.frame);
+                SpriteSlot_SetAnimFrameAndApplyScale(&sub->items[i]->sprite, (signed char)(i + 1),
+                                                     self->sprite.frame);
                 SpriteSlot_TickAnim(&sub->items[i]->sprite);
             }
         }
@@ -111,7 +111,8 @@ void GabyouTripleParent_Update(ItemObject *self)
                         c->variant = i;
                         WORK(c)->aliased = sub->aliased;
                         WORK(c)->aliasKind = sub->aliasKind;
-                        Mtx44_GetTranslation_RowMajor(&c->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
+                        Mtx44_GetTranslation_RowMajor(&c->position,
+                                                      KartDriver_GetJointByIdx(sub->driver, 0xC));
                         Vec3_Copy(&WORK(c)->dir, &sub->launchDir);
                         WORK(c)->owner = sub->owner;
                         WORK(c)->driver = sub->driver;
@@ -140,8 +141,7 @@ void GabyouTripleParent_Update(ItemObject *self)
 /* Where a flying shell's trail ends, in its own space (after the parent's
  * launch tables: deferred inlining emits those first). */
 
-void GabyouTripleChild_Update(ItemObject *self)
-{
+void GabyouTripleChild_Update(ItemObject *self) {
     ItemWorkCommon *sub;
     Mtx44 m44;
     Mtx44 m44b;
@@ -225,8 +225,7 @@ void GabyouTripleChild_Update(ItemObject *self)
  * with the args evaluated right to left (flag, remap, kart), which gives
  * hit/remap their target registers; `!!` makes the bool flag.
  */
-void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
-{
+void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
     int hit;
     float groundY;
     float slope;
@@ -247,142 +246,141 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         self->subStep = 0;
         /* fall through */
     case ITEM_STEP_RUN:
-    switch (self->subStep) {
-    case ITEM_STEP_SETUP:
-        Item_HitOnWithShadow(self);
-        Item_StartSpriteAnim(self, 0);
-        sub->timers[0] = 0x384;
-        sub->timers[1] = 0;
-        sub->timers[2] = 0;
-        self->subStep++;
-        ItemHitRegistry_AddEntry(self);
-        /* fall through */
-    case ITEM_STEP_RUN:
-        self->velocity.y += -0.1f;
-        Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-        break;
-    case 2:
-        break;
-    }
-    Item_EaseScale(self, 1.5f);
-    hit = ItemCollision_Check(self);
-    switch (hit) {
-    case ITEMCOLL_HIT:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
-                    !!(self->subStep == 3 ? 1 : 0));
-        /* fall through */
-    case ITEMCOLL_BLOCKED:
-    case ITEMCOLL_DEFLECTED:
-        if (self->subStep != 3 && hit == ITEMCOLL_DEFLECTED) {
-            sub->counter = 0;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            self->position, self->velocity);
-            Item_FlyFreeFor(self, &sub->timers[2], 5);
+        switch (self->subStep) {
+        case ITEM_STEP_SETUP:
+            Item_HitOnWithShadow(self);
+            Item_StartSpriteAnim(self, 0);
+            sub->timers[0] = 0x384;
+            sub->timers[1] = 0;
+            sub->timers[2] = 0;
+            self->subStep++;
+            ItemHitRegistry_AddEntry(self);
+            /* fall through */
+        case ITEM_STEP_RUN:
+            self->velocity.y += -0.1f;
+            Item_HomingScanAndSteer(self, &self->rotation.y, 1);
+            break;
+        case 2:
             break;
         }
-        if (hit == ITEMCOLL_HIT) {
-            ItemHit_Dispatch(self, 0, &self->position, 0);
+        Item_EaseScale(self, 1.5f);
+        hit = ItemCollision_Check(self);
+        switch (hit) {
+        case ITEMCOLL_HIT:
+            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
+                                    ItemAlias_HitRemapLookup(self->kind), !!(self->subStep == 3 ? 1 : 0));
+            /* fall through */
+        case ITEMCOLL_BLOCKED:
+        case ITEMCOLL_DEFLECTED:
+            if (self->subStep != 3 && hit == ITEMCOLL_DEFLECTED) {
+                sub->counter = 0;
+                Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                                self->position, self->velocity);
+                Item_FlyFreeFor(self, &sub->timers[2], 5);
+                break;
+            }
+            if (hit == ITEMCOLL_HIT) {
+                ItemHit_Dispatch(self, 0, &self->position, 0);
+            }
+            Item_HitOffKeepTarget(self, &sub->target);
+            self->velocity.y = 2.0f;
+            DrawEffect_FreeAndClear(&sub->fx);
+            Item_React(self, ITEM_REACT_HIT_KART);
+            return;
+        case ITEMCOLL_HELD:
+            Item_HitOffKeepTarget(self, &sub->target);
+            DrawEffect_FreeAndClear(&sub->fx);
+            Item_React(self, ITEM_REACT_TETHER);
+            return;
+        case ITEMCOLL_NO_HIT:
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
         }
-        Item_HitOffKeepTarget(self, &sub->target);
-        self->velocity.y = 2.0f;
-        DrawEffect_FreeAndClear(&sub->fx);
-        Item_React(self, ITEM_REACT_HIT_KART);
-        return;
-    case ITEMCOLL_HELD:
-        Item_HitOffKeepTarget(self, &sub->target);
-        DrawEffect_FreeAndClear(&sub->fx);
-        Item_React(self, ITEM_REACT_TETHER);
-        return;
-    case ITEMCOLL_NO_HIT:
-        ItemTracker_SetTrackPhase(self, 1);
-        break;
-    }
-    if (sub->timers[2] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
-    if (self->hitState == ITEMHIT_HIT) {
-        Item_HitOff(self);
-        DrawEffect_FreeAndClear(&sub->fx);
-        if (self->hitSource == ITEMHIT_SRC_ITEM) {
-            Item_KnockUp(self, 0.2f);
-            Item_React(self, ITEM_REACT_ITEM_HIT);
+        if (sub->timers[2] == 0) {
+            ItemTracker_SetTrackPhase(self, 1);
+        }
+        if (self->hitState == ITEMHIT_HIT) {
+            Item_HitOff(self);
+            DrawEffect_FreeAndClear(&sub->fx);
+            if (self->hitSource == ITEMHIT_SRC_ITEM) {
+                Item_KnockUp(self, 0.2f);
+                Item_React(self, ITEM_REACT_ITEM_HIT);
+                return;
+            }
+            Item_React(self, ITEM_REACT_PUSHED);
             return;
         }
-        Item_React(self, ITEM_REACT_PUSHED);
-        return;
-    }
-    if (self->subStep != 3) {
-        if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
-            Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
-            self->rotation.y = Vec3_ToYaw(&self->velocity);
+        if (self->subStep != 3) {
+            if (Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
+                Item_BounceOffWall(0.2f, 0.0f, self, wallNormal, 0, 1);
+                self->rotation.y = Vec3_ToYaw(&self->velocity);
+            }
         }
-    }
-    Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
-    if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
-        switch (self->subStep) {
-    case 1:
-        self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
-        if (sum.y < groundY) {
-            self->position.y = groundY;
-            self->velocity.y = 0.0f;
-            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            self->subStep = self->subStep + 1;
-        }
-        break;
-    case 2:
-        if (sub->timers[1] == 0) {
-            DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
-            sub->timers[1] = 3;
-        }
-        slope = 1.6666666f;
-        slope = (float)sin((float)atan(slope));
-        peak = 3.0f * slope;
-        angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
-        if (angle < 1.570796f) {
-            rise = 3.0f * angle / 1.570796f;
-        } else if (angle < 2.356194f) {
-            rise = 3.0f + (angle - 1.570796f) * (peak - 3.0f) / 0.785398f;
+        Vec3_Add_DestFirst(&sum, &self->position, &self->velocity);
+        if (ItemObject_GetGroundTypeAt(sum, &groundY, 0) != 0) {
+            switch (self->subStep) {
+            case 1:
+                self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+                if (sum.y < groundY) {
+                    self->position.y = groundY;
+                    self->velocity.y = 0.0f;
+                    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
+                    self->subStep = self->subStep + 1;
+                }
+                break;
+            case 2:
+                if (sub->timers[1] == 0) {
+                    DrawEffect_ItemHitOriented_Spawn(self->position, self->velocity, 1);
+                    sub->timers[1] = 3;
+                }
+                slope = 1.6666666f;
+                slope = (float)sin((float)atan(slope));
+                peak = 3.0f * slope;
+                angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
+                if (angle < 1.570796f) {
+                    rise = 3.0f * angle / 1.570796f;
+                } else if (angle < 2.356194f) {
+                    rise = 3.0f + (angle - 1.570796f) * (peak - 3.0f) / 0.785398f;
+                } else {
+                    rise = peak + (angle - 2.356194f) * (5.0f - peak) / 0.785398f;
+                }
+                rise = rise * self->scale;
+                self->position.y = groundY + rise;
+                pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
+                self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
+                if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
+                    Item_Stop(self);
+                    sub->fx = DrawEffect_SpawnDirect(EffectVfx7F_PulseFan_Tick);
+                    self->subStep = self->subStep + 1;
+                }
+                break;
+            case 3:
+                self->position.y = groundY;
+                dpitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+                self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, dpitch, 0.087266445f);
+                dpitchL = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
+                self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, dpitchL, 0.087266445f);
+                break;
+            }
         } else {
-            rise = peak + (angle - 2.356194f) * (5.0f - peak) / 0.785398f;
+            Item_HitOff(self);
+            DrawEffect_FreeAndClear(&sub->fx);
+            Item_React(self, ITEM_REACT_FELL);
+            return;
         }
-        rise = rise * self->scale;
-        self->position.y = groundY + rise;
-        pitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, rise);
-        self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
-        if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
-            Item_Stop(self);
-            sub->fx = DrawEffect_SpawnDirect(EffectVfx7F_PulseFan_Tick);
-            self->subStep = self->subStep + 1;
+        if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
+            Item_HitOff(self);
+            DrawEffect_FreeAndClear(&sub->fx);
+            DrawEffect_FreeAndClear(&sub->fx);
+            if (self->variant == 0) {
+                ItemObject_DecrementCategoryBudget(self);
+            }
+            ItemObject_FreeToPool(self);
         }
-        break;
-    case 3:
-        self->position.y = groundY;
-        dpitch = Item_ProbeForwardGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, dpitch, 0.087266445f);
-        dpitchL = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, 0.0f);
-        self->rotation.z = AngleStepTowards_Shortest(self->rotation.z, dpitchL, 0.087266445f);
-        break;
-        }
-    } else {
-        Item_HitOff(self);
-        DrawEffect_FreeAndClear(&sub->fx);
-        Item_React(self, ITEM_REACT_FELL);
-        return;
-    }
-    if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
-        Item_HitOff(self);
-        DrawEffect_FreeAndClear(&sub->fx);
-        DrawEffect_FreeAndClear(&sub->fx);
-        if (self->variant == 0) {
-            ItemObject_DecrementCategoryBudget(self);
-        }
-        ItemObject_FreeToPool(self);
-    }
     }
 }
 
-void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
-{
+void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub) {
     Vec kartPos;
     Vec kartPos2;
     float groundY;
@@ -448,8 +446,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
-{
+static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_BeginReturnToOwner(self, &sub->u14.tether, &sub->u18.tetherScale);
@@ -458,18 +455,17 @@ static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether) != 0) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self,
+                                    &sub->u14.tether) != 0) {
         Item_Finish(self);
     }
 }
 
-static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
-{
+static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_StopNoShadow(self);
-        Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
-                                &self->hitBy->position);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 0x1E;
         self->step = self->step + 1;
         break;
