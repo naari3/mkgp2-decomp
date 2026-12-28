@@ -26,12 +26,12 @@
 extern "C" {
 
 /* Course-side warp node: four ground corners plus entry/exit points. */
-typedef struct WarpNode {
+struct WarpNode {
     Vec corner[4]; /* 0x00 */
     Vec exitPos;   /* 0x30 */
     Vec exitAim;   /* 0x3C */
     float speed;     /* 0x48 */
-} WarpNode;
+};
 
 } /* extern "C" */
 

@@ -10,7 +10,7 @@
 #include "game/Item.h"
 #include "game/types/VfxSlot.h"
 
-typedef struct { const char *joints[3]; } StarJoints;
+struct StarJoints { const char *joints[3]; };
 
 static inline void ReleaseSprayChildren(DrawEffect *effect, DrawEffectWork *group) {
     int index;

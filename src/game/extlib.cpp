@@ -123,7 +123,7 @@ extern "C" {
  */
 
 /* HSD_TECnst (sysdolphin texp.h) */
-typedef struct TECnst {
+struct TECnst {
     int type;         /* 0x00 */
     struct TECnst *next; /* 0x04 */
     void *val;        /* 0x08 */
@@ -131,7 +131,7 @@ typedef struct TECnst {
     u8 ctype;         /* 0x0D */
     u8 reg;           /* 0x0E */
     u8 idx;           /* 0x0F */
-} TECnst;
+};
 
 /* dolphin/gx/GXTev.h clashes with this unit's own u32 */
 GXTevKColorID g_tevKColorIds[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };

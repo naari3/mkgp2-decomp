@@ -54,7 +54,7 @@ int Tachometer_SetCoinCount(int count) { /* 0x800AB1BC size:0x64 */
     return 1;
 }
 
-typedef struct TachGlyphPos { int id; float x; float y; } TachGlyphPos;
+struct TachGlyphPos { int id; float x; float y; };
 /* Tachometer sprite resources, one pair per glyph indexed by g_tachUnit (the
  * digit glyphs by [glyph][unit]). Init and Destroy index the body from row 0,
  * the needle from row 2 and the digit plate from row 28. */

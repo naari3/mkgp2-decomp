@@ -4823,7 +4823,7 @@ const char *const g_namcamPhotoNames[4] = {
 };
 /* --- owned .data 0x80422208..0x8048DAA8 (tools/own_data.py) --- */
 /* One sprite/texture resource record (stride 0x28). Field meanings from the accessors below. */
-typedef struct ResourceTableEntry {
+struct ResourceTableEntry {
     short id;                /* 0x00 */
     short _pad02;            /* 0x02 always 0 */
     float offset_x;          /* 0x04 ResourceTable_GetOffsetXY */
@@ -4838,7 +4838,7 @@ typedef struct ResourceTableEntry {
     float scaleY;            /* 0x20 */
     unsigned char flags;     /* 0x24 */
     unsigned char _pad25[3]; /* 0x25..0x27 */
-} ResourceTableEntry;
+};
 ResourceTableEntry kResourceTableMain[11008] = {
     { 0, 0, 0.0f, 0.0f, 640.0f, 480.0f, 0, 0, -1, 0, 1.0f, 1.0f, 9, { 0, 0, 0 } },
     { 1, 0, 0.0f, 0.0f, 640.0f, 480.0f, 1, 0, -1, 0, 1.0f, 1.0f, 9, { 0, 0, 0 } },

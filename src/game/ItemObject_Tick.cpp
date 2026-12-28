@@ -43,14 +43,14 @@
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectItemFx.h"
 
-typedef struct PulseKey {
+struct PulseKey {
     float t[9];
     float v[9];
-} PulseKey;
+};
 
-typedef struct {
+struct PulseTable {
     PulseKey axis[3];
-} PulseTable;
+};
 
 static const PulseTable s_pulseTable = { {
     { { 0.0f, 8.0f, 17.0f, 45.0f, 73.0f, 101.0f, 150.0f, 178.0f, 200.0f },

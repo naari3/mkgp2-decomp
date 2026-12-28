@@ -1,13 +1,13 @@
 #include "game/ItemRes_LookupDatPathByKey.h"
-typedef struct ItemResKey {
+struct ItemResKey {
     int key;
     int pad;
-} ItemResKey;
+};
 
-typedef struct ItemResPath {
+struct ItemResPath {
     const char *path;
     const char *pad;
-} ItemResPath;
+};
 
 const ItemResPath g_itemResPaths[0xF6] = {
     {"item_box.dat","item_box.dat"},

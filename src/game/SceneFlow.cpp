@@ -4,11 +4,11 @@
  * The cleanup list consists of the two sentinel nodes in BSS.
  */
 
-typedef struct SceneCleanupNode {
+struct SceneCleanupNode {
     struct SceneCleanupNode *next;
     struct SceneCleanupNode *prev;
     char _pad8[0xC];
-} SceneCleanupNode;
+};
 
 SceneCleanupNode g_sceneCleanupHead;
 SceneCleanupNode g_sceneCleanupTail;

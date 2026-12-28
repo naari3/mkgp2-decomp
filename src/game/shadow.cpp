@@ -49,12 +49,12 @@ static inline void HSD_ShadowSetIntensity(HSD_Shadow *shadow, unsigned char inte
 
 #include "sysdolphin/baselib/initialize.h"
 extern "C" {
-typedef struct SRViewingRect {
+struct SRViewingRect {
     Vec origin, up_v, right_v, eye_v, eye_vn;
     float distance;
     float top, bottom, left, right;
     int bits;
-} SRViewingRect;
+};
 /* sysdolphin/baselib/mtx.h takes a float (*)[4] and a float *; this unit passes a void * matrix and a Vec * */
 void HSD_MtxGetTranslate(void *mtx, Vec *out);
 void HSD_ShadowInit(HSD_Shadow *shadow);

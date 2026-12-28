@@ -35,17 +35,17 @@
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
-typedef struct ScalarCurve4 {
+struct ScalarCurve4 {
     float t[4];
     float v[4];
-} ScalarCurve4;
+};
 
-typedef struct VecCurve5 {
+struct VecCurve5 {
     float t[5];
     float x[5];
     float y[5];
     float z[5];
-} VecCurve5;
+};
 
 /* .rodata 0x80331698..0x80331BD8, after the shared speed table. */
 static const Vec sFollowOffset = { 0.0f, 25.0f, 5.0f };

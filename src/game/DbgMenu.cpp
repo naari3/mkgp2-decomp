@@ -79,11 +79,11 @@ public:
     clHidaka() { sel = 8; scene = 0; }
 };
 
-typedef struct ResNode {
+struct ResNode {
     signed char type;
     unsigned char pad[3];
     void *data;
-} ResNode;
+};
 
 extern "C" {
 struct InputManager;

@@ -40,14 +40,14 @@ extern "C" long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statu
 /* NamCam image fetch: HTTP GET over the AC socket layer into the capture
  * buffer, polled once per frame. Returns 1 when a complete JPEG arrived. */
 
-typedef struct NamCamTimeout {
+struct NamCamTimeout {
     int sec;
     int usec;
-} NamCamTimeout;
+};
 
-typedef struct NamCamFdSet {
+struct NamCamFdSet {
     unsigned int bits[8];
-} NamCamFdSet;
+};
 
 #define NAMCAM_BUFFER_SIZE 0x80000
 

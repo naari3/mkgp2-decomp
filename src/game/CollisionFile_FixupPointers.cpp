@@ -3,17 +3,17 @@
 
 /* On disk, TerrainGrid::cells and TerrainCell::tris/walls occupy one word
  * each. The counts following the two cell addresses stay unchanged. */
-typedef struct CollisionFileCell {
+struct CollisionFileCell {
     unsigned int triangleAddress;
     int triangleCount;
     unsigned int wallAddress;
     int wallCount;
-} CollisionFileCell;
+};
 
-typedef struct CollisionFileHeader {
+struct CollisionFileHeader {
     unsigned char gridParameters[0x28];
     unsigned int cellsAddress;
-} CollisionFileHeader;
+};
 
 static inline CollisionFileCell *GetFileCells(CollisionFileHeader *file) {
     if (sizeof(void *) == sizeof(unsigned int)) {

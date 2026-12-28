@@ -72,13 +72,13 @@ extern "C" {
 
 float g_biribiriGlowYOffset = -20.0f;
 
-typedef struct BiribiriObstacleDesc {
+struct BiribiriObstacleDesc {
     Vec a;
     Vec b;
     float yaw;
     int model;
     unsigned char glow;
-} BiribiriObstacleDesc;
+};
 
 /* --- .rodata of this scene (0x80357B00..0x803580F8) --- */
 /* Table at the start of this scene's .rodata (0x80357B00); no code reference. */

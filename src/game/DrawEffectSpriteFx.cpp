@@ -138,9 +138,9 @@ void CharaPop12_Update(ItemObject *self);
  * queues Render in the sorted draw list; Render draws the child sprite
  * twice, billboarded towards the camera at two fixed screen offsets.
  */
-typedef struct TwinOffsets {
+struct TwinOffsets {
     Vec v[3];
-} TwinOffsets;
+};
 class clDrawManager;
 /* state.h leaves it out: the GX enum header does not go with every unit that
  * includes state.h (clCSSceneTest.cpp). */
@@ -197,7 +197,7 @@ static inline void Carrot_Billboard(float m[4][4]) {
     Matrix4_PreMultiplyRotX(pitch, m, m);
     Matrix4_PreMultiplyRotY(yaw, m, m);
 }
-typedef struct Carrots {
+struct Carrots {
     KartDriver *kart;      /* 0x00 */
     KartDriver *owner;     /* 0x04 */
     int names[2];          /* 0x08 the two name sprites (NameSprites_Select) */
@@ -209,11 +209,11 @@ typedef struct Carrots {
     float yaw[3];          /* 0x38 */
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
-} Carrots;
-typedef struct RibbonPts { Vec p[8]; } RibbonPts;
-typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
-typedef struct RibbonF4 { float v[4]; } RibbonF4;
-typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
+};
+struct RibbonPts { Vec p[8]; };
+struct RibbonSigns { int s[8][2]; };
+struct RibbonF4 { float v[4]; };
+struct RibbonUvIdx { int i[4][2]; };
 extern "C" unsigned int __cvt_fp2unsigned(float f); /* compiler runtime helper, no header */
 static inline int Ribbon_GetKind(int id) {
     switch (id) {
@@ -251,7 +251,7 @@ static inline int Ribbon_GetKind(int id) {
         return 2;
     }
 }
-typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
+struct RibbonTexIds { int id[4]; };
 /*
  * ParticleBurst @ 0x800B4164..0x800B4804.
  *
@@ -261,7 +261,7 @@ typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
  * have left the screen; DrawCb queues Draw in the sorted draw list; Draw
  * emits one screen-space quad per live particle through the GX FIFO.
  */
-typedef struct BurstParticle {
+struct BurstParticle {
     float x;      /* 0x00 */
     float y;      /* 0x04 */
     float z;      /* 0x08 */
@@ -271,7 +271,7 @@ typedef struct BurstParticle {
     float vrot;   /* 0x18 */
     signed char delay; /* 0x1C */
     signed char dead;  /* 0x1D */
-} BurstParticle;
+};
 void ParticleBurst_Draw(DrawEffect *self);
 /* Named apart from the sinf and cosf that dolphin/types.h declares through
  * cmath.h. */

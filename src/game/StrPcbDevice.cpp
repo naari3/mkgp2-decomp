@@ -62,12 +62,12 @@ inline void StrPcb::ForceRun() {
 
 extern "C" {
 #include "game/types/BackupData.h"
-typedef struct StrPcbChanStatus {
+struct StrPcbChanStatus {
     int word0;
     int word4;
     int word8;
     int errorCount;
-} StrPcbChanStatus;
+};
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
 /* triforce/amjvs.h returns unsigned char here and takes struct JvsStats

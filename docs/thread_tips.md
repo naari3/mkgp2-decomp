@@ -11992,6 +11992,10 @@ reports a linkage clash in clGame.h without them.
 blocks that hold only member functions, static functions and data, types,
 comments and preprocessor lines (none of those take C linkage); lane 1 ran
 it on 11 units on 12-28 with the dol unchanged.
+`python3 -I tools/untypedef_struct.py FILE...` turns the C idiom
+`typedef struct X { ... } X;` (or an untagged one) into `struct X { ... };`;
+lane 1 ran it on 28 units below 0x80140000 on 12-28 (51 types, dol and
+host_check unchanged).
 
 A sprite view whose own inline constructor calls Sprite_CreateWithParams
 with constants can be a plain `Sprite` built with Sprite's four-argument
