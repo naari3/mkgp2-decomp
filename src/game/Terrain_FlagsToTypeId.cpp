@@ -1,4 +1,3 @@
-/* ---- Terrain_FlagsToTypeId.c ---- */
 #include "game/Terrain_FlagsToTypeId.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/GameIds.h"

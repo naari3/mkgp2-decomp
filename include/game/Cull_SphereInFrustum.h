@@ -22,9 +22,6 @@ unsigned char Cull_SphereVisibleEx(Vec *p, Vec *out, float r);
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/HSD_JObj.h"
 
 #ifdef __cplusplus
@@ -37,9 +34,5 @@ void Occluder_FreeAll(void);
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 
 #endif /* GAME_CULL_SPHEREINFRUSTUM_H */

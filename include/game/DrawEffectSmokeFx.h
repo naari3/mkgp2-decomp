@@ -14,26 +14,11 @@ extern "C" {
 void DrawEffect_KartWheel_TripleChildSpawn(struct DrawEffect *);
 void DrawEffect_KartWheel_TripleChildUpdate(struct DrawEffect *child, Vec pos, float scale, float alpha);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void EffectVfx82_FieldItemDropPuff_Tick(struct DrawEffect *);
 
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/DrawEffect.h"
 struct Mtx34;
@@ -45,7 +30,7 @@ extern "C" {
 void EffectVfx4E_TextSplash_Tick(struct DrawEffect *self);
 void EffectVfx7F_PulseFan_Tick(struct DrawEffect *self);
 void EffectVfx88_DustHelix_Tick(struct DrawEffect *self);
-void Effect_CompoundRing_PlaceChildren(struct DrawEffect *effect, void *source, float angle, float scale, float opacity);
+void Effect_CompoundRing_PlaceChildren(struct DrawEffect *effect, float (*source)[4], float angle, float scale, float opacity);
 void Effect_DustBurst4_Update(struct DrawEffect *self);
 void Effect_KartAuraCompound_Update(struct DrawEffect *effect);
 void Effect_KartGlow_Update(struct DrawEffect *self);

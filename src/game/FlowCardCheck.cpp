@@ -122,7 +122,7 @@ static const int kCharaFrames[2][6][2] = {
 };
 static const int kCharaGroups[2][6] = { { 0, 3, 4, 5, 2, 11 }, { 6, 7, 8, 10, 12, -1 } };
 static const float kCharaY[3] = {146.0f, 208.0f, 271.0f};
-static const int kCharaParams[5] = {0x13B9, 0x13BA, 0x13BB, 0x13BC, 0x13BD};
+static const int kCharaParams[5] = {RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_BANANA, RES_ITEM_TILE_TATUMAKI, RES_ITEM_TILE_BLACK_KOURA, RES_ITEM_TILE_DOKU_BANANA_HOU};
 static const Vec2 kGPGrpPos[9] = {{320.0f, 250.0f}, {176.0f, 160.0f}, {465.0f, 160.0f}, {176.0f, 228.0f}, {465.0f, 228.0f}, {176.0f, 296.0f}, {465.0f, 296.0f}, {176.0f, 364.0f}, {465.0f, 364.0f}};
 static const Vec2 kGPTextPos[4] = {{398.0f, 100.0f}, {32.0f, 99.0f}, {230.0f, 99.0f}, {455.0f, 104.0f}};
 static const Vec2 kGPHandlePos[2] = {{320.0f, 250.0f}, {40.0f, 102.0f}};
@@ -160,15 +160,15 @@ static inline void SetCharaGroupFrame(SpriteAnimHandle *group, const int &which,
 }
 
 static inline void SetSpecialCharaCards(SpriteAnimHandle *group, int res) {
-    group->SetAnimParamCached(0x13B9, res);
-    group->SetAnimParamCached(0x13BA, RES_BLANK);
-    group->SetAnimParamCached(0x13BB, RES_BLANK);
-    group->SetAnimParamCached(0x13BC, RES_BLANK);
-    group->SetAnimParamCached(0x13BD, RES_BLANK);
+    group->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, res);
+    group->SetAnimParamCached(RES_ITEM_TILE_BANANA, RES_BLANK);
+    group->SetAnimParamCached(RES_ITEM_TILE_TATUMAKI, RES_BLANK);
+    group->SetAnimParamCached(RES_ITEM_TILE_BLACK_KOURA, RES_BLANK);
+    group->SetAnimParamCached(RES_ITEM_TILE_DOKU_BANANA_HOU, RES_BLANK);
 }
 
 static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
-    res = 0x1422;
+    res = RES_ITEM_TILE_UNKNOWN;
     int unlocked = ItemUnlock_Get(id, j + 1);
     if (pd->unlockFlags[unlocked] == 1) res = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, unlocked), 0);
 }
@@ -184,8 +184,8 @@ static inline void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, c
             group->SetAnimParamCached(kCharaParams[j], res);
         }
     } else {
-        int res = 0x1422;
-        if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) res = 0x140A;
+        int res = RES_ITEM_TILE_UNKNOWN;
+        if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) res = RES_ITEM_TILE_STAR;
         SetSpecialCharaCards(group, res);
     }
     SetCharaGroupFrame(group, which, index);
@@ -208,8 +208,8 @@ static inline void SetPageCharaGroup(clFlowCCCharaItem *page, int index) {
             group->SetAnimParamCached(kCharaParams[j], res);
         }
     } else {
-        int res = 0x1422;
-        if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) res = 0x140A;
+        int res = RES_ITEM_TILE_UNKNOWN;
+        if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) res = RES_ITEM_TILE_STAR;
         SetSpecialCharaCards(group, res);
     }
     SetCharaGroupFrame(group, page->which, index);
@@ -411,7 +411,7 @@ void clFlowCCDate::OnHidden() {
 
 void clFlowCCDate::Unused14() {}
 
-clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), paramId(0x1E1D), first(0), indicator(0) {
+clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(0x1E1D), first(0), indicator(0) {
     PlayerData *pd = &g_playerData;
     for (int k = 0; k < 7; k++) grp[k] = 0;
     indicator = new SpritePairOwner(-1, 0x4A, -1, 0x1875, 4);
@@ -426,7 +426,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     for (int row = 0; row < 5; row++) {
         for (int col = 0; col < 12; col++) {
             int i = row * 12 + col;
-            int res = 0x1422;
+            int res = RES_ITEM_TILE_UNKNOWN;
             if (pd->unlockFlags[kCards[row][col]] == 1) res = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]), 0);
             cards[i].Clear();
             cards[i].resId = res;
@@ -625,7 +625,7 @@ void clFlowCCItem::SlideOut() {
 
 void clFlowCCItem::Unused14() {}
 
-clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0), cursorGroup(0), cursorSlot(0), first(1), resId(0x13B9), paramId(0x1E1D) {
+clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0), cursorGroup(0), cursorSlot(0), first(1), resId(RES_ITEM_TILE_MIDORI_KOURA), paramId(0x1E1D) {
     PlayerData *pd = &g_playerData;
     for (int i = 0; i < 11; i++) grp[i] = 0;
     SpriteGroup_CreateOrInit(&grp[0], kCharaGrp0, 0, kCharaGrpPos[0].x, kCharaGrpPos[0].y);
@@ -640,25 +640,25 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     SpriteGroup_CreateOrInit(&grp[6], kCharaGrp9, 0, kCharaGrpPos[6].x, kCharaGrpPos[6].y);
     SpriteGroup_CreateOrInit(&grp[7], kCharaGrp10, 0, kCharaGrpPos[7].x, kCharaGrpPos[7].y);
     SpriteAnimSample out;
-    grp[2]->sprite->Sample(0x13B9, &out);
+    grp[2]->sprite->Sample(RES_ITEM_TILE_MIDORI_KOURA, &out);
     slots[0][0] = out.x;
-    grp[2]->sprite->Sample(0x13BA, &out);
+    grp[2]->sprite->Sample(RES_ITEM_TILE_BANANA, &out);
     slots[0][1] = out.x;
-    grp[2]->sprite->Sample(0x13BB, &out);
+    grp[2]->sprite->Sample(RES_ITEM_TILE_TATUMAKI, &out);
     slots[0][2] = out.x;
-    grp[2]->sprite->Sample(0x13BC, &out);
+    grp[2]->sprite->Sample(RES_ITEM_TILE_BLACK_KOURA, &out);
     slots[0][3] = out.x;
-    grp[2]->sprite->Sample(0x13BD, &out);
+    grp[2]->sprite->Sample(RES_ITEM_TILE_DOKU_BANANA_HOU, &out);
     slots[0][4] = out.x;
-    grp[3]->sprite->Sample(0x13B9, &out);
+    grp[3]->sprite->Sample(RES_ITEM_TILE_MIDORI_KOURA, &out);
     slots[1][0] = out.x;
-    grp[3]->sprite->Sample(0x13BA, &out);
+    grp[3]->sprite->Sample(RES_ITEM_TILE_BANANA, &out);
     slots[1][1] = out.x;
-    grp[3]->sprite->Sample(0x13BB, &out);
+    grp[3]->sprite->Sample(RES_ITEM_TILE_TATUMAKI, &out);
     slots[1][2] = out.x;
-    grp[3]->sprite->Sample(0x13BC, &out);
+    grp[3]->sprite->Sample(RES_ITEM_TILE_BLACK_KOURA, &out);
     slots[1][3] = out.x;
-    grp[3]->sprite->Sample(0x13BD, &out);
+    grp[3]->sprite->Sample(RES_ITEM_TILE_DOKU_BANANA_HOU, &out);
     slots[1][4] = out.x;
     for (int i = 0; i < 6; i++) {
         int group = i + 2;

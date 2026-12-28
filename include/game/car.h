@@ -19,18 +19,6 @@ float KartItem_GetMaxSpeedWithBonus(struct clCarObject *self);
  * tools/extab_user_renames.json links it to the constructor. */
 void CarObject_Init(struct CICar*,int,int,float,float,float,int,int,unsigned char,int,int,unsigned char);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 unsigned char CarObject_GetDrift(struct clCarObject *__restrict self, float *__restrict outTime);
 void DebugOverlay_KartPhysicsForLocalPlayer(void);
 

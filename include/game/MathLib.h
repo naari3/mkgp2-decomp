@@ -69,9 +69,6 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], Vec translation, Vec angles);
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/Matrix.h"
 struct EulerAngles;
 struct MgrVec;
@@ -89,10 +86,6 @@ void Mtx44_Lerp(float out[4][4], float a[4][4], float b[4][4], float t);
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-#include "game/types/Matrix.h"
 struct EulerAngles;
 struct MgrVec;
 struct Mtx34;

@@ -23,9 +23,6 @@ void Effect_TwoChild_Res3C_3D_Init(struct DrawEffect *);
 }
 #endif
 
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
 #include "game/types/DrawEffect.h"
 
 #ifdef __cplusplus

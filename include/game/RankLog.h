@@ -13,17 +13,6 @@ extern "C" {
 
 void TitleStats_ResetRaceStagingState(clRankLog *log);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void Empty_NokoNokoHook(int hook, int value, int text);
 void RankLog_OnHit(clRankLog *, int);
 void RankLog_OnMatchEnd(clRankLog *, int, struct KartDriver *, struct KartDriver *);

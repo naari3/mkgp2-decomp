@@ -81,7 +81,6 @@ typedef struct SparkOffsets {
 } SparkOffsets;
 
 #include "game/DrawEffectHitFx.h"
-#include "game/DrawEffectHitFx.h"
 #include "game/ItemStateInline.h"
 struct SpriteSlot;
 #include "game/SpriteSlot.h"

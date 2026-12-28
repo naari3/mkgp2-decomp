@@ -11,6 +11,8 @@ struct Vec;
 extern "C" {
 #endif
 
+/* Draws the effect at a position with a scale and an opacity. */
+void DrawEffect_ApplyScaleAndIntensity(struct DrawEffect *effect, Vec position, float scale, float intensity);
 void Effect_Cluster16_Update(struct DrawEffect *);
 void Effect_ExplosionPiece_Update(struct DrawEffect *);
 void Effect_HitFlash_Update(struct DrawEffect *);

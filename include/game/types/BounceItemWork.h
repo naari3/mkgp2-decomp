@@ -22,7 +22,7 @@ struct BounceItemWork {
     /* 0x034 */ Vec anchor;  /* launch point; rebound direction */
     /* 0x040 */ Vec offset;  /* position relative to the hit kart */
     /* 0x04C */ unsigned char pad_04C[0x20];
-    /* 0x06C */ void *anim;  /* AnimStatePool entry while held */
+    /* 0x06C */ struct AnimState *anim;  /* AnimStatePool entry while held */
     /* 0x070 */ unsigned char pad_070[0xC];
     /* 0x07C */ int approach;
     /* 0x080 */ unsigned char pad_080[0x18];

@@ -1,4 +1,3 @@
-/* ---- Item_Kamen.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"

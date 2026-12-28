@@ -204,10 +204,10 @@ void HeartCompoundItem_Update(ItemObject *self) {
     if (sub->fx != 0) {
         JointByName_GetLocalMatrix4x3(jm, &self->sprite, "heart_k_center_joint");
         if (self->sprite.animated) {
-            Effect_CompoundRing_PlaceChildren(sub->fx, &jm, self->rotation.y,
+            Effect_CompoundRing_PlaceChildren(sub->fx, jm, self->rotation.y,
                                               self->scale, self->sprite.alpha);
         } else {
-            Effect_CompoundRing_PlaceChildren(sub->fx, &jm, self->rotation.y,
+            Effect_CompoundRing_PlaceChildren(sub->fx, jm, self->rotation.y,
                                               self->scale, 0.0f);
         }
     }

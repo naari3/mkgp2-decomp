@@ -34,7 +34,7 @@ void AnimStatePool_FreeAll(void) {
     }
 }
 
-void* AnimStatePool_Alloc(void* data) {
+AnimState* AnimStatePool_Alloc(void* data) {
     for (int i = 0; i < 32; ++i) {
         if (g_animStatePool[i] == 0) {
             g_animStatePool[i] = new AnimState(data);

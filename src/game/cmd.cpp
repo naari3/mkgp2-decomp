@@ -23,7 +23,7 @@ static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 void InputCmd::ClearSamples() {
     int i;
     for (i = this->capacity; i-- > 0;) {
-        InputCmdSampleView *sample = &this->samples[i];
+        InputCmdSample *sample = &this->samples[i];
         sample->x = 0.0f;
         sample->y = 0.0f;
         sample->z = 0.0f;
@@ -74,7 +74,7 @@ static int ScanAccelAddBrake(InputCmd *self)
     int budget = 15;
     int index = WrapInRange(self->writeIndex - 1, 0, self->capacity - 1);
     while (index != self->readIndex) {
-        InputCmdSampleView *sample = &self->samples[index];
+        InputCmdSample *sample = &self->samples[index];
         float y, z;
         if (!sample->live) return 0;
         y = sample->y;
@@ -105,7 +105,7 @@ static int ScanAccelAndBrake(InputCmd *self)
     int budget = 15;
     int index = WrapInRange(self->writeIndex - 1, 0, self->capacity - 1);
     while (index != self->readIndex) {
-        InputCmdSampleView *sample = &self->samples[index];
+        InputCmdSample *sample = &self->samples[index];
         float y, z;
         if (!sample->live) return 0;
         y = sample->y;
@@ -156,7 +156,7 @@ void InputCmd::TickAndDetectAndClear() {
 }
 
 void InputCmd::PushSample(int code, float x, float y, float z) {
-    InputCmdSampleView *sample = &this->samples[this->writeIndex];
+    InputCmdSample *sample = &this->samples[this->writeIndex];
     sample->x = x;
     sample->y = y;
     sample->z = z;
@@ -184,7 +184,7 @@ InputCmd::InputCmd(int count)
     mode = 0;
     config = s_jumpMode;
     capacity = count;
-    samples = new InputCmdSampleView[capacity];
+    samples = new InputCmdSample[capacity];
     readIndex = 0;
     writeIndex = 0;
     detected = 0;
@@ -212,8 +212,8 @@ void InputCmd_SetJumpMode(int jumpMode)
 
 }
 
-/* `new InputCmdSampleView[n]` runs it for every sample. */
-InputCmdSampleView::InputCmdSampleView()
+/* `new InputCmdSample[n]` runs it for every sample. */
+InputCmdSample::InputCmdSample()
 {
     live = 0;
 }

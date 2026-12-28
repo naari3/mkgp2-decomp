@@ -302,7 +302,6 @@ extern "C" {
 
 #include "game/types/HSD_JObj.h"
 
-#include "game/types/RenderTargetHolder.h"
 
 #include "game/types/CharacterData.h"
 

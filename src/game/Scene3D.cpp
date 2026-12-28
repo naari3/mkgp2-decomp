@@ -57,7 +57,6 @@ static const Vec s_cameraOrigin = { 0.0f, 0.0f, 0.0f };
 
 extern "C" {
 #include "sysdolphin/baselib/lobj.h"
-#include "game/Cull_SphereInFrustum.h"
 }
 clCamera::clCamera(const char *name) {
 

@@ -3,9 +3,6 @@
 
 struct SoundSource;
 
-/* Merged from 6 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-
 /* KartAudioChannel::mode (KartAudioChannel_SetMode): the kart's looping
  * tyre SE, 0x51 while gripping, 0x52 while drifting (clCarObject::StartDrift). */
 enum KartAudioMode {
@@ -13,6 +10,8 @@ enum KartAudioMode {
     KARTAUDIO_DRIFT = 1
 };
 
+/* A kart's sounds (KartAudioChannel.cpp): the engine, the tyres on the
+ * ground, jumps, voices and the item sounds, played at the kart. */
 typedef struct KartAudioChannel KartAudioChannel;
 struct KartAudioChannel {
     /* 0x000 */ int charId;  /* indexes the voice base table */

@@ -35,6 +35,8 @@ struct InputManager;
 #include "game/InputMgr.h"
 #include "game/G2DLoad.h"
 #include <dolphin/gx/GXManage.h>
+/* clEzNamCam2's image copy; its header (NamCamFlow_missing_private.h) also
+ * brings that unit's GX inlines, so the prototype is repeated here. */
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height, int format, unsigned short left, unsigned short top, unsigned short right, unsigned short bottom, unsigned short outWidth, unsigned short outHeight, int outFormat);
 #include "game/CardCreate_Page.h"
 #include "game/PCBCheck.h"

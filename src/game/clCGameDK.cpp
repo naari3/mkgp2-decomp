@@ -147,7 +147,6 @@ struct InputManager;
 #include "game/Debug.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/mtx_fns.h"
-#include "game/DrawEffectPoolFns.h"
 #include "game/CoinMilage.h"
 #include "game/CObjLineBuffer.h"
 }
@@ -210,7 +209,6 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
-#include "game/HudManager.h"
 #include "game/types/RaceSound.h"
 #include "game/types/clNormal3D.h"
 

@@ -3,8 +3,10 @@
 
 struct TDrawEntry;
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* One of the 32 transparent-draw slots (g_transparentDrawSlots,
+ * SceneDrawList.cpp; TransparentDraw.cpp sorts them): the owner (-1 =
+ * free), its rank in the sort, its distance, its state, and the entry it
+ * draws. */
 typedef struct TDrawSlot TDrawSlot;
 struct TDrawSlot {
     /* 0x000 */ int owner;  /* also: id */

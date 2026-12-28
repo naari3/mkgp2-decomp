@@ -83,7 +83,6 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
 /* 0x800D7ACC->CheckPairCollision(): sphere test between two item
  * objects; on overlap the lower-priority one (or both on a tie) is pushed out
  * along the centre line and flagged as hit. */
-#include "game/types/ItemObject.h"
 
 
 void ItemObject::CheckPairCollision(ItemObject *b) {
@@ -209,7 +208,6 @@ ItemObject *ItemObject_SpawnWithAlias(int id, int aliasKind)
 }
 
 /* ---- ItemObject_FreeToPool ---- */
-#include "game/ItemObjectPool.h"
 
 void ItemObject_FreeToPool(ItemObject *item)
 {
@@ -219,7 +217,6 @@ void ItemObject_FreeToPool(ItemObject *item)
 }
 
 /* ---- ItemObject_AllocFromPool ---- */
-#include "game/ItemObjectPool.h"
 
 ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 {
@@ -229,9 +226,7 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 /* ---- reset, update and render ---- */
 /* Item pool rendering, frame updates and explicit resource cleanup. */
 } /* extern "C" */
-#include "game/ItemObjectPool.h"
 #include "game/os_time.h"
-#include "game/types/clNormal3D.h"
 
 #include "game/types/ScopedTimer.h"
 static inline void DestroySlots(ItemObject *first)
@@ -272,7 +267,6 @@ void ItemObjectManager_Update(void)
  */
 #include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
-#include "game/types/clNormal3D.h"
 #include "game/types/ItemObjectManager.h"
 
 #include "game/types/operator_new.h"
@@ -303,8 +297,6 @@ extern "C" {
 
 /* ---- ItemObjectManager::RenderImpl ---- */
 /* Item object manager: draw every active item slot and its ground shadow. */
-#include "game/types/ItemObjectManager.h"
-#include "game/ItemGroundProbe.h"
 
 #include "game/SpriteSlot.h"
 #include "game/Cull_SphereInFrustum.h"
@@ -398,10 +390,7 @@ void ItemObjectManager::RenderImpl()
  * refresh its world position (optionally from a named joint) and collision
  * radius, then test every live pair once for item/item or item/kart hits. */
 
-#include "game/ItemModelTables.h"
-#include "game/types/ItemObjectManager.h"
 
-#include "game/SpriteSlot.h"
 
 void ItemObjectManager::TickActiveItems()
 {

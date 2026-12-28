@@ -1,8 +1,8 @@
 #ifndef GAME_TYPES_MEDIABUFFER_H
 #define GAME_TYPES_MEDIABUFFER_H
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* One of TCPConn's six transmit buffers (g_mediaBuffers): whether it is in
+ * use, and its memory. */
 typedef struct MediaBuffer MediaBuffer;
 struct MediaBuffer {
     /* 0x000 */ unsigned char busy;

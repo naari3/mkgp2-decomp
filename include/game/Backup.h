@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -23,9 +22,6 @@ void card_backup(void);
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/TaEntry.h"
 
@@ -50,11 +46,6 @@ extern const char *g_buildDate;
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-#include "game/types/TaEntry.h"
 
 #ifdef __cplusplus
 extern "C" {

@@ -11,7 +11,6 @@
 
 #include "game/types/math_fns.h"
 
-#include "game/DrawEffectPool.h"
 
 #include "game/Item.h"
 #include "game/SoundMgr_SE.h"

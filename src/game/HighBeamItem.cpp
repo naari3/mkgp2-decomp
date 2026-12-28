@@ -73,12 +73,7 @@ void OnaraItem_Tick(ItemObject *self)
     }
 }
 
-/* ---- HighBeamItem ---- */
 #include "game/types/BombWork.h"
-#include "game/types/DrawEffect.h"
-#include "game/types/ItemObject.h"
-#include "game/types/Vec.h"
-#include "game/DrawEffectAccess.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/VfxSlot.h"

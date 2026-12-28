@@ -50,7 +50,7 @@ HSD_JObj *JObj_GetChild(HSD_JObj *self)
     return self->child;
 }
 
-struct DObjView *DObj_GetNext(struct DObjView *self)
+HSD_DObj *DObj_GetNext(HSD_DObj *self)
 {
     if (self != 0) {
         return self->next;

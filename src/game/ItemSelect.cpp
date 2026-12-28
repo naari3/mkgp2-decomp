@@ -331,7 +331,6 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
  * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
  * the item button lights of the cabinet are cleared through the StrPcb. */
 #include "game/types/BackupData.h"
-#include "game/clGame.h"
 
 #include "game/MemoryManager_Alloc.h"
 

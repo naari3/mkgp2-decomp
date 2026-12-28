@@ -5,19 +5,12 @@
 #include "game/LapBanner.h"
 #include "game/KartItem.h"
 /*
- * LapBannerScene @ 0x800882B8..0x80088700 (.text)
- *
- * Final-lap banner scene object:
- *   +0x0  clNormal3D *obj  (the banner model; owns the banner archive/JObj tree)
- *   +0x4  void *driver     (KartDriver the banner follows)
- *   +0x8  u8    active
- *   +0xC  float timer      (frames since trigger)
- *
- * Functions:
- *   0x800882B8 LapBannerScene_TriggerBannerAnim (0x4C)
- *   0x80088304 LapBannerScene_RenderIfActive    (0x54)
- *   0x80088358 LapBannerScene_UpdateAndDriveAnim(0x348)
- *   0x800886A0 LapBannerScene_Dtor              (0x60)
+ * The final-lap banner (FinalLapBanner, types/FinalLapBanner.h),
+ * 0x800882B8..0x80088700:
+ *   0x800882B8 FinalLapBanner::TriggerBannerAnim  (0x4C)
+ *   0x80088304 FinalLapBanner::RenderIfActive     (0x54)
+ *   0x80088358 FinalLapBanner::UpdateAndDriveAnim (0x348)
+ *   0x800886A0 LapBannerScene_Dtor                (0x60, the destructor)
  *
  * The JObj setter idiom (assert line numbers 0x3B8/0x3C6/0x3D4/0x2B8/0x2B9/
  * 0x25D) is the one of Object_SetJObjRotationX/Y/Z (clNormal3D.cpp).
@@ -26,7 +19,6 @@
 #include "game/speed_curves.h"
 #include "game/types/HSD_JObj.h"
 
-typedef FinalLapBanner LapBannerScene;
 
 #include "game/types/Vec.h"
 
@@ -35,7 +27,7 @@ typedef FinalLapBanner LapBannerScene;
 #include "sysdolphin/baselib/jobj.h"
 struct clNormal3D;
 #include "game/clNormal3D.h"
-#include "game/JyugemuReverseFlag.h"
+#include "game/types/JyugemuReverseFlag.h"
 struct HSD_JObj;
 #include "game/clGame.h"
 #include "game/types/mtx_fns.h"
@@ -49,11 +41,11 @@ struct HSD_JObj;
  * front of every string of the file. */
 #include "game/JObjMtxDirty.h"
 
-static inline void advance_timer(LapBannerScene *self) {
+static inline void advance_timer(FinalLapBanner *self) {
     self->timer += 1.0f;
     if (self->timer >= 150.0f) {
         self->active = 0;
-        SetEnable__18JyugemuReverseFlagFUc(1);
+        JyugemuReverseFlag::SetEnable(1);
     }
 }
 
@@ -110,11 +102,10 @@ static inline void set_rotation_y(struct clNormal3D *obj, float v) {
 }
 
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
- * model (Japanese or overseas variant) used by LapBannerScene and places
+ * model (Japanese or overseas variant) used by FinalLapBanner and places
  * its root JObj. */
 #include "game/types/size_t.h"
 #include "game/BootDispatcher.h"
-#include "game/KartItem.h"
 #include "game/types/operator_new.h"
 
 
@@ -149,30 +140,30 @@ void *LapBannerScene_Dtor(struct FinalLapBanner *self, short flag) {
     return self;
 }
 
-int LapBannerScene_UpdateAndDriveAnim(struct FinalLapBanner *self) {
+int FinalLapBanner::UpdateAndDriveAnim() {
     float (*mtx)[4];
     struct clCamera *cobj;
     Vec at;
     Vec eye;
     Vec dir;
 
-    if (self->obj == 0) {
+    if (this->obj == 0) {
         return 0;
     }
-    if (self->driver == 0) {
+    if (this->driver == 0) {
         return 0;
     }
-    if (self->active == 0) {
+    if (this->active == 0) {
         return 0;
     }
 
-    advance_timer(self);
+    advance_timer(this);
 
-    mtx = KartDriver_GetKartRootMtx(self->driver);
+    mtx = KartDriver_GetKartRootMtx(this->driver);
 
-    set_position_x(self->obj, mtx[0][3]);
-    set_position_y(self->obj, 28.0f + mtx[1][3]);
-    set_position_z(self->obj, mtx[2][3]);
+    set_position_x(this->obj, mtx[0][3]);
+    set_position_y(this->obj, 28.0f + mtx[1][3]);
+    set_position_z(this->obj, mtx[2][3]);
 
     cobj = GetCourseScene3D();
     if (cobj != 0) {
@@ -181,31 +172,31 @@ int LapBannerScene_UpdateAndDriveAnim(struct FinalLapBanner *self) {
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
-        set_rotation_y(self->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
+        set_rotation_y(this->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
     }
 
-    clNormal3D_Exec(self->obj);
-    Object_DriveAnimMatrix(self->obj);
+    clNormal3D_Exec(this->obj);
+    Object_DriveAnimMatrix(this->obj);
     return 1;
 }
 
-int LapBannerScene_RenderIfActive(struct FinalLapBanner *self) {
-    struct clNormal3D *obj = self->obj;
+int FinalLapBanner::RenderIfActive() {
+    struct clNormal3D *obj = this->obj;
 
     if (obj == 0) {
         return 0;
     }
-    if (self->active == 0) {
+    if (this->active == 0) {
         return 0;
     }
     Object_RenderJObjTree(obj, 7);
     return 1;
 }
 
-void LapBannerScene_TriggerBannerAnim(struct FinalLapBanner *self) {
+void FinalLapBanner::TriggerBannerAnim() {
 
-    self->active = 1;
-    self->timer = 0.0f;
-    clNormal3D_SetAnimLoop(self->obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
-    SetEnable__18JyugemuReverseFlagFUc(0);
+    this->active = 1;
+    this->timer = 0.0f;
+    clNormal3D_SetAnimLoop(this->obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
+    JyugemuReverseFlag::SetEnable(0);
 }

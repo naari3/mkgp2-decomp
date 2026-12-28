@@ -548,11 +548,8 @@ clGameBattle::~clGameBattle() {
 #include "game/singleton.h"
 #include "game/types/CommRing.h"
 #include "game/types/AIItemSlot.h"
-#include "game/types/KartDriver.h"
 #include "game/KartMovement.h"
 #include "game/types/clInputInterface.h"
-#include "game/RankLog.h"
-#include "game/HitMessageOverlay.h"
 extern "C" {
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
@@ -570,16 +567,13 @@ struct InputManager;
 #include "dolphin/vi/vifuncs.h"
 #include "game/TCPConn.h"
 #include "game/AIItemSlot.h"
-#include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 #include "game/ItemSelect.h"
 
 #include "game/PathManager.h"
-void __dt__11LakituStartFv(void *lakitu, int flag); /* the deleting destructor of LakituStart by its link name (the class is not visible here) */
 #include "game/JyugemuFlag.h"
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-#include "game/DrawEffectPoolFns.h"
 
 #include "game/CObjLineBuffer.h"
 #include "game/types/teSingleton.h"
@@ -972,14 +966,12 @@ int clGameBattle::Update()
     ClSound_UpdateListenerFromCourseCamera();
     PathManager_UpdateAll(g_vsPathManager);
     if (lakitu != 0 && !lakitu->UpdateCountdown()) {
-        /* the destructor is called directly with the delete flag: a
-         * delete-expression would test lakitu for null a second time */
-        __dt__11LakituStartFv(lakitu, 1);
+        delete lakitu;
         lakitu = 0;
     }
     flag->Tick();
     reverseFlag->Tick();
-    LapBannerScene_UpdateAndDriveAnim(lapBanner);
+    lapBanner->UpdateAndDriveAnim();
     environment->UpdateAndCullZones_Timed();
 
     /* rank among the humans, and the gap to the neighbours */
@@ -1095,7 +1087,7 @@ int clGameBattle::Update()
             }
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
-                LapBannerScene_TriggerBannerAnim(lapBanner);
+                lapBanner->TriggerBannerAnim();
             } else {
                 RaceSound_OnLap();
             }

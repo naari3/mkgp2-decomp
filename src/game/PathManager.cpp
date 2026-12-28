@@ -499,7 +499,6 @@ extern "C++" void PathManager::ResetCursorForKart(int kart)
  * (first free one when slot == -1) for a car and reset its progress.
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
-#include "game/KartItem.h"
 
 int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, void *kart, int slot)
 {
@@ -559,7 +558,6 @@ int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, v
 
 }
 
-#include "game/types/PathManager.h"
 
 /* 0x8003D158: detaches all eight karts first. */
 PathManager::~PathManager()

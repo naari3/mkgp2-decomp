@@ -211,7 +211,6 @@ FlowDispatcher::~FlowDispatcher()
 }
 
 /* ---- MainGameLoop ---- */
-#include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
 extern "C" {
 #include "game/types/BackupData.h"
@@ -221,7 +220,6 @@ extern "C" {
 #include "dolphin/gx/GXManage.h"
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
-#include "game/PCBCheck.h"
 unsigned char ServiceButton_Handler(void);
 struct InputManager;
 #include "game/WrapInRange.h"
@@ -332,7 +330,6 @@ extern "C" const char g_emptyLabel[];
 
 #include "game/types/clMenu.h"
 
-#include "game/types/FlowDispatcher.h"
 
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *table, int start) {
     entries = table;

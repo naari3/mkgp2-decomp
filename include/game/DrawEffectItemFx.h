@@ -19,26 +19,11 @@ void DrawEffect_Cb_UVScroll_Tick(struct DrawEffect *self);
 void VfxEffect_UpdateChildSpinMatrix_Helper(struct DrawEffect *self, float (*matrix)[4]);
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(struct DrawEffect *self, Vec position, float scale, float alpha);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);
 
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
@@ -53,7 +38,7 @@ void DrawEffect_Cb_KartShadow_TwoSlot(struct DrawEffect *self);
 void DrawEffect_Cb_KartVfx4B_StubInit(struct DrawEffect *self);
 void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *self);
 void DrawEffect_KartImpactRing_AdvanceByVfxDelta(struct DrawEffect *self, Vec origin, float speed, float alpha);
-void DrawEffect_KartImpactRing_SpawnFromVfx(struct DrawEffect *self, void *mtx);
+void DrawEffect_KartImpactRing_SpawnFromVfx(struct DrawEffect *self, float (*mtx)[4]);
 void DrawEffect_KartItemTrail_ExplodeAndPropagate(struct DrawEffect *self, float (*mtx)[4], float alpha);
 void Effect_Burst_Res8F_Update(struct DrawEffect *effect);
 void Effect_Explosion_Compound_Update(struct DrawEffect *effect);

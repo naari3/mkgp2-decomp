@@ -440,7 +440,6 @@ static CourseObject g_courseObjects_vs[] = {
 
 
 extern "C" {
-#include "game/clNormal3D.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "sysdolphin/baselib/jobj.h"

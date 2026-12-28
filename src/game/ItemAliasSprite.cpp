@@ -147,7 +147,7 @@ ItemAliasSprite::ItemAliasSprite(int style_, int layer_) {
     resource = ResolveItem(0, &alias);
     ResCtrl rc;
     rc.Clear();
-    rc.resId = 0x1422;
+    rc.resId = RES_ITEM_TILE_UNKNOWN;
     for (int i = 0; i < 2; ++i) {
         handles[i] = rc.CreateHandle(layer);
         SpriteHandle_SetActiveFlag(handles[i], 0);

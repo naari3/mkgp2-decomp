@@ -19,8 +19,6 @@ const char *PcbConn_GetStateName(TCPConn *self)
 }
 
 /* ---- receive ---- */
-/* Observed receive fields only; no complete TCPConn layout is claimed. */
-
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
 #include "game/TCPListenPoll.h"
 #include "game/types/mem_fns.h"
@@ -228,8 +226,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 }
 
 /* ---- send ---- */
-/* Only fields observed by the send path are modeled. */
-
 
 static inline unsigned char TCPConn_Writable(int socket) { return TCPConn_SelectReady(socket, 1); }
 
@@ -260,7 +256,6 @@ int TCPConn_PollSend(TCPConn *self)
     return 1;
 }
 
-/* ---- TCPConn.c ---- */
 /* TCPConn rx-message peek/consume helpers.
  *
  * role 1 = incoming connection.
@@ -332,7 +327,7 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
 
 /* ---- TCPConn_EnqueueMessage ---- */
 
-/* Only fields observed by the enqueue routine. */
+/* The header in front of each queued message. */
 
 typedef struct TCPMessageHeader {
     unsigned short type;
@@ -414,8 +409,6 @@ int TCPConn_Reset(TCPConn *conn) {
     return ret;
 }
 
-/* ---- TCPConnPoll ---- */
-/* Only fields observed in the polling state machine are modeled here. */
 
 unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
 {
@@ -441,12 +434,6 @@ unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
     return 0;
 }
 
-/* ---- TCPConnCloseInit ---- */
-
-/* Observed TCP connection fields, not a complete runtime class declaration. */
-
-extern void* TCPConn_AllocTxBuffer(int* size);
-extern int TCPConn_GetChannelDest(int channel, int index);
 
 static inline void TCPConn_CloseSocket(TCPConn* self)
 {

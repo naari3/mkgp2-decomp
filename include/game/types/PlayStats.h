@@ -2,15 +2,28 @@
 #define GAME_TYPES_PLAYSTATS_H
 
 /* Operator play statistics, 0x26C bytes (g_playStats; saved as
- * BackupData::stats through PlayStats_CopyStatsBlock). Members as the
+ * BackupData::stats). Members as the
  * PlayStats_Counters, PlayStats_Session and PlayStats_Accumulate units
  * update them; the names follow the test menu BOOKKEEPING pages that show
  * them (CardCreate_Page.cpp) and the credit kinds CreditMgr_TryConfirmPlay
- * counts. The gaps are not written by any of them. */
+ * counts. The gaps are not written by any of them.
+ *
+ * The cups and characters are members of their own, not arrays: the copy
+ * into BackupData is the operator= the compiler makes for the struct
+ * (0x8008DE60), and it copies member by member, without a loop, only when
+ * no member is an array of arrays or of structs. The code that counts tests
+ * each cup and character on its own, too. */
 typedef struct TaCourseStats {
     unsigned int plays; /* BOOKKEEPING 5/7 course ratio */
     unsigned int best;  /* beat the course record; BOOKKEEPING 6/7 STAFF GHOST PLAY NUMBER */
 } TaCourseStats;
+
+/* Per cup: short, long, short reverse and long reverse course. */
+typedef struct TaCupStats { TaCourseStats course[4]; } TaCupStats;
+typedef struct CupPlays { unsigned int course[4]; } CupPlays;
+
+/* Per character: [0] card buying, [1] non card play. */
+typedef struct CharacterPlays { unsigned int plays[2]; } CharacterPlays;
 
 typedef struct PlayStats {
     /* 0x000 */ unsigned int totalPlaySeconds;
@@ -37,10 +50,38 @@ typedef struct PlayStats {
     /* 0x074 */ unsigned int vsPeers3;
     /* 0x078 */ unsigned int vsPeers4;
     /* 0x07C */ unsigned char pad_07C[0x4];
-    /* 0x080 */ unsigned int vsPlays[8][4]; /* 4/7 course ratio, per cup and S/L/SR/LR */
+    /* 4/7 course ratio, per cup */
+    /* 0x080 */ CupPlays vsMr;
+    /* 0x090 */ CupPlays vsDk;
+    /* 0x0A0 */ CupPlays vsWc;
+    /* 0x0B0 */ CupPlays vsPc;
+    /* 0x0C0 */ CupPlays vsKp;
+    /* 0x0D0 */ CupPlays vsRb;
+    /* 0x0E0 */ CupPlays vsYi;
+    /* 0x0F0 */ CupPlays vsDn;
     /* 0x100 */ unsigned int taCardPlays;   /* BOOKKEEPING 5/7 CARD PLAY RATIO */
-    /* 0x104 */ TaCourseStats ta[8][4];
-    /* 0x204 */ unsigned int charPlays[13][2]; /* 7/7 per character: [0] card buying, [1] non card play */
+    /* 0x104 */ TaCupStats taMr;
+    /* 0x124 */ TaCupStats taDk;
+    /* 0x144 */ TaCupStats taWc;
+    /* 0x164 */ TaCupStats taPc;
+    /* 0x184 */ TaCupStats taKp;
+    /* 0x1A4 */ TaCupStats taRb;
+    /* 0x1C4 */ TaCupStats taYi;
+    /* 0x1E4 */ TaCupStats taDn;
+    /* 7/7 per character */
+    /* 0x204 */ CharacterPlays charMario;
+    /* 0x20C */ CharacterPlays charLuigi;
+    /* 0x214 */ CharacterPlays charPeach;
+    /* 0x21C */ CharacterPlays charBowser;
+    /* 0x224 */ CharacterPlays charToad;
+    /* 0x22C */ CharacterPlays charWario;
+    /* 0x234 */ CharacterPlays charDk;
+    /* 0x23C */ CharacterPlays charYoshi;
+    /* 0x244 */ CharacterPlays charPacman;
+    /* 0x24C */ CharacterPlays charMsPacman;
+    /* 0x254 */ CharacterPlays charBlinky;
+    /* 0x25C */ CharacterPlays charMametch;
+    /* 0x264 */ CharacterPlays charWaluigi;
 } PlayStats;
 
 typedef char PlayStats_size_check[sizeof(PlayStats) == 0x26C ? 1 : -1];

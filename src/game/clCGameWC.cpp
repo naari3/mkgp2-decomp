@@ -88,7 +88,6 @@ struct InputManager;
 #include "game/CoinMilage.h"
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
-#include "game/DrawEffectPoolFns.h"
 #include "game/DrawEffectPool.h"
 
 #include "game/RaceClock.h"
@@ -134,13 +133,11 @@ extern "C" {
 } 
 
 #include "game/types/CourseEnvironment.h"
-#include "game/types/CarObject.h"
 struct RCPlayerCar : CarObject {
     RCPlayerCar(Vec *pos, int chara)
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 #include "game/types/KartDriver.h"
-#include "game/HudManager.h"
 #include "game/types/RaceSound.h"
 
 struct RCDirLine {

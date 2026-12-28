@@ -9,7 +9,7 @@ struct AnimState;
 extern "C" {
 #endif
 
-void *AnimStatePool_Alloc(void *data);
+struct AnimState *AnimStatePool_Alloc(void *data);
 void AnimStatePool_Free(void *state);
 void AnimStatePool_FreeAll(void);
 void AnimStatePool_ZeroInit(void);

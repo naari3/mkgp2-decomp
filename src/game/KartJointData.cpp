@@ -61,7 +61,7 @@ float g_kartAnimBazookaBlendOut = 0.3f;
 float g_kartAnimBazookaWeight = 50.0f;
 
 /* --- .data 0x803FE918, strings .rodata 0x80313648 (-rostr) --- */
-char *mario_cart_tire_fl_joint[13] = {
+const char *mario_cart_tire_fl_joint[13] = {
     "mario_cart_tire_fl_joint",
     "luigi_cart_tire_fl_joint",
     "wario_cart_tire_fl_joint",
@@ -76,8 +76,7 @@ char *mario_cart_tire_fl_joint[13] = {
     "waluigi_cart_tire_fl_joint",
     "mametch_cart_tire_fl_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_tire_fr_joint[13] = {
+const char *mario_cart_tire_fr_joint[13] = {
     "mario_cart_tire_fr_joint",
     "luigi_cart_tire_fr_joint",
     "wario_cart_tire_fr_joint",
@@ -92,8 +91,7 @@ char *mario_cart_tire_fr_joint[13] = {
     "waluigi_cart_tire_fr_joint",
     "mametch_cart_tire_fr_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_tire_rl_joint[13] = {
+const char *mario_cart_tire_rl_joint[13] = {
     "mario_cart_tire_rl_joint",
     "luigi_cart_tire_rl_joint",
     "wario_cart_tire_rl_joint",
@@ -108,8 +106,7 @@ char *mario_cart_tire_rl_joint[13] = {
     "waluigi_cart_tire_rl_joint",
     "mametch_cart_tire_rl_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_tire_rr_joint[13] = {
+const char *mario_cart_tire_rr_joint[13] = {
     "mario_cart_tire_rr_joint",
     "luigi_cart_tire_rr_joint",
     "wario_cart_tire_rr_joint",
@@ -124,8 +121,7 @@ char *mario_cart_tire_rr_joint[13] = {
     "waluigi_cart_tire_rr_joint",
     "mametch_cart_tire_rr_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_ground_fl_joint[13] = {
+const char *mario_cart_ground_fl_joint[13] = {
     "mario_cart_ground_fl_joint",
     "luigi_cart_ground_fl_joint",
     "wario_cart_ground_fl_joint",
@@ -140,8 +136,7 @@ char *mario_cart_ground_fl_joint[13] = {
     "waluigi_cart_ground_fl_joint",
     "mametch_cart_ground_fl_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_ground_fr_joint[13] = {
+const char *mario_cart_ground_fr_joint[13] = {
     "mario_cart_ground_fr_joint",
     "luigi_cart_ground_fr_joint",
     "wario_cart_ground_fr_joint",
@@ -156,8 +151,7 @@ char *mario_cart_ground_fr_joint[13] = {
     "waluigi_cart_ground_fr_joint",
     "mametch_cart_ground_fr_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_ground_rl_joint[13] = {
+const char *mario_cart_ground_rl_joint[13] = {
     "mario_cart_ground_rl_joint",
     "luigi_cart_ground_rl_joint",
     "wario_cart_ground_rl_joint",
@@ -172,8 +166,7 @@ char *mario_cart_ground_rl_joint[13] = {
     "waluigi_cart_ground_rl_joint",
     "mametch_cart_ground_rl_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_ground_rr_joint[13] = {
+const char *mario_cart_ground_rr_joint[13] = {
     "mario_cart_ground_rr_joint",
     "luigi_cart_ground_rr_joint",
     "wario_cart_ground_rr_joint",
@@ -188,8 +181,7 @@ char *mario_cart_ground_rr_joint[13] = {
     "waluigi_cart_ground_rr_joint",
     "mametch_cart_ground_rr_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_engine_joint[13] = {
+const char *mario_cart_engine_joint[13] = {
     "mario_cart_engine_joint",
     "luigi_cart_engine_joint",
     "wario_cart_engine_joint",
@@ -204,8 +196,7 @@ char *mario_cart_engine_joint[13] = {
     "waluigi_cart_engine_joint",
     "mametch_cart_engine_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_body_joint[13] = {
+const char *mario_cart_body_joint[13] = {
     "mario_cart_body_joint",
     "luigi_cart_body_joint",
     "wario_cart_body_joint",
@@ -220,8 +211,7 @@ char *mario_cart_body_joint[13] = {
     "waluigi_cart_body_joint",
     "mametch_cart_body_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_muffler_l_joint[13] = {
+const char *mario_cart_muffler_l_joint[13] = {
     "mario_cart_muffler_l_joint",
     "luigi_cart_muffler_l_joint",
     "wario_cart_muffler_l_joint",
@@ -236,8 +226,7 @@ char *mario_cart_muffler_l_joint[13] = {
     "waluigi_cart_muffler_l_joint",
     "mametch_cart_muffler_l_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_muffler_r_joint[13] = {
+const char *mario_cart_muffler_r_joint[13] = {
     "mario_cart_muffler_r_joint",
     "luigi_cart_muffler_r_joint",
     "wario_cart_muffler_r_joint",
@@ -252,8 +241,7 @@ char *mario_cart_muffler_r_joint[13] = {
     "waluigi_cart_muffler_r_joint",
     "mametch_cart_muffler_r_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_teresa_null_joint[13] = {
+const char *mario_cart_teresa_null_joint[13] = {
     "mario_cart_teresa_null_joint",
     "luigi_cart_teresa_null_joint",
     "wario_cart_teresa_null_joint",
@@ -268,8 +256,7 @@ char *mario_cart_teresa_null_joint[13] = {
     "waluigi_cart_teresa_null_joint",
     "mametch_cart_teresa_null_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_position_joint[13] = {
+const char *mario_cart_position_joint[13] = {
     "mario_cart_position_joint",
     "luigi_cart_position_joint",
     "wario_cart_position_joint",
@@ -284,8 +271,7 @@ char *mario_cart_position_joint[13] = {
     "waluigi_cart_position_joint",
     "mametch_cart_position_joint"
 };
-/* decl: char * / unsigned int */
-char *mario_cart_info_null_joint[13] = {
+const char *mario_cart_info_null_joint[13] = {
     "mario_cart_info_null_joint",
     "luigi_cart_info_null_joint",
     "wario_cart_info_null_joint",
@@ -300,8 +286,7 @@ char *mario_cart_info_null_joint[13] = {
     "waluigi_cart_info_null_joint",
     "mametch_cart_info_null_joint"
 };
-/* decl: char * / unsigned int */
-char *chara_mario_r_hand_null_joint[13] = {
+const char *chara_mario_r_hand_null_joint[13] = {
     "chara_mario_r_hand_null_joint",
     "chara_luigi_r_hand_null_joint",
     "chara_wario_r_hand_null_joint",
@@ -316,8 +301,7 @@ char *chara_mario_r_hand_null_joint[13] = {
     "chara_waluigi_r_hand_null_joint",
     "chara_mametch_r_hand_null_joint"
 };
-/* decl: char * / unsigned int */
-char *chara_mario_hand_goo_joint[13] = {
+const char *chara_mario_hand_goo_joint[13] = {
     "chara_mario_hand_goo_joint",
     "chara_luigi_hand_goo_joint",
     "chara_wario_hand_goo_joint",
@@ -332,8 +316,7 @@ char *chara_mario_hand_goo_joint[13] = {
     "chara_waluigi_hand_goo_joint",
     0
 };
-/* decl: char * / unsigned int */
-char *chara_mario_hand_pa_joint[13] = {
+const char *chara_mario_hand_pa_joint[13] = {
     "chara_mario_hand_pa_joint",
     "chara_luigi_hand_pa_joint",
     "chara_wario_hand_pa_joint",
@@ -348,8 +331,7 @@ char *chara_mario_hand_pa_joint[13] = {
     "chara_waluigi_hand_pa_joint",
     0
 };
-/* decl: char * / unsigned int */
-char *chara_mario_hand_fin_joint[13] = {
+const char *chara_mario_hand_fin_joint[13] = {
     "chara_mario_hand_fin_joint",
     "chara_luigi_hand_fin_joint",
     "chara_wario_hand_fin_joint",
@@ -364,8 +346,7 @@ char *chara_mario_hand_fin_joint[13] = {
     "chara_waluigi_hand_fin_joint",
     "chara_mametch_hand_fin_joint"
 };
-/* decl: char * / unsigned int */
-char *chara_mario_head_null_joint[13] = {
+const char *chara_mario_head_null_joint[13] = {
     "chara_mario_head_null_joint",
     "chara_luigi_head_null_joint",
     "chara_wario_head_null_joint",

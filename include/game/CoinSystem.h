@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 /* CoinSystem_Init's mode and Coin::mode: which coin the course shows. Only
  * Mario coins count for the card (g_coinsCollectedBySlot); without a valid
  * card the course gets item coins. */
@@ -39,9 +38,6 @@ extern int g_coinsCollectedBySlot[4];
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/KartDriver.h"
 

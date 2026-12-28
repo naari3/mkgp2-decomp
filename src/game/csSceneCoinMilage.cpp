@@ -919,7 +919,7 @@ void ItemWnd::ShowItem() {
         spr[1]->SetPos(386.0f, 256.0f);
         spr[1]->SetAnimParam(0x1E1D, rb);
         spr[1]->SetAnimParam(0x17A4, ra);
-        spr[1]->SetAnimParam(0x13B9, (short)Item_GetIconSprite(itemId, 0));
+        spr[1]->SetAnimParam(RES_ITEM_TILE_MIDORI_KOURA, (short)Item_GetIconSprite(itemId, 0));
         spr[1]->layer = 5;
         spr[1]->alpha = 0.0f;
         float pos[12];

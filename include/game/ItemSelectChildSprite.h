@@ -2,7 +2,7 @@
 #define GAME_ITEMSELECTCHILDSPRITE_H
 #include "game/ItemAliasSprite.h"
 
-/* Private observed layouts for the item-selection child at 0x8023DCEC. */
+/* Private types of the item-selection child at 0x8023DCEC. */
 struct ItemSelectChildEffect {
     unsigned char active;
     float x, y, scale;

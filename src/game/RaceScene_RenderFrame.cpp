@@ -78,7 +78,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             }
             self->flag->Render();
             self->reverseFlag->Render();
-            LapBannerScene_RenderIfActive(self->lapBanner);
+            self->lapBanner->RenderIfActive();
             self->environment->RenderObjects_Timed();
             self->environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();

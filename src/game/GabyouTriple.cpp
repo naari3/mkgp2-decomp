@@ -20,10 +20,7 @@
  *
  * Triple-gabyou (pin) child item: per-frame state machines for the homing
  * phase (TickActive), the post-hit / anchored-follow resolve (TickHitResolve)
- * and the master dispatch (Update).
- *
- * Field offsets recovered from the target asm; no shared header exists yet,
- * so the layout is declared locally.
+ * and the master dispatch (Update). The work area is GabyouTripleWork.
  */
 
 #include "game/types/MtxTypes.h"

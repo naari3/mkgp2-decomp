@@ -166,7 +166,6 @@ static inline float Lerp1(float a, float b, float t)
 
 /* Same compiler setup as Vec3_ToPitch: GC/2.7 (no qualifier needed here). */
 
-#include "game/MathInline.h"
 
 #include "game/Rand.h"
 
@@ -346,7 +345,7 @@ void Matrix4_Copy(float dst[4][4], float src[4][4])
     for (i = 0; i < 16; ++i) dst[0][i] = src[0][i];
 }
 
-/* Contiguous observed Mtx44/Vec leaf operations. Shared constants stay external. */
+/* Mtx44 and Vec leaf operations. */
 
 void Matrix4_Identity(Mtx44 matrix)
 {

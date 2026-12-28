@@ -550,7 +550,6 @@ static inline int TargetScore(void)
 
 #include "game/types/Vec.h"
 
-#include "game/types/KartDriver.h"
 
 extern int g_rankLogPrevAir;  /* previous air state */
 extern int g_airStateFrames;  /* frames since air-state change, -1 = unset */

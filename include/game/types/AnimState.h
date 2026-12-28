@@ -5,8 +5,6 @@
 
 struct AnimEntry;
 
-/* Merged from 4 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
 /* AnimState::timerOn[i], how AnimState_Step runs key track i. */
 enum AnimTimerState {
     ANIMTIMER_OFF = 0,    /* held at the first key */

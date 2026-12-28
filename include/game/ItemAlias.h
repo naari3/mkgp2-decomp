@@ -15,18 +15,6 @@ int ItemAlias_HitRemapLookup(int id);
 signed char ItemClass_GetCategory(int idx);
 void ItemObject_NullTick(struct ItemObject *self);
 
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 int ItemAliasTable_LookupSlotIndex(int id);
 int ItemAlias_SourceToDest(int srcId);
 unsigned char ItemClass_IsSelectable(int id);

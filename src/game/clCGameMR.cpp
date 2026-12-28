@@ -86,7 +86,6 @@ struct SuikaBallObj;
 extern void SuikaBallObj_UpdatePhysics(struct SuikaBallObj *ball, float (*kart)[4], Vec *kart_velocity, float radius); /* SuikaBallObj.cpp has no header for it */
 #include "game/PathCursor.h"
 #include "game/types/mtx_fns.h"
-#include "game/DrawEffectPoolFns.h"
 #include "game/types/math_fns.h"
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
@@ -302,7 +301,6 @@ static inline void FreeBufs(clCGameMR *self)
 static inline int GetChara() { return g_characterId; }
 
 #include "game/types/clCamera.h"
-#include "game/HudManager.h"
 #include "game/types/RaceSound.h"
 #include "game/types/clNormal3D.h"
 

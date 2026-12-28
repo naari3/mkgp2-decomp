@@ -509,8 +509,6 @@ static const unsigned int sNoReflectItems[4] = {
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* ---- clCarObject and its parts ---- */
-#include "game/types/KartDriver.h"
-#include "game/types/TornadoEffect.h"
 #include "game/types/KartAudioChannel.h"
 class clCarObject;
 class clHitReaction;
@@ -526,7 +524,6 @@ struct SpeedInitOwner {
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
-#include "game/KartMovement.h"
 void *operator new(size_t);
 void operator delete(void *) throw(); /* the global allocation operators: no game header declares them, and MSL <new> is not on the include path */
 void *operator new(size_t, const char *, int);

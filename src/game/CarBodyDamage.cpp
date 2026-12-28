@@ -675,7 +675,6 @@ static inline void ArmNormalizeCopy(Vec3c* v, const Vec3c* src) {
 }
 
 // Axis normalization uses zero consistently for the degenerate-vector checks.
-#include "game/MathInline.h"
 static inline void ArmAxisNormalize(Vec3c* v) {
     Normalize(v);
 }

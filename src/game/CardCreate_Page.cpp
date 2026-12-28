@@ -4181,38 +4181,38 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int startCursor)
         float total = (float)VersusPlayCount(self);
         PlayStats *stats = &self->data->stats;
         float ratio0 = (float)stats->vsCardPlays / total;
-        float ratio1 = (float)stats->vsPlays[0][0] / total;
-        float ratio2 = (float)stats->vsPlays[0][1] / total;
-        float ratio3 = (float)stats->vsPlays[0][2] / total;
-        float ratio4 = (float)stats->vsPlays[0][3] / total;
-        float ratio5 = (float)stats->vsPlays[1][0] / total;
-        float ratio6 = (float)stats->vsPlays[1][1] / total;
-        float ratio7 = (float)stats->vsPlays[1][2] / total;
-        float ratio8 = (float)stats->vsPlays[1][3] / total;
-        float ratio9 = (float)stats->vsPlays[2][0] / total;
-        float ratio10 = (float)stats->vsPlays[2][1] / total;
-        float ratio11 = (float)stats->vsPlays[2][2] / total;
-        float ratio12 = (float)stats->vsPlays[2][3] / total;
-        float ratio13 = (float)stats->vsPlays[3][0] / total;
-        float ratio14 = (float)stats->vsPlays[3][1] / total;
-        float ratio15 = (float)stats->vsPlays[3][2] / total;
-        float ratio16 = (float)stats->vsPlays[3][3] / total;
-        float ratio17 = (float)stats->vsPlays[4][0] / total;
-        float ratio18 = (float)stats->vsPlays[4][1] / total;
-        float ratio19 = (float)stats->vsPlays[4][2] / total;
-        float ratio20 = (float)stats->vsPlays[4][3] / total;
-        float ratio21 = (float)stats->vsPlays[5][0] / total;
-        float ratio22 = (float)stats->vsPlays[5][1] / total;
-        float ratio23 = (float)stats->vsPlays[5][2] / total;
-        float ratio24 = (float)stats->vsPlays[5][3] / total;
-        float ratio25 = (float)stats->vsPlays[6][0] / total;
-        float ratio26 = (float)stats->vsPlays[6][1] / total;
-        float ratio27 = (float)stats->vsPlays[6][2] / total;
-        float ratio28 = (float)stats->vsPlays[6][3] / total;
-        float ratio29 = (float)stats->vsPlays[7][0] / total;
-        float ratio30 = (float)stats->vsPlays[7][1] / total;
-        float ratio31 = (float)stats->vsPlays[7][2] / total;
-        float ratio32 = (float)stats->vsPlays[7][3] / total;
+        float ratio1 = (float)stats->vsMr.course[0] / total;
+        float ratio2 = (float)stats->vsMr.course[1] / total;
+        float ratio3 = (float)stats->vsMr.course[2] / total;
+        float ratio4 = (float)stats->vsMr.course[3] / total;
+        float ratio5 = (float)stats->vsDk.course[0] / total;
+        float ratio6 = (float)stats->vsDk.course[1] / total;
+        float ratio7 = (float)stats->vsDk.course[2] / total;
+        float ratio8 = (float)stats->vsDk.course[3] / total;
+        float ratio9 = (float)stats->vsWc.course[0] / total;
+        float ratio10 = (float)stats->vsWc.course[1] / total;
+        float ratio11 = (float)stats->vsWc.course[2] / total;
+        float ratio12 = (float)stats->vsWc.course[3] / total;
+        float ratio13 = (float)stats->vsPc.course[0] / total;
+        float ratio14 = (float)stats->vsPc.course[1] / total;
+        float ratio15 = (float)stats->vsPc.course[2] / total;
+        float ratio16 = (float)stats->vsPc.course[3] / total;
+        float ratio17 = (float)stats->vsKp.course[0] / total;
+        float ratio18 = (float)stats->vsKp.course[1] / total;
+        float ratio19 = (float)stats->vsKp.course[2] / total;
+        float ratio20 = (float)stats->vsKp.course[3] / total;
+        float ratio21 = (float)stats->vsRb.course[0] / total;
+        float ratio22 = (float)stats->vsRb.course[1] / total;
+        float ratio23 = (float)stats->vsRb.course[2] / total;
+        float ratio24 = (float)stats->vsRb.course[3] / total;
+        float ratio25 = (float)stats->vsYi.course[0] / total;
+        float ratio26 = (float)stats->vsYi.course[1] / total;
+        float ratio27 = (float)stats->vsYi.course[2] / total;
+        float ratio28 = (float)stats->vsYi.course[3] / total;
+        float ratio29 = (float)stats->vsDn.course[0] / total;
+        float ratio30 = (float)stats->vsDn.course[1] / total;
+        float ratio31 = (float)stats->vsDn.course[2] / total;
+        float ratio32 = (float)stats->vsDn.course[3] / total;
         int row;
         if (0.0f == total) {
             ratio0 = 0.0f;
@@ -4270,38 +4270,38 @@ extern "C" int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
         PlayStats *stats = &self->data->stats;
         float total = (float)(stats->ta100cc + stats->ta150cc);
         float ratio0 = (float)stats->taCardPlays / total;
-        float ratio1 = (float)stats->ta[0][0].plays / total;
-        float ratio2 = (float)stats->ta[0][1].plays / total;
-        float ratio3 = (float)stats->ta[0][2].plays / total;
-        float ratio4 = (float)stats->ta[0][3].plays / total;
-        float ratio5 = (float)stats->ta[1][0].plays / total;
-        float ratio6 = (float)stats->ta[1][1].plays / total;
-        float ratio7 = (float)stats->ta[1][2].plays / total;
-        float ratio8 = (float)stats->ta[1][3].plays / total;
-        float ratio9 = (float)stats->ta[2][0].plays / total;
-        float ratio10 = (float)stats->ta[2][1].plays / total;
-        float ratio11 = (float)stats->ta[2][2].plays / total;
-        float ratio12 = (float)stats->ta[2][3].plays / total;
-        float ratio13 = (float)stats->ta[3][0].plays / total;
-        float ratio14 = (float)stats->ta[3][1].plays / total;
-        float ratio15 = (float)stats->ta[3][2].plays / total;
-        float ratio16 = (float)stats->ta[3][3].plays / total;
-        float ratio17 = (float)stats->ta[4][0].plays / total;
-        float ratio18 = (float)stats->ta[4][1].plays / total;
-        float ratio19 = (float)stats->ta[4][2].plays / total;
-        float ratio20 = (float)stats->ta[4][3].plays / total;
-        float ratio21 = (float)stats->ta[5][0].plays / total;
-        float ratio22 = (float)stats->ta[5][1].plays / total;
-        float ratio23 = (float)stats->ta[5][2].plays / total;
-        float ratio24 = (float)stats->ta[5][3].plays / total;
-        float ratio25 = (float)stats->ta[6][0].plays / total;
-        float ratio26 = (float)stats->ta[6][1].plays / total;
-        float ratio27 = (float)stats->ta[6][2].plays / total;
-        float ratio28 = (float)stats->ta[6][3].plays / total;
-        float ratio29 = (float)stats->ta[7][0].plays / total;
-        float ratio30 = (float)stats->ta[7][1].plays / total;
-        float ratio31 = (float)stats->ta[7][2].plays / total;
-        float ratio32 = (float)stats->ta[7][3].plays / total;
+        float ratio1 = (float)stats->taMr.course[0].plays / total;
+        float ratio2 = (float)stats->taMr.course[1].plays / total;
+        float ratio3 = (float)stats->taMr.course[2].plays / total;
+        float ratio4 = (float)stats->taMr.course[3].plays / total;
+        float ratio5 = (float)stats->taDk.course[0].plays / total;
+        float ratio6 = (float)stats->taDk.course[1].plays / total;
+        float ratio7 = (float)stats->taDk.course[2].plays / total;
+        float ratio8 = (float)stats->taDk.course[3].plays / total;
+        float ratio9 = (float)stats->taWc.course[0].plays / total;
+        float ratio10 = (float)stats->taWc.course[1].plays / total;
+        float ratio11 = (float)stats->taWc.course[2].plays / total;
+        float ratio12 = (float)stats->taWc.course[3].plays / total;
+        float ratio13 = (float)stats->taPc.course[0].plays / total;
+        float ratio14 = (float)stats->taPc.course[1].plays / total;
+        float ratio15 = (float)stats->taPc.course[2].plays / total;
+        float ratio16 = (float)stats->taPc.course[3].plays / total;
+        float ratio17 = (float)stats->taKp.course[0].plays / total;
+        float ratio18 = (float)stats->taKp.course[1].plays / total;
+        float ratio19 = (float)stats->taKp.course[2].plays / total;
+        float ratio20 = (float)stats->taKp.course[3].plays / total;
+        float ratio21 = (float)stats->taRb.course[0].plays / total;
+        float ratio22 = (float)stats->taRb.course[1].plays / total;
+        float ratio23 = (float)stats->taRb.course[2].plays / total;
+        float ratio24 = (float)stats->taRb.course[3].plays / total;
+        float ratio25 = (float)stats->taYi.course[0].plays / total;
+        float ratio26 = (float)stats->taYi.course[1].plays / total;
+        float ratio27 = (float)stats->taYi.course[2].plays / total;
+        float ratio28 = (float)stats->taYi.course[3].plays / total;
+        float ratio29 = (float)stats->taDn.course[0].plays / total;
+        float ratio30 = (float)stats->taDn.course[1].plays / total;
+        float ratio31 = (float)stats->taDn.course[2].plays / total;
+        float ratio32 = (float)stats->taDn.course[3].plays / total;
         if (0.0f == total) {
             ratio0 = 0.0f;
             ratio1 = ratio2 = ratio3 = ratio4 = ratio5 = ratio6 = ratio7 = ratio8 = 0.0f;
@@ -4366,21 +4366,21 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int phase, int startCursor)
             DrawMenu(self, g_bookkeepingStaffGhostItemsV1);
         }
         DrawText(self->text, 126, 96, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[6][0].best, s->ta[6][1].best, s->ta[6][2].best, s->ta[6][3].best);
+            s->taYi.course[0].best, s->taYi.course[1].best, s->taYi.course[2].best, s->taYi.course[3].best);
         DrawText(self->text, 126, 120, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[0][0].best, s->ta[0][1].best, s->ta[0][2].best, s->ta[0][3].best);
+            s->taMr.course[0].best, s->taMr.course[1].best, s->taMr.course[2].best, s->taMr.course[3].best);
         DrawText(self->text, 126, 144, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[7][0].best, s->ta[7][1].best, s->ta[7][2].best, s->ta[7][3].best);
+            s->taDn.course[0].best, s->taDn.course[1].best, s->taDn.course[2].best, s->taDn.course[3].best);
         DrawText(self->text, 126, 168, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[1][0].best, s->ta[1][1].best, s->ta[1][2].best, s->ta[1][3].best);
+            s->taDk.course[0].best, s->taDk.course[1].best, s->taDk.course[2].best, s->taDk.course[3].best);
         DrawText(self->text, 126, 192, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[2][0].best, s->ta[2][1].best, s->ta[2][2].best, s->ta[2][3].best);
+            s->taWc.course[0].best, s->taWc.course[1].best, s->taWc.course[2].best, s->taWc.course[3].best);
         DrawText(self->text, 126, 216, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[3][0].best, s->ta[3][1].best, s->ta[3][2].best, s->ta[3][3].best);
+            s->taPc.course[0].best, s->taPc.course[1].best, s->taPc.course[2].best, s->taPc.course[3].best);
         DrawText(self->text, 126, 240, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[4][0].best, s->ta[4][1].best, s->ta[4][2].best, s->ta[4][3].best);
+            s->taKp.course[0].best, s->taKp.course[1].best, s->taKp.course[2].best, s->taKp.course[3].best);
         DrawText(self->text, 126, 264, 7, 1.0f, "%06d, %06d, %06d, %06d",
-            s->ta[5][0].best, s->ta[5][1].best, s->ta[5][2].best, s->ta[5][3].best);
+            s->taRb.course[0].best, s->taRb.course[1].best, s->taRb.course[2].best, s->taRb.course[3].best);
     }
     return 1;
 }
@@ -4407,37 +4407,37 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         PlayStats *stats = &self->data->stats;
-        float noCardChar0 = (float)stats->charPlays[0][1] / (float)stats->nonCardPlays;
-        float noCardChar1 = (float)stats->charPlays[1][1] / (float)stats->nonCardPlays;
-        float noCardChar2 = (float)stats->charPlays[2][1] / (float)stats->nonCardPlays;
-        float noCardChar3 = (float)stats->charPlays[3][1] / (float)stats->nonCardPlays;
-        float noCardChar4 = (float)stats->charPlays[4][1] / (float)stats->nonCardPlays;
-        float noCardChar5 = (float)stats->charPlays[5][1] / (float)stats->nonCardPlays;
-        float noCardChar6 = (float)stats->charPlays[6][1] / (float)stats->nonCardPlays;
-        float noCardChar7 = (float)stats->charPlays[7][1] / (float)stats->nonCardPlays;
-        float noCardChar8 = (float)stats->charPlays[8][1] / (float)stats->nonCardPlays;
-        float noCardChar9 = (float)stats->charPlays[9][1] / (float)stats->nonCardPlays;
-        float noCardChar10 = (float)stats->charPlays[10][1] / (float)stats->nonCardPlays;
-        float noCardChar11 = (float)stats->charPlays[11][1] / (float)stats->nonCardPlays;
-        float noCardChar12 = (float)stats->charPlays[12][1] / (float)stats->nonCardPlays;
+        float noCardChar0 = (float)stats->charMario.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar1 = (float)stats->charLuigi.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar2 = (float)stats->charPeach.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar3 = (float)stats->charBowser.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar4 = (float)stats->charToad.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar5 = (float)stats->charWario.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar6 = (float)stats->charDk.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar7 = (float)stats->charYoshi.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar8 = (float)stats->charPacman.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar9 = (float)stats->charMsPacman.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar10 = (float)stats->charBlinky.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar11 = (float)stats->charMametch.plays[1] / (float)stats->nonCardPlays;
+        float noCardChar12 = (float)stats->charWaluigi.plays[1] / (float)stats->nonCardPlays;
         if (stats->nonCardPlays == 0) {
             noCardChar0 = noCardChar1 = noCardChar2 = noCardChar3 = noCardChar4 = noCardChar5 = noCardChar6 = noCardChar7 = noCardChar8 = noCardChar9 = noCardChar10 = noCardChar11 = noCardChar12 = 0.0f;
         }
         if (self->variant != 2) {
             PlayStats *s = &self->data->stats;
-            float cardChar0 = (float)s->charPlays[0][0] / (float)s->cardBuys;
-            float cardChar1 = (float)s->charPlays[1][0] / (float)s->cardBuys;
-            float cardChar2 = (float)s->charPlays[2][0] / (float)s->cardBuys;
-            float cardChar3 = (float)s->charPlays[3][0] / (float)s->cardBuys;
-            float cardChar4 = (float)s->charPlays[4][0] / (float)s->cardBuys;
-            float cardChar5 = (float)s->charPlays[5][0] / (float)s->cardBuys;
-            float cardChar6 = (float)s->charPlays[6][0] / (float)s->cardBuys;
-            float cardChar7 = (float)s->charPlays[7][0] / (float)s->cardBuys;
-            float cardChar8 = (float)s->charPlays[8][0] / (float)s->cardBuys;
-            float cardChar9 = (float)s->charPlays[9][0] / (float)s->cardBuys;
-            float cardChar10 = (float)s->charPlays[10][0] / (float)s->cardBuys;
-            float cardChar11 = (float)s->charPlays[11][0] / (float)s->cardBuys;
-            float cardChar12 = (float)s->charPlays[12][0] / (float)s->cardBuys;
+            float cardChar0 = (float)s->charMario.plays[0] / (float)s->cardBuys;
+            float cardChar1 = (float)s->charLuigi.plays[0] / (float)s->cardBuys;
+            float cardChar2 = (float)s->charPeach.plays[0] / (float)s->cardBuys;
+            float cardChar3 = (float)s->charBowser.plays[0] / (float)s->cardBuys;
+            float cardChar4 = (float)s->charToad.plays[0] / (float)s->cardBuys;
+            float cardChar5 = (float)s->charWario.plays[0] / (float)s->cardBuys;
+            float cardChar6 = (float)s->charDk.plays[0] / (float)s->cardBuys;
+            float cardChar7 = (float)s->charYoshi.plays[0] / (float)s->cardBuys;
+            float cardChar8 = (float)s->charPacman.plays[0] / (float)s->cardBuys;
+            float cardChar9 = (float)s->charMsPacman.plays[0] / (float)s->cardBuys;
+            float cardChar10 = (float)s->charBlinky.plays[0] / (float)s->cardBuys;
+            float cardChar11 = (float)s->charMametch.plays[0] / (float)s->cardBuys;
+            float cardChar12 = (float)s->charWaluigi.plays[0] / (float)s->cardBuys;
             if (s->cardBuys == 0) {
                 cardChar0 = cardChar1 = cardChar2 = cardChar3 = cardChar4 = cardChar5 = cardChar6 = cardChar7 = cardChar8 = cardChar9 = cardChar10 = cardChar11 = cardChar12 = 0.0f;
             }

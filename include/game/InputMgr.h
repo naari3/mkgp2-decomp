@@ -13,24 +13,11 @@ typedef struct clInputInterface clInputInterface;
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 struct InputManager *GetInputManager(void);
-
-#ifdef __cplusplus
-}
-#endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 void InputMgr_Init(void);
 void InputMgr_Shutdown(void);

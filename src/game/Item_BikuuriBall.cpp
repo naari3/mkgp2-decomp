@@ -1,4 +1,3 @@
-/* ---- Item_BikuuriBall.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"

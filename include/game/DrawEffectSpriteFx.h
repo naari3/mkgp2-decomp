@@ -4,7 +4,6 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -17,9 +16,6 @@ void KartPair3ArmUpdate(struct ItemObject *self);
 #ifdef __cplusplus
 }
 #endif
-
-/* Declarations of this unit's functions that other units call (written
- * by tools/owner_header.py from the callers' own declarations). */
 
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"

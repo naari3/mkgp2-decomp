@@ -86,7 +86,7 @@ extern const int g_itemGridIds[6][10] = {
 }
 static const float choiceX[11] = {102.0f, 144.0f, 185.0f, 227.0f, 269.0f, 310.0f, 352.0f, 394.0f, 435.0f, 477.0f, 532.0f};
 static const float choiceY[6] = {230.0f, 261.0f, 292.0f, 323.0f, 354.0f, 385.0f};
-static const int choiceResources[3] = {0x1424, 0x1423, 0x1425};
+static const int choiceResources[3] = {RES_ITEM_TILE_NEW_N, RES_ITEM_TILE_NEW_E, RES_ITEM_TILE_NEW_W};
 
 extern "C" {
 extern unsigned char g_roundItemChoices[3];
@@ -167,7 +167,7 @@ static inline void SelectChoice(RefillChoice *choice, int slot, const int *resou
     int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
         GridItem(g_itemGridIds, choice->column, choice->row)), 0);
     choice->groups[1]->SetAnimParamCached(resources[slot], resource);
-    choice->groups[1]->SetAnimParamCached(0x13b9, resource);
+    choice->groups[1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, resource);
     choice->slots[slot][0] = choice->column;
     choice->slots[slot][1] = choice->row;
     choice->count = slot + 1;
@@ -247,9 +247,9 @@ static inline unsigned int MakeCell(unsigned int resource,const float *y) {
 }
 static inline void PresentationParams(ItemGridState *self) {
     if (self->groups[2]) {
-        self->groups[2]->SetAnimParamCached(0x1424, self->resources[0]);
-        self->groups[2]->SetAnimParamCached(0x1423, self->resources[1]);
-        self->groups[2]->SetAnimParamCached(0x1425, self->resources[2]);
+        self->groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_N, self->resources[0]);
+        self->groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_E, self->resources[1]);
+        self->groups[2]->SetAnimParamCached(RES_ITEM_TILE_NEW_W, self->resources[2]);
         self->groups[2]->SetAnimParamCached(0x192b, 0x192c);
     }
 }
@@ -315,7 +315,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
     self->done = player->unlockFlags[GridItem(g_itemGridIds, self->column, self->row)];
     resource = (short)Item_GetIconSprite(
         PlayerData_ResolveUnlockedIdByIndex(player, GridItem(g_itemGridIds, self->column, self->row)), 0);
-    if (!self->done) resource = 0x1422;
+    if (!self->done) resource = RES_ITEM_TILE_UNKNOWN;
     self->groups[1]->SetAnimParamCached(self->resource, resource);
     self->groups[1]->sprite->SetFlag(1);
     self->resource = resource;
@@ -436,7 +436,7 @@ RefillChoice::RefillChoice() {
     active = 0;
     selected = 0;
     done = 1;
-    resource = 0x13b9;
+    resource = RES_ITEM_TILE_MIDORI_KOURA;
     count = 0;
     for (int i = 0; i < 4; i++) {
         groups[i] = 0;
@@ -481,7 +481,7 @@ void RefillChoice::Update() {
             groups[1]->Reload(0x51);
             groups[1]->sprite->SetFlag(1);
             groups[1]->SetAnimParamCached(0x17e4, count + 0x17e4);
-            resource = 0x13b9;
+            resource = RES_ITEM_TILE_MIDORI_KOURA;
             selected = 0;
         }
         phase = 0;
@@ -585,7 +585,7 @@ void RefillChoice::MoveCursor(int step) {
         done = player->unlockFlags[GridItem(g_itemGridIds, this->column, this->row)];
         int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
             GridItem(g_itemGridIds, this->column, this->row)), 0);
-        if (!done) resource = 0x1422;
+        if (!done) resource = RES_ITEM_TILE_UNKNOWN;
         groups[1]->SetAnimParamCached(this->resource, resource);
         groups[1]->sprite->SetFlag(1);
         this->resource = resource;
@@ -732,15 +732,15 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
     for (int k = 0; k < 7; k++) self->groups[k]->sprite->layer = 6;
     self->groups[2]->sprite->SetScale(0.8f);
     self->groups[6]->sprite->SetScale(0.6f);
-    self->groups[3]->SetAnimParamCached(0x13b9, self->resources[0]);
-    self->groups[4]->SetAnimParamCached(0x13b9, self->resources[1]);
-    self->groups[5]->SetAnimParamCached(0x13b9, self->resources[2]);
+    self->groups[3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, self->resources[0]);
+    self->groups[4]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, self->resources[1]);
+    self->groups[5]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, self->resources[2]);
     SpriteAnimSample pos;
     PlayerData *player = &g_playerData;
     for (int i = 0; i < 3; i++) {
         int group = i + 3;
         self->groups[group]->sprite->alpha = 0.0f;
-        self->groups[group]->SetAnimParamCached(0x13b9, self->resources[i]);
+        self->groups[group]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, self->resources[i]);
         int item = PlayerData_ResolveUnlockedIdByIndex(player, self->itemIndices[i]);
         int field = Item_GetOverlayIcon(item);
         self->groups[group]->SetAnimParamCached(0x1e1d, field < 0 ? -1 : field + 0x1e1d);
@@ -797,7 +797,7 @@ ItemSelectState::ItemSelectState() {
  for(col=0;col<11;col++){
    int idx=row*11+col;
    long character=g_characterId;
-   unsigned int resource=0x1422;
+   unsigned int resource=RES_ITEM_TILE_UNKNOWN;
    if(character<0)character=0;if(character >= CHARA_COUNT)character=0;
    int index;
    if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
@@ -916,14 +916,14 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                 SelectChoice(self->refill, self->slotIndex, choiceResources);
                 int item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
                     self->slots[self->slotIndex].item), 0);
-                self->groups[self->slotIndex + 3]->SetAnimParamCached(0x13b9, item);
+                self->groups[self->slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
                 Sprite *sprite = self->groups[self->slotIndex + 3]->sprite;
                 sprite->x = choiceX[i];
                 sprite->y = choiceY[row];
                 SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + i], 0);
-                int resource = 0x1424;
-                if (self->slotIndex == 1) resource = 0x1423;
-                if (self->slotIndex == 2) resource = 0x1425;
+                int resource = RES_ITEM_TILE_NEW_N;
+                if (self->slotIndex == 1) resource = RES_ITEM_TILE_NEW_E;
+                if (self->slotIndex == 2) resource = RES_ITEM_TILE_NEW_W;
                 self->groups[6]->SetAnimParamCached(resource, item);
                 ++self->slotIndex;
                 if (self->slotIndex > 2) UiSE_Decide();
@@ -985,8 +985,8 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     choice->groups[3]->sprite->layer = 6;
     choice->groups[0]->sprite->layer = 6;
     if (PlayerData_HasItem(&g_playerData, 63, 0) == 1) {
-        choice->groups[1]->SetAnimParamCached(0x13b9, 0x13be);
-        choice->resource = 0x13be;
+        choice->groups[1]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, RES_ITEM_TILE_GOLD_KOURA);
+        choice->resource = RES_ITEM_TILE_GOLD_KOURA;
     }
     choice->groups[0]->sprite->alpha = 0.0f;
     RefillChoice_InitTexts(choice);
@@ -1024,13 +1024,13 @@ extern "C" void ItemSelect_FillRemainingSlots(ItemSelectState *self) {
         const RefillChoice *choice = self->refill;
         int row, item;
         int column = RecordRefill(self, playerData, choice, row, item);
-        self->groups[self->slotIndex + 3]->SetAnimParamCached(0x13b9, item);
+        self->groups[self->slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
         SetRefillPosition(self->groups[self->slotIndex + 3]->sprite,
             choiceX[column], choiceY[row]);
         SpriteHandle_SetActiveFlag(self->itemSprites[row * 11 + column], 0);
-        int oldResource = 0x1424;
-        if (self->slotIndex == 1) oldResource = 0x1423;
-        if (self->slotIndex == 2) oldResource = 0x1425;
+        int oldResource = RES_ITEM_TILE_NEW_N;
+        if (self->slotIndex == 1) oldResource = RES_ITEM_TILE_NEW_E;
+        if (self->slotIndex == 2) oldResource = RES_ITEM_TILE_NEW_W;
         self->groups[6]->SetAnimParamCached(oldResource, item);
         ++self->slotIndex;
     }

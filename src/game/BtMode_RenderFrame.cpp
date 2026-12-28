@@ -54,7 +54,6 @@ static inline struct clDrawManager *DrawMan(void)
 
 #include "game/singleton/ItemBoxManager.h"
 
-#include "game/singleton/ScreenEffect.h"
 
 #include "game/SceneDrawInline.h"
 #include "game/types/JyugemuFlag.h"
@@ -86,7 +85,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             Object_RenderJObjIfWithinRange(self->lakitu);
             self->jyugemuFlag->Render();
             self->jyugemuReverse->Render();
-            LapBannerScene_RenderIfActive(self->lapBanner);
+            self->lapBanner->RenderIfActive();
             self->environment->RenderObjects_Timed();
             self->environment->RenderSubsystemPass2_Timed();
             AutoDrive_DebugDraw();

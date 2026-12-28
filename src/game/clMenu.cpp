@@ -8,7 +8,6 @@
 extern "C" {
 
 #include "game/Profiler.h"
-#include "game/Profiler.h"
 struct InputManager;
 #include "game/InputMgr.h"
 #include "game/clJobRunner.h"

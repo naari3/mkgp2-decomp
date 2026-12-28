@@ -1,4 +1,3 @@
-/* ---- ItemAlias.c ---- */
 /* g_itemAliasTable: 0x9B entries, each 0xC bytes (3 ints).
  *   +0x0: src item id
  *   +0x4: remap (hit context) id
@@ -10,15 +9,12 @@
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
-#include "game/ItemClassTable.h"
 
 /* ---- ItemTable_PopulateAliasedSlots ---- */
 /* ItemTable_PopulateAliasedSlots (0x800D76E8): copies the class entry of
  * each alias source into item ids 0x9F..0x114, then fills the fixed extra
  * slots 0x109..0x114 from their base items. */
 
-#include "game/types/ItemAliasEntry.h"
-#include "game/types/ItemClassRow.h"
 #include "game/types/size_t.h"
 
 #include "game/types/mem_fns.h"

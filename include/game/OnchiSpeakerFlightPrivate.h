@@ -11,6 +11,6 @@ typedef struct OnchiFlightState {
     Vec offset;
     Vec delta;
     unsigned char pad4c[0x9c - 0x4c];
-    void *driver;
+    struct KartDriver *driver;
 } OnchiFlightState;
 #endif

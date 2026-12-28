@@ -51,7 +51,6 @@ extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
-#include "game/DrawEffectHitFx.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemTicks.h"
 
