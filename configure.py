@@ -727,7 +727,7 @@ config.libs = [
             Object(Matching, "game/clFlowCup.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/YamanaScene_Create.cpp", extab_padding=b""),
             Object(Matching, "game/NamCam.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-            MslObject(Matching, "game/WarpDashMgr.cpp", extab_padding=b"\x00\x00", extra_cflags=[*cflags_msl_cpp]),
+            MslObject(Matching, "game/WarpDashMgr.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/clHitReaction.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clFlow.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/UISeHelpers.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),

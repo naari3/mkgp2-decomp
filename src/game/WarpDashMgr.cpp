@@ -182,60 +182,7 @@ extern "C" const WarpZoneSource g_dashSets_c7[4] = {{g_dashZones_c7_0, 2}, {g_da
 static const WarpZoneSource *const warpTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c4, g_warpSets_c4}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}};
 static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c4, g_dashSets_c4}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}};
 
-WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, unsigned char alternate) :
-    enabled(0) {
-    const WarpZoneSource *table = warpTable[course][alternate != 0];
-    if (table) {
-        int index = 0;
-        if (!first) {
-            index = 2;
-        }
-        if (second == 1) {
-            ++index;
-        }
-        const WarpNode *nodes = table[index].zones;
-        int count = table[index].count;
-        if (nodes) {
-            DebugPrintf("create warp offset %d member %d\n", index, count);
-            zones.reserve(count);
-            for (int i = 0; i < count; ++i) {
-                WarpZone value(&nodes[i]);
-                zones.push_back(value);
-            }
-        }
-    }
-    table = dashTable[course][alternate != 0];
-    if (table) {
-        int index = 0;
-        if (!first) {
-            index = 2;
-        }
-        if (second == 1) {
-            ++index;
-        }
-        const WarpNode *nodes = table[index].zones;
-        int count = table[index].count;
-        if (nodes) {
-            DebugPrintf("create dash offset %d member %d\n", index, count);
-            obbs.reserve(count);
-            for (int i = 0; i < count; ++i) {
-                WarpZone value(&nodes[i]);
-                obbs.push_back(value);
-            }
-        }
-    }
-    enabled = 1;
-}
-
 extern "C" {
-static inline float WarpAutoRun_sinf(float x) {
-    return sin(x);
-}
-
-static inline float WarpAutoRun_cosf(float x) {
-    return cos(x);
-}
-
 /* --- forward decls --- */
 void WarpDashMgr_Cleanup();
 
@@ -246,20 +193,189 @@ struct WarpVec {
     ~WarpVec() {}
 };
 
-static inline float WarpVec_Dot(const WarpVec &a, const Vec &b) {
-    float x = a.x * b.x;
-    float y = a.y * b.y;
-    float z = a.z * b.z;
-    return z + (x + y);
+extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed);
+
+static inline void WarpZone_Normalize(Vec *v) {
+    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (len <= 0.0f) {
+        v->z = 0.0f;
+        v->y = 0.0f;
+        v->x = 0.0f;
+    } else {
+        float inv = 1.0f / len;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
+    }
 }
 
-static inline float WarpZone_PlaneDistance(const WarpZone &zone, float x, float y, float z) {
-    WarpVec p(x, y, z);
-    p.x -= zone.node->corner[0].x;
-    p.y -= zone.node->corner[0].y;
-    p.z -= zone.node->corner[0].z;
-    return WarpVec_Dot(p, zone.normal);
+WarpZone::WarpZone(const WarpNode *n) : node(n) {
+    int i;
+    for (i = 0; i < 4; i++) {
+        int j = (i + 1) % 4;
+        edge[i].x = node->corner[j].x - node->corner[i].x;
+        edge[i].y = node->corner[j].y - node->corner[i].y;
+        edge[i].z = node->corner[j].z - node->corner[i].z;
+    }
+    SetVec(&normal, edge[0].x, edge[0].y, edge[0].z);
+    WarpZone_Normalize(&normal);
+    dir.x = node->exitAim.x - node->exitPos.x;
+    dir.y = node->exitAim.y - node->exitPos.y;
+    dir.z = node->exitAim.z - node->exitPos.z;
+    WarpZone_Normalize(&dir);
 }
+
+unsigned char clWarpAutoRun::HasZone() {
+    return zone != -1;
+}
+
+inline WarpDashMgr::~WarpDashMgr() {}
+
+unsigned char clWarpAutoRun::CheckEntry(float x, float y, float z) {
+    WarpDashMgr *mgr = WarpDashMgr_GetInstance(mgrId);
+    if (mgr == 0) {
+        return 0;
+    }
+    int found = WarpZone_FindContainingOBB(mgr, x, y, z);
+    zone = found;
+    return found != -1;
+}
+
+void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, float vy, float vz) {
+    this->timer = 5.0f;
+    this->vel.x = vx;
+    this->vel.y = vy;
+    this->vel.z = vz;
+    this->state = WARPRUN_DRIVING;
+}
+
+static inline float WarpAutoRun_sinf(float x) {
+    return sin(x);
+}
+
+static inline float WarpAutoRun_cosf(float x) {
+    return cos(x);
+}
+
+int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
+    WarpDashMgr *mgr;
+    int zone;
+    float len;
+    float scale;
+
+    zone = this->zone;
+    if (zone == -1) {
+        return 0;
+    }
+    mgr = WarpDashMgr_GetInstance(this->mgrId);
+    if (mgr != 0) {
+        this->vel.x += WarpAutoRun_sinf(0.017453292519943295 * this->yawTarget);
+        this->vel.z += WarpAutoRun_cosf(0.017453292519943295 * this->yawTarget);
+    } else {
+        DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
+        return 0;
+    }
+    len = MathInline_sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
+    if (len > 100.0f) {
+        scale = 100.0f / len;
+        this->vel.x *= scale;
+        this->vel.y *= scale;
+        this->vel.z *= scale;
+    }
+    *vx = this->vel.x;
+    *vy = this->vel.y;
+    *vz = this->vel.z;
+    *yaw = this->yaw;
+    return 1;
+}
+
+int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
+    WarpDashMgr *mgr;
+    float angle;
+    float diff;
+    float step;
+    mgr = WarpDashMgr_GetInstance(this->mgrId);
+    if (mgr == 0 || this->timer <= 0.0f || this->zone == -1) {
+        this->vel.x = 0.0f;
+        this->vel.y = 0.0f;
+        this->vel.z = 0.0f;
+        if (this->state == WARPRUN_DRIVING) {
+            this->state = WARPRUN_ENDED;
+        } else {
+            this->state = WARPRUN_IDLE;
+        }
+        return this->state;
+    }
+    this->timer -= 0.016666668f;
+    WarpZone_GetOBBSpeed(mgr, this->zone, &this->yaw);
+    this->yawTarget = this->yaw;
+    angle = yaw;
+    if (angle > 0.0f) {
+        while (angle >= 360.0f) {
+            angle -= 360.0f;
+        }
+    } else if (angle < 0.0f) {
+        while (angle < 0.0f) {
+            angle += 360.0f;
+        }
+    }
+    diff = this->yaw - angle;
+    if (diff > 180.0f) {
+        diff -= 360.0f;
+    } else if (diff < -180.0f) {
+        diff += 360.0f;
+    }
+    if (diff > 0.0f) {
+        step = (float)__fabs(diff) * 0.05f;
+        angle += step;
+        if (this->yaw < angle) {
+            angle = this->yaw;
+        }
+    } else {
+        step = (float)__fabs(diff) * 0.05f;
+        angle -= step;
+        if (this->yaw > angle) {
+            angle = this->yaw;
+        }
+    }
+    this->yaw = angle;
+    return WARPRUN_DRIVING;
+}
+
+/* `index` is a char: the constructor is scheduled as if the bool went through
+ * one (assigned directly, or through an int or unsigned char, the first
+ * stores come in another order). */
+clWarpAutoRun::clWarpAutoRun(bool id) {
+    char index = id;
+    state = WARPRUN_IDLE;
+    zone = -1;
+    timer = 0.0f;
+    mgrId = index;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
+}
+
+clWarpAutoRun::~clWarpAutoRun() {}
+
+extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id) {
+    if (g_warpDashMgrs[id != 0] == 0) {
+        g_warpDashMgrs[id != 0] = new WarpDashMgr(cup, course, reverse, id);
+    }
+    return g_warpDashMgrs[id != 0];
+}
+
+WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id) {
+    return g_warpDashMgrs[id != 0];
+}
+
+extern "C" void WarpDashMgr_Cleanup() {
+    for (int i = 0; i < 2; i++) {
+        delete g_warpDashMgrs[i];
+        g_warpDashMgrs[i] = 0;
+    }
+}
+
 
 static inline bool WarpZone_Contains(const WarpZone &zone, const WarpVec &p) {
     float dx = p.x - zone.node->corner[1].x;
@@ -280,6 +396,23 @@ static inline bool WarpZone_Contains(const WarpZone &zone, const WarpVec &p) {
     }
     return true;
 }
+
+
+static inline float WarpVec_Dot(const WarpVec &a, const Vec &b) {
+    float x = a.x * b.x;
+    float y = a.y * b.y;
+    float z = a.z * b.z;
+    return z + (x + y);
+}
+
+static inline float WarpZone_PlaneDistance(const WarpZone &zone, float x, float y, float z) {
+    WarpVec p(x, y, z);
+    p.x -= zone.node->corner[0].x;
+    p.y -= zone.node->corner[0].y;
+    p.z -= zone.node->corner[0].z;
+    return WarpVec_Dot(p, zone.normal);
+}
+
 
 extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
@@ -345,175 +478,47 @@ extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed) {
     }
 }
 
-inline WarpDashMgr::~WarpDashMgr() {}
-
-extern "C" void WarpDashMgr_Cleanup() {
-    for (int i = 0; i < 2; i++) {
-        delete g_warpDashMgrs[i];
-        g_warpDashMgrs[i] = 0;
-    }
-}
-
-WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id) {
-    return g_warpDashMgrs[id != 0];
-}
-
-extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id) {
-    if (g_warpDashMgrs[id != 0] == 0) {
-        g_warpDashMgrs[id != 0] = new WarpDashMgr(cup, course, reverse, id);
-    }
-    return g_warpDashMgrs[id != 0];
-}
-
-clWarpAutoRun::~clWarpAutoRun() {}
-
-/* `index` is a char: the constructor is scheduled as if the bool went through
- * one (assigned directly, or through an int or unsigned char, the first
- * stores come in another order). */
-clWarpAutoRun::clWarpAutoRun(bool id) {
-    char index = id;
-    state = WARPRUN_IDLE;
-    zone = -1;
-    timer = 0.0f;
-    mgrId = index;
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
-}
-
-int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
-    WarpDashMgr *mgr;
-    float angle;
-    float diff;
-    float step;
-    mgr = WarpDashMgr_GetInstance(this->mgrId);
-    if (mgr == 0 || this->timer <= 0.0f || this->zone == -1) {
-        this->vel.x = 0.0f;
-        this->vel.y = 0.0f;
-        this->vel.z = 0.0f;
-        if (this->state == WARPRUN_DRIVING) {
-            this->state = WARPRUN_ENDED;
-        } else {
-            this->state = WARPRUN_IDLE;
+WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, unsigned char alternate) :
+    enabled(0) {
+    const WarpZoneSource *table = warpTable[course][alternate != 0];
+    if (table) {
+        int index = 0;
+        if (!first) {
+            index = 2;
         }
-        return this->state;
-    }
-    this->timer -= 0.016666668f;
-    WarpZone_GetOBBSpeed(mgr, this->zone, &this->yaw);
-    this->yawTarget = this->yaw;
-    angle = yaw;
-    if (angle > 0.0f) {
-        while (angle >= 360.0f) {
-            angle -= 360.0f;
+        if (second == 1) {
+            ++index;
         }
-    } else if (angle < 0.0f) {
-        while (angle < 0.0f) {
-            angle += 360.0f;
+        const WarpNode *nodes = table[index].zones;
+        int count = table[index].count;
+        if (nodes) {
+            DebugPrintf("create warp offset %d member %d\n", index, count);
+            zones.reserve(count);
+            for (int i = 0; i < count; ++i) {
+                WarpZone value(&nodes[i]);
+                zones.push_back(value);
+            }
         }
     }
-    diff = this->yaw - angle;
-    if (diff > 180.0f) {
-        diff -= 360.0f;
-    } else if (diff < -180.0f) {
-        diff += 360.0f;
-    }
-    if (diff > 0.0f) {
-        step = (float)__fabs(diff) * 0.05f;
-        angle += step;
-        if (this->yaw < angle) {
-            angle = this->yaw;
+    table = dashTable[course][alternate != 0];
+    if (table) {
+        int index = 0;
+        if (!first) {
+            index = 2;
         }
-    } else {
-        step = (float)__fabs(diff) * 0.05f;
-        angle -= step;
-        if (this->yaw > angle) {
-            angle = this->yaw;
+        if (second == 1) {
+            ++index;
+        }
+        const WarpNode *nodes = table[index].zones;
+        int count = table[index].count;
+        if (nodes) {
+            DebugPrintf("create dash offset %d member %d\n", index, count);
+            obbs.reserve(count);
+            for (int i = 0; i < count; ++i) {
+                WarpZone value(&nodes[i]);
+                obbs.push_back(value);
+            }
         }
     }
-    this->yaw = angle;
-    return WARPRUN_DRIVING;
-}
-
-int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
-    WarpDashMgr *mgr;
-    int zone;
-    float len;
-    float scale;
-
-    zone = this->zone;
-    if (zone == -1) {
-        return 0;
-    }
-    mgr = WarpDashMgr_GetInstance(this->mgrId);
-    if (mgr != 0) {
-        this->vel.x += WarpAutoRun_sinf(0.017453292519943295 * this->yawTarget);
-        this->vel.z += WarpAutoRun_cosf(0.017453292519943295 * this->yawTarget);
-    } else {
-        DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
-        return 0;
-    }
-    len = MathInline_sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
-    if (len > 100.0f) {
-        scale = 100.0f / len;
-        this->vel.x *= scale;
-        this->vel.y *= scale;
-        this->vel.z *= scale;
-    }
-    *vx = this->vel.x;
-    *vy = this->vel.y;
-    *vz = this->vel.z;
-    *yaw = this->yaw;
-    return 1;
-}
-
-void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, float vy, float vz) {
-    this->timer = 5.0f;
-    this->vel.x = vx;
-    this->vel.y = vy;
-    this->vel.z = vz;
-    this->state = WARPRUN_DRIVING;
-}
-
-unsigned char clWarpAutoRun::CheckEntry(float x, float y, float z) {
-    WarpDashMgr *mgr = WarpDashMgr_GetInstance(mgrId);
-    if (mgr == 0) {
-        return 0;
-    }
-    int found = WarpZone_FindContainingOBB(mgr, x, y, z);
-    zone = found;
-    return found != -1;
-}
-
-unsigned char clWarpAutoRun::HasZone() {
-    return zone != -1;
-}
-
-static inline void WarpZone_Normalize(Vec *v) {
-    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
-    if (len <= 0.0f) {
-        v->z = 0.0f;
-        v->y = 0.0f;
-        v->x = 0.0f;
-    } else {
-        float inv = 1.0f / len;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
-    }
-}
-
-WarpZone::WarpZone(const WarpNode *n) : node(n) {
-    int i;
-    for (i = 0; i < 4; i++) {
-        int j = (i + 1) % 4;
-        edge[i].x = node->corner[j].x - node->corner[i].x;
-        edge[i].y = node->corner[j].y - node->corner[i].y;
-        edge[i].z = node->corner[j].z - node->corner[i].z;
-    }
-    SetVec(&normal, edge[0].x, edge[0].y, edge[0].z);
-    WarpZone_Normalize(&normal);
-    dir.x = node->exitAim.x - node->exitPos.x;
-    dir.y = node->exitAim.y - node->exitPos.y;
-    dir.z = node->exitAim.z - node->exitPos.z;
-    WarpZone_Normalize(&dir);
+    enabled = 1;
 }
