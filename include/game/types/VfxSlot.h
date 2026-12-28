@@ -8,7 +8,7 @@
 typedef struct VfxSlot VfxSlot;
 struct VfxSlot {
     /* 0x000 */ unsigned char active;
-    /* 0x001 */ unsigned char kind;
+    /* 0x001 */ unsigned char kind;  /* BindResource*: 0x11, or 0x10 when unlit */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot::BindResource acquires */
     /* 0x008 */ signed char resource;
