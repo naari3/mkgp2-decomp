@@ -1,6 +1,7 @@
 /* The card check pages (0x80232884..0x802379F8), which show what the card
  * holds: clFlowCCDate, clFlowCCGP (GP results), clFlowCCBattle,
  * clFlowCCItem and clFlowCCCharaItem (items). */
+#include "game/InputButtons.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/clRankLog.h"
 #include "game/types/InputManager.h"
@@ -1529,7 +1530,7 @@ int clFlowCardCheck::Update() {
             if (mgr->GetPlayer(0)->GetAccelerator() < 0.5f) {
                 stickLatch = 0;
             }
-            if (mgr->GetPlayer(0)->GetPressed(0x2000) ||
+            if (mgr->GetPlayer(0)->GetPressed(INPUT_ITEM) ||
                 (mgr->GetPlayer(0)->GetAccelerator() >= 0.5f && stickLatch == 0) || timeLeft <= 0.0f) {
                 timeLeft = -1.0f;
                 UiSE_Decide2();

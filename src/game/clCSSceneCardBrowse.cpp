@@ -911,12 +911,12 @@ void clCSSceneCardBrowse::Update() {
         brakePressed = 0;
     }
     if (state == STATE_BROWSE) {
-        if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(0x2000)) {
+        if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(INPUT_ITEM)) {
             SetRumbleMode(0, RUMBLE_FLICKER, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
             state = STATE_LEAVE;
-        } else if (player0()->IsPressed(0x400)) {
+        } else if (player0()->IsPressed(INPUT_CANCEL)) {
             UiSE_SelectChange();
             nextPage = page + 1;
             if (nextPage >= PAGE_COUNT) {

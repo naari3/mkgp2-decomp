@@ -6,6 +6,7 @@
  * are generated behind clCSSceneEnding::Update, which names them, and sit
  * in their headers' .text behind this file's; the static initializer follows
  * them. */
+#include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include <vector>
 #include "game/types/InputManager.h"
@@ -172,7 +173,7 @@ void clMessageTask::Update() {
         break;
     }
     case 1:
-        if (timer >= 600 || pl->GetPressed(0x2000) || pl->GetAccelerator() >= 0.7f) {
+        if (timer >= 600 || pl->GetPressed(INPUT_ITEM) || pl->GetAccelerator() >= 0.7f) {
             timer = 0;
             phase++;
         }
@@ -454,7 +455,7 @@ void clStaffrollTask::Update() {
             Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, RES_ED_YEAR_2007_E, 0);
         }
     }
-    if ((GetInputManager()->GetPlayer(0)->IsPressed(0x2000) ||
+    if ((GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ITEM) ||
          GetInputManager()->GetPlayer(0)->IsPressed(INPUT_ACCEL)) &&
         fade < 0.0f) {
         if (clStream_IsPlaying(BGM_SYS_END)) {

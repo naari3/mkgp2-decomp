@@ -1,5 +1,6 @@
 /* clFlowTitle (0x801B76C8..0x801B7B04): the title step of the flow, which
  * runs the attract loop (clAttract) until a player joins. */
+#include "game/InputButtons.h"
 #include "game/types/clFlowProcess.h"
 #include "game/MenuInputReset.h"
 #include "game/types/clInputInterface.h"
@@ -101,7 +102,7 @@ int clFlowTitle::PollEntry() {
     }
     if (confirmed) {
         g_playConfirmed = 1;
-        if (player->IsHeld(0x400) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
+        if (player->IsHeld(INPUT_CANCEL) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
             g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);
             this->next = FLOW_CARD;

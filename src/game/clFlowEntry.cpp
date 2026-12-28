@@ -8,6 +8,7 @@
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
  */
+#include "game/InputButtons.h"
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
 #include "game/ChoicePanel.h"
@@ -130,7 +131,7 @@ int clFlowEntry::Update() {
             }
             if (this->choice) ChoicePanel_Update(this->choice, dir, held);
         } else if (!this->done && this->timeLeft > 3.0f) {
-            if (pad->GetPressed(0x400)) {
+            if (pad->GetPressed(INPUT_CANCEL)) {
                 SetRumbleMode(1, RUMBLE_FLASH, 1);
                 this->cardMode = 1;
                 this->choice = new ChoicePanel(1, 0, 9);
@@ -192,7 +193,7 @@ int clFlowEntry::Poll() {
             SetLocalPcbRole(0);
             this->next = FLOW_CARD;
         }
-    } else if (pad->GetPressed(0x2000) != 0) {
+    } else if (pad->GetPressed(INPUT_ITEM) != 0) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
         PCBComm_SetEntryPressed();
     }

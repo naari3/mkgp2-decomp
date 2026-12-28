@@ -5,6 +5,7 @@
  * sprite set (HudResSet) and the ResTrio holder it draws with.
  */
 
+#include "game/InputButtons.h"
 #include "game/Clamp.h"
 #include "game/GameIds.h"
 #include "game/PreviewModel.h"
@@ -540,7 +541,7 @@ inline void HudResSet::Update() {
     case HUD_FINISH: {
         clInputInterface *in = GetInputManager()->GetPlayer(0);
         if (!(in->GetAccelerator() >= 0.7f)) {
-            in->IsPressed(0x2000);
+            in->IsPressed(INPUT_ITEM);
         }
         state = HUD_DONE;
         timer = 0;
