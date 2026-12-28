@@ -116,13 +116,13 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             self->scale = 2.0f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
-            Item_SetStep(self, 2);
+            Item_SetStep(self, ITEM_STEP_THROWN);
             return;
         }
         self->step = (unsigned char)self->step + 1;
         self->subStep = 0;
         /* fallthrough */
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -153,7 +153,7 @@ void DokuKinokoItem_TickActive(ItemObject *self, ItemWorkCommon *sub) {
             break;
         }
         break;
-    case 2: {
+    case ITEM_STEP_THROWN: {
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.animated = 1;

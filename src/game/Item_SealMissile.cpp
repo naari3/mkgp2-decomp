@@ -120,7 +120,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
     switch (self->step) {
     case ITEM_STEP_SETUP:
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -148,7 +148,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);

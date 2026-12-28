@@ -221,12 +221,12 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             self->scale = 2.5f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 0;
-            Item_SetStep(self, 2);
+            Item_SetStep(self, ITEM_STEP_THROWN);
             break;
         }
         Item_NextStep(self);
         /* fallthrough */
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->applyTransform = 0;
@@ -262,7 +262,7 @@ void BananaTriple_Tick_HeldAndHoming(ItemObject *self, BananaWork *w) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case 0:
             self->sprite.animated = 1;

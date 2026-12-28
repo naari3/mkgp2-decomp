@@ -165,11 +165,11 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
             self->sprite.animated = 1;
-            Item_SetStep(self, 2);
+            Item_SetStep(self, ITEM_STEP_THROWN);
             break;
         }
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case ITEM_STEP_HELD:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             self->sprite.SetMatrixSourceEnabled(1);
@@ -201,7 +201,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STEP_THROWN:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_HitOnWithShadow(self);
