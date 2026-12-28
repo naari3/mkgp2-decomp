@@ -24,7 +24,11 @@ struct ClStream {
     /* 0x004 */ struct ClStream *pair;
     /* 0x008 */ struct ClStream *pair2;
     /* 0x00C */ unsigned int handle;
-    /* 0x010 */ unsigned int flags;
+    /* 0x010 */ unsigned int flags; /* 0x1 resend the rate, 0x2 resend the volume, 0x4 resend
+                                     * the pan (0x1 and 0x4 are never set); 0x38 fade-out step
+                                     * per frame (ClStream_FadeOut); 0x1C0 counts the silent
+                                     * buffers after the end of a stream without a loop, and
+                                     * at 0x100 the stream callback stops it */
     /* 0x014 */ unsigned char rate;
     /* 0x015 */ unsigned char volume;
     /* 0x016 */ unsigned char pan;
@@ -35,7 +39,8 @@ struct ClStream {
     /* 0x05C */ unsigned char *base;
     /* 0x060 */ unsigned char head;
     /* 0x061 */ unsigned char pad_061[0x3];
-    /* 0x064 */ unsigned int mask;  /* two bits per buffer of the ring: 1 reading, 3 played (free to refill) */
+    /* 0x064 */ unsigned int mask;  /* two bits per buffer of the ring: 0 free, 1 read from disc, 3 sent to
+                                  * ARAM; the stream callback frees it once played */
     /* 0x068 */ unsigned char unused68; /* cleared on open, never read */
     /* 0x069 */ unsigned char pad_069[0x3];
     /* 0x06C */ unsigned int pos;
