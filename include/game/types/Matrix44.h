@@ -27,25 +27,12 @@ struct Quatc {
 
 /* A 4x4 float matrix (row major). KartMovement reads it as m[row][col],
  * CoinSystem walks it as v[16]. */
+#ifdef __cplusplus
+static inline void AccumulateProduct(float &value, float right, float left) {
+    value += left * right;
+}
+#endif
 typedef struct Matrix44 Matrix44;
-#ifdef __cplusplus
-inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
-#endif
-#ifdef __cplusplus
-inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
-#endif
-#ifdef __cplusplus
-inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
-#endif
-#ifdef __cplusplus
-inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
-#endif
-#ifdef __cplusplus
-inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
-#endif
-#ifdef __cplusplus
-inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b);
-#endif
 struct Matrix44 {
     union {
         float m[4][4];
@@ -189,13 +176,25 @@ struct Matrix44 {
         m[1][2] = 2.0f * (yz + wx);
         m[2][2] = 1.0f - 2.0f * (xx + yy);
     }
-    static float RowTimesColumn(const float *row, const float *column)
+    /* this = this * b */
+    Matrix44 &operator*=(const Matrix44 &b)
     {
-        float value = row[0] * column[0];
-        value += row[1] * column[4];
-        value += row[2] * column[8];
-        value += row[3] * column[12];
-        return value;
+        Matrix44 product;
+        float *out = product.v;
+        const float *right = b.v;
+        int index = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                float value = v[index] * right[j];
+                value += v[index + 1] * right[4 + j];
+                value += v[index + 2] * right[8 + j];
+                value += v[index + 3] * right[12 + j];
+                out[index + j] = value;
+            }
+            index += 4;
+        }
+        Set(product);
+        return *this;
     }
     /* Turned by `angle` about the y axis first: this = RotY(angle) * this */
     void RotateY(float angle)
@@ -225,29 +224,7 @@ struct Matrix44 {
 };
 
 #ifdef __cplusplus
-static inline void AccumulateProduct(float &value, float right, float left) {
-    value += left * right;
-}
 
-/* a = a * b */
-inline Matrix44 &operator*=(Matrix44 &a, const Matrix44 &b) {
-    Matrix44 product;
-    float *out = product.v;
-    const float *right = b.v;
-    int index = 0;
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            float value = a.v[index] * right[j];
-            AccumulateProduct(value, right[4 + j], a.v[index + 1]);
-            AccumulateProduct(value, right[8 + j], a.v[index + 2]);
-            AccumulateProduct(value, right[12 + j], a.v[index + 3]);
-            out[index + j] = value;
-        }
-        index += 4;
-    }
-    a.Set(product);
-    return a;
-}
 #endif
 
 #endif /* GAME_TYPES_MATRIX44_H */
