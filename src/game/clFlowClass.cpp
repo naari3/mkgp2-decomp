@@ -2,6 +2,7 @@
  * game flow (50/100/150 cc; holding pad bit 0x400 switches a solo game to
  * time attack, which offers only 100 and 150 cc). Built with deferred
  * inlining, so the definitions follow reverse address order. */
+#include "game/InputButtons.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
@@ -186,7 +187,7 @@ int clFlowClass::Update() {
     case STATE_SELECT: {
         clInputInterface *player = GetInputManager()->GetPlayer(0);
         if (g_gameMode != GAMEMODE_VS) {
-            if (player->GetHeld(0x400)) {
+            if (player->GetHeld(INPUT_CANCEL)) {
                 SetRumbleMode(1, RUMBLE_FLASH, 1);
                 if (!this->mode) {
                     this->sprites[1]->SetPos(208.0f, 204.0f);
