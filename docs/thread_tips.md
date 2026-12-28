@@ -15653,3 +15653,8 @@ small functions now. What each one decides (350 words):
   nothing to do with it, so try helpers on the neighbouring statements too.
 - `QuatToMatrix` needs the nine products as locals: with the products in the
   nine assignments it is over the size limit and is called.
+- The same copy replaces the assumed class ItemEffectFlags of
+  clEnemyRunInterface.cpp (out of tree, not applied, for the lane that has the
+  file): `static bool HasEffect(const ItemEffectBus *b, unsigned long long mask)
+  { const ItemEffectBus *bus = b; return bus->HasFlag(mask); }`, called with the
+  local `effects`, gives distance 0. Without the copy 9 words differ.
