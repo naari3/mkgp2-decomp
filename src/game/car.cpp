@@ -1310,6 +1310,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->input->PushSample(0, this->steerInput, this->accelInput, this->brakeInput);
     this->input->TickAndDetectAndClear();
     if (this->raceStarted == 1) {
+        /* The hop button: TryHop(1) written out, with the voice first. */
         if (this->input->GetDetectedFlag() == 1) {
             if (!this->driver->itemBus->HasFlag(ITEMFX_JUMP_FUUIN)) {
                 this->audio->PlayVoice(1);

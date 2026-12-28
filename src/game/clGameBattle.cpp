@@ -1,4 +1,4 @@
-/* clGameBattle: the VS / battle game mode (.text 0x8009E0D4..0x800A06D0,
+/* clGameBattle: the linked versus race, GAMEMODE_VS (.text 0x8009E0D4..0x800A06D0,
  * .rodata 0x80320960..0x80321178, .data 0x8040E728..0x8040E780,
  * .sdata 0x806CF150..0x806CF160).
  *
@@ -8,10 +8,7 @@
  * the class action of clGameBattle runs first (base list, vtable, names
  * "clGameBattle" then "clGameWorld"), then every function (their strings,
  * VSMode_Init's jump table), then clGameWorld's table and its inline
- * destructor (0x800A0688), queued by the constructor's base vtable store.
- * address, still a separate unit).
- *
- * Every part uses the real symbol names (no `_pN` aliases left). */
+ * destructor (0x800A0688), queued by the constructor's base vtable store. */
 #include "game/RaceSound.h"
 #include "game/clItemBoxManager.h"
 #include "game/GameIds.h"
@@ -131,9 +128,9 @@ extern int g_vsPeerLap;
 extern unsigned char g_btUnreadFlag;
 }
 
-/* clGameBattle::clGameBattle @ 0x800A05D0: battle-mode constructor. Sets game mode 2
- * (battle), resets the race slots for four karts and starts the voice
- * system, logging each step. */
+/* clGameBattle::clGameBattle @ 0x800A05D0: the linked versus race (the game
+ * calls it a battle in its own strings). Sets GAMEMODE_VS, resets the race
+ * slots for four karts and starts the voice system, logging each step. */
 clGameBattle::clGameBattle()
 {
     g_gameMode = GAMEMODE_VS;
@@ -386,10 +383,10 @@ void VSMode_Init(void* self_)
                 }
             } else {
                 g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
-                g_itemSelects[i]->AddSlotItem(0x3D, 1);
-                g_itemSelects[i]->AddSlotItem(0x2B, 1);
-                g_itemSelects[i]->AddSlotItem(0x17, 1);
-                g_itemSelects[i]->AddSlotItem(0x32, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_MIDORI_KOURA, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_TERESA, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_DASH_KINOKO, 1);
+                g_itemSelects[i]->AddSlotItem(ITEM_BANANA, 1);
             }
         } else {
             g_itemSelects[i] = 0;
