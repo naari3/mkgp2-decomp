@@ -255,7 +255,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->timers[1] = 0;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             w->fx2 = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
-            VfxEffect_InitVariantAndResetPos(w->fx2, 0, 0.5f, 0.0f, 0.8f);
+            Effect_Cluster16_SetVariantAndColor(w->fx2, 0, 0.5f, 0.0f, 0.8f);
             self->subStep++;
         case ITEM_STEP_RUN:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
@@ -476,7 +476,7 @@ void Item_Tick_KartPart(ItemObject *self)
             DrawEffect_KartWheel_TripleChildUpdate(w->fx, jp, self->scale, 0.0f);
         }
     }
-    DrawEffect_ApplyScaleAndIntensity(w->fx2, jp, self->scale, self->sprite.alpha);
+    Effect_Cluster16_FollowItem(w->fx2, jp, self->scale, self->sprite.alpha);
     ItemObject_TickTimers(w->timers);
 }
 
