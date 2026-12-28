@@ -541,15 +541,15 @@ void KartFx_SideWater_Update(DrawEffect *self);
 void KartFx_SideWaterPair_Update(DrawEffect *self);
 void KartFx_TireMark_Update(DrawEffect *self);
 void KartFx_Smoke_Update(DrawEffect *self);
-void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active);
 void KartFx_WaterRing_Update(DrawEffect *self);
 void KartFx_WaterTip_Update(DrawEffect *self);
 void KartFx_LandSmoke_Update(DrawEffect *self);
-void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active);
 void KartFx_BazookaBlast_Update(DrawEffect *self);
 void KartFx_Tubu_Update(DrawEffect *self);
 void KartFx_TipFire_Update(DrawEffect *self);
-void KartFx_DispatchDash(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled);
+void KartFx_DispatchDash(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active);
 void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -573,43 +573,43 @@ void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self)
  * short pulse after a coin): two flame tips at the hands; on the frame it turns
  * on also grains (ef_ch_a_02_tubu.dat) on both sides and the two bazooka
  * blasts, those two not for a remote kart in versus mode. */
-void KartFx_DispatchDash(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+void KartFx_DispatchDash(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active) {
     int edge = 0;
-    if (payload->previousDashFx == 0 && payload->dashFx != 0) edge = 1;
-    payload->previousDashFx = payload->dashFx;
-    if (payload->timer != 0) --payload->timer;
-    if (enabled && payload->dashFx) {
+    if (fx->previousDashFx == 0 && fx->dashFx != 0) edge = 1;
+    fx->previousDashFx = fx->dashFx;
+    if (fx->timer != 0) --fx->timer;
+    if (active && fx->dashFx) {
         { int i; for (i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_TipFire_Update);
             if (effect) {
                 effect->variant = (unsigned char)i;
-                effect->work.driver = payload->kart;
-                if (payload->timer) effect->work.flags[0] = 1;
+                effect->work.driver = fx->kart;
+                if (fx->timer) effect->work.flags[0] = 1;
             }
         } }
     }
-    if (g_gameMode == GAMEMODE_VS && payload->kart->localPlayer == 0) return;
-    if (enabled && edge) {
+    if (g_gameMode == GAMEMODE_VS && fx->kart->localPlayer == 0) return;
+    if (active && edge) {
         { int variant; for (variant = 0; variant < 2; ++variant) {
-            if (variant != 0 && payload->kart->effectsEnabled == 0) continue;
+            if (variant != 0 && fx->kart->effectsEnabled == 0) continue;
             { int side; for (side = 0; side < 2; ++side) {
                 { int count; for (count = 0; count < 8; ++count) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Tubu_Update);
                     if (effect) {
                         effect->variant = (unsigned char)side;
-                        effect->work.driver = payload->kart;
+                        effect->work.driver = fx->kart;
                         effect->work.flags[0] = variant;
                     }
                 } }
             } }
         } }
     }
-    if (enabled && edge) {
+    if (active && edge) {
         { int i; for (i = 0; i < 2; ++i) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_BazookaBlast_Update);
             if (effect) {
                 effect->variant = (unsigned char)i;
-                effect->work.driver = payload->kart;
+                effect->work.driver = fx->kart;
             }
         } }
     }
@@ -885,21 +885,21 @@ void KartFx_BazookaBlast_Update(DrawEffect *self)
  * and a water ring (water). Local declaration order preserves the target stack
  * layout. */
 
-void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
+void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *fx, ItemEffectBus *bus, int active) {
     Vec position;
     float base[4][4];
     signed char kind;
-    float strength = payload->pendingTireStrength;
+    float strength = fx->pendingTireStrength;
     strength *= 0.5f;
-    payload->pendingTireStrength = 0.0f;
+    fx->pendingTireStrength = 0.0f;
     if (strength < 0.1f) return;
     kind = 0;
-    if (payload->terrain[0] == payload->terrain[1]) kind = payload->terrain[0];
-    Mtx_TransposeToMtx44(base, payload->kart->GetKartRootMtx());
+    if (fx->terrain[0] == fx->terrain[1]) kind = fx->terrain[0];
+    Mtx_TransposeToMtx44(base, fx->kart->GetKartRootMtx());
     Mtx44_GetTranslation_ColMajor(&position, base);
     switch (kind) {
     case TERRAIN_ROAD: case TERRAIN_SAND: case TERRAIN_MUD:
-        if (enabled) {
+        if (active) {
             float angles[8] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
             angles[0] = Angle_Wrap(1.2217302f);
             angles[1] = Angle_Wrap(-1.2217302f);
@@ -924,7 +924,7 @@ void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectB
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_LandSmoke_Update);
                 if (effect) {
                     effect->variant = (unsigned char)kind;
-                    effect->work.driver = payload->kart;
+                    effect->work.driver = fx->kart;
                     effect->work.driftRing.yaw = angles[i];
                     effect->work.driftRing.strength = strength;
                     effect->work.driftRing.size = color.value[order.value[i]];
@@ -935,20 +935,20 @@ void KartFx_DispatchLanding(DrawEffect *owner, KartFxState *payload, ItemEffectB
         }
         break;
     case TERRAIN_WATER_SPLASH:
-        if (enabled) {
+        if (active) {
             float angle = 0.0f;
             { int i; for (i = 0; i < 24; ++i) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterTip_Update);
                 if (effect) {
-                    effect->work.driver = payload->kart;
+                    effect->work.driver = fx->kart;
                     effect->work.turn.yaw = angle;
                 }
                 angle = Angle_Wrap(0.26179934f + angle);
             } }
         }
-        if (g_cupId != CUP_DN && enabled) {
+        if (g_cupId != CUP_DN && active) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRing_Update);
-            if (effect) effect->work.driver = payload->kart;
+            if (effect) effect->work.driver = fx->kart;
         }
         break;
     }
@@ -1146,81 +1146,81 @@ void KartFx_WaterRing_Update(DrawEffect *self)
     DrawEffect_HideInFirstPerson(self, self->work.driver);
 }
 
-void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
-                                    ItemEffectBus *motion, int enabled) {
-    if (enabled) {
+void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *fx,
+                                    ItemEffectBus *bus, int active) {
+    if (active) {
         { int i; for (i = 0; i < 2; ++i) {
             StatePair kinds = { { TERRAIN_MUD, TERRAIN_SAND } };
-            if (payload->terrain[0] == kinds.value[i] &&
-                payload->terrain[1] == kinds.value[i] &&
-                payload->tireStrength < 0.5f &&
-                2.0f <= payload->speed && !payload->smokeCooldown) {
+            if (fx->terrain[0] == kinds.value[i] &&
+                fx->terrain[1] == kinds.value[i] &&
+                fx->tireStrength < 0.5f &&
+                2.0f <= fx->speed && !fx->smokeCooldown) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Smoke_Update);
                 if (effect) {
                     Mtx44_GetTranslation_RowMajor(&effect->pos,
-                        payload->kart->GetKartRootMtx());
+                        fx->kart->GetKartRootMtx());
                     effect->work.flags[0] = kinds.value[i];
-                    if (payload->kart->effectsEnabled) effect->work.driver = payload->kart;
+                    if (fx->kart->effectsEnabled) effect->work.driver = fx->kart;
                 }
-                payload->smokeCooldown = 6;
+                fx->smokeCooldown = 6;
             }
         } }
     }
-    if (payload->smokeCooldown) --payload->smokeCooldown;
+    if (fx->smokeCooldown) --fx->smokeCooldown;
     { int kind; for (kind = 0; kind < 3; ++kind) {
         { int side; for (side = 0; side < 2; ++side) {
             signed char kinds[3] = { TERRAIN_ROAD, TERRAIN_MUD, TERRAIN_SAND };
-            if (payload->terrain[side] == kinds[kind] &&
-                payload->kart->effectsEnabled &&
-                (kind != 0 || 0.1f <= payload->tireStrength) &&
-                payload->tireStrength < 0.5f) {
-                if (!payload->tireMark[kind][side]) {
-                    payload->tireMark[kind][side] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
-                    if (payload->tireMark[kind][side]) {
-                        payload->tireMark[kind][side]->work.driver = payload->kart;
-                        Vec3_Copy(&payload->tireMark[kind][side]->vel, &payload->travel);
-                        payload->tireMark[kind][side]->variant = (unsigned char)side;
-                        payload->tireMark[kind][side]->work.flags[1] = payload->terrain[side];
+            if (fx->terrain[side] == kinds[kind] &&
+                fx->kart->effectsEnabled &&
+                (kind != 0 || 0.1f <= fx->tireStrength) &&
+                fx->tireStrength < 0.5f) {
+                if (!fx->tireMark[kind][side]) {
+                    fx->tireMark[kind][side] = DrawEffect_SpawnDirect(KartFx_TireMark_Update);
+                    if (fx->tireMark[kind][side]) {
+                        fx->tireMark[kind][side]->work.driver = fx->kart;
+                        Vec3_Copy(&fx->tireMark[kind][side]->vel, &fx->travel);
+                        fx->tireMark[kind][side]->variant = (unsigned char)side;
+                        fx->tireMark[kind][side]->work.flags[1] = fx->terrain[side];
                     }
                 }
-            } else if (payload->tireMark[kind][side]) {
-                if (payload->terrain[side] != kinds[kind])
-                    payload->tireMark[kind][side]->finished = 1;
-                else payload->tireMark[kind][side]->finished = 2;
-                payload->tireMark[kind][side] = 0;
+            } else if (fx->tireMark[kind][side]) {
+                if (fx->terrain[side] != kinds[kind])
+                    fx->tireMark[kind][side]->finished = 1;
+                else fx->tireMark[kind][side]->finished = 2;
+                fx->tireMark[kind][side] = 0;
             }
         } }
     } }
-    if (enabled && payload->terrain[0] == TERRAIN_WATER_SPLASH && payload->terrain[1] == TERRAIN_WATER_SPLASH && !payload->sideWater) {
-        payload->sideWater = DrawEffect_SpawnDirect(KartFx_SideWaterPair_Update);
-        if (payload->sideWater) {
-            payload->sideWater->work.driver = payload->kart;
-            payload->sideWater->work.children[0] = owner;
+    if (active && fx->terrain[0] == TERRAIN_WATER_SPLASH && fx->terrain[1] == TERRAIN_WATER_SPLASH && !fx->sideWater) {
+        fx->sideWater = DrawEffect_SpawnDirect(KartFx_SideWaterPair_Update);
+        if (fx->sideWater) {
+            fx->sideWater->work.driver = fx->kart;
+            fx->sideWater->work.children[0] = owner;
         }
     }
-    if (enabled && motion->HasFlag(ITEMFX_AMA_GUMO) &&
-        2.0f <= payload->speed && !payload->hitCooldown) {
+    if (active && bus->HasFlag(ITEMFX_AMA_GUMO) &&
+        2.0f <= fx->speed && !fx->hitCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_WaterRingWake_Update);
-        if (effect) effect->work.driver = payload->kart;
-        payload->hitCooldown = 5;
+        if (effect) effect->work.driver = fx->kart;
+        fx->hitCooldown = 5;
     }
-    if (payload->hitCooldown) --payload->hitCooldown;
-    if (enabled) {
+    if (fx->hitCooldown) --fx->hitCooldown;
+    if (active) {
         StatePair state;
-        state.value[0] = payload->terrain[0];
-        state.value[1] = payload->terrain[1];
-        if (motion->HasFlag(ITEMFX_AMA_GUMO)) {
+        state.value[0] = fx->terrain[0];
+        state.value[1] = fx->terrain[1];
+        if (bus->HasFlag(ITEMFX_AMA_GUMO)) {
             state.value[0] = TERRAIN_WATER_SPLASH;
             state.value[1] = TERRAIN_WATER_SPLASH;
         }
         { int kind; for (kind = 0; kind < 2; ++kind) {
             { int side; for (side = 0; side < 2; ++side) {
                 StatePair kinds = { { TERRAIN_WATER_SPLASH, TERRAIN_MUD_SPLASH } };
-                if (state.value[side] == kinds.value[kind] && 2.0f <= payload->speed) {
+                if (state.value[side] == kinds.value[kind] && 2.0f <= fx->speed) {
                     DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_MudOrWaterTip_Update);
                     if (effect) {
-                        effect->work.driver = payload->kart;
-                        Vec3_Copy(&effect->vel, &payload->travel);
+                        effect->work.driver = fx->kart;
+                        Vec3_Copy(&effect->vel, &fx->travel);
                         effect->variant = (unsigned char)side;
                         effect->work.flags[0] = state.value[side];
                         if (kind == 0 && Rand_RangeIntMax(15) % 2 != 0) effect->work.flags[1] = 1;
@@ -1229,70 +1229,70 @@ void KartFx_DispatchByTerrain(DrawEffect *owner, KartFxState *payload,
             } }
         } }
     }
-    if (enabled) {
+    if (active) {
         { int side; for (side = 0; side < 2; ++side) {
-            if (payload->terrain[side] == TERRAIN_MUD_SPLASH && 2.0f <= payload->speed && !payload->mudCooldown) {
+            if (fx->terrain[side] == TERRAIN_MUD_SPLASH && 2.0f <= fx->speed && !fx->mudCooldown) {
                 DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_Mud_Update);
                 if (effect) {
                     effect->variant = (unsigned char)side;
-                    effect->work.driver = payload->kart;
+                    effect->work.driver = fx->kart;
                 }
-                payload->mudCooldown = 3;
+                fx->mudCooldown = 3;
             }
         } }
     }
-    if (payload->mudCooldown) --payload->mudCooldown;
-    if (enabled && payload->terrain[0] == TERRAIN_GRASS && payload->terrain[1] == TERRAIN_GRASS && !payload->grassAhead) {
-        payload->grassAhead = DrawEffect_SpawnDirect(KartFx_GrassAhead_Update);
-        if (payload->grassAhead) {
-            payload->grassAhead->work.driver = payload->kart;
-            payload->grassAhead->work.children[0] = owner;
+    if (fx->mudCooldown) --fx->mudCooldown;
+    if (active && fx->terrain[0] == TERRAIN_GRASS && fx->terrain[1] == TERRAIN_GRASS && !fx->grassAhead) {
+        fx->grassAhead = DrawEffect_SpawnDirect(KartFx_GrassAhead_Update);
+        if (fx->grassAhead) {
+            fx->grassAhead->work.driver = fx->kart;
+            fx->grassAhead->work.children[0] = owner;
         }
     }
-    if (enabled && payload->terrain[0] == TERRAIN_GRASS && payload->terrain[1] == TERRAIN_GRASS &&
-        2.0f < payload->speed && !payload->starCooldown) {
+    if (active && fx->terrain[0] == TERRAIN_GRASS && fx->terrain[1] == TERRAIN_GRASS &&
+        2.0f < fx->speed && !fx->starCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_GrassBehind_Update);
-        if (effect) effect->work.driver = payload->kart;
-        payload->starCooldown = 15;
+        if (effect) effect->work.driver = fx->kart;
+        fx->starCooldown = 15;
     }
-    if (payload->starCooldown) --payload->starCooldown;
-    if (0.1f <= payload->tireStrength) {
-        payload->driftGrowth += 0.05f;
-        if (1.0f < payload->driftGrowth) payload->driftGrowth = 1.0f;
-    } else payload->driftGrowth = 0.0f;
-    if (enabled && 0.1f <= payload->tireStrength && !payload->driftCooldown) {
+    if (fx->starCooldown) --fx->starCooldown;
+    if (0.1f <= fx->tireStrength) {
+        fx->driftGrowth += 0.05f;
+        if (1.0f < fx->driftGrowth) fx->driftGrowth = 1.0f;
+    } else fx->driftGrowth = 0.0f;
+    if (active && 0.1f <= fx->tireStrength && !fx->driftCooldown) {
         DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftSpark_Update);
         if (effect) {
-            effect->variant = payload->driftSide;
-            effect->work.driver = payload->kart;
-            Vec3_Copy(&effect->vel, &payload->travel);
-            effect->scale = payload->driftGrowth;
+            effect->variant = fx->driftSide;
+            effect->work.driver = fx->kart;
+            Vec3_Copy(&effect->vel, &fx->travel);
+            effect->scale = fx->driftGrowth;
         }
-        payload->driftSide ^= 1;
-        payload->driftCooldown = 5;
+        fx->driftSide ^= 1;
+        fx->driftCooldown = 5;
     }
-    if (payload->driftCooldown) --payload->driftCooldown;
-    if (enabled && 0.1f <= payload->tireStrength && !payload->driftGlow) {
-        payload->driftGlow = DrawEffect_SpawnDirect(KartFx_DriftGlow_Update);
-        if (payload->driftGlow) {
-            payload->driftGlow->work.driver = payload->kart;
-            payload->driftGlow->work.children[0] = owner;
+    if (fx->driftCooldown) --fx->driftCooldown;
+    if (active && 0.1f <= fx->tireStrength && !fx->driftGlow) {
+        fx->driftGlow = DrawEffect_SpawnDirect(KartFx_DriftGlow_Update);
+        if (fx->driftGlow) {
+            fx->driftGlow->work.driver = fx->kart;
+            fx->driftGlow->work.children[0] = owner;
         }
     }
-    if (0.5f <= payload->tireStrength) {
-        payload->exhaustGrowth += 0.05f;
-        if (1.0f < payload->exhaustGrowth) payload->exhaustGrowth = 1.0f;
+    if (0.5f <= fx->tireStrength) {
+        fx->exhaustGrowth += 0.05f;
+        if (1.0f < fx->exhaustGrowth) fx->exhaustGrowth = 1.0f;
     } else {
-        payload->exhaustGrowth -= 0.05f;
-        if (payload->exhaustGrowth < 0.0) payload->exhaustGrowth = 0.0f;
+        fx->exhaustGrowth -= 0.05f;
+        if (fx->exhaustGrowth < 0.0) fx->exhaustGrowth = 0.0f;
     }
-    if (enabled && payload->exhaustGrowth) {
+    if (active && fx->exhaustGrowth) {
         { int side; for (side = 0; side < 2; ++side) {
             DrawEffect *effect = DrawEffect_SpawnDirect(KartFx_DriftBlur_Update);
             if (effect) {
                 effect->variant = (unsigned char)side;
-                effect->work.driver = payload->kart;
-                effect->work.ray.strength = payload->exhaustGrowth;
+                effect->work.driver = fx->kart;
+                effect->work.ray.strength = fx->exhaustGrowth;
             }
         } }
     }
