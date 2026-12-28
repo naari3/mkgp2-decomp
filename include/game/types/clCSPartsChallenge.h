@@ -23,13 +23,13 @@ class clCSPartsChallenge : public clCSPartsInerface {
 public:
     int cup;
     int state;
-    float t;
-    float t2;
+    float stateTimer; /* frames in the current state */
+    float loopTimer;  /* counts 0 to 120 again and again; nothing reads it */
     clMnPedalSprTask *pedal;
     struct SpriteAnimHandle *anims[3];
     int sprite;
     unsigned char done;
-    float t3;
+    float letterTimer; /* the invitation letter's glow, a 90-frame cycle */
 
     clCSPartsChallenge();
     virtual ~clCSPartsChallenge();
