@@ -601,7 +601,7 @@ static inline void VsSeedRandom(void)
  * has reached the goal (the first goal cuts the race timer to 15 s) it
  * moves on to SYNC_RACE_EXIT after 180 frames without a voice playing.
  * Returns -2 while the race goes on, 0xD once the peers reach the ranking,
- * and 4 when the debug key (0x400) is pressed without the menu system. */
+ * and 4 when INPUT_CANCEL is pressed without the menu system. */
 int clGameBattle::Update()
 {
     clInputInterface *pad;

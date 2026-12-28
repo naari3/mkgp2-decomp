@@ -533,10 +533,10 @@ clGameSingle::~clGameSingle() {
 
 /* One frame of the race: the player's input (below 150 cc, 4 s with both
  * pedals off makes the kart go on at full throttle; after the goal it drives
- * itself), the first-person view on button bit 0x400 from 4000 coin
+ * itself), the first-person view on INPUT_CANCEL from 4000 coin
  * mileage, the AI, the wrong-way check, camera, path, Lakitu and signs, the
  * race timer, the final lap and the goal with its result; 0xD when the
- * scene exits, 2 on button bit 0x400 without the menu system, else
+ * scene exits, 2 on INPUT_CANCEL without the menu system, else
  * -2. */
 int clGameSingle::Update() {
     InputPlayer *pad;
