@@ -1345,7 +1345,7 @@ void PompInkDrip_Update(DrawEffect *self) {
     if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_TORNADO) != 0) {
         self->work.flags[0] = 1;
     }
-    if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & 0x80000000000ULL) == 0) {
+    if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & ITEMFX_PUMP_HIT) == 0) {
         self->work.flags[0] = 1;
     }
     if (self->work.flags[0]) {

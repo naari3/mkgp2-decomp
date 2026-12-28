@@ -527,16 +527,20 @@ enum ItemId {
     ITEM_HEART = 0x42,
     ITEM_BLOCK_L = 0x43,
     ITEM_BLOCK_M = 0x44,
+    ITEM_HONOO_NO_MOTO_HIT = 0x45, /* ITEM_HONOO_NO_MOTO's hit form (g_itemAliasTable) */
     ITEM_GABYOU = 0x46,
     ITEM_DOKU_KINOKO = 0x47,
     ITEM_GENKAKU_KINOKO = 0x48,
     ITEM_NEBANEBA_OIL = 0x4A,
+    ITEM_NEBANEBA_OIL_HIT = 0x4B, /* ITEM_NEBANEBA_OIL's hit form (g_itemAliasTable) */
     ITEM_BOM_HEI = 0x4C,
     ITEM_WANWAN = 0x4D,
     ITEM_TATUMAKI = 0x4E,
+    ITEM_TATUMAKI_HIT = 0x4F, /* ITEM_TATUMAKI's hit form (g_itemAliasTable) */
     ITEM_PIE = 0x50,
     ITEM_ONARA = 0x51,
     ITEM_HIGH_BEAM = 0x52,
+    ITEM_HIGH_BEAM_HIT = 0x53, /* ITEM_HIGH_BEAM's hit form (g_itemAliasTable) */
     ITEM_MAGIC_HAND = 0x54,
     ITEM_RAKUGAKI_PEN = 0x55,
     ITEM_PAKKUN_FLOWER = 0x56,
@@ -550,6 +554,11 @@ enum ItemId {
     ITEM_FIRE_BALL_M = 0x5F,
     ITEM_FIRE_BALL_L = 0x60,
     ITEM_RARRY_X = 0x61,
+    ITEM_TEST_HIT = 0x63, /* ITEM_TEST's hit form (g_itemAliasTable) */
+    ITEM_ENRAKU_HIT = 0x65, /* ITEM_ENRAKU's hit form (g_itemAliasTable), a swarm cloud */
+    ITEM_KINOKO_NO_KONA_HIT = 0x66, /* ITEM_KINOKO_NO_KONA's hit form (g_itemAliasTable), a swarm cloud */
+    ITEM_ONARA_HIT = 0x67, /* ITEM_ONARA's hit form (g_itemAliasTable), a swarm cloud */
+    ITEM_BIKUURI_BALL_HIT = 0x68, /* ITEM_BIKUURI_BALL's hit form (g_itemAliasTable) */
     ITEM_KANNSYAKU_DAMA = 0x69,
     ITEM_PETIT_MONSTER = 0x6A,
     ITEM_BOSS_GARAGA = 0x6B,
@@ -557,6 +566,7 @@ enum ItemId {
     ITEM_DOKU_BANANA_HOU_2 = 0x6D,
     ITEM_KINOKO_HOU_2 = 0x6E,
     ITEM_KILLER_2 = 0x6F,
+    ITEM_KILLER_2_HIT = 0x70, /* ITEM_KILLER_2's hit form (g_itemAliasTable) */
     ITEM_RAI_UN = 0x71,
     ITEM_YUKI_GUMO = 0x72,
     ITEM_AMA_GUMO = 0x73,
@@ -585,6 +595,7 @@ enum ItemId {
     ITEM_NISE_MARIO_COIN = 0x8A,
     ITEM_EIYO_DRINK = 0x8B,
     ITEM_UNIBO = 0x8C,
+    ITEM_UNIBO_HIT = 0x8D, /* ITEM_UNIBO's hit form (g_itemAliasTable) */
     ITEM_MAME_BLOCK = 0x8E,
     ITEM_DODEKA_ENPITU = 0x8F,
     ITEM_BAGUBAGUTI = 0x90,
@@ -600,6 +611,7 @@ enum ItemId {
     ITEM_MAGNET = 0x9A,
     ITEM_BANANA_TRAIN = 0x9B,
     ITEM_PUMP = 0x9D,
+    ITEM_PUMP_HIT = 0x9E, /* ITEM_PUMP's hit form (g_itemAliasTable) */
     ITEM_NO_EQUIP = 0x9F
 };
 

@@ -320,13 +320,13 @@ void TornadoEffect::SetSecondaryItemVisual(int item, int flag) {
             r = 6;
             break;
         case ITEM_ONARA:
-        case 0x67:
+        case ITEM_ONARA_HIT:
         case 0x117:
         case 0x119:
         case 0x11D:
             r = 6;
             break;
-        case 0x53:
+        case ITEM_HIGH_BEAM_HIT:
             r = 5;
             break;
         case ITEM_TERESA:
@@ -335,7 +335,7 @@ void TornadoEffect::SetSecondaryItemVisual(int item, int flag) {
         case ITEM_GABYOU:
         case ITEM_DOKU_KINOKO:
         case ITEM_NEBANEBA_OIL:
-        case 0x4B:
+        case ITEM_NEBANEBA_OIL_HIT:
         case ITEM_ONBORO_HANDLE:
             r = 6;
             break;
@@ -353,7 +353,7 @@ void TornadoEffect::SetSecondaryItemVisual(int item, int flag) {
                 this->targetScale.z = 0.75f;
             }
             break;
-        case 0x4F:
+        case ITEM_TATUMAKI_HIT:
             this->model->SetJObjPositionXYZ(this->modelMatrix[12], this->modelMatrix[13],
                                             this->modelMatrix[14]);
             if (this->tireEffectsEnabled == 1) {
@@ -404,7 +404,7 @@ void TornadoEffect::ClearItemVisual(int item) {
     if (r == 0) {
         switch (item) {
         case ITEM_ONARA:
-        case 0x67:
+        case ITEM_ONARA_HIT:
         case 0x117:
         case 0x119:
         case 0x11D:
@@ -455,13 +455,13 @@ void TornadoEffect::ClearItemVisual(int item) {
         case ITEM_GABYOU:
         case ITEM_DOKU_KINOKO:
         case ITEM_NEBANEBA_OIL:
-        case 0x4B:
+        case ITEM_NEBANEBA_OIL_HIT:
         case ITEM_ONBORO_HANDLE:
         case ITEM_DEKATIBI_TIYA:
         case ITEM_KAKUKAKU_TIYA:
             r = 6;
             break;
-        case 0x53:
+        case ITEM_HIGH_BEAM_HIT:
             r = 5;
             break;
         case ITEM_DENGEKI_STICK:

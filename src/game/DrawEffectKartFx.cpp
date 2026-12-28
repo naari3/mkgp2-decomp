@@ -2957,7 +2957,7 @@ void KartFx_DispatchGroupA(DrawEffect *owner, KartFxState *payload, ItemEffectBu
         if (effect) {
             effect->work.driver = payload->kart;
             if (ItemEffectBus_HasFlag(motion, ITEMFX_ENRAKU)) effect->variant = 0;
-            else if ((motion->mask & 0x200000000ULL) != 0) effect->variant = 1;
+            else if ((motion->mask & ITEMFX_ONARA) != 0) effect->variant = 1;
             else effect->variant = 2;
         }
     }
@@ -3682,7 +3682,7 @@ void KartFx_KartTintTick(DrawEffect *e) {
     int interrupt;
     if (ItemEffectBus_HasFlag(s, ITEMFX_ENRAKU)) red = 1;
     green = 0;
-    if ((s->mask & 0x200000000ULL) != 0) green = 1;
+    if ((s->mask & ITEMFX_ONARA) != 0) green = 1;
     blue = 0;
     if ((s->mask & ITEMFX_BIKUURI_BALL) != 0) blue = 1;
     interrupt = 0;

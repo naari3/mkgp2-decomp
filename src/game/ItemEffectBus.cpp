@@ -165,12 +165,12 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     case ITEM_HARISENBON:
     case ITEM_GABYOU:
     case ITEM_NEBANEBA_OIL:
-    case 0x4B:
+    case ITEM_NEBANEBA_OIL_HIT:
     case ITEM_PIE:
     case ITEM_ONBORO_HANDLE:
     case ITEM_DEKATIBI_TIYA:
     case ITEM_KAKUKAKU_TIYA:
-    case 0x8D:
+    case ITEM_UNIBO_HIT:
         bits = kItemClearGroup_Handling.bits;
         break;
     case ITEM_ONCHI_SPEAKER:
@@ -235,15 +235,15 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     case ITEM_MIDORI_KOURA:
     case ITEM_BLACK_KOURA:
     case ITEM_GOLD_KOURA:
-    case 0x45:
+    case ITEM_HONOO_NO_MOTO_HIT:
     case ITEM_WANWAN:
-    case 0x4F:
+    case ITEM_TATUMAKI_HIT:
     case ITEM_FIRE_BALL_M:
     case ITEM_FIRE_BALL_L:
     case ITEM_RARRY_X:
-    case 0x63:
+    case ITEM_TEST_HIT:
     case ITEM_PETIT_MONSTER:
-    case 0x70:
+    case ITEM_KILLER_2_HIT:
     case ITEM_POOKA:
     case ITEM_SPANNER:
     case ITEM_NISE_MARIO_COIN:
@@ -292,7 +292,7 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     case ITEM_OJAMA_FRAME:
         ItemEffectBus_ClearMaskI(this, ITEMFX_OJAMA_FRAME);
         break;
-    case 0x68:
+    case ITEM_BIKUURI_BALL_HIT:
     case ITEM_BIKUURI_BALL:
         ItemEffectBus_ClearMaskI(this, ITEMFX_BIKUURI_BALL);
         break;
@@ -311,8 +311,8 @@ void ItemEffectBus::ApplyItemEventClear(unsigned int event) {
     case ITEM_PUMP:
         ItemEffectBus_ClearMaskI(this, ITEMFX_PUMP);
         break;
-    case 0x9E:
-        ItemEffectBus_ClearMaskI(this, 0x80000000000ULL);
+    case ITEM_PUMP_HIT:
+        ItemEffectBus_ClearMaskI(this, ITEMFX_PUMP_HIT);
         break;
     default:
         return;
@@ -341,10 +341,10 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
         add = ITEMFX_OJAMA_FRAME;
         break;
     case ITEM_HONOO_NO_MOTO:
-    case 0x45:
+    case ITEM_HONOO_NO_MOTO_HIT:
     case ITEM_FIRE_BALL_M:
     case ITEM_FIRE_BALL_L:
-    case 0x70:
+    case ITEM_KILLER_2_HIT:
         add = ITEMFX_FIRE;
         break;
     case ITEM_TARAI:
@@ -370,7 +370,7 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case ITEM_GABYOU:
         add = ITEMFX_PUNCTURE;
         break;
-    case 0x8D:
+    case ITEM_UNIBO_HIT:
         add = ITEMFX_PUNCTURE;
         break;
     case ITEM_DEKATIBI_TIYA:
@@ -382,14 +382,14 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case ITEM_PIE:
         add = ITEMFX_PIE;
         break;
-    case 0x65:
+    case ITEM_ENRAKU_HIT:
         add = ITEMFX_ENRAKU;
         break;
     case ITEM_ENRAKU:
         add = ITEMFX_ENRAKU;
         break;
     case ITEM_NEBANEBA_OIL:
-    case 0x4B:
+    case ITEM_NEBANEBA_OIL_HIT:
         add = ITEMFX_OIL;
         break;
     case ITEM_RAI_UN:
@@ -401,18 +401,18 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case ITEM_AMA_GUMO:
         add = ITEMFX_AMA_GUMO;
         break;
-    case 0x53:
-        add = 0x0000000008000000ULL;
+    case ITEM_HIGH_BEAM_HIT:
+        add = ITEMFX_HIGH_BEAM_HIT;
         break;
-    case 0x68:
+    case ITEM_BIKUURI_BALL_HIT:
     case ITEM_BIKUURI_BALL:
         add = ITEMFX_BIKUURI_BALL;
         break;
     case ITEM_AKIKAN:
         add = 0x0000000000000000ULL;
         break;
-    case 0x67:
-        add = 0x0000000200000000ULL;
+    case ITEM_ONARA_HIT:
+        add = ITEMFX_ONARA;
         break;
     case ITEM_BOSS_GARAGA:
         add = ITEMFX_BOSS_GARAGA;
@@ -446,9 +446,9 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case ITEM_BLACK_KOURA:
     case ITEM_GOLD_KOURA:
     case ITEM_WANWAN:
-    case 0x4F:
+    case ITEM_TATUMAKI_HIT:
     case ITEM_RARRY_X:
-    case 0x63:
+    case ITEM_TEST_HIT:
     case ITEM_PETIT_MONSTER:
     case ITEM_POOKA:
     case ITEM_SPANNER:
@@ -457,8 +457,8 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
     case 0x121:
         add = ITEMFX_ITEM_HIT;
         break;
-    case 0x9E:
-        add = 0x0000080000000000ULL;
+    case ITEM_PUMP_HIT:
+        add = ITEMFX_PUMP_HIT;
         break;
     case ITEM_ITEM_FUUIN_MISILE:
         add = ITEMFX_ITEM_FUUIN;
