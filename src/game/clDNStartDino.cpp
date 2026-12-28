@@ -1216,18 +1216,6 @@ static inline float JObjGetTranslationZ(HSD_JObj *jobj) {
     return jobj->translate.z;
 }
 
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert(lbl_806DB574, 0x25D, lbl_806DB57C);
-    }
-    unsigned int flags = jobj->flags;
-    unsigned char dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
-
 static inline void SetEmberPosition(Ember *ember, const Vec *position, float velocityZ) {
     float half;
     float vx, vy, vz;

@@ -521,76 +521,45 @@ clMapAnim::~clMapAnim() {
 
 static float StepTrack(const TrackKey *keys, TrackState *state);
 
-static inline void SetTranslation(HSD_JObj *j, float v, int component, int line) {
-    if (!j) {
-        __assert("jobj.h", line, "jobj");
-    }
-    Transform(j)->translation[component] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DirtyMatrix(j);
-    }
-}
-static inline void SetRotation(HSD_JObj *j, float v, int component, int line) {
-    if (!j) {
-        __assert("jobj.h", line, "jobj");
-    }
-    if (j->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", line + 1, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    Transform(j)->rotation[component] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DirtyMatrix(j);
-    }
-}
-static inline void SetScale(HSD_JObj *j, float v, int component, int line) {
-    if (!j) {
-        __assert("jobj.h", line, "jobj");
-    }
-    Transform(j)->scale[component] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DirtyMatrix(j);
-    }
-}
-
 void clMapAnim::Update() {
     if (tracks->channels[0]) {
         float v = StepTrack(tracks->channels[0], &state[0]);
-        SetTranslation(joint, v, 0, 0x3B8);
+        HSD_JObjSetTranslateX(joint, v);
     }
     if (tracks->channels[1]) {
         float v = StepTrack(tracks->channels[1], &state[1]);
-        SetTranslation(joint, v, 1, 0x3C6);
+        HSD_JObjSetTranslateY(joint, v);
     }
     if (tracks->channels[2]) {
         float v = StepTrack(tracks->channels[2], &state[2]);
-        SetTranslation(joint, v, 2, 0x3D4);
+        HSD_JObjSetTranslateZ(joint, v);
     }
     if (tracks->channels[3]) {
         float v = StepTrack(tracks->channels[3], &state[3]);
         v = 0.017453292f * v;
-        SetRotation(joint, v, 0, 0x2A4);
+        HSD_JObjSetRotationX(joint, v);
     }
     if (tracks->channels[4]) {
         float v = StepTrack(tracks->channels[4], &state[4]);
         v = 0.017453292f * v;
-        SetRotation(joint, v, 1, 0x2B8);
+        HSD_JObjSetRotationY(joint, v);
     }
     if (tracks->channels[5]) {
         float v = StepTrack(tracks->channels[5], &state[5]);
         v = 0.017453292f * v;
-        SetRotation(joint, v, 2, 0x2CC);
+        HSD_JObjSetRotationZ(joint, v);
     }
     if (tracks->channels[6]) {
         float v = StepTrack(tracks->channels[6], &state[6]);
-        SetScale(joint, v, 0, 0x325);
+        HSD_JObjSetScaleX(joint, v);
     }
     if (tracks->channels[7]) {
         float v = StepTrack(tracks->channels[7], &state[7]);
-        SetScale(joint, v, 1, 0x333);
+        HSD_JObjSetScaleY(joint, v);
     }
     if (tracks->channels[8]) {
         float v = StepTrack(tracks->channels[8], &state[8]);
-        SetScale(joint, v, 2, 0x341);
+        HSD_JObjSetScaleZ(joint, v);
     }
 }
 

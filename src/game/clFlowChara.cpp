@@ -157,9 +157,6 @@ extern "C" {
 }
 #include "game/JObjInline.h"
 
-static inline Mtx *CharaJointMatrix(HSD_JObj *joint) {
-    return (Mtx *)HSD_JObjGetMtxPtr(joint);
-}
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 
@@ -637,12 +634,12 @@ int clFlowChara::Update() {
             this->normals[this->selection]->DriveAnimMatrix();
         }
         if (this->alternateNormals[this->selection] && this->joint) {
-            Mtx *matrix = CharaJointMatrix(this->joint);
+            Mtx *matrix = (Mtx *)HSD_JObjGetMtxPtr(this->joint);
             this->alternateNormals[this->selection]->SetAnimBinding(*matrix, 0);
             this->alternateNormals[this->selection]->Exec();
             this->alternateNormals[this->selection]->DriveAnimMatrix();
         } else if (this->models[this->selection] && this->joint) {
-            Mtx *matrix = CharaJointMatrix(this->joint);
+            Mtx *matrix = (Mtx *)HSD_JObjGetMtxPtr(this->joint);
             this->models[this->selection]->kartMtx = *matrix;
             this->models[this->selection]->Update();
         }

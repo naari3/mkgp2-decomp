@@ -262,19 +262,6 @@ int KartPreview::AnimDropShell() {
 /*
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        return;
-    }
-    if (HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-}
-
-static inline float JObjGetWorldY(HSD_JObj *jobj) {
-    return HSD_JObjGetMtxPtr(jobj)[1][3];
-}
-
 KartPreview::KartPreview(int id, float (*follow)[4]) {
     KartModelFiles *files;
     CharacterData *chara;
@@ -324,8 +311,8 @@ KartPreview::KartPreview(int id, float (*follow)[4]) {
         attach = new clNormal3D("pony.dat", 0);
         attach->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 30.0f);
     }
-    engineY = JObjGetWorldY(engine);
-    bodyY = JObjGetWorldY(cartBody);
+    engineY = HSD_JObjGetMtxPtr(engine)[1][3];
+    bodyY = HSD_JObjGetMtxPtr(cartBody)[1][3];
     bobAmp = 1.0f;
     bobPhase = 0.0f;
 }

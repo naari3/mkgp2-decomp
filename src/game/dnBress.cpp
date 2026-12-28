@@ -46,14 +46,6 @@ extern "C" {
 #include "game/Debug.h"
 }
 
-static inline HSD_JObj *GetJObj(clNormal3D *m) {
-    HSD_JObj *jobj = m->GetFirstChildJObj(0);
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    return jobj;
-}
-
 static inline bool InRect(float x, float z, const float *r) {
     if (x < r[0]) {
         return 0;
@@ -519,11 +511,8 @@ void clDNBress::Update() {
             kart = (GetPlayerCarObject())->GetDriver();
         }
         if (kart) {
-            HSD_JObj *jobj = GetJObj(model);
             Vec d;
-            d.x = jobj->translate.x;
-            d.y = jobj->translate.y;
-            d.z = jobj->translate.z;
+            HSD_JObjGetTranslation(model->GetFirstChildJObj(0), &d);
             d.x = kart->GetKartRootMtx()[0][3] - d.x;
             d.y = 0.0f;
             d.z = kart->GetKartRootMtx()[2][3] - d.z;
@@ -600,7 +589,8 @@ void clDNBress::Draw() {
     if (hidden == 1) {
         return;
     }
-    GetJObj(model);
+    Vec pos;
+    HSD_JObjGetTranslation(model->GetFirstChildJObj(0), &pos);
     model->RenderJObjTree(7);
     if (fx == 0) {
         return;
