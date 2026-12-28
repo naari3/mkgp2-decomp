@@ -33,6 +33,7 @@
 #include "game/types/clJobRunner.h"
 #include "game/types/clCGame.h"
 #include "game/types/clCGameRB.h"
+#include "game/HsdRefInline.h"
 #include "game/types/HSD_LObj.h"
 #include "game/singleton.h"
 #include "game/CourseEnvironment.h"
@@ -773,29 +774,6 @@ clCGameRB::clCGameRB() {
     SetResourceLoadingFlag(1);
 }
 
-/* ref_DEC follows the canonical HSD object.h inline. */
-static inline int RRLightRefDec(HsdRefObj *obj) {
-    unsigned char unreferenced;
-    if ((unreferenced = (obj->ref == (unsigned short)0xFFFF))) {
-        return unreferenced;
-    }
-    return obj->ref-- == 0;
-}
-
-static inline void RRLightDelete(HsdRefObj *obj) {
-    if (obj) {
-        obj->klass->release(obj);
-        obj->klass->destroy(obj);
-    }
-}
-
-static inline void RRLightUnref(HsdRefObj *obj) {
-    if (obj && RRLightRefDec(obj)) {
-        RRLightDelete(obj);
-    }
-}
-
-
 static inline void RRDestroyRival(RIRival *rival) {
     if (rival) {
         if (rival->path && rival->pathSlot >= 0) {
@@ -830,7 +808,7 @@ clCGameRB::~clCGameRB() {
             delete shadow;
         }
         if (lights) {
-            RRLightUnref(lights);
+            HsdRef_Unref(lights);
         }
         delete environment;
         delete hud;
