@@ -294,8 +294,8 @@ unsigned char OccluderShape::ProjectToView() {
  * frustum: moves center to view space in viewCenter one axis at a time
  * (z, then x, then y), testing near and far, then the side planes, then
  * bottom and top. */
-static unsigned char SphereInViewFrustum(Vec *p, Vec *v, float r) {
-    v->z = g_cullViewMtx[2][0] * p->x + g_cullViewMtx[2][1] * p->y + g_cullViewMtx[2][2] * p->z +
+static unsigned char SphereInViewFrustum(Vec *center, Vec *viewCenter, float radius) {
+    viewCenter->z = g_cullViewMtx[2][0] * center->x + g_cullViewMtx[2][1] * center->y + g_cullViewMtx[2][2] * center->z +
            g_cullViewMtx[2][3];
     if (viewCenter->z - radius > g_cullFrustum->nearZ) {
         return 0;
