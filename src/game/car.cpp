@@ -1563,7 +1563,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 Car_VecCopy(&forwardDir, &forward);
                 forwardDir.y = 0.0f;
                 forwardDir.Normalize();
-                Car_VecCross(&velDir, &forwardDir, &velDir);
+                velDir.Cross(forwardDir);
                 if (fabsf(velDir.z + (velDir.x + velDir.y)) < 0.17453292f) {
                     flag = 1;
                 }
