@@ -14495,3 +14495,31 @@ are SpawnRow's.
   view struct is gone. Where a local shadows a member (`player` in
   DrawLabels, `capture` and `color` in Update) the member is written
   `this->`; a bare name there silently reads the local.
+
+## Retry the natural form of an old fakematch first (12-28, fable thread)
+
+A note "the natural form is N lines off" ages: member conversions, real headers
+and new inline functions change the registers around it. Two marks fell just by
+writing the plain form again (ItemAliasSprite::Draw, the StrippedHeaderFunction
+stand-ins). `tools/helpers/natdiff.py UNIT 'edit of s'` does the retry in under
+a second: it compiles the unit as it is and edited, outside the tree, and lists
+the functions whose instructions differ.
+
+When only two registers are swapped (an array's byte offset against some other
+local), look at the *other* local instead of the loop. In DList_GetPObjWorldQuads
+the plain `out[count].vertex[i]` matched once the matrix came from the inline
+function's return value, `matrix = DListGetMatrix(jobj)`, and not from
+`jobj->mtx` after the call.
+
+Still open with this, best plain form so far:
+- KartFx_TripleStreakTick: 3 of 284, with the function's own `childIndex` passed
+  to FreeBoostChildren by reference. The registers agree; the target copies the
+  null from the index (`mr`) where the plain form has a second `li 0`. With
+  `DrawEffect **c = payload->children` walked beside i the copy is there, but
+  the displacement 16 moves into the pointer.
+- CoinSystem_Init: 16 of 343, with `g_coinRows[i]` and `table[i]` in the function
+  itself: table and the byte offset swap r29 and r30, and the offset is `li 0`
+  instead of a copy of i. Where table comes from (a local, an inline function's
+  result) and how the rows are counted do not help.
+- Terrain_GetGroundHeightWithPenetration: 330 more forms (g_collisionData.grid
+  used directly, the two cell indices from inline functions), none closer.

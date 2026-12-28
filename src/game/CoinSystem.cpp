@@ -615,7 +615,7 @@ static inline void CoinFill(SpawnRow *table, int mode) {
          * natural: `Coin *c = &g_coinRows[i];` and c->pos.x = ... (12-27,
          * lane 2: CoinSystem_Init 74 lines off with g_coinRows[i].field, 179
          * with a Coin pointer). 12-28, as C++: written straight in
-         * CoinSystem_Init with g_coinRows[i] and table[i] it is 19 lines off,
+         * CoinSystem_Init with g_coinRows[i] and table[i] it is 16 lines off,
          * all of them r29 and r30 swapped (table and the byte offset share
          * r30 in the target) plus the offset set by li instead of from i;
          * the same loop here in the inline function is 34 off. */
