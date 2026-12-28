@@ -703,13 +703,6 @@ inline float clCarObject::GetEngineVolume() {
     return vol;
 }
 
-/* The source is a const pointer parameter: as a plain pointer (or with the
- * members read directly) the three loads are forwarded from the caller's stores
- * and lose Vec3c::Set's parameter registers (thread_tips 12-24, const locals). */
-static void Car_VecCopy(Vec3c *d, const Vec3c *const s) {
-    d->Set(s->x, s->y, s->z);
-}
-
 static void Car_VecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
@@ -1283,7 +1276,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
             Vec3c kartUp;
             Vec3c axis;
             axis.Set(0.0f, 1.0f, 0.0f);
-            Car_VecCopy(&up, &axis);
+            up = axis;
             kartUp.Set(orientation.v[4], orientation.v[5], orientation.v[6]);
             Car_VecCross(&axis, &kartUp, &up);
             axis.Normalize();
@@ -1450,8 +1443,8 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244 */
 }
 
 void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 */
-    float mtxPrev[16];                                 /* sp+0xa0 */
-    Matrix44 mtxC;                                     /* sp+0x60 */
+    Matrix44 previous;
+    Matrix44 mtxC;
     Vec v_scaled = { 0.0f, 0.0f, 0.0f };
     KartDriver *drv;
     clRankLog *t;
@@ -1465,28 +1458,17 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     {
         KartMovement *mv = this->movement.get();
         unsigned char mode;
-        /* The previous matrix is its own local, written through a pointer
-         * local: its stores then have an object alias and the sixteen loads
-         * through `mv` do not wait for them (eight loads, then loads and
-         * stores in turn; docs/regalloc_patterns.md section 131). As a member
-         * of a struct whose other half is passed to a function, every store
-         * is a worst-case one and the copy needs fifteen hand-ordered
-         * temporaries. */
         mode = this->physicsOn;
-        float *mp = mtxPrev;
-        int ci;
-        for (ci = 0; ci < 16; ci++) {
-            mp[ci] = mv->orientation.m[0][ci];
-        }
+        previous.Set(mv->orientation);
         if (mode == 1) {
             mv->PhysicsStep(this->steerInput, this->accelInput, this->brakeInput, this->raceStarted);
         } else {
             mv->SyncPrevMatrices();
         }
     }
-    fwdSpeed = mtxPrev[4] * this->movement->orientation.m[1][0] +
-               mtxPrev[5] * this->movement->orientation.m[1][1] +
-               mtxPrev[6] * this->movement->orientation.m[1][2];
+    fwdSpeed = previous.v[4] * this->movement->orientation.m[1][0] +
+               previous.v[5] * this->movement->orientation.m[1][1] +
+               previous.v[6] * this->movement->orientation.m[1][2];
     if (this->rumbleCooldown > 0) {
         this->rumbleCooldown--;
     }
@@ -1560,7 +1542,7 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
                 velDir.Set(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 velDir.y = 0.0f;
                 velDir.Normalize();
-                Car_VecCopy(&forwardDir, &forward);
+                SetVec(&forwardDir, forward.x, forward.y, forward.z);
                 forwardDir.y = 0.0f;
                 forwardDir.Normalize();
                 if (fabsf(velDir.Cross(forwardDir)) < 0.17453292f) {
