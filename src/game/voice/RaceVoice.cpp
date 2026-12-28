@@ -2816,6 +2816,13 @@ int VoiceStream_Poll(void) {
     return 0;
 }
 
+/* Queues clip id at priority (a smaller number wins; 0 and below always
+ * pass VoiceQueue_CanPush, and only -2 passes a queue muted for the goal).
+ * Refused when the queue is full, or when the last line queued has
+ * samePriorityOnly and another priority, or wins over this one; with
+ * flush, a last line that loses to this one empties the queue first. On a
+ * flushed empty queue, when g_countdownVoiceId and id both lie in
+ * 0x36..0xB7, clip 0x1CD goes in front. Returns 1 when queued. */
 unsigned char VoiceQueue_Push(short id, short priority, unsigned char samePriorityOnly, unsigned char flush) {
     if (id == -1) {
         return 0;
