@@ -59,14 +59,10 @@ int g_registeredGabyouCount;
 int g_registeredRallyXHitCount;
 int g_registeredKannsyakuDamaCount;
 
-/* DrawEffectCallbacks.cpp reads no second argument (void *unused); this file passes the velocity */
+/* In no header (DrawEffectCallbacks.cpp, which defines it, declares it
+ * itself); the velocity passed is not used. */
 extern "C" void DrawEffect_WallHitFlash_Spawn(Vec position, Vec velocity,
 signed char effect, Vec normal);
-void Item_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart);
-
-extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
-
-extern void ItemObject_NullTick(struct ItemObject *self);
 
 extern "C" {
 #include "game/ItemClassTable.h"
