@@ -634,7 +634,10 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     /* target falls off without a return value on this path (r3 garbage) */
 }
 
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
+/* The thwomp (ITEM_DOSSUN): while the item's work byte 0 is clear, the
+ * kart it hits is squashed flat and slowed; once it is set, the kart is
+ * stopped dead and pushed away from the item instead. */
+int ItemEffectDesc_OnApply_Dossun(const ItemEffectDesc *desc, clCarObject *owner, void *steering, void *speedEffect, ItemObject *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
     if (isPrimary == 0) {
         return desc->itemId;
     }
