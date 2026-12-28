@@ -143,7 +143,7 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
     courseCamWeight = 0.0f;
     courseCam = -1;
     if (isPlayer == 1) {
-        int mode = (int)g_gameMode;
+        const int mode = g_gameMode;
         int round;
         int cup;
         int cc;
