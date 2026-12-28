@@ -1,3 +1,6 @@
+/* 0x800DFF34..0x800E3C30: the ticks of the items held on or around the kart:
+ * hammers, the thunder stick, the fake alarm, the monster shield, the fairy
+ * and others. */
 #include "game/voice/RaceVoice.h"
 #include "game/types/SpriteSlot.h"
 #include "game/ItemSpriteAnim.h"
@@ -387,10 +390,10 @@ void ItemObject_Tick_Food(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_CAKE:
-            self->sprite.Init(0xC); /* it_m_00_cake.dat */
+            self->sprite.Init(ITEMMODEL_IT_M_00_CAKE);
             break;
         case ITEM_NINNIKU:
-            self->sprite.Init(0xD); /* it_o_04_garlic_ball.dat */
+            self->sprite.Init(ITEMMODEL_IT_O_04_GARLIC_BALL);
             break;
         case ITEM_POWER_ESA:
             self->sprite.InitBillboard(0xE); /* it_s_00_power_esa.dat */
@@ -399,22 +402,22 @@ void ItemObject_Tick_Food(ItemObject *self) {
             self->sprite.InitBillboard(0xF); /* it_t_04_monster_esa.dat */
             break;
         case ITEM_STAR_BANANA:
-            self->sprite.Init(0x10); /* it_r_00_star_banana.dat */
+            self->sprite.Init(ITEMMODEL_IT_R_00_STAR_BANANA);
             break;
         case ITEM_MELON:
-            self->sprite.Init(0x11); /* it_p_04_melon.dat */
+            self->sprite.Init(ITEMMODEL_IT_P_04_MELON);
             break;
         case ITEM_HONOO_NO_MOTO:
             self->sprite.InitBillboard(0x12); /* it_n_02_base_fire.dat */
             break;
         case ITEM_OISII_BANANA:
-            self->sprite.Init(0x13); /* it_r_04_delicious_banana.dat */
+            self->sprite.Init(ITEMMODEL_IT_R_04_DELICIOUS_BANANA);
             break;
         case ITEM_NIKU:
-            self->sprite.Init(0x14); /* it_n_04_mert.dat */
+            self->sprite.Init(ITEMMODEL_IT_N_04_MERT);
             break;
         case ITEM_PRINCESS_DRINK:
-            self->sprite.Init(0x15); /* it_m_04_princess_drink.dat */
+            self->sprite.Init(ITEMMODEL_IT_M_04_PRINCESS_DRINK);
             break;
         }
         self->sprite.flags = 4;
@@ -548,28 +551,28 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
-            self->sprite.Init(0x16); /* it_q_00_miracle_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_Q_00_MIRACLE_KINOKO);
             break;
         case ITEM_DASH_KINOKO:
-            self->sprite.Init(0x17); /* it_f_00_dash_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_F_00_DASH_KINOKO);
             break;
         case ITEM_GENKI_KINOKO:
-            self->sprite.Init(0x18); /* it_q_04_genki_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_Q_04_GENKI_KINOKO);
             break;
         case ITEM_KYODAIKA_KINOKO:
-            self->sprite.Init(0x19); /* it_f_04_big_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_F_04_BIG_KINOKO);
             break;
         case ITEM_KYUUSYUU_KINOKO:
-            self->sprite.Init(0x1A); /* it_f_01_kyusyu_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_F_01_KYUSYU_KINOKO);
             break;
         case ITEM_NURUNURU_KINOKO:
-            self->sprite.Init(0x1B); /* it_f_03_nuru_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
             break;
         case ITEM_TOUMEI_KINOKO:
-            self->sprite.Init(0x1C); /* it_f_02_toumei_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_F_02_TOUMEI_KINOKO);
             break;
         case ITEM_HEAVY_KINOKO:
-            self->sprite.Init(0x1D); /* it_f_07_heavy_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_F_07_HEAVY_KINOKO);
             break;
         }
         self->sprite.flags = 4;
@@ -598,7 +601,7 @@ void ItemObject_Tick_Mushroom(ItemObject *self) {
             self->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 1);
             w->child = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (w->child != 0) {
-                w->child->sprite.Init(0x1B); /* it_f_03_nuru_kinoko.dat */
+                w->child->sprite.Init(ITEMMODEL_IT_F_03_NURU_KINOKO);
                 w->child->sprite.SetTranslateDxDy(0.0f, -0.008333334f);
                 w->child->sprite.SetJointVisibilityByName("item_a_nuru_k_joint", JOBJ_HIDDEN, 1);
                 w->child->sprite.SetJointVisibilityByName("item_b_nuru_effect_joint", JOBJ_HIDDEN, 0);
@@ -758,16 +761,16 @@ void ItemObject_Tick_KartGear(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_WARIO_CAR:
-            self->sprite.Init(0x1E); /* it_o_00_wario_car.dat */
+            self->sprite.Init(ITEMMODEL_IT_O_00_WARIO_CAR);
             break;
         case ITEM_SHELL_BODY:
-            self->sprite.Init(0x1F); /* it_n_00_shell_body.dat */
+            self->sprite.Init(ITEMMODEL_IT_N_00_SHELL_BODY);
             break;
         case ITEM_TAMAGO_BODY:
-            self->sprite.Init(0x20); /* it_p_00_egg_body.dat */
+            self->sprite.Init(ITEMMODEL_IT_P_00_EGG_BODY);
             break;
         case ITEM_REIKONKA:
-            self->sprite.Init(0x21); /* it_t_05_reikonka.dat */
+            self->sprite.Init(ITEMMODEL_IT_T_05_REIKONKA);
             break;
         case ITEM_SHIELD:
             self->sprite.InitBillboard(0x22); /* it_g_00_shield.dat */
@@ -903,22 +906,22 @@ void ItemObject_Tick_Powerup(ItemObject *self) {
         }
         switch (self->kind) {
         case ITEM_STAR:
-            self->sprite.Init(0x24); /* it_l_00_star.dat */
+            self->sprite.Init(ITEMMODEL_IT_L_00_STAR);
             break;
         case ITEM_SPECIAL_COIN_L:
-            self->sprite.Init(0x25); /* it_l_04_special_coin_l.dat */
+            self->sprite.Init(ITEMMODEL_IT_L_04_SPECIAL_COIN_L);
             break;
         case ITEM_SPECIAL_COIN_M:
-            self->sprite.Init(0x26); /* it_l_04_special_coin_m.dat */
+            self->sprite.Init(ITEMMODEL_IT_L_04_SPECIAL_COIN_M);
             break;
         case ITEM_FAIRY:
-            self->sprite.Init(0x27); /* it_s_04_fairy.dat */
+            self->sprite.Init(ITEMMODEL_IT_S_04_FAIRY);
             break;
         case ITEM_MONSTER_SHIELD:
-            self->sprite.Init(0x28); /* it_t_00_monster_shield.dat */
+            self->sprite.Init(ITEMMODEL_IT_T_00_MONSTER_SHIELD);
             break;
         case ITEM_USO_ALARM:
-            self->sprite.Init(0x29); /* it_e_04_uso_alarm.dat */
+            self->sprite.Init(ITEMMODEL_IT_E_04_USO_ALARM);
             break;
         }
         self->sprite.flags = 4;
@@ -1322,7 +1325,7 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x28); /* it_t_00_monster_shield.dat */
+        self->sprite.Init(ITEMMODEL_IT_T_00_MONSTER_SHIELD);
         switch (self->variant) {
         case 0:
             self->sprite.SetJointVisibilityByName("itrm_pink_joint", JOBJ_HIDDEN, 0);
@@ -1491,7 +1494,7 @@ void ItemObject_Tick_Conga(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x2A); /* it_r_05_conga.dat */
+        self->sprite.Init(ITEMMODEL_IT_R_05_CONGA);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.alpha = 0.0f;
         w->timers[0] = 0;

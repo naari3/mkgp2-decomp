@@ -1,10 +1,10 @@
+/* 0x8009107C..0x80091FD4: ItemEffectBus, the item effects a kart is under
+ * (KartDriver::itemBus) and what starting and ending them does to the
+ * driver. */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/GameIds.h"
 #include "game/types/KartDriver.h"
 #include "game/types/KartTireFX.h"
-
-/* The item effects a kart is under (KartDriver::itemBus) and what starting and
- * ending them does to the driver. */
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered).
  * With four, the callers no longer auto-inline Commit (three are not enough);
@@ -276,6 +276,8 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
         add = ITEMFX_GUNYA_GUMMI;
         break;
     case ITEM_DENGEKI_STICK:
+    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
+     * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x11C:
         add = (ITEMFX_DENGEKI_STICK | ITEMFX_ITEM_HIT);
         break;

@@ -1,3 +1,6 @@
+/* 0x800E8818..0x800E9E94: the banana items 0x32..0x36 (ITEM_BANANA,
+ * ITEM_GOLD_BANANA, ITEM_JUMBO_BANANA and the banana cannon shots' hit
+ * forms): held, thrown, on the road and stuck on a kart. */
 #include "game/ItemTimer.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -39,11 +42,11 @@ struct KartDriver;
 struct SpriteSlot;
 /* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
 unsigned char g_bananaTripleModelIndex[] = { /* by variant */
-    0x37, /* it_a_01_banana.dat */
-    0x38, /* it_a_06_banana_gold.dat */
-    0x39, /* it_r_03_jumbo_banana.dat */
-    0x37, /* it_a_01_banana.dat */
-    0x3A, /* it_a_04_doku_banana_hou.dat */
+    ITEMMODEL_IT_A_01_BANANA,
+    ITEMMODEL_IT_A_06_BANANA_GOLD,
+    ITEMMODEL_IT_R_03_JUMBO_BANANA,
+    ITEMMODEL_IT_A_01_BANANA,
+    ITEMMODEL_IT_A_04_DOKU_BANANA_HOU,
     0
 };
 

@@ -1,3 +1,5 @@
+/* 0x80118858..0x80119234: the surprise box (ITEM_BIKURI_HAKO,
+ * it_w_04_bikkuri.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
@@ -48,7 +50,7 @@ void Item_Tick_BikuriHako(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x90); /* it_w_04_bikkuri.dat */
+        self->sprite.Init(ITEMMODEL_IT_W_04_BIKKURI);
         self->sprite.SetAnim(3, 0.0f);
         self->sprite.SetSpeed(-1.0f);
         self->sprite.SetJointVisibilityByName("item_hahen_null_joint", JOBJ_HIDDEN, 1);

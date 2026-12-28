@@ -1,3 +1,5 @@
+/* 0x800ED010..0x800EE120: the Dossun (Thwomp) item (ITEM_DOSSUN,
+ * it_n_05_dosn.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -41,7 +43,7 @@ void ItemObject_Tick_Dossun(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         w->active = 1;
-        self->sprite.Init(0x3F); /* it_n_05_dosn.dat */
+        self->sprite.Init(ITEMMODEL_IT_N_05_DOSN);
         self->sprite.SetMatrixSourceEnabled(1);
         w->buildMtx = 1;
         Item_StartActiveWithPriority(self, 4);

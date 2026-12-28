@@ -1,3 +1,6 @@
+/* 0x801341E4..0x8013558C: clCGamePC, the challenge game of the PAC-MAN STAGE
+ * (CUP_PC_CHALLENGE, MiniGame_CreateByCupId): a run to the finish line through
+ * obstacle gates, some with electric (biribiri) poles. */
 #include "game/types/RaceSound.h"
 #include "game/DrawManagerFrame.h"
 #include "game/types/clItemBoxManager.h"

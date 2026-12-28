@@ -51,13 +51,13 @@ void DokuKinokoItem_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
-            self->sprite.Init(0x4a); /* it_q_01_poison_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_Q_01_POISON_KINOKO);
             break;
         case ITEM_GENKAKU_KINOKO:
-            self->sprite.Init(0x4b); /* it_q_05_magic_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_Q_05_MAGIC_KINOKO);
             break;
         case ITEM_KINOKO_HOU_2_HIT:
-            self->sprite.Init(0x17); /* it_f_00_dash_kinoko.dat */
+            self->sprite.Init(ITEMMODEL_IT_F_00_DASH_KINOKO);
             break;
         }
         Item_StartActiveWithPriority(self, 2);

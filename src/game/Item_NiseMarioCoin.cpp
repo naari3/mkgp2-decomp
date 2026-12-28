@@ -1,3 +1,5 @@
+/* 0x80117E08..0x80118858: the fake Mario coin (ITEM_NISE_MARIO_COIN,
+ * it_u_03_coin.dat). */
 #include "game/types/ItemObject.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -42,7 +44,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x82); /* it_u_03_coin.dat */
+        self->sprite.Init(ITEMMODEL_IT_U_03_COIN);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

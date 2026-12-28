@@ -55,7 +55,7 @@ extern BackupData g_backupData;
 void UiSE_CountdownTick(int t);
 void DebugPrintf(const char *fmt, ...);
 int sprintf(char *buf, const char *fmt, ...);
-bool PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
+bool PlayerData_IsUraUnlocked(PlayerData *data, int cc);
 struct PlayerData;
 unsigned char PlayerData_HasReachedRound(struct PlayerData *pd, int cc, int cup, int round);
 }

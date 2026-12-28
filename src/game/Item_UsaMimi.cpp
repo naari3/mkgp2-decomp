@@ -1,3 +1,5 @@
+/* 0x80115474..0x80116120: the rabbit ears (ITEM_USA_MIMI,
+ * it_w_02_rabbit_jump.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -47,7 +49,7 @@ void Item_Tick_UsaMimi(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x8E); /* it_w_02_rabbit_jump.dat */
+        self->sprite.Init(ITEMMODEL_IT_W_02_RABBIT_JUMP);
         Item_StartActiveWithPriority(self, 2);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

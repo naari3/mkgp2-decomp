@@ -1,3 +1,5 @@
+/* 0x800B0454..0x800B0654: the laugh lines of the laughing bag
+ * (ef_warai_line.dat, Item_WaraiBukuro). */
 #include "game/DrawEffectAccess.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/DrawEffect.h"
@@ -9,7 +11,7 @@ extern "C" void DrawEffect_Cb_WaraiLine(DrawEffect *self)
 {
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.BindResourceEx(0x56, 0) /* ef_warai_line.dat */;
+        self->slot.BindResourceEx(FXMODEL_WARAI_LINE, 0);
         self->slot.visible = 1;
         self->work.flags[0] = 0;
         self->state++;

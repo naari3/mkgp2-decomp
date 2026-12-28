@@ -58,7 +58,7 @@ public:
     unsigned char flag85;
 };
 
-/* resource label (__vt__9clCGameKP __vt__Q210nsMenuUtil12clSpriteNode) */
+/* resource label (vtable __vt__Q210nsMenuUtil12clSpriteNode) */
 class PanelIcon : public PanelItem {
 public:
     PanelIcon(float x, float y, short id, int layer_, int delay = 0, unsigned char flip_ = 0)

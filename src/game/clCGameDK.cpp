@@ -1,3 +1,5 @@
+/* 0x801287F8..0x8012A5AC: clCGameDK, the challenge game of the DK STAGE
+ * (CUP_DK_CHALLENGE): the Noko Noko challenge and time trial scene. */
 
 #include "game/Clamp.h"
 #include "game/SceneFog.h"
@@ -14,10 +16,6 @@
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/singleton.h"
-/*
- * 0x801287F8..0x8012A5AC: Noko Noko challenge and time trial scene.
- */
-
 #include "game/types/Vec.h"
 
 #include "game/types/ResCtrl.h"

@@ -30,7 +30,6 @@
 #include "game/DamageOwner.h"
 #include "game/types/Vec.h"
 #include "game/MathInline.h"
-#include "game/Matrix44Inline.h"
 #include "game/types/Vec3c.h"
 #include "game/types/CarDamageActions.h"
 #include "game/types/clDamageAction.h"
@@ -243,10 +242,8 @@ inline bool nsCarBodyDamage::clDamage::Tick() {
         count = 0;
         timer--;
     }
-    start.v[12] += vel.x;
-    start.v[13] += vel.y;
-    start.v[14] += vel.z;
-    Mtx44Concat(&mtx, &mtx, &rot);
+    start.Translate(vel);
+    mtx *= rot;
     mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
     owner->kart->SetRotation(mtx.v);
     owner->kart->SetVelocity(&vel);
@@ -277,11 +274,9 @@ inline bool nsCarBodyDamage::clFlyDamage::Tick() {
     if (timer <= 0) {
         owner->kart->SetMaxFallSpeed(25.0f);
     } else {
-        start.v[12] += vel.x;
-        start.v[13] += vel.y;
-        start.v[14] += vel.z;
+        start.Translate(vel);
         Snap();
-        Mtx44Concat(&mtx, &mtx, &rot);
+        mtx *= rot;
         mtx.SetTranslation(start.v[12], start.v[13], start.v[14]);
         vel.y += -1.0f;
         timer--;

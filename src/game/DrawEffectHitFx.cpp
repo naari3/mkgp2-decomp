@@ -43,16 +43,16 @@ void Effect_GlowTrail_Update(DrawEffect *effect) {
             if (group->children[spawn]) {
                 switch (effect->variant) {
                 case 0:
-                    group->children[spawn]->slot.BindResourceEx(0x8A, 0); /* maruboke_g.dat */
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_MARUBOKE_G, 0);
                     break;
                 case 1:
-                    group->children[spawn]->slot.BindResourceEx(0x89, 0); /* eff_tip_aura_w.dat */
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_TIP_AURA_W, 0);
                     break;
                 case 2:
-                    group->children[spawn]->slot.BindResourceEx(0x57, 0); /* spark_mario.dat */
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_MARIO, 0);
                     break;
                 case 3:
-                    group->children[spawn]->slot.BindResourceEx(0x58, 0); /* spark_luigi.dat */
+                    group->children[spawn]->slot.BindResourceEx(FXMODEL_SPARK_LUIGI, 0);
                     break;
                 }
                 Vec3_Copy(&group->children[spawn]->slot.color, &effect->slot.color);
@@ -254,9 +254,9 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         break;
     case 0:
         if (!effect->work.flags[0]) {
-            effect->slot.BindResourceEx(0x7f, 0); /* eff_kira2.dat */
+            effect->slot.BindResourceEx(FXMODEL_KIRA2, 0);
         } else {
-            effect->slot.BindResourceEx(3, 0); /* muteki.dat */
+            effect->slot.BindResourceEx(FXMODEL_MUTEKI, 0);
         }
         if ((unsigned char)effect->slot.resource == 3) {
             StarJoints joints = { { "muteki_muteki_b_joint", "muteki_muteki_p_joint",
@@ -303,7 +303,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
     default:
         break;
     case 0:
-        effect->slot.BindResourceEx(0x7f, 0); /* eff_kira2.dat */
+        effect->slot.BindResourceEx(FXMODEL_KIRA2, 0);
         effect->slot.visible = 0;
         effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->work.twinkle.phase = 0.0f;
@@ -340,7 +340,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
 void Effect_KartOrbitSpark_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
-        effect->slot.BindResourceEx(0x7f, 0); /* eff_kira2.dat */
+        effect->slot.BindResourceEx(FXMODEL_KIRA2, 0);
         effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
         effect->work.twinkle.phase = 0.0f;
         effect->pos.x += Rand_RangeFloat(-1.5f, 1.5f);
@@ -390,13 +390,13 @@ void Effect_SmokePiece_Update(DrawEffect *effect) {
     case 0:
         switch (effect->work.flags[2]) {
         case 0:
-            effect->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
+            effect->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
             break;
         case 1:
-            effect->slot.BindResourceEx(0x6F, 0); /* eff_smoke_siratama_w.dat */
+            effect->slot.BindResourceEx(FXMODEL_SMOKE_SIRATAMA_W, 0);
             break;
         case 2:
-            effect->slot.BindResourceEx(0x6E, 0); /* eff_smoke_curse_purple.dat */
+            effect->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE, 0);
             break;
         }
         Vec3_Copy(&effect->slot.color, &effect->work.offset);
@@ -516,19 +516,19 @@ void Effect_HitSplash_Update(DrawEffect *effect) {
     case DRAWEFFECT_STATE_SETUP:
         switch (effect->variant) {
         case 0:
-            effect->slot.BindResourceEx(0x4D, 0); /* oil_hane.dat */
+            effect->slot.BindResourceEx(FXMODEL_OIL_HANE, 0);
             break;
         case 1:
-            effect->slot.BindResourceEx(0x80, 0); /* eff_tip_pie.dat */
+            effect->slot.BindResourceEx(FXMODEL_TIP_PIE, 0);
             break;
         case 2:
-            effect->slot.BindResourceEx(0x81, 0); /* eff_tip_ink.dat */
+            effect->slot.BindResourceEx(FXMODEL_TIP_INK, 0);
             break;
         case 3:
-            effect->slot.BindResourceEx(0x57, 0); /* spark_mario.dat */
+            effect->slot.BindResourceEx(FXMODEL_SPARK_MARIO, 0);
             break;
         case 4:
-            effect->slot.BindResourceEx(0x58, 0); /* spark_luigi.dat */
+            effect->slot.BindResourceEx(FXMODEL_SPARK_LUIGI, 0);
             break;
         }
         effect->work.hitBurst.size = Rand_RangeFloat(0.7f, 1.3f);

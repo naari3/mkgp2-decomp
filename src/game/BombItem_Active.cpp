@@ -1,3 +1,5 @@
+/* 0x800F6F54..0x800F7AFC: the Bob-omb item (ITEM_BOM_HEI,
+ * it_o_05_bom_hei.dat). */
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
@@ -56,7 +58,7 @@ void BombItem_Update(ItemObject *item) {
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         work->active = 1;
-        item->sprite.Init(0x4D); /* it_o_05_bom_hei.dat */
+        item->sprite.Init(ITEMMODEL_IT_O_05_BOM_HEI);
         item->sprite.flags = 4;
         Item_StartActiveWithPriority(item, 3);
         /* fall through */

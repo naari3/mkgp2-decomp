@@ -1,3 +1,5 @@
+/* 0x80113F30..0x80115474: the pump (ITEM_PUMP, it_w_09_pump.dat) and its
+ * shot. */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
@@ -385,7 +387,7 @@ void Item_Tick_PumpShot(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x99); /* it_w_09_pump_ball.dat */
+        self->sprite.Init(ITEMMODEL_IT_W_09_PUMP_BALL);
         self->hitPriority = 2;
         self->hitState = ITEMHIT_OFF;
         self->scale = 3.0f;

@@ -1,3 +1,6 @@
+/* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item
+ * and voice sounds of one kart (eight split units joined). The file's tables stand at its top, in
+ * .rodata order. */
 #include "game/Clamp.h"
 #include "game/types/SoundSource.h"
 #include "game/GameIds.h"
@@ -9,9 +12,6 @@
 #include "game/ItemAlias.h"
 #include "game/types/operator_new.h"
 
-/* The kart's sound channel, 0x80058DE8..0x8005AA04: engine, surface, item
- * and voice sounds of one kart (eight split units joined). The file's tables stand at its top, in
- * .rodata order. */
 #include "game/types/KartAudioChannel.h"
 
 #include "game/RaceSound.h"
@@ -334,6 +334,8 @@ void KartAudioChannel::PlaySEByItemId(int itemId) {
     case ITEM_BANANA:
     case ITEM_GOLD_BANANA:
     case ITEM_JUMBO_BANANA:
+    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
+     * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x121:
         PlayVoice(0x3);
         break;

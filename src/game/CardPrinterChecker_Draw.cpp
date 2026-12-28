@@ -32,6 +32,9 @@ const char *const g_printerErrorLabels[6][2][2] = {
 extern "C" {
 extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isEnglishVersion][line] */
 
+/* Not from dolphin/os.h or the MSL headers: with dolphin/os.h this unit
+ * declares __va_list twice (game/types/va_list.h), and the MSL headers are
+ * not on the game units' include path. */
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);

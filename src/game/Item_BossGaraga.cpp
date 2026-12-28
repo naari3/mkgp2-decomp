@@ -1,3 +1,5 @@
+/* 0x8010A384..0x8010B664: the Boss Galaga item (ITEM_BOSS_GARAGA,
+ * it_s_05_boss_gyaraga.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemSpriteInline.h"
@@ -59,7 +61,7 @@ void Item_Tick_BossGaraga(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x6A); /* it_s_05_boss_gyaraga.dat */
+        self->sprite.Init(ITEMMODEL_IT_S_05_BOSS_GYARAGA);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         Item_BossGaraga_HeldThrown(self, sub);

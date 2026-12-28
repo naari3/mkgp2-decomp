@@ -1,3 +1,8 @@
+/* 0x800D8840..0x800DD5FC: the item code every item kind shares: homing,
+ * collision with karts and the hit dispatch (ItemCollision_Check,
+ * ItemHit_Dispatch), the held item's size and attach transform per character,
+ * ground probes, launch and flight steps, wall bounces, hits spread to the
+ * karts around, and the hit registry (ItemHitRegistry_*). */
 #include "game/types/Matrix44.h"
 #include "game/ItemFinish.h"
 #include "game/types/MtxTypes.h"
@@ -797,7 +802,7 @@ ItemObject *ItemObject_AllocItemSetEffect(void)
 {
     ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);
     if (e != 0) {
-        e->sprite.Init(0x9C); /* item_set_pa.dat */
+        e->sprite.Init(ITEMMODEL_ITEM_SET_PA);
         e->sprite.flags = 4;
         e->sprite.SetMatrixSourceEnabled(1);
         if (e->variant == 0) {

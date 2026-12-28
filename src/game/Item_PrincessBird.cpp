@@ -1,3 +1,5 @@
+/* 0x80111124..0x80111D8C: the princess bird (ITEM_PRINCESS_BIRD,
+ * it_m_01_princess_bird.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemMotionInline.h"
@@ -48,7 +50,7 @@ void Item_Tick_PrincessBird(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x73); /* it_m_01_princess_bird.dat */
+        self->sprite.Init(ITEMMODEL_IT_M_01_PRINCESS_BIRD);
         self->sprite.SetJointVisibilityByName("item_null47_1_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_null47_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 3);

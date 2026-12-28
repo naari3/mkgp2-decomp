@@ -1,3 +1,5 @@
+/* 0x8011D118..0x8011D890: the bagubaguti item (ITEM_BAGUBAGUTI,
+ * it_v_03_bag.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemLaunchInline.h"
@@ -39,7 +41,7 @@ void Item_Tick_Bagubaguti(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         sub->active = 1;
-        self->sprite.Init(0x87); /* it_v_03_bag.dat */
+        self->sprite.Init(ITEMMODEL_IT_V_03_BAG);
         Item_StartActiveWithPriority(self, 0);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

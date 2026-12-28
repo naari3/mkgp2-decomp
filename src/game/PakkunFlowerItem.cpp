@@ -1,3 +1,5 @@
+/* 0x800FEE8C..0x80100284: the Piranha Plant item (ITEM_PAKKUN_FLOWER,
+ * it_m_03_peach_pakun.dat). */
 #include "game/types/PakkunFlowerWork.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -55,7 +57,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         w->spawned = 1;
-        self->sprite.Init(0x55); /* it_m_03_peach_pakun.dat */
+        self->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN);
         self->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 1);
         self->sprite.SetMatrixSourceEnabled(1);
@@ -69,7 +71,7 @@ void PakkunFlowerItem_Tick(ItemObject *self) {
             w->hand->common.active = 1;
             w->hand->kind = ITEM_PAKKUN_FLOWER_HIT;
             w->hand->parent = self;
-            w->hand->sprite.Init(0x56); /* it_m_03_peach_pakun.dat */
+            w->hand->sprite.Init(ITEMMODEL_IT_M_03_PEACH_PAKUN_56);
             w->hand->sprite.SetJointVisibilityByName("item_hati_joint", JOBJ_HIDDEN, 1);
             w->hand->sprite.SetJointVisibilityByName("item_flower_joint", JOBJ_HIDDEN, 0);
             w->hand->common.ownerSlot = w->owner.slot;

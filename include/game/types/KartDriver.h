@@ -223,6 +223,10 @@ struct KartDriver {
     int ReactSide();
     int ReactRear();
     void GetJointPosition(int idx, struct Vec *out);
+    int GetHumanRank() const { return humanRank; }
+    int GetLapSegment() const { return lapSegment; }
+    int GetParticipantIndex() const { return participantIndex; }
+    ItemEffectBus *GetItemBus() const { return itemBus; }
     void GetJointMatrixTransposed(int idx, float out[4][4]);
     float (*GetKartRootMtx())[4];
     int SetUniformScale_4Wheels(float s);

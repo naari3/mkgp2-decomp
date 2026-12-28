@@ -1,3 +1,5 @@
+/* 0x8011C008..0x8011CC34: the shrinking medicine (ITEM_TIBIKKO_GUSURI,
+ * it_v_05_chibi.dat). */
 #include "game/SoundMgr_SE.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -67,7 +69,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x89); /* it_v_05_chibi.dat */
+        self->sprite.Init(ITEMMODEL_IT_V_05_CHIBI);
         Item_StartActiveWithPriority(self, 3);
         self->subStep = 0;
     case ITEM_STATE_ACTIVE:

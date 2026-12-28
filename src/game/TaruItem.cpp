@@ -1,3 +1,4 @@
+/* 0x800E9E94..0x800EADB4: the barrel item (ITEM_TARU, it_r_01_taru.dat). */
 #include "game/ItemOrbitInline.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -45,7 +46,7 @@ void TaruItem_Dispatch(ItemObject *item) {
     float matrix[4][4];
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        item->sprite.Init(0x3b); /* it_r_01_taru.dat */
+        item->sprite.Init(ITEMMODEL_IT_R_01_TARU);
         item->sprite.SetJointVisibilityByName("item_taru_joint", JOBJ_HIDDEN, 0);
         item->sprite.SetJointVisibilityByName("item_hahen_taru_joint", JOBJ_HIDDEN, 1);
         item->sprite.SetMatrixSourceEnabled(1);

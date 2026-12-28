@@ -31,6 +31,7 @@ struct RefillChoice {
     void Update();
     void MoveCursor(int step);
     void Draw();
+    int GetColumn() const { return column; }
 };
 
 #endif /* GAME_TYPES_REFILLCHOICE_H */

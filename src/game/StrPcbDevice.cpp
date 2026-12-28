@@ -2,8 +2,8 @@
 #include "game/Clamp.h"
 #include "game/StrPcbDevice.h"
 
+#include <dolphin/os.h>
 extern "C" {
-unsigned int OSGetTick();
 #include "game/types/mem_fns.h"
 #include "game/BootDispatcher.h"
 #include "triforce/amuart.h"

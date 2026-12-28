@@ -26,8 +26,8 @@
 #include "game/DrawEffectItemFx.h"
 #include "game/ItemTicks.h"
 
-/* The tarai and the gold tarai (ITEM_TARAI, it_b_03_tarai.dat;
- * ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
+/* 0x800EBC00..0x800ED010: the tarai and the gold tarai (ITEM_TARAI,
+ * it_b_03_tarai.dat; ITEM_GOLD_TARAI, it_b_05_gold_tarai.dat), wash basins. Held until used,
  * then thrown (variant != 0: put straight on the road) and homing for 300
  * frames (TaraiItem_TickActive). The first kart within 30 units and 45
  * degrees of its heading gets it on the head (TaraiItem_DropOnKart): it
@@ -81,8 +81,8 @@ void TaraiItem_Dispatch(ItemObject *item)
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
-        if (item->kind == ITEM_TARAI) item->sprite.Init(0x3d); /* it_b_03_tarai.dat */
-        else item->sprite.Init(0x3e); /* it_b_05_gold_tarai.dat */
+        if (item->kind == ITEM_TARAI) item->sprite.Init(ITEMMODEL_IT_B_03_TARAI);
+        else item->sprite.Init(ITEMMODEL_IT_B_05_GOLD_TARAI);
         Item_StartActiveWithPriority(item, 3);
     case ITEM_STATE_ACTIVE:
         TaraiItem_TickActive(item, state);

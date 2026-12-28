@@ -161,9 +161,6 @@ inline float PathManager::Distance(int a, int b)
     return Point_Distance(*entries[a].px, *entries[a].py, *entries[a].pz, *entries[b].px, *entries[b].py, *entries[b].pz);
 }
 
-/* An accessor: compared directly, `slot` takes the register of `own`'s walker. */
-static inline int PathEntry_Slot(PathEntry *e) { return e->kart->slot; }
-
 /* Puts the kart on the first node of its lap segment (1, or the other one). */
 static void SetSegmentNode(PathEntry *e, int segment, int first, int second, int reverseFirst, int reverseSecond) {
     if (g_reverseRoundFlag == 0) {
@@ -189,7 +186,7 @@ int PathManager::UpdateAll()
         for (count = 0; count < 8; count++) {
             own = &this->entries[count];
             if (own->kart) {
-                if (PathEntry_Slot(own) == GetDisplayBufferIndex()) break;
+                if (own->kart->GetSlot() == GetDisplayBufferIndex()) break;
             }
         }
     } else own = &this->entries[0];

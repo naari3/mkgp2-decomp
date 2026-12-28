@@ -1,3 +1,5 @@
+/* 0x8010DA90..0x8010EA84: the item seal missile (ITEM_ITEM_FUUIN_MISILE,
+ * it_e_00_item_seal.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -78,7 +80,7 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x6F); /* it_e_00_item_seal.dat */
+        self->sprite.Init(ITEMMODEL_IT_E_00_ITEM_SEAL);
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:
         Item_ItemFuuinMisile_HeldThrown(self, sub);

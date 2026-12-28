@@ -1,4 +1,7 @@
+/* 0x80119234..0x801193F4: the magnet (ITEM_MAGNET, it_w_07_magnet.dat) while
+ * held. */
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -25,7 +28,7 @@ void Item_Tick_Magnet(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x94); /* it_w_07_magnet.dat */
+        self->sprite.Init(ITEMMODEL_IT_W_07_MAGNET);
         Item_ShowFadingIn(self);
         w->fx = DrawEffect_SpawnDirect(MagnetRing_Update);
         self->state = ITEM_STATE_ACTIVE;

@@ -559,7 +559,7 @@ clStaffrollTask::clStaffrollTask(int cup) {
 extern "C" {
 #include "game/clGame.h"
 
-unsigned char IsCardPlayAvailable(); bool PlayerData_AllCupsCleared3rd(PlayerData *,int);
+unsigned char IsCardPlayAvailable(); bool PlayerData_IsUraUnlocked(PlayerData *,int);
 /* Not dolphin/gx/GXManage.h: its dolphin/types.h brings libc/string.h, whose
  * strlen disagrees with game/types/str_fns.h's in the PC port's build. */
 void GXDrawDone();
@@ -610,7 +610,7 @@ void clCSSceneEnding::Update() {
                 break;
             case 1:
                 if (cup % 2 == 0) {
-                    if (PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
+                    if (PlayerData_IsUraUnlocked(&g_playerData, g_ccClass) == 1) {
                         task = new clMessageTask(cup);
                     } else {
                         ++state;

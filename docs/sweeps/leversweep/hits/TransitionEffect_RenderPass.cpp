@@ -179,11 +179,11 @@ template <class T> struct TransitionOwner {
     ~TransitionOwner();
 };
 struct TransitionInitBase {
-    void **__vt__9clCGameKP;
+    void **vtable;
     TransitionInitBase(void **derivedVtable) {
-        __vt__9clCGameKP = TransitionEffect_vtable_803FE3C0;
+        vtable = TransitionEffect_vtable_803FE3C0;
         lbl_806D109C = (TransitionEffectView *)this;
-        __vt__9clCGameKP = derivedVtable;
+        vtable = derivedVtable;
     }
     ~TransitionInitBase();
 };
@@ -718,7 +718,7 @@ BUFFER_DTOR(dtor_80080630)
 extern "C" void *dtor_8008068C(TransitionEffectView *self, short flag)
 {
     if (self) {
-        self->__vt__9clCGameKP = TransitionEffect_vtable_803FE3C0;
+        self->vtable = TransitionEffect_vtable_803FE3C0;
         if (flag > 0) operator delete(self);
     }
     return self;

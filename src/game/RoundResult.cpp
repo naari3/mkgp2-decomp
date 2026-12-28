@@ -15,7 +15,7 @@ unsigned char g_roundResultBuffer[0x24] __attribute__((aligned(32))); /* the one
 #include "game/types/PlayerData.h"
 #include "game/Debug.h"
 #include "game/types/mem_fns.h"
-#include "game/PlayerData_AllCupsCleared3rd.h"
+#include "game/PlayerData_IsUraUnlocked.h"
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int ura);
 }
 
@@ -56,7 +56,7 @@ static inline bool ShouldShowResult() {
             }
         } else {
             CcClass cc = g_ccClass;
-            if (!RoundCupIsCompleted(pd, cc, cup, PlayerData_AllCupsCleared3rd(pd, cc)) && g_raceEnded) {
+            if (!RoundCupIsCompleted(pd, cc, cup, PlayerData_IsUraUnlocked(pd, cc)) && g_raceEnded) {
                 return 1;
             }
         }

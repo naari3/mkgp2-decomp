@@ -1,3 +1,5 @@
+/* 0x8010BF20..0x8010DA90: the cloud missiles (ITEM_RAI_UN, ITEM_YUKI_GUMO,
+ * ITEM_AMA_GUMO). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -79,13 +81,13 @@ void Item_Tick_Kumo(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_RAI_UN:
-            self->sprite.Init(0x6C); /* it_c_09_thunder_missile.dat */
+            self->sprite.Init(ITEMMODEL_IT_C_09_THUNDER_MISSILE);
             break;
         case ITEM_YUKI_GUMO:
-            self->sprite.Init(0x6D); /* it_c_10_snow_missile.dat */
+            self->sprite.Init(ITEMMODEL_IT_C_10_SNOW_MISSILE);
             break;
         case ITEM_AMA_GUMO:
-            self->sprite.Init(0x6E); /* it_e_03_rain_missile.dat */
+            self->sprite.Init(ITEMMODEL_IT_E_03_RAIN_MISSILE);
             break;
         }
         self->sprite.flags = 4;

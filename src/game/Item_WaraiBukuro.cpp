@@ -1,3 +1,5 @@
+/* 0x801046C4..0x80105CC4: the laughing bag item (ITEM_WARAI_BUKURO,
+ * it_j_01_waraibukuro.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -75,7 +77,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x5D); /* it_j_01_waraibukuro.dat */
+        self->sprite.Init(ITEMMODEL_IT_J_01_WARAIBUKURO);
         self->sprite.flags = 4;
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:

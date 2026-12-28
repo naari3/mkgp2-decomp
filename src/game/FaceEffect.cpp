@@ -408,7 +408,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     counter = 0;
     glow = 0.0f;
     glowSpeed = 0.0f;
-    i40 = 0;
+    unused40 = 0;
     model = 0;
     alpha = 0.0f;
     PreloadResource(RES_CP_SWIRL);

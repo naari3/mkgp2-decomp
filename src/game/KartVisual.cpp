@@ -1,9 +1,3 @@
-#include "game/Clamp.h"
-#include "game/TerrainFlags.h"
-#include "game/types/Matrix44.h"
-#include "game/GameIds.h"
-#include "game/PhysicsCollisionPrivate.h"
-#include "game/types/math_fns.h"
 /* The kart's visual controller (KartVisual): wheel and tire effects, the
  * tornado model and its draw effect, .text 0x80056CB0..0x80058DE8.
  *
@@ -13,6 +7,13 @@
  * initializers (KartVisual::SpawnHitEffect, KartVisual::Tick,
  * KartVisual::InitDetails) come out in .rodata in source order, in front of
  * "tornado.dat". */
+#include "game/Clamp.h"
+#include "game/TerrainFlags.h"
+#include "game/types/Matrix44.h"
+#include "game/GameIds.h"
+#include "game/PhysicsCollisionPrivate.h"
+#include "game/types/math_fns.h"
+
 #include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -64,10 +65,6 @@ static inline unsigned char TE_StateHasFlagLo(ItemEffectBus *st, ItemEffectMask 
 }
 
 /* libm's double cos and sin; the unit takes no math header */
-
-static inline ItemEffectBus *TE_GetItemBus(const KartVisual *e) {
-    return e->driver->itemBus;
-}
 
 /* The pointers are const themselves, like C++ references: with plain float *
  * parameters the three stores are dropped after inlining. */
@@ -250,6 +247,8 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     r = 0;
     switch (item) {
     case ITEM_DOKU_BANANA_HOU_2_HIT:
+    /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
+     * names; car.cpp marks a kart struck by ITEM_DENGEKI_STICK as 0x11C. */
     case 0x11E:
     case 0x11F:
     case 0x121:
@@ -478,7 +477,7 @@ void KartVisual::ComposeRenderMatrix(const Matrix44 *src, Matrix44 *out) const {
     out->m[2][2] *= 1.2f * this->scale.z;
     *out *= *src;
 
-    ItemEffectBus *st = TE_GetItemBus(this);
+    ItemEffectBus *st = this->driver->GetItemBus();
     Matrix44 pose;
     pose.Identity();
     float angle = 0.017453292519943295 * Saturate<float>(this->lean, -10.0f, 10.0f);
@@ -911,7 +910,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);
     SetMatrixRow(0.0f, 0.0f, 0.0f);
-    this->localMatrix.Init();
+    this->localMatrix.Identity();
     this->steer = 0.0f;
     this->initialTireStrength = 0.0f;
     this->fullTireStrength = 0;

@@ -149,16 +149,12 @@ inline ItemGridState::~ItemGridState() {
     ReleaseResource(RES_ITEMSEL_USE_LAST);
 }
 
-static inline int ChoiceColumn(const RefillChoice *choice) { return choice->column; }
 static inline int GridItem(const int (*items)[10], int column, int row) {
     int character = g_characterId;
     if (character < 0) character = 0;
     if (character >= CHARA_COUNT) character = 0;
     if (column >= 10) return ItemUnlock_Get(character, row);
     return items[row][column];
-}
-static inline RefillChoice *GetRefillChoice(ItemSelectState *self) {
-    return self->refill;
 }
 static inline void SelectChoice(RefillChoice *choice, int slot, const int *resources) {
     PlayerData *playerData = &g_playerData;
@@ -898,7 +894,7 @@ void ItemSelectState::Update() {
         if (input->held == 1) {
             RefillChoice *choice = refill;
             if (choice->selected == 0 && choice->done == 1) {
-                i = ChoiceColumn(choice);
+                i = choice->GetColumn();
                 row = choice->row;
                 slots[slotIndex].col = i;
                 slots[slotIndex].row = row;
@@ -1006,7 +1002,7 @@ void ItemSelectState::FillRemainingSlots() {
     PlayerData *playerData = &g_playerData;
     while (slotIndex < 3) {
         int slot = slotIndex;
-        RefillChoice *pending = GetRefillChoice(this);
+        RefillChoice *pending = this->GetRefillChoice();
         CompletePending(pending, slot);
         const RefillChoice *choice = refill;
         int row, item;

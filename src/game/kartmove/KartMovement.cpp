@@ -97,30 +97,6 @@ extern "C" {
 } /* extern "C" */
 
 
-static inline void AccumulateProduct(float &value, float right, float left) {
-    value += left * right;
-}
-
-/* a = a * b. For a matrix inside the kart: as Matrix44::operator*= the row
- * pointer starts at the member, here it starts at the kart. */
-static inline void Multiply(Matrix44 *a, const Matrix44 *b) {
-    Matrix44 product;
-    float *out = product.v;
-    const float *right = b->v;
-    int index = 0;
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            float value = a->m[i][0] * right[j];
-            AccumulateProduct(value, right[4 + j], a->m[i][1]);
-            AccumulateProduct(value, right[8 + j], a->m[i][2]);
-            AccumulateProduct(value, right[12 + j], a->m[i][3]);
-            out[index + j] = value;
-        }
-        index += 4;
-    }
-    a->Set(product);
-}
-
 static inline void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
 
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
@@ -591,8 +567,8 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
 /* ---- KartMovement::SyncPrevMatrices ---- */
 
 void KartMovement::SyncPrevMatrices() {
-    matrixD8.Copy(orientation);
-    previous.Copy(orientation);
+    matrixD8.Set(orientation);
+    previous.Set(orientation);
 }
 
 /* ---- KartMovement::ApplyYaw ---- */
@@ -656,7 +632,7 @@ void KartMovement::ApplyYaw() {
         rotation.m[0][2] = 2.0f*(xz-wy);
         rotation.m[1][2] = 2.0f*(yz+wx);
         rotation.m[2][2] = 1.0f - 2.0f*(xx+yy);
-        Multiply(&this->orientation, &rotation);
+        this->orientation *= rotation;
         for (int i = 12; i > 0; i--) {}
         Mtx34_Orthonormalize(this->orientation.m);
     }
@@ -894,7 +870,7 @@ void KartMovement::CollisionUpdate() {
                 Matrix44 identity;
                 identity.Identity();
                 identity.RotateY(angle);
-                Multiply(&this->orientation, &identity);
+                this->orientation *= identity;
                 this->orientation.v[12] = this->posXYZ.x; this->orientation.v[13] = this->posXYZ.y; this->orientation.v[14] = this->posXYZ.z;
                 float vx = this->velocity.x, vy = this->velocity.y, vz = this->velocity.z;
                 /* fakematch: an unused intrinsic result is kept by the frontend and
@@ -1016,7 +992,7 @@ void KartMovement::PitchUpAndLift(float, float, float) {
     this->orientation.m[3][0] = 0.0f;
     this->orientation.m[3][1] = 0.0f;
     this->orientation.m[3][2] = 0.0f;
-    Multiply(&this->orientation, &rotation);
+    this->orientation *= rotation;
     this->orientation.m[3][0] = position.x;
     this->orientation.m[3][1] = position.y;
     this->orientation.m[3][2] = position.z;
@@ -1160,8 +1136,8 @@ void KartMovement::RotateByYaw(float angle) {
     RotateYaw(&transform, angle);
     TransformVector(&this->velocity, &transform);
     TransformVector(&this->impulse, &transform);
-    Multiply(&this->orientation, &transform);
-    Multiply(&this->matrixD8, &transform);
+    this->orientation *= transform;
+    this->matrixD8 *= transform;
 }
 
 /* ---- KartMovement::CalcCurrentSpeed ---- */

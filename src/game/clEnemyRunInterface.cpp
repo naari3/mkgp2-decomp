@@ -129,18 +129,8 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     matrixYaw=0.017453292f*GetCourseStartYaw();
     yaw=matrixYaw;
     roll=0.0f;
-    world.Init();
-    float angle=matrixYaw;
-    Matrix44 rotation;
-    rotation.Init();
-    float c=(float)cos(angle);
-    float s=sinf(angle);
-    rotation.v[0]=c;
-    rotation.v[8]=s;
-    rotation.v[10]=c;
-    rotation.v[2]=-s;
-    rotation*=world;
-    world=rotation;
+    world.Identity();
+    world.RotateY(matrixYaw);
     cooldown=400;
     lateralWander=0.0f;
     lateralPosition=0.0f;
@@ -193,12 +183,12 @@ void clEnemyRunInterface::UpdateSmoothing() {
         TravelForward(this);
     }
     ApplyCollisionForce();
-    world.Init();
+    world.Identity();
     WallCollisionCheck();
     if(KartCollisionCheck()==1) WallCollisionCheck();
     AlignToGround(&position, &world, matrixYaw);
     Matrix44 scale;
-    scale.Init();
+    scale.Identity();
     scale.v[0]=this->scale;
     scale.v[5]=this->scale;
     scale.v[10]=this->scale;

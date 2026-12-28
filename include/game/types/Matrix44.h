@@ -27,6 +27,11 @@ struct Quatc {
 
 /* A 4x4 float matrix (row major). KartMovement reads it as m[row][col],
  * CoinSystem walks it as v[16]. */
+#ifdef __cplusplus
+static inline void AccumulateProduct(float &value, float right, float left) {
+    value += left * right;
+}
+#endif
 typedef struct Matrix44 Matrix44;
 struct Matrix44 {
     union {
@@ -36,31 +41,10 @@ struct Matrix44 {
 #ifdef __cplusplus
     void Identity()
     {
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                m[i][j] = 0.0f;
-            }
-        }
-        m[3][3] = 1.0f;
-        m[2][2] = 1.0f;
-        m[1][1] = 1.0f;
-        m[0][0] = 1.0f;
-    }
-    /* The same as Identity, over the flat array. */
-    void Init()
-    {
         for (int i = 0; i < 16; i++) {
             v[i] = 0.0f;
         }
         m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-    void Copy(const Matrix44 &o)
-    {
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                m[i][j] = o.m[i][j];
-            }
-        }
     }
     void Set(const Matrix44 &o)
     {
@@ -91,6 +75,13 @@ struct Matrix44 {
             v[row * 4 + 2] *= scale;
         }
     }
+    void SetScale(float scale)
+    {
+        Identity();
+        v[0] = scale;
+        v[5] = scale;
+        v[10] = scale;
+    }
     void SetTranslation(float x, float y, float z)
     {
         m[3][0] = x;
@@ -100,7 +91,7 @@ struct Matrix44 {
     /* From a 3x4 matrix with the translation in its last column. */
     void SetTransposed(float (*src)[4])
     {
-        Init();
+        Identity();
         m[0][0] = src[0][0];
         m[1][0] = src[0][1];
         m[2][0] = src[0][2];
@@ -114,30 +105,36 @@ struct Matrix44 {
         m[2][2] = src[2][2];
         m[3][2] = src[2][3];
     }
+    void Translate(const Vec &v)
+    {
+        m[3][0] += v.x;
+        m[3][1] += v.y;
+        m[3][2] += v.z;
+    }
     void SetRotationX(float angle)
     {
         Identity();
         float c = cosf(angle);
         float s = sinf(angle);
         m[2][2] = c;
-        m[2][1] = -s;
         m[1][2] = s;
         m[1][1] = c;
+        m[2][1] = -s;
     }
     void SetRotationY(float angle)
     {
         Identity();
-        float c = cos(angle);
+        float c = cosf(angle);
         float s = sinf(angle);
         m[0][0] = c;
-        m[0][2] = -s;
         m[2][0] = s;
         m[2][2] = c;
+        m[0][2] = -s;
     }
     void SetRotationZ(float angle)
     {
         Identity();
-        float c = cosf(angle);
+        float c = (float)cos(angle);
         float s = sinf(angle);
         m[0][0] = c;
         m[0][1] = s;
@@ -165,35 +162,24 @@ struct Matrix44 {
         m[1][2] = 2.0f * (yz + wx);
         m[2][2] = 1.0f - 2.0f * (xx + yy);
     }
-    static float RowTimesColumn(const float *row, const float *column)
-    {
-        float value = row[0] * column[0];
-        value += row[1] * column[4];
-        value += row[2] * column[8];
-        value += row[3] * column[12];
-        return value;
-    }
     /* this = this * b */
     Matrix44 &operator*=(const Matrix44 &b)
     {
-        Matrix44 result;
-        const float *row;
-        const float *column;
-        float *output = result.v;
+        Matrix44 product;
+        float *out = product.v;
         const float *right = b.v;
-        int n = 0;
+        int index = 0;
         for (int i = 0; i < 4; i++) {
-            row = &v[n];
-            column = right;
-            for (int j = 0; j < 4; j++, column++) {
-                float value = RowTimesColumn(row, column);
-                output[n + j] = value;
+            for (int j = 0; j < 4; j++) {
+                float value = v[index] * right[j];
+                value += v[index + 1] * right[4 + j];
+                value += v[index + 2] * right[8 + j];
+                value += v[index + 3] * right[12 + j];
+                out[index + j] = value;
             }
-            n += 4;
+            index += 4;
         }
-        for (int i = 0; i < 16; i++) {
-            v[i] = result.v[i];
-        }
+        Set(product);
         return *this;
     }
     /* Turned by `angle` about the y axis first: this = RotY(angle) * this */
@@ -222,5 +208,9 @@ struct Matrix44 {
     }
 #endif
 };
+
+#ifdef __cplusplus
+
+#endif
 
 #endif /* GAME_TYPES_MATRIX44_H */

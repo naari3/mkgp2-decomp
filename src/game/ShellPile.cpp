@@ -1,3 +1,6 @@
+/* 0x800DF56C..0x800DFC9C: how the shell-type items (barrel, eggs, Kuppa
+ * shell, blocks, ...) break into flying pieces: the piece tables,
+ * ShellPile_Spawn and the pieces' tick. */
 #include "game/ItemFinish.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemSpriteInline.h"

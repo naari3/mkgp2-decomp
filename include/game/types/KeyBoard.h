@@ -4,8 +4,7 @@
 /* The name entry keyboard. The members that read its key tables are in
  * game/flowcard/name_entry.hpp, for the two units that carry the tables
  * (clFlowCard.cpp and clCSSceneAccoladeTA.cpp). The weak
- * std::vector<KeyGroup> destructor keeps its old symbol name
- * __dt__14KeyboardGroupsFv (tools/extab_user_renames.json). */
+ * std::vector<KeyGroup> destructor is generated from <vector>. */
 #include <vector>
 #include "game/types/KeyGroup.h"
 

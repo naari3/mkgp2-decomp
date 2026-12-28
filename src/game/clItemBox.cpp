@@ -76,6 +76,7 @@ void clItemBoxManager_LoadAssets() {
     g_itemBoxDebrisChannel = new GXChannel(g_itemBoxDebrisJoint, HSD_JObjGetDObj(g_itemBoxDebrisJoint), 1, 0);
 }
 
+/* Free what LoadAssets made: the three channels and both models. */
 void clItemBoxManager_TeardownAssets() {
     delete g_itemBoxChannelB;
     g_itemBoxChannelB = 0;
@@ -115,6 +116,7 @@ void clItemBoxManager_Bind(int index) {
     g_itemBoxBoundChannel = index;
 }
 
+/* Unbind the channel clItemBoxManager_Bind bound. */
 void clItemBoxManager_UnbindCurrent() {
     switch (g_itemBoxBoundChannel) {
     case 0:
@@ -191,6 +193,9 @@ inline void clItemBox::DrawModel() {
     }
 }
 
+/* While the debris channel is bound, draw the box's debris; otherwise draw
+ * the box itself unless it has burst, is outside the view or more than 2000
+ * units ahead. */
 void clItemBox::Draw() {
     Vec view;
 
@@ -288,6 +293,8 @@ int clItemBox::PopOut() {
     return ITEMBOX_POP_OUT;
 }
 
+/* Float 1.8 units up and down around 3 above baseHeight (one cycle per 100
+ * frames) and keep turning. */
 int clItemBox::Bobbing() {
     float wave;
 
@@ -370,7 +377,7 @@ extern "C" void ItemBoxDebris_DrawParticle(DebrisParticle *particle)
 {
     float transform[3][4];
     Matrix44 m;
-    m.Init();
+    m.Identity();
     m.RotateY(particle->rotation);
     m.RotateX(particle->spin);
     m.SetTranslation(particle->x, particle->y, particle->z);

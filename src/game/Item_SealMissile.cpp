@@ -1,3 +1,6 @@
+/* 0x80100F64..0x80103144: the jump seal missile (ITEM_JUMP_FUUIN_MISILE,
+ * it_e_05_jump_seal.dat) and the cans (it_c_12_cans.dat), which clamp on a
+ * kart, and the bounce of a dropped item. */
 #include "game/MathLib.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -55,9 +58,9 @@ void Item_Tick_SealMissile(ItemObject *self) {
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
-            self->sprite.Init(0x58); /* it_e_05_jump_seal.dat */
+            self->sprite.Init(ITEMMODEL_IT_E_05_JUMP_SEAL);
         } else {
-            self->sprite.Init(0x59); /* it_c_12_cans.dat */
+            self->sprite.Init(ITEMMODEL_IT_C_12_CANS);
         }
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:

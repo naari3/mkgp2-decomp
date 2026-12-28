@@ -1,3 +1,7 @@
+/* 0x80056150..0x80056388: KartBoost, a kart's dash boost. Apply raises the
+ * speed class for `duration` seconds and turns on the dash effect and the
+ * camera's boost zoom (the player's camera also dips and the screen shakes for
+ * a quarter second); Tick counts it down and ends it. */
 #include "game/types/KartVisual.h"
 #include "game/KartMovement.h"
 #include "game/types/KartBoost.h"
@@ -7,12 +11,11 @@
 
 #include "game/types/clScreenEffect.h"
 
-KartBoost::KartBoost(KartMovement *kart, KartVisual *body, clPlayCamera *shadow,
-                                             unsigned char isPlayer) {
+KartBoost::KartBoost(KartMovement *kart, KartVisual *body, clPlayCamera *camera, unsigned char isPlayer) {
     this->isPlayer = isPlayer;
     this->kart = kart;
     this->body = body;
-    this->shadow = shadow;
+    this->camera = camera;
     Clear();
 }
 
@@ -43,10 +46,10 @@ void KartBoost::Apply(int level, float duration) {
         this->kart->response = 0.6f;
         kart_set_level(this->kart, this->level, 0.0f);
         this->body->SetDashFx(1);
-        this->shadow->BeginBoostScale();
+        this->camera->BeginBoostScale();
         if (this->isPlayer == 1) {
             teSingleton<clScreenEffect>::GetInstance()->Start(0.25f, SCREENFX_SHAKE);
-            this->shadow->SetHeightOffset(-3.0f);
+            this->camera->SetHeightOffset(-3.0f);
         }
     }
 }
@@ -64,10 +67,10 @@ void KartBoost::Tick() {
         limit = 8.0f / 60.0f;
         this->elapsed += 1.0f / 60.0f;
         if (this->elapsed <= limit) {
-            this->shadow->SetHeightOffset(-3.0f * ((limit - this->elapsed) / limit));
+            this->camera->SetHeightOffset(-3.0f * ((limit - this->elapsed) / limit));
         }
         if (this->elapsed >= this->duration) {
-            this->shadow->SetHeightOffset(0.0f);
+            this->camera->SetHeightOffset(0.0f);
             Clear();
 
             owner = this->kart;
@@ -78,7 +81,7 @@ void KartBoost::Tick() {
                 owner->speedCurve.speedClass = 0;
             }
             this->body->SetDashFx(0);
-            this->shadow->BeginFadeCleanup();
+            this->camera->BeginFadeCleanup();
         }
     }
 }

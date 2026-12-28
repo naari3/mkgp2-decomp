@@ -1,3 +1,5 @@
+/* 0x801092B0..0x8010A384: the petit monster item (ITEM_PETIT_MONSTER,
+ * it_t_01_petit_monster.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -79,7 +81,7 @@ void Item_Tick_PetitMonster(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x69); /* it_t_01_petit_monster.dat */
+        self->sprite.Init(ITEMMODEL_IT_T_01_PETIT_MONSTER);
         self->hitPriority = 3;
         self->hitState = ITEMHIT_OFF;
         self->rotation.y = 0.0f;

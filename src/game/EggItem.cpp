@@ -51,7 +51,7 @@ void EggItem_Dispatch(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x3c); /* it_p_01_goro_egg.dat */
+        self->sprite.Init(ITEMMODEL_IT_P_01_GORO_EGG);
         self->sprite.SetJointVisibilityByName("item_goro_egg_joint", JOBJ_HIDDEN, 0);
         self->sprite.SetJointVisibilityByName("item_goro_egg_hahen_joint", JOBJ_HIDDEN, 1);
         Item_StartActiveWithPriority(self, 4);

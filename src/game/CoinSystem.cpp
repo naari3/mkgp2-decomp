@@ -212,10 +212,6 @@ extern "C" void CoinSystem_TimedUpdate()
 
 /* The getter keeps the flags pointer a late temp, so the sparkle pointer in
  * case 3 reuses its saved register. */
-static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart) {
-    return kart->itemBus;
-}
-
 /* Brings the spin angle back into one turn. */
 static inline void WrapSpin(Coin *coin)
 {
@@ -283,7 +279,7 @@ void CoinSystem_UpdateAll() {
             d0.y = kart->GetKartRootMtx()[1][3] - p->cur.y;
             d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
-            flags = CoinKart_GetFlags(kart);
+            flags = kart->GetItemBus();
             if (flags->mask & ITEMFX_MAGNET) {
                 a = 57600.0f;
             }
@@ -550,7 +546,7 @@ extern "C" void CoinRows_Draw()
         if (v.z > -2000.0f) {
             Matrix44 m;
             o->visible = 1;
-            m.Init();
+            m.Identity();
             m.RotateY(o->spin);
             m.SetTranslation(o->cur.x, o->cur.y, o->cur.z);
             Mtx4x4_TransposeTo4x3(&m, o->mtx);
@@ -602,11 +598,8 @@ extern "C" void CoinRows_Draw()
                         float scale = 1.5f - 0.8f * f;
                         float fade = 1.0f - f;
                         float alpha = fade * o->scale;
-                        sc.Init();
-                        sc.v[0] = scale;
-                        sc.v[5] = scale;
-                        sc.v[10] = scale;
-                        m.Init();
+                        sc.SetScale(scale);
+                        m.Identity();
                         m *= sc;
                         m.SetTranslation(pos.x, pos.y, pos.z);
                         Mtx4x4_TransposeTo4x3(&m, mtx);

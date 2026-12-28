@@ -73,41 +73,6 @@ extern "C" {
 
 }
 #include "game/types/Matrix44.h"
-struct KCMatrix : Matrix44 {
-    KCMatrix() {
-        m[3][3]=m[2][2]=m[1][1]=m[0][0]=0.0f;
-        m[1][3]=m[1][2]=m[1][0]=m[0][3]=m[0][2]=m[0][1]=0.0f;
-        m[3][2]=m[3][1]=m[3][0]=m[2][3]=m[2][1]=m[2][0]=0.0f;
-        m[0][0]=m[1][1]=m[2][2]=m[3][3]=1.0f;
-    }
-    void setTranslation(const Vec3c &position) {
-        float z=position.z, y=position.y, x=position.x;
-        m[3][0]=x; m[3][1]=y; m[3][2]=z;
-    }
-    // Use a cursor reference when the caller advances its retained first row.
-    template<class Cursor>
-    KCMatrix &multiply(const KCMatrix &b, Cursor row) {
-        float out[16];
-        const float *column;
-        float *output=out;
-        const float *right=&b.m[0][0];
-        int n=0;
-        for (int i=0; i<4; ++i) {
-            column=right;
-            for(int j=0;j<4;++j,++column) {
-                float v=row[0]*column[0];
-                v+=row[1]*column[4];
-                v+=row[2]*column[8];
-                v+=row[3]*column[12];
-                output[n+j]=v;
-            }
-            row+=4;
-            n+=4;
-        }
-        for(int i=0;i<16;++i) (&m[0][0])[i]=out[i];
-        return *this;
-    }
-};
 extern "C" {
 #include "game/WarpDashMgr.h"
 #include "game/clEnemyRunInterface.h"
@@ -188,7 +153,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int slot)
     hitTimer = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
     Matrix44 m;
-    m.Init();
+    m.Identity();
     m.SetTranslation(position.x, position.y, position.z);
     Mtx4x4_TransposeTo4x3(&m, matrix);
     driver->hitReaction = this;
@@ -235,21 +200,21 @@ static const Vec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const Vec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
 }
 
-static inline void TransformOffset(const KCMatrix *matrix, Vec *offset) {
+static inline void TransformOffset(const Matrix44 *matrix, Vec *offset) {
     float mtx[3][4];
     Mtx4x4_TransposeTo4x3(matrix, mtx);
     PSMTXMultVec(mtx, offset, offset);
 }
 /* The point (x, y, z) times the row-vector matrix, written out through a
  * cursor (docs/thread_tips.md, "A cursor that is advanced by hand"). */
-static inline void TransformPoint(const KCMatrix &mat, float x, float y, float z, Vec &out) {
+static inline void TransformPoint(const Matrix44 &mat, float x, float y, float z, Vec &out) {
     float *dst = &out.x;
     *dst++ = mat.m[3][0] + (z * mat.m[2][0] + (mat.m[0][0] * x + y * mat.m[1][0]));
     *dst++ = mat.m[3][1] + (z * mat.m[2][1] + (mat.m[0][1] * x + y * mat.m[1][1]));
     *dst++ = mat.m[3][2] + (z * mat.m[2][2] + (x * mat.m[0][2] + y * mat.m[1][2]));
 }
 
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat);
+static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
 void clEnemyThink::Update() {
     if (!this->path) {
@@ -308,27 +273,19 @@ void clEnemyThink::Update() {
     if (this->drive->ShouldSpin()) {
         this->run->StartSpin();
     }
-    ItemEffectBus *bus = this->driver->itemBus;
+    ItemEffectBus *bus = this->driver->GetItemBus();
     bus->SnapshotAndFullReset();
     this->Collide(this->run->GetCollidedKart());
-    KCMatrix mat;
-    KCMatrix *world = &mat;
-    const float *baseRow = world->m[0];
-    {
-        KCMatrix *rhs = (KCMatrix *)this->posture->GetRotMatrix();
-        const float *row = world->m[0];
-        world->multiply<const float *&>(*rhs, row);
-    }
-    *world *= *(KCMatrix *)this->drive->GetMatrix();
-    *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
-    Vec3c *pos = this->run->GetPositionPtr();
-    this->position = *pos;
-    mat.setTranslation(this->position);
-    world->multiply<const float *&>(*(KCMatrix *)this->posture->GetTransMatrix(), baseRow);
-    KCMatrix scaled;
-    for (int i = 0; i < 3; ++i) {
-        scaled.m[i][i] = 1.2f;
-    }
+    Matrix44 mat;
+    mat.Identity();
+    mat *= *this->posture->GetRotMatrix();
+    mat *= *this->drive->GetMatrix();
+    mat *= *this->run->GetOrientMatrixPtr();
+    this->position = *this->run->GetPositionPtr();
+    mat.SetTranslation(this->position.x, this->position.y, this->position.z);
+    mat *= *this->posture->GetTransMatrix();
+    Matrix44 scaled;
+    scaled.SetScale(1.2f);
     scaled *= mat;
     mat = scaled;
     Vec rotation, bounds, center, velocity;
@@ -538,17 +495,17 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         direction.z *= scale;
     }
     if (item == ITEM_NAZO_NO_TAMAGO) {
-        int variants[3] = { 73, 43, 62 };
+        int variants[3] = { ITEM_KINOKO_HOU_2_HIT, ITEM_TERESA, ITEM_BLACK_KOURA }; /* what the egg hatched into */
         item = variants[ItemObject_GetWorkByte(itemObj, 0)];
     }
     cooldown = EnemyItemTable::Get()->GetCooldown(item);
     switch (EnemyItemTable::Get()->GetReaction(item)) {
-    case 1:
+    case HITREACT_BOOST:
         bus->ApplyItemConfirm(item);
         visual.p->SetPrimaryItemVisual(item, 1);
         run->SetItemBoost(1);
         return 1;
-    case 2:
+    case HITREACT_LOSE_ITEM:
         ItemDegu(this)->Cancel();
         break;
     }
@@ -559,15 +516,6 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 }
 
 /* 0x801E66B4: pushed by another kart */
-/* The kart this controller drives, and a kart's item bus. Collide reaches
- * the bus through both, twice: the compiler then shares the driver pointer
- * but reads the bus again for `nextTarget = other` (`lwz r5, 0x304(r7)`), as
- * the target does. With the two reads written out (`driver->itemBus`, with
- * or without a local) the bus pointer is shared as well, one instruction
- * short; that form was held by `#pragma opt_common_subs off` until 12-24. */
-static inline KartDriver *ThinkDriver(clEnemyThink *think) { return think->driver.p; }
-static inline ItemEffectBus *DriverItemBus(KartDriver *kart) { return kart->itemBus; }
-
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;
     ItemEffectBus *status;
@@ -578,13 +526,13 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
         return 0;
     }
     status = other->itemBus;
-    if (HasFlag(DriverItemBus(ThinkDriver(this))->mask, 0x80) == 1) {
+    if (HasFlag(this->driver->GetItemBus()->mask, 0x80) == 1) {
         return 0;
     }
     if (HasFlag(status->mask, ITEMFX_REIKONKA) == 1) {
         return 0;
     }
-    DriverItemBus(ThinkDriver(this))->nextTarget = other;
+    this->driver->GetItemBus()->nextTarget = other;
     m = other->GetKartRootMtx();
     dx = m[0][3] - position.x;
     dy = m[1][3] - position.y;
@@ -814,7 +762,7 @@ void clEnemyThink::UpdateItemEffects() {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static KartVisual *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat) {
+static KartVisual *UpdateTerrainColors(clEnemyThink *self, const Matrix44 &mat) {
     Vec left, right, normal;
     unsigned int color;
     float ground;

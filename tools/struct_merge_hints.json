@@ -7,7 +7,7 @@
     ]
   },
   "KartDriver": {
-    "why": "names at 0x0-0x20 from KartDriver_Render (LOD selection, driver/accessory trees) and KartDriver_Dtor; 0xE8 is the four wheel joints (KartDriver_SetUniformScale_4Wheels). Driver, KartRender, RenderObj, KartItem, DispatchKart and Kart are the same object under other names: they agree with KartDriver on 0x1F4/0x1F8 (slot, character), 0x248, 0x2D0 and the pointer at 0x304, with no overlapping member. Not aliases: BoostKart (int/float at 0x08/0x0C), KartObj, KartPreview, and the `Kart` in kartmove/KartMovement_TryJump.c (a Vec3 position at 0x40, where KartDriver has model pointers).",
+    "why": "names at 0x0-0x20 from KartDriver::Render (LOD selection, driver/accessory trees) and the KartDriver destructor; 0xE8 is the four wheel joints (KartDriver::SetUniformScale_4Wheels). Driver, KartRender, RenderObj, KartItem, DispatchKart and Kart are the same object under other names: they agree with KartDriver on 0x1F4/0x1F8 (slot, character), 0x248, 0x2D0 and the pointer at 0x304, with no overlapping member. Not aliases: BoostKart (int/float at 0x08/0x0C), KartObj, KartPreview, and the `Kart` in kartmove/KartMovement::TryJump.c (a Vec3 position at 0x40, where KartDriver has model pointers).",
     "names": {
       "0x0": "model",
       "0x4": "lodMid",
@@ -33,7 +33,7 @@
     ]
   },
   "NokoNoko": {
-    "why": "NokoNoko_InitEntity.c labelled 0x0C/0x10/0x18 one slot off (model/anim/extra); every other user reads 0x0C as the state and 0x10 as the model handle, and Update counts 0x18 down as a timer.",
+    "why": "The old NokoNoko_InitEntity.c (now the NokoNoko constructor) labelled 0x0C/0x10/0x18 one slot off (model/anim/extra); every other user reads 0x0C as the state and 0x10 as the model handle, and Update counts 0x18 down as a timer.",
     "names": {
       "0xC": "state",
       "0x10": "model",

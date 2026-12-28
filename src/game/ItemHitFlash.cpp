@@ -1,3 +1,13 @@
+/* 0x800B4C28..0x800B510C: the flash where an item hits a kart. DrawEffect
+ * types 2, 3 and 4 (the item's g_itemClassTable effect column; Item.cpp
+ * spawns them at the hit point) are the green, red and bio flashes.
+ * ItemHitFlash_Spawn starts one part per non-zero
+ * g_itemHitFlashResources[bank][role][slot] entry: role 0 is the coloured hit
+ * burst (FXMODEL_GREEN_HIT, FXMODEL_RED_HIT, FXMODEL_BIO_HIT) with a
+ * FXMODEL_GRAY_HIT puff, role 1 the FXMODEL_BELT_HIT rings, role 2 the
+ * FXMODEL_SPARK_WHITE sparks. Each part scales and fades along its
+ * hitFlashKeys row: three (time, scale, alpha) keys, delayed by
+ * hitFlashDelay. */
 #include "game/types/DrawEffect.h"
 #include "game/DrawEffectSlotInline.h"
 #include "game/types/Vec.h"
@@ -10,15 +20,7 @@
 #include "game/types/VfxSlot.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemHitFlash.h"
-/* The flash where an item hits a kart: DrawEffect types 2, 3 and 4 (the
- * item's g_itemClassTable effect column; Item.cpp spawns them at the hit
- * point) are the green, red and bio flashes. ItemHitFlash_Spawn starts one
- * part per non-zero g_itemHitFlashResources[bank][role][slot] entry: role 0
- * is the coloured hit burst (resource 0x1F ef_green_hit.dat, 0x20
- * ef_red_hit.dat, 0x21 ef_bio_hit.dat) with a 0x22 ef_gray_hit.dat puff,
- * role 1 the 0x23 ef_belt_hit.dat rings, role 2 the 0x24 spark_white.dat
- * sparks. Each part scales and fades along its hitFlashKeys row: three
- * (time, scale, alpha) keys, delayed by hitFlashDelay. */
+
 static const float hitFlashKeys[5][9] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},
@@ -26,7 +28,13 @@ static const float hitFlashKeys[5][9] = {
     {1.0f, 6.0f, 10.0f, 0.1f, 0.6f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 8.0f, 11.0f, 0.1f, 0.87f, 1.2f, 1.0f, 1.0f, 0.0f}
 };
-const unsigned char g_itemHitFlashResources[3][3][3] = {{{0x1F, 0x22, 0x00}, {0x23, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x20, 0x22, 0x00}, {0x23, 0x23, 0x00}, {0x24, 0x00, 0x00}}, {{0x21, 0x22, 0x00}, {0x23, 0x23, 0x23}, {0x24, 0x24, 0x00}}};
+const unsigned char g_itemHitFlashResources[3][3][3] = {
+    { { FXMODEL_GREEN_HIT, FXMODEL_GRAY_HIT, 0 }, { FXMODEL_BELT_HIT, 0, 0 }, { 0, 0, 0 } },
+    { { FXMODEL_RED_HIT, FXMODEL_GRAY_HIT, 0 }, { FXMODEL_BELT_HIT, FXMODEL_BELT_HIT, 0 }, { FXMODEL_SPARK_WHITE, 0, 0 } },
+    { { FXMODEL_BIO_HIT, FXMODEL_GRAY_HIT, 0 },
+      { FXMODEL_BELT_HIT, FXMODEL_BELT_HIT, FXMODEL_BELT_HIT },
+      { FXMODEL_SPARK_WHITE, FXMODEL_SPARK_WHITE, 0 } }
+};
 static const unsigned char hitFlashKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
 static const float hitFlashRingRoll[3] = {0.0f, 20.0f, 100.0f};
 static const float hitFlashDelay[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};

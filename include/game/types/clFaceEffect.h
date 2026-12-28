@@ -60,7 +60,7 @@ public:
     int counter;
     float glow;
     float glowSpeed;
-    int i40;
+    int unused40;   /* cleared by the constructor, never read */
     int penStep; /* PenStep */
     clNormal3D *model;
     float penX, penY, penAlpha, penRot;

@@ -1,3 +1,5 @@
+/* 0x80100284..0x80100F64: the mushroom powder item (ITEM_KINOKO_NO_KONA,
+ * it_q_03_kinoko_powder.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteAnim.h"
@@ -42,7 +44,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x57); /* it_q_03_kinoko_powder.dat */
+        self->sprite.Init(ITEMMODEL_IT_Q_03_KINOKO_POWDER);
         Item_StartSpriteAnim(self, 8);
         Item_StartActiveWithPriority(self, 2);
     case ITEM_STATE_ACTIVE:

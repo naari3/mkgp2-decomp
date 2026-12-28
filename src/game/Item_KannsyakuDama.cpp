@@ -1,3 +1,5 @@
+/* 0x80108484..0x801092B0: the firecracker item (ITEM_KANNSYAKU_DAMA,
+ * it_c_11_kansyakudama.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemOrbitInline.h"
@@ -73,7 +75,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x62); /* it_c_11_kansyakudama.dat */
+        self->sprite.Init(ITEMMODEL_IT_C_11_KANSYAKUDAMA);
         self->sprite.SetMatrixSourceEnabled(1);
         self->sprite.SetJointVisibilityByName("kansaku_motion_80f_purple_joint", JOBJ_HIDDEN, 1);
         Item_BeginFadeIn(self);

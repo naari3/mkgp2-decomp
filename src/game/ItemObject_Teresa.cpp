@@ -1,3 +1,5 @@
+/* 0x800E3C30..0x800E4F18: the Teresa (Boo) item (ITEM_TERESA,
+ * it_c_00_teresa.dat). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemLaunchInline.h"
 #include "game/ItemOrbitInline.h"
@@ -49,7 +51,7 @@ void ItemObject_Tick_Teresa(ItemObject *self) {
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        self->sprite.Init(0x2B); /* it_c_00_teresa.dat */
+        self->sprite.Init(ITEMMODEL_IT_C_00_TERESA);
         Item_StartActiveWithPriority(self, 3);
     case ITEM_STATE_ACTIVE:
         ItemObject_Teresa_Tick_HeldAndHoming(self, sub);

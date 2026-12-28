@@ -18,7 +18,7 @@ Passes, each kept only when the object stays the same:
      as `void *` / `const void *`;
   4. repeated identical `extern` / one-line `typedef` lines kept once.
 
-    python3 -I tools/strip_part_suffixes.py src/game/Item.c [--passes 1234] [--prune-renames]
+    python3 -I tools/strip_part_suffixes.py src/game/Item.cpp [--passes 1234] [--prune-renames]
 
 Writes the file in place, prints what it did and the names that keep their
 suffix. Then rebuild (`rm -f build/GNLJ82/main.dol && ninja`), check the

@@ -1,3 +1,5 @@
+/* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
+ * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
 #include "game/voice/RaceVoice.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
@@ -54,13 +56,13 @@ void ItemObject_Tick_Shell(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
-            self->sprite.Init(0x41); /* it_a_00_green_shell.dat */
+            self->sprite.Init(ITEMMODEL_IT_A_00_GREEN_SHELL);
             break;
         case ITEM_BLACK_KOURA:
-            self->sprite.Init(0x42); /* it_a_03_black_shell.dat */
+            self->sprite.Init(ITEMMODEL_IT_A_03_BLACK_SHELL);
             break;
         case ITEM_GOLD_KOURA:
-            self->sprite.Init(0x43); /* it_a_05_gold_shell.dat */
+            self->sprite.Init(ITEMMODEL_IT_A_05_GOLD_SHELL);
             break;
         }
         self->hitPriority = 3;
