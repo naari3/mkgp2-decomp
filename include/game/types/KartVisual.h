@@ -32,6 +32,21 @@ enum KartVisualState {
     KARTVIS_INVISIBLE = 10   /* secondary: faded (invisible mushroom, soul flower) */
 };
 
+/* KartVisual::scaleMode: how Tick moves scale toward targetScale. */
+enum KartScaleMode {
+    KARTSCALE_NONE = 0,
+    KARTSCALE_UNSQUASH = 1, /* y back up to 1 over 60 frames (SetSquashY) */
+    KARTSCALE_UNIFORM = 2,  /* all axes to targetScale.y (giant, shrunk) */
+    KARTSCALE_PER_AXIS = 3  /* each axis 0.1 a frame (SetScale) */
+};
+
+/* KartVisual::wheelScaleMode: how Tick moves the wheels' scale. */
+enum KartWheelScaleMode {
+    WHEELSCALE_NORMAL = 0, /* back to 1, 0.1 a frame */
+    WHEELSCALE_TARGET = 1, /* to targetWheelScale (TriggerWheelScaleAnim) */
+    WHEELSCALE_PULSE = 2   /* between 0.75 and 1.25 (the big-small tyre hit) */
+};
+
 struct KartVisual {
     unsigned char mode;
     int characterId;

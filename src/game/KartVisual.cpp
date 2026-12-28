@@ -98,7 +98,7 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
-            scaleMode = 2;
+            scaleMode = KARTSCALE_UNIFORM;
             targetScale.Set(1.5f, 1.5f, 1.5f);
         }
         break;
@@ -171,7 +171,7 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
-            this->scaleMode = 2;
+            this->scaleMode = KARTSCALE_UNIFORM;
             this->targetScale.Set(1.5f, 1.5f, 1.5f);
         }
         break;
@@ -250,7 +250,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
         switch (item) {
         case ITEM_DEKATIBI_TIYA:
             if (this->mode == 0 && !same) {
-                this->wheelScaleMode = 2;
+                this->wheelScaleMode = WHEELSCALE_PULSE;
                 this->wheelScaleStep = 0.1f;
             }
             r = KARTVIS_HIT;
@@ -289,7 +289,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             break;
         case ITEM_TIBIKKO_GUSURI:
             if (!same) {
-                this->scaleMode = 2;
+                this->scaleMode = KARTSCALE_UNIFORM;
                 this->targetScale.Set(0.75f, 0.75f, 0.75f);
             }
             break;
@@ -305,7 +305,7 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
             break;
         case ITEM_BOSS_GARAGA:
             if (!same) {
-                this->scaleMode = 2;
+                this->scaleMode = KARTSCALE_UNIFORM;
                 this->targetScale.Set(0.2f, 0.2f, 0.2f);
             }
             break;
@@ -350,11 +350,11 @@ void KartVisual::ClearItemVisual(int item) {
             break;
         case ITEM_KYODAIKA_KINOKO:
         case ITEM_TIBIKKO_GUSURI:
-            this->scaleMode = 2;
+            this->scaleMode = KARTSCALE_UNIFORM;
             this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         case ITEM_GUNYA_GUMMI:
-            this->scaleMode = 3;
+            this->scaleMode = KARTSCALE_PER_AXIS;
             this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         case ITEM_POWER_ESA:
@@ -412,7 +412,7 @@ void KartVisual::ClearItemVisual(int item) {
             r2 = KARTVIS_INVISIBLE;
             break;
         case ITEM_BOSS_GARAGA:
-            this->scaleMode = 2;
+            this->scaleMode = KARTSCALE_UNIFORM;
             this->targetScale.Set(1.0f, 1.0f, 1.0f);
             break;
         }
@@ -420,7 +420,7 @@ void KartVisual::ClearItemVisual(int item) {
     if (r != 0) {
         if (r == KARTVIS_HIT) {
             if (this->mode == 0) {
-                this->wheelScaleMode = 0;
+                this->wheelScaleMode = WHEELSCALE_NORMAL;
             }
             TriggerWheelScaleAnim(1.0f);
             this->drawSpecialEffect = 0;
@@ -493,14 +493,14 @@ void KartVisual::SetScale(unsigned char now, float x, float y, float z) {
         this->scale.Set(x, y, z);
         this->targetScale.Set(x, y, z);
     } else {
-        this->scaleMode = 3;
+        this->scaleMode = KARTSCALE_PER_AXIS;
         this->targetScale.Set(x, y, z);
     }
 }
 
 /* 0x80057A18 size:0x34 */
 void KartVisual::TriggerWheelScaleAnim(float v) {
-    this->wheelScaleMode = 1;
+    this->wheelScaleMode = WHEELSCALE_TARGET;
     this->targetWheelScale = v;
     if (this->targetWheelScale > this->wheelScale) {
         this->wheelScaleStep = 0.1f;
@@ -522,7 +522,7 @@ float KartVisual::GetSpinAngle() {
 
 /* 0x800579D8 size:0x28 */
 void KartVisual::SetSquashY(float y) {
-    this->scaleMode = 1;
+    this->scaleMode = KARTSCALE_UNSQUASH;
     this->targetScale.Set(1.0f, y, 1.0f);
     this->scale.Set(1.0f, y, 1.0f);
 }
@@ -653,7 +653,7 @@ void KartVisual::Tick(int display) {
 
     old = this->wheelScale;
     switch (this->wheelScaleMode) {
-    case 0:
+    case WHEELSCALE_NORMAL:
         if (old > 1.0f) {
             this->wheelScale = old - 0.1f;
             if (this->wheelScale < 1.0f) {
@@ -669,7 +669,7 @@ void KartVisual::Tick(int display) {
             }
         }
         break;
-    case 1:
+    case WHEELSCALE_TARGET:
         if (old > this->targetWheelScale) {
             this->wheelScale = old - 0.1f;
             if (this->wheelScale < this->targetWheelScale) {
@@ -685,7 +685,7 @@ void KartVisual::Tick(int display) {
             }
         }
         break;
-    case 2: {
+    case WHEELSCALE_PULSE: {
         float d = this->wheelScaleStep;
         float v = old + d;
         if (v > 1.25f || v < 0.75f) {
@@ -796,37 +796,37 @@ void KartVisual::Tick(int display) {
         this->effect->SetDrawSpecialEffect(0);
     }
 
-    if (this->scaleMode == 0) {
+    if (this->scaleMode == KARTSCALE_NONE) {
         return;
     }
     switch (this->scaleMode) {
-    case 1:
+    case KARTSCALE_UNSQUASH:
         this->scale.y += 0.016666668f;
         if (this->scale.y > 1.0f) {
             this->scale.y = 1.0f;
-            this->scaleMode = 0;
+            this->scaleMode = KARTSCALE_NONE;
         }
         break;
-    case 2: {
+    case KARTSCALE_UNIFORM: {
         float t = this->targetScale.y;
         float c = this->scale.y;
         if (c < t) {
             c += 0.026f;
             if (c > t) {
-                this->scaleMode = 0;
+                this->scaleMode = KARTSCALE_NONE;
                 c = t;
             }
         } else if (c > t) {
             c -= 0.028f;
             if (c < t) {
-                this->scaleMode = 0;
+                this->scaleMode = KARTSCALE_NONE;
                 c = t;
             }
         }
         this->scale.Set(c, c, c);
         break;
     }
-    case 3: {
+    case KARTSCALE_PER_AXIS: {
         float *tgt[3] = { &this->targetScale.x, &this->targetScale.y, &this->targetScale.z };
         float *cur[3] = { &this->scale.x, &this->scale.y, &this->scale.z };
         int done;
@@ -857,7 +857,7 @@ void KartVisual::Tick(int display) {
             cp++;
         }
         if (done >= 3) {
-            this->scaleMode = 0;
+            this->scaleMode = KARTSCALE_NONE;
         }
         break;
     }
@@ -919,12 +919,12 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     this->flagD1 = 0;
     this->dashFx = 0;
     this->dashFxFrames = 0;
-    this->scaleMode = 0;
+    this->scaleMode = KARTSCALE_NONE;
     this->scale.Set(1.0f, 1.0f, 1.0f);
     this->targetScale.Set(1.0f, 1.0f, 1.0f);
     this->flagF8 = 0;
     this->valueFC = 0.0f;
-    this->wheelScaleMode = 0;
+    this->wheelScaleMode = WHEELSCALE_NORMAL;
     this->wheelScale = 1.0f;
     this->wheelScaleStep = 0.1f;
     this->previousSpinAngle = 0.0f;
