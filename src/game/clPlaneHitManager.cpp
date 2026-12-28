@@ -187,12 +187,6 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     return 1;
 }
 
-static inline void SubtractFrom(Vec *v, Vec *other) {
-    v->x -= other->x;
-    v->y -= other->y;
-    v->z -= other->z;
-}
-
 /* `high` holds the other end on entry. */
 static inline void SortBounds(float first, float &low, float &high) {
     if (first < high) {
@@ -221,7 +215,9 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
     ray.endpoints[0].Set(startX, startY, startZ);
     ray.endpoints[1].Set(endX, endY, endZ);
     /* The helper reads `from` again: its parameter is not const. */
-    SubtractFrom(&ray.delta, (Vec *)from);
+    ray.delta.x -= ((Vec *)from)->x;
+    ray.delta.y -= ((Vec *)from)->y;
+    ray.delta.z -= ((Vec *)from)->z;
 
     float minX, minZ, firstX, maxZ, maxX;
     maxZ = endZ;
