@@ -144,7 +144,7 @@ inline void SpriteAnimHandle::SetSpecialCharaCards(int res) {
 
 /* The icon of character id's item j + 1, or the unknown tile while the card
  * has not unlocked it. */
-static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
+static void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = RES_ITEM_TILE_UNKNOWN;
     int unlocked = ItemUnlock_Get(id, j + 1);
     if (pd->unlockFlags[unlocked] == 1) {
@@ -152,7 +152,7 @@ static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, in
     }
 }
 
-static inline void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, const int &which, int index,
+static void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, const int &which, int index,
                                           PlayerData *pd) {
     int id = kCharaGroups[which][index];
     SpriteAnimHandle *group = groups[slot];
@@ -173,7 +173,7 @@ static inline void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, c
     group->SetCharaGroupFrame(which, index);
 }
 
-static inline void SetCharaGroup(SpriteAnimHandle **groups, int slot, const int &which, int index) {
+static void SetCharaGroup(SpriteAnimHandle **groups, int slot, const int &which, int index) {
     PlayerData *pd = &g_playerData;
     SetCharaGroupForPlayer(groups, slot, which, index, pd);
 }
@@ -199,7 +199,7 @@ inline void clFlowCCCharaItem::SetPageCharaGroup(int index) {
     group->SetCharaGroupFrame(which, index);
 }
 
-static inline int CharaCardCount(int which) {
+static int CharaCardCount(int which) {
     int max = 30;
     if (kCharaGroups[which][5] == -1) {
         max = 26;
