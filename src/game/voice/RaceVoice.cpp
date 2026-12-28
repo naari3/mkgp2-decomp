@@ -1256,9 +1256,6 @@ static inline short SelectCharacter(int character) {
     }
     return voice;
 }
-static inline float *GetGoalLine(void) {
-    return &g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4];
-}
 /* 1 when clip id waits in the queue. */
 static inline unsigned char RaceEvent_Queued(short id) {
     int i;
@@ -3659,7 +3656,7 @@ void RaceVoice_TickFirstLapCall(void) {
     int i;
     if (!g_voiceFirstLapCallDone && IsRaceStarted()) {
         if (g_gameMode == GAMEMODE_GP) {
-            if (RaceVoice_EntryCrossedSegment(GetGoalLine(), &g_raceEntryArray[g_voiceTopParticipantEntry])) {
+            if (RaceVoice_EntryCrossedSegment(&g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4], &g_raceEntryArray[g_voiceTopParticipantEntry])) {
                 if (!g_raceEntryArray[g_voiceTopParticipantEntry].silent) {
                     switch (g_voiceTickCounter % 3) {
                     case 0:
@@ -3684,7 +3681,7 @@ void RaceVoice_TickFirstLapCall(void) {
             for (i = 0; i < 8; i++) {
                 if (g_raceEntryArray[i].active) {
                     count++;
-                    if (RaceVoice_EntryCrossedSegment(GetGoalLine(), &g_raceEntryArray[i]) &&
+                    if (RaceVoice_EntryCrossedSegment(&g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4], &g_raceEntryArray[i]) &&
                         !g_raceEntryArray[i].silent) {
                         switch (g_voiceTickCounter % 3) {
                         case 0:
@@ -4591,7 +4588,7 @@ void RaceVoice_TickReactionCalls(void) {
     }
     if (!g_voiceLeaderGoalCalled) {
         entry = RaceVoice_FindEntryByPlayer(1);
-        if (entry->participant && RaceVoice_EntryCrossedSegment(GetGoalLine(), entry)) {
+        if (entry->participant && RaceVoice_EntryCrossedSegment(&g_voiceGoalLines[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4], entry)) {
             g_voiceLeaderGoalCalled = 1;
             if (!entry->silent &&
                 VoiceQueue_Push(Voice_LookupCharacterLine((entry)->character, (entry)->id, 1), 0x12, 0, 1)) {
