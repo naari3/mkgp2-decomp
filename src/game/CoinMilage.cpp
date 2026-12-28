@@ -157,8 +157,6 @@ static inline int TimeRank(float d) {
 
 static inline int CourseClearIndex(int course, int reverse, int isLong) { return isLong + course * 4 + reverse * 2; }
 
-static inline unsigned char IsCourseCleared(int index) { return (&g_playerData.completed[1][0][0])[index]; }
-
 } /* extern "C" */
 
 /* The coin ticket and milestone tables and their lookups. */
@@ -268,7 +266,7 @@ int CalcEarnedCoins(void) {
         }
         g_taTimeBonus = kTaTimeBonus150cc[k];
         if (!RoundResult_GetInstance()->firstClear) {
-            if (IsCourseCleared(CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)) == 1) {
+            if (((&g_playerData.completed[1][0][0])[CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)]) == 1) {
                 g_taExtraBonus = RankSlot_GetByIndex(0)->localPlayer ? kPerfectBonus[cc] : 0;
             }
         }
