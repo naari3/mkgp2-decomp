@@ -18,6 +18,7 @@ extern "C" {
 int puts(const char *s);
 int printf(const char *, ...);
 int sprintf(char *s, const char *format, ...);
+int snprintf(char *s, unsigned long n, const char *format, ...);
 int vprintf(const char *format, va_list arg);
 int vsprintf(char *s, const char *format, va_list arg);
 #ifdef __cplusplus
