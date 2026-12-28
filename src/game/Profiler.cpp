@@ -24,8 +24,8 @@ extern unsigned short sDeadCounterB[4];
 unsigned int g_overlayTextColor[2] = { 7, 0 };
 }
 
-/* The four functions above have no exception table entry; the initializer
- * and the destructor have one. */
+/* The four small functions below have no exception table entry; the
+ * initializer and the destructor have one. */
 /* ASSUMED: two words. The object takes eight bytes of .sbss (the counter
  * behind it is not 8-aligned by itself); nothing reads them. */
 struct CleanupObject {
