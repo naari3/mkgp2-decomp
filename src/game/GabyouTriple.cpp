@@ -325,7 +325,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub) {
                     sub->timers[1] = 3;
                 }
                 slope = 1.6666666f;
-                slope = (float)sin((float)atan(slope));
+                slope = sinf(atanf(slope));
                 peak = 3.0f * slope;
                 angle = FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
                 if (angle < 1.570796f) {

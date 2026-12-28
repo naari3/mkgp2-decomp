@@ -10,6 +10,7 @@
 #include "game/clInputJAMMA.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/RawButtonMap.h"
+#include "game/InputButtons.h"
 
 #include "game/JvsInput.h"
 #include "game/types/clInputJAMMA.h"
@@ -143,29 +144,29 @@ void clInputJAMMA::Read() {
     }
 
     if (g_backupData.panel.itemButtonBlue == 1) {
-        if (mPrev & 0x4000) {
+        if (mPrev & INPUT_ITEM_BLUE) {
             mRepeatA = 0x12;
         } else if (mRepeatA != 0) {
             mRepeatA--;
-            if (bits & 0x4000) {
-                bits &= ~0x4000;
+            if (bits & INPUT_ITEM_BLUE) {
+                bits &= ~INPUT_ITEM_BLUE;
             }
         }
     } else {
-        bits &= ~0x4000;
+        bits &= ~INPUT_ITEM_BLUE;
     }
 
     if (g_backupData.panel.itemButtonRed == 1) {
-        if (mPrev & 0x8000) {
+        if (mPrev & INPUT_ITEM_RED) {
             mRepeatB = 0x12;
         } else if (mRepeatB != 0) {
             mRepeatB--;
-            if (bits & 0x8000) {
-                bits &= ~0x8000;
+            if (bits & INPUT_ITEM_RED) {
+                bits &= ~INPUT_ITEM_RED;
             }
         }
     } else {
-        bits &= ~0x8000;
+        bits &= ~INPUT_ITEM_RED;
     }
 
     if (mBrake > 0.7f && (bits & 1)) {
@@ -180,15 +181,15 @@ void clInputJAMMA::Read() {
         bits |= 0x800;
     }
     if (mAccelerator > 0.7f) {
-        bits |= 0x100;
+        bits |= INPUT_ACCEL;
     }
     if (mBrake > 0.7f) {
-        bits |= 0x200;
+        bits |= INPUT_BRAKE;
     }
     if (mSteering > 0.6f) {
-        bits |= 0x20;
+        bits |= INPUT_STEER_PLUS;
     } else if (mSteering < -0.6f) {
-        bits |= 0x10;
+        bits |= INPUT_STEER_MINUS;
     }
     prev = mPrev;
     mPrev = bits;

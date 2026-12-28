@@ -14,7 +14,7 @@
  * radii, turn rates and the smoke box sizes are dynamically initialized
  * (the static initializer at 0x80227FA4 is the compiler's).
  */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/MtxTranslationInline.h"
 #include "game/KartItem.h"
 #include "game/clNormal3D.h"

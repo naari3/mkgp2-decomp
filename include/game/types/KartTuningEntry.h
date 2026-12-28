@@ -23,9 +23,9 @@ typedef struct KartTuningEntry {
     GPSpeedParams gpSpeed;  /* 0x10 */
     int runType;            /* 0x2C odd: AIRun2, even: AIRun1 (clEnemyThink) */
     float steerGain;        /* 0x30 clEnemyRunInterface steering gain */
-    int unk34[7];           /* 0..9, or -1 in unused rows */
+    int unk34[7];           /* 0..9, or -1 in unused rows; no code reads them */
     int avoidMode;          /* 0x50 1: no path avoidance (clEnemyThinkBox); 0 in every row */
-    int unk54[2];
+    int unk54[2];           /* not read either */
 } KartTuningEntry;
 
 #endif /* GAME_TYPES_KARTTUNINGENTRY_H */

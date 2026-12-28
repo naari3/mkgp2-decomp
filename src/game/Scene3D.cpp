@@ -34,10 +34,7 @@ static inline Mtx *Scene3D_GetView(struct clCamera *self) {
 }
 
 /* The camera scene loaded from an archive. */
-
-
 clCamera::clCamera(const char *name) {
-
     archive = 0;
     pointCount = 0;
     recording = 0;
@@ -97,7 +94,7 @@ float (*clCamera::GetViewMatrix_Cached())[4] {
     return HSD_CObjGetViewingMtxPtr(this->cobj);
 }
 
-float (*clCamera::GetProjMatrix_Cached())[4] {
+float (*clCamera::GetInvViewMatrix())[4] {
     if (this->archive == 0) {
         return 0;
     }
@@ -134,16 +131,16 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     if (this->mode == CAMERA_ORBIT) {
         float a;
         double radians;
-        x = -(this->radius * (float)sin((float)(0.017453292519943295 * this->angle)));
-        z = this->radius * (float)cos((float)(0.017453292519943295 * this->angle));
+        x = -(this->radius * sinf(0.017453292519943295 * this->angle));
+        z = this->radius * cosf(0.017453292519943295 * this->angle);
         a = 280.0f + this->angle;
         if (a >= 360.0f) {
             a -= 360.0f;
         }
         radians = 0.017453292519943295 * a;
-        this->offsetX = -(13.0f * (float)sin((float)radians));
+        this->offsetX = -(13.0f * sinf(radians));
         this->offsetY = y - 5.0f;
-        this->offsetZ = 13.0f * (float)cos((float)radians);
+        this->offsetZ = 13.0f * cosf(radians);
         {
             float behind = 195.0f;
             float step = 0.8f;
@@ -177,7 +174,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     if (this->recording == 1 && this->pointCount > 10) {
         float dz = matrix[11] - this->points[1][2];
         float dx = matrix[3] - this->points[1][0];
-        float distance = MathInline_sqrtf(dx * dx + dz * dz);
+        float distance = sqrtf(dx * dx + dz * dz);
         if (distance < 100.0f) {
             int i;
             DebugTextOutput(1, "stLine2 line_no1[] = {\n");
@@ -194,7 +191,7 @@ int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     if (this->recording == 1) {
         float dx = matrix[3] - this->points[this->pointCount - 1][0];
         float dz = matrix[11] - this->points[this->pointCount - 1][2];
-        float distance = MathInline_sqrtf(dx * dx + dz * dz);
+        float distance = sqrtf(dx * dx + dz * dz);
         if (this->pointCount < 1024 && distance >= 100.0f) {
             this->points[this->pointCount][0] = matrix[3];
             this->points[this->pointCount][1] = matrix[7];

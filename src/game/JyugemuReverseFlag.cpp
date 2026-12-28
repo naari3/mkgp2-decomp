@@ -1,7 +1,7 @@
 /* Lakitu's "reverse" warning flag. Built with -inline deferred, which emits
  * the functions in reverse source order (target: SetState, Render, Tick,
  * destructor, constructor, SetEnable). */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
@@ -80,7 +80,7 @@ int JyugemuReverseFlag::Tick() {
             }
         }
     }
-    bob = 40.0f * (float)sin(this->phase);
+    bob = 40.0f * sinf(this->phase);
     matrix = this->driver->GetKartRootMtx();
     HSD_JObjSetTranslateX(this->model->GetRootJObj(), matrix[0][3]);
     HSD_JObjSetTranslateY(this->model->GetRootJObj(), 28.0f + matrix[1][3] + bob);
@@ -92,7 +92,7 @@ int JyugemuReverseFlag::Tick() {
         PSVECSubtract(&target, &eye, &direction);
         direction.y = 0.0f;
         PSVECNormalize(&direction, &direction);
-        HSD_JObjSetRotationY(this->model->GetRootJObj(), 3.1415927f + (float)atan2(direction.x, direction.z));
+        HSD_JObjSetRotationY(this->model->GetRootJObj(), 3.1415927f + atan2f(direction.x, direction.z));
     }
     this->model->Exec();
     this->model->DriveAnimMatrix();

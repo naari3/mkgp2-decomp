@@ -1,5 +1,5 @@
 /*
- * 0x80138CE4..0x80139898: the course coins (g_coinRows): respawning, pickup
+ * 0x80138CE4..0x8013AB74: the course coins (g_coinRows): set-up, respawning, pickup
  * and drawing.
  *
  * Its own unit, not part of Cull_SphereInFrustum.cpp before it: the target has
@@ -9,7 +9,7 @@
  */
 #include "game/types/RaceContextSlot.h"
 #include "game/CoinSystem.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Scene3D.h"
 #include "game/KartItem.h"
@@ -72,12 +72,12 @@ void CoinSystem_UpdateAll();
 /* CoinSystem_Init: sets up the course coins. The three clNormal3D models
  * are `new`ed, so the extab (-Cpp_exceptions on) carries the operator
  * delete cleanups. */
-extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
+extern "C" int CoinSystem_Init(const struct SpawnRow *table, int kind)
 {
     int i;
     if (g_coinRowCount != 0) CoinSystem_Shutdown();
-    if (mode == COIN_KIND_NONE) goto fail;
-    if (!IsCardPlayAvailable()) mode = COIN_KIND_ITEM;
+    if (kind == COIN_KIND_NONE) goto fail;
+    if (!IsCardPlayAvailable()) kind = COIN_KIND_ITEM;
     g_coinChallengeBonusPending[0] = 0;
     for (int k = 0; k < 4; k++) g_coinsCollectedBySlot[k] = 0;
     g_itemCoinModel = new clNormal3D("item_coin.dat", 1);
@@ -103,7 +103,7 @@ extern "C" int CoinSystem_Init(const struct SpawnRow *table, int mode)
         g_coinRows[i].pos.x = table[i].x;
         g_coinRows[i].pos.y = table[i].y;
         g_coinRows[i].pos.z = table[i].z;
-        g_coinRows[i].mode = mode;
+        g_coinRows[i].mode = kind;
         g_coinRows[i].state = COIN_RESPAWN_WAIT;
         g_coinRows[i].owner = 0;
         g_coinRows[i].unused6C = 0;
@@ -205,7 +205,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n) {
  */
 extern "C" void CoinSystem_TimedUpdate()
 {
-    ScopedTimer t(0x25);
+    ScopedTimer t(METRIC_COIN);
     CoinSystem_UpdateAll();
 }
 
@@ -522,7 +522,7 @@ static void StartCollect(Coin *coin)
 
 extern "C" void CoinRows_DrawTimed()
 {
-    ScopedTimer t(0x25);
+    ScopedTimer t(METRIC_COIN);
     CoinRows_Draw();
 }
 

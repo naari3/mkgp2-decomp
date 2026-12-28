@@ -4,7 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-/* CoinSystem_Init's mode and Coin::mode: which coin the course shows. Only
+/* CoinSystem_Init's kind and Coin::mode: which coin the course shows. Only
  * Mario coins count for the card (g_coinsCollectedBySlot); without a valid
  * card the course gets item coins. */
 enum CoinKind {
@@ -18,7 +18,7 @@ extern "C" {
 void CoinRows_DrawTimed();
 void CoinSystem_RespawnWaitingCoins();
 struct SpawnRow;
-int CoinSystem_Init(const struct SpawnRow *table, int mode);
+int CoinSystem_Init(const struct SpawnRow *table, int kind);
 void CoinSystem_Shutdown();
 void CoinSystem_TimedUpdate();
 

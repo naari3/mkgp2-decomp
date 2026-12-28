@@ -40,7 +40,7 @@ static const int kBgmIdList_Cup8[2] = { BGM_STG8, BGM_STG8_S };
 static const int kBgmIdList_CupsExtra[2] = { BGM_CHA_GAM, BGM_CHA_GAM };
 static const int kBgmIdList_DefaultFallback[2] = { BGM_STG1, BGM_STG1_S };
 #include "game/clsound/ClSound.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/types/operator_new.h"
 #include "game/MtxTranslationInline.h"
 
@@ -481,9 +481,7 @@ void RaceSound::Update() {
                             SoundMgr_Stop(0x40000051);
                         }
                     } else {
-                        q.x = this->matrix[nearest][0][2];
-                        q.y = this->matrix[nearest][1][2];
-                        q.z = this->matrix[nearest][2][2];
+                        Mtx_GetAxisZ(&q, this->matrix[nearest]);
                         PSVECNormalize(&q, &q);
                         PSVECNormalize(&delta, &delta);
                         if (PSVECDotProduct(&q, &delta) < 0.98f) {

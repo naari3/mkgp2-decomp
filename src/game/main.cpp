@@ -34,7 +34,7 @@ extern "C" {
 #include "dolphin/demo/DEMOPuts.h"
 #include "game/clCSSceneCreators.h"
 #include "game/SpriteHandle.h"
-#include "game/CardCreate_Page.h"
+#include "game/clTestMode.h"
 #include "game/types/teSingleton.h"
 #include "game/types/clMenuInput.h"
 #include "game/clGame.h"

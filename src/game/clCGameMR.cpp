@@ -13,7 +13,7 @@
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/Vec.h"
 #include "game/HudPartMask.h"
@@ -338,7 +338,7 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, flo
                 break;
             }
         }
-        heading = atan2(kx - pos->x, kz - pos->z);
+        heading = atan2f(kx - pos->x, kz - pos->z);
         angle = heading + spread;
         fw->shots[i].active = 1;
         fw->shots[i].timer = 0;
@@ -354,10 +354,10 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec *pos, float kx, flo
 }
 
 #include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
 
 clCGameMR::clCGameMR() {
     Vec pos;
-    float camA, camB;
 
     courseData = (const MRCourseData *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
@@ -378,14 +378,8 @@ clCGameMR::clCGameMR() {
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    scene->GetPerspective(&camA, &camB);
-    camA += 10.0f;
-    scene->SetPerspective(camA, camB);
-    hud = new HudManager(0);
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    ChallengeGame_WidenView(&scene);
+    ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;

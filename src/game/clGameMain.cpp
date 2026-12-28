@@ -106,8 +106,9 @@ public:
     virtual ~clGameMain();
 };
 
-/* Race scene per-player slot tables (car object, item select and slot id
- * for each of the 4 players). */
+/* Race scene per-player tables: the car object, the item select and the
+ * index of the kart's entry in the path manager (RegisterCarObject in
+ * clGameBattle) for each of the 4 players. */
 extern "C" {
 clCarObject *g_carObjects[4];
 ItemSelect *g_itemSelects[4];
@@ -139,23 +140,25 @@ extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
     return g_carObjects[slot];
 }
 
-extern "C" KartDriver *CarObjects_FindBySlot(int type, int *outIndex) {
+/* The driver of the kart in race slot kartSlot, and its path manager entry
+ * (-1 and 0 if no car has that slot). */
+extern "C" KartDriver *CarObjects_FindBySlot(int kartSlot, int *outPathId) {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (g_carObjects[i] != 0) {
             KartDriver *render = g_carObjects[i]->GetDriver();
 
-            if (type == render->slot) {
-                if (outIndex != 0) {
-                    *outIndex = g_carPathIds[i];
+            if (kartSlot == render->slot) {
+                if (outPathId != 0) {
+                    *outPathId = g_carPathIds[i];
                 }
                 return render;
             }
         }
     }
-    if (outIndex != 0) {
-        *outIndex = -1;
+    if (outPathId != 0) {
+        *outPathId = -1;
     }
     return 0;
 }

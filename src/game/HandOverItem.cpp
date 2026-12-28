@@ -139,10 +139,10 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub) {
         }
         sub->u14.angle = BuildOrientationFromYaw(0.034906577f + sub->u14.angle);
         Vec dir = { 0.0f, 7.0f, 10.0f };
-        Vec2_RotateY(&dir, &dir, 0.785398f * (float)sin(sub->u14.angle));
+        Vec2_RotateY(&dir, &dir, 0.785398f * sinf(sub->u14.angle));
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);
-        s = (float)sin(sub->u14.angle);
+        s = sinf(sub->u14.angle);
         y = BuildOrientationFromYaw(3.141592f + (0.785398f * s + Mtx44_GetYawOfPosZ(m)));
         self->rotation.y = BuildOrientationFromYaw(self->rotation.y * (1.0f - sub->blend) + y * sub->blend);
         self->scale = 1.5f * sub->driver->GetItemSizeFactor();

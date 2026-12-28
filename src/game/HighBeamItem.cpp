@@ -287,7 +287,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4]) {
                  1.0f;
             Vec3_Subtract_DestFirst(&rel, &ctr, &e->pos);
             Vec2_RotateY(&rel, &rel, -e->rot.y);
-            e->rot.z = atan2(rel.y, rel.x);
+            e->rot.z = atan2f(rel.y, rel.x);
             Matrix4_Identity(m2);
             Mtx44_Scale_PerAxis(m2, m2, e->scale * sx, e->scale, e->scale);
             Matrix4_PreMultiplyRotZ(e->rot.z, m2, m2);

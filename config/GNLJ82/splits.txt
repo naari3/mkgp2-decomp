@@ -458,7 +458,7 @@ game/SceneDrawList.cpp:
 	.sdata      start:0x806CEF20 end:0x806CEF28
 	.sbss       start:0x806D10F0 end:0x806D1100
 
-game/CardCreate_Page.cpp:
+game/clTestMode.cpp:
 	extab       start:0x800080F0 end:0x800082D8
 	extabindex  start:0x80020FCC end:0x800211F4
 	.text       start:0x80066350 end:0x80073F6C
@@ -651,7 +651,7 @@ game/cLNormal3DWrap.cpp:
 	.sbss       start:0x806D11D8 end:0x806D11E0
 	.sdata2     start:0x806D3280 end:0x806D3290
 
-game/CardTaskManager_RenderOverlay.cpp:
+game/BootCheckManager.cpp:
 	extab       start:0x80008FF4 end:0x80009260
 	extabindex  start:0x80021AF4 end:0x80021D1C
 	.text       start:0x80089C58 end:0x8008C930
@@ -1741,7 +1741,7 @@ game/clCGameDK.cpp:
 	.sdata      start:0x806CF548 end:0x806CF570
 	.sdata2     start:0x806D7040 end:0x806D70C8
 
-game/KartPreview.cpp:
+game/KPPlayerKart.cpp:
 	extab       start:0x8000C690 end:0x8000C728
 	extabindex  start:0x80024A1C end:0x80024A58
 	.text       start:0x8012A61C end:0x8012BF5C
@@ -1833,7 +1833,7 @@ game/CourseTables.cpp:
 	.sdata      start:0x806CF640 end:0x806CF648
 	.sdata2     start:0x806D74C0 end:0x806D7670
 
-game/RenderTargetSingleton.cpp:
+game/PreviewLight.cpp:
 	extab       start:0x8000D3D8 end:0x8000D400
 	extabindex  start:0x80024DA0 end:0x80024DC4
 	.text       start:0x8013C334 end:0x8013C4A4
@@ -2149,7 +2149,7 @@ game/SceneFog.cpp:
 	.sbss       start:0x806D15B8 end:0x806D15C0
 	.sbss2      start:0x806DCF40 end:0x806DCF48
 
-game/mapeffect/WeatherSystem.cpp:
+game/RaceSound.cpp:
 	extab       start:0x8001038C end:0x8001045C
 	extabindex  start:0x800260E4 end:0x8002621C
 	.text       start:0x8016B32C end:0x8016C850

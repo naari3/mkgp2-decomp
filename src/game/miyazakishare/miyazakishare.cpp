@@ -1987,7 +1987,7 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
     {
         GXColor color = { r, g, b, a };
         scene->GetPerspective(&fov, &aspect);
-        h = depth * (float)tan(0.017453292f * (0.5f * fov));
+        h = depth * tanf(0.017453292f * (0.5f * fov));
         w = h * aspect;
         GXClearVtxDesc();
         GXSetVtxDesc(GX_VA_POS, GX_DIRECT);

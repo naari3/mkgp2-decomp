@@ -130,10 +130,6 @@ void ItemObject_Tick_Shell(ItemObject *self) {
     }
 }
 
-static inline float sinf(float x) {
-    return sin(x);
-}
-
 static inline void GreenShell_StopRollSE(GreenShellWork *w) {
     if (w->seCh >= 0) {
         SoundMgr_StopSE_OrSpecial(0x80, w->seCh);

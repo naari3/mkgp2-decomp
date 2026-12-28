@@ -10,6 +10,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/types/clCGameDemoMR.h"
 #include "game/JObjInline.h"
+#include "game/types/math_fns.h"
 
 extern "C" {
 const char *g_challengeMapMHFile = "MH_challenge_map.dat";
@@ -84,14 +85,12 @@ int clCGameDemoMR::Update() {
     float dist = PSVECMag(&d);
     if (0.0f != dist && time > 0.0f) {
         Vec fwd;
-        fwd.x = matrix[0][2];
-        fwd.y = matrix[1][2];
-        fwd.z = matrix[2][2];
+        Mtx_GetAxisZ(&fwd, matrix);
         PSVECNormalize(&d, &d);
         PSVECNormalize(&fwd, &fwd);
         Vec c;
         PSVECCrossProduct(&d, &fwd, &c);
-        angle = 4.0f * (float)asin(c.x + c.y + c.z);
+        angle = 4.0f * asinf(c.x + c.y + c.z);
     }
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
     visual->Tick(GetDisplayBufferIndex());
@@ -111,17 +110,7 @@ void clCGameDemoMR::Draw() {
         obj->RenderJObjTree(7);
         driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
-        float t = time;
-        unsigned char alpha = 0;
-        if (t < 30.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp(t / 30.0f, 0.0f, 1.0f);
-        }
-        if (t > 230.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp((260.0f - t) / 30.0f, 0.0f, 1.0f);
-        }
-        if (alpha) {
-            DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
-        }
+        DemoScene_DrawFade(&scene, time, 260.0f);
         scene->Render();
         HSD_StateInvalidate(0x7F);
     }

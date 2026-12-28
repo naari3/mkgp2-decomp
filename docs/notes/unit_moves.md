@@ -81,6 +81,11 @@ src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
 src/game/StrPcb.c	src/game/Vec3cDtor.c
 src/game/StrPcb_988.c	src/game/TerrainStepperDtor.c
+src/game/mapeffect/WeatherSystem.cpp	src/game/RaceSound.cpp
+src/game/CardTaskManager_RenderOverlay.cpp	src/game/BootCheckManager.cpp
+src/game/CardCreate_Page.cpp	src/game/clTestMode.cpp
+src/game/RenderTargetSingleton.cpp	src/game/PreviewLight.cpp
+src/game/KartPreview.cpp	src/game/KPPlayerKart.cpp
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)

@@ -462,8 +462,7 @@ clFlowCCItem::clFlowCCItem() :
             for (int c = 0; c < 4; c++) {
                 cards[i].colors[c] = 0xC3CDF0FF;
             }
-            cards[i].scaleX = 0.6f;
-            cards[i].scaleY = 0.6f;
+            cards[i].SetScale(0.6f);
             handles[i] = cards[i].CreateHandle(4);
         }
     }
@@ -473,8 +472,7 @@ clFlowCCItem::clFlowCCItem() :
     rc.blendDst = GX_BL_ONE;
     rc.resId = 0x1E3D;
     rc.Show(320.0f, 154.0f, 1.0f);
-    rc.scaleX = 1.2f;
-    rc.scaleY = 1.0f;
+    rc.SetScaleXY(1.2f, 1.0f);
     handle = rc.CreateHandle(4);
     for (i = 0; i < 8; i++) {
         text[i] = new TextManager();
@@ -583,8 +581,7 @@ int clFlowCCItem::Update() {
             rc.blendDst = GX_BL_ONE;
             rc.resId = 0x1E3D;
             rc.Show(320.0f, 154.0f, 1.0f);
-            rc.scaleX = 1.2f;
-            rc.scaleY = 1.0f;
+            rc.SetScaleXY(1.2f, 1.0f);
             SpriteHandle_Destroy(handle);
             handle = rc.CreateHandle(6);
         }

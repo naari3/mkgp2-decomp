@@ -575,7 +575,7 @@ void PlayerData::Construct(int character, int count, int clears100, int clears15
                     CoinMilestone *entry;
                     maximum = index;
                     entry = CoinMilestone_Get(index);
-                    if (entry != 0 && entry->type == 1) {
+                    if (entry != 0 && entry->type == MILESTONE_ITEM) {
                         CardReward_PickForCharacter(character);
                         int item = CardReward_GetPicked();
                         g_playerData.GrantItem(item, 1);

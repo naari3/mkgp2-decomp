@@ -1,8 +1,8 @@
-#ifndef GAME_MAPEFFECT_WEATHERSYSTEM_H
-#define GAME_MAPEFFECT_WEATHERSYSTEM_H
+#ifndef GAME_RACESOUND_H
+#define GAME_RACESOUND_H
 
 /* The race BGM and kart-sound controller and its sound-effect wrappers
- * (src/game/mapeffect/WeatherSystem.cpp). The SoundMgr_* functions forward
+ * (src/game/RaceSound.cpp). The SoundMgr_* functions forward
  * to ClSound unless g_raceSound is missing or muted. Only the
  * functions other files call are declared here; the object itself is in
  * game/types/RaceSound.h.
@@ -48,4 +48,4 @@ struct RaceSound;
 extern struct RaceSound *g_raceSound;
 }
 
-#endif /* GAME_MAPEFFECT_WEATHERSYSTEM_H */
+#endif /* GAME_RACESOUND_H */

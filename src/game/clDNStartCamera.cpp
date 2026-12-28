@@ -1,6 +1,7 @@
 #include "game/DNStartCameraPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/clNormal3D.h"
+#include "game/types/math_fns.h"
 
 #include "game/unused_zero.h"
 #include "game/speed_curves.h"
@@ -90,7 +91,7 @@ void clDNStartCamera::Update() {
         hidden = 0;
         for (int i = 0; i < 10; i++) {
             a = HSD_JObjGetTranslationX(men[i]) - x;
-            a = atan2(a, HSD_JObjGetTranslationZ(men[i]) - z);
+            a = atan2f(a, HSD_JObjGetTranslationZ(men[i]) - z);
             HSD_JObjSetRotationY(men[i], 3.141592f + a);
         }
     }

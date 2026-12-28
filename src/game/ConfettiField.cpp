@@ -8,6 +8,7 @@
 #include "game/types/MtxTypes.h"
 #include "game/types/Vec.h"
 #include "game/types/text_word.h"
+#include "game/types/math_fns.h"
 
 extern "C" {
 /* Piece colours, r, g, b, a (read as one word through ConfettiColor). */
@@ -107,7 +108,7 @@ void ConfettiField::Update() {
     }
     rt = OrthoCam_GetView();
     aspect = rt->GetAspect();
-    t = tan(0.5f * rt->GetFov());
+    t = tanf(0.5f * rt->GetFov());
     if (timer != 0) {
         timer--;
     }

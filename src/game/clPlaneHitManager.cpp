@@ -74,7 +74,7 @@ static inline void NormalizeFaceVector(Vec3c &v) {
     float xx = v.x * v.x;
     float zz = v.z * v.z;
     float xy = xx + yy;
-    float length = MathInline_sqrtf(zz + xy);
+    float length = sqrtf(zz + xy);
     if (length <= 0.0f) {
         v.x = v.y = v.z = 0.0f;
     } else {
@@ -87,9 +87,7 @@ static inline void NormalizeFaceVector(Vec3c &v) {
 
 static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge, float dx, float dy, float dz) {
     float edgeZ = edge.z, edgeY = edge.y;
-    cross.x = edge.x;
-    cross.y = edgeY;
-    cross.z = edgeZ;
+    cross.Set(edge.x, edgeY, edgeZ);
     float x = dy * cross.z - dz * cross.y;
     float y = dz * cross.x - dx * cross.z;
     float z = dx * cross.y - dy * cross.x;
@@ -118,17 +116,13 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     }
     float startY = ray->endpoints[0].y, startZ = ray->endpoints[0].z;
     Vec3c a;
-    a.x = ray->endpoints[0].x;
-    a.y = startY;
-    a.z = startZ;
+    a.Set(ray->endpoints[0].x, startY, startZ);
     a.x -= this->source.vertices[0].x;
     a.y -= this->source.vertices[0].y;
     a.z -= this->source.vertices[0].z;
     float endY = ray->endpoints[1].y, endZ = ray->endpoints[1].z;
     Vec3c b;
-    b.x = ray->endpoints[1].x;
-    b.y = endY;
-    b.z = endZ;
+    b.Set(ray->endpoints[1].x, endY, endZ);
 
     b.x -= this->source.vertices[0].x;
     b.y -= this->source.vertices[0].y;
@@ -157,9 +151,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
         Vec3c cross;
         CrossRayEdge(cross, *edge, dirX, dirY, dirZ);
         Vec3c relative;
-        relative.x = ray->endpoints[0].x;
-        relative.y = originY;
-        relative.z = originZ;
+        relative.Set(ray->endpoints[0].x, originY, originZ);
         relative.x -= vertex->x;
         relative.y -= vertex->y;
         relative.z -= vertex->z;
@@ -196,9 +188,7 @@ unsigned char SpecialFaceNative::RaycastSegment(const FaceRayBounds *bounds, con
     offsetY = ray->delta.y;
     offsetX = ray->delta.x;
     offsetZ = ray->delta.z;
-    offset.x = offsetX;
-    offset.y = offsetY;
-    offset.z = offsetZ;
+    offset.Set(offsetX, offsetY, offsetZ);
     offset.x *= reciprocal;
     offset.y *= reciprocal;
     offset.z *= reciprocal;
@@ -285,9 +275,7 @@ unsigned char clPlaneHitManager::Raycast(const Vec *from, const Vec *to, Vec *ou
 }
 
 static inline void SetVector(Vec3c *v, float x, float y, float z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
+    v->Set(x, y, z);
 }
 static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
@@ -302,7 +290,7 @@ static inline void Normalize(Vec3c *v) {
     float xx = v->x * v->x;
     float zz = v->z * v->z;
     float xy = xx + yy;
-    float len = MathInline_sqrtf(zz + xy);
+    float len = sqrtf(zz + xy);
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
     } else {

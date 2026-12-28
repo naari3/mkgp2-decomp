@@ -13,6 +13,7 @@
 #include "game/types/clCGameDemo.h"
 #include "game/types/clCGameDemoPC.h"
 #include "game/JObjInline.h"
+#include "game/types/math_fns.h"
 
 #include "game/types/KartVisual.h"
 #include "game/KartItem.h"
@@ -92,14 +93,12 @@ int clCGameDemoPC::Update() {
     float dist = PSVECMag(&d);
     if (0.0f != dist && time > 0.0f) {
         Vec fwd;
-        fwd.x = matrix[0][2];
-        fwd.y = matrix[1][2];
-        fwd.z = matrix[2][2];
+        Mtx_GetAxisZ(&fwd, matrix);
         PSVECNormalize(&d, &d);
         PSVECNormalize(&fwd, &fwd);
         Vec c;
         PSVECCrossProduct(&d, &fwd, &c);
-        angle = 4.0f * (float)asin(c.x + c.y + c.z);
+        angle = 4.0f * asinf(c.x + c.y + c.z);
     }
     driver->itemBus->SnapshotAndFullReset();
     driver->ItemStateMachine_Timed(0, angle, 0.06981111f * dist);
@@ -131,17 +130,7 @@ void clCGameDemoPC::Draw() {
         driver->RenderTimed(KART_RENDER_ALL, 1);
         Scene_DrawItemsAndFlush();
         obj->RenderJObjTree(7);
-        float t = time;
-        unsigned char alpha = 0;
-        if (t < 30.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp(t / 30.0f, 0.0f, 1.0f);
-        }
-        if (t > 270.0f) {
-            alpha = 255.0f - 255.0f * DemoClamp((300.0f - t) / 30.0f, 0.0f, 1.0f);
-        }
-        if (alpha) {
-            DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
-        }
+        DemoScene_DrawFade(&scene, time, 300.0f);
         scene->Render();
         HSD_StateInvalidate(0x7F);
     }

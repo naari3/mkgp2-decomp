@@ -1,6 +1,6 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 #include "game/ItemEffectFlags.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/ItemSelectChildSprite.h"

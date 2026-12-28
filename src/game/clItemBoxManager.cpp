@@ -41,7 +41,7 @@ extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(const SpawnRow *table)
 
 void clItemBoxManager::Update()
 {
-    ScopedTimer timer(0x24);
+    ScopedTimer timer(METRIC_ITEMBOX);
     this->Update_Inner();
 }
 
@@ -83,7 +83,7 @@ void clItemBoxManager::Update_Inner() {
 
 void clItemBoxManager::Draw()
 {
-    ScopedTimer timer(0x24);
+    ScopedTimer timer(METRIC_ITEMBOX);
     this->Draw_Inner();
 }
 

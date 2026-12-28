@@ -22,7 +22,7 @@ public:
     int layer;
     int sprites[6];
     int state;
-    int value;
+    int coins;
     std::auto_ptr<clFloatCounter> slide;
     std::auto_ptr<clFloatCounter> zoom;
     clCoinDisp(int layer_);
@@ -30,7 +30,7 @@ public:
     virtual void Update();
     virtual void Draw();
     virtual void Start(int delay);
-    void SetValue(int v);
+    void SetCoins(int v);
 };
 
 #endif /* GAME_TYPES_CLCOINDISP_H */

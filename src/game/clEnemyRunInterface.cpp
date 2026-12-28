@@ -36,6 +36,7 @@
 #include "game/GroundedMovementPrivate.h"
 #include "game/singleton.h"
 #include "game/SmoothingPrivate.h"
+#include "game/types/math_fns.h"
 
 #include "game/EnemyRunInitPrivate.h"
 #include "game/types/clEnemyRunInterface.h"
@@ -133,7 +134,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,KartVisual *visual,in
     EnemyRunMatrix rotation;
     rotation.identity();
     float c=(float)cos(angle);
-    float s=(float)sin(angle);
+    float s=sinf(angle);
     rotation.m[0]=c;
     rotation.m[8]=s;
     rotation.m[10]=c;
@@ -303,7 +304,7 @@ void clEnemyRunInterface::GroundedMovement() {
             float magnitude=1.0f;
             if (pair->nearestKart>=0) {
                 rank=owner->rank;
-                float distance=MathInline_sqrtf(pair->distanceSquared);
+                float distance=sqrtf(pair->distanceSquared);
                 int driver=RaceSlot_GetDriverId(pair->nearestKart);
                 int pattern=RivalAvoidance_CalcPattern(rank,driver,distance);
                 if (pattern>=0) {
@@ -397,9 +398,9 @@ void clEnemyRunInterface::GroundedMovement() {
     PathCursor *path=this->path->GetCursor();
     Waypoint *ahead=path->GetWaypointPtr(path->AdvanceIndex(2));
     float yaw=this->yaw;
-    float bend=(float)atan2(ahead->x-this->position.x,ahead->z-this->position.z)-yaw;
+    float bend=atan2f(ahead->x-this->position.x, ahead->z-this->position.z)-yaw;
     groundedAngle(bend);
-    float angle=(float)__fabs(57.29578f*bend);
+    float angle=fabsf(57.29578f*bend);
     if (45.0f<=angle) angle=45.0f;
     float target=groundedTargetSpeed(angle,maximumSpeed,minimumSpeed);
     float delta=target-this->speed;
@@ -481,7 +482,7 @@ void clEnemyRunInterface::GroundedMovement() {
     } else Vec3_Set(&offset,avoidanceOffset,0.0f,0.0f);
     float wander = lateralWander;
     float difference=offset.x-lateralPosition;
-    if (wander<(float)__fabs(difference)) {
+    if (wander<fabsf(difference)) {
         if (difference>0.0f) offset.x-=wander;
         else offset.x+=wander;
     }
@@ -494,9 +495,9 @@ void clEnemyRunInterface::GroundedMovement() {
     Vec toward = {0.0f, 0.0f, 0.0f};
     set_vector(toward, current.x-this->position.x, current.y-this->position.y, current.z-this->position.z);
     float forward=toward.z;
-    float heading=groundedAngleOf((float)atan2(toward.x,forward)-this->yaw);
+    float heading=groundedAngleOf(atan2f(toward.x, forward)-this->yaw);
     float squared = toward.x * toward.x;
-    float distance = MathInline_sqrtf(forward * forward + squared);
+    float distance = sqrtf(forward * forward + squared);
     float side=toward.x*LUTTrig_CosRad(heading);
     side=forward*LUTTrig_SinRad(heading)-side;
     Vec3_Copy(&targetPosition,&current);
@@ -562,7 +563,7 @@ void clEnemyRunInterface::GroundedMovement() {
     if (enabled) this->yaw+=turn;
     if (advanced) {
         float zero=0.0f;
-        slipStrength=(float)__fabs(57.29578f*normalized);
+        slipStrength=fabsf(57.29578f*normalized);
         slipStrength-=3.4f;
         if (slipStrength<zero) slipStrength=zero;
         slipStrength*=0.8f;
@@ -611,7 +612,7 @@ struct RivalAvoidanceCandidate {
     ~RivalAvoidanceCandidate() {}
 };
 static inline float rivalSegmentYaw(const Waypoint *a, const Waypoint *b) {
-    float angle=(float)atan2(b->x-a->x,b->z-a->z);
+    float angle=atan2f(b->x-a->x, b->z-a->z);
     return angle;
 }
 static inline float reduceRivalAngle(float angle, float bound, float turn) {
@@ -635,7 +636,7 @@ static inline unsigned char findRival(clEnemyRunInterface *self,RivalAvoidanceCa
         else {
             PathEntry *entry=g_pathSystem->GetEntry(self->pathId);
             float yaw=self->yaw;
-            float angle=normalizeRivalAngle((float)atan2(*rival->px-*entry->px,*rival->pz-*entry->pz)-yaw);
+            float angle=normalizeRivalAngle(atan2f(*rival->px-*entry->px, *rival->pz-*entry->pz)-yaw);
             if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
                 candidate.distance=tracking->distanceSquared;
                 set_vector(candidate.position, *rival->px, *rival->py, *rival->pz);
@@ -721,7 +722,7 @@ float clEnemyRunInterface::CalcRivalAvoidance() {
 
 template <class V> static inline float MovementLength(const V &v)
 {
-    return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
+    return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
 static inline float MovementInverseLength(const Vec3c &v)
@@ -787,7 +788,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
 /* 0x801EDFEC..0x801EE36C */
 
 static inline float vector_length(const Vec3c &v) {
-    return MathInline_sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
+    return sqrtf((v.x * v.x + v.y * v.y) + v.z * v.z);
 }
 
 static inline void subtract_vector(Vec3c &dest, const Vec &src) {
@@ -937,8 +938,8 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
     for (int row = 0; row < 4; ++row)
         for (int col = 0; col < 4; ++col) rotation.m[row][col] = 0.0f;
     rotation.m[0][0] = rotation.m[1][1] = rotation.m[2][2] = rotation.m[3][3] = 1.0f;
-    float cosine = (float)cos(yaw);
-    float sine = (float)sin(yaw);
+    float cosine = cosf(yaw);
+    float sine = sinf(yaw);
     rotation.m[0][0] = cosine;
     rotation.m[2][0] = sine;
     rotation.m[2][2] = cosine;
@@ -1085,8 +1086,8 @@ struct WallCollisionMatrix {
     }
     WallCollisionMatrix(float yaw) {
         identity();
-        float cosine = (float)cos(yaw);
-        float sine = (float)sin(yaw);
+        float cosine = cosf(yaw);
+        float sine = sinf(yaw);
         m[0][0] = cosine;
         m[2][0] = sine;
         m[2][2] = cosine;
@@ -1120,9 +1121,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
         SetScaledWallVector(scaled, &offset, scale);
         Vec3c correction;
         Vec3c normal;
-        endpoint.x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
-        endpoint.y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
-        endpoint.z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
+        endpoint.Set(original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]), original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]), original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]));
         if (Terrain_RaycastWall(&position, ep, &correction, &normal)) {
             subtract_vector(correction, endpoint);
             correction.y = 0.0f;
@@ -1131,7 +1130,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
             position.z += correction.z;
             original.setTranslation(position.x, position.y, position.z);
             if (!applied) {
-                float length = MathInline_sqrtf(correction.x * correction.x + correction.y * correction.y + correction.z * correction.z);
+                float length = sqrtf(correction.x * correction.x + correction.y * correction.y + correction.z * correction.z);
                 float force = length;
                 if (2.9f < length) force = 2.9f;
                 if (corner < 2) force *= 0.5f;
@@ -1264,7 +1263,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     {
         ApplyHitMovement(movement, this->position, this->previous, 1.0f);
         if (penetration >= 3.0f) {
-            float yaw = RelativeHitYaw((float)atan2(this->previous.x - centerX, this->previous.z - centerZ), matrixYaw);
+            float yaw = RelativeHitYaw(atan2f(this->previous.x - centerX, this->previous.z - centerZ), matrixYaw);
             if (yaw > 180.0f && yaw < 360.0f) render->ReactFront();
             else if (yaw > 0.0f && yaw < 180.0f) render->ReactSide();
             else render->ReactRear();
@@ -1327,7 +1326,7 @@ void clEnemyRunInterface::RenewLine() {
 static void TravelForward(clEnemyRunInterface *self) {
     float speed=self->speed/60.0f/60.0f/60.0f;
     if (speed<1.0f) speed=1.0f;
-    float length=MathInline_sqrtf(speed*speed+self->velocity.y*self->velocity.y);
+    float length=sqrtf(speed*speed+self->velocity.y*self->velocity.y);
     float delta=length-speed;
     if (0.0f<speed) {
         speed-=delta;

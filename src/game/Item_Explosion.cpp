@@ -132,7 +132,7 @@ void Item_Tick_SwarmCloud(ItemObject *self) {
             if (w->u14.t < 1.0f) {
                 Mtx44_GetTranslation_RowMajor(&t, w->driver->GetKartRootMtx());
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
-                Vec3_Scale(1.0f - (float)sin(1.570796f * w->u14.t), &d, &d);
+                Vec3_Scale(1.0f - sinf(1.570796f * w->u14.t), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);
                 Vec3_Copy(&w->anchor, &t);
             }

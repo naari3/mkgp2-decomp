@@ -15,7 +15,7 @@
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -202,29 +202,17 @@ inline TimerDisplay::TimerDisplay(int input) {
     slide = 0.0f;
     ResCtrl desc;
     desc.resId = 0x1b72;
-    desc.flag = 1;
-    desc.x = g_jumpDistanceHudPos[0];
-    desc.y = g_jumpDistanceHudPos[1];
-    desc.z = 1.0f;
+    desc.Show(g_jumpDistanceHudPos[0], g_jumpDistanceHudPos[1], 1.0f);
     digits[0] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = 0x1ecd;
-    desc.flag = 1;
-    desc.x = g_jumpDistanceHudPos[2];
-    desc.y = g_jumpDistanceHudPos[3];
-    desc.z = 1.0f;
+    desc.Show(g_jumpDistanceHudPos[2], g_jumpDistanceHudPos[3], 1.0f);
     digits[1] = desc.CreateHandle(4);
-    desc.flag = 1;
-    desc.x = g_jumpDistanceHudPos[4];
-    desc.y = g_jumpDistanceHudPos[5];
-    desc.z = 1.0f;
+    desc.Show(g_jumpDistanceHudPos[4], g_jumpDistanceHudPos[5], 1.0f);
     digits[2] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = 0x1b73;
-    desc.flag = 1;
-    desc.x = g_jumpDistanceHudPos[6];
-    desc.y = g_jumpDistanceHudPos[7];
-    desc.z = 1.0f;
+    desc.Show(g_jumpDistanceHudPos[6], g_jumpDistanceHudPos[7], 1.0f);
     digits[3] = desc.CreateHandle(4);
     int digit = (input / 100) % 10;
     ResetDesc(&desc);
@@ -233,36 +221,27 @@ inline TimerDisplay::TimerDisplay(int input) {
         id = digit + 0x1b73;
     }
     desc.resId = id;
-    desc.flag = 1;
-    desc.x = g_jumpDistanceHudPos[8];
-    desc.y = g_jumpDistanceHudPos[9];
-    desc.z = 1.0f;
+    desc.Show(g_jumpDistanceHudPos[8], g_jumpDistanceHudPos[9], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[4] = desc.CreateHandle(4);
     int tens = (input / 10) % 10;
     ResetDesc(&desc);
     desc.resId = tens + 0x1b73;
-    desc.flag = 1;
-    desc.x = g_jumpDistanceHudPos[10];
-    desc.y = g_jumpDistanceHudPos[11];
-    desc.z = 1.0f;
+    desc.Show(g_jumpDistanceHudPos[10], g_jumpDistanceHudPos[11], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[5] = desc.CreateHandle(4);
     ResetDesc(&desc);
     desc.resId = input % 10 + 0x1b73;
-    desc.flag = 1;
-    desc.x = g_jumpDistanceHudPos[12];
-    desc.y = g_jumpDistanceHudPos[13];
-    desc.z = 1.0f;
+    desc.Show(g_jumpDistanceHudPos[12], g_jumpDistanceHudPos[13], 1.0f);
     desc.scaleY = desc.scaleX = 0.7f;
     digits[6] = desc.CreateHandle(4);
 }
 
 #include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
 
 clCGameDN::clCGameDN() {
     Vec pos;
-    float camA, camB;
     const float *course;
 
     car = 0;
@@ -326,14 +305,8 @@ clCGameDN::clCGameDN() {
     lines[1] = new GoalLine(&sGoalLine1);
     lines[2] = new GoalLine(&sGoalLine2);
     ProcessSystemTick(0);
-    scene->GetPerspective(&camA, &camB);
-    camA += 10.0f;
-    scene->SetPerspective(camA, camB);
-    hud = new HudManager(0);
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    ChallengeGame_WidenView(&scene);
+    ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -612,7 +585,7 @@ static inline void UpdateJumpCamera(JDCamera *cam) {
         cam->cobj->GetInterest(&eye);
         cam->cobj->GetEyePosition(&at);
         PSVECSubtract(&eye, &at, &d);
-        len = MathInline_sqrtf(Square(d.x) + Square(d.z));
+        len = sqrtf(Square(d.x) + Square(d.z));
         r = 1.4f * len;
         pos.x = r * LUTTrig_SinRad(1.570796f) + eye.x;
         pos.z = r * LUTTrig_CosRad(1.570796f) + eye.z;
@@ -1127,7 +1100,7 @@ void clCGameDN::UpdateGameplay() {
 }
 
 static inline float DistXZ(const Vec *a, const Vec *b) {
-    return MathInline_sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
+    return sqrtf((a->x - b->x) * (a->x - b->x) + (a->z - b->z) * (a->z - b->z));
 }
 
 /* Expanded in both places of UpdateGameplay that call it; the

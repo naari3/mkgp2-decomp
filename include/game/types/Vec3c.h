@@ -38,12 +38,12 @@ inline float Car_Vec3CrossInPlace(Vec *a, const Vec *b) {
 }
 
 inline float Car_Vec3Length(const Vec *v) {
-    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     return len;
 }
 
 inline float Car_Vec3Normalize(Vec *v) {
-    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
         return 0.0f;

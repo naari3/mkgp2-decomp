@@ -14988,6 +14988,8 @@ Sprite were turned after these were known:
 - `Mtx_GetTranslation(&v, m)` (game/MtxTranslationInline.h) for the reads of
   m[0][3], m[1][3], m[2][3]. Where the matrix comes from a call the member
   form stays (clKPTrap, clDKBirdB, CoinSystem: the call is repeated).
+  `Mtx_GetAxisX/Y/Z` in the same header read the other three columns; not in
+  BananaField, ConfettiField, CoinSystem and clDKOstrich.
 - `a = b;` for Vec, member by member before, about 80 places; the compiler makes the
   same float copies. What does not match that way: a Vec3c built from three
   members (car.cpp, clEnemyThink, clItemBox, clEnemyFace), and a local Vec
@@ -14998,3 +15000,27 @@ Sprite were turned after these were known:
 - The looping sound block (CountActiveSEInstances, PlaySE_Positional or
   PlaySE_WithChannel) in 13 item and effect files does not match as an inline
   that takes the channel by address; it stays.
+- `sinf`, `cosf`, `tanf`, `asinf`, `atanf`, `atan2f`: MSL's <math.h> has them
+  inline, so the target calls the double function and rounds. They now stand
+  in game/types/math_fns.h, and about 75 files write `sinf(x)` instead of
+  `(float)sin(x)` or `(float)sin((float)(0.0174 * x))`. Not `static`: units
+  with the sysdolphin headers have already seen `extern float sinf(float)`.
+  Four calls keep the cast because sinf/cosf gives other code there
+  (CarBodyDamage, clEnemyRunInterface, KartMovement, HitPostureMgr.h).
+  `fabsf` is there too, for `(float)__fabs(x)`; about ten places keep the
+  cast (G2DLoad, SpriteHandle, KartItem, WarpDashMgr, CalcSoundDirection,
+  playcamera), the inline gives other code there. `MathInline_sqrtf` is now
+  called `sqrtf`.
+- ResCtrl's `Show`, `SetSize`, `SetScale`, `SetScaleXY`, `SetColor` and
+  `Vec3c::Set` for the member stores they are made of, about 27 files.
+- `ScaleCounter_ContinuePop(scale)` (game/CounterPop.h): the 1.2-and-back pop
+  of seven HUD displays; it takes the auto_ptr by reference, so the pointer is
+  read again after each call as in the target.
+- `Color_PackRGBA(r, g, b, a)` (game/ColorPack.h) for the written-out shifts;
+  csSceneCoinMilage, clCpop, two uses in clEzMenu and Draw2D's
+  float-to-colour function keep their own.
+- Challenge and demo scenes: `ChallengeGame_WidenView`,
+  `ChallengeGame_CreateHud` (game/ChallengeSetup.h) and `DemoScene_DrawFade`
+  (game/DemoKartScene.h). The order of the two floats declared in WidenView
+  is their stack order. The demo scenes' block that moves the kart to its
+  joint does not match as an inline (8 forms), so each scene has its own.

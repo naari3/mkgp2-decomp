@@ -275,7 +275,7 @@ void clItemBox::ResetTimer() {
 int clItemBox::PopOut() {
     timer += 1.0f / 60.0f;
     /* The animation converts degrees to float radians before calling sin. */
-    position.y = 3.0f * (float)sin((float)(0.017453292519943295 * (90.0f * timer))) + baseHeight;
+    position.y = 3.0f * sinf(0.017453292519943295 * (90.0f * timer)) + baseHeight;
     scale = timer;
     rotation += 0.0125f;
     if (timer >= 1.0f) {
@@ -289,7 +289,7 @@ int clItemBox::Bobbing() {
     float wave;
 
     phase += 0.01f;
-    wave = (float)sin((float)(0.017453292519943295 * (360.0f * phase)));
+    wave = sinf(0.017453292519943295 * (360.0f * phase));
     position.y = 3.0f + baseHeight;
     position.y += 0.6f * (3.0f * wave);
     if (phase >= 1.0f) {

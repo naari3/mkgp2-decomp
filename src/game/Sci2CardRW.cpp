@@ -18,7 +18,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 #include "game/CardBackupCapture.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clGame.h"
 extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin

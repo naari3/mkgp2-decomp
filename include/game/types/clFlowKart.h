@@ -22,18 +22,19 @@ public:
      * opens, the player picks, the karts and sprites go 50 frames later, a
      * last wait, then Update returns result. */
     enum State { STATE_OPEN, STATE_SELECT, STATE_CLOSE, STATE_WAIT, STATE_DONE };
-    int selection, result, state;
+    int selection;           /* 0: the normal kart, 1: the original kart (drivers[]) */
+    int result, state;
     unsigned char pending, pad11[3];
     int frame;
     float timeLeft;
     clCamera* scene;
-    LObjList* model;
+    LObjList* lights;        /* cone.dat */
     KartDriver* drivers[2];
     float matrix[3][4];
     Vec position;
     Sprite* sprites[6];
     TextManager* classText;  /* the character's weight class (sCharacterWeightClass) */
-    ResCtrl enhancedMark;    /* sprite 0x1D5C, dimmed below the second enhancement mileage */
+    ResCtrl enhancedMark;    /* RES_COIN_PRIZE_TUNE, dimmed below the second enhancement mileage */
     clFlowKart();
     void UpdateDisplay(int);
     void SetupDrivers(int character);

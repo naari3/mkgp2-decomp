@@ -9,6 +9,7 @@
 #include "game/types/StrPcb.h"
 #include "game/types/InputManager.h"
 #include "game/InputButtons.h"
+#include "game/ColorPack.h"
 /* The counters with every destructor inline, as in the other units that
  * own one (types/clCounters.h), and clSceneInterface without a key
  * function. This unit therefore writes weak tables for clIntCounter (the
@@ -127,10 +128,6 @@ static clEzMenuMethod liveB[clEzMenu::STATE_COUNT] = {
     PMF_OF(&clEzMenu::DrawLevel),
     PMF_OF(&clEzMenu::DrawNone)
 };
-
-static inline unsigned int MenuRGBA(unsigned int r, unsigned int g, unsigned int b, unsigned int a) {
-    return (r << 24) | ((g & 255) << 16) | ((b & 255) << 8) | (a & 255);
-}
 
 /* GC/2.6: `0xFFFFFF00 | alpha` gives the target's li -0x100 + rlwimi / or
  * (regalloc_patterns §11); 1.3.2 needs __rlwimi and colors it differently. */
@@ -447,10 +444,10 @@ void clEzMenu::DrawLevel() {
 void clEzMenu::TickLevelFadeOut() {
     unsigned int v = fade->Value();
     for (int i = 26; i < 32; ++i) {
-        sprites[i].SetColor(MenuRGBA(v, v, v, 255));
+        sprites[i].SetColor(Color_PackRGBA(v, v, v, 255));
     }
     for (int i = 32; i < 35; ++i) {
-        sprites[i].SetColor(MenuRGBA(v, v, v, 255));
+        sprites[i].SetColor(Color_PackRGBA(v, v, v, 255));
     }
     fade->Step();
     if (fade->Done()) {

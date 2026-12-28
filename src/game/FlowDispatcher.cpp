@@ -109,17 +109,17 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         MetricsTable_ResetAll();
         CardPrint_TickResults();
         {
-            ScopedTimer frame(0);
+            ScopedTimer frame(METRIC_SYSTEM);
             Frame_Begin();
             {
-                ScopedTimer draw(2);
+                ScopedTimer draw(METRIC_DRAW);
                 Scene_Draw(self->current);
                 SpriteHandlePool_GC();
                 if (!self) DebugPrintf("draw after 0\n");
             }
             Frame_PostDraw_BackupBuffer();
             {
-                ScopedTimer update(6);
+                ScopedTimer update(METRIC_NOWJOB);
                 int next = Scene_Update(self->current);
                 if (!self) DebugPrintf("run after 0\n");
                 if (next != -2) {
@@ -137,14 +137,14 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
         }
         Frame_PostDrawOverlay();
         {
-            ScopedTimer update(6);
+            ScopedTimer update(METRIC_NOWJOB);
             Frame_UpdatePerFrameState();
             if (ServiceButton_Handler() == 1) {
                 DebugPrintf("jump to test mode\n");
                 break;
             }
             {
-                ScopedTimer draw(2);
+                ScopedTimer draw(METRIC_DRAW);
                 Profiler_ResetWriteIndex();
             }
             if (g_backupData.options.debugDisplay) {
@@ -208,10 +208,10 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     long total, used, count;
     switch (self->overlay) {
     case 1:
-        frame = MetricsTable_Get(0);
-        update = MetricsTable_Get(6);
-        draw = MetricsTable_Get(2);
-        other = MetricsTable_Get(21);
+        frame = MetricsTable_Get(METRIC_SYSTEM);
+        update = MetricsTable_Get(METRIC_NOWJOB);
+        draw = MetricsTable_Get(METRIC_DRAW);
+        other = MetricsTable_Get(METRIC_BACKUPBUFFER);
         ++self->frames;
         self->total[0] += update;
         self->total[1] += draw;
@@ -232,47 +232,47 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         }
         break;
     case 2:
-        Profiler_DrawBar(2, 0, 16);
-        Profiler_DrawBar(2, 1, 21);
-        Profiler_DrawBar(2, 2, 20);
-        Profiler_DrawBar(2, 5, 36);
-        Profiler_DrawBar(2, 6, 37);
-        Profiler_DrawBar(2, 7, 13);
-        Profiler_DrawBar(2, 8, 38);
-        Profiler_DrawBar(2, 9, 40);
-        Profiler_DrawBar(2, 10, 39);
-        Profiler_DrawBar(2, 11, 19);
-        Profiler_DrawBar(2, 12, 15);
+        Profiler_DrawBar(2, 0, METRIC_GRCHK);
+        Profiler_DrawBar(2, 1, METRIC_BACKUPBUFFER);
+        Profiler_DrawBar(2, 2, METRIC_DRAWMAN);
+        Profiler_DrawBar(2, 5, METRIC_ITEMBOX);
+        Profiler_DrawBar(2, 6, METRIC_COIN);
+        Profiler_DrawBar(2, 7, METRIC_SPRITE);
+        Profiler_DrawBar(2, 8, METRIC_NETWORK);
+        Profiler_DrawBar(2, 9, METRIC_PLAYER);
+        Profiler_DrawBar(2, 10, METRIC_ENEMY);
+        Profiler_DrawBar(2, 11, METRIC_ALLOC);
+        Profiler_DrawBar(2, 12, METRIC_ANIM);
         OverlayText(1, 2, 16, "clRom          %04d", clRom_GetPeakCount());
         OverlayText(1, 2, 17, "cLNormal3DWrap %04d", cLNormal3DWrap_Mgr_GetPeakActiveCount());
         break;
     case 3:
-        Profiler_DrawBar(2, 0, 22);
-        Profiler_DrawBar(2, 1, 23);
-        Profiler_DrawBar(2, 2, 24);
+        Profiler_DrawBar(2, 0, METRIC_KART_EXEC);
+        Profiler_DrawBar(2, 1, METRIC_KART_DRAW);
+        Profiler_DrawBar(2, 2, METRIC_KART_MOTION);
         break;
     case 4:
-        Profiler_DrawBar(2, 0, 25);
-        Profiler_DrawBar(2, 1, 26);
-        Profiler_DrawBar(2, 2, 27);
-        Profiler_DrawBar(2, 4, 43);
-        Profiler_DrawBar(2, 5, 44);
-        Profiler_DrawBar(2, 6, 45);
-        Profiler_DrawBar(2, 8, 41);
-        Profiler_DrawBar(2, 9, 42);
-        Profiler_DrawBar(2, 11, 46);
+        Profiler_DrawBar(2, 0, METRIC_EFFECT_EXEC);
+        Profiler_DrawBar(2, 1, METRIC_EFFECT_DRAW);
+        Profiler_DrawBar(2, 2, METRIC_EFFECT_MOTION);
+        Profiler_DrawBar(2, 4, METRIC_SCREFF_EXEC);
+        Profiler_DrawBar(2, 5, METRIC_SCREFF_DRAW);
+        Profiler_DrawBar(2, 6, METRIC_SCREFF_CAPTURE);
+        Profiler_DrawBar(2, 8, METRIC_DRAWMAN_ENTRY);
+        Profiler_DrawBar(2, 9, METRIC_DRAWMAN_DRAW);
+        Profiler_DrawBar(2, 11, METRIC_NODE_SHARE);
         break;
     case 5:
-        Profiler_DrawBar(2, 0, 28);
-        Profiler_DrawBar(2, 1, 29);
-        Profiler_DrawBar(2, 2, 30);
+        Profiler_DrawBar(2, 0, METRIC_ITEM_EXEC);
+        Profiler_DrawBar(2, 1, METRIC_ITEM_DRAW);
+        Profiler_DrawBar(2, 2, METRIC_ITEM_MOTION);
         break;
     case 6:
-        Profiler_DrawBar(2, 0, 31);
-        Profiler_DrawBar(2, 1, 32);
-        Profiler_DrawBar(2, 2, 33);
-        Profiler_DrawBar(2, 3, 34);
-        Profiler_DrawBar(2, 4, 35);
+        Profiler_DrawBar(2, 0, METRIC_MAP_EXEC);
+        Profiler_DrawBar(2, 1, METRIC_MAP_DRAW);
+        Profiler_DrawBar(2, 2, METRIC_MAP_EFFECT);
+        Profiler_DrawBar(2, 3, METRIC_MAP_OBJ_EXEC);
+        Profiler_DrawBar(2, 4, METRIC_MAP_OBJ_DRAW);
         break;
     case 7:
         MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
@@ -283,35 +283,35 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         OverlayText(1, 0, 4, "memory block     %d", count);
         break;
     case 8:
-        Profiler_DrawBar(2, 0, 7);
-        Profiler_DrawBar(2, 1, 8);
-        Profiler_DrawBar(2, 2, 11);
-        Profiler_DrawBar(2, 3, 9);
-        Profiler_DrawBar(2, 4, 10);
+        Profiler_DrawBar(2, 0, METRIC_MIYOSHI);
+        Profiler_DrawBar(2, 1, METRIC_YAMANA);
+        Profiler_DrawBar(2, 2, METRIC_MIYAZAKI);
+        Profiler_DrawBar(2, 3, METRIC_HIDAKA);
+        Profiler_DrawBar(2, 4, METRIC_YOKOME);
         break;
     case 9: {
         float accumulated;
         float drawTime;
         accumulated = 0.0f;
-        Profiler_DrawBar(2, 0, 16);
-        accumulated += Profiler_DrawBar(2, 1, 21);
-        accumulated += Profiler_DrawBar(2, 2, 20);
-        accumulated += Profiler_DrawBar(2, 3, 36);
-        accumulated += Profiler_DrawBar(2, 4, 37);
-        accumulated += Profiler_DrawBar(2, 5, 13);
-        accumulated += Profiler_DrawBar(2, 6, 38);
-        accumulated += Profiler_DrawBar(2, 7, 31);
-        accumulated += Profiler_DrawBar(2, 8, 32);
-        accumulated += Profiler_DrawBar(2, 9, 33);
-        drawTime = Profiler_DrawBar(2, 10, 22);
+        Profiler_DrawBar(2, 0, METRIC_GRCHK);
+        accumulated += Profiler_DrawBar(2, 1, METRIC_BACKUPBUFFER);
+        accumulated += Profiler_DrawBar(2, 2, METRIC_DRAWMAN);
+        accumulated += Profiler_DrawBar(2, 3, METRIC_ITEMBOX);
+        accumulated += Profiler_DrawBar(2, 4, METRIC_COIN);
+        accumulated += Profiler_DrawBar(2, 5, METRIC_SPRITE);
+        accumulated += Profiler_DrawBar(2, 6, METRIC_NETWORK);
+        accumulated += Profiler_DrawBar(2, 7, METRIC_MAP_EXEC);
+        accumulated += Profiler_DrawBar(2, 8, METRIC_MAP_DRAW);
+        accumulated += Profiler_DrawBar(2, 9, METRIC_MAP_EFFECT);
+        drawTime = Profiler_DrawBar(2, 10, METRIC_KART_EXEC);
         accumulated += drawTime;
-        accumulated += Profiler_DrawBar(2, 11, 23);
-        accumulated += Profiler_DrawBar(2, 12, 25);
-        accumulated += Profiler_DrawBar(2, 13, 26);
-        accumulated += Profiler_DrawBar(2, 14, 28);
-        accumulated += Profiler_DrawBar(2, 15, 29);
-        accumulated += Profiler_DrawBar(2, 16, 40);
-        accumulated += Profiler_DrawBar(2, 17, 39) - 5.0f * (0.16666667f * drawTime);
+        accumulated += Profiler_DrawBar(2, 11, METRIC_KART_DRAW);
+        accumulated += Profiler_DrawBar(2, 12, METRIC_EFFECT_EXEC);
+        accumulated += Profiler_DrawBar(2, 13, METRIC_EFFECT_DRAW);
+        accumulated += Profiler_DrawBar(2, 14, METRIC_ITEM_EXEC);
+        accumulated += Profiler_DrawBar(2, 15, METRIC_ITEM_DRAW);
+        accumulated += Profiler_DrawBar(2, 16, METRIC_PLAYER);
+        accumulated += Profiler_DrawBar(2, 17, METRIC_ENEMY) - 5.0f * (0.16666667f * drawTime);
         OverlayText(1, 2, 20, "all %2.5f", accumulated);
         break;
     }

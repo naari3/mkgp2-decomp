@@ -555,11 +555,9 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     float x = itemObj->velocity.x;
     float z = itemObj->velocity.z;
     Vec3c velocity;
-    velocity.x = x;
-    velocity.y = y;
-    velocity.z = z;
+    velocity.Set(x, y, z);
     Vec3c direction(velocity.x, velocity.y, velocity.z);
-    float length = MathInline_sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
+    float length = sqrtf((float)direction.x * (float)direction.x + (float)direction.y * (float)direction.y +
                    (float)direction.z * (float)direction.z);
     if (length <= 0.0f) {
         direction.z = 0.0f;
@@ -623,7 +621,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     dx = m[0][3] - position.x;
     dy = m[1][3] - position.y;
     dz = m[2][3] - position.z;
-    distance = MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
+    distance = sqrtf(dx * dx + dy * dy + dz * dz);
     dx /= distance;
     dy /= distance;
     dz /= distance;

@@ -8,6 +8,7 @@
 #include "game/types/clCoinDisp.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
+#include "game/CounterPop.h"
 
 extern "C" {
 #include "game/clFloatCntScheduler.h"
@@ -37,7 +38,7 @@ extern "C" void clCoinDisp_Load(void);
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
-    : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter), zoom(new clFloatCounter) {
+    : layer(layer_), state(STATE_WAIT), coins(0), slide(new clFloatCounter), zoom(new clFloatCounter) {
     clCoinDisp_Load();
     slide->Set(-220.0f, 0.0f, 7);
     zoom->Set(1.0f, 1.0f, 1);
@@ -93,13 +94,13 @@ extern "C" void clCoinDisp_Load(void) {
     PreloadResource(0xBD4);
 }
 
-void clCoinDisp::SetValue(int v) {
+void clCoinDisp::SetCoins(int v) {
     if (v > 99) {
         v = 99;
     } else if (v < 0) {
         v = 0;
     }
-    value = v;
+    coins = v;
 }
 
 void clCoinDisp::Update() {
@@ -161,8 +162,8 @@ void clCoinDisp::Update() {
     if (g_gameMode == GAMEMODE_VS) {
         big = 1;
     }
-    SpriteLayer_SetResource(sprites[2], Fraction_GetDigit(value, 1) + 0xB69);
-    SpriteLayer_SetResource(sprites[3], Fraction_GetDigit(value, 0) + 0xB69);
+    SpriteLayer_SetResource(sprites[2], Fraction_GetDigit(coins, 1) + 0xB69);
+    SpriteLayer_SetResource(sprites[3], Fraction_GetDigit(coins, 0) + 0xB69);
     for (int i = 0; i < 6; i++) {
         const CountPos *p = &countPos[big][i];
         float x = p->x - off;
@@ -175,14 +176,7 @@ void clCoinDisp::Update() {
     Tachometer_SetSlideX(off);
     Tachometer_SetMaxSpeedRef(zoom->Value());
     zoom->Step();
-    if (zoom->Done()) {
-        float v = zoom->Value();
-        if (1.2f == v) {
-            zoom->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == v) {
-            zoom->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(zoom);
 }
 
 void clCoinDisp::Draw() {}

@@ -10,7 +10,7 @@ extern "C" {
 static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
 clLapDisp::clLapDisp(int mode_, int layer_)
-    : layer(layer_), state(STATE_WAIT), position(mode_), fade(new clFloatCounter),
+    : layer(layer_), state(STATE_WAIT), position(mode_), slide(new clFloatCounter),
       scale(new clFloatCounter), currentLap(0), currentLapFloor(1) {
     PreloadResource(RES_CP_LAP);
     PreloadResource(RES_CP_LAP_1);
@@ -19,7 +19,7 @@ clLapDisp::clLapDisp(int mode_, int layer_)
     } else {
         totalLaps = 9;
     }
-    fade->Set(-220.0f, 0.0f, 7);
+    slide->Set(-220.0f, 0.0f, 7);
     scale->Set(1.0f, 1.2f, 4);
     ResCtrl res;
     res.Clear();
@@ -70,8 +70,8 @@ void clLapDisp::Update() {
         }
         return;
     case STATE_SLIDE_IN:
-        fade->Step();
-        if (fade->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = STATE_READY;
         }
         break;
@@ -95,8 +95,8 @@ void clLapDisp::Update() {
         }
         break;
     case STATE_SLIDE_OUT:
-        fade->Step();
-        if (fade->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = STATE_HIDDEN;
             for (int i = 0; i < 3; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
@@ -116,12 +116,12 @@ void clLapDisp::Update() {
         if (hideTimer <= 0) {
             hideTimer = 0;
             state = STATE_SLIDE_OUT;
-            fade->Set(0.0f, -220.0f, 7);
+            slide->Set(0.0f, -220.0f, 7);
         }
     }
     if (state != STATE_SHOWN) {
         int position = this->position;
-        float offset = fade->Value();
+        float offset = slide->Value();
         float scale = this->scale->Value();
         for (int i = 0; i < 3; i++) {
             SpriteHandle_SetPos(sprites[i], sLapDispBasePos[position][0] + sLapDispSpriteOffsets[i][0] - offset,

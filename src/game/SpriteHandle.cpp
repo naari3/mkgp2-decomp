@@ -490,7 +490,7 @@ extern "C" void SpriteHandle_InitSystem(void) {
 }
 
 extern "C" void SpriteHandle_ResetAll(void) {
-    ScopedTimer timer(0xD);
+    ScopedTimer timer(METRIC_SPRITE);
     ResEntry_ReleaseAll();
     g_spriteList->Clear();
 }
@@ -634,7 +634,7 @@ static inline int MakeHandleId(int type, int idx) {
 
 int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
     AccumTimer total(0);
-    ScopedTimer timer(0xD);
+    ScopedTimer timer(METRIC_SPRITE);
     if (g_spriteList->count >= g_spriteList->capacity) {
         return 0;
     }
@@ -1180,7 +1180,7 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
 
 extern "C" void SpriteHandle_DrawLayer(int type) {
     AccumTimer accum(1);
-    ScopedTimer timer(13);
+    ScopedTimer timer(METRIC_SPRITE);
     SpriteNode *node;
     SpriteNode *next;
     SpriteHandle *h;

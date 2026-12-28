@@ -31,12 +31,13 @@
 #include "game/types/GXStateSaver.h"
 #include "game/types/TEXDescriptor.h"
 #include "game/texPalette.h"
+#include "game/types/math_fns.h"
 #include "game/types/operator_new.h"
+#include "game/ColorPack.h"
 
 extern "C" {
 #include "sysdolphin/baselib/debug.h"
 #include "dolphin/mtx.h"
-#include "game/types/math_fns.h"
 #include "game/clTPLLoad.h"
 #include "sysdolphin/baselib/state.h"
 }
@@ -644,8 +645,8 @@ void TPLHolder::InitSprite(G2DSprite *s) {
     while (s->angle < 0.0f) {
         s->angle += 6.283184f;
     }
-    s->rotSin = (float)sin(s->angle);
-    s->rotCos = -(float)cos(s->angle);
+    s->rotSin = sinf(s->angle);
+    s->rotCos = -cosf(s->angle);
     s->scaleX = 1.0f;
     s->scaleY = 1.0f;
     for (int i = 0; i < 4; i++) {
@@ -739,8 +740,8 @@ void G2DSprite::SetAngle(float angle) {
     while (this->angle < 0.0f) {
         this->angle += 6.283184f;
     }
-    rotSin = sin(this->angle);
-    rotCos = -(float)cos(this->angle);
+    rotSin = sinf(this->angle);
+    rotCos = -cosf(this->angle);
 }
 
 void G2DSprite::SetScale(float sx, float sy) {
@@ -751,9 +752,7 @@ void G2DSprite::SetScale(float sx, float sy) {
 }
 
 void G2DSprite::SetRGBA(int r, int g, int b, int a) {
-    unsigned int color =
-        ((unsigned char)r << 24) | ((unsigned char)g << 16) | ((unsigned char)b << 8) | (unsigned char)a;
-    SetColor(color);
+    SetColor(Color_PackRGBA(r, g, b, a));
 }
 
 void G2DSprite::SetColor(unsigned int color) {

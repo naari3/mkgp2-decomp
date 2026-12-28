@@ -45,7 +45,7 @@ inline CamView::CamView() {
     if (cobj) {
         HSD_CObjGetPerspective(cobj, &halfTan, &aspect);
         nearZ = HSD_CObjGetNear(cobj);
-        halfTan = tan(0.5f * (0.017453292f * halfTan));
+        halfTan = tanf(0.5f * (0.017453292f * halfTan));
         right = nearZ * (halfTan * aspect);
         top = nearZ * halfTan;
         left = -right;
@@ -138,5 +138,5 @@ float CamView::GetFov() {
     if (this->cobj == 0) {
         return 0.0f;
     }
-    return 2.0f * (float)atan(this->top / HSD_CObjGetNear(this->cobj));
+    return 2.0f * atanf(this->top / HSD_CObjGetNear(this->cobj));
 }

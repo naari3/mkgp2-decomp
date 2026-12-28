@@ -35,7 +35,7 @@ struct clFRnkDisp : clCDispInterface {
     int hudRow;         /* g_faceRankHudPos row: 0 with a card in the reader, else 1 */
     clFaceRank *faceRank;
     clFaceEffect *faceEffect;
-    std::auto_ptr<clFloatCounter> fade, scale;
+    std::auto_ptr<clFloatCounter> slide, scale;
     KartDriver *render;
     int state;
     int selected;       /* the reaction faceEffect shows (UpdateReaction) */

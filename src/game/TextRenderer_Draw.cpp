@@ -7,10 +7,11 @@
  * files could not share. Joined 12-22 from TextRenderer_Draw.cpp, CardChar.c,
  * TextRenderer_GetInstance.c and TexMgr.cpp.
  */
-#include "game/TextDraw801F.h"
+#include "game/TextRendererPrivate.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/SpriteHandle.h"
 #include "game/GlyphTable.h"
+#include "game/types/math_fns.h"
 
 /* Glyph cell sizes { width, height } per language: the narrow (special)
  * glyphs, the full ones and the large font's. .sdata2 0x806DA738..0x806DA768. */
@@ -851,7 +852,7 @@ void *g_textRenderer;
 }
 
 #include "game/types/TextManager.h"
-#include "game/TextDraw801F.h"
+#include "game/TextRendererPrivate.h"
 #include "game/types/CharEntry.h"
 #include "libc/stdarg.h"
 
@@ -1246,8 +1247,8 @@ extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     cursorX = draw.text->cursorX;
     cursorY = 0.0f;
     i = 0;
-    sine = (float)sin(draw.text->angle);
-    cosine = (float)cos(draw.text->angle);
+    sine = sinf(draw.text->angle);
+    cosine = cosf(draw.text->angle);
     extraAdvance = 0.0f;
 
     while (draw.text->glyphs[i] != 0xFFFF && i < 256) {

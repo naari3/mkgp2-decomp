@@ -11,6 +11,7 @@
 #include "game/types/clNormal3D.h"
 #include "game/types/clKPBubble.h"
 #include "game/types/clLavaSplash.h"
+#include "game/types/math_fns.h"
 extern "C" {
 #include "game/Debug.h"
 #include "game/types/operator_new.h"
@@ -28,7 +29,6 @@ void __assert(char *,int,char *);
 extern "C" {
 /* on Vec and the local Mtx typedef; see above */
 #include "game/types/mtx_fns.h"
-double atan2(double, double);
 
 /* as above */
 void HSD_DObjClearFlags(HSD_DObj *, int);
@@ -170,7 +170,7 @@ void clKPBubble::Update() {
             PSVECScale(&d, &it->pos, it->t);
             PSVECAdd(&it->points[1], &it->pos, &it->pos);
             it->pos.y += (it->points[0].y - it->pos.y) * LookupSin(3.1415927f * it->t);
-            it->ry = 1.5707964f - (float)atan2(d.z, d.x);
+            it->ry = 1.5707964f - atan2f(d.z, d.x);
             it->rx = 3.1415927f * LookupSin(1.5707964f * it->t) + 1.5707964f;
             it->t += 0.008333334f;
         }

@@ -29,7 +29,7 @@ struct OrthoVec {
         z = cz;
     }
     void Normalize() {
-        float len = MathInline_sqrtf(Dot(*this));
+        float len = sqrtf(Dot(*this));
         if (len <= 0.0f) {
             z = 0.0f;
             y = 0.0f;

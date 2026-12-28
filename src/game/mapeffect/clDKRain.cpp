@@ -1,7 +1,7 @@
 /* clDKRain (0x8016ACD4..0x8016B0A0): the rain on the DK course. Inside its
  * zones the camera gets the RainScreen streaks and the rain sound; on the
  * long round DK_jungle_rain.dat scrolls down and fades with them. */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"

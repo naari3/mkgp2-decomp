@@ -2,7 +2,7 @@
 #define GAME_DEBUGCARDNAMES_H
 /* What the debug menus that write a made-up card list: clMiyoshi's
  * (clMiyoshiCardCreate.cpp) and the card page of the test menu
- * (CardCreate_Page.cpp). Each has its own copy of the tables. BootDispatcher.cpp
+ * (clTestMode.cpp). Each has its own copy of the tables. BootDispatcher.cpp
  * uses none of them, and only the strings of more than eight characters are
  * left of its copy. The header's name is ours. */
 static const char *sDebugCard50ccNames[3] = { "Non", "50cc", "50cc URA" };

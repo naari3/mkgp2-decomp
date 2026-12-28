@@ -758,7 +758,7 @@ void Effect_KillerFire_FollowItem(DrawEffect *self, float (*matrix)[4]) {
     if (self != 0) {
         self->rot.z = BuildOrientationFromYaw(0.17453289f + self->rot.z);
         self->work.wave.phase = BuildOrientationFromYaw(0.5235987f + self->work.wave.phase);
-        pulse = (float)sin(self->work.wave.phase);
+        pulse = sinf(self->work.wave.phase);
         Mtx_TransposeToMtx44(world, matrix);
         Matrix4_Identity(spin);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, -3.2f, spin, spin);
@@ -1222,10 +1222,10 @@ void Effect_TipSparkPair_FollowItem(DrawEffect *self, Vec position, float scale,
                 }
                 group->children[i]->scale = childScale;
                 if (i != 0) {
-                    float pulse = (float)sin(group->turn.yaw);
+                    float pulse = sinf(group->turn.yaw);
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 } else {
-                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796f + group->turn.yaw));
+                    float pulse = sinf(BuildOrientationFromYaw(1.570796f + group->turn.yaw));
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 }
                 group->children[i]->slot.alpha = alpha;

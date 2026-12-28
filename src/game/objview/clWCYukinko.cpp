@@ -4,7 +4,7 @@
  * blown from their mouth joint. Deferred definitions follow reverse target
  * address order. The compiler owns the class vtable, base list, RTTI
  * and type names. */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/DemoKartScene.h"
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
@@ -165,12 +165,8 @@ static inline YukinkoParticle *FindFree(Owner *o) {
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     HSD_JObjGetMtxPtr(j);
     Mtx_GetTranslation(&p->pos, j->mtx);
-    p->xAxis.x = j->mtx[0][0];
-    p->xAxis.y = j->mtx[1][0];
-    p->xAxis.z = j->mtx[2][0];
-    p->yAxis.x = j->mtx[0][1];
-    p->yAxis.y = j->mtx[1][1];
-    p->yAxis.z = j->mtx[2][1];
+    Mtx_GetAxisX(&p->xAxis, j->mtx);
+    Mtx_GetAxisY(&p->yAxis, j->mtx);
     p->zAxis.x = -j->mtx[0][2];
     p->zAxis.y = j->mtx[1][2];
     p->zAxis.z = -j->mtx[2][2];
@@ -274,7 +270,7 @@ void clWCYukinko::Draw() {
     Vec pos;
     Vec projected;
     if (count != 0) {
-        view = GetCourseScene3D()->GetProjMatrix_Cached();
+        view = GetCourseScene3D()->GetInvViewMatrix();
         for (i = 0; i < count; i++) {
             items = this->items;
             items[i].model->GetJObjPositionVec(&pos);

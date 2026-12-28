@@ -12,7 +12,7 @@
  * clRecDisp, clRnkDisp, clCoinDisp, ...: the setters from the last one back).
  */
 
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/GameIds.h"
 #include "game/HudManager.h"
 #include "game/FlowScene.h"
@@ -130,7 +130,7 @@ HudManager::~HudManager() {
 
 void HudManager::SetTimeLeft(float v) {
     if (parts[HUD_TIMER]) {
-        dynamic_cast<clTimDisp *>(parts[HUD_TIMER])->SetValue(v);
+        dynamic_cast<clTimDisp *>(parts[HUD_TIMER])->SetTimeLeft(v);
     }
     timeLeft = v;
     if (timeLeft <= 3.0f && timeLeft > 2.0f && warnSecond < 0) {
@@ -204,13 +204,13 @@ void HudManager::SetRacePosition(int newPosition) {
 }
 
 /*
- * HUD manager: forward a value to the clCDispInterface part (slot 8)
+ * HUD manager: pass the coin count to the coin counter (slot 8)
  * @ 0x80253E18..0x80253E68.
  */
 
 void HudManager::SetCoinCount(int value) {
     if (parts[HUD_COIN]) {
-        dynamic_cast<clCoinDisp *>(parts[HUD_COIN])->SetValue(value);
+        dynamic_cast<clCoinDisp *>(parts[HUD_COIN])->SetCoins(value);
     }
 }
 

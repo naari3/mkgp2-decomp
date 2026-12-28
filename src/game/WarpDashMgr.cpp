@@ -196,7 +196,7 @@ struct WarpVec {
 extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed);
 
 static inline void WarpZone_Normalize(Vec *v) {
-    float len = MathInline_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    float len = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
     if (len <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -249,14 +249,6 @@ void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, floa
     this->state = WARPRUN_DRIVING;
 }
 
-static inline float WarpAutoRun_sinf(float x) {
-    return sin(x);
-}
-
-static inline float WarpAutoRun_cosf(float x) {
-    return cos(x);
-}
-
 int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     WarpDashMgr *mgr;
     int zone;
@@ -269,13 +261,13 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     }
     mgr = WarpDashMgr_GetInstance(this->mgrId);
     if (mgr != 0) {
-        this->vel.x += WarpAutoRun_sinf(0.017453292519943295 * this->yawTarget);
-        this->vel.z += WarpAutoRun_cosf(0.017453292519943295 * this->yawTarget);
+        this->vel.x += sinf(0.017453292519943295 * this->yawTarget);
+        this->vel.z += cosf(0.017453292519943295 * this->yawTarget);
     } else {
         DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
     }
-    len = MathInline_sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
+    len = sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
     if (len > 100.0f) {
         scale = 100.0f / len;
         this->vel.x *= scale;

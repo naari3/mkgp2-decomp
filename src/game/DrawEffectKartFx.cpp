@@ -168,11 +168,6 @@ static inline void SetPosV(VfxSlot *slot, Vec v) { slot->SetPositionFromVec(v); 
 #include "game/DrawEffectSmokeFx.h"
 
 
-static inline float sinf(float x)
-{
-    return sin(x);
-}
-
 class clScreenEffect;
 
 #include "game/TransitionEffect.h"
@@ -857,7 +852,7 @@ void KartFx_TubuTick(DrawEffect *self)
     Vec3_Add_DestFirst(&b, &self->pos, &self->vel);
     Mtx44_TransformVec3(&b, inv, b);
     Vec3_Subtract_DestFirst(&a, &b, &a);
-    self->rot.z = atan2(a.x, a.y);
+    self->rot.z = atan2f(a.x, a.y);
     self->slot.SetPositionFromVec(self->pos);
     self->slot.SetRotationZ(2.0f * self->rot.z);
     self->slot.SetScaleVec3(self->scale, self->scale, self->scale);
@@ -1105,7 +1100,7 @@ void KartFx_LandSmokeTick(DrawEffect *self)
         Mtx44_TransformVec3(&side, root, side);
         Vec3_Subtract_DestFirst(&side, &side, &trans);
         self->work.driftRing.spin = side.x * self->vel.z - side.z * self->vel.x > 0.0f ? 0.02f : -0.02f;
-        self->work.driftRing.squash = __fabs(LUTTrig_SinRad(self->work.driftRing.spin));
+        self->work.driftRing.squash = fabsf(LUTTrig_SinRad(self->work.driftRing.spin));
         self->work.timers[1] = Rand_RangeInt(0, 5);
         self->work.timers[0] = self->work.timers[1] + 4;
         self->state++;
@@ -2228,7 +2223,7 @@ void KartFx_DriftSparkTick(DrawEffect *self)
     self->scale = 0.4f * self->work.driver->GetBoostFxSizeFactor();
     sx = self->scale;
     {
-        float s = sin(3.141592f * self->work.streak.t);
+        float s = sinf(3.141592f * self->work.streak.t);
         float sy = self->work.streak.height * (4.0f * (self->scale * ((1.0f + s) / 2.0f)));
         if (self->variant != 0) {
             sy *= 0.5f;
@@ -2560,7 +2555,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
             e->work.flags[0]=0;
         }
         e->work.charge.t=BuildOrientationFromYaw(0.087266445f+e->work.charge.t);
-        if(e->variant==0) e->work.charge.scale=0.02f*(float)sin(e->work.charge.t)+1.0f;
+        if(e->variant==0) e->work.charge.scale=0.02f*sinf(e->work.charge.t)+1.0f;
         if(e->variant==0) {
             if(0.5f<=owner->tireStrength) {
                 float f;
@@ -2605,7 +2600,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
             break;
         case DRAWEFFECT_STATE_RUN: break;
         }
-        if(e->variant==0) e->work.charge.scale=0.2f*FAbs_FloatAsDouble((float)sin(4.712388f*e->work.charge.t))+1.0f;
+        if(e->variant==0) e->work.charge.scale=0.2f*FAbs_FloatAsDouble(sinf(4.712388f*e->work.charge.t))+1.0f;
         if(e->work.children[3]) e->work.children[3]->rot.z=BuildOrientationFromYaw(6.283184f*e->work.charge.t+-0.785398f);
         e->work.charge.t+=0.125f;
         if(1.0f<e->work.charge.t) { e->state=1; e->step=0; }
@@ -3078,7 +3073,7 @@ void KartFx_ElecAuraTick(DrawEffect *effect) {
     Matrix4_Identity(transform);
     Mtx44_Scale_Uniform(1.6f, transform, transform);
     Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 12.0f, transform, transform);
-    Matrix4_PreMultiplyRotY(BuildOrientationFromYaw((float)atan2(camera.x, camera.z)), transform, transform);
+    Matrix4_PreMultiplyRotY(BuildOrientationFromYaw(atan2f(camera.x, camera.z)), transform, transform);
     Matrix4_Multiply(base, transform, base);
     }
     Mtx_TransposeFromMtx44(effect->slot.mtx, base);
@@ -4244,7 +4239,7 @@ void DrawEffect_Cb_FreezeKart(DrawEffect *self)
             self->slot.SetUVScroll(-0.06666667f, -0.06666667f);
         }
         {
-            float s = sin(0.017453289f * (180.0f * self->work.ramp.t));
+            float s = sinf(0.017453289f * (180.0f * self->work.ramp.t));
             float k = 0.6f * s + 1.0f;
             Vec3_Set(&self->slot.color, k, k, k);
         }
@@ -4576,7 +4571,7 @@ void DrawEffect_Cb_MutekiStar_VfxB(DrawEffect *self)
     } else {
         Vec2_RotateY(&r, &self->work.offset, 0.017453289f * (-1.0f * (180.0f * self->work.flash.t)));
     }
-    s = sin(0.017453289f * (180.0f * self->work.flash.t));
+    s = sinf(0.017453289f * (180.0f * self->work.flash.t));
     Vec3_ScaleXZ(&r, &r, 0.5f * s + 0.5f);
     r.y = 10.0f * self->work.flash.t + r.y;
     Mtx44_TransformVec3(&self->pos, root, r);

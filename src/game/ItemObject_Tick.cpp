@@ -152,10 +152,6 @@ void ItemObject_Tick_AwaitInitThenFree(ItemObject *self) {
     }
 }
 
-static inline float sinf(float x) {
-    return sin(x);
-}
-
 /* ItemObject_Tick_Hammer (0x800E33C4): the hammers and other
  * swung items held on the kart (ITEM_HAMMER_L..ITEM_BIYOYON_PUNCH,
  * ITEM_SPANNER, ITEM_DODEKA_ENPITU). The item is attached to the

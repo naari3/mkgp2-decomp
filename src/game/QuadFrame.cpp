@@ -57,7 +57,7 @@ static inline float length(const QuadVector &v) {
     float yy = v.y * v.y;
     float zz = v.z * v.z;
     float xy = xx + yy;
-    return MathInline_sqrtf(zz + xy);
+    return sqrtf(zz + xy);
 }
 
 static inline QuadVector &normalize(QuadVector &v) {

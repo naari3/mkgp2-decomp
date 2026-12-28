@@ -121,7 +121,7 @@ void clShadow::DeleteObject(HSD_JObj *jobj) {
 }
 
 void clShadow::Exec() {
-    ScopedTimer timer(0x12);
+    ScopedTimer timer(METRIC_SHADOW);
     if (m_shadow->objects == 0) {
         return;
     }

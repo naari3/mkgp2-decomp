@@ -7,7 +7,7 @@ struct BackupData;
 struct DisplayContext;
 
 /* clTestMode: the service menu (TEST button). The page handlers of
- * CardCreate_Page.cpp see this object as TestPage (types/TestPage.h); the
+ * clTestMode.cpp see this object as TestPage (types/TestPage.h); the
  * fields from 0x1C on take the names they have there. Page -1 opens the
  * full menu (OpenFullServiceMenu). C++ only. */
 class clTestMode : public clJobRunner {

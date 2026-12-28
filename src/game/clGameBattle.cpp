@@ -12,7 +12,7 @@
  * address, still a separate unit).
  *
  * Every part uses the real symbol names (no `_pN` aliases left). */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clItemBoxManager.h"
 #include "game/GameIds.h"
 #include "game/ItemTables.h"
@@ -211,7 +211,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK ObjectWorkInit & EffectWorkInit");
     GetRaceContextPtr()->ClearSlots();
     clItemBoxManager_GetOrCreate(GetCourseItemBoxes());
-    CoinSystem_Init(0, 2);
+    CoinSystem_Init(0, COIN_KIND_MARIO);
 
     PcbLinkSlot* table = g_pcbLinkSlots;
     g_vsSyncPhase = 0;

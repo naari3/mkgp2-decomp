@@ -48,7 +48,7 @@ extern "C++" {
 
 #include "game/types/clCSOrgKartModel.h"
 
-struct ItemPose {
+struct KartPose {
     float x, y;
     float rot[3];
     float scale;
@@ -97,7 +97,7 @@ static const float kOrigin[3] = {
 static const float kLineY[5] = {
     102.5f, 161.5f, 221.5f, 299.5f, 265.5f,
 };
-static const ItemPose kItemPoses[13] = {
+static const KartPose kKartPoses[13] = {
     {335.0f, 272.0f, {28.0f, -31.0f, -12.0f}, 0.0125f},
     {340.0f, 281.0f, {30.0f, -40.0f, -14.0f}, 0.013f},
     {346.0f, 257.0f, {26.0f, -28.0f, -8.0f}, 0.014f},
@@ -185,12 +185,10 @@ struct clCoinPerfect : FadeObj {
         tracks[0].Set(0.0f, 1.0f, 0.2f);
         r[0].resId = (short)(n % 10 + RES_COIN_DIGIT_0);
         r[0].Show(584.5f, 138.0f, 1.0f);
-        r[0].scaleX = 0.6f;
-        r[0].scaleY = 0.6f;
+        r[0].SetScale(0.6f);
         r[2].resId = 0x14C9;
         r[2].Show(560.5f, 138.0f, 1.0f);
-        r[2].scaleX = 0.4f;
-        r[2].scaleY = 0.4f;
+        r[2].SetScale(0.4f);
         text.SetTexture("%s ", GetLangText(LANG_PERFECT, -1));
         text.font = 1;
         text.SetScale(0.833f, 0.833f);
@@ -226,13 +224,14 @@ struct clGetCoinSum : FadeObj {
     }
 };
 
-/* Window that shows one unlocked item (0x1190). */
+/* Window that shows one coin mileage prize (0x1190): a ticket, an item, the
+ * view button, or the original kart and its tune-up (CoinMilestoneType). */
 struct ItemWnd {
     /* state: what Update runs */
     enum State {
         STATE_IDLE = 0,
         STATE_OPEN = 1,     /* Open */
-        STATE_SHOW = 2,     /* ShowItem / ShowTicket / ShowKart / ShowOther */
+        STATE_SHOW = 2,     /* ShowItem / ShowTicket / ShowViewUnlock / ShowKart */
         STATE_CLOSE = 3
     };
     int coins;
@@ -241,8 +240,8 @@ struct ItemWnd {
     int sub;
     CoinMilestone *entry;
     int itemId;
-    clCSModel *kart;
-    clCSOrgKartModel *item;
+    clCSModel *itemModel;
+    clCSOrgKartModel *kartModel;
     Sprite *spr[3];
     TextManager texts[7];
     ResCtrl label;
@@ -257,13 +256,13 @@ struct ItemWnd {
                 spr[i] = 0;
             }
         }
-        if (kart) {
-            delete kart;
-            kart = 0;
+        if (itemModel) {
+            delete itemModel;
+            itemModel = 0;
         }
-        if (item) {
-            delete item;
-            item = 0;
+        if (kartModel) {
+            delete kartModel;
+            kartModel = 0;
         }
     }
     void LoadItem();
@@ -271,11 +270,11 @@ struct ItemWnd {
     void Setup(int n, CoinMilestone *e);
     void Update();
     void Open();
-    void ShowKart();
+    void ShowViewUnlock();
     void ShowItem();
     void SetGotItemText();
     void ShowTicket();
-    void ShowOther();
+    void ShowKart();
     void SetTextAlpha(unsigned int c) {
         digits[0].SetColor(c);
         digits[1].SetColor(c);
@@ -317,7 +316,7 @@ struct NextWnd {
     ResCtrl back;
     ResCtrl label;
     ResCtrl digits[3];
-    int value;
+    int coinsLeft;
     int state;
     int timer;
     NextWnd();
@@ -330,9 +329,9 @@ struct NextWnd {
         }
     }
     void SetDigits() {
-        digits[0].resId = value % 10 + RES_MILEAGE_DIGIT_0;
-        digits[1].resId = value / 10 % 10 + RES_MILEAGE_DIGIT_0;
-        digits[2].resId = value / 100 % 10 + RES_MILEAGE_DIGIT_0;
+        digits[0].resId = coinsLeft % 10 + RES_MILEAGE_DIGIT_0;
+        digits[1].resId = coinsLeft / 10 % 10 + RES_MILEAGE_DIGIT_0;
+        digits[2].resId = coinsLeft / 100 % 10 + RES_MILEAGE_DIGIT_0;
     }
     void Start(int n);
     void Update();
@@ -497,8 +496,7 @@ void clGetCoinSum::Layout() {
     for (int i = 0; i < 5; i++) {
         digits[i].Clear();
         digits[i].Show(x, y, 1.0f);
-        digits[i].scaleX = 1.1f;
-        digits[i].scaleY = 1.1f;
+        digits[i].SetScale(1.1f);
         digits[i].resId = i >= n ? RES_BLANK : d[i] + RES_COIN_DIGIT_0;
         x -= 42.0f;
     }
@@ -619,7 +617,7 @@ void clGetCoinLine::Update() {
         }
     }
 ItemWnd::ItemWnd()
-    : state(0), timer(0), sub(0), entry(0), itemId(0), kart(0), item(0), labelLayer(5) {
+    : state(0), timer(0), sub(0), entry(0), itemId(0), itemModel(0), kartModel(0), labelLayer(5) {
     spr[0] = 0;
     spr[1] = 0;
     spr[2] = 0;
@@ -629,8 +627,7 @@ ItemWnd::ItemWnd()
     spr[0]->alpha = 0.0f;
     label.resId = RES_BLANK;
     fade.mode = RESCTRL_TEV_COLOR;
-    fade.width = 640.0f;
-    fade.height = 480.0f;
+    fade.SetSize(640.0f, 480.0f);
     fade.Show(320.0f, 240.0f, 1.0f);
     fade.SetColor(0);
     for (int i = 0; i < 3; i++) {
@@ -649,7 +646,7 @@ ItemWnd::ItemWnd()
     }
     for (int k = 3; k < 7; k++) texts[k].advance = -1.0f;
 }
-NextWnd::NextWnd() : value(0), state(STATE_IDLE), timer(0) {
+NextWnd::NextWnd() : coinsLeft(0), state(STATE_IDLE), timer(0) {
     spr[0] = 0;
     spr[1] = 0;
     spr[0] = new Sprite(0x12, 1, 0);
@@ -834,7 +831,7 @@ void ItemWnd::Open() {
     }
     case 1: {
         float f = timer / 15.0f;
-        float c = 1.0f - (float)cos(0.017453292f * (90.0f * f));
+        float c = 1.0f - cosf(0.017453292f * (90.0f * f));
         c = c * c;
         spr[0]->scaleX = c;
         spr[0]->scaleY = c;
@@ -943,7 +940,7 @@ void ItemWnd::ShowItem() {
         texts[5].color = 0xFFFFFF00;
         texts[6].color = 0xFFFFFF00;
         label.Clear();
-        label.resId = 0x1D5E;
+        label.resId = RES_COIN_PRIZE_ITEM;
         label.Show(200.0f, 260.0f, 1.0f);
         label.SetColor(0xFFFFFF00);
         labelLayer = 5;
@@ -1014,9 +1011,9 @@ void ItemWnd::ShowItem() {
         break;
     }
     }
-    if (kart != 0) {
-        kart->SetAlpha(f);
-        PreviewModel_Queue(kart, 5);
+    if (itemModel != 0) {
+        itemModel->SetAlpha(f);
+        PreviewModel_Queue(itemModel, 5);
     }
 }
 void ItemWnd::ShowTicket() {
@@ -1082,7 +1079,7 @@ void ItemWnd::ShowTicket() {
     }
     }
 }
-void ItemWnd::ShowOther() {
+void ItemWnd::ShowKart() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0: {
@@ -1092,14 +1089,14 @@ void ItemWnd::ShowOther() {
         }
         label.Clear();
         const char *name = Chara_GetName(CoinMilestone_GetChara(entry->param), -1);
-        if (entry->type == 3) {
+        if (entry->type == MILESTONE_ORIGINAL_KART) {
             texts[0].SetTexture(GetLangText(LANG_GOT_KART_1, -1), name);
             texts[1].SetTexture(GetLangText(LANG_GOT_KART_2, -1));
             label.resId = RES_BLANK;
         } else {
             texts[0].SetTexture(GetLangText(LANG_KART_TUNED_1, -1), name);
             texts[1].SetTexture(GetLangText(LANG_KART_TUNED_2, -1));
-            label.resId = 0x1D5C;
+            label.resId = RES_COIN_PRIZE_TUNE;
             if (spr[1] != 0) {
                 delete spr[1];
                 spr[1] = 0;
@@ -1109,8 +1106,8 @@ void ItemWnd::ShowOther() {
             spr[1]->layer = 6;
             spr[1]->alpha = 1.0f;
         }
-        if (item != 0) {
-            item->SetColor(1.0f, 1.0f, 1.0f, 0.0f);
+        if (kartModel != 0) {
+            kartModel->SetColor(1.0f, 1.0f, 1.0f, 0.0f);
         }
         texts[0].ApplyAlign();
         texts[1].ApplyAlign();
@@ -1124,16 +1121,16 @@ void ItemWnd::ShowOther() {
     case 1: {
         float f = timer / 15.0f;
         spr[2]->alpha = f;
-        if (item != 0) {
-            item->SetAlpha(f);
+        if (kartModel != 0) {
+            kartModel->SetAlpha(f);
         }
         SetTextAlpha(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
             spr[2]->alpha = 1.0f;
             timer = 0;
             sub++;
-            if (item != 0) {
-                item->SetAlpha(1.0f);
+            if (kartModel != 0) {
+                kartModel->SetAlpha(1.0f);
             }
         }
         break;
@@ -1141,11 +1138,11 @@ void ItemWnd::ShowOther() {
     case 2: {
         float s = 1.0f;
         float f = timer / 15.0f;
-        if (entry->type == 4) {
+        if (entry->type == MILESTONE_KART_TUNE) {
             s = s - 0.4f * f;
         }
-        if (item != 0) {
-            item->SetColor(s, s, s, 1.0f);
+        if (kartModel != 0) {
+            kartModel->SetColor(s, s, s, 1.0f);
         }
         label.SetColor(PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f)));
         if (timer >= 15) {
@@ -1167,11 +1164,11 @@ void ItemWnd::ShowOther() {
         unsigned int c = PackColor(0xFF, 0xFF, 0xFF, (int)(255.0f * f));
         label.SetColor(c);
         SetTextAlpha(c);
-        if (item != 0) {
-            if (entry->type == 4) {
-                item->SetColor(0.6f, 0.6f, 0.6f, f);
+        if (kartModel != 0) {
+            if (entry->type == MILESTONE_KART_TUNE) {
+                kartModel->SetColor(0.6f, 0.6f, 0.6f, f);
             } else {
-                item->SetColor(1.0f, 1.0f, 1.0f, f);
+                kartModel->SetColor(1.0f, 1.0f, 1.0f, f);
             }
         }
         if (timer >= 10) {
@@ -1190,16 +1187,16 @@ void ItemWnd::ShowOther() {
         break;
     }
     }
-    if (item != 0) {
-        PreviewModel_Queue((clCSModel *)item, 5);
+    if (kartModel != 0) {
+        PreviewModel_Queue((clCSModel *)kartModel, 5);
     }
 }
-void ItemWnd::ShowKart() {
+void ItemWnd::ShowViewUnlock() {
     bool pressed = teSingleton<clMenuInput>::GetInstance()->held == 1;
     switch (sub) {
     case 0:
         label.Clear();
-        label.resId = 0x1D5D;
+        label.resId = RES_COIN_PRIZE_VIEW;
         label.SetColor(0xFFFFFF00);
         label.Show(320.0f, 260.0f, 1.0f);
         labelLayer = 5;
@@ -1258,18 +1255,18 @@ void ItemWnd::Update() {
         break;
     case STATE_SHOW:
         switch (entry->type) {
-        case 1:
+        case MILESTONE_ITEM:
             ShowItem();
             break;
-        case 0:
+        case MILESTONE_TICKET:
             ShowTicket();
             break;
-        case 3:
-        case 4:
-            ShowOther();
-            break;
-        case 2:
+        case MILESTONE_ORIGINAL_KART:
+        case MILESTONE_KART_TUNE:
             ShowKart();
+            break;
+        case MILESTONE_VIEW_UNLOCK:
+            ShowViewUnlock();
             break;
         }
         break;
@@ -1288,7 +1285,7 @@ void ItemWnd::Update() {
             float a = 144.0f * (f * f);
             fade.SetColor((unsigned char)(int)a);
             spr[0]->alpha = f;
-            float c = 1.0f - (float)cos(0.017453292f * (90.0f * f));
+            float c = 1.0f - cosf(0.017453292f * (90.0f * f));
             c = c * c;
             spr[0]->scaleX = c;
             spr[0]->scaleY = c;
@@ -1750,8 +1747,7 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
         r[1].resId = 0x16D8;
     } else {
         r[1].resId = 0x1924;
-        r[1].scaleX = 0.8f;
-        r[1].scaleY = 0.8f;
+        r[1].SetScale(0.8f);
     }
     text.SetTexture("Total MARIO  COIN");
     text.font = 1;
@@ -1814,17 +1810,17 @@ void clCSSceneCoinMilage::StateSum() {
 }
 inline void ItemWnd::LoadItem() {
     stCSItemData *pose = Item_GetDisplayXform(itemId);
-    if (kart) {
-        delete kart;
-        kart = 0;
+    if (itemModel) {
+        delete itemModel;
+        itemModel = 0;
     }
-    kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
-    kart->SetScreenScale(0.0f, 1.0f);
-    kart->SetScreenPos(200.0f, 262.0f);
-    kart->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
-    kart->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
+    itemModel = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
+    itemModel->SetScreenScale(0.0f, 1.0f);
+    itemModel->SetScreenPos(200.0f, 262.0f);
+    itemModel->SetPos(0.02f * pose->pos.x, 0.02f * pose->pos.y, 0.02f * pose->pos.z);
+    itemModel->SetRotation(0.017453292f * pose->rot.x, 0.017453292f * pose->rot.y, 0.017453292f * pose->rot.z);
     float s = 0.02f * pose->scale;
-    kart->SetScale(s, s, s);
+    itemModel->SetScale(s, s, s);
     TextManager tmp;
     tmp.font = 0;
     tmp.SetTexture(Item_GetLocalizedName(itemId));
@@ -1838,15 +1834,15 @@ inline void ItemWnd::LoadItem() {
 }
 inline void ItemWnd::LoadKart() {
     int k = CoinMilestone_GetChara(entry->param);
-    if (item) {
-        delete item;
-        item = 0;
+    if (kartModel) {
+        delete kartModel;
+        kartModel = 0;
     }
-    item = new clCSOrgKartModel(k, 2, 0, 1);
-    item->SetViewOffset(kItemPoses[k].x, kItemPoses[k].y);
-    item->SetRotation(0.017453292f * kItemPoses[k].rot[0], 0.017453292f * kItemPoses[k].rot[1], 0.017453292f * kItemPoses[k].rot[2]);
-    item->SetScale(kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);
-    item->SetAlpha(0.0f);
+    kartModel = new clCSOrgKartModel(k, 2, 0, 1);
+    kartModel->SetViewOffset(kKartPoses[k].x, kKartPoses[k].y);
+    kartModel->SetRotation(0.017453292f * kKartPoses[k].rot[0], 0.017453292f * kKartPoses[k].rot[1], 0.017453292f * kKartPoses[k].rot[2]);
+    kartModel->SetScale(kKartPoses[k].scale, kKartPoses[k].scale, kKartPoses[k].scale);
+    kartModel->SetAlpha(0.0f);
 }
 void ItemWnd::Setup(int n, CoinMilestone *e) {
     if (e != 0) {
@@ -1855,7 +1851,7 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
         state = STATE_OPEN;
         timer = 0;
         sub = 0;
-        if (e->type == 1) {
+        if (e->type == MILESTONE_ITEM) {
             itemId = CoinMilestone_PopUnlocked();
             if (itemId <= 0) {
                 DebugPrintf("Get Item Scene Error!!, %s - %d\n", "csSceneCoinMilage.cpp", 950);
@@ -1863,7 +1859,7 @@ void ItemWnd::Setup(int n, CoinMilestone *e) {
                 return;
             }
             LoadItem();
-        } else if (e->type == 3 || e->type == 4) {
+        } else if (e->type == MILESTONE_ORIGINAL_KART || e->type == MILESTONE_KART_TUNE) {
             LoadKart();
         }
     }
@@ -1902,7 +1898,7 @@ void clCSSceneCoinMilage::StateItems() {
 }
 void NextWnd::Start(int n) {
     if (n > 0) {
-        value = n;
+        coinsLeft = n;
         timer = 0;
         state = STATE_FADE_IN;
         for (int i = 0; i < 3; i++) {
@@ -1910,7 +1906,7 @@ void NextWnd::Start(int n) {
             digits[i].SetColor(0xFFFFFF00);
         }
         SetDigits();
-        if (value < 100) {
+        if (coinsLeft < 100) {
             if (isEnglishVersion() == 0) {
                 digits[0].Show(323.5f, 295.0f, 1.0f);
                 digits[1].Show(258.0f, 295.0f, 1.0f);

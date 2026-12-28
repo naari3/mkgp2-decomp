@@ -17,6 +17,7 @@
 #include "game/Debug.h"
 #include "game/types/clCSAnim.h"
 #include "game/types/operator_new.h"
+#include "game/ColorPack.h"
 
 /* .sdata2 0x806D7480..0x806D74A0: each flag word enters the pool at the first
  * function that uses it. */
@@ -89,8 +90,7 @@ void clCSAnim::ResetTrack(int id) {
 }
 
 static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
-    return ((unsigned char)(255.0f * r) << 24) | ((unsigned char)(255.0f * g) << 16) |
-           ((unsigned char)(255.0f * b) << 8) | (unsigned char)(int)a;
+    return Color_PackRGBA((int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)a);
 }
 
 void clCSAnim::StepFrame() {
@@ -157,14 +157,10 @@ void clCSAnim::update(float x, float y, float alpha) {
                 py = k->y;
                 px += x;
                 py += y;
-                this->res.flag = 1;
-                this->res.x = px;
-                this->res.y = py;
-                this->res.z = 1.0f;
+                this->res.Show(px, py, 1.0f);
                 holdScaleX = k->scaleX;
                 holdScaleY = k->scaleY;
-                this->res.scaleX = holdScaleX;
-                this->res.scaleY = holdScaleY;
+                this->res.SetScaleXY(holdScaleX, holdScaleY);
                 c = CSAnim_Pack2(k->r, k->g, k->b, 255.0f * k->a * alpha);
                 this->res.SetColor(c);
                 return;
@@ -207,15 +203,10 @@ void clCSAnim::update(float x, float y, float alpha) {
             ig = (int)(255.0f * (g0 + t * (k2->g - g0)));
             ib = (int)(255.0f * (b0 + t * (k2->b - b0)));
             ia = (int)(alpha * (255.0f * (a0 + t * (k2->a - a0))));
-            this->res.flag = 1;
-            this->res.x = qx + x;
-            this->res.y = qy + y;
-            this->res.z = 1.0f;
-            this->res.scaleX = scaleX;
-            this->res.scaleY = scaleY;
+            this->res.Show(qx + x, qy + y, 1.0f);
+            this->res.SetScaleXY(scaleX, scaleY);
             this->res.rotation = rot;
-            c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) |
-                (unsigned char)ia;
+            c = Color_PackRGBA(ir, ig, ib, ia);
         }
         this->res.SetColor(c);
     }

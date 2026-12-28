@@ -13,6 +13,7 @@
 #include "game/types/clCamera.h"
 #include "game/Scene3D.h"
 #include "game/types/Vec.h"
+#include "game/types/math_fns.h"
 
 #include "game/types/HSD_JObj.h"
 
@@ -42,7 +43,6 @@ void HSD_DObjClearFlags(HSD_DObj *, int);
 /* SDK and C library prototypes; see the note above */
 #include "game/types/mtx_fns.h"
 #include "game/JObjInline.h"
-double atan2(double, double);
 }
 
 static inline void *HSD_DObjGetMObj(HSD_DObj *dobj) {
@@ -187,7 +187,7 @@ void clLensFlare::Update() {
         return;
     }
     view = scene->GetViewMatrix_Cached();
-    proj = scene->GetProjMatrix_Cached();
+    proj = scene->GetInvViewMatrix();
     pp = scene->GetFrustum();
     PSMTXMultVec(view, &pos, &v);
     if (v.z > 0.0f) {
@@ -208,7 +208,7 @@ void clLensFlare::Update() {
     PSMTXMultVec(proj, &edge, &edge);
     PSMTXMultVec(proj, &edgeNeg, &edgeNeg);
     PSVECSubtract(&edgeNeg, &edge, &edgeNeg);
-    model->SetJObjRotationZ(4.712389f + (float)atan2(v.y, v.x));
+    model->SetJObjRotationZ(4.712389f + atan2f(v.y, v.x));
     if (probe.z < 0xFFFD34) {
         alpha -= 0x20;
     } else {

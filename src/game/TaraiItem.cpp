@@ -191,7 +191,7 @@ void TaraiItem_TickActive(ItemObject *item, ItemWorkCommon *state)
         RaceVoice_OnItemMove(&item->position);
         item->rotation.y = BuildOrientationFromYaw(0.34906578f + item->rotation.y);
         state->u18.lift = BuildOrientationFromYaw(0.5235987f + state->u18.lift);
-        item->rotation.x = 0.26179934f * (float)sin(state->u18.lift);
+        item->rotation.x = 0.26179934f * sinf(state->u18.lift);
         Item_EaseScale(item, 3.0f);
         {
             state->target = FindNearestDriverWithinConeAndRadius(item->position, state->driver, 0,
@@ -268,7 +268,7 @@ void TaraiItem_DropOnKart(ItemObject *item, ItemWorkCommon *state)
         case ITEM_STEP_RUN:
             item->rotation.y = BuildOrientationFromYaw(0.34906578063964844f + item->rotation.y);
             state->wobble = BuildOrientationFromYaw(0.5235986709594727f + state->wobble);
-            item->rotation.x = 0.26179933547973633f * (float)sin(state->wobble);
+            item->rotation.x = 0.26179933547973633f * sinf(state->wobble);
             if (state->timers[0] == 0) item->subStep++;
             break;
         case 2:

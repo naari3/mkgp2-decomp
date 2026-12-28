@@ -1,5 +1,5 @@
 /* clRom: a .dat archive loaded from disc, kept in a global list and shared
- * by path, 0x80034A3C..0x80035220. One file: the constructor's retry message
+ * by path, 0x80034A84..0x80035220. One file: the constructor's retry message
  * ("%s retry %d") is one string for the out-of-line constructor and for the
  * copy expanded into FileLoader_Open, and the destructor is expanded into the
  * three deletes. */
@@ -35,6 +35,8 @@ void HSD_ArchiveFree(void *archive);
 void *HSD_ArchiveTakeData(void *archive); /* sysdolphin/baselib/archive.h does not declare it, and this unit does not build with that header (see HSD_ArchiveFree) */
 }
 
+/* Hands every course collision triangle with attribute bit 31 to the
+ * plane hit manager as a face; returns how many (-1 without the manager). */
 extern "C" int Collision_RegisterSpecialFaces()
 {
     clPlaneHitManager *mesh;
@@ -96,6 +98,9 @@ static inline clRom *FileLoader_Find(const char *name) {
     return 0;
 }
 
+/* The archive at `name`: the loaded one with one more reference, or a new
+ * load (0 if it fails). While the resource loading flag is set a new load
+ * takes an extra reference, so those archives stay until clRom_PurgeAll. */
 extern "C" clRom *FileLoader_Open(const char *name)
 {
     clRom *p = FileLoader_Find(name);
@@ -124,6 +129,7 @@ void clRom::Release() {
     }
 }
 
+/* Deletes every loaded archive, whatever its references; returns how many. */
 extern "C" int clRom_PurgeAll()
 {
     int count = 0;
@@ -141,6 +147,7 @@ extern "C" void SetResourceLoadingFlag(unsigned char flag) {
     g_resourceLoadingFlag = flag;
 }
 
+/* Debug overlay: one line per loaded archive (references and path). */
 extern "C" void clRom_DumpListOverlay()
 {
     int index = 0;
@@ -153,6 +160,7 @@ extern "C" void clRom_DumpListOverlay()
     }
 }
 
+/* Reads a whole disc file into a new buffer (size rounded up to 32). */
 extern "C" void *DVDFile_LoadSync(const char *path) {
     int size = (DVDLoad_GetFileLength(path) + 0x1F) & ~0x1F;
     void *buf = new char[size];
@@ -161,6 +169,9 @@ extern "C" void *DVDFile_LoadSync(const char *path) {
     return buf;
 }
 
+/* Loads the archive, retrying until the read succeeds, and appends the rom to
+ * the list. (The retry message passes the count where its %s wants the
+ * path.) */
 clRom::clRom(const char *name) {
     int attempt;
 

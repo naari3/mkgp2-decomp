@@ -1,11 +1,11 @@
-/* KartPreview::Draw: draws the preview kart, its driver model and the optional
+/* KPPlayerKart::Draw: draws the kart, its driver model and the optional
  * attachment bound to a joint of the driver. */
 #include "game/types/HSD_JObj.h"
 #include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/KartTireFX.h"
-#include "game/types/KartPreview.h"
+#include "game/types/KPPlayerKart.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/clNormal3D.h"
 #include "game/JObjInline.h"
@@ -19,7 +19,7 @@ extern "C" {
 } /* extern "C" */
 /*
  * 0x8012A71C..0x8012B394: challenge scene update.
- * Steers the preview driver toward the target lean, blends the driver /
+ * Steers the driver toward the target lean, blends the driver /
  * lean / reaction animations, toggles the parts per mode, bobs two joints
  * and drives the attachment bound to a driver joint.
  */
@@ -39,7 +39,7 @@ extern "C" {
 extern "C" {
 #endif
 
-/* 0x8012B924..0x8012BDA4: kart preview animation requests. Each one picks
+/* 0x8012B924..0x8012BDA4: player kart animation requests. Each one picks
  * the next animation and its camera framing, and fails while another
  * request is still pending. */
 
@@ -52,8 +52,8 @@ extern float g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItem
 } /* extern "C" */
 #endif
 
-/* KartPreview::Clear: clears a kart preview before its models are loaded. */
-void KartPreview::Clear() {
+/* KPPlayerKart::Clear: clears the player kart before its models are loaded. */
+void KPPlayerKart::Clear() {
     int i;
 
     this->kart = 0;
@@ -96,15 +96,15 @@ void KartPreview::Clear() {
     this->rHandNull = 0;
 }
 
-/* KartPreview::StartPose: starts the kart preview's character pose animation. */
-void KartPreview::StartPose() {
+/* KPPlayerKart::StartPose: starts the player kart's character pose animation. */
+void KPPlayerKart::StartPose() {
     this->animNext = 0x2B;
     this->frame = 0.0f;
     this->speed = 1.0f;
     this->pose = GetCharacterDataEntry(this->characterId)->pose;
 }
 
-inline void KartPreview::SetAnim(int anim) {
+inline void KPPlayerKart::SetAnim(int anim) {
     int cur = this->animNext;
     if (cur == 0) {
         this->animCur = cur + this->animBase;
@@ -116,7 +116,7 @@ inline void KartPreview::SetAnim(int anim) {
     this->animNext = anim;
 }
 
-int KartPreview::AnimFireballHit() {
+int KPPlayerKart::AnimFireballHit() {
     SetAnim(0x14);
     this->speed = g_kartAnimDamageSpeed;
     this->inBlendStep = g_kartAnimDamageBlendIn;
@@ -128,7 +128,7 @@ int KartPreview::AnimFireballHit() {
     return 1;
 }
 
-int KartPreview::AnimJump() {
+int KPPlayerKart::AnimJump() {
     if (this->animNext != 0) {
         return 0;
     }
@@ -172,7 +172,7 @@ int KartPreview::AnimJump() {
     return 1;
 }
 
-int KartPreview::AnimShellHit() {
+int KPPlayerKart::AnimShellHit() {
     if (this->animNext != 0) {
         return 0;
     }
@@ -190,7 +190,7 @@ int KartPreview::AnimShellHit() {
     return 1;
 }
 
-unsigned char KartPreview::AnimHoldShell() {
+unsigned char KPPlayerKart::AnimHoldShell() {
     if (this->animNext != 0) {
         return 0;
     }
@@ -207,7 +207,7 @@ unsigned char KartPreview::AnimHoldShell() {
     return 1;
 }
 
-unsigned char KartPreview::AnimThrowShell() {
+unsigned char KPPlayerKart::AnimThrowShell() {
     int base = this->animBase;
     int cur;
     if (base == 0) {
@@ -233,7 +233,7 @@ unsigned char KartPreview::AnimThrowShell() {
     return 1;
 }
 
-int KartPreview::AnimDropShell() {
+int KPPlayerKart::AnimDropShell() {
     int base = this->animBase;
     int cur;
     if (base == 0) {
@@ -262,7 +262,7 @@ int KartPreview::AnimDropShell() {
 /*
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
-KartPreview::KartPreview(int id, float (*follow)[4]) {
+KPPlayerKart::KPPlayerKart(int id, float (*follow)[4]) {
     KartModelFiles *files;
     CharacterData *chara;
     int i;
@@ -319,7 +319,7 @@ KartPreview::KartPreview(int id, float (*follow)[4]) {
 
 /* The destructor deletes the kart, the tires,
  * the driver and the part models. */
-KartPreview::~KartPreview()
+KPPlayerKart::~KPPlayerKart()
 {
     int i;
 
@@ -348,7 +348,7 @@ KartPreview::~KartPreview()
 
 /* Plays the lean animation of the given set (5, 10 or 15 behind animBase),
  * blending into it while leanBlend is below 1. */
-void KartPreview::DriveLean(int set) {
+void KPPlayerKart::DriveLean(int set) {
     this->leanSet = set;
     if ((this->frame += 1.0f) > 60.0f) {
         this->frame = 0.0f;
@@ -366,7 +366,7 @@ void KartPreview::DriveLean(int set) {
     }
 }
 
-int KartPreview::Update(float target) {
+int KPPlayerKart::Update(float target) {
     float leanFrame;
     float end;
     float bob;
@@ -540,7 +540,7 @@ int KartPreview::Update(float target) {
     return 1;
 }
 
-void KartPreview::Draw() {
+void KPPlayerKart::Draw() {
     HSD_JObj *j;
 
     if (this->kart == 0 || this->body == 0) {

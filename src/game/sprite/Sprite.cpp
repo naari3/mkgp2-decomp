@@ -360,8 +360,8 @@ unsigned char Sprite::IsRunning() {
 
 static void SpriteAnim_Rotate(float *matrix, float angle) {
     float transform[6];
-    float c = Mtx44Cos(angle);
-    float sn = Mtx44Sin(angle);
+    float c = cosf(angle);
+    float sn = sinf(angle);
     transform[0] = c; transform[1] = sn; transform[2] = 0.0f;
     transform[3] = -sn; transform[4] = c; transform[5] = 0.0f;
     SpriteAnim_Concat(matrix, matrix, transform);
@@ -562,14 +562,14 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
 }
 
 static float SpriteAnim_RotateX(float x, float y, float angle) {
-    float c = Mtx44Cos(angle);
-    float sn = Mtx44Sin(angle);
+    float c = cosf(angle);
+    float sn = sinf(angle);
     return x * c - y * sn;
 }
 
 static float SpriteAnim_RotateY(float x, float y, float angle) {
-    float c = Mtx44Cos(angle);
-    float sn = Mtx44Sin(angle);
+    float c = cosf(angle);
+    float sn = sinf(angle);
     return x * sn + y * c;
 }
 

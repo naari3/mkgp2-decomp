@@ -210,8 +210,7 @@ inline CourseIcon::CourseIcon(int n) {
 }
 inline CourseBanner::CourseBanner() : state(STATE_HIDDEN), timer(0) {
     main.mode = RESCTRL_TEV_COLOR;
-    main.width = 640.0f;
-    main.height = 480.0f;
+    main.SetSize(640.0f, 480.0f);
     main.Show(320.0f, 240.0f, 1.0f);
     labels[0].resId = RES_VS_WAIT_BAR;
     labels[0].Show(320.0f, 240.0f, 1.0f);

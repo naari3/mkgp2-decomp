@@ -413,7 +413,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
     SpriteHandlePool_GC();
     if (g_frameHooks.end) g_frameHooks.end->Exec();
     if (g_backupBufferCopyEnabled==1) {
-        ScopedTimer timer(21);
+        ScopedTimer timer(METRIC_BACKUPBUFFER);
         if ((unsigned int)g_backupBufferTexture & 31) {
             DebugPrintf(sBackupBufferAlignError);
             return;
@@ -477,7 +477,7 @@ extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
  * function generated here explains that order; a dropped function leaves no
  * code and no exception table. Its name and body are not known. */
 extern "C" void BackupBuffer_Unused(void) {
-    ScopedTimer timer(21);
+    ScopedTimer timer(METRIC_BACKUPBUFFER);
 }
 
 /* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */

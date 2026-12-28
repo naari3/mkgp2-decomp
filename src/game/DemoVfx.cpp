@@ -6,6 +6,7 @@
  */
 
 #include "game/types/MtxTypes.h"
+#include "game/types/math_fns.h"
 
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clCamera.h"
@@ -23,7 +24,6 @@
 extern "C" {
 #include "game/clGame.h"
 /* An SDK or C library function that no game header declares. */
-double tan(double);
 #include "sysdolphin/baselib/jobj.h"
 #include "game/types/mtx_fns.h"
 #include "game/clNormal3D.h"
@@ -134,9 +134,9 @@ void DemoVfx::Draw() {
         return;
     }
     scene = GetCourseScene3D();
-    proj = scene->GetProjMatrix_Cached();
+    proj = scene->GetInvViewMatrix();
     scene->GetPerspective(&fov, &aspect);
-    tanHalf = tan(0.5f * (0.017453292f * fov));
+    tanHalf = tanf(0.5f * (0.017453292f * fov));
     tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
         GXChannel ch(this->roots[layer], HSD_JObjGetDObj(this->roots[layer]), 0x40000000, 1);

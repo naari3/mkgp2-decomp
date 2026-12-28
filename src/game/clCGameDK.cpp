@@ -5,7 +5,7 @@
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/nokonoko/NokoNoko.h"
@@ -110,12 +110,9 @@ struct IconSet {
         icons[5].resId = RES_CH_COUNTER_SLASH;
         icons[6].resId = count / 10 + RES_COIN_DIGIT_0;
         icons[7].resId = count % 10 + RES_COIN_DIGIT_0;
-        icons[5].scaleX = 0.8f;
-        icons[5].scaleY = 0.8f;
-        icons[6].scaleX = 0.6f;
-        icons[6].scaleY = 0.6f;
-        icons[7].scaleX = 0.6f;
-        icons[7].scaleY = 0.6f;
+        icons[5].SetScale(0.8f);
+        icons[6].SetScale(0.6f);
+        icons[7].SetScale(0.6f);
         for (int i = 0; i < 8; i++) {
             icons[i].Show(pos[i].x, pos[i].y, 1.0f);
         }
@@ -266,6 +263,7 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
 }
 
 #include "game/RaceGameSetup.h"
+#include "game/ChallengeSetup.h"
 
 /* clCGameDK::clCGameDK (0x80129938): constructor of the Noko Noko challenge
  * mode, the same minigame-ctor shape as clCGameDN::clCGameDN. The TU owns
@@ -274,7 +272,6 @@ static inline void NkCheckHit(clCGameDK *self, Vec *pos, float radius, Vec &hit,
  * tools/extab_user_renames.json. */
 clCGameDK::clCGameDK() {
     float x, z;
-    float camA, camB;
     const DKCourseData *course;
     float speed;
 
@@ -300,14 +297,8 @@ clCGameDK::clCGameDK() {
     goalCam = new ChallengeGoalCamera;
     water = new clWater;
     ProcessSystemTick(0);
-    scene->GetPerspective(&camA, &camB);
-    camA += 10.0f;
-    scene->SetPerspective(camA, camB);
-    hud = new HudManager(0);
-    hud->RegisterOverlay(HUD_TIMER, 0);
-    hud->RegisterOverlay(HUD_UNUSED_17, 0);
-    hud->RegisterOverlay(HUD_UNUSED_18, 0);
-    hud->RegisterOverlay(HUD_UNUSED_14, 0);
+    ChallengeGame_WidenView(&scene);
+    ChallengeGame_CreateHud(&hud);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -454,17 +445,13 @@ int clCGameDK::Update() {
             if (NokoNoko_FindNearest(&pos, &target)) {
                 PSVECSubtract(&target, &pos, &target);
                 PSVECNormalize(&target, &target);
-                pos.x = mtx[0][2];
-                pos.y = mtx[1][2];
-                pos.z = mtx[2][2];
+                Mtx_GetAxisZ(&pos, mtx);
                 PSVECNormalize(&pos, &pos);
                 float dot = PSVECDotProduct(&target, &pos);
                 if (dot > 0.5f) {
                     NkGetRender(this)->stageLength = 0.0f;
                 } else if (dot > -0.4f) {
-                    pos.x = mtx[0][0];
-                    pos.y = mtx[1][0];
-                    pos.z = mtx[2][0];
+                    Mtx_GetAxisX(&pos, mtx);
                     PSVECNormalize(&pos, &pos);
                     if (PSVECDotProduct(&target, &pos) > 0.0f) {
                         NkGetRender(this)->stageLength = 1.0f;

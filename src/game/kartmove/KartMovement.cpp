@@ -42,7 +42,6 @@ SuspParam g_suspParams[2] = {
 extern "C" {
 #include "game/types/SpeedTable.h"
 
-extern double __fabs(double);
 } /* extern "C" */
 
 #include "game/types/Vec3c.h"
@@ -90,7 +89,6 @@ extern "C" {
 /* SDK, C library and runtime prototypes: this unit cannot include the dolphin
  * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
  * include path), and no shared game header declares these. */
-extern double atan2(double y, double x);
 }
 
 
@@ -197,7 +195,6 @@ extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
 
 extern "C" {
 /* SDK and C library prototypes; see the note above */
-double asin(double);
 void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);
 }
 
@@ -283,7 +280,7 @@ KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChanne
     Identity(&rotation);
     float radians = (float)(0.017453292519943295 * yaw);
     float c = (float)cos(radians);
-    float sn = (float)sin(radians);
+    float sn = sinf(radians);
     rotation.m[0][0] = c; rotation.m[2][0] = sn;
     rotation.m[2][2] = c; rotation.m[0][2] = -sn;
     MatrixMultiply(&rotation, &rotation, &orientation);
@@ -351,8 +348,6 @@ static inline float Dot(const Vec &a, const Vec &b) {
     float z = a.z*b.z;
     return z + (x+y);
 }
-
-static inline float Abs(float v) { return __fabs(v); }
 
 static inline void Clear(Vec &v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 
@@ -544,9 +539,9 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         float angle = SteeringMagnitude(1.2f*this->steerTurn);
         float speed = Car_Vec3Length(&velocity);
         if (angle > 0.0f && speed > 0.0f) {
-            float delta = (float)(57.29577951308232*(float)asin(speed/(brake/LUTTrig_SinRad((float)(0.017453292519943295*angle)))));
+            float delta = (float)(57.29577951308232*asinf(speed/(brake/LUTTrig_SinRad((float)(0.017453292519943295*angle)))));
             if (this->airborne == 1 || this->liftVelocity.y > 0.0f) delta = 0.0f;
-            if (this->liftVelocity.y > 0.0f) delta += Abs(3.5f*yawTurn);
+            if (this->liftVelocity.y > 0.0f) delta += fabsf(3.5f*yawTurn);
             this->prevYaw = this->yaw;
             if (this->steerTurn > 0.0f) { this->yaw += delta; this->yawDelta = delta; }
             else { this->yaw -= delta; this->yawDelta = -delta; }
@@ -562,7 +557,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
     }
     if (wheelsOff != 0 && this->liftVelocity.y <= 0.0f) {
         this->fallVelocity.y += -1.16f;
-        float magnitude = Abs(this->fallVelocity.y);
+        float magnitude = fabsf(this->fallVelocity.y);
         if (magnitude > this->maxFallSpeed) this->fallVelocity.y *= this->maxFallSpeed / magnitude;
     }
     {
@@ -588,10 +583,10 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         Car_Vec3Normalize(&desired);
         float angle = Car_Vec3CrossInPlace(&velocity, &desired);
         angle = Saturate<float>(angle, -1.0f, 1.0f);
-        angle = (float)(57.29577951308232*(float)asin(angle));
+        angle = (float)(57.29577951308232*asinf(angle));
         angle = Saturate<float>(angle, -this->config->yawLimit, this->config->yawLimit);
         float yawCorrection = angle;
-        if (Abs(angle) > this->config->yawThreshold) {
+        if (fabsf(angle) > this->config->yawThreshold) {
             this->yawThresholdExceeded = 1;
             if (this->jumpBoost == 1 || this->unk2FD == 1) {
                 float basis = angle;
@@ -602,7 +597,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
             } else {
                 float offset = this->config->yawOffset;
                 float gain = this->config->yawGain;
-                float turnMagnitude = Abs(turn);
+                float turnMagnitude = fabsf(turn);
                 yawCorrection *= YawScale(gain, offset, turnMagnitude);
                 this->yaw -= yawCorrection;
             }
@@ -637,7 +632,7 @@ void KartMovement::PhysicsStep(float steering, float throttle, float brake, unsi
         this->wheelSpin += sign*(0.016666668f*(invX*Car_Vec3Length(&this->velocity)));
         float rotation = this->speedScale*(invY*(this->speedCurve.reverse == 0 ? this->speedCurve.driveSpeed : -this->speedCurve.driveSpeed));
         float minimum = invY*Car_Vec3Length(&this->velocity);
-        if (Abs(rotation) < Abs(minimum)) rotation = minimum;
+        if (fabsf(rotation) < fabsf(minimum)) rotation = minimum;
         if (active == 1) this->driveWheelSpin += 0.016666668f*rotation;
     }
     ApplyYaw();
@@ -880,9 +875,9 @@ void KartMovement::UpdateGroundContact() {
         this->fallVelocity.y += 1.0f;
         if (this->fallVelocity.y > 0.0f) this->fallVelocity.y = 0.0f;
     }
-    float len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
+    float len = sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
     if (len > 0.0f) {
-        len = MathInline_sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
+        len = sqrtf(this->groundNormal.z*this->groundNormal.z + (this->groundNormal.x*this->groundNormal.x + this->groundNormal.y*this->groundNormal.y));
         if (len <= 0.0f) {
             this->groundNormal.z = 0.0f; this->groundNormal.y = 0.0f; this->groundNormal.x = 0.0f;
         } else {
@@ -911,12 +906,12 @@ void KartMovement::UpdateSuspension() {
             float d = *tgt - v;
             if (d < 0.0f) {
                 v = d * p->rateDown + v;
-                if (v < *tgt || (float)__fabs(v - *tgt) < 0.1f) {
+                if (v < *tgt || fabsf(v - *tgt) < 0.1f) {
                     v = *tgt;
                 }
             } else {
                 v = d * p->rateUp + v;
-                if (v > *tgt || (float)__fabs(v - *tgt) < 0.1f) {
+                if (v > *tgt || fabsf(v - *tgt) < 0.1f) {
                     v = *tgt;
                 }
             }
@@ -965,7 +960,7 @@ static inline float LengthSquared(const Vec3c& v) {
 
 static inline void Normalize(Vec3c& v) {
     float len = LengthSquared(v);
-    len = MathInline_sqrtf(len);
+    len = sqrtf(len);
     if (len <= 0.0f) {
         v.z = 0.0f; v.y = 0.0f; v.x = 0.0f;
     } else {
@@ -1013,7 +1008,7 @@ void KartMovement::CollisionUpdate() {
     Normalize(forward);
     Vec3c up(this->orientation.v[4], this->orientation.v[5], this->orientation.v[6]);
     Normalize(up);
-    float len = MathInline_sqrtf(LengthSquared(up));
+    float len = sqrtf(LengthSquared(up));
     ScaleCollisionVector(up, 15.0f * (1.0f - len));
     unsigned char collided;
     Vec3c hitPoint, hitNormal, contact;
@@ -1042,8 +1037,8 @@ void KartMovement::CollisionUpdate() {
                 float kartProduct[16];
                 const float *rotationRow=rotation.m;
                 identity.Identity(); rotation.Identity();
-                c = (float)cos((float)angle);
-                s = (float)sin((float)angle);
+                c = cosf(angle);
+                s = sinf(angle);
                 rotation.m[0] = c; rotation.m[8] = s; rotation.m[10] = c; rotation.m[2] = -s;
                 rotation.MultiplyRows(identity,rotationRow);
                 identity = rotation;
@@ -1121,7 +1116,7 @@ void KartMovement::CollisionUpdate() {
 }
 
 static inline float ForceLength(const Vec &v) {
-    return MathInline_sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
+    return sqrtf(v.z * v.z + (v.x * v.x + v.y * v.y));
 }
 
 static inline void ForceNormalize(Vec &v) {
@@ -1182,10 +1177,6 @@ static inline void QuatMatrix(Matrix44 *m, Quatc *q) {
                 2.0f*(yz-wx), 2.0f*(xz-wy),
                 2.0f*(yz+wx), 1.0f - 2.0f*(xx+yy));
 }
-
-static inline float sinf(float x) { return (float)sin(x); }
-
-static inline float cosf(float x) { return (float)cos(x); }
 
 static inline void SetAxisAngle(Quatc *q, const float *axis, float angle) {
     float z = axis[2];
@@ -1277,7 +1268,7 @@ float KartMovement::GetWheelDrop(int i) {
 void KartMovement::UpdateYaw() {
     Vec3c dir(this->orientation.m[2][0], 0.0f, this->orientation.m[2][2]);
     Car_Vec3Normalize(&dir);
-    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+    this->yaw = 57.29577951308232 * atan2f(dir.x, dir.z);
 }
 
 /* ---- KartMovement::SetRotation ---- */
@@ -1339,8 +1330,8 @@ static inline void RotateYaw(Matrix44 *transform, float angle) {
     Identity(&rotation);
     float c, s;
     double radians = 0.017453292519943295 * angle;
-    c = (float)cos((float)radians);
-    s = (float)sin((float)radians);
+    c = cosf(radians);
+    s = sinf(radians);
     rotation.m[0][0] = c; rotation.m[2][0] = s;
     rotation.m[2][2] = c; rotation.m[0][2] = -s;
     Multiply(&rotation, transform);
@@ -1380,7 +1371,7 @@ static inline float LookupSpeed(KartMovement *k) {
     float s = 0.0f;
     for (i = 0; i < k->speedCurve.speedTable[k->speedCurve.speedClass].count; i++) {
         const SpeedTable *t = &k->speedCurve.speedTable[k->speedCurve.speedClass];
-        if ((float)__fabs(t->pts[i].key - t->maxProgress) < 1.0f) {
+        if (fabsf(t->pts[i].key - t->maxProgress) < 1.0f) {
             s = k->speedCurve.speedTable[k->speedCurve.speedClass].pts[i].speed;
             break;
         }

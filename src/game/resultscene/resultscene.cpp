@@ -525,23 +525,15 @@ clStaffrollTask::clStaffrollTask(int cup) {
     slides = new ResultFade(half);
     flakes = new ResultFlakes;
     backdrop.mode = RESCTRL_TEV_COLOR;
-    backdrop.width = 370.0f;
-    backdrop.height = 38.0f;
-    backdrop.flag = 1;
-    backdrop.x = 455.0f;
-    backdrop.y = 322.0f;
-    backdrop.z = 1.0f;
+    backdrop.SetSize(370.0f, 38.0f);
+    backdrop.Show(455.0f, 322.0f, 1.0f);
     backdrop.colors[1] = 0;
     backdrop.colors[2] = 0;
     backdrop.colors[0] = 0xff;
     backdrop.colors[3] = 0xff;
     fadeQuad.mode = RESCTRL_TEV_COLOR;
-    fadeQuad.width = 640.0f;
-    fadeQuad.height = 480.0f;
-    fadeQuad.flag = 1;
-    fadeQuad.x = 320.0f;
-    fadeQuad.y = 240.0f;
-    fadeQuad.z = 1.0f;
+    fadeQuad.SetSize(640.0f, 480.0f);
+    fadeQuad.Show(320.0f, 240.0f, 1.0f);
     fadeQuad.SetColor(0);
     int i;
     for (i = 0; i < 13; i++) {

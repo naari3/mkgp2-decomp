@@ -806,7 +806,7 @@ void Effect_InkSplat_Update(DrawEffect *effect) {
     }
     effect->vel.y += -0.05f;
     effect->vel.x *= 0.99f;
-    effect->rot.z = atan2(effect->vel.x, effect->vel.y);
+    effect->rot.z = atan2f(effect->vel.x, effect->vel.y);
     if (effect->work.flags[0]) {
         effect->rot.z = BuildOrientationFromYaw(1.570796f + effect->rot.z);
     } else {

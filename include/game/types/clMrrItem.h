@@ -27,7 +27,7 @@ struct clMrrItem {
      * which group went up (1 thrown, 2 dropped, 3 hammer or self-use, 4 gone). */
     int state, item, lastThrown, lastDropped, lastHammer, lastSelfUse, category;
     float x,y,scale;
-    std::auto_ptr<clFloatCounter> fade;
+    std::auto_ptr<clFloatCounter> zoom;
     std::auto_ptr<clIntCounter> alpha;
     std::auto_ptr<clFloatCounter> size;
     std::auto_ptr<clIntCounter> color, flash;

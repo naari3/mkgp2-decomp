@@ -7,7 +7,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/JyugemuFlag.h"
 #include "game/RankLog.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"

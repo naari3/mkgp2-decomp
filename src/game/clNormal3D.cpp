@@ -973,7 +973,7 @@ extern "C++" clNormal3D::~clNormal3D() {
 
 extern "C" {
 /* The flag is an unsigned char all the way down: callers pass their byte
- * unconverted (KartPreview, clCSOrgKartModel, clNormal3DNodeManager::AcquireSlot)
+ * unconverted (KPPlayerKart, clCSOrgKartModel, clNormal3DNodeManager::AcquireSlot)
  * and Load tests its low byte. */
 
 clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {

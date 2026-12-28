@@ -8,6 +8,7 @@
 #include "game/MtxTranslationInline.h"
 #include "game/Scene3D.h"
 #include "game/MapEffectFAPrivate.h"
+#include "game/types/math_fns.h"
 
 /* The model and joint the effects share, and how many effects use them. */
 extern "C" {
@@ -146,7 +147,7 @@ MapEffectFA::~MapEffectFA() {
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
 #include "game/clGame.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 
 /* Kamek fades in over 30 frames once active, casts (phase 161 to 240,
  * setting released at 210) and fades out over 50 frames, always turned
@@ -213,7 +214,7 @@ void MapEffectFA::Update() {
         Vec camera;
         scene->GetEyePosition(&camera);
         PSVECSubtract(&camera, &this->position, &delta);
-        this->yaw = atan2(delta.x, delta.z);
+        this->yaw = atan2f(delta.x, delta.z);
     }
     if (this->state == STATE_CAST && this->phase > 30.0f && !this->soundPlayed) {
         if (delta.x * delta.x + delta.z * delta.z <= 1280000.0f) {

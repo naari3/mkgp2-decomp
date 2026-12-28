@@ -1,7 +1,7 @@
 /* HomingMarker (0x8017218C..0x80173FA4): the lock-on marker a homing item
  * shows over its target. EffectHandle and HomingReticle draw its layers,
  * HomingMarker follows and locks the target. */
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/types/clCamera.h"
 #include "game/miyazakishare/DListUtil.h"

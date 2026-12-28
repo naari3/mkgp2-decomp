@@ -14,6 +14,7 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
+#include "game/ColorPack.h"
 
 #include "game/types/size_t.h"
 
@@ -720,7 +721,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             unsigned char b = (int)(255.0f * col->b);
             float ka = 255.0f * col->a;
             unsigned char a = (int)(ka * alpha);
-            tm.color = ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
+            tm.color = Color_PackRGBA(r, g, b, a);
         } else {
             float ka = 255.0f * col->a;
             tm.color = 0xFFFFFF00 | (unsigned char)(ka * alpha);

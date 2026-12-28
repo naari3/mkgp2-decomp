@@ -128,7 +128,7 @@ static inline void initializeMatrix(clRBShootingStar *o, clCamera *scene, int in
     joint = o->matrices[index].joint;
     HSD_JObjSetupMatrix(joint);
     PSMTXScale(o->matrices[index].matrix, 1.0f + variation(o), 1.0f, 1.0f);
-    PSMTXConcat(o->matrices[index].matrix, scene->GetProjMatrix_Cached(), o->matrices[index].matrix);
+    PSMTXConcat(o->matrices[index].matrix, scene->GetInvViewMatrix(), o->matrices[index].matrix);
     o->matrices[index].matrix[0][3] = joint->mtx[0][3];
     o->matrices[index].matrix[1][3] = joint->mtx[1][3];
     o->matrices[index].matrix[2][3] = joint->mtx[2][3];
@@ -203,7 +203,7 @@ void clRBShootingStar::Draw() {
     if (count == 0) {
         return;
     }
-    view = GetCourseScene3D()->GetProjMatrix_Cached();
+    view = GetCourseScene3D()->GetInvViewMatrix();
     for (i = 0; i < count; i++) {
         p = &matrices[i];
         if (!(p->age < 0.0f)) {

@@ -592,7 +592,7 @@ inline void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410 */
         if (this->squashPhase > 1.0f) {
             this->squashPhase -= 1.0f;
         }
-        s = sin(3.1415927f * this->squashPhase);
+        s = sinf(3.1415927f * this->squashPhase);
         c = 1.0f - s;
         this->owner->camera.get()->SetHeightOffset(4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;

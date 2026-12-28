@@ -12,7 +12,7 @@
 #include "game/clItemBoxManager.h"
 #include "game/LapBanner.h"
 
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 
 #include "game/clsound/ClSound.h"
 

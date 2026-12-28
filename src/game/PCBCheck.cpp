@@ -299,7 +299,7 @@ int PCBComm_Process(unsigned char receive, unsigned char send)
         update = 1;
         g_pcbLastUpdateTick = tick;
     }
-    ScopedTimer timer(38);
+    ScopedTimer timer(METRIC_NETWORK);
     if (update) {
         PCBComm_Accept();
         PCBCheck_ProcessLinks();

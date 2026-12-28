@@ -38,7 +38,7 @@ void __assert(const char *, int, const char *);
 /* DrawEffectPool.h is not included: its inline functions renumber this
  * unit's compiler labels. */
 struct DrawEffect *DrawEffect_SpawnWithMatrix(unsigned char type, float (*mtx)[4]);
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/clGame.h"
 }
 

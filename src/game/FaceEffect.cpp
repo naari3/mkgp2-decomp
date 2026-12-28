@@ -6,7 +6,7 @@
  */
 #include "game/types/RaceContextSlot.h"
 #include "game/FaceEffect.h"
-#include "game/mapeffect/WeatherSystem.h"
+#include "game/RaceSound.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
@@ -660,7 +660,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             Vec v = {0.0f, 0.0f, -3.0f};
             v.x = penX;
             v.y = penY;
-            PSMTXMultVec(GetCourseScene3D()->GetProjMatrix_Cached(), &v, &v);
+            PSMTXMultVec(GetCourseScene3D()->GetInvViewMatrix(), &v, &v);
             s[0][3] = v.x;
             s[1][3] = v.y;
             s[2][3] = v.z;

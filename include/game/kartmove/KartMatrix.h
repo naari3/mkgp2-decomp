@@ -6,6 +6,7 @@
 #include "game/types/Matrix44.h"
 #include "game/types/Mtx44S.h"
 #include "game/MathInline.h"
+#include "game/types/math_fns.h"
 
 /* The class of game/types/Quatc.h, written out here: under -sym on the
  * destructor's copy goes into the .text of the header that defines it, and
@@ -72,8 +73,8 @@ inline void Car_Mtx44PreRotateY(Matrix44 *a, float angle) {
         rot.v[i] = 0.0f;
     }
     rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = (float)cos(angle);
-    s = (float)sin(angle);
+    c = cosf(angle);
+    s = sinf(angle);
     rot.v[0] = c;
     rot.v[8] = s;
     rot.v[10] = c;

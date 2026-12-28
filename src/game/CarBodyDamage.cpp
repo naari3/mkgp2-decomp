@@ -147,11 +147,11 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (r > 0) {
         angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
     }
-    float amp = 45.0f * Mtx44Sin(3.1415927f * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
+    float amp = 45.0f * sinf(3.1415927f * Saturate<float>((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;
-    start.v[12] = amp * Mtx44Cos(angle) + base.x;
+    start.v[12] = amp * cosf(angle) + base.x;
     start.v[13] += axis.y;
-    start.v[14] = amp * Mtx44Sin(angle) + base.z;
+    start.v[14] = amp * sinf(angle) + base.z;
     clPlaneHitManager *mesh;
     mesh = teSingleton<clPlaneHitManager>::GetInstance();
     if (mesh != 0) {
@@ -360,15 +360,11 @@ static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x8005453C: reset the impact effect state. */
 void nsCarBodyDamage::clDamage::Init() {
 
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    vel.Set(0.0f, 0.0f, 0.0f);
     ImpactMtx_Identity(&start, 0.0f, 1.0f);
     ImpactMtx_Identity(&mtx, 0.0f, 1.0f);
     ImpactMtx_Identity(&rot, 0.0f, 1.0f);
-    axis.x = 0.0f;
-    axis.y = 0.0f;
-    axis.z = 0.0f;
+    axis.Set(0.0f, 0.0f, 0.0f);
     timer = 0;
     angle = 0.0f;
     count = 0;
@@ -395,7 +391,7 @@ static inline void CrossVector(Vec *out, const Vec *a, const Vec *b) {
 }
 
 static inline void Normalize(Vec3c *v) {
-    float length = MathInline_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
+    float length = sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -426,7 +422,7 @@ static inline void Scale(Vec3c *a, float scale) {
 static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
     float squared = LengthSquared(src->x, src->y, src->z);
     *v = *src;
-    float length = MathInline_sqrtf(squared);
+    float length = sqrtf(squared);
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -454,7 +450,7 @@ static inline void ArmAxisAngle(Quatc *q, const Vec3c *axis) {
     ay = axis->y;
     ax = axis->x;
     float half = 0.1256637f;
-    float sine = (float)sin(half);
+    float sine = sinf(half);
     q->x = ax * sine;
     q->y = ay * sine;
     q->z = az * sine;
@@ -536,9 +532,7 @@ int CarDamageActions::TryArmImpact(Vec3c *velocity, Matrix44 *pose, int timer) {
 }
 
 void nsCarBodyDamage::clSlipDamage::Init() {
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    vel.Set(0.0f, 0.0f, 0.0f);
     value = 0.0f;
     step = 0.0f;
     timer = 0;
@@ -580,12 +574,8 @@ static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x80053C70: reset the quake effect and flag the owner's car. */
 void nsCarBodyDamage::clTornadoDamage::Init() {
 
-    base.x = 0.0f;
-    base.y = 0.0f;
-    base.z = 0.0f;
-    axis.x = 0.0f;
-    axis.y = 0.0f;
-    axis.z = 0.0f;
+    base.Set(0.0f, 0.0f, 0.0f);
+    axis.Set(0.0f, 0.0f, 0.0f);
     QuakeMtx_Identity(&start, 0.0f, 1.0f);
     QuakeMtx_Identity(&mtx, 0.0f, 1.0f);
     timer = 0;
@@ -609,9 +599,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     st = this->tornado.p;
     st->Init();
     st->count = 0;
-    st->axis.x = 0.0f;
-    st->axis.y = 10.0f;
-    st->axis.z = 0.0f;
+    st->axis.Set(0.0f, 10.0f, 0.0f);
     for (i = 0; i < 16; i++) {
         st->start.v[i] = pose->v[i];
     }
@@ -623,9 +611,7 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     z = st->start.v[14];
     y = st->start.v[13];
     x = st->start.v[12];
-    st->base.x = x;
-    st->base.y = y;
-    st->base.z = z;
+    st->base.Set(x, y, z);
     st->owner->kart->physicsOn = 0;
     return 1;
 }
@@ -648,15 +634,11 @@ static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x8005399C: reset the jump effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
 
-    vel.x = 0.0f;
-    vel.y = 0.0f;
-    vel.z = 0.0f;
+    vel.Set(0.0f, 0.0f, 0.0f);
     JumpMtx_Identity(&start, 0.0f, 1.0f);
     JumpMtx_Identity(&mtx, 0.0f, 1.0f);
     JumpMtx_Identity(&rot, 0.0f, 1.0f);
-    spin.x = 0.0f;
-    spin.y = 0.0f;
-    spin.z = 0.0f;
+    spin.Set(0.0f, 0.0f, 0.0f);
     timer = 0x22;
     owner->kart->SetMaxFallSpeed(35.0f);
 }
@@ -665,7 +647,7 @@ static inline void NormalizeCopy(Vec3c *v, const Vec3c *src) {
     float z = src->z;
     float y = src->y;
     *v = *src;
-    float length = MathInline_sqrtf(LengthSquared(src->x, y, z));
+    float length = sqrtf(LengthSquared(src->x, y, z));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -681,10 +663,8 @@ static inline void NormalizeCopy(Vec3c *v, const Vec3c *src) {
 static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     float z = row[2];
     float y = row[1];
-    v->x = row[0];
-    v->y = y;
-    v->z = z;
-    float length = MathInline_sqrtf(LengthSquared(row[0], y, z));
+    v->Set(row[0], y, z);
+    float length = sqrtf(LengthSquared(row[0], y, z));
     if (length <= 0.0f) {
         v->z = 0.0f;
         v->y = 0.0f;
@@ -705,12 +685,12 @@ static inline void Subtract(Vec3c *a, const Vec3c *b) {
 
 static inline float HalfCos() {
     float half = 0.08975979f;
-    return (float)cos(half);
+    return cosf(half);
 }
 
 static inline void AxisAngle(Quatc *q, float x, float y, float z) {
     float half = 0.08975979f;
-    float sine = (float)sin(half);
+    float sine = sinf(half);
     q->x = x * sine;
     q->y = y * sine;
     q->z = z * sine;
@@ -800,9 +780,7 @@ static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one) {
 /* 0x80053168: reset the keyframe buffers and arm the owner's car. */
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    pos.Set(0.0f, 0.0f, 0.0f);
     KeyframeMtx_Identity(&start, 0.0f, 1.0f);
     KeyframeMtx_Identity(&mtx, 0.0f, 1.0f);
     timer = 0;
@@ -833,9 +811,7 @@ int CarDamageActions::BossGrab(const Matrix44 *pose, const ItemObject *item, int
     z = spin->start.v[14];
     y = spin->start.v[13];
     x = spin->start.v[12];
-    spin->pos.x = x;
-    spin->pos.y = y;
-    spin->pos.z = z;
+    spin->pos.Set(x, y, z);
     spin->owner->kart->physicsOn = 0;
     spin->item = item;
     (spin->owner->kart->GetDriver()->itemBus)->OrMask(ITEMFX_SPIN);

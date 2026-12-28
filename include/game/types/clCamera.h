@@ -21,8 +21,8 @@ struct clCamera {
     void DebugFlush();
     clCamera(const char *name);
     /* Scene3D.cpp. The names are guesses. */
-    float (*GetViewMatrix_Cached())[4];
-    float (*GetProjMatrix_Cached())[4];
+    float (*GetViewMatrix_Cached())[4]; /* the HSD camera's viewing matrix, 0 without an archive */
+    float (*GetInvViewMatrix())[4];     /* its inverse (camera to world), 0 without an archive */
     int GetEyePosition(struct Vec *output);
     int GetInterest(struct Vec *output);
     int LinePath_Step(float *matrix, float height, float y, float z);

@@ -121,7 +121,7 @@ struct LastSecondsDigit {
 
 clTimDisp::clTimDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), slide(new clFloatCounter), digitScale(new clFloatCounter),
-      iconScale(new clFloatCounter), value(0.0f), mark(0) {
+      iconScale(new clFloatCounter), timeLeft(0.0f), mark(0) {
     int i;
     PreloadResource(RES_TIME_ICON);
     PreloadResource(RES_TIME_ICON_LAST);
@@ -151,14 +151,14 @@ clTimDisp::~clTimDisp() {
 
 extern "C" clTimDisp *clTimDisp_Create(int layer) { return new clTimDisp(layer); }
 
-void clTimDisp::SetValue(float v) {
+void clTimDisp::SetTimeLeft(float v) {
     if (v > 999.0f) {
         v = 999.0f;
     }
     if (v < 0.0f) {
         v = 0.0f;
     }
-    value = v;
+    timeLeft = v;
 }
 
 void clTimDisp::Update() {
@@ -228,7 +228,7 @@ void clTimDisp::Update() {
     }
     {
         float off, x;
-        float v = value;
+        float v = timeLeft;
         float ds, is;
         if (v > 6.0f) {
             lastSeconds = 0;

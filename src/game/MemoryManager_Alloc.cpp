@@ -37,7 +37,7 @@ int snprintf(char *, unsigned long, const char *, ...); /* MSL_C/printf.h needs 
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);
 
 void *operator new(size_t size) {
-    ScopedTimer timer(0x13);
+    ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
     void *ptr;
 
@@ -66,7 +66,7 @@ void *operator new(size_t size) {
 }
 
 void *operator new[](size_t size) {
-    ScopedTimer timer(0x13);
+    ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
     void *ptr;
 
@@ -95,7 +95,7 @@ void *operator new[](size_t size) {
 }
 
 void operator delete(void *ptr) throw() {
-    ScopedTimer timer(0x13);
+    ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
 
     if (g_memoryManagerReady == 0) {
@@ -114,7 +114,7 @@ void operator delete(void *ptr) throw() {
 }
 
 void operator delete[](void *ptr) throw() {
-    ScopedTimer timer(0x13);
+    ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
 
     if (g_memoryManagerReady == 0) {
@@ -133,7 +133,7 @@ void operator delete[](void *ptr) throw() {
 }
 
 void *operator new(size_t size, const char *tag, int) {
-    ScopedTimer timer(0x13);
+    ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
     void *ptr;
 
@@ -167,7 +167,7 @@ void *operator new(size_t size, const char *tag, int) {
  * operator new (the destructor copy that follows it brings operator
  * delete's message). Its name and exact body are not known. */
 void *MemoryManager_AllocMessage(unsigned long size, char *tag) {
-    ScopedTimer timer(0x13);
+    ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
     void *ptr;
 

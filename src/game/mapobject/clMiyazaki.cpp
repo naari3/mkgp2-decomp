@@ -25,7 +25,7 @@
 #include "game/types/clSceneInterface.h"
 /* The menu input singleton is constructed and deleted here with the
  * header's inline destructors, so the unit carries weak copies of them and
- * of the tables; the linker keeps CardCreate_Page.cpp's, and only the type
+ * of the tables; the linker keeps clTestMode.cpp's, and only the type
  * names stay behind at the end of this unit's .rodata
  * ("teSingleton<clMenuInput>", "clMenuInput"). */
 #include "game/types/clMenuInput.h"

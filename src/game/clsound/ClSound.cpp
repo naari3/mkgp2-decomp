@@ -999,7 +999,7 @@ void ClSound_SetReverb(unsigned char on) {
 }
 
 /* 0x80192F04..0x801933D0: listener-relative volume/pan, the per-voice attribute
- * refresh, the weather variant picker and the fog/listener basis update. The
+ * refresh, the reverb, the volume level and the course-camera listener update. The
  * unit owns the listener vectors (.data 0x80495F20..0x80495F48). */
 
 /* The volume, pan and surround of sound id heard from position: the volume

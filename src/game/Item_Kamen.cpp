@@ -218,14 +218,14 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub) {
         Item_React(self, ITEM_REACT_WALL);
         return;
     }
-    self->position.y = self->position.y - 1.5f * (float)sin(sub->u18.angle);
+    self->position.y = self->position.y - 1.5f * sinf(sub->u18.angle);
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         Item_HitOff(self);
         Item_Finish(self);
         return;
     }
     sub->u18.angle = BuildOrientationFromYaw(0.26179934f + sub->u18.angle);
-    self->position.y = 1.5f * (float)sin(sub->u18.angle) + self->position.y;
+    self->position.y = 1.5f * sinf(sub->u18.angle) + self->position.y;
     if (sub->timers[0] != 0) {
         return;
     }
@@ -263,8 +263,8 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub) {
         self->step++;
     case ITEM_STEP_RUN:
         sub->u14.t += 0.1f;
-        l1 = MathInline_sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
-        l2 = MathInline_sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
+        l1 = sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
+        l2 = sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
         s = l2 * sub->u14.t + l1 * (1.0f - sub->u14.t);
         sub->anchor.x = s * (sub->anchor.x / l1);
         sub->anchor.z = s * (sub->anchor.z / l1);

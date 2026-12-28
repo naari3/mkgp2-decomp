@@ -68,7 +68,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 #include "game/types/mtx_fns.h"
-double asin(double x);
+#include "game/types/math_fns.h"
 #include "sysdolphin/baselib/jobj.h"
 void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);
@@ -153,6 +153,22 @@ static inline void DemoScene_SeekCamera(clACamera *s, float t)
     if (!(s->frame < 0.0f) && !(t < 0.0f)) {
         s->restart = 1;
         s->frame = t;
+    }
+}
+
+/* The fade of a demo scene: from black over its first 30 frames, back to
+ * black over the 30 before frame `end`. */
+static inline void DemoScene_DrawFade(clACamera **scene, float t, float end)
+{
+    unsigned char alpha = 0;
+    if (t < 30.0f) {
+        alpha = 255.0f - 255.0f * DemoClamp(t / 30.0f, 0.0f, 1.0f);
+    }
+    if (t > end - 30.0f) {
+        alpha = 255.0f - 255.0f * DemoClamp((end - t) / 30.0f, 0.0f, 1.0f);
+    }
+    if (alpha) {
+        DebugDraw_ScreenFill(*scene, 0, 0, 0, alpha, 0, 1.0f);
     }
 }
 

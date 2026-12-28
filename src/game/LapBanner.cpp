@@ -129,7 +129,7 @@ int FinalLapBanner::UpdateAndDriveAnim() {
         PSVECSubtract(&at, &eye, &dir);
         dir.y = 0.0f;
         PSVECNormalize(&dir, &dir);
-        set_rotation_y(this->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
+        set_rotation_y(this->obj, 3.1415927f + atan2f(dir.x, dir.z));
     }
 
     this->obj->Exec();

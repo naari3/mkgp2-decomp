@@ -187,7 +187,7 @@ static inline void ScreenToWorld(Vec *out, Vec screen) {
     v.x = 0.0021f * (screen.x - 320.0f);
     v.y = (-0.0021f) * (screen.y - 240.0f);
     v.z = screen.z - 1.0f;
-    PSMTXMultVec(g_courseScene3D->GetProjMatrix_Cached(), &v, &v);
+    PSMTXMultVec(g_courseScene3D->GetInvViewMatrix(), &v, &v);
     Vec3_Copy(out, &v);
 }
 static inline void Carrot_Billboard(float m[4][4]) {
@@ -442,8 +442,8 @@ void ParticleBurst_Update(DrawEffect *self) {
                 speed = Rand_RangeFloat(8.0f, 15.0f);
             }
             angle = 0.017453289f * (180.0f + Rand_RangeFloat(-90.0f, 90.0f));
-            self->work.particles[i].vx = speed * Mtx44Sin(angle);
-            self->work.particles[i].vy = speed * Mtx44Cos(angle);
+            self->work.particles[i].vx = speed * sinf(angle);
+            self->work.particles[i].vy = speed * cosf(angle);
             self->work.particles[i].rot = BuildOrientationFromYaw(0.017453289f * Rand_RangeFloatMax(360.0f));
             self->work.particles[i].vrot = Rand_RangeFloat(0.087266445f, 0.17453289f);
             if (0.0f < self->work.particles[i].vx) {
@@ -612,7 +612,7 @@ void MagnetRing_FollowItem(DrawEffect *self, float itemMtx[3][4], float alpha) {
             self->ring.phaseSin -= 30.0f;
         }
         self->ring.phaseSin = self->ring.phaseSin / 30.0f;
-        self->ring.phaseSin = (float)sin(6.283184f * self->ring.phaseSin);
+        self->ring.phaseSin = sinf(6.283184f * self->ring.phaseSin);
 
         {
             float stag[3] = { 0.0f, 15.0f, 30.0f };
@@ -954,8 +954,8 @@ void OjamaScreen_Update(ItemObject *self) {
         if (c->gone[i]) {
             continue;
         }
-        c->pos[i].x += 10.0f * (float)sin(c->yaw[i]);
-        c->pos[i].y += 10.0f * (float)cos(c->yaw[i]);
+        c->pos[i].x += 10.0f * sinf(c->yaw[i]);
+        c->pos[i].y += 10.0f * cosf(c->yaw[i]);
         if (c->timer != 0) {
             int hit = 0;
             if (c->pos[i].x < 50.0f || 590.0f < c->pos[i].x) {
@@ -1709,12 +1709,8 @@ extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
 
             movie.Clear();
             movie.resId = g_fireMovieFrames[0];
-            movie.flag = 1;
-            movie.x = 320.0f;
-            movie.y = 240.0f;
-            movie.z = 1.0f;
-            movie.scaleX = 2.0f;
-            movie.scaleY = 2.0f;
+            movie.Show(320.0f, 240.0f, 1.0f);
+            movie.SetScale(2.0f);
             movie.blendMode = 1;
             movie.blendSrc = 4;
             movie.blendDst = 1;
@@ -1725,12 +1721,8 @@ extern "C" void DrawEffect_FireMovie_Tick(DrawEffect *self)
             ResCtrl overlay;
             overlay.Clear();
             overlay.mode = RESCTRL_TEV_COLOR;
-            overlay.flag = 1;
-            overlay.x = 320.0f;
-            overlay.y = 240.0f;
-            overlay.z = 1.0f;
-            overlay.width = 640.0f;
-            overlay.height = 480.0f;
+            overlay.Show(320.0f, 240.0f, 1.0f);
+            overlay.SetSize(640.0f, 480.0f);
             overlay.SetColor(0);
             self->work.handle[1] = overlay.CreateHandle(0);
             SpriteHandle_SetActiveFlag(self->work.handle[1], 0);
@@ -1790,16 +1782,9 @@ extern "C" void DrawEffect_FadeToBlackA_Tick(DrawEffect *p) {
      ResCtrl r;
      r.Clear();
      r.mode = RESCTRL_TEV_COLOR;
-     r.flag = 1;
-     r.x = 320.0f;
-     r.y = 240.0f;
-     r.z = 1.0f;
-     r.width = 640.0f;
-     r.height = 480.0f;
-     r.colors[0] = 0;
-     r.colors[1] = 0;
-     r.colors[2] = 0;
-     r.colors[3] = 0;
+     r.Show(320.0f, 240.0f, 1.0f);
+     r.SetSize(640.0f, 480.0f);
+     r.SetColor(0);
      p->work.handle[0] = r.CreateHandle(0);
      p->work.fade.level = 0.0f;
      p->work.timers[0] = 22;
@@ -1831,16 +1816,9 @@ extern "C" void DrawEffect_FadeToBlackB_Tick(DrawEffect *p) {
      ResCtrl r;
      r.Clear();
      r.mode = RESCTRL_TEV_COLOR;
-     r.flag = 1;
-     r.x = 320.0f;
-     r.y = 240.0f;
-     r.z = 1.0f;
-     r.width = 640.0f;
-     r.height = 480.0f;
-     r.colors[0] = 0;
-     r.colors[1] = 0;
-     r.colors[2] = 0;
-     r.colors[3] = 0;
+     r.Show(320.0f, 240.0f, 1.0f);
+     r.SetSize(640.0f, 480.0f);
+     r.SetColor(0);
      p->work.handle[0] = r.CreateHandle(0);
      p->work.fade.level = 0.0f;
      p->work.timers[0] = 22;

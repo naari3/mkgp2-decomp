@@ -10,6 +10,7 @@
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartChoiceOwnerPrivate.h"
+#include "game/CounterPop.h"
 
 extern "C" const float g_faceRankHudPos[2][2] = {
     {64.399994f, 372.8f},
@@ -121,12 +122,12 @@ void clFaceRank::Draw() {
 }
 
 clFRnkDisp::clFRnkDisp(int layer_)
-    : layer(layer_), phase(PHASE_WAIT), hudRow(1), faceRank(0), faceEffect(0), fade(new clFloatCounter),
+    : layer(layer_), phase(PHASE_WAIT), hudRow(1), faceRank(0), faceEffect(0), slide(new clFloatCounter),
       scale(new clFloatCounter), render(0), state(STATE_IDLE), selected(0), x(0.0f), y(0.0f), vx(0.0f), vy(0.0f) {
     PreloadResource(RES_CP_SWIRL);
     PreloadResource(RES_CP_SPLASH);
     PreloadResource(RES_CP_DROP);
-    fade->Set(440.0f, 0.0f, 7);
+    slide->Set(440.0f, 0.0f, 7);
     scale->Set(1.0f, 1.0f, 1);
     if (CardRwAvailable_Get() && !CardRwOff_Get() && Sci2Card_IsCardInReader()) {
         hudRow = 0;
@@ -167,10 +168,10 @@ void clFRnkDisp::Update() {
         }
         break;
     case PHASE_SLIDE_IN:
-        fade->Step();
-        if (fade->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             phase = PHASE_READY;
-            fade->Set(0.0f, 0.0f, 1);
+            slide->Set(0.0f, 0.0f, 1);
         }
         break;
     case PHASE_READY:
@@ -205,16 +206,16 @@ void clFRnkDisp::Update() {
         if (hideTimer <= 0) {
             hideTimer = 0;
             phase = PHASE_SLIDE_OUT;
-            fade->Set(0.0f, 440.0f, 7);
+            slide->Set(0.0f, 440.0f, 7);
         }
     }
-    float value = fade->Value();
+    float value = slide->Value();
     float x, y;
     y = g_faceRankHudPos[hudRow][1];
     x = g_faceRankHudPos[hudRow][0] - value;
     UpdateReaction();
     if (state != STATE_IDLE) {
-        value = fade->Value();
+        value = slide->Value();
         y = this->y;
         x = this->x - value;
     }
@@ -233,14 +234,7 @@ void clFRnkDisp::Update() {
         this->faceEffect->Update(1);
     }
     scale->Step();
-    if (scale->Done()) {
-        value = scale->Value();
-        if (1.2f == value) {
-            scale->Set(1.2f, 1.0f, 4);
-        } else if (1.0f == value) {
-            scale->Set(1.0f, 1.0f, 1);
-        }
-    }
+    ScaleCounter_ContinuePop(scale);
 }
 
 void clFRnkDisp::Draw() {
