@@ -195,7 +195,7 @@ DemoRace::DemoRace(int demo, int record) {
     g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
     SetResourceLoadingFlag(0);
-    SceneDrawList_Init();
+    SceneLights_Init();
     ProcessSystemTick(0);
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
@@ -533,7 +533,7 @@ DemoRace::~DemoRace() {
     g_raceCamera = 0;
     ProcessSystemTick(0);
     AutoDrivePath_Free();
-    SceneDrawList_Reset();
+    SceneLights_Reset();
     teSingleton<clScreenEffect>::DeleteInstance();
     teSingleton<clLineManager>::DeleteInstance();
     ProcessSystemTick(0);

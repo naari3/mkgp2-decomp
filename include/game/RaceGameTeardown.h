@@ -21,7 +21,7 @@ static inline void RaceGame_ReleaseManagers(void)
     ClRomTable_PurgeAll();
     GetRaceContextPtr()->ClearSlots();
     teSingleton<clItemBoxManager>::DeleteInstance();
-    SceneDrawList_Reset();
+    SceneLights_Reset();
     teSingleton<clScreenEffect>::DeleteInstance();
 }
 

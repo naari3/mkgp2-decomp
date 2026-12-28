@@ -98,7 +98,7 @@ clCGameDemoKP::clCGameDemoKP() {
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    drawHandle = SceneDrawList_RegisterArchive(normal->archive, 4);
+    drawHandle = SceneLights_RegisterArchive(normal->archive, 4);
     vfx = new DemoVfx;
     SetResourceLoadingFlag(1);
 }
@@ -106,7 +106,7 @@ clCGameDemoKP::clCGameDemoKP() {
 clCGameDemoKP::~clCGameDemoKP() {
     Frame_SetHook(0, 0);
     if (drawHandle >= 0) {
-        TransparentDraw_RemoveByOwner(drawHandle);
+        SceneLights_RemoveByOwner(drawHandle);
     }
     SetPlayerCarObject(0);
     SetCourseScene3D(0);

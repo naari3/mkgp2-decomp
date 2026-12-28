@@ -194,7 +194,7 @@ void VSMode_Init(void* self_)
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
-    SceneDrawList_Init();
+    SceneLights_Init();
     TransitionEffect_GetOrCreate();
     ProcessSystemTick("clScreenEffect::create()");
     self->environment = new CourseEnvironment;
@@ -521,7 +521,7 @@ clGameBattle::~clGameBattle() {
         g_raceCamera = 0;
         teSingleton<clScreenEffect>::DeleteInstance();
         AutoDrivePath_Free();
-        SceneDrawList_Reset();
+        SceneLights_Reset();
         ProcessSystemTick("effect autorun light free!");
         teSingleton<clLineManager>::DeleteInstance();
         SetResourceLoadingFlag(0);

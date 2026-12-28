@@ -244,7 +244,7 @@ clGameSingle::clGameSingle() {
     VoiceSystem_Init();
     ProcessSystemTick("OK clLiveInit()");
     SetResourceLoadingFlag(0);
-    SceneDrawList_Init();
+    SceneLights_Init();
     heap = HeapStats_DumpForTag("clLightManager::init()", 0);
     TransitionEffect_GetOrCreate();
     ClRomTable_ClearPaths();
@@ -519,7 +519,7 @@ clGameSingle::~clGameSingle() {
     CoinSystem_Shutdown();
     g_raceCamera = 0;
     AutoDrivePath_Free();
-    SceneDrawList_Reset();
+    SceneLights_Reset();
     teSingleton<clScreenEffect>::DeleteInstance();
     teSingleton<clLineManager>::DeleteInstance();
     ProcessSystemTick("effect autorun light free!");
