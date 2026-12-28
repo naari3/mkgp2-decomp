@@ -29,7 +29,7 @@
 #include "game/HsdRefInline.h"
 #include "sysdolphin/baselib/lobj.h"
 
-static inline Mtx *Scene3D_GetView(struct clCamera *self) {
+static Mtx *Scene3D_GetView(struct clCamera *self) {
     return !self->archive ? 0 : (Mtx *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 

@@ -48,7 +48,7 @@ void SceneFog_Release(void) {
     g_sceneFog = 0;
 }
 
-static inline void Fog_SetType(HsdFog *o, int type) {
+static void Fog_SetType(HsdFog *o, int type) {
     if (o) {
         o->type = type;
     }
@@ -60,7 +60,7 @@ void SceneFog_SetType(int type) {
     }
 }
 
-static inline void Fog_SetStart(HsdFog *o, float start) {
+static void Fog_SetStart(HsdFog *o, float start) {
     if (o) {
         o->start = start;
     }
@@ -72,7 +72,7 @@ void SceneFog_SetStart(float start) {
     }
 }
 
-static inline void Fog_SetEnd(HsdFog *o, float end) {
+static void Fog_SetEnd(HsdFog *o, float end) {
     if (o) {
         o->end = end;
     }
@@ -84,7 +84,7 @@ void SceneFog_SetEnd(float end) {
     }
 }
 
-static inline void Holder_SetColor(HsdFog *o, RGBA8 c) {
+static void Holder_SetColor(HsdFog *o, RGBA8 c) {
     if (o) {
         RGBA8 *dst = &o->color;
         dst->r = c.r;
