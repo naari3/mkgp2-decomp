@@ -46,7 +46,7 @@ extern "C" {
 #include "game/Debug.h"
 }
 
-static inline bool InRect(float x, float z, const float *r) {
+static bool InRect(float x, float z, const float *r) {
     if (x < r[0]) {
         return 0;
     }
@@ -502,7 +502,7 @@ void clDNBress::Tick() {
     }
 }
 
-static inline KartDriver *FindLeaderKart() {
+static KartDriver *FindLeaderKart() {
     KartDriver *kart = 0;
     for (int i = 0; i < 8; i++) {
         KartDriver *k = RaceSlot_GetDriverPtr(i);

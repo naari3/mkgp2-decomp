@@ -118,7 +118,7 @@ enum CoinMilageResource { RES_MILEAGE_DIGIT_0 = 0x1931 };
 
 
 
-static inline unsigned int PackColor(int r, int g, int b, unsigned char a) {
+static unsigned int PackColor(int r, int g, int b, unsigned char a) {
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | a;
 }
 
@@ -923,7 +923,7 @@ void ItemWnd::Open() {
     }
 }
 /* The colour with its alpha byte replaced. */
-static inline unsigned int WithAlpha(unsigned int color, int alpha) {
+static unsigned int WithAlpha(unsigned int color, int alpha) {
     return (color & 0xFFFFFF00u) | (alpha & 0xFF);
 }
 void ItemWnd::ShowItem() {
