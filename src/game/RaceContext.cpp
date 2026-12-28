@@ -1,5 +1,4 @@
 /* ---- RaceContextSlot_GetIfAlive ---- */
-/* Observed slot view; the complete runtime class is not yet established. */
 extern "C" {
 #include "game/RaceContext.h"
 #include "game/GameIds.h"

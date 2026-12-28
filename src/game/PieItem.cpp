@@ -64,7 +64,7 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
     effect->work.driver=context->target;
     if(kind==1) effect->work.target=(unsigned char *)item->hitBy;
 }
-/* Tick state dispatch. Local views contain only the observed object fields. */
+/* Tick state dispatch. */
 extern "C" {
 #include "game/SpriteSlot.h"
 
@@ -177,7 +177,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-/* Fall recovery state. Layouts describe only fields observed in this function. */
+/* Fall recovery state. */
 extern "C" {
 
 void PieItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)

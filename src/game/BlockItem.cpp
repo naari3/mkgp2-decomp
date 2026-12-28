@@ -29,7 +29,6 @@ struct KartDriver;
 #include "game/DrawEffectCallbacks.h"
 
 }
-/* Observed block item fields; no unobserved layout is asserted. */
 extern "C" {
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {

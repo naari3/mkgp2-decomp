@@ -159,7 +159,6 @@ unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause)
 
 /* ---- PcbListener::closeSocket ---- */
 #include "game/types/BackupData.h"
-/* Only the listener fields observed in the authoritative lifetime routines. */
 } /* extern "C" */
 extern "C" {
 #include "game/Backup.h"

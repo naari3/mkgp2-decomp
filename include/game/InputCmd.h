@@ -3,16 +3,18 @@
 
 #include "game/InputJumpMode.h"
 
-/* Observed accesses only, not a complete runtime class reconstruction. */
-typedef struct InputCmdSampleView {
+/* One sample of InputCmd's ring (InputCmd::PushSample): x, y and z are the
+ * steering, accelerator and brake, code is passed with them (0 from the
+ * karts), live is set when the sample is pushed (ClearSamples clears it). */
+typedef struct InputCmdSample {
 #ifdef __cplusplus
-    InputCmdSampleView();
+    InputCmdSample();
 #endif
     float x, y, z;
     int code;
     unsigned char live;
     unsigned char pad11[3];
-} InputCmdSampleView;
+} InputCmdSample;
 
 #ifdef __cplusplus
 extern "C"
@@ -30,7 +32,7 @@ typedef struct InputCmd {
     unsigned char pad11[3];
     int config;
     int capacity;
-    InputCmdSampleView *samples;
+    InputCmdSample *samples;
     int readIndex;
     int writeIndex;
     unsigned char detected;

@@ -19,8 +19,6 @@ const char *PcbConn_GetStateName(TCPConn *self)
 }
 
 /* ---- receive ---- */
-/* Observed receive fields only; no complete TCPConn layout is claimed. */
-
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
 #include "game/TCPListenPoll.h"
 #include "game/types/mem_fns.h"
@@ -228,8 +226,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 }
 
 /* ---- send ---- */
-/* Only fields observed by the send path are modeled. */
-
 
 static inline unsigned char TCPConn_Writable(int socket) { return TCPConn_SelectReady(socket, 1); }
 
@@ -331,7 +327,7 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
 
 /* ---- TCPConn_EnqueueMessage ---- */
 
-/* Only fields observed by the enqueue routine. */
+/* The header in front of each queued message. */
 
 typedef struct TCPMessageHeader {
     unsigned short type;

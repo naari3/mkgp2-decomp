@@ -20,7 +20,6 @@
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
-/* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
 #include "game/types/RearTargetPicker.h"
 #include "game/types/clFAllDisp.h"
