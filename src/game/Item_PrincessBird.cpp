@@ -139,13 +139,13 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             sub->timers[1] = 0;
             SoundMgr_PlaySE_Positional(0xAE, self->position, 0);
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 1);
                 self->subStep++;
             }
             break;
-        case 2:
+        case ITEM_CHASE_RUN:
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
@@ -203,11 +203,11 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub) {
             Item_HitOffAndReact(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) && self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY) && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (sub->timers[0] == 0 && self->subStep == 2) {
+        if (sub->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;
@@ -223,11 +223,11 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub) {
     DrawEffect *e;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_StartSpriteAnim(self, 1);
         if (sub->target) {
             Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-            self->step = ITEM_STEP_RUN;
+            self->step = ITEM_REBOUND_SLIDE;
             self->subStep = 0;
         } else {
             self->step = ITEM_REBOUND_FADE;

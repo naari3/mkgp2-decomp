@@ -158,13 +158,13 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             w->timers[0] = 300;
             w->timers[1] = 0;
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case ITEM_CHASE_WIND_UP:
             if (self->sprite.state == SPRITE_ANIM_DONE) {
                 Item_StartSpriteAnim(self, 2);
                 self->subStep++;
             }
             break;
-        case 2:
+        case ITEM_CHASE_RUN:
             Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
                                     g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
@@ -235,11 +235,11 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w) {
             Item_React(self, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u14.height) && self->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u14.height) && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_FELL);
             return;
         }
-        if (w->timers[0] == 0 && self->subStep == 2) {
+        if (w->timers[0] == 0 && self->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(self, ITEM_REACT_TIMEOUT);
         }
         break;

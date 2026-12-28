@@ -246,11 +246,11 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Item_React(item, ITEM_REACT_WALL);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == 2) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->u14.groundY) && item->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(item, ITEM_REACT_FELL);
             return;
         }
-        if (work->timers[0] == 0 && item->subStep == 2) {
+        if (work->timers[0] == 0 && item->subStep == ITEM_CHASE_RUN) {
             Item_HitOffAndReact(item, ITEM_REACT_TIMEOUT);
         }
         break;
