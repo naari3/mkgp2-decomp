@@ -7,6 +7,12 @@
 #include "sysdolphin/baselib/aobj.h"
 #include "game/types/ItemModelSet.h"
 #include "game/types/operator_new.h"
+#include "game/speed_curves.h"
+
+static const char *const characterNames[13] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
+static const char *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
+static const char *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
+
 inline ModelPair::~ModelPair() {
     int i;
 
@@ -19,9 +25,6 @@ inline ModelPair::~ModelPair() {
 }
 
 extern "C" {
-/* destroyLog further down: a literal in the inline destructor would go to
- * the start of the string pool, and the target has it after the model names. */
-extern const char lbl_803BFB08[];
 #include "game/Debug.h"
 }
 
@@ -34,7 +37,7 @@ inline ModelBank::~ModelBank() {
         delete p;
         pairs[i] = 0;
     }
-    DebugPrintf(lbl_803BFB08);
+    DebugPrintf("clCharSelTank _dt\n");
 }
 
 struct ItemModelSet;
@@ -49,37 +52,6 @@ extern "C" void ModelBank_Destroy(void) {
         g_modelBank = 0;
     }
 }
-
-/* Shared animation and model resource pool. */
-static const float animationScale[3] = {1.0f, 0.7f, 0.9f};
-struct AnimationKey { float frame, value; };
-static const AnimationKey animationKeys[18][7] = {
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f} },
-    { {0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f} },
-    { {0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f} },
-    { {0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f} },
-    { {0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f} },
-    { {0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f} },
-    { {0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f} },
-};
-static const char *const characterNames[13] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
-static const char *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
-static const char *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
-#ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
-#define destroyLog lbl_803BFB08
-#endif
-SHARED_STATIC const char destroyLog[] = "clCharSelTank _dt\n";
 
 inline ModelPair::ModelPair(int n) : id(n) {
     models[0] = 0;
