@@ -14,14 +14,14 @@
 #include "game/types/ZoneVisibility.h"
 #include "game/types/clModelMgr.h"
 
+#include "game/JObjMtxDirty.h"
+
 static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec *translate) {
     if (jobj == 0) {
         __assert("jobj.h", 0x3E4, "jobj");
     }
     *translate = jobj->translate;
 }
-
-#include "game/JObjMtxDirty.h"
 
 static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x) {
     if (jobj == 0) {
@@ -318,7 +318,6 @@ public:
 };
 
 } /* namespace */
-
 static inline void GroupUpdate(clModelGroup *g) {
     for (clModel *o = g->models; o != 0; o = o->next) {
         o->Update();
@@ -330,87 +329,6 @@ static inline void GroupDraw(clModelGroup *g, int mask) {
         if (o->def->mask & mask) {
             o->Draw();
         }
-    }
-}
-
-/* The course's model groups (mapobject.h): draws each group's models. */
-void clModelMgr::Draw() {
-    int mask;
-    if (this->zones != 0 && this->zones->cur >= 0) {
-        mask = 1 << this->zones->cur;
-    } else {
-        mask = -1;
-    }
-    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
-        GroupDraw(g, mask);
-    }
-}
-
-/* clModel::Draw (0x8017AB28): draws a course model joint when its bounding
- * sphere (radius def->height) is in view; animated models only advance
- * their animation while they are near enough (view.z within the radius
- * times g_modelCullScale). Always-drawn models (flag 2) skip the cull. */
-
-void clModel::Draw() {
-    HSD_JObj *j = jobj;
-    Vec pos;
-    Vec view;
-    if (j == 0) {
-        return;
-    }
-    if (def->flags & 2) {
-        if (def->flags & 1) {
-            HSD_JObjReqAnimAll(j, frame);
-            HSD_JObjAnimAll(jobj);
-        }
-        HSD_JObjDispAll(jobj, 0, 7, 0);
-        return;
-    }
-    HSD_JObjGetTranslation(j, &pos);
-    PSVECAdd(&pos, &offset, &pos);
-    if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
-        if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
-            HSD_JObjReqAnimAll(jobj, frame);
-            HSD_JObjAnimAll(jobj);
-        }
-        HSD_JObjDispAll(jobj, 0, 7, 0);
-    }
-}
-
-/* The course's model groups (mapobject.h): updates each group's models. */
-
-void clModelMgr::Update() {
-    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
-        GroupUpdate(g);
-    }
-}
-
-/* clModel::Update: advances a looping model's frame. */
-void clModel::Update() {
-    UpdateFrame();
-}
-
-clModelMgr::~clModelMgr() {
-    if (groups) {
-        delete groups;
-    }
-}
-
-inline clModel::~clModel() {
-    if (next) {
-        delete next;
-    }
-}
-
-clModelGroup::~clModelGroup() {
-    if (next) {
-        delete next;
-    }
-    if (models) {
-        delete models;
-    }
-    if (obj) {
-        delete obj;
     }
 }
 
@@ -1497,6 +1415,69 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
     { 0, 0 }
 };
 
+extern "C" void clModel_ListAppend(clModel *, clModel *);
+
+clModelM::clModelM(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
+    path = (const ModelPath *)d->param;
+    index = 0;
+    t = 0.0f;
+    LoadSegment();
+    pos = p0;
+    prevPos = pos;
+    heading = 0.0f;
+}
+
+extern "C" void clModel_ListAppend(clModel *list, clModel *n) {
+    if (list->next != 0) {
+        clModel_ListAppend(list->next, n);
+    } else {
+        list->next = n;
+    }
+}
+
+clModelGroup::clModelGroup(ModelEntry *entry) {
+    next = 0;
+    models = 0;
+    obj = 0;
+    obj = new clNormal3D(entry->desc, 0);
+    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
+    for (int i = 0;; i++) {
+        ModelDef *d =
+            (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */
+        if (d->type == MODEL_END) {
+            break;
+        }
+        clModel *m;
+        switch (d->type) {
+        case MODEL_POS:
+            m = new clModelP(obj, d);
+            break;
+        case MODEL_POS_ROT:
+            m = new clModelPR(obj, d);
+            break;
+        case MODEL_PATH:
+            m = new clModelM(obj, d);
+            break;
+        default:
+            m = new clModel(obj, d);
+            break;
+        }
+        if (models) {
+            clModel_ListAppend(models, m);
+        } else {
+            models = m;
+        }
+    }
+}
+
+void clModelGroup::Append(clModelGroup *node) {
+    if (next) {
+        next->Append(node);
+    } else {
+        next = node;
+    }
+}
+
 /* Picks the map object list for the cup, the course, the short or long
  * round and its direction (Pac-Man outside the Grand Prix has one list
  * for every course) and makes a clModelGroup for each file in it. The
@@ -1723,65 +1704,81 @@ clModelMgr::clModelMgr(clNormal3D *model) {
     g_modelCullScale = scale;
 }
 
-void clModelGroup::Append(clModelGroup *node) {
+clModelGroup::~clModelGroup() {
     if (next) {
-        next->Append(node);
+        delete next;
+    }
+    if (models) {
+        delete models;
+    }
+    if (obj) {
+        delete obj;
+    }
+}
+
+inline clModel::~clModel() {
+    if (next) {
+        delete next;
+    }
+}
+
+clModelMgr::~clModelMgr() {
+    if (groups) {
+        delete groups;
+    }
+}
+
+/* clModel::Update: advances a looping model's frame. */
+inline void clModel::Update() {
+    UpdateFrame();
+}
+
+/* The course's model groups (mapobject.h): updates each group's models. */
+void clModelMgr::Update() {
+    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
+        GroupUpdate(g);
+    }
+}
+
+/* clModel::Draw (0x8017AB28): draws a course model joint when its bounding
+ * sphere (radius def->height) is in view; animated models only advance
+ * their animation while they are near enough (view.z within the radius
+ * times g_modelCullScale). Always-drawn models (flag 2) skip the cull. */
+inline void clModel::Draw() {
+    HSD_JObj *j = jobj;
+    Vec pos;
+    Vec view;
+    if (j == 0) {
+        return;
+    }
+    if (def->flags & 2) {
+        if (def->flags & 1) {
+            HSD_JObjReqAnimAll(j, frame);
+            HSD_JObjAnimAll(jobj);
+        }
+        HSD_JObjDispAll(jobj, 0, 7, 0);
+        return;
+    }
+    HSD_JObjGetTranslation(j, &pos);
+    PSVECAdd(&pos, &offset, &pos);
+    if (Cull_SphereVisibleEx(&pos, &view, def->height)) {
+        if ((def->flags & 1) && view.z > def->height * g_modelCullScale) {
+            HSD_JObjReqAnimAll(jobj, frame);
+            HSD_JObjAnimAll(jobj);
+        }
+        HSD_JObjDispAll(jobj, 0, 7, 0);
+    }
+}
+
+/* The course's model groups (mapobject.h): draws each group's models. */
+void clModelMgr::Draw() {
+    int mask;
+    if (this->zones != 0 && this->zones->cur >= 0) {
+        mask = 1 << this->zones->cur;
     } else {
-        next = node;
+        mask = -1;
     }
-}
-
-extern "C" void clModel_ListAppend(clModel *, clModel *);
-
-clModelGroup::clModelGroup(ModelEntry *entry) {
-    next = 0;
-    models = 0;
-    obj = 0;
-    obj = new clNormal3D(entry->desc, 0);
-    obj->SetAnimLoop(0.0f, 0, 1.0f, 0.0f, 0.0f);
-    for (int i = 0;; i++) {
-        ModelDef *d =
-            (ModelDef *)&entry->defs[i]; /* the tables are const; clModel takes ModelDef * (mangled names) */
-        if (d->type == MODEL_END) {
-            break;
-        }
-        clModel *m;
-        switch (d->type) {
-        case MODEL_POS:
-            m = new clModelP(obj, d);
-            break;
-        case MODEL_POS_ROT:
-            m = new clModelPR(obj, d);
-            break;
-        case MODEL_PATH:
-            m = new clModelM(obj, d);
-            break;
-        default:
-            m = new clModel(obj, d);
-            break;
-        }
-        if (models) {
-            clModel_ListAppend(models, m);
-        } else {
-            models = m;
-        }
+    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
+        GroupDraw(g, mask);
     }
-}
-
-extern "C" void clModel_ListAppend(clModel *list, clModel *n) {
-    if (list->next != 0) {
-        clModel_ListAppend(list->next, n);
-    } else {
-        list->next = n;
-    }
-}
-
-clModelM::clModelM(clNormal3D *obj, ModelDef *d) : clModel(obj, d) {
-    path = (const ModelPath *)d->param;
-    index = 0;
-    t = 0.0f;
-    LoadSegment();
-    pos = p0;
-    prevPos = pos;
-    heading = 0.0f;
 }
