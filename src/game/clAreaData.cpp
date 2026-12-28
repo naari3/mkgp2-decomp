@@ -164,6 +164,7 @@ clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     }
 }
 
+/* Grows the x/z bounds to take in p. */
 inline void clAreaDataSimple::Extend(const Vec *p) {
     if (p->x < minX) {
         minX = p->x;
