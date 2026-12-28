@@ -151,6 +151,7 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 
 }
 
+/* The closing animation: the chosen button pops, the other shrinks away. */
 static inline void CloseButton(clMnYesNoInterface *b) {
     if (b && b->state <= 1) {
         if (b->selected) {
@@ -195,6 +196,7 @@ void clMnYesNoManager_Free(void) {
     DebugPrintf("clMnYesNoManager::free()\n");
 }
 
+/* choice: 0 yes, 1 no. Returns 0 when no window is open. */
 int YesNo_SetChoice(int choice) {
     if (g_yesNoTasks == 0) {
         return 0;
@@ -207,6 +209,7 @@ int YesNo_SetChoice(int choice) {
     return 0;
 }
 
+/* Whether the yes button's glowing prompt is shown (see SetButtonPrompt). */
 unsigned char YesNo_GetPromptActive(void) {
     if (g_yesNoTasks == 0) {
         return 0;
@@ -248,6 +251,7 @@ int YesNo_Open(int kind, unsigned char defYes) {
     return 1;
 }
 
+/* Plays the closing animation; the window goes 10 frames later. */
 int YesNo_Close(void) {
     clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
@@ -262,6 +266,7 @@ int YesNo_Close(void) {
     return 0;
 }
 
+/* Ends the window at once. */
 int YesNo_Finish(void) {
     clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
@@ -285,6 +290,7 @@ void clMnYesNoManager_Draw(void) {
     }
 }
 
+/* Shows or hides the two lines under the buttons (and the coin count). */
 void YesNo_ShowButtonText(bool show) {
     clMnTaskInterface *t = g_yesNoTasks->Find(0);
     if (t) {
@@ -335,6 +341,8 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool yes, int layer_, int id)
 
 clMnYesNoInterface::~clMnYesNoInterface() {}
 
+/* Steps the button's counters (appear, pulse, zoom, slide, alpha) into the
+ * values its draw functions use. */
 void clMnYesNoInterface::Animate() {
     bool sel = selected;
     slideX = offX->Value();
@@ -485,6 +493,8 @@ void clMnSelYes::DrawLabel() {
     c.DrawOnce(lay);
 }
 
+/* The coins still needed for the paid kinds (buy, renew, rewrite, continue),
+ * unless that credit slot is on free play. */
 void clMnSelYes::DrawCredits() {
     int lay = layer;
     float oy;
@@ -563,6 +573,8 @@ void clMnSelYes::DrawCredits() {
     }
 }
 
+/* Draws the yes button; while its prompt is active the glow pulses in a fixed
+ * cycle of sizes and fades. */
 void clMnSelYes::Update() {
     DrawBackground();
     DrawLabel();
@@ -670,6 +682,7 @@ clMnCdAllowDraw::~clMnCdAllowDraw() {}
 
 void clMnCdAllowDraw::Finish() { delete this; }
 
+/* One arrow moving off to the side; it fades to 0.3 and is gone. */
 void clMnCdAllowDraw::Update() {
     ResCtrl c;
     float off = offset->Value();
@@ -709,6 +722,7 @@ clMnCdAllow::~clMnCdAllow() {
 
 void clMnCdAllow::Finish() { delete this; }
 
+/* The arrows beside the yes button: a new one every 15 frames. */
 void clMnCdAllow::Update() {
     int t = timer->Value();
     if (t % 15 == 0) {
@@ -800,6 +814,8 @@ extern "C" clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYe
 
 void clMnYesNoWindow::Finish() { delete this; }
 
+/* Keeps the buttons' selection and the arrows in step with choice; the window
+ * finishes once its buttons have gone. */
 void clMnYesNoWindow::Update() {
     clMnTaskInterface *t0 = list->Find(0);
     clMnSelYes *l = CastYesNoButtonL(t0);
