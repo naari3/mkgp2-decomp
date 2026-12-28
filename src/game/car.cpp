@@ -705,13 +705,6 @@ static inline float TickEngineVolume(clCarObject *self) {
     }
     return vol;
 }
-/* Rotates a vector by the matrix (no translation). */
-static inline void TickRotate(const float *m, Vec3c *out, const Vec3c *v) {
-    float vz = v->z;
-    float vy = v->y;
-    float vx = v->x;
-    out->Set(m[0] * vx + vy * m[4] + vz * m[8], m[1] * vx + vy * m[5] + vz * m[9], vx * m[2] + vy * m[6] + vz * m[10]);
-}
 /* The source is a const pointer parameter: as a plain pointer (or with the
  * members read directly) the three loads are forwarded from v_vb's stores
  * and lose PfsVecSet's parameter registers (thread_tips 12-24, const locals). */
@@ -1729,36 +1722,21 @@ void clCarObject::PerFrameStep(unsigned int buttons) { /* 0x8004C320 size:0xC44 
     this->boost.p->Tick();
 }
 void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
-    float *mtx;            /* r30: movement->mtx98 */
     unsigned char cond;
     unsigned char b;
     int mode;
     int st;
 
-    mtx = this->movement.p->previous.m[0];
+    const Matrix44 &matrix = this->movement.p->previous;
     if (GetCourseScene3D() != 0 && GetCourseScene3D()->GetViewMatrix_Cached() != 0) {
-        KartMovement *mv2;
         Matrix44 m;
 
         float (*view)[4] = GetCourseScene3D()->GetViewMatrix_Cached();
-        mv2 = this->movement.p;
+        KartMovement *mv2 = this->movement.p;
         Vec3c vel(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
-        m.Init();
-        m.m[0][0] = view[0][0];
-        m.m[1][0] = view[0][1];
-        m.m[2][0] = view[0][2];
-        m.m[3][0] = view[0][3];
-        m.m[0][1] = view[1][0];
-        m.m[1][1] = view[1][1];
-        m.m[2][1] = view[1][2];
-        m.m[3][1] = view[1][3];
-        m.m[0][2] = view[2][0];
-        m.m[1][2] = view[2][1];
-        m.m[2][2] = view[2][2];
-        m.m[3][2] = view[2][3];
-        float spdJ = vel.Normalize();
-        float ratio = spdJ / 220.0f;
-        TickRotate(m.v, &vel, &vel);
+        m.SetTransposed(view);
+        float ratio = vel.Normalize() / 220.0f;
+        m.Rotate(vel, &vel);
         vel.Scale(ratio);
         this->postFxU = this->postFxU + vel.x;
         this->postFxV = this->postFxV - vel.y;
@@ -1775,7 +1753,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
             this->postFxV = 1.0f + this->postFxV;
         }
     }
-    if (teSingleton<clShadowManager>::ms_instance->QueryPoint(mtx[12], mtx[13], mtx[14]) == 1) {
+    if (teSingleton<clShadowManager>::ms_instance->QueryPoint(matrix.m[3][0], matrix.m[3][1], matrix.m[3][2]) == 1) {
         this->visual.p->TriggerShadowArea();
     }
     {
@@ -1785,13 +1763,13 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         float rx, ry, rz;
 
         row.Set(k0, vy, k0);
-        rx = mtx[0] * k0 + vy * mtx[4] + k0 * mtx[8] + mtx[12];
-        ry = mtx[1] * k0 + vy * mtx[5] + k0 * mtx[9] + mtx[13];
-        rz = k0 * mtx[2] + vy * mtx[6] + k0 * mtx[10] + mtx[14];
+        rx = matrix.m[0][0] * k0 + vy * matrix.m[1][0] + k0 * matrix.m[2][0] + matrix.m[3][0];
+        ry = matrix.m[0][1] * k0 + vy * matrix.m[1][1] + k0 * matrix.m[2][1] + matrix.m[3][1];
+        rz = k0 * matrix.m[0][2] + vy * matrix.m[1][2] + k0 * matrix.m[2][2] + matrix.m[3][2];
         row.Set(rx, ry, rz);
         this->visual.p->SetMatrixRow(rx, ry, rz);
     }
-    this->visual.p->SetModelMatrix(mtx);
+    this->visual.p->SetModelMatrix(matrix.v);
     this->visual.p->SetSteer(this->steerInput);
     {
         KartMovement *mv3;

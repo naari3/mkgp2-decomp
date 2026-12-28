@@ -56,6 +56,14 @@ struct Matrix44 {
         out->y = m[3][1] + (z * m[2][1] + (m[0][1] * x + y * m[1][1]));
         out->z = m[3][2] + (z * m[2][2] + (x * m[0][2] + y * m[1][2]));
     }
+    /* Turned by the matrix, without its translation. */
+    void Rotate(const Vec &p, Vec *out) const
+    {
+        float z = p.z, y = p.y, x = p.x;
+        out->x = m[0][0] * x + y * m[1][0] + z * m[2][0];
+        out->y = m[0][1] * x + y * m[1][1] + z * m[2][1];
+        out->z = x * m[0][2] + y * m[1][2] + z * m[2][2];
+    }
     void Scale(float scale)
     {
         for (int row = 0; row < 3; ++row) {
@@ -69,6 +77,23 @@ struct Matrix44 {
         m[3][0] = x;
         m[3][1] = y;
         m[3][2] = z;
+    }
+    /* From a 3x4 matrix with the translation in its last column. */
+    void SetTransposed(float (*src)[4])
+    {
+        Init();
+        m[0][0] = src[0][0];
+        m[1][0] = src[0][1];
+        m[2][0] = src[0][2];
+        m[3][0] = src[0][3];
+        m[0][1] = src[1][0];
+        m[1][1] = src[1][1];
+        m[2][1] = src[1][2];
+        m[3][1] = src[1][3];
+        m[0][2] = src[2][0];
+        m[1][2] = src[2][1];
+        m[2][2] = src[2][2];
+        m[3][2] = src[2][3];
     }
     void SetRotationX(float angle)
     {
