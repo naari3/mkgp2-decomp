@@ -97,7 +97,7 @@ clMrrItem::clMrrItem(KartDriver *o, int id, int l)
  lastThrown(owner->itemStats->GetCountThrown()),
  lastDropped(owner->itemStats->GetCountDropped()),
  lastHammer(owner->itemStats->GetCountHammer()),
- lastSelfUse(owner->itemStats->GetCountSelfUse()), category(0),
+ lastSelfUse(owner->itemStats->GetCountSelfUse()), category(USE_NONE),
  x(0.0f), y(0.0f), scale(1.0f), zoom(new clFloatCounter),
  alpha(new clIntCounter), size(new clFloatCounter), color(new clIntCounter),
  flash(new clIntCounter), offset(new clFloatCounter), burst(0) {
@@ -123,19 +123,19 @@ void clMrrItem::Trigger() {
             int hammer = s->GetCountHammer();
             int selfUse = s->GetCountSelfUse();
             if (thrown > lastThrown) {
-                category = 1;
+                category = USE_THROWN;
                 lastThrown = thrown;
             }
             if (dropped > lastDropped) {
-                category = 2;
+                category = USE_DROPPED;
                 lastDropped = dropped;
             }
             if (hammer > lastHammer) {
-                category = 3;
+                category = USE_SELF;
                 lastHammer = hammer;
             }
             if (selfUse > lastSelfUse) {
-                category = 3;
+                category = USE_SELF;
                 lastSelfUse = selfUse;
             }
             zoom->Set(1.0f, 1.5f, 10);
@@ -174,12 +174,12 @@ void clMrrItem::Update() {
         case STATE_POP: {
             if (1.5f == v) {
                 switch (category) {
-                case 1:
+                case USE_THROWN:
                     zoom->Set(1.5f, 1.0f, 10);
                     size->Set(2.0f, 1.0f, 10);
                     offset->Set(0.0f, -59.0f, 10);
                     break;
-                case 3:
+                case USE_SELF:
                     zoom->Set(1.5f, 1.0f, 10);
                     size->Set(2.0f, 1.0f, 10);
                     break;
@@ -192,14 +192,14 @@ void clMrrItem::Update() {
                 }
             } else {
                 switch (category) {
-                case 1:
+                case USE_THROWN:
                     zoom->Set(1.0f, 1.2f, 10);
                     size->Set(1.0f, 1.2f, 10);
                     flash->Set(0, 255, 10);
                     offset->Set(-59.0f, -59.0f, 1);
                     state = STATE_PULSE;
                     break;
-                case 3:
+                case USE_SELF:
                     zoom->Set(1.0f, 1.2f, 10);
                     size->Set(1.0f, 1.2f, 10);
                     flash->Set(0, 255, 10);
@@ -234,7 +234,7 @@ void clMrrItem::Update() {
     }
     if (alpha->Done()) {
         int v = alpha->Value();
-        if (state == STATE_POP && category == 2 && v == 255) {
+        if (state == STATE_POP && category == USE_DROPPED && v == 255) {
             alpha->Set(255, 0, 3);
         }
     }
@@ -249,16 +249,16 @@ inline void clMrrItem::CheckUsed() {
         int hammer = stats->GetCountHammer();
         int selfUse = stats->GetCountSelfUse();
         switch (category) {
-        case 1:
+        case USE_THROWN:
             if (thrown < lastThrown) {
                 lastThrown = thrown;
                 changed = 1;
             }
             break;
-        case 2:
+        case USE_DROPPED:
         default:
             return;
-        case 3:
+        case USE_SELF:
             if (hammer < lastHammer) {
                 changed = 1;
                 lastHammer = hammer;
@@ -270,7 +270,7 @@ inline void clMrrItem::CheckUsed() {
             break;
         }
         if (changed) {
-            category = 4;
+            category = USE_GONE;
             zoom->Set(0.0f, 0.0f, 1);
             this->size->Set(0.0f, 0.0f, 1);
             flash->Set(0, 0, 1);
