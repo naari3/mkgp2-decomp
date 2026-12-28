@@ -3388,6 +3388,13 @@ unsigned char RaceVoice_CheckGoalTrigger(void) {
     return 0;
 }
 
+/* For 10 s after a super star (RaceVoice_OnSuperStarUse) the announcer
+ * follows the star kart: its driver's name and the first line that fits,
+ * its item hit a kart (Z221), it was hit (Z222), a homing item locks on
+ * it (Z223, at most every 6 s), an item was blocked by it (Z224), its
+ * last item was not the star (Z225), it has a rival set (Z226), else every
+ * 7 s one of Z227-Z229. Lines are queued only while less than 3 s of voice
+ * waits. Returns 0 when no star kart is followed (or its 10 s are up). */
 unsigned char VoiceEvent_PushRace(void) {
     OSTime now;
     int i;
