@@ -14693,3 +14693,16 @@ Still open with this, best plain form so far:
   table defined there: move the table's definition to the strings (clGame's
   daytime labels, clFlowBtPlease's and CoinMilage's names, each nsWakeup
   checker's texts in its own header).
+
+### A const table copied whole into a local is the local's initializer (12-28)
+
+`static const Vec sZero = {..};` with one use, `Vec pos = sZero;` (or
+`*(const X *)table`), is a local array or struct with its own initializer.
+Written that way the compiler places the data at the same address when the
+function comes in the right order: done in clFlowChara (captions; the stat
+cells behind them are a function-local `static const int[]`), clCSScenePlayDemo,
+DokuKinokoItem and clRBBubble. It does not fit where the unit's strings follow
+the table (Item_KartPart, Item_Kumo, RakugakiPenItem, Item, CoinMilage: the
+initializers come out behind them) nor in playcamera (Tick's zero stands in
+front of GetOffset's), TaraiItem and Item_WaraiBukuro (another table of a
+different function is on the wrong side): those stay at file scope.

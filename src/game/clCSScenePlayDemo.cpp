@@ -48,8 +48,6 @@ static const DemoEntry demoEntries[4] = {
     {11, 8, 1, 0, 0, "playlog8_long.bin"},
 };
 #include "game/types/shared_data.h"
-extern "C" const Vec demoZero1 = {0.0f, 0.0f, 0.0f};
-extern "C" const Vec demoZero2 = {0.0f, 0.0f, 0.0f};
 
 static inline void FillDemoItemList() {
     int mode, cup, round;
@@ -378,10 +376,10 @@ unsigned char DemoRace::Tick() {
     if ((unsigned char)IsRaceStarted() == 1) {
         Waypoint *a = this->paths->LookupCheckpointOffset(0, 0);
         Waypoint *b = this->paths->LookupCheckpointOffset(0, 1);
-        Vec v = demoZero1;
+        Vec v = {0.0f, 0.0f, 0.0f};
         v.x = a->x;
         v.z = a->z;
-        Vec w = demoZero2;
+        Vec w = {0.0f, 0.0f, 0.0f};
         w.x = b->x;
         w.z = b->z;
         if (g_carObjects[0]->GetDriver()->IsForwardDotBelowThreshold(&v, &w) == 1)
