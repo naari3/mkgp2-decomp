@@ -695,12 +695,6 @@ static inline int Zoom(clHidaka_test02 *self, int changed)
     return changed;
 }
 
-/* Resource scripts are arrays of fixed-size tagged records. Keep the current
- * record separate from its byte offset while following nested scripts.
- * The alternate ID view preserves the independent -2 sentinel read.
- * NonMatching: mwcc still strength-reduces the byte offset to a pointer IV,
- * and omits the target's third induction value in each sentinel loop. */
-struct ResIdAlt { int id; };
 
 static inline void QuadVtx(float x, float y, float u, float v)
 {
@@ -779,6 +773,9 @@ Particle::Particle() : anim(0)
     handle = 0;
 }
 
+/* Preload what a resource script names. A script is an array of tagged
+ * records ending with type 0xD: type 0 counts the ids of a list ending with
+ * -1 or -2, type 1 preloads that many ids, type 0xC runs a nested script. */
 extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
 {
     int j;
@@ -793,7 +790,7 @@ extern "C" void DbgScene_PreloadResourceTree(ResNode *tree)
         switch (node->type) {
         case 0: {
             count = 0;
-            while (((int *)node->data)[count] != -1 && ((ResIdAlt *)node->data)[count].id != -2) {
+            while (((int *)node->data)[count] != -1 && ((int *)node->data)[count] != -2) {
                 count++;
             }
             break;
