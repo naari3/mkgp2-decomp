@@ -6624,7 +6624,8 @@ int BattleRoulette_TickAndGetCounter(void)
 }
 
 /* An item button in a button mask: either gated item button, or in scene
- * states 4 and 5 also the plain ITEM bit. */
+ * states 4 and 5 (sync targets the attract scenes set, clCSSceneAttract)
+ * also the plain ITEM bit. */
 unsigned char Input_IsItemButtonPressed(int buttons)
 {
     if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & INPUT_ITEM)) {
