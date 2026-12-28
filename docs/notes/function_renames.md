@@ -4874,3 +4874,4 @@ prints them and then queues the name lines 0-1, which `CardPrint_QueueName`
 `g_registerReceiptPending`/`Step` are `g_namePrintPending`/`Step`, and
 `g_cardRegisterWaitRw` is `g_namePrintWaitWrite`.
 `Sci2Card_PollResponseStatusTri` is `Sci2Card_GetCommandRunning`: 2 while a card command is under way, else 0 (the 1 it could return never happens).
+`RaceSound_SetDuckLoopA8` is `RaceSound_SetSpeakerLoop` (SE 0xA8 loops while the tone-deaf speaker item is out) and `RaceSound_SetDuckLoopCA` is `RaceSound_SetPowerUpLoop` (SE 0xCA loops under the star, the princess drink, the body items and the other power-ups); the RaceSound members and commands follow.

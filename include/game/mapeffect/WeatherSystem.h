@@ -19,8 +19,8 @@ void RaceSound_OnLap(void);
 void RaceSound_OnFinalLap(void);
 void RaceSound_OnFinish(unsigned char on);
 void RaceSound_SetReverseWarning(unsigned char on);
-void RaceSound_SetDuckLoopA8(unsigned char on);
-void RaceSound_SetDuckLoopCA(unsigned char on);
+void RaceSound_SetSpeakerLoop(unsigned char on);
+void RaceSound_SetPowerUpLoop(unsigned char on);
 void RaceSound_CountDuckLoopBF(unsigned char on);
 
 /* Sound effects. */

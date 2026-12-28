@@ -11,10 +11,10 @@ typedef struct RaceSound {
     /* 0x004 */ const int *bgm;         /* the cup's two stream ids */
     /* 0x008 */ int mode;
     /* 0x00C */ int phase;
-    /* 0x010 */ unsigned char loopA8On;
-    /* 0x014 */ float loopA8Fade;
-    /* 0x018 */ unsigned char loopCAOn;
-    /* 0x01C */ float loopCAFade;
+    /* 0x010 */ unsigned char speakerLoopOn;
+    /* 0x014 */ float speakerLoopFade;
+    /* 0x018 */ unsigned char powerUpLoopOn;
+    /* 0x01C */ float powerUpLoopFade;
     /* 0x020 */ int level;           /* open requests for loop SE 0xBF */
     /* 0x024 */ float loopBFFade;
     /* 0x028 */ float duck;             /* BGM volume factor */

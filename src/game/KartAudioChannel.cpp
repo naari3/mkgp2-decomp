@@ -80,7 +80,7 @@ void KartAudioChannel::PlayThrowConfirmSE(int itemId) {
     case ITEM_STAR:
     case ITEM_MONSTER_SHIELD:
         if (this->muted == 1) {
-            RaceSound_SetDuckLoopCA(1);
+            RaceSound_SetPowerUpLoop(1);
         }
         break;
     case ITEM_HEAVY_KINOKO:
@@ -142,7 +142,7 @@ void KartAudioChannel::PlayHitConfirmSE(int itemId) {
         break;
     case ITEM_ONCHI_SPEAKER:
         if (this->muted == 1) {
-            RaceSound_SetDuckLoopA8(1);
+            RaceSound_SetSpeakerLoop(1);
         }
         break;
     case ITEM_GUNYA_GUMMI:
@@ -193,7 +193,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
     case ITEM_STAR:
     case ITEM_MONSTER_SHIELD:
         if (this->muted == 1) {
-            RaceSound_SetDuckLoopCA(0);
+            RaceSound_SetPowerUpLoop(0);
         }
         break;
     case ITEM_REIKONKA:
@@ -203,7 +203,7 @@ void KartAudioChannel::StopSEByItemId(int itemId) {
         break;
     case ITEM_ONCHI_SPEAKER:
         if (this->muted == 1) {
-            RaceSound_SetDuckLoopA8(0);
+            RaceSound_SetSpeakerLoop(0);
         }
         break;
     case ITEM_KYODAIKA_KINOKO:
