@@ -79,9 +79,6 @@ extern "C" {
 typedef unsigned char u8;
 
 /* ---- KartMovement::SetMatrix ---- */
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 } /* extern "C" */
 
 static void Scale(Vec &v, float s) { v.x *= s; v.y *= s; v.z *= s; }
@@ -100,10 +97,6 @@ extern void Mtx34_Orthonormalize(float (*m)[4]);
 extern SuspParam g_suspParams[2];
 
 extern "C" void Mtx34_Orthonormalize(float (*m)[4]);
-
-extern "C" {
-/* SDK and C library prototypes; see the note above */
-}
 
 /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
  * The exception tables are shared across this span. */

@@ -17,7 +17,6 @@
 typedef struct { char c[256]; } TextBuf;
 
 extern "C" {
-/* MSL's <stdio.h> is not on the game units' include path */
 
 struct InputManager;
 }

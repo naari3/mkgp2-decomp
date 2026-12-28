@@ -7,8 +7,6 @@
 #include "libc/stdio.h"
 #include "dolphin/os.h"
 
-/* dolphin/os.h needs MSL's stdarg.h, not on the game units' include path */
-
 /* Formats into a stack buffer with interrupts off and reports it, while
  * the debug display option is on. */
 void DebugPrintf(const char *fmt, ...) {

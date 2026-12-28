@@ -16,9 +16,6 @@ unsigned int g_dbgConsoleCols = 50;
 unsigned int g_dbgConsoleRows = 30;
 char g_dbgConsolePrintBuf[0x100];
 char *g_dbgConsoleBuf;
-/* MSL's <stdio.h> is not on the game units' include path */
-
-/* MSL's <string.h> is not on the game units' include path */
 
 /* Under the unit's -inline deferred the functions are generated last
  * to first: Printf, Flush, Clear, Free, Init in .text. */

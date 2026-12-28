@@ -30,14 +30,8 @@
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 extern "C" {
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
 #include "game/types/mtx_fns.h"
-/* SDK and C library prototypes; see the note above */
-void HSD_JObjSetFlags(void *, int);
-void HSD_JObjClearFlags(void *, int);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 }
 
 /* fakematch (stand-in classes): the lava falls and the lava lake. Nothing

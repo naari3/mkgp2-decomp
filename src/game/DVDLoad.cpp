@@ -211,7 +211,6 @@ float DVDLoad_GetLastReadSec(void) {
  * read took (DVDLoad_GetLastReadSec / DVDLoad_GetMaxReadSec).
  */
 
-
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)
 {
     DVDFileInfo info;

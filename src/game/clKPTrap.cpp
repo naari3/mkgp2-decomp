@@ -24,10 +24,6 @@
 extern "C" {
 /* a sysdolphin helper no header in include/ declares */
 int HSD_GetNbBits(unsigned int);
-/* SDK, C library and runtime prototypes: this unit cannot include the dolphin
- * or MSL headers (they clash with the game's Vec/Mtx types or are not on its
- * include path), and no shared game header declares these. */
-/* SDK and C library prototypes; see the note above */
 }
 
 /* Original constant pool. Named arrays precede the compiler RTTI strings;
