@@ -346,10 +346,7 @@ void nsCarBodyDamage::clDamage::Init() {
     count = 0;
 }
 
-static void CopyVector(Vec *out, const Vec *v) {
-    float z = v->z;
-    float y = v->y;
-    float x = v->x;
+static void SetVector(Vec *out, float x, float y, float z) {
     out->x = x;
     out->y = y;
     out->z = z;
@@ -433,7 +430,7 @@ void nsCarBodyDamage::clDamage::Start(const Vec3c*velocity, const FxMatrix*pose,
     v = vel;
     v.Normalize();
     Vec3c axis;
-    CopyVector(&axis,&up);
+    SetVector(&axis, up.x, up.y, up.z);
     CrossVector(&axis,&v,&axis);
     if (axis.Dot(axis) > 0.0f) {
         axis.Normalize();
@@ -552,7 +549,7 @@ void nsCarBodyDamage::clFlyDamage::Start(const Vec3c*position, const Vec3c*veloc
     v.Sub(up);
     v.Normalize();
     Vec3c axis;
-    CopyVector(&axis, &v);
+    SetVector(&axis, v.x, v.y, v.z);
     CrossVector(&axis, &up, &axis);
     float length2 = axis.Dot(axis);
     if (length2 > 0.0f) {
