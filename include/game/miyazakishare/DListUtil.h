@@ -50,7 +50,9 @@ void MObjDefaultClass_Restore(void);
 unsigned char JObjTree_GetBounds(struct HSD_JObj *root, struct Vec *min, struct Vec *max);
 unsigned char DObj_GetBoundingSphere(struct HSD_JObj *j, struct HSD_DObj *d, struct Vec *out, float *radius);
 
-/* Display lists. */
+/* Display lists. DList_CountFaces counts the quads, triangles and strip
+ * triangles of pobj's display list (fans, lines and points add nothing); 0
+ * without a pobj or a vertex layout it can read. */
 unsigned int DList_CountFaces(struct HSD_PObj *pobj);
 unsigned char DList_GetPObjWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuad *out);
 /* Up to capacity quads of pobj's display list in world space (through jobj's
