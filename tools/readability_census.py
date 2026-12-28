@@ -52,6 +52,7 @@ def census(path):
     text = strip_comments(open(path, errors='replace').read())
     text = re.sub(r'^[ \t]*#.*$', '', text, flags=re.M)
     names = [(text.count('\n', 0, m.start()) + 1, m.group(1)) for m in DECL.finditer(text)]
+    names = [n for n in names if not re.fullmatch(r'[usf](?:8|16|32|64)', n[1])]  # typedef u8 etc.
     numbered = [n for n in names if re.fullmatch(LETTER, n[1])]
     names = [n for n in names if not re.fullmatch(LETTER, n[1])]
     gotos = [(text.count('\n', 0, m.start()) + 1, m.group(0)) for m in GOTO.finditer(text)]
