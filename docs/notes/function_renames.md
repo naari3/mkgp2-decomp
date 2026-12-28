@@ -5147,3 +5147,4 @@ The "badge" of a menu popup is the 184x128 picture beside its text
 |---|---|---|
 | 0x80202F28 | MsgPopup_GetBadge | MsgPopup_GetPicture |
 | 0x803C1650 | g_popupBadgeRes | g_popupPictureRes |
+| 0x802035F0 | UpdateBadge__9clMnPopupFv | UpdatePicture__9clMnPopupFv |

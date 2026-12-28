@@ -70,7 +70,7 @@ public:
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
-    void UpdateBadge();
+    void UpdatePicture();
 };
 
 /* Popup used for POPUP_INSERT_N_COINS (the coin message). */
@@ -309,7 +309,7 @@ void clMnPopup::Finish() {
     delete this;
 }
 
-void clMnPopup::UpdateBadge() {
+void clMnPopup::UpdatePicture() {
     ResCtrl unused;
     float s = scale.get()->Value();
     int b = picture;
@@ -408,7 +408,7 @@ void clMnPopup::Update() {
         float py = y;
         ctrls[2].Show(px, py, 1.0f);
     }
-    UpdateBadge();
+    UpdatePicture();
     LayoutPopupTexts(this, s, line);
     fade->Step();
     scaleX->Step();
