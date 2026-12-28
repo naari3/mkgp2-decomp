@@ -14,6 +14,8 @@ extern "C" {
 #include "game/clNormal3D.h"
 #include "game/types/operator_new.h"
 }
+/* Petals in the particles array. */
+enum { BLOSSOM_PETALS = 70 };
 /* The lines petals start from. */
 static const BlossomEmitter kBlossomEmitters[7] = {
     {{222.0f, 130.0f, -1600.0f}, {100.0f, 70.0f, -1700.0f}},
@@ -56,13 +58,13 @@ clWCBlossom::clWCBlossom() {
     }
     model->SetFlags(0x40000000, 0);
     directions = new BlossomWind[7];
-    particles = new BlossomPetal[70];
+    particles = new BlossomPetal[BLOSSOM_PETALS];
     for (i = 0; i < 7; i++) {
         PSVECSubtract(&kBlossomEmitters[i].end, &kBlossomEmitters[i].start, &directions[i].direction);
         PSVECNormalize(&directions[i].direction, &directions[i].direction);
         directions[i].cooldown = 0;
     }
-    for (i = 0; i < 70; i++) {
+    for (i = 0; i < BLOSSOM_PETALS; i++) {
         particles[i].age = -1.0f;
     }
 }
@@ -75,7 +77,7 @@ clWCBlossom::~clWCBlossom() {
 }
 
 inline BlossomPetal *clWCBlossom::FindFreeParticle() {
-    for (BlossomPetal *p = this->particles; p < this->particles + 70; p++) {
+    for (BlossomPetal *p = this->particles; p < this->particles + BLOSSOM_PETALS; p++) {
         if (-1.0f == p->age) {
             return p;
         }
@@ -162,7 +164,7 @@ void clWCBlossom::Update() {
             this->directions[i].cooldown = (int)(3.0f * g_randTable64[this->cooldownRandom++] + 7.0f);
         }
     }
-    for (BlossomPetal *p = this->particles; p < this->particles + 70; p++) {
+    for (BlossomPetal *p = this->particles; p < this->particles + BLOSSOM_PETALS; p++) {
         if (-1.0f != p->age) {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
@@ -195,18 +197,18 @@ struct clNormal3D;
 void clWCBlossom::Draw() {
     GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
     BlossomPetal *e;
-    Mtx tmp;
+    Mtx rot;
     Mtx m;
 
-    for (e = particles; e < particles + 70; e++) {
+    for (e = particles; e < particles + BLOSSOM_PETALS; e++) {
         if (-1.0f != e->age && Cull_SphereVisible(&e->position, 6.0f)) {
             PSMTXScale(m, 0.6f, 0.6f, 0.6f);
-            PSMTXRotRad(tmp, 'Z', e->rotation.z);
-            PSMTXConcat(m, tmp, m);
-            PSMTXRotRad(tmp, 'X', e->rotation.x);
-            PSMTXConcat(m, tmp, m);
-            PSMTXRotRad(tmp, 'Y', e->rotation.y);
-            PSMTXConcat(m, tmp, m);
+            PSMTXRotRad(rot, 'Z', e->rotation.z);
+            PSMTXConcat(m, rot, m);
+            PSMTXRotRad(rot, 'X', e->rotation.x);
+            PSMTXConcat(m, rot, m);
+            PSMTXRotRad(rot, 'Y', e->rotation.y);
+            PSMTXConcat(m, rot, m);
             m[0][3] = e->position.x;
             m[1][3] = e->position.y;
             m[2][3] = e->position.z;
