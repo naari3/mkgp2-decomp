@@ -10,7 +10,6 @@
 #include "game/types/clEnemyParam.h"
 #include "game/types/operator_new.h"
 #include "game/ThinkBoxCreate.h"
-#include "game/types/PathCond.h"
 #include "game/types/KartCond.h"
 #include "game/types/LateralOffsetEntry.h"
 #include "game/types/RivalPatternEntry.h"
@@ -48,7 +47,6 @@ extern "C" {
 #include "game/types/ItemSuppressionEntry.h"
 #include "game/types/EnemyStartDash.h"
 #include "game/types/RivalPatternEntry.h"
-#include "game/types/PathCond.h"
 #include "game/types/LateralOffsetEntry.h"
 #include "game/types/PathVariantEntry.h"
 #include "game/clGame.h"
@@ -4010,7 +4008,7 @@ int clEnemyParam4Player::GetHitPenaltyFrames() {
     return t->hitFrames;
 }
 
-static inline unsigned char PathCond_Matches(PathCond c) {
+static inline unsigned char KartCond_MatchesRace(KartCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
         return 0;
     }
@@ -4031,7 +4029,7 @@ extern "C" float LateralOffset_GetMagnitude(int rank) {
     int i;
 
     for (i = 0; i < g_lateralOffsetCount; i++) {
-        if (PathCond_Matches(g_lateralOffsetTable[i].cond)) {
+        if (KartCond_MatchesRace(g_lateralOffsetTable[i].cond)) {
             if (g_lateralOffsetTable[i].rank == -1 || rank == g_lateralOffsetTable[i].rank) {
                 return g_lateralOffsetTable[i].magnitude;
             }
@@ -4040,22 +4038,6 @@ extern "C" float LateralOffset_GetMagnitude(int rank) {
     return 0.0f;
 }
 
-/* KartCond_Matches without the kart. */
-static inline unsigned char KartCond_MatchesRace(KartCond c) {
-    if (c.mode != -1 && c.mode != g_gameMode) {
-        return 0;
-    }
-    if (c.cup != -1 && c.cup != g_cupId) {
-        return 0;
-    }
-    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
-        return 0;
-    }
-    if (c.round != -1 && c.round != g_roundIndex) {
-        return 0;
-    }
-    return 1;
-}
 
 /* The rival-pattern row for a kart of this rank whose rival (a player's kart
  * or a computer kart) is closer than the row's distance; -1 if none. */
@@ -4304,7 +4286,7 @@ extern "C" int GroupBonusRule_Find(void) {
     int i;
 
     for (i = 0; i < g_groupBonusRuleCount; i++) {
-        if (PathCond_Matches(g_groupBonusRules[i].cond)) {
+        if (KartCond_MatchesRace(g_groupBonusRules[i].cond)) {
             return i;
         }
     }
