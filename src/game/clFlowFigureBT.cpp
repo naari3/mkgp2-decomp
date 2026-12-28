@@ -80,6 +80,8 @@ clFlowFigureBT::~clFlowFigureBT() {
     FlowTimer_Set(-1.0f);
 }
 
+/* clFlowFigure for a battle group already racing: the same "challenger
+ * wanted" screen, counting the cabinets of that group (role). */
 int clFlowFigureBT::Update() {
     OSTime now;
     int n;
@@ -154,6 +156,8 @@ inline void clFlowFigureBT::CheckCoins() {
     }
 }
 
+/* As clFlowFigure::PollJoin, but joining goes to the battle entry with the
+ * group's role, and the screen leaves the group when it ends unjoined. */
 int clFlowFigureBT::Step() {
     InputPlayer *in;
     unsigned char go;
