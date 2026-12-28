@@ -340,7 +340,7 @@ inline void ItemAliasSprite::SetItemScale(float scale) {
     scaleY = scale;
 }
 
-static inline void SetPartPos(ItemSelectChildEffect *part, float y, float x) {
+static void SetPartPos(ItemSelectChildEffect *part, float y, float x) {
     float px;
     float py;
     px = x;
@@ -349,7 +349,7 @@ static inline void SetPartPos(ItemSelectChildEffect *part, float y, float x) {
     part->y = py;
 }
 
-static inline void SetPartPos(ItemSelectChildOverlay *part, float y, float x) {
+static void SetPartPos(ItemSelectChildOverlay *part, float y, float x) {
     float px;
     float py;
     px = x;

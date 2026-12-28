@@ -1401,11 +1401,11 @@ void ItemObject_Tick_MonsterShieldGhost(ItemObject *self) {
 }
 
 /* Keep both terms when this general interpolation is inlined at a zero target. */
-static inline float LerpScalar(float a, float b, float t) {
+static float LerpScalar(float a, float b, float t) {
     return a * t + b * (1.0f - t);
 }
 
-static inline void Vec_SetUniform(Vec *out, float value) {
+static void Vec_SetUniform(Vec *out, float value) {
     out->x = value;
     out->y = value;
     out->z = value;

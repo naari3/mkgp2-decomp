@@ -543,7 +543,7 @@ void calc_title_params(void *unused, unsigned short *code, unsigned char *sub, u
     *sub = lo & 0xF;
 }
 
-static inline int ItemRes_FindKey(int key) {
+static int ItemRes_FindKey(int key) {
     int i;
 
     for (i = 0; i < 0xF5; i++) {
