@@ -3,7 +3,6 @@
 /* Mtx34_Orthonormalize (0x80064920), defined in a header in the original:
  * playcamera.cpp (-sym on) generates it first but places it last. */
 #pragma cplusplus on
-#pragma exceptions on
 
 struct OrthoVec {
     float x, y, z;
@@ -67,6 +66,5 @@ extern "C" void Mtx34_Orthonormalize(float (*m)[4]) {
     m[2][2] = z.z;
 }
 
-#pragma exceptions reset
 #pragma cplusplus reset
 #endif

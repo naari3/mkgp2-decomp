@@ -297,7 +297,6 @@ int GXChannel::Unbind() {
  * has 30 statements or fewer, so the compiler inlines it into the
  * constructor by itself (with the loops written out it has 33 and the
  * constructor needed a hand copy). */
-#pragma exceptions off
 static void SetupArrayDesc(HSD_VtxDescList *list) {
     HSD_VtxDescList *desc;
 
@@ -332,7 +331,6 @@ static void SetupVtxDesc(HSD_PObj *pobj) {
 }
 
 int GXChannel::Bind() {
-#pragma exceptions reset
     if (this->bound == 1) {
         return 0;
     }
