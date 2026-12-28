@@ -442,21 +442,21 @@ static const TrapFxEntry sTrapItems[11] = {
     {ITEM_RARRY_X, 0.5f, 24.0f, 30, -1, -1},
 };
 static const ExplosionItem sExplosionItems[9] = {
-    {112, -1, -1},
-    {76, -1, -1},
-    {99, -1, -1},
-    {46, -1, -1},
-    {150, -1, -1},
-    {138, -1, -1},
-    {47, -1, -1},
-    {62, -1, -1},
-    {77, -1, -1},
+    {ITEM_KILLER_2_HIT, -1, -1},
+    {ITEM_BOM_HEI, -1, -1},
+    {ITEM_BOMB_EXPLOSION, -1, -1},
+    {ITEM_JIGEN_BAKUDAN_SMALL, -1, -1},
+    {ITEM_NEZUMI_BAKUDAN, -1, -1},
+    {ITEM_NISE_MARIO_COIN, -1, -1},
+    {ITEM_JIGEN_BAKUDAN_BIG, -1, -1},
+    {ITEM_BLACK_KOURA, -1, -1},
+    {ITEM_WANWAN, -1, -1},
 };
 static const TornadoItem sTornadoItems[1] = {
-    {79, -1, -1},
+    {ITEM_TATUMAKI_HIT, -1, -1},
 };
 static const BossGrabItem sBossGrabItems[1] = {
-    {107, 60, -1, -1},
+    {ITEM_BOSS_GARAGA, 60, -1, -1},
 };
 /* The items CarObject::HandleItemEffect takes on (321 and 322 have no names yet). */
 static const int sHandledEffectItems[38] = {
