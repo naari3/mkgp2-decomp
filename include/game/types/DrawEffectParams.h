@@ -29,7 +29,7 @@ struct DrawEffectParams_spin {
 };  /* DrawEffect_Cb_Feather_Tick */
 struct DrawEffectParams_roll {
     float step;  /* added to rot.z each frame */
-};  /* Effect_SpinBurst_Update, InkTip_Update */
+};  /* Effect_ShellShard_Update, InkTip_Update */
 struct DrawEffectParams_turn {
     float yaw;  /* an angle: turned a step each frame, or set once by the spawner */
 };  /* Effect_HeartCompound_PlaceChildren, Effect_Heart_Update, Effect_HeartCompound_Update and 8 more */

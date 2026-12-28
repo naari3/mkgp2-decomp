@@ -388,7 +388,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
     case ITEM_MIDORI_KOURA:
     case ITEM_GOLD_KOURA:
         for (i = 0; i < 15; i++) {
-            e = DrawEffect_SpawnDirect(Effect_SpinBurst_Update);
+            e = DrawEffect_SpawnDirect(Effect_ShellShard_Update);
             if (e != 0) {
                 e->variant = self->kind;
                 Vec3_Copy(&e->pos, &self->position);

@@ -833,7 +833,7 @@ DrawEffect_ItemHitOriented_Spawn
 DrawEffect_ItemHitBurst_Spawn
 DrawEffect_TrailDot_Spawn
 Effect_DustScatter_Update
-Effect_SpinBurst_Update
+Effect_ShellShard_Update
 Effect_ApplyParentToChildPair_DcDe
 Effect_TwoChild_Res35_36_Init
 Effect_ApplyUvScrollAlong_E4

@@ -16,10 +16,11 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectCoinFx.h"
 
-/* Effect_SpinBurst_Update picks one of the first four resource ids at
- * random (.sdata 0x806CF310..0x806CF320). */
-unsigned char g_spinBurstResIdsA[6] = { 0x3F, 0x40, 0x41, 0x42, 0x43, 0 };
-unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
+/* g_effectModelTable rows of the shell pieces, it_a_00_green_shell_piece1..5.dat
+ * and it_a_05_gold_shell_piece1..5.dat; Effect_ShellShard_Update picks one of
+ * the first four at random (.sdata 0x806CF310..0x806CF320). */
+unsigned char g_greenShellShardResIds[6] = { 0x3F, 0x40, 0x41, 0x42, 0x43, 0 };
+unsigned char g_goldShellShardResIds[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
 
 void KyuusyuuFx_Init(DrawEffect *effect) {
     int i, j;
@@ -693,15 +694,18 @@ void Effect_UsoAlarmLights_FollowItem(DrawEffect *effect, float matrix[4][4], fl
     }
 }
 
-void Effect_SpinBurst_Update(DrawEffect *effect) {
+/* One of the 15 pieces a green or gold shell breaks into (variant = the
+ * shell's item id): falls, spins and fades; with work.driver set it moves
+ * relative to that kart. */
+void Effect_ShellShard_Update(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         switch (effect->variant) {
-        case 0x3D:
-            effect->slot.BindResourceEx(g_spinBurstResIdsA[Rand_RangeIntMax(4)], 0);
+        case ITEM_MIDORI_KOURA:
+            effect->slot.BindResourceEx(g_greenShellShardResIds[Rand_RangeIntMax(4)], 0);
             break;
-        case 0x3F:
-            effect->slot.BindResourceEx(g_spinBurstResIdsB[Rand_RangeIntMax(4)], 0);
+        case ITEM_GOLD_KOURA:
+            effect->slot.BindResourceEx(g_goldShellShardResIds[Rand_RangeIntMax(4)], 0);
             break;
         }
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);

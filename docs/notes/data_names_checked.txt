@@ -835,8 +835,8 @@ g_risingTextBoostAccel
 g_risingTextAccel
 g_risingTextBoostGrowth
 g_risingTextMaxScale
-g_spinBurstResIdsA
-g_spinBurstResIdsB
+g_greenShellShardResIds
+g_goldShellShardResIds
 g_sprMng2TestResStopCount
 g_scrollListCount
 g_dbgSceneCount

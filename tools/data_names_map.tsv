@@ -8167,8 +8167,8 @@ lbl_80331648	g_itemEye1JointName
 lbl_80331658	g_itemEye2JointName
 lbl_80331680	g_itemCenterJointName
 lbl_8032E630	g_teresaCenterJointName
-lbl_806CF310	g_spinBurstResIdsA
-lbl_806CF318	g_spinBurstResIdsB
+lbl_806CF310	g_greenShellShardResIds
+lbl_806CF318	g_goldShellShardResIds
 msgTable_803C03EC	g_charNameTextJp
 msgTable_803C0430	g_charShortNameTextJp
 msgTable_803C0D48	g_charNameTextEn
