@@ -347,9 +347,9 @@ void ItemEffectBus::ApplyItemEventSet(unsigned int event, int mode) {
 /* ASSUMED: a set of flags takes the new ones by reference. The pool holds
  * the four values ApplyItemEventClear adds, which plain `bits |= 0x1` does
  * not give (the compiler puts those in the instruction). */
-static inline void AddFlags(unsigned int &flags, const unsigned int &add) { flags |= add; }
+static void AddFlags(unsigned int &flags, const unsigned int &add) { flags |= add; }
 
-static inline void KartDriver_SetNoItems(KartDriver *driver, unsigned char on) {
+static void KartDriver_SetNoItems(KartDriver *driver, unsigned char on) {
     driver->noItems = on;
 }
 
