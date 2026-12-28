@@ -234,9 +234,11 @@ unsigned char KartAudioChannel::IsVoicedItem(int id) {
     return 1;
 }
 
-/* Play the jump SE for a jump kind (0..2), and its positional copy at the
- * kart when the channel has a source and is not muted. */
-void KartAudioChannel::PlayJumpSE(int kind)
+/* Play the tyre SE for a kind (0 tyres growing, 1 shrinking, 2 the loop
+ * for square tyres or a puncture; clCarObject picks it from the tornado
+ * effect's wheelScaleChange and the item flags), and its positional copy at
+ * the kart when the channel has a source and is not muted. */
+void KartAudioChannel::PlayTireSE(int kind)
 {
     unsigned int id;
     SoundSource *src;
@@ -254,17 +256,18 @@ void KartAudioChannel::PlayJumpSE(int kind)
     default:
         return;
     }
-    this->skidState = kind;
+    this->tireSE = kind;
     PlaySE(id);
 }
 
-/* Stop the skid SE (0x8A) on the kart's channel; optionally forget its handle. */
-void KartAudioChannel::StopSkidSE(unsigned char clear)
+/* Stop the tyre loop (0x8A) on the kart's channel; optionally forget which
+ * tyre SE is playing. */
+void KartAudioChannel::StopTireSE(unsigned char clear)
 {
-    if (this->skidState != -1) {
+    if (this->tireSE != -1) {
         SoundMgr_Stop(CHANNEL_SE(this, 0x8a));
         if (clear == 1) {
-            this->skidState = -1;
+            this->tireSE = -1;
         }
     }
 }
@@ -573,14 +576,14 @@ void KartAudioChannel::Update()
         SoundMgr_SetPitch(CHANNEL_SE(this, 0x50), (unsigned short)pitch);
     }
 
-    if (this->skidState == 2) {
+    if (this->tireSE == 2) {
         if (this->engineLevel > 0.01f) {
             if (!SoundMgr_IsActive(CHANNEL_SE(this, 0x8A))) {
-                PlayJumpSE(2);
+                PlayTireSE(2);
             }
             KartAudio_FollowSource(this, 0x8A);
         } else {
-            StopSkidSE(0);
+            StopTireSE(0);
         }
     }
 }
@@ -610,7 +613,7 @@ KartAudioChannel::KartAudioChannel(int chara, unsigned char player, unsigned cha
     pendingStopSE = -1;
     stopTimer = 0;
     surfaceSE = -1;
-    skidState = -1;
+    tireSE = -1;
 }
 
 KartAudioChannel::~KartAudioChannel() {
@@ -620,5 +623,5 @@ KartAudioChannel::~KartAudioChannel() {
     if (surfaceSE >= 0) {
         SoundMgr_Stop(surfaceSE | ((channel & 0xF) << 27));
     }
-    StopSkidSE(1);
+    StopTireSE(1);
 }

@@ -30,7 +30,7 @@ struct KartAudioChannel {
     /* 0x024 */ int mode;  /* KartAudioMode: which looping SE plays */
     /* 0x028 */ int pendingStopSE;  /* the voice dispatchers reset it to -1 */
     /* 0x02C */ int stopTimer;
-    /* 0x030 */ int skidState;  /* also: jumpKind */
+    /* 0x030 */ int tireSE;     /* PlayTireSE kind; -1 none */
     /* 0x034 */ int surfaceSE;
     /* player: the player's own kart (enabled and muted); enabled: with voices */
     KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx);
@@ -40,8 +40,8 @@ struct KartAudioChannel {
     void PlayHitConfirmSE(int itemId);
     void StopSEByItemId(int itemId);
     unsigned char IsVoicedItem(int id);
-    void PlayJumpSE(int kind);
-    void StopSkidSE(unsigned char clear);
+    void PlayTireSE(int kind);
+    void StopTireSE(unsigned char clear);
     void PlayVoice(int ofs);
     void PlaySEByItemId(int itemId);
     void SetSurfaceSE(int ground0, int ground1, float speed);

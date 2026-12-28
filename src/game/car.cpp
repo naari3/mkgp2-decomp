@@ -2028,9 +2028,9 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         mode = 2;
     }
     if (mode == -1) {
-        this->audio.p->StopSkidSE(1);
+        this->audio.p->StopTireSE(1);
     } else {
-        this->audio.p->PlayJumpSE(mode);
+        this->audio.p->PlayTireSE(mode);
     }
     this->tornado.p->Tick(this->kartSlot);
     this->audio.p->Update();
