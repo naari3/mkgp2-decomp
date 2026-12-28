@@ -20,12 +20,12 @@ extern "C" { clMnSetting *g_mnSetting; }
 
 /* The menu's timing and layout settings, read by the card menu pages, the
  * name camera, the result screen and the prompt pair. They are objects with
- * a value no other file sees (clMnCardFadeLength.cpp copies one at start-up),
+ * a value no other file sees (clMnCardT02.cpp copies one at start-up),
  * and their .sdata2 block follows MnCardSys.cpp's and precedes
  * clMnBackTask.cpp's. ASSUMED: this file defines them; by link order
  * UISeHelpers.cpp, clFloatCntSchedule.cpp or the head of clMnBackTask.cpp
  * could as well. */
-/* Fade length of the card menus (clMnCardT01, the two *FadeLength units, clRsCard). */
+/* Fade length of the card menus (clMnCardT01, clMnCardT02, clRsCard). */
 extern const int g_mnFadeFrames = 120;
 /* The name camera's timers (clEzNamCam2.cpp), in frames: the menu's time
  * (the short one without a camera or with the camera off),

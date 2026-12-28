@@ -632,7 +632,6 @@ config.libs = [
             Object(Matching, "game/DrawEffectBurstFx.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DrawEffectCallbacks.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DrawEffectCoinFx.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
-            Object(Matching, "game/DbgScene_InitAnimSlotArray.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),  #g2
             Object(Matching, "game/ItemClassTable.cpp", extra_cflags=["-rostr"]),
             Object(Matching, "game/ItemModelTables.cpp", extra_cflags=["-rostr"]),
             Object(Matching, "game/AnimState.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto"]),  #g2
@@ -749,7 +748,6 @@ config.libs = [
             # group6 (0x801FC1E0..0x8024D764) TUs
             MslObject(Matching, "game/clMnCardT01.cpp", extab_padding=b"\xC7\x02" * 4, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnCardT02.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on", *cflags_msl_cpp]),
-            MslObject(Matching, "game/clMnCardFadeLength.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnCardT0Interface.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/MnCardSys.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnCardErr.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", *cflags_msl_cpp]),

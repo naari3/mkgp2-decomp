@@ -151,8 +151,7 @@ extern "C" {
 #include "dolphin/gx/GXLighting.h"
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
-/* these four are defined in DbgScene_InitAnimSlotArray.cpp, this unit's
- * split-off initializer */
+/* defined at the end of this file */
 extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];
 extern PaletteSet g_dbgAkabeiPalette[4];
@@ -1763,3 +1762,14 @@ DbgMenuEntry g_dbgSceneEntries[14] = {
     { clHidaka_test12_Create, "12:Prz Test" },
     { clHidaka_test13_Create, "13:Prx Test2" }
 };
+
+extern "C" {
+/* Built by this file's static initializer (Particle has a constructor and no
+ * destructor). */
+Particle g_dbgParticles[500];
+char g_dbgParticleUsed[500];
+/* 0x50 bytes each, of which the code uses the first element (0x14 bytes);
+ * the count of four is ASSUMED from the size */
+PaletteSet g_dbgAkabeiPalette[4];
+PaletteSet g_dbgJoutyuuPalette[4];
+}

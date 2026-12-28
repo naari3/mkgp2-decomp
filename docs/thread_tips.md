@@ -1491,8 +1491,8 @@ PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
   and the link failed (undefined g_jvsCmd). It gates on jvsio now.
 - Weak inline copies that land in the middle of a joined unit's .text are
   fine: the linker drops them (KartInfoPanel's TextManager dtor).
-- Not joined: clMnCardFadeLength (clMnCardT02's inline Finish comes before
-  the initializer, so the initializer is a unit of its own),
+- Not joined: clMnCardFadeLength (joined 12-28: with -sym on, __sinit follows
+  the inline Finish's section),
   clMnCardRenewFadeLength (same shape), TaskBucket_Init (JointTracks),
   FaceIcon_Reset (nothing ties it to EName3D), PlayerData.c into
   PlayerData_GrantItem.c (Construct's typed pool view changes its code).
@@ -7046,7 +7046,7 @@ SlideIn(int) was that (docs/notes/function_renames.md).
 
 sdata2_806DA848.c held eleven `const int` / `const float` objects that six
 units read and none could own (moving a part to one reader gave a dtk
-link-order cycle). They are not anybody's literals: clMnCardFadeLength.cpp
+link-order cycle). They are not anybody's literals: clMnCardT02.cpp
 copies one of them in a static initialiser, so the value was not visible
 there, which is what an `extern const` defined in another file gives. The
 block sits between clCardErrCheck.cpp's pool and clMnBackTask.cpp's, and
@@ -14441,7 +14441,12 @@ into clGameBattle.cpp, BtMode_RenderFrame.cpp into clGameTimeAttack.cpp and
 DebugOverlay_KartPhysics.cpp into KartMovement.cpp. Three of them were listed above
 as "known not joinable" or with flags that differ: the flags of a small unit are
 often only one of several that fit, so try the big unit's flags first.
-Left: DbgScene_InitAnimSlotArray.cpp, PlayerData_FromLegacyCard.cpp, and
+An initializer after a class's inline functions is not a unit of its own either:
+with -sym on the header functions get sections after the unit's own .text, and
+__sinit comes after those. DbgScene_InitAnimSlotArray.cpp was DbgMenu.cpp's and
+clMnCardFadeLength.cpp was clMnCardT02.cpp's; both match with the definitions
+at the end of the big file.
+Left: PlayerData_FromLegacyCard.cpp, and
 clRsCardT1::Finish (first of clRsContinue.cpp). With Finish inline in
 types/clRsCardT1.h (-sym on: a section of its own) only the order is wrong:
 __sinit goes into the section of the last header that got one, here

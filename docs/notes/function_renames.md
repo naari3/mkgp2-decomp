@@ -4804,3 +4804,6 @@ IsSpawnTableTerminator	IsEnd__8SpawnRowCFv
 clItemBox_FactoryCreate	CreateItemBox__8SpawnRowCFv
 CardErr_CheckCleaning	CardErr_CheckInsert
 CleanCard__11clMnCardT00Fv	InsertCard__11clMnCardT00Fv
+2026-12-28 (fable thread): DbgScene_InitAnimSlotArray.cpp is part of
+DbgMenu.cpp (game/), clMnCardFadeLength.cpp is part of clMnCardT02.cpp; each held
+only that file's static initializer and the objects it builds.

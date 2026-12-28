@@ -450,7 +450,7 @@ clGameMain.cpp's own, in front of its g_objCollChecker).
 Owned now: the race clock g_raceHud .. g_lapChangePending (clGameMain.cpp,
 declared in game/RaceClock.h), g_drawEffectCamera (DrawEffectPool.cpp, as a
 plain CameraView), DbgMenu's particle flags and palette sets
-(DbgScene_InitAnimSlotArray.cpp), g_shadowAreaMgr (CourseEnvironment.cpp)
+(DbgMenu.cpp), g_shadowAreaMgr (CourseEnvironment.cpp)
 and g_pInputState (YamanaScene_Create.cpp): two slots of 8 bytes, two units
 between the neighbours; g_vsPeerLap (LakituStart.cpp, ASSUMED: KartItem.cpp
 is the other candidate). Left: the boot text console's five (Scene3D.c or

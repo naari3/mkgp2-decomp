@@ -1054,21 +1054,16 @@ game/ItemModelTables.cpp:
 	.sdata2     start:0x806D5850 end:0x806D5868
 
 game/DbgMenu.cpp:
-	extab       start:0x8000AC10 end:0x8000B0BC
-	extabindex  start:0x80023384 end:0x800236A8
-	.text       start:0x800CE4C4 end:0x800D2BEC
+	extab       start:0x8000AC10 end:0x8000B0C4
+	extabindex  start:0x80023384 end:0x800236B4
+	.text       start:0x800CE4C4 end:0x800D2C28
+	.ctors      start:0x802E8900 end:0x802E8904
 	.rodata     start:0x8032CB38 end:0x8032D370
 	.data       start:0x8041C7E0 end:0x8041CBA8
+	.bss        start:0x80618C68 end:0x80638300
 	.sdata      start:0x806CF320 end:0x806CF3BC
 	.sbss       start:0x806D14C0 end:0x806D14D0
 	.sdata2     start:0x806D5868 end:0x806D5920
-
-game/DbgScene_InitAnimSlotArray.cpp:
-	extab       start:0x8000B0BC end:0x8000B0C4
-	extabindex  start:0x800236A8 end:0x800236B4
-	.text       start:0x800D2BEC end:0x800D2C28
-	.ctors      start:0x802E8900 end:0x802E8904
-	.bss        start:0x80618C68 end:0x80638300
 
 game/MathLib.cpp:
 	extab       start:0x8000B0C4 end:0x8000B1FC
@@ -3088,16 +3083,12 @@ game/clMnCardT01.cpp:
 game/clMnCardT02.cpp:
 	extab       start:0x80017AEC end:0x80017B40
 	extabindex  start:0x80029270 end:0x800292D0
-	.text       start:0x801FC614 end:0x801FD320
+	.text       start:0x801FC614 end:0x801FD32C
+	.ctors      start:0x802E8938 end:0x802E893C
 	.rodata     start:0x803BFDC0 end:0x803BFE08
 	.data       start:0x804EBFF0 end:0x804EC074
 	.sdata      start:0x806D0160 end:0x806D0180
-	.sbss       start:0x806D19C0 end:0x806D19C8
-
-game/clMnCardFadeLength.cpp:
-	.text       start:0x801FD320 end:0x801FD32C
-	.ctors      start:0x802E8938 end:0x802E893C
-	.sbss       start:0x806D19C8 end:0x806D19D0
+	.sbss       start:0x806D19C0 end:0x806D19D0
 
 game/clMnCardT0Interface.cpp:
 	extab       start:0x80017B40 end:0x80017BE8

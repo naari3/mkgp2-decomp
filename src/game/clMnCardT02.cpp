@@ -387,3 +387,8 @@ void clMnCardT02::Update() {
 void clMnCardT02::Draw() {
     list->Draw();
 }
+
+/* The message fade length of the card tasks. The loads above are kept across
+ * stores, which only a const object allows; its value is copied from the
+ * settings file's constant by this file's static initializer. */
+extern const int g_cardFadeLength = g_mnFadeFrames;
