@@ -369,8 +369,8 @@ void StrPcb::ResetCommandsZero(u8 resetValues) {
     ClearTransient();
 }
 
-char *StrPcb::GetErrorCodeString() {
-    char *code = (char *)errorCode;
+const char *StrPcb::GetErrorCodeString() {
+    const char *code = (const char *)errorCode;
     if (stickyError == 0) {
         return "";
     }

@@ -145,7 +145,7 @@ const char *DebugOverlay_GetDaytimeLabel(int i);
 const char *DebugOverlay_GetLongRoundLabel(int i);
 const char *GetCharacterName(int i);
 struct SpawnRow *GetCoinSpawnTable(void);
-void *GetCourseAutoDrivePath(void);
+const char *GetCourseAutoDrivePath(void);
 void PlayerData_ApplyItemUnlockById(int id);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index);
 struct RankEntry *RaceResult_GetRankEntry(int i);
@@ -162,7 +162,7 @@ struct RankEntry *RaceResult_GetRankEntry(int i);
 
 extern "C" {
 
-char *CourseVariantTableLookup(void);
+const char *CourseVariantTableLookup(void);
 const char *GetCollisionBinFilename(void);
 const char *GetCourseModelFilename(void);
 CourseObject *GetCourseObjectTable(void);

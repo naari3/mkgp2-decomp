@@ -100,7 +100,7 @@ PlayerData g_playerDataAtRaceStart;
 
 #include "game/Debug.h"
 void DetermineTitle(unsigned char mode); /* defined below */
-extern char *g_rankLogEmptyText;
+extern const char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
 #include "game/BootDispatcher.h"
 #include "game/types/str_fns.h"
@@ -537,7 +537,7 @@ const int g_originalKartCoinMilage[13][2] = {
     { 870, 920 }
 };
 /* Read this table at runtime while keeping its original section. */
-char *g_rankLogEmptyText = "";
+const char *g_rankLogEmptyText = "";
 int g_rankingPosition = -1;
 int g_raceResult = -1;
 int g_rankLogPrevRank = -1;
@@ -591,7 +591,7 @@ static unsigned char IsLocalSlot(int slot) {
     return 0;
 }
 
-static char *NameStr(int name) {
+static const char *NameStr(int name) {
     if (name < 0 || name >= 0x26) {
         return g_rankLogEmptyText;
     }
@@ -849,13 +849,13 @@ bool clRankLog::GetTitleResult(int *title, int *param, int *name) {
 
 /* The player's own title text: GetTitleName expanded in place (both carry the
  * same "Line.719" / "Line.723" messages). */
-char *clRankLog::GetTitleNameGlobal() {
+const char *clRankLog::GetTitleNameGlobal() {
     return GetTitleName(g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
 /* A title's text in g_titleTextBuf, by the entry's type: 0 title + name word,
  * 1 title alone, 2 count + title + name word. */
-char *clRankLog::GetTitleName(int title, unsigned char count, int unused, int name) {
+const char *clRankLog::GetTitleName(int title, unsigned char count, int unused, int name) {
     const TitleEntry *entry;
     const char *tstr;
 

@@ -3163,7 +3163,7 @@ SpawnRow *g_courseCoinTables[8][2][2][2] = {
     g_dnStadiumShortCoins, g_dnStadiumShortCoinsClass2, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoinsClass2,
     g_dnStadiumLongCoins, g_dnStadiumLongCoinsClass2, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoinsClass2,
 };
-char *g_debugCupLabels[17] = {
+const char *g_debugCupLabels[17] = {
     "TEST", "MR highway", "DK jungle", "WC dcity",
     "PC land", "KP castle", "RB road", "YI land",
     "DN stadium", "MR highway Challenge", "DK jungle Challenge", "WC dcity Challenge",
@@ -5803,8 +5803,8 @@ static const char *const sBannedWords[1067] = {
     "ｗｈｏｒｅ",
     "ｙｏｔｓｕ"
 };
-char *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
-char *g_debugDaytimeLabels[4] = {
+const char *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
+const char *g_debugDaytimeLabels[4] = {
     "DAYTIME",
     "EVENING",
     "NIGHT",
@@ -5947,8 +5947,8 @@ int g_itemTripleTable[49][3] = {
 extern int g_timerModeEnabled;
 extern struct clCarObject *g_playerCarObj;
 
-extern char *g_debugLongRoundLabels[2];
-extern char *g_debugCupLabels[17];
+extern const char *g_debugLongRoundLabels[2];
+extern const char *g_debugCupLabels[17];
 
 static Vec *GetStartPositionPtr(int i)
 {
@@ -6271,7 +6271,7 @@ float *GetFinishLineSegment(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].finishLine;
 }
 
-char *CourseVariantTableLookup(void)
+const char *CourseVariantTableLookup(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6328,7 +6328,7 @@ SpawnRow *GetCoinSpawnTable(void)
     return g_courseCoinTables[cup][lr][rev][0];
 }
 
-void *GetCourseAutoDrivePath(void)
+const char *GetCourseAutoDrivePath(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6676,7 +6676,7 @@ NameDelimiterPair g_nameDelimiterPairs[12] = {
     { "ＳＨ", "Ｔ" },
     { "ｓｈ", "ｔ" }
 };
-char *g_bannedNameWords[5] = {
+const char *g_bannedNameWords[5] = {
     "＊",
     "×",
     "◇",

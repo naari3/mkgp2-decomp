@@ -90,7 +90,7 @@ public:
     void BeginTimedNeutral();
     u8 HasError();
     u8 GetCommErrorFlag();
-    char *GetErrorCodeString();
+    const char *GetErrorCodeString();
     void ResetCommandsZero(u8 resetValues);
     void ResetCommandsNeutral(u8 resetValues);
     int WaitForState1();

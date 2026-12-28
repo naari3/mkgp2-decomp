@@ -169,7 +169,7 @@ public:
         clRankLog *db;
         db = teSingleton<clRankLog>::GetInstance();
         if (db) {
-            char *name = db->GetTitleName(title, variant, character, 0);
+            const char *name = db->GetTitleName(title, variant, character, 0);
             Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
         }
         if (changed) {

@@ -25,10 +25,10 @@ int *g_autoDrivePathCopy;          /* .sbss 0x806D10EC: the same pointer again *
 /* Load the course auto drive path and count its leading empty 16-byte entries;
  * without a file the pointers are cleared. Resets the lookahead state. */
 void AutoDrivePath_Load(void) {
-    char *path;
+    const char *path;
     int *p;
 
-    path = (char *)GetCourseAutoDrivePath();
+    path = GetCourseAutoDrivePath();
     if (path != 0) {
         g_autoDrivePath = (int *)DVDFile_LoadSync(path);
         g_autoDrivePathCopy = g_autoDrivePath;

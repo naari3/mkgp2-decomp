@@ -250,7 +250,7 @@ extern "C" {
 extern const int g_kartPreviewAnimIds[4];
 const int g_kartPreviewAnimIds[4] = {0, 5, 42, 43};
 /* Character name stems of the preview model files (.data). */
-char *g_kartPreviewCharaNames[CHARA_COUNT] = {
+const char *g_kartPreviewCharaNames[CHARA_COUNT] = {
     "mario",
     "luigi",
     "wario",
