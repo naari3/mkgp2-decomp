@@ -76,6 +76,17 @@ enum LangTextId {
     LANG_OLD_CARD_REWRITE = 0x88,  /* …2のデータに書きかえますか？書きかえた場合 */
     LANG_OLD_CARD_WARNING = 0x89,  /* …1でこのカードは使えなくなります。 */
     LANG_CHALLENGE_COINS = 0x8A,   /* マリオコインかくとく数 (challenge result) */
+    /* the challenge result's score line: what was counted, then the unit */
+    LANG_SCORE_TOTAL_COINS = 0x8B, /* 合計コイン */
+    LANG_SCORE_DISTANCE = 0x8C,    /* 飛んだきょり */
+    LANG_SCORE_DEFEATED = 0x8D,    /* 退治した数 */
+    LANG_SCORE_TIME_LEFT = 0x8E,   /* のこり時間 */
+    LANG_SCORE_PILLARS = 0x8F,     /* こわした柱の数 */
+    LANG_UNIT_COINS = 0x90,        /* 枚 */
+    LANG_UNIT_METERS = 0x91,       /* メートル */
+    LANG_UNIT_CREATURES = 0x92,    /* 匹 */
+    LANG_UNIT_SECONDS = 0x93,      /* 秒 */
+    LANG_UNIT_OF_4_PILLARS = 0x94, /* /4本 */
     LANG_KART_CLASS = 0x95,        /* first of the four kart class lines */
     LANG_CALL_ATTENDANT = 0x99     /* 係員を呼んでください。 */
 };

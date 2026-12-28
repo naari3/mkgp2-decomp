@@ -89,8 +89,14 @@ struct ScoreTextIds {
 extern const float challengeUnusedVec[3] = {0.0f, 0.0f, 0.0f};
 static const float sRecordModelPos[3] = {0.0f, 0.0f, -5.0f};
 extern const ScoreTextIds g_challengeScoreTextIds[8] = {
-    {0, 0}, {0x8D, 0x92}, {0x8E, 0x93}, {0x8E, 0x93},
-    {0x8F, 0x94}, {0, 0}, {0x8B, 0x90}, {0x8C, 0x91},
+    {0, 0},
+    {LANG_SCORE_DEFEATED, LANG_UNIT_CREATURES},
+    {LANG_SCORE_TIME_LEFT, LANG_UNIT_SECONDS},
+    {LANG_SCORE_TIME_LEFT, LANG_UNIT_SECONDS},
+    {LANG_SCORE_PILLARS, LANG_UNIT_OF_4_PILLARS},
+    {0, 0},
+    {LANG_SCORE_TOTAL_COINS, LANG_UNIT_COINS},
+    {LANG_SCORE_DISTANCE, LANG_UNIT_METERS},
 };
 static const short sRecordDigitTex[10] = {
     0x23E7, 0x23E9, 0x23EB, 0x23ED, 0x23EF, 0x23F1, 0x23F3, 0x23F5, 0x23F7, 0x23F9,
