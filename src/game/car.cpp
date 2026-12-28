@@ -1736,7 +1736,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
         Vec3c vel(mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
         m.SetTransposed(view);
         float ratio = vel.Normalize() / 220.0f;
-        m.Rotate(vel, &vel);
+        m.Rotate(&vel, vel);
         vel.Scale(ratio);
         this->postFxU = this->postFxU + vel.x;
         this->postFxV = this->postFxV - vel.y;
@@ -1758,7 +1758,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874 */
     }
     {
         Vec3c row(0.0f, 10.0f, 0.0f);
-        matrix.TransformPoint(row, &row);
+        matrix.TransformPoint(&row, row);
         this->visual.p->SetMatrixRow(row.x, row.y, row.z);
     }
     this->visual.p->SetModelMatrix(matrix.v);

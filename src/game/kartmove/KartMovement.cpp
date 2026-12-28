@@ -924,7 +924,7 @@ void KartMovement::CollisionUpdate() {
             transform.Set(this->orientation);
             transform.Scale(this->scale);
             const Vec* local = &this->config->box[corner];
-            transform.Transform(*local, cp);
+            transform.Transform(cp, *local);
             if (Terrain_RaycastWall(&this->posXYZ, cp, &hitPoint, &hitNormal) != 1) continue;
             this->wallPoint.x = hitPoint.x; this->wallPoint.y = hitPoint.y; this->wallPoint.z = hitPoint.z;
             hitPoint.x -= cp->x; hitPoint.y -= cp->y; hitPoint.z -= cp->z;
