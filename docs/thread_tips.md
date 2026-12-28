@@ -13945,6 +13945,21 @@ could. Declare each local where it is first needed (`unsigned int edges = ...`
 after the null test) and pass the argument directly (`sample->triangle`), not
 through a local of the caller.
 
+### Which gotos are real (12-28)
+
+- `goto advance` in front of `jobj = next` at the end of a loop body is
+  `continue` in `for (jobj = root; jobj; jobj = next)`: the four joint tree walks.
+- A goto out of an inner loop to the end of the outer body is a `break`
+  (clCSAnim::update), and `default: goto` out of a switch is a return of an
+  inlined function (clMrrItem::CheckUsed, AcLib_RunMediaRequest,
+  CollisionFile::Load).
+- Not solved that way: clRsContinueTask::Select, clRsContinueTaskBT::Select,
+  clMnCardT01::Select (the confirm code sits after the last return; as an inline
+  member that returns bool the body is too large to be expanded).
+
+CardData_InitDefaults' run of twelve `items[k] = 1` is a walked pointer,
+`*item++ = 1`; indexing changes the epilogue's restore order.
+
 ## Alignment options removed (2026-12-27, fable thread)
 
 - `.comment` holds the linker's per-symbol attributes (alignment, weak,
