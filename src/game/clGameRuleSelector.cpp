@@ -16,16 +16,16 @@ struct InputManager;
 
 struct clGameRuleSelector : clJobRunner {
     int cursor;
-    int course;
-    int type;
-    int param3;
+    int cup;        /* g_cupId to start; 0x11 values (CUP_TEST .. CUP_DN_CHALLENGE) */
+    int longRound;  /* 0 short, 1 long */
+    int variant;    /* never changed from 0 */
     int player;
 
     clGameRuleSelector() {
         cursor = 0;
-        course = 0;
-        type = 0;
-        param3 = 0;
+        cup = 0;
+        longRound = 0;
+        variant = 0;
         player = 0;
     }
     virtual int Update();
@@ -45,14 +45,14 @@ int clGameRuleSelector::Update() {
     switch (cursor) {
     case 0:
         if (pressed == 1) {
-            course++;
-            course = WrapInRange(course, 0, 0x10);
+            cup++;
+            cup = WrapInRange(cup, 0, 0x10);
         }
         break;
     case 1:
         if (pressed == 1) {
-            type++;
-            type = WrapInRange(type, 0, 1);
+            longRound++;
+            longRound = WrapInRange(longRound, 0, 1);
         }
         break;
     case 2:
@@ -73,8 +73,8 @@ int clGameRuleSelector::Update() {
     if (pad->IsPressed(0x400) == 1) {
         return -1;
     }
-    OverlayText(2, 2, 4, "Select stage %d max %d", course, 0x11);
-    OverlayText(2, 2, 5, "Select type  0 is short 1 is long %d", type);
+    OverlayText(2, 2, 4, "Select stage %d max %d", cup, 0x11);
+    OverlayText(2, 2, 5, "Select type  0 is short 1 is long %d", longRound);
     OverlayText(2, 2, 6, "Select player %d", player);
     OverlayText(2, 0, cursor + 4, "=>");
     return -2;
@@ -83,6 +83,6 @@ int clGameRuleSelector::Update() {
 void clGameRuleSelector::Draw() {}
 
 clGameRuleSelector::~clGameRuleSelector() {
-    SetCourseParams(course, type, param3, 0);
+    SetCourseParams(cup, longRound, variant, 0);
     RaceSlot_InitSlot(7, 0, player, 1, 0);
 }
