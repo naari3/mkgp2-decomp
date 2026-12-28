@@ -20,12 +20,13 @@ public:
     };
     int layer;
     int sprites[4];
-    int state, mode;
+    int state;
+    int gameMode;  /* g_gameMode when created; not read */
     float offset, scale;
     std::auto_ptr<clFloatCounter> slide;
     int lastLap;
-    std::list<float> list;   /* one lap time per entry, newest first */
-    DigitOwner main, others[5];
+    std::list<float> lapTimes;   /* newest first */
+    DigitOwner totalPanel, lapPanels[5];
     clRecDisp(int, int);
     virtual ~clRecDisp();
     virtual void Update();

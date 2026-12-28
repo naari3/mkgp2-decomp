@@ -239,8 +239,8 @@ static inline void CopyPosition(DigitPanel *dst, const DigitPosition &src) {
 }
 
 clRecDisp::clRecDisp(int mode_, int layer_)
-    : layer(layer_), state(STATE_WAIT), mode(mode_), offset(220.0f), scale(1.0f), slide(new clFloatCounter),
-      lastLap(0), list(5), main(0) {
+    : layer(layer_), state(STATE_WAIT), gameMode(mode_), offset(220.0f), scale(1.0f), slide(new clFloatCounter),
+      lastLap(0), lapTimes(5), totalPanel(0) {
     PreloadResource(0xB53);
     PreloadResource(0xBD3);
     if (g_gameMode == GAMEMODE_TA) {
@@ -280,11 +280,11 @@ clRecDisp::clRecDisp(int mode_, int layer_)
     if (g_gameMode == GAMEMODE_TA) {
         variant++;
     }
-    main.reset(new DigitPanel(layer));
-    CopyPosition(main.get(), g_recDigitPanelPositions[variant].total);
-    main->variant = 1;
-    others[0].reset(new DigitPanel(layer));
-    CopyPosition(others[0].get(), g_recDigitPanelPositions[variant].laps[0]);
+    totalPanel.reset(new DigitPanel(layer));
+    CopyPosition(totalPanel.get(), g_recDigitPanelPositions[variant].total);
+    totalPanel->variant = 1;
+    lapPanels[0].reset(new DigitPanel(layer));
+    CopyPosition(lapPanels[0].get(), g_recDigitPanelPositions[variant].laps[0]);
     slide->Set(220.0f, 0.0f, 7);
 }
 
@@ -292,7 +292,7 @@ clRecDisp::~clRecDisp() {
     for (int i = 0; i < 4; ++i) {
         SpriteHandle_Destroy(sprites[i]);
     }
-    list.clear();
+    lapTimes.clear();
 }
 
 extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
@@ -309,17 +309,17 @@ void clRecDisp::SetLapTime(int lap, float input) {
         value = 599.999f;
     }
     if (lastLap == lap) {
-        list.front() = value;
+        lapTimes.front() = value;
     } else {
         lastLap = lap;
-        list.push_front(value);
-        if (lap < 5 && !others[lap].get()) {
-            others[lap].reset(new DigitPanel(layer));
+        lapTimes.push_front(value);
+        if (lap < 5 && !lapPanels[lap].get()) {
+            lapPanels[lap].reset(new DigitPanel(layer));
             int variant = 0;
             if (g_gameMode == GAMEMODE_TA) {
                 variant++;
             }
-            CopyPosition(others[lap].get(), g_recDigitPanelPositions[variant].laps[lap]);
+            CopyPosition(lapPanels[lap].get(), g_recDigitPanelPositions[variant].laps[lap]);
         }
     }
 }
@@ -409,12 +409,12 @@ void clRecDisp::Update() {
             hideTimer = 0;
             state = STATE_SLIDE_OUT;
             slide->Set(0.0f, 220.0f, 7);
-            if (main.get()) {
-                BeginHidePanel(*main.get());
+            if (totalPanel.get()) {
+                BeginHidePanel(*totalPanel.get());
             }
             for (int i = 0; i < 5; i++) {
-                if (others[i].get()) {
-                    BeginHidePanel(*others[i].get());
+                if (lapPanels[i].get()) {
+                    BeginHidePanel(*lapPanels[i].get());
                 }
             }
         }
@@ -429,9 +429,9 @@ void clRecDisp::Update() {
     for (cullIndex = 0; cullIndex < 4; cullIndex++) {
         SpriteHandle_RecomputeCull(sprites[cullIndex]);
     }
-    std::list<float>::iterator end = list.end();
-    std::list<float>::iterator node = list.begin();
-    if (main.get()) {
+    std::list<float>::iterator end = lapTimes.end();
+    std::list<float>::iterator node = lapTimes.begin();
+    if (totalPanel.get()) {
         float total = 0.0f;
         for (; node != end; ++node) {
             total += *node;
@@ -442,12 +442,12 @@ void clRecDisp::Update() {
         if (total > 599.999f) {
             total = 599.999f;
         }
-        main->number = total;
-        main->Update();
+        totalPanel->number = total;
+        totalPanel->Update();
     }
-    node = list.begin();
+    node = lapTimes.begin();
     for (int i = 0; i < 5; i++, ++node) {
-        if (others[i].get()) {
+        if (lapPanels[i].get()) {
             float value = *node;
             if (value < 0.0f) {
                 value = 0.0f;
@@ -455,8 +455,8 @@ void clRecDisp::Update() {
             if (value > 599.999f) {
                 value = 599.999f;
             }
-            others[i]->number = value;
-            others[i]->Update();
+            lapPanels[i]->number = value;
+            lapPanels[i]->Update();
         }
     }
 }
