@@ -3601,6 +3601,11 @@ void RaceVoice_TickOpeningCall(void) {
     }
 }
 
+/* The call when a kart first crosses the goal line after the start: its
+ * driver and Z025 or Z026, or Z027 alone (not for a silent entry). Grand
+ * Prix watches the player's kart; versus every active kart, so karts that
+ * cross on the same frame each get a call. Once a race; g_voiceFirstLapCount
+ * stays 0, so the count test only ends it when no kart is active. */
 void RaceVoice_TickFirstLapCall(void) {
 
     int count;
