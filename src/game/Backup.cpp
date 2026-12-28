@@ -222,7 +222,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.schedule[6].minute = 0;
     g_backupData.d.card.captured = 0;
     g_backupData.d.card.printCount = 0;
-    g_backupData.d.card.receiptTest = 0;
+    g_backupData.d.card.dispenserEmpty = 0;
 
     AmCoin_GetStats(&coins);
     g_backupData.d.coinsSeen = coins.totalCoins;

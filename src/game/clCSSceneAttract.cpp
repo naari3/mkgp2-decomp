@@ -3556,7 +3556,7 @@ void clCSSceneAttract::Draw() {
         if (Backup_IsCardRwAvailable() && IsCardValid() == 1) {
             if (!CardRwAvailable_Get() || CardRwOff_Get()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_PLAY, 0);
-            } else if (Sci2Card_GetReceiptTestFlag()) {
+            } else if (Sci2Card_IsDispenserEmpty()) {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 1.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);
             } else {
                 Draw2D_SpriteScaledAlpha(0, 8.0f, 8.0f, 1.0f, 1.0f, 0.0f, RES_CARD_ERROR_NO_NEW_CARD, 0);

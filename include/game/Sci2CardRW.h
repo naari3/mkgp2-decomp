@@ -17,9 +17,9 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void);
 unsigned char Sci2Card_WriteTrackData_PollState(void);
 unsigned char Sci2Card_WriteTrackData_StartFlow(void);
 unsigned char card_read_state_machine(void);
-unsigned char card_send_read_cmd_init_dup_unused(void);
+unsigned char card_send_read_cmd_start(void);
 int Sci2Card_GetPrintErrorCode(void);    /* a CardRwResult */
-unsigned char Sci2Card_GetReceiptTestFlag(void);
+unsigned char Sci2Card_IsDispenserEmpty(void);
 int Sci2Card_GetUnpackStatusCode(void);  /* g_cardUnpackStatus */
 unsigned char Sci2Card_IsCardInReader(void);
 /* 0 while the card R/W is off, idle, halted or out of retries, else 2 (a
@@ -27,7 +27,7 @@ unsigned char Sci2Card_IsCardInReader(void);
  * with the pointers it passes. */
 int Sci2Card_PollResponseStatusTri(void);
 void Sci2Card_ResetRetryAndStatus(void);
-unsigned char card_cleaning_state_machine(void);
+unsigned char card_insert_state_machine(void);
 unsigned char card_eject_init(void);
 void card_force_backup_now(void);
 unsigned char card_eject_state_machine(void);
@@ -38,7 +38,7 @@ int card_rw_get_substate(void);          /* a CardCmdSubStep */
 unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
 unsigned char card_rw_state_machine_short(void);
-unsigned char card_send_cleaning_cmd_init(void);
+unsigned char card_send_insert_cmd_init(void);
 unsigned char card_send_ping_cmd_init(void);
 unsigned char card_send_read_cmd_init(void);
 void Sci2Card_PollAndAdvanceState(void);
@@ -47,10 +47,10 @@ void CardRegister_Session_Tick(void);
 void CardRegister_KickoffArm(void);
 unsigned char Sci2Card_WaitPingStatus(void);
 unsigned char Sci2Card_BeginSpace(void);
-unsigned char Sci2Card_WaitCleaningComplete(void);
-unsigned char Sci2Card_BeginReset(void);
-unsigned char Sci2Card_WaitResetComplete(void);
-unsigned char Sci2Card_BeginCleaning(void);
+unsigned char Sci2Card_WaitCleanComplete(void);
+unsigned char Sci2Card_BeginClean(void);
+unsigned char Sci2Card_WaitDispenseComplete(void);
+unsigned char Sci2Card_BeginDispense(void);
 unsigned char CardSession_PollFsmStatus(void);
 unsigned char CardSavedata_LoadShadow_TriggerUnused(void);
 int CardRW_GetSubState(void);            /* a CardRwSubState */
@@ -58,7 +58,7 @@ unsigned char card_save_trigger(unsigned char rewrite);
 unsigned char CardPrintJob_TickFontTransfer(void);
 unsigned char CardPrintJob_KickFontTransfer(void);
 unsigned char Sci2Card_PrintReceipt_PollState(void);
-void Sci2Card_FlagReceiptTestEnable(void);
+void Sci2Card_SetDispenserEmpty(void);
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned char testPrint);
 
 }
@@ -68,7 +68,7 @@ unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, bool header, unsigned ch
 extern "C" {
 extern int g_cardCmdRetriesLeft;
 extern int g_cardPrintErrorCode;
-extern unsigned char g_cardReceiptTestFlag;
+extern unsigned char g_cardDispenserEmpty;
 extern int g_cardUnpackStatus;
 extern int g_cardRwSubState;
 extern int g_cardSaveStep;

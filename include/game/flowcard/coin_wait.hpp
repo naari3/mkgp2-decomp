@@ -19,7 +19,7 @@ inline CoinWait::CoinWait()
         msg.p->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
         state = STATE_NOTICE;
         timeLeft = -1.0f;
-    } else if (Sci2Card_GetReceiptTestFlag() == 1) {
+    } else if (Sci2Card_IsDispenserEmpty() == 1) {
         msg->autoClose = 1;
         msg.p->SetLayout(FLOWMSG_NO_NEW_CARDS);
         state = STATE_NOTICE;
@@ -42,7 +42,7 @@ inline void CoinWait::ShowReceiptTest() {
 
 inline void CoinWait::TickPanelOpen() {
     if (this->panel->state == 1) {
-        if (Sci2Card_GetReceiptTestFlag() == 1) {
+        if (Sci2Card_IsDispenserEmpty() == 1) {
             ShowReceiptTest();
         } else {
             this->state = CoinWait::STATE_CHOICE;

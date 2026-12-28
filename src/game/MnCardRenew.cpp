@@ -346,7 +346,7 @@ void clMnCardRenew::Update() {
             }
             this->fader->Step();
             if (this->fader->Done() || pressed) {
-                if (Sci2Card_GetReceiptTestFlag()) {
+                if (Sci2Card_IsDispenserEmpty()) {
                     this->text->Close();
                     this->text->SetLayout(FLOWMSG_NO_NEW_CARDS);
                     this->fader->Set(0, g_cardRenewFadeLength, (short)g_cardRenewFadeLength);

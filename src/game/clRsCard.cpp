@@ -392,7 +392,7 @@ void clRsCard::Initial() {
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
             this->message.get()->SetLayout(FLOWMSG_CARDS_UNAVAILABLE);
-        } else if (Sci2Card_GetReceiptTestFlag()) {
+        } else if (Sci2Card_IsDispenserEmpty()) {
             this->state = STATE_NOTICE;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
@@ -407,7 +407,7 @@ void clRsCard::Initial() {
     } else if ((int)g_playerData.cardState != CARDVER_CURRENT) {
         this->state = STATE_RECEIPT;
     } else if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
-        if (Sci2Card_GetReceiptTestFlag()) {
+        if (Sci2Card_IsDispenserEmpty()) {
             clMnTaskManager *list = this->list.get();
             list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
             this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
@@ -511,7 +511,7 @@ void clRsCard::Receipt() {
             if (Sci2Card_GetUnpackStatusCode() == CARDREAD_NO_PLAYS) {
                 clMnTaskManager *list = this->list.get();
                 list->Add(new clMnCardRenew(1, TASK_RENEW), 40);
-                if (Sci2Card_GetReceiptTestFlag()) {
+                if (Sci2Card_IsDispenserEmpty()) {
                     this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                     this->state = STATE_NOTICE;
                 } else {

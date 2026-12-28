@@ -103,7 +103,7 @@ struct clCardPrinterChecker : clInterface {
         if (self->choice==1) {
             DebugPrintf(g_printerCleaningMsg);
             self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::ExecCleaning); self->result=6;
-            card_send_cleaning_cmd_init();
+            card_send_insert_cmd_init();
             self->job->StartCleaning();
         }
         return CHECK_BUSY;

@@ -1,7 +1,7 @@
 /*
  * The card reader and receipt printer flow, 0x80091FD4..0x80099958: the
- * commands the card pages start and poll (ping, space, cleaning, reset, eject,
- * font transfer), the write and print state machines, the save after a race,
+ * commands the card pages start and poll (ping, space, taking in an inserted
+ * card, reading, dispensing a new card, cleaning, eject, font transfer), the write and print state machines, the save after a race,
  * and the text of the printed receipts. All of it works on one set of globals
  * through the reader link Sci2Card.
  *
@@ -51,7 +51,7 @@ int Sci2Card_BuildTestReceiptLine(int line);
 char *Sci2Card_BuildItemGetReceiptLine(void);
 void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
 unsigned char CardSave_Tick_CaptureAndStart(void);
-unsigned char CardSave_Tick_PollCleaningResult(void);
+unsigned char CardSave_Tick_PollDispenseResult(void);
 
 static const char sScoreReceiptTitleFormat[12] = "  \x11%-11s\x14";
 static const char sScoreReceiptCaptionFormat[] = "             %s %s";
@@ -148,7 +148,7 @@ unsigned char g_cardCmdResult;
 int g_cardCmdStep;
 unsigned char g_cardInReader;
 unsigned char g_cardSaveRewrite;
-unsigned char g_cardReceiptTestFlag;
+unsigned char g_cardDispenserEmpty;
 unsigned char g_cardEjected;
 unsigned char g_abortReceiptPending;
 unsigned char g_registerReceiptPending;
@@ -157,13 +157,13 @@ unsigned char g_cardReceiptTestPrint;
 Stopwatch g_cardSaveStartTick;
 unsigned char g_cardTrackBuf[0x48];
 char g_receiptNumberText[7];
-unsigned char g_cleaningForceReset;
-unsigned char g_cleaningBusy;
+unsigned char g_cardInsertForceReset; /* set when the reader answered but held no card: the next insert command forces the link to fail instead */
+unsigned char g_cardInsertBusy;
 int g_receiptHighlightLine;
 int g_printFontPage;
 char g_itemGetReceiptText[64];
 Stopwatch g_cardFontTransferStartTick;
-unsigned char g_cardSaveCleaning;
+unsigned char g_cardSaveRestock; /* the save sent its second dispense command, after the new card was in; its failure only marks the dispenser empty */
 int g_cardSaveStep;
 unsigned char g_cardRegisterWaitRw;
 /* 16 bytes of .bss that nothing in the image reads or writes
@@ -189,11 +189,12 @@ static inline void Command_Finish(int result)
     g_cardReceiptTestPrint = 0;
 }
 
-/* Remembers across a power cycle that the printer needs a test. */
-static inline void Cleaning_MarkFailed(void)
+/* Remembers across a power cycle that the dispenser is out of new cards
+ * (the attract screen and the card menus then offer no new card). */
+static inline void Dispenser_MarkEmpty(void)
 {
-    g_cardReceiptTestFlag = 1;
-    g_backupData.card.receiptTest = 1;
+    g_cardDispenserEmpty = 1;
+    g_backupData.card.dispenserEmpty = 1;
     Backup_PublishShadowCopy_Inline();
 }
 
@@ -343,7 +344,7 @@ static inline void CardSM_CountReceipt(void)
 }
 
 /* No reader: the command counts as done, with no card inside. */
-static inline void CardCleaning_Skip(void)
+static inline void CardInsert_Skip(void)
 {
     g_cardCmdBusy = 1;
     g_cardCmdResult = 0;
@@ -354,10 +355,10 @@ static inline void CardCleaning_Skip(void)
 }
 
 /* Asks for a card, or forces a reset of the link after a failure. */
-static inline void CardCleaning_Send(void)
+static inline void CardInsert_Send(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
-    if (g_cleaningForceReset == 0) {
+    if (g_cardInsertForceReset == 0) {
         g_cardPrintErrorCode = CARDRW_PENDING;
         g_cardCmdBusy = 1;
         g_cardCmdResult = 0;
@@ -368,14 +369,14 @@ static inline void CardCleaning_Send(void)
     }
 }
 
-static inline unsigned char CardCleaning_Begin(void)
+static inline unsigned char CardInsert_Begin(void)
 {
-    g_cleaningBusy = 1;
+    g_cardInsertBusy = 1;
     if (!CardRw_IsOn()) {
-        CardCleaning_Skip();
+        CardInsert_Skip();
         return 1;
     }
-    CardCleaning_Send();
+    CardInsert_Send();
     return 1;
 }
 
@@ -556,14 +557,14 @@ int Sci2Card_GetUnpackStatusCode(void)
     return g_cardUnpackStatus;
 }
 
-unsigned char Sci2Card_GetReceiptTestFlag(void)
+unsigned char Sci2Card_IsDispenserEmpty(void)
 {
-    return g_cardReceiptTestFlag;
+    return g_cardDispenserEmpty;
 }
 
-void Sci2Card_FlagReceiptTestEnable(void)
+void Sci2Card_SetDispenserEmpty(void)
 {
-    g_cardReceiptTestFlag = 1;
+    g_cardDispenserEmpty = 1;
 }
 
 /* Keeps the player record in the card part of the backup. */
@@ -652,28 +653,28 @@ unsigned char card_eject_state_machine(void)
     return 0;
 }
 
-unsigned char card_send_cleaning_cmd_init(void)
+unsigned char card_send_insert_cmd_init(void)
 {
-    if (g_cleaningBusy == 1) {
+    if (g_cardInsertBusy == 1) {
         return 1;
     }
-    g_cleaningBusy = 1;
+    g_cardInsertBusy = 1;
     if (!CardRw_IsOn()) {
-        CardCleaning_Skip();
+        CardInsert_Skip();
         return 1;
     }
-    CardCleaning_Send();
+    CardInsert_Send();
     return 1;
 }
 
-unsigned char card_cleaning_state_machine(void)
+unsigned char card_insert_state_machine(void)
 {
     Sci2Card *card;
     if (!CardRw_IsOn()) {
         g_cardInReader = 0;
         g_cardUnpackStatus = CARDREAD_NONE;
         g_cardPrintErrorCode = CARDRW_OK;
-        g_cleaningBusy = 0;
+        g_cardInsertBusy = 0;
         return 1;
     }
     if (g_cardPrintErrorCode != CARDRW_PENDING) {
@@ -681,7 +682,7 @@ unsigned char card_cleaning_state_machine(void)
     }
     card = Sci2Card_Singleton_Get();
     if (g_cardCmdResult == 0) {
-        g_cardCmdResult = CardCleaning_Begin();
+        g_cardCmdResult = CardInsert_Begin();
         return 0;
     }
     if (card->IsIdleOrExhausted() == 1) {
@@ -690,23 +691,23 @@ unsigned char card_cleaning_state_machine(void)
             if (--g_cardCmdRetriesLeft <= 0) {
                 g_cardPrintErrorCode = CARDRW_ERR_JAM;
             }
-            g_cleaningForceReset = 0;
+            g_cardInsertForceReset = 0;
         } else if (!card->IsReplyOk()) {
             Command_Finish(CARDRW_NO_CARD);
-            g_cleaningForceReset = 0;
+            g_cardInsertForceReset = 0;
             if (--g_cardCmdRetriesLeft <= 0) {
                 g_cardPrintErrorCode = CARDRW_ERR_JAM;
             }
         } else if (card->IsCardInside() == 1) {
             g_cardInReader = 1;
-            g_cleaningForceReset = 0;
+            g_cardInsertForceReset = 0;
             g_receiptSkipHeader = 0;
             Command_Finish(CARDRW_OK);
         } else {
-            g_cleaningForceReset = 1;
+            g_cardInsertForceReset = 1;
             Command_Finish(CARDRW_NO_CARD);
         }
-        g_cleaningBusy = 0;
+        g_cardInsertBusy = 0;
         return 1;
     }
     return 0;
@@ -715,7 +716,7 @@ unsigned char card_cleaning_state_machine(void)
 void card_ping_clear_pending_flag(void)
 {
     if (g_cardInReader == 0) {
-        g_cleaningForceReset = 0;
+        g_cardInsertForceReset = 0;
     }
 }
 
@@ -753,11 +754,11 @@ unsigned char card_ping_state_machine(void)
         if (!card->IsReplyOk()) {
             Sci2Card_SetFailCode();
             if (g_cardPrintErrorCode == CARDRW_ERR_EJECT_JAM) {
-                g_cleaningForceReset = 0;
+                g_cardInsertForceReset = 0;
             }
             return 1;
         }
-        g_cleaningForceReset = 0;
+        g_cardInsertForceReset = 0;
         Command_Finish(CARDRW_OK);
         return 1;
     }
@@ -772,7 +773,7 @@ unsigned char card_is_ejected(void)
     return g_cardEjected != 0;
 }
 
-unsigned char card_send_read_cmd_init_dup_unused(void)
+unsigned char card_send_read_cmd_start(void)
 {
     Command_Begin();
     if (!CardRw_IsOn()) {
@@ -1546,7 +1547,7 @@ unsigned char card_save_trigger(unsigned char rewrite)
     }
     card = Sci2Card_Singleton_Get();
     g_cardSaveRewrite = rewrite;
-    g_cardSaveCleaning = 0;
+    g_cardSaveRestock = 0;
     if (rewrite == 1) {
         card_force_backup_now();
         g_playerData.update = 1;
@@ -1555,9 +1556,9 @@ unsigned char card_save_trigger(unsigned char rewrite)
         g_receiptSkipHeader = 1;
     } else {
         unsigned char goldTarai, goldKoura, goldBanana;
-        g_cardCmdResult = card->SendCmdCleaning();
-        g_cardSaveStep = CARDSAVE_CLEANING;
-        g_cardCmdSubStep = CARDCMD_CLEANING;
+        g_cardCmdResult = card->SendCmdDispense();
+        g_cardSaveStep = CARDSAVE_DISPENSE;
+        g_cardCmdSubStep = CARDCMD_DISPENSE;
         g_receiptSkipHeader = 1;
         goldTarai = OneIn(20);
         goldKoura = OneIn(20);
@@ -1592,9 +1593,9 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
             g_playerData.playsLeft = PLAYERDATA_CARD_PLAYS;
             CardBackup_Capture(&g_backupData.card, &g_playerData);
             card_backup();
-            g_cardSaveStep = CARDSAVE_CLEANING;
-            Sci2Card_BeginCleaning();
-            g_cardCmdSubStep = CARDCMD_CLEANING;
+            g_cardSaveStep = CARDSAVE_DISPENSE;
+            Sci2Card_BeginDispense();
+            g_cardCmdSubStep = CARDCMD_DISPENSE;
             break;
         case CARDRW_CARD_EMPTY:
         case CARDRW_CARD_UNUSABLE:
@@ -1609,7 +1610,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
     return 0;
 }
 
-unsigned char CardSave_Tick_PollCleaningResult(void)
+unsigned char CardSave_Tick_PollDispenseResult(void)
 {
     Sci2Card *card;
     unsigned char status3;
@@ -1625,7 +1626,7 @@ unsigned char CardSave_Tick_PollCleaningResult(void)
         return 1;
     }
     if (g_cardCmdResult == 0) {
-        g_cardCmdResult = card->SendCmdCleaning();
+        g_cardCmdResult = card->SendCmdDispense();
         return 0;
     }
     if (!card->IsIdleOrExhausted()) {
@@ -1633,14 +1634,14 @@ unsigned char CardSave_Tick_PollCleaningResult(void)
     }
     Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
     if (!card->IsReplyOk()) {
-        if (g_cardSaveCleaning == 0) {
+        if (g_cardSaveRestock == 0) {
             Sci2Card_SetFailCode();
             if (g_cardPrintErrorCode == CARDRW_CARD_EMPTY) {
-                Cleaning_MarkFailed();
+                Dispenser_MarkEmpty();
             }
         } else {
             if (card->IsCardEmpty() == 1) {
-                Cleaning_MarkFailed();
+                Dispenser_MarkEmpty();
             }
             card->ResetRetryCount();
             Command_Finish(CARDRW_OK);
@@ -1650,14 +1651,14 @@ unsigned char CardSave_Tick_PollCleaningResult(void)
     }
     if (card->IsCommandDone() == 1) {
         Command_Finish(CARDRW_OK);
-        if (g_cardSaveCleaning == 1) {
+        if (g_cardSaveRestock == 1) {
             return 1;
         }
         g_cardInReader = 1;
         g_cardUnpackStatus = g_cardSaveRewrite == 1 ? (int)CARDREAD_REWRITTEN : (int)CARDREAD_NEW_CARD;
         g_cardSaveRewrite = 0;
-        g_cardCmdResult = card->SendCmdCleaning();
-        g_cardSaveCleaning = 1;
+        g_cardCmdResult = card->SendCmdDispense();
+        g_cardSaveRestock = 1;
         g_cardPrintErrorCode = CARDRW_PENDING;
         CardRegister_KickoffArm();
         g_registerReceiptStep = 0;
@@ -1673,8 +1674,8 @@ unsigned char CardSave_Tick(void)
 
     if (g_cardSaveStep == CARDSAVE_START) {
         ret = CardSave_Tick_CaptureAndStart();
-    } else if (g_cardSaveStep == CARDSAVE_CLEANING) {
-        ret = CardSave_Tick_PollCleaningResult();
+    } else if (g_cardSaveStep == CARDSAVE_DISPENSE) {
+        ret = CardSave_Tick_PollDispenseResult();
     }
     return ret;
 }
@@ -1708,17 +1709,19 @@ unsigned char CardSession_PollFsmStatus(void)
     return 1;
 }
 
-/* start a cleaning command and remember whether it was sent. */
-unsigned char Sci2Card_BeginCleaning(void)
+/* start dispensing a new card (command 0xB0) and remember whether it was
+ * sent. */
+unsigned char Sci2Card_BeginDispense(void)
 {
     Command_Begin();
-    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdCleaning();
+    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdDispense();
     return g_cardCmdResult;
 }
 
-/* wait for the reset command; on success clear the card state,
- * otherwise flag the error and record a failure code. */
-unsigned char Sci2Card_WaitResetComplete(void)
+/* wait for the dispense; on success the new card is in the reader and the
+ * dispenser is not empty, otherwise mark it empty and record a failure
+ * code. */
+unsigned char Sci2Card_WaitDispenseComplete(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
 
@@ -1729,27 +1732,28 @@ unsigned char Sci2Card_WaitResetComplete(void)
         g_cardUnpackStatus = CARDREAD_NONE;
         g_cardInReader = 1;
         Command_Finish(CARDRW_OK);
-        g_cardReceiptTestFlag = 0;
-        g_backupData.card.receiptTest = 0;
+        g_cardDispenserEmpty = 0;
+        g_backupData.card.dispenserEmpty = 0;
         Backup_PublishShadowCopy_Inline();
         return 1;
     }
-    Cleaning_MarkFailed();
+    Dispenser_MarkEmpty();
     Sci2Card_SetFailCode();
     return 1;
 }
 
-/* start a reset command and remember whether it was sent. */
-unsigned char Sci2Card_BeginReset(void)
+/* start a cleaning (command 0xA0, with the cleaning card inserted) and
+ * remember whether it was sent. */
+unsigned char Sci2Card_BeginClean(void)
 {
     Command_Begin();
-    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdReset();
+    g_cardCmdResult = Sci2Card_Singleton_Get()->SendCmdClean();
     return g_cardCmdResult;
 }
 
-/* wait for the cleaning command; on success reset the cleaning
- * counter, otherwise record a failure code. */
-unsigned char Sci2Card_WaitCleaningComplete(void)
+/* wait for the cleaning; on success reset the count of prints since the
+ * last cleaning, otherwise record a failure code. */
+unsigned char Sci2Card_WaitCleanComplete(void)
 {
     Sci2Card *card = Sci2Card_Singleton_Get();
 

@@ -258,9 +258,9 @@ unsigned char Sci2Card::SendCmdPrint(int len, const void *text)
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdReset()
+unsigned char Sci2Card::SendCmdClean()
 {
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_RESET, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_CLEAN, 0, 0) == 1) {
         StartCommand();
         return 1;
     }
@@ -400,12 +400,12 @@ unsigned char Sci2Card::SendCmdOptions(unsigned char read, unsigned char option)
     return 0;
 }
 
-unsigned char Sci2Card::SendCmdCleaning()
+unsigned char Sci2Card::SendCmdDispense()
 {
     if (m_state != SCI2CARD_IDLE) {
         return 0;
     }
-    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_CLEANING, 0, 0) == 1) {
+    if (BuildPacket(m_txBuf, &m_txLen, SCI2_STX, SCI2CMD_DISPENSE, 0, 0) == 1) {
         StartCommand();
         return 1;
     }

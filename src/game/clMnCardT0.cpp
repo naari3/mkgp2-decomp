@@ -182,7 +182,7 @@ void clMnCardT0::Advance() {
             }
         } else if (mode == GAMEMODE_VS) {
             state = STATE_CLOSE;
-        } else if (Sci2Card_GetReceiptTestFlag()) {
+        } else if (Sci2Card_IsDispenserEmpty()) {
             fade->Set(0, 0x78, 0x78);
             MsgPopup_Open(POPUP_NO_NEW_CARDS);
             state = STATE_NOTICE;

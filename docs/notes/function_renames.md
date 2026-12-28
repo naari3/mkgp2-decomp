@@ -4690,3 +4690,35 @@ KartCharacterParam_GetIdentityIndex	GetIdentityIndex__10KartDriverCFv
 KartItem_QueryEffectStateFromIse	QueryEffectStateFromIse__10KartDriverFv
 KartSlot_GetHitFaceVariant	GetHitFaceVariant__10KartDriverFv
 KartSlot_RecordItemHit	RecordItemHit__10KartDriverFii
+
+### 2026-12-28: card reader commands named after what they do
+
+Command 0xB0 dispenses a new card (the CARD DISPENSER TEST runs only it and
+the eject; the save of a new card starts with it), 0xA0 cleans the reader
+with the cleaning card inserted (it resets the count of prints since the last
+cleaning), and 0x33 with options (0, 1) takes in an inserted card. The flag
+that was called the receipt test flag is set when a dispense finds no card
+left and gates the "no new cards" messages.
+
+| Address | Old name | New name |
+|---|---|---|
+| 0x800773F0 | `SendCmdReset__8Sci2CardFv` | `SendCmdClean__8Sci2CardFv` |
+| 0x800779AC | `SendCmdCleaning__8Sci2CardFv` | `SendCmdDispense__8Sci2CardFv` |
+| 0x80092B60 | `Sci2Card_WaitCleaningComplete` | `Sci2Card_WaitCleanComplete` |
+| 0x80092D04 | `Sci2Card_BeginReset` | `Sci2Card_BeginClean` |
+| 0x80092D4C | `Sci2Card_WaitResetComplete` | `Sci2Card_WaitDispenseComplete` |
+| 0x80092F04 | `Sci2Card_BeginCleaning` | `Sci2Card_BeginDispense` |
+| 0x800934F0 | `CardSave_Tick_PollCleaningResult` | `CardSave_Tick_PollDispenseResult` |
+| 0x80098320 | `card_send_read_cmd_init_dup_unused` | `card_send_read_cmd_start` |
+| 0x800987A8 | `card_cleaning_state_machine` | `card_insert_state_machine` |
+| 0x800989C4 | `card_send_cleaning_cmd_init` | `card_send_insert_cmd_init` |
+| 0x800991D8 | `Sci2Card_FlagReceiptTestEnable` | `Sci2Card_SetDispenserEmpty` |
+| 0x800991E4 | `Sci2Card_GetReceiptTestFlag` | `Sci2Card_IsDispenserEmpty` |
+| 0x806D1226 | `g_cardReceiptTestFlag` | `g_cardDispenserEmpty` |
+| 0x806D1237 | `g_cleaningForceReset` | `g_cardInsertForceReset` |
+| 0x806D1238 | `g_cleaningBusy` | `g_cardInsertBusy` |
+| 0x806D1248 | `g_cardSaveCleaning` | `g_cardSaveRestock` |
+
+Also: `SCI2CMD_RESET`/`SCI2CMD_CLEANING` are `SCI2CMD_CLEAN`/`SCI2CMD_DISPENSE`,
+`CARDCMD_CLEANING` and `CARDSAVE_CLEANING` end in `_DISPENSE`, and
+`BackupData::card.receiptTest` is `dispenserEmpty`.

@@ -67,7 +67,7 @@ clFlowEntry::clFlowEntry() {
     SetRumbleOutput(0, 1);
     SetRumbleOutput(1, 1);
     if (clean) {
-        card_send_cleaning_cmd_init();
+        card_send_insert_cmd_init();
     } else {
         sprite->SetAnimParam(0x1B21, 0x1B20);
     }
@@ -89,7 +89,7 @@ clFlowEntry::~clFlowEntry() {
 
 int clFlowEntry::Update() {
     RumbleUpdate();
-    if (this->clean) card_cleaning_state_machine();
+    if (this->clean) card_insert_state_machine();
     int peers = CountPeersWithRole(1);
     if (this->peers != peers) {
         if (this->sprite) this->sprite->SetAnimParam((short)g_entryPeerAnimIds[this->peers], (short)g_entryPeerAnimIds[peers]);
