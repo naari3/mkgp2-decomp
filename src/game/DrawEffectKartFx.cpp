@@ -772,7 +772,7 @@ void KartFx_TubuTick(DrawEffect *self)
     Mtx44_GetTranslation_ColMajor(&trans, root);
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_CH_A_02_TUBU, 0);
         self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
         Vec3_Set(&self->slot.color, 1.0f, 0.5f, 0.0f);
@@ -805,7 +805,7 @@ void KartFx_TubuTick(DrawEffect *self)
             self->work.settle.factor = 1.0f;
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (self->work.timers[0] == 0) {
             Vec3_Scale(5.0f, &self->vel, &self->vel);
             if (!self->work.flags[0]) {
@@ -1381,7 +1381,7 @@ void KartFx_SmokeTick(DrawEffect *self)
     }
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
         switch (self->work.flags[0]) {
         case TERRAIN_ROAD:
@@ -1409,7 +1409,7 @@ void KartFx_SmokeTick(DrawEffect *self)
             self->work.smokeSpark.reach = 0.0f;
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->work.smokeSpark.alpha += 0.25f;
         if (1.0f <= self->work.smokeSpark.alpha) {
             self->work.smokeSpark.alpha = 1.0f;
@@ -1497,7 +1497,7 @@ void KartFx_TireMarkTick(DrawEffect *self)
     }
 
     switch (self->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         int idx;
 
         switch (c->flags[1]) {
@@ -1830,7 +1830,7 @@ void KartFx_MudOrWaterTipTick(DrawEffect *self)
     }
 
     switch (self->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         float yaw;
 
         if ((int)(unsigned char)self->work.flags[0] == TERRAIN_WATER_SPLASH) {
@@ -2412,7 +2412,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
     ending=0;
     if ((motion->mask & ITEMFX_HIT_BLOCKED)!=0) ending=1;
     switch(e->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (e->variant==0) e->slot.BindResourceEx(FXMODEL_SIELD_CUP, 0);
         else e->slot.BindResourceEx(FXMODEL_IT_G_01_REFLECT_SHIELD, 0);
         e->slot.visible=0;
@@ -2434,7 +2434,7 @@ void KartFx_ShieldTick(DrawEffect *e) {
         }
         e->work.charge.scale=1.0f; e->work.flags[0]=0; e->work.flags[1]=-1; e->state=2; e->step=0;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         switch(e->step) {
         case DRAWEFFECT_STATE_SETUP:
             e->slot.visible=1; e->slot.alpha=1.0f; e->rot.z=0.0f;
@@ -2707,7 +2707,7 @@ void KartFx_DashLineTick(DrawEffect *effect) {
     float matrix[4][4];
     Vec screen, cameraOffset, kartOffset;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(FXMODEL_LINE_DASH_W, 0);
         effect->slot.flags = 1;
         Vec3_Set(&cameraOffset, 0.0f, 0.0f, 50.0f);
@@ -2737,7 +2737,7 @@ void KartFx_DashLineTick(DrawEffect *effect) {
         }
         Vec3_Copy(&effect->slot.color, &g_driftSparkColors[Rand_RangeIntMax(31) % 7]);
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         effect->slot.alpha += 0.2f * effect->work.glow.peak;
         if (effect->work.glow.peak < effect->slot.alpha) {
             effect->slot.alpha = effect->work.glow.peak;
@@ -3025,7 +3025,7 @@ void KartFx_ElecAuraTick(DrawEffect *effect) {
  * spot around the kart; it grows, shrinks and frees itself. */
 void KartFx_ElecSparkTick(DrawEffect *effect) {
     switch (effect->state) {
-    case 0: {
+    case DRAWEFFECT_STATE_SETUP: {
         effect->slot.BindResourceEx(FXMODEL_ELECTRIC, 0);
         effect->slot.alpha = 1.0f;
         Vec3_Set(&effect->work.offset, 0.0f,
@@ -3354,7 +3354,7 @@ void KartFx_KlaxonWaveTick(DrawEffect *effect) {
 /* One note (FXMODEL_KLAXON_NOTE1..3) of KartFx_KlaxonWaveTick. */
 void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (Rand_RangeIntMax(15) % 3) {
         case 0: effect->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1, 0); break;
         case 1: effect->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2, 0); break;
@@ -3371,7 +3371,7 @@ void KartFx_KlaxonWaveNoteTick(DrawEffect *effect) {
         effect->slot.alpha = 1.0f;
         effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (effect->work.timers[0] == 0) { effect->state = 2; effect->step = 0; }
         break;
     case 2:
@@ -3449,7 +3449,7 @@ void KartFx_KlaxonNoteSpawner(DrawEffect *effect) {
 /* One note (FXMODEL_KLAXON_NOTE1..3) of KartFx_KlaxonNoteSpawner. */
 void KartFx_KlaxonNoteTick(DrawEffect *effect) {
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (Rand_RangeIntMax(15) % 3) {
         case 0: effect->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1, 0); break;
         case 1: effect->slot.BindResourceEx(FXMODEL_KLAXON_NOTE2, 0); break;
@@ -3460,7 +3460,7 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
         ++effect->state;
-    case 1: {
+    case DRAWEFFECT_STATE_RUN: {
         float step, maximum, current;
         current = effect->scale;
         step = 0.1f;
@@ -3552,7 +3552,7 @@ void KartFx_CreamTick(DrawEffect *effect)
     Vec transformed;
     float scale;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (effect->variant == 0) effect->slot.BindResourceEx(FXMODEL_CREAM_L, 0);
         else effect->slot.BindResourceEx(FXMODEL_PLATE_CREAM_S, 0);
         effect->slot.flags = 1;
@@ -3568,7 +3568,7 @@ void KartFx_CreamTick(DrawEffect *effect)
         effect->state = DRAWEFFECT_STATE_RUN;
         effect->step = 0;
         /* Initialization continues immediately into the growth state. */
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         switch (effect->step) {
         case 0:
             effect->work.timers[0] = 0;
@@ -3659,7 +3659,7 @@ void KartFx_KartTintTick(DrawEffect *e) {
     if (s->HasFlag(ITEMFX_ITEM_STRUCK)) interrupt = 1;
     if (e->finished) { e->ResetShadow(); e->Free(); return; }
     switch (e->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         e->work.tint.alpha = 0.0f;
         e->work.tint.red = 0.0f; e->work.tint.green = 0.0f; e->work.tint.blue = 0.0f;
         if (red) e->work.tint.red = 1.0f;
@@ -3669,7 +3669,7 @@ void KartFx_KartTintTick(DrawEffect *e) {
         if (green) e->work.flags[0] = 2;
         if (blue) e->work.flags[0] = 3;
         e->work.flags[1] = 0; ++e->state; e->step = 0;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (red || green || blue) {
             e->work.tint.red = 0.0f; e->work.tint.green = 0.0f; e->work.tint.blue = 0.0f;
             if (red) e->work.tint.red = 1.0f;
@@ -3931,7 +3931,7 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_CURSE_PURPLE, 0);
         if (self->variant == 0) {
             Mtx44_GetTranslation_RowMajor(&self->pos, KartDriver_GetJointByIdx(self->work.driver, 2));
@@ -3957,7 +3957,7 @@ void DrawEffect_Cb_CurseSmoke(DrawEffect *self)
         self->work.offset.z = self->work.offset.z - 3.0f;
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->work.piece.grow += 0.3f;
         if (1.0f <= self->work.piece.grow) {
             self->work.piece.grow = 1.0f;

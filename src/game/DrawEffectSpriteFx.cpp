@@ -1617,7 +1617,7 @@ static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128
  * effect's variant and its countdown timers[0]. */
 void ToonSmoke_Update(DrawEffect *e) {
     switch (e->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (celebAnim[e->variant] == 0) {
             e->slot.BindResourceEx(FXMODEL_AT_EF_TOONSMOKE, 0);
         } else {
@@ -1636,7 +1636,7 @@ void ToonSmoke_Update(DrawEffect *e) {
             0.1f * ((float)(celebY1[e->variant] - celebY0[e->variant]) / (float)celebDuration[e->variant]);
         e->vel.z = 0.0f;
         ++e->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (e->work.timers[0]) {
             --e->work.timers[0];
         }

@@ -146,7 +146,7 @@ void DrawEffect_Cb_KlaxonNote_Tick(DrawEffect *self) {
         break;
     default:
         break;
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (Rand_RangeIntMax(0xF) % 3) {
         case 0:
             self->slot.BindResourceEx(FXMODEL_KLAXON_NOTE1, 0);
@@ -491,7 +491,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
     float d;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
         self->slot.flags = 1;
         switch (self->variant) {
@@ -510,7 +510,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
         self->work.flags[2] = 0;
         self->state++;
         self->step = 0;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
             Vec3_Set(&self->work.origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
@@ -993,7 +993,7 @@ void Effect_Explosion_Compound_Update(DrawEffect *effect) {
 void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
     Vec direction;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (effect->variant == 0) {
             effect->slot.BindResource(FXMODEL_EXP_RED);
         } else {
@@ -1010,7 +1010,7 @@ void Effect_ExplosionRedOrWhite_Update(DrawEffect *effect) {
         }
         ++effect->state;
         /* fall through: the first growth step runs in the same update */
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         effect->work.scaled.grow += 0.2f;
         if (1.0f < effect->work.scaled.grow) {
             effect->work.scaled.grow = 1.0f;
@@ -1289,7 +1289,7 @@ void Effect_Kansyakudama_Update(DrawEffect *effect) {
         Mtx44_GetTranslation_RowMajor(&position, effect->work.driver->GetKartRootMtx());
     }
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(FXMODEL_KANSYAKUDAMA, 0);
         effect->slot.SetAnimSpeed(0.25f);
         if (effect->work.driver) {
@@ -1303,7 +1303,7 @@ void Effect_Kansyakudama_Update(DrawEffect *effect) {
         }
         effect->slot.visible = 0;
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         if (effect->work.timers[0] == 0) {
             effect->slot.visible = 1;
             effect->slot.SetAnimFrame(0.0f);

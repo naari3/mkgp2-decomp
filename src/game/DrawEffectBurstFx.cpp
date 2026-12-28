@@ -176,7 +176,7 @@ void DrawEffect_Cb_Fog_Spawner(DrawEffect *self) {
 
 void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.BindResourceEx(FXMODEL_KIRI, 0);
         Vec3_Set(&self->slot.color, 1.0f, 1.0f, 1.0f);
         self->work.scaled.base = Rand_RangeFloat(0.5f, 1.5f);
@@ -184,7 +184,7 @@ void DrawEffect_Cb_Fog_Tick(DrawEffect *self) {
         self->slot.alpha = 0.0f;
         self->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->slot.alpha += 0.06666667f;
         if (1.0f <= self->slot.alpha) {
             self->work.timers[0] = 0;

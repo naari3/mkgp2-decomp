@@ -463,7 +463,7 @@ void DrawEffect_MudOrWaterTier_Update(DrawEffect *self) {
 
 void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (self->step) {
         case DRAWEFFECT_STATE_SETUP:
             self->work.timers[0] = 3;
@@ -475,7 +475,7 @@ void DrawEffect_WaterRingTimed_Update(DrawEffect *self) {
             break;
         }
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         self->slot.BindResource(FXMODEL_PLATE_WATERRING);
         self->slot.alpha = 1.0f;
         switch (self->work.flags[0]) {

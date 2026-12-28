@@ -258,7 +258,7 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         break;
     default:
         break;
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (!effect->work.flags[0]) {
             effect->slot.BindResourceEx(FXMODEL_KIRA2, 0);
         } else {
@@ -287,7 +287,7 @@ void Effect_StarBurst_Update(DrawEffect *effect) {
         effect->rot.z = 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f);
         ++effect->state;
         effect->step = 0;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         effect->rot.z = Angle_Wrap(0.034906577f + effect->rot.z);
         effect->scale =
             effect->work.pulse.size *
@@ -309,7 +309,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
         break;
     default:
         break;
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(FXMODEL_KIRA2, 0);
         effect->slot.visible = 0;
         effect->work.twinkle.size = Rand_RangeFloat(0.7f, 1.3f);
@@ -327,7 +327,7 @@ void Effect_SparkPlain_Update(DrawEffect *effect) {
         }
         effect->work.twinkle.yOffset = 0.0f;
         ++effect->state;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         effect->work.twinkle.yOffset -= 0.1f;
         effect->work.twinkle.phase = Angle_Wrap(0.5235987f + effect->work.twinkle.phase);
         {
@@ -399,7 +399,7 @@ void Effect_SmokePiece_Update(DrawEffect *effect) {
     Vec translation;
     Vec delta;
     switch (effect->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         switch (effect->work.flags[2]) {
         case 0:
             effect->slot.BindResourceEx(FXMODEL_SMOKE_NORMAL_W, 0);
@@ -446,7 +446,7 @@ void Effect_SmokePiece_Update(DrawEffect *effect) {
         effect->work.piece.pull = 1.0f;
         ++effect->state;
         break;
-    case 1: {
+    case DRAWEFFECT_STATE_RUN: {
         float limit;
         effect->work.piece.grow += 0.3f;
         limit = 1.0f;
