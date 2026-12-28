@@ -14807,12 +14807,12 @@ of address order. The functions come out in the order the class declares them.
 
 `python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
 Its verdict on RTTI names is stricter than main.dol, so build before giving up.
-Still in address order (2, 12-28 11:30Z): DVDLoad, clNormal3D. clFloatCntSchedule was one, with its two destructors as
+Still in address order (1, 12-28 19:46Z): DVDLoad. clFloatCntSchedule was one, with its two destructors as
 strong functions; both are inline, and its own functions (a constructor and a
 destructor of an owner) are dropped.
-clNormal3D turns once Object_CopyFieldsRotPosScale is a plain function behind
-BlendQuatLerp and BlendQuatLerp stays a call; it is 13 statements short of that
-(3 with HSD_JObjGetRotation written out twice).
+clNormal3D turned with its joint walkers as members (BlendOrCopy,
+CopyTransform) and BlendQuatLerp reading the two sides of each axis into
+locals before it blends them: that passes the 30 statements.
 Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
 (`dont_inline`; CourseBanner::Update is 5 statements short of the limit),
 DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls

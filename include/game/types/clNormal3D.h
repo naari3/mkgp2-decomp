@@ -30,8 +30,8 @@ struct clNormal3D {
     HSD_JObj *root;       /* +0x2c */
     HSD_JObj *model;      /* +0x30: built by clModelM_Construct; used instead of root when set */
     AnimRow *row;         /* +0x34: the attached animation */
-    unsigned char unused38;       /* +0x38 only cleared */
-    unsigned char ownsModel;      /* +0x39 the joints are released without an archive too */
+    unsigned char unused38;       /* +0x38 */
+    unsigned char ownsModel;       /* +0x39 */
     unsigned char _pad_3a[2];     /* +0x3a */
     HSD_JObj *boundJoint; /* +0x3c: the joint mtx/animMtx drive (the root by default) */
     HSD_JObj **table;     /* +0x40: every joint of the model */
@@ -56,6 +56,7 @@ struct clNormal3D {
     void SetJObjPositionX(float x);
     void SetJObjPositionY(float y);
     void SetJObjPositionZ(float z);
+    void SetJointScale(HSD_JObj *jobj, float x, float y, float z);
     void SetJObjScaleVec(float *scale);
     float GetJObjRotationX();
     float GetJObjRotationZ();
@@ -81,6 +82,9 @@ struct clNormal3D {
     int GetJObjPositionVec(Vec *position);
     void BlendOrCopyTimed(HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend);
     void BlendQuatLerp(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, float weight);
+    /* The joint trees below, blended or, without a blend tree, copied. */
+    void BlendOrCopy(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, float weight);
+    void CopyTransform(HSD_JObj *src, HSD_JObj *dst);
     int CountJObjs(HSD_JObj *jobj, int count);
     int StartAnim(float frame, float speed, float endFrame);
     int Exec();

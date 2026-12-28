@@ -579,7 +579,7 @@ config.libs = [
             Object(Matching, "game/OSAlloc_Game.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/PrintState.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clJobRunner.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-                        Object(Matching, "game/clNormal3D.cpp", extab_padding=b""),
+                        Object(Matching, "game/clNormal3D.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/texPalette.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clCSPartsWindowArrow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clRsCard.cpp", extab_padding=b"", extra_cflags=["-inline deferred,noauto", *cflags_msl_cpp]),
