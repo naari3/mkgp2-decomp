@@ -442,6 +442,12 @@ enum FlowSprite {
     RES_PLATE_BLUE = 0x1E86,           /* tpl2_sp_plate03.tpl */
     RES_PLATE_BLUE_LARGE = 0x1E88,     /* tpl2_sp_plate04.tpl */
     RES_CARD_IMG_01 = 0x1D08,          /* tpl2_sp_card_img01.tpl: Mario and Pac-Man karts */
+    RES_POPUP_BAR = 0x157C,            /* tpl2_JP_sp_001.tpl: green bar behind a popup line */
+    RES_CHARASEL_BAR = 0x16AD,         /* tpl2_JP_sp_CHARAsel02.tpl: blue bar (character / kart select) */
+    RES_ITEMSEL_BAR = 0x1E3D,          /* tpl2_sp_ITEMsel_add.tpl: dark bar */
+    RES_NAMCAM_BG_TALL = 0x50B,        /* namCAM_bg.tpl 192x288: blue checks */
+    RES_NAMCAM_BG_SQUARE = 0x50C,      /* namCAM_bg.tpl 192x192 */
+    RES_NAMCAM_ICON = 0x540,           /* namCAM_Icon.tpl: small swirl */
     RES_CARDINFO_ROUND_STARS = 0x15C8, /* the stars 1-4 of a cup's rounds */
     RES_CARDINFO_ROUND_STARS_ON = 0x15FD, /* the same in orange: every round cleared */
     RES_CARDINFO_CHOICE_FRAME = 0x15D2,

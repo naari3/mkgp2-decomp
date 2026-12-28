@@ -179,7 +179,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x169b);
     PreloadResource(0x16ac);
     PreloadResource(0x16ae);
-    PreloadResource(0x16ad);
+    PreloadResource(RES_CHARASEL_BAR);
     PreloadResource(0x16af);
     for (i = 0; i < 0xd; i++) {
         PreloadResource((int)g_charaFrameParams[i].animA);
@@ -307,7 +307,7 @@ clFlowChara::~clFlowChara() {
     ReleaseResource(0x169B);
     ReleaseResource(0x16AC);
     ReleaseResource(0x16AE);
-    ReleaseResource(0x16AD);
+    ReleaseResource(RES_CHARASEL_BAR);
     ReleaseResource(0x16AF);
     ReleaseResource(0x16A8);
     {
@@ -694,7 +694,7 @@ void clFlowChara::Draw() {
         }
     }
     if (state == STATE_OPEN || state == STATE_SELECT || state == STATE_DECIDED) {
-        SprSlot_Create(0x16ad, 5, 0, 0, 0);
+        SprSlot_Create(RES_CHARASEL_BAR, 5, 0, 0, 0);
         SprSlot_SetPos(260.0f, 388.0f);
         SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(), texMgr, 6);

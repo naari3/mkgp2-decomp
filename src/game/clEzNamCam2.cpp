@@ -38,13 +38,13 @@ static inline void NamCamDrawBorders() {
     const float (*b)[2] = kNamCamBorderB;
     for (int i = 0; i < 4; ++i, ++a, ++b) {
         rc.Clear();
-        rc.resId = 0x50B;
+        rc.resId = RES_NAMCAM_BG_TALL;
         float firstX = a[0][0];
         float firstY = a[0][1];
         rc.Show(firstX, firstY, lbl_806DA590);
         rc.DrawOnce(0);
         rc.Clear();
-        rc.resId = 0x50C;
+        rc.resId = RES_NAMCAM_BG_SQUARE;
         float y, x;
         x = b[0][0];
         y = b[0][1];
@@ -164,8 +164,8 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     else camera = 1;
     SetSyncTarget(FLOW_NAMCAM);
     TextRenderer_GetInstance();
-    PreloadResource(0x50B);
-    PreloadResource(0x50C);
+    PreloadResource(RES_NAMCAM_BG_TALL);
+    PreloadResource(RES_NAMCAM_BG_SQUARE);
     PreloadResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         PreloadResource(RES_NAMCAM_CAMERA_UNAVAILABLE);
@@ -214,8 +214,8 @@ clEzNamCam2::~clEzNamCam2() {
     list.p->KillAll();
     /* Normal array destruction uses the global array-delete runtime. */
     ::delete[] text;
-    ReleaseResource(0x50B);
-    ReleaseResource(0x50C);
+    ReleaseResource(RES_NAMCAM_BG_TALL);
+    ReleaseResource(RES_NAMCAM_BG_SQUARE);
     ReleaseResource(RES_NAMCAM_DIGIT_0);
     if (!isEnglishVersion()) {
         ReleaseResource(RES_NAMCAM_CAMERA_UNAVAILABLE);

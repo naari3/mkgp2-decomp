@@ -470,7 +470,7 @@ clFlowCCItem::clFlowCCItem() :
     rc.blendMode = GX_BM_BLEND;
     rc.blendSrc = GX_BL_ONE;
     rc.blendDst = GX_BL_ONE;
-    rc.resId = 0x1E3D;
+    rc.resId = RES_ITEMSEL_BAR;
     rc.Show(320.0f, 154.0f, 1.0f);
     rc.SetScaleXY(1.2f, 1.0f);
     handle = rc.CreateHandle(4);
@@ -551,7 +551,7 @@ clFlowCCItem::~clFlowCCItem() {
     for (int i = 0; i < 60; i++) {
         SpriteHandle_Destroy(handles[i]);
     }
-    ReleaseResource(0x1E3D);
+    ReleaseResource(RES_ITEMSEL_BAR);
     if (indicator != 0) {
         delete indicator;
         indicator = 0;
@@ -579,7 +579,7 @@ int clFlowCCItem::Update() {
             rc.blendMode = GX_BM_BLEND;
             rc.blendSrc = GX_BL_ONE;
             rc.blendDst = GX_BL_ONE;
-            rc.resId = 0x1E3D;
+            rc.resId = RES_ITEMSEL_BAR;
             rc.Show(320.0f, 154.0f, 1.0f);
             rc.SetScaleXY(1.2f, 1.0f);
             SpriteHandle_Destroy(handle);
