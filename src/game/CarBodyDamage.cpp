@@ -342,28 +342,13 @@ nsCarBodyDamage::clDamage::~clDamage() {}
 /* 0x80054660 */
 CarDamageActions::~CarDamageActions() {}
 
-static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x8005453C: reset the impact effect state. */
 void nsCarBodyDamage::clDamage::Init() {
 
     vel.Set(0.0f, 0.0f, 0.0f);
-    ImpactMtx_Identity(&start, 0.0f, 1.0f);
-    ImpactMtx_Identity(&mtx, 0.0f, 1.0f);
-    ImpactMtx_Identity(&rot, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
+    rot.Identity();
     axis.Set(0.0f, 0.0f, 0.0f);
     timer = 0;
     angle = 0.0f;
@@ -437,8 +422,7 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, cons
     self->vel=*velocity;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
     for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
-    for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
-    self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
+    self->rot.Identity();
     self->timer=timer;
     Vec3c up;
     up.Set(self->start.m[1][0], self->start.m[1][1], self->start.m[1][2]);
@@ -506,28 +490,13 @@ int CarDamageActions::TryArmSlip(const Vec3c *velocity, int timer, float value, 
     return 1;
 }
 
-static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x80053C70: reset the quake effect and flag the owner's car. */
 void nsCarBodyDamage::clTornadoDamage::Init() {
 
     base.Set(0.0f, 0.0f, 0.0f);
     axis.Set(0.0f, 0.0f, 0.0f);
-    QuakeMtx_Identity(&start, 0.0f, 1.0f);
-    QuakeMtx_Identity(&mtx, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;
@@ -566,28 +535,13 @@ int CarDamageActions::TornadoLift(const Matrix44 *pose) {
     return 1;
 }
 
-static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x8005399C: reset the jump effect state. */
 void nsCarBodyDamage::clFlyDamage::Init() {
 
     vel.Set(0.0f, 0.0f, 0.0f);
-    JumpMtx_Identity(&start, 0.0f, 1.0f);
-    JumpMtx_Identity(&mtx, 0.0f, 1.0f);
-    JumpMtx_Identity(&rot, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
+    rot.Identity();
     spin.Set(0.0f, 0.0f, 0.0f);
     timer = 0x22;
     owner->kart->SetMaxFallSpeed(35.0f);
@@ -634,8 +588,7 @@ extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Ve
     self->vel=*position;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
     for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
-    for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
-    self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
+    self->rot.Identity();
     Vec3c v;
     v.Set(velocity->x, velocity->y, velocity->z);
     v.Normalize();
@@ -671,30 +624,12 @@ int CarDamageActions::TryArmFly(Vec3c *position, Vec3c *velocity, Matrix44 *pose
     return 1;
 }
 
-/* JumpMtx_Identity, QuakeMtx_Identity and ImpactMtx_Identity below have the
- * same body. One copy at file scope, outside the merged files' namespaces,
- * gave another main.dol (12-27), so each file keeps its own. */
-static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one) {
-    int i;
-    int j;
-
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 4; j++) {
-            m->m[i][j] = zero;
-        }
-    }
-    m->m[3][3] = one;
-    m->m[2][2] = one;
-    m->m[1][1] = one;
-    m->m[0][0] = one;
-}
-
 /* 0x80053168: reset the keyframe buffers and arm the owner's car. */
 void nsCarBodyDamage::clTractorBeamDamage::Init() {
 
     pos.Set(0.0f, 0.0f, 0.0f);
-    KeyframeMtx_Identity(&start, 0.0f, 1.0f);
-    KeyframeMtx_Identity(&mtx, 0.0f, 1.0f);
+    start.Identity();
+    mtx.Identity();
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     owner->kart->physicsOn = 1;

@@ -721,7 +721,7 @@ void DriveBehavior::Update() {
     }
 }
 
-DriveMtx *DriveBehavior::GetMatrix() { return &mtx; }
+Matrix44 *DriveBehavior::GetMatrix() { return &mtx; }
 
 unsigned char DriveBehavior::IsItemLocked() { return itemLocked; }
 

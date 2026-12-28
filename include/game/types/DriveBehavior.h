@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_DRIVEBEHAVIOR_H
 #define GAME_TYPES_DRIVEBEHAVIOR_H
 
+#include "game/types/Matrix44.h"
 /* How an item hit makes an enemy kart drive (clEnemyHitPosture.cpp): the
  * queue of reaction steps, each an item id whose EnemyItemTable drive type
  * says what to do, the speed and turn values they set, and the posture
@@ -16,28 +17,13 @@ struct DriveStep {
     int duration;
 };
 
-struct DriveMtx {
-    float m[4][4];
-
-    void Identity() {
-        m[0][0] = 0.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
-        m[1][0] = 0.0f; m[1][1] = 0.0f; m[1][2] = 0.0f; m[1][3] = 0.0f;
-        m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 0.0f; m[2][3] = 0.0f;
-        m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 0.0f;
-        m[3][3] = 1.0f;
-        m[2][2] = 1.0f;
-        m[1][1] = 1.0f;
-        m[0][0] = 1.0f;
-    }
-};
-
 class DriveBehavior {
 public:
     DriveBehavior(KartDriver *owner, KartVisual *visual);
     ~DriveBehavior();
 
     void Update();
-    DriveMtx *GetMatrix();
+    Matrix44 *GetMatrix();
     unsigned char IsItemLocked();
     unsigned char IsNoSpin();
     float GetYawBias();
@@ -60,7 +46,7 @@ public:
     float phase;
     unsigned char spin;      /* ShouldSpin; set by drive type 12 */
     unsigned char pad29[7];
-    DriveMtx mtx;
+    Matrix44 mtx;
     std::deque<DriveStep> queue;
 };
 
