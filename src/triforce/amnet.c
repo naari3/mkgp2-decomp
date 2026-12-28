@@ -25,8 +25,8 @@ const u32 kNetSockCfgKind3[10] = {0x00040000, 0x00001000, 0x00000020, 0x00000000
 const u32 kNetLinkACfgKind3[6] = {0x00080000, 0x00080000, 0x0007F000, 0x00000000, 0x00080000, 0x00080000};
 
 const NetHandler kAmSrvHandlers0000[12] = {
-    AmSrv_Ack, AmSrv_Ack, AmSrv_SetStateFlags_Cmd2, AmSrv_SetStateFlags_Cmd3, AmSrv_SetMemBase, AmSrv_ReadMem32,
-    AmSrv_WriteMem32, AmSrv_SetStateWord7, AmSrv_ReadStateWord, AmSrv_Ack, AmSrv_ReadMemBlock, AmSrv_WriteMemBlock,
+    AmSrv_Ack, AmSrv_Ack, AmSrv_SetResetKind_Cmd2, AmSrv_SetResetKind_Cmd3, AmSrv_SetMemBase, AmSrv_ReadMem32,
+    AmSrv_WriteMem32, AmSrv_SetResetError, AmSrv_ReadStateWord, AmSrv_Ack, AmSrv_ReadMemBlock, AmSrv_WriteMemBlock,
 };
 
 const NetHandler kAmSrvHandlers0300[4] = {AmSrv_Ack, AmSrv_Ack, AmSrv_SetStateWords9And10, AmSrv_Ack};

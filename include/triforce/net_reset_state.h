@@ -11,7 +11,7 @@ typedef struct NetResetState {
     /* 0x08 */ void* cb[4];           /* Net_SetCallback */
     /* 0x18 */ unsigned short kind;   /* 2, 3: reset requested (3 = with media) */
     /* 0x1A */ unsigned char pad1A[2];
-    /* 0x1C */ unsigned long error;   /* AmSrv_SetStateWord7 */
+    /* 0x1C */ unsigned long error;   /* AmSrv_SetResetError */
     /* 0x20 */ unsigned long word20;
     /* 0x24 */ unsigned long word24;  /* AmSrv_SetStateWords9And10 */
     /* 0x28 */ unsigned long word28;

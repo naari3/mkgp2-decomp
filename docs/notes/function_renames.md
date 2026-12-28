@@ -5438,3 +5438,14 @@ with them.
 |---|---|---|
 | 0x802937C8 | AmUart_SetMaxRead | AmUart_SetMaxSend |
 | 0x806A1CE0 (data) | g_amUartRxBuffer | g_amUartTxChunk |
+
+## The media board's reset request (lane 3, 12-28)
+
+These AmSrv handlers store what acLibUpdateMedia reads as a reset request:
+its kind (2 or 3, from the request's flags) and its error code.
+
+| Address | Old | New |
+|---|---|---|
+| 0x802913CC | AmSrv_SetStateWord7 | AmSrv_SetResetError |
+| 0x802916E4 | AmSrv_SetStateFlags_Cmd2 | AmSrv_SetResetKind_Cmd2 |
+| 0x80291690 | AmSrv_SetStateFlags_Cmd3 | AmSrv_SetResetKind_Cmd3 |
