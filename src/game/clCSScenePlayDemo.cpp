@@ -489,7 +489,7 @@ void DemoRace::Draw() {
             this->environment->RenderSubsystemPass4_Timed();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_QUAD);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_FLASH);
-            if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawUIHelperIfActive();
+            if (g_currentLap < g_totalLaps + 1) g_itemSelects[0]->DrawHud();
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_IRIS);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_SHAKE);
             teSingleton<clScreenEffect>::GetInstance()->RenderPass(SCREENFX_ROULETTE);

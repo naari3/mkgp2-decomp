@@ -818,7 +818,7 @@ void clGameSingle::Draw() {
         this->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 |
                               g_hudPartMask8 | g_hudPartMask9);
         if (g_currentLap < g_totalLaps + 1) {
-            g_itemSelects[0]->DrawUIHelperIfActive();
+            g_itemSelects[0]->DrawHud();
         }
         this->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 |
                               g_hudPartMask13 | g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);

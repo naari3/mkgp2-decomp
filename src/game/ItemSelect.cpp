@@ -143,7 +143,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
     return this->slot;
 }
 
-void ItemSelect::DrawUIHelperIfActive() {
+void ItemSelect::DrawHud() {
     if (this->hud != 0) {
         this->hud->Draw();
     }
