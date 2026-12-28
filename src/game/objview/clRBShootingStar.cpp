@@ -93,6 +93,7 @@ extern "C" {
 extern const Vec kShootingStarPoints[12];
 #include "sysdolphin/baselib/jobj.h"
 }
+/* The next of the 48 table values (0 to 1), round and round. */
 inline float clRBShootingStar::Variation() {
     if (variationIndex >= 48) {
         variationIndex = 0;
@@ -111,6 +112,8 @@ inline void clRBShootingStar::FreeParticle(StarSparkle *&out) {
     }
     out = 0;
 }
+/* A sparkle grows, fades in over 10 frames and out over 30, and is freed at
+ * 40. */
 inline void StarSparkle::UpdateParticle() {
     scale += speed;
     if (age < 10.0f) {
@@ -122,6 +125,8 @@ inline void StarSparkle::UpdateParticle() {
         age = -1.0f;
     }
 }
+/* Starts shooting star index at its joint, facing the camera and stretched at
+ * random, and sets a delay of 30 to 60 frames before the next. */
 inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
     HSD_JObj *joint;
     matrices[index].age = 0.0f;
@@ -134,6 +139,8 @@ inline void clRBShootingStar::InitializeMatrix(clCamera *scene, int index) {
     matrices[index].matrix[2][3] = joint->mtx[2][3];
     delay = (int)(30.0f + 30.0f * Variation());
 }
+/* Ages the shooting stars (89 frames each); from frame 20 each drops a
+ * sparkle at the next of its 12 trail points every second frame. */
 inline void clRBShootingStar::UpdateMatrices(int &i) {
     unsigned int point;
     ShootingStar *p;

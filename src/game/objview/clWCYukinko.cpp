@@ -181,6 +181,8 @@ static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->velocity.y = 2.0f * NextVelocity(o) - 1.0f;
     p->velocity.z = 10.0f;
 }
+/* A live particle moves along its spirit's axes and grows; it slows by 0.2 a
+ * frame, fades out below 5 and is freed when it stops. */
 inline void YukinkoParticle::UpdateParticle() {
     if (-1.0f != alpha) {
         pos.x += xAxis.x * velocity.x + yAxis.x * velocity.y + zAxis.x * velocity.z;
@@ -243,6 +245,8 @@ void clWCYukinko::Update() {
     }
 }
 
+/* Draws the live particles in view as camera-facing models of their size and
+ * alpha. */
 static inline void DrawParticles(Owner *o, float (*view)[4], int &i) {
     YukinkoParticle *p;
     GXChannel ch(o->model->GetRootJObj(), HSD_JObjGetDObj(o->model->GetRootJObj()), 0x40000000, 1);

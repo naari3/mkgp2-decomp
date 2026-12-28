@@ -171,6 +171,8 @@ static inline void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend
                                             GXDATA_F32(&from[component]));
     }
 }
+/* Side side's vertices, blend of the way from the first shape's to the
+ * second's. */
 inline void MorphNode::Blend(int side, float blend) {
     int i;
     for (i = 0; i < count; i++) {
@@ -180,6 +182,8 @@ inline void MorphNode::Blend(int side, float blend) {
         BlendVector(dst, b, a, blend);
     }
 }
+/* Each side's blend and alpha from its wave angle: the wave builds and fades
+ * in up to 90 degrees, then breaks back by a fifth and fades out. */
 inline void MorphNode::Sides(float angles[2]) {
     int side;
     for (side = 0; side < 2; side++) {
