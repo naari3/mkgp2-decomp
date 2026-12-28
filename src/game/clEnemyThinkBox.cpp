@@ -145,7 +145,7 @@ extern "C"{
 #include "game/clEnemyParam.h"
 #include "game/clGameMain.h"
 }
-static inline void ResetPairRecords()
+static void ResetPairRecords()
 {
     for (int i = 0; i < 8; i++) {
         g_aiPairRecords[i].kartId = -1;
@@ -161,7 +161,7 @@ static inline void ResetPairRecords()
         g_aiPairRecords[i].paceTimer = -1;
     }
 }
-static inline KartTuningEntry *GetSlotTuning(int i) {
+static KartTuningEntry *GetSlotTuning(int i) {
     int cup;
     int round = g_roundIndex;
     cup = g_cupId;
@@ -170,7 +170,7 @@ static inline KartTuningEntry *GetSlotTuning(int i) {
 /* Sets up race slot i: a clEnemyThink for a computer kart (driver 6), with
  * avoidance off when the GP tuning's avoidMode is 1 and a start dash picked;
  * for a player kart (driver 0-3) only its pair record. */
-static inline void InitializeSlot(int i, int flag) {
+static void InitializeSlot(int i, int flag) {
     ProcessSystemTick(0);
     g_enemyThinks[i] = 0;
     int driver = RaceSlot_GetDriverId(i);
@@ -250,7 +250,7 @@ inline void clEnemyThink::SetSpeed(float min, float max) {
 }
 extern "C"{
 /* The player kart in last place (FindFirst: in first place) among slots 0-3. */
-static inline clCarObject *FindLast() {
+static clCarObject *FindLast() {
     clCarObject *last = 0;
     int worst = 0;
     for (int i = 0; i < 4; ++i) {
@@ -265,7 +265,7 @@ static inline clCarObject *FindLast() {
     }
     return last;
 }
-static inline clCarObject *FindFirst() {
+static clCarObject *FindFirst() {
     clCarObject *first = 0;
     int best = 8;
     for (int i = 0; i < 4; ++i) {
