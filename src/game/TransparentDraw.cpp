@@ -192,31 +192,10 @@ SceneLightEntry::SceneLightEntry() {
     desc.u.data = 0;
 }
 
-inline int SceneLightObj::RefDec() {
-    unsigned char unreferenced;
-    if ((unreferenced = (refcount == (unsigned short)0xFFFF))) {
-        return unreferenced;
-    }
-    return refcount-- == 0;
-}
-
-static inline void SceneLight_Delete(SceneLightObj *obj) {
-    if (obj != 0) {
-        obj->vt->fn30(obj);
-        obj->vt->fn34(obj);
-    }
-}
-
-static inline void SceneLight_Unref(SceneLightObj *obj) {
-    if (obj != 0 && obj->RefDec()) {
-        SceneLight_Delete(obj);
-    }
-}
-
 SceneLightEntry::~SceneLightEntry() {
     if (handle != 0) {
         handle->next = 0;
-        SceneLight_Unref(handle);
+        HsdRef_Unref(handle);
         handle = 0;
     }
 }

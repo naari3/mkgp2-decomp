@@ -2,11 +2,10 @@
 #define GAME_TYPES_SCENELIGHTENTRY_H
 
 #include "game/types/hsd_desc.h"
+#include "game/HsdRefInline.h"
 
-/* The HSD light object (HSD_LObj) as this pool sees it: vtable, reference
- * count, the current-light chain and the position. */
-typedef struct SceneLightObjVtbl SceneLightObjVtbl;
-
+/* The HSD light object (HSD_LObj) as this pool sees it: the current-light
+ * chain and the position. */
 typedef struct SceneLightPos {
     unsigned char pad0[0xC];
     float x;    /* 0x0C */
@@ -14,21 +13,12 @@ typedef struct SceneLightPos {
     float z;    /* 0x14 */
 } SceneLightPos;
 
-typedef struct SceneLightObj {
-    SceneLightObjVtbl *vt;         /* 0x00 */
-    unsigned short refcount;  /* 0x04 */
-    unsigned char pad6[6];
+typedef struct SceneLightObj : HsdRefObj {
+    unsigned char pad8[4];
     struct SceneLightObj *next;    /* 0x0C */
     unsigned char pad10[8];
     SceneLightPos *pos;            /* 0x18 */
-    int RefDec();
 } SceneLightObj;
-
-struct SceneLightObjVtbl {
-    unsigned char pad0[0x30];
-    void (*fn30)(SceneLightObj *); /* 0x30 */
-    void (*fn34)(SceneLightObj *); /* 0x34 */
-};
 
 /* registered entry: new SceneLightEntry allocates 0x84 bytes. It keeps its own
  * copy of a scene light description and of everything the description points
