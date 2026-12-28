@@ -202,6 +202,9 @@ typedef struct Sci2Card {
         m_status[2] = c;
     }
 
+    /* A reply frame is [?, len, len - 1 bytes, xor sum of len and those
+     * bytes]: 1 while it is incomplete, 2 for a whole frame with a good sum,
+     * 3 for a bad sum. Receive writes the same test out. */
     inline int CheckFrame(unsigned char *rx, int rxLen)
     {
         int len;
@@ -227,6 +230,9 @@ typedef struct Sci2Card {
         return 2;
     }
 
+    /* Reads what the port holds into m_rxBuf: 2 once a whole good frame is
+     * in (its status bytes 3-5 go to m_status), 3 for a bad sum or an
+     * overflow, else 0 or 1 (1 when only one byte was waiting). */
     inline int Receive()
     {
         int count;
@@ -281,7 +287,7 @@ typedef struct Sci2Card {
     }
 
     int m_state;
-    unsigned char m_status[4];
+    unsigned char m_status[4]; /* the last reply's three status bytes */
     unsigned char *m_txBuf;
     int m_txLen;
     unsigned char *m_rxBuf;
