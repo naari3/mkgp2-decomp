@@ -322,7 +322,8 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool yes, int layer_, int id)
         text1 = YesNo_GetNoText(kind_, 1);
     }
     scale = 0.0f;
-    SetScale(scale);
+    scaleX = scale;
+    scaleY = scale;
     alpha = 0xFF;
     fade->Set(0.0f, 0.0f, 1);
     appear->Set(0.0f, 1.1f, 0xF);
