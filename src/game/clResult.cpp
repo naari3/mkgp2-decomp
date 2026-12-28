@@ -7,7 +7,7 @@
 #include "game/sprite/Sprite.h"
 extern "C" {
 #include "game/clFlowItem.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/clMnSetting.h"
 #include "game/clMnPopup.h"
 #include "game/clMnYesNoWindow.h"

@@ -7,7 +7,7 @@
  */
 
 #include "game/Rumble.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/clGame.h"
 #include "game/types/clMenuInput.h"
 #include "game/GameIds.h"
@@ -130,12 +130,12 @@ static inline unsigned int Item_NameSprite(int n) {
 struct OptionDrawPoint { float x, y; };
 
 extern "C" {
-/* KartPreview.cpp's; see the PreviewModel_Queue note above */
+/* clCSModel.cpp's; see the PreviewModel_Queue note above */
 
 }
 
 extern "C" {
-/* KartPreview.cpp's (it returns int); see the PreviewModel_Queue note above */
+/* clCSModel.cpp's (it returns int); see the PreviewModel_Queue note above */
 int PreviewModel_InitLists(void);
 clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id);
 

@@ -5,7 +5,7 @@
 
 struct clNormal3D;
 
-/* A 0x20-byte coloured 3D model (game/KartPreview.cpp): the constructor loads
+/* A 0x20-byte coloured 3D model (game/clCSModel.cpp): the constructor loads
  * `resource` into a clNormal3D; Draw renders it at (x, y) in (r, g, b, a). */
 struct clCSModel : clCSModelInterface {
     clNormal3D *model;

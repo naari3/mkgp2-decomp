@@ -1,5 +1,5 @@
-#ifndef GAME_KARTPREVIEW_H
-#define GAME_KARTPREVIEW_H
+#ifndef GAME_PREVIEWMODEL_H
+#define GAME_PREVIEWMODEL_H
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -18,4 +18,4 @@ void PreviewModel_RenderLayer(int layer);
 
 }
 
-#endif /* GAME_KARTPREVIEW_H */
+#endif /* GAME_PREVIEWMODEL_H */

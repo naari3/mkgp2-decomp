@@ -2,7 +2,7 @@
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
 #include "game/misc3d/Backup_Region.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/StrPcbDevice.h"
 
 #include "game/miyazakishare/DListUtil.h"

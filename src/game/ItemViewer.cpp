@@ -18,7 +18,7 @@
 #include "game/types/InputPlayer.h"
 #include "game/types/TextManager.h"
 #include "game/SpriteHandle.h"
-#include "game/KartPreview.h"
+#include "game/PreviewModel.h"
 #include "game/ItemTables.h"
 
 extern "C" {
