@@ -421,6 +421,10 @@ extern "C" unsigned char PlayerData_LoadFromCard(PlayerData *self, const void *r
     return result;
 }
 
+/* Returns the card's format version (PlayerCardVersion), or -1 when the
+ * checksum (the byte sum of the CARD_TRACK_BYTES with the CHECKSUM field
+ * zeroed) or the three APP-CODE bytes do not match. raw is left as it was;
+ * self is not read. */
 extern "C" int PlayerData_ReadCardVersion(void *self, unsigned char *raw) {
     const char *const messages = cardPool;
     Bitpack pack;
