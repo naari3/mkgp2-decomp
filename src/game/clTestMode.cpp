@@ -2526,6 +2526,22 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int startCursor)
 }
 
 /* Entering a card test page: the cursor on the second line, no test running. */
+/* The service button moves the cursor between the two menu lines. */
+static inline void StepCardTestMenu(TestPage *self, InputPlayer *input) {
+    if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
+        self->blink = 31;
+        if (++self->sub > 1) self->sub = 0;
+    }
+}
+
+static inline void ShowCardRwStatus(TestPage *self) {
+    if (self->text != 0) {
+        unsigned char status1, status2, status3;
+        Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
+        CardRwStatus_Draw(self, status1, status2, status3);
+    }
+}
+
 static inline void ResetCardTest(TestPage *self) {
     self->sub = 1;
     self->step = 0;
@@ -2541,10 +2557,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-                self->blink = 31;
-                if (++self->sub > 1) self->sub = 0;
-            }
+            StepCardTestMenu(self, input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     self->sub = 100;
@@ -2582,11 +2595,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int startCurs
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_cleaningTestItems, self->sub + 3);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
             case 1:
@@ -2623,10 +2632,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-                self->blink = 31;
-                if (++self->sub > 1) self->sub = 0;
-            }
+            StepCardTestMenu(self, input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     self->sub = 100;
@@ -2667,11 +2673,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int startCur
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_readWriteTestItems, self->sub + 3);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
             case 1:
@@ -2708,10 +2710,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-                self->blink = 31;
-                if (++self->sub > 1) self->sub = 0;
-            }
+            StepCardTestMenu(self, input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     self->sub = 100;
@@ -2749,11 +2748,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int startCurs
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_dispenseTestItems, self->sub + 3);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
             case 1:
@@ -2782,10 +2777,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         if (self->step == 0) {
             InputPlayer *input = GetInputManager()->GetPlayer(0);
-            if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-                self->blink = 31;
-                if (++self->sub > 1) self->sub = 0;
-            }
+            StepCardTestMenu(self, input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     self->sub = 100;
@@ -2823,11 +2815,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_printTestItems, self->sub + 3);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
             case 1:
@@ -3126,10 +3114,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
         if (self->step == 0) {
-            if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-                self->blink = 31;
-                if (++self->sub > 1) self->sub = 0;
-            }
+            StepCardTestMenu(self, input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     if (self->GetBackup()->card.captured == 1) {
@@ -3190,11 +3175,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int startCursor
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_dataRepairItems, self->sub + 4);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (self->text != 0) {
             BackupData *backup = self->GetBackup();
             if (backup->card.captured == 1) {
@@ -3249,10 +3230,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
         if (self->step == 0) {
-            if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-                self->blink = 31;
-                if (++self->sub > 1) self->sub = 0;
-            }
+            StepCardTestMenu(self, input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     self->sub = 100;
@@ -3302,11 +3280,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_reprintItems, self->sub + 3);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
             case 1:
@@ -3405,11 +3379,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int startCurs
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_cardRwInitItems, self->sub + 3);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             if (self->step == 1 || self->step == 2 || self->step == 3 || self->step == 4) {
                 DrawText(self->text, 84, 192, 7, 1.0f, "NOW INITIALIZING");
@@ -3450,10 +3420,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
     if (phase == TESTPHASE_INPUT) {
         InputPlayer *input = GetInputManager()->GetPlayer(0);
         if (self->step == 0) {
-            if (self->error == CARDRW_OK && input->IsPressed(INPUT_SERVICE)) {
-                self->blink = 31;
-                if (++self->sub > 1) self->sub = 0;
-            }
+            StepCardTestMenu(self, input);
             if (input->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     self->sub = 100;
@@ -3508,11 +3475,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int startCursor)
     }
     if (phase == TESTPHASE_DRAW) {
         TestPage_DrawItems(self, g_renewItems, self->sub + 3);
-        if (self->text != 0) {
-            unsigned char status3, status2, status1;
-            Sci2Card_Singleton_Get()->GetResponseStatus(&status1, &status2, &status3);
-            CardRwStatus_Draw(self, status1, status2, status3);
-        }
+        ShowCardRwStatus(self);
         if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
             switch (self->step) {
             case 1:
