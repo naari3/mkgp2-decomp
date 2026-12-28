@@ -3,12 +3,14 @@
 
 /* GX channel: binds an HSD JObj/DObj pair (with its MObj and first PObj)
  * as the current GX render state.  Used by extlib.cpp
- * (0x8007D11C..0x8007DC08).  The HSD types below are minimal views of the
- * sysdolphin baselib objects; GX types are the SDK's. */
+ * (0x8007D11C..0x8007DC08).  The HSD objects are the shared game/types
+ * views of the sysdolphin baselib ones; GX types are the SDK's. */
 
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 
+/* game/types/VtxDesc.h (HSD_PObj::verts) with the SDK's enum types, for the
+ * GX calls. */
 typedef struct HSD_VtxDescList {
     GXAttr attr;          /* 0x00 */
     GXAttrType attr_type; /* 0x04 */
@@ -19,25 +21,9 @@ typedef struct HSD_VtxDescList {
     void *vertex;         /* 0x14 */
 } HSD_VtxDescList;
 
-typedef struct HSD_PObj {
-    void *class_info;         /* 0x00 */
-    struct HSD_PObj *next;    /* 0x04 */
-    HSD_VtxDescList *verts;   /* 0x08 */
-    u16 flags;                /* 0x0C */
-    u16 n_display;            /* 0x0E */
-    u8 *display;              /* 0x10 */
-} HSD_PObj;
+#include "game/types/HSD_PObj.h"
 
-typedef struct HSD_MObjInfo {
-    u8 pad00[0x50];
-    void (*unset)(struct HSD_MObj *mobj, u32 renderMode); /* 0x50 */
-} HSD_MObjInfo;
-
-typedef struct HSD_MObj {
-    HSD_MObjInfo *class_info; /* 0x00 */
-    u8 pad04[0x18];
-    void *colors; /* 0x1C: channel colour table for GXChannel_PushChannelColors */
-} HSD_MObj;
+#include "game/types/HSD_MObj.h"
 
 #include "sysdolphin/baselib/dobj.h"
 

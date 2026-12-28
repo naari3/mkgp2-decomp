@@ -103,7 +103,7 @@ int GXChannel::Bind() {
     HSD_MObjSetCurrent(this->dobj->mobj);
     HSD_MObjSetup(this->dobj->mobj, this->renderMode);
 
-    SetupArrayDesc(this->dobj->pobj->verts);
+    SetupArrayDesc((HSD_VtxDescList *)this->dobj->pobj->verts);
     SetupVtxDesc(this->dobj->pobj);
 
     switch (this->dobj->pobj->flags & (POBJ_CULLFRONT | POBJ_CULLBACK)) {
@@ -132,7 +132,7 @@ int GXChannel::Bind() {
     HSD_VtxDescList *desc;
 
     GXClearVtxDesc();
-    for (desc = pobj->verts; desc->attr != GX_VA_NULL; desc++) {
+    for (desc = (HSD_VtxDescList *)pobj->verts; desc->attr != GX_VA_NULL; desc++) {
         GXSetVtxDesc(desc->attr, desc->attr_type);
         switch (desc->attr) {
         case GX_VA_PNMTXIDX:
@@ -370,7 +370,7 @@ int GXChannel::PushTransform(Mtx mtx) {
         }
     }
 
-    GXChannel_PushChannelColors((struct TECnst *)this->dobj->mobj->colors);
+    GXChannel_PushChannelColors((struct TECnst *)this->dobj->mobj->texp);
 
     for (dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         for (pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {
