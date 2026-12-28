@@ -59,6 +59,7 @@ public:
     void SetFrameSprite(int slot, int anim, int index, float scale);
     void SetupCharacterDisplay(int character);
     int CharacterAtSlot(int visualIdx);
+    void SetupModelMatrix();
 };
 
 #endif

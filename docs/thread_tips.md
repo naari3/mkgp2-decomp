@@ -2220,7 +2220,7 @@ labels with #defines; plain literals now) and mapobject.
     in a third one is a function the linker dropped. clFlowChara's 0.36
     (between CharaSelect_SetupCharacterDisplay (now `clFlowChara::SetupCharacterDisplay`) and FrameSet_SetSprite (now `clFlowChara::SetFrameSprite`), which
     the deferred compile emits last-defined first) came back as an ASSUMED
-    `CharaSelect_SetupModelMatrix` defined between them and inlined into
+    `CharaSelect_SetupModelMatrix` (now `clFlowChara::SetupModelMatrix`) defined between them and inlined into
     Update; Update matched after declaring its three matrices
     `scale, rotation, translation`.
   - Named pool entries (FLOAT_ARROW_SCALE and the like in symbols.txt) are

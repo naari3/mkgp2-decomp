@@ -148,7 +148,6 @@ struct InputManager;
 
 /* -inline deferred: the definitions below come in reverse address order. */
 extern "C" {
-extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self);
 }
 
 /* 0x801C4EA8 */
@@ -398,7 +397,7 @@ int clFlowChara::Update() {
                 this->SetFrameSprite(i, 0x20, -1, 0.7f);
             }
             FlowGuide_Open(0x1AE1);
-            CharaSelect_SetupModelMatrix(this);
+            SetupModelMatrix();
             this->SetupCharacterDisplay(this->CharacterAtSlot(this->selection));
             this->display = 1;
             this->pending = 1;
@@ -796,16 +795,16 @@ int clFlowChara::CharacterAtSlot(int visualIdx) {
  * selectScale). ASSUMED: a function of its own, inlined into Update and
  * dropped by the linker; its 0.36 sits in the pool between the constants of
  * SetupCharacterDisplay and SetFrameSprite. */
-extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self) {
+void clFlowChara::SetupModelMatrix() {
     Mtx scale, rotation, translation;
     PSMTXScale(scale, 0.36f, 0.36f, 0.36f);
     PSMTXRotRad(rotation, 'y', 0.0f);
     const float *pos = selectScale;
     PSMTXTrans(translation, pos[0], pos[1], pos[2]);
-    PSMTXIdentity(self->matrix);
-    PSMTXConcat(scale, self->matrix, self->matrix);
-    PSMTXConcat(rotation, self->matrix, self->matrix);
-    PSMTXConcat(translation, self->matrix, self->matrix);
+    PSMTXIdentity(this->matrix);
+    PSMTXConcat(scale, this->matrix, this->matrix);
+    PSMTXConcat(rotation, this->matrix, this->matrix);
+    PSMTXConcat(translation, this->matrix, this->matrix);
 }
 
 /* Shows the character under the cursor: loops its select model's pose
