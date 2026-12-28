@@ -939,8 +939,7 @@ void clNormal3D::TranslateAndMul(float x, float y, HSD_JObj *jobj)
             for (; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
                 HSD_MObj *mobj = HSD_DObjGetMObj(dobj);
                 if (mobj != 0) {
-                    HSD_TObj *tobj;
-                    for (tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
+                    for (HSD_TObj *tobj = HSD_MObjGetTObj(mobj); tobj != 0; tobj = HSD_TObjGetNext(tobj)) {
                         if ((tobj->flags & 0xF) == 0) {
                             PSMTXConcat(m, tobj->mtx, tobj->mtx);
                         }

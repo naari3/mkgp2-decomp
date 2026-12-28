@@ -19,11 +19,10 @@ extern "C" void DisplayBuffers_Reset(void) {
     TEXHeader *header;
     TEXDescriptor *descriptor;
     TEXPalette *palette;
-    int i;
     header = g_displayBufferStates;
     descriptor = g_displayBufferLinks;
     palette = g_displayBufferEntries;
-    for (i = 0; i <= 3; i++) {
+    for (int i = 0; i <= 3; i++) {
         header->height = 128;
         header->width = 128;
         header->format = GX_TF_RGB565;

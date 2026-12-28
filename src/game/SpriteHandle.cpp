@@ -242,11 +242,10 @@ static void SpriteHandle_DebugReport(int id, float x, float y, float rot, int li
 }
 
 void SpriteLists_Clear(void) {
-    int i;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         g_spriteLists[i].clear();
     }
-    for (i = 0; i < 16; i++) {
+    for (int i = 0; i < 16; i++) {
         g_spriteListHolder.lists[i].clear();
     }
 }
@@ -337,32 +336,26 @@ static void SortPair(float &a, float &b) {
 /* Whether the sprite's rotated box (in resource 0x1B8C's size for a mode-2
  * rectangle) touches the 640x480 screen. */
 unsigned char ResCtrl::IsOnScreen() {
-    int id;
     float sx;
     float sy;
     float w;
-    float h;
     float minX;
     float maxX;
     float minY;
-    float maxY;
-    float sn;
-    float c;
     float hh;
     float hw;
     float ex;
-    float ey;
     float x;
     float y;
 
-    id = 0x1B8C;
+    int id = 0x1B8C;
     if (this->mode != 2) {
         id = this->resId;
     }
     sx = this->scaleX;
     sy = this->scaleY;
     w = this->width;
-    h = this->height;
+    float h = this->height;
     if (this->resId != 2) {
         ResourceTable_GetSizeXY(id, &w, &h);
     }
@@ -371,13 +364,13 @@ unsigned char ResCtrl::IsOnScreen() {
     minX = x;
     maxX = x;
     minY = y;
-    maxY = y;
-    sn = LUTTrig_SinRad(this->rotation);
-    c = LUTTrig_CosRad(this->rotation);
+    float maxY = y;
+    float sn = LUTTrig_SinRad(this->rotation);
+    float c = LUTTrig_CosRad(this->rotation);
     hw = w * sx;
     hh = h * sy;
     ex = 0.5f * (c * hw - sn * hh);
-    ey = 0.5f * (sn * hw + c * hh);
+    float ey = 0.5f * (sn * hw + c * hh);
     if (!this->flag) {
         minX += 0.5f * hw;
         minY += 0.5f * hh;
@@ -412,7 +405,6 @@ int SpriteResId_Resolve(int x) { return x; }
 void SpriteHandle::UpdateCorners() {
     float sx;
     float sy;
-    int i;
     ResourceTable_GetScaleXY(this->resId, &sx, &sy);
     signed char kind = ResourceTable_GetFlagsByte(this->resId);
     this->uvFlip = 0;
@@ -428,7 +420,7 @@ void SpriteHandle::UpdateCorners() {
     float cs = LUTTrig_CosRad(this->rot);
     if (kind == 9) {
         float centeredCorners[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             this->corner[i][0] = cs * (w * centeredCorners[i][0]) - sn * (h * centeredCorners[i][1]);
             this->corner[i][1] = sn * (w * centeredCorners[i][0]) + cs * (h * centeredCorners[i][1]);
             if (this->posMode_026 == 1) {
@@ -441,7 +433,7 @@ void SpriteHandle::UpdateCorners() {
         }
     } else if (this->hasUV) {
         float cm[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             float xx = w * cm[i][0];
             float yy = h * cm[i][1];
             this->corner[i][0] = xx * this->uv[0] + yy * this->uv[1] + this->uv[2];
@@ -455,7 +447,7 @@ void SpriteHandle::UpdateCorners() {
             { 0.0f, -1.0f }, { -0.5f, -1.0f }, { -1.0f, -1.0f },
         };
         float *o = off[kind];
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             float xx = w * cb[i][0];
             float yy = h * cb[i][1];
             xx += w * o[0];
@@ -558,8 +550,7 @@ extern "C" int ReleaseResource(int id) {
 }
 
 extern "C" void ResEntry_ReleaseAll(void) {
-    int i;
-    for (i = 0; i < 600; i++) {
+    for (int i = 0; i < 600; i++) {
         ResourceSlot *e = &g_spriteResSlots[i];
         e->Release();
         g_spriteResRefCounts[i] = 0;
@@ -577,8 +568,7 @@ extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
 
 static ResourceSlot *FindSlot(int group)
 {
-    int i;
-    for (i = 0; i < 600; i++) {
+    for (int i = 0; i < 600; i++) {
         if (group == g_spriteResSlots[i].group) {
             return &g_spriteResSlots[i];
         }
@@ -701,11 +691,10 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
         float th = d0->tex->height;
         ResourceTable_GetOffsetXY(baseId, &h->texUV[0][0], &h->texUV[0][1]);
         float iw;
-        float ih;
         h->texUV[0][0] += 0.5f;
         h->texUV[0][1] += 0.5f;
         iw = 1.0f / tw;
-        ih = 1.0f / th;
+        float ih = 1.0f / th;
         h->texUV[0][0] = iw * h->texUV[0][0];
         h->texUV[0][1] = ih * h->texUV[0][1];
         h->texUV[1][0] = iw * (h->texW - 1.0f) + h->texUV[0][0];
@@ -751,12 +740,10 @@ int ResCtrl::CreateHandleEx(int type, unsigned char keep) {
                 float tw2 = d2->tex->width;
                 float th2 = d2->tex->height;
                 ResourceTable_GetOffsetXY(resId, &uv[0][0], &uv[0][1]);
-                float iw2;
-                float ih2;
                 uv[0][0] += 0.5f;
                 uv[0][1] += 0.5f;
-                iw2 = 1.0f / tw2;
-                ih2 = 1.0f / th2;
+                float iw2 = 1.0f / tw2;
+                float ih2 = 1.0f / th2;
                 uv[0][0] = iw2 * uv[0][0];
                 uv[0][1] = ih2 * uv[0][1];
                 uv[1][0] = iw2 * (w2 - 1.0f) + uv[0][0];
@@ -831,12 +818,11 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
 
 /* Draws the layers whose bits are set in mask, in one 2D pass. */
 extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
-    int i;
     if (mask == 0) {
         return;
     }
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (mask & (1 << i)) {
             SpriteHandle_DrawLayer(i);
         }
@@ -899,8 +885,7 @@ extern "C" void SpriteHandle_SetUV(int h, float *uv) {
 extern "C" void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, unsigned char b) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
-        int i;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             s->color[i] = (s->color[i] & 0xFF) | (r << 24) | (g << 16) | (b << 8);
         }
     }
@@ -909,8 +894,7 @@ extern "C" void SpriteHandle_SetRGB(int h, unsigned char r, unsigned char g, uns
 extern "C" void SpriteHandle_SetCornerAlpha(int h, unsigned char a) {
     if (h != 0) {
         SpriteHandle *s = GetHandle(h);
-        int i;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             s->color[i] = (s->color[i] & 0xFFFFFF00) | a;
         }
     }
@@ -923,10 +907,8 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
         SpriteHandle *s = &g_SpriteHandlePool[(h - 1) % 500];
         if (s->tevMode != 2 && s->resId != id && IsValidResourceId(id)) {
             ResourceSlot *e = FindSlot(ResourceTable_GetGroupKey(id));
-            unsigned int slot;
-            TEXDescriptor *d;
-            float texW, texH;
-            float iw, ih;
+            float texW;
+            float iw;
             if (e == 0) {
                 if (!PreloadResource(id)) {
                     return;
@@ -935,8 +917,8 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
             }
             s->baseResId = id;
             s->resId = id;
-            slot = ResourceTable_GetSlotIndex(id);
-            d = TEXGetPaletteEntry(e->palette, slot);
+            unsigned int slot = ResourceTable_GetSlotIndex(id);
+            TEXDescriptor *d = TEXGetPaletteEntry(e->palette, slot);
             s->texObj = &e->texObjs[slot];
             if (d->clut != 0) {
                 s->tlut = &e->tlutObjs[slot];
@@ -948,10 +930,10 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
             unsigned int texSlot = ResourceTable_GetSlotIndex(id);
             d = TEXGetPaletteEntry(e->palette, texSlot);
             texW = d->tex->width;
-            texH = d->tex->height;
+            float texH = d->tex->height;
             ResourceTable_GetOffsetXY(id, &s->texUV[0][0], &s->texUV[0][1]);
             iw = 1.0f / texW;
-            ih = 1.0f / texH;
+            float ih = 1.0f / texH;
             s->texUV[0][0] += 0.5f;
             s->texUV[0][1] += 0.5f;
             s->texUV[0][0] = iw * s->texUV[0][0];
@@ -979,8 +961,8 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
                 if (e2 != 0) {
                     float w2, h2;
                     float uv[4];
-                    float tw, th;
-                    float iw2, ih2;
+                    float tw;
+                    float iw2;
                     s->hasTex2 = 1;
                     s->resId2 = id;
                     unsigned int slot2 = ResourceTable_GetSlotIndex(id);
@@ -993,12 +975,12 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
                     }
                     ResourceTable_GetSizeXY(id, &w2, &h2);
                     tw = d->tex->width;
-                    th = d->tex->height;
+                    float th = d->tex->height;
                     ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
                     uv[0] += 0.5f;
                     uv[1] += 0.5f;
                     iw2 = 1.0f / tw;
-                    ih2 = 1.0f / th;
+                    float ih2 = 1.0f / th;
                     uv[0] = iw2 * uv[0];
                     uv[1] = ih2 * uv[1];
                     uv[2] = iw2 * (w2 - 1.0f) + uv[0];
@@ -1044,11 +1026,11 @@ extern "C" void SpriteHandle_RecomputeCull(int h) {
 /* Draws nothing (callbackOn 0) when all four corners lie off one side of the
  * 640 x 480 screen. */
 void SpriteHandle::UpdateCull() {
-    float minX, minY, maxX, maxY;
+    float minX, minY, maxX;
     minX = corner[0][0];
     maxX = corner[0][0];
     minY = corner[0][1];
-    maxY = corner[0][1];
+    float maxY = corner[0][1];
     for (int i = 0; i < 4; i++) {
         float x = corner[i][0];
         if (x < minX) {
@@ -1099,7 +1081,6 @@ extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
     Vec at;
     float n;
     float f;
-    int i;
 
     g_spriteCachedPosMode = posMode;
     GXSetZCompLoc(GX_FALSE);
@@ -1139,7 +1120,7 @@ extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
     GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
     GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     g_spriteCachedTevMode = 5;
-    for (i = 0; i < 15; i++) {
+    for (int i = 0; i < 15; i++) {
         g_spriteCachedTexSlots[i] = 0;
     }
     g_spriteCachedTexObj = 0;
@@ -1149,9 +1130,8 @@ extern "C" void SpriteHandle_Begin2D(unsigned char posMode) {
 }
 
 extern "C" void SpriteHandle_DrawAllLayers(void) {
-    int i;
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         SpriteHandle_DrawLayer(i);
     }
     SpriteHandle_End2D();
@@ -1161,11 +1141,10 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
 extern "C" void SpriteHandle_DrawLayer(int type) {
     AccumTimer accum(1);
     ScopedTimer timer(METRIC_SPRITE);
-    SpriteNode *node;
     SpriteNode *next;
     SpriteHandle *h;
 
-    for (node = g_spriteList->live.head; node; node = next) {
+    for (SpriteNode *node = g_spriteList->live.head; node; node = next) {
         next = node->next;
         h = &g_SpriteHandlePool[node->index];
         if (type == h->type) {
@@ -1185,7 +1164,6 @@ void SpriteHandle::DrawDefault() {
     int modeChanged = 0;
     int tevChanged = 0;
     SpriteUVTable tbl = { { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } } };
-    int i;
     GXTexCoordID coord;
     GXTexMapID map;
 
@@ -1321,7 +1299,7 @@ void SpriteHandle::DrawDefault() {
     }
 
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         if (!is3D) {
             GXPosition2f32(corner[i][0], corner[i][1]);
         } else {
@@ -1377,12 +1355,9 @@ ResourceSlot::ResourceSlot() {
  * buffers) and makes a GXTexObj, and a TLUT for colour-indexed ones, for
  * each texture in it. */
 unsigned char ResourceSlot::Load(int id) {
-    int group;
-    int i;
-
     RESSLOT_ASSERT(this);
     RESSLOT_ASSERT(id >= 0);
-    group = ResourceTable_GetGroupKey(id);
+    int group = ResourceTable_GetGroupKey(id);
     if (id < 0x2B00) {
         const char *path = ResourceTable_GetFilePathPtr(id);
         if (!path) {
@@ -1401,7 +1376,7 @@ unsigned char ResourceSlot::Load(int id) {
     texObjs = new GXTexObj[count];
     tlutObjs = new GXTlutObj[count];
     tlutNames = new unsigned char[count];
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         if (TEXGetPaletteEntry(palette, i)->clut) {
             tlutNames[i] = g_nextTlutName;
             g_nextTlutName++;
@@ -1475,25 +1450,21 @@ void ResourceSlot::Release() {
 unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
 {
     float sx, sy;
-    float w, h;
-    float fx, fy;
-    int idx;
-    int next;
-    ResourceSlot *slot;
-    TEXDescriptor *d;
+    float w;
+    float fx;
 
     if (!IsValidResourceId(id)) {
         return 0;
     }
-    idx = ResourceTable_GetSlotIndex(id);
+    int idx = ResourceTable_GetSlotIndex(id);
     ResourceTable_GetSizeXY(id, &sx, &sy);
-    slot = FindSlot(ResourceTable_GetGroupKey(id));
+    ResourceSlot *slot = FindSlot(ResourceTable_GetGroupKey(id));
     if (!slot) {
         return 0;
     }
-    d = TEXGetPaletteEntry(slot->palette, idx);
+    TEXDescriptor *d = TEXGetPaletteEntry(slot->palette, idx);
     w = d->tex->width;
-    h = d->tex->height;
+    float h = d->tex->height;
     if (d->clut) {
         GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
     }
@@ -1502,13 +1473,13 @@ unsigned char Resource_LoadTexUV(int id, float *uv, float *uv2)
     uv[0] += 0.5f;
     uv[0] += 0.5f;
     fx = 1.0f / w;
-    fy = 1.0f / h;
+    float fy = 1.0f / h;
     uv[0] = fx * uv[0];
     uv[1] = fy * uv[1];
     uv[2] = fx * (sx - 1.0f) + uv[0];
     uv[3] = fy * (sy - 1.0f) + uv[1];
 
-    next = ResourceTable_GetChainNextId(id);
+    int next = ResourceTable_GetChainNextId(id);
     if (next != -1) {
         if (!IsValidResourceId(next)) {
             return 0;

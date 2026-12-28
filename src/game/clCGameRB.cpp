@@ -637,8 +637,6 @@ RRPathFollower::RRPathFollower(const Vec *pos) {
  * unhittable, with kart parameter set kKartParams_CcVariant5 in 150cc, and
  * takes its timings from course (the challenge's RIRivalInfo). */
 RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
-    int i;
-
     info = course;
     car = 0;
     path = p;
@@ -665,7 +663,7 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     item = 0;
     accelScale = 0.0f;
     render = 0;
-    for (i = 0; i < 0x80; i++) {
+    for (int i = 0; i < 0x80; i++) {
         RaceContextSlot *slot = GetRaceContextPtr()->GetIfAlive(i);
         if (slot != 0 && slot->ownerKart == car->GetDriver()) {
             raceSlot = i;
@@ -687,8 +685,6 @@ RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
  * cameras, the HUD and the managers. */
 clCGameRB::clCGameRB() {
     Vec pos;
-    const RIRivalInfo *course;
-    float *mtx;
 
     car = 0;
     lakitu = 0;
@@ -706,7 +702,7 @@ clCGameRB::clCGameRB() {
     finished = 0;
     won = 0;
     resultFrames = 0;
-    course = (const RIRivalInfo *)MiniGame_GetCourseData();
+    const RIRivalInfo *course = (const RIRivalInfo *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
     SetReverseRoundFlag(0);
     environment = new CourseEnvironment;
@@ -725,7 +721,7 @@ clCGameRB::clCGameRB() {
     }
     g_playerRenderObj = car->GetDriver();
     SetPlayerCarObject(car);
-    mtx = car->GetTransformMatrix();
+    float *mtx = car->GetTransformMatrix();
     participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, car->GetDriver(), &mtx[12],
                                    &mtx[13], &mtx[14]);
     collision = new clObjCollChecker;
@@ -848,24 +844,20 @@ float RRPathFollower::CalcDistance(const Vec *from, const Vec *to) {
     int count = g_rivalRoutes[this->lane][this->route].count;
     Vec rel;
     Vec dir;
-    float dist;
-    int a;
-    int b;
-    int i;
 
-    dist = 0.0f;
-    a = RR_FindNearest(pts, count, from);
-    b = RR_FindNearest(pts, count, to);
+    float dist = 0.0f;
+    int a = RR_FindNearest(pts, count, from);
+    int b = RR_FindNearest(pts, count, to);
     if (a != b) {
         if (a > b) {
-            for (i = b; i < a; i++) {
+            for (int i = b; i < a; i++) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
                 dist += PSVECMag(&rel);
             }
         } else {
-            for (i = a; i < b; i++) {
+            for (int i = a; i < b; i++) {
                 rel.x = pts[i + 1].x - pts[i].x;
                 rel.y = pts[i + 1].y - pts[i].y;
                 rel.z = pts[i + 1].z - pts[i].z;
@@ -914,8 +906,6 @@ void RIRival::Tactics() {
     Vec hit;
     Vec nrm;
     float (*mtx)[4];
-    float dist;
-    float dot;
     RRPathFollower *f;
     int lane;
     int r;
@@ -945,10 +935,10 @@ void RIRival::Tactics() {
         Mtx_GetTranslation(&me, mtx);
         Mtx_GetTranslation(&other, o);
     }
-    dist = this->follower->CalcDistance(&other, &me);
+    float dist = this->follower->CalcDistance(&other, &me);
     PSVECSubtract(&other, &me, &dir);
     PSVECNormalize(&dir, &n);
-    dot = PSVECDotProduct(&dir, &side);
+    float dot = PSVECDotProduct(&dir, &side);
 
     if (dist > 800.0f) {
         this->accelScale = this->info->accelNear;
@@ -1072,7 +1062,6 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
      * 0.0f, z, 150.0f). Locals for them in front of the loop come out as
      * x, z and then the constants, in other registers. */
     for (;;) {
-        float dot;
         target.x = pts[seg].x;
         target.y = 0.0f;
         target.z = pts[seg].z;
@@ -1080,7 +1069,7 @@ inline void RRPathFollower::Follow(const Vec *pts, int last, const Vec *pos, Vec
         relp->x = target.x - pos->x;
         relp->y = 0.0f;
         relp->z = target.z - pos->z;
-        dot = PSVECDotProduct(relp, &dir);
+        float dot = PSVECDotProduct(relp, &dir);
         if (seg == last) {
             if (dot < endDist) {
                 float t = 150.0f - dot;
@@ -1116,7 +1105,6 @@ void RIRival::Update() {
     float steer;
     float accel;
     float (*mtx)[4];
-    float speed;
     float side;
     float t;
     Vec toAim;
@@ -1126,7 +1114,7 @@ void RIRival::Update() {
     accel = steer = 0.0f;
 
     mtx = this->car->GetDriver()->GetKartRootMtx();
-    speed = this->car->GetCurrentSpeed();
+    float speed = this->car->GetCurrentSpeed();
     this->Tactics();
     PSVECSubtract(&this->aim, &this->pos, &toAim);
     toAim.y = 0.0f;
@@ -1219,13 +1207,12 @@ int clCGameRB::Update() {
         clInputInterface *input = GetInputManager()->GetPlayer(0);
         if (g_raceEnded != 1) {
             float accelerator;
-            float brake;
             if (g_autoAccelerate == 0) {
                 accelerator = input->GetAccelerator();
             } else {
                 accelerator = 0.8f;
             }
-            brake = input->GetBrake();
+            float brake = input->GetBrake();
             flag = false;
             if (Input_IsIdle(accelerator, brake) && IsRaceStarted()) {
                 flag = true;

@@ -85,11 +85,10 @@ struct WaveTex {
     void UpdateUV() {
         UV *src;
         UV *dst;
-        int i;
-        float fu, fv;
+        float fu;
         fu = 360.0f * freqU;
-        fv = 360.0f * freqV;
-        for (i = 0; i < count; i++) {
+        float fv = 360.0f * freqV;
+        for (int i = 0; i < count; i++) {
             dst = &output[i];
             src = &input[indices[i]];
             GXDATA_SET_F32(&dst->u, ampU * LUT_CosineDeg(GXDATA_F32(&src->u) * fu + phaseV) + GXDATA_F32(&src->u));
@@ -114,7 +113,7 @@ static const char *sNightJoint = "MR_highway_kaimen_ni_joint";
  * at a UV array of its own (one entry per vertex) for UpdateUV to write.
  * Anything missing leaves it empty (Reset). */
 WaveTex::WaveTex(HSD_JObj *joint) {
-    int i, bytes, attr;
+    int i, attr;
     Reset();
     node = HSD_JObjGetDObj(joint);
     handle = node ? node->pobj : 0;
@@ -138,7 +137,7 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     if (i <= 0 || attrIndex < 0) {
         goto fail;
     }
-    bytes = (i + 1) * 24;
+    int bytes = (i + 1) * 24;
     copy = (VtxDesc *)HSD_MemAlloc(bytes);
     if (!copy) {
         goto fail;
@@ -179,13 +178,11 @@ fail:
 }
 
 clSea::clSea() {
-    const char *name;
-    const char *joint;
     DebugPrintf(" CreateMapEffect : clSea\n");
     model = 0;
     wave = 0;
-    name = 0;
-    joint = 0;
+    const char *name = 0;
+    const char *joint = 0;
     switch (g_cupId) {
     case CUP_MR:
         switch (g_courseVariantIdx) {

@@ -389,7 +389,6 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
 /* Frees the kart, tyres, driver, bones, animations and ponytail, and gives
  * back the camera and light. */
 clCSKartModel::~clCSKartModel() {
-    int i;
     {
         if (kart) {
             delete kart;
@@ -403,7 +402,7 @@ clCSKartModel::~clCSKartModel() {
         if (bonePose) {
             delete bonePose;
         }
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             if (anims[i]) {
                 delete anims[i];
             }

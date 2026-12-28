@@ -54,9 +54,7 @@ JyugemuReverseFlag::~JyugemuReverseFlag() {
 /* Lowers the sign over the kart while it drives the wrong way (state 1)
  * and raises it out of view otherwise, facing the camera. */
 int JyugemuReverseFlag::Tick() {
-    float bob;
     float(*matrix)[4];
-    clCamera *camera;
     Vec target, eye, direction;
     if (!this->model) {
         return 0;
@@ -80,12 +78,12 @@ int JyugemuReverseFlag::Tick() {
             }
         }
     }
-    bob = 40.0f * sinf(this->phase);
+    float bob = 40.0f * sinf(this->phase);
     matrix = this->driver->GetKartRootMtx();
     HSD_JObjSetTranslateX(this->model->GetRootJObj(), matrix[0][3]);
     HSD_JObjSetTranslateY(this->model->GetRootJObj(), 28.0f + matrix[1][3] + bob);
     HSD_JObjSetTranslateZ(this->model->GetRootJObj(), matrix[2][3]);
-    camera = GetCourseScene3D();
+    clCamera *camera = GetCourseScene3D();
     if (camera) {
         camera->GetEyePosition(&eye);
         camera->GetInterest(&target);

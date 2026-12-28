@@ -67,12 +67,11 @@ void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a) {
 int MJObj_InitMember_RGBA(void *obj) {
     MJObj *self = (MJObj *)obj;
     int ret = hsdJObj.parent.init(self);
-    int i;
 
     if (ret != 0) {
         return ret;
     }
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         self->rgba[i] = 0xff;
     }
     return 0;
@@ -126,12 +125,11 @@ extern "C" void clModelM_Construct(AnimRow *row, HSD_JObj **outModel, HSD_JObj *
     HSD_JObj *jobj;
     void *heap;
     char *model;
-    unsigned char *saved;
 
     model = hsdNew(&g_mjobjClassInfo);
     heap = HSD_MObjGetDefaultClass();
     HSD_MObjSetDefaultClass(&g_mobj1ClassInfo);
-    saved = g_mobjLoadOwner;
+    unsigned char *saved = g_mobjLoadOwner;
     g_mobjLoadOwner = ((MJObj *)model)->rgba;
     jobj = (HSD_JObj *)HSD_JObjLoadJoint(row->descriptor);
     HSD_JObjAddAnimAll(jobj, row->joint != 0 ? *row->joint : 0,
@@ -150,11 +148,10 @@ extern "C" void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b,
     int ir = 0.5f * (255.0f * r);
     int ig = 0.5f * (255.0f * g);
     int ib = 0.5f * (255.0f * b);
-    int ia;
 
     a = (a > 1.0f) ? 1.0f : a;
     a = (a < 0.0f) ? 0.0f : a;
-    ia = 255.0f * a;
+    int ia = 255.0f * a;
 
     if (hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
         MJObj_SetColorRGBA(self, ir & 0xFF, ig & 0xFF, ib & 0xFF, ia & 0xFF);

@@ -54,13 +54,12 @@ inline float PathCursor::OffsetDistance(int step, float x, float y, float z) {
  * leaves where it was. */
 int PathCursor::FindNearest(float *outDist, float x, float y, float z, float maxDist) {
     int i;
-    int saved;
     float dist;
 
     if (this->points == 0) {
         return -1;
     }
-    saved = this->cursor;
+    int saved = this->cursor;
     float bestDist = maxDist;
     int best = -1;
     this->cursor = 0;
@@ -112,7 +111,6 @@ inline float PathCursor::ProjectAlongSegment(int step, float x, float z) {
  * -1 if none. */
 int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, float z, float *outDist) {
     int best;
-    int saved;
 
     if (this->points == 0) {
         return -1;
@@ -126,7 +124,7 @@ int PathCursor::FindBestAhead(int start, int from, int to, float x, float y, flo
     if (from >= to) {
         return -1;
     }
-    saved = this->cursor;
+    int saved = this->cursor;
     int step = from;
     float dist = -1.0f;
     best = -1;

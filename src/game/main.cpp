@@ -86,16 +86,14 @@ int
 main(void)
 {
     unsigned char serviceMode[16]; /* BootDispatcher sets [0] to 1 for test mode */
-    FlowDispatcher *dispatcher;
-    int mode;
 
     BootDispatcher(serviceMode);
     DeadCounters_PostBootReset();
-    mode = 3;
+    int mode = 3;
     if (serviceMode[0] == 1) {
         mode = 12;
     }
-    dispatcher = FlowDispatcher_Create(g_sceneDefs, mode);
+    FlowDispatcher *dispatcher = FlowDispatcher_Create(g_sceneDefs, mode);
     dispatcher->MainLoop();
     delete dispatcher;
     Game_Shutdown();

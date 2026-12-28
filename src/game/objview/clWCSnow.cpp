@@ -20,7 +20,6 @@ static const ZoneSrc sSnowZones[2] = {
     {{{2431.5332f, 0.0f, -3633.7336f}, {3803.7332f, 0.0f, -4088.4663f}, {4258.466f, 0.0f, -2716.2664f}, {2886.2659f, 0.0f, -2261.5337f}}, 0, 0.0f, 0.0f},
 };
 clWCSnow::clWCSnow() {
-    int i;
     DebugPrintf(" CreateMapEffect : clWCSnow\n");
     model = 0;
     table = 0;
@@ -39,7 +38,7 @@ clWCSnow::clWCSnow() {
     model->SetFlags(0x40000000, 0);
     table = new ZoneVolume(sSnowZones, 2);
     particles = new SnowParticle[SNOW_PARTICLES];
-    for (i = 0; i < SNOW_PARTICLES; i++) {
+    for (int i = 0; i < SNOW_PARTICLES; i++) {
         particles[i].active = 0;
     }
 }
@@ -50,8 +49,7 @@ clWCSnow::~clWCSnow() {
     DebugPrintf(" DeleteMapEffect : clWCSnow\n");
 }
 inline SnowParticle *clWCSnow::FindFree() {
-    int i;
-    for (i = 0; i < SNOW_PARTICLES; i++) {
+    for (int i = 0; i < SNOW_PARTICLES; i++) {
         if (particles[i].active == 0) {
             return &particles[i];
         }
@@ -140,10 +138,9 @@ void clWCSnow::Update() {
     int i;
     SnowParticle *p;
     unsigned char wasEnabled;
-    clCamera *scene;
     float motion = 0.0f;
     wasEnabled = enabled;
-    scene = GetCourseScene3D();
+    clCamera *scene = GetCourseScene3D();
     if (scene == 0) {
         return;
     }
@@ -248,9 +245,9 @@ void clWCSnow::Draw() {
                 PSMTXMultVec(view, &pos, &pos);
                 PSMTXScale(m, 0.1f, 0.1f, 0.1f);
                 PSMTXConcat(m, view, m);
-                float z, py, px;
-                px = pos.x;
-                py = pos.y;
+                float z;
+                float px = pos.x;
+                float py = pos.y;
                 z = pos.z;
                 m[0][3] = px;
                 m[1][3] = py;

@@ -191,12 +191,11 @@ void clObjCollChecker::Update() {
     CollisionObject *b;
     int i;
     CollisionObject **it;
-    CollisionObject **jt;
     for (i = 0; i < 2; i++) {
         std::vector<CollisionObject *> &v = lists[i];
         it = v.begin();
         while (it != v.end()) {
-            for (jt = it + 1; jt != v.end(); jt++) {
+            for (CollisionObject **jt = it + 1; jt != v.end(); jt++) {
                 for (a = *it; a; a = a->next) {
                     for (b = *jt; b; b = b->next) {
                         TestPair(a, b);

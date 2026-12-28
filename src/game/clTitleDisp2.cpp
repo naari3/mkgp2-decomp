@@ -21,11 +21,11 @@ static const float sCharWidth[2] = {16.0f, 9.96f};
 
 inline void clTitleDisp2::UpdateSprites() {
     if (title >= 0) {
-        float off, x, y, s;
-        off = slide->Value();
+        float x, y;
+        float off = slide->Value();
         y = sTitlePos.y;
         x = sTitlePos.x - off;
-        s = scale->Value();
+        float s = scale->Value();
         SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetPos(sprites[0], x, y);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
@@ -93,14 +93,12 @@ clTitleDisp2::clTitleDisp2(int layer_)
             int j;
             text.SetTexture(name);
             for (i = 1, j = 0; i < count; i++, j++) {
-                int code;
-                float s;
                 rc.Clear();
-                code = text.glyphs[j];
+                int code = text.glyphs[j];
                 if (code == 0xFFFF) {
                     break;
                 }
-                s = *ps;
+                float s = *ps;
                 rc.resId = sGlyphTable[code].largeResource;
                 rc.SetScale(s);
                 xs[j] = x;

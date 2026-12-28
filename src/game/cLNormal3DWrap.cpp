@@ -138,14 +138,13 @@ void cLNormal3DWrap_Slot::SetRenderFlags(int flags) {
 /* Scrolls the texture by (du, dv), kept within -1..1. */
 void cLNormal3DWrap_Slot::AdvanceUVScrollWrapped(float du, float dv) {
     float u;
-    float v;
 
     if (uvMtxValid == 0) {
         PSMTXIdentity(uvMtx);
         uvMtxValid = 1;
     }
     u = uvMtx[0][3] + du;
-    v = uvMtx[1][3] + dv;
+    float v = uvMtx[1][3] + dv;
     if (u > 0.0f) {
         while (u > 1.0f) {
             u -= 1.0f;
@@ -217,18 +216,15 @@ static const char *EffectArchiveForHandle(int index) {
 /* 0x200 free slots and a handle for each of the 0x99 effect models
  * (g_effectModelTable, FXMODEL_*), none loaded yet. */
 clNormal3DNodeManager::clNormal3DNodeManager() {
-    int i;
-    int j;
-
     m_handles = new ModelHandle *[0x99];
     memset(m_handles, 0, 0x99 * sizeof(ModelHandle *));
     m_slots = new cLNormal3DWrap_Slot[0x200];
     m_freeList = new cLNormal3DWrap_Slot *[0x200];
-    for (i = 0; i < 0x200; i++) {
+    for (int i = 0; i < 0x200; i++) {
         m_freeList[i] = &m_slots[i];
     }
     m_freeCount = 0x200;
-    for (j = 0; j < 0x99; j++) {
+    for (int j = 0; j < 0x99; j++) {
         m_handles[j] = new ModelHandle(EffectArchiveForHandle(j), 0);
         if (m_handles[j] != 0) {
             m_handles[j]->DecRefcountToZero();
@@ -238,11 +234,10 @@ clNormal3DNodeManager::clNormal3DNodeManager() {
 
 /* Frees every loaded model, the handles and the slots. */
 clNormal3DNodeManager::~clNormal3DNodeManager() {
-    int i;
     clNormal3D *obj;
 
     g_normal3DWrapActiveCount = 0;
-    for (i = 0; i < 0x99; i++) {
+    for (int i = 0; i < 0x99; i++) {
         if (m_handles[i] != 0) {
             obj = m_handles[i]->GetInstance();
             if (obj != 0) {

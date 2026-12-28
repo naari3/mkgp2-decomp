@@ -271,14 +271,13 @@ inline void clCDispInterface::SetMirrorPath(PathManager *path) {
  * path. */
 
 void HudManager::RegisterOverlay(int kind, unsigned char flag) {
-    PathManager *display;
     if (!parts[kind]) {
         parts[kind] = CreatePart(kind, flag);
     }
     if (!parts[kind]) {
         return;
     }
-    display = path;
+    PathManager *display = path;
     if (!display) {
         return;
     }
@@ -338,10 +337,9 @@ void HudManager::HideAll() {
  */
 
 void HudManager::FrameUpdate() {
-    int i;
     float next;
 
-    for (i = 0; i < HUD_PART_COUNT; i++) {
+    for (int i = 0; i < HUD_PART_COUNT; i++) {
         if (parts[i] != 0) {
             parts[i]->Update();
         }
@@ -388,13 +386,12 @@ void HudManager::DrawAll() {
  * the sprite layers those parts use, and with bit 16 the result task and
  * its models. */
 void HudManager::DrawMasked(unsigned int mask) {
-    int flags;
     for (int i = 0; i < HUD_PART_COUNT; i++) {
         if ((mask & (1 << i)) && parts[i]) {
             parts[i]->Draw();
         }
     }
-    flags = 0;
+    int flags = 0;
     if (mask & 1) {
         flags |= 1;
     }

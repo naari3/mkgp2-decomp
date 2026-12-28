@@ -113,9 +113,6 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
     const Vec *ext = &g_bananaKartHalfExtents[chara];
     Vec rel;
     Vec axis;
-    float mag;
-    float d;
-    float lim;
 
     rel.x = pos->x - mtx[0][3];
     rel.y = pos->y - mtx[1][3];
@@ -129,12 +126,12 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
     axis.x = mtx[0][0];
     axis.y = mtx[1][0];
     axis.z = mtx[2][0];
-    mag = PSVECMag(&axis);
+    float mag = PSVECMag(&axis);
     if (0.0f != mag) {
         PSVECScale(&axis, &axis, 1.0f / mag);
     }
-    d = PSVECDotProduct(&rel, &axis);
-    lim = ext->z * mag + radius;
+    float d = PSVECDotProduct(&rel, &axis);
+    float lim = ext->z * mag + radius;
     if (d > lim) {
         return 0;
     }
@@ -160,7 +157,6 @@ bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) 
  * dropped onto the ground where there is ground below it. */
 BananaField::BananaField(int course) {
     SpawnRow *spawn;
-    int i;
     float height;
 
     model = 0;
@@ -186,7 +182,7 @@ BananaField::BananaField(int course) {
         return;
     }
     items = new Banana[count];
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         items[i].state = BANANA_IDLE;
         items[i].pos.x = spawn[i].x;
         items[i].pos.y = spawn[i].y;
@@ -200,14 +196,13 @@ BananaField::BananaField(int course) {
 /* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
  * and starts its hit animation. */
 void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
-    Banana *b;
     Vec pos;
 
     if (this->model == 0 || this->items == 0 || this->count == 0) {
         return;
     }
     this->hit = 0;
-    for (b = this->items; b < this->items + this->count; b++) {
+    for (Banana *b = this->items; b < this->items + this->count; b++) {
         if (b->state == BANANA_IDLE) {
             pos.x = b->pos.x;
             pos.y = 5.0f + b->pos.y;
@@ -229,15 +224,13 @@ void BananaField::CheckCollision(float (*kart)[4], Vec *delta) {
 
 /* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 void BananaField::Render() {
-    Banana *b;
-
     if (this->model == 0 || this->items == 0 || this->count == 0) {
         return;
     }
     this->model->SetJObjRotationX(0.0f);
     this->model->SetJObjRotationZ(0.0f);
     this->model->SetColorAlphaOnly(1.0f, 0);
-    b = this->items;
+    Banana *b = this->items;
     for (; b < this->items + this->count; b++) {
         if (b->state == BANANA_IDLE) {
             this->model->SetJObjPositionXYZ(b->pos.x, -5.0f + b->pos.y, b->pos.z);

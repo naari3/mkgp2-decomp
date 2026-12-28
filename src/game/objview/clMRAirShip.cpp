@@ -57,7 +57,6 @@ inline const Vec *AirShipPathState::CyclicPoint(int count, int index) {
     return &points[index];
 }
 clMRAirShip::clMRAirShip() {
-    int i;
     DebugPrintf(" CreateMapEffect : clMRAirShip\n");
     object = 0;
     paths = 0;
@@ -81,7 +80,7 @@ clMRAirShip::clMRAirShip() {
     }
     object = new clNormal3D(name, 0);
     paths = new AirShipPathState[AIRSHIPS];
-    for (i = 0; i < AIRSHIPS; i++) {
+    for (int i = 0; i < AIRSHIPS; i++) {
         const AirShipPathDef *def = &sShipDefs[i];
         /* Written out one by one: a loop over the four joints changes the code.
          * not matching: `for (k = 0; k < 4; k++) paths[i].joint[k] = ResolveJointByName(object, def->joint[k]);` */
@@ -190,12 +189,12 @@ void clMRAirShip::Draw() {
     int i;
     HSD_JObj *joint;
     Vec probe;
-    float swing, turn;
+    float swing;
     if (object == 0 || paths == 0) {
         return;
     }
     swing = 1.0471975803375244f * LUT_Sin12Bit(360.0f * phase);
-    turn = 6.2831854820251465f * phase2;
+    float turn = 6.2831854820251465f * phase2;
     for (i = 0; i < AIRSHIPS; i++) {
         p = &paths[i];
         probe.x = p->position.x;

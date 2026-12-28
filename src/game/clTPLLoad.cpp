@@ -37,9 +37,8 @@ clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     int i;
     TEXPalette *pal = palette;
     int num = count;
-    TPLTexture *out;
     textures = new TPLTexture[num];
-    out = textures;
+    TPLTexture *out = textures;
     for (i = 0; i < num; i++, out++) {
         TEXDescriptor *entry = TEXGetPaletteEntry(pal, i);
         if (entry->clut) {
@@ -51,9 +50,8 @@ clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
         out->y = 0;
         out->width = entry->tex->width;
         out->height = entry->tex->height;
-        float invH;
         float invW = 1.0f / (float)out->width;
-        invH = InvSize(out->height);
+        float invH = InvSize(out->height);
         float u0 = 0.5f + out->x;
         u0 *= invW;
         out->u0 = u0;
@@ -148,13 +146,11 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
     g_overlayView.height = 480;
     GXSetScissor(0, 0, 640, 480);
     {
-        float dy;
         float dx;
         float cosine;
-        float sine;
         OverlayRotation rotation(320.0f, 240.0f, 0.0f, -1.0f);
         dx = ((640 - g_overlayView.width) >> 1) - g_overlayView.x;
-        dy = ((480 - g_overlayView.height) >> 1) - g_overlayView.y;
+        float dy = ((480 - g_overlayView.height) >> 1) - g_overlayView.y;
         Vec target;
         Vec up;
         Vec eye;
@@ -162,7 +158,7 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
         up.x = 0.0f;
         up.y = -1.0f;
         up.z = 0.0f;
-        sine = g_overlayRotation.values[2];
+        float sine = g_overlayRotation.values[2];
         cosine = g_overlayRotation.values[3];
         eye.x = 320.0f - sine * dy - cosine * dx;
         eye.y = 240.0f + sine * dx - cosine * dy;

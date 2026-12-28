@@ -97,7 +97,6 @@ inline void Archive::Relocate() {
 
 Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
 {
-    Archive *archive;
     DVDFileInfo info;
     u32 length;
     u32 size;
@@ -105,7 +104,7 @@ Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
 
     g_dvdLoadCallback(0);
     g_dvdLoadCallback(1);
-    archive = (Archive *)HSD_MemAlloc(sizeof(Archive));
+    Archive *archive = (Archive *)HSD_MemAlloc(sizeof(Archive));
     if (archive == 0) {
         goto fail;
     }

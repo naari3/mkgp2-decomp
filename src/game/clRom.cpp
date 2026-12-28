@@ -36,18 +36,15 @@ unsigned char g_resourceLoadingFlag;
  * plane hit manager as a face; returns how many (-1 without the manager). */
 extern "C" int Collision_RegisterSpecialFaces()
 {
-    clPlaneHitManager *mesh;
     TerrainGrid *cd;
-    int count;
-    int i;
 
     if (teSingleton<clPlaneHitManager>::GetInstance() == 0) {
         return -1;
     }
-    mesh = teSingleton<clPlaneHitManager>::GetInstance();
+    clPlaneHitManager *mesh = teSingleton<clPlaneHitManager>::GetInstance();
     cd = g_collisionData.grid;
-    count = 0;
-    for (i = 0; cd->cells[i].tris != 0; i++) {
+    int count = 0;
+    for (int i = 0; cd->cells[i].tris != 0; i++) {
         TerrainTri *f = cd->cells[i].tris;
         int n = cd->cells[i].triCount;
         while (n-- > 0) {
@@ -85,9 +82,7 @@ void clRom::TakeArchiveData() {
 }
 
 static clRom *FileLoader_Find(const char *name) {
-    clRom *p;
-
-    for (p = g_romListHead; p != 0; p = p->next) {
+    for (clRom *p = g_romListHead; p != 0; p = p->next) {
         if (strcmp(p->path, name) == 0) {
             return p;
         }
@@ -170,8 +165,6 @@ extern "C" void *DVDFile_LoadSync(const char *path) {
  * the list. (The retry message passes the count where its %s wants the
  * path.) */
 clRom::clRom(const char *name) {
-    int attempt;
-
     g_romActiveCount++;
     if (g_romActiveCountPeak < g_romActiveCount) {
         g_romActiveCountPeak = g_romActiveCount;
@@ -182,7 +175,7 @@ clRom::clRom(const char *name) {
     previous = 0;
     next = 0;
     archive = 0;
-    attempt = 1;
+    int attempt = 1;
     while ((archive = DVDLoad_OpenAllocReadRelocSync(name)) == 0) {
         attempt++;
         DebugPrintf("%s retry %d\n", attempt);

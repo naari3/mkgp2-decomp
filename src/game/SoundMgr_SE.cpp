@@ -10,12 +10,10 @@
 /* Index of the first of the 8 channels on which the SE id is not playing,
  * or -1 if it plays on all of them (or id is 0). */
 int SoundMgr_FindFreeSEChannel(unsigned int id) {
-    int i;
-
     if (id == 0) {
         return -1;
     }
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (!SoundMgr_IsActive(id | ((i << 27) & 0x78000000))) {
             return i;
         }
@@ -33,9 +31,7 @@ int SoundMgr_FindFreeSEChannel(unsigned int id) {
  */
 void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
     Vec local;
-    float volume;
     float pan_x;
-    float pan_z;
 
     if (se == 0) {
         return;
@@ -51,7 +47,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
 
     Mtx44_TransformVec3(&local, g_drawEffectCamera.view, pos);
 
-    volume = 127.0f - 127.0f * ((Vec3_Magnitude(&local) - 400.0f) / 400.0f);
+    float volume = 127.0f - 127.0f * ((Vec3_Magnitude(&local) - 400.0f) / 400.0f);
     if (volume < 0.0f) {
         volume = 0.0f;
     }
@@ -67,7 +63,7 @@ void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch) {
         pan_x = 127.0f;
     }
 
-    pan_z = 0.5f * local.z + 64.0f;
+    float pan_z = 0.5f * local.z + 64.0f;
     if (pan_z < 0.0f) {
         pan_z = 0.0f;
     }

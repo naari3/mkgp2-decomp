@@ -23,12 +23,10 @@ unsigned int g_sceneLightsUnreadLimit = 8; /* set to 8 here and in Init, never r
 /* Set up the 32 light slots (stride 0x14): each gets a
  * `new SceneLightEntry`. */
 extern "C" void SceneLights_Init() {
-    int i;
-
     if (g_sceneLightsActive == 1) {
         return;
     }
-    for (i = 0; i < 0x20; i++) {
+    for (int i = 0; i < 0x20; i++) {
         if (g_sceneLightSlots[i].owner != -1) {
             g_sceneLightSlots[i].owner = -1;
             g_sceneLightSlots[i].state = 5;

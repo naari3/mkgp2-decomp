@@ -93,9 +93,8 @@ clPCGrass::clPCGrass() {
 }
 
 clPCGrass::~clPCGrass() {
-    int i;
     if (count > 0) {
-        for (i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             delete models[i];
         }
         delete[] models;
@@ -103,24 +102,23 @@ clPCGrass::~clPCGrass() {
 }
 
 void clPCGrass::Update() {
-    float a, odd, even;
     int i, n;
-    HSD_JObj *j, *root;
+    HSD_JObj *root;
     if (models == 0 || count == 0) {
         return;
     }
     angle += 1.0f;
-    a = angle;
+    float a = angle;
     if (a >= 60.0f) {
         angle = a - 60.0f;
     }
-    odd = 0.3f * AbsValue<float>(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
-    even = 0.3f * AbsValue<float>(LUT_CosineDeg(3.0f * angle)) + 1.0f;
+    float odd = 0.3f * AbsValue<float>(LUT_Sin12Bit(3.0f * angle)) + 1.0f;
+    float even = 0.3f * AbsValue<float>(LUT_CosineDeg(3.0f * angle)) + 1.0f;
     for (i = 0; i < count; i++) {
         if (models[i]) {
             n = 0;
             root = models[i]->GetRootJObj();
-            for (j = HSD_JObjGetChild(root); j; j = HSD_JObjGetNext(j)) {
+            for (HSD_JObj *j = HSD_JObjGetChild(root); j; j = HSD_JObjGetNext(j)) {
                 if (n & 1) {
                     HSD_JObjSetScaleY(j, odd);
                 } else {
@@ -133,12 +131,10 @@ void clPCGrass::Update() {
 }
 
 void clPCGrass::Draw() {
-    int i;
-
     if (models == 0 || count == 0) {
         return;
     }
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         if (models[i] != 0) {
             models[i]->RenderJObjTree(7);
         }

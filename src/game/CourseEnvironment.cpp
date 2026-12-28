@@ -667,11 +667,10 @@ inline void CourseEnvironment::LoadZoneObjects(ZoneObject *object, int &slotCoun
  * except on the PAC-MAN and Rainbow courses, the shared versus set) and
  * zone objects, and finds the course's named joints. */
 int CourseEnvironment::Load(int course) {
-    const char **names;
     if (course < 0 || course >= CUP_COUNT) {
         return 0;
     }
-    names = GetJointNameTable();
+    const char **names = GetJointNameTable();
     if (GetCourseModelFilename()) {
         this->models[0] = new clNormal3D(GetCourseModelFilename(), 0);
     }
@@ -1006,8 +1005,7 @@ void CourseEnvironment::UpdateAndCullZones() {
             }
             s->references = 0;
         }
-        int zone;
-        for (zone = 0; this->zones[zone].kind != ZONE_END; zone++) {
+        for (int zone = 0; this->zones[zone].kind != ZONE_END; zone++) {
             CourseZone *z = &this->zones[zone];
             int kind = z->kind;
             ZoneObject *objects = z->objects;
@@ -1065,8 +1063,7 @@ void CourseEnvironment::RenderObjects_Timed() {
  * the two joints for it, one joint again without fog), the course objects
  * by depth range, the zone slots in use and the effects. */
 void CourseEnvironment::RenderObjects() {
-    int i;
-    for (i = 0; i < COURSE_MODELS; ++i) {
+    for (int i = 0; i < COURSE_MODELS; ++i) {
         if (this->renderers[i]) {
             this->renderers[i]->Cull();
         }
@@ -1111,7 +1108,7 @@ void CourseEnvironment::RenderObjects() {
         }
     }
     if (this->zones) {
-        for (i = 0; i < COURSE_ZONE_SLOTS; ++i) {
+        for (int i = 0; i < COURSE_ZONE_SLOTS; ++i) {
             CourseZoneSlot *s = &this->slots[i];
             if (s->references && s->model) {
                 HSD_JObj *joint = s->model->GetFirstChildJObj(s->joint);
@@ -1147,7 +1144,6 @@ void CourseEnvironment::RenderSubsystemPass4_Timed() {
  * of the outermost level change. */
 void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi,
                                 float lo) {
-    HSD_JObj *next;
     Vec pos;
     float(*mtx)[4] = JObj_EvalIfDirtyAndGetMtxPtr(node);
     if (hi >= 0.0f) {
@@ -1164,7 +1160,7 @@ void ObjectChain_RenderInZRange(CourseEnvironment *env, void *arg, HSD_JObj *nod
         obj->DriveAnimMatrix();
         obj->RenderJObjTree(7);
     }
-    next = obj->GetFirstChildJObj(node);
+    HSD_JObj *next = obj->GetFirstChildJObj(node);
     if (next) {
         ObjectChain_RenderInZRange(env, arg, next, obj, hi, lo);
     }

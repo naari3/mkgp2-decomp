@@ -114,7 +114,6 @@ CSAnimKey *clCSAnim::NextKey() {
 void clCSAnim::update(float x, float y, float alpha) {
     CSAnimKey *key;
     CSAnimKey *nextKey;
-    int i;
     float progress;
     unsigned int color;
     float px;
@@ -144,7 +143,7 @@ void clCSAnim::update(float x, float y, float alpha) {
                 }
                 key = NextKey();
             } else if (key->type == CSANIM_GOTO) {
-                for (i = 0;; i++) {
+                for (int i = 0;; i++) {
                     if (this->keys[i].type == CSANIM_END) {
                         OSPanic(__FILE__, 0x86, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
                     }
@@ -183,30 +182,24 @@ void clCSAnim::update(float x, float y, float alpha) {
              * conversion is a statement of its own, in r, g, b, a order, before the stores. */
             float scaleX;
             float scaleY;
-            float rot;
             float r0;
             float g0;
             float b0;
             float a0;
             float qx;
-            float qy;
-            int ir;
-            int ig;
-            int ib;
-            int ia;
             qx = key->x + progress * (nextKey->x - key->x);
-            qy = key->y + progress * (nextKey->y - key->y);
+            float qy = key->y + progress * (nextKey->y - key->y);
             r0 = key->r;
             g0 = key->g;
             b0 = key->b;
             a0 = key->a;
             scaleX = key->scaleX + progress * (nextKey->scaleX - key->scaleX);
             scaleY = key->scaleY + progress * (nextKey->scaleY - key->scaleY);
-            rot = key->rotation + progress * (nextKey->rotation - key->rotation);
-            ir = (int)(255.0f * (r0 + progress * (nextKey->r - r0)));
-            ig = (int)(255.0f * (g0 + progress * (nextKey->g - g0)));
-            ib = (int)(255.0f * (b0 + progress * (nextKey->b - b0)));
-            ia = (int)(alpha * (255.0f * (a0 + progress * (nextKey->a - a0))));
+            float rot = key->rotation + progress * (nextKey->rotation - key->rotation);
+            int ir = (int)(255.0f * (r0 + progress * (nextKey->r - r0)));
+            int ig = (int)(255.0f * (g0 + progress * (nextKey->g - g0)));
+            int ib = (int)(255.0f * (b0 + progress * (nextKey->b - b0)));
+            int ia = (int)(alpha * (255.0f * (a0 + progress * (nextKey->a - a0))));
             this->res.Show(qx + x, qy + y, 1.0f);
             this->res.SetScaleXY(scaleX, scaleY);
             this->res.rotation = rot;

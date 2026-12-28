@@ -197,7 +197,6 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
 void clCSPartsGetTitle::Update() {
     clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     bool pressed = RSInput_Pressed(in);
-    int i;
     if (pressed == 1) {
         SetRumbleMode(0, RUMBLE_FLASH, 1);
     }
@@ -322,7 +321,7 @@ void clCSPartsGetTitle::Update() {
         break;
     }
     timer += 1.0f;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (anims[i]) {
             anims[i]->sprite->AdvanceAnim(0.0165f);
         }
@@ -352,11 +351,10 @@ int g_titleResultGroup1Id[1] = { 153 };
 int g_titleResultGroup2Id[1] = { 200 };
 
 void clCSPartsGetTitle::Draw() {
-    int i;
     if (state == STATE_DONE) {
         return;
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         if (anims[i]) {
             anims[i]->sprite->Draw();
         }
@@ -367,11 +365,10 @@ void clCSPartsGetTitle::Draw() {
     if (anims[0]) {
         SpriteAnimSample pos;
         void *mgr;
-        int j;
         anims[0]->sprite->Sample(0x23e5, &pos);
         texts[0]->SetPos(pos.x, 12.0f + pos.y);
         mgr = TextRenderer_GetInstance();
-        for (j = 0; j < 2; j++) {
+        for (int j = 0; j < 2; j++) {
             TextRenderer_Draw(mgr, texts[j], 6);
         }
     }

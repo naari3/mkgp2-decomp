@@ -101,7 +101,6 @@ void DisplayContext::Flush()
     Mtx44 projection;
     OSFontHeader *font;
     int count;
-    int i;
 
     if (this->count > 0) {
         /* DisplayContext.h keeps cull and scissor as int / unsigned int: the
@@ -140,7 +139,7 @@ void DisplayContext::Flush()
         GXSetVtxAttrFmtv(GX_VTXFMT0, sDebugVtxFmt);
         GXSetArray(GX_VA_CLR0, (void *)sDebugColors, sizeof(sDebugColors[0]));
         count = EntryCount();
-        for (i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             DrawEntry(&entries[i]);
         }
         GXSetChanCtrl(GX_COLOR0A0, GX_TRUE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT0, GX_DF_CLAMP, GX_AF_NONE);
@@ -162,7 +161,6 @@ void DisplayContext::DrawEntry(TextEntry *entry)
     int dx;
     int dy;
     int height;
-    void *loaded;
 
     OSFontHeader *font = this->font;
     if (entry->color > 8) entry->color = 8;
@@ -170,7 +168,7 @@ void DisplayContext::DrawEntry(TextEntry *entry)
     text = entry->text;
     dx = 0;
     dy = 0;
-    loaded = 0;
+    void *loaded = 0;
     while (*text) {
         switch (*text) {
         case '\n':

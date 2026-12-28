@@ -194,11 +194,10 @@ struct clNormal3D;
 
 void clWCBlossom::Draw() {
     GXChannel ch(model->GetRootJObj(), HSD_JObjGetDObj(model->GetRootJObj()), 0x40000000, 1);
-    BlossomPetal *e;
     Mtx rot;
     Mtx m;
 
-    for (e = particles; e < particles + BLOSSOM_PETALS; e++) {
+    for (BlossomPetal *e = particles; e < particles + BLOSSOM_PETALS; e++) {
         if (-1.0f != e->age && Cull_SphereVisible(&e->position, 6.0f)) {
             PSMTXScale(m, 0.6f, 0.6f, 0.6f);
             PSMTXRotRad(rot, 'Z', e->rotation.z);

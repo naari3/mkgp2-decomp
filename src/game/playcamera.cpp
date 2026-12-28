@@ -146,7 +146,6 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
         const int mode = g_gameMode;
         int round;
         int cup;
-        int cc;
         PCCourseCamEntry *e;
 
         if (mode == 0) {
@@ -163,7 +162,7 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
             round = 5;
         }
         cup = g_cupId;
-        cc = g_ccClass;
+        int cc = g_ccClass;
         for (int i = 0; i < (int)g_pcCourseCamCount; i++) {
             e = &g_pcCourseCams[i];
             if ((e->gameMode == -1 || mode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
@@ -387,8 +386,6 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             }
         } else if (firstPersonView == 0) {
             float x;
-            float y;
-            float lo;
             if (courseCamWeight) {
                 teSingleton<clScreenEffect>::GetInstance()->SetQuadColor(SCREENFX_QUAD, 0.0f, 0.0f, 0.0f, 0.0f);
                 courseCamWeight = 0.0f;
@@ -403,8 +400,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 groundBump *= 0.8f;
             }
             x = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][0];
-            y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1] - heightOffset;
-            lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2] + 0.8333333f * (15.0f * saturation);
+            float y = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][1] - heightOffset;
+            float lo = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][2] + 0.8333333f * (15.0f * saturation);
             float hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
             hi = FadedDistance(lo, hi);
             {

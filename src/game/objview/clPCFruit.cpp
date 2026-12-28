@@ -30,23 +30,20 @@ clPCFruit::~clPCFruit() {
     DebugPrintf(" DeleteMapEffect : clPCFruit\n");
 }
 void clPCFruit::Update() {
-    HSD_JObj *jobj;
-
     if (model == 0 || joint == 0) {
         return;
     }
-    for (jobj = HSD_JObjGetChild(joint); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
+    for (HSD_JObj *jobj = HSD_JObjGetChild(joint); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
         HSD_JObjAddRotationY(jobj, 0.034906585f);
     }
 }
 void clPCFruit::Draw() {
-    HSD_JObj *jobj;
     Vec v;
 
     if (model == 0 || joint == 0) {
         return;
     }
-    for (jobj = HSD_JObjGetChild(joint); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
+    for (HSD_JObj *jobj = HSD_JObjGetChild(joint); jobj != 0; jobj = HSD_JObjGetNext(jobj)) {
         HSD_JObjGetTranslation(jobj, &v);
         if (Cull_SphereVisible(&v, 200.0f)) {
             model->RenderJObjEx(jobj, 7);

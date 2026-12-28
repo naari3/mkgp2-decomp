@@ -106,11 +106,10 @@ struct WaterGroup {
     WaterItem *items;
 
     WaterGroup(WaterModelParams *p) {
-        int i;
         next = 0;
         items = 0;
         model = new clNormal3D(p->model, 0);
-        for (i = 0; i < p->count; i++) {
+        for (int i = 0; i < p->count; i++) {
             WaterItem *it = new WaterItem(&p->joints[i], model);
             if (items != 0) {
                 items->Append(it);
@@ -135,8 +134,7 @@ struct WaterGroup {
 
 inline void clWater::DrawAll() {
     WaterItem *it;
-    WaterGroup *g;
-    for (g = groups; g != 0; g = g->next) {
+    for (WaterGroup *g = groups; g != 0; g = g->next) {
         for (it = g->items; it != 0; it = it->next) {
             it->Draw();
         }
@@ -179,14 +177,12 @@ static const float sBounds[4] = { 2000.0f, 5000.0f, -8000.0f, -2000.0f };
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
 clWater::clWater() {
-    const WaterModelParams *params;
     int count;
-    int i;
 
     DebugPrintf(" CreateMapEffect : clWater\n");
     groups = 0;
     type = g_cupId;
-    params = 0;
+    const WaterModelParams *params = 0;
     count = 0;
     switch (g_cupId) {
     case 0:
@@ -220,7 +216,7 @@ clWater::clWater() {
     if (params == 0 || count == 0) {
         return;
     }
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         WaterGroup *g = new WaterGroup((WaterModelParams *)&params[i]);
         if (groups) {
             groups->Append(g);
@@ -244,7 +240,6 @@ void clWater::Update() {
     struct KartDriver *kart;
     float(*m)[4];
     WaterGroup *g;
-    WaterItem *e;
 
     if (type == CUP_DN) {
         if ((kart = g_playerRenderObj) != 0 && IsRaceStarted() == 1) {
@@ -265,13 +260,12 @@ void clWater::Update() {
         }
         inside = 0;
         for (g = groups; g != 0; g = g->next) {
-            for (e = g->items; e != 0; e = e->next) {
+            for (WaterItem *e = g->items; e != 0; e = e->next) {
             }
         }
     } else {
         WaterItem *item;
-        WaterGroup *group;
-        for (group = groups; group != 0; group = group->next) {
+        for (WaterGroup *group = groups; group != 0; group = group->next) {
             for (item = group->items; item != 0; item = item->next) {
             }
         }
@@ -279,16 +273,14 @@ void clWater::Update() {
 }
 
 void clWater::Draw() {
-    WaterGroup *g;
-    WaterItem *it;
     if (type == CUP_DN) {
         if (inside == 1) {
             return;
         }
         DrawAll();
     } else {
-        for (g = groups; g != 0; g = g->next) {
-            for (it = g->items; it != 0; it = it->next) {
+        for (WaterGroup *g = groups; g != 0; g = g->next) {
+            for (WaterItem *it = g->items; it != 0; it = it->next) {
                 it->Draw();
             }
         }

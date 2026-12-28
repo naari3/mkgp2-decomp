@@ -101,9 +101,8 @@ extern "C" int HitMessageOverlay_Destroy()
 }
 
 inline void clFloatCounter::TickTween() {
-    short lim;
     frame++;
-    lim = duration;
+    short lim = duration;
     if (frame >= lim) {
         frame = lim;
     }
@@ -219,9 +218,6 @@ extern "C" int HitMessageOverlay_FrameUpdate()
  * plays. 1 when shown. */
 extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
 {
-    int nameRes;
-    int set;
-
     if (src == 0 || dst == 0) {
         return 0;
     }
@@ -237,9 +233,9 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     if (playSe == 1) {
         SoundMgr_PlaySE(g_hitCharaSE[src->chara]);
     }
-    nameRes = -1;
+    int nameRes = -1;
     PhotoResTable photos = { { 11008, 11009, 11010, 11011 } };
-    set = src->slot;
+    int set = src->slot;
     if (g_gameMode == GAMEMODE_GP) {
         if (set != RACESLOT_CPU_KART && g_namCamPhotoTaken == 1) {
             nameRes = FaceEffect_GetNameRes(set, src->chara, 1);

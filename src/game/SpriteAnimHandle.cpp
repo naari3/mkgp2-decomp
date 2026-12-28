@@ -108,10 +108,8 @@ void SpriteAnimHandle::Reload(int resource) {
 /* Swaps the picture oldParam for newParam on the first key currently
  * showing it, and remembers the new one. */
 void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
-    int i;
-
     if (sprite) {
-        for (i = 0; i < 50; i++) {
+        for (int i = 0; i < 50; i++) {
             if (keys[i] == -1) {
                 break;
             }
@@ -126,10 +124,8 @@ void SpriteAnimHandle::SetAnimParamCached(int oldParam, int newParam) {
 
 /* Sets key's picture to param, whatever it shows now. */
 void SpriteAnimHandle::SetKey(int key, int param) {
-    int i;
-
     if (sprite) {
-        for (i = 0; i < 50; i++) {
+        for (int i = 0; i < 50; i++) {
             if (keys[i] == -1) {
                 break;
             }

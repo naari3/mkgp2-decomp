@@ -231,11 +231,10 @@ void FlowPanel::Draw() {
 
     if (showBg == 1) {
         ResCtrl rc;
-        unsigned int color;
         rc.mode = RESCTRL_TEV_COLOR;
         rc.SetSize(640.0f, 480.0f);
         rc.Show(320.0f, 240.0f, 1.0f);
-        color = (unsigned char)alpha;
+        unsigned int color = (unsigned char)alpha;
         for (int k = 0; k < 4; k++) {
             rc.colors[k] = color;
         }
@@ -463,8 +462,6 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
  * pictures, drops the busy icon and plays the close sound. Does nothing if
  * already closing or closed. */
 void FlowPanel::Close() {
-    int i;
-
     if (state == STATE_CLOSED || state == STATE_CLOSING) {
         return;
     }
@@ -479,7 +476,7 @@ void FlowPanel::Close() {
     }
     frame->SetAnimTime(0.0f);
     frame->layer = layer;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         texts[i]->SetTexture("");
         texts[i]->color = -0x100;
     }
@@ -496,9 +493,8 @@ void FlowPanel::Close() {
  * frame sprite. */
 
 void FlowPanel::SetLayer(int v) {
-    Sprite *p;
     layer = v;
-    p = frame;
+    Sprite *p = frame;
     if (p != 0) {
         p->layer = layer;
     }

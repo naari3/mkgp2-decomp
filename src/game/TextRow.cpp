@@ -99,10 +99,9 @@ void TextRow::SetAlpha(unsigned char alpha) {
     TextManager *sprite;
     this->alpha = alpha;
     for (std::vector<TextManager *>::iterator it = this->sprites.begin(); it != this->sprites.end(); it++) {
-        unsigned char a;
         unsigned int color;
         sprite = *it;
-        a = this->alpha;
+        unsigned char a = this->alpha;
         color = sprite->color;
         sprite->color = PackColorB(color >> 24, color >> 16, color >> 8, a);
     }

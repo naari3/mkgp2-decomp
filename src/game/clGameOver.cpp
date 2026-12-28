@@ -49,8 +49,7 @@ clGameOver::clGameOver() : state(STATE_PLAY), sprite(0), fade(-1), timer(0) {
     fade = res.CreateHandle(5);
     SpriteHandle_SetActiveFlag(fade, 0);
     SpriteHandle_RecomputeCull(fade);
-    int i;
-    for (i = 0; i <= 3; ++i) {
+    for (int i = 0; i <= 3; ++i) {
         memset(GetDisplayContext(i), (char)GetDisplayBufferIndex(), 0x8000);
     }
     ProcessSystemTick(0);

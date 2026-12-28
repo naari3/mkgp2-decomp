@@ -85,14 +85,13 @@ inline void KartVisual::ReapplyCompact(int item, int restart) {
     int prev = primaryItem;
     unsigned char same = item == prev;
     int r;
-    int r2;
 
     if (prev != -1) {
         ClearItemVisual(prev);
     }
     primaryItem = item;
     r = 0;
-    r2 = 0;
+    int r2 = 0;
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
@@ -158,14 +157,13 @@ void KartVisual::SetPrimaryItemVisual(int item, int restart) {
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
     int r;
-    int r2;
 
     if (prev != -1) {
         ClearItemVisual(prev);
     }
     this->primaryItem = item;
     r = 0;
-    r2 = 0;
+    int r2 = 0;
     switch (item) {
     case ITEM_KYODAIKA_KINOKO:
         if (!same) {
@@ -226,12 +224,11 @@ void KartVisual::SetSecondaryItemVisual(int item, int restart) {
     int prev = this->secondaryItem;
     ItemVisualChange change = item == prev ? ITEM_VISUAL_SAME : ITEM_VISUAL_CHANGED;
     bool same = change != ITEM_VISUAL_CHANGED;
-    int r;
     if (prev != -1) {
         ClearItemVisual(prev);
     }
     this->secondaryItem = item;
-    r = 0;
+    int r = 0;
     switch (item) {
     case ITEM_DOKU_BANANA_HOU_2_HIT:
     /* 0x116..0x121: ids past the end of g_itemClassTable (278 rows), with no
@@ -618,12 +615,10 @@ void KartVisual::PulseDashFx() {
  * ITEMFX bit 0x20 is set, the side from actionMode), and eases the kart's
  * scale back to 1 or to targetScale. */
 void KartVisual::Tick(int display) {
-    float old;
-    ItemEffectBus *st;
     float l;
     float r;
 
-    st = this->driver->itemBus;
+    ItemEffectBus *st = this->driver->itemBus;
     if (this->shadowAreaFrames > 0) {
         this->shadowAreaFrames--;
     }
@@ -649,7 +644,7 @@ void KartVisual::Tick(int display) {
                                        0);
     }
 
-    old = this->wheelScale;
+    float old = this->wheelScale;
     switch (this->wheelScaleMode) {
     case WHEELSCALE_NORMAL:
         if (old > 1.0f) {
@@ -704,13 +699,12 @@ void KartVisual::Tick(int display) {
 
     {
         float inc;
-        float max;
         if (this->tireRate < 0.7f) {
             inc = 0.1f;
         } else {
             inc = -0.1f;
         }
-        max = 0.49f;
+        float max = 0.49f;
         if (this->fullTireStrength == 1) {
             max = 1.0f;
         }
@@ -820,14 +814,11 @@ void KartVisual::Tick(int display) {
     case KARTSCALE_PER_AXIS: {
         float *tgt[3] = { &this->targetScale.x, &this->targetScale.y, &this->targetScale.z };
         float *cur[3] = { &this->scale.x, &this->scale.y, &this->scale.z };
-        int done;
-        int i;
         float **tp;
-        float **cp;
-        done = 0;
+        int done = 0;
         tp = tgt;
-        cp = cur;
-        for (i = 0; i < 3; i++) {
+        float **cp = cur;
+        for (int i = 0; i < 3; i++) {
             float t = **tp;
             float c = **cp;
             if (c < t) {

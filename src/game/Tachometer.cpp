@@ -121,10 +121,6 @@ void Tach_PlaceFrame();
  * its destroy-local actions. */
 extern "C" int Tachometer_Init()
 {
-    int i;
-    int *needle;
-    int *digit;
-
     if (g_tachometer_isInitialized == 1) {
         return 0;
     }
@@ -141,9 +137,9 @@ extern "C" int Tachometer_Init()
     g_tachometer_scale = 1.0f;
     Tachometer_UpdateDisplaySpeed(0.0f, -1.0f);
     PreloadResource(g_tachGlyphRes[0][g_tachUnit]);
-    needle = g_tachGlyphRes[2];
+    int *needle = g_tachGlyphRes[2];
     PreloadResource(needle[g_tachUnit]);
-    digit = g_tachGlyphRes[28];
+    int *digit = g_tachGlyphRes[28];
     PreloadResource(digit[g_tachUnit]);
     {
         ResCtrl rc;
@@ -158,11 +154,11 @@ extern "C" int Tachometer_Init()
     {
         ResCtrl rc;
         rc.resId = digit[g_tachUnit];
-        for (i = 2; i < 5; i++) {
+        for (int i = 2; i < 5; i++) {
             g_tachSprites[i] = (unsigned int)rc.CreateHandle(4);
         }
     }
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         SpriteHandle_SetActiveFlag(g_tachSprites[i], 0);
         SpriteHandle_RecomputeCull(g_tachSprites[i]);
     }
@@ -171,11 +167,10 @@ extern "C" int Tachometer_Init()
 
 /* 0x800AB6BC size:0xC0 */
 int Tachometer_Destroy() {
-    int i;
     if (!g_tachometer_isInitialized) {
         return 0;
     }
-    for (i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++) {
         SpriteHandle_Destroy(g_tachSprites[i]);
     }
     ReleaseResource(g_tachGlyphRes[0][g_tachUnit]);
@@ -195,7 +190,6 @@ static int Tach_GlyphRes(int glyph) {
 /* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 int Tachometer_RenderDigits() {
     int speed;
-    int i;
     float onesY;
     float onesX;
     float tensX;
@@ -228,7 +222,7 @@ int Tachometer_RenderDigits() {
         SpriteHandle_SetActiveFlag(g_tachSprites[4], 1);
 
         Tach_PlaceFrame();
-        for (i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++) {
             SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_scale, g_tachometer_scale);
             SpriteHandle_RecomputeCull(g_tachSprites[i]);
         }
@@ -242,7 +236,6 @@ int Tachometer_RenderDigits() {
 int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
     int coins;
     float step;
-    float display;
     float newMax;
     if (!g_tachometer_isInitialized) {
         return 0;
@@ -253,7 +246,7 @@ int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
     } else {
         coins = g_tachometer_coinCount;
     }
-    display = speed;
+    float display = speed;
     display += step * coins;
     if (maxSpeed > 0.0f && g_tachometer_isInitialized) {
         if ((int)g_tachometer_coinCount > 15) {

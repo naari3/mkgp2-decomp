@@ -103,15 +103,13 @@ void *OSAllocFromHeap(int heap, unsigned long size)
 {
     HeapDesc *hd;
     Cell *cell;
-    Cell *best;
     Cell *newCell;
-    long leftoverSize;
 
     hd = &HeapArray[heap];
     size += HEADERSIZE;
     size = ROUND_UP(size);
 
-    best = 0;
+    Cell *best = 0;
     for (cell = hd->free; cell != 0; cell = cell->next) {
         if ((signed)size <= (signed)cell->size) {
             if (best == 0 || best->size > cell->size) {
@@ -125,7 +123,7 @@ void *OSAllocFromHeap(int heap, unsigned long size)
         return 0;
     }
 
-    leftoverSize = cell->size - size;
+    long leftoverSize = cell->size - size;
     if (leftoverSize < MINOBJSIZE) {
         hd->free = DLExtract(hd->free, cell);
     } else {
@@ -151,9 +149,8 @@ void *OSAllocFromHeap(int heap, unsigned long size)
 void OSFreeToHeap(int heap, void *ptr)
 {
     HeapDesc *hd;
-    Cell *cell;
 
-    cell = (Cell *)((char *)ptr - HEADERSIZE);
+    Cell *cell = (Cell *)((char *)ptr - HEADERSIZE);
     hd = &HeapArray[heap];
     hd->allocated = DLExtract(hd->allocated, cell);
     hd->free = DLInsert(hd->free, cell);
@@ -161,9 +158,7 @@ void OSFreeToHeap(int heap, void *ptr)
 
 extern "C" int OSSetCurrentHeap(int heap)
 {
-    int prev;
-
-    prev = __OSCurrHeap;
+    int prev = __OSCurrHeap;
     __OSCurrHeap = heap;
     return prev;
 }
@@ -193,14 +188,13 @@ void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps)
 
 extern "C" int OSCreateHeap(void *start, void *end)
 {
-    int heap;
     HeapDesc *hd;
     Cell *cell;
 
     start = (void *)ROUND_UP((size_t)start);
     end = (void *)ROUND_DOWN((size_t)end);
 
-    for (heap = 0; heap < NumHeaps; heap++) {
+    for (int heap = 0; heap < NumHeaps; heap++) {
         hd = &HeapArray[heap];
         if (hd->size < 0) {
             hd->size = (char *)end - (char *)start;
@@ -226,14 +220,13 @@ extern "C" void OSDestroyHeap(int heap)
 
 extern "C" long OSCheckHeap(int heap)
 {
-    HeapDesc *hd;
     Cell *cell;
     long total = 0;
     long free = 0;
 
     ASSERTREPORT(959, HeapArray);
     ASSERTREPORT(960, 0 <= heap && heap < NumHeaps);
-    hd = &HeapArray[heap];
+    HeapDesc *hd = &HeapArray[heap];
     ASSERTREPORT(963, 0 <= hd->size);
 
     ASSERTREPORT(965, hd->allocated == NULL || hd->allocated->prev == NULL);

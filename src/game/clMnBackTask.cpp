@@ -273,10 +273,9 @@ void clMnHandleTask::Close() {
 }
 
 void clMnHandleTask::Update() {
-    int i;
     const AnimResStep *e = kHandleAnimSteps;
     int res = 0;
-    for (i = 0; i < 13; i++, e++) {
+    for (int i = 0; i < 13; i++, e++) {
         if (counter < e->threshold) {
             break;
         }
@@ -321,9 +320,8 @@ void clMnPedalFontRight::Draw() {
     ResCtrl ctrl;
     float s = mul * scale->Value();
     float offX;
-    float offY;
     int col = fade->Value() | ~0xFF;
-    offY = -4.0f * s;
+    float offY = -4.0f * s;
     offX = 0.0f;
     int res = RES_SEL_CAPTION_OK;
     if (type == 1) {
@@ -426,9 +424,8 @@ void clMnPedalFontLeft::Draw() {
     ResCtrl ctrl;
     float s = mul * scale->Value();
     float offX;
-    float offY;
     int col = fade->Value() | ~0xFF;
-    offY = -4.0f * s;
+    float offY = -4.0f * s;
     offX = 0.0f;
     int res = RES_SEL_CAPTION_CANCEL;
     if (type == 4) {
@@ -538,14 +535,12 @@ void clMnPedalSprTask::Close() {
 void clMnPedalSprTask::Update() {
     int count;
     int type;
-    int res;
-    res = RES_SEL_PEDALS_0;
+    int res = RES_SEL_PEDALS_0;
     type = this->type;
     count = counter;
-    int i;
     switch (type) {
     case 0:
-        for (i = 0; i < 14; i++) {
+        for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
             }
@@ -555,7 +550,7 @@ void clMnPedalSprTask::Update() {
     case 3:
     case 4:
     case 5:
-        for (i = 0; i < 14; i++) {
+        for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
             }
@@ -563,7 +558,7 @@ void clMnPedalSprTask::Update() {
         }
         break;
     case 1:
-        for (i = 0; i < 14; i++) {
+        for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
             }
@@ -571,7 +566,7 @@ void clMnPedalSprTask::Update() {
         }
         break;
     case 2:
-        for (i = 0; i < 14; i++) {
+        for (int i = 0; i < 14; i++) {
             if (count < kPedalAnimSteps[i].threshold) {
                 break;
             }
@@ -653,8 +648,7 @@ void clMnTimeNumSpr::Update() {
     ResCtrl ctrl;
     float s = scale->Value();
     int col = (fade->Value() & 0xFF) | ~0xFF;
-    int d;
-    d = Fraction_GetDigit(seconds, 1);
+    int d = Fraction_GetDigit(seconds, 1);
     ctrl.Clear();
     ctrl.resId = kCountdownDigitResIds[d];
     {
@@ -749,9 +743,8 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
       timer(0), unused28(0) {
     clMnTaskManager *l;
     int lay;
-    int i;
     PreloadResource(RES_SEL_TIMER_RING);
-    for (i = 0; i < 15; i++) {
+    for (int i = 0; i < 15; i++) {
         l = list.get();
         lay = layer;
         l->Add(new clMnTimeLightsSpr(i, lay), 0);
@@ -769,10 +762,9 @@ extern "C" clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id) { return n
 void clMnTimeSprTask::Finish() { delete this; }
 
 void clMnTimeSprTask::SetPos(float px, float py) {
-    int i;
     x = px;
     y = py;
-    for (i = 0; i < 15; i++) {
+    for (int i = 0; i < 15; i++) {
         clMnTaskInterface *t = list->Find(i);
         if (t) {
             dynamic_cast<clMnTimeLightsSpr *>(t)->SetPos(x, y);
@@ -790,11 +782,10 @@ void clMnTimeSprTask::SetTimer(int t) {
 void clMnTimeSprTask::Update() {
     ResCtrl ctrl;
     if (timer > 0) {
-        int frac;
         ctrl.resId = RES_SEL_TIMER_RING;
         ctrl.Show(x, y, 1.0f);
         ctrl.DrawOnce(this->layer);
-        frac = timer % 60;
+        int frac = timer % 60;
         if (frac % 4 == 0) {
             clMnTaskInterface *t = this->list->Find(frac / 4);
             if (t) {

@@ -66,12 +66,11 @@ inline RumbleState::~RumbleState() {
  */
 int InitRumbleController(int useJvs) {
     RumbleState *p;
-    int i;
     if (g_rumble == 0) {
         p = new RumbleState;
         if (p != 0) {
             p->useJvs = useJvs;
-            for (i = 0; i < 2; i++) {
+            for (int i = 0; i < 2; i++) {
                 p->base[i] = 0;
                 p->out[i] = 0;
                 p->mode[i] = RUMBLE_STEADY;
@@ -99,8 +98,7 @@ extern "C" void DestroyRumbleController(void) {
  * duration returns to steady when it runs out (a negative duration never
  * does). */
 static void Rumble_Tick(RumbleState *r) {
-    int ch;
-    for (ch = 0; ch < 2; ++ch) {
+    for (int ch = 0; ch < 2; ++ch) {
         switch (r->mode[ch]) {
         case RUMBLE_FLASH:
             r->out[ch] = !r->out[ch];

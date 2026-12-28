@@ -23,7 +23,6 @@ extern const Path g_pukupukuArcs[3] = {
 };
 
 clMRPukupuku::clMRPukupuku() {
-    int i;
     DebugPrintf(" CreateMapEffect : clMRPukupuku\n");
     model = 0;
     slots = 0;
@@ -35,7 +34,7 @@ clMRPukupuku::clMRPukupuku() {
     if (slots == 0) {
         return;
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         slots[i].pos.x = 0.0f;
         slots[i].pos.y = 0.0f;
         slots[i].pos.z = 0.0f;

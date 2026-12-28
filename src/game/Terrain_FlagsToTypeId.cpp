@@ -46,10 +46,9 @@ static void Terrain_PatchHiInPlace(unsigned int *flags) {
 char *Terrain_FlagsToDebugString(unsigned int flags) {
     unsigned int f;
     char *buf = g_terrainDebugString;
-    unsigned int g;
 
     memset(buf, 0, 0x400);
-    g = flags;
+    unsigned int g = flags;
     f = flags & ~0x00F00000;
     if (g_cupId == CUP_DK && (f & TERRAINF_MUD_SPLASH)) {
         f &= ~TERRAINF_MUD_SPLASH;
@@ -195,9 +194,8 @@ static unsigned int Terrain_TestMask(unsigned int mask, unsigned int flags) {
 
 int Terrain_FlagsToTypeId(unsigned int flags) {
     int id = 0;
-    int i;
 
-    for (i = 0; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
         if (Terrain_TestMask(g_terrainTypeTable[i].mask, flags) == 1) {
             id = g_terrainTypeTable[i].id;
             break;

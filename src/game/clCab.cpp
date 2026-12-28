@@ -43,14 +43,13 @@ struct clCab : clJobRunner {
 
     clCab() {
         int accel;
-        int brake;
 
         steer = 0x7A40;
         posData = 0x1FF;
         steerRange.min = 0x7A3F;
         steerRange.max = 0x7A41;
         unused0C = 1;
-        brake = g_jvsOperatorBits[6];
+        int brake = g_jvsOperatorBits[6];
         accel = g_jvsOperatorBits[5];
         pedalRange[0].min = accel;
         pedalRange[0].max = accel;
@@ -83,17 +82,15 @@ clCab::~clCab() {
  * position data the steering board sent; button 0x40 sends it status bits
  * 0xC. Returns -4 when the page is left (0x401), else -2. */
 int clCab::Update() {
-    InputPlayer *pad;
     int pedals[2] = { g_jvsOperatorBits[5], g_jvsOperatorBits[6] };
     int wheel = g_jvsOperatorBits[4];
-    int i;
 
     steer = wheel;
     steerRange.Track(wheel);
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         pedalRange[i].Track(pedals[i]);
     }
-    pad = GetInputManager()->GetPlayer(0);
+    InputPlayer *pad = GetInputManager()->GetPlayer(0);
     if (pad->IsPressed(0x401) == 1) {
         return -4;
     }
@@ -108,12 +105,11 @@ int clCab::Update() {
 void clCab::Draw() {
     const char *const *name;
     int row;
-    int i;
 
     OverlayText(2, 1, 0, "Volume caribration");
     OverlayText(2, 1, 10, "===== Now Setting Parameter");
     OverlayText(2, 1, 11, "HANDLE NOW    %d", steer / 64);
-    i = 0;
+    int i = 0;
     name = s_pedalNames;
     row = 15;
     for (; i < 2; i++, name++, row += 3) {

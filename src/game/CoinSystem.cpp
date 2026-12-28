@@ -477,13 +477,12 @@ void CoinSystem_UpdateAll() {
             }
         } break;
         case COIN_HOMING_NEAR: {
-            float tz;
             c->StartHoming();
             c->spin += 0.2f * LUT_Sin12Bit(360.0f * (c->timer / 40.0f));
             c->WrapSpin();
             b = c->owner->GetKartRootMtx()[0][3] + 30.0f * c->owner->GetVelocityPtr()->x;
             a = c->owner->GetKartRootMtx()[1][3] + 30.0f * c->owner->GetVelocityPtr()->y;
-            tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;
+            float tz = c->owner->GetKartRootMtx()[2][3] + 30.0f * c->owner->GetVelocityPtr()->z;
             k = 1.0f - c->timer / 30.0f;
             c->cur.x = b - k * (b - c->cur.x);
             c->cur.y = a - k * (a - c->cur.y);
@@ -523,12 +522,10 @@ extern "C" void CoinRows_DrawTimed()
  * faded by the coin's scale. */
 extern "C" void CoinRows_Draw()
 {
-    Coin *o;
-
     if (g_coinRowCount == 0) {
         return;
     }
-    for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+    for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
         Vec v;
         o->visible = 0;
         if (o->state == COIN_RESPAWN_WAIT || o->state == COIN_HELD) {
@@ -552,7 +549,7 @@ extern "C" void CoinRows_Draw()
     {
         GXChannel ch(g_itemCoinModel->GetFirstChildJObj(0),
             HSD_JObjGetDObj(g_itemCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_ITEM) {
                 g_itemCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
@@ -562,7 +559,7 @@ extern "C" void CoinRows_Draw()
     {
         GXChannel ch(g_marioCoinModel->GetFirstChildJObj(0),
             HSD_JObjGetDObj(g_marioCoinModel->GetFirstChildJObj(0)), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
@@ -572,7 +569,7 @@ extern "C" void CoinRows_Draw()
     {
         HSD_JObj *jobj = HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0));
         GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(g_marioCoinModel->GetFirstChildJObj(0))), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == COIN_KIND_MARIO) {
                 g_marioCoinModel->SetColorAlphaOnly(o->scale, 0);
                 ch.PushTransform(o->mtx);
@@ -581,7 +578,7 @@ extern "C" void CoinRows_Draw()
     }
     {
         GXChannel ch(g_coinSparkleModel->GetRootJObj(), HSD_JObjGetDObj(g_coinSparkleModel->GetRootJObj()), 0x40000000, 1);
-        for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
+        for (Coin *o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible == 1 && o->state == COIN_COLLECT) {
                 for (int i = 0; i < COIN_SPARKS; i++) {
                     CoinSpark *t = &o->sparks[i];

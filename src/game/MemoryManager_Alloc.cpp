@@ -47,7 +47,6 @@ static void MemoryManager_CheckReady(void) {
  * operator new[]'s says "operator new": the two are swapped. */
 void *operator new(size_t size) {
     ScopedTimer timer(METRIC_ALLOC);
-    void *ptr;
 
     MemoryManager_CheckReady();
 
@@ -55,7 +54,7 @@ void *operator new(size_t size) {
         size++;
     }
 
-    ptr = OSAllocFromHeap(__OSCurrHeap, size);
+    void *ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
         DebugPrintf("memory empty\n");
         DebugPrintf("operator new[]\n");
@@ -70,7 +69,6 @@ void *operator new(size_t size) {
 /* As operator new. */
 void *operator new[](size_t size) {
     ScopedTimer timer(METRIC_ALLOC);
-    void *ptr;
 
     MemoryManager_CheckReady();
 
@@ -78,7 +76,7 @@ void *operator new[](size_t size) {
         size++;
     }
 
-    ptr = OSAllocFromHeap(__OSCurrHeap, size);
+    void *ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
         DebugPrintf("memory empty\n");
         DebugPrintf("operator new\n");
@@ -121,7 +119,6 @@ void operator delete[](void *ptr) throw() {
 void *operator new(size_t size, const char *tag, int) {
     ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
-    void *ptr;
 
     if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
@@ -135,7 +132,7 @@ void *operator new(size_t size, const char *tag, int) {
         size++;
     }
 
-    ptr = OSAllocFromHeap(__OSCurrHeap, size);
+    void *ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
         DebugPrintf("memory empty\n");
         DebugPrintf("operator new\n");
@@ -155,7 +152,6 @@ void *operator new(size_t size, const char *tag, int) {
 void *MemoryManager_AllocMessage(unsigned long size, char *tag) {
     ScopedTimer timer(METRIC_ALLOC);
     char buf[0x200];
-    void *ptr;
 
     if (g_memoryManagerReady == 0) {
         snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
@@ -169,7 +165,7 @@ void *MemoryManager_AllocMessage(unsigned long size, char *tag) {
         size++;
     }
 
-    ptr = OSAllocFromHeap(__OSCurrHeap, size);
+    void *ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
         DebugPrintf("memory empty\n");
         DebugPrintf("stop request\n");

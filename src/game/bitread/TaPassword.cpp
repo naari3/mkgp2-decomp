@@ -43,8 +43,7 @@ unsigned char g_taPasswordSavedText[28];
 } /* extern "C" */
 
 static void FillBytes(unsigned char *p, unsigned char v, int n) {
-    int i;
-    for (i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++) {
         p[i] = v;
     }
 }
@@ -59,8 +58,7 @@ extern "C" void TaPassword_Clear(void) {
  * characters of 5 bits, high bit first. */
 static unsigned char ReadBits(int start, int n) {
     unsigned char result = 0;
-    int i;
-    for (i = 0; i < n && i + start < 125; i++) {
+    for (int i = 0; i < n && i + start < 125; i++) {
         result |= ((g_taPasswordBits[(start + i) / 5] >> (4 - (start + i) % 5)) & 1) << (n - (i + 1));
     }
     return result;
@@ -72,8 +70,7 @@ static unsigned char EncodeNameChar(const unsigned short *name) {
 
 /* Writes the low n bits of value at bit start of the password. */
 static void WriteBits(int start, int n, unsigned char value) {
-    int i;
-    for (i = 0; i < n && i + start < 125; i++) {
+    for (int i = 0; i < n && i + start < 125; i++) {
         int group = (start + i) / 5;
         int shift = 4 - (start + i) % 5;
         g_taPasswordBits[group] &= ~(1 << shift);
@@ -89,8 +86,7 @@ static void WriteField(int field, int value) {
  * */
 static unsigned char PackedChecksum(void) {
     unsigned int sum = 0;
-    int i;
-    for (i = 0; i < 128; i += 4) {
+    for (int i = 0; i < 128; i += 4) {
         sum += ReadBits(i, 4);
     }
     while (sum >> 4) {
@@ -102,9 +98,9 @@ static unsigned char PackedChecksum(void) {
 /* The 25 characters as text (g_taPasswordAlphabet), ended by a 0. */
 static void EncodeText(unsigned char *dst) {
     unsigned char text[26];
-    int i, j;
+    int i;
     for (i = 0; i < 25; i++) {
-        for (j = 0; j < 32; j++) {
+        for (int j = 0; j < 32; j++) {
             if (j == g_taPasswordBits[i]) {
                 text[i] = g_taPasswordAlphabet[j];
                 break;
@@ -113,16 +109,14 @@ static void EncodeText(unsigned char *dst) {
     }
     text[25] = 0;
     {
-        int k;
-        for (k = 0; k < 26; k++) {
+        for (int k = 0; k < 26; k++) {
             dst[k] = text[k];
         }
     }
 }
 
 static void ClearPacked(void) {
-    unsigned int i;
-    for (i = 0; i < 25; i++) {
+    for (unsigned int i = 0; i < 25; i++) {
         g_taPasswordBits[i] = 0;
     }
 }
@@ -151,14 +145,10 @@ static void ShufflePacked(int schedule) {
 extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart, int ccClass, int cup, int longRound,
                       int reverse, unsigned int coins, unsigned char title, unsigned char titleParam,
                       unsigned char titleName, unsigned char saveBackup, float time) {
-    unsigned int seed;
     int i;
-    unsigned char rotation;
-    unsigned char schedule;
-    unsigned char checksum;
 
     int encodedKart = kart >= 2 ? kart - 1 : kart;
-    seed = (unsigned int)(1000.0f * (float)OSTicksToMilliseconds(OSGetTime()));
+    unsigned int seed = (unsigned int)(1000.0f * (float)OSTicksToMilliseconds(OSGetTime()));
     ClearPacked();
     for (i = 0; i < 5 && i < 5; i++) {
         WriteField(i, EncodeNameChar(name + i));
@@ -187,14 +177,13 @@ extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart
     WriteField(28, (unsigned char)(seed & 0x300));
     WriteField(29, (unsigned char)(seed & 0xC00));
 
-    schedule = seed % 6;
+    unsigned char schedule = seed % 6;
     ShufflePacked(schedule);
-    rotation = seed % 5;
+    unsigned char rotation = seed % 5;
     {
         unsigned char *p;
-        int i;
         p = g_taPasswordBits;
-        for (i = 1; i < 24; i++) {
+        for (int i = 1; i < 24; i++) {
             unsigned short value = p[i] << rotation;
             p[i] = (value | ((value & 0x3E0) >> 5)) & 31;
         }
@@ -202,7 +191,7 @@ extern "C" void TaPassword_Build(const unsigned short *name, int chara, int kart
     WriteField(23, rotation);
     WriteField(24, schedule);
 
-    checksum = PackedChecksum();
+    unsigned char checksum = PackedChecksum();
     WriteBits(0, 2, checksum >> 2);
     WriteBits(123, 2, checksum);
     EncodeText(g_taPasswordText);
@@ -235,8 +224,7 @@ extern "C" void TaPassword_ClearSavedText(void) {
 
 extern "C" void TaPassword_GetName(unsigned short *dest) {
     if (g_taPasswordValid) {
-        int i;
-        for (i = 0; i < 5 && i < 5; i++) {
+        for (int i = 0; i < 5 && i < 5; i++) {
             dest[i] = CardChar_ToGlyphCode(ReadBits(g_taPasswordFieldStart[i], g_taPasswordFieldBits[i]));
         }
     }

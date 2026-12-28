@@ -24,18 +24,16 @@ int g_globalTimer;
 /* Allocate the buffers and give every cabinet but this one an address range
  * of 0xE000, 0x1C000 apart. */
 void TCPConn_InitBuffers() {
-    int i;
     int addr;
     int skip;
-    int j;
 
-    for (i = 0; i < MEDIA_BUFFERS; i++) {
+    for (int i = 0; i < MEDIA_BUFFERS; i++) {
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = new char[0xA000];
     }
     addr = 0xE000;
     skip = g_backupData.options.cabinet - 1;
-    for (j = 0; j < 4; j++) {
+    for (int j = 0; j < 4; j++) {
         if (j == skip) {
             g_channelAddrRanges[j][0] = 0;
             g_channelAddrRanges[j][1] = 0;
@@ -49,9 +47,7 @@ void TCPConn_InitBuffers() {
 }
 
 void FreeMediaBuffers() {
-    int i;
-
-    for (i = 0; i < MEDIA_BUFFERS; i++) {
+    for (int i = 0; i < MEDIA_BUFFERS; i++) {
         operator delete[](g_mediaBuffers[i].data);
         g_mediaBuffers[i].busy = 0;
         g_mediaBuffers[i].data = 0;
@@ -74,9 +70,8 @@ unsigned int GlobalTimer_IsRunning() {
 extern "C" void *TCPConn_AllocTxBuffer(int *out_size)
 {
     MediaBuffer *buf = g_mediaBuffers;
-    int i;
 
-    for (i = 0; i < MEDIA_BUFFERS; buf++, i++) {
+    for (int i = 0; i < MEDIA_BUFFERS; buf++, i++) {
         if (buf->busy == 0 && buf->data != 0) {
             g_mediaBuffers[i].busy = 1;
             if (out_size) {
@@ -93,8 +88,7 @@ extern "C" void *TCPConn_AllocTxBuffer(int *out_size)
 }
 
 int TCPConn_FreeTxBuffer(void *buffer) {
-    int i;
-    for (i = 0; i < MEDIA_BUFFERS; ++i) {
+    for (int i = 0; i < MEDIA_BUFFERS; ++i) {
         if (g_mediaBuffers[i].data == buffer) {
             g_mediaBuffers[i].busy = 0;
             return 1;

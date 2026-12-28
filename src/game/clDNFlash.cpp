@@ -276,9 +276,9 @@ unsigned char clDNFlash::Check() {
     if (z > g_dnFlashAreaMax[t].z) {
         return 0;
     }
-    float nx, nz;
+    float nx;
     float dx = g_dnFlashTriggerBoxes[t].b.x - g_dnFlashTriggerBoxes[t].a.x;
-    nz = g_dnFlashTriggerBoxes[t].b.z - g_dnFlashTriggerBoxes[t].a.z;
+    float nz = g_dnFlashTriggerBoxes[t].b.z - g_dnFlashTriggerBoxes[t].a.z;
     nx = -dx;
     nx *= k->GetVelocityPtr()->z;
     if (nz * k->GetVelocityPtr()->x + nx < 0.0f) {

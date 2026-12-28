@@ -49,15 +49,13 @@ RaceContextSlot::~RaceContextSlot() {}
 int RaceContextSlot::TryAcquireTarget(float maxDist, float halfAngle, int selfIndex, int targetIndex, RaceContextSlot *target) {
     Vec d;
     Vec local;
-    float dist;
-    float angle;
 
     d.x = target->pos.x - pos.x;
     d.y = target->pos.y - pos.y;
     d.z = target->pos.z - pos.z;
-    dist = Car_Vec3Length(&d);
+    float dist = Car_Vec3Length(&d);
     PSMTXMultVec(mtx, &d, &local);
-    angle = 180.0f * atan2f(local.z, local.x) / 3.1415f;
+    float angle = 180.0f * atan2f(local.z, local.x) / 3.1415f;
     if (angle < (-90.0f)) {
         angle *= -1.0f;
     } else {
@@ -119,8 +117,7 @@ RaceContextArray::~RaceContextArray() {}
 /* ---- kart slots ---- */
 
 void RaceContextArray::ClearSlots() {
-    int index;
-    for (index = 0; index < RACE_CONTEXT_SLOTS; index++) {
+    for (int index = 0; index < RACE_CONTEXT_SLOTS; index++) {
         this->slots[index].Clear();
     }
 }
@@ -150,8 +147,7 @@ static void Slot_InitDriver(RaceContextSlot *slots, int index, int type, int id,
 
 int RaceContextArray::AllocDriver(int type, int id, float (*srcMtx)[3][4], KartDriver *ownerKart,
                                   int driverIndex) {
-    int index;
-    for (index = 0; index < RACE_CONTEXT_SLOTS; index++) {
+    for (int index = 0; index < RACE_CONTEXT_SLOTS; index++) {
         if (this->slots[index].type == RACESLOT_FREE) {
             Slot_InitDriver(this->slots, index, type, id, srcMtx, ownerKart, driverIndex);
             return index;
@@ -185,8 +181,7 @@ static void Slot_InitItem(RaceContextSlot *slots, int index, int id, ItemObject 
 
 int RaceContextArray::AllocItem(int id, ItemObject *item, int ownerIndex,
                                 KartDriver *ownerKart) {
-    int index;
-    for (index = 0; index < RACE_CONTEXT_SLOTS; index++) {
+    for (int index = 0; index < RACE_CONTEXT_SLOTS; index++) {
         if (this->slots[index].type == RACESLOT_FREE) {
             Slot_InitItem(this->slots, index, id, item, ownerIndex, ownerKart);
             return index;
@@ -196,11 +191,10 @@ int RaceContextArray::AllocItem(int id, ItemObject *item, int ownerIndex,
 }
 
 int RaceContextArray::Free(int index) {
-    RaceContextSlot *slot;
     if (index < 0 || index >= RACE_CONTEXT_SLOTS) {
         return index;
     }
-    slot = &this->slots[index];
+    RaceContextSlot *slot = &this->slots[index];
     if (slot->IsAlive() == 1) {
         slot->Clear();
     }
@@ -248,7 +242,6 @@ inline void RaceContextSlot::TryLock(int index, RaceContextSlot *other, float ra
 void RaceContextArray::PerFrameUpdate() {
     int k;
     int i;
-    int j;
     int type;
     int otherType;
     RaceContextSlot *slot;
@@ -287,7 +280,7 @@ void RaceContextArray::PerFrameUpdate() {
     for (i = 0; i < RACE_CONTEXT_SLOTS - 1; i++) {
         slot = &this->slots[i];
         if (slot->IsAlive() == 1) {
-            for (j = 0; j < RACE_CONTEXT_SLOTS; j++) {
+            for (int j = 0; j < RACE_CONTEXT_SLOTS; j++) {
                 other = &this->slots[j];
                 if (i == j || other->IsAlive() != 1) {
                     continue;
@@ -333,11 +326,10 @@ void RaceContextArray::PerFrameUpdate() {
 }
 
 RaceContextSlot *RaceContextArray::GetIfAlive(int index) {
-    RaceContextSlot *slot;
     if (index < 0 || index >= RACE_CONTEXT_SLOTS) {
         return 0;
     }
-    slot = &this->slots[index];
+    RaceContextSlot *slot = &this->slots[index];
     if (slot->IsAlive() & 1) {
         return slot;
     }

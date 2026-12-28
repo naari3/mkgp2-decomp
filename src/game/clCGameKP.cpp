@@ -175,8 +175,6 @@ struct KoopaFireball {
     KoopaFlame flames[64];
 
     KoopaFireball(const char *modelPath) {
-        int i;
-
         model = 0;
         jobj = 0;
         angle = 0.0f;
@@ -188,7 +186,7 @@ struct KoopaFireball {
         dir.x = 0.0f;
         dir.y = 0.0f;
         dir.z = 0.0f;
-        for (i = 0; i < 64; i++) {
+        for (int i = 0; i < 64; i++) {
             flames[i].life = -1.0f;
         }
         model = new clNormal3D(modelPath, 1);
@@ -287,7 +285,6 @@ inline void BlackShell::Draw() {
  * last 10 frames. */
 inline void KoopaFireball::Draw() {
     float(*proj)[4];
-    int i;
     float scale;
     float alpha;
     float m[3][4];
@@ -298,7 +295,7 @@ inline void KoopaFireball::Draw() {
     }
     proj = GetCourseScene3D()->GetInvViewMatrix();
     GXChannel channel(this->model->GetRootJObj(), HSD_JObjGetDObj(this->model->GetRootJObj()), 0x40000000, 1);
-    for (i = 0; i < 64; i++) {
+    for (int i = 0; i < 64; i++) {
         if (this->flames[i].life < 0.0f) {
             continue;
         }
@@ -425,8 +422,6 @@ inline void BlackShell::AttachToJoint() {
 /* Throws a coin of kind (0, 1 or 2: slower, flatter or higher with a
  * trail) from pos in direction angle, when card play is on. */
 inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
-    int idx;
-
     if (!IsCardPlayAvailable()) {
         return;
     }
@@ -435,7 +430,7 @@ inline void clCGameCoinBase::Spawn(int kind, const Vec &pos, float angle) {
         SoundMgr_Stop(0xAB);
     }
     SoundMgr_PlaySE(0xAB);
-    idx = 0;
+    int idx = 0;
     for (int i = 0; i < 6; i++) {
         if (shots[i].active == 0) {
             idx = i;
@@ -620,10 +615,8 @@ inline void BlackShell::UpdateRolling() {
 }
 
 inline BossKoopa::~BossKoopa() {
-    int i;
-
     delete fireball;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         delete anims[i];
     }
     if (SoundMgr_IsActive(0x37) == 1) {
@@ -952,7 +945,6 @@ inline void BlackShell::Update() { /* 0x8012F45C size:0x458 */
 
 inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     float(*mtx)[4];
-    int i;
     float m[3][4];
     Vec d;
     float dot;
@@ -965,7 +957,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     }
     if (this->active) {
         mtx = HSD_JObjGetMtxPtr(this->jobj);
-        for (i = 0; i < 64; i++) {
+        for (int i = 0; i < 64; i++) {
             if (this->flames[i].life < 0.0f) {
                 Mtx_GetTranslation(&this->flames[i].pos, mtx);
                 Mtx_GetAxisZ(&this->flames[i].vel, mtx);
@@ -1003,7 +995,7 @@ inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
             }
         }
     }
-    for (i = 0; i < 64; i++) {
+    for (int i = 0; i < 64; i++) {
         if (this->flames[i].life >= 0.0f) {
             this->flames[i].pos.x += this->flames[i].vel.x * g_koopaFlameVelScale;
             this->flames[i].pos.y += this->flames[i].vel.y * g_koopaFlameVelScale;
@@ -1184,7 +1176,6 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
 
 int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     ItemEffectBus *bus;
-    clInputInterface *pad;
     BlackShell *ss;
     Vec pos;
     Vec side;
@@ -1225,7 +1216,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     }
     teSingleton<clMenuInput>::GetInstance()->ProcessInput();
     GetRaceContextPtr()->PerFrameUpdate();
-    pad = GetInputManager()->GetPlayer(0);
+    clInputInterface *pad = GetInputManager()->GetPlayer(0);
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 370.0f;

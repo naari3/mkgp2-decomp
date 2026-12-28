@@ -1736,8 +1736,7 @@ void clCSSceneCoinMilage::StateLines() {
             nodes.push_back((FadeObj *&)lines[3]);
         }
         clGetCoinLine *l;
-        int i;
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             l = lines[i];
             if (l != 0) {
                 l->tracks[3].Set(340.0f, 340.0f, 1.0e39f);

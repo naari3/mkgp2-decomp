@@ -47,7 +47,6 @@ enum InsertEvent {
  * play, nothing at all happens in test mode. */
 void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     CoinStats cnt;
-    BackupData *cfg;
     int event = INSERT_NONE;
     unsigned char sound = 1;
     int coins;
@@ -59,7 +58,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
     if (AmCoin_GetCreditString(0) == 0) {
         sound = 0;
     }
-    cfg = &g_backupData;
+    BackupData *cfg = &g_backupData;
     AmCoin_GetStats(&cnt);
     while (cfg->coinsSeen != cnt.totalCoins) {
         PlayStats_IncCoinInserted();
@@ -148,12 +147,9 @@ bool CreditMgr_SetActiveSlot(int slot) {
 int CreditMgr_GetCoinsNeeded(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
-    char *credits;
-    int n;
-    int count;
     int r;
 
-    credits = AmCoin_GetCreditString(0);
+    char *credits = AmCoin_GetCreditString(0);
     AmCoin_GetSlots(st);
     if (credits == 0) {
         return -1;
@@ -175,8 +171,8 @@ int CreditMgr_GetCoinsNeeded(int slot) {
     if ((unsigned int)st[0].credit >= cfg.startCost[slot]) {
         return 0;
     }
-    n = st[0].credit;
-    count = 0;
+    int n = st[0].credit;
+    int count = 0;
     while (n < cfg.startCost[slot]) {
         n += cfg.coinMul[0];
         count++;
@@ -201,10 +197,9 @@ int CreditMgr_GetCoinsNeeded(int slot) {
 int CreditMgr_GetCoinsPerCredit(int slot) {
     CoinConfig cfg;
     CoinSlot st[4];
-    char *credits;
     int n;
 
-    credits = AmCoin_GetCreditString(0);
+    char *credits = AmCoin_GetCreditString(0);
     AmCoin_GetSlots(st);
     if (credits == 0) {
         return -1;
@@ -239,10 +234,9 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
 int CreditMgr_GetCoinCount(bool noClamp, int player) {
     CoinConfig cfg;
     CoinSlot st[4];
-    char *credits;
     int n;
 
-    credits = AmCoin_GetCreditString(0);
+    char *credits = AmCoin_GetCreditString(0);
     AmCoin_GetSlots(st);
     if (credits == 0) {
         return 99;
@@ -328,9 +322,8 @@ void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int joined) {
     static unsigned char sLatched = 0;
     static unsigned char sBlinkOn = 1;
     unsigned char showIdle = 0;
-    int state;
 
-    state = CreditMgr_GetPlayState(slot);
+    int state = CreditMgr_GetPlayState(slot);
     if (state < PLAYSTATE_CAN_START) {
         if (CreditMgr_GetCoinsNeeded(slot) <= 0) {
             showIdle = 1;

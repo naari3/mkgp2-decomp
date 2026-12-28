@@ -203,8 +203,7 @@ void clEzMenu::Draw() {
 void clEzMenu::TickTitleFadeIn() {
     unsigned int v = fade->Value();
     unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
-    int i;
-    for (i = 0; i < 6; ++i) {
+    for (int i = 0; i < 6; ++i) {
         sprites[i].SetColor(c);
     }
     fade->Step();
@@ -261,8 +260,7 @@ void clEzMenu::DrawTitleAndSelect() {
 void clEzMenu::TickSelectFadeIn() {
     unsigned int v = fade->Value();
     unsigned int c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
-    int i;
-    for (i = 6; i < 19; ++i) {
+    for (int i = 6; i < 19; ++i) {
         sprites[i].SetColor(c);
     }
     fade->Step();
@@ -359,8 +357,7 @@ void clEzMenu::DrawOption() {
 void clEzMenu::TickOptionToLevel() {
     unsigned int c;
     unsigned int c2;
-    unsigned char v;
-    v = fade->Value();
+    unsigned char v = fade->Value();
     c = 0xFFFFFF00 | (unsigned char)(255 - v);
     SetColorRange(6, 12, c);
     SetColorRange(19, 26, c);
@@ -380,8 +377,7 @@ void clEzMenu::TickOptionToLevel() {
 void clEzMenu::TickLevelToOption() {
     unsigned int c;
     unsigned int c2;
-    unsigned char v;
-    v = fade->Value();
+    unsigned char v = fade->Value();
     c = 0xFFFFFF00 | v;
     SetColorRange(6, 12, c);
     SetColorRange(19, 26, c);

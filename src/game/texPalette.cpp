@@ -41,13 +41,11 @@ void TEXLoadPalette_Retry(TEXPalette **pal, const char *path)
 /* Turns the file's offsets into pointers (the SDK's UnpackTexPalette). */
 static void UnpackTexPalette(TEXPalette *pal)
 {
-    unsigned short i;
-
     if (pal->versionNumber != 0x20af30) {
         OSPanic(__FILE__, 0xd2, "invalid version number for texture palette");
     }
     pal->descriptorArray = (TEXDescriptor *)((unsigned int)pal->descriptorArray + (unsigned int)pal);
-    for (i = 0; i < pal->numDescriptors; i++) {
+    for (unsigned short i = 0; i < pal->numDescriptors; i++) {
         if (pal->descriptorArray[i].tex) {
             pal->descriptorArray[i].tex =
                 (TEXHeader *)((unsigned int)pal + (unsigned int)pal->descriptorArray[i].tex);

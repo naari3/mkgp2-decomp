@@ -19,14 +19,12 @@ float g_jyugemuFlagAnimEndFrame = 120.0f;
 
 /* Loads the flag model (looping its animation) when there is a scene. */
 JyugemuFlag::JyugemuFlag(clCamera *scene_) {
-    clNormal3D *n;
-
     this->model = 0;
     if (scene_ == 0) {
         return;
     }
     this->model = new clNormal3D("jyugemu_flag.dat", 0);
-    n = this->model;
+    clNormal3D *n = this->model;
     if (n == 0) {
         return;
     }

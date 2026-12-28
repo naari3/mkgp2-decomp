@@ -447,9 +447,7 @@ inline void StrPcb::SetCommError() {
 }
 
 inline void StrPcb::SendPacket(u8 *data, int len) {
-    int i;
-
-    for (i = 0; i < len; i++) {
+    for (int i = 0; i < len; i++) {
         if (AmUart_PutByte(0, data[i]) != 0) {
             SetCommError();
             break;
@@ -460,8 +458,6 @@ inline void StrPcb::SendPacket(u8 *data, int len) {
 /* Each frame: steps the position, plays the shake or pulse, ramps the gain,
  * fills and sends the 10-byte command packet, then reads the answers. */
 void StrPcb::OutputTick() {
-    int delta;
-
     if (linkState == 4 || stickyError == 1) {
         StateTick();
         return;
@@ -473,7 +469,7 @@ void StrPcb::OutputTick() {
     }
     positionAck = 0;
     g_strPcbLastOutputTick.m_start = OSGetTick();
-    delta = Saturate<int>(positionTarget + positionOffset, 0, 0x3FF);
+    int delta = Saturate<int>(positionTarget + positionOffset, 0, 0x3FF);
     delta = Saturate<int>(delta - position, -96.0f * gain, 96.0f * gain);
     if (linkState == 1) {
         delta = 0;
@@ -612,8 +608,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
     if ((int)resp[0] == 'E') {
         sprintf(errorMsg, "strpcb(e) result code is %c%c%c\n", resp[0], resp[1], resp[2]);
         if ((int)resp[1] != '0' || (int)resp[2] != '0') {
-            int i;
-            for (i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++) {
                 errorCode[i] = resp[i];
             }
         }
@@ -687,7 +682,6 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
  */
 void StrPcb::StateTick() {
     JvsStats chanStatus;
-    long node;
 
     if (linkState == 4) {
         status &= 0x7F;
@@ -712,7 +706,7 @@ void StrPcb::StateTick() {
         status &= 0x7F;
     }
     statusSent = status;
-    node = AmJvs_GetNodeCount();
+    long node = AmJvs_GetNodeCount();
     AmJvs_GetErrorStats(node, &chanStatus);
     if (AmJvs_SetGpOut(node, 1, &status) != 0 || chanStatus.streak >= 10) {
         commError = 1;

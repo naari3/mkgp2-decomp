@@ -124,13 +124,12 @@ int PathManager::CompareKartProgress(int a, int b)
 {
     int lapA;
     int lapB;
-    int nodeA;
 
     if (a == b) {
         return -1;
     }
     lapA = entries[a].lap + 1;
-    nodeA = entries[a].node;
+    int nodeA = entries[a].node;
     lapB = entries[b].lap + 1;
     int nodeB = entries[b].node;
     if (lapA == 0) {
@@ -337,9 +336,8 @@ int PathManager::UpdateAll()
         e->previous[2] = *e->pz;
     }
     {
-        int rank;
         PathEntry *e;
-        rank = -1;
+        int rank = -1;
         int limit = PATH_KARTS;
         if (g_gameMode == GAMEMODE_TA) limit = 2;
         for (i = 0; i < limit; i++) {
@@ -397,10 +395,9 @@ int PathManager::UpdateAll()
     g_totalRaceTime = own->totalTime;
     g_courseObjectLap = node+1;
     for (i = 0; i < PATH_KARTS; i++) {
-        int j;
         e = &this->entries[i];
         if (e == own && e->item && e->rankImproved == 1) {
-            for (j = 0; j < PATH_KARTS; j++) {
+            for (int j = 0; j < PATH_KARTS; j++) {
                 /* sic: tests entry i's own rank, not entry j's */
                 if (this->entries[i].rank == e->rank - 1) {
                     if (this->Distance(i, j) > 800.0f) {

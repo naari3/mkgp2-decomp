@@ -134,19 +134,17 @@ void clShadow::Render() {
     HSD_ViewingRect rect;
     Vec pos;
     Vec up;
-    SRSList *node;
 
     HSD_CObjSetInterest(m_shadow->camera, &interest);
     HSD_ShadowSetEyeFromLight(m_shadow, m_lobj, 100.0f);
     HSD_CObjGetEyePosition(m_shadow->camera, &pos);
     HSD_CObjGetUpVector(m_shadow->camera, &up);
     HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);
-    for (node = m_shadow->objects; node != 0; node = node->next) {
-        float dx, dy, dz;
+    for (SRSList *node = m_shadow->objects; node != 0; node = node->next) {
         HSD_MtxGetTranslate(node->data->mtx, &pos.x);
-        dx = pos.x - interest.x;
-        dy = pos.y - interest.y;
-        dz = pos.z - interest.z;
+        float dx = pos.x - interest.x;
+        float dy = pos.y - interest.y;
+        float dz = pos.z - interest.z;
         if (dx * dx + dy * dy + dz * dz < 90000.0f) {
             HSD_ViewingRectAddSphere(&rect, &pos, 15.0f);
         }

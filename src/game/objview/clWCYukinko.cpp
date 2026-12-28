@@ -56,7 +56,6 @@ static const YukinkoPlacement sLongPositions[4] = {
 enum { YUKINKO_PARTICLES = 60 };
 clWCYukinko::clWCYukinko() {
     int i;
-    const char *resource;
     const YukinkoPlacement *positions;
     DebugPrintf(" CreateMapEffect : clWCYukinko\n");
     items = 0;
@@ -66,7 +65,7 @@ clWCYukinko::clWCYukinko() {
     delayIndex = 0;
     scaleIndex = 0;
     velocityIndex = 0;
-    resource = 0;
+    const char *resource = 0;
     if (g_longRoundFlag == 0) {
         switch (g_courseVariantIdx) {
         case 0:
@@ -117,9 +116,8 @@ clWCYukinko::clWCYukinko() {
 }
 
 clWCYukinko::~clWCYukinko() {
-    int i;
     if (count != 0) {
-        for (i = 0; i < count; i++) {
+        for (int i = 0; i < count; i++) {
             delete items[i].model;
         }
         delete[] items;
@@ -131,8 +129,7 @@ clWCYukinko::~clWCYukinko() {
 }
 
 static YukinkoParticle *FindFree(Owner *o) {
-    int i;
-    for (i = 0; i < YUKINKO_PARTICLES; i++) {
+    for (int i = 0; i < YUKINKO_PARTICLES; i++) {
         if (-1.0f == o->particles[i].alpha) {
             return &o->particles[i];
         }

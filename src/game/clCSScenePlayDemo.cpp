@@ -31,15 +31,15 @@ static const DemoEntry demoEntries[4] = {
 };
 
 static void FillDemoItemList() {
-    int mode, cup, round;
-    round = g_roundIndex;
+    int mode, cup;
+    int round = g_roundIndex;
     cup = g_cupId;
     mode = g_gameMode;
     GetEnemyParam()->FillItemListIds(mode, cup, round);
 }
 static int *GetDemoItemList() {
-    int mode, cup, round;
-    round = g_roundIndex;
+    int mode, cup;
+    int round = g_roundIndex;
     cup = g_cupId;
     mode = g_gameMode;
     return GetEnemyParam()->GetItemList(mode, cup, round, 0);

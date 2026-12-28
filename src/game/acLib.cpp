@@ -25,11 +25,8 @@ extern "C" void AcLib_DisableCoinInput(void) { g_acLibCoinInputDisabled = 1; }
  * the coin chutes by the number of I/O boards: one board, or two with the
  * second board's chute on port 1. Returns 0, or AmSys_Init's error. */
 extern "C" int AcLib_Init(int a, int b, int c) {
-    int i;
-    int boards;
-    int ret;
     g_acLibCoinInputDisabled = 0;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         g_coinHistory[i] = 0;
         g_coinPulseTimers[i] = 0;
     }
@@ -39,7 +36,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     }
     memset(&g_mediaConfig, 0, sizeof(g_mediaConfig));
     g_mediaConfig.busy = a;
-    ret = AmSys_Init(a, b, c);
+    int ret = AmSys_Init(a, b, c);
     if (ret != 0) {
         return ret;
     }
@@ -48,7 +45,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
         while (wait-- != 0) {
         }
     }
-    boards = AmJvs_GetNodeCount();
+    int boards = AmJvs_GetNodeCount();
     switch (boards) {
     case 1:
         AmCoin_SetChuteModes(0x20, 0);
@@ -154,9 +151,6 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     unsigned char players;
     unsigned char bits;
     unsigned int coin;
-    unsigned int u;
-    unsigned int service;
-    unsigned int pressed;
 
     board = (unsigned char)board;
     if (AmJvs_GetCoins(board, &a, &b)) {
@@ -167,8 +161,8 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     }
     bits = (bits + 7) / 8;
     coin = 0;
-    service = 0;
-    for (u = 0; u < players; u++) {
+    unsigned int service = 0;
+    for (unsigned int u = 0; u < players; u++) {
         unsigned char v = data[u * bits + 1];
         if (v & 0x40) {
             coin |= 1u << (u + 4);
@@ -178,14 +172,12 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
         }
     }
 
-    int i;
     int prev;
-    long cur;
     g_coinHistory[g_coinHistoryPos] = coin;
     if (++g_coinHistoryPos >= 8) {
         g_coinHistoryPos = 0;
     }
-    cur = g_coinHistoryPos;
+    long cur = g_coinHistoryPos;
     {
         int t = cur - 1;
         prev = 7;
@@ -194,13 +186,12 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
         }
     }
     cur -= 2;
-    for (i = 0; i < 32; i++) {
+    for (int i = 0; i < 32; i++) {
         unsigned int mask = 1u << i;
         if (!(g_coinHistory[prev] & mask)) {
             int k = cur;
             int n = 7;
-            int j;
-            for (j = 0; j < 7; j++) {
+            for (int j = 0; j < 7; j++) {
                 if (k < 0) {
                     k = 7;
                 }
@@ -215,7 +206,7 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
         }
     }
 
-    pressed = 0;
+    unsigned int pressed = 0;
     if (g_acLibCoinInputDisabled == 0) {
         for (int channel = 0; channel < 32; channel++) {
             ReadCoinPulse(service, g_coinPulseTimers, channel, pressed);

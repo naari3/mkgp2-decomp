@@ -270,11 +270,9 @@ void VSMode_Init(void* self_)
         if (peer->hdr.bytes.head.role == table[g_vsMyPcb].hdr.bytes.head.role) {
             unsigned char human;
             int cameraPeer;
-            int slot;
-            int lap;
-            slot = packet[i + 9];
+            int slot = packet[i + 9];
             human = 0;
-            lap = packet[i + 0x11];
+            int lap = packet[i + 0x11];
             cameraPeer = -1;
             if (i == g_vsMyPcb) human = 1;
             if (peer->hdr.bytes.status.confirmed) cameraPeer = i;
@@ -593,9 +591,7 @@ static void VsSeedRandom(void)
  * and 4 when INPUT_CANCEL is pressed without the menu system. */
 int clGameBattle::Update()
 {
-    clInputInterface *pad;
     unsigned int held[4];
-    PcbSyncSnapshot *send;
     long long now;
     clRankLog *stats;
 
@@ -630,7 +626,7 @@ int clGameBattle::Update()
         return -2;
     }
 
-    pad = GetInputManager()->GetPlayer(0);
+    clInputInterface *pad = GetInputManager()->GetPlayer(0);
     if (!g_raceEnded && pad->GetPressed(INPUT_CANCEL) && GetCoinMilage(&g_playerData) >= 4000) {
         GetPlayerCarObject()->ToggleFirstPersonView();
     }
@@ -799,7 +795,7 @@ int clGameBattle::Update()
         }
     }
 
-    send = SyncSlot_GetHostSend();
+    PcbSyncSnapshot *send = SyncSlot_GetHostSend();
     now = OSGetTime();
     for (int i = 0; i < 4; i++) {
         CommKartSlot *slot = RingBuffer_GetKartSlot(i);
@@ -1132,7 +1128,6 @@ unsigned char g_vsIdleAutoSteer[CAR_SLOTS];
 void clGameBattle::Draw()
 {
     int i;
-    int j;
 
     if (g_currentSceneState >= SYNC_RACE_RUN && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (scene->Ready() == 1) {
@@ -1160,7 +1155,7 @@ void clGameBattle::Draw()
                     g_carObjects[i]->Render(0);
                 }
             }
-            for (j = 0; j < 8; j++) {
+            for (int j = 0; j < 8; j++) {
                 KartDriver *kart = RaceSlot_GetDriverPtr(j);
                 if (kart != 0) {
                     kart->UpdateHomingMarker();

@@ -73,7 +73,6 @@ struct clRubMark {
 clRubMark::clRubMark()
     : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0), scale(new clFloatCounter),
       fade0(new clIntCounter), fade1(new clIntCounter) {
-    int i;
     scale->Set(3.5f, 1.0f, 0xD);
     fade0->Set(0, 0xFF, 0xD);
     fade1->Set(0, 0, 9);
@@ -87,7 +86,7 @@ clRubMark::clRubMark()
         rc.mode = RESCTRL_TEV_TINT;
         sprites[1] = rc.CreateHandle(3);
         sprites[3] = rc.CreateHandle(3);
-        for (i = 0; i < 4; i++) {
+        for (int i = 0; i < 4; i++) {
             SpriteHandle_SetActiveFlag(sprites[i], 0);
             SpriteHandle_RecomputeCull(sprites[i]);
         }
@@ -151,9 +150,8 @@ void clRubMark::Show(int id) {
         }
         vis = 0;
         if (kind >= 0) {
-            int english;
             vis = 1;
-            english = isEnglishVersion() != 0;
+            int english = isEnglishVersion() != 0;
             SpriteLayer_SetResource(sprites[2], kItemBannerResIds[kind][english]);
             SpriteLayer_SetResource(sprites[3], kItemBannerResIds[kind][english]);
         }
@@ -174,8 +172,8 @@ void clRubMark::Update() {
         return;
     }
     {
-        float py, px, t;
-        t = scale->Value();
+        float py, px;
+        float t = scale->Value();
         px = -18.0f * t + x;
         py = -2.0f * t + y;
         unsigned char alpha[2] = {0, 0};
@@ -188,8 +186,8 @@ void clRubMark::Update() {
             SpriteHandle_SetActiveFlag(sprites[i], 1);
         }
         if (kind >= 0) {
-            float qy, qx;
-            qx = t * kItemBannerOffsets[kind][0] + x;
+            float qy;
+            float qx = t * kItemBannerOffsets[kind][0] + x;
             qy = t * kItemBannerOffsets[kind][1] + y;
             for (i = 2; i <= 3; i++) {
                 SpriteHandle_SetPos(sprites[i], qx, qy);

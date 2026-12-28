@@ -43,9 +43,8 @@ RainScreen::RainScreen() {
         HSD_JObjSetFlags(jobj, JOBJ_BILLBOARD);
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
             if (i < 1) {
-                HSD_TObj *tobj;
                 MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x20000000);
-                tobj = HSD_MObjGetTObj(HSD_DObjGetMObj(dobj));
+                HSD_TObj *tobj = HSD_MObjGetTObj(HSD_DObjGetMObj(dobj));
                 if (tobj != 0) {
                     tobj->wrap_s = 1;
                     tobj->wrap_t = 1;
@@ -72,12 +71,11 @@ RainScreen::~RainScreen() {
  * distance of the first rain layer, sizes it to the view and scrolls the drops. */
 void RainScreen::Update(CameraFrustum *frustum, float (*view)[4]) {
     float inv[3][4];
-    RainLayer *layer;
     if (frustum == 0 || view == 0) {
         return;
     }
     PSMTXInverse(view, inv);
-    layer = g_rainScreenParams;
+    RainLayer *layer = g_rainScreenParams;
     if (this->dobjs[0] == 0) {
         return;
     }

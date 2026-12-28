@@ -254,7 +254,6 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
       scaleX(new clFloatCounter), scaleY(new clFloatCounter),
       scale(new clFloatCounter), state(STATE_INIT), x(0.0f), y(0.0f),
       picture(MsgPopup_GetPicture(msg)) {
-    int i;
     fade->Set(0, 0x7F, 0xA);
     scaleX->Set(1.1f, 2.0f, 0xA);
     scaleY->Set(0.35f, 0.63f, 0xA);
@@ -266,7 +265,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
     ctrls[1].resId = RES_SEL3_SHADOW;
     ctrls[2].resId = RES_SEL3_WINDOW_WIDE;
     texts = new TextManager[4];
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         texts[i].font = 1;
         texts[i].SetTexture(MsgPopup_GetText(msg, i));
     }
@@ -359,10 +358,9 @@ void clMnPopup::Update() {
         state = -1;
         break;
     }
-    float s;
     float sx = scaleX->Value();
     float sy = scaleY->Value();
-    s = scale->Value();
+    float s = scale->Value();
     ResCtrl unused;
     ctrls[0].SetColor(fade->Value());
     float off = 10.0f * s;
@@ -393,13 +391,12 @@ void clMnPopup::Draw() {
             ctrls[0].DrawOnce(layer);
         }
         if (state < STATE_FADE_OUT) {
-            int i;
             ctrls[1].DrawOnce(layer);
             ctrls[2].DrawOnce(layer);
             if (picture != 0) {
                 ctrls[3].DrawOnce(layer);
             }
-            for (i = 0; i < 4; i++) {
+            for (int i = 0; i < 4; i++) {
                 TextRenderer_Draw(TextRenderer_GetInstance(), &texts[i], layer);
             }
         }

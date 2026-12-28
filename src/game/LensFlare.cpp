@@ -50,8 +50,6 @@ static HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
 }
 
 clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale, float spread) {
-    HSD_DObj *dobj;
-
     DebugPrintf(" CreateMapEffect : clLensFlare\n");
     model = 0;
     for (int i = 0; i < 10; i++) {
@@ -80,7 +78,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     MObjDefaultClass_Restore();
     if (model) {
         model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
-        for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
+        for (HSD_DObj *dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
             if (dobjCount < 10) {
                 MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                 dobjs[dobjCount] = dobj;
@@ -93,8 +91,6 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
 }
 
 clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float spread) {
-    HSD_DObj *dobj;
-
     DebugPrintf(" CreateMapEffect : clLensFlare\n");
     model = 0;
     for (int i = 0; i < 10; i++) {
@@ -122,7 +118,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
         MObjDefaultClass_Restore();
         if (model) {
             model->SetJObjScaleXYZ(0.01f, 0.01f, 0.01f);
-            for (dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
+            for (HSD_DObj *dobj = HSD_JObjGetDObj(model->GetRootJObj()); dobj; dobj = HSD_DObjGetNext(dobj)) {
                 if (dobjCount < 10) {
                     MObj_SetRenderModeFlags(HSD_DObjGetMObj(dobj), 0x28000000);
                     dobjs[dobjCount] = dobj;
@@ -162,10 +158,8 @@ void clLensFlare::Update() {
     clCamera *scene;
     float(*view)[4];
     float(*proj)[4];
-    CameraFrustum *pp;
     Vec v;
     float halfW;
-    float halfH;
     int a;
 
     if (model == 0) {
@@ -179,7 +173,7 @@ void clLensFlare::Update() {
     }
     view = scene->GetViewMatrix_Cached();
     proj = scene->GetInvViewMatrix();
-    pp = scene->GetFrustum();
+    CameraFrustum *pp = scene->GetFrustum();
     PSMTXMultVec(view, &pos, &v);
     if (v.z > 0.0f) {
         probe.active = 0;
@@ -189,7 +183,7 @@ void clLensFlare::Update() {
         return;
     }
     halfW = -v.z * pp->right.z / pp->right.x;
-    halfH = -v.z * pp->bottom.z / pp->bottom.y;
+    float halfH = -v.z * pp->bottom.z / pp->bottom.y;
     edge.x = pp->right.z / pp->right.x * (v.x / halfW);
     edge.y = pp->bottom.z / pp->bottom.y * (v.y / halfH);
     edge.z = -1.0f;
@@ -210,8 +204,7 @@ void clLensFlare::Update() {
     if (v.x < halfW || v.x > -halfW || v.y > halfH || v.y < -halfH) {
         probe.active = 0;
     } else {
-        float d;
-        d = (v.x - halfW) / (2.0f * halfW);
+        float d = (v.x - halfW) / (2.0f * halfW);
         if (d < 0.0f) {
             d = -d;
         }
@@ -226,16 +219,14 @@ void clLensFlare::Update() {
 }
 
 void clLensFlare::Draw() {
-    int j;
     unsigned char frame;
-    int i;
     float t;
 
     if (model != 0 && alpha != 0) {
         frame = (float)alpha * spread;
-        for (i = 0; i < dobjCount; i++) {
+        for (int i = 0; i < dobjCount; i++) {
             if (dobjs[i]) {
-                for (j = 0; j < dobjCount; j++) {
+                for (int j = 0; j < dobjCount; j++) {
                     if (j == i) {
                         HSD_DObjClearFlags(dobjs[j], 1);
                     } else {

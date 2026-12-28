@@ -43,10 +43,9 @@ extern const int g_continueTimerStart = g_countdownFrames;
 }
 
 CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
-    clMenuInput *in;
     window = new FlowPanel;
     window->showBg = 1;
-    in = teSingleton<clMenuInput>::GetInstance();
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
     in->SetEnabled(1);
 }
 
@@ -138,14 +137,9 @@ void clRsContinueTask::Finish() { delete this; }
  * card has not reached the cup's last round (the URA rounds count once
  * unlocked). */
 void clRsContinueTask::Select() {
-    bool ready;
-    clMenuInput *in;
-    bool active;
-    int mode;
-    int c;
-    in = teSingleton<clMenuInput>::GetInstance();
-    mode = detail->Choice();
-    active = mode != 0;
+    clMenuInput *in = teSingleton<clMenuInput>::GetInstance();
+    int mode = detail->Choice();
+    bool active = mode != 0;
 
     cursor += in->dir;
     if (cursor < 0) {
@@ -153,12 +147,12 @@ void clRsContinueTask::Select() {
     } else if (cursor > 1) {
         cursor = 1;
     }
-    c = CreditMgr_GetCoinCount(0, -1);
+    int c = CreditMgr_GetCoinCount(0, -1);
     if (coins != c) {
         timer = g_continueTimerStart + 1;
     }
     coins = c;
-    ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
+    bool ready = CreditMgr_IsReady(CREDIT_SLOT_NEXT_RACE);
     if (timer > 0) {
         timer--;
     }
@@ -226,9 +220,8 @@ confirmed:
         RoundResult *res = RoundResult_GetInstance();
         if (g_gameMode == GAMEMODE_GP) {
             int cup;
-            bool clear;
             cup = g_cupId;
-            clear = 0;
+            bool clear = 0;
             DebugPrintf("GPContinue : %d, imamura/RsContinue00.cpp - %d\n", ++g_raceCounter, 0x244);
             if (!res->done && cup >= CUP_MR && cup <= CUP_DN) {
                 unsigned char all = PlayerData_IsUraUnlocked(&g_playerData, g_ccClass);

@@ -66,8 +66,7 @@ struct ObjTrio {
     clCSModel *objs[3];
     ObjTrio();
     void SetColor(float a) {
-        int i;
-        for (i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             objs[i]->SetColor(2.0f, 2.0f, 2.0f, a);
         }
     }
@@ -242,9 +241,8 @@ inline void GtSetScale(clCSModel *o, float s, float k) {
 }
 
 inline ObjTrio::ObjTrio() {
-    int i;
     layer = 1;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         const float &scale = sPumpTrioScale[i];
         const Vec &pos = sPumpTrioPos[i];
         const Vec &rot = sPumpTrioRot[i];
@@ -260,11 +258,10 @@ inline ObjTrio::ObjTrio() {
 
 /* pump + stand (item 0x9D) */
 inline ObjPair::ObjPair() {
-    int i;
     layer = 1;
     objs[0] = new clCSModel("it_w_09_pump.dat", 1);
     objs[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         const Vec &p = sPumpPairPos[i];
         objs[i]->SetScreenScale(0.0f, 1.0f);
         objs[i]->SetScreenPos(114.0f, 358.0f);
@@ -365,10 +362,8 @@ public:
 };
 
 TripleHolder::TripleHolder(int layer, float x, float y, float s) {
-    int i;
-
     this->layer = layer;
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         const float &scale = sPumpTrioScale[i];
         const Vec &pos = sPumpTrioPos[i];
         const Vec &rot = sPumpTrioRot[i];
@@ -382,34 +377,27 @@ TripleHolder::TripleHolder(int layer, float x, float y, float s) {
     }
 }
 TripleHolder::~TripleHolder() {
-    int i;
-
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         delete parts[i];
     }
 }
 void TripleHolder::Update() {
 }
 void TripleHolder::Queue() {
-    int i;
-
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         PreviewModel_Queue(parts[i], layer);
     }
 }
 void TripleHolder::SetAlpha(float a) {
-    int i;
-
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         parts[i]->SetColor(2.0f, 2.0f, 2.0f, a);
     }
 }
 PairHolder::PairHolder(int layer, float x, float y, float s) {
-    int i;
     this->layer = layer;
     parts[0] = new clCSModel("it_w_09_pump.dat", 1);
     parts[1] = new clCSModel("it_w_09_pump_dodai.dat", 1);
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         const Vec &p = sPumpPairPos[i];
         parts[i]->SetScreenScale(0.0f, 1.0f);
         parts[i]->SetScreenPos(x, y);
@@ -419,25 +407,19 @@ PairHolder::PairHolder(int layer, float x, float y, float s) {
     }
 }
 PairHolder::~PairHolder() {
-    int i;
-
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         delete parts[i];
     }
 }
 void PairHolder::Update() {
 }
 void PairHolder::Queue() {
-    int i;
-
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         PreviewModel_Queue(parts[i], layer);
     }
 }
 void PairHolder::SetAlpha(float t) {
-    int i;
-
-    for (i = 0; i < 2; i++) {
+    for (int i = 0; i < 2; i++) {
         parts[i]->SetAlpha(t);
     }
 }
@@ -653,13 +635,12 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     int tier = Item_GetTier(item);
     int overlay = Item_GetOverlayIcon(item);
     int tierSprite;
-    int overlaySprite;
     if (tier >= 0) {
         tierSprite = tier + 0x503;
     } else {
         tierSprite = -1;
     }
-    overlaySprite = overlay >= 0 ? overlay + 0x1E1D : -1;
+    int overlaySprite = overlay >= 0 ? overlay + 0x1E1D : -1;
     ItemClassColor *col = ItemClass_GetColor(tier);
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 204.0f, 394.0f, alpha, 0x14E7, 0);
@@ -695,11 +676,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     int item = this->item;
     ItemClassColor *col = ItemClass_GetColor(Item_GetTier(item));
     TextManager tm;
-    void *ctx;
-    RankSlot *slot;
     unsigned short *name;
 
-    ctx = TextRenderer_GetInstance();
+    void *ctx = TextRenderer_GetInstance();
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, RES_AWARD_PRIZE_ITEM_BAR, 0);
     Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, RES_AWARD_WREATH_SMALL, 0);
@@ -730,7 +709,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         TextRenderer_Draw(ctx, &tm, 0);
     }
     Draw2D_SpriteScaledAlpha(0, 320.0f, 334.0f, 1.25f, 1.0f, alpha, 0x14E9, 0);
-    slot = RankSlot_GetByIndex(0);
+    RankSlot *slot = RankSlot_GetByIndex(0);
     name = slot->name;
     if (name[0] != 0) {
         tm.Init();
@@ -749,11 +728,10 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     this->itemFader->alpha = alpha;
 }
 void clCSSceneAccolade::Update() {
-    unsigned char hit;
     if (this->done != 0) {
         return;
     }
-    hit = 0;
+    unsigned char hit = 0;
     if (this->state == STATE_DONE) {
         this->done = 1;
         return;
@@ -997,8 +975,6 @@ void clCSSceneAccolade::Update() {
 }
 void clCSSceneAccolade::Draw()
 {
-    int i;
-
     if (this->done) {
         return;
     }
@@ -1007,19 +983,17 @@ void clCSSceneAccolade::Draw()
         if (this->portraitAlpha > 1.0f) {
             this->portraitAlpha = 1.0f;
         }
-        for (i = 0; i < 6; i++) {
-            RankSlot *slot;
-            int kart;
+        for (int i = 0; i < 6; i++) {
             int photo;
             int nameplate;
             int emblem;
             unsigned char ok;
 
-            slot = RankSlot_GetByIndex(i);
+            RankSlot *slot = RankSlot_GetByIndex(i);
             if (slot == 0) {
                 continue;
             }
-            kart = slot->character;
+            int kart = slot->character;
             if (kart < 0 || kart >= 13) {
                 continue;
             }
@@ -1034,16 +1008,12 @@ void clCSSceneAccolade::Draw()
                 ok = FaceEffect_GetSlotRes(&photo, &nameplate, &emblem, slot->slot, slot->character);
             }
             if (ok == 1) {
-                const RankVec2 *q;
-                float dy;
-                float yy;
-
                 Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, this->portraitAlpha, photo, 0);
-                dy = 0.0f;
+                float dy = 0.0f;
                 if (!FaceEffect_IsEmblemId(nameplate)) {
                     dy = -7.1428576f;
                 }
-                yy = sRankPortraitPos[kart][i].y;
+                float yy = sRankPortraitPos[kart][i].y;
                 yy = dy + yy;
                 Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, yy, 0.71428573f, 0.71428573f, this->portraitAlpha, nameplate, 0);
                 if (i < 3) {
@@ -1052,7 +1022,7 @@ void clCSSceneAccolade::Draw()
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, 1.0f, 1.0f, this->portraitAlpha, 0x14DE, 0);
                     Draw2D_SpriteScaledAlpha(0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, this->portraitAlpha, i + 0x14DC, 0);
                 }
-                q = &sRankNamePos[kart][i];
+                const RankVec2 *q = &sRankNamePos[kart][i];
                 Draw2D_WTextF0Alpha(0, q->x, q->y, this->portraitAlpha, slot->name);
             } else {
                 const RankVec2 *q = &sRankNameOnlyPos[kart][i];
@@ -1077,7 +1047,7 @@ void clCSSceneAccolade::Draw()
         if (this->itemFader != 0) {
             this->itemFader->Draw();
         }
-        for (i = 0; i < 8; i++) {
+        for (int i = 0; i < 8; i++) {
             PreviewModel_RenderLayer(i);
         }
         HSD_StateInvalidate(-1);

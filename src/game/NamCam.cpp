@@ -93,7 +93,6 @@ int NamCam_Init() {
 int NamCam_End() {
     char *handle1;
     char *handle2;
-    unsigned char ok;
 
     DebugPrintf("namcam end\n");
     if (g_namCam == 0) {
@@ -101,7 +100,7 @@ int NamCam_End() {
         return 1;
     }
     g_namCam->sock.countdown = 0x78;
-    ok = 1;
+    unsigned char ok = 1;
     while (g_namCam->sock.state != NAMCAM_SOCK_CLOSE) {
         Frame_PostDrawOverlay();
         NamCam_PollImage(&handle1, 0);
@@ -241,7 +240,6 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
         case NAMCAM_SEND_WRITE: {
             NamCamTimeout tv = { 0, 0 };
             NamCamFdSet fds;
-            unsigned int len;
 
             memset(&fds, 0, sizeof(fds));
             fds.bits[(unsigned int)NAMCAM_CONN->socket / 32] |= NAMCAM_FD_BIT(NAMCAM_CONN->socket);
@@ -253,7 +251,7 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
             if (!(fds.bits[(unsigned int)NAMCAM_CONN->socket / 32] & NAMCAM_FD_BIT(NAMCAM_CONN->socket))) {
                 return 0;
             }
-            len = AcSock_WriteTxBuf((unsigned char *)request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
+            unsigned int len = AcSock_WriteTxBuf((unsigned char *)request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
             if (len != 0x1A - NAMCAM_CONN->sent) {
                 DebugPrintf("%d %d \n", NAMCAM_CONN->sent, len);
                 for (;;) {
@@ -375,15 +373,13 @@ int NamCam_PollImage(char **outData, unsigned int *outSize) {
  * the array and the order of the four messages are evidence. */
 int NamCam_GetImageBlocking(char *buffer, int size) {
     char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";
-    int sock;
-    int n;
 
-    sock = acSocket(2, 1, 0);
+    int sock = acSocket(2, 1, 0);
     if (sock < 0) {
         DebugPrintf("ERROR Socket : %d \n", sock);
         return 0;
     }
-    n = acConnect(sock, NAMCAM_CONN, 0x10);
+    int n = acConnect(sock, NAMCAM_CONN, 0x10);
     if (n < 0) {
         DebugPrintf("ERROR Connect: %d\n", n);
         return 0;

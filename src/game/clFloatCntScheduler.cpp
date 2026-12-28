@@ -33,7 +33,6 @@ const unsigned int kYokomeDigitUnits[7] = {
 extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
     unsigned int r = 0;
     unsigned int v;
-    int i;
 
     if ((pos | (6 - pos)) >= 0) {
         v = 1000.0f * time;
@@ -44,7 +43,7 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
                 r = 5;
             }
         } else {
-            for (i = 0; i <= pos; i++) {
+            for (int i = 0; i <= pos; i++) {
                 unsigned int u = kYokomeDigitLimits[i];
                 while (v >= u) {
                     v -= u;
@@ -60,8 +59,7 @@ extern "C" int Fraction_GetDigit(int value, int pos) {
     unsigned int digit = 0;
     if ((pos & ~3) == 0) {
         unsigned int p = 10;
-        int i;
-        for (i = 0; i < pos; i++) {
+        for (int i = 0; i < pos; i++) {
             p = (p << 3) + (p << 1);
         }
         while (value >= p) {

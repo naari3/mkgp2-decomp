@@ -220,7 +220,6 @@ int clCGameWC::Update() {
     Vec delta;
     Vec cur;
     Vec p;
-    clInputInterface *input;
     float accel;
     float brake;
     float steer;
@@ -231,7 +230,7 @@ int clCGameWC::Update() {
         started = 1;
     }
     GetRaceContextPtr()->PerFrameUpdate();
-    input = GetInputManager()->GetPlayer(0);
+    clInputInterface *input = GetInputManager()->GetPlayer(0);
     if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
             a = input->GetAccelerator();
@@ -302,9 +301,8 @@ int clCGameWC::Update() {
         }
     }
     if (finished == 0) {
-        RCDirLine *goal;
         Mtx44_GetTranslation_RowMajor(&p, car->GetDriver()->GetKartRootMtx());
-        goal = dirLine;
+        RCDirLine *goal = dirLine;
         if (RC_PastGoal(&p, goal)) {
             cleared = 1;
             finished = 1;
@@ -333,13 +331,11 @@ int clCGameWC::Update() {
     if (finished) {
         if (resultFrame == 0) {
             int t;
-            int coins;
             t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
-            coins = 0;
+            int coins = 0;
             CoinTable *tbl = NokoNokoChallenge_GetCoinDivisor();
             if (tbl != 0 && cleared == 1) {
-                int i;
-                for (i = 0; tbl->steps[i].coins > 0; i++) {
+                for (int i = 0; tbl->steps[i].coins > 0; i++) {
                     if (t <= tbl->steps[i].threshold) {
                         coins = tbl->steps[i].coins;
                         break;

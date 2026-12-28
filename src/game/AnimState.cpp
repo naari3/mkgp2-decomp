@@ -22,9 +22,7 @@ AnimState *g_animStatePool[ANIM_STATE_SLOTS];
 }
 
 void AnimStatePool_ZeroInit() {
-    int i;
-
-    for (i = 0; i < ANIM_STATE_SLOTS; i++) {
+    for (int i = 0; i < ANIM_STATE_SLOTS; i++) {
         g_animStatePool[i] = 0;
     }
 }
@@ -49,8 +47,7 @@ AnimState *AnimStatePool_Alloc(AnimEntry *entries) {
 }
 
 void AnimStatePool_Free(void *state) {
-    int i;
-    for (i = 0; i < ANIM_STATE_SLOTS; ++i) {
+    for (int i = 0; i < ANIM_STATE_SLOTS; ++i) {
         if (g_animStatePool[i] == state) {
             delete g_animStatePool[i];
             g_animStatePool[i] = 0;
@@ -80,10 +77,8 @@ AnimState::AnimState(AnimEntry *entries) {
 
 /* As the constructor, for a state that is reused. */
 void AnimState::Reset(AnimEntry *entries) {
-    int i;
-
     this->current = -1;
-    for (i = 0; i < 4; i++) {
+    for (int i = 0; i < 4; i++) {
         this->pos[i].x = 0.0f;
         this->pos[i].y = 0.0f;
         this->pos[i].z = 0.0f;
@@ -104,11 +99,9 @@ void AnimState::Reset(AnimEntry *entries) {
  * entries after it give the start values of position, rotation, scale and
  * the plain values. */
 void AnimState::Init(AnimEntry *newEntries) {
-    int i;
-
     entries = newEntries;
     value4 = 0;
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         timer[i] = 0.0f;
         keyCount[i] = 0;
         lastKey[i] = 0;
@@ -229,7 +222,6 @@ int AnimState::Step() {
     int k;
     AnimEntry *e;
     signed char n;
-    int m;
     float t;
     const int *data;
 
@@ -260,7 +252,7 @@ int AnimState::Step() {
                 case ANIMTIMER_RUN:
                     this->timer[i] += this->speed;
                     n = this->keyCount[i];
-                    for (m = 0; m < n; m++) {
+                    for (int m = 0; m < n; m++) {
                         if ((float)e->ints[m] <= this->timer[i]) {
                             key = m;
                         }
@@ -273,9 +265,8 @@ int AnimState::Step() {
                             this->timerOn[i] = ANIMTIMER_ENDED;
                         }
                     } else {
-                        int first;
                         data = e->ints;
-                        first = data[key];
+                        int first = data[key];
                         t = (this->timer[i] - (float)first) * (1.0f / (float)(data[key + 1] - first));
                     }
                     break;
@@ -343,9 +334,7 @@ int AnimState::Step() {
 }
 
 void AnimState::SetEnabledTimers(float t) {
-    int i;
-
-    for (i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) {
         if (timerOn[i]) {
             timer[i] = t;
             timerOn[i] = ANIMTIMER_RUN;

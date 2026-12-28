@@ -171,8 +171,7 @@ CoinMilestone *CoinMilestone_Get(int i) {
 }
 
 int CoinMilestone_FindIndex(int mileage) {
-    int i;
-    for (i = 0; i < 93; i++) {
+    for (int i = 0; i < 93; i++) {
         if (mileage < g_coinMilestones[i].threshold) {
             return i;
         }
@@ -194,11 +193,6 @@ int CoinTicket_GetAnimId(int i) { return g_coinTicketAnimIds[i]; }
  * 150cc) and, at 150cc on a course already cleared, a bonus for 1st.
  * A bonus that does not apply stays -1. Declared int but returns nothing. */
 int CalcEarnedCoins(void) {
-    int cc;
-    int rank;
-    int i;
-    int mode;
-
     g_earnedCoins = 0;
     g_baseCoins = 0;
     g_coinGoalBonus = 0;
@@ -207,7 +201,7 @@ int CalcEarnedCoins(void) {
     g_taTimeBonus = -1;
     g_taExtraBonus = -1;
     g_coinMilageBeforeRace = GetCoinMilage(&g_playerData);
-    cc = g_ccClass;
+    int cc = g_ccClass;
     g_baseCoins = RoundResult_GetInstance()->coins;
     g_coinGoalBonus = 0;
     {
@@ -216,13 +210,13 @@ int CalcEarnedCoins(void) {
             g_coinGoalBonus = kCoinGoalBonus[cc];
         }
     }
-    rank = 3;
-    for (i = 0; i < 3; i++) {
+    int rank = 3;
+    for (int i = 0; i < 3; i++) {
         if (RankSlot_GetByIndex(i)->localPlayer == 1) {
             rank = i;
         }
     }
-    mode = g_gameMode;
+    int mode = g_gameMode;
     if (mode == GAMEMODE_GP) {
         int c = cc;
         if (cc == CCCLASS_150 && g_cc150RaceCount > 0) {
@@ -243,13 +237,12 @@ int CalcEarnedCoins(void) {
         CoinTimeTable fwd = kTimesFwd;
         CoinTimeTable rev = kTimesRev;
         const CoinTimeEntry *t;
-        int k;
         if (g_reverseRoundFlag == 0) {
             t = &fwd.t[g_cupId - 1][g_longRoundFlag];
         } else {
             t = &rev.t[g_cupId - 1][g_longRoundFlag];
         }
-        k = TimeRank(g_totalRaceTime - t->time);
+        int k = TimeRank(g_totalRaceTime - t->time);
         if (!g_raceEnded) {
             k = 3;
         }
@@ -273,11 +266,10 @@ int CalcEarnedCoins(void) {
 }
 
 void AddChallengeCoins(void) {
-    int total;
     if (g_challengeCoins < 0) {
         g_challengeCoins = 0;
     }
-    total = g_earnedCoins;
+    int total = g_earnedCoins;
     total += g_challengeCoins;
     g_earnedCoins = total;
 }
@@ -288,30 +280,25 @@ void CheckEarnedCoinMilestones(PlayerData *playerData) { CheckCoinMilestones(pla
  * each item milestone passed, gives the card an item for the character.
  * The items given are listed in g_coinMilestoneRewards, ended by -1. */
 void CheckCoinMilestones(PlayerData *playerData, int add) {
-    int i;
     int count;
-    int end;
-    int index;
     CoinMilestone *m;
-    int mileage;
 
-    for (i = 0; i < 57; i++) {
+    for (int i = 0; i < 57; i++) {
         g_coinMilestoneRewards[i] = -1;
     }
     g_coinMilestoneRewardPos = 0;
     count = 0;
-    end = add + GetCoinMilage(playerData);
-    index = CoinMilestone_FindIndex(GetCoinMilage(playerData));
+    int end = add + GetCoinMilage(playerData);
+    int index = CoinMilestone_FindIndex(GetCoinMilage(playerData));
     m = CoinMilestone_Get(index);
     if (m == 0) {
         return;
     }
-    for (mileage = GetCoinMilage(playerData); mileage <= end; mileage++) {
+    for (int mileage = GetCoinMilage(playerData); mileage <= end; mileage++) {
         if (mileage >= m->threshold) {
             if (m->type == MILESTONE_ITEM) {
-                int id;
                 CardReward_PickForCharacter(g_characterId);
-                id = CardReward_GetPicked();
+                int id = CardReward_GetPicked();
                 if (id < 0) {
                     id = 0;
                     DebugPrintf("Get item error!! Milage coin is %d  - imamura/CoinMilage.cpp , %d\n", mileage, 323);

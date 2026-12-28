@@ -913,8 +913,7 @@ extern "C"{
 
 inline void TestPage::DrawMenu(TestMenuLine *items) {
     int selected = cursor + 11;
-    int i;
-    for (i = 0; items[i].text != 0; i++) {
+    for (int i = 0; items[i].text != 0; i++) {
         if (i == selected && blink > 30) {
             continue;
         }
@@ -1017,14 +1016,13 @@ extern "C"{
 /* Starts the card data transfer at step st and returns st, or the card
  * reader's current error in its place. */
 inline int TestPage::BeginCardDataTransfer(int st) {
-    struct Sci2Card *card;
     sub = 0x64;
     step = st;
     blink = 0;
     tick = g_cardTransferSteps[step].tick;
     error = st;
     failed = 0;
-    card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card->IsRetryExhausted() == 1) {
         st = CARDRW_ERR_LINK;
     } else if (card->IsWriteError() == 1) {
@@ -1042,8 +1040,7 @@ inline int TestPage::BeginCardDataTransfer(int st) {
 }
 inline void TestPage::DrawItems(int sel) {
     TestMenuLine *it = g_cardDataTransferItems;
-    int i;
-    for (i = 0; it[i].text != 0; i++) {
+    for (int i = 0; it[i].text != 0; i++) {
         if (i != sel || blink <= 0x1E) {
             if (text != 0) {
                 DrawText(text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
@@ -1169,7 +1166,6 @@ extern "C" struct clJobRunner *OpenFullServiceMenu(void)
 
 clTestMode::clTestMode(int pageId_)
 {
-    Sprite *spr;
     g_testModeActive = 1;
     TCPConn_InitBuffers();
     PCBComm_Init();
@@ -1207,12 +1203,11 @@ clTestMode::clTestMode(int pageId_)
     }
     SpriteSystem_EnsureInit();
     SpriteSystem_Begin();
-    spr = new Sprite(0x1AE, 1, 320.0f, 137.0f);
+    Sprite *spr = new Sprite(0x1AE, 1, 320.0f, 137.0f);
     g_testModeSprite = spr;
 }
 clTestMode::~clTestMode()
 {
-    DisplayContext *ctx;
     delete g_testModeSprite;
     g_testModeSprite = 0;
     SpriteSystem_End(0);
@@ -1221,7 +1216,7 @@ clTestMode::~clTestMode()
     if (this->openedByExtra == 0) {
         ReleaseResource(RES_NAMCAM_GUIDE_MARIO);
     }
-    ctx = g_displayContext;
+    DisplayContext *ctx = g_displayContext;
     if (ctx == 0) {
         delete ctx;
         g_displayContext = 0;
@@ -2146,12 +2141,10 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int startCursor)
             }
         } else {
             const char *modes[2] = {"MIRROR", "PHOTO"};
-            unsigned char colX;
-            unsigned char colY;
             TestPage_DrawItems(self, g_cameraTestItems, -1);
             DrawText(self->text, 0x118, 0x108, 7, 1.0f, "%s", modes[self->sub]);
-            colX = 2;
-            colY = 2;
+            unsigned char colX = 2;
+            unsigned char colY = 2;
             if (self->data->panel.namCamOffsetY != 12) {
                 colX = 4;
             }
@@ -2874,7 +2867,6 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
             if (pl->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
                     int st;
-                    struct Sci2Card *card;
                     self->sub = 0x64;
                     self->step = 1;
                     self->blink = 0;
@@ -2882,7 +2874,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int startCursor)
                     self->error = CARDRW_OK;
                     g_playerData.Reset(1);
                     st = 1;
-                    card = Sci2Card_Singleton_Get();
+                    struct Sci2Card *card = Sci2Card_Singleton_Get();
                     if (card->IsRetryExhausted() == 1) {
                         st = 0x65;
                     } else if (card->IsWriteError() == 1) {
@@ -2996,8 +2988,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int startCursor)
             }
             if (pl->IsPressed(INPUT_TEST)) {
                 if (self->sub == 0) {
-                    int st;
-                    st = self->BeginCardDataTransfer(1);
+                    int st = self->BeginCardDataTransfer(1);
                     self->error = st;
                     if (self->error != CARDRW_OK) {
                         self->failed = 1;
@@ -3732,7 +3723,6 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
     OSCalendarTime t;
     int y;
     InputPlayer *pl;
-    int i;
     if (phase == TESTPHASE_ENTER) {
         self->cursor = 7;
         self->sub = 0;
@@ -3777,7 +3767,7 @@ extern "C" int CloseSetting_Page(TestPage *self, int phase, int startCursor)
         const char *days[7] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
         TestPage_DrawItems(self, g_closeSettingItems, -1);
         if (self->text != 0) {
-            for (i = 0; i < 7; i++) {
+            for (int i = 0; i < 7; i++) {
                 if (i != self->cursor || self->sub != 0 || self->blink <= 0x1E) {
                     DrawText(self->text, 0x2A, (i + 5) * 24, 7, 1.0f, "%s", days[i]);
                 }

@@ -31,13 +31,12 @@ extern "C" void Effect_WaraiLine_FollowItem(DrawEffect *self, Vec pos, unsigned 
             int frames[3] = { 0, 1, 2 };
             float angles[3] = { -0.5235987f, 0.0f, 0.0f };
             unsigned char shown[3] = { 1, 1, 0 };
-            signed char k;
 
             self->work.flags[0]++;
             if (self->work.flags[0] >= 15) {
                 self->work.flags[0] = 0;
             }
-            k = frames[self->work.flags[0] / 5];
+            signed char k = frames[self->work.flags[0] / 5];
             Vec3_Copy(&self->pos, &pos);
             self->rot.z = angles[k];
             self->scale = scale;

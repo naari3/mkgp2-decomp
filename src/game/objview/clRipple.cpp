@@ -70,7 +70,7 @@ struct MorphNode {
         if (count <= 0) goto fail;
         if (count != DList_CountVertices(handles[1])) goto fail;
         for (int i = 0; i < 2; i++) {
-            int j, attr, bytes;
+            int j, attr;
             original[i] = handles[i]->verts;
             for (j = 0; (attr = original[i][j].attr) != 255; j++) {
                 VtxDesc *d = &original[i][j];
@@ -82,7 +82,7 @@ struct MorphNode {
                 }
             }
             if (j <= 0 || sizes[i] < 0) goto fail;
-            bytes = (j + 1) * sizeof(VtxDesc);
+            int bytes = (j + 1) * sizeof(VtxDesc);
             copy[i] = (VtxDesc *)HSD_MemAlloc(bytes);
             if (!copy[i]) goto fail;
             memcpy(copy[i], original[i], bytes);
@@ -109,8 +109,7 @@ struct MorphNode {
         Clear();
     }
     ~MorphNode() {
-        int i;
-        for (i = 0; i < 2; i++) {
+        for (int i = 0; i < 2; i++) {
             if (obj[i] != 0) {
                 HSD_PObj *t = obj[i] ? obj[i]->pobj : 0;
                 DList_SetIndices(t, 9, indices[i], count);
@@ -160,11 +159,10 @@ static float Clamp(float f) {
     return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
 }
 static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
-    int component;
     float *out = (float *)dst;
     const float *to = (const float *)a;
     const float *from = (const float *)b;
-    for (component = 0; component < 3; component++) {
+    for (int component = 0; component < 3; component++) {
         GXDATA_SET_F32(&out[component], blend * (GXDATA_F32(&to[component]) - GXDATA_F32(&from[component])) +
                                             GXDATA_F32(&from[component]));
     }
@@ -172,8 +170,7 @@ static void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
 /* Side side's vertices, blend of the way from the first shape's to the
  * second's. */
 inline void MorphNode::Blend(int side, float blend) {
-    int i;
-    for (i = 0; i < count; i++) {
+    for (int i = 0; i < count; i++) {
         Vec *a = &input[0][indices[0][i]];
         Vec *b = &input[1][indices[1][i]];
         Vec *dst = &output[side][i];
@@ -184,11 +181,9 @@ inline void MorphNode::Blend(int side, float blend) {
  * degrees the shape follows the sine and fades in twice as fast; from 90
  * to 270 it stays within a fifth of the second shape while it fades out. */
 inline void MorphNode::Sides(float angles[2]) {
-    int side;
-    for (side = 0; side < 2; side++) {
-        float blend, alpha;
-        void *material;
-        blend = 0.5f * (1.0f + LUT_Sin12Bit(angles[side]));
+    for (int side = 0; side < 2; side++) {
+        float alpha;
+        float blend = 0.5f * (1.0f + LUT_Sin12Bit(angles[side]));
         if (angles[side] < 90.0f || angles[side] >= 270.0f) {
             alpha = 2.0f * blend;
         } else {
@@ -198,7 +193,7 @@ inline void MorphNode::Sides(float angles[2]) {
         }
         blend = Clamp(blend);
         alpha = Clamp(alpha);
-        material = obj[side] ? obj[side]->mobj : 0;
+        void *material = obj[side] ? obj[side]->mobj : 0;
         if (material) {
             MObj_SetAdjustColorAlpha((HSD_MObj *)material, 255.0f * alpha);
         }
@@ -216,15 +211,13 @@ clRipple::clRipple() {
     HSD_JObj *b;
     HSD_JObj *a;
     const RippleJointPair *pairs;
-    const char *name;
-    int count;
     DebugPrintf(" CreateMapEffect : clRipple\n");
     model = 0;
     head = 0;
     phase = 0.0f;
-    name = 0;
+    const char *name = 0;
     pairs = 0;
-    count = 0;
+    int count = 0;
     switch (g_cupId) {
     case CUP_MR:
         switch (g_courseVariantIdx) {
@@ -294,13 +287,12 @@ clRipple::~clRipple() {
  * copies by the sine of its angle and fades in while the sine rises, then
  * stays near the second copy and fades out while it falls (Sides). */
 void clRipple::Update() {
-    MorphNode *n;
     if (model) {
         phase += 0.6666666865348816f;
         if (phase >= 360.0f) {
             phase -= 360.0f;
         }
-        for (n = head; n; n = n->next) {
+        for (MorphNode *n = head; n; n = n->next) {
             float p = phase;
             if (n->obj[0] && n->obj[1]) {
                 float angles[2];

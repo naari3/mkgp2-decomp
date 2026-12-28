@@ -98,15 +98,8 @@ void clInputJAMMA::SetBrakeCalibration(int raw) {
  * ignored), the operator switches, and the pedal / wheel bits; then the
  * pressed edges. */
 void clInputJAMMA::Read() {
-    unsigned int bits;
-    unsigned short op;
-    int d;
-    int i;
-    float v;
-    unsigned int prev;
-
-    v = 0.0f;
-    d = g_jvsOperatorBits[4] - g_steeringCenterRaw;
+    float v = 0.0f;
+    int d = g_jvsOperatorBits[4] - g_steeringCenterRaw;
     if (d != 0) {
         v = (float)d / (float)g_steeringMaxRange;
     }
@@ -141,9 +134,9 @@ void clInputJAMMA::Read() {
     }
     mBrake = v;
 
-    bits = 0;
-    prev = g_jvsPlayerButtons[mPort * 4];
-    for (i = 0; i < 5; i++) {
+    unsigned int bits = 0;
+    unsigned int prev = g_jvsPlayerButtons[mPort * 4];
+    for (int i = 0; i < 5; i++) {
         if (prev & kRawGameMap_Raw0[i].mask) {
             bits |= kRawGameMap_Raw0[i].bit;
         }
@@ -179,7 +172,7 @@ void clInputJAMMA::Read() {
         bits |= 0x80;
         bits &= ~1;
     }
-    op = g_jvsOperatorBits[0];
+    unsigned short op = g_jvsOperatorBits[0];
     if (op & 0x4080) {
         bits |= INPUT_TEST;
     }
