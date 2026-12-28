@@ -11,7 +11,7 @@ typedef struct CollisionFile {
     void *collision;
     CollisionFile(const char *path);
     ~CollisionFile();
-    void Load(const char *path, struct CollisionDVDFileInfo *file);
+    void Load(const char *path, struct DVDFileInfo *file);
     void Free(); /* returns the buffer to the heap; inline in CollisionFile.cpp */
 } CollisionFile;
 

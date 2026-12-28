@@ -28,19 +28,13 @@ extern Stopwatch g_strPcbLastResponseTick;
 
 extern "C" {
 #include "game/types/BackupData.h"
-struct StrPcbChanStatus {
-    int word0;
-    int word4;
-    int word8;
-    int errorCount;
-};
+#include "triforce/amjvs_stats.h"
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
-/* triforce/amjvs.h returns unsigned char here and takes struct JvsStats
- * (amjvs_internal.h, the layout of StrPcbChanStatus); with the header the
- * code changes (12-27). */
+/* triforce/amjvs.h returns unsigned char here; with the header the code
+ * changes (12-27). */
 extern long AmJvs_GetNodeCount();
-extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status); /* see AmJvs_GetNodeCount */
+extern void AmJvs_GetErrorStats(long node, JvsStats *status); /* see AmJvs_GetNodeCount */
 extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 #include "game/types/str_fns.h"
 #include "game/os_time.h"
@@ -703,7 +697,7 @@ u8 StrPcb::ParseResponse(const u8 *resp) {
  * StrPcb::OutputTick, StrPcb::TimerTick.
  */
 void StrPcb::StateTick() {
-    StrPcbChanStatus chanStatus;
+    JvsStats chanStatus;
     long node;
 
     if (linkState == 4) {
@@ -731,7 +725,7 @@ void StrPcb::StateTick() {
     statusSent = status;
     node = AmJvs_GetNodeCount();
     AmJvs_GetErrorStats(node, &chanStatus);
-    if (AmJvs_SetGpOut(node, 1, &status) != 0 || chanStatus.errorCount >= 10) {
+    if (AmJvs_SetGpOut(node, 1, &status) != 0 || chanStatus.streak >= 10) {
         commError = 1;
         SetCommError();
         g_strPcbRespBuf[0] = 'E';
