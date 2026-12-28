@@ -57,6 +57,7 @@ typedef struct AmSys {
     /* 0x18 */ s32 ownFirm;
     /* 0x1C */ AmFirm firm;
     /* 0x24 */ AmInfo info;
+    /* 0x84 */ u8 pad84[0x80];
 } AmSys;
 
 typedef struct AmThread {

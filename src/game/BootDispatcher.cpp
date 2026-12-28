@@ -29,8 +29,6 @@ int AcLib_Init(int, int, BootError *);
 unsigned int AmJvs_GetBaseStatus();
 const GXRenderModeObj* AmBoot_GetRenderMode(unsigned long i); /* triforce/amboot.h leaves it out */
 #include "triforce/amcoin.h"
-/* triforce/amsys.h returns an AmInfo *; this unit reads it as its BootState view */
-BootState *AmSys_GetInfo();
 int AmSys_IsStarted();
 #include "game/acLib.h"
 #include "game/SceneFlow.h"
@@ -78,7 +76,7 @@ extern "C" {
 GXTexObj g_backupBufferTexObj;
 /* One 640x480 RGB565 frame. */
 char g_backupBufferTexture[640 * 480 * 2];
-BootState g_bootState;
+AmInfo g_bootState;
 
 unsigned char g_serviceMenuOpen;
 unsigned char g_bootStatsOverlay;
@@ -201,7 +199,7 @@ extern "C" void BootStateStruct_RefreshIfDue(void)
 
 static inline void RefreshBootState() {
     AcLib_Update();
-    BootState *src=AmSys_GetInfo();
+    AmInfo *src=AmSys_GetInfo();
     BootTimer *timer=g_bootTimer;
     g_bootState=*src;
     timer->lastTick=OSGetTick();
@@ -236,7 +234,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     if (isService) mode=2;
     if (AcLib_Init(serviceArg, mode, &error) == 0) {
         component=(GXRenderModeObj *)AmBoot_GetRenderMode((~AmJvs_GetBaseStatus()>>5)&1);
-        BootState *state=AmSys_GetInfo();
+        AmInfo *state=AmSys_GetInfo();
         AmCoin_SetCreditMax(255);
         g_bootState=*state;
     }
@@ -344,8 +342,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     SpriteHandle_ResetAll();
     DebugPrintf("dvd location adrs %08x\n",DVDGetFSTLocation());
     for (;;) {
-        BootState state=*AmSys_GetInfo();
-        if (state.netVer.part[0] && state.netVer.part[1]) break;
+        AmInfo state=*AmSys_GetInfo();
+        if (state.netVer[0] && state.netVer[1]) break;
         Stopwatch wait;
         wait.Start();
         while ((wait.ElapsedSeconds() >= SAFE) == 0) {}
@@ -440,8 +438,8 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
 static inline void PostDrawOverlay()
 {
     if (g_bootStatsOverlay==1) {
-        OverlayText(1,12,28,"MAIN  BD ID %s",&g_bootState.serial);
-        OverlayText(1,12,29,"MEDIA BD ID %s",&g_bootState.mbSerial);
+        OverlayText(1,12,28,"MAIN  BD ID %s",g_bootState.serial);
+        OverlayText(1,12,29,"MEDIA BD ID %s",g_bootState.mbSerial);
     }
     GXDrawDone();
     ZProbe_SampleAll();
