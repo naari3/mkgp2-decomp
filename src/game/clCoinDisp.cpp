@@ -32,13 +32,13 @@ static const CountPos countPos[2][6] = {
         { 607.0f, 450.0f, 1.0f },
     },
 };
+extern "C" void clCoinDisp_Load(void);
+
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
     : layer(layer_), state(STATE_WAIT), value(0), slide(new clFloatCounter), zoom(new clFloatCounter) {
-    PreloadResource(RES_CP_COIN_ICON);
-    PreloadResource(RES_CP_COINS);
-    PreloadResource(0xBD4);
+    clCoinDisp_Load();
     slide->Set(-220.0f, 0.0f, 7);
     zoom->Set(1.0f, 1.0f, 1);
     Tachometer_SetSlideX(slide->Value());

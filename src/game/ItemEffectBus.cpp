@@ -605,7 +605,7 @@ void ItemEffectBus::TickStruckFrames() {
     } else {
         clear |= kItemStruckClearMask;
     }
-    Commit(this->mask & ~clear);
+    ClearMask(clear);
 }
 
 /* Native body; exception tables are compiler emitted. */

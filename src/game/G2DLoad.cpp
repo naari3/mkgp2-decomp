@@ -138,8 +138,7 @@ static inline void FifoPosition2(float x, float y) {
     *(volatile float *)0xCC008000 = y;
 }
 static inline void FifoPosition3(float x, float y, float z) {
-    *(volatile float *)0xCC008000 = x;
-    *(volatile float *)0xCC008000 = y;
+    FifoPosition2(x, y);
     *(volatile float *)0xCC008000 = z;
 }
 /* corners of a rotated, scaled quad */
@@ -381,9 +380,7 @@ G2DSprite::G2DSprite() {
     angle = 0.0f;
     scaleX = 1.0f;
     scaleY = 1.0f;
-    blend = 1;
-    src = 4;
-    dst = 5;
+    SetBlend(4, 5);
     logic = 15;
     height = 1.0f;
     width = 1.0f;
@@ -756,9 +753,7 @@ void G2DSprite::SetScale(float sx, float sy) {
 void G2DSprite::SetRGBA(int r, int g, int b, int a) {
     unsigned int color =
         ((unsigned char)r << 24) | ((unsigned char)g << 16) | ((unsigned char)b << 8) | (unsigned char)a;
-    for (int k = 0; k < 4; k++) {
-        colors[k] = color;
-    }
+    SetColor(color);
 }
 
 void G2DSprite::SetColor(unsigned int color) {

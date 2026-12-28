@@ -257,15 +257,11 @@ void clNormal3D::HideJObj(HSD_JObj *jobj, unsigned int flags)
 
 
 void clNormal3D::ClearJObjFlagsAll(unsigned int flags) {
-    if (this->root != 0) {
-        HSD_JObjClearFlagsAll(this->root, flags);
-    }
+    ShowJObj(this->root, flags);
 }
 
 void clNormal3D::SetJObjFlagsAll(unsigned int flags) {
-    if (this->root != 0) {
-        HSD_JObjSetFlagsAll(this->root, flags);
-    }
+    HideJObj(this->root, flags);
 }
 
 

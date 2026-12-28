@@ -998,8 +998,7 @@ void TexMgr_Apply(void *arg) {
 }
 
 void TextManager::Init() {
-    x = 0.0f;
-    y = 0.0f;
+    SetPos(0.0f, 0.0f);
     cursorX = 0.0f;
     scaleX = 1.0f;
     scaleY = 1.0f;
@@ -1019,8 +1018,7 @@ void TextManager::SetPos(float x, float y) {
 }
 
 void TextManager::SetPosZ(float x, float y, float z) {
-    this->x = x;
-    this->y = y;
+    SetPos(x, y);
     this->z = z;
 }
 

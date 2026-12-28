@@ -177,9 +177,7 @@ static inline void SetOption(clEzMenu *self) {
 /* The loop sits in an inline helper: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see docs/archive/per_fn_matching_strategy.md). */
 static inline void DrawFirstSprites(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) {
-        self->context->DrawAtZ(&self->sprites[i], -1.0f);
-    }
+    DrawRange(self, 0, 6, -1.0f);
 }
 
 /* ASSUMED: nothing in the image constructs a clEzMenu, so the linker
@@ -259,9 +257,8 @@ void clEzMenu::TickSelectToTitle() {
 }
 
 void clEzMenu::DrawTitleAndSelect() {
-    DrawRange(this, 6, 12, -1.0f);
-    DrawRange(this, 12, 19, -1.0f);
-    DrawRange(this, 0, 6, -1.0f);
+    DrawSelect();
+    DrawFirstSprites(this);
 }
 
 void clEzMenu::TickSelectFadeIn() {
@@ -332,8 +329,7 @@ void clEzMenu::TickOptionToSelect() {
 }
 
 void clEzMenu::DrawSelectAndOption() {
-    DrawRange(this, 6, 12, -1.0f);
-    DrawRange(this, 19, 26, -1.0f);
+    DrawOption();
     DrawRange(this, 12, 19, -1.0f);
 }
 
@@ -406,10 +402,8 @@ void clEzMenu::TickLevelToOption() {
 }
 
 void clEzMenu::DrawOptionAndLevel() {
-    DrawRange(this, 6, 12, -1.0f);
-    DrawRange(this, 19, 26, -1.0f);
-    DrawRange(this, 26, 32, -1.0f);
-    DrawRange(this, 32, 35, -1.0f);
+    DrawOption();
+    DrawLevel();
 }
 
 void clEzMenu::TickLevel() {

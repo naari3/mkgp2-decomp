@@ -725,7 +725,7 @@ void clMnCdAllow::Update() {
         f = visible;
         py = y;
         px = x;
-        l->Add(new clMnCdAllowDraw(id, lay, px, py, f), 0);
+        SpawnSpark(l, id, lay, px, py, f);
     }
     list->Update();
     timer->Step();

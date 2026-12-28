@@ -627,9 +627,7 @@ static inline void ArmNormalizeCopy(Vec3c *v, const Vec3c *src) {
         v->x = 0.0f;
     } else {
         float inv = 1.0f / length;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
+        Scale(v, inv);
     }
 }
 

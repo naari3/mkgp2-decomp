@@ -907,7 +907,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
             clNormal3D *anim = this->parts[this->currentState];
             ScopedTimer timer(24);
             this->animation->DriveAnimAndSkin(this->animFrame, 0.0f, anim);
-            this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+            BlendRoots(this->driver->GetRootJObj());
             float end;
             if (this->currentState == KARTANIM_WIN)
                 end = GetCharacterDataEntry(this->chara)->winAnimEnd;
@@ -921,7 +921,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                 this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[0]);
                 this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj());
             } else {
-                this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                BlendRoots(this->driver->GetRootJObj());
             };
             if ((this->returnBlend += this->speed) >= 1.0f) {
                 this->currentState = KARTANIM_HANDLE;
@@ -938,7 +938,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->previousState]);
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->stateBlend, this->driver->GetRootJObj());
                     } else {
-                        this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                        BlendRoots(this->driver->GetRootJObj());
                     };
                     this->stateBlend += this->blendStep;
                 } else {
@@ -954,7 +954,7 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                     this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->currentState]);
                     this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->returnBlend, this->driver->GetRootJObj());
                 } else {
-                    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                    BlendRoots(this->driver->GetRootJObj());
                 };
                 this->returnBlend += this->speed;
                 if (this->returnBlend >= 1.0f) {
@@ -974,12 +974,12 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->holdPose]);
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj());
                     } else {
-                        this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                        BlendRoots(this->driver->GetRootJObj());
                     };
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(24);
-                    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                    BlendRoots(this->driver->GetRootJObj());
                 }
             } else if (0.9f < this->turnBlend) {
                 this->turnBank = KARTANIM_TAMB_L;
@@ -992,12 +992,12 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->holdPose]);
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj());
                     } else {
-                        this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                        BlendRoots(this->driver->GetRootJObj());
                     };
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(24);
-                    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                    BlendRoots(this->driver->GetRootJObj());
                 }
             } else if (this->turnBlend < (-0.9f)) {
                 this->turnBank = KARTANIM_TAMB_R;
@@ -1010,12 +1010,12 @@ int KartDriver::ItemStateMachine(int input, float steering, float spin) {
                         this->other->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->holdPose]);
                         this->driver->BlendOrCopyTimed(this->other->GetRootJObj(), this->animation->GetRootJObj(), this->turnTransition, this->driver->GetRootJObj());
                     } else {
-                        this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                        BlendRoots(this->driver->GetRootJObj());
                     };
                     StepTransition();
                 } else {
                     ScopedTimer copyTimer(24);
-                    this->driver->BlendOrCopyTimed(this->animation->GetRootJObj(), this->driver->GetRootJObj(), 0.0f, 0);
+                    BlendRoots(this->driver->GetRootJObj());
                 }
             } else {
                 ScopedTimer timer(24);

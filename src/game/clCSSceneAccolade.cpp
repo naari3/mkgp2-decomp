@@ -377,7 +377,7 @@ TripleHolder::TripleHolder(int layer, float x, float y, float s) {
         parts[i] = new clCSModel(ItemRes_LookupByKey_Thunk(0x32), 1);
         parts[i]->SetScreenScale(0.0f, 1.0f);
         parts[i]->SetScreenPos(x, y);
-        parts[i]->SetPos(pos.x * s, pos.y * s, pos.z * s);
+        GtSetPos(parts[i], pos, s);
         parts[i]->SetScale(scale * s, scale * s, scale * s);
         parts[i]->SetRotation(0.017453292f * rot.x, 0.017453292f * rot.y, 0.017453292f * rot.z);
         parts[i]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);

@@ -804,7 +804,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
         } else {
             g_flowCaptionSprite = new Sprite(0x184, 1, 0);
         }
-        g_flowCaptionSprite->SetPos(320.0f, 210.0f);
+        SpriteObj_SetPos(g_flowCaptionSprite, 320.0f, 210.0f);
         g_flowCaptionSprite->SetScaleY(0.0f);
         g_flowCaptionSprite->SetFlag(1);
         g_flowCaptionState = 2;
@@ -814,7 +814,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
         Sprite *s = new Sprite(0x1C, 1, 0);
         g_flowCaptionSprite = s;
         s->SetAnimParam(RES_CHARA_PORTRAIT_MARIO, param);
-        g_flowCaptionSprite->SetPos(320.0f, 348.0f);
+        SpriteObj_SetPos(g_flowCaptionSprite, 320.0f, 348.0f);
     }
     if (kind == 0x15) {
         if (alt) {
@@ -822,7 +822,7 @@ int FlowCaption_Open(int kind, unsigned char alt, short param) {
         } else {
             g_flowCaptionSprite = new Sprite(0x184, 1, 0);
         }
-        g_flowCaptionSprite->SetPos(320.0f, 191.0f);
+        SpriteObj_SetPos(g_flowCaptionSprite, 320.0f, 191.0f);
     }
     g_flowCaptionState = 0;
     return 1;

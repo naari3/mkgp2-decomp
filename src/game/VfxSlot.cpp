@@ -63,10 +63,7 @@ void VfxSlot::StartVisible() {
     this->visible = 1;
     this->alpha = 1.0f;
     Vec3_Set(&this->color, 1.0f, 1.0f, 1.0f);
-    if (this->slot != 0) {
-        this->animDone = 0;
-        this->animFrame = 0.0f;
-    }
+    SetAnimFrame(0.0f);
     this->draw = VfxSlot_RegisterDraw;
 }
 

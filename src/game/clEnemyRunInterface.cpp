@@ -749,9 +749,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         float length = MovementLength(delta);
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
-            delta.x *= scale;
-            delta.y *= scale;
-            delta.z *= scale;
+            ScaleTransit(delta, scale);
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
@@ -767,9 +765,7 @@ void clEnemyRunInterface::ApplyMovementForce() {
         float length = MovementLength(delta);
         if (length) {
             float scale = startDashSpeed * MovementInverseLength(delta);
-            delta.x *= scale;
-            delta.y *= scale;
-            delta.z *= scale;
+            ScaleTransit(delta, scale);
             position.x = delta.x + position.x;
             position.y = delta.y + position.y;
             position.z = delta.z + position.z;
@@ -861,21 +857,15 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
-        collision.x *= scale;
-        collision.y *= scale;
-        collision.z *= scale;
+        ScaleTransit(collision, scale);
     }
 
     if (active != 0) {
-        position.x -= collision.x;
-        position.y -= collision.y;
-        position.z -= collision.z;
+        subtract_vector(position, collision);
     }
 
     scale = 0.92f;
-    collision.x *= scale;
-    collision.y *= scale;
-    collision.z *= scale;
+    ScaleTransit(collision, scale);
 
     dx = position.x - previous.x;
     dy = position.y - previous.y;
@@ -899,9 +889,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     limit = g_enemyPushLimit;
     if (limit < len) {
         scale = limit / len;
-        this->push.x *= scale;
-        this->push.y *= scale;
-        this->push.z *= scale;
+        ScaleTransit(this->push, scale);
     }
 
     if (active != 0) {
@@ -909,9 +897,7 @@ void clEnemyRunInterface::ApplyCollisionForce() {
     }
 
     scale = 0.88f;
-    this->push.x *= scale;
-    this->push.y *= scale;
-    this->push.z *= scale;
+    ScaleTransit(this->push, scale);
 }
 
 /* 0x801ED798..0x801EDFEC */
@@ -1060,7 +1046,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, PhysicsGroundMatrix *orie
  * loads in the order written here. */
 static inline void SetScaledWallVector(Vec3c &out, const Vec *const v, float scale) {
     out.Set(v->x, v->y, v->z);
-    out.x *= scale; out.y *= scale; out.z *= scale;
+    ScaleTransit(out, scale);
 }
 
 static inline Vec3c *WallEndpoint(Vec3c &value) {
@@ -1151,9 +1137,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
         endpoint.y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         endpoint.z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
         if (Terrain_RaycastWall(&position, ep, &correction, &normal)) {
-            correction.x -= endpoint.x;
-            correction.y -= endpoint.y;
-            correction.z -= endpoint.z;
+            subtract_vector(correction, endpoint);
             correction.y = 0.0f;
             position.x += correction.x;
             position.y += correction.y;
@@ -1199,12 +1183,8 @@ static inline void ApplyHitMovement(Vec3c &movement, Vec3c &position, const Vec3
     movement.x = position.x;
     movement.y = position.y;
     movement.z = position.z;
-    movement.x -= previous.x;
-    movement.y -= previous.y;
-    movement.z -= previous.z;
-    movement.x *= scale;
-    movement.y *= scale;
-    movement.z *= scale;
+    subtract_vector(movement, previous);
+    ScaleTransit(movement, scale);
     position.x = previous.x + movement.x;
     position.y = previous.y + movement.y;
     position.z = previous.z + movement.z;
@@ -1291,9 +1271,7 @@ bool clEnemyRunInterface::KartCollisionCheck() {
     Vec3c movement;
     reaction->SpawnHitEffect(this->previous.x, this->previous.y, this->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!wallHit) {
-        direction.x *= -1.6f;
-        direction.y *= -1.6f;
-        direction.z *= -1.6f;
+        ScaleTransit(direction, -1.6f);
         this->collision.x += direction.x;
         this->collision.y += direction.y;
         this->collision.z += direction.z;
@@ -1325,9 +1303,7 @@ void clEnemyRunInterface::StartSpin() {
             this->spinning = 1;
             this->owner->SetAnimSpin();
             this->vectorA8.y = 2.5f;
-            this->vectorB4.x = 0.0f;
-            this->vectorB4.y = 0.0f;
-            this->vectorB4.z = 0.0f;
+            set_vector(this->vectorB4, 0.0f, 0.0f, 0.0f);
         }
     }
 }

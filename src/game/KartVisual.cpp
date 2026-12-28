@@ -491,13 +491,7 @@ void KartVisual::ClearItemVisual(int item) {
             if (this->mode == 0) {
                 this->wheelScaleMode = 0;
             }
-            this->wheelScaleMode = 1;
-            this->targetWheelScale = 1.0f;
-            if (this->targetWheelScale > this->wheelScale) {
-                this->wheelScaleStep = 0.1f;
-            } else {
-                this->wheelScaleStep = (-0.1f);
-            }
+            TriggerWheelScaleAnim(1.0f);
             this->drawSpecialEffect = 0;
         }
         this->visualState = 0;
@@ -658,8 +652,7 @@ void KartVisual::SetMatrixRow(float x, float y, float z) {
 
 /* 0x8005785C size:0x68 */
 void KartVisual::ResetTireStrength(float a, float b) {
-    this->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
-    this->tireRate = Saturate_Double(b, 0.0f, 1.0f);
+    SetTireStrengthAndRate(a, b);
     this->tireStrength = this->initialTireStrength;
 }
 
@@ -1004,9 +997,7 @@ void KartVisual::InitDetails(KartDriver *drv, float x, float y, float z) {
     Vec pos = { x, y, z };
     this->effect = DrawEffect_SpawnWithDescriptor(DRAWFX_KART, pos);
     this->effect->SetTarget((int)drv);
-    this->matrixRow.x = 0.0f;
-    this->matrixRow.y = 0.0f;
-    this->matrixRow.z = 0.0f;
+    SetMatrixRow(0.0f, 0.0f, 0.0f);
     for (i = 0; i < 16; i++) {
         this->localMatrix[i] = 0.0f;
     }

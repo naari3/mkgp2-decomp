@@ -789,39 +789,27 @@ void clEnemyThink::UpdateItemEffects() {
             break;
         case EFFECT_SPECIAL_COIN:
             this->posture->ClearItem();
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_SPECIAL_COIN_M);
-            this->visual.p->SetPrimaryItemVisual(ITEM_SPECIAL_COIN_M, 1);
+            EffectTimer_Start(this, bus, this->effectItem, effectItem, ITEM_SPECIAL_COIN_M);
             this->specialCoinTimer = 30;
             break;
         case EFFECT_SUPER_STAR:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_SUPER_STAR);
-            this->visual.p->SetPrimaryItemVisual(ITEM_SUPER_STAR, 1);
+            EffectTimer_Start(this, bus, this->effectItem, effectItem, ITEM_SUPER_STAR);
             this->starTimer = 600;
             break;
         case EFFECT_MAGNET:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_MAGNET);
-            this->visual.p->SetPrimaryItemVisual(ITEM_MAGNET, 1);
+            EffectTimer_Start(this, bus, this->effectItem, effectItem, ITEM_MAGNET);
             this->magnetTimer = 600;
             break;
         case EFFECT_UNIBO:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_UNIBO);
-            this->visual.p->SetPrimaryItemVisual(ITEM_UNIBO, 1);
+            EffectTimer_Start(this, bus, this->effectItem, effectItem, ITEM_UNIBO);
             this->uniboTimer = 300;
             break;
         case EFFECT_BANANA_TRAIN:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_BANANA_TRAIN);
-            this->visual.p->SetPrimaryItemVisual(ITEM_BANANA_TRAIN, 1);
+            EffectTimer_Start(this, bus, this->effectItem, effectItem, ITEM_BANANA_TRAIN);
             this->bananaTrainTimer = 600;
             break;
         case EFFECT_PUMP:
-            this->effectItem = effectItem;
-            bus->ApplyItemConfirm(ITEM_PUMP);
-            this->visual.p->SetPrimaryItemVisual(ITEM_PUMP, 1);
+            EffectTimer_Start(this, bus, this->effectItem, effectItem, ITEM_PUMP);
             this->pumpTimer = 600;
             break;
         }

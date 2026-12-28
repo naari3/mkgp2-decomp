@@ -353,7 +353,7 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
         Vec3_Lerp(&item->position, local, item->position, state->u14.t);
         item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
         item->rotation.y =
-            BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
+            BuildOrientationFromYaw(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
             if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {

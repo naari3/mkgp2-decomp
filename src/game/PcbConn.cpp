@@ -54,13 +54,7 @@ void TCPConn::Init(int channel, int socket, int mode)
     closeCount = 0;
     cycleEnabled = 1;
     active = 1;
-    unused1C = 1;
-    recvRetries = -1;
-    readPosition = 0;
-    recvWritePosition = 0;
-    sendWritePosition = 0;
-    headerPosition = 0;
-    headerActive = 0;
+    ResetTransfer();
     memset(&addressLength, 0, 16);
     addressFamily = 2;
     port = 5000 + portCycle;

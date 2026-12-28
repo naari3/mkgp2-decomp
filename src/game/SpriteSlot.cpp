@@ -40,7 +40,7 @@ void SpriteSlot::InitNonLoop(unsigned char modelIndex) {
     this->mode = 1;
     this->modelIndex = modelIndex;
     this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    this->object->SetAnimSpeed(0.0f);
+    ClearAnimSpeed();
     this->speed = 1.0f;
     this->animated = 1;
     this->alpha = 1.0f;
@@ -54,7 +54,7 @@ void SpriteSlot::InitLoop(unsigned char modelIndex) {
     this->modelIndex = modelIndex;
     this->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
     this->object->SetJObjFlagsAll(0x800);
-    this->object->SetAnimSpeed(0.0f);
+    ClearAnimSpeed();
     this->speed = 1.0f;
     this->animated = 1;
     this->alpha = 1.0f;

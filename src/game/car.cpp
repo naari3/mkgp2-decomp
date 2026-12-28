@@ -493,8 +493,7 @@ inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
 }
 inline ItemStateBlock::ItemStateBlock(clCarObject *o) :
     owner(o), damage(new CarDamageActions(o)), curItemId(-1) {
-    effect.itemId = -1;
-    effect.duration = 0;
+    ClearActive();
 }
 inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
     owner(o), active(act), itemId(-1), blend(0.0f) {}
@@ -788,9 +787,7 @@ static inline void PfsVecNormalize(Vec3c *v) {
         v->x = v->y = v->z = 0.0f;
     } else {
         float inv = 1.0f / len;
-        v->x *= inv;
-        v->y *= inv;
-        v->z *= inv;
+        TickScale(v, inv);
     }
 }
 

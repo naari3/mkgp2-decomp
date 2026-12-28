@@ -554,7 +554,7 @@ void RefillChoice::Update() {
             Sprite *sprite = (*group)->sprite;
             float y = ys[row];
             float x = xs[column];
-            sprite->SetPos(x, y);
+            SetRefillPosition(sprite, x, y);
             (*group)->sprite->AdvanceAnim(0.0165f);
         }
     }
@@ -915,7 +915,7 @@ void ItemSelectState::Update() {
                     slots[slotIndex].item), 0);
                 groups[slotIndex + 3]->SetAnimParamCached(RES_ITEM_TILE_MIDORI_KOURA, item);
                 Sprite *sprite = groups[slotIndex + 3]->sprite;
-                sprite->SetPos(choiceX[i], choiceY[row]);
+                SetRefillPosition(sprite, choiceX[i], choiceY[row]);
                 SpriteHandle_SetActiveFlag(itemSprites[row * 11 + i], 0);
                 int resource = RES_ITEM_TILE_NEW_N;
                 if (slotIndex == 1) resource = RES_ITEM_TILE_NEW_E;

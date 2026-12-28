@@ -1106,12 +1106,11 @@ void KartMovement::CollisionUpdate() {
                 Vec3c n(hit->x, hit->y, hit->z);
                 if (this->hitTimer == 0) {
                     float damping=this->wallDamping;
-                    this->velocity.x *= damping; this->velocity.y *= damping; this->velocity.z *= damping;
+                    ScaleCollisionVector(this->velocity, damping);
                     this->velocity.x += hitNormal.x; this->velocity.y += hitNormal.y; this->velocity.z += hitNormal.z;
                 }
-                n.x *= 0.35f; n.y *= 0.35f; n.z *= 0.35f;
-                float dot = this->velocity.z*n.z + (this->velocity.x*n.x + this->velocity.y*n.y);
-                this->velocity.x -= n.x*dot; this->velocity.y -= n.y*dot; this->velocity.z -= n.z*dot;
+                ScaleCollisionVector(n, 0.35f);
+                RemoveNormal(this->velocity, n);
                 this->hitTimer = 15;
                 if (this->speedCurve.progress > 2000.0f) {
                     float speed = 0.99f*this->speedCurve.progress;
@@ -1280,9 +1279,7 @@ unsigned char KartMovement::TryJump(float f) {
     liftVelocity.y = 12.5f * (1.0f - orientation.m[1][1]) + 12.5f * f;
     SetV3(&supportNormal, orientation.m[1][0], orientation.m[1][1], orientation.m[1][2]);
     RemoveComponent(&velocity, &supportNormal);
-    fallVelocity.x = zero;
-    fallVelocity.y = zero;
-    fallVelocity.z = zero;
+    SetJumpNormal(fallVelocity, zero, zero, zero);
     supportPoint.x = posXYZ.x;
     supportPoint.y = posXYZ.y;
     supportPoint.z = posXYZ.z;
@@ -1358,14 +1355,10 @@ void KartMovement::SetPosition(Vec *pos, u8 flag) {
     orientation.m[3][1] = y;
     orientation.m[3][2] = z;
 
-    posXYZ.x = x;
-    posXYZ.y = y;
-    posXYZ.z = z;
+    SetJumpNormal(posXYZ, x, y, z);
 
     if (flag == 1) {
-        prevPos.x = x;
-        prevPos.y = y;
-        prevPos.z = z;
+        SetJumpNormal(prevPos, x, y, z);
     }
 }
 

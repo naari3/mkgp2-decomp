@@ -472,9 +472,7 @@ inline HomingReticle::HomingReticle() {
     id = PHASE_OFF;
     t = 0.0f;
     active = 0;
-    pos.x = 0.0f;
-    pos.y = 0.0f;
-    pos.z = 0.0f;
+    SetPos(0.0f, 0.0f, 0.0f);
     for (i = 0; i < 5; i++) {
         subs[i].on = 0;
     }

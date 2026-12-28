@@ -108,8 +108,7 @@ RaceSound::RaceSound(unsigned char kind) {
     if (bgm == 0) {
         bgm = kBgmIdList_DefaultFallback;
     }
-    mode = RSBGM_NONE;
-    phase = 0;
+    EndMode();
     speakerLoopOn = 0;
     speakerLoopFade = 0.0f;
     powerUpLoopOn = 0;
@@ -126,12 +125,8 @@ RaceSound::~RaceSound() {
     ClSound_Stop(0x40000050);
     ClSound_Stop(0x40000051);
     if (bgm) {
-        if (clStream_IsPlaying(bgm[0])) {
-            clStream_stop(bgm[0]);
-        }
-        if (clStream_IsPlaying(bgm[1])) {
-            clStream_stop(bgm[1]);
-        }
+        StopBgm(0);
+        StopBgm(1);
     }
     bgm = 0;
     ClSound_FadeOutGroup(2, 5);

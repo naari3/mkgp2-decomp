@@ -182,11 +182,7 @@ float clEffectSteering::TickAndGet() {
     }
     this->input->Step();
     if (!this->counter.Tick()) {
-        if (this->input != 0) {
-            this->input->Reset();
-        }
-        this->input = 0;
-        this->inputMode = ESINPUT_NONE;
+        ReleaseAndClear();
         return this->owner->steerInput;
     }
     return this->speed;
