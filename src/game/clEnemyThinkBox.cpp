@@ -190,7 +190,7 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
         clEnemyParam4Player_Get();
         PathFollower_EnsureGlobalAlloc();
         PathFollower_EnsureAuxAlloc();
-        EnemyItemTable_GetAux();
+        EnemyItemTableAux::Get();
         EnemyParam_GetAux();
         for (int i = 0; i < 8; ++i) InitializeSlot(i, flag);
         box.reset(ThinkBox_Create());
@@ -214,12 +214,12 @@ AISystem::~AISystem()
     }
     ResetPairRecords();
     EnemyParam_ReleaseAux();
-    EnemyItemTable_ReleaseAux();
+    EnemyItemTableAux::Release();
     PathFollower_ReleaseAuxAlloc();
     PathFollower_ReleaseGlobalAlloc();
     clEnemyParam4Player_Release();
     clEnemyParam_Release();
-    EnemyItemTable_Release();
+    EnemyItemTable::Release();
     g_aiCollisionMgr = 0;
     g_pathSystem = 0;
 }

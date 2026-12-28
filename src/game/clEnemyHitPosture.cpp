@@ -257,7 +257,7 @@ clEnemyHitGaraga::~clEnemyHitGaraga() {}
 
 int clEnemyHitGaraga::Start(int item) {
     this->item = item;
-    timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), item);
+    timer = EnemyItemTable::Get()->GetDuration(item);
     return timer;
 }
 
@@ -267,7 +267,7 @@ unsigned char clEnemyHitGaraga::IsDone() { return 0; }
 
 void clEnemyHitGaraga::Update() {
     float k = g_enemyHitGaragaScale;
-    int d = EnemyItemTable_GetDuration(EnemyItemTable_Get(), item);
+    int d = EnemyItemTable::Get()->GetDuration(item);
     int e = d - timer;
     float scale = 1.0f;
     float h;
@@ -458,7 +458,7 @@ void clEnemyHitJump::Update() {
 
 SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
     int i;
-    EnemyItemTable_Get();
+    EnemyItemTable::Get();
     this->kart = kart;
     this->effect = effect;
     state = POSTURE_NORMAL;
@@ -503,7 +503,7 @@ SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
     push[2] = 0.0f;
 }
 
-SteerMgr::~SteerMgr() { EnemyItemTable_Release(); }
+SteerMgr::~SteerMgr() { EnemyItemTable::Release(); }
 
 void SteerMgr::Update() {
     clEnemyHitPostureInterface *a;
@@ -513,7 +513,7 @@ void SteerMgr::Update() {
         state = POSTURE_PRESS;
         cur = press.get();
         cur->Start(0);
-        timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), savedItem);
+        timer = EnemyItemTable::Get()->GetDuration(savedItem);
         timer += 30;
         savedItem = 0;
     }
@@ -576,7 +576,7 @@ static inline void ForceAction(SteerMgr *self, int state) {
     int t;
     if (self->item == 0) {
         bus = self->kart->itemBus;
-        EnemyItemTable_Get();
+        EnemyItemTable::Get();
         self->state = state;
         self->cur = self->actions[state];
         t = self->cur->Start(self->item);
@@ -624,8 +624,8 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
         cur->Start(0);
         return;
     }
-    tbl = EnemyItemTable_Get();
-    if (EnemyItemTable_HasPushBack(tbl, this->item) && other) {
+    tbl = EnemyItemTable::Get();
+    if (tbl->HasPushBack(this->item) && other) {
         Vec v;
         Vec3_Copy(&v, (Vec *)&other->velocity);
         Vec tmp = v;
@@ -635,14 +635,14 @@ void SteerMgr::ApplyItemHit(int item, ItemObject *other) {
         push[1] = -v.y;
         push[2] = -v.z;
     }
-    st = EnemyItemTable_GetPosture(tbl, this->item);
+    st = tbl->GetPosture(this->item);
     state = st;
     cur = actions[st];
     t = cur->Start(this->item);
     if (st == POSTURE_SLIP) {
         bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
     }
-    timer = EnemyItemTable_GetDuration(tbl, this->item);
+    timer = tbl->GetDuration(this->item);
     if (this->item != 0x6b && this->item != 0x102) {
         timer += t;
     }
@@ -674,7 +674,7 @@ extern const int kEnemyPostureDurations[POSTURE_COUNT] = {0, 30, 60, 90, 60, 0, 
 DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(1) {
     this->owner = owner;
     this->tornado = tornado;
-    EnemyItemTable_Get();
+    EnemyItemTable::Get();
     direction = 0;
     itemLocked = 0;
     noSpin = 0;
@@ -686,7 +686,7 @@ DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(
     mtx.Identity();
 }
 
-DriveBehavior::~DriveBehavior() { EnemyItemTable_Release(); }
+DriveBehavior::~DriveBehavior() { EnemyItemTable::Release(); }
 
 void DriveBehavior::Update() {
     mtx.Identity();
@@ -701,7 +701,7 @@ void DriveBehavior::Update() {
             } else {
                 remaining = queue.front().duration;
                 item = queue.front().item;
-                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
+                switch (EnemyItemTable::Get()->GetDriveType(item)) {
                 case DRIVE_WEAVE:
                 case DRIVE_WEAVE_B:
                     direction = 1;
@@ -749,7 +749,7 @@ void DriveBehavior::QueueItemReaction(int id) {
         queue.clear();
     }
     if (remaining <= 0 && item == 0) {
-        switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), id)) {
+        switch (EnemyItemTable::Get()->GetDriveType(id)) {
         case DRIVE_WEAVE:
         case DRIVE_WEAVE_B:
             direction = 1;
@@ -768,10 +768,10 @@ void DriveBehavior::QueueItemReaction(int id) {
         case DRIVE_SHRINK:
             break;
         }
-        p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), id);
+        p.duration = EnemyItemTable::Get()->GetDuration(id);
         p.item = id;
         queue.push_front(p);
-        q.duration = kEnemyPostureDurations[EnemyItemTable_GetPosture(EnemyItemTable_Get(), id)];
+        q.duration = kEnemyPostureDurations[EnemyItemTable::Get()->GetPosture(id)];
         q.item = 0;
         queue.push_front(q);
         remaining = q.duration;
@@ -790,7 +790,7 @@ void DriveBehavior::ApplyDriveType(int item) {
     speed = 0.0f;
     limit = g_enemyWeaveLimit;
     step = g_enemyWeaveStep;
-    switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), item)) {
+    switch (EnemyItemTable::Get()->GetDriveType(item)) {
     case DRIVE_WEAVE: {
         float current = speedScale;
         if (current > limit) {
@@ -874,7 +874,7 @@ void DriveBehavior::ApplyDriveType(int item) {
     }
     speedScale = speed;
     this->acceleration = acceleration;
-    speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), item);
+    speedFactor = EnemyItemTable::Get()->GetDriveParam(item);
 }
 
 /* ------------------------------------------------------------------------ */

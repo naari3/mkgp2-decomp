@@ -595,8 +595,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         ItemVariants variants = *(const ItemVariants *)kEnemyItemVariants;
         item = variants.items[ItemObject_GetWorkByte(itemObj, 0)];
     }
-    cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
-    switch (EnemyItemTable_GetReaction(EnemyItemTable_Get(), item)) {
+    cooldown = EnemyItemTable::Get()->GetCooldown(item);
+    switch (EnemyItemTable::Get()->GetReaction(item)) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
         TornadoEffect_SetPrimaryItemVisual(tornado.p, item, 1);
@@ -742,58 +742,58 @@ void clEnemyThink::UpdateItemEffects() {
     }
     ItemDegu(this)->Tick();
     bus = this->driver->itemBus;
-    catalog = EnemyItemTable_Get();
+    catalog = EnemyItemTable::Get();
     category = ItemDegu(this)->GetEffectCategory();
     if (this->category != category) {
-        switch (EnemyItemTable_GetEffectKind(EnemyItemTable_Get(), category)) {
+        switch (EnemyItemTable::Get()->GetEffectKind(category)) {
         case 14:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->highBeamTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->highBeamTimer, catalog->GetDuration(category),
                               ITEM_HIGH_BEAM);
             break;
         case 15:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->nurunuruTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->nurunuruTimer, catalog->GetDuration(category),
                               ITEM_NURUNURU_KINOKO);
             break;
         case 16:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->hansyaShieldTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->hansyaShieldTimer, catalog->GetDuration(category),
                               ITEM_HANSYA_SHIELD);
             break;
         case 17:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->heavyTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->heavyTimer, catalog->GetDuration(category),
                               ITEM_HEAVY_KINOKO);
             break;
         case 18:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->toumeiTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->toumeiTimer, catalog->GetDuration(category),
                               ITEM_TOUMEI_KINOKO);
             break;
         case 19:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->kyuusyuuTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->kyuusyuuTimer, catalog->GetDuration(category),
                               ITEM_KYUUSYUU_KINOKO);
             break;
         case 20:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->shieldTimer, EnemyItemTable_GetDuration(catalog, category), ITEM_SHIELD);
+            EffectTimer_Start(this, bus, this->shieldTimer, catalog->GetDuration(category), ITEM_SHIELD);
             break;
         case 21:
             ResetEffects(this, category);
-            EffectTimer_Start(this, bus, this->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(category),
                               ITEM_RAKUGAKI_PEN);
             break;
         case 22:
             ResetEffects(this, category);
             /* The pen's timer, as in the target: hanakusoTimer is never started. */
-            EffectTimer_Start(this, bus, this->rakugakiTimer, EnemyItemTable_GetDuration(catalog, category),
+            EffectTimer_Start(this, bus, this->rakugakiTimer, catalog->GetDuration(category),
                               ITEM_HANAKUSO_BAKUDAN);
             break;
         case 23:
             ResetEffects(this, category);
-            this->speedTimer = EnemyItemTable_GetDuration(catalog, category);
+            this->speedTimer = catalog->GetDuration(category);
             break;
         case 1:
             ResetEffects(this, -1);

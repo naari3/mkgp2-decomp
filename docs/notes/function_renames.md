@@ -4300,3 +4300,15 @@ Methods called by C names until now (the C prototypes are gone from the headers,
 | 0x801F9868 | `CupRoundTable_GetCourse` | `GetCourse__13CupRoundTableFii` |
 | 0x801F9888 | `CupRoundTable_Destroy` | `Destroy__13CupRoundTableFv` |
 | 0x801F98CC | `CupRoundTable_GetInstance` | `GetInstance__13CupRoundTableFv` |
+| 0x801DB800 | `EnemyItemTable_GetEffectKind` | `GetEffectKind__14EnemyItemTableFi` |
+| 0x801DB818 | `EnemyItemTable_HasPushBack` | `HasPushBack__14EnemyItemTableFi` |
+| 0x801DB830 | `EnemyItemTable_GetDriveType` | `GetDriveType__14EnemyItemTableFi` |
+| 0x801DB848 | `EnemyItemTable_GetReaction` | `GetReaction__14EnemyItemTableFi` |
+| 0x801DB860 | `EnemyItemTable_GetDriveParam` | `GetDriveParam__14EnemyItemTableFi` |
+| 0x801DB878 | `EnemyItemTable_GetCooldown` | `GetCooldown__14EnemyItemTableFi` |
+| 0x801DB890 | `EnemyItemTable_GetPosture` | `GetPosture__14EnemyItemTableFi` |
+| 0x801DB8A4 | `EnemyItemTable_GetDuration` | `GetDuration__14EnemyItemTableFi` |
+| 0x801DB8BC | `EnemyItemTable_Release` | `Release__14EnemyItemTableFv` |
+| 0x801DB8F0 | `EnemyItemTable_Get` | `Get__14EnemyItemTableFv` |
+| 0x801DB928 | `EnemyItemTable_ReleaseAux` | `Release__17EnemyItemTableAuxFv` |
+| 0x801DB95C | `EnemyItemTable_GetAux` | `Get__17EnemyItemTableAuxFv` |

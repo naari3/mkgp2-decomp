@@ -170,19 +170,19 @@ EnemyItemReaction g_enemyItemTable[159] = {
     { 1, 300, 60, 0.8f, 0, 3, 13, 29 }
 };
 
-int EnemyItemTable_GetEffectKind(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].effectKind; }
-int EnemyItemTable_HasPushBack(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].pushBack; }
-int EnemyItemTable_GetDriveType(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].driveType; }
-int EnemyItemTable_GetReaction(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].reaction; }
-float EnemyItemTable_GetDriveParam(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].driveParam; }
-int EnemyItemTable_GetCooldown(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].cooldown; }
-int EnemyItemTable_GetPosture(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].posture; }
-int EnemyItemTable_GetDuration(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].duration; }
+int EnemyItemTable::GetEffectKind(int idx) { return g_enemyItemTable[idx].effectKind; }
+int EnemyItemTable::HasPushBack(int idx) { return g_enemyItemTable[idx].pushBack; }
+int EnemyItemTable::GetDriveType(int idx) { return g_enemyItemTable[idx].driveType; }
+int EnemyItemTable::GetReaction(int idx) { return g_enemyItemTable[idx].reaction; }
+float EnemyItemTable::GetDriveParam(int idx) { return g_enemyItemTable[idx].driveParam; }
+int EnemyItemTable::GetCooldown(int idx) { return g_enemyItemTable[idx].cooldown; }
+int EnemyItemTable::GetPosture(int idx) { return g_enemyItemTable[idx].posture; }
+int EnemyItemTable::GetDuration(int idx) { return g_enemyItemTable[idx].duration; }
 
 #include "game/MemoryManager_Alloc.h"
 EnemyItemTable *g_enemyItemTableInstance;
 
-void EnemyItemTable_Release(void) {
+void EnemyItemTable::Release(void) {
     if (g_enemyItemTableInstance != 0) {
         MemoryManager_TimedFree(g_enemyItemTableInstance);
     }
@@ -190,7 +190,7 @@ void EnemyItemTable_Release(void) {
 }
 
 
-EnemyItemTable *EnemyItemTable_Get(void) {
+EnemyItemTable *EnemyItemTable::Get(void) {
     if (g_enemyItemTableInstance == 0) {
         g_enemyItemTableInstance = (EnemyItemTable *)Alloc(1);
     }
