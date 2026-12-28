@@ -1645,7 +1645,7 @@ int KartDriver::SetUniformScale_4Wheels(float s) {
     return 1;
 }
 
-int KartDriver::TriggerSlotC3Action(float value) {
+int KartDriver::AddTireYaw(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
     }

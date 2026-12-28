@@ -173,7 +173,7 @@ struct KartDriver {
     unsigned char IsHidden();
     int Render(int mode);
     int SetEulerY_4Joints_LastMirrored(float y);
-    int TriggerSlotC3Action(float value);
+    int AddTireYaw(float value);
     int SetWheel0TranslateY(float y);
     int SetWheel1TranslateY(float y);
     int SetWheel2TranslateY(float y);
