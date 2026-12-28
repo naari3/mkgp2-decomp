@@ -56,7 +56,7 @@ struct SpriteHandle {
     /* 0x0DC */ void (*callback)(void *arg);
     /* 0x0E0 */ void *callbackArg;
     void Draw();
-    void UpdateClipFlags();
+    void UpdateCorners();
     void UpdateCull();
 };
 
