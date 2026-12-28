@@ -232,21 +232,6 @@ static inline void GrowToLimit(float *value, float step, float limit) {
 
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
-/* fakematch (cast): the walker steps one word at a time through the work
- * area.
- * natural: `DrawEffect_FreeAndClear(&payload->children[i]);`, which swaps
- * the counter's and the walker's registers (19 lines; the loop written in
- * the caller, 5: the NULL is loaded instead of copied from the counter). */
-static inline void FreeBoostChildren(DrawEffectWork *payload) {
-    int i;
-    DrawEffectWork *walker = payload;
-    for (i = 0; i < 3; ++i) {
-        DrawEffect_FreeAndClear(&walker->children[0]);
-        walker = (DrawEffectWork *)((unsigned char *)walker + 4);
-    }
-}
-
-
 extern void KartFx_DriftPuffParticleTick(DrawEffect *effect);
 
 static inline unsigned char DriftFlag(ItemEffectBus *state) {
@@ -3305,15 +3290,15 @@ void KartFx_BoostFlameTick(DrawEffect *effect) {
 }
 
 void KartFx_TripleStreakTick(DrawEffect *effect) {
-    int childIndex;
+    int i;
     DrawEffectWork *payload = &effect->work;
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP: {
-        { int i; for (i = 0; i < 3; ++i) {
+        for (i = 0; i < 3; ++i) {
             payload->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (payload->children[i])
                 payload->children[i]->slot.BindResourceEx(0x11, 0);
-        } }
+        }
         payload->turn.yaw = 0.0f;
         effect->slot.alpha = 0.0f;
         effect->slot.visible = 0;
@@ -3324,7 +3309,9 @@ void KartFx_TripleStreakTick(DrawEffect *effect) {
     case DRAWEFFECT_STATE_RUN: break;
     }
     if (effect->finished) {
-        FreeBoostChildren(payload);
+        for (i = 0; i < 3; ++i) {
+            DrawEffect_FreeAndClear(&payload->children[i]);
+        }
         effect->Free();
         return;
     }
@@ -3343,7 +3330,7 @@ void KartFx_TripleStreakTick(DrawEffect *effect) {
     effect->scale = payload->driver->GetBoostFxSizeFactor();
     effect->rot.y = Mtx44_GetYawOfPosZ_Padded(payload->driver->GetKartRootMtx());
     payload->turn.yaw = BuildOrientationFromYaw(0.13962631f + payload->turn.yaw);
-    for (childIndex = 0; childIndex < 3; ++childIndex) {
+    for (i = 0; i < 3; ++i) {
         Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
         Vec pitch = { -0.17453289f, 0.0f, 0.17453289f };
         Vec offsets[11] = {
@@ -3366,16 +3353,16 @@ void KartFx_TripleStreakTick(DrawEffect *effect) {
         Vec3_Set(&position, 0.0f, 0.0f, offset.z);
         Vec3_Scale(effect->scale, &position, &position);
         Vec2_RotateY(&position, &position,
-            BuildOrientationFromYaw(payload->turn.yaw + effect->rot.y + (&yaw.x)[childIndex]));
-        Vec2_RotateX(&position, &position, (&pitch.x)[childIndex]);
+            BuildOrientationFromYaw(payload->turn.yaw + effect->rot.y + (&yaw.x)[i]));
+        Vec2_RotateX(&position, &position, (&pitch.x)[i]);
         position.y += offset.y;
         Mtx_TransposeToMtx44(matrix, KartDriver_GetJointByIdx(payload->driver, 15));
-        Mtx44_TransformVec3(&payload->children[childIndex]->pos, matrix, position);
-        payload->children[childIndex]->scale = 0.35f;
-        payload->children[childIndex]->slot.alpha = effect->slot.alpha;
-        payload->children[childIndex]->slot.visible = effect->slot.visible;
-        payload->children[childIndex]->slot.SetPositionFromVec(payload->children[childIndex]->pos);
-        payload->children[childIndex]->slot.SetScaleUniform(payload->children[childIndex]->scale);
+        Mtx44_TransformVec3(&payload->children[i]->pos, matrix, position);
+        payload->children[i]->scale = 0.35f;
+        payload->children[i]->slot.alpha = effect->slot.alpha;
+        payload->children[i]->slot.visible = effect->slot.visible;
+        payload->children[i]->slot.SetPositionFromVec(payload->children[i]->pos);
+        payload->children[i]->slot.SetScaleUniform(payload->children[i]->scale);
     }
     ItemObject_TickTimers(payload->timers);
 }

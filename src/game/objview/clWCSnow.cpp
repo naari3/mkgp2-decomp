@@ -83,61 +83,46 @@ static inline float RandomParam(clWCSnow *o, float lo, float hi) {
     return (hi - lo) * g_randTable48[o->randomParam++] + lo;
 }
 
-/* fakematch (byte offset): the flakes are walked by a byte offset kept
- * beside the index.
- * natural: `p = &particles[i]` in a loop of Update itself, which is one
- * instruction off (docs/thread_tips.md, "An array walked by an offset that is
- * copied from the index"). */
-static inline void UpdateParticles(clWCSnow *o, float motion) {
-    {
-        int j;
-        SnowParticle *q;
-        int offset;
-        for (j = 0, offset = 0; j < 50; offset += sizeof(SnowParticle), j++) {
-            q = (SnowParticle *)((char *)o->particles + offset);
-            if (q->active) {
-                float speed;
-                q->angle += q->angularSpeed;
-                if (motion > 0.0f) {
-                    q->depth += motion;
-                }
-                speed = q->speed;
-                q->x = q->amplitude * LUT_Sin12Bit(q->angle) + q->x;
-                if (q->x < 0.0f) {
-                    q->x += 1.0f;
-                }
-                if (q->x > 1.0f) {
-                    q->x -= 1.0f;
-                }
-                q->y += speed;
-                if (q->depth < -65.0f) {
-                    if (o->enabled) {
-                        q->depth = -3.0f;
-                        q->alpha = 0.0f;
-                    } else {
-                        q->active = 0;
-                    }
-                } else if (q->depth > -3.0f) {
-                    if (o->enabled) {
-                        q->depth = -65.0f;
-                        q->alpha = 0.0f;
-                    } else {
-                        q->active = 0;
-                    }
-                } else if (q->depth < -60.0f || q->depth > -5.0f) {
-                    q->alpha = 0.0f;
-                } else if (q->depth < -55.0f) {
-                    q->alpha = 1.0f - -0.2f * (q->depth - -55.0f);
-                } else if (q->depth > -10.0f) {
-                    q->alpha = 1.0f - -0.2f * (-10.0f - q->depth);
-                } else {
-                    q->alpha = 1.0f;
-                }
-                if (q->y > 1.0f) {
-                    q->active = 0;
-                }
-            }
+static inline void UpdateParticle(clWCSnow *o, SnowParticle *q, float motion) {
+    float speed;
+    q->angle += q->angularSpeed;
+    if (motion > 0.0f) {
+        q->depth += motion;
+    }
+    speed = q->speed;
+    q->x = q->amplitude * LUT_Sin12Bit(q->angle) + q->x;
+    if (q->x < 0.0f) {
+        q->x += 1.0f;
+    }
+    if (q->x > 1.0f) {
+        q->x -= 1.0f;
+    }
+    q->y += speed;
+    if (q->depth < -65.0f) {
+        if (o->enabled) {
+            q->depth = -3.0f;
+            q->alpha = 0.0f;
+        } else {
+            q->active = 0;
         }
+    } else if (q->depth > -3.0f) {
+        if (o->enabled) {
+            q->depth = -65.0f;
+            q->alpha = 0.0f;
+        } else {
+            q->active = 0;
+        }
+    } else if (q->depth < -60.0f || q->depth > -5.0f) {
+        q->alpha = 0.0f;
+    } else if (q->depth < -55.0f) {
+        q->alpha = 1.0f - -0.2f * (q->depth - -55.0f);
+    } else if (q->depth > -10.0f) {
+        q->alpha = 1.0f - -0.2f * (-10.0f - q->depth);
+    } else {
+        q->alpha = 1.0f;
+    }
+    if (q->y > 1.0f) {
+        q->active = 0;
     }
 }
 
@@ -220,7 +205,11 @@ void clWCSnow::Update() {
             }
         }
     }
-    UpdateParticles(this, motion);
+    for (i = 0; i < 50; i++) {
+        if (particles[i].active) {
+            UpdateParticle(this, &particles[i], motion);
+        }
+    }
 }
 void clWCSnow::Draw() {
     SnowParticle *p;

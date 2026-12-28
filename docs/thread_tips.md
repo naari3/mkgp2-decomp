@@ -13893,24 +13893,29 @@ its DATA_ALIGN4_TUS entry in configure.py is gone) and main.cpp (the scene
 table, main() and GameMode_TitleSelect.cpp: four files before 12-27). An 8-byte
 .sbss slot no file defined, next to such a file, was main.cpp's as well.
 
-### An array walked by an offset that is copied from the index (12-27)
+### An array walked by an offset that is copied from the index (solved 12-28)
 
-clWCSnow::Update and clRBShootingStar::Update (and, by the look of it,
-CoinSystem_Init and CourseEnvironment::Load) walk an array as
-`li j,0; mr off,j; ... add p,base,off; ... addi off,off,size; addi j,j,1`.
-Only a hand-written offset gives that so far (fakematch). About 17,000 forms
-were compiled; what they show about GC/2.6:
+`li i,0; mr off,i; ... add p,base,off; ... addi off,off,size; addi i,i,1` is
+plain indexing. Six functions that needed a hand-written offset match with it:
+clWCSnow::Update, clRBShootingStar::Update, CoinSystem_Init,
+KartFx_TripleStreakTick, CourseEnvironment::Load and clNormal3D::Exec. What the
+plain form needs is not in the loop itself:
 
-- `p = &array[j]` makes the same loop. The compiler's own offset is newer than
-  the function's variables and older than the locals of an inlined function,
-  and newer variables get the better register. So the loop has to stand in the
-  function itself, with p declared before j, to get the image's registers.
-- There `j = 0` is folded into the offset (`li off,0`), when j is set by one
-  constant only. A j that an earlier loop used too keeps the `mr`, but it then
-  counts as a new variable, which swaps it with p.
-- Nothing gave both. The best form is one instruction off in both functions;
-  accessors, references, templates, nested inlines and other index types all
-  fall into the groups above.
+- **The index is one variable of the whole function.** `mr off,i` instead of
+  `li off,0` means an earlier loop used the same `i`: the compiler splits it, the
+  copy of the second loop is a new variable, and its 0 is no longer folded. In
+  KartFx_TripleStreakTick all three loops share `i`, in CoinSystem_Init the loop
+  that counts the table's rows does (`for (i = 0; !table[i].IsEnd(); i++)`), in
+  the two particle effects the loop that starts new particles.
+- **The first access spells the element out**: `if (particles[i].active)
+  UpdateParticle(this, &particles[i], motion);`, not `p = &particles[i]; if
+  (p->active)`. Then the address is a temporary of the compiler, coloured before
+  the split index. clRBShootingStar::Draw next to it was written like that and
+  had the target's register order all along.
+
+How it was found, after about 17,000 forms of the loop alone: search the built
+objects for the same instruction pattern with the same register order, and read
+the source of a function that has it.
 
 ## Alignment options removed (2026-12-27, fable thread)
 
@@ -14546,14 +14551,6 @@ together, keep the best form of each even if it makes the count worse alone,
 and compare which register is first used where, not only the number of lines.
 
 Still open with this, best plain form so far:
-- KartFx_TripleStreakTick: 3 of 284, with the function's own `childIndex` passed
-  to FreeBoostChildren by reference. The registers agree; the target copies the
-  null from the index (`mr`) where the plain form has a second `li 0`. With
-  `DrawEffect **c = payload->children` walked beside i the copy is there, but
-  the displacement 16 moves into the pointer.
-- CoinSystem_Init: 16 of 343, with `g_coinRows[i]` and `table[i]` in the function
-  itself: table and the byte offset swap r29 and r30, and the offset is `li 0`
-  instead of a copy of i. Where table comes from (a local, an inline function's
-  result) and how the rows are counted do not help.
+- KartFx_BurnoutChargeTick: 2 of 1139, `li i,1` one instruction early.
 - Terrain_GetGroundHeightWithPenetration: 330 more forms (g_collisionData.grid
   used directly, the two cell indices from inline functions), none closer.
