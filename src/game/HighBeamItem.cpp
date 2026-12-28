@@ -104,7 +104,7 @@ void HighBeamItem_Tick(ItemObject *self) {
                 }
                 break;
             case 2:
-                if ((self->common.driver->itemBus->mask & ITEMFX_HIGH_BEAM) == 0) {
+                if (!self->common.driver->itemBus->HasFlag(ITEMFX_HIGH_BEAM)) {
                     self->common.timers[0] = 0;
                 }
                 if (self->common.timers[0] == 0) {

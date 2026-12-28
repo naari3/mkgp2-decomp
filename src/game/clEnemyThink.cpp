@@ -60,12 +60,6 @@ extern "C" {
 #include "game/types/KartAudioChannel.h"
 
 }
-static inline unsigned char HasFlag(unsigned long long flags, unsigned long long mask) {
-    if ((flags & mask) == 0) {
-        return 0;
-    }
-    return 1;
-}
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 
@@ -526,10 +520,10 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
         return 0;
     }
     status = other->itemBus;
-    if (HasFlag(this->driver->GetItemBus()->mask, 0x80) == 1) {
+    if (this->driver->GetItemBus()->HasFlag(0x80) == 1) {
         return 0;
     }
-    if (HasFlag(status->mask, ITEMFX_REIKONKA) == 1) {
+    if (status->HasFlag(ITEMFX_REIKONKA) == 1) {
         return 0;
     }
     this->driver->GetItemBus()->nextTarget = other;
@@ -551,7 +545,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     position.x += dx;
     position.y += dy;
     position.z += dz;
-    if (((status->mask & ITEMFX_INVINCIBLE) != 0)) {
+    if ((status->HasFlag(ITEMFX_INVINCIBLE))) {
         posture->ForcePosture(2);
     }
     return 1;

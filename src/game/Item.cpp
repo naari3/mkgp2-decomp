@@ -75,7 +75,6 @@ extern "C" {
 #include "game/HitMessageOverlay.h"
 }
 
-#include "game/ItemEffectBusInline.h"
 
 #include "game/RankLog.h"
 #include "game/types/teSingleton.h"
@@ -228,16 +227,16 @@ inline int KartDriver::CheckItemCollision() {
     if (st->HasFlag(ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & ITEMFX_ITEM_HIT) {
+    if (st->HasFlag(ITEMFX_ITEM_HIT)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & ITEMFX_SHIELD) {
+    if (st->HasFlag(ITEMFX_SHIELD)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (st->mask & ITEMFX_HANSYA_SHIELD) {
+    if (st->HasFlag(ITEMFX_HANSYA_SHIELD)) {
         return ITEMCOLL_DEFLECTED;
     }
-    if (st->mask & ITEMFX_REIKONKA) {
+    if (st->HasFlag(ITEMFX_REIKONKA)) {
         return ITEMCOLL_NO_HIT;
     }
     return ITEMCOLL_HIT;
@@ -299,7 +298,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     if (self != 0 && kart != 0) {
         switch (result) {
         case ITEMCOLL_BLOCKED:
-            if (st->mask & ITEMFX_SHIELD) {
+            if (st->HasFlag(ITEMFX_SHIELD)) {
                 SoundMgr_PlaySE_Positional(0xD4, self->position, 0);
             }
         case ITEMCOLL_DEFLECTED:
@@ -343,7 +342,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     bus = target->itemBus;
     switch (collision) {
     case ITEMCOLL_BLOCKED:
-        if (bus->mask & ITEMFX_SHIELD) {
+        if (bus->HasFlag(ITEMFX_SHIELD)) {
             SoundMgr_PlaySE_Positional(0xD4, item->position, 0);
         }
     case ITEMCOLL_DEFLECTED:
@@ -390,16 +389,16 @@ int KartDriver::GetItemCollision()
     if (hit) {
         return ITEMCOLL_BLOCKED;
     }
-    if (ise->mask & ITEMFX_ITEM_HIT) {
+    if (ise->HasFlag(ITEMFX_ITEM_HIT)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (ise->mask & ITEMFX_SHIELD) {
+    if (ise->HasFlag(ITEMFX_SHIELD)) {
         return ITEMCOLL_BLOCKED;
     }
-    if (ise->mask & ITEMFX_HANSYA_SHIELD) {
+    if (ise->HasFlag(ITEMFX_HANSYA_SHIELD)) {
         return ITEMCOLL_DEFLECTED;
     }
-    if (ise->mask & ITEMFX_REIKONKA) {
+    if (ise->HasFlag(ITEMFX_REIKONKA)) {
         return ITEMCOLL_NO_HIT;
     }
     return ITEMCOLL_HIT;
@@ -1149,16 +1148,16 @@ static inline int HitDriver_Classify(const KartDriver *kart)
     if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
         return 2;
     }
-    if ((effects->mask & ITEMFX_ITEM_HIT) != 0) {
+    if (effects->HasFlag(ITEMFX_ITEM_HIT)) {
         return 2;
     }
-    if ((effects->mask & ITEMFX_SHIELD) != 0) {
+    if (effects->HasFlag(ITEMFX_SHIELD)) {
         return 2;
     }
-    if ((effects->mask & ITEMFX_HANSYA_SHIELD) != 0) {
+    if (effects->HasFlag(ITEMFX_HANSYA_SHIELD)) {
         return 3;
     }
-    if ((effects->mask & ITEMFX_REIKONKA) != 0) {
+    if (effects->HasFlag(ITEMFX_REIKONKA)) {
         return 5;
     }
     return 1;

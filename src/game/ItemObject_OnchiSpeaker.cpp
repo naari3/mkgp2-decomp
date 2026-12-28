@@ -368,10 +368,10 @@ void OnchiSpeaker_HauntHitKart(ItemObject *item, ItemWorkCommon *state) {
             BuildOrientationFromYaw(OnchiSpeaker_Blend(yaw, item->rotation.y, state->u14.t));
         if (state->timers[1] == 0) {
             input = state->target->itemBus;
-            if ((input->mask & ITEMFX_ONCHI_HIT) == 0) {
+            if (!input->HasFlag(ITEMFX_ONCHI_HIT)) {
                 state->timers[0] = 0;
             }
-            if (input->mask & ITEMFX_ITEM_STRUCK) {
+            if (input->HasFlag(ITEMFX_ITEM_STRUCK)) {
                 DrawEffect_FreeAndClear(&state->effect);
                 Item_SetStep(item, 2);
             }

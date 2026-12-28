@@ -506,7 +506,7 @@ void Tornado_HomingChildTick(ItemObject *self) {
         break;
     }
     ctrl = self->common.driver->itemBus;
-    if ((ctrl->mask & ITEMFX_ITEM_HIT) == 0) {
+    if (!ctrl->HasFlag(ITEMFX_ITEM_HIT)) {
         work->tornado.finished = 1;
     }
     Vec3_Copy(&prev, &self->common.anchor);

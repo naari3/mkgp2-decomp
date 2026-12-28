@@ -36,7 +36,6 @@
 #include "game/ItemDispose.h"
 #include "game/ItemSpriteInline.h"
 #include "game/ItemTicks.h"
-#include "game/ItemEffectBusInline.h"
 /* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
 struct ScalarCurve4 {
     float t[4];

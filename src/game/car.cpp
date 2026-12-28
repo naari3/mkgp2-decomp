@@ -45,7 +45,6 @@
 #include "game/KartItem.h"
 #include "game/ItemAlias.h"
 #include "game/RankLog.h"
-#include "game/ItemEffectBusInline.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/types/operator_new.h"
@@ -1337,7 +1336,7 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8 */
     this->input.p->TickAndDetectAndClear();
     if (this->raceStarted == 1) {
         if (this->input.p->GetDetectedFlag() == 1) {
-            if ((this->driver->itemBus->mask & ITEMFX_JUMP_FUUIN) == 0) {
+            if (!this->driver->itemBus->HasFlag(ITEMFX_JUMP_FUUIN)) {
                 this->audio.p->PlayVoice(1);
                 if (this->movement.p->TryJump(1.0f) != 0) {
                     clRankLog *t = teSingleton<clRankLog>::GetInstance(); /* title stats singleton */

@@ -1166,12 +1166,12 @@ void UsaMimiEars_Update(ItemObject *self) {
 
     if (self->common.timers[1] == 0) {
         bus = self->common.target->itemBus;
-        if ((bus->mask & ITEMFX_ITEM_STRUCK) != 0) {
+        if (bus->HasFlag(ITEMFX_ITEM_STRUCK)) {
             self->common.timers[0] = 0;
             bus->ClearMask(ITEMFX_USA_MIMI);
         }
     }
-    if (self->common.timers[2] == 0 && (self->common.target->itemBus->mask & ITEMFX_USA_MIMI) == 0) {
+    if (self->common.timers[2] == 0 && !self->common.target->itemBus->HasFlag(ITEMFX_USA_MIMI)) {
         self->common.timers[0] = 0;
     }
 
@@ -1330,10 +1330,10 @@ void PompInkDrip_Update(DrawEffect *self) {
         break;
     }
 
-    if (self->work.timers[0] == 0 && (self->work.driver->itemBus->mask & ITEMFX_ITEM_STRUCK) != 0) {
+    if (self->work.timers[0] == 0 && self->work.driver->itemBus->HasFlag(ITEMFX_ITEM_STRUCK)) {
         self->work.flags[0] = 1;
     }
-    if (self->work.timers[1] == 0 && (self->work.driver->itemBus->mask & ITEMFX_PUMP_HIT) == 0) {
+    if (self->work.timers[1] == 0 && !self->work.driver->itemBus->HasFlag(ITEMFX_PUMP_HIT)) {
         self->work.flags[0] = 1;
     }
     if (self->work.flags[0]) {

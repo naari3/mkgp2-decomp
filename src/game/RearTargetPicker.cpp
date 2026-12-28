@@ -22,7 +22,6 @@
 #include "game/PathCursor.h"
 #include "game/clGame.h"
 
-#include "game/ItemEffectBusInline.h"
 
 /* 0x8007B74C: the constructor. */
 RearTargetPicker::RearTargetPicker(KartDriver *kart) {
@@ -123,7 +122,7 @@ int RearTargetPicker::FindMeleeTarget(KartDriver *target, RearTarget *result) {
     if (hidden) {
         return 0;
     }
-    if ((target->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
+    if (target->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
         return 0;
     }
     result->kart = target;
@@ -176,7 +175,7 @@ int RearTargetPicker::FindTongueTarget(KartDriver *target, RearTarget *result) {
     if (hidden) {
         return 0;
     }
-    if ((target->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
+    if (target->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
         return 0;
     }
     result->kart = target;
@@ -229,7 +228,7 @@ int RearTargetPicker::FindRangedTarget(KartDriver *target, RearTarget *result) {
     if (hidden) {
         return 0;
     }
-    if ((target->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
+    if (target->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
         return 0;
     }
     result->kart = target;

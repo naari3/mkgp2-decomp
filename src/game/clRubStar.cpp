@@ -60,7 +60,6 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 #include "game/clGame.h"
 
 
-#include "game/ItemEffectBusInline.h"
 #include "game/types/clRubStar.h"
 
 clRubStar::clRubStar()

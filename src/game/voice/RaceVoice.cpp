@@ -890,7 +890,6 @@ RaceVoiceCourseLine g_voiceLinesCup6Long[2] = {
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
 #include "game/types/mtx_fns.h"
-#include "game/ItemEffectBusInline.h"
 /* v lies between 0 and den (either sign): the segment parameter v/den is in [0, 1]. */
 #define WITHIN_SPAN(v, den) (((den) > 0.0f && 0.0f <= (v) && (v) <= (den)) || ((den) < 0.0f && (den) <= (v) && (v) <= 0.0f))
 
@@ -2679,7 +2678,7 @@ int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
     if (g_goalFanfareTriggered) {
         return 1;
     }
-    if (target->itemBus->mask & ITEMFX_UNHITTABLE) {
+    if (target->itemBus->HasFlag(ITEMFX_UNHITTABLE)) {
         g_voiceCallState = VOICECALL_NONE;
         return 1;
     }
@@ -5281,7 +5280,7 @@ float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *other) {
     if (other->itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return -1.0f;
     }
-    if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
+    if (other->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
         return -1.0f;
     }
     m = self->GetKartRootMtx();
@@ -5332,7 +5331,7 @@ float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *other) {
     if (other->itemBus->HasFlag(ITEMFX_REIKONKA)) {
         return -1.0f;
     }
-    if ((other->itemBus->mask & ITEMFX_INVISIBLE) != 0) {
+    if (other->itemBus->HasFlag(ITEMFX_INVISIBLE)) {
         return -1.0f;
     }
     m = self->GetKartRootMtx();

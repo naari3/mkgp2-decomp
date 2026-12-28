@@ -27,7 +27,6 @@
 #include "game/ItemFinish.h"
 #include "game/ItemStateInline.h"
 #include "game/types/math_fns.h"
-#include "game/ItemEffectBusInline.h"
 #include "game/ItemAlias.h"
 #include "game/ItemHitInline.h"
 #include "game/ItemDispose.h"

@@ -214,7 +214,6 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
 
-#include "game/ItemEffectBusInline.h"
 
 #include "game/FaceRotMtx.h"
 #include "game/types/clCamera.h"
@@ -453,17 +452,17 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
     }
     if (st->HasFlag(ITEMFX_RAKUGAKI)) {
         mode = FACEMARK_PEN;
-    } else if (st->mask & ITEMFX_HANAKUSO) {
+    } else if (st->HasFlag(ITEMFX_HANAKUSO)) {
         mode = FACEMARK_WARIO;
-    } else if (st->mask & ITEMFX_HIGE_MISSILE) {
+    } else if (st->HasFlag(ITEMFX_HIGE_MISSILE)) {
         mode = FACEMARK_WALUIGI;
-    } else if (st->mask & ITEMFX_DODEKA_ENPITU) {
+    } else if (st->HasFlag(ITEMFX_DODEKA_ENPITU)) {
         mode = FACEMARK_PENCIL;
-    } else if (st->mask & ITEMFX_PIE) {
+    } else if (st->HasFlag(ITEMFX_PIE)) {
         mode = FACEMARK_PIE;
-    } else if (st->mask & ITEMFX_PUMP_HIT) {
+    } else if (st->HasFlag(ITEMFX_PUMP_HIT)) {
         mode = FACEMARK_PUMP;
-    } else if (st->mask & ITEMFX_KAMEN) {
+    } else if (st->HasFlag(ITEMFX_KAMEN)) {
         int n = kart->GetMaskVariant();
         if (n < 0) {
             mode = FACEMARK_MASK;

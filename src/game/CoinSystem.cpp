@@ -278,12 +278,12 @@ void CoinSystem_UpdateAll() {
             d0.z = kart->GetKartRootMtx()[2][3] - p->cur.z;
             a = 576.0f;
             flags = kart->GetItemBus();
-            if (flags->mask & ITEMFX_MAGNET) {
+            if (flags->HasFlag(ITEMFX_MAGNET)) {
                 a = 57600.0f;
             }
             if (PSVECSquareMag(&d0) < a) {
                 p->state = COIN_COLLECT;
-                if (flags->mask & ITEMFX_MAGNET) {
+                if (flags->HasFlag(ITEMFX_MAGNET)) {
                     p->state = COIN_HOMING;
                 }
                 p->owner = kart;

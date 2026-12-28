@@ -101,7 +101,7 @@ void Item_Tick_UniboAttached(ItemObject *self) {
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (w->timers[3] == 0) {
-        if ((w->driver->itemBus->mask & ITEMFX_UNIBO) == 0) {
+        if (!w->driver->itemBus->HasFlag(ITEMFX_UNIBO)) {
             w->timers[0] = 0;
         }
     }
