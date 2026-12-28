@@ -603,15 +603,7 @@ typedef struct HSD_TExp HSD_TExp;
 /* this file's own class methods, defined further down */
 extern "C" int AdjustColorMObj_Load(MObjView *mobj, void *desc);
 extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *tobjTop, void **list);
-/* The two DObj getters are ordinary functions, the first two of the file:
- * with -inline deferred they are the last two in .text (0x801869C8, 0x801869E0),
- * and the walkers below inline them until the depth runs out. */
-extern "C" HSD_MObj *DObjGetMObj(HSD_DObj *dobj) {
-    return dobj ? dobj->mobj : 0;
-}
-extern "C" HSD_DObj *DObjGetNext(HSD_DObj *dobj) {
-    return dobj ? dobj->next : 0;
-}
+#include "game/DObjNav.h"
 extern "C" void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
@@ -1697,7 +1689,7 @@ extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y) {
 
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y) {
     for (; dobj != 0; dobj = dobj->next) {
-        TObjTranslate(HSD_MObjGetTObj(DObjGetMObj(dobj)), x, y);
+        TObjTranslate(HSD_MObjGetTObj(HSD_DObjGetMObj(dobj)), x, y);
     }
 }
 
@@ -1742,8 +1734,8 @@ extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src) {
     HSD_DObj *dobj;
     if (jobj != 0 && src != 0) {
         MOBJBUF_ASSERT(jobj);
-        for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObjGetNext(dobj)) {
-            MObj_SetBuffer(DObjGetMObj(dobj), src);
+        for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+            MObj_SetBuffer(HSD_DObjGetMObj(dobj), src);
         }
     }
 }
@@ -1826,8 +1818,8 @@ extern "C" void MObj_SetAdjustColorAlpha(HSD_MObj *mobj, unsigned char alpha) {
 
 extern "C" void JObj_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha) {
     HSD_DObj *dobj;
-    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObjGetNext(dobj)) {
-        MObj_SetAdjustColorAlpha(DObjGetMObj(dobj), alpha);
+    for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+        MObj_SetAdjustColorAlpha(HSD_DObjGetMObj(dobj), alpha);
     }
 }
 

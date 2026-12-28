@@ -66,10 +66,10 @@ struct Proxy {
 
 extern "C" {
 
-HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
-    return dobj ? dobj->next : 0;
 }
+#include "game/DObjNav.h"
 
+extern "C" {
 /* Copies joint src into the newly allocated dst under parent, then its
  * children and (unless root) its siblings the same way. Each copy gets its own
  * display objects sharing src's materials and polygons, except that a joint

@@ -35,13 +35,7 @@ extern "C" {
 void MObj_SetRenderModeFlags(HSD_MObj *mobj, unsigned int flags);
 }
 
-static inline HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj) {
-    return dobj ? dobj->mobj : 0;
-}
-
-static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
-    return dobj ? dobj->next : 0;
-}
+#include "game/DObjNav.h"
 
 RainScreen::RainScreen() {
     HSD_JObj *jobj;

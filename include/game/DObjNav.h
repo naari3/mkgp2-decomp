@@ -13,10 +13,7 @@ static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj)
 
 static inline HSD_MObj *HSD_DObjGetMObj(HSD_DObj *dobj)
 {
-    if (dobj != 0) {
-        return dobj->mobj;
-    }
-    return 0;
+    return dobj != 0 ? dobj->mobj : 0;
 }
 
 #endif /* GAME_DOBJNAV_H */

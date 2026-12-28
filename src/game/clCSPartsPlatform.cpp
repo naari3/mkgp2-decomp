@@ -107,10 +107,6 @@ static inline float JObjGetScaleZ(HSD_JObj *jobj) {
     return jobj->scale.z;
 }
 
-static inline HSD_JObj *JObjGetParent(HSD_JObj *jobj) {
-    return !jobj ? 0 : jobj->parent;
-}
-
 static inline float JObjGetRotationY(HSD_JObj *jobj) {
     if (!jobj) {
         __assert("jobj.h", 0x2FA, "jobj");
@@ -127,7 +123,7 @@ static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
             sx *= JObjGetScaleX(jobj);
             sy *= JObjGetScaleY(jobj);
             sz *= JObjGetScaleZ(jobj);
-            jobj = JObjGetParent(jobj);
+            jobj = HSD_JObjGetParent(jobj);
         } while (jobj);
         PSMTXIdentity(m);
         PSMTXScale(m, 1.0f / sx, 1.0f / sy, 1.0f / sz);
