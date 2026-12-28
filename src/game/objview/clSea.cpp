@@ -30,11 +30,11 @@ struct HSD_JObj;
 #include "game/types/clSea.h"
 #include "sysdolphin/baselib/memory.h"
 #include "libc/string.h"
+#include "dolphin/os/OSCache.h"
 
 extern "C" {
 /* baselib/memory.h renumbers this unit's compiler labels; its two
  * allocator functions are declared here instead */
-void DCFlushRange(void *p, unsigned int n);
 }
 
 /* Texture-coordinate wave on one joint of the sea model. */

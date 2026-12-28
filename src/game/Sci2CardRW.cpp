@@ -34,9 +34,7 @@
 #include "dolphin/os.h"
 #include "libc/stdio.h"
 #include "libc/string.h"
-extern "C" {
-int rand(void);
-}
+#include "libc/stdlib.h"
 /* The tick stamp class of the card code (its destructor is the shared empty
  * one at 0x8002F978): two of this unit's globals are stopwatches, so the
  * unit has a static initializer that registers them for destruction. */

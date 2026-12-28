@@ -24,6 +24,7 @@
 #include "game/DVDLoad.h"
 #include "game/types/mem_fns.h"
 #include "dolphin/mtx.h"
+#include "dolphin/os.h"
 
 /* ClSoundVec stays its own struct: written as Vec, ClSound.cpp no longer
  * builds the same (tried 2026-12-27). */
@@ -62,7 +63,6 @@ extern unsigned char ClSound_Initialized;
 extern const ClSoundDef g_soundDefs[];
 extern ClSoundVoice g_soundVoices[32];
 
-extern "C" int OSDisableInterrupts(void);
 extern "C" int OSRestoreInterrupts(int);
 
 /* .rodata 0x80379100..0x8037D178: the speed curve header, the sound groups, the sound table,
