@@ -19,7 +19,7 @@ void clAdjustment::Select(int p) { pattern = p; }
 void clAdjustment::Update() {
     ResCtrl rc;
 
-    rc.resId = (int)g_adjustPatternRes[pattern];
+    rc.resId = g_adjustPatternRes[pattern];
     rc.Show(320.0f, 240.0f, 1.0f);
     rc.DrawOnce(0);
 }

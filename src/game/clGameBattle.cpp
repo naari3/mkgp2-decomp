@@ -146,7 +146,7 @@ extern int g_sceneTransitionTimer, g_raceResultCode;
 extern int g_vsUnreadA, g_vsUnreadB, g_vsFramesSinceFinish;
 extern unsigned char g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[CAR_SLOTS], g_roundItemChoices[3];
-extern unsigned int *HSD_RandSeedPtr;
+extern unsigned long *HSD_RandSeedPtr;
 class clRankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern PathManager* g_vsPathManager;
@@ -190,7 +190,7 @@ void VSMode_Init(void* self_)
 {
     clGameBattle* self = (clGameBattle*)self_;
     ProcessSystemTick("start battle load!");
-    HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
+    HSD_RandSeedPtr = (unsigned long *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
@@ -582,7 +582,7 @@ class clItemBoxManager;
 static inline void VsSeedRandom(void)
 {
     memset(g_vsRandSeed, 0, 4);
-    HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
+    HSD_RandSeedPtr = (unsigned long *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()->randomSeed;
     Rand_SetSeedDebug(SyncSlot_GetRecv()->randomSeed);
     g_tamagoPickCursor = SyncSlot_GetRecv()->randomSeed;

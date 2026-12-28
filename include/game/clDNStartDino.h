@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern char kDNStartDino_waterfallUvJoint[];
+extern const char kDNStartDino_waterfallUvJoint[];
 #ifdef __cplusplus
 }
 #endif
