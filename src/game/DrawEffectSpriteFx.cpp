@@ -294,13 +294,6 @@ float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never s
 struct DebrisResponder;
 /* Narrow layout from target access and existing DrawForward ABI. */
 void DebrisArray_DrawForward(DrawEffect *);
-static inline clDrawManager *GetDrawManager() {
-    clDrawManager *p;
-    if ((p = teSingleton<clDrawManager>::ms_instance) == 0) {
-        p = 0;
-    }
-    return p;
-}
 
 
 void TwinSpriteOverlay_Render(void *arg);
@@ -352,7 +345,7 @@ extern "C" void DebrisArray_Update(DrawEffect *self)
 }
 
 void DebrisArray_DrawCb(DrawEffect *self) {
-    GetDrawManager()->AddSorted_DepthRange((void (*)(void *))DebrisArray_DrawForward, self, self->pos.x,
+    teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))DebrisArray_DrawForward, self, self->pos.x,
                                            self->pos.y, self->pos.z, 0.0f);
 }
 
