@@ -546,7 +546,7 @@ void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
 static inline void RenderIfUnmasked(VfxSlot *self)
 {
-    switch (self->active & 2) {
+    switch (self->flags & 2) {
     case 0: {
         Vec position;
         clDrawManager *manager;
@@ -1534,20 +1534,20 @@ void KartFx_TireMarkTick(DrawEffect *self)
 
         switch (c->flags[1]) {
         case TERRAIN_ROAD:
-            self->slot.active = 0;
+            self->slot.flags = 0;
             break;
         case TERRAIN_MUD:
-            self->slot.active = 2;
+            self->slot.flags = 2;
             break;
         case TERRAIN_SAND:
-            self->slot.active = 4;
+            self->slot.flags = 4;
             break;
         default:
-            self->slot.active = 0;
+            self->slot.flags = 0;
             break;
         }
         if (c->flags[0] == 5) {
-            self->slot.active++;
+            self->slot.flags++;
         }
         self->slot.draw = (void (*)(VfxSlot *))TireSprite_Queue;
         self->slot.alpha = 0.8f;
@@ -1606,9 +1606,9 @@ void KartFx_TireMarkTick(DrawEffect *self)
                     Chain_Link(c->children[i], c->children[i - 1]);
                     if (c->children[i] != 0 && c->children[i - 1] != 0) {
                         if (c->children[i]->work.flags[2] == 0) {
-                            c->children[i - 1]->slot.active |= 1;
+                            c->children[i - 1]->slot.flags |= 1;
                         } else {
-                            *(signed char *)&c->children[i - 1]->slot.active &= ~1;  /* read as signed here (clrrwi) */
+                            *(signed char *)&c->children[i - 1]->slot.flags &= ~1;  /* read as signed here (clrrwi) */
                         }
                     }
                 }
@@ -2641,8 +2641,8 @@ void KartFx_ShieldTick(DrawEffect *e) {
     }
     e->slot.SetPositionFromVec(e->pos);
     DrawEffect_UpdateSlotRotScale(e);
-    if(Kart_IsFirstPersonViewer(e->work.driver)) e->slot.active|=2;
-    else e->slot.active&=~2;
+    if(Kart_IsFirstPersonViewer(e->work.driver)) e->slot.flags|=2;
+    else e->slot.flags&=~2;
     /* fakematch (cast): a byte cursor walks the effect's children[1..4].
      * natural: `work->children[i]` with `work = &e->work`, which only puts
      * the `i = 1` one instruction too early (12-27; the same with do / while
@@ -2659,8 +2659,8 @@ void KartFx_ShieldTick(DrawEffect *e) {
     cursor=(ShieldChildCursor *)((unsigned char *)e+0xD0);
     for(i=1;i<5;++i,cursor=(ShieldChildCursor *)((unsigned char *)cursor+4)) {
         if(cursor->child) {
-            if(Kart_IsFirstPersonViewer(e->work.driver)) cursor->child->slot.active|=2;
-            else cursor->child->slot.active&=~2;
+            if(Kart_IsFirstPersonViewer(e->work.driver)) cursor->child->slot.flags|=2;
+            else cursor->child->slot.flags&=~2;
             Vec3_Copy(&cursor->child->pos,&e->pos);
             cursor->child->scale=e->scale;
             if(i==4) cursor->child->scale*=0.9f;
@@ -2773,7 +2773,7 @@ void KartFx_DashLineTick(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         effect->slot.BindResourceEx(0x8c, 0); /* eff_line_dash_w.dat */
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         Vec3_Set(&cameraOffset, 0.0f, 0.0f, 50.0f);
         Mtx44_TransformVec3(&cameraOffset, g_drawEffectCamera.world, cameraOffset);
         Vec3_Subtract_DestFirst(&cameraOffset, &cameraOffset, &g_drawEffectCamera.eye);
@@ -3502,7 +3502,7 @@ void KartFx_KlaxonNoteTick(DrawEffect *effect) {
         case 1: effect->slot.BindResourceEx(0x38, 0); break;
         case 2: effect->slot.BindResourceEx(0x39, 0); break;
         }
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         effect->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-45.0f, 45.0f));
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
@@ -3543,7 +3543,7 @@ void KartFx_KlaxonSparkTick(DrawEffect *effect) {
     switch (effect->state) {
     case DRAWEFFECT_STATE_SETUP:
         effect->slot.BindResourceEx(0x3B, 0); /* klaxon_spark.dat */
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         effect->slot.alpha = 1.0f;
         effect->scale = 0.0f;
         effect->state = DRAWEFFECT_STATE_RUN;
@@ -3601,7 +3601,7 @@ void KartFx_CreamTick(DrawEffect *effect)
     case 0:
         if (effect->variant == 0) effect->slot.BindResourceEx(0x73, 0); /* cream_l.dat */
         else effect->slot.BindResourceEx(0x74, 0); /* eff_plate_cream_s.dat */
-        effect->slot.active = 1;
+        effect->slot.flags = 1;
         Vec3_Copy(&effect->pos, &positions[effect->variant]);
         if (effect->variant != 0)
             effect->slot.SetRotationZ(0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));

@@ -485,7 +485,7 @@ void DrawEffect_Cb_ItemSmoke_4Phase(DrawEffect *self) {
     switch (self->state) {
     case 0:
         self->slot.BindResourceEx(0x6D, 0); /* eff_smoke_normal_w.dat */
-        self->slot.active = 1;
+        self->slot.flags = 1;
         switch (self->variant) {
         case ITEM_KINOKO_NO_KONA_HIT:
             Vec3_Set(&self->slot.color, 0.7f, 0.3f, 1.0f);

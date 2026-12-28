@@ -421,7 +421,7 @@ void ParticleBurst_Update(DrawEffect *self) {
     allDead = 1;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.active = 1;
+        self->slot.flags = 1;
         self->work.particles = new BurstParticle[36];
         for (i = 0; i < 36; i++) {
             late = i >= 36 / 2 ? BURST_FAR : BURST_NEAR;
@@ -1314,7 +1314,7 @@ void PompInkDrip_Update(DrawEffect *self) {
 
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
-        self->slot.active = 1;
+        self->slot.flags = 1;
         self->work.children[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->work.children[1] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         self->work.children[1]->slot.BindResource(0x94); /* ef_pomp_ink_tare.dat */

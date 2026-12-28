@@ -7,7 +7,9 @@
  * 0x64, then its draw callback and a fixed position. */
 typedef struct VfxSlot VfxSlot;
 struct VfxSlot {
-    /* 0x000 */ unsigned char active;
+    /* 0x000 */ unsigned char flags;  /* VfxSlot_RegisterDraw: 1 sorted without depth bias, 2 hidden,
+                                       * 8 placed at fixedPos; a slot with its own draw callback
+                                       * may use it otherwise (TireSprite_Queue: the terrain variant) */
     /* 0x001 */ unsigned char kind;  /* BindResource*: 0x11, or 0x10 when unlit */
     /* 0x002 */ unsigned char pad_002[0x2];
     /* 0x004 */ struct cLNormal3DWrap_Slot *slot;  /* the model slot VfxSlot::BindResource acquires */

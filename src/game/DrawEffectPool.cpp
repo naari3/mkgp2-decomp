@@ -113,7 +113,7 @@ static inline void TickDrawEffectPool() {
 
     for (i = 0; i < 0x200; i++) {
         if (g_drawEffectSlots[i].active) {
-            if (g_drawEffectSlots[i].slot.active & 1) {
+            if (g_drawEffectSlots[i].slot.flags & 1) {
                 g_drawEffectSlots[i].inView = 1;
             } else {
                 g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter,

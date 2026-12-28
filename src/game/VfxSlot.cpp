@@ -30,7 +30,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self);
 void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
     cLNormal3DWrap_Slot *slot;
 
-    this->active = 0;
+    this->flags = 0;
     if (lit == 0) {
         this->kind = 0x10;
     } else {
@@ -49,7 +49,7 @@ void VfxSlot::BindResourceEx(unsigned int resource, int lit) {
 /* Bind a VFX slot to a model resource: acquire a cLNormal3DWrap slot,
  * reset its animation and register the slot's draw callback. */
 void VfxSlot::BindResource(int resource) {
-    this->active = 0;
+    this->flags = 0;
     this->kind = 0x11;
     this->resource = resource;
     this->slot = g_normal3DWrapMgr->AcquireSlot(resource & 0xFF, 1);
@@ -120,7 +120,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     Vec pos;
     int flags;
 
-    if (self->slot == 0 || !self->visible || ((flags = *(signed char *)&self->active) & 2)) {
+    if (self->slot == 0 || !self->visible || ((flags = *(signed char *)&self->flags) & 2)) {
         return;
     }
     if (self->alpha <= 0.0f) {
@@ -131,7 +131,7 @@ void VfxSlot_RegisterDraw(VfxSlot *self) {
     } else {
         Vec3_Copy(&pos, &self->fixedPos);
     }
-    if (!(self->active & 1)) {
+    if (!(self->flags & 1)) {
         teSingleton<clDrawManager>::GetInstance()->AddSorted_DepthRange((void (*)(void *))VfxSlot_Render,
                                                                         self, pos.x, pos.y, pos.z, 0.0f);
     } else {
