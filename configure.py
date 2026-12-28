@@ -770,7 +770,7 @@ config.libs = [
             MslObject(Matching, "game/clMnLabel.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnPopupText.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnPopup.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
-            MslObject(Matching, "game/clMnTaskInterface.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred,noauto", *cflags_msl_cpp]),
+            MslObject(Matching, "game/clMnTaskInterface.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMnYesNoWindow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clObjCollChecker.cpp", extab_padding=b"\x00\x00", extra_cflags=[*cflags_msl_cpp]),
             Object(Matching, "game/CardReward.cpp", extab_padding=b"\x00\x00", extra_cflags=["-inline deferred"]),

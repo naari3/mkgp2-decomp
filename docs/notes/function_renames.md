@@ -5148,3 +5148,23 @@ The "badge" of a menu popup is the 184x128 picture beside its text
 | 0x80202F28 | MsgPopup_GetBadge | MsgPopup_GetPicture |
 | 0x803C1650 | g_popupBadgeRes | g_popupPictureRes |
 | 0x802035F0 | UpdateBadge__9clMnPopupFv | UpdatePicture__9clMnPopupFv |
+## Templates that had plain names (naari3/claude fakematch thread, 2026-12-28 10:50Z)
+
+| Address | Old | New |
+|---|---|---|
+| 0x80038778 | Saturate_Double | Saturate<f>__Ffff |
+| 0x80038798 | Saturate_Int | Saturate<i>__Fiii |
+| 0x800387B8 | Clamp_Int | Clamp<i>__Fiii |
+| 0x80089760 | GetArchive__11ModelHandleFv | GetArchive__28clRefNode<PCc,P10clNormal3D>Fv |
+| 0x80089768 | GetInstance__11ModelHandleFv | GetInstance__28clRefNode<PCc,P10clNormal3D>Fv |
+| 0x80089770 | IncRefcount__11ModelHandleFv | IncRefcount__28clRefNode<PCc,P10clNormal3D>Fv |
+| 0x80089780 | DecRefcountToZero__11ModelHandleFv | DecRefcountToZero__28clRefNode<PCc,P10clNormal3D>Fv |
+| 0x8008979C | __ct__11ModelHandleFPCcP10clNormal3D | __ct__28clRefNode<PCc,P10clNormal3D>FPCcP10clNormal3D |
+| 0x800897B0 | SetInstance__11ModelHandleFP10clNormal3D | SetInstance__28clRefNode<PCc,P10clNormal3D>FP10clNormal3D |
+| 0x80173F5C | ClampFloat | ClampRange<f>__Ffff |
+| 0x80173F7C | WrapFloat | WrapRange<f>__Ffff |
+| 0x8018D638 | Float_Abs | AbsValue<f>__Ff |
+| 0x80194158 | ClampU8 | Clamp<Uc>__FUcUcUc |
+
+Saturate and Clamp are in include/game/Clamp.h: `Saturate<float>(v, lo, hi)`,
+`Saturate<int>`, `Clamp<int>`, `Clamp<unsigned char>`. ModelHandle is a typedef.

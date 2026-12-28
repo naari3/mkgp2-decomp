@@ -78,7 +78,7 @@ void clMnTaskManager::Sort() {
     --last;
     for (; a != last; ++a) {
         std::list<clMnTaskInterface *>::iterator b = a;
-        for (++b; b != tasks.end(); ++b) {
+        for (b++; b != tasks.end(); b++) {
             clMnTaskInterface *ta;
             clMnTaskInterface *tb;
             tb = *b;

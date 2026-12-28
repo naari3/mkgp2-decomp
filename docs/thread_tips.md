@@ -14783,12 +14783,43 @@ or `opt_unroll_instr_count 200`. So a run of the same call with rising indices
 in the target was written out in the source (or came from a macro); it is not
 an unrolled loop. This holds for the places marked "fakematch (unrolled)".
 
-## Functions left out of line in a file that inlines (2026-12-28)
+## A small function that is called where it should be expanded (2026-12-28)
 
-`-inline deferred,noauto` gives HomingMarker.cpp and DVDLoad.cpp the same
-object with their functions reversed; plain `-inline deferred` does not. Both
-also match in address order with the default. The four files that need `noauto`
-are clRsCard, clMnTaskInterface, cLNormal3DWrap and clPCGrass.
+With automatic inlining on, a small function stays a call for a reason, and
+the reason is usually visible in the source. Eight files that needed
+`-inline noauto`, a pragma, an assumed assertion or address order were solved
+with one of these; try them in this order:
+
+1. **It is a template.** A function template, or a member of a class template
+   that is defined outside the class, is generated at the end of the file
+   that uses it, so its callers never see a body. Signs: it stands behind the
+   file's other functions (behind the header's destructors, before
+   `__sinit_`), or its first user in link order owns the only copy and the
+   whole game calls it. `Saturate` and `Clamp` (game/Clamp.h, copies in
+   StrPcbDevice.cpp), WrapRange/ClampRange in HomingMarker.cpp, AbsValue in
+   clPCGrass.cpp, clRefNode<K, V> (ModelHandle) in cLNormal3DWrap.cpp.
+   - Function templates come out in the REVERSE order of their definitions,
+     members of a class template in the order the class DECLARES them.
+   - Under `-sym on` they go to the `.text` of the file that holds the
+     definition: behind the .cpp's own functions when defined there, behind
+     the headers' functions when defined in a header.
+   - A member defined inside the class is `inline` and is expanded.
+2. **It is over 30 statements.** Count what the original may have written
+   longer: a clamp or swap as a macro with if / else if / else (model.cpp's
+   `CLAMP_U8`, four of them), `a[i++] = b[j++] = c;` as two statements
+   (StrPcb::InputTick), a `default: break;` in a switch (OjamaFrame's
+   OrbitKart, RakugakiPen's Item_SpawnHitBurstParticles).
+3. **Its estimate is over 512.** The estimate includes every inline function
+   it calls, so `it++` on an std::list iterator weighs far more than `++it`
+   and gives the same code (clMnTaskManager::Sort).
+
+`python3 -I tools/helpers/reverse_check.py UNIT` shows whether a file turns.
+Not solved: clRsCard (noauto; RewriteOldCard and more), clFlowCourseBanner.h
+(`dont_inline`; CourseBanner::Update is 5 statements short of the limit),
+DVDLoad (DVDLoad_ReadFileTimed is 9 to 12 short once it calls
+DVDLoad_WaitIfSamePage and DVDLoad_RecordOpStart, which it does contain),
+ItemEffectBus::Commit (4), KartDriver::TickKlaxon (5), BBox::Hide and
+HideList, MObj_SetBuffer and its two callers, ResourceSlot::Load (2).
 
 ## No `__rlwimi` in game code any more (2026-12-28)
 
@@ -14807,11 +14838,9 @@ Inserting an alpha byte into a colour has plain forms that give the same
 Compiled with `noauto`, 207 of 465 game files give the same object and 258 do
 not. In 60 of the 258 (46 deferred, 14 plain) a function that the image keeps
 as an ordinary (strong) symbol is also expanded inside another function of the
-file, which only automatic inlining does. So the four files that need
-`noauto` are the exceptions, not a hint that the rest was built without it.
-What auto expands there and the target calls: `clMnTaskManager::Sort` in
-Update, `Float_Abs` in clPCGrass::Update, clRsCardT1's constructor and others
-in clRsCard, the map's tree members in cLNormal3DWrap. Why is unknown.
+file, which only automatic inlining does. Three of the four files that needed
+`noauto` then are solved ("A small function that is called where it should be
+expanded", above); clRsCard is left.
 
 ## A copy of a later function: the file is upside down (2026-12-28)
 
