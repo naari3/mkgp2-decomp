@@ -596,7 +596,7 @@ void KartItem_RenderCb_Teal_Pre(GXTevStageID stage) {
 }
 
 /* A last stage that adds `color` to the drawn colour. */
-static inline void AddColorStage(GXTevStageID stage, const GXColor &color) {
+static void AddColorStage(GXTevStageID stage, const GXColor &color) {
     GXSetTevOrder(stage, GX_TEXCOORD_NULL, GX_TEX_DISABLE, GX_COLOR_ZERO);
     GXSetTevColor(GX_TEVREG0, color);
     GXSetTevColorIn(stage, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_C0);

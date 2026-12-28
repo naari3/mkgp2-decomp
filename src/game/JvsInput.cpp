@@ -36,13 +36,13 @@ void JvsInput_ClearBuffers() {
 enum { CURRENT, PREVIOUS, PRESSED, RELEASED };
 enum { PLAYER_STRIDE = 4, ANALOG_BASE = 4, COUNTER_BASE = 12 };
 
-static inline int PressedButtons(volatile unsigned short *p) {
+static int PressedButtons(volatile unsigned short *p) {
     unsigned short current = p[CURRENT];
     unsigned short previous = p[PREVIOUS];
     return current & ~previous;
 }
 
-static inline int ReleasedButtons(volatile unsigned short *p) {
+static int ReleasedButtons(volatile unsigned short *p) {
     int previous = p[PREVIOUS];
     int current = p[CURRENT];
     return previous & ~current;
