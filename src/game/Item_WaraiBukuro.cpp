@@ -335,6 +335,17 @@ static inline float LerpF(float a, float b, float t) {
     return t;
 }
 
+/* The steps of the laughing bag on the kart it hit (0 is ITEM_STEP_SETUP),
+ * and the sub steps of the first. */
+enum WaraiStep {
+    WARAI_CLING = 1,
+    WARAI_KNOCKED_OFF = 2 /* struck by an item: falls away and fades */
+};
+enum WaraiClingSubStep {
+    WARAI_SLIDE_HOME = 1, /* round to (0, 12, 15) in kart space */
+    WARAI_SWAY = 2
+};
+
 /* On the kart it hit: slides round to (0, 12, 15) in kart space, then sways
  * there laughing (sounds 0xA5 / 0xA6, faster swings while the kart loses a
  * place or bonks) for 480 frames (660 for the long one), and fades out. An
@@ -377,7 +388,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
         w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_WaraiLine);
         w->timers[1] = 10;
         Item_NextStep(self);
-    case ITEM_STEP_RUN:
+    case WARAI_CLING:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             Item_StartSpriteAnim(self, 4);
@@ -398,7 +409,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 w->timers[0] = 480;
             }
             self->subStep++;
-        case ITEM_STEP_RUN:
+        case WARAI_SLIDE_HOME:
             t = w->t;
             w->offset.y = w->offset.y * (1.0f - t) + home.y * t;
             m0 = Vec3_HorizontalMagnitude(&w->offset);
@@ -418,7 +429,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
                 self->subStep++;
             }
             break;
-        case 2:
+        case WARAI_SWAY:
             switch (mode) {
             case 1:
                 if (self->sprite.anim != 3) {
@@ -487,7 +498,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w) {
             return;
         }
         break;
-    case 2:
+    case WARAI_KNOCKED_OFF:
         switch (self->subStep) {
         case ITEM_STEP_SETUP:
             w->timers[0] = 10;
