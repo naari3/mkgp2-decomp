@@ -233,7 +233,6 @@ clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 
 extern PopupInfo *g_popupInfoByLang[2];
-extern const PopupAnim g_titlePopupAnims[];
 #include "game/BootDispatcher.h"
 
 #include "game/PopupInline.h"
