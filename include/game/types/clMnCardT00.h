@@ -1,12 +1,11 @@
 #ifndef GAME_TYPES_CLMNCARDT00_H
 #define GAME_TYPES_CLMNCARDT00_H
 
-/* clMnCardT00: the card insert / read task (game/clMnCardT00.cpp);
- * game/clMnCardT0.cpp casts to it. */
 #include "game/FlowScene.h"
 
 #include "game/UISeHelpers.h"
-/* The card menu's read task (clMnCardT00.cpp). */
+/* clMnCardT00: the card menu's insert / read task (game/clMnCardT00.cpp);
+ * game/clMnCardT0.cpp casts to it. */
 struct clMnCardT00 : clMnCardT0Interface {
     enum State {
         STATE_DONE = -1,       /* closed, or given up on a link / device error */
