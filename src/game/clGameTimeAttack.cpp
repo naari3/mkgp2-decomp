@@ -144,9 +144,9 @@ static TaRecord taReverseRecords[8][2] = {
 
 static unsigned int taMemberFunction[3] = { 0, 16, 0 };
 
-static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
+static inline TaRecord *SelectTaRecord(int reversed, int cup)
 {
-    record = !reversed ? &taNormalRecords[cup - 1][g_longRoundFlag] : &taReverseRecords[cup - 1][g_longRoundFlag];
+    return !reversed ? &taNormalRecords[cup - 1][g_longRoundFlag] : &taReverseRecords[cup - 1][g_longRoundFlag];
 }
 
 #include "game/types/clCarObject.h"
@@ -620,8 +620,7 @@ int clGameTimeAttack::Update()
                     if (g_finalRacePosition == 0) g_playerData.MarkCourseVisited();
                 } else {
                     float time = g_totalRaceTime;
-                    TaRecord *record;
-                    SelectTaRecord(record, g_reverseRoundFlag, g_cupId);
+                    TaRecord *record = SelectTaRecord(g_reverseRoundFlag, g_cupId);
                     if (time < record->time) {
                         g_playerData.MarkCourseCompleted();
                         PlayStats_IncTaBestRecord();

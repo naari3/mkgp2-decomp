@@ -164,7 +164,7 @@ extern PaletteSet g_dbgJoutyuuPalette[4];
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
 /* Not from dolphin/gx/GXTexture.h: PaletteSet keeps its texture and TLUT
- * objects as byte arrays (LOAD_PALETTE_SET steps byte offsets), so these take
+ * objects as byte arrays (LoadPaletteSet steps byte offsets), so these take
  * void * and int, not GXTexObj * / GXTlutObj * and the enums. */
 extern "C" {
 extern void GXLoadTexObj(void *obj, int id);
