@@ -7,7 +7,7 @@
 struct MenuModeBase : clSceneInterface {
     virtual void _key();
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
-    int role, modeFlag, items[3], character, kart, mode, roundIndex, cc, timerOn;
+    int role, itemChoiceMode, items[3], character, kart, mode, roundIndex, cc, timerOn;
     int jumpMode;
     int selection;
     MenuModeBase();
@@ -35,7 +35,7 @@ struct MenuMode : GameModeBase {
     MenuMode();
     MenuModeBase *scene;
     int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
-    int role, modeFlag, character, kart, menuId, mode, roundIndex, timerOn, selection;
+    int role, itemChoiceMode, character, kart, menuId, mode, roundIndex, timerOn, selection;
     CreditHud *display;
 };
 
