@@ -96,7 +96,7 @@ static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, f
         Vec3_Set(&directProbe, 0.0f, 0.0f, 15.0f);
         Vec2_RotateY(&directProbe, &directProbe, targetYaw);
         Vec3_Add_DestFirst(&directProbe, origin, &directProbe);
-        if (ItemObject_RaycastWallStub(*origin, directProbe,
+        if (ItemObject_RaycastWall(*origin, directProbe,
             &directHit, &directNormal) == 0) {
             return BuildOrientationFromYaw(targetYaw - currentYaw);
         }
@@ -117,7 +117,7 @@ static inline float Item_HomingSteerAngle(ItemObject *item, const Vec *origin, f
             Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
                 0.017453289f * (45.0f * turnFactors.value[index]) + currentYaw));
             Vec3_Add_DestFirst(&avoidProbe, origin, &avoidProbe);
-            if (ItemObject_RaycastWallStub(*origin, avoidProbe,
+            if (ItemObject_RaycastWall(*origin, avoidProbe,
                 &avoidHit, &avoidNormal) != 0) {
                 float relativeYaw;
                 currentYaw -= Vec3_ToYaw(&avoidNormal);
@@ -718,7 +718,7 @@ Vec *outHitPosition)
         return 0;
     }
     Vec3_Add_DestFirst(&nextPosition, &item->position, &item->velocity);
-    if (ItemObject_RaycastWallStub(item->position, nextPosition, &hitPosition, &normal) != 0) {
+    if (ItemObject_RaycastWall(item->position, nextPosition, &hitPosition, &normal) != 0) {
         if (item->common.wallResponse != 0) {
             Vec3_OrthoProjectThenScaleByLen(&item->velocity, item->velocity,
                 normal);

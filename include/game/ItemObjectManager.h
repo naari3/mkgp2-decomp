@@ -24,7 +24,7 @@ struct Vec;
 
 extern "C" {
 
-unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, struct Vec *outPos, struct Vec *outNormal);
+unsigned char ItemObject_RaycastWall(Vec from, Vec to, struct Vec *outPos, struct Vec *outNormal);
 
 }
 

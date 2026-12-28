@@ -153,7 +153,7 @@ void HighBeamItem_UpdateBeam(ItemObject *self, float (*mtx)[4])
     dist = Vec3_HorizontalDistance(&ctr, &self->position);
     reach = dist;
     Vec3_Copy(&hit, &self->position);
-    blocked = ItemObject_RaycastWallStub(ctr, self->position, &hit, &nrm);
+    blocked = ItemObject_RaycastWall(ctr, self->position, &hit, &nrm);
     if (blocked) {
         Vec3_Subtract_DestFirst(&d, &self->position, &ctr);
         Vec3_Scale((1.0f / dist) * Vec3_HorizontalDistance(&ctr, &hit), &d, &d);

@@ -243,7 +243,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                     Vec3_Set(p, 0.0f, 0.0f, 100.0f);
                     Vec2_RotateY(p, p, ang);
                     Vec3_Add_DestFirst(p, p, &self->position);
-                    if (ItemObject_RaycastWallStub(self->position, *p, &hitPos, &hitNormal) != 0) {
+                    if (ItemObject_RaycastWall(self->position, *p, &hitPos, &hitNormal) != 0) {
                         p->x = hitPos.x;
                         p->z = hitPos.z;
                     }
@@ -253,7 +253,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 Vec3_Set(&ahead, 0.0f, 0.0f, 100.0f);
                 Vec2_RotateY(&ahead, &ahead, work->u14.angle);
                 Vec3_Add_DestFirst(&ahead, &ahead, &self->position);
-                if (ItemObject_RaycastWallStub(self->position, ahead, &hit2, &hit2) != 0) {
+                if (ItemObject_RaycastWall(self->position, ahead, &hit2, &hit2) != 0) {
                     for (i = 0; i < 2; i++) {
                         if (i != 0) {
                             ang = BuildOrientationFromYaw((-1.570796f) + work->u14.angle);
@@ -263,7 +263,7 @@ void WanwanItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                         Vec3_Set(&side, 0.0f, 0.0f, 100.0f);
                         Vec2_RotateY(&side, &side, ang);
                         Vec3_Add_DestFirst(&side, &side, &self->position);
-                        if (ItemObject_RaycastWallStub(self->position, side, &hit2, &hit2) != 0) {
+                        if (ItemObject_RaycastWall(self->position, side, &hit2, &hit2) != 0) {
                             if (i == 0) {
                                 Vec2_RotateY(&self->velocity, &self->velocity, (-0.17453289f));
                             } else {
