@@ -876,9 +876,7 @@ void clEnemyRunInterface::AlignToGround(Vec *position, Matrix44 *orientation, fl
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
         scaled.Scale(scale);
-        corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
-        corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
-        corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
+        original.Transform(scaled, &corners[corner]);
         Vec query = {0.0f, 0.0f, 0.0f};
         query = corners[corner];
         if (Terrain_GetGroundHeightWithPenetration(&query, &height, 0, 0, penetration)) {
@@ -969,7 +967,7 @@ void clEnemyRunInterface::WallCollisionCheck() {
         SetScaledWallVector(scaled, &offset, scale);
         Vec3c correction;
         Vec3c normal;
-        endpoint.Set(original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]), original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]), original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]));
+        original.Transform(scaled, &endpoint);
         if (Terrain_RaycastWall(&position, ep, &correction, &normal)) {
             correction.Sub(endpoint);
             correction.y = 0.0f;
