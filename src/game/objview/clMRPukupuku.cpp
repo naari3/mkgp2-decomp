@@ -1,5 +1,8 @@
-/* clMRPukupuku, 0x8018791C..0x80187D2C. Deferred emission reverses
- * these out-of-line definitions. The compiler owns the vtable and RTTI. */
+/* clMRPukupuku (0x8018791C..0x80187D2C): the three Cheep Cheeps
+ * ("pukupuku", MRA_puku.dat) that leap out of the water by the Mario cup's
+ * course, each along its own arc (g_pukupukuArcs) for 90 frames, wiggling,
+ * then under water for 60 frames before the next leap. Deferred emission
+ * reverses these out-of-line definitions. */
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRPukupuku.h"
 #include "game/types/Path.h"
@@ -27,9 +30,13 @@ clMRPukupuku::clMRPukupuku() {
     model = 0;
     slots = 0;
     model = new clNormal3D("MRA_puku.dat", 0);
-    if (model == 0) return;
+    if (model == 0) {
+        return;
+    }
     slots = (PukupukuPlacement *)AllocArray(0x60);
-    if (slots == 0) return;
+    if (slots == 0) {
+        return;
+    }
     for (i = 0; i < 3; i++) {
         slots[i].pos.x = 0.0f;
         slots[i].pos.y = 0.0f;
@@ -43,8 +50,12 @@ clMRPukupuku::clMRPukupuku() {
 }
 
 clMRPukupuku::~clMRPukupuku() {
-    if (model != 0) delete model;
-    if (slots != 0) MemoryManager_Free(slots);
+    if (model != 0) {
+        delete model;
+    }
+    if (slots != 0) {
+        MemoryManager_Free(slots);
+    }
     DebugPrintf(" DeleteMapEffect : clMRPukupuku\n");
 }
 
@@ -58,7 +69,9 @@ void clMRPukupuku::Update() {
     int i;
     PukupukuPlacement *s;
     float ox, oz;
-    if (slots == 0) return;
+    if (slots == 0) {
+        return;
+    }
     for (i = 0; i < 3; i++) {
         s = &slots[i];
         if (s->timer > 0 && --s->timer == 0) {
@@ -69,11 +82,14 @@ void clMRPukupuku::Update() {
             s->t += 0.011111111f;
             ox = s->pos.x;
             oz = s->pos.z;
-            Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos, s->t);
+            Curve_SinArcPoint(&g_pukupukuArcs[i].p0, &g_pukupukuArcs[i].p1, &g_pukupukuArcs[i].p2, &s->pos,
+                              s->t);
             s->yaw = atan2(s->pos.x - ox, s->pos.z - oz);
             s->bob = 3.1415927f * LookupSin(1.5707964f * s->t) - 1.5707964f;
             s->yaw = 0.5235988f * LookupSin(6.0f * (6.2831855f * s->t)) + s->yaw;
-            if (s->t > 1.0f) s->timer = 0x3c;
+            if (s->t > 1.0f) {
+                s->timer = 0x3c;
+            }
         }
     }
 }
