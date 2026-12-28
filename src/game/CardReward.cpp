@@ -1,5 +1,7 @@
-/* Card reward pickers and their tables (0x80209330..0x80209FA4), one file:
- * the five former units share the helpers below and the .data tables. */
+/* Card reward pickers and their tables (0x80209330..0x80209FA4): which item
+ * a race or a character's card earns (CardReward_Pick, _PickForCharacter,
+ * _RollRandomItem, CardSnapshot_ResolveCommonItems), and the last pick
+ * (CardReward_GetPicked, _GetItem). */
 #include "game/CardRewardPickersPrivate.h"
 #include "game/CardTrack.h"
 #include "game/GameIds.h"
@@ -201,8 +203,8 @@ int CardReward_Pick(int cup, int round) {
     return result;
 }
 
-// Shared reward tables: 0x804EC568..0x804EC754.
-// The category table is also read by the preceding picker TU.
+// The reward tables: 0x804EC568..0x804EC754. g_rewardItemLists (further
+// down) is read by CardSnapshot_ResolveCommonItems above.
 extern "C" {
 /* The picks of the last roll, -1 for none. */
 int g_cardRewardCommonItems = -1;
