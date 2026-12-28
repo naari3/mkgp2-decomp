@@ -4902,3 +4902,7 @@ and clFlowCard's `buy`/`coin`/`STATE_BUY`/`STATE_COIN` are
 `renew`/`newCard`/`STATE_RENEW`/`STATE_NEW_CARD`.
 
 - 2026-12-28: `include/game/PlayerCharacter.h` is now `include/game/RaceSelection.h` (getters for the chosen character, kart, class, cup, long and reverse round).
+
+| Address | Old | New |
+|---|---|---|
+| 0x8013732C | `__ct__7RIRivalFP11PathManageriPv` | `__ct__7RIRivalFP11PathManageriPC11RIRivalInfo` |

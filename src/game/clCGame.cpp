@@ -291,21 +291,16 @@ const float g_mgCourseDN[6] = {
 };
 
 /* .data 0x8048DAA8..0x8048E138 */
-const float *g_miniGameCardCourseData[8][3][2] = {
+const void *g_miniGameCardCourseData[8][3][2] = {
     {
-        { (const float *)&g_mgCardMR_cc0h0, (const float *)&g_mgCardMR_cc0h1 },
-        { (const float *)&g_mgCardMR_cc1h0, (const float *)&g_mgCardMR_cc1h1 },
-        { (const float *)&g_mgCardMR_cc2h0, (const float *)&g_mgCardMR_cc2h1 }
+        { &g_mgCardMR_cc0h0, &g_mgCardMR_cc0h1 },
+        { &g_mgCardMR_cc1h0, &g_mgCardMR_cc1h1 },
+        { &g_mgCardMR_cc2h0, &g_mgCardMR_cc2h1 }
     },
     {
-        { (const float *)&g_mgCardDK[0], (const float *)&g_mgCardDK[1] },
-        { (const float *)&g_mgCardDK[2], (const float *)&g_mgCardDK[3] },
-        { (const float *)&g_mgCardDK[4], (const float *)&g_mgCardDK[5] }
-    },
-    {
-        { 0, 0 },
-        { 0, 0 },
-        { 0, 0 }
+        { &g_mgCardDK[0], &g_mgCardDK[1] },
+        { &g_mgCardDK[2], &g_mgCardDK[3] },
+        { &g_mgCardDK[4], &g_mgCardDK[5] }
     },
     {
         { 0, 0 },
@@ -313,14 +308,19 @@ const float *g_miniGameCardCourseData[8][3][2] = {
         { 0, 0 }
     },
     {
-        { (const float *)&g_mgCardKP_cc0h0, (const float *)&g_mgCardKP_cc0h1 },
-        { (const float *)&g_mgCardKP_cc1h0, (const float *)&g_mgCardKP_cc1h1 },
-        { (const float *)&g_mgCardKP_cc2h0, (const float *)&g_mgCardKP_cc2h1 }
+        { 0, 0 },
+        { 0, 0 },
+        { 0, 0 }
     },
     {
-        { (const float *)&g_mgCardRB_cc0h0, (const float *)&g_mgCardRB_cc0h1 },
-        { (const float *)&g_mgCardRB_cc1h0, (const float *)&g_mgCardRB_cc1h1 },
-        { (const float *)&g_mgCardRB_cc2h0, (const float *)&g_mgCardRB_cc2h1 }
+        { &g_mgCardKP_cc0h0, &g_mgCardKP_cc0h1 },
+        { &g_mgCardKP_cc1h0, &g_mgCardKP_cc1h1 },
+        { &g_mgCardKP_cc2h0, &g_mgCardKP_cc2h1 }
+    },
+    {
+        { &g_mgCardRB_cc0h0, &g_mgCardRB_cc0h1 },
+        { &g_mgCardRB_cc1h0, &g_mgCardRB_cc1h1 },
+        { &g_mgCardRB_cc2h0, &g_mgCardRB_cc2h1 }
     },
     {
         { &g_mgCardYI[0], &g_mgCardYI[1] },
@@ -360,63 +360,58 @@ extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40
 extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-union CoinTable *g_nokoNokoCoinTables[8][3][2] = {
+const void *g_nokoNokoCoinTables[8][3][2] = {
     {
-        { (union CoinTable *)&g_mgCoinMR[0], (union CoinTable *)&g_mgCoinMR[1] },
-        { (union CoinTable *)&g_mgCoinMR[2], (union CoinTable *)&g_mgCoinMR[3] },
-        { (union CoinTable *)&g_mgCoinMR[4], (union CoinTable *)&g_mgCoinMR[5] },
+        { &g_mgCoinMR[0], &g_mgCoinMR[1] },
+        { &g_mgCoinMR[2], &g_mgCoinMR[3] },
+        { &g_mgCoinMR[4], &g_mgCoinMR[5] },
     },
     {
-        { (union CoinTable *)&g_mgCoinDK[0], (union CoinTable *)&g_mgCoinDK[1] },
-        { (union CoinTable *)&g_mgCoinDK[2], (union CoinTable *)&g_mgCoinDK[3] },
-        { (union CoinTable *)&g_mgCoinDK[4], (union CoinTable *)&g_mgCoinDK[5] },
+        { &g_mgCoinDK[0], &g_mgCoinDK[1] },
+        { &g_mgCoinDK[2], &g_mgCoinDK[3] },
+        { &g_mgCoinDK[4], &g_mgCoinDK[5] },
     },
     {
-        { (union CoinTable *)&g_mgCoinWC[0], (union CoinTable *)&g_mgCoinWC[1] },
-        { (union CoinTable *)&g_mgCoinWC[2], (union CoinTable *)&g_mgCoinWC[3] },
-        { (union CoinTable *)&g_mgCoinWC[4], (union CoinTable *)&g_mgCoinWC[5] },
+        { &g_mgCoinWC[0], &g_mgCoinWC[1] },
+        { &g_mgCoinWC[2], &g_mgCoinWC[3] },
+        { &g_mgCoinWC[4], &g_mgCoinWC[5] },
     },
     {
-        { (union CoinTable *)&g_mgCoinPC[0], (union CoinTable *)&g_mgCoinPC[1] },
-        { (union CoinTable *)&g_mgCoinPC[2], (union CoinTable *)&g_mgCoinPC[3] },
-        { (union CoinTable *)&g_mgCoinPC[4], (union CoinTable *)&g_mgCoinPC[5] },
+        { &g_mgCoinPC[0], &g_mgCoinPC[1] },
+        { &g_mgCoinPC[2], &g_mgCoinPC[3] },
+        { &g_mgCoinPC[4], &g_mgCoinPC[5] },
     },
     {
-        { (union CoinTable *)&g_mgCoinKP_cc0h0, (union CoinTable *)&g_mgCoinKP_cc0h1 },
-        { (union CoinTable *)&g_mgCoinKP_cc1h0, (union CoinTable *)&g_mgCoinKP_cc1h1 },
-        { (union CoinTable *)&g_mgCoinKP_cc2h0, (union CoinTable *)&g_mgCoinKP_cc2h1 },
+        { &g_mgCoinKP_cc0h0, &g_mgCoinKP_cc0h1 },
+        { &g_mgCoinKP_cc1h0, &g_mgCoinKP_cc1h1 },
+        { &g_mgCoinKP_cc2h0, &g_mgCoinKP_cc2h1 },
     },
     {
-        { (union CoinTable *)&g_mgCoinRB[0], (union CoinTable *)&g_mgCoinRB[1] },
-        { (union CoinTable *)&g_mgCoinRB[2], (union CoinTable *)&g_mgCoinRB[3] },
-        { (union CoinTable *)&g_mgCoinRB[4], (union CoinTable *)&g_mgCoinRB[5] },
+        { &g_mgCoinRB[0], &g_mgCoinRB[1] },
+        { &g_mgCoinRB[2], &g_mgCoinRB[3] },
+        { &g_mgCoinRB[4], &g_mgCoinRB[5] },
     },
     {
-        { (union CoinTable *)&g_mgCoinYI[0], (union CoinTable *)&g_mgCoinYI[1] },
-        { (union CoinTable *)&g_mgCoinYI[2], (union CoinTable *)&g_mgCoinYI[3] },
-        { (union CoinTable *)&g_mgCoinYI[4], (union CoinTable *)&g_mgCoinYI[5] },
+        { &g_mgCoinYI[0], &g_mgCoinYI[1] },
+        { &g_mgCoinYI[2], &g_mgCoinYI[3] },
+        { &g_mgCoinYI[4], &g_mgCoinYI[5] },
     },
     {
-        { (union CoinTable *)&g_mgCoinDN[0], (union CoinTable *)&g_mgCoinDN[1] },
-        { (union CoinTable *)&g_mgCoinDN[2], (union CoinTable *)&g_mgCoinDN[3] },
-        { (union CoinTable *)&g_mgCoinDN[4], (union CoinTable *)&g_mgCoinDN[5] },
+        { &g_mgCoinDN[0], &g_mgCoinDN[1] },
+        { &g_mgCoinDN[2], &g_mgCoinDN[3] },
+        { &g_mgCoinDN[4], &g_mgCoinDN[5] },
     },
 };
-const float *g_miniGameCourseData[8][3][2] = {
+const void *g_miniGameCourseData[8][3][2] = {
     {
-        { (const float *)&g_mgCourseMR_cc0h0, (const float *)&g_mgCourseMR_cc0h1 },
-        { (const float *)&g_mgCourseMR_cc1h0, (const float *)&g_mgCourseMR_cc1h1 },
-        { (const float *)&g_mgCourseMR_cc2h0, (const float *)&g_mgCourseMR_cc2h1 },
+        { &g_mgCourseMR_cc0h0, &g_mgCourseMR_cc0h1 },
+        { &g_mgCourseMR_cc1h0, &g_mgCourseMR_cc1h1 },
+        { &g_mgCourseMR_cc2h0, &g_mgCourseMR_cc2h1 },
     },
     {
-        { (const float *)&g_mgCourseDK[0], (const float *)&g_mgCourseDK[1] },
-        { (const float *)&g_mgCourseDK[2], (const float *)&g_mgCourseDK[3] },
-        { (const float *)&g_mgCourseDK[4], (const float *)&g_mgCourseDK[5] },
-    },
-    {
-        { 0, 0 },
-        { 0, 0 },
-        { 0, 0 },
+        { &g_mgCourseDK[0], &g_mgCourseDK[1] },
+        { &g_mgCourseDK[2], &g_mgCourseDK[3] },
+        { &g_mgCourseDK[4], &g_mgCourseDK[5] },
     },
     {
         { 0, 0 },
@@ -424,14 +419,19 @@ const float *g_miniGameCourseData[8][3][2] = {
         { 0, 0 },
     },
     {
-        { (const float *)&g_mgCourseKP_cc0h0, (const float *)&g_mgCourseKP_cc0h1 },
-        { (const float *)&g_mgCourseKP_cc1h0, (const float *)&g_mgCourseKP_cc1h1 },
-        { (const float *)&g_mgCourseKP_cc2h0, (const float *)&g_mgCourseKP_cc2h1 },
+        { 0, 0 },
+        { 0, 0 },
+        { 0, 0 },
     },
     {
-        { (const float *)&g_mgCourseRB_cc0h0, (const float *)&g_mgCourseRB_cc0h1 },
-        { (const float *)&g_mgCourseRB_cc1h0, (const float *)&g_mgCourseRB_cc1h1 },
-        { (const float *)&g_mgCourseRB_cc2h0, (const float *)&g_mgCourseRB_cc2h1 },
+        { &g_mgCourseKP_cc0h0, &g_mgCourseKP_cc0h1 },
+        { &g_mgCourseKP_cc1h0, &g_mgCourseKP_cc1h1 },
+        { &g_mgCourseKP_cc2h0, &g_mgCourseKP_cc2h1 },
+    },
+    {
+        { &g_mgCourseRB_cc0h0, &g_mgCourseRB_cc0h1 },
+        { &g_mgCourseRB_cc1h0, &g_mgCourseRB_cc1h1 },
+        { &g_mgCourseRB_cc2h0, &g_mgCourseRB_cc2h1 },
     },
     {
         { &g_mgCourseYI[0], &g_mgCourseYI[1] },
@@ -543,7 +543,7 @@ clCGame::~clCGame() {
 }
 
 extern "C" {
-const float *MiniGame_GetCourseData() {
+const void *MiniGame_GetCourseData() {
     int course = course_index();
     int half = round_half();
     int cc = g_ccClass;
@@ -566,7 +566,7 @@ union CoinTable *NokoNokoChallenge_GetCoinDivisor() {
     if (course < 0 || half < 0 || cc < 0) {
         return 0;
     }
-    return g_nokoNokoCoinTables[course][cc][half];
+    return (union CoinTable *)g_nokoNokoCoinTables[course][cc][half];
 }
 }
 

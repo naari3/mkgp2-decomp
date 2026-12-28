@@ -344,7 +344,7 @@ clCGameDN::clCGameDN() {
     PreloadEffectResources(1);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
-    course = MiniGame_GetCourseData();
+    course = (const float *)MiniGame_GetCourseData();
     if (course != 0) {
         target = *course;
     }

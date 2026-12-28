@@ -50,7 +50,8 @@ typedef struct RIRivalInfo {
 extern "C" {
 
 int IsUraCourseFromSubMode(void);
-const float *MiniGame_GetCourseData(void);
+/* a course data struct above, or a float (YI: the coins to collect, DN) */
+const void *MiniGame_GetCourseData(void);
 int MiniGame_GetTargetDistance(void);
 int MiniGame_GetTimerValue(void);
 union CoinTable *NokoNokoChallenge_GetCoinDivisor(void);

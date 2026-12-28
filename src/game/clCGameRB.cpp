@@ -82,7 +82,7 @@ class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
 struct RIRival {
-    RIRivalInfo *info;         /* 0x00 */
+    const RIRivalInfo *info;         /* 0x00 */
     clCarObject *car;          /* 0x04 */
     Vec pos;                /* 0x08 */
     PathManager *path;         /* 0x14 */
@@ -99,7 +99,7 @@ struct RIRival {
     int aimFrames;             /* 0x48 */
     float accelScale;          /* 0x4C */
     KartDriver *render;        /* 0x50: the player's kart */
-    RIRival(PathManager *path, int startSlot, void *course);
+    RIRival(PathManager *path, int startSlot, const RIRivalInfo *course);
     void Update();
     void Tactics();
 };
@@ -1312,19 +1312,11 @@ clCGameRB::~clCGameRB() {
         teSingleton<clDrawManager>::ms_instance = 0;
     }
 }
-extern "C" {
-
-/* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
-} /* extern "C" */
-
-static inline int RIGetCC() {
-    return (int)g_ccClass;
-}
 
 clCGameRB::clCGameRB() {
     Vec pos;
     float camA, camB;
-    void *course;
+    const RIRivalInfo *course;
     float *mtx;
 
     car = 0;
@@ -1343,7 +1335,7 @@ clCGameRB::clCGameRB() {
     finished = 0;
     won = 0;
     resultFrames = 0;
-    course = (void *)MiniGame_GetCourseData();
+    course = (const RIRivalInfo *)MiniGame_GetCourseData();
     RaceGame_InitManagers();
     SetReverseRoundFlag(0);
     environment = new CourseEnvironment;
@@ -1353,7 +1345,7 @@ clCGameRB::clCGameRB() {
     RaceGame_StartWithCamera(&shadow);
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(),
+    car = new clCarObject(GetDisplayBufferIndex(), GetChara(), pos.x, pos.z, GetCourseStartYaw(), GetCcClass(),
                           0, 1, -1, 0, 0);
     car->SetPosition(&pos);
     {
@@ -1400,18 +1392,17 @@ clCGameRB::clCGameRB() {
     SetResourceLoadingFlag(1);
 }
 
-RIRival::RIRival(PathManager *p, int startSlot, void *course) {
+RIRival::RIRival(PathManager *p, int startSlot, const RIRivalInfo *course) {
     int i;
-    const RIRivalInfo *courseInfo = (const RIRivalInfo *)course;
 
-    info = (RIRivalInfo *)course;
+    info = course;
     car = 0;
     path = p;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
     if ((int)g_ccClass == CCCLASS_150) {
-        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, 5, 0, 0);
+        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, 5, 0, 0);
     } else {
-        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, -1, 0, 0);
+        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), GetCcClass(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
     (car->GetDriver()->itemBus)->OrMask(0x0080000000000000ULL);
@@ -1473,7 +1464,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
         float zero, speed;
         int hold = 0;
         hold += info->holdFrames;
-        speed = courseInfo->driftBoost;
+        speed = course->driftBoost;
         *(volatile int *)&holdFrames = hold;
         zero = *(const volatile float *)&lbl_806D738C;
         itemCooldown = info->itemCooldown;
