@@ -266,7 +266,7 @@ int CalcEarnedCoins(void) {
         }
         g_taTimeBonus = kTaTimeBonus150cc[k];
         if (!RoundResult_GetInstance()->firstClear) {
-            if (((&g_playerData.completed[1][0][0])[CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)]) == 1) {
+            if ((&g_playerData.completed[1][0][0])[CourseClearIndex(g_cupId - 1, g_reverseRoundFlag, g_longRoundFlag)] == 1) {
                 g_taExtraBonus = RankSlot_GetByIndex(0)->localPlayer ? kPerfectBonus[cc] : 0;
             }
         }

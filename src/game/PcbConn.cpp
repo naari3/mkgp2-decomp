@@ -334,7 +334,7 @@ int TCPConn::PollSend()
         headerActive = 1;
     }
     headerActive = 0;
-    if ((TCPConn_SelectReady(socket, 1)) == 0) return 0;
+    if (TCPConn_SelectReady(socket, 1) == 0) return 0;
     AcSock_WriteTxBuf(buffer, (unsigned int)ioBuffer, sendWritePosition);
     acSend(socket, (unsigned int)ioBuffer, sendWritePosition, 0);
     sendWritePosition = 0;
@@ -476,7 +476,7 @@ int TCPConn::PollRecv()
            recvWritePosition - readPosition);
     recvWritePosition -= readPosition;
     readPosition = 0;
-    if ((TCPConn_SelectReady(socket, 0)) == 0) {
+    if (TCPConn_SelectReady(socket, 0) == 0) {
         if (++recvRetries >= 180) state = PCBCONN_CUTTING;
         return 0;
     }
