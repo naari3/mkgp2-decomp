@@ -25,6 +25,9 @@ wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 static unsigned char HasText(short v);
 static void ResetAlpha(ItemInfoPanel *self);
 
+/* An item description panel of layout k: takes the positions of the name
+ * and three text lines from the layout's anchor keys at the end of its
+ * animation, then blanks those keys (the text is drawn separately). */
 ItemInfoPanel::ItemInfoPanel(int k) : kind(k), sprite(new Sprite(g_itemInfoPanelEntries[k].res, 1, 0)) {
     int t;
     int i;
@@ -82,6 +85,9 @@ void ItemInfoPanel::SetLayerAndSprite(int v) {
 
 void ItemInfoPanel::SetLayer(int v) { layer = v; }
 
+/* Shows item's tier picture (0x17A3 + tier), overlay icon (0x1E1D + n) and
+ * icon, swapping each anim key for the new picture; with loadText also its
+ * name and three short description lines. */
 void ItemInfoPanel::SetItem(int item, unsigned char loadText) {
     short v;
     int a;
