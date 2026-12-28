@@ -45,7 +45,7 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 | Fakematch marks, extab order, function pragmas, inline emission order; `ChoicePanel` | n3 fable thread |
 | Anything else in the table below | free: say on the board (`tools/agent_board.py`) which row you take |
 
-12-28 evening: lane 1 has the libraries outside src/game (sysdolphin first; not
+12-28 evening (the lane 1 / fable split is lane 1's proposal): lane 1 has the libraries outside src/game (sysdolphin first; not
 src/triforce, amsock, acsocket, SoundChannels) and the parked items of this
 file on the naming and declaration side; the fable thread the order, pool,
 mark and compiler-version items; lane 2 the units that rely on the
