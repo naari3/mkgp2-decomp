@@ -1301,6 +1301,11 @@ static inline int PCBCheck_NewestSample(int distance, int start)
     return (distance - 1) % 64;
 }
 
+/* Takes this frame's input of every linked cabinet: the local one's own
+ * broadcast, the others' messages from their connections. The host copies
+ * each cabinet's newest input into the race frame (g_ringBufferBase[0]),
+ * skipping ahead when more than 3 frames are queued. With advanceRead the
+ * others step their read index of the race frames. */
 int PCBCheck_RecvLinkData(unsigned char advanceRead)
 {
     int i;
@@ -1429,13 +1434,17 @@ int PCBCheck_ProcessLinks(void)
     return 1;
 }
 
+/* Fills this cabinet's broadcast to the others (g_pcbBroadcastSlot): its
+ * role and step, the player's choices (character, course, class, kart,
+ * items) and card record (wins, title, name), this frame's wheel, pedals
+ * and buttons, and how many of its input frames are queued. */
 void PCBComm_BuildBroadcastSlot(void)
 {
     PcbBroadcast *slot = &g_pcbBroadcastSlot;
     clInputInterface *input = GetInputManager()->GetPlayer(0);
-    int card = 1;
+    int camera = 1;
     int confirmed = 1;
-    if (g_playerData.camera == 0) card = 0;
+    if (g_playerData.camera == 0) camera = 0;
     if (!CameraAvailable_Get() || CameraOff_Get() == 1) confirmed = 0;
     if (g_confirmFlag == 0) confirmed = 0;
     slot->hdr.bytes.head.active = 1;
@@ -1450,7 +1459,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->hdr.bytes.state.creditChanged = g_pcbCreditChanged;
     slot->hdr.bytes.state.flag0 = g_pcbSendStateFlag0;
     slot->hdr.bytes.status.cardUse = g_cardUse;
-    slot->hdr.bytes.status.camera = card;
+    slot->hdr.bytes.status.camera = camera;
     slot->hdr.bytes.status.confirmed = confirmed;
     slot->hdr.bytes.status.cardRw = g_backupData.options.cardRwAvailable;
     slot->hdr.bytes.status.flag2 = g_pcbSendStatusFlag2;
