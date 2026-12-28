@@ -21,8 +21,6 @@
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/Trail.h"
-#include "game/types/Shot.h"
-#include "game/types/ShotSet.h"
 
 #include "game/types/clItemBoxManager.h"
 

@@ -23,8 +23,6 @@
 #include "game/types/ResCtrl.h"
 #include "game/HudManager.h"
 #include "game/types/Trail.h"
-#include "game/types/Shot.h"
-#include "game/types/ShotSet.h"
 
 
 
