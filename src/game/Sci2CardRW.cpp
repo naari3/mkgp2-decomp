@@ -493,6 +493,8 @@ char *Sci2Card_BuildItemGetCardFaceLine(void)
     return g_itemGetCardFaceText;
 }
 
+/* Before a new card job: a fresh retry count, the result back to
+ * CARDRW_PENDING and no card data read yet. */
 void Sci2Card_ResetRetryAndStatus(void)
 {
     if (CardRw_IsOn()) {
@@ -502,6 +504,8 @@ void Sci2Card_ResetRetryAndStatus(void)
     }
 }
 
+/* The last card job's result: CARDRW_PENDING while it runs, else a
+ * CardRwResult (CardRwResult.h). */
 int Sci2Card_GetPrintErrorCode(void)
 {
     return g_cardPrintErrorCode;
@@ -558,6 +562,8 @@ int card_rw_get_substate(void)
     return g_cardCmdSubStep;
 }
 
+/* Sends the eject (command 0x80). With the reader off the job ends at once
+ * with CARDRW_OK, as in every job below. */
 unsigned char card_eject_init(void)
 {
     Command_Begin();
@@ -571,6 +577,10 @@ unsigned char card_eject_init(void)
     return 1;
 }
 
+/* Polls the eject: sends it again while a card is still inside (5 tries,
+ * then CARDRW_ERR_EJECT_JAM) and asks the status until the reader reports
+ * no card. Returns 1 once the job is over, the result in
+ * g_cardPrintErrorCode, as every poll below. */
 unsigned char card_eject_state_machine(void)
 {
     Sci2Card *card;
@@ -630,6 +640,9 @@ unsigned char card_eject_state_machine(void)
     return 0;
 }
 
+/* Starts the take-in of an inserted card (command 0x33 with options 0, 1),
+ * or only asks for the reply again while the reader still waits for a
+ * card (g_cardInsertWaiting). Does nothing while one is under way. */
 unsigned char card_send_insert_cmd_init(void)
 {
     if (g_cardInsertBusy == 1) {
@@ -644,6 +657,9 @@ unsigned char card_send_insert_cmd_init(void)
     return 1;
 }
 
+/* Polls the take-in: CARDRW_OK with a card in, CARDRW_NO_CARD while the
+ * reader waits for one (g_cardInsertWaiting), CARDRW_ERR_JAM after the
+ * retries of a bad reply run out. */
 unsigned char card_insert_state_machine(void)
 {
     Sci2Card *card;
@@ -715,6 +731,7 @@ unsigned char card_send_cancel_cmd_init(void)
     return 1;
 }
 
+/* Polls the cancel; with a card already in there is nothing to cancel. */
 unsigned char card_cancel_state_machine(void)
 {
     Sci2Card *card;
@@ -1041,6 +1058,8 @@ unsigned char Sci2Card_EjectAndFinalize_Step(void)
     return 0;
 }
 
+/* Packs g_playerData (card_pack) and sends it as the card's track data
+ * (command 0x53). */
 unsigned char Sci2Card_WriteTrackData_StartFlow(void)
 {
     Command_Begin();
@@ -1053,6 +1072,7 @@ unsigned char Sci2Card_WriteTrackData_StartFlow(void)
     return 1;
 }
 
+/* Polls the track write. */
 unsigned char Sci2Card_WriteTrackData_PollState(void)
 {
     Sci2Card *card;
@@ -1601,6 +1621,10 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
     return 0;
 }
 
+/* Dispenses the new card (command 0xB0). Once it is out it counts as in
+ * the reader, a new or a renewed card (CARDREAD_NEW_CARD / _REWRITTEN),
+ * the name print is queued, and a second dispense goes out
+ * (g_cardSaveRestock) whose failure only marks the dispenser empty. */
 unsigned char CardSave_Tick_PollDispenseResult(void)
 {
     Sci2Card *card;
