@@ -62,14 +62,8 @@ struct PcbBroadcast {
     /* 0x4E */ unsigned char queued; /* ring entries not yet used */
     /* 0x4F */ unsigned char tail[5];
 };
-/* Message 5: the sync target and role of each cabinet, and its countdown. */
-struct PcbSyncTable {
-    /* 0x00 */ unsigned char scenes[LINK_PCBS];
-    /* 0x04 */ unsigned char roles[LINK_PCBS];
-    /* 0x08 */ float timers[LINK_PCBS];
-    /* 0x18 */ unsigned char ready;
-    /* 0x19 */ unsigned char tail[3];
-};
+/* Message 5: the sync table (game/types/PcbSyncTable.h). */
+#include "game/types/PcbSyncTable.h"
 /* Message 3: one block of the display context. */
 struct PcbBlockMessage {
     int index;
@@ -761,9 +755,9 @@ PcbSyncSnapshot *SyncSlot_GetHostSend(void) {
     return &g_pcbHostSnapshots[1];
 }
 
-unsigned char *PcbSyncTable_Ptr(void)
+PcbSyncTable *PcbSyncTable_Ptr(void)
 {
-    return (unsigned char *)&g_pcbSyncTable;
+    return &g_pcbSyncTable;
 }
 
 /* Marks this cabinet's display context to be sent again in whole to the

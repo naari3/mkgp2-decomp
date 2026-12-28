@@ -9,6 +9,7 @@ struct CommRingEntry;
 struct CommKartSlot;
 struct CommCpuSlot;
 struct PcbLinkSlot;
+struct PcbSyncTable;
 
 extern "C" {
 
@@ -34,7 +35,7 @@ struct PcbLinkSlot *PcbSlot_GetByIndex(int pcbIdx);
 int PcbSlot_GetSceneByIndex(int pcbIdx);
 void PcbSlot_ResetScratchAreas(void);
 float PcbSyncTable_GetMyValue(void);
-unsigned char *PcbSyncTable_Ptr(void);
+struct PcbSyncTable *PcbSyncTable_Ptr(void);
 int PcbSync_AnyPeerConfirmed(void);
 int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 int SyncSlot_ApplyCourseChoice(void);

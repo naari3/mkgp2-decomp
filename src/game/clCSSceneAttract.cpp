@@ -114,6 +114,7 @@ extern "C" {
 #include "game/CreditMgr.h"
 #include "sysdolphin/baselib/state.h"
 #include "game/PCBCheck.h"
+#include "game/types/PcbSyncTable.h"
 #include "game/Sci2CardRW.h"
 #include "game/Backup.h"
 #include <dolphin/gx/GXEnum.h>
@@ -3047,7 +3048,7 @@ void clCSPartsSales2::Update() {
         }
     }
     {
-        int st = PcbSyncTable_Ptr()[0x18];
+        int st = PcbSyncTable_Ptr()->ready;
         if (this->mode == 1 && (int)g_currentSceneState == 3) {
             if (g_pcbSyncReady && st == 2) {
                 SetSyncTarget(4);
