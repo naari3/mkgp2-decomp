@@ -459,7 +459,7 @@ static inline void SetTicketText(ItemWnd *w, const char *name) {
 }
 
 static inline void FormatItemNames(char *buf, int first, int second) {
-    sprintf(buf, "%s\201\225%s", Chara_GetName(first, -1), Chara_GetName(second, -1));
+    sprintf(buf, "%s＆%s", Chara_GetName(first, -1), Chara_GetName(second, -1));
 }
 
 static inline void SetItemLabels(ItemWnd *w, unsigned int color) {

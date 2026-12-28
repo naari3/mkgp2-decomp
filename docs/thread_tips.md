@@ -14667,3 +14667,17 @@ Still open with this, best plain form so far:
   and one still lands in the wrong place, the order of the functions is wrong
   or that code was an inline function defined further up
   (ItemWnd::SetGotItemText, clCSSceneAttract's parts).
+- A unit's .rodata range can end too early or start too late in splits.txt:
+  every unit's .rodata starts 8-byte aligned, so a "padding word" at the end
+  of a table, or a neighbour that has to define and export constants only this
+  unit reads, is a wrong boundary. The item units (Taru, Egg, Tarai, Onchi
+  speaker, Enraku, RarryX, Kannsyaku-dama, Petit monster, Garaga, Killer2)
+  each got their offsets, zero vectors and joint names back this way. A unit
+  whose string literals belong in .rodata needs `-rostr` in configure.py.
+- Three .cpp files' text in one: RankLog's title checks and the singleton's
+  destructor merge into RankLog.cpp with identical .text (the checks before
+  DetermineTitle, DateTitle_GetHourSlot after them, the destructor's
+  specialization between), but the destructor's extab entry then comes later
+  than third. So the .inc files stay.
+- Octal escapes in strings are Shift-JIS text; write it as text
+  (sjiswrap converts it). RankLog's 149 names were the last ones.

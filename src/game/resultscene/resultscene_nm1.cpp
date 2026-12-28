@@ -10,7 +10,42 @@ struct TextManager;
 #include "game/resultscene/resultscene_nm1.h"
 #include "game/types/SpriteAnimSample.h"
 #include "game/SpriteAnimHandle_private.h"
-#include "src/game/resultscene/resultscene_gettitle_rodata.inc"
+extern "C" {
+extern const PopupAnim g_titlePopupAnims[4] = {
+    {137, 135, 134, 136, 106, 436, 105},
+    {141, 139, 138, 140, 108, 437, 107},
+    {145, 143, 142, 144, 110, 438, 109},
+    {149, 147, 146, 148, 112, 439, 111},
+};
+extern const PopupInfo g_popupInfoJP[12] = {
+    {0, 0x1CFB, " ", " ", 0, 0x1D05, " ", " "},
+    {2, 0x1CFD, "カードを", "入れてください", 1, 0x1D05, "持っていない", " "},
+    {2, 0x1CFE, "コインを%d枚", "入れてください", 1, 0x1D05, "作らない", " "},
+    {2, 0x1CFE, "%d00円", "入れてください", 1, 0x1D05, "作らない", " "},
+    {1, 0x1CFB, "作る", " ", 1, 0x1D05, "作らない", " "},
+    {1, 0x1D03, "更新する", " ", 1, 0x1D05, "更新しない", " "},
+    {1, 0x1D03, "書きかえる", " ", 1, 0x1D05, "書きかえない", " "},
+    {2, 0x1D02, "コンティニュー", "する", 2, 0x1D05, "コンティニュー", "しない"},
+    {1, 0x1D02, "対戦する", " ", 1, 0x1D05, "対戦しない", " "},
+    {0, 0x1D01, " ", " ", 0, 0x1D07, " ", " "},
+    {1, 0x1D03, "書きかえる", " ", 1, 0x1D05, "書きかえない", " "},
+    {1, 0x1CFF, "記録する", " ", 1, 0x1D05, "記録しない", " "},
+};
+extern const PopupInfo g_popupInfoEN[12] = {
+    {0, 0x1CFB, " ", " ", 0, 0x1D05, " ", " "},
+    {2, 0x1CFD, "Please", "insert card", 0, 0x1D05, " ", " "},
+    {2, 0x1CFE, "Please insert", "%d coin(s)", 0, 0x1D05, " ", " "},
+    {2, 0x1CFE, "Please insert", "%d coin(s)", 0, 0x1D05, " ", " "},
+    {0, 0x1CFB, " ", " ", 0, 0x1D05, " ", " "},
+    {0, 0x1D03, " ", " ", 0, 0x1D05, " ", " "},
+    {0, 0x1D03, " ", " ", 0, 0x1D05, " ", " "},
+    {0, 0x1D02, " ", " ", 0, 0x1D05, " ", " "},
+    {0, 0x1D02, " ", " ", 0, 0x1D05, " ", " "},
+    {0, 0x1D01, " ", " ", 0, 0x1D07, " ", " "},
+    {0, 0x1D03, " ", " ", 0, 0x1D05, " ", " "},
+    {0, 0x1CFF, " ", " ", 0, 0x1D05, " ", " "},
+};
+}
 /* .sdata: the popup texts by language (Japanese first). */
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
 

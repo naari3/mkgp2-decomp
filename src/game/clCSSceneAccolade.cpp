@@ -220,8 +220,8 @@ static inline clCSSceneGetTitle *GetTitleScene() {
 extern "C" const char *g_accoladeWinnerText[4] = {
     "Winner ",
     " got a prize !",
-    "\227D\217\237\202\265\202\275",
-    "\202\311\202\315\217\334\225i\202\252\221\241\202\347\202\352\202\334\202\265\202\275\201I",
+    "優勝した",
+    "には賞品が贈られました！",
 };
 #define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 

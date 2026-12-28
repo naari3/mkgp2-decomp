@@ -10,7 +10,7 @@ KartItem_PerFrameStep_rodata_802ED9F4	.rodata	0xc	1	0	src/game/car.cpp
 CardSaveData_Parser_rodata_80315378	.rodata	0x3fc	1	0	include/game/CardChecksumPoolPrivate.h
 sItemPoolNormalAlias	.rodata	0xb0	1	0	include/game/CardChecksumPoolPrivate.h
 sItemPoolNamcoAlias	.rodata	0x18	1	0	include/game/CardChecksumPoolPrivate.h
-RankLog_rodata_8032697C	.rodata	0x30	0	0	src/game/RankLog_titles.inc
+g_unusedRaceTimes	.rodata	0x30	0	0	src/game/RankLog.cpp
 DbgMenu_rodata_8032D270	.rodata	0x20	0	0	src/game/autodata/rodata_8032D098.c
 GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8	.rodata	0x3fc	1	0	src/game/Item.c src/game/autodata/rodata_8032D9C8.c
 ItemObject_Tick_DispatchcTo15_rodata_8032E5EC	.rodata	0x2c	3	0	src/game/ItemObject_Tick.c src/game/autodata/rodata_8032D9C8.c

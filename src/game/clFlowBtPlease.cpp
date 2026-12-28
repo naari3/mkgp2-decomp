@@ -420,7 +420,7 @@ clFlowBtPlease::clFlowBtPlease() {
             clRankLog *titleSource = teSingleton<clRankLog>::GetInstance();
             const char *title = titleSource->GetTitleName(slot->info.title[0], slot->info.title[1], slot->info.display.character, slot->info.title[2]);
             if (!IsCardValid()) {
-                title = "\201@";
+                title = "　";
             }
             nsFlowBtPlease::clPlayerPlate *plate = new nsFlowBtPlease::clPlayerPlate(
                 15, (float)((count & 1) == 0 ? -146 : 768), (float)((count & 1) == 0 ? 174 : 466),

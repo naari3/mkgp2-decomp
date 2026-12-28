@@ -19,12 +19,10 @@ extern "C" {
 #include "game/Sci2CardRW.h"
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 
-/* 8-aligned in the original: probably the first object of a TU. */
-const char lbl_8030E598[] __attribute__((aligned(8))) = "50cc URA";
 static const char * s_cardCreateCc0Names[3] = {
     "Non",
     "50cc",
-    lbl_8030E598,
+    "50cc URA",
 };
 static const char * s_cardCreateCc1Names[3] = {
     "Non",

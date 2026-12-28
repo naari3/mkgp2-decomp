@@ -114,7 +114,7 @@ extern const char lbl_80368C50[];
 extern const char lbl_80368C60[];
 extern const char lbl_80368C74[];
 extern const int EndingIntroSpriteIds[6];
-extern const PopupAnim g_titlePopupAnims[4] __attribute__((aligned(8)));
+extern const PopupAnim g_titlePopupAnims[4];
 
 }
 
