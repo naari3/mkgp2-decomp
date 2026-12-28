@@ -934,7 +934,6 @@ config.libs = [
             Object(Matching, "game/EnemyParamAux.cpp", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clLiveTest.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clFlashViewer.cpp", extra_cflags=["-inline deferred"], extab_padding=b""),
-            Object(Matching, "game/PlayerData_FromLegacyCard.cpp"),
             MslObject(Matching, "game/clPlaneHitManager.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             Object(Matching, "game/card2.cpp", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/ItemInfoPanel.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
@@ -961,8 +960,6 @@ config.libs = [
             Object(Matching, "game/clTPLLoad.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/ModelBank.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             Object(Matching, "game/clEnemyItemDegu.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
-            Object(Matching, "game/PlayerData_IsUraUnlocked.cpp"),
-            Object(Matching, "game/PlayerDataCard.cpp", extab_padding=b"", extra_cflags=["-inline deferred"]),
             MslObject(Matching, "game/clEnemyThinkBox.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
             MslObject(Matching, "game/clNameDisp.cpp", extab_padding=b"", extra_cflags=["-inline deferred", *cflags_msl_cpp]),
@@ -1598,7 +1595,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
     for tu in ("triforce/jvsio", "game/JigenBakudanItem", "game/PieItem",
-               "game/Rumble", "game/PlayerData_FromLegacyCard"):
+               "game/Rumble"):
         target = f"build build\\GNLJ82\\src\\{tu.replace('/', chr(92))}.o: mwcc_sjis "
         if sys.platform != "win32":
             target = f"build build/GNLJ82/src/{tu}.o: mwcc_sjis "
