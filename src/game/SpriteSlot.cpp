@@ -80,7 +80,7 @@ void SpriteSlot::AdvanceFrame() {
         this->frame += this->speed;
         len = e->end - e->start;
         if (this->frame < 0.0f) {
-            if (e->loop == 0) {
+            if (e->once == 0) {
                 this->frame += len;
             } else {
                 this->frame = 0.0f;
@@ -88,7 +88,7 @@ void SpriteSlot::AdvanceFrame() {
         }
         if (len <= this->frame) {
             this->frame = len;
-            if (e->loop == 0) {
+            if (e->once == 0) {
                 this->state = SPRITE_ANIM_WRAP;
             } else {
                 this->state = SPRITE_ANIM_DONE;

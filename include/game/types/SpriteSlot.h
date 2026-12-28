@@ -10,8 +10,8 @@ struct clNormal3D;
 typedef struct SpriteSlot SpriteSlot;
 
 /* SpriteSlot::state, set by SpriteSlot::TickAnim when the frame reaches the
- * end of the animation row: a row whose `loop` is 0 goes to WRAP and starts
- * over on the next tick, any other row stops at its end (DONE). */
+ * end of the animation row: a row whose `once` is 0 goes to WRAP and starts
+ * over on the next tick, a `once` row stops at its end (DONE). */
 enum SpriteAnimState {
     SPRITE_ANIM_PLAYING = 0,
     SPRITE_ANIM_DONE = 1,
