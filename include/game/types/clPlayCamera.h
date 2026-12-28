@@ -56,7 +56,7 @@ struct clPlayCamera {
     struct KartMovement *src;
     unsigned char firstPersonView;
     unsigned char snapNext;
-    float mtx[16];
+    Matrix44 mtx;
     PlayCamMtxBuf view;
     float fade;
     float fadeStep;

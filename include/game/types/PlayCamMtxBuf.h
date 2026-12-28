@@ -5,11 +5,12 @@
  * original: with -sym on the destructor (~PlayCamMtxBuf, 0x80064CD4) goes to
  * this header's .text, after playcamera.cpp's own functions and after
  * Mtx34Orthonormalize.h's. */
+#include "game/types/Matrix44.h"
 #include "game/types/operator_new.h"
 
 struct PlayCamMtxBuf {
-    float *m;
-    PlayCamMtxBuf(float *p) : m(p) {}
+    Matrix44 *m;
+    PlayCamMtxBuf(Matrix44 *p) : m(p) {}
     ~PlayCamMtxBuf() { delete m; }
 };
 
