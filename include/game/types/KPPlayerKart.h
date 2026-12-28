@@ -1,5 +1,5 @@
-#ifndef GAME_TYPES_KARTPREVIEW_H
-#define GAME_TYPES_KARTPREVIEW_H
+#ifndef GAME_TYPES_KPPLAYERKART_H
+#define GAME_TYPES_KPPLAYERKART_H
 
 #include "game/types/Vec.h"
 
@@ -7,12 +7,13 @@ struct clNormal3D;
 struct KartTireFX;
 struct HSD_JObj;
 
-/* The kart preview of the challenge and attract scenes (KartPreview.cpp:
+/* The player's kart and driver in the Koopa challenge (clCGameKP), which
+ * hold and throw the shells (KPPlayerKart.cpp:
  * the constructor, Update, Draw, the animation requests, Clear and the
  * destructor). The models come from GetKartModelNameEntry and
  * GetCharacterDataEntry. */
-typedef struct KartPreview KartPreview;
-struct KartPreview {
+typedef struct KPPlayerKart KPPlayerKart;
+struct KPPlayerKart {
     /* 0x000 */ struct clNormal3D *kart;
     /* 0x004 */ struct KartTireFX *tireFx;
     /* 0x008 */ struct clNormal3D *body;    /* the driver: chara->body, drawn after the kart */
@@ -53,8 +54,8 @@ struct KartPreview {
     /* 0x15C */ struct HSD_JObj *handPa;
     /* 0x160 */ struct HSD_JObj *handFin;
     /* 0x164 */ struct HSD_JObj *rHandNull;
-    KartPreview(int id, float (*follow)[4]); /* follow: the matrix the models follow */
-    ~KartPreview();
+    KPPlayerKart(int id, float (*follow)[4]); /* follow: the matrix the models follow */
+    ~KPPlayerKart();
     void Draw();
     int Update(float target);
     int AnimDropShell();
@@ -69,6 +70,6 @@ struct KartPreview {
     void DriveLean(int set);
 };
 
-typedef char KartPreview_size_check[sizeof(KartPreview) == 0x168 ? 1 : -1];
+typedef char KPPlayerKart_size_check[sizeof(KPPlayerKart) == 0x168 ? 1 : -1];
 
-#endif /* GAME_TYPES_KARTPREVIEW_H */
+#endif /* GAME_TYPES_KPPLAYERKART_H */

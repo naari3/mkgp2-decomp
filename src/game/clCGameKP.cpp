@@ -66,7 +66,7 @@ struct InputManager;
 #include "game/RaceContext.h"
 #include "game/MiniGame.h"
 #include "game/KartItem.h"
-#include "game/types/KartPreview.h"
+#include "game/types/KPPlayerKart.h"
 #include "game/CoinMilage.h"
 #include "sysdolphin/baselib/debug.h"
 #include "game/types/clMenuInput.h"
@@ -216,7 +216,7 @@ struct BossKoopa {
 struct EffectHandle;
 struct CoinShell {
     /* state: what the shell is doing. It drops in from above, lands by the
-     * kart, is picked up (fading in while Koopa's rival aims it), rolls when
+     * kart, is picked up (fading in while the player's kart holds it), rolls when
      * thrown, and fades out after a hit or off the ground; a fireball hit
      * while held drops it. */
     enum State {
@@ -717,7 +717,7 @@ void clCGameKP::InitFields() { /* 0x80130A88 size:0xD4 */
     this->visual = 0;
     this->audio = 0;
     PSMTXIdentity(this->kartMtx);
-    this->rival = 0;
+    this->playerKart = 0;
     this->shellSet = 0;
     this->jumpT = -1.0f;
     this->hitT = -1.0f;
@@ -858,7 +858,7 @@ clCGameKP::clCGameKP() {
     visual->SetTerrainTypes(TERRAINF_ROAD, TERRAINF_ROAD);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     audio->StopEngineSE(1);
-    rival = new KartPreview(g_characterId, kartMtx);
+    playerKart = new KPPlayerKart(g_characterId, kartMtx);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
@@ -875,7 +875,7 @@ clCGameKP::clCGameKP() {
     if (course == 0) {
         course = (KPCourseData *)&s_defaultCourse;
     }
-    shellSet = new CoinShell(rival->rHandNull, course->speed);
+    shellSet = new CoinShell(playerKart->rHandNull, course->speed);
     koopa = new BossKoopa(course->koopaWaitMin, course->koopaWaitMax);
     debris = new CastleDebris;
     demoVfx = new DemoVfx;
@@ -917,7 +917,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete driver;
     delete visual;
     delete audio;
-    delete rival;
+    delete playerKart;
     delete cmd;
     g_raceCamera = 0;
     if (coinVObj != 0) {
@@ -1309,7 +1309,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 break;
             case CoinShell::SHELL_LANDED:
-                if (rival->AnimHoldShell()) {
+                if (playerKart->AnimHoldShell()) {
                     shellSet->Arm(s_laneTargets + laneTarget * 3);
                     shellWait = course->shellWait;
                     SetRumbleOutput(0, 1);
@@ -1319,7 +1319,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             case CoinShell::SHELL_HELD:
                 if (!busy) {
                     if (shell.active->IsReady() && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF)) &&
-                        rival->AnimThrowShell()) {
+                        playerKart->AnimThrowShell()) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
                         SetRumbleMode(0, RUMBLE_FLICKER, 0x1E);
@@ -1347,7 +1347,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         koopa->reqState = BossKoopa::KOOPA_DAMAGE_R;
                     }
                     audio->PlayVoice(0xB);
-                    rival->AnimShellHit();
+                    playerKart->AnimShellHit();
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
                         shell.particleKind = CoinHitIsNear(hit);
@@ -1363,7 +1363,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 jumpT = 0.0f;
                 visual->SuppressTireEffect();
                 audio->PlaySE(0x56);
-                rival->AnimJump();
+                playerKart->AnimJump();
                 busy = 1;
             }
             if (!busy) {
@@ -1386,7 +1386,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         shellSet->UpdateAim(s_laneTargets + laneTarget * 3);
                         visual->SuppressTireEffect();
                         audio->PlaySE(0x56);
-                        rival->AnimJump();
+                        playerKart->AnimJump();
                     }
                 }
             }
@@ -1440,7 +1440,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     ss->t = 0.0f;
                     ss->effect->Reset();
                 }
-                rival->AnimDropShell();
+                playerKart->AnimDropShell();
             }
             ss = shellSet;
             if (ss->IsFlying()) {
@@ -1449,7 +1449,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             driver->itemBus->ApplyItemEventSet(0x5F, 1);
             visual->SetSecondaryItemVisual(0x5F, 1);
             audio->PlayVoice(0xC);
-            rival->AnimFireballHit();
+            playerKart->AnimFireballHit();
             this->hitT = 0.0f;
         }
         if (this->hitT >= 0.0f) {
@@ -1465,7 +1465,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         visual->Tick(GetDisplayBufferIndex());
         audio->Update();
-        rival->Update(-steer);
+        playerKart->Update(-steer);
         driver->itemBus->TickStruckFrames();
 
         at.x = eye.x = 0.0f;
@@ -1490,7 +1490,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
         driver->ItemStateMachine_Timed(0, 0.0f, 0.0f);
         visual->Tick(GetDisplayBufferIndex());
-        rival->Update(0.0f);
+        playerKart->Update(0.0f);
         ChallengeGoalCamera_Update(goalCam, scene, kartMtx);
     }
 
@@ -1561,7 +1561,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                rival->StartPose();
+                playerKart->StartPose();
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
                 scene->SetMode(CAMERA_ORBIT);
                 RaceSound_OnFinish(0);
@@ -1626,7 +1626,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         if (scene->Ready() == 1) {
             teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
             Scene_DrawTransparentAndFog(&scene);
-            rival->Draw();
+            playerKart->Draw();
             lakitu->RenderJObjIfWithinRange();
             env->RenderObjects_Timed();
             env->RenderSubsystemPass2_Timed();
@@ -1648,7 +1648,7 @@ void clCGameKP::DrawRace() { /* 0x8012BF5C size:0x370 */
         teSingleton<clDrawManager>::GetInstance()->ResetBuckets();
         Scene_DrawTransparentAndFog(&this->scene);
         this->visual->DispatchEffectRenderByState();
-        this->rival->Draw();
+        this->playerKart->Draw();
         this->visual->EndRenderOverride();
         this->lakitu->RenderJObjIfWithinRange();
         this->env->RenderObjects_Timed();

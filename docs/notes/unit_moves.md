@@ -85,6 +85,7 @@ src/game/mapeffect/WeatherSystem.cpp	src/game/RaceSound.cpp
 src/game/CardTaskManager_RenderOverlay.cpp	src/game/BootCheckManager.cpp
 src/game/CardCreate_Page.cpp	src/game/clTestMode.cpp
 src/game/RenderTargetSingleton.cpp	src/game/PreviewLight.cpp
+src/game/KartPreview.cpp	src/game/KPPlayerKart.cpp
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
