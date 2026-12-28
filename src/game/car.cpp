@@ -4,7 +4,8 @@
  * other way round (docs/thread_tips.md, "car.cpp: the source runs backwards"). */
 #include "game/Clamp.h"
 #include "game/car.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/clCamera.h"
 #include <list>

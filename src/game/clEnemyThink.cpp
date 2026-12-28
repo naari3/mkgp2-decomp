@@ -72,8 +72,8 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
 extern "C" {
 
 }
-struct KCMatrix {
-    float m[4][4];
+#include "game/types/Matrix44.h"
+struct KCMatrix : Matrix44 {
     KCMatrix() {
         m[3][3]=m[2][2]=m[1][1]=m[0][0]=0.0f;
         m[1][3]=m[1][2]=m[1][0]=m[0][3]=m[0][2]=m[0][1]=0.0f;
@@ -105,36 +105,6 @@ struct KCMatrix {
             n+=4;
         }
         for(int i=0;i<16;++i) (&m[0][0])[i]=out[i];
-        return *this;
-    }
-    /* The product by plain indexing. The cursor form above is for the first
-     * and the last product of clEnemyThink::Update, which take the first
-     * row from the caller's pointer. */
-    static float RowTimesColumn(const float *row, const float *column)
-    {
-        float value = row[0] * column[0];
-        value += row[1] * column[4];
-        value += row[2] * column[8];
-        value += row[3] * column[12];
-        return value;
-    }
-    KCMatrix &operator*=(const KCMatrix &b) {
-        float out[16];
-        const float *row;
-        const float *column;
-        float *output=out;
-        const float *right=&b.m[0][0];
-        int n=0;
-        for (int i=0; i<4; ++i) {
-            row=&(&m[0][0])[n];
-            column=right;
-            for (int j=0; j<4; j++, column++) {
-                float value=RowTimesColumn(row, column);
-                output[n+j]=value;
-            }
-            n+=4;
-        }
-        for (int i=0; i<16; ++i) (&m[0][0])[i]=out[i];
         return *this;
     }
 };

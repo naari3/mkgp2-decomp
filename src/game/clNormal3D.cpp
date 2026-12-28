@@ -561,11 +561,6 @@ static inline void Attach(clNormal3D *self, AnimRow *row) {
 extern "C" {
 #include "game/types/operator_new.h"
 }
-static inline unsigned char Dirty(HSD_JObj *j) {
-    unsigned char result=0;
-    if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) result=1;
-    return result;
-}
 }
 
 /* The loops over the joint table. An animation sets a joint's rotation as

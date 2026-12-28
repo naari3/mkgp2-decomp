@@ -24,7 +24,8 @@
 #include "game/ItemBoxDebrisUpdate.h"
 #include "game/types/DebrisResponder.h"
 #include "game/types/Vec3c.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 
 #include "game/Debug.h"
 #include "sysdolphin/baselib/jobj.h"

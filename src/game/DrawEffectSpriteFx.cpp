@@ -4,7 +4,8 @@
  * ears). */
 #include <dolphin/gx/GXEnum.h>
 #include "game/ItemFinish.h"
-#include "game/Matrix44Inline.h"
+#include "game/types/Matrix44.h"
+#include "game/types/math_fns.h"
 #include "game/ItemMotionInline.h"
 #include "game/ItemSpriteInline.h"
 #include "game/AnimState.h"

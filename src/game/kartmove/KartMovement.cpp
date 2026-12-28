@@ -191,32 +191,6 @@ static inline void AccumulateProduct(float &value, float right, float left) {
 
 static inline void Copy(Vec &v, const Vec &b) { v.x = b.x; v.y = b.y; v.z = b.z; }
 
-static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {
-    float tmp[16];
-    float *out;
-    int k, i;
-    if (dst == a || dst == b) {
-        out = tmp;
-    } else {
-        out = dst->m[0];
-    }
-    for (k = 0, i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            float sum = a->m[i][0] * b->m[0][j];
-            AccumulateProduct(sum, b->m[1][j], a->m[i][1]);
-            AccumulateProduct(sum, b->m[2][j], a->m[i][2]);
-            AccumulateProduct(sum, b->m[3][j], a->m[i][3]);
-            out[k + j] = sum;
-        }
-        k += 4;
-    }
-    if (dst == a || dst == b) {
-        for (int i = 0; i < 16; ++i) {
-            dst->m[0][i] = tmp[i];
-        }
-    }
-}
-
 static inline int IsSpecialMovementMode() { return g_gameMode == GAMEMODE_VS ? 1 : 0; }
 
 KartMovement::KartMovement(int slot, const KartParamSet *params, KartAudioChannel *audio, float x, float z, float angle)

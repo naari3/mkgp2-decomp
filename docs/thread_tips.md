@@ -15047,6 +15047,7 @@ Use these first; a new file-local Mtx/Vec struct is probably one of them.
   takes `cos` where SetRotationX takes `cosf`; Transform reads x, y, z first.
   Gone: EnemyRunMatrix, WallCollisionMatrix, PhysicsGroundMatrix, Mtx44f,
   DriveMtx, CollisionMatrix, most of Matrix44Inline.h.
-- Still separate: KCMatrix (clEnemyThink), KartMovement's MatrixMultiply and
-  MultiplyOrientation (the row pointer starts at the kart, not at the member),
-  Mtx44Concat in CarBodyDamage and Sprite, playcamera's Mtx44S.
+- Still separate: two products in clEnemyThink::Update (KCMatrix::multiply;
+  the class is otherwise a Matrix44), KartMovement's MultiplyOrientation (the
+  row pointer starts at the kart, not at the member), Mtx44Concat in
+  CarBodyDamage, playcamera's Mtx44S.
