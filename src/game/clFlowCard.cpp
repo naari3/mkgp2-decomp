@@ -213,9 +213,9 @@ inline bool CardRenew::RWError() {
  * (main flow +0x10; coins on CREDIT_SLOT_CARD_BUY). */
 struct NewCardBuy {
     /* Steps: wait for the panel, let the player pay or skip (CHOICE; CREDIT
-     * while the coins are counted), save the card, close. NOTICE shows a
-     * message (cards off, or no new cards in the dispenser); ERROR an E5x
-     * code. */
+     * while the coins are counted), dispense and write the new card
+     * (card_save_trigger(0)), close. NOTICE shows a message (cards off, or
+     * no new cards in the dispenser); ERROR an E5x code. */
     enum State {
         STATE_OPEN = 0,
         STATE_CHOICE = 1,
