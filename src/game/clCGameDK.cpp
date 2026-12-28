@@ -13,7 +13,6 @@
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/singleton.h"
-/* sdata symbols referenced from asm */
 /*
  * 0x801287F8..0x8012A5AC: Noko Noko challenge and time trial scene.
  */

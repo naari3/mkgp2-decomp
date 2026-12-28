@@ -180,9 +180,6 @@ extern "C" {
  * Field offsets are documented in include/game/KartMovement.h
  * (posXYZ at 0x40, prevPos at 0x4C, orientation row 3 at 0x88).
  *
- * No try/catch in the body and no auto extab entry in the dtk-generated
- * asm for this group; #pragma exceptions is not needed.
- *
  * Matching trick:
  *   - The temp variables are declared in REVERSE order
  *     (`float z, y, x;`) because CW's float register allocator

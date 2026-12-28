@@ -13,7 +13,6 @@
 
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
-/* sdata symbols referenced from asm */
 /*
  * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
  * countdowns and their text holders).

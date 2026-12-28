@@ -133,11 +133,6 @@ unsigned char ISESlot::IsActive() {
 /*
  * ISESlot::FrameUpdate @ 0x80049B70 (size 0x154)
  * ISESlot::SetItemLaunch  @ 0x80049CC4 (size 0x48)
- *
- * Two adjacent single-fn reversed-extab groups merged into one TU
- * (extab 0x800068A0..0x800068B0, extabindex 0x8002015C..0x80020174,
- * .text 0x80049B70..0x80049D0C). Built with CW 1.3.2 +
- * `-Cpp_exceptions on` so both extab/extabindex pairs are auto-emitted.
  */
 
 int ISESlot::FrameUpdate() {
@@ -211,11 +206,7 @@ int ISESlot::Deactivate() {
  *       optionally operator delete(self) when the short flag
  *       is > 0. Returns self in r3.
  *   ISESlot::ISESlot @ 0x80049EC4 (size 0x18) -- zero the pointer/flag
- *       fields (no extab entry, hence #pragma exceptions off).
- *
- * CW 1.3.2, -Cpp_exceptions on (extab entries for Init: 0x280A0000
- * r27-r31, Dtor: 0x10080000 r30-r31, Toggle), -use_lmw_stmw on
- * (Init prologue uses stmw r27/lmw r27).
+ *       fields.
  */
 
 /* Literal zero is externalized to 0.0f by postprocess_sdata2. */

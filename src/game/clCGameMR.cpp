@@ -1,5 +1,4 @@
 
-/* sdata symbols referenced from asm */
 /*
  * 0x801313D0..0x801341E4: Suika ball minigame.
  */

@@ -234,9 +234,6 @@ void JObj_SetScale(void *object, HSD_JObj *jobj, float x, float y, float z) {
  * callee is invoked with the JObj pointer in r3 and flags in r4. To reproduce
  * this CW codegen, declare a leading unused argument so the parameters land in
  * r4 / r5 and CW emits the mr r3,r4 / mr r4,r5 shift before the bl.
- *
- * Both fns have extab/extabindex entries with the "Large Frame: Yes" flag, so
- * emit via #pragma exceptions on / reset.
  */
 
 extern void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);

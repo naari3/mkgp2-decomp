@@ -138,12 +138,6 @@ extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
  *
  * For each of the 8 path entries that is on a node (node >= 0), stores
  * KartDriver::RecordRank of its kart as the entry's rank.
- *
- * Singleton dtk reversed-extab group `auto_PathManager_RefreshF_text`: the
- * function has an extab/extabindex entry (Large Frame: Yes / Saved GPR
- * r30-r31, body 0x10080000 / 0x00000000). #pragma exceptions on/reset wraps
- * the function so CW auto-emits the matching extab/extabindex layout
- * (same pattern as clEnemyThink::GetYaw).
  */
 
 #include "game/KartItem.h"

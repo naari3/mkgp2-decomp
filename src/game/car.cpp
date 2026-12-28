@@ -135,7 +135,6 @@ static inline clRankLog *rank_log() {
     return log;
 }
 
-/* sdata symbols referenced from asm */
 struct InputManager;
 extern unsigned char KartEffectFade_CheckDriftShake(void *obj, float t); /* KartEffectFadeTransit.cpp defines this stub taking nothing; this unit passes the kart and a time */
 extern void HSD_MtxGetRotation(void *, void *); /* sysdolphin/baselib/mtx.h does not declare it */

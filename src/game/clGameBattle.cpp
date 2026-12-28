@@ -534,7 +534,6 @@ clGameBattle::~clGameBattle() {
     }
 }
 
-/* sdata symbols referenced from asm */
 /*
  * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
  * update: the net-play version of clGameSingle::Update (same file layout as

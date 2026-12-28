@@ -46,12 +46,6 @@ void SpriteSlot::SetAnimFrameAndApplyScale(signed char anim, float frame) {
  * JointByName_GetMatrix4x4Transposed @ 0x800D6728 (size 0xB8)
  * JointByName_GetWorldPosition       @ 0x800D67E0 (size 0xF4)
  *
- * Three adjacent single-fn reversed-extab groups merged into one TU
- * (extab 0x8000B204..0x8000B21C, extabindex 0x80023894..0x800238B8,
- * .text 0x800D6670..0x800D68D4). Built with CW 1.3.2 +
- * `#pragma exceptions on` so all three extab/extabindex pairs are
- * auto-emitted in fn definition order.
- *
  * Each function resolves an HSD_JObj joint by name from the holder's
  * model (+0x4), lazily refreshes the joint matrix when the dirty flag
  * is set (inlined HSD_JObjGetMtx pattern, assert lines 0x47C / 0x25D
