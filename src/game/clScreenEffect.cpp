@@ -309,6 +309,9 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRouletteInit *
     RestoreScreenChannel();
 }
 
+/* The roulette transition: the spinning screen (DrawCarRouletteAndQuad)
+ * and, while active, a frame of four quads over it, nearly opaque at the
+ * screen's edges and fading towards a 140 x 60 hole in the middle. */
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRouletteInit *self)
 {
     if (self->remaining <= 0.0f) return;

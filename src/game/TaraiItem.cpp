@@ -77,6 +77,9 @@ static inline void TaraiItem_FallAndFade(ItemObject *item, ItemWorkCommon *state
     Item_EaseScale(item, 3.0f);
 }
 
+/* The tub's (and gold tub's) frame: TickActive while it is active; on a
+ * kart it drops onto it, pushed it orbits back, anything else makes it
+ * fall and fade. */
 void TaraiItem_Dispatch(ItemObject *item)
 {
     ItemWorkCommon *state = &item->common;
