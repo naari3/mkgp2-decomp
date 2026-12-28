@@ -213,30 +213,6 @@ static int ItemCollision_IsContactActive(ItemObject *self)
     return 0;
 }
 
-/* How an item meets this kart: blocked while unhittable, already hit or
- * shielded, deflected by the reflecting shield, passed through while a
- * ghost (ITEMFX_REIKONKA), else hit. */
-inline int KartDriver::CheckItemCollision() {
-    ItemEffectBus *st = itemBus;
-
-    if (st->HasFlag(ITEMFX_UNHITTABLE)) {
-        return ITEMCOLL_BLOCKED;
-    }
-    if (st->HasFlag(ITEMFX_ITEM_HIT)) {
-        return ITEMCOLL_BLOCKED;
-    }
-    if (st->HasFlag(ITEMFX_SHIELD)) {
-        return ITEMCOLL_BLOCKED;
-    }
-    if (st->HasFlag(ITEMFX_HANSYA_SHIELD)) {
-        return ITEMCOLL_DEFLECTED;
-    }
-    if (st->HasFlag(ITEMFX_REIKONKA)) {
-        return ITEMCOLL_NO_HIT;
-    }
-    return ITEMCOLL_HIT;
-}
-
 /* Counts the hit for the thrower's results (clRankLog), when a player kart
  * (slot 0 to 3) threw it. */
 inline void ItemObject::LogHit(int ownerSlot) {
@@ -292,7 +268,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     if (kart == 0) {
         return ITEMCOLL_NO_HIT;
     }
-    result = kart->CheckItemCollision();
+    result = kart->GetItemCollision();
     st = kart->itemBus;
     if (self != 0 && kart != 0) {
         switch (result) {
@@ -380,12 +356,11 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 /* How an item that reaches this kart meets it (enum ItemCollisionResult):
  * blocked while unhittable, already hit or shielded, deflected by the
  * reflecting shield, no hit as a ghost (ITEMFX_REIKONKA). */
-int KartDriver::GetItemCollision()
+int KartDriver::GetItemCollision() const
 {
-    ItemEffectBus *ise = this->itemBus;
-    unsigned char hit = ise->HasFlag(ITEMFX_UNHITTABLE);
+    const ItemEffectBus *ise = this->itemBus;
 
-    if (hit) {
+    if (ise->HasFlag(ITEMFX_UNHITTABLE)) {
         return ITEMCOLL_BLOCKED;
     }
     if (ise->HasFlag(ITEMFX_ITEM_HIT)) {
@@ -1161,28 +1136,12 @@ void ItemObject_KnockOffStuckOnTarget(ItemObject *self, KartDriver *target) {
     }
 }
 
-/* KartDriver::CheckItemCollision for a const kart (calling that instead
- * builds other code); the callers below do nothing on ITEMCOLL_DEFLECTED
+/* A call of its own: with driver->GetItemCollision() in the two loops below
+ * their registers differ (121 lines). They do nothing on ITEMCOLL_DEFLECTED
  * and ITEMCOLL_NO_HIT. */
-static int HitDriver_Classify(const KartDriver *kart)
+static int ClassifyHit(const KartDriver *kart)
 {
-    const ItemEffectBus *effects = kart->itemBus;
-    if (effects->HasFlag(ITEMFX_UNHITTABLE)) {
-        return ITEMCOLL_BLOCKED;
-    }
-    if (effects->HasFlag(ITEMFX_ITEM_HIT)) {
-        return ITEMCOLL_BLOCKED;
-    }
-    if (effects->HasFlag(ITEMFX_SHIELD)) {
-        return ITEMCOLL_BLOCKED;
-    }
-    if (effects->HasFlag(ITEMFX_HANSYA_SHIELD)) {
-        return ITEMCOLL_DEFLECTED;
-    }
-    if (effects->HasFlag(ITEMFX_REIKONKA)) {
-        return ITEMCOLL_NO_HIT;
-    }
-    return ITEMCOLL_HIT;
+    return kart->GetItemCollision();
 }
 
 /* Hits every kart (but excluded) whose centre, 5 units above its root, is
@@ -1213,7 +1172,7 @@ void Item_PropagateHitToDriversInRadius(ItemObject *item, KartDriver *excluded)
             Vec position = { 0.0f, 5.0f, 0.0f };
             Mtx44_TransformVec3(&position, matrix.m, position);
             if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
-                classification = HitDriver_Classify(driver);
+                classification = ClassifyHit(driver);
                 switch (classification) {
                 case ITEMCOLL_HIT:
                     ItemHit_Dispatch(item, 0, &position, driver);
@@ -1249,7 +1208,7 @@ extern "C" void Item_PropagateHitToAllDrivers(ItemObject *item, KartDriver *excl
             if (excluded != 0 && excluded == driver) {
                 continue;
             }
-            classification = HitDriver_Classify(driver);
+            classification = ClassifyHit(driver);
             switch (classification) {
             case ITEMCOLL_HIT:
                 ItemHit_Dispatch(item, 0, &item->position, driver);
