@@ -21,15 +21,15 @@ void SetRumbleMode(unsigned int ch, unsigned int mode, int duration) {
     if (ch >= 2) {
         return;
     }
-    if (mode >= 5) {
+    if (mode >= RUMBLE_MODE_COUNT) {
         return;
     }
     r->mode[ch] = mode;
     r->duration[ch] = duration;
     r->timer[ch] = 0;
-    if (r->mode[ch] == 0) {
+    if (r->mode[ch] == RUMBLE_STEADY) {
         r->duration[ch] = 0;
-    } else if (r->mode[ch] == 1) {
+    } else if (r->mode[ch] == RUMBLE_FLASH) {
         r->duration[ch] = 1;
     }
 }
@@ -44,7 +44,7 @@ void SetRumbleOutput(unsigned int ch, bool on) {
     }
     r->base[ch] = on;
     r->out[ch] = on;
-    r->mode[ch] = 0;
+    r->mode[ch] = RUMBLE_STEADY;
     r->duration[ch] = 0;
     r->timer[ch] = 0;
 }
@@ -96,21 +96,21 @@ static inline void Rumble_Tick(RumbleState *r) {
      * 2026-12-25): the cursor is the original's. */
     for (ch = 0; ch < 2; ++ch) {
         switch (r->mode[ch]) {
-        case 1:
+        case RUMBLE_FLASH:
             r->out[ch] = !r->out[ch];
-            r->mode[ch] = 0;
+            r->mode[ch] = RUMBLE_STEADY;
             break;
-        case 2:
+        case RUMBLE_BLINK_SLOW:
             if (r->timer[ch] % 10 == 0) {
                 r->out[ch] = !r->out[ch];
             }
             break;
-        case 3:
+        case RUMBLE_BLINK_FAST:
             if (r->timer[ch] % 4 == 0) {
                 r->out[ch] = !r->out[ch];
             }
             break;
-        case 4:
+        case RUMBLE_FLICKER:
             r->out[ch] = !r->out[ch];
             break;
         default:
@@ -120,7 +120,7 @@ static inline void Rumble_Tick(RumbleState *r) {
         if (r->mode[ch]) {
             ++r->timer[ch];
             if (r->duration[ch] >= 0 && r->timer[ch] >= r->duration[ch]) {
-                r->mode[ch] = 0;
+                r->mode[ch] = RUMBLE_STEADY;
             }
         }
     }
@@ -146,22 +146,22 @@ extern "C" {
  *
  * Lazy-init for the global rumble controller state buffer (`g_rumble`,
  * .sbss). On first call, allocates a 0x20 byte buffer via Alloc(), stores
- * the device id in useJvs and clears both channels (the unrolled channel
+ * useJvs and clears both channels (the unrolled channel
  * loop gives the target's mixed byte/word store order). Returns 1 if the
  * buffer is (now) non-NULL, otherwise 0.
  */
 
-int InitRumbleController(int deviceId) {
+int InitRumbleController(int useJvs) {
     RumbleState *p;
     int i;
     if (g_rumble == 0) {
         p = (RumbleState *)Alloc(sizeof(RumbleState));
         if (p != 0) {
-            p->useJvs = deviceId;
+            p->useJvs = useJvs;
             for (i = 0; i < 2; i++) {
                 p->base[i] = 0;
                 p->out[i] = 0;
-                p->mode[i] = 0;
+                p->mode[i] = RUMBLE_STEADY;
                 p->duration[i] = 0;
                 p->timer[i] = 0;
             }
