@@ -246,6 +246,7 @@ static inline void TransformPoint(const KCMatrix &mat, float x, float y, float z
 
 static KartVisual *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
+static inline ItemEffectBus *GetItemBus(const KartDriver *driver) { return driver->itemBus; }
 void clEnemyThink::Update() {
     if (!this->path) {
         return;
@@ -303,22 +304,16 @@ void clEnemyThink::Update() {
     if (this->drive->ShouldSpin()) {
         this->run->StartSpin();
     }
-    ItemEffectBus *bus = this->driver->itemBus;
+    ItemEffectBus *bus = GetItemBus(this->driver.p);
     bus->SnapshotAndFullReset();
     this->Collide(this->run->GetCollidedKart());
     KCMatrix mat;
-    KCMatrix *world = &mat;
-    const float *baseRow = world->m[0];
-    {
-        KCMatrix *rhs = (KCMatrix *)this->posture->GetRotMatrix();
-        const float *row = world->m[0];
-        world->multiply<const float *&>(*rhs, row);
-    }
-    *world *= *(KCMatrix *)this->drive->GetMatrix();
-    *world *= *(KCMatrix *)this->run->GetOrientMatrixPtr();
+    mat *= *this->posture->GetRotMatrix();
+    mat *= *this->drive->GetMatrix();
+    mat *= *this->run->GetOrientMatrixPtr();
     this->position = *this->run->GetPositionPtr();
     mat.SetTranslation(this->position.x, this->position.y, this->position.z);
-    world->multiply<const float *&>(*(KCMatrix *)this->posture->GetTransMatrix(), baseRow);
+    mat *= *this->posture->GetTransMatrix();
     KCMatrix scaled;
     for (int i = 0; i < 3; ++i) {
         scaled.m[i][i] = 1.2f;
