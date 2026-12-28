@@ -9,7 +9,6 @@
  */
 #include "game/Clamp.h"
 #include "game/types/clPlayCamera.h"
-#include "game/types/Matrix44.h"
 #include "game/types/math_fns.h"
 #include "game/kartmove/KartMatrix.h"
 #include "game/types/Vec3c.h"
@@ -29,7 +28,7 @@
 #include "game/types/HSD_CObj.h"
 #include "game/types/math_fns.h"
 #include "game/types/PCCourseCamEntry.h"
-#include "game/types/Mtx44S.h"
+#include "game/types/Matrix44.h"
 #include "game/types/Mtx34Orthonormalize.h"
 
 /* .rodata 0x802EE320..0x802EE50B: play camera tables */
@@ -126,7 +125,7 @@ static PCCourseCamEntry g_pcCourseCams[66] = {
 };
 
 float SB_Radians(float degrees);
-void Mtx44S_RotY180(Mtx44S *m);
+void Mtx44S_RotY180(Matrix44 *m);
 float SB_FadeAngle(float t);
 
 static inline void Mtx44_Identity(float *m) {
@@ -195,8 +194,8 @@ clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement 
 clPlayCamera::~clPlayCamera() {}
 
 /* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
-static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
-    Mtx44S rot;
+static inline void Mtx44S_RotY(Matrix44 *dst, float deg) {
+    Matrix44 rot;
     float c;
     float s;
     int i;
@@ -216,7 +215,7 @@ static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
 }
 
 void clPlayCamera::RotateByYaw(float yaw) {
-    Mtx44S_RotY((Mtx44S *)view.m, yaw);
+    Mtx44S_RotY((Matrix44 *)view.m, yaw);
 }
 
 void clPlayCamera::BeginBoostScale() {
@@ -351,8 +350,8 @@ static inline double SB_fabsd(double x) {
     return __fabs(x);
 }
 
-static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
-    Mtx44S rot;
+static inline void Mtx44S_RotX(Matrix44 *dst, float deg) {
+    Matrix44 rot;
     float rad;
     float c;
     float s;
@@ -470,7 +469,7 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
             hi = 0.8333333f * g_shadowBillboardCamTable[owner][multiView][3] + lo;
             hi = FadedDistance(lo, hi);
             {
-                Mtx44S m;
+                Matrix44 m;
                 float out[3][4];
                 int i;
                 for (i = 0; i < 16; i++) {
@@ -513,8 +512,8 @@ void clPlayCamera::Tick(clCamera *lineCam, clCamera *worldObj) {
                 courseCamWeight = 0.0f;
             }
             {
-                Mtx44S m;
-                Mtx44S m2;
+                Matrix44 m;
+                Matrix44 m2;
                 float out[3][4];
                 float dx;
                 float dz;
@@ -610,7 +609,7 @@ float SB_Zoom(float sat) {
     return 15.0f * sat;
 }
 
-void Mtx44S_RotY180(Mtx44S *m) {
+void Mtx44S_RotY180(Matrix44 *m) {
     Mtx44S_RotY(m, 180.0f);
 }
 

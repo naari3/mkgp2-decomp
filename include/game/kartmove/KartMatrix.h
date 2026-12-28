@@ -4,7 +4,6 @@
 /* Kart physics 4x4 matrix operations (inline functions, see types/Vec3c.h). */
 #include "game/types/Vec.h"
 #include "game/types/Matrix44.h"
-#include "game/types/Mtx44S.h"
 #include "game/MathInline.h"
 #include "game/types/math_fns.h"
 
@@ -32,7 +31,7 @@ inline void Car_Mtx44TransformPoint(const Matrix44 *a, Vec *out, const Vec *v) {
 }
 
 /* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
-static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
+static inline void Mtx44S_Mul(Matrix44 *out, const Matrix44 *a, const Matrix44 *b) {
     float tmp[16];
     float *m;
     int k;
@@ -63,24 +62,7 @@ static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
 }
 
 inline void Car_Mtx44PreRotateY(Matrix44 *a, float angle) {
-    Mtx44S rot;
-    Mtx44S *dst = (Mtx44S *)a;
-    float c;
-    float s;
-    int i;
-
-    for (i = 0; i < 16; i++) {
-        rot.v[i] = 0.0f;
-    }
-    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-    c = cosf(angle);
-    s = sinf(angle);
-    rot.v[0] = c;
-    rot.v[8] = s;
-    rot.v[10] = c;
-    rot.v[2] = -s;
-    Mtx44S_Mul(&rot, &rot, dst);
-    *dst = rot;
+    a->RotateY(angle);
 }
 }
 
