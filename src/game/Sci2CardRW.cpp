@@ -714,7 +714,7 @@ unsigned char card_insert_state_machine(void)
     return 0;
 }
 
-void card_ping_clear_pending_flag(void)
+void card_clear_insert_force_reset(void)
 {
     if (g_cardInReader == 0) {
         g_cardInsertForceReset = 0;

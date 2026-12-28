@@ -31,7 +31,7 @@ unsigned char card_insert_state_machine(void);
 unsigned char card_eject_init(void);
 void card_force_backup_now(void);
 unsigned char card_eject_state_machine(void);
-void card_ping_clear_pending_flag(void);
+void card_clear_insert_force_reset(void);
 unsigned char card_ping_state_machine(void);
 unsigned char card_read_tick(void);
 int card_rw_get_substate(void);          /* a CardCmdSubStep */

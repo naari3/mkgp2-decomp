@@ -4816,3 +4816,5 @@ Command 0x10 initialises the reader (the CARD R/W hardware init page sends
 it, so do the boot printer check and the font transfer):
 `SendCmdRetry__8Sci2CardFUc` (0x80077BA4) is `SendCmdInit__8Sci2CardFUc`, and
 `SCI2CMD_RETRY` is `SCI2CMD_INIT`.
+`card_ping_clear_pending_flag` (0x80098790) is `card_clear_insert_force_reset`:
+it clears `g_cardInsertForceReset` when no card is in the reader.
