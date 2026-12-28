@@ -132,6 +132,14 @@ enum CommonResource {
     RES_COIN_DIGIT_0 = 0x14BA
 };
 
+/* The burst behind the "hit" messages and face cut-ins (tpl2_cutin_pop*.tpl;
+ * HitMessageOverlay.cpp, FaceEffect.cpp). */
+enum CutinPopSprite {
+    RES_CUTIN_POP_BURST = 0xC6C,       /* the yellow star burst */
+    RES_CUTIN_POP_BURST_ALPHA = 0xC6D, /* its alpha (preloaded with it) */
+    RES_CUTIN_POP_GLOW = 0xC6E         /* a glowing frame, drawn additively */
+};
+
 /* Sprites of sprite_sel_kihon.tpl, the menu prompt atlas shared by the
  * select screens: the steering wheel and pedal animations, the time-limit
  * counter, the button captions and the arrows. Names describe what the
