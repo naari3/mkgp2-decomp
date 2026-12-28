@@ -163,9 +163,9 @@ extern const int kItemBaseIdTable[PLAYERDATA_ITEM_COUNT] = {
     ITEM_TIBIKKO_GUSURI,
 };
 extern const UnlockRemap kItemUnlockRemap[3] = {
-    {61, 0, 63},
-    {50, 1, 51},
-    {57, 2, 58},
+    { ITEM_MIDORI_KOURA, 0, ITEM_GOLD_KOURA },
+    { ITEM_BANANA, 1, ITEM_GOLD_BANANA },
+    { ITEM_TARAI, 2, ITEM_GOLD_TARAI },
 };
 SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     {36, 60, 49, -1, -1},
