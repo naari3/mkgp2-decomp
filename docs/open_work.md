@@ -912,6 +912,14 @@ NamCamFlow_missing_private.h 14), Terrain.c 27, clCSSceneAttract 51 (.inc 26
 18, cobj_constants.c 13, BootDispatcher.cpp 13, miyazakishare.cpp 12,
 clMnYesNoWindow.cpp 11.
 
+Checked 12-28 (lane 2): sdata2_806DB500 is gone too. clDNStartDino.cpp
+defines the 27 floats itself, after the last function that reads them (the
+extern declarations stay at the top): the compiler then loads them as objects
+as before, Hinoko keeps its registers, and the unit's .sdata2 comes out as the
+target's (the table, the floats, then the literals "jobj.h", "jobj", 30.0f,
+80.0f). With the definitions above their readers MWCC folds them into
+literals and writes each value twice.
+
 Checked 12-28 (lane 2): sdata2_806DA080 is gone. Its 21 objects are
 PlayerDataCard.cpp's own .sdata2 (defined there in the same order, splits.txt
 gives the unit 0x806DA080..0x806DA120): card2.cpp only reads them, and

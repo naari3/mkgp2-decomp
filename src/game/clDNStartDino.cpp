@@ -41,8 +41,9 @@ extern "C" {
 float g_dnStartDinoFireDirX = -1.0f;
 float g_dnStartDinoFireDirY = 0.0f;
 float g_dnStartDinoFireDirZ = 0.0f;
-/* This unit's .sdata2 float pool is still in autodata/sdata2_806DB500.c: moved
- * here (tools/own_pool.py) Hinoko::Spawn changes registers, docs/open_work.md. */
+/* This unit's .sdata2 constants (0x806DB508..0x806DB574), defined at the end
+ * of the file: written as literals, Hinoko::Spawn and MoveEmber change
+ * registers (docs/open_work.md); read through these objects they do not. */
 extern const float lbl_806DB508; /* 0.5f */
 extern const float lbl_806DB50C; /* 0.7f */
 extern const float lbl_806DB510; /* -0.5f */
@@ -628,7 +629,9 @@ extern const float kEmberScaleBase[];
 extern const float kGateShowArea[];
 extern const float kFireShowArea[];
 /* the waterfall joint name list (.sdata2) */
-extern const char *const kDNStartDino_waterfallAnimated[];
+extern const char *const kDNStartDino_waterfallAnimated[2] = {
+    (const char *)&kDNStartDino_waterfallUvJoint, 0
+};
 
 #include "game/speed_curves.h"
 #include "game/clGame.h"
@@ -1621,3 +1624,35 @@ void Hinoko::MoveEmber(Ember *e) {
         e->active = 0;
     }
 }
+
+/* The .sdata2 constants declared at the top. Defined after their readers so
+ * that the compiler loads them instead of folding them into literals; they
+ * come out after kDNStartDino_waterfallAnimated and before the literals
+ * ("jobj.h", "jobj", 30.0f, 80.0f), as in the target. */
+extern const float lbl_806DB508 = 0.5f;
+extern const float lbl_806DB50C = 0.7f;
+extern const float lbl_806DB510 = -0.5f;
+extern const float lbl_806DB514 = 0.02f;
+extern const float lbl_806DB518 = 0.008f;
+extern const float lbl_806DB51C = 0.01f;
+extern const float lbl_806DB520 = 0.975f;
+extern const float lbl_806DB524 = 0.0f;
+extern const float lbl_806DB528 = 3.0f;
+extern const float lbl_806DB52C = 2.5f;
+extern const float lbl_806DB530 = 0.1f;
+extern const float lbl_806DB534 = 1.0f;
+extern const float lbl_806DB538 = -0.01f;
+extern const float lbl_806DB53C = 0.005f;
+extern const float lbl_806DB540 = 8e+02f;
+extern const float lbl_806DB544 = -4.4e+03f;
+extern const float lbl_806DB548 = 0.98f;
+extern const float lbl_806DB54C = 0.6f;
+extern const float lbl_806DB550 = 4.0f;
+extern const float lbl_806DB554 = 1.1f;
+extern const float lbl_806DB558 = 0.9f;
+extern const float lbl_806DB55C = 2.4f;
+extern const float lbl_806DB560 = 2.8f;
+extern const float lbl_806DB564 = 0.15f;
+extern const float lbl_806DB568 = 1.6f;
+extern const float lbl_806DB56C = 0.022f;
+extern const float lbl_806DB570 = 0.05f;
