@@ -49,6 +49,9 @@ static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work)
 static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work);
 static void RakugakiPenItem_TetherToKart(ItemObject *item, ItemWorkCommon *work);
 
+/* The scribble pen: held and thrown, then by its reaction it scribbles on
+ * the kart it hit, falls away, is absorbed, or spins down off a kart or a
+ * wall. */
 void RakugakiPenItem_Tick(ItemObject *item) {
     ItemWorkCommon *work = &item->common;
 
@@ -100,6 +103,9 @@ void RakugakiPenItem_Tick(ItemObject *item) {
     ItemObject_TickTimers(work->timers);
 }
 
+/* In the hand until thrown (launch 1) or dropped (launch 2), then flies at
+ * its target for 300 frames, with dust and sound 0x84 when it is blocked or
+ * hit by an item. */
 void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work) {
     Vec joint, wallNormal, wallPoint, correction, hitPos, approachPos, approachVelocity, burstPos;
     switch (item->step) {
@@ -254,6 +260,8 @@ void RakugakiPenItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
     }
 }
 
+/* Blocked, hit by an item, off the course or out of time: falls (tumbling
+ * by the reaction) and fades. */
 void RakugakiPenItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work) {
     Vec initialRoot, followingRoot;
     float ground;
@@ -332,6 +340,9 @@ static inline float RakugakiPenItem_Add(float a, float b) {
     return a + b;
 }
 
+/* On the kart it hit: rides at the kart's joint 15 playing its scribble
+ * animations, with hit flashes, then fades; it is knocked off when the
+ * kart is struck by another item. */
 void RakugakiPenItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work) {
     float joint[4][4], inverse[4][4], orientation[4][4], spriteMtx[4][4];
     float yaw;
@@ -482,6 +493,8 @@ static void RakugakiPenItem_OrbitBack(ItemObject *item, ItemWorkCommon *work) {
     }
 }
 
+/* Pushed by a kart or against a wall: turns toward its bounce angle, tips
+ * over and fades. */
 static void RakugakiPenItem_SpinDownTick(ItemObject *item, ItemWorkCommon *work) {
     switch (item->step) {
     case ITEM_STEP_SETUP:
