@@ -56,6 +56,7 @@ void AnimStatePool_Free(void *state) {
     }
 }
 
+/* Rest values (no offsets, scale 1, values 1, speed 1), then Init. */
 AnimState::AnimState(AnimEntry *entries) {
     current = -1;
     for (int i = 0; i < 4; i++) {
@@ -74,6 +75,7 @@ AnimState::AnimState(AnimEntry *entries) {
     Init((AnimEntry *)entries);
 }
 
+/* As the constructor, for a state that is reused. */
 void AnimState::Reset(AnimEntry *entries) {
     int i;
 
@@ -91,9 +93,13 @@ void AnimState::Reset(AnimEntry *entries) {
         this->value[i] = 1.0f;
     }
     this->speed = 1.0f;
-    Init((AnimEntry *)entries); /* the second argument goes straight through */
+    Init((AnimEntry *)entries);
 }
 
+/* Reads the track list up to ANIMTRACK_END: each ANIMTRACK_KEYS entry
+ * starts a timer over its key frames (ending in -1, or -2 to loop), and the
+ * entries after it give the start values of position, rotation, scale and
+ * the plain values. */
 void AnimState::Init(AnimEntry *newEntries) {
     int i;
 
@@ -209,6 +215,9 @@ inline void AnimState::Apply(AnimEntry *e, char type, signed char key, float t,
     }
 }
 
+/* Advances every key timer by speed and sets each track that follows it
+ * from its keys at the new time (looping timers start again); 1 once the
+ * first timer is no longer running, 0 while it runs. */
 int AnimState::Step() {
     signed char i;
     signed char valueCount;

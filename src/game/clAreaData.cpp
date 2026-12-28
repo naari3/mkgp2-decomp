@@ -114,6 +114,8 @@ ZoneVolume::~ZoneVolume() {
     delete head;
 }
 
+/* A quad zone: the four corners flattened to y 0 (in reverse order with
+ * flag 8), each edge's normal in the plane, and the bounding box. */
 clAreaDataExact::clAreaDataExact(const ZoneSrc *src) {
     flags = src->flags;
     top = src->top;
@@ -177,6 +179,8 @@ inline void clAreaDataSimple::Extend(const Vec *p) {
     }
 }
 
+/* A box zone: corner 0 and the two unit edges to corners 1 and 3 with
+ * their lengths, and the bounding box of all four corners. */
 clAreaDataSimple::clAreaDataSimple(const ZoneSrc *src) {
     flags = src->flags;
     top = src->top;
@@ -207,6 +211,8 @@ void clAreaData::Append(clAreaData *add) {
     }
 }
 
+/* Makes a zone for each of the count sources (a quad zone with flag 4,
+ * else a box) and chains them onto the list. */
 extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count) {
     int i;
     for (i = 0; i < count; i++) {

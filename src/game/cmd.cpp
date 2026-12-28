@@ -86,6 +86,8 @@ void InputCmd::TickAndDetectAndClear() {
     }
 }
 
+/* Whether the latest samples end in the jump input the operator chose
+ * (config, JUMP_INPUT_*); an unknown setting counts as both pedals. */
 int InputCmd::DetectGesturePattern() {
     int result;
     switch (this->config) {
@@ -106,6 +108,8 @@ int InputCmd::DetectGesturePattern() {
     return result;
 }
 
+/* Going back from the newest sample: both pedals pressed (accelerator over
+ * 0.7, brake over 0.8), and within 15 samples before that both released. */
 static int ScanAccelAndBrake(InputCmd *self) {
     int phase = 0;
     int budget = 15;
@@ -141,6 +145,8 @@ static int ScanAccelAndBrake(InputCmd *self) {
     return 0;
 }
 
+/* Going back from the newest sample: both pedals pressed, and within 15
+ * samples before that the accelerator alone. */
 static int ScanAccelAddBrake(InputCmd *self) {
     int phase = 0;
     int budget = 15;
@@ -177,6 +183,9 @@ static int ScanAccelAddBrake(InputCmd *self) {
     return 0;
 }
 
+/* Going back from the newest sample: the accelerator pressed (over 0.8),
+ * released (under 0.3), pressed and released again, each step within 15
+ * samples. */
 static int ScanDoubleAccel(InputCmd *self) {
     int phase = 0;
     int budget = 15;
