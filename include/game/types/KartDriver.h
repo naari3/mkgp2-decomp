@@ -87,8 +87,8 @@ struct KartDriver {
     /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
     /* 0x1E4 */ float frameEnd;  /* 60 at Init; animFrame + 2 when an item stage starts */
     /* 0x1E8 */ int visible;  /* -1 at Init */
-    /* 0x1EC */ int previousState;
-    /* 0x1F0 */ int currentState;
+    /* 0x1EC */ int previousState;  /* enum KartAnimId, the animation before currentState */
+    /* 0x1F0 */ int currentState;  /* enum KartAnimId (SetAnimState) */
     /* 0x1F4 */ int slot;  /* also: eventType, id */
     /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
     /* 0x1FC */ unsigned char pad_1FC[0x8];
