@@ -476,9 +476,8 @@ int clFlowBtPlease::WaitSync() {
     return state;
 }
 
-static inline void DrawNodes(RankingFlowIter it, RankingFlowIter end) {
-    for (; it != end; ++it) {
+void clFlowBtPlease::Draw() {
+    for (RankingFlowIter it = list.begin(); it != list.end(); ++it) {
         (*it)->Render();
     }
 }
-void clFlowBtPlease::Draw() { DrawNodes(list.begin(), list.end()); }
