@@ -18,7 +18,7 @@ struct ItemSelect {
     int queuedItem;           /* 0x70 */
     int unused74;             /* 0x74: 0 in the constructor; nothing reads it */
     struct ItemSelectChildSprite *hud; /* 0x78 */
-    unsigned char playSE, pad7d[3]; /* 0x7C: the player's roulette (sound, button lights) */
+    unsigned char isPlayer, pad7d[3]; /* 0x7C: the player's roulette (sound, button lights) */
     int cooldown;             /* 0x80 */
     unsigned char visible;    /* 0x84: blink phase of the lights; set when a drop is cancelled */
     ItemSelect(int kart, int player);

@@ -64,9 +64,9 @@ ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
     unused74 = 0;
     queuedItem = -1;
     hud = new ItemSelectChildSprite(player);
-    playSE = player;
+    isPlayer = player;
     cooldown = 0;
-    if (playSE == 1) {
+    if (isPlayer == 1) {
         ClearLights();
     }
 }
@@ -75,19 +75,21 @@ ItemSelect::~ItemSelect() {
     delete hud;
     hud = 0;
     cooldown = 0;
-    if (playSE == 1) {
+    if (isPlayer == 1) {
         ClearLights();
     }
 }
 
+/* Sets isPlayer; a player's roulette that is reset first stops blinking
+ * and clears the cabinet's item button lights (StrPcb). */
 void ItemSelect::Reset(unsigned char newValue) {
-    if (this->playSE == 1) {
+    if (this->isPlayer == 1) {
         this->cooldown = 0;
-        if (this->playSE == 1) {
+        if (this->isPlayer == 1) {
             ClearLights();
         }
     }
-    this->playSE = newValue;
+    this->isPlayer = newValue;
 }
 
 int ItemSelect::AddSlotItem(int itemId, int uses) {
@@ -101,9 +103,8 @@ int ItemSelect::AddSlotItem(int itemId, int uses) {
     return 0;
 }
 
-/* The slot count depends on g_itemChoiceMode:
- * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
- * the item button lights of the cabinet are cleared through the StrPcb. */
+/* The slot count depends on g_itemChoiceMode: 4 slots when it is 1, 6
+ * otherwise. Only a negative idx is checked against it. */
 int ItemSelect::GetSlotItemId(int idx) {
     int maxSlot;
     if (idx <= -1) {
@@ -204,10 +205,10 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
         }
         if (this->cooldown <= 0) {
             this->cooldown = 0;
-            if (this->playSE == 1) {
+            if (this->isPlayer == 1) {
                 ClearLights();
             }
-        } else if (this->playSE != 0) {
+        } else if (this->isPlayer != 0) {
             if (this->visible == 1) {
                 SetLights();
             } else {
@@ -260,11 +261,11 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
             }
             if (kart->EquipItem(this->slots[this->slot].itemId) == 1) {
                 this->cooldown = 0;
-                if (this->playSE == 1) {
+                if (this->isPlayer == 1) {
                     ClearLights();
                 }
                 this->visible = 1;
-                if (this->playSE == 1) {
+                if (this->isPlayer == 1) {
                     SetLights();
                 }
                 car->PlayItemDecidedVoice();
@@ -318,7 +319,7 @@ void ItemSelect::ProcessPickup(clCarObject *car, int unused, unsigned int button
                 }
                 this->hud->SetItem(item, 0);
             }
-            if (this->playSE && this->active) {
+            if (this->isPlayer && this->active) {
                 SoundMgr_Stop(0x4d);
                 SoundMgr_PlaySE(0x4e);
                 this->active = 0;
@@ -436,7 +437,7 @@ int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int hostSlot) {
     if (this->hud != 0) {
         this->hud->OnRouletteStart();
     }
-    if (this->playSE != 0) {
+    if (this->isPlayer != 0) {
         SoundMgr_PlaySE(0x4d);
     }
     this->usesLeft = ITEMSELECT_USES_PENDING;
