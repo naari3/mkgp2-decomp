@@ -207,7 +207,7 @@ void KartTireFX::AddRearSpin(float delta) {
 void KartTireFX::SetVisibleAll4Wheels(int stage) {
     this->leftStage = stage;
     this->rightStage = stage;
-    if (stage == 0) {
+    if (stage == TIRE_STAGE_NORMAL) {
         if (this->rotFL) {
             HSD_JObjSetScale(this->rotFL, &this->scale);
         }
@@ -238,7 +238,7 @@ void KartTireFX::SetVisibleAll4Wheels(int stage) {
 }
 void KartTireFX::SetLeftStage(int stage) {
     this->leftStage = stage;
-    if (this->leftStage == 0) {
+    if (this->leftStage == TIRE_STAGE_NORMAL) {
         if (this->rotFL) {
             HSD_JObjSetScale(this->rotFL, &this->scale);
         }
@@ -257,7 +257,7 @@ void KartTireFX::SetLeftStage(int stage) {
 }
 void KartTireFX::SetRightStage(int stage) {
     this->rightStage = stage;
-    if (this->rightStage == 0) {
+    if (this->rightStage == TIRE_STAGE_NORMAL) {
         if (this->rotFR) {
             HSD_JObjSetScale(this->rotFR, &this->scale);
         }
@@ -330,7 +330,7 @@ unsigned char KartTireFX::ResolveJoints(int characterId, int mode) {
     return 1;
 }
 void KartTireFX::ShowGearStageJObjs() {
-    if (this->leftStage == 0) {
+    if (this->leftStage == TIRE_STAGE_NORMAL) {
         if (this->nomalTireFL) {
             this->model->ShowJObj(this->nomalTireFL, JOBJ_HIDDEN);
         }
@@ -345,7 +345,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->nomalTireRL, JOBJ_HIDDEN);
         }
     }
-    if (this->rightStage == 0) {
+    if (this->rightStage == TIRE_STAGE_NORMAL) {
         if (this->nomalTireFR) {
             this->model->ShowJObj(this->nomalTireFR, JOBJ_HIDDEN);
         }
@@ -360,7 +360,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->nomalTireFR, JOBJ_HIDDEN);
         }
     }
-    if (this->leftStage == 1) {
+    if (this->leftStage == TIRE_STAGE_KAKU) {
         if (this->kakuTireFL) {
             this->model->ShowJObj(this->kakuTireFL, JOBJ_HIDDEN);
         }
@@ -375,7 +375,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->kakuTireRL, JOBJ_HIDDEN);
         }
     }
-    if (this->rightStage == 1) {
+    if (this->rightStage == TIRE_STAGE_KAKU) {
         if (this->kakuTireFR) {
             this->model->ShowJObj(this->kakuTireFR, JOBJ_HIDDEN);
         }
@@ -390,7 +390,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->kakuTireRR, JOBJ_HIDDEN);
         }
     }
-    if (this->leftStage == 4) {
+    if (this->leftStage == TIRE_STAGE_SNOW) {
         if (this->snowTireFL) {
             this->model->ShowJObj(this->snowTireFL, JOBJ_HIDDEN);
         }
@@ -405,7 +405,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->snowTireRL, JOBJ_HIDDEN);
         }
     }
-    if (this->rightStage == 4) {
+    if (this->rightStage == TIRE_STAGE_SNOW) {
         if (this->snowTireFR) {
             this->model->ShowJObj(this->snowTireFR, JOBJ_HIDDEN);
         }
@@ -420,7 +420,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->snowTireRR, JOBJ_HIDDEN);
         }
     }
-    if (this->leftStage == 2) {
+    if (this->leftStage == TIRE_STAGE_OIL) {
         if (this->oilTireFL) {
             this->model->ShowJObj(this->oilTireFL, JOBJ_HIDDEN);
         }
@@ -447,7 +447,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->oilGridRL, JOBJ_HIDDEN);
         }
     }
-    if (this->rightStage == 2) {
+    if (this->rightStage == TIRE_STAGE_OIL) {
         if (this->oilTireFR) {
             this->model->ShowJObj(this->oilTireFR, JOBJ_HIDDEN);
         }
@@ -474,7 +474,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->oilGridRR, JOBJ_HIDDEN);
         }
     }
-    if (this->leftStage == 3) {
+    if (this->leftStage == TIRE_STAGE_PUNK) {
         if (this->punkTireFL) {
             this->model->ShowJObj(this->punkTireFL, JOBJ_HIDDEN);
         }
@@ -501,7 +501,7 @@ void KartTireFX::ShowGearStageJObjs() {
             this->model->HideJObj(this->punkGridRL, JOBJ_HIDDEN);
         }
     }
-    if (this->rightStage == 3) {
+    if (this->rightStage == TIRE_STAGE_PUNK) {
         if (this->punkGridFR) {
             this->model->ShowJObj(this->punkGridFR, JOBJ_HIDDEN);
         }

@@ -7,6 +7,17 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/clNormal3D.h"
 
+/* Which tire the wheels of one side show (KartTireFX::SetLeftStage,
+ * SetRightStage, SetVisibleAll4Wheels; ItemEffectBus::Commit picks it from
+ * the item effect). */
+enum KartTireStage {
+    TIRE_STAGE_NORMAL = 0,
+    TIRE_STAGE_KAKU = 1,      /* square tires (ITEMFX_KAKUKAKU_TIYA) */
+    TIRE_STAGE_OIL = 2,       /* ITEMFX_OIL */
+    TIRE_STAGE_PUNK = 3,      /* punctured, one side (ITEMFX_PUNCTURE) */
+    TIRE_STAGE_SNOW = 4       /* ITEMFX_YUKI_GUMO */
+};
+
 class KartTireFX {
 public:
     KartTireFX(int characterId, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
@@ -17,7 +28,7 @@ public:
     float frontSpin;      /* 0x04: X rotation of the front wheel joints */
     float rearSpin;       /* 0x08: X rotation of the rear wheel joints */
     Vec scale;           /* 0x0C: wheel scale at stage 0 (g_kartTireScaleByCharacter) */
-    int leftStage;        /* 0x18 */
+    int leftStage;        /* 0x18: enum KartTireStage */
     int rightStage;       /* 0x1C */
     clNormal3D *model;    /* 0x20 */
     HSD_JObj *src[4];     /* 0x24 */
