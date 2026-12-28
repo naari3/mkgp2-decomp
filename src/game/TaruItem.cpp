@@ -1,4 +1,5 @@
 /* 0x800E9E94..0x800EADB4: the barrel item (ITEM_TARU, it_r_01_taru.dat). */
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemTimer.h"
 #include "game/voice/RaceVoice.h"
@@ -369,20 +370,7 @@ static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state) {
 /* Plain static helpers of TaruItem_Dispatch, inlined there: defined here,
  * their constants open the unit's pool. */
 static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state) {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        state->u14.tether = 0.0f;
-        state->u18.tetherScale = item->scale;
-        item->step++;
-        break;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(state->u18.tetherScale, 0.087266445f, 0.087266445f, item,
-                                    &state->u14.tether)) {
-        Item_Finish(item);
-    }
+    Item_ReturnToOwner(item, &state->u14.tether, &state->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state) {

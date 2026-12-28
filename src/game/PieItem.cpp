@@ -418,17 +418,7 @@ void PieItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
 
 static void PieItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
-    switch (item->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(item);
-        context->u14.angle = 0.0f;
-        context->u18.tetherScale = item->scale;
-        ++item->step;
-        break;
-    case ITEM_STEP_RUN: break;
-    }
-    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
-        Item_Finish(item);
+    Item_ReturnToOwner(item, &context->u14.angle, &context->u18.tetherScale, 0.087266445f, 0.087266445f);
 }
 
 static void PieItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)

@@ -1,6 +1,7 @@
 /* 0x800EF2DC..0x800F091C: the thrown shells (ITEM_MIDORI_KOURA,
  * ITEM_BLACK_KOURA, ITEM_GOLD_KOURA). */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemReactInline.h"
 #include "game/ItemOrbitInline.h"
 #include "game/ItemMotionInline.h"
 #include "game/types/DrawEffect.h"
@@ -437,34 +438,12 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w) {
 /* ITEMCOLL_HELD (never returned by ItemCollision_Check): shrinks into the
  * target's joint 13, and the target gets the item. */
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_StopNoShadow(self);
-        w->groundY = 0.0f;
-        w->spin = self->scale;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    if (Item_AdvanceTetherToJoint13(w->spin, 0.087266445f, 0.087266445f, self, &w->groundY)) {
-        Item_Finish(self);
-    }
+    Item_ReturnToOwner(self, &w->groundY, &w->spin, 0.087266445f, 0.087266445f);
 }
 
 /* Pushed by a kart (ITEM_REACT_PUSHED): circles it for 30 frames. */
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w) {
-    switch (self->step) {
-    case ITEM_STEP_SETUP:
-        Item_BeginOrbitHitter(self, &w->launchPos);
-        w->timers[0] = 30;
-        self->step++;
-    case ITEM_STEP_RUN:
-        break;
-    }
-    Item_EaseScale(self, 1.75f);
-    if (Item_OrbitAnchorKart(self, &w->launchPos, w->timers[0], 0.26179934f, 0.26179934f)) {
-        Item_Finish(self);
-    }
+    Item_OrbitHitter(self, &w->launchPos, &w->timers[0], 1.75f, 0.26179934f, 0.26179934f);
 }
 
 static void GreenShell_Break(ItemObject *self, GreenShellWork *w) {
