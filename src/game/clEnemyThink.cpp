@@ -310,9 +310,9 @@ void clEnemyThink::Update() {
         this->run->AccelInterpolate(this->minSpeed * scale, this->maxSpeed * scale);
     }
     clEnemyRunInterface *physics = this->run.p;
-    physics->SetYawBias(this->aux->GetSpeedScale());
+    physics->SetYawBias(this->aux->GetYawBias());
     physics = this->run.p;
-    physics->SetTurnStep(this->aux->GetAcceleration());
+    physics->SetTurnStep(this->aux->GetTurnStep());
     unsigned char grounded = 0;
     if (this->steering->GetState() == 0 && !this->aux->IsNoSpin()) {
         grounded = 1;

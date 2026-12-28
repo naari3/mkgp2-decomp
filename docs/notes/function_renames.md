@@ -5054,3 +5054,17 @@ by; it is not a category. clEnemyThink.category is now effectItem.
 | Address | Old | New |
 |---|---|---|
 | 0x801E908C | GetEffectCategory__15clEnemyItemDeguFv | GetGrantedItem__15clEnemyItemDeguFv |
+
+## DriveBehavior: the yaw bias and turn step, not speed and acceleration (lane 3)
+
+clEnemyThink passes GetSpeedScale to clEnemyRunInterface::SetYawBias and
+GetAcceleration to SetTurnStep; the veer values are DegToRad(20) and
+DegToRad(40). Fields speedScale/acceleration are now yawBias/turnStep.
+
+| Address | Old | New |
+|---|---|---|
+| 0x801DEC54 | GetSpeedScale__13DriveBehaviorFv | GetYawBias__13DriveBehaviorFv |
+| 0x801DEC4C | GetAcceleration__13DriveBehaviorFv | GetTurnStep__13DriveBehaviorFv |
+| 0x806D18F4 | g_enemyDriveType5Speed | g_enemyVeer20Yaw |
+| 0x806D18F8 | g_enemyDriveType6Speed | g_enemyVeer40Yaw |
+| 0x806D18FC | g_enemyDriveType34Accel | g_enemyDriveTurnStep |

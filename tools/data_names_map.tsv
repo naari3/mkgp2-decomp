@@ -7812,9 +7812,9 @@ lbl_806D18E4	g_enemyWeaveLimit
 lbl_806D18E8	g_enemyWeaveStep
 lbl_806D18EC	g_enemyUnusedAngle8
 lbl_806D18F0	g_enemyUnusedAngle0_8
-lbl_806D18F4	g_enemyDriveType5Speed
-lbl_806D18F8	g_enemyDriveType6Speed
-lbl_806D18FC	g_enemyDriveType34Accel
+lbl_806D18F4	g_enemyVeer20Yaw
+lbl_806D18F8	g_enemyVeer40Yaw
+lbl_806D18FC	g_enemyDriveTurnStep
 lbl_806D1900	g_enemyUnusedAngle5
 lbl_806D1910	clEnemyThink_bss_806D1910
 lbl_806D1914	clEnemyThink_bss_806D1914
