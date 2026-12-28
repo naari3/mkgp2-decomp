@@ -172,6 +172,16 @@ inline void PathEntry::SetSegmentNode(int segment, int first, int second, int re
     }
 }
 
+/* Once a frame, for every kart on the path: moves its entry to the node it
+ * is nearest (searching a few nodes ahead and behind; near the forks of the
+ * PC, RB, KP and YI courses it searches further or jumps to a branch),
+ * keeping its progress and furthest node. A kart that crosses the finish
+ * line after nearly a whole lap starts a lap (in versus the other cabinets
+ * take the host's lap counts): its lap time and best lap, the timer bonus
+ * for the first cabinet kart on each new lap, and on the last lap its
+ * finish. Then ranks the karts still racing by lap, progress and distance,
+ * and plays the player's kart a sound for a gained place (see the sic
+ * below). Returns the number of karts on the path, -1 without a path. */
 int PathManager::UpdateAll()
 {
     int node;
