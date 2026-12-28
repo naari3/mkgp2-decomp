@@ -1772,7 +1772,10 @@ float gravity)
 }
 
 /* ==== Item_OrbitAnchorKart (0x800d9340) ==== */
-int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch)
+/* Rides along with the item that hit this one (hitBy) at *off, which
+ * Item_AdvanceTrackedHomingState swings round it, spinning by spinX and
+ * spinY; once that is done or keep is 0 it fades out, and 1 means it has. */
+int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float spinX, float spinY)
 {
     int lost;
     if (self == 0) {
@@ -1790,8 +1793,8 @@ int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dY
         }
     }
     Vec3_Add_DestFirst(&self->position, &self->hitBy->position, off);
-    self->rotation.x = Angle_Wrap(self->rotation.x + dYaw);
-    self->rotation.y = Angle_Wrap(self->rotation.y + dPitch);
+    self->rotation.x = Angle_Wrap(self->rotation.x + spinX);
+    self->rotation.y = Angle_Wrap(self->rotation.y + spinY);
     return 0;
 }
 

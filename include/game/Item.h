@@ -33,7 +33,7 @@ void ItemHitRegistry_PruneStale(void);
 void ItemHitRegistry_Reset(void);
 void Item_HomingScanAndSteer(struct ItemObject *self, float *yaw, int scanEnabled);
 void Item_InitLaunchFromKart(float distance, float bend, struct ItemObject *self, const Vec *origin);
-int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
+int Item_OrbitAnchorKart(struct ItemObject *self, Vec *off, unsigned int keep, float spinX, float spinY);
 void Item_PrepareHitRebound(struct ItemObject *self, Vec *rebound, Vec *oldPosition, unsigned int *state);
 float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
 float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float distance, float heightAdjustment);
